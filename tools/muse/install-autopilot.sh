@@ -23,22 +23,18 @@ if ! systemctl --user show-environment >/dev/null 2>&1; then
   echo "The systemd user manager is unavailable in this session." >&2
   exit 1
 fi
-for app in muse git gh; do
+for app in muse git; do
   if ! command -v "$app" >/dev/null 2>&1; then
     echo "Missing required command: $app" >&2
     exit 127
   fi
 done
-if ! gh auth status >/dev/null 2>&1; then
-  echo "Authenticate GitHub CLI first with: gh auth login" >&2
+if ! git -C "$ROOT" rev-parse --show-toplevel >/dev/null 2>&1; then
+  echo "This is not a Git working copy." >&2
   exit 2
 fi
-if [[ ! -x "$ROOT/tools/bin/gitleaks" ]] && ! command -v gitleaks >/dev/null 2>&1; then
-  echo "Gitleaks is required. See tools/APPS.md." >&2
-  exit 127
-fi
 if [[ -n "$(git -C "$ROOT" status --porcelain --untracked-files=all)" ]]; then
-  echo "The repository must have a clean working tree before installing autopilot." >&2
+  echo "Start autopilot from a clean local working copy. The scheduled job will preserve that clean-check rule." >&2
   exit 2
 fi
 if [[ "$ROOT" == *" "* ]]; then
@@ -47,8 +43,9 @@ if [[ "$ROOT" == *" "* ]]; then
 fi
 
 echo "This installs a daily unattended Muse run at 03:30 local time."
-echo "It uses your Muse account quota and can push source feature branches and open/update draft PRs."
-echo "It does not merge PRs, publish releases or send APKs."
+echo "It works only in the local Eclipsia checkout and uses your Muse account quota."
+echo "It does not contact GitHub, push branches, create PRs, publish releases or upload APKs."
+echo "A scheduled run skips itself when the local working tree is dirty, avoiding interference with manual work."
 echo "Type YES to install and enable the timer, or anything else to cancel:"
 read -r answer
 if [[ "$answer" != "YES" ]]; then
@@ -62,7 +59,7 @@ PATH_VALUE="$MUSE_BIN_DIR:$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
 
 cat > "$SERVICE" <<EOF
 [Unit]
-Description=Eclipsia autonomous Muse Code studio
+Description=Eclipsia autonomous local Muse Code studio
 Wants=network-online.target
 After=network-online.target
 
@@ -70,14 +67,12 @@ After=network-online.target
 Type=oneshot
 WorkingDirectory=$ROOT
 Environment=PATH=$PATH_VALUE
-Environment=MUSE_AUTO_PR=1
-Environment=MUSE_BASE_BRANCH=main
-Environment=MUSE_REMOTE=origin
+Environment=MUSE_REQUIRE_CLEAN=1
 Environment=MUSE_EXECUTION_CAPACITY=64
 Environment=MUSE_MAX_MODEL_STEPS=180
 Environment=MUSE_REASONING_EFFORT=ultra
 Environment=MUSE_SANDBOX_NETWORK=unrestricted
-ExecStart=$ROOT/tools/muse/run-studio.sh Daily autonomous Eclipsia roadmap audit and approved in-scope improvement cycle
+ExecStart=$ROOT/tools/muse/run-studio.sh Daily autonomous local Eclipsia roadmap audit and approved in-scope improvement cycle
 TimeoutStartSec=3h
 StandardOutput=journal
 StandardError=journal
@@ -85,7 +80,7 @@ EOF
 
 cat > "$TIMER" <<'EOF'
 [Unit]
-Description=Daily Eclipsia autonomous Muse studio run
+Description=Daily local Eclipsia autonomous Muse studio run
 
 [Timer]
 OnCalendar=*-*-* 03:30
