@@ -153,13 +153,8 @@ muse exec \
   -c "agents.execution_capacity=$CAPACITY" \
   --prompt-file "$PROMPT_FILE"
 
-if [[ "$AUTO_PR" != "1" ]]; then
-  echo "Local-only run complete. No push or PR was attempted."
-  exit 0
-fi
-
 if [[ "$(git branch --show-current)" != "$BRANCH" ]]; then
-  echo "Muse changed the coordinator checkout branch unexpectedly; refusing source delivery." >&2
+  echo "Muse changed the coordinator checkout branch unexpectedly; refusing delivery." >&2
   exit 3
 fi
 if [[ -z "$(git status --porcelain --untracked-files=all)" && "$(git rev-parse HEAD)" == "$BASE_SHA" ]]; then
@@ -167,8 +162,13 @@ if [[ -z "$(git status --porcelain --untracked-files=all)" && "$(git rev-parse H
   exit 0
 fi
 
-echo "Running pre-PR validation..."
+echo "Running repository and game validation..."
 bash "$VERIFY" 2>&1 | tee "$VALIDATION_LOG"
+
+if [[ "$AUTO_PR" != "1" ]]; then
+  echo "Local-only run complete and validated. No push or PR was attempted."
+  exit 0
+fi
 
 echo "Staging working-tree changes..."
 git add -A
