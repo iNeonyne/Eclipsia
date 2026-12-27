@@ -20,7 +20,7 @@ Art (Descriptor→Concept→Makers→Consistency→QC→Integrator→Playtest), 
 ## Gates: only owner-controlled gates
 Pause only for:
 1. Subjective verdict or a decision that changes locked canon, identity, scope or approved direction.
-2. Publish/send: GitHub release, APK send, store, outreach, or any external publication. Explicit go each time. Routine source delivery is different: after validation and a redacted secret scan, agents may push a dedicated feature branch and open a draft PR automatically. They must never push to or merge into main.
+2. Public release/send: publishing a GitHub Release, public store listing, outreach, or sending an APK outside the milestone archive needs explicit go each time. The pre-agreed milestone mirror is a separate archive operation. Ordinary development is local-only: no routine GitHub fetch, push, PR or remote issue management. After a major milestone is complete, use tools/muse/mirror-milestone.sh to mirror the local source snapshot; an attached signed APK is uploaded to an unpublished draft release with checksum. Do not publish that draft without explicit go.
 3. Spend: paid tools/assets/services or work exceeding the agreed spend budget.
 4. Destructive delete, irreversible data loss, or resuming after an explicit stop.
 Everything else inside the approved roadmap, canon, budget and technical constraints is delegated and executed automatically. Ticket creation, planning, task ordering, choosing roles, splitting work and routine implementation do not need ticket-by-ticket approval. An explicit "stop / hold / don't build" overrides all automation immediately.
@@ -51,7 +51,7 @@ Evidence before claims: use screenshots, metrics, tests, route walks, profiler d
 - Evidence must identify the exact commit/revision, scene/build, device, tool and test command where relevant.
 - Never present compile success as proof of playability, visual quality, touch usability, device performance or thermal stability.
 - Keep existing secret/licence checks. No secrets in reports. No APK/release/publish/send without explicit go.
-- Source delivery: for a completed in-scope task, create a dedicated feature branch and draft PR automatically after relevant validators/tests, independent review, git diff --check, and a redacted Gitleaks audit pass. Never push to main, auto-merge, or bypass failing checks. If GitHub CLI/auth/network is unavailable, keep the local branch and report the exact blocker. This authorises source PRs, not releases, APKs, stores, or other publication.
+- Local delivery: the local Eclipsia working copy is authoritative. Execute, test and checkpoint changes locally; do not fetch, push, create PRs, or use GitHub as a routine development surface. Only at a completed major milestone may the coordinator run tools/muse/mirror-milestone.sh. That script validates the local snapshot, runs redacted Gitleaks scans, mirrors source plus an immutable milestone tag, and optionally uploads a signature-verified APK and SHA-256 checksum to an unpublished draft release. No force-push and no public release without explicit go.
 
 ## Status digest
 One concise digest per milestone or when Neonyne asks: done / running (count + what) / blocked (named blocker) / next / decisions needed (max 3). No per-agent spam. Roadmap STATE remains durable source of truth.
