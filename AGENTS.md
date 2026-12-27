@@ -13,7 +13,7 @@
 - Muse Code is the primary agent runtime. Load .agents/skills/eclipsia-autonomous-studio/SKILL.md for substantial work.
 - Run tools/muse/run-studio.sh for full headless delivery; see docs/MUSE_AUTONOMOUS_STUDIO.md and tools/muse/README.md.
 - Named roles and default Muse subagents live in tools/muse/agents.json. Do not spawn every role by habit; dispatch based on dependencies.
-- No project-level fixed team-size or nesting cap. Muse direct-agent capacity is 1–64 total including the lead and shared by all descendants; Eclipsia defaults to 64. Muse Workflows are separate: up to 1,000 child-task calls per workflow lifetime, active concurrency CPU-derived and capped at 16. Workflow availability varies by build/rollout.
+- No project-level fixed team-size or nesting cap. Muse direct-agent capacity is 1–64 total including the lead and shared by all descendants; the runtime default is 8, and Eclipsia's launcher explicitly requests 64. Muse Workflows are separate: up to 1,000 child-task calls per workflow lifetime, active concurrency CPU-derived and capped at 16. Workflow availability varies by build/rollout.
 - Use isolated worktrees for parallel writers. Makers never review/test their own work; QA never fixes its own findings. One integrator verifies the frozen integrated revision.
 - Current Muse builds include background observers for skill/memory recall, goal tracking and verification; avoid duplicate always-on observers.
 
@@ -21,7 +21,7 @@
 - Execute dependency-ready work derived from approved roadmap, canon, budget and technical constraints without per-ticket approval.
 - Complete the full cycle: discover → plan → challenge → build → test → independent review → repair/retest → integrate → improve → report.
 - Automatically scan for whole-game improvements every substantial cycle: ground/terrain, natural transitions, watersheds, roads, city/settlement morphology, districts, landmarks, verticality, vegetation, POIs, traversal, encounter flow, pixel art, gameplay, UX, performance, audio, story, tools and skills.
-- Ordinary development never fetches/pushes GitHub or opens PRs. After a major milestone completes, run tools/muse/mirror-milestone.sh to validate, Gitleaks-scan and mirror the local source snapshot/tag; optionally attach a signed APK and SHA-256 to an unpublished draft release. Never force-push or publish the draft without explicit owner go.
+- Ordinary development never fetches/pushes GitHub or opens PRs. After a major milestone completes, run tools/muse/mirror-milestone.sh to validate, Gitleaks-scan and mirror the local source snapshot/tag and attach the required signed APK plus SHA-256 to an unpublished draft release. Never force-push or publish the draft without explicit owner go.
 
 ## Skills and apps
 - Process skill first: game_making_workflow. Domain skills: eclipsia_game_dev, level_design, unity_android_game_builds. Read only the routed references needed.
