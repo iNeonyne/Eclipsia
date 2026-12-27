@@ -66,9 +66,11 @@ owning team and are re-verified on a new frozen revision.
 | 3 | **Device** | Real-device install/FPS/thermal/touch verdict run | Numbers + screenshots; emulator is not a verdict |
 | 4 | **Publisher** | Store/GitHub release material prepared, never sent without explicit go per channel/version | Ready-to-publish packet awaiting Neonyne's go |
 
-Hourly GitHub auto-upload is OFF (Neonyne, 2026-12-26). Manual big
-source upload only when Neonyne asks, gitleaks first; that is backup
-sync, not a release. APK/release/store always need explicit go.
+Routine source delivery: agents may push a dedicated feature branch and
+open a draft PR automatically after tests/validators, independent review
+and a redacted Gitleaks scan. Never push to or merge into main. GitHub
+Releases, APK sends, store publication and outreach always need explicit
+Neonyne go; a source PR is not a release.
 
 ## Audio team — soundtrack/music/SFX tickets (Neonyne, 2026-12-26)
 
