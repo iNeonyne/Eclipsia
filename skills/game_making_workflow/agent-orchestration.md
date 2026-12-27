@@ -7,7 +7,7 @@ Muse Code is the primary runtime for Eclipsia. Runtime-specific definitions and 
 
 ## Coordinator and team composition
 - Build a dependency graph first. Dispatch one worker per independent bounded task, not one worker per arbitrary role. Use parallel worktrees for writers; shared checkout is read-only unless explicitly assigned.
-- Do not impose a project-level fixed agent-count or hierarchy-depth cap. Fan out as far as the runtime and available compute/account capacity allow; queue excess tasks rather than dropping them. Muse Workflow's documented ceiling is 1,000 child tasks over a workflow lifetime, with active concurrency CPU-derived and capped at 16. Direct subagent capacity depends on model/effort and runtime settings. This is a platform limit, not a project policy.
+- Do not impose a project-level fixed agent-count or hierarchy-depth cap. Muse direct-agent capacity is 1–64 agents total per root tree, including the lead; every descendant shares that same pool. Eclipsia requests 64, but this is not 64 children plus the lead. If the pool is full, direct spawn calls are rejected; pace fan-out and recover deliberately. Muse Workflows are separate: up to 1,000 child-task calls over a workflow lifetime, with local active concurrency CPU-derived and capped at 16; wider batches queue. Workflow availability depends on build/rollout. These are runtime limits, not project policy.
 - Workers may delegate decomposable sub-tasks, but must declare ownership, file boundaries, dependencies and independent review. Avoid recursive fan-out when coordination cost exceeds the task.
 - Roles are task-selected: Planner/Architect, Researcher, Domain Designer, Implementer, Test Engineer, Visual QA, Independent Reviewer, Security/License Auditor, Performance Engineer, Integrator, Improver. Existing specialist teams below remain authoritative.
 - Maker never reviews, tests or approves their own work. QA never fixes its own findings. One integrator owns final integration and the status digest.
@@ -20,7 +20,7 @@ Art (Descriptor→Concept→Makers→Consistency→QC→Integrator→Playtest), 
 ## Gates: only owner-controlled gates
 Pause only for:
 1. Subjective verdict or a decision that changes locked canon, identity, scope or approved direction.
-2. Publish/send: GitHub release, APK send, store, outreach, or any external publication. Explicit go each time.
+2. Publish/send: GitHub release, APK send, store, outreach, or any external publication. Explicit go each time. Routine source delivery is different: after validation and a redacted secret scan, agents may push a dedicated feature branch and open a draft PR automatically. They must never push to or merge into main.
 3. Spend: paid tools/assets/services or work exceeding the agreed spend budget.
 4. Destructive delete, irreversible data loss, or resuming after an explicit stop.
 Everything else inside the approved roadmap, canon, budget and technical constraints is delegated and executed automatically. Ticket creation, planning, task ordering, choosing roles, splitting work and routine implementation do not need ticket-by-ticket approval. An explicit "stop / hold / don't build" overrides all automation immediately.
@@ -51,7 +51,7 @@ Evidence before claims: use screenshots, metrics, tests, route walks, profiler d
 - Evidence must identify the exact commit/revision, scene/build, device, tool and test command where relevant.
 - Never present compile success as proof of playability, visual quality, touch usability, device performance or thermal stability.
 - Keep existing secret/licence checks. No secrets in reports. No APK/release/publish/send without explicit go.
-- Source branch/PR creation follows the user's explicit request or established repo policy; this runtime setup does not silently turn on scheduled pushes or releases.
+- Source delivery: for a completed in-scope task, create a dedicated feature branch and draft PR automatically after relevant validators/tests, independent review, git diff --check, and a redacted Gitleaks audit pass. Never push to main, auto-merge, or bypass failing checks. If GitHub CLI/auth/network is unavailable, keep the local branch and report the exact blocker. This authorises source PRs, not releases, APKs, stores, or other publication.
 
 ## Status digest
 One concise digest per milestone or when Neonyne asks: done / running (count + what) / blocked (named blocker) / next / decisions needed (max 3). No per-agent spam. Roadmap STATE remains durable source of truth.
