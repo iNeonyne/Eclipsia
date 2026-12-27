@@ -11,46 +11,52 @@ Linux/macOS:
     cd /path/to/Eclipsia
     muse
 
-Trust the repository when prompted. Sign in with the Muse account/API-key flow you use. Model usage is subject to that account's quota and billing. Official docs: https://dev.meta.ai/docs/muse-code
+Trust this local repository when prompted. Sign in with the Muse account/API-key flow you use. Model usage follows your account's quota and billing. Official docs: https://dev.meta.ai/docs/muse-code
 
-Install GitHub CLI from https://cli.github.com/ and authenticate once:
+## Run against the local app/project
 
-    gh auth login
-    gh auth status
+    tools/muse/run-studio.sh "Audit the current milestone, fix approved defects, test, review and improve"
 
-Use Gitleaks from tools/APPS.md.
+This runs Muse from the current local Eclipsia working copy. It preserves the current branch and uncommitted local work. No GitHub fetch, source push, PR, release or APK upload occurs during normal development.
 
-## Run the studio
+For an interactive Muse session:
 
-    tools/muse/run-studio.sh "Audit the current milestone and continue all approved in-scope work"
+    muse
 
-The default host wrapper creates a fresh feature branch from origin/main, runs Muse inside its OS sandbox, validates the repository, scans secrets, pushes the feature branch and opens a draft PR. It refuses to start with a dirty checkout or without gh authentication/Gitleaks.
+For a headless local run:
 
-For local-only runs:
+    tools/muse/run-studio.sh "Your task"
 
-    MUSE_AUTO_PR=0 tools/muse/run-studio.sh "Your task"
-
-Tuning:
+Resource tuning:
 
     MUSE_EXECUTION_CAPACITY=64
     MUSE_MAX_MODEL_STEPS=180
     MUSE_REASONING_EFFORT=ultra
     MUSE_SANDBOX_NETWORK=unrestricted
 
-The default network mode is unrestricted egress for research; the OS sandbox remains enabled. Choose proxy-only or restricted for tighter egress (remote research may then require network approval). The runner uses --disable-approval but never --yolo or --disable-sandbox.
+The default network mode is unrestricted egress so research agents can inspect reference-game material. Muse's OS sandbox remains enabled; do not use --yolo or --disable-sandbox. For tighter network access, use proxy-only or restricted.
 
 ## Workflow setting
 
-In Muse Code, open /settings → Tools → Workflows and select auto when the feature is present. Workflow availability depends on the current Muse build and rollout. If unavailable, the studio falls back to subagents.
+In Muse Code, open /settings → Tools → Workflows and select auto when the feature is present. Workflow availability depends on the current Muse build and rollout. If unavailable, the studio falls back to bounded direct subagents.
 
 ## Files
 
-- .agents/skills/eclipsia-autonomous-studio/SKILL.md — project skill.
-- .muse/hooks.json — read-only session preflight hook.
-- agents.json — generic and specialist agent instructions.
-- STUDIO_PROMPT.md — execution contract.
-- run-studio.sh — sandboxed Muse plus host-side validation/PR runner.
-- verify-before-pr.sh — deterministic repository and Unity-project validation.
-- skills/validate_muse_assets.py — config validation.
+- .agents/skills/eclipsia-autonomous-studio/SKILL.md — project operating contract.
+- .muse/hooks.json — read-only session preflight.
+- tools/muse/agents.json — specialist and reference-researcher roles.
+- tools/muse/STUDIO_PROMPT.md — complete plan/build/test/review/improve contract.
+- tools/muse/run-studio.sh — local-only headless Muse runner.
+- tools/muse/verify-local.sh — local repository and Unity-project validation.
+- tools/muse/install-autopilot.sh / AUTOPILOT.md — optional local-only daily timer.
+- tools/muse/mirror-milestone.sh — major milestone/source/APK archive mirror.
+- skills/validate_muse_assets.py — Muse configuration validator.
+- docs/REFERENCE_GAME_STUDIES.md — reference-game research and implemented lessons.
 
-Never place tokens, API keys, GitHub credentials or private signing material in the repository. Never auto-merge PRs or publish APKs/releases.
+## GitHub policy
+
+GitHub is a mirror, not the working directory. Mirror only a completed major milestone and its signed APK when available:
+
+    tools/muse/mirror-milestone.sh <milestone-id> [signed-apk-path]
+
+The script validates locally, scans for secrets and uploads the source snapshot. An APK is uploaded to an unpublished draft release with its checksum. No per-ticket pushes or PRs; no automatic publication.
