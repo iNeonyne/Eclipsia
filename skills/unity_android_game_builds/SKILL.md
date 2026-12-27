@@ -87,8 +87,8 @@ Release gate owned by `game_making_workflow` SKILL.md (§8). Build delta only: l
 Canonical routing: eclipsia_game_dev
 `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
 licences in `~/workspace/tools/APPS.md`. Build-relevant here:
-`gitleaks` before every GitHub push (auto-upload authorised;
-publish/APK still explicit go; findings never printed with values),
+`gitleaks` with redaction before every feature-branch push/PR;
+never push/merge main automatically; publish/APK still explicit go;
 `scrcpy` POCO recording separate from FPS/thermal verdict runs,
 `astcenc` non-pixel ASTC only, `spright` QA/web atlases only.
 
