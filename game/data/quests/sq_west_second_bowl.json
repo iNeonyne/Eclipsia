@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "kind": "quest",
+ "quest_id": "sq_west_second_bowl",
+ "chapter": 1,
+ "play_window": "ch1",
+ "text_only": true,
+ "status": "candidate (Second Bowl defect fix; independent QC owed)",
+ "title_accept": "Alba's Pot",
+ "title_complete": "The Second Bowl",
+ "opens_after_flags": [
+  "flag_first_meal_done",
+  "flag_region_west_open"
+ ],
+ "dialogue_source": "res://data/dialogue_sq_west_second_bowl.json",
+ "speaking_ledger": "2/2 full (Millow Repairer, ford Trader; unnamed, quest-scene only, no bark arc)",
+ "state_schema": {
+  "state": [
+   "not_offered",
+   "offered",
+   "active",
+   "abandoned",
+   "complete"
+  ],
+  "objective_index": "0-4",
+  "delivered_millow": "bool",
+  "delivered_ford": "bool",
+  "cart_home": "bool",
+  "pot": [
+   "kitchen",
+   "carried",
+   "returned"
+  ],
+  "completion_flag": "state_sq_west_second_bowl_complete",
+  "reward_granted": "bool once-only",
+  "journal_unlocked": "save id list",
+  "codex_unlocked": "save id list"
+ },
+ "objective_rule": "Deliveries EITHER order: displayed_objectives() shows both pending; objective_index derived coarse phase (0 pot,1 deliveries,3 cart,4 sit), delivered_* authoritative.",
+ "transitions": [
+  {
+   "from": "not_offered",
+   "event": "alba_talk+opens_after_flags",
+   "to": "offered",
+   "sequence": "sq_second_bowl_offer"
+  },
+  {
+   "from": "offered",
+   "event": "choice_accept",
+   "to": "active",
+   "sets": {
+    "objective_index": 0,
+    "pot": "kitchen"
+   }
+  },
+  {
+   "from": "offered",
+   "event": "choice_defer",
+   "to": "offered",
+   "note": "re-offer line prog reoffer_01 on next talk"
+  },
+  {
+   "from": "active",
+   "event": "take_pot_interact",
+   "to": "active",
+   "sets": {
+    "pot": "carried"
+   },
+   "note": "dash off while carried; leaving/dropping returns pot to kitchen, never deletes"
+  },
+  {
+   "from": "active",
+   "event": "millow_door_interact+pot=carried",
+   "to": "active",
+   "sets": {
+    "delivered_millow": true
+   },
+   "sequence": "sq_second_bowl_millow"
+  },
+  {
+   "from": "active",
+   "event": "ford_camp_interact+pot=carried",
+   "to": "active",
+   "sets": {
+    "delivered_ford": true
+   },
+   "sequence": "sq_second_bowl_ford"
+  },
+  {
+   "from": "active",
+   "event": "cart_push_interact+delivered_millow+delivered_ford",
+   "to": "active",
+   "sets": {
+    "cart_home": true,
+    "npc_trader_at_briarford": true
+   },
+   "sequence": "sq_second_bowl_cart",
+   "note": "trader travels WITH cart; repairer walks Millow->Briarford road during push and sets npc_repairer_at_briarford on arrival (world event, visible NPC, not a teleport)"
+  },
+  {
+   "from": "active",
+   "event": "sit_interact+cart_home+npc_repairer_at_briarford+npc_trader_at_briarford",
+   "to": "complete",
+   "sets": {
+    "pot": "returned",
+    "state_sq_west_second_bowl_complete": true
+   },
+   "sequence": "sq_second_bowl_complete",
+   "reward": "knowledge+world change only, granted once on scene end"
+  },
+  {
+   "from": "active",
+   "event": "abandon",
+   "to": "abandoned",
+   "sets": {
+    "pot": "kitchen"
+   },
+   "note": "deliveries/cart persist; journal abandon line"
+  },
+  {
+   "from": "abandoned",
+   "event": "alba_talk_reaccept",
+   "to": "active",
+   "sequence": "sq_second_bowl_abandon_reaccept",
+   "note": "conditional line by delivery/cart state; no progress loss"
+  }
+ ],
+ "progress_line_selection": "sq_second_bowl_progress / abandon_reaccept lines are standalone (start_line) selected by (state, delivered count, pot, cart_home) exactly as their `when` fields state; never play the whole sequence linearly.",
+ "retirement": "Enforced by SecondBowlQuest.is_retired/can_start_sequence/on_dialogue_finished: ch2+ starts/finishes refused, no late journal/codex/reward; unlocked codex/journal persist readable; quest/table/cart state persists for aged pass.",
+ "knowledge_guardrails": [
+  "Alba knows only: Elyra's chosen name (witnessed at meal/register), soup/table, cold hands, road/cart, two hungry doors. She does not know shards/Dawnbrand/creator/entity/respawn and no line grants it.",
+  "Repairer/Trader know Alba, soup, hinge/wheel/ford only; neither names Elyra before she gives her name (Millow) nor comments on shards.",
+  "Journal records witnessed facts only (§31.4); completion line is the §31.4 wording verbatim in dialogue source."
+ ],
+ "skip_rules": {
+  "offer": "skip=defer, never strands",
+  "meal_ch1_briarford": "skip before first viewing = retry, flag not set",
+  "delivery_cart_complete": "finish (incl. skip) applies beat once; complete reward guarded by reward_granted"
+ },
+ "conditional_sequences": [
+  "sq_second_bowl_progress",
+  "sq_second_bowl_abandon_reaccept"
+ ],
+ "logic": "scripts/quest_second_bowl.gd (SecondBowlQuest); main.gd integration: call on_dialogue_finished instead of unconditional seen marking"
+}

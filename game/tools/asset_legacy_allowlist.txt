@@ -1,0 +1,4 @@
+# Legacy filenames exempt from snake_case FAIL until renamed in a ticket
+# (renaming needs .import + reference updates; do not rename casually).
+CHAR_ElyraCHoodOff_Dash_Sheet_P0_256.png
+CHAR_ElyraCHoodOff_Dash_Sheet_P1_256.png

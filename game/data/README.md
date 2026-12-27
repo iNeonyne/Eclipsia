@@ -1,14 +1,24 @@
 # Eclipsia Godot — data/
 
 Chapter 1 dialogue data, **candidate** text (Cycle 6 writer pack,
-independent QC owed), text only, no voice acting. Every string carries
-`play_window: ch1` and retires at Chapter 1 close.
+independent QC owed), text only, no voice acting. Every sequence/line/objective/bark/journal/reward item carries
+`play_window: ch1` and retires at Chapter 1 close, enforced by
+`SecondBowlQuest` (`scripts/quest_second_bowl.gd`): ch2+ starts/finishes
+are refused, unlocked journal/codex persist readable, locked ones never
+unlock late. Conditional progress/abandon bundles are `start_line`-only
+(selectors in `SecondBowlQuest`); offer skip = defer; meal
+(`ch1_briarford`) skip before first viewing = retry, flag not set;
+delivery/cart/complete finishes apply once even if skipped
+(`reward_granted` guard). Main integration: call
+`SecondBowlQuest.on_dialogue_finished(state, id, skipped)` instead of
+unconditionally marking `seen_dialogue`, gate starts with
+`can_start_sequence()`.
 
 | File | Contents |
 |---|---|
 | `dialogue_index.json` | Counts, speaking-ledger note, status |
 | `dialogue_ch1_main.json` | 15 sequences / 122 lines: wake, first fight, found, sanctuary (Dawnbrand resonance), naming (one `[Accept the name]` choice), boss intro/outro, Briarford meal, close, 6 early-arrival sequences. IDs/triggers/speakers verbatim from `cycle6-writer/main/01-main-dialogue-text.md` |
-| `dialogue_sq_west_second_bowl.json` | Side quest `sq_west_second_bowl`: 7 sequences / 46 dialogue lines (offer with accept/defer choice, progress, Millow + ford deliveries in either order, cart push, complete, abandon/re-accept), 5 objectives, 8 barks, 8 journal lines, 3 reward strings, state schema, gates. Verbatim from `cycle6-writer/side/01-second-bowl-polished.md` |
+| `dialogue_sq_west_second_bowl.json` | Side quest `sq_west_second_bowl`: 7 sequences / 44 spoken lines + 1 choice node (2 options) (offer with accept/defer choice, progress, Millow + ford deliveries in either order, cart push, complete, abandon/re-accept), 5 objectives, 8 barks, 8 journal lines, 3 reward strings, state schema, gates. Verbatim from `cycle6-writer/side/01-second-bowl-polished.md` |
 
 Rules held in the data:
 

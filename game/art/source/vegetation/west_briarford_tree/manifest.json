@@ -1,0 +1,65 @@
+{
+  "asset_id": "west_briarford_tree",
+  "status": "candidate",
+  "version": 2,
+  "method": "hand-authored pixel code (make_tree.py), NO AI image generation; v2 redo: iso lobe-mass canopy (top/front-left/right/underside planes, 3 depth rows, cast-shadow gaps), authored cluster templates, diamond-axis roots, foreshortened front branches",
+  "pipeline": "Eclipsia_Complete_Art_Production_Pipeline_5_2vp0.md",
+  "canvas_px": [
+    512,
+    640
+  ],
+  "ppu": 256,
+  "world_units": [
+    2.0,
+    2.5
+  ],
+  "pivot_px": [
+    256,
+    612
+  ],
+  "footprint_diamond_px": [
+    256,
+    128
+  ],
+  "source": "art/source/vegetation/west_briarford_tree/west_briarford_tree.aseprite",
+  "runtime_png": "assets/world/west/vegetation/west_briarford_tree.png",
+  "shadow_png": "assets/world/west/vegetation/west_briarford_tree_shadow.png",
+  "layers": [
+    "00_GUIDES",
+    "01_SHADOW",
+    "02_TRUNK",
+    "03_CANOPY_BACK",
+    "04_CANOPY_MID",
+    "05_FRONT_BRANCHES",
+    "06_CANOPY_FRONT",
+    "07_DETAILS"
+  ],
+  "distinct_colours": 24,
+  "palette_leaf": [
+    "#0a1810",
+    "#12261a",
+    "#1a3624",
+    "#23482e",
+    "#2e5738",
+    "#3c6b42",
+    "#4b7c49",
+    "#67915a",
+    "#95ad68"
+  ],
+  "palette_bark": [
+    "#1a110a",
+    "#2a1a0f",
+    "#3d2716",
+    "#53351e",
+    "#6b4727",
+    "#86603a",
+    "#a37c4c"
+  ],
+  "alpha": "binary (runtime tree); shadow partial-alpha separate sprite",
+  "import": "lossless, no mipmaps, nearest",
+  "sha256_png": "6031861ee198203d301ac05c427f45a17c54112c9da0fe062b7aa97e6de74aee",
+  "sha256_shadow": "eb9a263284a1199b0219ae51249568abe214002cec9636359f1adfeba7be5f04",
+  "sha256_source": "405f7c5e06b2151a52c332930acfdd1fd0de10965bb868f229b7d6523246686c",
+  "provenance": "original, authored 2026-12-27, no external art",
+  "review": "candidate only; independent QC pending (maker does not self-QC)"
+}

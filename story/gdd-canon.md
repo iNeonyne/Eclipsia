@@ -229,7 +229,9 @@ They are controlled telekinetically and can:
 - Split apart.
 - Recombine.
 - Change shape.
-- Form swords, spears, bows, shields, and other weapons.
+- Assemble only into the three shard forms of §27/§32 — Dual Blades,
+  Sword and Scythe arrangements. There are no spear, bow or shield
+  forms; older wording naming them is superseded history (§32.5).
 - Be used offensively and defensively.
 
 The crystals are not ordinary equipment. They are integrated into her body.
@@ -1111,7 +1113,11 @@ pre-Divine-War human homeland or a capital that predates Threnos.
 - Natural routes.
 - Dangerous shortcuts.
 
-**World Q25 — Confirmed:** Regions unlock gradually through the main story.
+**World Q25 — Confirmed, superseded in part by §30 (2026-12-27):**
+regions do not "unlock" in sequence. The continent is one connected
+open world with diegetic soft gating (§30.3); only the main-quest
+chain, form unlocks and story locks (Center/god seats) advance in
+authored order.
 
 **World Q26 — Confirmed:** Players physically travel through connected roads and routes. Sanctuary fast travel is also available.
 
@@ -1466,7 +1472,8 @@ Chapter endings vary and can include:
 
 **Working-canon proposal (user-authorised 2026-12-25, §22.6):** a concise
 chapter-by-chapter beat outline for the current working 12 chapters / 3 arcs (not a hard limit — Neonyne, 2026-12-26; Muse may change count/structure as the story needs), including
-region-unlock order (West → South → East → North → Center) and where skills,
+main-quest order (West → South → East → North → Center; exploration
+itself is open-world soft-gated per §30, not region-unlocked) and where skills,
 major abilities, and the ultimate unlock. It is a proposal to author from,
 not original Q answers, and it preserves every confirmed beat above.
 
@@ -3215,6 +3222,20 @@ skill, number, unlock beat or placeholder-art status in §27.
    however good the swing feels. Palette law unchanged: white
    shards, element edge-light only as §27 allows, corruption purple
    never Elyra's crystals.
+7. **Shard pool — exactly 12 (recorded 2026-12-27, matching the
+   implementation `scripts/shard_forms.gd` `SHARD_COUNT = 12`, which
+   cites this section):** Elyra's pool is **12 shards: 4 large
+   (ids 0–3), 5 medium (ids 4–8), 3 small (ids 9–11)**, with stable
+   identity and size in every form — the same physical shard travels
+   between arrangements; no form, skill or ultimate creates,
+   destroys, duplicates or resizes a shard. Allocations (weapon
+   groups + orbit reserve, always summing to 12): **Dual Blades
+   4 + 4 + 4 orbit** (8 in the two blade arrangements + 4 orbiting);
+   **Sword 7 blade + 2 guard cluster + 3 orbit**; **Scythe 6 shaft
+   + 4 crescent + 2 orbit**. An ultimate commits the same 12 and
+   empties the orbit (orbit = 0): Dual 6 + 6, Sword 10 + 2,
+   Scythe 6 + 6. The count is internal design/implementation truth;
+   player-facing dialogue states no shard count.
 
 ---
 
@@ -3378,3 +3399,68 @@ props; everything else is candidate until independent QC.
    (publish/send, spend, destructive delete, canon/identity).
    Progress screenshots, when asked for, are real Blazium
    captures now.
+
+---
+
+# 35. MASTER AGENT INSTRUCTIONS ADOPTED (Neonyne, 2026-12-27)
+
+**Decision (Neonyne, 2026-12-27): the Eclipsia Master Agent
+Instructions are adopted as the canonical process directive.**
+The saved canonical copy is
+`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`.
+This section records the adoption in canon; it changes no story,
+design, identity, combat number, chapter order or engine decision.
+
+1. **Process authority.** The master directive governs how work
+   is done: Blazium Engine 0.9.149 + GDScript (§34), open-world
+   isometric pixel-art action RPG (§30), Chapter 1 / western
+   region first, core loop Inspect → Research → Design →
+   Prototype → Implement → Test → Capture → Review → Improve,
+   priorities Foundation > Core gameplay > World > Chapter 1 >
+   Polish, and its definition of done and reporting format.
+   AGENTS.md, the custom skills, handoff docs, roadmap and
+   backlog point to it; where older process wording conflicts
+   with the directive plus its header reconciliation rulings,
+   the directive governs process.
+2. **Canon remains story/design truth.** This file
+   (`gdd-canon.md`) still governs story and design facts. The
+   master directive does not silently change canon: publish/
+   send/spend, canon/identity changes, listening/device
+   verdicts and resume-after-stop still need Neonyne's explicit
+   go, asset-final status is decided by independent QC (makers
+   never self-QC), and Chapter 1 is told ready only on gate +
+   QC + playtest + device proof, never internal checks alone.
+3. **§32 shard details preserved.** Where master §7 is general,
+   canon §32 shard-identity law wins in full: weapons are
+   Elyra's flying white shards visibly assembling, never
+   solid/conventional, no hilt, freeze-frame countable-shards
+   test; forms Dual Blades / Sword / Scythe, 3 skills +
+   ultimate enhancing the form, ultimate self-damage never
+   below 1 HP, unlocks Ch1 Dawnbrand / Ch2 Cinder Halo / Ch4
+   Umbral Lance / Ch8 Eclipse Requiem, telegraph floor 0.45 s,
+   ≤6 enemies / ≤3 telegraphs. Master §7 form-changes-as-part-
+   of-skill-execution is implemented within canon's form
+   structure; neither is silently dropped.
+4. **§30/§31 unchanged.** The §30 open world (ordered
+   main-quest chain, diegetic soft gating, streaming as a core
+   design system, dense compact continent) and the §31 Cycle 4
+   writer integration (Second Bowl, speaking ledger, ageing,
+   journal rule) stand exactly as written; §34 Blazium
+   production likewise stands. Gate 1A is still not passed and
+   Chapter 1 is still not done.
+5. **Header reconciliation rulings (binding).** Screenshots:
+   internal capture/inspection in the real Blazium renderer is
+   mandatory for visual work, sent to Neonyne only when
+   Neonyne asks, never mock/PIL/concept substitutes. GitHub
+   `iNeonyne/Eclipsia` is milestone mirror only, local
+   workspace is source of truth, and explicit Neonyne approval
+   is required for every push, PR, merge, release, APK upload
+   or distribution; never force-push. Non-needed/obsolete
+   material is deleted (hash/reference-verified, reported),
+   not archived; licence-provenance and canon decision-history
+   records are kept labelled historical, and canon/unique
+   source is never deleted unless Neonyne names it. MCP and
+   network-accessible editor services (JustAMCP,
+   `remote_control`, ACP, Hub/store/crash) stay off without a
+   security review plus explicit Neonyne authorization;
+   headless CLI + Autowork is the proven route.

@@ -8,16 +8,22 @@ Asset Store session. `--headless` automation is the production
 route. Unity/Godot project/docs/proof are reference/history only; do
 not queue Unity or Godot builds, licence fixes, or Hub steps.
 
-> **Toolchain state (docs ticket, 2026-12-27): Blazium engine and
-> matching Blazium export templates are NOT yet installed/proven on
-> this VM** (engine download is a separate toolchain ticket; this
-> docs change downloaded nothing). `project.godot` opens unchanged
-> in Blazium; conversion to `project.blazium` is that ticket's
-> verified step. Android export requires the **matching Blazium
-> templates for 0.9.149 — never Godot templates**. Gate 1A **0/2**,
-> Chapter 1 **not ready**, device proof **NOT RUN**; all Godot-era
-> proof below is history and must be re-earned in Blazium, NOT
-> inherited.
+> **Toolchain state (updated master-cycle docs audit, 2026-12-27):
+> Blazium 0.9.149 editor is installed** at
+> `~/workspace/tools/blazium/` (binary + `blazium` symlink verified
+> on disk) **with matching 0.9.149 export templates present**
+> (`export_templates/0.9.149.release/`, incl. android debug/release
+> APK templates). Runner is `tools/run_blazium.sh`
+> (import/autowork/autotest/run); `docs/BLAZIUM-FEATURES.md` records
+> headless import + Autowork (8 tests/20 asserts) + internal capture
+> PASS. Android **export (BUILT) and device proof remain NOT RUN**
+> unless a later ticket records them — templates present ≠ export
+> proven. `project.godot` still opens unchanged; no
+> `project.blazium` on disk yet, conversion is a verified toolchain
+> step. Android export requires the **matching Blazium templates
+> for 0.9.149 — never Godot templates**. Gate 1A **0/2**, Chapter 1
+> **not ready**, strictly-final **10**; Godot-era proof below is
+> history, NOT inherited.
 
 Agents-only: everything below is scripted/headless. No manual editor steps
 for Neonyne. Publish/send/spend still need Neonyne's explicit go.
@@ -135,15 +141,21 @@ Release/AAB later = Gradle build template + NDK 29 + release keystore
 
 - Engine: **Blazium Engine 0.9.149 + GDScript** (canon §34) ·
   Project: `~/workspace/Eclipsia-Godot` (legacy folder name)
-- Runner: `tools/run_headless.sh [import|autotest|run|all|export-debug]`
-  once repointed at the Blazium binary (`--headless`); until then
-  Blazium proof is NOT RUN and Godot-era PASS/APK is history only.
+- Runner: `tools/run_blazium.sh [import|autowork|autotest|run|all]`
+  (`--headless`, Blazium 0.9.149; the Godot-era `run_headless.sh`
+  named in the historical sections no longer exists on disk).
+  Godot-era PASS/APK below is history only; Blazium export/device
+  proof is NOT RUN until recorded.
 - Android export: matching Blazium templates only — **never Godot
   templates**.
 - Retired, never queue: Unity licence/Hub sign-in, Unity/Godot APK
   builds, Asset Store downloads, `com.neonyne.ruinlight*` packages.
-- Gates unchanged: publish/send, spend, destructive delete, canon/identity
-  need Neonyne's go; makers never self-QC; NOT RUN ≠ PASS.
+- Gates unchanged: publish/send/spend, canon/identity, listening/
+  device verdicts, resume-after-stop and every GitHub push/PR/merge/
+  release/APK upload need Neonyne's explicit go (no pre-agreed
+  archive exception); verified non-needed material is deleted and
+  reported, canon/unique source only if named; makers never
+  self-QC; NOT RUN ≠ PASS.
 
 See also `docs/android-export.md` (2026-12-26 Godot-era readiness
 detail, now history under canon §34) and `docs/BLAZIUM-STRENGTHS.md`

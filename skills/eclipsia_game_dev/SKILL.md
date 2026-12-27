@@ -14,6 +14,22 @@ All production visuals are directly authored 2D isometric pixel art. No 3D runti
 - **Expected outputs:** verified change + honest status (candidate vs final).
 - **References (load selectively):** routing table below; `../SKILL_ROUTING.md`.
 
+## Master directive (2026-12-27)
+Canonical process: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
++ header rulings (Neonyne adopted). Canon (`~/workspace/ruinlight-design/gdd-canon.md`) still
+governs story/design facts; master governs how work is done.
+- Loop Inspect→Research→Design→Prototype→Implement→Test→Capture→
+  Review→Improve; priorities Foundation>Core>World>Ch1>Polish.
+- Scout findings become tasks; independent reviewer may reject.
+- Session start/end + reporting format: studio/workflow skills own
+  the detail (Completed/Why/Research/Files/Validation/Visual/
+  Review/Remaining/Next); domain work feeds that report.
+- Internal Blazium capture mandatory for visual claims; images to
+  Neonyne only when asked, real renderer, labelled, never mock/PIL.
+- 256 PPU is a visual-density target, not a Unity setting: express
+  it as Blazium texture size/sprite scale/camera zoom/pixel density.
+- Canon §32 shard law wins over general master §7 (see Crystals).
+
 Eclipsia (named by Neonyne 2026-12-26, formerly Ruinlight) is a
 dark-fantasy pixel action RPG in **Blazium Engine + GDScript** (Neonyne 2026-12-27, superseding the same-day Godot canon §33 and Unity + C#) for most mobiles (120 FPS target; Neonyne's current phone, POCO X6 Pro 5G, is only the optimisation/test target — never call it the platform, and lower-tier claims stay unproven until a named lower-tier device is tested).
 Use this skill for every Eclipsia ticket: design, lore/story/dialogue,
@@ -38,7 +54,7 @@ file before acting; never work from this summary or memory alone.
 
 - **Placeholder:** test-only, labelled, inventory-tracked; no new placeholders (Neonyne 2026-12-26) except explicitly authorised greybox/form tests.
 - **Candidate / production candidate:** integrated, independent-QC-pending (consistency/QC/playtest, device where applicable). **Production:** approved direction, integrated. **Final:** independent QC pass per the promotion rule below; only final assets enter Final Assets. Strictly-final count is recorded in docs/PROGRESS, not assumed here.
-- **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; device proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
+- **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; device proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/send, spend, canon/identity, device/listening verdicts and resume-after-stop remain Neonyne gates; verified non-needed material is deleted (reported), not archived, and canon/unique source is deleted only if Neonyne names it.
 - **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting a Neonyne canon/identity decision (not an asset-final verdict).
 
 ## Fast route (read first, 10 seconds)
@@ -51,7 +67,8 @@ Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing
 scenes, art, builds, tests, screenshots, docs and release preparation.
 Neonyne directs, decides, playtests and gives publish go or no-go. Do
 not ask Neonyne for manual editor, coding, asset, build or debugging
-steps. Bring decisions, playable builds, screenshots, evidence and
+steps. Bring decisions and evidence; screenshots only when
+Neonyne asks (internal capture stays mandatory for QC), plus
 blockers that truly need their choice, account approval, device
 playtest or publish permission. Brainstorming is not a build go-ahead,
 and "stop / don't build" stops work at once. Whether building is
@@ -66,9 +83,9 @@ Neonyne 2026-12-27):** local checkout is authoritative; GitHub
 `iNeonyne/Eclipsia` is archive mirror only. Routine development never
 fetches/pushes/PRs. Mirror only a completed major milestone (validation +
 redacted gitleaks first); signed APK + SHA-256 may go to an unpublished
-draft release — that draft archive is pre-agreed. Publishing the draft,
-releasing, or sending an APK outside the milestone archive still needs
-Neonyne's explicit go. Never force-push. Label published vs local honestly.
+draft release. Explicit Neonyne approval is required for every
+push/PR/merge/release/APK upload (master ruling 2026-12-27; no
+pre-agreed archive exception). Never force-push. Label published vs local honestly.
 
 **Source of truth, in order:** Neonyne's latest explicit decisions,
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs
@@ -171,7 +188,16 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   and never skip story beats. Invisible streaming cells are only a
   technical loading method, not a design promise or scope driver.
 
-## Crystals and forms (gdd §26–§27, Neonyne 2026-12-26)
+## Crystals and forms (gdd §26–§27 + §32, Neonyne 2026-12-26/27)
+
+- **Shard identity (§32, wins over master §7 generality):** weapons
+  are Elyra's flying white shards visibly assembling — never solid/
+  conventional weapons, no hilt; freeze-frame must show countable
+  shards. Form change is part of skill execution, implemented
+  inside canon form structure (neither rule dropped). Unlocks:
+  Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance, Ch8 Eclipse
+  Requiem. Telegraph floor 0.45 s; ≤6 enemies, ≤3 telegraphs;
+  ultimate self-damage never below 1 HP.
 
 - **White crystals (§26):** Elyra's crystal core, floating shards and
   crystal effects are white — never red, coral or purple. Purple is scarf/lining only; dark red is eyes/gems/telegraph only. Corruption is not an element and stays visually
@@ -222,6 +248,30 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   allowed-variation lists. Approve cardinal turnaround (S/E/N/W) before diagonals; shared guide rows every view; back view has no face.
 - Pixel/rig detail: `pixel-rig-spec.md` (identity sheets, cell/pivot/light/outline, 16-direction rig, parts/sockets, frame budgets, readability gates — open before any sprite batch). Always-loaded core: **256 PPU for new world-space pixel art**, 512×256 px for the 2×1 world-unit ground diamond; UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs, not new production tiers. Preserve world dimensions, foot pivots, identity and palette semantics during re-authoring; never blindly upscale. Concept first, cast side-by-side before production/final claims; label placeholder vs production/candidate/final on every image.
 
+- Generated-sprite cleanup/sheet gaps (selective merge 2026-12-27, own
+  wording; sources: `0x0funky/agent-sprite-forge` MIT,
+  `cayden970207/nb3-pixel-character-craft` code/text MIT + bundled art
+  CC0 — no wholesale install, no MCP/paid routes, no bundled
+  mannequins/starters/sample art imported):
+  - Key colour is chosen per asset: a flat colour absent from the
+    subject AND from palette semantics (never white where crystal/
+    marble must survive, never purple where corruption must survive,
+    never foliage green for vegetation). Soft-matte key + despill;
+    report fringe/leaked-key pixel counts, not eyeballs only; clear
+    enclosed background holes; pixel finish ends binary-alpha.
+    Preview cutouts on dark and light before calling them assets.
+  - Sheets slice on one declared sampling grid: check for parts
+    crossing cell lines before slicing, register every frame to the
+    same foot/root row at one scale (grow canvas, never clamp or
+    rescale per frame), and check identity/drift across frames.
+  - Character generation order: one approved master still → one
+    direction/action test → rest of set. Mirror a direction only
+    when asymmetric identity details (hair part, scarf, weapon hand,
+    crystal side) survive mirroring; record cell size, row layout
+    and foot row in a metadata sidecar. Finished pixel art is only
+    ever integer-scaled — never smoothed, rotated or non-integer
+    resized. Generated output rights follow the image provider's
+    terms, separate from any skill/tool licence.
 ## Combat, level and performance invariants
 
 - Handcrafted rooms composed by enemy role; at most 6 normal live
@@ -263,6 +313,7 @@ Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before u
 - **Sprites: LibreSprite authors, Blazium plays.** Export sheet PNG → `SpriteFrames`/`AnimatedSprite2D`; `AnimationPlayer` for timed/multi-track. Krita 5.3.5 concept/paintover only, re-authored at 256 PPU in LibreSprite. Inkscape authors icons (Blazium SVG import rasterises at fixed scale; PNG where pixel-exact). PIL validates/packs (no atlas packer assumed).
 - **Audio: LMMS composes, Audacity edits, SoX batches, Blazium plays.** Music/ambience OGG Vorbis (loop-safe; avoid MP3 loops), short SFX WAV + engine QOA import, loop points in `.import`, adaptive via `AudioStreamInteractive`/buses. SoX: −18 LUFS ±2, −1 dBTP measured, source copy kept, command logged, listening + phone-speaker verdict still required.
 - **oxipng/pngquant do not shrink the APK:** Blazium re-encodes PNG → `.ctex` on import and the source PNG is not shipped. oxipng = repo/Docs/web images only; pngquant never on game art (lossy, zero benefit). Size levers are dimensions, atlas packing and import `compress/mode` (pixel art lossless + nearest).
+- **Asset optimization (2026-12-27, `Eclipsia-Godot/docs/ASSET_OPTIMIZATION.md`):** run `tools/asset_validator.py` on every asset ticket (mutation `--self-test` must PASS). FAIL = duplicate content, non-snake_case name, missing/non-lossless `.import`, mipmaps on, >4096px. Atlases ≤2048 split by region/scene/UI/cast/VFX, sheet → AtlasTexture → one SpriteFrames per character, 2px padding, trim alpha waste, TileSet atlas for ground. Catalog (`~/workspace/Eclipsia-Godot/docs/ASSET_CATALOG.md`, generated) used/unused is truth; unused = ticket to integrate or delete non-needed hash-verified. Baseline: 234 assets, 84 unreferenced, portrait dupes, HD colour counts 3k–80k (painterly, palette decision owed).
 
 ## Ticket checklist
 
@@ -317,5 +368,6 @@ Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before u
 | Reference-game benchmarking method and ledger rules | `reference-game-benchmarking.md` |
 | Lore detail: dialogue, editing/production, entity naming, narrative, world | `lore-dialogue-detail.md`, `lore-editing-production-detail.md`, `lore-entity-naming-detail.md`, `lore-narrative-detail.md`, `lore-world-detail.md` (open the one matching the ticket, with `lore-writing.md`) |
 
-Beyond this: use the agent's available repository search and skill-discovery tools; if nothing
-fits, set up a maintained API/MCP via the custom-connector skill.
+Beyond this: use the agent's available repository search and skill-discovery tools. Editor/
+network MCP (JustAMCP/remote/ACP/Hub/store/crash) stays off without security review +
+explicit Neonyne go (master ruling); evaluation only.

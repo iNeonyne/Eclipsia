@@ -13,10 +13,12 @@
   "main_sequences": 15,
   "main_lines": 122,
   "side_sequences": 7,
-  "side_dialogue_lines": 46,
+  "side_dialogue_lines": 44,
   "objectives": 5,
   "barks": 8,
   "journal": 8,
-  "reward": 3
+  "reward": 3,
+  "side_choice_options": 2,
+  "side_counting_rule": "44 spoken lines + 1 choice node with 2 options (was quoted 46 counting options)"
  }
 }

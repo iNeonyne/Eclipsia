@@ -28,9 +28,19 @@ extends Node2D
 ## - Integrator wiring: SaveGame loads at start (sanctuary/HP/form/flags;
 ##   boss-cleansed flag reopens the Briarford barrier) and saves on
 ##   sanctuary rest, boss cleanse, dialogue choice and dialogue finish.
-##   DialogueBox plays ch1_wake on a fresh start (seen_dialogue gates
-##   replay), disables touch while open, and its choice `sets` are
-##   applied to the save state here. HUD form label follows
+##   DialogueBox plays the Chapter 1 main chain from world events
+##   (see _play_main_sequence call sites + DialogueTriggerRegistry
+##   gating from data/dialogue/triggers_ch1.json), disables touch
+##   while open, and its choice `sets` are
+##   applied to the save state here. The Second Bowl side quest is
+##   wired the same way through SecondBowlQuest: every dialogue
+##   finish goes through its on_dialogue_finished (meal-skip retry
+##   marks nothing seen and sets no flags), side sequences start
+##   only through _play_side_sequence (can_start_sequence gate),
+##   conditional progress/abandon/reaccept bundles play as single
+##   select_*_line() lines via start_line, and greybox interact
+##   points cover Alba talk, the pot, Millow/ford deliveries, the
+##   cart and the shared table. HUD form label follows
 ##   Elyra.form_changed. Autotest/greybox runs never read or write the
 ##   real user save and never auto-start dialogue (it pauses the tree),
 ##   so headless checks stay deterministic and cannot eat progress.
@@ -43,6 +53,13 @@ const TouchScene := preload("res://scripts/touch_controls.gd")
 const DialogueScene := preload("res://scripts/dialogue.gd")
 const SaveScene := preload("res://scripts/save_game.gd")
 const AutotestScene := preload("res://scripts/autotest.gd")
+const WestWorldScene := preload("res://scenes/world/west_battlefield_briarford.tscn")
+const DialogueRegistryScene := preload(
+	"res://scripts/ui/dialogue_trigger_registry.gd")
+const AudioScene := preload("res://scripts/audio/audio_wiring.gd")
+const PortraitOverlayScene := preload(
+	"res://scripts/ui/portrait_dialogue_overlay.gd")
+const NpcScene := preload("res://scripts/ui/npc_dialogue_trigger.gd")
 
 ## ShardForms.Form index -> save/HUD form id (save_game FORMS / hud names).
 const FORM_IDS: Array[String] = ["dual_blades", "sword", "scythe"]
@@ -60,6 +77,41 @@ const SPAWN_POS := Vector2(380.0, 860.0)
 const SHRINE_POS := Vector2(620.0, 560.0)
 const BRIARFORD_SANCTUARY_POS := Vector2(2920.0, 620.0)
 const BOSS_POS := Vector2(2100.0, 700.0)
+## Chapter 1 main-dialogue greybox trigger points. Nia/Maren/Alba
+## cast NPCs stand at the meet/meal points (prompt + visual only;
+## interact dispatch stays here); close is a labelled house point.
+## Millow/Veywatch are not built settlements —
+## their early-arrival sequences hang off labelled road turnoffs
+## (candidate wiring, settlements themselves are later world work).
+const FOUND_POS := Vector2(1150.0, 700.0) ## Nia & Maren, banner road.
+const ALBA_KITCHEN_POS := Vector2(2960.0, 840.0) ## Briarford plaza.
+const ALBA_HOUSE_POS := Vector2(3100.0, 960.0) ## Briarford house.
+const MILLOW_TURNOFF_POS := Vector2(1550.0, 1120.0)
+const VEYWATCH_TURNOFF_POS := Vector2(1700.0, 380.0)
+const DIALOGUE_INTERACT_RADIUS := 150.0
+## Second Bowl greybox interact points. Alba talk reuses her kitchen
+## (meal point first, side talk after the meal is seen); the pot and
+## shared table are separate Briarford points so progress talk, pot
+## take and sit never fight over one radius. Millow delivery hangs
+## off the Millow turnoff and the ford camp/cart are labelled road
+## proxies south of the banner road — Millow/ford settlements are
+## later world work, exactly like the early-arrival turnoffs above.
+const ALBA_POT_POS := Vector2(2850.0, 920.0) ## Pot by Alba's fire.
+const SHARED_TABLE_POS := Vector2(3130.0, 800.0) ## Sit / complete.
+const FORD_CAMP_POS := Vector2(1850.0, 1120.0) ## Trader delivery.
+const CART_POS := Vector2(2020.0, 1120.0) ## Stuck cart, push home.
+const SIDE_INTERACT_RADIUS := 120.0
+## Displayed-objective text per SecondBowlQuest OBJ_* id (data text).
+const SECOND_BOWL_OBJECTIVES := {
+	SecondBowlQuest.OBJ_POT: "take Alba's pot",
+	SecondBowlQuest.OBJ_MILLOW: "carry a bowl to the repairers at Millow",
+	SecondBowlQuest.OBJ_FORD: "carry a bowl to the trader at the ford",
+	SecondBowlQuest.OBJ_CART: "push the cart back to Briarford",
+	SecondBowlQuest.OBJ_SIT: "sit and eat at the shared table",
+}
+const FIRST_FIGHT_RADIUS := 340.0 ## Enter first remnant's ground.
+const BOSS_INTRO_RADIUS := 380.0 ## Enter remnant arena ring.
+const EARLY_ZONE_RADIUS := 170.0 ## Turnoff / settlement approach.
 const ROAD_POINTS: Array[Vector2] = [
 	Vector2(300.0, 860.0), Vector2(700.0, 780.0), Vector2(1150.0, 700.0),
 	Vector2(1550.0, 760.0), Vector2(1850.0, 720.0), Vector2(2100.0, 760.0),
@@ -74,6 +126,10 @@ var hud: Hud
 var touch: TouchControls
 var dialogue: DialogueBox
 var save_game: SaveGame
+var dialogue_registry: DialogueTriggerRegistry
+var audio: AudioWiring
+var portrait_overlay: PortraitDialogueOverlay
+var npcs: Array[NpcDialogueTrigger] = []
 var enemies: Array[CorruptedRemnant] = []
 var sanctuaries: Array[Sanctuary] = []
 var last_sanctuary: Sanctuary = null
@@ -84,9 +140,16 @@ var _interact_hint_cooldown := 0.0
 var _telegraph_holders: Array[Node] = []
 var _enemy_respawn_timers: Dictionary = {} ## enemy -> seconds left
 var _boss_barrier: Node2D = null
+var _west_world: WestWorld = null ## TileMapLayer ground/props (B-03/B-08).
 var _zone_name := ""
 var _test_mode := false ## Autotest/greybox: no real save IO, no auto-dialogue.
 var _session_start_msec := 0 ## For save playtime_sec accumulation.
+## Alba two-talk flows: a deferred offer first replays the reoffer
+## progress line, the next talk re-presents the offer choice; an
+## abandoned quest first plays its abandon line, the next talk
+## re-accepts. Session-only, so neither state can ever strand.
+var _alba_reoffer_shown := false
+var _alba_abandon_shown := false
 
 
 func _ready() -> void:
@@ -99,8 +162,7 @@ func _ready() -> void:
 	_world.y_sort_enabled = true
 	add_child(_world)
 
-	_build_borders_and_props()
-	_build_sanctuaries()
+	_build_west_world()
 	_build_actors()
 
 	hud = HudScene.new()
@@ -117,11 +179,33 @@ func _ready() -> void:
 	# data/self-tests); only real play reads/writes the user save.
 	save_game = SaveScene.new()
 	add_child(save_game)
+	dialogue_registry = DialogueRegistryScene.new()
+	# Dawnbrand is locked from spawn: sanctuary resonance (ch1_sanctuary)
+	# is its only unlock (canon Ch.1). _load_save_at_start re-unlocks it
+	# for saves that already carry the resonance flag.
+	_apply_dawnbrand_unlock()
 	dialogue = DialogueScene.new()
 	add_child(dialogue) ## CanvasLayer 30, above touch (20) and HUD (10).
 	dialogue.dialogue_started.connect(_on_dialogue_started)
 	dialogue.choice_made.connect(_on_dialogue_choice)
 	dialogue.dialogue_finished.connect(_on_dialogue_finished)
+	# Cast/Audio/UI integration (candidate): audio buses/cues + dialogue
+	# ducking, nameplate-only overlay for speakers without portrait art
+	# (DialogueBox owns the internal portrait slot), NPC cast at the
+	# authored dialogue points. Listening/device verdicts NOT RUN.
+	audio = AudioScene.new()
+	add_child(audio)
+	audio.bind_dialogue(dialogue)
+	# HUD finds AudioWiring via audio_manager group (single volume path).
+	portrait_overlay = PortraitOverlayScene.new()
+	portrait_overlay.nameplate_only = true
+	add_child(portrait_overlay)
+	portrait_overlay.bind(dialogue)
+	_build_cast_npcs()
+	_build_second_bowl_points()
+	if not _test_mode:
+		audio.play_ambience("amb_battlefield")
+		audio.play_music("music_explore")
 
 	elyra.attack_performed.connect(_on_elyra_strike)
 	elyra.skill_performed.connect(_on_elyra_strike)
@@ -169,6 +253,11 @@ func _load_save_at_start() -> void:
 	state["sanctuary_id"] = String(last_sanctuary.sanctuary_id)
 	if String(result["source"]) != "default":
 		last_sanctuary.mark_discovered()
+		# Restore every saved fast-travel destination, not just the
+		# respawn sanctuary (restore emits no `discovered` signal:
+		# loading is not discovering).
+		for s in sanctuaries:
+			s.restore_discovered(save_game.discovered_sanctuaries())
 		elyra.position = last_sanctuary.respawn_point()
 		elyra.velocity = Vector2.ZERO
 		elyra.reset_physics_interpolation()
@@ -183,11 +272,46 @@ func _load_save_at_start() -> void:
 	if form_index >= 0 and elyra.forms.is_form_unlocked(form_index):
 		elyra.forms.current_form = form_index
 	hud.set_form(FORM_IDS[elyra.forms.current_form])
-	if save_game.get_flag("flag_region_west_open"):
+	# Legacy saves set flag_region_west_open on boss death, before the
+	# first meal. Correct the order on load: west opens only after the
+	# meal (ch1_briarford finish); the barrier itself keys off the
+	# boss-defeated flag / seen outro, so clearing it reseals nothing.
+	if save_game.get_flag("flag_region_west_open") \
+			and not save_game.get_flag("flag_first_meal_done"):
+		save_game.set_flag("flag_region_west_open", false)
+	# Inverse legacy hole: a save whose first meal finished before
+	# west-open was wired (or was interrupted between the two) has
+	# meal done but west shut, and the meal can never re-fire to
+	# open it — a soft-lock. The meal is west-open's only gate, so
+	# a completed meal opens the west on load.
+	if save_game.get_flag("flag_first_meal_done") \
+			and not save_game.get_flag("flag_region_west_open"):
+		save_game.set_flag("flag_region_west_open", true)
+	if save_game.get_flag("flag_remnant_boss_defeated") \
+			or save_game.get_flag("flag_region_west_open") \
+			or _seen_dialogue().has("ch1_boss_outro"):
 		_apply_boss_cleansed()
-	if not _seen_dialogue().has("ch1_wake"):
-		# Deferred so the first frame/HUD settle before the tree pauses.
-		dialogue.start_sequence.call_deferred("ch1_wake")
+	_apply_dawnbrand_unlock()
+	# Pre-staging saves: cart_home already implies the trader rode
+	# with the cart and the repairer walked in (quest data staging),
+	# so backfill both presence flags instead of stranding the sit.
+	var bowl := SecondBowlQuest.quest(save_game.state)
+	if bool(bowl.get("cart_home", false)) \
+			and String(bowl.get("state", "")) == "active":
+		save_game.set_flag("npc_trader_at_briarford", true)
+		save_game.set_flag("npc_repairer_at_briarford", true)
+	# A save loaded mid-quest shows the quest objective, not the
+	# fresh-start shrine objective (no-op when not offered/complete).
+	_refresh_second_bowl_objective()
+	# Boss cleansed before naming (basic chain can kill it early):
+	# the outro was gated at death and would otherwise never fire,
+	# soft-locking meal/close. Replay it on load when it can fire.
+	# Deferred so the first frame/HUD settle before the tree pauses.
+	if bool(dialogue_registry.can_fire_main_sequence(
+			"ch1_boss_outro", _seen_dialogue(), _quest_flags())["ok"]):
+		_play_main_sequence.call_deferred("ch1_boss_outro")
+	else:
+		_play_main_sequence.call_deferred("ch1_wake")
 
 
 func _sanctuary_by_id(id: String) -> Sanctuary:
@@ -202,15 +326,115 @@ func _seen_dialogue() -> Array:
 	return save_game.state.get("seen_dialogue", [])
 
 
+func _quest_flags() -> Dictionary:
+	return save_game.state.get("quest_flags", {})
+
+
+## Dawnbrand Arc (Dual skill slot 0) unlocks only at sanctuary
+## resonance. Locked = zero unlocked Dual skills; basic chain stays.
+func _apply_dawnbrand_unlock() -> void:
+	var unlocked := save_game != null and (
+		save_game.get_flag("flag_dawnbrand_resonance_done")
+		or _seen_dialogue().has("ch1_sanctuary"))
+	elyra.forms.unlocked_skill_count[0] = 1 if unlocked else 0
+
+
+func dawnbrand_unlocked() -> bool:
+	return elyra.forms.is_skill_unlocked(0, 0)
+
+
+## Single entry point for every Chapter 1 main sequence. Each sequence
+## has a literal call site at its world event (coverage-tested in
+## tests/gdscript/test_dialogue_trigger_coverage.gd + autotest);
+## gating (once-only, requires/forbids flags) comes from the writer
+## trigger contract via DialogueTriggerRegistry. Returns true only if
+## dialogue actually started. Test mode never starts dialogue (it
+## pauses the tree), so headless checks stay deterministic.
+func _play_main_sequence(sequence_id: String) -> bool:
+	if _test_mode or dialogue == null or dialogue.is_active():
+		return false
+	var verdict := dialogue_registry.can_fire_main_sequence(
+		sequence_id, _seen_dialogue(), _quest_flags())
+	if not bool(verdict["ok"]):
+		return false
+	return dialogue.start_sequence(sequence_id)
+
+
+## Single entry point for Second Bowl sequences. Gating is the quest
+## logic's can_start_sequence (play window, pot/delivery/cart state);
+## the conditional progress/abandon_reaccept bundles are refused
+## there and must go through _play_side_line instead. Literal call
+## sites at each interact point are coverage-tested like the main
+## chain. Test mode never starts dialogue (it pauses the tree).
+func _play_side_sequence(sequence_id: String) -> bool:
+	if _test_mode or dialogue == null or dialogue.is_active():
+		return false
+	var verdict := SecondBowlQuest.can_start_sequence(
+		save_game.state, sequence_id)
+	if not bool(verdict["ok"]):
+		return false
+	return dialogue.start_sequence(sequence_id)
+
+
+## One conditional Second Bowl line (progress/abandon/reaccept/bark)
+## selected by SecondBowlQuest.select_*_line, never a whole bundle.
+func _play_side_line(line_id: String) -> bool:
+	if _test_mode or dialogue == null or dialogue.is_active() \
+			or line_id == "":
+		return false
+	return dialogue.start_line(line_id)
+
+
+## Greybox interact points by role (autotest drives _on_interact
+## from these instead of duplicating coordinates).
+func second_bowl_points() -> Dictionary:
+	return {
+		"alba": ALBA_KITCHEN_POS, "pot": ALBA_POT_POS,
+		"millow": MILLOW_TURNOFF_POS, "ford": FORD_CAMP_POS,
+		"cart": CART_POS, "table": SHARED_TABLE_POS,
+	}
+
+
+## HUD objective from live quest state. Returns false when the quest
+## has no claim on the objective (not offered / complete), so main
+## chain objectives (meal, close) are never overwritten by it.
+func _refresh_second_bowl_objective() -> bool:
+	var qstate := String(SecondBowlQuest.quest(save_game.state) \
+		.get("state", "not_offered"))
+	match qstate:
+		"offered":
+			hud.set_objective(
+				"Objective: Alba's pot — talk to Sister Alba in Briarford")
+		"abandoned":
+			hud.set_objective(
+				"Objective: talk to Sister Alba to take up her pot again")
+		"active":
+			var texts: Array[String] = []
+			for obj_id: String in SecondBowlQuest.displayed_objectives(
+					save_game.state):
+				texts.append(String(SECOND_BOWL_OBJECTIVES.get(obj_id, obj_id)))
+			if texts.is_empty():
+				return false
+			hud.set_objective("Objective: " + " / ".join(texts))
+		_:
+			return false
+	return true
+
+
 ## Write the current progress. `at` is the sanctuary the save respawns
 ## at; HP/form/flags are read live. No-op success in test mode so
 ## autotest/greybox can never overwrite a real save.
 func _persist_save(at: Sanctuary = null) -> bool:
 	var s := at if at != null else last_sanctuary
 	var state: Dictionary = save_game.state
-	state["sanctuary_id"] = String(s.sanctuary_id)
-	var respawn := s.respawn_point()
-	state["sanctuary_pos"] = [respawn.x, respawn.y]
+	# Respawn sanctuary + discovered set go through SaveGame's API
+	# (keeps sanctuary_id/sanctuary_pos keys and the invariant that
+	# the respawn sanctuary is in discovered_sanctuaries).
+	save_game.set_respawn_sanctuary(String(s.sanctuary_id),
+		s.respawn_point())
+	for sanctuary in sanctuaries:
+		if sanctuary.is_discovered:
+			save_game.discover_sanctuary(String(sanctuary.sanctuary_id))
 	state["hp"] = elyra.hp
 	state["max_hp"] = Elyra.MAX_HP
 	state["form"] = FORM_IDS[elyra.forms.current_form]
@@ -233,13 +457,104 @@ func _on_dialogue_started(_sequence_id: String) -> void:
 	elyra.clear_input_buffer()
 
 
-func _on_dialogue_finished(sequence_id: String, _skipped: bool) -> void:
+func _on_dialogue_finished(sequence_id: String, skipped: bool) -> void:
 	touch.set_enabled(true)
 	elyra.clear_input_buffer() ## The closing tap/key must not fire interact.
-	var seen := _seen_dialogue()
-	if sequence_id != "" and not seen.has(sequence_id):
-		seen.append(sequence_id)
-		save_game.state["seen_dialogue"] = seen
+	# Every finish goes through the Second Bowl hook first: it marks
+	# seen itself, sets flag_first_meal_done on the meal, applies
+	# delivery/cart/complete state, journal+codex unlocks and the
+	# once-only reward. A meal skipped before first viewing returns
+	# retry: nothing is marked seen, no sets_on_finish flag is
+	# applied and the west does not open — the meal interact at
+	# Alba's kitchen simply re-offers until it is actually watched.
+	var quest_result := {"ok": true, "retry": false}
+	if sequence_id != "":
+		quest_result = SecondBowlQuest.on_dialogue_finished(
+			save_game.state, sequence_id, skipped)
+	if bool(quest_result.get("retry", false)):
+		hud.show_message(
+			"The meal waits — sit with Alba and hear her out", 3.5)
+		hud.set_objective("Objective: enter Briarford — find Alba's kitchen")
+		_persist_save() ## Seen/flags untouched; other progress kept.
+		return
+	if not bool(quest_result.get("ok", false)):
+		# Refused finish (retired play window, conditional bundle, or
+		# a beat whose gate never opened): no seen marking and no
+		# sets_on_finish, so a refused scene can never fake flags,
+		# journal/codex unlocks or the reward.
+		_refresh_second_bowl_objective()
+		_persist_save()
+		return
+	# Authored chain flags (triggers_ch1.json sets_on_finish). Applied
+	# on skip too: skipping a scene must never soft-lock progression.
+	for flag_v: Variant in dialogue_registry.sets_on_finish(sequence_id):
+		save_game.set_flag(String(flag_v), true)
+	match sequence_id:
+		"ch1_wake":
+			hud.set_objective(
+				"Objective: east along the banner road")
+		"ch1_first_fight":
+			hud.set_objective(
+				"Objective: east along the banner road — someone is out there")
+		"ch1_found":
+			# Resonance trigger is resting at the western shrine;
+			# guidance must send Elyra back west, not on to the boss.
+			hud.set_objective(
+				"Objective: walk with Nia and Maren — rest at the western shrine sanctuary")
+		"ch1_boss_intro":
+			hud.set_objective(
+				"Objective: cleanse the corrupted remnant")
+		"ch1_sanctuary":
+			# Resonance is the Dawnbrand unlock; naming follows at once.
+			_apply_dawnbrand_unlock()
+			hud.show_message("Dawnbrand Arc awakened", 3.0)
+			hud.set_objective("Objective: follow the banner road east")
+			_play_main_sequence.call_deferred("ch1_naming")
+		"ch1_naming":
+			if save_game.get_flag("flag_remnant_boss_defeated") \
+					and not _seen_dialogue().has("ch1_boss_outro"):
+				# Boss fell before naming: its outro was gated at
+				# death. Chain it now or meal/close soft-lock.
+				_play_main_sequence.call_deferred("ch1_boss_outro")
+			else:
+				hud.set_objective(
+					"Objective: cleanse the corrupted remnant east")
+		"ch1_boss_outro":
+			# Boss flags only. flag_region_west_open is NOT set here:
+			# the west opens after the first meal, not the boss kill.
+			hud.set_objective(
+				"Objective: enter Briarford — find Alba's kitchen")
+		"ch1_briarford":
+			# First meal done (flag set above) — only now does the
+			# west open (Second Bowl / region gate reads this flag).
+			save_game.set_flag("flag_region_west_open", true)
+			hud.set_objective("Objective: rest at Alba's house")
+		"ch1_close":
+			hud.set_objective("Objective: the west is open — explore")
+			# An in-progress Second Bowl keeps its objective past the
+			# chapter close beat (play window is still chapter 1).
+			_refresh_second_bowl_objective()
+		"sq_second_bowl_offer":
+			# Skip-as-defer and defer choice land in offered; accept
+			# lands in active. Either way the objective follows state.
+			_alba_reoffer_shown = false
+			_refresh_second_bowl_objective()
+		"sq_second_bowl_millow", "sq_second_bowl_ford":
+			hud.show_message("A door fed — the pot is lighter", 3.0)
+			_refresh_second_bowl_objective()
+		"sq_second_bowl_cart":
+			# Staging truth for the complete scene (quest data):
+			# trader travels with the cart, repairer walks in during
+			# the push. Flags now; visible NPC actors are later
+			# world/art work, speakers never teleport in dialogue.
+			save_game.set_flag("npc_trader_at_briarford", true)
+			save_game.set_flag("npc_repairer_at_briarford", true)
+			hud.show_message("The cart is home in Briarford", 3.0)
+			_refresh_second_bowl_objective()
+		"sq_second_bowl_complete":
+			hud.show_message(
+				"The shared table stays set outside Alba's kitchen", 4.0)
+			hud.set_objective("Objective: the west is open — explore")
 	_persist_save()
 
 
@@ -279,9 +594,22 @@ func apply_choice_sets(sets: Dictionary) -> void:
 		save_game.set_quest_state(quest)
 
 
-func _on_dialogue_choice(_choice_id: String, _option_id: String,
+func _on_dialogue_choice(_choice_id: String, option_id: String,
 		sets: Dictionary) -> void:
-	apply_choice_sets(sets)
+	# Second Bowl accept/defer go through the quest logic, not raw
+	# sets: accept also unlocks the accept journal lines, and a
+	# refused transition (retired window) must not be faked by sets.
+	match option_id:
+		"dlg_sq_west_second_bowl_choice_accept":
+			SecondBowlQuest.accept(save_game.state)
+			_alba_reoffer_shown = false
+			_refresh_second_bowl_objective()
+		"dlg_sq_west_second_bowl_choice_defer":
+			SecondBowlQuest.defer(save_game.state)
+			_alba_reoffer_shown = false
+			_refresh_second_bowl_objective()
+		_:
+			apply_choice_sets(sets)
 	_persist_save()
 
 
@@ -292,6 +620,8 @@ func _on_form_changed(form: int) -> void:
 
 
 func _on_switch_denied(reason: String) -> void:
+	if not _test_mode and audio != null:
+		audio.play_cue("ui_denied")
 	hud.show_message("Form switch unavailable: %s" % reason, 2.0)
 
 
@@ -303,10 +633,42 @@ func _apply_boss_cleansed() -> void:
 	if _boss_barrier != null:
 		_boss_barrier.queue_free()
 		_boss_barrier = null
-	hud.set_objective("Objective: enter Briarford and rest at its sanctuary")
+	# Objective follows the authored chain, not just the barrier:
+	# a boss cleansed before naming still owes found/resonance.
+	if save_game.get_flag("flag_ch1_close_done"):
+		hud.set_objective("Objective: the west is open — explore")
+	elif save_game.get_flag("flag_first_meal_done"):
+		hud.set_objective("Objective: rest at Alba's house")
+	elif _seen_dialogue().has("ch1_boss_outro"):
+		hud.set_objective(
+			"Objective: enter Briarford — find Alba's kitchen")
+	elif save_game.get_flag("flag_ch1_found_done") \
+			and not save_game.get_flag("flag_elyra_named"):
+		hud.set_objective(
+			"Objective: walk with Nia and Maren — rest at the western shrine sanctuary")
+	elif not save_game.get_flag("flag_elyra_named"):
+		hud.set_objective("Objective: east along the banner road")
+	else:
+		hud.set_objective(
+			"Objective: enter Briarford and rest at its sanctuary")
 
 
 # --- World construction -----------------------------------------------------
+
+## TileMapLayer West/Briarford (scripts/world/) replaces the old polygon
+## _draw ground + _build_borders_and_props/_build_sanctuaries (now dead,
+## integrator cleanup). Props/sanctuaries/barrier foot-Y sort in _world
+## against actors; anchors unchanged (spawn/shrine/boss/Briarford).
+func _build_west_world() -> void:
+	_west_world = WestWorldScene.instantiate() as WestWorld
+	_west_world.actor_container = _world
+	add_child(_west_world) ## _ready builds tiles/props/blockers/sanctuaries.
+	for s in _west_world.sanctuaries:
+		sanctuaries.append(s as Sanctuary)
+	sanctuary = sanctuaries[0]
+	last_sanctuary = sanctuary
+	_boss_barrier = _west_world.barrier
+
 
 func _build_sanctuaries() -> void:
 	sanctuary = _make_sanctuary(&"western_shrine",
@@ -323,6 +685,66 @@ func _make_sanctuary(id: StringName, label: String, pos: Vector2) -> Sanctuary:
 	_world.add_child(s)
 	sanctuaries.append(s)
 	return s
+
+
+## Candidate cast at authored dialogue points (writer positions):
+## Nia+Maren at FOUND_POS, Alba at her kitchen. Interact still routes
+## through _on_interact/_play_main_sequence gating; NPCs are visual +
+## prompt only here, never state writers.
+func _build_cast_npcs() -> void:
+	for spec: Array in [
+			["nia", "meet_nia_maren", FOUND_POS + Vector2(-70.0, 20.0), FOUND_POS],
+			["maren", "meet_nia_maren", FOUND_POS + Vector2(70.0, 20.0), FOUND_POS],
+			["alba", "first_meal", ALBA_KITCHEN_POS, ALBA_KITCHEN_POS]]:
+		var npc: NpcDialogueTrigger = NpcScene.new()
+		npc.setup(String(spec[0]), String(spec[1]), dialogue_registry)
+		npc.position = spec[2]
+		# Prompt truth = interact truth: same centre + radius as
+		# _on_interact, story-gated in _update_cast_prompts.
+		npc.prompt_anchor = spec[3]
+		npc.interact_radius = DIALOGUE_INTERACT_RADIUS
+		_world.add_child(npc)
+		npcs.append(npc)
+
+
+## Second Bowl greybox interact markers (labels, like the main
+## points; Alba herself is the cast NPC at her kitchen). The old
+## _build_borders_and_props labels are dead since WestWorld landed,
+## so these live here. Dispatch is in _try_second_bowl_interact.
+func _build_second_bowl_points() -> void:
+	_add_label("Alba's pot — USE / E", ALBA_POT_POS + Vector2(0.0, -60.0))
+	_add_label("Shared table — sit USE / E",
+		SHARED_TABLE_POS + Vector2(0.0, -60.0))
+	_add_label("Millow repairer door — USE / E",
+		MILLOW_TURNOFF_POS + Vector2(0.0, -60.0))
+	_add_label("Ford trader camp — USE / E", FORD_CAMP_POS + Vector2(0.0, -60.0))
+	_add_label("Stuck cart — USE / E", CART_POS + Vector2(0.0, -60.0))
+
+
+## Prompt only when the sequence can actually fire now; one prompt
+## for the Nia+Maren pair (nearest), Alba only at meal reachability.
+func _update_cast_prompts() -> void:
+	if dialogue_registry == null or save_game == null:
+		return
+	var found_ok := bool(dialogue_registry.can_fire_main_sequence(
+		"ch1_found", _seen_dialogue(), _quest_flags())["ok"])
+	var meal_ok := bool(dialogue_registry.can_fire_main_sequence(
+		"ch1_briarford", _seen_dialogue(), _quest_flags())["ok"])
+	for npc in npcs:
+		match npc.npc_id:
+			"nia":
+				npc.prompt_enabled = found_ok and \
+					elyra.position.x <= FOUND_POS.x
+			"maren":
+				npc.prompt_enabled = found_ok and \
+					elyra.position.x > FOUND_POS.x
+			"alba":
+				# Meal first, then Second Bowl talk/barks share the
+				# kitchen point — prompt must stay truthful after
+				# the meal, not vanish while Alba is talkable.
+				npc.prompt_enabled = meal_ok or (
+					save_game.get_flag("flag_first_meal_done")
+					and not SecondBowlQuest.is_retired(save_game.state))
 
 
 func _build_actors() -> void:
@@ -466,6 +888,13 @@ func _build_borders_and_props() -> void:
 	_add_prop("res://assets/props/prop_tree_sage.png",
 		Vector2(3180.0, 600.0), 170.0, Vector2(40.0, 20.0))
 	_add_label("BRIARFORD", Vector2(2960.0, 300.0))
+	# Main-dialogue interact/turnoff markers (greybox, no NPC actors yet).
+	# Nia/Maren/Alba prompts come from their NPC nodes (story-gated).
+	_add_label("Alba's house — USE / E",
+		ALBA_HOUSE_POS + Vector2(0.0, -70.0))
+	_add_label("Millow turnoff", MILLOW_TURNOFF_POS + Vector2(0.0, -50.0))
+	_add_label("Veywatch turnoff",
+		VEYWATCH_TURNOFF_POS + Vector2(0.0, -50.0))
 	_add_label("Western Awakening Battlefield", Vector2(560.0, 250.0))
 
 
@@ -576,10 +1005,14 @@ func _add_label(text: String, pos: Vector2) -> void:
 
 func _physics_process(delta: float) -> void:
 	elyra.touch_move = touch.joystick_vector
+	_update_cast_prompts()
+	for npc in npcs:
+		npc.set_player_position(elyra.position)
 	for s in sanctuaries:
 		s.player_near = s.is_in_range(elyra.position)
 	_interact_hint_cooldown = maxf(0.0, _interact_hint_cooldown - delta)
 	_update_zone()
+	_check_main_dialogue_proximity()
 
 	if _respawn_timer > 0.0:
 		_respawn_timer -= delta
@@ -592,6 +1025,43 @@ func _physics_process(delta: float) -> void:
 			_enemy_respawn_timers.erase(e)
 			if e.state == CorruptedRemnant.State.DEAD:
 				e.revive(e.home_position)
+
+
+## Proximity-fired main sequences (zone/arena entry events from the
+## trigger contract). Gating inside _play_main_sequence decides which
+## variant, if any, may fire; already-seen sequences are cheap no-ops.
+func _check_main_dialogue_proximity() -> void:
+	if _test_mode or dialogue == null or dialogue.is_active():
+		return
+	var pos := elyra.position
+	# First combat: entering the first remnant's ground.
+	if enemy.state != CorruptedRemnant.State.DEAD \
+			and pos.distance_to(enemy.home_position) <= FIRST_FIGHT_RADIUS:
+		_play_main_sequence("ch1_first_fight")
+		return
+	# Boss intro: entering the remnant arena ring (named Elyra only;
+	# gating holds it until ch1_naming is done).
+	if boss.state != CorruptedRemnant.State.DEAD \
+			and pos.distance_to(BOSS_POS) <= BOSS_INTRO_RADIUS:
+		if _play_main_sequence("ch1_boss_intro"):
+			return
+	# Early-arrival variants: solo (before being found) vs escort
+	# (found, before first meal) — flag gating picks at most one.
+	if pos.x >= 2450.0: ## Briarford zone (east of the arena gate).
+		if _play_main_sequence("ch1_early_briarford_solo"):
+			return
+		if _play_main_sequence("ch1_early_briarford_escort"):
+			return
+	if pos.distance_to(MILLOW_TURNOFF_POS) <= EARLY_ZONE_RADIUS:
+		if _play_main_sequence("ch1_early_millow_solo"):
+			return
+		if _play_main_sequence("ch1_early_millow_escort"):
+			return
+	if pos.distance_to(VEYWATCH_TURNOFF_POS) <= EARLY_ZONE_RADIUS:
+		if _play_main_sequence("ch1_early_veywatch_solo"):
+			return
+		if _play_main_sequence("ch1_early_veywatch_escort"):
+			return
 
 
 func _snap_camera() -> void:
@@ -614,6 +1084,9 @@ func _update_zone() -> void:
 		_zone_name = zone
 		if not first:
 			hud.show_message(zone, 2.5)
+			if not _test_mode and audio != null:
+				audio.play_ambience("amb_briarford" if zone == "Briarford"
+					else "amb_battlefield")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -646,35 +1119,62 @@ func active_telegraph_count() -> int:
 
 func _on_elyra_strike(origin: Vector2, facing: Vector2, radius: float,
 		arc_degrees: float, damage: float) -> void:
+	if not _test_mode and audio != null:
+		audio.play_cue("dawnbrand_arc" if radius > 120.0 else "blade_swing")
 	for e in enemies:
 		if e.state == CorruptedRemnant.State.DEAD:
 			continue
 		var to_enemy := e.global_position - origin
 		var distance := to_enemy.length()
-		if distance > radius + 20.0:
+		# Drawn shape = strike shape: the sector Elyra draws has
+		# exactly this radius/arc (elyra.gd _draw_arc_sector), so
+		# resolution adds no hidden reach and no close-range angle
+		# bypass (an enemy behind Elyra is not hit). The <= 1.0
+		# guard only covers the degenerate zero-length direction,
+		# matching CombatKit._targets_in_shape.
+		if distance > radius:
 			continue
-		var angle_ok := distance < 40.0 or absf(facing.angle_to(
-			to_enemy.normalized())) <= deg_to_rad(arc_degrees) * 0.5
+		var angle_ok := distance <= 1.0 or arc_degrees >= 360.0 \
+			or absf(facing.angle_to(to_enemy.normalized())) \
+				<= deg_to_rad(arc_degrees) * 0.5
 		if angle_ok:
 			e.take_damage(damage)
 
 
 func _on_enemy_died(e: CorruptedRemnant) -> void:
+	if not _test_mode and audio != null:
+		audio.play_cue("blade_hit")
+		if e.is_boss:
+			audio.play_music("music_explore")
 	if e.is_boss:
-		hud.set_objective("Objective: enter Briarford and rest at its sanctuary")
+		# Pre-naming kill: outro is gated, meal cannot fire yet —
+		# guide back to the authored chain instead of Briarford.
+		if save_game.get_flag("flag_elyra_named"):
+			hud.set_objective(
+				"Objective: enter Briarford — find Alba's kitchen")
+		elif save_game.get_flag("flag_ch1_found_done"):
+			hud.set_objective(
+				"Objective: walk with Nia and Maren — rest at the western shrine sanctuary")
+		else:
+			hud.set_objective("Objective: east along the banner road")
 		hud.show_message("Corrupted remnant cleansed — the Briarford road opens", 4.0)
 		if _boss_barrier != null:
 			_boss_barrier.queue_free()
 			_boss_barrier = null
-		# Persist at once: a reload must not reseal Briarford behind Elyra.
-		save_game.set_flag("flag_region_west_open", true)
+		# Persist boss-defeated at once so a reload cannot reseal
+		# Briarford. flag_region_west_open waits for the first meal
+		# (ch1_briarford finish) — meal before west_open, always.
+		save_game.set_flag("flag_remnant_boss_defeated", true)
 		_persist_save()
+		_play_main_sequence("ch1_boss_outro")
 	else:
 		hud.show_message("Remnant cleansed", 2.0)
 		_enemy_respawn_timers[e] = 14.0
 
 
 func _on_boss_phase_changed(new_phase: int) -> void:
+	if not _test_mode and audio != null:
+		audio.play_music("music_boss")
 	hud.show_message("The remnant surges — phase %d" % new_phase, 2.5)
 
 
@@ -688,12 +1188,200 @@ func _nearest_sanctuary_in_range() -> Sanctuary:
 
 
 func _on_interact() -> void:
+	# Main-dialogue interact points first (meet / meal / close events);
+	# flag gating inside _play_main_sequence rejects out-of-order use,
+	# and a rejected point falls through to the Second Bowl points
+	# (Alba talk shares the kitchen point once the meal is seen),
+	# then sanctuary rest / hint.
+	var pos := elyra.position
+	if pos.distance_to(FOUND_POS) <= DIALOGUE_INTERACT_RADIUS \
+			and _play_main_sequence("ch1_found"):
+		return
+	if pos.distance_to(ALBA_KITCHEN_POS) <= DIALOGUE_INTERACT_RADIUS \
+			and _play_main_sequence("ch1_briarford"):
+		return
+	if pos.distance_to(ALBA_HOUSE_POS) <= DIALOGUE_INTERACT_RADIUS \
+			and _play_main_sequence("ch1_close"):
+		return
+	if _try_second_bowl_interact(pos):
+		return
 	var s := _nearest_sanctuary_in_range()
 	if s != null:
 		rest_at_sanctuary(s)
 	elif _interact_hint_cooldown <= 0.0:
 		_interact_hint_cooldown = 2.0
-		hud.show_message("No sanctuary in reach — follow the golden shrine light", 2.0)
+		hud.show_message("Nothing to use here — follow the road east", 2.0)
+
+
+## Second Bowl interact dispatch: nearest point in radius wins, and
+## a point always consumes the interact (sequence, single line, pot
+## take, or a state hint) so a gated beat never falls through to a
+## sanctuary rest by accident. Returns true when consumed.
+func _try_second_bowl_interact(pos: Vector2) -> bool:
+	var candidates: Array = [] ## [distance, role]
+	for role: String in second_bowl_points():
+		var point: Vector2 = second_bowl_points()[role]
+		var dist := pos.distance_to(point)
+		if dist <= SIDE_INTERACT_RADIUS:
+			candidates.append([dist, role])
+	if candidates.is_empty():
+		return false
+	candidates.sort_custom(
+		func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	match String(candidates[0][1]):
+		"alba":
+			_talk_to_alba()
+		"pot":
+			_take_alba_pot()
+		"millow":
+			_deliver_second_bowl("millow")
+		"ford":
+			_deliver_second_bowl("ford")
+		"cart":
+			_push_cart_home()
+		"table":
+			_sit_at_shared_table()
+	return true
+
+
+## Alba talk by quest state: offer, reoffer-then-offer after a
+## defer, one progress line while active, abandon line then
+## re-accept, post-quest bark. Conditional bundles are single
+## select_*_line() lines only, never start_sequence.
+func _talk_to_alba() -> void:
+	var qstate := String(SecondBowlQuest.quest(save_game.state) \
+		.get("state", "not_offered"))
+	if SecondBowlQuest.is_retired(save_game.state):
+		hud.show_message("Alba's kitchen is quiet now", 2.5)
+		return
+	match qstate:
+		"not_offered":
+			if SecondBowlQuest.can_offer(save_game.state):
+				_play_side_sequence("sq_second_bowl_offer")
+			else:
+				hud.show_message(
+					"Alba's kitchen — the first meal comes first", 2.5)
+		"offered":
+			if not _alba_reoffer_shown:
+				_alba_reoffer_shown = true
+				_play_side_line(
+					SecondBowlQuest.select_progress_line(save_game.state))
+			else:
+				_alba_reoffer_shown = false
+				_play_side_sequence("sq_second_bowl_offer")
+		"active":
+			_play_side_line(
+				SecondBowlQuest.select_progress_line(save_game.state))
+		"abandoned":
+			if not _alba_abandon_shown:
+				_alba_abandon_shown = true
+				_play_side_line(
+					SecondBowlQuest.select_abandon_line(save_game.state))
+			else:
+				_alba_abandon_shown = false
+				var line_id := SecondBowlQuest.select_reaccept_line(
+					save_game.state)
+				if bool(SecondBowlQuest.reaccept(save_game.state)["ok"]):
+					_refresh_second_bowl_objective()
+					_persist_save()
+					_play_side_line(line_id)
+		"complete":
+			var bark := "bark_sq_west_second_bowl_alba_post_01" \
+				if not _seen_dialogue().has(
+					"bark_sq_west_second_bowl_alba_post_01") \
+				else "bark_sq_west_second_bowl_alba_post_02"
+			_play_side_line(bark)
+
+
+## Take the pot (objective 0): active quest, pot in kitchen, and a
+## delivery still pending. The pot never deletes; deliveries and
+## the cart read pot=carried through can_start_sequence. Using the
+## pot point while carrying puts the pot back by Alba's fire: that
+## is the abandon trigger (quest data abandon -> pot=kitchen,
+## deliveries/cart persist, journal line unlocks), so the authored
+## abandon/reaccept Alba lines are reachable in play, never dead
+## content. Reaccept is Alba talk, exactly as _talk_to_alba wires.
+func _take_alba_pot() -> void:
+	var q := SecondBowlQuest.quest(save_game.state)
+	var both_delivered := bool(q.get("delivered_millow", false)) \
+		and bool(q.get("delivered_ford", false))
+	if String(q.get("state", "")) != "active":
+		hud.show_message("Alba's pot by the fire — ask Alba first", 2.5)
+	elif String(q.get("pot", "")) == "carried":
+		if bool(SecondBowlQuest.abandon(save_game.state)["ok"]):
+			_alba_abandon_shown = false
+			hud.show_message(
+				"Pot set back by Alba's fire — talk to Alba to take it up again",
+				3.5)
+			_refresh_second_bowl_objective()
+			_persist_save()
+		else:
+			hud.show_message("You are already carrying Alba's pot", 2.5)
+	elif both_delivered or bool(q.get("cart_home", false)):
+		hud.show_message("Both doors are fed — the cart is next", 2.5)
+	else:
+		var quest: Dictionary = save_game.quest_state().duplicate()
+		quest["pot"] = "carried"
+		save_game.set_quest_state(quest)
+		hud.show_message("Alba's pot taken — keep it level", 3.0)
+		_refresh_second_bowl_objective()
+		_persist_save()
+		# First carry only: Elyra's authored pot bark (idle/carried
+		# gate) as a one-line beat; seen-marking stops repeats.
+		if not _seen_dialogue().has("bark_sq_west_second_bowl_elyra_pot"):
+			_play_side_line("bark_sq_west_second_bowl_elyra_pot")
+
+
+## Millow/ford delivery: either order, pot carried, once each.
+func _deliver_second_bowl(door: String) -> void:
+	var q := SecondBowlQuest.quest(save_game.state)
+	if bool(q.get("delivered_" + door, false)):
+		hud.show_message("This door is already fed", 2.5)
+	elif String(q.get("state", "")) != "active":
+		hud.show_message("No soup to deliver — ask Sister Alba", 2.5)
+	elif String(q.get("pot", "")) != "carried":
+		hud.show_message("You need Alba's pot from her kitchen", 2.5)
+	elif door == "millow":
+		_play_side_sequence("sq_second_bowl_millow")
+	else:
+		_play_side_sequence("sq_second_bowl_ford")
+
+
+## Cart push: both deliveries done. The greybox beat is the cart
+## dialogue; cart_home lands on its finish (incl. skip).
+func _push_cart_home() -> void:
+	var q := SecondBowlQuest.quest(save_game.state)
+	if bool(q.get("cart_home", false)):
+		hud.show_message("The cart is already home in Briarford", 2.5)
+	elif bool(SecondBowlQuest.can_start_sequence(
+			save_game.state, "sq_second_bowl_cart")["ok"]):
+		_play_side_sequence("sq_second_bowl_cart")
+	else:
+		hud.show_message(
+			"The cart is stuck fast — feed both doors first", 2.5)
+
+
+## Sit at the shared table: cart home, quest active. Completion,
+## reward, journal and codex land on the sequence finish.
+func _sit_at_shared_table() -> void:
+	var q := SecondBowlQuest.quest(save_game.state)
+	if String(q.get("state", "")) == "complete":
+		_talk_to_alba() ## Post-quest bark, same as Alba talk.
+	elif bool(SecondBowlQuest.can_start_sequence(
+			save_game.state, "sq_second_bowl_complete")["ok"]) \
+			and save_game.get_flag("npc_trader_at_briarford") \
+			and save_game.get_flag("npc_repairer_at_briarford"):
+		_play_side_sequence("sq_second_bowl_complete")
+	elif bool(SecondBowlQuest.can_start_sequence(
+			save_game.state, "sq_second_bowl_complete")["ok"]):
+		# Complete-scene speakers must be physically at Briarford
+		# (staging flags set on cart finish / backfilled on load).
+		hud.show_message(
+			"The table waits — the repairer and trader are not in Briarford yet",
+			3.0)
+	else:
+		hud.show_message(
+			"The table is not set yet — the cart comes first", 2.5)
 
 
 ## Rest: heal/repair, discover, set respawn sanctuary and save there.
@@ -702,10 +1390,17 @@ func _on_interact() -> void:
 ## and saves at the destination. Public for the autotest.
 func rest_at_sanctuary(at: Sanctuary = null) -> void:
 	var s := at if at != null else sanctuary
+	# Sanctuary resonance: resting at the western shrine after being
+	# found plays ch1_sanctuary (Dawnbrand unlock on finish, then
+	# ch1_naming chains). Gated no-op before ch1_found / after seen.
+	var resonance_started := s == sanctuary \
+		and _play_main_sequence("ch1_sanctuary")
 	var was_discovered := s.is_discovered
 	s.mark_discovered()
 	last_sanctuary = s
-	if was_discovered and elyra.hp >= Elyra.MAX_HP:
+	# Never fast-travel out from under the resonance scene.
+	if not resonance_started and was_discovered \
+			and elyra.hp >= Elyra.MAX_HP:
 		var destination := _next_discovered_sanctuary(s)
 		if destination != null:
 			fast_travel_to(destination)
@@ -715,7 +1410,17 @@ func rest_at_sanctuary(at: Sanctuary = null) -> void:
 	hud.show_message("%s: healed & repaired. Respawn set here.%s" % [
 		s.display_name, " Saved." if saved and not _test_mode else ""], 3.5)
 	if s == sanctuary and boss.state != CorruptedRemnant.State.DEAD:
-		hud.set_objective("Objective: follow the banner road east, cleanse the remnant")
+		# Guidance follows the chain: cleanse only once named;
+		# before that the shrine rest is resonance (after found)
+		# or a breather on the way east (before found).
+		if save_game.get_flag("flag_elyra_named"):
+			hud.set_objective(
+				"Objective: follow the banner road east, cleanse the remnant")
+		elif save_game.get_flag("flag_ch1_found_done"):
+			hud.set_objective(
+				"Objective: rest at the western shrine sanctuary")
+		else:
+			hud.set_objective("Objective: east along the banner road")
 
 
 func _next_discovered_sanctuary(from: Sanctuary) -> Sanctuary:
@@ -742,6 +1447,8 @@ func fast_travel_to(destination: Sanctuary) -> void:
 
 
 func _on_elyra_died() -> void:
+	if not _test_mode and audio != null:
+		audio.play_cue("player_hit")
 	hud.show_message("Elyra has fallen… returning to %s" % last_sanctuary.display_name, 3.0)
 	_respawn_timer = 1.4
 
@@ -763,6 +1470,7 @@ func _respawn_at_sanctuary() -> void:
 # --- Ground / borders drawing (world space; Main draws before _world) -------
 
 func _draw() -> void:
+	return ## Ground is WestWorld TileMapLayers now; polygon ground retired.
 	# Base + dimetric diamonds (96x48, 2:1), tinted by zone: warm cracked
 	# battlefield west, greener road, corruption-touched arena, Briarford
 	# grass/plaza east. Deterministic seed: same greybox every run.
@@ -918,6 +1626,9 @@ func _run_greybox_check() -> void:
 	check.call("sanctuary_foot_box",
 		sanctuary.get_node_or_null("FootBox") is StaticBody2D)
 	check.call("boss_barrier_present", _boss_barrier != null)
+	check.call("tilemap_ground_integrated", _west_world != null
+		and _west_world.ground_layer.get_used_cells().size() > 800
+		and _west_world.overlay_layer.get_used_cells().size() > 200)
 	# Telegraph token cap: 3 granted, 4th refused, release frees a slot.
 	var granted := 0
 	for i in 4:

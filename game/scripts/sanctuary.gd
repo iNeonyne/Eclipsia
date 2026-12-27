@@ -83,6 +83,37 @@ func mark_discovered() -> bool:
 	return true
 
 
+## Restore discovered state from the save's discovered_sanctuaries
+## list without emitting `discovered` (loading is not discovering).
+## Returns true if this sanctuary is in the saved set.
+func restore_discovered(saved_ids: Array) -> bool:
+	if saved_ids.has(String(sanctuary_id)):
+		is_discovered = true
+		queue_redraw()
+	return is_discovered
+
+
+## Fast travel may only target a discovered sanctuary other than the
+## one Elyra is standing at. Pure: testable without a scene.
+static func can_fast_travel_to(target_id: String, from_id: String,
+		discovered_ids: Array) -> bool:
+	return target_id != "" and target_id != from_id \
+		and discovered_ids.has(target_id)
+
+
+## Next fast-travel destination cycling `ordered_ids` after `from_id`
+## (Main's rest-again stub policy), or "" when none is discovered.
+static func next_fast_travel_target(ordered_ids: Array, from_id: String,
+		discovered_ids: Array) -> String:
+	var start := ordered_ids.find(from_id)
+	for i in range(1, ordered_ids.size() + 1):
+		var candidate := String(ordered_ids[(start + i) % ordered_ids.size()]) \
+			if not ordered_ids.is_empty() else ""
+		if can_fast_travel_to(candidate, from_id, discovered_ids):
+			return candidate
+	return ""
+
+
 func _draw() -> void:
 	# Landmark light beam: the shrine is the area landmark, readable from
 	# the battlefield spawn and from the banner road (level_design skill:

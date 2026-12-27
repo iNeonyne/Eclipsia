@@ -1,5 +1,53 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
 
+> **Master directive pointer (2026-12-27):** the canonical primary
+> directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it
+> before Eclipsia work. Priorities (master §16): Foundation > Core
+> gameplay > World construction > Chapter 1 > Polish. Validation is
+> reported honestly as `PASS` / `FAIL` / `NOT RUN` / `BLOCKED`.
+> Improvement system (master §10): `IMPROVEMENT_BACKLOG.md`,
+> `IMPROVEMENT_LOG.md`, `RESEARCH_LIBRARY.md`, `TECHNICAL_DEBT.md`,
+> `KNOWN_ISSUES.md` in `~/workspace/Eclipsia-Godot/docs/`.
+> `~/workspace/ruinlight-design/gdd-canon.md` remains story/design
+> truth and wins on story/design conflict (incl. canon §32
+> shard-identity law over master §7 generalities).
+>
+> **Superseded where they conflict with the master directive**
+> (labelled, not rewritten — lore/story content below is unchanged):
+> Unity / stock-Godot as production engine or build route (history
+> only; the `05_TECHNICAL_DESIGN_UNITY.md` filename is legacy);
+> hourly/routine GitHub upload and any standing pre-approval to push
+> (now: local source of truth, GitHub `iNeonyne/Eclipsia` milestone
+> mirror only, explicit Neonyne approval for **every**
+> push/PR/merge/release/APK upload/distribution, never force-push);
+> screenshot cadence to Neonyne (now: internal capture/inspection in
+> the real Blazium renderer is mandatory for visual work, screenshots
+> sent to Neonyne **only when Neonyne asks**, never mock/PIL/concept
+> substitutes); archive-instead-of-delete for non-needed material
+> (now: delete non-needed, hash/reference-verified and reported;
+> licence-provenance/canon-history records kept labelled historical;
+> canon/unique source never deleted unless Neonyne names it);
+> 256 PPU as a literal Unity setting (now: visual-density intent
+> translated into Blazium texture resolution/sprite scale/camera
+> zoom/pixel density); linear-with-branches structure (open world,
+> canon §30). Standing gates unchanged: publish/send/spend,
+> canon/identity, listening/device verdicts and resume-after-stop
+> need Neonyne's explicit go; asset-final = independent QC, makers
+> never self-QC; Chapter 1 fully made before later chapters.
+> Master §4 lore-doc names are mapped to existing canon/handoff docs
+> in the pointer table in the handoff `README.md` — do not create
+> duplicate LORE/WORLD_HISTORY/etc. files.
+
+> **Roadmap adoption note (2026-12-27):** this roadmap adopts the
+> master directive above. Default priority order for selecting work
+> is Foundation > Core gameplay > World construction > Chapter 1 >
+> Polish (master §16; critical defects may take precedence). This
+> note does **not** renumber, reorder, or replace the existing
+> queue/gates below — Gate 1A remains 0/2 and Chapter 1 not ready
+> until earned and independently QC'd with playtest + device proof.
+
+
 > **Canonical roadmap.** This file is the only roadmap. Canonical source:
 > `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`.
 > `~/workspace/ruinlight-design/roadmap.md` is a byte-identical mirror —
@@ -80,8 +128,10 @@
   diegetic soft gating; everything scales in regional bands;
   sanctuary-to-sanctuary fast travel, free; optional main-quest
   marker/compass toggle (journal + landmarks default); streaming is a
-  core design system. Pure 2D isometric pixel art, 256 PPU for new
-  world-space art; Blazium Engine 0.9.149 + GDScript (canon §34,
+  core design system. Pure 2D isometric pixel art, 256 PPU visual-density
+  intent for new world-space art (master §2: translated into
+  Blazium texture resolution/sprite scale/camera zoom/pixel
+  density, not a literal Unity setting); Blazium Engine 0.9.149 + GDScript (canon §34,
   superseding same-day Godot 4.8 §33 and Unity + C#); 120 FPS render / 60 Hz sim target on
   most mobiles (POCO X6 Pro 5G is the current test target only).
 - **Production sequence — chapter by chapter (Neonyne, 2026-12-27):**
@@ -162,11 +212,15 @@
   playtests, publish go/no-go; never asked for manual dev steps);
   coordinator decides agent count/roles/tickets, one status digest;
   asset final status by independent QC, not Neonyne verdict;
-  publish/spend/destructive delete/canon-identity remain Neonyne
-  gates (resume-after-stop was granted 2026-12-27, "start studio"); local checkout authoritative, GitHub
-  `iNeonyne/Eclipsia` archive mirror only at completed major
-  milestones (validation + redacted gitleaks, draft release, never
-  force-push); free assets/packages only unless Neonyne approves an
+  publish/send/spend, canon/identity, listening/device verdicts
+  and resume-after-stop remain Neonyne gates (resume-after-stop was
+  granted 2026-12-27, "start studio"; verified non-needed material
+  is deleted, hash/reference-verified and reported — canon/unique
+  source only if Neonyne names it); local checkout authoritative,
+  GitHub `iNeonyne/Eclipsia` milestone mirror only, with explicit
+  Neonyne approval for **every** push/PR/merge/release/APK
+  upload/distribution (no pre-agreed archive exception; validation
+  + redacted gitleaks first, never force-push); free assets/packages only unless Neonyne approves an
   exception; no new placeholders (labelled greybox/form tests excepted);
   progress screenshots off unless Neonyne asks (real Blazium captures
   only); Chapter 1 dialogue authorised, later dialogue not yet;
@@ -727,7 +781,7 @@ wins and the cut applies.**
 |---|---|---|---|
 | Settlements | ≤1 new/chapter; ≤4/region | West named 4/4 (Briarford, Millow, Veywatch, Aldenmere); C1 explorable villages 3 + Aldenmere gate only | **Over by 2 as counted. CUT/DEMOTE:** Briarford is the sole C1 settlement in the ledger; Millow/Veywatch count as major POI/outpost (canon names unchanged, no settlement systems or dressing depth), Aldenmere counts in C2. Alternative if coordinator rejects demotion: grandfather +2, repayment C2/C3 new settlements = Aldenmere only, then 0 |
 | Sanctuaries | Ch.1 = 1; 3/region | Built 2 (First + Banner Road); planned West 3/3 | **Over by 1. Decision before G1A-G:** default CUT/DEMOTE Banner Road to shrine POI (no respawn/fast-travel node — also fixes the respawn-regression trap, level QC-03); or GRANDFATHER 2 with repayment C2 ≤1 new (Aldenmere approach), C3 = 0 new in West, region total still 3 |
-| Speaking cast | ≤2 newly speaking/chapter | Elyra + Nia + Maren + Alba speaking in C1 (3 new besides protagonist) | **Over by 1. GRANDFATHER** core cast (canon meal/naming beats cannot be demoted without story damage), repayment: C2 ≤1 newly speaking character. Tomas/Vey stay one-scene/silent in C1 — any C1 line for them reopens this ledger. Ambient exception (D-L2/D-S5): unnamed one-line ambient role speakers, pool-carded, frozen Ch.1 count (38 barks / ~15 roles), do not count against the named speaking-production cast cap; named/quest/recurring speakers still carded and capped |
+| Speaking cast | ≤2 newly speaking/chapter | Elyra + Nia + Maren + Alba (§24.10 core cast) plus Millow Repairer (#1) + ford Trader (#2), unnamed, Second-Bowl quest-scene only (gdd §31.2) | **2/2 full — inside cap, no grandfather, no C2 repayment.** Ambient/unnamed role speakers count against the cap; there is no ambient-speaker exception (Cycle 3 exception withdrawn, §31.2). Captain Vey and Tomas Reed do not speak in Ch.1 — any C1 line for them, or any new ambient speaker, reopens this ledger |
 | Enemy families | ≤2 new base families/chapter; 24 whole-game | ≥6 named roles in C1 material (swarm, front-line, rusher, shield, caster, bruiser) + Remnant boss; role→family mapping not recorded | **UNVERIFIABLE as counted — BLOCKED cap claim.** Q-0 ledger ticket maps every C1 role to base family/variant: either the role set is ≤2 families with variants (recorded, with variant art counted in assets) or roles are cut from C1 shipped encounters to fit. No new family starts until mapped |
 | Bosses | ≤1 main + ≤1 optional unlock/chapter | 1 main (Remnant), 0 optional | Inside cap |
 | Side quests | ≤1 newly unlocked/chapter; 2/region | C1 newly unlocked 1 (`sq_west_second_bowl`, D-X1 decided studio Cycle 3 resume: opens Ch.1 after `flag_first_meal_done` + `flag_region_west_open`, the one Ch.1 side quest, Tomas Ch.2+); West planned 2/2 (Second Bowl Ch.1, Tomas Ch.2+; Veywatch register retired) | Inside cap; West side-quest budget is full — no third West quest without a cut |
@@ -777,7 +831,7 @@ plans):**
 
 | Ch. | Region | Boss/trial (fixed) | Form/ability (fixed) | Caps ceiling: assets / enemy fam. / side quest / speaking | POIs, zones, dialogue triggers, sanctuary & settlement counts |
 |---|---|---|---|---|---|
-| C2 | West/Aldenmere | 1 main (Gate-Widow) | Sword + Cinder Halo (CF-3) | ≤80 / ≤2 / ≤1 / ≤1 (C1 grandfather repayment, §6.2) | at brief; West POI completion share (§6.1) assigned here or C3 |
+| C2 | West/Aldenmere | 1 main (Gate-Widow) | Sword + Cinder Halo (CF-3) | ≤80 / ≤2 / ≤1 / ≤2 (no speaking repayment owed — C1 ledger 2/2 inside cap, §31.2/§6.2) | at brief; West POI completion share (§6.1) assigned here or C3 |
 | C3 | West | Ashwing encounter (survives; optional-boss slot Ch.9) | Corruption Severance (AB-1) | ≤80 / ≤2 / ≤1 / ≤2 | at brief; West region POI total must reach 32–47 by C3 close |
 | C4 | South debut | 1 main (Thornmother) | Scythe + Umbral Lance (CF-4) | ≤100 / ≤2 / ≤1 / ≤2 | at brief vs §6.1 completed-region budget (South finished across C4–C5) |
 | C5 | South | 1 main (Ashkar remnant) | Aegis Bloom (AB-1) | ≤80 / ≤2 / ≤1 / ≤2 | at brief; South POI total 32–47 by C5 close |
@@ -896,7 +950,12 @@ ceiling is a cut-plan conversation before production, not after.
 - **Acceptance:** grave quiet beat separate from boss; Maren
   confession cause traceable to Ch.6–7 clues; Selene takes power;
   Seraphine recognised by Elyra alone; revisit world-state (West
-  changed by absence) proven; §8 bar.
+  changed by absence) proven; §8 bar. Ch.1 text does not replay on
+  this return: all Ch.1 dialogue/barks/notices (incl. Second Bowl)
+  carry `play_window: ch1` and retired at Chapter 1 close (gdd
+  §31.3) — no Ch.1 grief-barks or Second Bowl lines on the Ch.9
+  revisit; an incomplete Second Bowl completes only via that
+  chapter's authorised aged pass, never with retired Ch.1 text.
 
 #### C10 — Chapter 10 — The Dragon's Terms (East return) — planned, OUTLINE-ONLY
 
@@ -1020,10 +1079,10 @@ and quoting a Tier C pass as debut-grade proof is a false claim.
 | Area | Minimum evidence |
 |---|---|
 | Gameplay | Spec reference, reproducible playthrough, input edge cases (buffering, cancel windows, death loop) |
-| Combat | Telegraph shape truth incl. Signature sheet (Q-9) + readability at phone size/grayscale, hit/interruption behaviour, cooldown/resource independence, ability-vs-§27 spec compliance (AB-1/AB-2) |
+| Combat | Telegraph shape truth incl. Signature sheet (Q-9) + readability at phone size/grayscale, hit/interruption behaviour, cooldown/resource independence, ability-vs-§27 spec compliance (AB-1/AB-2); **§32.6 freeze-frame acceptance (every form/skill/ultimate): freeze any frame — discrete white shards with visible gaps must be countable in the silhouette (12-shard pool, §32.7) and forming/scattering travel visible in the morph; a form reading as a solid conventional blade/sword/scythe in a still FAILS, however good the swing feels** |
 | Open world | Route-graph reachability/soft-lock/one-way-return, POI tier counts vs §6.1 + meaningful-POI dead-time coverage (micros excluded), guidance unaided (marker off), band-scaling spot checks, border register + crossings ≥2/region border (Q-8), sanctuary network + fast-travel rules, delta persistence through unload/reload/fast travel, Blazium resource/scene streaming seam proof on Android (Q-12) at Tier A |
 | Narrative | Canon label + source per beat, quest-state re-entry/skip/save-load review, out-of-order arrival tolerance, no early creator/trapped-consciousness confirmation, blame myths never truth, gods/church never unified blocs |
-| Art | In-camera Blazium capture (not just asset file), Blazium import settings (256 PPU, filter/mipmaps/compression per Q-10 decision, foot pivot), per-character + cross-cast consistency, white/light/dark/battlefield presentation, manifest + licence/provenance per asset |
+| Art | In-camera Blazium capture (not just asset file), Blazium import settings (256 PPU density intent, filter/mipmaps/compression per Q-10 decision, foot pivot), per-character + cross-cast consistency, white/light/dark/battlefield presentation, manifest + licence/provenance per asset |
 | Animation/VFX | Timing/readability in motion, sorting/occlusion, reduced shake/flash/VFX reviewed |
 | Enemy/boss | State/phase coverage, telegraphs + recovery windows, arena bounds, exploit/soft-lock checks, scaling behaviour, AI perception/search/stuck tests (no through-wall omniscience) |
 | Level | Metrics from real controller, greybox proven before art, navigation/collision/sorting walk-tests, traversal + encounter playthrough, uncoached playtest diary; a validator proves only what it checks |
@@ -1101,14 +1160,16 @@ digests alike. REL-1 may not claim most-mobiles support on POCO
 evidence alone. Sending an
 APK anywhere needs Neonyne's explicit go for that build.
 
-**Milestone archive (GitHub new rules, commit 871c712):** local
-checkout authoritative; no routine fetch/push/PR. At a completed
-major milestone, after validation + redacted gitleaks and Neonyne's
-owner-go, mirror source + tag to `iNeonyne/Eclipsia` and upload the
-signed APK + SHA-256 to an unpublished draft release (pre-agreed
-archive, not a public release; source/docs milestones may mirror
-without an APK). Never force-push. Publishing the draft, releasing,
-or sending an APK outside the archive needs a separate explicit go.
+**Milestone archive (GitHub new rules, commit 871c712; master
+ruling 2, 2026-12-27):** local checkout authoritative; no routine
+fetch/push/PR. At a completed major milestone, after validation +
+redacted gitleaks, mirror source + tag to `iNeonyne/Eclipsia` and/or
+upload the signed APK + SHA-256 to an unpublished draft release
+**only with explicit Neonyne approval for that push/tag/upload —
+there is no pre-agreed archive exception** (source/docs milestones
+may mirror without an APK, still with that approval). Never
+force-push. Publishing the draft, releasing, or sending an APK
+anywhere likewise needs explicit Neonyne approval each time.
 
 **Release gates:** `REL-1` first public build (only after C1 passes
 and Neonyne chooses channel/scope — channel not yet chosen; no
@@ -1313,12 +1374,31 @@ are decided**; none is waiting.
   cause + fix pack, editor BLOCKED exit 198); Q-14 headless
   38 pass / 4 FAIL / 2 NOT RUN; Q-7 not_run, Q-13 blocked;
   device legs NOT RUN. Nothing upgraded to PASS/locked/final.
-- **Apps pipeline (current):** LibreSprite sprites (pure 2D, 256 PPU),
+- **2026-12-27 master-cycle docs audit:** stale gate wording aligned
+  to master rulings 2/3/5 (explicit approval for every
+  push/PR/merge/release/APK upload, no pre-agreed archive exception;
+  verified non-needed delete-don't-archive; listening/device gates),
+  256 PPU restated as visual-density intent, Unity-era DOTween
+  exception retired. Gate 1A still 0/2, Chapter 1 not ready,
+  strictly-final still 10; nothing upgraded to PASS/locked/final.
+- **Apps pipeline (current):** LibreSprite sprites (pure 2D,
+  256 PPU visual-density intent per master §2),
   Blazium TileMapLayer maps (Tiled greybox/reference only, LDtk cut),
   Inkscape icons, LMMS music, Audacity clean,
   ffmpeg capture, PIL validator/packer only; Sculta/Blender not the
   production pipeline (Blender optional spatial reference, never
   renders production sprites); 48/128 PPU assets are legacy migration
   inputs, never blindly upscaled. Paths/gotchas: `~/workspace/tools/APPS.md`.
-  Free assets/packages only (DOTween the approved exception);
+  Free assets/packages only (the Unity-era DOTween exception is
+  retired with Unity and does not carry into Blazium);
   CC0 only if it fits theme, recoloured/reworked.
+- **2026-12-27 doc-alignment fix (writer, continuity-QC D1/D7/D8/D14):**
+  speaking ledger corrected to §31.2 (2/2 full, Repairer #1/Trader #2,
+  no ambient exception, no grandfather/C2 repayment); §32.6
+  freeze-frame acceptance added to §8 Combat row; Ch.9 revisit
+  guarded by §31.3 (Ch.1/Second Bowl text retired, no grief-bark
+  replay); canon §32.7 records the 12-shard pool (4L/5M/3S;
+  Dual 4+4+4 orbit, Sword 7+2+3, Scythe 6+4+2; ultimates orbit 0)
+  matching `shard_forms.gd`. Docs 00/01/02/05 aligned (three shard
+  forms only, Form-button switching, ultimates Ch.8, §30 open world
+  not region-unlock, C hood-off not v3). No gate/asset status changed.

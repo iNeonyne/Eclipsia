@@ -1,5 +1,45 @@
 # Eclipsia — Story Bible
 
+> **Master directive pointer (2026-12-27):** the canonical primary
+> directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it
+> before Eclipsia work. Priorities (master §16): Foundation > Core
+> gameplay > World construction > Chapter 1 > Polish. Validation is
+> reported honestly as `PASS` / `FAIL` / `NOT RUN` / `BLOCKED`.
+> Improvement system (master §10): `IMPROVEMENT_BACKLOG.md`,
+> `IMPROVEMENT_LOG.md`, `RESEARCH_LIBRARY.md`, `TECHNICAL_DEBT.md`,
+> `KNOWN_ISSUES.md` in `~/workspace/Eclipsia-Godot/docs/`.
+> `~/workspace/ruinlight-design/gdd-canon.md` remains story/design
+> truth and wins on story/design conflict (incl. canon §32
+> shard-identity law over master §7 generalities).
+>
+> **Superseded where they conflict with the master directive**
+> (labelled, not rewritten — lore/story content below is unchanged):
+> Unity / stock-Godot as production engine or build route (history
+> only; the `05_TECHNICAL_DESIGN_UNITY.md` filename is legacy);
+> hourly/routine GitHub upload and any standing pre-approval to push
+> (now: local source of truth, GitHub `iNeonyne/Eclipsia` milestone
+> mirror only, explicit Neonyne approval for **every**
+> push/PR/merge/release/APK upload/distribution, never force-push);
+> screenshot cadence to Neonyne (now: internal capture/inspection in
+> the real Blazium renderer is mandatory for visual work, screenshots
+> sent to Neonyne **only when Neonyne asks**, never mock/PIL/concept
+> substitutes); archive-instead-of-delete for non-needed material
+> (now: delete non-needed, hash/reference-verified and reported;
+> licence-provenance/canon-history records kept labelled historical;
+> canon/unique source never deleted unless Neonyne names it);
+> 256 PPU as a literal Unity setting (now: visual-density intent
+> translated into Blazium texture resolution/sprite scale/camera
+> zoom/pixel density); linear-with-branches structure (open world,
+> canon §30). Standing gates unchanged: publish/send/spend,
+> canon/identity, listening/device verdicts and resume-after-stop
+> need Neonyne's explicit go; asset-final = independent QC, makers
+> never self-QC; Chapter 1 fully made before later chapters.
+> Master §4 lore-doc names are mapped to existing canon/handoff docs
+> in the pointer table in the handoff `README.md` — do not create
+> duplicate LORE/WORLD_HISTORY/etc. files.
+
+
 **Eclipsia** (formerly **Ruinlight**, renamed 2026-12-26) is a fixed, authored story action RPG. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.** Chapter numbers below refer to that working outline and may shift. This bible imports the narrative canon from `~/workspace/ruinlight-design/gdd-canon.md` (Q1–Q200, World Q1–Q50, Neonyne's later decisions, §22 working-canon proposals, §23 lore-review and §24 story-review delegated fix-alls). On any conflict, `gdd-canon.md` and Neonyne's latest explicit decisions win over this bible. World detail lives in the Lore & World Bible; mechanics in the Gameplay Spec.
 
 ## Canon labels
@@ -15,7 +55,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 - Blazium Engine 0.9.149 + GDScript (canon §34, 2026-12-27; MIT Godot fork, Godot 4.8 line; supersedes same-day Godot 4.8 §33 and Unity + C# — both reference/history only), POCO Android, touch + keyboard; isometric dimetric only for now, side camera parked outside demo/first-area scope — do not write side-camera story segments for the current slice.
 - 120 FPS render + 60 Hz combat simulation. Current gate: Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - Agents-only development; Neonyne directs/decides/playtests; publishing only on explicit go. Repo `iNeonyne/Eclipsia`.
-- Chapter 1 draft v2 (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`) stays a draft (Neonyne, 2026-12-26): lore may change, it is not locked canon or final dialogue, and its dialogue must not be integrated into the demo yet — superseded as the dialogue source by `content/dialogue/chapter1.ink` (Ch.1 dialogue v1, authorised by Neonyne 2026-12-26, inklecate-compiled, blind voice test 17/20); later chapters' dialogue not yet authorised. Game format: `content/dialogue/GAME-FORMAT.md` (9 triggered scenes, <=100 chars/<=18 words per box line, choices <=3 acceptance verbs, validator `Eclipsia/Tools/validate_dialogue.py`); Ink runtime + placeholder dialogue box integrated in greybox 2026-12-26, first_meal/chapter1_close triggers defined but not fired until Alba interaction exists.
+- Chapter 1 dialogue (authorised by Neonyne 2026-12-26, text only, no voice acting; later chapters not authorised): candidate runtime data in `~/workspace/Eclipsia-Godot/data/` — `dialogue_ch1_main.json` (15 sequences incl. 6 early-arrival variants) + `dialogue_sq_west_second_bowl.json` (7 sequences, the one Ch.1 side quest, gdd §31), with Cycle 8 trigger/voice-knowledge registry `data/dialogue/triggers_ch1.json` + `data/dialogue/voice_knowledge_ch1.json` and quest machine `data/quests/sq_west_second_bowl.json` (candidate, independent QC owed; runtime trigger wiring is an integrator ticket, not claimed done). The old ink v1 / 9-scene / 'first_meal trigger not fired until Alba interaction exists' wording is superseded history. Chapter 1 draft v2 stays a non-canon draft, never a dialogue source.
 
 ## Narrative rules
 
@@ -62,7 +102,7 @@ private-canon knowledge to fill a scene; that would be new canon.
 
 ## Protagonist arc — Elyra
 
-**Confirmed:** Android girl, wakes on the ancient battlefield among thousands of soldiers' remains, no memories, created by the Supreme God (2026-12-26; she does not know it) to protect the world from the outside entity, free the trapped Aevon, and absorb corruption; designed able to kill beings that normally cannot die. Crystal shards are part of her body (split/recombine/reshape; auto-transform per skill; no manual switching; fixed skill elements); system begins damaged/partly locked; repair via dedicated energy; severe damage visible on her body; critical health makes her more aggressive/desperate. Ultimate reveals her original divine-weapon design — terrifying, unstable, armour transformed — with balanced, never-punishing self-damage (never below 1 HP).
+**Confirmed:** Android girl, wakes on the ancient battlefield among thousands of soldiers' remains, no memories, created by the Supreme God (2026-12-26; she does not know it) to protect the world from the outside entity, free the trapped Aevon, and absorb corruption; designed able to kill beings that normally cannot die. Crystal shards are part of her body (split/recombine; the Form button cycles unlocked forms — Dual Blades/Sword/Scythe — with shards visibly assembling per gdd §27/§32, skills execute inside the current form, form ultimates unlock Ch.8; fixed skill elements, no element swapping); system begins damaged/partly locked; repair via dedicated energy; severe damage visible on her body; critical health makes her more aggressive/desperate. Ultimate reveals her original divine-weapon design — terrifying, unstable, armour transformed — with balanced, never-punishing self-damage (never below 1 HP).
 
 **Confirmed name arc:** Begins nameless. The young girl gives her a temporary soft, human name. She later discovers her original name through memories and chooses to keep the girl's name as a tribute — through the ending and epilogue.
 
@@ -70,7 +110,7 @@ private-canon knowledge to fill a scene; that would be new canon.
 - **Confirmed names (Neonyne, 2026-12-26):** girl **Nia**; healer **Maren Holt**; Supreme God **Aevon**. **Working-canon proposal:** original name **Aurelith**, name fragment recovered at the Ch.8 Eclipse memory; Elyra chooses the name Elyra again herself at the Ch.9 grave prologue (gdd §24.3).
 - **Naming staging settled (gdd §25.7); Ch.1 dialogue drafted** in `content/dialogue/chapter1.ink` v1 (Neonyne, 2026-12-26) — implementation uses those lines/IDs, does not invent wording.
 
-**Confirmed personality:** Start — cold, reserved, little understanding of emotions, distant, instinctively protective. End — still quiet/reserved, more expressive, more emotionally human, understands relationships and loss, chooses her own purpose over her programming. Appearance (latest approved production v3, gdd §26): short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, and separate white floating crystal shards. The Option A porcelain-mourner/twin-tail design is superseded history; per-character consistency is a hard rule. **Body / ordinary life (Neonyne, 2026-12-26):** Elyra can eat, drink, and rest, and she learns to enjoy food and rest as part of becoming a person — not merely as optional functions or bodily needs (Neonyne, 2026-12-26).
+**Confirmed personality:** Start — cold, reserved, little understanding of emotions, distant, instinctively protective. End — still quiet/reserved, more expressive, more emotionally human, understands relationships and loss, chooses her own purpose over her programming. Appearance (C Battlefield Wanderer, hood off/down — Neonyne approved 2026-12-26, gdd §26; the earlier v3 sprite was rejected/replaced and is not current): short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, and separate white floating crystal shards. The Option A porcelain-mourner/twin-tail design is superseded history; per-character consistency is a hard rule. **Body / ordinary life (Neonyne, 2026-12-26):** Elyra can eat, drink, and rest, and she learns to enjoy food and rest as part of becoming a person — not merely as optional functions or bodily needs (Neonyne, 2026-12-26).
 
 **Confirmed grief arc (girl's death):** Initially Elyra understands the physical event, not its emotional significance; her crystals destabilize and attack nearby; she carries the girl's body; the healer helps her. Over time she processes grief through memories and relationships, learns emotions, periodically visits the girl's grave, and eventually accepts the death while preserving the memory. The successor knows of the sacrifice and never raises it unless Elyra does.
 
@@ -310,7 +350,7 @@ in-world as above, never invisible walls.
 - **Bosses:** main bosses serve the fixed story and can reveal memories/abilities with distinct patterns; optional bosses hidden/early-encounterable with environmental warnings, unique crystal/material rewards, element/combo/pattern demands. **Everything scales**, optional bosses included, via level offset/mechanics/environment/warnings.
 - **Dungeons:** optional, handcrafted rooms randomly arranged, depth-scaled difficulty/rewards, deepest final boss, crystal/material rewards only, no conventional gear; death loses dungeon progress only.
 - **Species/regions:** five regions (North forests/snow/ruins, South badlands/warm forests/abandoned kingdoms, East mountains/valleys/fortresses, West coasts/plains/settlements, Center ruined divine capital); six species (humans, elves, beastfolk, dwarves, dragons, artificial beings); species concentrations real but never exclusive (delegated decision, 2026-12-26: North elves, South beastfolk, East dwarves, West humans, Center mixed; minorities, mixed families, and dissenting communities everywhere, first encounter ≠ homeland, dragons East concentration exception) because they are Exodus settlement patterns — the races lived together in Threnos/Center, fled outward after Aevon's sacrifice, built the ring capitals (Aldenmere, Kharum Gathering, Karadun, Lirathen around Threnos), and warred over land, resources, blame myths, and the gods (Neonyne, 2026-12-26; blame myths are believed, never true, and never species traits); mixed populations, broad cultures not stereotypes; artificial beings built by ancient humans with divine technology, not by gods (Story Q27) — **now free people Elyra meets living ordinary lives with families/communities**, showing her androids can have lives of their own; not her siblings/predecessors, distinct from her Aevon creation (Neonyne, 2026-12-26).
-- **Map/travel:** illustrated map reconstructed from fragments/NPCs/landmarks; rough outlines unexplored; physical routes plus sanctuary fast travel; regions unlock through story.
+- **Map/travel:** illustrated map reconstructed from fragments/NPCs/landmarks; rough outlines unexplored; physical routes plus sanctuary fast travel; open world with diegetic soft gating, main quests in authored order (gdd §30 — no sequential region unlock).
 - **Enemy knowledge:** hit-to-analyze, bestiary outside combat only, region+spawn-area+conditions locations, no defeat counts, unmarked ~5% rare variants with readable subtle difference and rare unique-material drops, never a farm gate.
 
 ## Unresolved story items — do not invent
@@ -664,7 +704,7 @@ visited not duplicated. `sq_east_cold_forge` Ch.10 only.
 
 ## Chapter 1 dialogue v1 — 2026-12-26
 
-Neonyne authorised dialogue starting with Chapter 1. `content/dialogue/chapter1.ink` (103 tagged lines, stable IDs, 7 knots: wake → first fight → found → sanctuary/Dawnbrand/Dual Blades → naming → remnant boss → Briarford meal → close) compiles clean with inklecate 1.2.1; readable script `content/dialogue/chapter1-dialogue.md` is generated from it. Voice bands: Elyra 5.3, Nia 9.4, Maren 12.5, Alba 8.9 avg words/line; blind attribution 17/20 (85%, target ≥80%). Guardrails held: hint tier only, Dawnbrand by resonance not protection, no "El" in Ch.1 (§25.7), no respawn/creator/entity reference. Not yet integrated/proven in Blazium (Godot/Unity proof is history, re-earned not inherited; Gate 1A 0/2, device NOT RUN); later chapters await Neonyne's go.
+Neonyne authorised dialogue starting with Chapter 1 (text only). Current candidate is the JSON data above (main + Second Bowl + Cycle 8 trigger registry), superseding ink v1 counts/voice bands as history. Guardrails held and validator-checked: hint tier only, Dawnbrand by sanctuary resonance not protection (gdd §32: separated white shard segments, never a solid weapon), naming precedes the meal (§31.4), no creator/entity/respawn reference, Alba is public-tier — she knows only the witnessed name/soup/register/road and never references shards, Dawnbrand or Elyra's origin (Alba leak guard, Cycle 8). Second Bowl complete scene stages Repairer/Trader physically arriving at Briarford (trader with the cart, repairer walking the Millow road) — no teleporting speakers. Not final, not device-proven (Gate 1A 0/2, device NOT RUN); later chapters await Neonyne's go.
 
 > **Cycle 4/5 writer integration (2026-12-27, gdd-canon §31):** D-X1
 > upheld — `sq_west_second_bowl` is the one Ch.1 side quest, opening

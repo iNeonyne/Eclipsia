@@ -13,6 +13,18 @@ extends CanvasLayer
 ## action. First advance completes the typewriter reveal, second moves on.
 ## Skip button (>=64dp) ends the sequence at once. Choice options are
 ## >=64dp buttons; flavour only, fixed story, no branching outcome.
+##
+## Portrait slot: left of the text, shown only when a portrait resolves
+## (stage directions and choices hide it; no placeholder box). Lookup
+## order per line (speaker + expression/portrait/emotion field, default
+## "neutral"): res://data/portraits.json if present
+## ({"elyra": {"neutral": "res://...", "smile": "..."}} or
+## {"portraits": {...}} or {"elyra": "res://..."}), else
+## res://assets/ui/<speaker>_portrait_<expression>.png, else that
+## speaker's _neutral file. Elyra's neutral/smile/determined/hurt files
+## exist today; other speakers resolve once their art lands. Panel sits
+## inside the display safe area and re-lays-out on resize. The
+## typewriter _process runs only while a line is still revealing.
 
 signal dialogue_started(sequence_id: String)
 signal line_shown(line_id: String, speaker: String)
@@ -21,6 +33,7 @@ signal dialogue_finished(sequence_id: String, skipped: bool)
 
 const MAIN_PATH := "res://data/dialogue_ch1_main.json"
 const SIDE_PATH := "res://data/dialogue_sq_west_second_bowl.json"
+const PORTRAITS_PATH := "res://data/portraits.json"
 const END := "__end__"
 const CHARS_PER_SECOND := 55.0
 ## Speaking ledger 2/2, full: cast + Millow Repairer + ford Trader
@@ -30,6 +43,11 @@ const SPEAKER_NAMES := {
 	"alba": "Sister Alba", "repairer": "Millow Repairer",
 	"trader": "Ford Trader", "stage": "",
 }
+## Conditional bundles (mutually exclusive lines): start_line only,
+## never start_sequence — playing one whole speaks every variant.
+const CONDITIONAL_SEQUENCES: Array[String] = [
+	"sq_second_bowl_progress", "sq_second_bowl_abandon_reaccept",
+]
 
 var pause_game := true ## Freeze gameplay while talking (restores prior state).
 var allow_skip := true
@@ -48,6 +66,10 @@ var _revealed := 0.0
 var _was_paused := false
 
 var _panel: PanelContainer
+var _portrait_frame: PanelContainer
+var _portrait: TextureRect
+var _portraits: Dictionary = {} ## portraits.json contents (may be empty)
+var _portrait_cache: Dictionary = {} ## path -> Texture2D
 var _speaker_label: Label
 var _text_label: Label
 var _hint_label: Label
@@ -58,10 +80,13 @@ var _choice_box: VBoxContainer
 func _ready() -> void:
 	layer = 30
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_process(false) # typewriter enables it only while revealing
 	load_data()
 	if _panel == null:
 		_build_ui()
 	_panel.visible = _active
+	get_viewport().size_changed.connect(_layout_panel)
+	_layout_panel()
 
 
 # ------------------------------------------------------------------ data
@@ -72,7 +97,80 @@ func load_data() -> bool:
 	load_errors.clear()
 	var ok := _load_file(MAIN_PATH, false)
 	ok = _load_file(SIDE_PATH, true) and ok
+	_load_portraits()
 	return ok
+
+
+## Optional portrait map; absence is normal (file fallback below), a
+## malformed file is a load_error so it cannot silently hide portraits.
+func _load_portraits() -> void:
+	_portraits.clear()
+	if not FileAccess.file_exists(PORTRAITS_PATH):
+		return
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(PORTRAITS_PATH)) != OK \
+			or typeof(json.data) != TYPE_DICTIONARY:
+		load_errors.append("unparseable " + PORTRAITS_PATH)
+		return
+	var doc: Dictionary = json.data
+	_portraits = doc.get("portraits", doc)
+
+
+## Resolve a portrait path for QA/integrator; "" when none exists.
+func portrait_path_for(speaker: String, expression: String = "neutral") -> String:
+	if speaker == "" or speaker == "stage":
+		return ""
+	var expr := expression.strip_edges().to_lower()
+	if expr == "":
+		expr = "neutral"
+	var entry: Variant = _portraits.get(speaker, null)
+	if typeof(entry) == TYPE_STRING and String(entry) != "":
+		return _normalise_path(String(entry))
+	if typeof(entry) == TYPE_DICTIONARY:
+		var mapped: Dictionary = entry
+		# Manifest schema (data/portraits.json): expressions{expr:path}
+		# + default{path:...}; flat {expr:path} also accepted.
+		var expressions: Variant = mapped.get("expressions", {})
+		if typeof(expressions) == TYPE_DICTIONARY:
+			for key: String in [expr, "neutral"]:
+				if String((expressions as Dictionary).get(key, "")) != "":
+					return _normalise_path(String(expressions[key]))
+		var default_entry: Variant = mapped.get("default", "")
+		if typeof(default_entry) == TYPE_DICTIONARY \
+				and String((default_entry as Dictionary).get("path", "")) != "":
+			return _normalise_path(String(default_entry["path"]))
+		for key: String in [expr, "neutral", "default"]:
+			if typeof(mapped.get(key, "")) == TYPE_STRING \
+					and String(mapped.get(key, "")) != "":
+				return _normalise_path(String(mapped[key]))
+	for candidate: String in [
+			"res://assets/ui/portrait_%s.png" % speaker,
+			"res://assets/ui/%s_portrait_%s.png" % [speaker, expr],
+			"res://assets/ui/%s_portrait_neutral.png" % speaker]:
+		if ResourceLoader.exists(candidate):
+			return candidate
+	return ""
+
+
+func _normalise_path(path: String) -> String:
+	return path if path.begins_with("res://") else "res://" + path.lstrip("/")
+
+
+func _apply_portrait(line: Dictionary) -> void:
+	if _portrait_frame == null:
+		return
+	var speaker := String(line.get("speaker", "stage"))
+	var expression := String(line.get("expression",
+		line.get("portrait", line.get("emotion", "neutral"))))
+	var path := portrait_path_for(speaker, expression)
+	if path == "" or not ResourceLoader.exists(path):
+		_portrait_frame.visible = false
+		_portrait.texture = null
+		return
+	if not _portrait_cache.has(path):
+		_portrait_cache[path] = load(path) as Texture2D
+	_portrait.texture = _portrait_cache[path]
+	_portrait_frame.visible = _portrait.texture != null
 
 
 func _load_file(path: String, is_side: bool) -> bool:
@@ -89,7 +187,10 @@ func _load_file(path: String, is_side: bool) -> bool:
 		_side = doc
 	for seq_v: Variant in doc.get("sequences", []):
 		var seq: Dictionary = seq_v
-		_sequences[String(seq.get("id", ""))] = seq
+		var seq_id := String(seq.get("id", ""))
+		if seq_id == "" or _sequences.has(seq_id):
+			load_errors.append("duplicate/empty sequence id: " + seq_id)
+		_sequences[seq_id] = seq
 		for line_v: Variant in seq.get("lines", []):
 			var line: Dictionary = line_v
 			_lines_by_id[String(line.get("id", ""))] = line
@@ -156,8 +257,26 @@ func validate_data() -> Dictionary:
 			var nxt := String(line.get("next", ""))
 			if nxt != "" and nxt != END and not ids.has(nxt):
 				failures.append("next target missing: " + lid)
+	# Barks/journal are player text too: same speaking ledger 2/2
+	# (Tomas/Vey silent in Ch.1), same non-empty rule.
+	for key: String in ["barks", "journal"]:
+		for item_v: Variant in _side.get(key, []):
+			var item: Dictionary = item_v
+			if not SPEAKER_NAMES.has(String(item.get("speaker", ""))):
+				failures.append("speaker outside ledger 2/2: "
+					+ String(item.get("id", "")))
+			if String(item.get("text", "")).strip_edges() == "":
+				failures.append("empty text: " + String(item.get("id", "")))
+	# Second Bowl reward is codex + shared-table only: no gear/XP.
+	for item_v: Variant in _side.get("reward", []):
+		var kind := String((item_v as Dictionary).get("kind", "")).to_lower()
+		if not (kind.begins_with("codex") or kind.contains("world")):
+			failures.append("reward outside codex/shared-table: "
+				+ String((item_v as Dictionary).get("id", "")))
 	return {"ok": failures.is_empty(), "failures": failures,
-		"counts": {"sequences": _sequences.size(), "lines": line_count}}
+		"counts": {"sequences": _sequences.size(), "lines": line_count},
+		"portraits": {"elyra_neutral": portrait_path_for("elyra"),
+			"map_loaded": not _portraits.is_empty()}}
 
 
 # -------------------------------------------------------------- playback
@@ -171,6 +290,10 @@ func current_line_id() -> String:
 
 
 func start_sequence(sequence_id: String, start_line_id: String = "") -> bool:
+	if sequence_id in CONDITIONAL_SEQUENCES:
+		push_warning("DialogueBox: conditional bundle is start_line only: "
+			+ sequence_id)
+		return false
 	var seq := get_sequence(sequence_id)
 	if seq.is_empty():
 		push_warning("DialogueBox: unknown sequence " + sequence_id)
@@ -195,6 +318,11 @@ func start_line(line_id: String) -> bool:
 
 
 func _start(lines: Array, sequence_id: String, start_line_id: String) -> bool:
+	# Never overwrite a live sequence: its dialogue_finished (meal
+	# flag, delivery, reward) would never fire and the beat soft-locks.
+	if _active:
+		push_warning("DialogueBox: already active, refusing " + sequence_id)
+		return false
 	if _panel == null: # start_* called before _ready
 		load_data()
 		_build_ui()
@@ -227,6 +355,7 @@ func advance() -> void:
 	if _revealed < float(full.length()):
 		_revealed = float(full.length())
 		_text_label.visible_characters = -1
+		set_process(false)
 		return
 	_go_next(String(_current.get("next", "")))
 
@@ -254,6 +383,8 @@ func _show(line: Dictionary) -> void:
 	_current = line
 	_clear_choices()
 	if String(line.get("type", "")) == "choice":
+		set_process(false)
+		_portrait_frame.visible = false
 		_speaker_label.text = ""
 		_text_label.text = ""
 		_text_label.visible_characters = -1
@@ -274,6 +405,7 @@ func _show(line: Dictionary) -> void:
 		line_shown.emit(current_line_id(), "choice")
 		return
 	var speaker := String(line.get("speaker", "stage"))
+	_apply_portrait(line)
 	_speaker_label.text = String(SPEAKER_NAMES.get(speaker, speaker))
 	_text_label.text = String(line.get("text", ""))
 	# Stage directions read as narration: italic-look via dimmer colour.
@@ -281,6 +413,7 @@ func _show(line: Dictionary) -> void:
 		Color(0.82, 0.80, 0.90) if speaker == "stage" else Color.WHITE)
 	_revealed = 0.0
 	_text_label.visible_characters = 0
+	set_process(true)
 	_hint_label.text = "Tap / Enter  ▸"
 	line_shown.emit(current_line_id(), speaker)
 
@@ -294,6 +427,7 @@ func _on_choice(choice: Dictionary, option: Dictionary) -> void:
 
 
 func _finish(skipped: bool) -> void:
+	set_process(false)
 	_active = false
 	_panel.visible = false
 	_current = {}
@@ -309,6 +443,8 @@ func _process(delta: float) -> void:
 	if _revealed < float(full.length()):
 		_revealed = minf(_revealed + CHARS_PER_SECOND * delta, float(full.length()))
 		_text_label.visible_characters = int(_revealed)
+		if _revealed >= float(full.length()):
+			set_process(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -329,10 +465,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_panel.offset_left = 48.0
-	_panel.offset_right = -48.0
-	_panel.offset_top = -232.0
-	_panel.offset_bottom = -36.0
 	var box := StyleBoxFlat.new()
 	box.bg_color = Color(0.05, 0.04, 0.10, 0.92)
 	box.border_color = Color(1.0, 0.78, 0.28)
@@ -342,9 +474,33 @@ func _build_ui() -> void:
 	_panel.add_theme_stylebox_override("panel", box)
 	add_child(_panel)
 
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 16)
+	_panel.add_child(hbox)
+
+	_portrait_frame = PanelContainer.new()
+	var frame_box := StyleBoxFlat.new()
+	frame_box.bg_color = Color(0.08, 0.06, 0.14, 0.95)
+	frame_box.border_color = Color(1.0, 0.78, 0.28, 0.9)
+	frame_box.set_border_width_all(2)
+	frame_box.set_corner_radius_all(8)
+	frame_box.set_content_margin_all(6.0)
+	_portrait_frame.add_theme_stylebox_override("panel", frame_box)
+	_portrait_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_portrait_frame.visible = false
+	hbox.add_child(_portrait_frame)
+	_portrait = TextureRect.new()
+	_portrait.custom_minimum_size = Vector2(132.0, 132.0)
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_frame.add_child(_portrait)
+
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 6)
-	_panel.add_child(vbox)
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hbox.add_child(vbox)
 
 	var top := HBoxContainer.new()
 	vbox.add_child(top)
@@ -370,6 +526,8 @@ func _build_ui() -> void:
 	_hint_label = _make_label(18, Color(0.75, 0.72, 0.85))
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vbox.add_child(_hint_label)
+	if is_inside_tree():
+		_layout_panel()
 
 
 func _make_label(font_size: int, color: Color) -> Label:
@@ -386,6 +544,39 @@ func _clear_choices() -> void:
 	for child: Node in _choice_box.get_children():
 		_choice_box.remove_child(child)
 		child.queue_free()
+
+
+## Panel inside the display safe area (notch/punch-hole/home-bar
+## insets), recomputed on resize; touch-target minimums refreshed too
+## so a DPI/scale change cannot shrink Skip/choices below 64dp.
+func _layout_panel() -> void:
+	if _panel == null or not is_inside_tree():
+		return
+	var view := get_viewport().get_visible_rect().size
+	var safe := _safe_rect_units(view,
+		Vector2(DisplayServer.window_get_size()),
+		DisplayServer.get_display_safe_area())
+	_panel.offset_left = safe.position.x + 48.0
+	_panel.offset_right = -(view.x - (safe.position.x + safe.size.x) + 48.0)
+	_panel.offset_bottom = -(view.y - (safe.position.y + safe.size.y) + 36.0)
+	_panel.offset_top = _panel.offset_bottom - 220.0
+	if _skip_button != null:
+		_skip_button.custom_minimum_size = Vector2(_dp_units(96.0), _dp_units(64.0))
+	if _choice_box != null:
+		for child: Node in _choice_box.get_children():
+			(child as Button).custom_minimum_size.y = _dp_units(64.0)
+
+
+static func _safe_rect_units(view: Vector2, window_px: Vector2,
+		safe_px: Rect2i) -> Rect2:
+	var full := Rect2(Vector2.ZERO, view)
+	if safe_px.size.x <= 0 or safe_px.size.y <= 0 \
+			or window_px.x < 200.0 or window_px.y < 200.0:
+		return full
+	var scale := Vector2(view.x / window_px.x, view.y / window_px.y)
+	var rect := Rect2(Vector2(safe_px.position) * scale,
+		Vector2(safe_px.size) * scale).intersection(full)
+	return rect if rect.size.x > 100.0 and rect.size.y > 100.0 else full
 
 
 ## Viewport units for a dp length (>=64dp touch targets on any phone).

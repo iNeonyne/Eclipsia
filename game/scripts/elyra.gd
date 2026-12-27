@@ -15,9 +15,10 @@ extends CharacterBody2D
 ## buffer_action(), set_facing(), take_damage(), heal_full(), respawn(),
 ## cooldown_fraction().
 ##
-## STATUS: candidate. Gate 1A real = Dual Blades + Dawnbrand Arc; other
-## forms/skills/ultimates are spec-stubs in ShardForms, unlock-gated to
-## their canon chapters. Dash art is PROCEDURAL candidate (lean/stretch +
+## STATUS: candidate. Gate 1A real = Dual Blades + Dawnbrand Arc.
+## Forms run through CombatKit (extends ShardForms): Sword/Scythe/
+## ultimate behaviours are real logic, unlock-gated to their canon
+## chapters (Ch.2/Ch.4/Ch.8), not reachable in Chapter 1 play. Dash art is PROCEDURAL candidate (lean/stretch +
 ## afterimages over the 16-dir atlas): the Q4 dash sheet candidate
 ## (~/workspace/studio-prep/cycle3-cast/q4-dash/) was NOT imported — it is
 ## candidate-only pending independent QC, its own README flags weak dash
@@ -31,8 +32,11 @@ signal health_changed(current: float, maximum: float)
 signal died
 signal form_changed(form: int)
 signal switch_denied(reason: String)
+signal repair_energy_changed(energy: float, maximum: float)
+signal repaired(hp_restored: float, integrity_restored: float)
+signal clean_dodge
 
-const ShardFormsScene := preload("res://scripts/shard_forms.gd")
+const CombatKitScene := preload("res://scripts/combat/combat_kit.gd")
 const CameraRigScene := preload("res://scripts/camera_rig.gd")
 
 const MAX_HP := 100.0
@@ -55,6 +59,20 @@ const DASH_COOLDOWN := 1.2
 ## press, consumed on 60 Hz simulation ticks, kept alive through hitstop.
 const BUFFER_SECONDS := 0.200
 const BUFFER_FRAMES := 12 ## 12 physics frames at 60 Hz = 200 ms.
+## Repair energy (canon §3.3): dedicated pool, separate from HP,
+## crystal integrity, ultimate gauge and cooldowns. Earned from kills
+## and clean dodges; converter: spend 25 -> +18% max HP and +40
+## crystal integrity (canon tuning data). Hold-to-repair input/HUD
+## wiring is the integrator's; try_repair_convert() is the rule.
+const REPAIR_ENERGY_MAX := 100.0
+const REPAIR_COST := 25.0
+const REPAIR_HEAL_FRACTION := 0.18
+const REPAIR_INTEGRITY_GAIN := 40.0
+const CRYSTAL_INTEGRITY_MAX := 100.0
+const ULT_INTEGRITY_COST := 20.0 ## Body damage left by ultimate (§3.4).
+const REPAIR_GAIN_KILL := 12.0 ## Tuning data, not canon-fixed.
+const REPAIR_GAIN_BOSS_KILL := 40.0
+const REPAIR_GAIN_CLEAN_DODGE := 6.0
 const DIRECTIONS := 16
 const ATLAS_PATH := "res://assets/characters/elyra_atlas_16dir.png"
 const ATLAS_CELL := Vector2(96.0, 128.0) ## 16 rows x 5 cols.
@@ -71,7 +89,15 @@ const BUFFERED_ACTIONS: Array[StringName] = [
 ]
 
 var hp := MAX_HP
-var shield_hp := 0.0 ## Forgeheart Aegis stub pool (candidate).
+var repair_energy := 0.0
+var crystal_integrity := CRYSTAL_INTEGRITY_MAX
+## Forgeheart Aegis shield lives in CombatKit (absorb + burst on
+## break/expiry); this proxy keeps the old public read/write truthful.
+var shield_hp: float:
+	get:
+		return forms.shield_hp
+	set(value):
+		forms.shield_hp = maxf(0.0, value)
 var facing := Vector2.RIGHT ## Screen-space facing (unit vector).
 var facing_index := 0 ## 0..15, clockwise from east.
 var dash_cooldown_left := 0.0
@@ -93,7 +119,12 @@ var camera_enabled := true
 ## (and remove Main's camera). Pick ONE camera at integration.
 var force_camera_rig := false
 
-var forms: ShardForms = ShardFormsScene.new()
+var forms: CombatKit = CombatKitScene.new()
+## Sibling CorruptedRemnants auto-register as combat targets (soft
+## auto-aim, mark/pull/burn roster, kill/clean-dodge repair gains) so
+## Main needs no extra wiring; register_combat_target() stays public
+## for explicit integrator use. Set false to opt out (QA scenes).
+var auto_register_sibling_enemies := true
 var camera_rig: CameraRig = null
 
 ## Legacy cooldown views, proxied to ShardForms so HUD/autotest reads and
@@ -138,8 +169,12 @@ func _ready() -> void:
 			break
 	add_child(forms)
 	forms.facing = facing
+	forms.owner_max_hp = MAX_HP
 	forms.strike_requested.connect(_on_forms_strike)
 	forms.skill_used.connect(_on_forms_skill_used)
+	forms.movement_requested.connect(_on_forms_movement)
+	if auto_register_sibling_enemies:
+		call_deferred("_scan_for_combat_targets")
 	forms.form_changed.connect(func(form: int) -> void: form_changed.emit(form))
 	forms.switch_denied.connect(func(reason: String) -> void: switch_denied.emit(reason))
 	if camera_enabled:
@@ -313,6 +348,8 @@ func _soft_aim(radius: float) -> void:
 	for candidate: Node2D in aim_candidates:
 		if not is_instance_valid(candidate):
 			continue
+		if candidate.get("hp") != null and float(candidate.get("hp")) <= 0.0:
+			continue ## Dead enemies never attract aim.
 		var to_candidate := candidate.global_position - global_position
 		var distance := to_candidate.length()
 		if distance < 24.0 or distance > best_distance:
@@ -342,7 +379,7 @@ func _perform_skill(slot: int) -> bool:
 func _perform_ultimate() -> bool:
 	if is_dashing:
 		return false
-	var self_damage := forms.try_ultimate(MAX_HP)
+	var self_damage := forms.try_ultimate(MAX_HP, hp)
 	if self_damage < 0.0:
 		return true ## Cannot fire (locked/gauge): consume, do not retry.
 	# Self-damage floor: never below 1 HP, never lethal (§3.4/§27).
@@ -350,6 +387,9 @@ func _perform_ultimate() -> bool:
 		hp = maxf(1.0, hp - self_damage)
 		_hurt_flash_left = 0.25
 		health_changed.emit(hp, MAX_HP)
+	# Visible body/crystal damage remains after the ultimate (§3.4);
+	# repair energy is how it is fixed. Integrity itself never kills.
+	crystal_integrity = maxf(0.0, crystal_integrity - ULT_INTEGRITY_COST)
 	return true
 
 
@@ -363,11 +403,100 @@ func _on_forms_strike(is_skill: bool, radius: float, arc_degrees: float,
 		attack_performed.emit(global_position, facing, radius, arc_degrees, damage)
 
 
-func _on_forms_skill_used(_form: int, _slot: int, skill_id: StringName) -> void:
-	# Forgeheart Aegis stub (candidate): 14% max-HP shield (§27.3). Burst
-	# on break/expiry is not implemented yet.
-	if skill_id == &"forgeheart_aegis":
-		shield_hp = MAX_HP * 0.14
+func _on_forms_skill_used(_form: int, _slot: int, _skill_id: StringName) -> void:
+	pass ## Shield/mark/pull/burn are CombatKit-internal now (§27.3).
+
+
+## Twinfall Cross dash-through etc.: displacement with NO i-frames
+## unless the kit explicitly grants them (Twinfall never does).
+func _on_forms_movement(displacement: Vector2, grants_iframes: bool) -> void:
+	position = (position + displacement).clamp(
+		bounds.position, bounds.position + bounds.size)
+	if grants_iframes:
+		iframe_left = maxf(iframe_left, DASH_IFRAMES)
+	reset_physics_interpolation()
+
+
+## Element of the last strike emission, for enemy weakness/resistance
+## (integrator: e.take_damage(damage, elyra.last_strike_element())).
+func last_strike_element() -> StringName:
+	return forms.last_strike_element
+
+
+# --- Combat targets / repair energy -----------------------------------
+
+func register_combat_target(target: Node2D) -> void:
+	if target == null or target == self:
+		return
+	if target not in aim_candidates:
+		aim_candidates.append(target)
+	forms.register_target(target)
+	if target.has_signal("died") and not target.died.is_connected(
+			_on_combat_target_died):
+		target.died.connect(_on_combat_target_died.bind(target))
+	if target.has_signal("strike_evaded") and not target.strike_evaded.is_connected(
+			_on_clean_dodge):
+		target.strike_evaded.connect(_on_clean_dodge)
+
+
+func unregister_combat_target(target: Node2D) -> void:
+	aim_candidates.erase(target)
+	forms.unregister_target(target)
+
+
+func _scan_for_combat_targets() -> void:
+	var parent := get_parent()
+	if parent == null:
+		return
+	for sibling: Node in parent.get_children():
+		if sibling is CorruptedRemnant:
+			register_combat_target(sibling)
+	if not parent.child_entered_tree.is_connected(_on_sibling_entered):
+		parent.child_entered_tree.connect(_on_sibling_entered)
+
+
+func _on_sibling_entered(node: Node) -> void:
+	if auto_register_sibling_enemies and node is CorruptedRemnant:
+		register_combat_target(node)
+
+
+func _on_combat_target_died(target: Node2D) -> void:
+	forms.notify_target_died(target) ## Pale Harvest mark explosion.
+	gain_repair_energy(REPAIR_GAIN_BOSS_KILL
+		if bool(target.get("is_boss")) else REPAIR_GAIN_KILL)
+	# Node stays registered: Main revives the same remnant on respawn.
+
+
+func _on_clean_dodge() -> void:
+	gain_repair_energy(REPAIR_GAIN_CLEAN_DODGE)
+	clean_dodge.emit()
+
+
+func gain_repair_energy(amount: float) -> void:
+	var before := repair_energy
+	repair_energy = clampf(repair_energy + amount, 0.0, REPAIR_ENERGY_MAX)
+	if repair_energy != before:
+		repair_energy_changed.emit(repair_energy, REPAIR_ENERGY_MAX)
+
+
+## Repair converter (canon §3.3): spend 25 repair energy to restore
+## 18% max HP and 40 crystal integrity, between sanctuaries. Refuses
+## (spending nothing) when energy is short or both pools are full.
+func try_repair_convert() -> bool:
+	if hp <= 0.0 or repair_energy < REPAIR_COST:
+		return false
+	if hp >= MAX_HP and crystal_integrity >= CRYSTAL_INTEGRITY_MAX:
+		return false
+	repair_energy -= REPAIR_COST
+	repair_energy_changed.emit(repair_energy, REPAIR_ENERGY_MAX)
+	var hp_before := hp
+	var integrity_before := crystal_integrity
+	hp = minf(MAX_HP, hp + MAX_HP * REPAIR_HEAL_FRACTION)
+	crystal_integrity = minf(CRYSTAL_INTEGRITY_MAX,
+		crystal_integrity + REPAIR_INTEGRITY_GAIN)
+	health_changed.emit(hp, MAX_HP)
+	repaired.emit(hp - hp_before, crystal_integrity - integrity_before)
+	return true
 
 
 func _perform_dash(move_input: Vector2) -> void:
@@ -385,11 +514,8 @@ func _perform_dash(move_input: Vector2) -> void:
 func take_damage(amount: float) -> bool:
 	if hp <= 0.0 or iframe_left > 0.0:
 		return false
-	var remaining := amount
-	if shield_hp > 0.0:
-		var absorbed := minf(shield_hp, remaining)
-		shield_hp -= absorbed
-		remaining -= absorbed
+	# CombatKit shield absorbs first; breaking it fires the burst.
+	var remaining := forms.absorb_damage(amount)
 	if remaining > 0.0:
 		hp = maxf(0.0, hp - remaining)
 	_hurt_flash_left = 0.25
@@ -400,7 +526,9 @@ func take_damage(amount: float) -> bool:
 
 
 func heal_full() -> void:
+	## Sanctuary rest fully heals AND repairs (canon §3.3).
 	hp = MAX_HP
+	crystal_integrity = CRYSTAL_INTEGRITY_MAX
 	health_changed.emit(hp, MAX_HP)
 
 
@@ -424,11 +552,18 @@ func cooldown_fraction(action: StringName) -> float:
 		&"dash":
 			return 1.0 - dash_cooldown_left / DASH_COOLDOWN
 		&"skill_dawnbrand":
+			# Locked until sanctuary resonance: never reads as ready.
+			if not forms.is_dawnbrand_unlocked():
+				return 0.0
 			return 1.0 - skill_cooldown_left / SKILL_COOLDOWN
 		&"skill_2":
+			if not forms.is_skill_unlocked(forms.current_form, 1):
+				return 0.0
 			var skill2: Dictionary = forms.form_data()["skills"][1]
 			return 1.0 - forms.skill_cooldown_left(forms.current_form, 1) / float(skill2["cooldown"])
 		&"skill_3":
+			if not forms.is_skill_unlocked(forms.current_form, 2):
+				return 0.0
 			var skill3: Dictionary = forms.form_data()["skills"][2]
 			return 1.0 - forms.skill_cooldown_left(forms.current_form, 2) / float(skill3["cooldown"])
 		&"form_switch":
@@ -493,8 +628,6 @@ func _draw_body(offset: Vector2, row: int, col: int, tint: Color, stretch: float
 		draw_texture_rect(_sprite,
 			Rect2(offset + Vector2(-draw_size.x * 0.5, -draw_size.y), draw_size),
 			false, tint)
-	else:
-		_draw_placeholder_body(offset, tint)
 
 
 func _spawn_dash_ghost() -> void:
@@ -505,27 +638,6 @@ func _spawn_dash_ghost() -> void:
 	if _dash_ghosts.size() > 8:
 		_dash_ghosts.pop_front()
 
-
-func _draw_placeholder_body(offset: Vector2, tint: Color) -> void:
-	# Fallback only if no atlas/sprite loads. Elyra C hood-off palette:
-	# black cloak/armour, purple scarf/lining only, gold halo, red eyes.
-	var bob := sin(_walk_phase) * 2.0 if velocity.length() > 10.0 else 0.0
-	var lean := facing.x * 3.0
-	var cloth := Color(0.09, 0.08, 0.13) * tint
-	var lining := Color(0.45, 0.22, 0.8)
-	var gold := Color(1.0, 0.78, 0.28)
-	draw_colored_polygon(PackedVector2Array([
-		offset + Vector2(-15.0 + lean, 0.0), offset + Vector2(15.0 + lean, 0.0),
-		offset + Vector2(10.0 + lean, -46.0 + bob), offset + Vector2(-10.0 + lean, -46.0 + bob),
-	]), cloth)
-	draw_line(offset + Vector2(-15.0 + lean, 0.0), offset + Vector2(-10.0 + lean, -46.0 + bob), lining, 3.0)
-	draw_line(offset + Vector2(15.0 + lean, 0.0), offset + Vector2(10.0 + lean, -46.0 + bob), lining, 3.0)
-	draw_circle(offset + Vector2(lean, -56.0 + bob), 10.0, Color(0.96, 0.88, 0.8))
-	draw_arc(offset + Vector2(lean, -58.0 + bob), 10.0, PI, TAU, 16, Color(0.97, 0.97, 1.0), 6.0)
-	draw_arc(offset + Vector2(lean, -68.0 + bob), 13.0, 0.15 * PI, 0.85 * PI, 24, gold, 3.0)
-	var eye_offset := facing * 4.0
-	draw_circle(offset + Vector2(lean - 3.5, -55.0 + bob) + eye_offset, 1.8, Color(1.0, 0.35, 0.3))
-	draw_circle(offset + Vector2(lean + 3.5, -55.0 + bob) + eye_offset, 1.8, Color(1.0, 0.35, 0.3))
 
 
 func _draw_arc_sector(radius: float, arc_degrees: float, color: Color) -> void:

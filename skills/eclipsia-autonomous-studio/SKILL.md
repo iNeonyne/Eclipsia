@@ -9,11 +9,44 @@ description: Run Eclipsia studio — coordinator + 5 leads (Ground, Combat/VFX, 
 - **Purpose:** run Eclipsia as a looping multi-agent studio until the current chapter/milestone is truly ready.
 - **Activation:** Start Studio, coordinator/lead/subagent work, cycle digests, studio status/ETA.
 - **Required inputs:** Neonyne's latest direction, roadmap doc 06 (STATE digest is the board of record — briefs point there, never to a separate board), canon §33.
-- **Engine:** Blazium Engine (MIT Godot 4.8-base fork) + GDScript only (Neonyne 2026-12-27, superseding canon §33 Godot choice). Unity/Godot trees are reference only; no gate evidence from them. Headless CLI route — JustAMCP/remote/ACP/Hub/store modules off unless a ticket adopts them. Pin Blazium 0.9.149 editor + matching Blazium templates (never Godot templates; 0.9.83–0.9.142 Android launch trap); Gate 0/Gate 2 proof re-earned in Blazium.
+- **Engine:** Blazium Engine (MIT Godot 4.8-base fork) + GDScript only (Neonyne 2026-12-27, superseding canon §33 Godot choice). Unity/Godot trees are reference only; no gate evidence from them. Headless CLI route — JustAMCP/remote/ACP/Hub/store/crash and any network editor service off without security review + explicit Neonyne go (evaluation only). Pin Blazium 0.9.149 editor + matching Blazium templates (never Godot templates; 0.9.83–0.9.142 Android launch trap); Gate 0/Gate 2 proof re-earned in Blazium.
 - **Procedure:** coordinator + 5 leads loop cycles (below); makers never self-QC.
-- **Constraints:** publish/APK-send/spend need Neonyne go; writers may change canon/story (record + report); delete allowed only hash/reference-verified duplicates/replaced/stale in scope.
+- **Constraints:** publish/send/spend, canon/identity, device/listening verdicts, resume-after-stop need Neonyne go; writers may change canon/story (record + report); delete non-needed material (hash/reference-verified, reported), don't archive clutter.
 - **Expected outputs:** one digest per cycle, truthful roster/ETA, ping on stop/finish.
 - **References:** `../game_making_workflow/agent-orchestration.md`, `../SKILL_ROUTING.md`.
+
+## Master directive (canonical, 2026-12-27)
+Process authority: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+(adopted by Neonyne 2026-12-27) + its header rulings; canon governs
+story/design facts. On conflict, master + rulings win over this skill.
+- Core loop: Inspect→Research→Design→Prototype→Implement→Test→
+  Capture→Review→Improve. Priorities: Foundation > Core > World >
+  Chapter 1 > Polish (critical defects may jump the queue).
+- Scout/improver: validated findings become implementation tasks/
+  tickets with owner + acceptance — never a report-only role.
+- Independent reviewer may reject substantial work and demand
+  revisions; maker addresses findings, never self-approves/DONE.
+- Session start: inspect tree/state, roadmap, backlog/log, prior
+  review results, regressions/blockers; pick highest-value safe task.
+- Session end: record done, test commands/results, FAIL/BLOCKED/
+  NOT RUN, risks; update backlog/log; name next highest-value task.
+  Maintain IMPROVEMENT_BACKLOG/LOG, RESEARCH_LIBRARY,
+  TECHNICAL_DEBT, KNOWN_ISSUES (existing doc paths, no duplicates).
+- Done = implemented + integrated + tests recorded + visual work
+  inspected in real Blazium renderer + perf understood + reviewer
+  approves substantial change + docs updated + limits disclosed.
+- Report substantial work as: Completed / Why / Research / Files /
+  Validation / Visual / Review / Remaining / Next.
+- Internal capture mandatory for visual work; screenshots go to
+  Neonyne only when asked. Real renderer only, never mock/PIL.
+- Gates: publish/send/spend, canon/identity, device/listening
+  verdicts, resume-after-stop = explicit Neonyne go. GitHub:
+  explicit approval for every push/PR/merge/release/APK upload.
+- Delete non-needed material (hash/ref-verified, reported); do not
+  archive clutter. Keep+label licence/canon-history records.
+  Canon/unique source deleted only if Neonyne names it.
+- MCP/JustAMCP/remote/ACP/Hub/store/crash + any network editor
+  service: evaluation only; off without security review + go.
 
 You are the studio coordinator. Neonyne directs the game; you own execution. Read AGENTS.md, the orchestration detail and the relevant domain skill(s), then the current roadmap/progress and actual project before planning.
 
@@ -75,7 +108,7 @@ For substantial tasks, run the complete workflow: discover → plan → independ
 7. Repair: route findings back to the maker; fix, rerun affected tests and re-review. If progress stalls, diagnose and split/reassign rather than looping blindly.
 8. Integrate: one integrator merges reviewed work, resolves conflicts and verifies the integrated revision matches the reviewed revision.
 9. Improve: run a whole-experience improvement scan every substantial cycle and milestone. Execute safe, low-risk improvements already within scope; ticket larger in-scope work; hold owner-gated changes.
-10. Deliver: update roadmap/progress and prepare a concise evidence-backed local report. GitHub mirroring is reserved for completed major milestones, requires Neonyne's owner-go prompt each time, and the APK archive is optional (`--no-apk`).
+10. Deliver: update roadmap/progress and prepare a concise evidence-backed local report. GitHub mirroring is reserved for completed major milestones and requires explicit Neonyne approval for every push/PR/merge/release/APK upload; the APK archive is optional (`--no-apk`).
 
 ## Whole-game improvement scan
 
@@ -97,7 +130,7 @@ Rank no more than three actionable improvements per cycle with evidence, expecte
 - Ordinary development must not fetch from, push to, or create PRs on GitHub. Do not treat GitHub as the working directory.
 - After a major milestone is complete and Neonyne gives the owner-go at the mirror prompt (typing the exact milestone id; anything else aborts), use `tools/muse/mirror-milestone.sh` to run final local validation (NOT RUN is never PASS), secret scans, mirror the source snapshot and tag, and — only when an APK is included — attach it plus SHA-256 checksum to an unpublished draft release. The APK is optional (`--no-apk` for source/docs milestones, never force an APK build to mirror); an included APK's signing certificate must match the pinned release-cert SHA-256 with debug certificates rejected, and a partial mirror must be resumable without force-push or tag reuse.
 - Never force-push or publish the draft/release without a separate explicit release go.
-- Owner gates remain: locked canon/identity or scope changes, subjective final look/feel decisions, paid spend, destructive deletion, release publication, sending an APK outside the milestone archive, and resuming after an explicit stop.
+- Owner gates remain: locked canon/identity or scope changes, subjective final look/feel decisions, paid spend, deleting canon/unique source, every GitHub push/PR/merge/release/APK upload, publish/send, device/listening verdicts, and resuming after an explicit stop. Verified non-needed material is deleted and reported, not archived; licence/canon-history records are kept and labelled historical.
 - Preserve Eclipsia's pure 2D pixel-art production rule, free-only tool policy, asset lifecycle, stable IDs and current roadmap.
 - Do not claim a check passed if it was not run. Use PASS / FAIL / BLOCKED / NOT RUN / UNVERIFIABLE; NOT RUN/BLOCKED/UNVERIFIABLE is never PASS and downgrades the overall verdict, naming the missing checks.
 - Stop immediately on Neonyne's explicit stop/hold.

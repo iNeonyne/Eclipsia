@@ -2,6 +2,8 @@
 
 Activate only relevant skills. Add `game_making_workflow` when work is ticketed/parallel/reviewed/released (not for a pure design question); when both fit, process before domain. For an Eclipsia task using Muse, load `eclipsia-autonomous-studio` as the execution contract. For an Eclipsia APK also add `eclipsia_game_dev` (budgets/procedure refs); Eclipsia production is Blazium Engine (Godot 4.8-base fork) + GDScript (Neonyne 2026-12-27, superseding canon §33 Godot choice); Unity/Godot material is reference only and must not route into production briefs. Symptom index: `INDEX.md`.
 
+Master directive (Eclipsia process authority): `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (Neonyne, 2026-12-27) + header rulings — loop Inspect→Research→Design→Prototype→Implement→Test→Capture→Review→Improve, priorities Foundation>Core>World>Chapter 1>Polish, scout→tasks not reports, reviewer may reject, session start/end + Completed/Why/Research/Files/Validation/Visual/Review/Remaining/Next reporting (studio/workflow own detail).
+
 | Task | Skills |
 |---|---|
 | Muse Code/autonomous studio/subagents/workflows | `eclipsia-autonomous-studio` + `game_making_workflow` |

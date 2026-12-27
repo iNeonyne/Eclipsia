@@ -1,5 +1,45 @@
 # Eclipsia — Technical Design (Blazium Engine + GDScript)
 
+> **Master directive pointer (2026-12-27):** the canonical primary
+> directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it
+> before Eclipsia work. Priorities (master §16): Foundation > Core
+> gameplay > World construction > Chapter 1 > Polish. Validation is
+> reported honestly as `PASS` / `FAIL` / `NOT RUN` / `BLOCKED`.
+> Improvement system (master §10): `IMPROVEMENT_BACKLOG.md`,
+> `IMPROVEMENT_LOG.md`, `RESEARCH_LIBRARY.md`, `TECHNICAL_DEBT.md`,
+> `KNOWN_ISSUES.md` in `~/workspace/Eclipsia-Godot/docs/`.
+> `~/workspace/ruinlight-design/gdd-canon.md` remains story/design
+> truth and wins on story/design conflict (incl. canon §32
+> shard-identity law over master §7 generalities).
+>
+> **Superseded where they conflict with the master directive**
+> (labelled, not rewritten — lore/story content below is unchanged):
+> Unity / stock-Godot as production engine or build route (history
+> only; the `05_TECHNICAL_DESIGN_UNITY.md` filename is legacy);
+> hourly/routine GitHub upload and any standing pre-approval to push
+> (now: local source of truth, GitHub `iNeonyne/Eclipsia` milestone
+> mirror only, explicit Neonyne approval for **every**
+> push/PR/merge/release/APK upload/distribution, never force-push);
+> screenshot cadence to Neonyne (now: internal capture/inspection in
+> the real Blazium renderer is mandatory for visual work, screenshots
+> sent to Neonyne **only when Neonyne asks**, never mock/PIL/concept
+> substitutes); archive-instead-of-delete for non-needed material
+> (now: delete non-needed, hash/reference-verified and reported;
+> licence-provenance/canon-history records kept labelled historical;
+> canon/unique source never deleted unless Neonyne names it);
+> 256 PPU as a literal Unity setting (now: visual-density intent
+> translated into Blazium texture resolution/sprite scale/camera
+> zoom/pixel density); linear-with-branches structure (open world,
+> canon §30). Standing gates unchanged: publish/send/spend,
+> canon/identity, listening/device verdicts and resume-after-stop
+> need Neonyne's explicit go; asset-final = independent QC, makers
+> never self-QC; Chapter 1 fully made before later chapters.
+> Master §4 lore-doc names are mapped to existing canon/handoff docs
+> in the pointer table in the handoff `README.md` — do not create
+> duplicate LORE/WORLD_HISTORY/etc. files.
+
+
 > **Engine change (Neonyne, 2026-12-27; canon §34): production is
 > Blazium Engine 0.9.149 + GDScript** (`~/workspace/Eclipsia-Godot`,
 > legacy folder name), superseding the same-day Godot 4.8 decision
@@ -286,12 +326,15 @@ Balance/formulas are data; undecided curves are marked placeholder data.
 
 Canon rules enforced by data/validation:
 
-- Exactly 3 normal skills + 1 ultimate; each skill one immutable element and
-  automatic crystal form; no manual switching, element swapping, fourth slot,
-  conventional weapon/armor rewards, or gear stats.
-- **Working-canon proposal (§22):** 8 elements (Radiance, Verdance, Tide,
-  Stone, Ember, Storm, Frost, Void); Dawnbrand Arc/Radiance Ch.1, Cinder
-  Halo/Ember Ch.2, Umbral Lance/Void Ch.4, Eclipse Requiem ultimate Ch.9;
+- Exactly 3 normal skills + 1 ultimate per form; each skill one immutable
+  element. The Form button cycles unlocked forms (Dual Blades/Sword/Scythe;
+  0.35 s shard-travel morph, 1.0 s switch cooldown, no i-frames, gdd
+  §27/§32.2); no element swapping, fourth slot, conventional weapon/armor
+  rewards, or gear stats.
+- **Canon (§27/§32; element list §22):** 8 elements (Radiance, Verdance,
+  Tide, Stone, Ember, Storm, Frost, Void); Dawnbrand Arc/Radiance Ch.1,
+  Cinder Halo/Ember Ch.2, Umbral Lance/Void Ch.4, Eclipse Requiem form
+  ultimates Ch.8;
   six major abilities. Corruption is confirmed not an element.
 - Combo routes are authored skill sequences only, displayed in skill trees;
   optional-boss abilities integrate as combo finishers/major-ability
@@ -339,7 +382,8 @@ Canon rules enforced by data/validation:
 - Chapters follow one fixed authored story-flag spine with no branching
   main-story graph; chapter count/structure is flexible (Neonyne,
   2026-12-26) — the 12-chapter/3-arc plan (gdd §23–§24) is the working outline, not a hard
-  limit, and chapter numbers may shift. Region unlocks, skill/memory grants, boss/sanctuary/
+  limit, and chapter numbers may shift. Main-quest/story-lock progression
+  (gdd §30 soft gating, not region unlocks), skill/memory grants, boss/sanctuary/
   dungeon/map references must resolve and be reachable in order.
 
 ## Systems boundaries (current slice and full game)
@@ -352,8 +396,11 @@ Canon rules enforced by data/validation:
   recovery; ultimate cancels skill recovery only), hitstop that freezes
   local clocks while the input buffer keeps filling.
 - Skills: exactly 3 normal skills + 1 ultimate, each with a **permanently
-  fixed element**; activation auto-transforms the crystal weapon form —
-  form switching is the Form-button morph (gdd-canon §27); there is no element swapping. Cooldowns
+  fixed element**; activation executes inside the current form, its shards
+  visibly assembling/travelling per gdd-canon §32 — form switching is the
+  player-pressed Form-button morph (0.35 s travel, 1.0 s switch cooldown,
+  §27/§32.2), never an automatic per-skill transform; there is no element
+  swapping. Cooldowns
   are individual timers.
 - Resources, kept independent in data, UI, save, and balance: (1) individual
   skill cooldowns, (2) crystal repair energy, (3) ultimate gauge.
@@ -383,7 +430,9 @@ Canon rules enforced by data/validation:
   only at sanctuaries. Major memories permanently grant ~5–7 abilities;
   minor memories are lore. Ultimate upgrades are separate (duration,
   effectiveness, reduced self-damage).
-- World: five regions unlock gradually through story; the Exodus spoke/ring
+- World: five regions in one connected open world (gdd §30 — diegetic
+  soft gating, no sequential region unlock; main-quest chain in authored
+  order); the Exodus spoke/ring
   road graph (above) plus natural routes/dangerous shortcuts; physical
   travel primary, discovered-sanctuary fast travel supplement. Regional
   visible-change state (cleansing, Ashkar's death cooling forges/hearths,

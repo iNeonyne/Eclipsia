@@ -5,11 +5,17 @@
 > line, latest stable 2026-12-26), superseding same-day Godot 4.8
 > (§33) and Unity. No account/royalty; `--headless` automation.
 > Android export requires **matching Blazium templates — never
-> Godot templates**. `project.godot` opens unchanged;
-> `project.blazium` conversion is a toolchain step. Blazium
-> editor/templates/export proof is **NOT RUN** (engine not
-> downloaded in the docs ticket); Gate 1A 0/2, Chapter 1 not ready,
-> device NOT RUN. The Godot 4.8 readiness detail below is retained
+> Godot templates**. `project.godot` opens unchanged; no
+> `project.blazium` on disk yet (conversion is a toolchain step).
+> Blazium 0.9.149 editor + matching templates are now installed
+> (`~/workspace/tools/blazium/`, verified on disk 2026-12-27;
+> import/Autowork/capture PASS per `BLAZIUM-FEATURES.md`), but
+> Android **export (BUILT) proof and device proof are NOT RUN**
+> until a ticket records them; Gate 1A 0/2, Chapter 1 not ready,
+> device/visual `NOT RUN`. Art production is paused (Neonyne,
+> 2026-12-27) until the style is fixed; the former strictly-final
+> 10 HD props are demoted for style mismatch — strictly-final is
+> **0 pending independent re-QC** (see `KNOWN_ISSUES.md` KI-09/KI-11). The Godot 4.8 readiness detail below is retained
 > as labelled history/provenance only — do not follow its Godot
 > editor/template commands for production.
 

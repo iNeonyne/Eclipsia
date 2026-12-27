@@ -4,7 +4,7 @@
  "chapter": 1,
  "play_window": "ch1",
  "text_only": true,
- "status": "candidate",
+ "status": "candidate (Second Bowl defect fix; independent QC owed)",
  "quest_id": "sq_west_second_bowl",
  "title_accept": "Alba's Pot",
  "title_complete": "The Second Bowl",
@@ -28,7 +28,7 @@
    "abandoned",
    "complete"
   ],
-  "objective_index": "0-4",
+  "objective_index": "DERIVED coarse phase only (0 pot,1 deliveries either order,3 cart,4 sit); delivered_* authoritative",
   "delivered_millow": "bool",
   "delivered_ford": "bool",
   "cart_home": "bool",
@@ -37,9 +37,23 @@
    "carried",
    "returned"
   ],
-  "completion_flag": "state_sq_west_second_bowl_complete"
+  "completion_flag": "state_sq_west_second_bowl_complete (mirror of state==complete, synced by SaveGame)",
+  "reward_granted": "bool, once-only guard",
+  "journal_unlocked": "save-level id list, persists past ch1 close",
+  "codex_unlocked": "save-level id list; unlocked readable later, locked cannot unlock late (s31.3)"
  },
- "reward_rule": "knowledge + world change only; granted once on complete scene end",
+ "reward_rule": {
+  "kind": "knowledge+world change only",
+  "granted": "once, on sq_second_bowl_complete finish (incl. skip after sit interact)",
+  "guard": "quest.reward_granted; repeat finish is a no-op",
+  "codex_id": "codex_west_alba_soup",
+  "journal_ids": [
+   "jrnl_sq_west_second_bowl_title_complete",
+   "jrnl_sq_west_second_bowl_complete"
+  ],
+  "world_flag": "flag_shared_table_set",
+  "retirement": "never grants in ch2+ (play_window ch1)"
+ },
  "sequences": [
   {
    "id": "sq_second_bowl_offer",
@@ -48,47 +62,56 @@
     {
      "id": "dlg_sq_west_second_bowl_offer_01",
      "speaker": "alba",
-     "text": "Hands cold again, child? Sit a moment."
+     "text": "Hands cold again, child? Sit a moment.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_02",
      "speaker": "elyra",
-     "text": "I ate here. I remember."
+     "text": "I ate here. I remember.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_03",
      "speaker": "alba",
-     "text": "Good. Then carry this pot for me."
+     "text": "Good. Then carry this pot for me.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_04",
      "speaker": "alba",
-     "text": "Cart's stuck at the ford again."
+     "text": "Cart's stuck at the ford again.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_05",
      "speaker": "alba",
-     "text": "Millow repairers miss supper. Trader too."
+     "text": "Millow repairers miss supper. Trader too.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_06",
      "speaker": "alba",
-     "text": "Road's rough past the stones, child."
+     "text": "Road's rough past the stones, child.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_07",
      "speaker": "alba",
-     "text": "You cross it easier than I can."
+     "text": "You cross it easier than I can.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_08",
      "speaker": "elyra",
-     "text": "Two bowls. Then we push the cart home."
+     "text": "Two bowls. Then we push the cart home.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_offer_09",
      "speaker": "alba",
-     "text": "That's it. Mind the pot stays level."
+     "text": "That's it. Mind the pot stays level.",
+     "play_window": "ch1"
     },
     {
      "id": "sq_second_bowl_offer_choice",
@@ -102,7 +125,8 @@
        "sets": {
         "quest_state": "active",
         "objective_index": 0
-       }
+       },
+       "play_window": "ch1"
       },
       {
        "id": "dlg_sq_west_second_bowl_choice_defer",
@@ -111,22 +135,28 @@
        "next": "dlg_sq_west_second_bowl_defer_01",
        "sets": {
         "quest_state": "offered"
-       }
+       },
+       "play_window": "ch1"
       }
-     ]
+     ],
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_accept_01",
      "speaker": "alba",
      "text": "Knew you would. Pot's by the fire.",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_defer_01",
      "speaker": "alba",
-     "text": "Soup keeps, child. So does the asking."
+     "text": "Soup keeps, child. So does the asking.",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "skip_policy": "skip_as_defer_never_strands"
   },
   {
    "id": "sq_second_bowl_progress",
@@ -137,51 +167,62 @@
      "speaker": "alba",
      "text": "Pot's still warm, child. Two doors waiting.",
      "when": "offered, talk again",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_00a",
      "speaker": "alba",
      "text": "Level, child. Soup first, questions after.",
      "when": "active, no delivery, pot carried",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_00b",
      "speaker": "alba",
      "text": "Pot's by the fire when you're ready.",
      "when": "active, no delivery, pot in kitchen",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_01a",
      "speaker": "alba",
      "text": "One door fed. One still waiting, child.",
      "when": "one delivery done",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_01b",
      "speaker": "elyra",
      "text": "The pot is lighter. I will finish.",
      "when": "one delivery done, reply",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_02a",
      "speaker": "alba",
      "text": "Both fed. Cart next, if the wheel held.",
      "when": "both done, cart not home",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_prog_03a",
      "speaker": "alba",
      "text": "Table's set, child. Your bowl too.",
      "when": "cart home, not yet sat",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "conditional": true,
+   "play_mode": "start_line_only",
+   "selector": "SecondBowlQuest.select_progress_line()"
   },
   {
    "id": "sq_second_bowl_millow",
@@ -190,34 +231,45 @@
     {
      "id": "dlg_sq_west_second_bowl_millow_01",
      "speaker": "repairer",
-     "text": "Mind the step. Hinge is new."
+     "text": "Mind the step. Hinge is new.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_millow_02",
      "speaker": "elyra",
-     "text": "Alba sent soup. It is still warm."
+     "text": "Alba sent soup. It is still warm.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_millow_03",
      "speaker": "repairer",
-     "text": "Alba remembers everyone. Come in, then."
+     "text": "Alba remembers everyone. Come in, then.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_millow_04",
      "speaker": "repairer",
-     "text": "Bowl first. Names after, if you like."
+     "text": "Bowl first. Names after, if you like.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_millow_05",
      "speaker": "elyra",
-     "text": "Elyra. Alba sent me to two doors."
+     "text": "Elyra. Alba sent me to two doors.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_millow_06",
      "speaker": "repairer",
-     "text": "Wheel again. Eating first, with that one."
+     "text": "Wheel again. Eating first, with that one.",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "on_finish_sets": {
+    "delivered_millow": true
+   },
+   "skip_policy": "apply_on_finish_even_if_skipped"
   },
   {
    "id": "sq_second_bowl_ford",
@@ -226,29 +278,39 @@
     {
      "id": "dlg_sq_west_second_bowl_ford_01",
      "speaker": "trader",
-     "text": "Cart's stuck, friend. Ford's shallow, though."
+     "text": "Cart's stuck, friend. Ford's shallow, though.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_ford_02",
      "speaker": "elyra",
-     "text": "Alba sent soup. For you."
+     "text": "Alba sent soup. For you.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_ford_03",
      "speaker": "trader",
-     "text": "Then Alba's road is never shut. Sit."
+     "text": "Then Alba's road is never shut. Sit.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_ford_04",
      "speaker": "elyra",
-     "text": "The cart. Can it move tonight?"
+     "text": "The cart. Can it move tonight?",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_ford_05",
      "speaker": "trader",
-     "text": "Eating first. Wheel after. Then we push."
+     "text": "Eating first. Wheel after. Then we push.",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "on_finish_sets": {
+    "delivered_ford": true
+   },
+   "skip_policy": "apply_on_finish_even_if_skipped"
   },
   {
    "id": "sq_second_bowl_cart",
@@ -258,21 +320,29 @@
      "id": "dlg_sq_west_second_bowl_cart_01",
      "speaker": "trader",
      "text": "Shoulder here. Slow over the stones.",
-     "when": "push begins"
+     "when": "push begins",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_cart_02",
      "speaker": "elyra",
      "text": "It is heavy. That seems correct.",
-     "when": "halfway, optional"
+     "when": "halfway, optional",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_cart_03",
      "speaker": "trader",
      "text": "There. Alba's wall, Alba's table.",
-     "when": "cart parks"
+     "when": "cart parks",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "on_finish_sets": {
+    "cart_home": true
+   },
+   "skip_policy": "apply_on_finish_even_if_skipped"
   },
   {
    "id": "sq_second_bowl_complete",
@@ -281,29 +351,41 @@
     {
      "id": "dlg_sq_west_second_bowl_done_01",
      "speaker": "alba",
-     "text": "Sit, child. Yours is the full one."
+     "text": "Sit, child. Yours is the full one.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_done_02",
      "speaker": "repairer",
-     "text": "Hinge held. So did the soup."
+     "text": "Hinge held. So did the soup.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_done_03",
      "speaker": "trader",
-     "text": "Road's open when the table is."
+     "text": "Road's open when the table is.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_done_04",
      "speaker": "elyra",
-     "text": "I carried it. Now I am eating it."
+     "text": "I carried it. Now I am eating it.",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_done_05",
      "speaker": "alba",
-     "text": "That's supper, child. Eat while it's warm."
+     "text": "That's supper, child. Eat while it's warm.",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "on_finish_sets": {
+    "state": "complete",
+    "pot": "returned",
+    "reward_granted": true
+   },
+   "skip_policy": "allowed_after_first_viewing; grant_on_finish_even_if_skipped_once_only"
   },
   {
    "id": "sq_second_bowl_abandon_reaccept",
@@ -314,51 +396,62 @@
      "speaker": "alba",
      "text": "Soup keeps, child. So does the invitation.",
      "when": "abandoned, no delivery",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_abandon_01",
      "speaker": "alba",
      "text": "One door remembers you. Other can wait.",
      "when": "abandoned, one delivery",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_abandon_02",
      "speaker": "alba",
      "text": "Fed is fed. Cart will keep, child.",
      "when": "abandoned, both done",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_reaccept_00",
      "speaker": "alba",
      "text": "Pot's warm again. Two doors, child.",
      "when": "re-accept, no delivery",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_reaccept_01",
      "speaker": "alba",
      "text": "Fresh pot. One door still waiting.",
      "when": "re-accept, one delivery",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_reaccept_02",
      "speaker": "alba",
      "text": "Just the cart now. Shoulder ready?",
      "when": "re-accept, both done",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     },
     {
      "id": "dlg_sq_west_second_bowl_reaccept_03",
      "speaker": "alba",
      "text": "Table never got cleared, child. Sit.",
      "when": "re-accept, cart home",
-     "next": "__end__"
+     "next": "__end__",
+     "play_window": "ch1"
     }
-   ]
+   ],
+   "play_window": "ch1",
+   "conditional": true,
+   "play_mode": "start_line_only",
+   "selector": "SecondBowlQuest.select_abandon_line()/select_reaccept_line()"
   }
  ],
  "objectives": [
@@ -366,31 +459,38 @@
    "index": 0,
    "id": "obj_sq_west_second_bowl_00_pot",
    "text": "Take Alba's pot.",
-   "done_when": "Interact; `pot=carried`, dash off; dropping/leaving returns pot to kitchen, never deletes it"
+   "done_when": "Interact; `pot=carried`, dash off; dropping/leaving returns pot to kitchen, never deletes it",
+   "play_window": "ch1"
   },
   {
    "index": 1,
    "id": "obj_sq_west_second_bowl_01_millow",
    "text": "Carry a bowl to the repairers at Millow.",
-   "done_when": "Door interact carrying pot, play §4.3; `delivered_millow`"
+   "done_when": "Door interact carrying pot, play §4.3; `delivered_millow`",
+   "play_window": "ch1",
+   "order": "either_order_both_displayed_until_done"
   },
   {
    "index": 2,
    "id": "obj_sq_west_second_bowl_02_ford",
    "text": "Carry a bowl to the trader at the ford.",
-   "done_when": "Camp interact carrying pot, play §4.4; `delivered_ford`"
+   "done_when": "Camp interact carrying pot, play §4.4; `delivered_ford`",
+   "play_window": "ch1",
+   "order": "either_order_both_displayed_until_done"
   },
   {
    "index": 3,
    "id": "obj_sq_west_second_bowl_03_cart",
    "text": "Push the cart back to Briarford.",
-   "done_when": "Both deliveries done; push interact, escort pace, no timer/fail, remnants do not target cart; `cart_home`"
+   "done_when": "Both deliveries done; push interact, escort pace, no timer/fail, remnants do not target cart; `cart_home`",
+   "play_window": "ch1"
   },
   {
    "index": 4,
    "id": "obj_sq_west_second_bowl_04_sit",
    "text": "Sit and eat.",
-   "done_when": "Interact with set place, §4.6 scene (skippable after first viewing); `state=complete` + reward"
+   "done_when": "Interact with set place, §4.6 scene (skippable after first viewing); `state=complete` + reward",
+   "play_window": "ch1"
   }
  ],
  "barks": [
@@ -398,49 +498,57 @@
    "id": "bark_sq_west_second_bowl_alba_pre_01",
    "speaker": "alba",
    "gate": "Alba, after-meal, before offer, ch1",
-   "text": "Knock twice, child. Kettle's on."
+   "text": "Knock twice, child. Kettle's on.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_pre_02",
    "speaker": "alba",
    "gate": "Alba, after-meal, before offer, ch1",
-   "text": "Kettle's on, child. Sit if the road let you."
+   "text": "Kettle's on, child. Sit if the road let you.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_active_01",
    "speaker": "alba",
    "gate": "Alba, state=active, ch1",
-   "text": "Level pot, warm doors. That's all."
+   "text": "Level pot, warm doors. That's all.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_active_02",
    "speaker": "alba",
    "gate": "Alba, state=active, ch1",
-   "text": "Cart rolls back when it is fed, child."
+   "text": "Cart rolls back when it is fed, child.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_return",
    "speaker": "alba",
    "gate": "Alba, active/abandoned, return within ch1",
-   "text": "Road kept you, child. Soup kept too."
+   "text": "Road kept you, child. Soup kept too.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_post_01",
    "speaker": "alba",
    "gate": "Alba, complete, at table, ch1 play only",
-   "text": "Table's set for whoever's road-worn."
+   "text": "Table's set for whoever's road-worn.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_alba_post_02",
    "speaker": "alba",
    "gate": "Alba, complete, at table, ch1 play only",
-   "text": "Bowl's washed, child. It stays where hands find it."
+   "text": "Bowl's washed, child. It stays where hands find it.",
+   "play_window": "ch1"
   },
   {
    "id": "bark_sq_west_second_bowl_elyra_pot",
    "speaker": "elyra",
    "gate": "Elyra, idle, pot=carried, rare, ch1",
-   "text": "Warm. Heavy. Do not spill it."
+   "text": "Warm. Heavy. Do not spill it.",
+   "play_window": "ch1"
   }
  ],
  "journal": [
@@ -448,66 +556,78 @@
    "id": "jrnl_sq_west_second_bowl_title_accept",
    "speaker": "elyra",
    "written_when": "accept",
-   "text": "Alba's Pot"
+   "text": "Alba's Pot",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_title_complete",
    "speaker": "elyra",
    "written_when": "complete",
-   "text": "The Second Bowl"
+   "text": "The Second Bowl",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_accept",
    "speaker": "elyra",
    "written_when": "accept",
-   "text": "Alba asked me to carry soup to two doors. The cart is stuck. I said yes."
+   "text": "Alba asked me to carry soup to two doors. The cart is stuck. I said yes.",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_millow",
    "speaker": "elyra",
    "written_when": "Millow delivery",
-   "text": "The repairers opened the door as I reached it. Bowl first, they said. Names after. I gave mine."
+   "text": "The repairers opened the door as I reached it. Bowl first, they said. Names after. I gave mine.",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_ford",
    "speaker": "elyra",
    "written_when": "ford delivery",
-   "text": "The trader made room on the log first. Then eating. The wheel could wait."
+   "text": "The trader made room on the log first. Then eating. The wheel could wait.",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_cart",
    "speaker": "elyra",
    "written_when": "cart home",
-   "text": "We pushed the cart to Briarford. Nobody hurried. It arrived anyway."
+   "text": "We pushed the cart to Briarford. Nobody hurried. It arrived anyway.",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_abandon",
    "speaker": "elyra",
    "written_when": "abandon",
-   "text": "I put the pot down. The pot is back in Alba's kitchen."
+   "text": "I put the pot down. The pot is back in Alba's kitchen.",
+   "play_window": "ch1"
   },
   {
    "id": "jrnl_sq_west_second_bowl_complete",
    "speaker": "elyra",
    "written_when": "complete",
-   "text": "Alba fed me before she knew whether I would stay. I carried food to two doors. The pot was heavy. That seemed correct."
+   "text": "Alba fed me before she knew whether I would stay. I carried food to two doors. The pot was heavy. That seemed correct.",
+   "play_window": "ch1"
   }
  ],
  "reward": [
   {
    "id": "rwd_sq_west_second_bowl_codex_title",
    "kind": "codex `codex_west_alba_soup` title",
-   "text": "Alba's Soup — Kitchen Note"
+   "text": "Alba's Soup — Kitchen Note",
+   "play_window": "ch1"
   },
   {
    "id": "rwd_sq_west_second_bowl_codex_body",
    "kind": "codex body",
-   "text": "Bread, herbs, water, patience. Alba measures nothing. Names fill the margins. No sermon in it."
+   "text": "Bread, herbs, water, patience. Alba measures nothing. Names fill the margins. No sermon in it.",
+   "play_window": "ch1"
   },
   {
    "id": "rwd_sq_west_second_bowl_world",
    "kind": "world-change toast",
-   "text": "The shared table stays set outside Alba's kitchen."
+   "text": "The shared table stays set outside Alba's kitchen.",
+   "play_window": "ch1"
   }
- ]
+ ],
+ "completion_hook": "SecondBowlQuest.on_dialogue_finished(state, sequence_id, skipped) in scripts/quest_second_bowl.gd; gate starts with can_start_sequence()"
 }

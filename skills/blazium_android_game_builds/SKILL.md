@@ -23,6 +23,22 @@ update editor **and** templates, delete any in-project
 import, autotest, export or device evidence never carries over;
 rerun the truth ladder on the pinned 0.9.149 editor+templates.
 
+## Master directive (builds/tooling)
+Canonical: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+(Neonyne, 2026-12-27) + header rulings govern process/tooling.
+- Loop Inspect→Research→Design→Prototype→Implement→Test→Capture→
+  Review→Improve; Foundation (engine/tooling/tests/rendering)
+  outranks Core/World/Ch1/Polish work in this skill's queue.
+- Tooling scout findings become owned tasks, not reports alone;
+  independent reviewer may reject a build/proof claim.
+- Session start: inspect tree, pin, roadmap/backlog, prior proof;
+  end: record commands/results, NOT RUN/BLOCKED, next task.
+- Done: export read back + ladder rung named; visual claims need
+  real-renderer capture (internal; to Neonyne only on ask).
+- Report: Completed/Why/Research/Files/Validation/Visual/Review/
+  Remaining/Next. GitHub push/PR/release/APK upload each need
+  explicit Neonyne approval — no pre-agreed archive exception.
+
 ## Contract
 
 - **Purpose:** Blazium Android export, Autowork testing, performance proof, device testing, release engineering.
@@ -60,7 +76,7 @@ this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets
 - Preserve `.uid`/`.import` metadata, resource paths and signal
   connections when editing scenes by hand; never hand-edit
   `.godot/` import caches (Blazium reuses that cache name).
-- Blazium-only surface stays off unless a ticket adopts it:
+- Blazium-only surface stays off without security review + explicit Neonyne go (evaluation only; a ticket alone does not adopt it):
   JustAMCP editor/game MCP, `remote_control`, ACP, Hub,
   Blazium Games/store, crash analytics, Steam/Discord modules.
   Headless CLI + files is our route; no MCP/npx/plugin installs.
@@ -185,8 +201,8 @@ screenshots/recaps are not test evidence.
   untested/known-broken, parked omissions. Never "verified" on
   export alone.
 - Redacted `gitleaks` before milestone mirror push (local-first;
-  draft APK archive pre-agreed, publish/APK-send outside archive
-  still explicit go). `scrcpy` recording separate from FPS/thermal
+  explicit Neonyne approval for every push/PR/merge/release/APK
+  upload — no pre-agreed archive exception). `scrcpy` recording separate from FPS/thermal
   verdict runs.
 
 ## Reference

@@ -24,6 +24,30 @@ const FORMS: Array[String] = ["dual_blades", "sword", "scythe"]
 const QUEST_ID_SECOND_BOWL := "sq_west_second_bowl"
 const QUEST_STATES: Array[String] = ["not_offered", "offered", "active", "abandoned", "complete"]
 const POT_STATES: Array[String] = ["kitchen", "carried", "returned"]
+const COMPLETION_FLAG_SECOND_BOWL := "state_sq_west_second_bowl_complete"
+const CODEX_SECOND_BOWL := "codex_west_alba_soup"
+const JOURNAL_SECOND_BOWL_COMPLETE := "jrnl_sq_west_second_bowl_complete"
+const JOURNAL_SECOND_BOWL_TITLE_COMPLETE := "jrnl_sq_west_second_bowl_title_complete"
+## Chapter 1 progression flag IDs (pinned: dialogue data + Main read
+## these exact strings; renaming one is a save-compat break, Q-14).
+const FLAG_FIRST_MEAL_DONE := "flag_first_meal_done"
+const FLAG_REGION_WEST_OPEN := "flag_region_west_open"
+const FLAG_DAWNBRAND_RESONANCE_DONE := "flag_dawnbrand_resonance_done"
+## Bounds so a corrupt/hostile save cannot grow state without limit.
+const MAX_WORLD_DELTAS := 512
+const MAX_PLAIN_DEPTH := 6
+## Breadth caps so a corrupt/hostile save cannot grow state without
+## limit (depth alone does not bound a 100k-entry list/dict).
+const MAX_ID_LIST := 512 ## seen/journal/codex/discovered entries
+const MAX_ID_LENGTH := 256
+const MAX_QUEST_FLAGS := 512
+const MAX_QUESTS := 128
+const MAX_PLAIN_BREADTH := 256 ## entries per array/dict in plain data
+const MAX_PLAIN_STRING := 4096
+const MAX_SCAN := 8192 ## entries scanned per collection, valid or not
+const MAX_SANCTUARY_POS := 100000.0 ## |x|,|y| bound; world is ~3400x1500
+const MAX_PLAYTIME_SEC := 1000000000.0
+const MAX_SAVED_AT_UNIX := 4102444800 ## 2100-01-01
 
 var state: Dictionary = default_state()
 var last_load_source := "" ## "primary" | "backup" | "default" after load_now().
@@ -42,9 +66,16 @@ static func default_state() -> Dictionary:
 		"quests": {QUEST_ID_SECOND_BOWL: {
 			"state": "not_offered", "objective_index": 0,
 			"delivered_millow": false, "delivered_ford": false,
-			"cart_home": false, "pot": "kitchen",
+			"cart_home": false, "pot": "kitchen", "reward_granted": false,
 		}},
+		"discovered_sanctuaries": [], ## sanctuary ids; fast-travel set.
+			## Empty = none discovered yet (fresh game). Respawn target
+			## (sanctuary_id) is always a member once this is non-empty.
+		"world_deltas": {}, ## stable_id -> plain Dictionary (streaming
+			## world-state deltas; survive cell unload / fast travel)
 		"seen_dialogue": [], ## sequence ids already viewed (skip gating)
+		"journal_unlocked": [], ## journal entry ids, persist past ch1 close (canon s31.3)
+		"codex_unlocked": [], ## codex ids; unlocked stays readable, locked never unlocks late
 		"playtime_sec": 0.0,
 		"saved_at_unix": 0,
 	}
@@ -59,7 +90,12 @@ static func validate(raw: Variant) -> Dictionary:
 	if typeof(raw) != TYPE_DICTIONARY:
 		return {"ok": false, "errors": ["save is not a JSON object"], "state": default_state()}
 	var src: Dictionary = raw
-	var version := int(src.get("schema_version", -1))
+	# Strict numeric check: int({}) / float("x") would error or silently
+	# coerce; a corrupt save must fall back, never crash the loader.
+	var raw_version: Variant = src.get("schema_version", null)
+	if not _is_number(raw_version) or float(raw_version) != floorf(float(raw_version)):
+		return {"ok": false, "errors": ["missing/invalid schema_version"], "state": default_state()}
+	var version := int(raw_version)
 	if version < 0:
 		return {"ok": false, "errors": ["missing schema_version"], "state": default_state()}
 	if version > SCHEMA_VERSION:
@@ -68,18 +104,29 @@ static func validate(raw: Variant) -> Dictionary:
 	var out := default_state()
 	var errors: Array[String] = []
 
-	out["chapter"] = clampi(int(migrated.get("chapter", 1)), 1, 99)
-	var sanctuary := String(migrated.get("sanctuary_id", "")).strip_edges()
-	if sanctuary != "":
+	# Strict chapter: integral numbers only (JSON 1.0 ok, 1.9 is
+	# corrupt and must not truncate to 1); out-of-range clamps.
+	if _is_integral(migrated.get("chapter", 1)):
+		out["chapter"] = clampi(int(migrated.get("chapter", 1)), 1, 99)
+	else:
+		errors.append("chapter not an integer; default kept")
+	var sanctuary := _as_string(migrated.get("sanctuary_id", "")).strip_edges()
+	if sanctuary != "" and sanctuary.length() <= MAX_ID_LENGTH:
 		out["sanctuary_id"] = sanctuary
 	else:
-		errors.append("sanctuary_id empty; default kept")
+		errors.append("sanctuary_id empty/oversized; default kept")
 	var pos: Variant = migrated.get("sanctuary_pos", [])
-	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2:
+	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2 \
+			and _is_number((pos as Array)[0]) and _is_number((pos as Array)[1]) \
+			and absf(float((pos as Array)[0])) <= MAX_SANCTUARY_POS \
+			and absf(float((pos as Array)[1])) <= MAX_SANCTUARY_POS:
 		out["sanctuary_pos"] = [float((pos as Array)[0]), float((pos as Array)[1])]
-	out["max_hp"] = clampf(float(migrated.get("max_hp", 100.0)), 1.0, 100000.0)
-	out["hp"] = clampf(float(migrated.get("hp", out["max_hp"])), 0.0, float(out["max_hp"]))
-	var form := String(migrated.get("form", "dual_blades"))
+	elif migrated.has("sanctuary_pos"):
+		errors.append("sanctuary_pos invalid/out of bounds; default kept")
+	out["max_hp"] = clampf(_as_float(migrated.get("max_hp", 100.0), 100.0), 1.0, 100000.0)
+	out["hp"] = clampf(_as_float(migrated.get("hp", out["max_hp"]), float(out["max_hp"])),
+		0.0, float(out["max_hp"]))
+	var form := _as_string(migrated.get("form", "dual_blades"))
 	if form in FORMS:
 		out["form"] = form
 	else:
@@ -88,48 +135,212 @@ static func validate(raw: Variant) -> Dictionary:
 	var flags: Dictionary = {}
 	var raw_flags: Variant = migrated.get("quest_flags", {})
 	if typeof(raw_flags) == TYPE_DICTIONARY:
+		var scanned_flags := 0
 		for key: Variant in (raw_flags as Dictionary):
+			scanned_flags += 1
+			if scanned_flags > MAX_SCAN \
+					or flags.size() >= MAX_QUEST_FLAGS - 1:
+				break # reserve one slot for the completion mirror
 			var value: Variant = (raw_flags as Dictionary)[key]
-			if typeof(value) == TYPE_BOOL:
+			if typeof(value) == TYPE_BOOL and _as_string(key) != "" \
+					and String(key).length() <= MAX_ID_LENGTH:
 				flags[String(key)] = value
 	out["quest_flags"] = flags
+
+	# Discovered sanctuaries (fast-travel set). Legacy v1 saves predate
+	# the key: the respawn sanctuary was rested at, so seed it. An
+	# explicit empty list (fresh game) stays empty. Invariant: a
+	# non-empty list always contains the respawn sanctuary_id.
+	if migrated.has("discovered_sanctuaries"):
+		out["discovered_sanctuaries"] = _sanitise_id_list(
+			migrated.get("discovered_sanctuaries", []), MAX_ID_LIST - 1)
+	else:
+		out["discovered_sanctuaries"] = [out["sanctuary_id"]]
+	var discovered: Array = out["discovered_sanctuaries"]
+	if not discovered.is_empty() and not discovered.has(out["sanctuary_id"]):
+		discovered.append(out["sanctuary_id"])
+
+	out["world_deltas"] = _sanitise_world_deltas(migrated.get("world_deltas", {}))
 
 	var quests: Dictionary = (out["quests"] as Dictionary).duplicate(true)
 	var raw_quests: Variant = migrated.get("quests", {})
 	if typeof(raw_quests) == TYPE_DICTIONARY:
+		# Second Bowl first so breadth capping can never evict it.
+		var sb_raw: Variant = (raw_quests as Dictionary).get(
+			QUEST_ID_SECOND_BOWL, null)
+		if typeof(sb_raw) == TYPE_DICTIONARY:
+			quests[QUEST_ID_SECOND_BOWL] = _validate_quest(sb_raw)
+		var scanned_quests := 0
 		for qid: Variant in (raw_quests as Dictionary):
+			scanned_quests += 1
+			if scanned_quests > MAX_SCAN or quests.size() >= MAX_QUESTS:
+				break
 			var q: Variant = (raw_quests as Dictionary)[qid]
-			if typeof(q) == TYPE_DICTIONARY:
-				quests[String(qid)] = _validate_quest(q)
+			if typeof(q) != TYPE_DICTIONARY or _as_string(qid) == "" \
+					or String(qid).length() > MAX_ID_LENGTH \
+					or String(qid) == QUEST_ID_SECOND_BOWL:
+				continue
+			# Unknown/future quest: preserve plain data verbatim
+			# (sanitised), never mangle it into Second Bowl shape.
+			quests[String(qid)] = _sanitise_plain(q, 0)
 	out["quests"] = quests
 
-	var seen: Array = []
-	var raw_seen: Variant = migrated.get("seen_dialogue", [])
-	if typeof(raw_seen) == TYPE_ARRAY:
-		for item: Variant in raw_seen:
-			if typeof(item) == TYPE_STRING and not seen.has(item):
-				seen.append(item)
-	out["seen_dialogue"] = seen
-	out["playtime_sec"] = maxf(float(migrated.get("playtime_sec", 0.0)), 0.0)
-	out["saved_at_unix"] = int(migrated.get("saved_at_unix", 0))
+	out["seen_dialogue"] = _sanitise_id_list(
+		migrated.get("seen_dialogue", []))
+	# Reserve backfill slots (2 journal + 1 codex) so the completion
+	# backfill below can never push a list past MAX_ID_LIST.
+	out["journal_unlocked"] = _sanitise_id_list(
+		migrated.get("journal_unlocked", []), MAX_ID_LIST - 2)
+	out["codex_unlocked"] = _sanitise_id_list(
+		migrated.get("codex_unlocked", []), MAX_ID_LIST - 1)
+	# Completion flag is a mirror of quest state, never an independent truth.
+	var sb: Dictionary = (out["quests"] as Dictionary).get(QUEST_ID_SECOND_BOWL, {})
+	if String(sb.get("state", "")) == "complete":
+		flags[COMPLETION_FLAG_SECOND_BOWL] = true
+		if int(out["chapter"]) == 1:
+			# Backfill pre-reward-guard ch1 completions exactly once.
+			for jid: String in [JOURNAL_SECOND_BOWL_TITLE_COMPLETE, JOURNAL_SECOND_BOWL_COMPLETE]:
+				if not (out["journal_unlocked"] as Array).has(jid):
+					(out["journal_unlocked"] as Array).append(jid)
+			if not (out["codex_unlocked"] as Array).has(CODEX_SECOND_BOWL):
+				(out["codex_unlocked"] as Array).append(CODEX_SECOND_BOWL)
+		# Ch.2+: locked codex/journal must NOT unlock late (s31.3); reward
+		# guard was already forced true in _validate_quest.
+	else:
+		flags.erase(COMPLETION_FLAG_SECOND_BOWL)
+	out["quest_flags"] = flags
+	out["playtime_sec"] = clampf(
+		_as_float(migrated.get("playtime_sec", 0.0), 0.0),
+		0.0, MAX_PLAYTIME_SEC)
+	out["saved_at_unix"] = clampi(
+		_as_int(migrated.get("saved_at_unix", 0), 0), 0, MAX_SAVED_AT_UNIX)
 	return {"ok": true, "errors": errors, "state": out}
 
 
 static func _validate_quest(q: Dictionary) -> Dictionary:
 	var base: Dictionary = (default_state()["quests"] as Dictionary)[QUEST_ID_SECOND_BOWL]
 	var out := base.duplicate()
-	var qstate := String(q.get("state", "not_offered"))
+	var qstate := _as_string(q.get("state", "not_offered"))
 	out["state"] = qstate if qstate in QUEST_STATES else "not_offered"
-	out["objective_index"] = clampi(int(q.get("objective_index", 0)), 0, 4)
-	for key: String in ["delivered_millow", "delivered_ford", "cart_home"]:
-		out[key] = bool(q.get(key, false))
-	var pot := String(q.get("pot", "kitchen"))
+	for key: String in ["delivered_millow", "delivered_ford", "cart_home", "reward_granted"]:
+		# Strict bool: bool("false") == true would fake a delivery.
+		out[key] = q.get(key, false) if typeof(q.get(key, false)) == TYPE_BOOL else false
+	var pot := _as_string(q.get("pot", "kitchen"))
 	out["pot"] = pot if pot in POT_STATES else "kitchen"
-	# Cross-field sanity: completion implies the cart came home.
+	# Cross-field sanity: completion implies the cart came home, and the
+	# once-only reward can never be granted a second time.
 	if out["state"] == "complete":
 		out["cart_home"] = true
 		out["delivered_millow"] = true
 		out["delivered_ford"] = true
+		out["reward_granted"] = true
+		out["pot"] = "returned"
+	# objective_index is DERIVED coarse phase only (deliveries are either
+	# order; delivered_* bools are authoritative). Stored value ignored.
+	out["objective_index"] = derived_objective_index(out)
+	return out
+
+
+## Coarse phase: 0 pot, 1 deliveries pending (either/both), 3 cart, 4 sit.
+static func derived_objective_index(quest: Dictionary) -> int:
+	if String(quest.get("state", "")) == "complete" or bool(quest.get("cart_home", false)):
+		return 4
+	if bool(quest.get("delivered_millow", false)) and bool(quest.get("delivered_ford", false)):
+		return 3
+	if String(quest.get("pot", "kitchen")) == "carried" \
+			or bool(quest.get("delivered_millow", false)) \
+			or bool(quest.get("delivered_ford", false)):
+		return 1
+	return 0
+
+
+static func _sanitise_id_list(raw: Variant,
+		limit: int = MAX_ID_LIST) -> Array:
+	var out: Array = []
+	if typeof(raw) == TYPE_ARRAY:
+		var scanned := 0
+		for item: Variant in raw:
+			scanned += 1
+			if scanned > MAX_SCAN or out.size() >= limit:
+				break
+			if typeof(item) == TYPE_STRING and String(item) != "" \
+					and String(item).length() <= MAX_ID_LENGTH \
+					and not out.has(item):
+				out.append(item)
+	return out
+
+
+## True only for finite int/float (JSON numbers). Bools, strings,
+## containers and NaN/INF are not numbers for save purposes.
+static func _is_number(value: Variant) -> bool:
+	return (typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT) \
+		and is_finite(float(value))
+
+
+static func _as_float(value: Variant, fallback: float) -> float:
+	return float(value) if _is_number(value) else fallback
+
+
+## Integral finite number only: 2 and 2.0 pass, 1.9 does not
+## (truncating a corrupt chapter/timestamp would fake valid data).
+static func _is_integral(value: Variant) -> bool:
+	return _is_number(value) and float(value) == floorf(float(value)) \
+		and absf(float(value)) <= 9007199254740991.0
+
+
+static func _as_int(value: Variant, fallback: int) -> int:
+	return int(value) if _is_integral(value) else fallback
+
+
+static func _as_string(value: Variant) -> String:
+	return value if typeof(value) == TYPE_STRING else ""
+
+
+## Plain-data copy: only bool/finite number/string/array/dict survive,
+## depth-capped; anything else (objects, callables) becomes null.
+static func _sanitise_plain(value: Variant, depth: int) -> Variant:
+	if depth > MAX_PLAIN_DEPTH:
+		return null
+	match typeof(value):
+		TYPE_BOOL:
+			return value
+		TYPE_STRING:
+			return String(value).substr(0, MAX_PLAIN_STRING)
+		TYPE_INT, TYPE_FLOAT:
+			return value if _is_number(value) else null
+		TYPE_ARRAY:
+			var out: Array = []
+			for item: Variant in value:
+				if out.size() >= MAX_PLAIN_BREADTH:
+					break
+				out.append(_sanitise_plain(item, depth + 1))
+			return out
+		TYPE_DICTIONARY:
+			var out: Dictionary = {}
+			var scanned := 0
+			for key: Variant in value:
+				scanned += 1
+				if scanned > MAX_SCAN or out.size() >= MAX_PLAIN_BREADTH:
+					break
+				if _as_string(key) != "" \
+						and String(key).length() <= MAX_ID_LENGTH:
+					out[String(key)] = _sanitise_plain(value[key], depth + 1)
+			return out
+	return null
+
+
+static func _sanitise_world_deltas(raw: Variant) -> Dictionary:
+	var out: Dictionary = {}
+	if typeof(raw) != TYPE_DICTIONARY:
+		return out
+	var scanned := 0
+	for key: Variant in raw:
+		scanned += 1
+		if scanned > MAX_SCAN or out.size() >= MAX_WORLD_DELTAS:
+			break
+		if _as_string(key) != "" and String(key).length() <= MAX_ID_LENGTH \
+				and typeof(raw[key]) == TYPE_DICTIONARY:
+			out[String(key)] = _sanitise_plain(raw[key], 0)
 	return out
 
 
@@ -239,9 +450,67 @@ func get_flag(flag: String, fallback: bool = false) -> bool:
 
 
 func set_flag(flag: String, value: bool = true) -> void:
+	if flag == "" or flag.length() > MAX_ID_LENGTH:
+		return
 	var flags: Dictionary = state.get("quest_flags", {})
+	if not flags.has(flag) and flags.size() >= MAX_QUEST_FLAGS:
+		return
 	flags[flag] = value
 	state["quest_flags"] = flags
+
+
+## Discovered sanctuaries = fast-travel destinations. Returns true
+## only when newly discovered (once-only guard for callers).
+func discover_sanctuary(sanctuary_id: String) -> bool:
+	if sanctuary_id == "" or sanctuary_id.length() > MAX_ID_LENGTH:
+		return false
+	var ids: Array = state.get("discovered_sanctuaries", [])
+	if ids.has(sanctuary_id) or ids.size() >= MAX_ID_LIST:
+		return false
+	ids.append(sanctuary_id)
+	state["discovered_sanctuaries"] = ids
+	return true
+
+
+func is_sanctuary_discovered(sanctuary_id: String) -> bool:
+	return (state.get("discovered_sanctuaries", []) as Array).has(sanctuary_id)
+
+
+func discovered_sanctuaries() -> Array:
+	return (state.get("discovered_sanctuaries", []) as Array).duplicate()
+
+
+## Set respawn sanctuary (+ optional respawn position) and discover
+## it, keeping the validate() invariant in live state too.
+func set_respawn_sanctuary(sanctuary_id: String, pos: Variant = null) -> void:
+	if sanctuary_id == "":
+		return
+	if sanctuary_id.length() > MAX_ID_LENGTH:
+		return
+	state["sanctuary_id"] = sanctuary_id
+	if typeof(pos) == TYPE_VECTOR2 and is_finite((pos as Vector2).x) \
+			and is_finite((pos as Vector2).y) \
+			and absf((pos as Vector2).x) <= MAX_SANCTUARY_POS \
+			and absf((pos as Vector2).y) <= MAX_SANCTUARY_POS:
+		state["sanctuary_pos"] = [(pos as Vector2).x, (pos as Vector2).y]
+	discover_sanctuary(sanctuary_id)
+
+
+## Streaming world-state deltas, keyed by stable ID. Bounded.
+func set_world_delta(stable_id: String, delta: Dictionary) -> bool:
+	if stable_id == "" or stable_id.length() > MAX_ID_LENGTH:
+		return false
+	var deltas: Dictionary = state.get("world_deltas", {})
+	if not deltas.has(stable_id) and deltas.size() >= MAX_WORLD_DELTAS:
+		return false
+	deltas[stable_id] = _sanitise_plain(delta, 0)
+	state["world_deltas"] = deltas
+	return true
+
+
+func get_world_delta(stable_id: String) -> Dictionary:
+	var delta: Variant = (state.get("world_deltas", {}) as Dictionary).get(stable_id, {})
+	return (delta as Dictionary).duplicate(true) if typeof(delta) == TYPE_DICTIONARY else {}
 
 
 func quest_state(quest_id: String = QUEST_ID_SECOND_BOWL) -> Dictionary:
@@ -252,6 +521,34 @@ func set_quest_state(quest: Dictionary, quest_id: String = QUEST_ID_SECOND_BOWL)
 	var quests: Dictionary = state.get("quests", {})
 	quests[quest_id] = _validate_quest(quest)
 	state["quests"] = quests
+
+
+## Returns true only when newly unlocked (once-only guard for callers).
+func unlock_journal(entry_id: String) -> bool:
+	return _unlock_id("journal_unlocked", entry_id)
+
+
+func unlock_codex(codex_id: String) -> bool:
+	return _unlock_id("codex_unlocked", codex_id)
+
+
+func has_journal(entry_id: String) -> bool:
+	return (state.get("journal_unlocked", []) as Array).has(entry_id)
+
+
+func has_codex(codex_id: String) -> bool:
+	return (state.get("codex_unlocked", []) as Array).has(codex_id)
+
+
+func _unlock_id(key: String, entry_id: String) -> bool:
+	if entry_id == "" or entry_id.length() > MAX_ID_LENGTH:
+		return false
+	var ids: Array = state.get(key, [])
+	if ids.has(entry_id) or ids.size() >= MAX_ID_LIST:
+		return false
+	ids.append(entry_id)
+	state[key] = ids
+	return true
 
 
 # -------------------------------------------------------------- self-test
@@ -330,6 +627,38 @@ static func self_test() -> Dictionary:
 	if float(clean["hp"]) != 100.0 or String(clean["form"]) != "dual_blades" \
 			or (clean["quest_flags"] as Dictionary).has("bad"):
 		failures.append("sanitisation failed")
+
+	# Ch1 flag trio + discovered sanctuaries + world deltas round-trip.
+	var prog := default_state()
+	prog["quest_flags"] = {FLAG_FIRST_MEAL_DONE: true,
+		FLAG_REGION_WEST_OPEN: true, FLAG_DAWNBRAND_RESONANCE_DONE: true}
+	prog["sanctuary_id"] = "briarford"
+	prog["discovered_sanctuaries"] = ["western_shrine", "briarford"]
+	prog["world_deltas"] = {"cell_1_0": {"cleansed": true}}
+	save_state(prog, path)
+	loaded = load_state(path)
+	checks += 1
+	var pflags: Dictionary = (loaded["state"] as Dictionary)["quest_flags"]
+	if not (bool(pflags.get(FLAG_FIRST_MEAL_DONE, false))
+			and bool(pflags.get(FLAG_REGION_WEST_OPEN, false))
+			and bool(pflags.get(FLAG_DAWNBRAND_RESONANCE_DONE, false))
+			and ((loaded["state"] as Dictionary)["discovered_sanctuaries"] as Array).size() == 2
+			and bool((((loaded["state"] as Dictionary)["world_deltas"] as Dictionary)
+				.get("cell_1_0", {}) as Dictionary).get("cleansed", false))):
+		failures.append("flag trio / discovered / world delta round-trip failed")
+
+	# Hostile types must sanitise, never crash the loader.
+	var hostile := validate({"schema_version": 1, "hp": {"x": 1},
+		"max_hp": "lots", "chapter": [3], "sanctuary_id": 42,
+		"sanctuary_pos": ["a", null], "form": ["sword"],
+		"quests": {QUEST_ID_SECOND_BOWL: {"state": "active",
+			"delivered_millow": "false", "pot": 7}}})
+	checks += 1
+	var hstate: Dictionary = hostile["state"]
+	var hquest: Dictionary = (hstate["quests"] as Dictionary)[QUEST_ID_SECOND_BOWL]
+	if not bool(hostile["ok"]) or float(hstate["hp"]) != 100.0 \
+			or bool(hquest["delivered_millow"]) or String(hquest["pot"]) != "kitchen":
+		failures.append("hostile-type sanitisation failed")
 
 	_cleanup(path)
 	return {"ok": failures.is_empty(), "failures": failures, "checks": checks}

@@ -25,6 +25,22 @@ Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water ed
 
 
 
+## Master directive (Eclipsia levels)
+Canonical: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+(Neonyne, 2026-12-27) + rulings; canon governs place/lore facts.
+- Loop Inspect→Research→Design→Prototype→Implement→Test→Capture→
+  Review→Improve; World sits after Foundation/Core, before Ch1
+  content/polish — no later-chapter areas ahead of Chapter 1.
+- Scout level findings become owned tickets, not reports alone;
+  independent reviewer may reject a layout/dressing pass.
+- Session start: inspect area/state/backlog/prior review first;
+  end: record captures, checks NOT RUN, risks, next task.
+- Visual proof: mandatory internal capture in real Blazium
+  renderer at gameplay size, before/after same camera; send to
+  Neonyne only when asked. Code inspection never proves a look.
+- Report feeds Completed/Why/Research/Files/Validation/Visual/
+  Review/Remaining/Next (studio/workflow own format detail).
+
 ## Eclipsia comparative art and level-design standard
 
 For Eclipsia environment art, wall/terrain kits, area composition, encounter layout or first-area improvements, read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` before proposing changes. Use its benchmark set as a source of principles, not assets to imitate:
@@ -159,7 +175,7 @@ Distilled 2026-12-26 from Serion89/gamedev (MIT) + create-game-assets
 2. Name what is wrong in plain words first (value, height, shadow,
    palette, clutter, path) — diagnosis before changes.
 3. Change one thing at a time; batch only proven-independent fixes.
-4. Show before/after side by side with frame time + renderer/draw
+4. Compare before/after side by side internally (send to Neonyne only when asked) with frame time + renderer/draw
    counts; if the new look costs performance, optimise it back.
 5. Work from Neonyne's reference picture, not generic "better".
    Agent cannot hear/feel: audio, controls, fun need Neonyne/device.

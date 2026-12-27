@@ -191,3 +191,15 @@ Botobia research docs. Game source/canon untouched.
 Deleted after proof: `tools/godot/`,
 `wrong-pipeline-test/` (19 MB, not clearly Godot/Unity-only — coordinator call),
 Blender (spatial reference), Tiled (greybox).
+
+## Added 2026-12-27 (Sculta, Neonyne approved)
+| Sculta | 0.5.1 | `tools/sculta/sculta` (+`sculta-mcp`) | GPL-3.0-or-later | pure-Rust headless 3D polyhedral modelling for agents; official wrong-nebula/sculta release v0.5.1 linux-x86_64-musl, SHA-256 verified `21dab1a6…104d10d` vs release digest + .sha256 asset. CLI only, no GUI/MCP use without approval. |
+
+## Added 2026-12-27 (OpenCode, Neonyne approved)
+| OpenCode | 2.6.7 | `tools/opencode/opencode` | MIT | open-source terminal coding agent; official anomalyco/opencode (formerly sst/opencode) release v2.6.7 linux-x64, SHA-256 verified `528ca8f3…87217` vs release digest. `--version`/`--help`/`auth --help` verified. No model/API key configured, no MCP enabled — needs provider login (`opencode auth login` / `/connect`) or free models to code. |
+
+## Added 2026-12-27 (Pixelorama, Neonyne approved)
+| Pixelorama | 1.2.5 | `tools/pixelorama/pixelorama` (→ `Pixelorama.x86_64` + `Pixelorama.pck` + `pixelorama_data/`, 80 MB) | MIT | free open-source pixel editor (Godot-based, Orama Interactive); official GitHub release v1.2.5 Linux 64-bit, SHA-256 verified `a0fa82ea…abc9` vs release digest. Headless verified: `./pixelorama --headless --quit -- --pixelorama-version` → `v1.2.5-stable` (Godot 4.8 engine). CLI export: `pixelorama --headless --quit -- file.pxo --export --output out.png` (Pixelorama options after `--`). Native `.pxo` = ZIP (data.json + raw RGBA cel data). |
+
+## Added 2026-12-27 (cosprite, Neonyne approved localhost-only)
+| cosprite | 0.1.0 (HEAD 50761a3) | `tools/cosprite/` (npm deps 157 MB, `--ignore-scripts`) | MIT | agent pixel-sprite editor (gracelungu/cosprite); server binds 127.0.0.1:4777 only — never expose (`--host 0.0.0.0` forbidden, it can start agents/shells). Run: `cd tools/cosprite && npm run build && node server/index.mjs`. CLI: `node bin/sprite.mjs info|render|from-png <file.sprite.json>`. Cottage test: `your_files/village-cosprite/` (.sprite.json + render). |

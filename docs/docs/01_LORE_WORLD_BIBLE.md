@@ -1,5 +1,45 @@
 # Eclipsia — Lore & World Bible
 
+> **Master directive pointer (2026-12-27):** the canonical primary
+> directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it
+> before Eclipsia work. Priorities (master §16): Foundation > Core
+> gameplay > World construction > Chapter 1 > Polish. Validation is
+> reported honestly as `PASS` / `FAIL` / `NOT RUN` / `BLOCKED`.
+> Improvement system (master §10): `IMPROVEMENT_BACKLOG.md`,
+> `IMPROVEMENT_LOG.md`, `RESEARCH_LIBRARY.md`, `TECHNICAL_DEBT.md`,
+> `KNOWN_ISSUES.md` in `~/workspace/Eclipsia-Godot/docs/`.
+> `~/workspace/ruinlight-design/gdd-canon.md` remains story/design
+> truth and wins on story/design conflict (incl. canon §32
+> shard-identity law over master §7 generalities).
+>
+> **Superseded where they conflict with the master directive**
+> (labelled, not rewritten — lore/story content below is unchanged):
+> Unity / stock-Godot as production engine or build route (history
+> only; the `05_TECHNICAL_DESIGN_UNITY.md` filename is legacy);
+> hourly/routine GitHub upload and any standing pre-approval to push
+> (now: local source of truth, GitHub `iNeonyne/Eclipsia` milestone
+> mirror only, explicit Neonyne approval for **every**
+> push/PR/merge/release/APK upload/distribution, never force-push);
+> screenshot cadence to Neonyne (now: internal capture/inspection in
+> the real Blazium renderer is mandatory for visual work, screenshots
+> sent to Neonyne **only when Neonyne asks**, never mock/PIL/concept
+> substitutes); archive-instead-of-delete for non-needed material
+> (now: delete non-needed, hash/reference-verified and reported;
+> licence-provenance/canon-history records kept labelled historical;
+> canon/unique source never deleted unless Neonyne names it);
+> 256 PPU as a literal Unity setting (now: visual-density intent
+> translated into Blazium texture resolution/sprite scale/camera
+> zoom/pixel density); linear-with-branches structure (open world,
+> canon §30). Standing gates unchanged: publish/send/spend,
+> canon/identity, listening/device verdicts and resume-after-stop
+> need Neonyne's explicit go; asset-final = independent QC, makers
+> never self-QC; Chapter 1 fully made before later chapters.
+> Master §4 lore-doc names are mapped to existing canon/handoff docs
+> in the pointer table in the handoff `README.md` — do not create
+> duplicate LORE/WORLD_HISTORY/etc. files.
+
+
 **Eclipsia** (formerly **Ruinlight**, renamed 2026-12-26) is a dark-fantasy story action RPG. This bible imports the world canon from `~/workspace/ruinlight-design/gdd-canon.md` (Q1–Q200, World Q1–Q50, Neonyne's later decisions, and the §22 working-canon proposals). On any conflict, `gdd-canon.md` and Neonyne's latest explicit decisions win over this bible.
 
 ## Canon labels
@@ -52,7 +92,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 
 ### Crystal system (lore-facing summary; mechanics in Gameplay Spec)
 
-**Confirmed:** Floating crystal shards are part of her body, controlled telekinetically; they split, recombine, and reshape into swords, spears, bows, shields, and other forms, offensively and defensively. They are not ordinary equipment. Shards assemble into crystal forms (Dual Blades/Radiance, Sword/Ember, Scythe/Void — gdd-canon §27, Neonyne 2026-12-26); the player switches forms, each form has 3 fixed-element skills + a form-enhancing ultimate, and no skill's element can be changed or re-equipped. The system begins damaged and partly locked; crystals repair/regenerate with a dedicated energy resource; severe damage shows visible mechanical/body damage; at critical health she becomes more aggressive and desperate.
+**Confirmed:** Floating crystal shards are part of her body, controlled telekinetically; they split and recombine, assembling only into the three shard forms of gdd §27/§32 (Dual Blades, Sword, Scythe) — no spear, bow or shield forms. They are not ordinary equipment. Shards assemble into crystal forms (Dual Blades/Radiance, Sword/Ember, Scythe/Void — gdd-canon §27, Neonyne 2026-12-26); the player switches forms, each form has 3 fixed-element skills + a form-enhancing ultimate, and no skill's element can be changed or re-equipped. The system begins damaged and partly locked; crystals repair/regenerate with a dedicated energy resource; severe damage shows visible mechanical/body damage; at critical health she becomes more aggressive and desperate.
 
 **Confirmed ultimate (per-form, §27):** Eclipse Requiem enhances the current crystal form and locks it for 12 s (Twin Seraphim / Cinder Sovereign / Pale Harvest); shard wings, original divine weapon design glimpsed, terrifying and unstable. More of the original form is revealed as memories return. When it ends, visible body damage remains, repaired with crystal energy. **Balance rule (Neonyne, 2026-12-25):** self-damage is capped tuning data, never punishing, can never kill her or drop her below 1 HP by itself, no permanent loss; upgrades reduce it.
 
@@ -267,7 +307,7 @@ cleansing and god deaths; they are not static.
 
 ## Travel and map
 
-**Confirmed (World Q24–Q30):** Regions connect through ancient roads, natural routes, and dangerous shortcuts; regions unlock gradually through the main story. Physical travel through connected routes matters; sanctuary fast travel between discovered sanctuaries is also available. The world map is an illustrated (medieval) fantasy map gradually revealing explored areas: Elyra reconstructs it from discovered fragments; NPCs/explorers provide fragments; exploration and landmark discovery reveal more; unexplored territory shows only rough geographical outlines, with landmarks/details requiring exploration.
+**Confirmed (World Q24–Q30, read under gdd §30):** Regions connect through ancient roads, natural routes, and dangerous shortcuts in one connected open world; regions do not unlock in sequence — exploration is freely ordered under diegetic soft gating, and only the main-quest chain/story locks advance in authored order. Physical travel through connected routes matters; sanctuary fast travel between discovered sanctuaries is also available. The world map is an illustrated (medieval) fantasy map gradually revealing explored areas: Elyra reconstructs it from discovered fragments; NPCs/explorers provide fragments; exploration and landmark discovery reveal more; unexplored territory shows only rough geographical outlines, with landmarks/details requiring exploration.
 
 **Working outline — 12 chapters, route/gating (gdd §22.6/§24.8):** West Ch.1–3 → South Ch.4–5 → East Ch.6 → North Ch.7 → Inland Sea shore Ch.8 → West grave + church lands Ch.9 (church lands lie on the old exodus road between North and East) → East return Ch.10 → Center Ch.11–12; finale is Ch.12. Macro order West → South → East → North → Center; Ch.9–10 are a return leg through unlocked lands, gated in-world: the East high pass is closed to a god-killer after Morvain (Ch.7) until Kaizhar's dragon terms reopen it Ch.10 — visible, explained, reopened by story, never an invisible wall. God deaths: corrupted Morvain Ch.7, normal Ashkar Ch.10 (open challenge, refused stand-down, killed defending people), corrupted Thalor Ch.11, plus Aevon's corpse Ch.12; exactly three lesser gods die. Side quests: **2 per region (10)** (gdd §24.10). The superseded 15-chapter route must not be authored from.
 

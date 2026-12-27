@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "kind": "portrait_manifest",
+  "status": "candidate",
+  "note": "Candidate only, not final. Independent QC (side-by-side, in-engine dialogue playtest, device where applicable) still owed. UI maker wires from this manifest; no scripts edited by CAST-B.",
+  "palette_rule": "Elyra: purple=scarf/lining only, red=eyes/gems only, crystals white and separate layer (not baked into portrait), no blue outfit, magenta 0.",
+  "portraits": {
+    "elyra": {
+      "speaker": "elyra",
+      "display_name": "Elyra",
+      "status": "candidate",
+      "default": {
+        "path": "res://assets/ui/portrait_elyra.png",
+        "width": 464,
+        "height": 464,
+        "sha256": "e9dcaf1e6ff847d64da9c3afd976cd39b9129451f79dbda21f24906fb46c55c9",
+        "opaque_pct": 46.77,
+        "palette_pct_of_opaque": {
+          "purple": 5.13,
+          "red": 2.82,
+          "near_white": 10.26,
+          "blue": 0.24,
+          "magenta": 0.0
+        }
+      },
+      "expressions": {
+        "neutral": "res://assets/ui/portrait_elyra.png"
+      },
+      "source_candidate": "res://assets/ui/portrait_elyra.png",
+      "byte_identical_to_source": true,
+      "identity_anchors": "C Battlefield Wanderer hood off/down, short white bob, red eyes/gems, thin gold halo + round gold ear units, purple scarf/lining only, black cloak/armour dress; white crystal shards absent (separate layer, canon)."
+    },
+    "nia": {
+      "speaker": "nia",
+      "display_name": "Nia",
+      "status": "candidate",
+      "default": {
+        "path": "res://assets/ui/portrait_nia.png",
+        "width": 464,
+        "height": 464,
+        "sha256": "5fa0ac92bc8d589862c88f60e899c2c78f5932b24484704277ab99e3a4899f76",
+        "opaque_pct": 48.36,
+        "palette_pct_of_opaque": {
+          "purple": 0.0,
+          "red": 17.3,
+          "near_white": 0.62,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      },
+      "expressions": {
+        "neutral": "res://assets/ui/portrait_nia.png"
+      },
+      "source_candidate": "res://assets/ui/portrait_nia.png",
+      "byte_identical_to_source": true
+    },
+    "maren": {
+      "speaker": "maren",
+      "display_name": "Maren Holt",
+      "status": "candidate",
+      "default": {
+        "path": "res://assets/ui/portrait_maren.png",
+        "width": 464,
+        "height": 464,
+        "sha256": "d1cd916e5b5f45175b1b39218b1cc09b75df5183e73117eab0b5beaff9597763",
+        "opaque_pct": 58.77,
+        "palette_pct_of_opaque": {
+          "purple": 0.47,
+          "red": 12.55,
+          "near_white": 1.27,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      },
+      "expressions": {
+        "neutral": "res://assets/ui/portrait_maren.png"
+      },
+      "source_candidate": "res://assets/ui/portrait_maren.png",
+      "byte_identical_to_source": true,
+      "identity_anchors": "Adult man, beard, green healer coat, herb staff."
+    },
+    "alba": null,
+    "remnant": null,
+    "repairer": null,
+    "trader": null,
+    "stage": null
+  },
+  "gaps": {
+    "alba": "No candidate portrait exists (only full-body assets/candidate256/cast_hd/alba_hd.png); not cropped/fabricated.",
+    "remnant": "No candidate portrait exists (only full-body assets/candidate256/cast_hd/boss_remnant_hd.png); boss is not a dialogue speaker in Ch1 data; not cropped/fabricated.",
+    "repairer": "Unnamed quest-scene speaker, no portrait art; name-plate only until art ticket.",
+    "trader": "Unnamed quest-scene speaker, no portrait art; name-plate only until art ticket.",
+    "stage": "Stage direction, intentionally no portrait.",
+    "expressions": "Only neutral candidate portraits exist for Elyra/Nia/Maren. Smile/hurt/determined candidate expressions missing for all three."
+  },
+  "legacy_elyra_expressions": {
+    "status": "legacy_candidate_inconsistent_do_not_mix_with_candidate_portraits",
+    "note": "Pre-existing 96x96 opaque Elyra icons in assets/ui (purple background ~57% of opaque, different style/scale from 464x464 candidate portraits). Kept on disk (no delete); UI maker should not mix them with candidate portraits without independent QC decision.",
+    "files": {
+      "neutral": {
+        "path": "res://assets/ui/elyra_portrait_neutral.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "0bdf957dd2235009b7c2cf6be12506ade5d353600c9902622c2d57dcb2ff18cd",
+        "opaque_pct": 100.0,
+        "palette_pct_of_opaque": {
+          "purple": 57.6,
+          "red": 0.88,
+          "near_white": 8.98,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      },
+      "smile": {
+        "path": "res://assets/ui/elyra_portrait_smile.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "9806b68950aa1ad87b6f52f224a3bfefbb3b0e0abf36c6e4a5a642e32a790ab7",
+        "opaque_pct": 100.0,
+        "palette_pct_of_opaque": {
+          "purple": 57.6,
+          "red": 1.07,
+          "near_white": 8.98,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      },
+      "hurt": {
+        "path": "res://assets/ui/elyra_portrait_hurt.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "8ebdf248304b6b3b9d988e6abe9fb657855e482a004a21547f7aeb87f8b9b832",
+        "opaque_pct": 100.0,
+        "palette_pct_of_opaque": {
+          "purple": 56.13,
+          "red": 1.56,
+          "near_white": 8.79,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      },
+      "determined": {
+        "path": "res://assets/ui/elyra_portrait_determined.png",
+        "width": 96,
+        "height": 96,
+        "sha256": "fa4f4443d2306cf4060b956e29dd6e0067432fd05ace05e9b1a7c7a686bce8c6",
+        "opaque_pct": 100.0,
+        "palette_pct_of_opaque": {
+          "purple": 57.3,
+          "red": 1.07,
+          "near_white": 8.98,
+          "blue": 0.0,
+          "magenta": 0.0
+        }
+      }
+    }
+  },
+  "wiring_for_ui_maker": "Load portraits[speaker].default.path when non-null; null = name-plate only (no fallback portrait, no silent substitution). New PNGs have no .import yet; Blazium headless import will generate them (not run by CAST-B to avoid churning shared project during parallel work)."
+}

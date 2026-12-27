@@ -30,6 +30,10 @@ signal died
 signal telegraph_started(radius: float)
 signal strike_landed
 signal phase_changed(phase: int)
+## Strike shape contained the target but damage was refused (dash
+## i-frames): a clean dodge. Elyra converts this to repair energy.
+signal strike_evaded
+signal analysis_changed(level: int)
 
 enum State { CHASE, WINDUP, RECOVERY, DEAD }
 enum AttackKind { CIRCLE, SECTOR, FISSURE }
@@ -50,6 +54,14 @@ const RECOVERY_TIME := 0.95
 const STRIKE_DAMAGE := 16.0
 const PHASE2_THRESHOLD := 0.66
 const PHASE3_THRESHOLD := 0.33
+## Elemental weakness/resistance (canon §4.3, tuning data): weak
+## x1.35, neutral x1.0, resist x0.65, never immune. Basics are
+## element-neutral so they always land at x1.0.
+const WEAK_MULT := 1.35
+const RESIST_MULT := 0.65
+## Analysis reveal thresholds in landed hits (§4.3): suspected /
+## confirmed / exact. Bestiary recording itself is outside combat.
+const ANALYSIS_THRESHOLDS: Array[int] = [3, 8, 15]
 const SPRITE_CANDIDATES: Array[String] = [
 	"res://assets/characters/enemy_remnant_front_idle.png",
 	"res://assets/corrupted_remnant.png",
@@ -73,6 +85,13 @@ var home_position := Vector2.ZERO
 var aggro_range := AGGRO_RANGE
 ## Main, when set: try_acquire_telegraph(enemy) -> bool / release_telegraph(enemy).
 var telegraph_coordinator: Node = null
+## Working-canon data (labelled, integrator-tunable): corruption
+## remnants are weak to Radiance (Dawnbrand's element). No resistance
+## is assigned by canon yet, so none is invented here.
+var weak_elements: Array[StringName] = [&"radiance"]
+var resist_elements: Array[StringName] = []
+var analysis_hits := 0 ## Landed hits taken, drives analysis_level().
+var last_damage_taken := 0.0 ## Post-multiplier, for feedback/tests.
 
 var _state_left := 0.0
 var _flash_left := 0.0
@@ -101,25 +120,7 @@ func _ready() -> void:
 	shape.shape = rect
 	shape.position = Vector2(0.0, -rect.size.y * 0.5 + 4.0)
 	add_child(shape)
-	# Telegraph drawn under all y-sorted actors (z -1 relative) but above
-	# the ground (Main draws ground first, z 0 parent canvas).
-	_telegraph_fill = Polygon2D.new()
-	_telegraph_fill.z_index = -1
-	_telegraph_fill.color = Color(0.85, 0.1, 0.2, 0.2)
-	_telegraph_fill.visible = false
-	add_child(_telegraph_fill)
-	_telegraph_outline = Line2D.new()
-	_telegraph_outline.z_index = -1
-	_telegraph_outline.width = 3.0
-	_telegraph_outline.default_color = Color(1.0, 0.25, 0.3, 0.95)
-	_telegraph_outline.visible = false
-	add_child(_telegraph_outline)
-	_telegraph_progress = Line2D.new()
-	_telegraph_progress.z_index = -1
-	_telegraph_progress.width = 2.0
-	_telegraph_progress.default_color = Color(1.0, 0.6, 0.3, 0.85)
-	_telegraph_progress.visible = false
-	add_child(_telegraph_progress)
+	_ensure_telegraph_nodes()
 	var candidates := BOSS_SPRITE_CANDIDATES if is_boss else SPRITE_CANDIDATES
 	for path: String in candidates:
 		if ResourceLoader.exists(path):
@@ -129,7 +130,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_flash_left = maxf(0.0, _flash_left - delta)
-	if state == State.DEAD or target == null:
+	if state == State.DEAD or target == null \
+			or not is_instance_valid(target):
 		velocity = Vector2.ZERO
 		return
 	var to_target := target.global_position - global_position
@@ -194,7 +196,13 @@ func start_telegraph() -> bool:
 	_state_left = _windup_total
 	state = State.WINDUP
 	_show_telegraph(_current_shape)
-	telegraph_started.emit(TELEGRAPH_RADIUS)
+	# Truthful reach per kind (sector/fissure reach past the circle).
+	var reach := TELEGRAPH_RADIUS
+	if _current_kind == AttackKind.SECTOR:
+		reach = SECTOR_RADIUS
+	elif _current_kind == AttackKind.FISSURE:
+		reach = FISSURE_LENGTH + 26.0
+	telegraph_started.emit(reach)
 	return true
 
 
@@ -207,6 +215,8 @@ func _strike() -> void:
 		if target.has_method("take_damage") \
 				and bool(target.call("take_damage", strike_damage())):
 			strike_landed.emit()
+		elif float(target.get("hp")) > 0.0:
+			strike_evaded.emit() ## In shape, alive, refused: clean dodge.
 
 
 ## The one shape definition: drawn polygon == strike polygon.
@@ -238,10 +248,53 @@ func _make_attack_shape(kind: AttackKind, direction: Vector2) -> PackedVector2Ar
 func _shape_contains(world_point: Vector2) -> bool:
 	if _current_shape.size() < 3:
 		return false
-	return Geometry2D.is_point_in_polygon(world_point - global_position, _current_shape)
+	# to_local, not world-global_position: the drawn Polygon2D inherits
+	# this node's full transform (rotation/scale/parent), so the strike
+	# test must use the same transform or drawn != strike.
+	return Geometry2D.is_point_in_polygon(to_local(world_point), _current_shape)
+
+
+## Telegraph nodes are built lazily: start_telegraph()/revive()/
+## take_damage() must never crash on a remnant that has not entered
+## the tree yet (autotest/QC spawn path). Drawn under all y-sorted
+## actors (z -1 relative) but above the ground.
+func _ensure_telegraph_nodes() -> void:
+	if _telegraph_fill != null:
+		return
+	_telegraph_fill = Polygon2D.new()
+	_telegraph_fill.z_index = -1
+	_telegraph_fill.color = Color(0.85, 0.1, 0.2, 0.2)
+	_telegraph_fill.visible = false
+	add_child(_telegraph_fill)
+	_telegraph_outline = Line2D.new()
+	_telegraph_outline.z_index = -1
+	_telegraph_outline.width = 3.0
+	_telegraph_outline.default_color = Color(1.0, 0.25, 0.3, 0.95)
+	_telegraph_outline.visible = false
+	add_child(_telegraph_outline)
+	_telegraph_progress = Line2D.new()
+	_telegraph_progress.z_index = -1
+	_telegraph_progress.width = 2.0
+	_telegraph_progress.default_color = Color(1.0, 0.6, 0.3, 0.85)
+	_telegraph_progress.visible = false
+	add_child(_telegraph_progress)
+
+
+## Public QC accessor: the exact local-space polygon currently drawn
+## AND struck (drawn = strike). Empty when no telegraph is live.
+func current_telegraph_shape() -> PackedVector2Array:
+	if state != State.WINDUP:
+		return PackedVector2Array()
+	return _current_shape.duplicate()
+
+
+## Public strike query against that same drawn polygon.
+func telegraph_contains(world_point: Vector2) -> bool:
+	return state == State.WINDUP and _shape_contains(world_point)
 
 
 func _show_telegraph(shape: PackedVector2Array) -> void:
+	_ensure_telegraph_nodes()
 	_telegraph_fill.polygon = shape
 	var closed := PackedVector2Array(shape)
 	closed.append(shape[0])
@@ -254,6 +307,8 @@ func _show_telegraph(shape: PackedVector2Array) -> void:
 
 
 func _hide_telegraph() -> void:
+	if _telegraph_fill == null:
+		return
 	_telegraph_fill.visible = false
 	_telegraph_outline.visible = false
 	_telegraph_progress.visible = false
@@ -287,7 +342,7 @@ func _trigger_range() -> float:
 
 func _chase_speed() -> float:
 	if is_boss:
-		return [86.0, 104.0, 122.0][phase - 1]
+		return [86.0, 104.0, 122.0][clampi(phase, 1, 3) - 1]
 	return CHASE_SPEED
 
 
@@ -295,22 +350,49 @@ func _chase_speed() -> float:
 func windup_time() -> float:
 	var raw := WINDUP_TIME
 	if is_boss:
-		raw = [0.65, 0.55, 0.45][phase - 1]
+		raw = [0.65, 0.55, 0.45][clampi(phase, 1, 3) - 1]
 	return maxf(MIN_WINDUP_TIME, raw)
 
 
 func strike_damage() -> float:
 	if is_boss:
-		return [18.0, 22.0, 26.0][phase - 1]
+		return [18.0, 22.0, 26.0][clampi(phase, 1, 3) - 1]
 	return STRIKE_DAMAGE
 
 
 # --- Damage / phases / lifecycle -------------------------------------------
 
-func take_damage(amount: float) -> bool:
-	if state == State.DEAD:
+## Damage multiplier for an incoming element (canon §4.3).
+## Eclipse (ultimate, Radiance+Void) counts as Radiance for weakness
+## and can never be resisted by a Void resistance alone.
+func element_multiplier(element: StringName) -> float:
+	if element in weak_elements or (element == &"eclipse"
+			and &"radiance" in weak_elements):
+		return WEAK_MULT
+	if element in resist_elements and element != &"eclipse":
+		return RESIST_MULT
+	return 1.0
+
+
+## 0 unknown, 1 suspected (3 hits), 2 confirmed (8), 3 exact (15).
+func analysis_level() -> int:
+	var level := 0
+	for threshold: int in ANALYSIS_THRESHOLDS:
+		if analysis_hits >= threshold:
+			level += 1
+	return level
+
+
+func take_damage(amount: float, element: StringName = &"neutral") -> bool:
+	if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
 		return false
-	hp = maxf(0.0, hp - amount)
+	var dealt := amount * element_multiplier(element)
+	last_damage_taken = dealt
+	var level_before := analysis_level()
+	analysis_hits += 1
+	if analysis_level() != level_before:
+		analysis_changed.emit(analysis_level())
+	hp = maxf(0.0, hp - dealt)
 	_flash_left = 0.18
 	health_changed.emit(hp, max_hp)
 	if hp <= 0.0:
@@ -345,16 +427,22 @@ func _check_phase() -> void:
 
 ## Hold in recovery for `seconds` (autotest / cutscene hook).
 func hold_recovery(seconds: float) -> void:
+	if state == State.DEAD:
+		return ## A recovery hold must never resurrect a dead enemy.
 	_hide_telegraph()
 	_release_token()
 	state = State.RECOVERY
-	_state_left = seconds
+	_state_left = maxf(0.0, seconds)
 
 
 func revive(at: Vector2) -> void:
 	position = at
 	home_position = at
+	if is_boss:
+		max_hp = BOSS_MAX_HP
 	hp = max_hp
+	velocity = Vector2.ZERO
+	last_damage_taken = 0.0 ## analysis_hits persist: player knowledge.
 	phase = 1
 	_attack_index = 0
 	state = State.CHASE
@@ -387,8 +475,6 @@ func _draw() -> void:
 			tint = Color(1.15, 0.85, 1.25) ## Corruption saturation in phase 3.
 		draw_texture_rect(_sprite,
 			Rect2(Vector2(-draw_size.x * 0.5, -draw_size.y), draw_size), false, tint)
-	else:
-		_draw_placeholder_body(body_h)
 	if is_boss and phase >= 2:
 		# Extra corruption crystal growths mark the phase on the body.
 		var corruption := Color(0.55, 0.18, 0.9)
@@ -417,31 +503,6 @@ func _draw() -> void:
 			draw_string(font, Vector2(-label_size.x * 0.5, bar_y - 8.0), label,
 				HORIZONTAL_ALIGNMENT_LEFT, -1.0, 16, Color(0.9, 0.8, 1.0))
 
-
-func _draw_placeholder_body(body_h: float) -> void:
-	var sway := sin(_pulse) * 2.0
-	var flash := _flash_left > 0.0
-	var plate := Color(0.9, 0.9, 1.0) if flash else Color(0.16, 0.14, 0.22)
-	var corruption := Color(0.5, 0.16, 0.85)
-	var half_w := body_h * 0.26
-	draw_colored_polygon(PackedVector2Array([
-		Vector2(-half_w, 0.0), Vector2(half_w, 0.0),
-		Vector2(half_w * 0.7 + sway, -body_h * 0.72),
-		Vector2(-half_w * 0.7 + sway, -body_h * 0.72),
-	]), plate)
-	for i in 5:
-		var x := -half_w * 0.75 + float(i) * half_w * 0.38 + sway
-		var h := 16.0 + 10.0 * sin(float(i) * 2.1 + _pulse * 0.4)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(x - 4.0, -body_h * 0.68), Vector2(x + 4.0, -body_h * 0.68),
-			Vector2(x, -body_h * 0.68 - h),
-		]), corruption)
-	draw_circle(Vector2(sway, -body_h * 0.82), body_h * 0.14, plate)
-	var eye := Color(1.0, 0.3, 0.35) if state == State.WINDUP else Color(0.85, 0.4, 1.0)
-	draw_line(Vector2(sway - 7.0, -body_h * 0.82), Vector2(sway + 7.0, -body_h * 0.82),
-		eye, 3.5)
-	draw_circle(Vector2(sway, -body_h * 0.45),
-		5.0 + sin(_pulse * 2.0) * 1.2, corruption)
 
 
 func _draw_ellipse(centre: Vector2, radius_x: float, radius_y: float, color: Color) -> void:

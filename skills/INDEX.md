@@ -4,6 +4,8 @@ One line per job. Open the named SKILL.md, then the detail file. Do not
 read whole skill folders. Pair skills when two rows match (process +
 domain). Canonical owners: full rule lives with its owner; others point.
 
+Master directive first for Eclipsia process: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (Neonyne adopted 2026-12-27, Blazium 0.9.149/GDScript) + header rulings; canon governs story/design facts. Loop Inspect→Research→Design→Prototype→Implement→Test→Capture→Review→Improve; priorities Foundation>Core>World>Chapter 1>Polish; scout produces tasks not reports; independent reviewer may reject; session start/end, definition of done and reporting format (Completed/Why/Research/Files/Validation/Visual/Review/Remaining/Next) live in the studio + workflow skills. Internal capture mandatory, screenshots to Neonyne only on ask; GitHub explicit approval every push; delete non-needed, don't archive; MCP/JustAMCP off without security review + explicit go.
+
 | If the task mentions… | Skill | Open first |
 |---|---|---|
 | Muse Code, autonomous studio, multi-agent orchestration, subagent fan-out, plan-build-test-review loops | `eclipsia-autonomous-studio` + `game_making_workflow` | `eclipsia-autonomous-studio/SKILL.md` structure/loop/ETA/roster table, then `agent-orchestration.md` |

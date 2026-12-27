@@ -1,0 +1,249 @@
+# Asset catalog — used / unused (generated, do not hand-edit)
+
+Total 234 · used 150 · unused 84 · duplicate groups 3
+
+## Used
+
+- `assets/audio/ambience/amb_battlefield_loop.ogg`  1045469B
+- `assets/audio/ambience/amb_briarford_day_loop.ogg`  772732B
+- `assets/audio/ambience/amb_road_ruins_loop.ogg`  690087B
+- `assets/audio/music/music_west_boss_stem.ogg`  229357B
+- `assets/audio/music/music_west_combat_stem.ogg`  144601B
+- `assets/audio/music/music_west_explore_stem.ogg`  205831B
+- `assets/audio/music/music_west_sanctuary_stem.ogg`  201630B
+- `assets/audio/sfx/sfx_blade_hit_1.wav`  28844B
+- `assets/audio/sfx/sfx_blade_hit_2.wav`  28844B
+- `assets/audio/sfx/sfx_blade_hit_3.wav`  28844B
+- `assets/audio/sfx/sfx_blade_hit_4.wav`  28844B
+- `assets/audio/sfx/sfx_blade_swing_1.wav`  23084B
+- `assets/audio/sfx/sfx_blade_swing_2.wav`  23084B
+- `assets/audio/sfx/sfx_blade_swing_3.wav`  23084B
+- `assets/audio/sfx/sfx_blade_swing_4.wav`  23084B
+- `assets/audio/sfx/sfx_dash_1.wav`  30764B
+- `assets/audio/sfx/sfx_dash_2.wav`  30764B
+- `assets/audio/sfx/sfx_dawnbrand_arc.wav`  67244B
+- `assets/audio/sfx/sfx_dawnbrand_cast.wav`  48044B
+- `assets/audio/sfx/sfx_dawnbrand_impact.wav`  96044B
+- `assets/audio/sfx/sfx_dialogue_advance.wav`  11564B
+- `assets/audio/sfx/sfx_interact_confirm.wav`  48044B
+- `assets/audio/sfx/sfx_interact_prompt.wav`  24044B
+- `assets/audio/sfx/sfx_low_hp_warn.wav`  86444B
+- `assets/audio/sfx/sfx_player_hit.wav`  33644B
+- `assets/audio/sfx/sfx_sanctuary_heal.wav`  134444B
+- `assets/audio/sfx/sfx_sanctuary_resonance.wav`  211244B
+- `assets/audio/sfx/sfx_save_confirm.wav`  86444B
+- `assets/audio/sfx/sfx_step_grass_1.wav`  19244B
+- `assets/audio/sfx/sfx_step_grass_2.wav`  19244B
+- `assets/audio/sfx/sfx_step_grass_3.wav`  19244B
+- `assets/audio/sfx/sfx_step_marble_1.wav`  13484B
+- `assets/audio/sfx/sfx_step_marble_2.wav`  13484B
+- `assets/audio/sfx/sfx_step_marble_3.wav`  13484B
+- `assets/audio/sfx/sfx_step_stone_1.wav`  15404B
+- `assets/audio/sfx/sfx_step_stone_2.wav`  15404B
+- `assets/audio/sfx/sfx_step_stone_3.wav`  15404B
+- `assets/audio/sfx/sfx_ui_cancel.wav`  43244B
+- `assets/audio/sfx/sfx_ui_choice.wav`  43244B
+- `assets/audio/sfx/sfx_ui_confirm.wav`  48044B
+- `assets/audio/sfx/sfx_ui_denied.wav`  21164B
+- `assets/audio/sfx/sfx_ui_skip.wav`  24044B
+- `assets/audio/sfx/sfx_ui_tap.wav`  17324B
+- `assets/candidate256/cast_hd/alba_hd.png` 190x314 49007B
+- `assets/candidate256/cast_hd/alba_hd_idle.png` 190x314 62328B
+- `assets/candidate256/cast_hd/boss_remnant_hd.png` 379x484 171649B
+- `assets/candidate256/cast_hd/boss_remnant_hd_attack.png` 379x484 221114B
+- `assets/candidate256/cast_hd/boss_remnant_hd_idle.png` 379x484 205150B
+- `assets/candidate256/cast_hd/cliff_strata_hd.png` 256x256 5080B
+- `assets/candidate256/cast_hd/corruption_crystal_hd.png` 298x324 94290B
+- `assets/candidate256/cast_hd/depth_foreground_hd.png` 1024x320 4793B
+- `assets/candidate256/cast_hd/depth_skyline_hd.png` 1024x320 4184B
+- `assets/candidate256/cast_hd/enemy_frontline_hd.png` 241x324 72271B
+- `assets/candidate256/cast_hd/enemy_frontline_hd_attack.png` 241x324 89968B
+- `assets/candidate256/cast_hd/enemy_frontline_hd_idle.png` 241x324 84657B
+- `assets/candidate256/cast_hd/enemy_rusher_hd.png` 226x314 58160B
+- `assets/candidate256/cast_hd/enemy_rusher_hd_attack.png` 226x314 74577B
+- `assets/candidate256/cast_hd/enemy_rusher_hd_idle.png` 226x314 69523B
+- `assets/candidate256/cast_hd/enemy_shield_hd.png` 335x344 100360B
+- `assets/candidate256/cast_hd/enemy_shield_hd_attack.png` 335x344 123570B
+- `assets/candidate256/cast_hd/enemy_shield_hd_idle.png` 335x344 114956B
+- `assets/candidate256/cast_hd/enemy_swarm_hd.png` 219x194 35468B
+- `assets/candidate256/cast_hd/enemy_swarm_hd_attack.png` 219x194 44145B
+- `assets/candidate256/cast_hd/enemy_swarm_hd_idle.png` 219x194 42036B
+- `assets/candidate256/cast_hd/form_dual_blades_hd.png` 261x264 42622B
+- `assets/candidate256/cast_hd/form_scythe_hd.png` 293x324 33969B
+- `assets/candidate256/cast_hd/form_sword_hd.png` 223x304 22149B
+- `assets/candidate256/cast_hd/grave_hd.png` 198x244 53017B
+- `assets/candidate256/cast_hd/marble_wall_hd.png` 282x324 96916B
+- `assets/candidate256/cast_hd/marble_wall_hd_ne.png` 282x324 95969B
+- `assets/candidate256/cast_hd/maren_hd.png` 208x324 61574B
+- `assets/candidate256/cast_hd/maren_hd_idle.png` 208x324 78609B
+- `assets/candidate256/cast_hd/millow_house_hd.png` 392x404 161419B
+- `assets/candidate256/cast_hd/nia_hd.png` 168x284 44458B
+- `assets/candidate256/cast_hd/nia_hd_idle.png` 168x284 54989B
+- `assets/candidate256/cast_hd/tile_hd_crater.png` 256x128 35769B
+- `assets/candidate256/cast_hd/tile_hd_graves.png` 256x128 41732B
+- `assets/candidate256/cast_hd/veywatch_house_hd.png` 376x484 180709B
+- `assets/candidate256/cast_hd/wood_fence_hd.png` 279x244 53127B
+- `assets/candidate256/cast_hd/wood_fence_hd_ne.png` 279x244 54159B
+- `assets/candidate256/elyra_dash/CHAR_ElyraCHoodOff_Dash_Sheet_P0_256.png` 2048x3072 1662892B
+- `assets/candidate256/elyra_dash/CHAR_ElyraCHoodOff_Dash_Sheet_P1_256.png` 2048x3072 1630372B
+- `assets/candidate256/ground_props/01_sanctuary_shrine.png` 192x256 9046B
+- `assets/candidate256/ground_props/02_marble_gate.png` 192x256 6485B
+- `assets/candidate256/ground_props/03_navy_banner.png` 96x192 2088B
+- `assets/candidate256/ground_props/04_briarford_house.png` 192x192 4819B
+- `assets/candidate256/ground_props/05_marble_column.png` 96x192 2960B
+- `assets/candidate256/ground_props/06_tree.png` 128x192 3003B
+- `assets/candidate256/ground_props/07_war_wagon.png` 192x128 3142B
+- `assets/candidate256/ground_props/08_corruption_pool_thorns.png` 128x128 2271B
+- `assets/candidate256/ground_props/09_white_crystal_cluster.png` 96x128 1897B
+- `assets/candidate256/ground_props/10_road_sanctuary_tiles.png` 288x144 3187B
+- `assets/candidate256/ground_props/ford_stones_hd.png` 441x262 112067B
+- `assets/candidate256/portraits/portrait_elyra.png` 464x464 81091B
+- `assets/candidate256/portraits/portrait_maren.png` 464x464 43490B
+- `assets/candidate256/portraits/portrait_nia.png` 464x464 58700B
+- `assets/characters/elyra_atlas_16dir.png` 480x2048 65755B
+- `assets/characters/elyra_front_idle.png` 96x128 2270B
+- `assets/characters/enemy_remnant_front_idle.png` 96x128 2090B
+- `assets/props/backdrop_distant_ruins.png` 512x144 2956B
+- `assets/props/prop_awakening_crater.png` 192x96 1497B
+- `assets/props/prop_banner.png` 64x144 921B
+- `assets/props/prop_banner_broken.png` 64x96 799B
+- `assets/props/prop_boss_remnant_large.png` 176x240 2624B
+- `assets/props/prop_broken_helmet.png` 48x44 450B
+- `assets/props/prop_broken_shield.png` 48x48 446B
+- `assets/props/prop_broken_sword.png` 48x48 402B
+- `assets/props/prop_corruption_pool.png` 144x72 724B
+- `assets/props/prop_corruption_pool_blob.png` 128x64 628B
+- `assets/props/prop_corruption_spike.png` 80x112 792B
+- `assets/props/prop_gate.png` 256x224 2553B
+- `assets/props/prop_grass_tuft.png` 48x32 343B
+- `assets/props/prop_grass_tuft_small.png` 48x32 298B
+- `assets/props/prop_marble_column_fallen.png` 128x48 738B
+- `assets/props/prop_marble_column_ruined.png` 56x112 828B
+- `assets/props/prop_marble_column_tall.png` 56x192 933B
+- `assets/props/prop_rock.png` 56x36 419B
+- `assets/props/prop_route_marker.png` 64x120 923B
+- `assets/props/prop_rubble_large.png` 80x40 639B
+- `assets/props/prop_rubble_small.png` 48x24 462B
+- `assets/props/prop_sanctuary_relic_crystal.png` 88x144 1296B
+- `assets/props/prop_sanctuary_shrine.png` 144x176 1830B
+- `assets/props/prop_spear_cluster.png` 64x88 785B
+- `assets/props/prop_tree_dead.png` 112x176 1470B
+- `assets/props/prop_tree_sage.png` 128x168 1438B
+- `assets/props/prop_wall_broken.png` 128x80 1175B
+- `assets/props/prop_war_remains.png` 96x56 987B
+- `assets/tiles/tile_corruption.png` 128x64 999B
+- `assets/tiles/tile_cracked_stone.png` 128x64 756B
+- `assets/tiles/tile_dirt_a.png` 128x64 685B
+- `assets/tiles/tile_dirt_b.png` 128x64 695B
+- `assets/tiles/tile_dirt_c.png` 128x64 679B
+- `assets/tiles/tile_grass.png` 128x64 985B
+- `assets/tiles/tile_grass_edge.png` 128x64 848B
+- `assets/tiles/tile_sanctuary_floor.png` 128x64 749B
+- `assets/tiles/tile_stone_path.png` 128x64 657B
+- `assets/tiles/tile_warm_cracked_stone.png` 128x64 726B
+- `assets/ui/elyra_portrait_determined.png` 96x96 1023B
+- `assets/ui/elyra_portrait_hurt.png` 96x96 997B
+- `assets/ui/elyra_portrait_neutral.png` 96x96 1022B
+- `assets/ui/elyra_portrait_smile.png` 96x96 1037B
+- `assets/ui/icon/eclipsia_icon_192.png` 192x192 70511B
+- `assets/ui/icon/eclipsia_icon_512.png` 512x512 342631B
+- `assets/ui/icon/eclipsia_icon_adaptive_background_432.png` 432x432 84799B
+- `assets/ui/icon/eclipsia_icon_adaptive_foreground_432.png` 432x432 182325B
+- `assets/ui/icon/eclipsia_icon_monochrome_432.png` 432x432 61615B
+- `assets/ui/portrait_elyra.png` 464x464 81091B
+- `assets/ui/portrait_maren.png` 464x464 43490B
+- `assets/ui/portrait_nia.png` 464x464 58700B
+- `assets/world/west_tileset.png` 512x256 31570B
+
+## Unused (integrate, or delete non-needed after hash/reference check)
+
+- `assets/audio/ambience/amb_aldenmere_approach_loop.ogg`  567924B
+- `assets/audio/ambience/amb_interior_hearth_loop.ogg`  487006B
+- `assets/audio/ambience/amb_interior_night_loop.ogg`  671040B
+- `assets/audio/ambience/sfx_corruption_pool_loop.ogg`  265325B
+- `assets/audio/ambience/sfx_sanctuary_hum_loop.ogg`  94042B
+- `assets/audio/music/music_west_close_stem.ogg`  150382B
+- `assets/audio/sfx/sfx_analysis_complete.wav`  57644B
+- `assets/audio/sfx/sfx_blade_finisher.wav`  96044B
+- `assets/audio/sfx/sfx_boss_defeat.wav`  249644B
+- `assets/audio/sfx/sfx_boss_rise.wav`  249644B
+- `assets/audio/sfx/sfx_boss_slam.wav`  96044B
+- `assets/audio/sfx/sfx_boss_stagger.wav`  67244B
+- `assets/audio/sfx/sfx_boss_sweep.wav`  57644B
+- `assets/audio/sfx/sfx_boss_telegraph_pool.wav`  67244B
+- `assets/audio/sfx/sfx_boss_telegraph_slam.wav`  76844B
+- `assets/audio/sfx/sfx_boss_telegraph_sweep.wav`  67244B
+- `assets/audio/sfx/sfx_dawnbrand_ready.wav`  43244B
+- `assets/audio/sfx/sfx_death_transition.wav`  172844B
+- `assets/audio/sfx/sfx_dual_blades_assembly.wav`  288044B
+- `assets/audio/sfx/sfx_enemy_frontline_alert.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_frontline_attack.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_frontline_defeat.wav`  76844B
+- `assets/audio/sfx/sfx_enemy_frontline_hit.wav`  21164B
+- `assets/audio/sfx/sfx_enemy_frontline_telegraph.wav`  52844B
+- `assets/audio/sfx/sfx_enemy_rusher_alert.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_rusher_attack.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_rusher_defeat.wav`  76844B
+- `assets/audio/sfx/sfx_enemy_rusher_hit.wav`  21164B
+- `assets/audio/sfx/sfx_enemy_rusher_telegraph.wav`  52844B
+- `assets/audio/sfx/sfx_enemy_shield_alert.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_shield_attack.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_shield_defeat.wav`  76844B
+- `assets/audio/sfx/sfx_enemy_shield_hit.wav`  21164B
+- `assets/audio/sfx/sfx_enemy_shield_telegraph.wav`  52844B
+- `assets/audio/sfx/sfx_enemy_swarm_alert.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_swarm_attack.wav`  28844B
+- `assets/audio/sfx/sfx_enemy_swarm_defeat.wav`  76844B
+- `assets/audio/sfx/sfx_enemy_swarm_hit.wav`  21164B
+- `assets/audio/sfx/sfx_enemy_swarm_telegraph.wav`  52844B
+- `assets/audio/sfx/sfx_gate_resonance_denied.wav`  48044B
+- `assets/audio/sfx/sfx_gate_resonance_open.wav`  153644B
+- `assets/audio/sfx/sfx_landing.wav`  26924B
+- `assets/audio/sfx/sfx_level_up.wav`  124844B
+- `assets/audio/sfx/sfx_pickup_material.wav`  38444B
+- `assets/audio/sfx/sfx_player_heavy_hit.wav`  52844B
+- `assets/audio/sfx/sfx_repair_complete.wav`  86444B
+- `assets/audio/sfx/sfx_repair_denied.wav`  19244B
+- `assets/audio/sfx/sfx_repair_start.wav`  67244B
+- `assets/audio/sfx/sfx_resist_hit.wav`  24044B
+- `assets/audio/sfx/sfx_sanctuary_cleanse.wav`  105644B
+- `assets/audio/sfx/sfx_sanctuary_menu_close.wav`  28844B
+- `assets/audio/sfx/sfx_sanctuary_menu_open.wav`  28844B
+- `assets/audio/sfx/sfx_sanctuary_repair_confirm.wav`  115244B
+- `assets/audio/sfx/sfx_sanctuary_secured.wav`  192044B
+- `assets/audio/sfx/sfx_shield_block.wav`  28844B
+- `assets/audio/sfx/sfx_skid.wav`  43244B
+- `assets/audio/sfx/sfx_stagger_break.wav`  48044B
+- `assets/audio/sfx/sfx_step_dirt_1.wav`  17324B
+- `assets/audio/sfx/sfx_step_dirt_2.wav`  17324B
+- `assets/audio/sfx/sfx_step_dirt_3.wav`  17324B
+- `assets/audio/sfx/sfx_step_ford_1.wav`  26924B
+- `assets/audio/sfx/sfx_step_ford_2.wav`  26924B
+- `assets/audio/sfx/sfx_step_ford_3.wav`  26924B
+- `assets/audio/sfx/sfx_step_wood_1.wav`  14444B
+- `assets/audio/sfx/sfx_step_wood_2.wav`  14444B
+- `assets/audio/sfx/sfx_step_wood_3.wav`  14444B
+- `assets/audio/sfx/sfx_unlock_card.wav`  268844B
+- `assets/audio/sfx/sfx_weakness_hit.wav`  57644B
+- `assets/characters/elyra_parts/elyra_arm_far.png` 96x128 460B
+- `assets/characters/elyra_parts/elyra_arm_near.png` 96x128 451B
+- `assets/characters/elyra_parts/elyra_cloak.png` 96x128 600B
+- `assets/characters/elyra_parts/elyra_halo.png` 96x128 401B
+- `assets/characters/elyra_parts/elyra_head.png` 96x128 883B
+- `assets/characters/elyra_parts/elyra_legs.png` 96x128 416B
+- `assets/characters/elyra_parts/elyra_torso.png` 96x128 794B
+- `assets/characters/enemy_remnant_atlas_8dir.png` 288x1024 22749B
+- `assets/tiles/tile_boss_floor.png` 128x64 751B
+- `assets/vfx/crystal_shard_gold.png` 24x36 301B
+- `assets/vfx/crystal_shard_purple.png` 24x36 299B
+- `assets/vfx/crystal_shard_red.png` 24x36 297B
+- `assets/vfx/crystal_shards_sheet.png` 72x36 595B
+- `assets/vfx/shadow_ellipse.png` 96x32 224B
+- `assets/vfx/telegraph_arc.png` 256x128 1625B
+- `assets/vfx/telegraph_ring.png` 256x128 2120B
+
+## Duplicate content groups
+
+- e9dcaf1e6ff8: assets/candidate256/portraits/portrait_elyra.png, assets/ui/portrait_elyra.png
+- d1cd916e5b5f: assets/candidate256/portraits/portrait_maren.png, assets/ui/portrait_maren.png
+- 5fa0ac92bc8d: assets/candidate256/portraits/portrait_nia.png, assets/ui/portrait_nia.png

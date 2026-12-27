@@ -1,5 +1,7 @@
 # Eclipsia (Blazium Engine)
 
+> **Master directive (process authority, Neonyne adopted 2026-12-27; canon §35):** [`docs/MASTER_AGENT_INSTRUCTIONS.md`](docs/MASTER_AGENT_INSTRUCTIONS.md) — read before Eclipsia work; `gdd-canon.md` remains story/design truth.
+
 > Production engine per canon §34 (Neonyne, 2026-12-27): **Blazium
 > Engine 0.9.149 + GDScript**, used fully — MIT Godot fork on the
 > Godot 4.8 line (latest stable 2026-12-26), superseding the
@@ -18,16 +20,26 @@ Story action RPG — Western Awakening Battlefield first-area slice
 melee floating white crystal shards, Dawnbrand Arc, dash, sanctuary,
 one corrupted remnant with a telegraphed strike.
 
-> **Scope/status (truth, 2026-12-27): Gate 1A greybox slice only.**
-> Gate 1A is **not passed** and Chapter 1 is **not done** — this is not
-> the full chapter or the §30 open world. In scope: one battlefield
-> area, Elyra, one remnant enemy, sanctuary, `ch1_wake` dialogue.
-> Not in scope/yet: Nia/Maren NPCs or triggers, later dialogue
-> triggers, boss, final art (staged assets are candidates until
-> independent QC), device proof (POCO install/FPS/touch NOT RUN),
-> publish (needs Neonyne's go). Gate 1A **0/2**, Chapter 1 **not
-> ready**, device proof **NOT RUN**. Headless autotest 17/17 PASS
-> was Godot-era evidence (history); Blazium re-run is owed/NOT RUN.
+> **Scope/status (truth, 2026-12-27): Chapter 1 candidate slice,
+> art paused.** Gate 1A is **not passed** and Chapter 1 is **not
+> done** — this is not the finished chapter or the §30 open world.
+> Current candidate state (independent QC/playthrough pending):
+> western battlefield/Briarford area with TileMapLayer ground
+> candidate, Elyra, remnant enemies, sanctuary, all 15 main
+> Chapter 1 dialogue sequences with gated call sites in
+> `scripts/main.gd` (incl. Nia/Maren NPC dialogue triggers, first
+> meal → west-open gating), Dawnbrand locked until sanctuary
+> resonance. Streaming decision logic exists in
+> `scripts/world/resource_streaming.gd` but is unwired/logic-only —
+> not a game system yet (Q-12 `FAIL`). Art production is paused
+> (Neonyne, 2026-12-27) until the style is fixed; former
+> strictly-final 10 HD props demoted — strictly-final is **0
+> pending independent re-QC**, everything else candidate. Current
+> checks (QC-reproduced 2026-12-27): import `PASS`, Autowork 163
+> tests / 3956 passing / 0 failing, autotest 32/32 `PASS`;
+> shipped-set residency 21.91 MiB RGBA / 75 textures. Gate 1A
+> **0/2**, Chapter 1 **not ready**, device proof **NOT RUN**,
+> visual validation **NOT RUN**, publish needs Neonyne's go.
 
 - **Engine:** Blazium Engine **0.9.149** (MIT Godot fork, Godot 4.8 line), GDScript only, no addons.
 - **Renderer:** Compatibility (`gl_compatibility`, including mobile).
@@ -92,8 +104,11 @@ Death returns Elyra to the sanctuary; resting there heals/repairs and
 saves (`user://eclipsia_save.json`). On a fresh start the `ch1_wake`
 dialogue plays (touch disabled while it is open, Skip available);
 seen dialogue, sanctuary, HP, form and quest flags load at start.
-Other Chapter 1 sequences are data-ready but have no in-world triggers
-yet (no Nia/Maren NPCs in the greybox).
+All 15 main Chapter 1 sequences have gated in-world call sites
+(candidate, 2026-12-27; incl. Nia/Maren NPC dialogue triggers gated
+on story flags such as `flag_ch1_first_fight_done`); independent QC
+and a full playthrough are still pending, so this is not yet proven
+story flow.
 
 ## Run / test (agent automation)
 

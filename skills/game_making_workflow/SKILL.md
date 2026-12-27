@@ -6,7 +6,7 @@
 - **Activation:** roadmap/tickets/parallel agents/review/release gate/skill work. Routing: `../SKILL_ROUTING.md`.
 - **Required inputs:** approved scope/roadmap, ticket.
 - **Procedure:** main agent plans+dispatches, independent reviewer checks, main addresses findings.
-- **Constraints:** coordinator decides agents; ask user only publish/spend/delete and canon/identity gates. Asset final status is decided by independent QC (consistency+QC+playtest, device where applicable), not user verdict.
+- **Constraints:** coordinator decides agents; ask user only publish/send/spend, canon/identity, device/listening and resume-after-stop gates (verified non-needed material: delete, don't archive). Asset final status is decided by independent QC (consistency+QC+playtest, device where applicable), not user verdict.
 - **Expected outputs:** digest, evidence, review verdict.
 - **References (load selectively):** `agent-orchestration.md`, `../SKILL_ROUTING.md`.
 
@@ -23,6 +23,23 @@ playable changes in the background.** Never one giant prompt-to-game build.
 Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → engine export skill (Eclipsia: Blazium export; `blazium_android_game_builds`).
 
 
+
+## Master directive (Eclipsia; portable delta)
+For Eclipsia, process authority is
+`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+(Neonyne, 2026-12-27) + header rulings; this skill is its ticket
+method, never a rival. Canon governs story/design facts.
+- Loop Inspect→Research→Design→Prototype→Implement→Test→Capture→
+  Review→Improve; order Foundation>Core>World>Chapter 1>Polish.
+- Scout/improver findings become owned tickets, not reports alone.
+- Reviewer may reject substantial work; maker fixes + re-review.
+- Start: inspect state/roadmap/backlog/prior review; end: record
+  results + NOT RUN/BLOCKED, update backlog/log, name next task.
+- Done needs integration, recorded tests, renderer inspection for
+  visual work, reviewer approval (substantial), docs, limits.
+- Report: Completed/Why/Research/Files/Validation/Visual/Review/
+  Remaining/Next. Internal capture mandatory; user screenshots
+  only on ask (Eclipsia). Delete verified non-needed, don't archive.
 
 ## 0. Skill check before action (process first, user highest)
 
@@ -98,7 +115,7 @@ Record in one short project doc (keep it short — doc piles waste tokens):
 
 Brainstorming is not a build go-ahead. "Stop / don't build" stops work at once.
 
-## 2. Phases and milestones (designer proposes; user gates publish/spend/delete/canon, QC gates asset final)
+## 2. Phases and milestones (designer proposes; user gates publish/spend/canon/device/resume, QC gates asset final)
 
 Phases: definition → prototype → production → expansion (optional) →
 release → live updates.
@@ -152,7 +169,7 @@ Ticket template: `templates/ticket.md`. Minimum fields:
 
 Rules:
 
-- Tickets authorised by approved roadmap/canon/budget are READY by default once acceptance/dependencies/ownership/evidence are defined; execute automatically. Completing a ticket never authorises release, APK send outside milestone archive, spend, destructive deletion, or scope/canon change.
+- Tickets authorised by approved roadmap/canon/budget are READY by default once acceptance/dependencies/ownership/evidence are defined; execute automatically. Completing a ticket never authorises any GitHub push/PR/merge/release/APK upload, publish/send, spend, canon/unique-source deletion, or scope/canon change.
 - One ticket = one isolated slice: disjoint files per parallel agent,
   one named integrator who merges, runs the headless truth ladder and resolves conflicts.
   Use a git worktree/branch per ticket when tickets touch overlapping code.
@@ -226,8 +243,10 @@ approved ticket
 - Local delivery is default; routine tickets never fetch/push/PR on
   GitHub. After a completed major milestone, mirror source snapshot/tag
   after validation + redacted gitleaks; signed APK + SHA-256 may attach
-  to an unpublished draft release (pre-agreed archive). Never force-push
-  or publish the draft / send APK outside archive without explicit go.
+  to an unpublished draft release. Explicit Neonyne approval is
+  required for every push/PR/merge/release/APK upload (master
+  ruling 2026-12-27; no pre-agreed archive exception). Never
+  force-push, publish the draft, or send an APK without that go.
   (Eclipsia new rules, commit 871c712, Neonyne 2026-12-27; supersedes
   local-first milestone-mirror only, owner-go prompt.)
 - Installed free apps are part of the pipeline, not optional extras
@@ -267,7 +286,7 @@ next. Never answer status with a bare code, count or two-word verdict;
 the user should not have to ask again to understand it.
 
 - What is playable now, version, where to get it (never APK in chat if user said so)
-- Tickets done / sent back / blocked, with evidence links (screenshots, tests)
+- Tickets done / sent back / blocked, with evidence (tests; internal captures inspected — screenshots sent to Neonyne only when asked)
 - Any percentage with its denominator: which gate checklist it counts,
   how many items pass, fail, are blocked or are not run yet, and what
   the remaining items are. A percentage without that basis is not status.
@@ -298,7 +317,7 @@ paste-ready briefs: `templates/roles.md`.
 | **Audio** | Descriptor → Concept → Composer + SFX → Consistency → QC → Integrator → Playtest |
 | **QA** | Planner → Runner → Triager → Reviewer (gate verdict; never fixes own findings) |
 | **Release** | Blazium headless export builder → Security → Device → Publisher (prepared, explicit go to send) |
-| **Improver** | Scout → Ideator → Challenger → Prototyper → Handoff → Verifier (cross-cutting: ranked ideas/improvements for the other teams, background, never blocks or implements in their domain) |
+| **Improver** | Scout → Ideator → Challenger → Prototyper → Handoff → Verifier (cross-cutting: validated findings become owned implementation tickets with acceptance — never report-only; background, never blocks or implements in another team's domain) |
 
 ## 8. Release gate
 

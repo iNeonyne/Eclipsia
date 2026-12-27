@@ -1,5 +1,63 @@
 # Eclipsia — Agent Handoff
 
+> **Master directive pointer (2026-12-27):** the canonical primary
+> directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it
+> before Eclipsia work. Priorities (master §16): Foundation > Core
+> gameplay > World construction > Chapter 1 > Polish. Validation is
+> reported honestly as `PASS` / `FAIL` / `NOT RUN` / `BLOCKED`.
+> Improvement system (master §10): `IMPROVEMENT_BACKLOG.md`,
+> `IMPROVEMENT_LOG.md`, `RESEARCH_LIBRARY.md`, `TECHNICAL_DEBT.md`,
+> `KNOWN_ISSUES.md` in `~/workspace/Eclipsia-Godot/docs/`.
+> `~/workspace/ruinlight-design/gdd-canon.md` remains story/design
+> truth and wins on story/design conflict (incl. canon §32
+> shard-identity law over master §7 generalities).
+>
+> **Superseded where they conflict with the master directive**
+> (labelled, not rewritten — lore/story content below is unchanged):
+> Unity / stock-Godot as production engine or build route (history
+> only; the `05_TECHNICAL_DESIGN_UNITY.md` filename is legacy);
+> hourly/routine GitHub upload and any standing pre-approval to push
+> (now: local source of truth, GitHub `iNeonyne/Eclipsia` milestone
+> mirror only, explicit Neonyne approval for **every**
+> push/PR/merge/release/APK upload/distribution, never force-push);
+> screenshot cadence to Neonyne (now: internal capture/inspection in
+> the real Blazium renderer is mandatory for visual work, screenshots
+> sent to Neonyne **only when Neonyne asks**, never mock/PIL/concept
+> substitutes); archive-instead-of-delete for non-needed material
+> (now: delete non-needed, hash/reference-verified and reported;
+> licence-provenance/canon-history records kept labelled historical;
+> canon/unique source never deleted unless Neonyne names it);
+> 256 PPU as a literal Unity setting (now: visual-density intent
+> translated into Blazium texture resolution/sprite scale/camera
+> zoom/pixel density); linear-with-branches structure (open world,
+> canon §30). Standing gates unchanged: publish/send/spend,
+> canon/identity, listening/device verdicts and resume-after-stop
+> need Neonyne's explicit go; asset-final = independent QC, makers
+> never self-QC; Chapter 1 fully made before later chapters.
+> Master §4 lore-doc names are mapped to existing canon/handoff docs
+> in the pointer table in the handoff `README.md` — do not create
+> duplicate LORE/WORLD_HISTORY/etc. files.
+
+## Master §4 lore-doc pointer table (2026-12-27)
+
+Master §4 names are **pointers to existing docs**, not new files —
+creating duplicate lore files would split the source of truth.
+`~/workspace/ruinlight-design/gdd-canon.md` wins on any conflict.
+
+| Master §4 name | Existing canonical home(s) |
+|---|---|
+| `LORE.md` | `gdd-canon.md` + handoff `docs/01_LORE_WORLD_BIBLE.md` (concept/themes, Elyra, world, gods, entity/corruption) |
+| `WORLD_HISTORY.md` | `gdd-canon.md` + `docs/01_LORE_WORLD_BIBLE.md` (Exodus from Threnos, divine civilization/scattering, region identities) + `docs/00_MASTER_GDD.md` §§7–9 |
+| `CHARACTERS.md` | `gdd-canon.md` + `docs/02_STORY_BIBLE.md` (Supporting cast: Nia, Maren Holt, religious organization, gods) + `docs/01_LORE_WORLD_BIBLE.md` (Elyra) |
+| `FACTIONS_AND_KINGDOMS.md` | `gdd-canon.md` + `docs/01_LORE_WORLD_BIBLE.md` (species/civilizations, Western Region, religious organization) + `docs/00_MASTER_GDD.md` §§7–8, 11 |
+| `CREATURES.md` | `gdd-canon.md` + `docs/03_GAMEPLAY_SPEC.md` (Enemy analysis and bestiary, Rare variants) + `docs/01_LORE_WORLD_BIBLE.md` (entity/corruption, sanctuaries/bosses/dungeons world rules) |
+| `CHAPTERS.md` | `gdd-canon.md` + `docs/02_STORY_BIBLE.md` (Three-arc structure and chapter outline, final boss/ending) + `docs/06_ROADMAP_AND_ACCEPTANCE.md` (chapter queue/acceptance) |
+| `QUESTS.md` | `gdd-canon.md` + `docs/02_STORY_BIBLE.md` (chapter beats, narrative production pipeline) + `docs/06_ROADMAP_AND_ACCEPTANCE.md` (main-quest chain queue) |
+| `DIALOGUE.md` | `gdd-canon.md` + `docs/02_STORY_BIBLE.md` (Chapter 1 dialogue v1; text only, Chapter 1 dialogue authorised, later chapters not yet) |
+
+
+
 Implementation handoff for **Eclipsia** (formerly Ruinlight), a dark-fantasy
 pixel-art action RPG. This README, `AGENT.md`, and `docs/00`–`07` were
 rewritten on 2026-12-26 to current reality and override older material where
