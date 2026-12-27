@@ -99,7 +99,7 @@ except OSError as exc:
 
 try:
     installer = AUTOPILOT.read_text(encoding="utf-8")
-    if 'type "YES"' not in installer:
+    if "Type YES to install" not in installer:
         fail("autopilot installer must ask for explicit confirmation")
     if "--uninstall" not in installer or "systemctl --user disable --now" not in installer:
         fail("autopilot installer must provide a working uninstall path")
