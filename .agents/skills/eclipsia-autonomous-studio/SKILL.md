@@ -48,12 +48,13 @@ For environments work macro-to-micro: region and city morphology → landform/dr
 
 Rank no more than three actionable improvements per cycle with evidence, expected gain, cost, risk and owning team. Respect the declined-improvement ledger and its revisit triggers. Use controlled A/B comparisons for subjective or uncertain improvements.
 
-## Source delivery and owner gates
+## Local delivery and owner gates
 
-- Routine in-scope work is delivered automatically on a dedicated feature branch with a draft PR after relevant tests/validators, independent review, git diff --check and a redacted Gitleaks scan.
-- Never push directly to or merge into main. Never auto-merge PRs.
-- If the GitHub CLI, authentication, network or secret scanner is unavailable, preserve the local branch and report the exact blocker.
-- Owner gates remain: locked canon/identity or scope changes, subjective final look/feel decisions, paid spend, destructive deletion, external release/publication, APK send, and resuming after an explicit stop.
+- Muse works only in the local Eclipsia application/project and local Git working copy. Local source, assets, commits, tests and progress are authoritative.
+- Ordinary development must not fetch from, push to, or create PRs on GitHub. Do not treat GitHub as the working directory.
+- After a major milestone is complete, use `tools/muse/mirror-milestone.sh` to run final local validation, secret scans, mirror the source snapshot and tag, and optionally attach a signed APK plus SHA-256 checksum to an unpublished draft release.
+- Never force-push or publish the draft/release without the explicit release go.
+- Owner gates remain: locked canon/identity or scope changes, subjective final look/feel decisions, paid spend, destructive deletion, release publication, sending an APK outside the milestone archive, and resuming after an explicit stop.
 - Preserve Eclipsia's pure 2D pixel-art production rule, free-only tool policy, asset lifecycle, stable IDs and current roadmap.
 - Do not claim a check passed if it was not run. Use PASS / FAIL / BLOCKED / NOT RUN / UNVERIFIABLE.
 - Stop immediately on Neonyne's explicit stop/hold.
