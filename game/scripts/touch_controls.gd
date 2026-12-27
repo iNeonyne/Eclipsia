@@ -32,7 +32,8 @@ const DESIGN_BUTTON_DIAMETER := 96.0 ## viewport units at 1280x720
 const DESIGN_JOYSTICK_DIAMETER := 168.0
 const DEADZONE := 0.12
 
-var joystick_vector := Vector2.ZERO ## -1..1, screen-space (pre-iso-transform).
+var joystick_vector := Vector2.ZERO
+var excluded_rects: Array[Rect2] = [] ## HUD buttons/panels (Main wires). ## -1..1, screen-space (pre-iso-transform).
 var left_handed := false:
 	set(value):
 		left_handed = value
@@ -226,6 +227,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_press(index: int, pos: Vector2) -> void:
+	for rect: Rect2 in excluded_rects:
+		if rect.has_point(pos):
+			return ## HUD tap: never a button, never the joystick.
 	var hit := button_radius() + 10.0 # small slop; visual already >=64dp
 	for button: Dictionary in _buttons():
 		if pos.distance_to(button["pos"]) <= hit:

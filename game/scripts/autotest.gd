@@ -1,5 +1,7 @@
 extends Node
-## Deterministic headless checks for the battlefield slice.
+## Deterministic headless checks — ADAPT/rewrite reference: 2D Main
+## integrator deleted 2026-12-27; re-author against the 3D integrator
+## (checks below pin the wiring contract it must restore).
 ##
 ## Run (agents / CI only — no manual editor steps):
 ##   godot --headless --path . -- --autotest

@@ -63,12 +63,14 @@ const RESIST_MULT := 0.65
 ## confirmed / exact. Bestiary recording itself is outside combat.
 const ANALYSIS_THRESHOLDS: Array[int] = [3, 8, 15]
 const SPRITE_CANDIDATES: Array[String] = [
+	"res://assets/world/west/enemies/enemy_remnant_soldier.png",
 	"res://assets/characters/enemy_remnant_front_idle.png",
 	"res://assets/corrupted_remnant.png",
 	"res://assets/enemies/corrupted_remnant.png",
 	"res://assets/enemy.png",
 ]
 const BOSS_SPRITE_CANDIDATES: Array[String] = [
+	"res://assets/world/west/enemies/boss_corrupted_remnant.png",
 	"res://assets/props/prop_boss_remnant_large.png",
 	"res://assets/characters/enemy_remnant_front_idle.png",
 ]
@@ -102,6 +104,7 @@ var _current_kind: AttackKind = AttackKind.CIRCLE
 var _current_shape := PackedVector2Array() ## Local-space, drawn AND struck.
 var _windup_total := WINDUP_TIME
 var _holds_telegraph_token := false
+var _foot_shape: CollisionShape2D
 var _telegraph_fill: Polygon2D
 var _telegraph_outline: Line2D
 var _telegraph_progress: Line2D
@@ -119,6 +122,7 @@ func _ready() -> void:
 	rect.size = Vector2(56.0, 22.0) if is_boss else Vector2(36.0, 16.0)
 	shape.shape = rect
 	shape.position = Vector2(0.0, -rect.size.y * 0.5 + 4.0)
+	_foot_shape = shape
 	add_child(shape)
 	_ensure_telegraph_nodes()
 	var candidates := BOSS_SPRITE_CANDIDATES if is_boss else SPRITE_CANDIDATES
@@ -396,10 +400,7 @@ func take_damage(amount: float, element: StringName = &"neutral") -> bool:
 	_flash_left = 0.18
 	health_changed.emit(hp, max_hp)
 	if hp <= 0.0:
-		_hide_telegraph()
-		_release_token()
-		state = State.DEAD
-		velocity = Vector2.ZERO
+		mark_dead()
 		died.emit()
 		return true
 	if is_boss:
@@ -435,6 +436,20 @@ func hold_recovery(seconds: float) -> void:
 	_state_left = maxf(0.0, seconds)
 
 
+## Dead = flat corruption stain (see _draw): no body, so the foot
+## box must not stay as an invisible wall on the route (the boss
+## corpse sealed the banner road east). Main's load-time cleansed
+## boss goes through here too, never a bare state assignment.
+func mark_dead() -> void:
+	_hide_telegraph()
+	_release_token()
+	state = State.DEAD
+	velocity = Vector2.ZERO
+	if _foot_shape != null:
+		_foot_shape.set_deferred("disabled", true)
+	queue_redraw()
+
+
 func revive(at: Vector2) -> void:
 	position = at
 	home_position = at
@@ -449,6 +464,8 @@ func revive(at: Vector2) -> void:
 	_state_left = 0.0
 	_hide_telegraph()
 	_release_token()
+	if _foot_shape != null:
+		_foot_shape.set_deferred("disabled", false)
 	visible = true
 	health_changed.emit(hp, max_hp)
 	reset_physics_interpolation()

@@ -159,3 +159,66 @@ func test_sfx_cue_off_tree_and_unknown_cue_fail_honestly() -> void:
 	assert_false(wiring.play_cue("ui_tap"))
 	assert_false(wiring.play_cue("no_such_cue"))
 	_free_wiring(wiring)
+
+
+func test_all_111_files_wired_telegraphs_first() -> void:
+	## FIX cycle D: audit found 68/111 unwired incl. every telegraph.
+	var wiring := _make_wiring()
+	var result := wiring.validate()
+	assert_true(bool(result["ok"]))
+	assert_eq(int(result["wired_files"]), 111)
+	for cue: String in ["enemy_frontline_telegraph",
+			"enemy_rusher_telegraph", "enemy_shield_telegraph",
+			"enemy_swarm_telegraph", "boss_telegraph_slam",
+			"boss_telegraph_sweep", "boss_telegraph_pool",
+			"death_transition", "music_close", "amb_aldenmere",
+			"amb_interior_hearth", "amb_interior_night",
+			"amb_corruption_pool", "amb_sanctuary_hum",
+			"step_dirt", "step_ford", "step_wood"]:
+		assert_true(AudioWiring.CUES.has(cue), cue)
+		assert_true(AudioWiring.is_priority_duck_cue(cue)
+			or not cue.contains("telegraph"), cue)
+	## Every audio file on disk is in the cue map (no orphan clips).
+	var wired := {}
+	for cue: String in AudioWiring.CUES:
+		for rel_path: String in AudioWiring.CUES[cue]:
+			wired[rel_path] = true
+	for subdir: String in ["sfx", "music", "ambience"]:
+		var dir := DirAccess.open("res://assets/audio/" + subdir)
+		assert_true(dir != null)
+		for file_name: String in dir.get_files():
+			if file_name.ends_with(".wav") or file_name.ends_with(".ogg"):
+				assert_true(wired.has(subdir + "/" + file_name),
+					subdir + "/" + file_name)
+	_free_wiring(wiring)
+
+
+func test_limiter_bus_and_cue_gains() -> void:
+	var wiring := _make_wiring()
+	assert_true(wiring.has_master_limiter())
+	assert_almost_eq(AudioServer.get_bus_volume_db(
+		AudioServer.get_bus_index("Ambience")), -5.0, 0.001)
+	assert_almost_eq(AudioWiring.cue_gain_db("music_combat"), -6.0, 0.001)
+	assert_almost_eq(AudioWiring.cue_gain_db("amb_sanctuary_hum"),
+		-3.0, 0.001) ## -8 dB total with the ambience bus
+	assert_true(wiring.play_music("music_combat", 0.0))
+	assert_almost_eq(wiring.current_music_player().volume_db, -6.0, 0.001)
+	assert_true(wiring.play_music("music_close", 0.0))
+	assert_eq(wiring.current_music_cue(), "music_close")
+	_free_wiring(wiring)
+
+
+func test_priority_duck_stacks_and_restores() -> void:
+	var wiring := _make_wiring()
+	assert_true(wiring.play_music("music_explore", 0.0))
+	wiring.duck_priority()
+	assert_true(wiring.is_priority_ducked())
+	assert_almost_eq(wiring.current_music_player().volume_db, -5.0, 0.001)
+	wiring.set_dialogue_ducked(true)
+	assert_almost_eq(wiring.current_music_player().volume_db, -13.0, 0.001)
+	wiring._on_priority_duck_timeout()
+	assert_false(wiring.is_priority_ducked())
+	assert_almost_eq(wiring.current_music_player().volume_db, -8.0, 0.001)
+	wiring.set_dialogue_ducked(false)
+	assert_almost_eq(wiring.current_music_player().volume_db, 0.0, 0.001)
+	_free_wiring(wiring)

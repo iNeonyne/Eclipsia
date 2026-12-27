@@ -1,7 +1,0 @@
-name: "level_design"
-title: "Level Design"
-description: "Greybox-first 2D/isometric level, settlement, ground/terrain, POI and open-world region design: metrics, routes/soft-locks, camera/collision/sorting, streaming, uncoached playtest. Pair project canon skill; never invent lore. Triggers: city/village/capital, ground/grass/terrain/transitions, flat/clipping/camera, POI, route graph, streaming, greybox."
-include_in_prompt: true
-skill_improvement:
-  managed: true
-  status: active

@@ -93,7 +93,7 @@
 
 A dark fantasy action RPG following an android girl of unknown origin who awakens on an ancient battlefield.
 
-She was designed to kill beings that normally cannot die. Her original purpose is to kill the Supreme God, but she begins the story without memories or knowledge of her purpose.
+She was designed to kill beings that normally cannot die. Her original purpose is to protect the world from the outside entity, free the trapped Supreme God, and absorb corruption (§36 supersedes older 'kill the Supreme God' purpose wording); she begins without memories or knowledge of it.
 
 The world combines:
 
@@ -153,7 +153,7 @@ until then use it as the title in docs and builds. See §22.1.
 - Wakes on an ancient battlefield among the remains of thousands of soldiers.
 - Has no memories when the story begins.
 - Does not know who created her at the story's start.
-- Her original purpose was to kill the Supreme God.
+- Her original purpose: protect the world, free trapped Aevon, absorb corruption (§36; not simply 'kill the Supreme God').
 - Designed to kill beings that normally cannot die.
 
 **Creator decision (Neonyne, 2026-12-26): Elyra was created by the Supreme God.** This supersedes the earlier canon that her creator was unknown and the restriction "Do not state that the Supreme God created her" (kept here as history, no longer in force). **Motive decision (Neonyne, 2026-12-26): the Supreme God created Elyra to protect the world from the outside entity** — a contingency weapon able to kill gods, free the trapped Supreme God, and absorb corruption. **Reveal decision (Neonyne, 2026-12-26): Elyra learns the Supreme God created her only in the finale (Ch.12), told by the Supreme God themselves; earlier hints are allowed, but no confirmation before then (Neonyne, 2026-12-26).** Unresolved: how creation relates to the Supreme God concealing her.
@@ -1587,10 +1587,10 @@ Secretly:
 
 - Is a human artificially enhanced with divine power.
 - Keeps their identity hidden from the church.
-- Discovers the protagonist's true purpose.
+- Knows only partial records of a controllable god-killing weapon; not her creator, motive, trapped Aevon, or the entity (§36).
 - Fears her and tries to capture or control her.
 
-They are killed in a major multi-phase mid-game boss fight during Chapters 5–8.
+**Father Corvin is defeated in a major multi-phase boss fight in Chapter 9 and lives** — stripped of office and enhancements, confined to guarded waystation service (§36 supersedes the older killed-in-Ch.5–8 text).
 
 Their enhancements are progressively revealed during the fight.
 
@@ -1615,9 +1615,9 @@ Secretly sabotaged their experiments. The previous leader suspected her but had 
 She:
 
 - Secretly supports the protagonist.
-- Knows the truth of ancient divine civilization.
+- Knows fragments of ancient divine civilization only; **neither Elyra's creator nor the outside entity** (§36).
 - Believes the protagonist is humanity's last hope.
-- Believes the protagonist must kill the Supreme God.
+- Believes from fragments that Elyra is humanity's hope and must one day confront Aevon; she does not know the kill/free/absorb truth (§36).
 - Never directly tells the protagonist this.
 - Remains in power through the ending.
 
@@ -1707,8 +1707,7 @@ She feels relief at being free from weaponhood.
 helping people.** Her powers/crystals are gone, and she keeps the name
 **Elyra**.
 
-The protagonist travels beyond the post-exodus kingdoms and capitals,
-helping ordinary people; she does not refound Threnos, reunite the gods
+Elyra's epilogue home is the **Garden Rows / Threnos memorial garden** (§36; travelling-alone ending deleted). She helps ordinary people from that home and on journeys made with or for people, never as a lone wandering ending; she does not refound Threnos, reunite the gods
 into a bloc, or restore an empire. The gods who remain remain
 individuals, the capitals remain, and what heals is shared life —
 pilgrims, mixed families, a repaired road and bridge, and gardens in
@@ -1720,7 +1719,7 @@ She:
 - Lives a quiet life.
 - Helps ordinary people.
 - Forms friendships.
-- Begins a new journey with her own purpose.
+- Chooses her own purpose in ordinary shared life at Garden Rows.
 
 Maren is present in the epilogue, living with the permanent visible cost of his partial corruption (Neonyne, 2026-12-26: a corrupted arm/hand and the loss of his healing magic; he starts learning healing via plants/herbal medicine).
 
@@ -3464,3 +3463,133 @@ design, identity, combat number, chapter order or engine decision.
    `remote_control`, ACP, Hub/store/crash) stay off without a
    security review plus explicit Neonyne authorization;
    headless CLI + Autowork is the proven route.
+
+---
+
+# 36. STORY REWRITE — STUDIO REVIEW PASS (Neonyne, 2026-12-27: "review and rewrite the story as needed")
+
+**Authority:** Neonyne delegated this rewrite. It changes no locked
+identity or reveal: Aevon created Elyra (finale-only reveal, from
+Aevon), Nia dies end of Ch.3 shielding Elyra, Maren lives with a
+corrupted arm and learns plant healing, ending order kill/free Aevon
+→ absorb/destroy corruption → lose powers/crystals → quiet life
+helping people, name Elyra kept. Where §36 conflicts with earlier
+sections, **§36 wins**; the worst early contradictions were also
+corrected inline (§1.1, §2.1, §14.2, §14.4, §15.5).
+
+## 36.1 Contradictions settled
+
+1. **Elyra's purpose** is protect the world / free trapped Aevon /
+   absorb corruption. "Designed to kill the Supreme God" survives
+   only as an in-world partial claim (church records, Ch.5 cap
+   "made to kill a god"), never as narrator truth.
+2. **Father Corvin lives.** Defeated Ch.9, stripped of office and
+   enhancements, confined to guarded waystation service; his
+   loyalists remain a consequence thread. He never knew creator,
+   motive, trapped Aevon, or entity — only weapon records.
+3. **Selene knows neither creator nor entity.** Fragments only:
+   Elyra is hope and must one day confront Aevon. Her protection is
+   chosen, not informed — that is the point of her arc.
+4. **Artificial beings:** built later, post-Exodus, by ancient
+   humans using divine technology — not god-created, not an
+   original Threnos race, not Elyra's siblings/predecessors. Free
+   people; West repairers in Ch.1 are ordinary neighbours.
+5. **Epilogue home is Garden Rows / Threnos memorial garden.**
+   Travelling-alone ending deleted everywhere; Briarford grave is
+   visited, not home. Maren present, plant healing, never cured.
+6. **Production stale text superseded:** 3D isometric, mobile-only
+   Android (no desktop; keyboard = dev/test input), pixel-texture
+   style, 60 FPS design target (90/120 gated, device-proven), no
+   placeholder art in game. Literal 256 PPU / pure-2D / sustained
+   120 FPS statements earlier in this file are history only.
+7. **Now operative in canon (was Playbook-only):** Chapter 1 church
+   presence is minimal — traces and Veywatch Post only, no hunt, no
+   naming of Elyra; **corruption never appears in Briarford plaza**;
+   colour law — white crystal is Elyra/sanctuary only, purple is
+   corruption (and Elyra's scarf/lining), red is eyes/gems/danger/
+   the small heraldic cross, navy is banners/route/church, at most
+   one navy banner with small red cross per prop. Alba's rite is
+   pantheon practice at a village shrine (Seraphine-leaning, no
+   church office, no signage naming Elyra).
+
+## 36.2 Chapter 1 close rewritten — "the light that stayed"
+
+Ch.1 beats unchanged until the first meal. After it, two small
+beats replace the flat close (no new reveal, no plaza corruption):
+
+1. **Nia's want, witnessed:** Nia asks plainly to be trusted with
+   the next Millow herb run / a healer's place. Alba and Maren do
+   not answer; ordinary work resumes. Ch.2 must repay this within
+   its first ten minutes. (Foreshadows nothing explicitly; makes
+   Ch.3 cost what it must.)
+2. **Seraphine trace:** on Second Bowl's first errand Elyra passes
+   the sanctuary and its light is still lit after she leaves.
+   Nobody explains it; journal records only "unknown." Reveal-trace
+   cap: at most one such trace per chapter until Ch.5's clue, and
+   traces never combine into confirmation (soldier ring + light +
+   lit lamp together = rewrite, not layer).
+Close image: Elyra looks back once; Nia calls her to the table.
+Belonging, plus being noticed. Second Bowl is the errand that
+carries the trace, not a post-climax extra.
+
+## 36.3 Chapter load rebalanced (events unmoved)
+
+- **Ch.9 (was overloaded):** Seraphine recognition demoted to a
+  missing register page in Ch.9, recognised in a quiet Ch.10 road
+  beat; Maren returns with visible cost opening Ch.9, confession
+  lands after Corvin as the landing beat; grave prologue is a
+  short playable rest (choose the name again, no new information);
+  Selene takes power as one world-change beat (records opened,
+  Corvin confined), consequences in Ch.10.
+- **Ch.2 strengthened by causality:** Nia takes a small risk for
+  someone else against Maren's caution; Cinder Halo succeeds
+  because Elyra chooses protection; close on a decision (trusted,
+  or goes anyway) so Ch.3 exposure is caused, not scheduled.
+- **Ch.5 strengthened by kind:** climax verb is a stabilisation
+  choice — protect water/people vs chase Ashkar's standard, cost
+  either way; Aegis Bloom follows the costly protection choice;
+  close echo: a second sanctuary lights before Elyra reaches it.
+- **God proximity dial (no death moved):** Ch.2 god's domain
+  misused at mortal scale; Ch.4 South clans fear the Scythe shape;
+  Ch.5 Ashkar's hunt-standard marks Elyra with gameplay cost;
+  Ch.6 Thalor's help refusable at a price, Morvain's sealed place
+  open-or-leave-sealed. Ch.7 mercy-kill then escalates a
+  relationship. Ch.10 Ashkar = public daylight defence; Ch.11
+  Thalor inverts it — private gate, refuse the weapon-shape, hold.
+
+## 36.4 Open-world story-state law
+
+Main-quest order is protected by state, not walls: early visits set
+only `flag_early_*_seen`, never main flags; regional hosts met
+early give neighbour-tier content only (no host quest, no reveal
+vocabulary) until their chapter; sanctuary cleansing before its
+chapter is impossible in fiction (sealed/anchored, ledger counts
+only authored cleansings); codex/journal never state what Elyra
+has not witnessed (witness rule); fast travel never skips story
+(travel ≠ skip; beats wait at people/places); the closed East pass
+stays closed to fast travel until Kaizhar's terms (Ch.10). Every
+beat needs early/late/skip variants in the state matrix (Playbook
+66) — an empty cell is unfinished work, not a default.
+
+## 36.5 Setup/payoff ledger (single home)
+
+Seraphine motive (payoff Ch.10 recognition, price asked/declined);
+Selene prophecy source (fragments, never creator/entity); Corvin
+loyalists (post-Ch.9 consequence); sanctuary anchor count (finale
+ledger, authored cleansings only); Alba traces (capped §36.2);
+Nia's want (Ch.1 ask → Ch.2 trust → Ch.3 cost); soup recipe
+(Ch.1 keep → Ch.4 failed South version → epilogue meal); Maren
+herbal relearning (fail → taught → adequate → teaching, staged
+scenes owed Ch.10–epilogue); Elyra rest tracked equal to food
+(one rest beat per chapter minimum). New setups enter this ledger
+in the same change or they do not ship.
+
+## 36.6 Narrative integration defects fixed with this pass
+
+`flag_region_west_open` now written atomically with the first meal
+(boss/outro never sets it); dead `flag_sq_second_bowl_offered`
+removed (quest state is the one home); `npc_trader/repairer_at_
+briarford` added to quest schema, save defaults and validator
+whitelist with cart-home backfill. Still owed (P0/P1 integrator):
+Node3D Main composition root wiring dialogue/quest/save/triggers —
+Ch.1 dialogue data is good but unreachable in-engine until then.

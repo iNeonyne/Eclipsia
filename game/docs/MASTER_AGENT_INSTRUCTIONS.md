@@ -38,14 +38,21 @@
 >    ≤3 telegraphs. Where §7 says form changes are part of skill
 >    execution, implement within canon's form structure; do not
 >    silently drop either.
-> 5. **Standing gates unchanged:** publish/send/spend,
+> 5. **Standing gates (amended 2026-12-27):** publish/send/spend,
 >    canon/identity changes, listening/device verdicts and
->    resume-after-stop need Neonyne's explicit go. Asset-final
->    status is decided by independent QC, not Neonyne verdict;
->    identity/look choices are Neonyne's. Makers never self-QC.
->    Chapter 1 fully made, good quality, before later chapters;
->    tell Neonyne when Chapter 1 is truly ready (gate + QC +
->    playtest + device proof), never on internal checks alone.
+>    resume-after-stop need Neonyne's explicit go. **No QC for
+>    art (Neonyne, 2026-12-27, "No need for qc for art")** —
+>    superseding the former asset-final-by-independent-QC rule
+>    for art only: candidate art passing maker
+>    quality/consistency/cut/fringe checks is usable /
+>    production-usable without an independent art-QC verdict;
+>    Neonyne's identity/look verdict still wins and can
+>    reject/reopen any asset. Code review, playthrough, device
+>    and listening proof gates are unchanged (makers still never
+>    self-QC code/proof claims). Chapter 1 fully made, good
+>    quality, before later chapters; tell Neonyne when Chapter 1
+>    is truly ready (gate + playthrough + device proof), never
+>    on internal checks alone. Gate 1A still 0/2.
 > 6. **MCP/tooling:** §11 evaluation is allowed; adoption is not.
 >    JustAMCP/remote_control/ACP/Hub/store/crash and any
 >    network-accessible editor service stay **off** unless a

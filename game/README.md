@@ -1,5 +1,12 @@
 # Eclipsia (Blazium Engine)
 
+> **2026-12-27 pivot:** 3D isometric, mobile-only Android, pixel-texture
+> style. Non-reusable 2D deleted per `docs/REUSE_AUDIT_3D_2026-12-27.md`
+> (record: `docs/DELETION_2D_2026-12-27.md`); reusable story/save/dialogue/
+> quest/audio/HUD/touch/combat-logic kept, `scenes/main.tscn` is an empty
+> Node3D stub awaiting the greybox ticket. Chapter 1 is **not ready**;
+> Gate 1A 0/2. Sections below describing the 2D slice are history.
+
 > **Master directive (process authority, Neonyne adopted 2026-12-27; canon §35):** [`docs/MASTER_AGENT_INSTRUCTIONS.md`](docs/MASTER_AGENT_INSTRUCTIONS.md) — read before Eclipsia work; `gdd-canon.md` remains story/design truth.
 
 > Production engine per canon §34 (Neonyne, 2026-12-27): **Blazium
@@ -35,8 +42,11 @@ one corrupted remnant with a telegraphed strike.
 > (Neonyne, 2026-12-27) until the style is fixed; former
 > strictly-final 10 HD props demoted — strictly-final is **0
 > pending independent re-QC**, everything else candidate. Current
-> checks (QC-reproduced 2026-12-27): import `PASS`, Autowork 163
-> tests / 3956 passing / 0 failing, autotest 32/32 `PASS`;
+> checks (integrator final cycle 2026-12-27): import `PASS`, Autowork
+> 205 tests / 5038 passing / 0 failing, autotest 32/32, world-check
+> 39/39, greybox 17/17 `PASS`; Elyra/NPC/enemy candidate sprites wired
+> in-game (were invisible); Ch.1 asset list 116/116 ids on disk,
+> candidate only;
 > shipped-set residency 21.91 MiB RGBA / 75 textures. Gate 1A
 > **0/2**, Chapter 1 **not ready**, device proof **NOT RUN**,
 > visual validation **NOT RUN**, publish needs Neonyne's go.

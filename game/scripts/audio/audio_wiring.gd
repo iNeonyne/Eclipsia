@@ -1,13 +1,15 @@
 class_name AudioWiring
 extends Node
 ## Candidate audio wiring (NOT final; listening/mix verdict NOT RUN —
-## Neonyne ear + phone speaker owed). Buses (Music/SFX/UI/Ambience), a
-## small SFX pool, looping music/ambience channels with crossfade and
-## stop, dialogue ducking, and the cue map for the Chapter 1 clips.
-## Clips live in the project tree under res://assets/audio/{sfx,music,
-## ambience}/ and CUES paths carry that subdir. Music/ambience .import
-## files have loop=false, so looping is enabled at runtime on a
-## duplicated stream (the shared imported resource is never mutated).
+## Neonyne ear + phone speaker owed). FIX cycle D (audio audit
+## 2026-12-27): normalized pack installed (loops -18 LUFS, TP <= -1,
+## OGG q6, close stem repaired), .import loop=true, ALL 111 files in
+## the cue map (68 previously unwired, telegraphs first), master
+## limiter ceiling -1 dB, bus/cue gains and tier-1 priority ducking
+## per audit MANIFEST. Buses (Music/SFX/UI/Ambience), SFX pool,
+## looping music/ambience channels with crossfade/stop, dialogue
+## ducking. Looping is also forced at runtime on a duplicated stream
+## (defence in depth; shared imported resource never mutated).
 ##
 ## Integrator hookup (this module is wired in main (candidate cues; listening NOT RUN)): add one
 ## AudioWiring node named "AudioManager" (it also joins the
@@ -23,8 +25,23 @@ const STATUS := "candidate"
 const LISTENING := "NOT RUN"
 const AUDIO_ROOT := "res://assets/audio/"
 const BUSES: Array[String] = ["Music", "SFX", "UI", "Ambience"]
-const POOL_SIZE := 8
-const DUCK_DB := -8.0
+const POOL_SIZE := 12
+const DUCK_DB := -8.0 ## Dialogue duck (music under text).
+const PRIORITY_DUCK_DB := -5.0 ## Tier-1 duck (audit: -4..-6 dB).
+const PRIORITY_DUCK_SECONDS := 0.7
+const LIMITER_CEILING_DB := -1.0 ## Master limiter (audit: -1 dBTP).
+## Audit bus gains: ambience files normalized to -18 LUFS, bus -5 dB
+## gives effective -23 (5 LU under music) in every area.
+const BUS_GAIN_DB := {"Music": 0.0, "SFX": 0.0, "UI": 0.0,
+	"Ambience": -5.0}
+## Per-cue gain on top of bus gain: combat stem is a layer (-6 dB
+## relative, audit); hum/pool loops sit lower (-8 dB total).
+const CUE_GAIN_DB := {"music_combat": -6.0,
+	"amb_corruption_pool": -3.0, "amb_sanctuary_hum": -3.0}
+## Cues that duck music: every telegraph (canon: damaging attacks are
+## telegraphed in sound and must cut through), player hurt, death.
+const PRIORITY_DUCK_CUES: Array[String] = [
+	"player_hit", "player_heavy_hit", "death_transition", "boss_slam"]
 const DEFAULT_FADE_SECONDS := 1.5
 const SILENT_DB := -60.0
 
@@ -59,18 +76,87 @@ const CUES := {
 		"sfx/sfx_step_grass_3.wav"],
 	"step_marble": ["sfx/sfx_step_marble_1.wav", "sfx/sfx_step_marble_2.wav",
 		"sfx/sfx_step_marble_3.wav"],
+	# --- FIX cycle D: the 68 previously unwired files, telegraphs first.
+	"enemy_frontline_telegraph": ["sfx/sfx_enemy_frontline_telegraph.wav"],
+	"enemy_rusher_telegraph": ["sfx/sfx_enemy_rusher_telegraph.wav"],
+	"enemy_shield_telegraph": ["sfx/sfx_enemy_shield_telegraph.wav"],
+	"enemy_swarm_telegraph": ["sfx/sfx_enemy_swarm_telegraph.wav"],
+	"boss_telegraph_slam": ["sfx/sfx_boss_telegraph_slam.wav"],
+	"boss_telegraph_sweep": ["sfx/sfx_boss_telegraph_sweep.wav"],
+	"boss_telegraph_pool": ["sfx/sfx_boss_telegraph_pool.wav"],
+	"enemy_frontline_alert": ["sfx/sfx_enemy_frontline_alert.wav"],
+	"enemy_frontline_attack": ["sfx/sfx_enemy_frontline_attack.wav"],
+	"enemy_frontline_hit": ["sfx/sfx_enemy_frontline_hit.wav"],
+	"enemy_frontline_defeat": ["sfx/sfx_enemy_frontline_defeat.wav"],
+	"enemy_rusher_alert": ["sfx/sfx_enemy_rusher_alert.wav"],
+	"enemy_rusher_attack": ["sfx/sfx_enemy_rusher_attack.wav"],
+	"enemy_rusher_hit": ["sfx/sfx_enemy_rusher_hit.wav"],
+	"enemy_rusher_defeat": ["sfx/sfx_enemy_rusher_defeat.wav"],
+	"enemy_shield_alert": ["sfx/sfx_enemy_shield_alert.wav"],
+	"enemy_shield_attack": ["sfx/sfx_enemy_shield_attack.wav"],
+	"enemy_shield_hit": ["sfx/sfx_enemy_shield_hit.wav"],
+	"enemy_shield_defeat": ["sfx/sfx_enemy_shield_defeat.wav"],
+	"enemy_swarm_alert": ["sfx/sfx_enemy_swarm_alert.wav"],
+	"enemy_swarm_attack": ["sfx/sfx_enemy_swarm_attack.wav"],
+	"enemy_swarm_hit": ["sfx/sfx_enemy_swarm_hit.wav"],
+	"enemy_swarm_defeat": ["sfx/sfx_enemy_swarm_defeat.wav"],
+	"boss_rise": ["sfx/sfx_boss_rise.wav"],
+	"boss_slam": ["sfx/sfx_boss_slam.wav"],
+	"boss_sweep": ["sfx/sfx_boss_sweep.wav"],
+	"boss_stagger": ["sfx/sfx_boss_stagger.wav"],
+	"boss_defeat": ["sfx/sfx_boss_defeat.wav"],
+	"death_transition": ["sfx/sfx_death_transition.wav"],
+	"player_heavy_hit": ["sfx/sfx_player_heavy_hit.wav"],
+	"blade_finisher": ["sfx/sfx_blade_finisher.wav"],
+	"dual_blades_assembly": ["sfx/sfx_dual_blades_assembly.wav"],
+	"dawnbrand_ready": ["sfx/sfx_dawnbrand_ready.wav"],
+	"analysis_complete": ["sfx/sfx_analysis_complete.wav"],
+	"weakness_hit": ["sfx/sfx_weakness_hit.wav"],
+	"resist_hit": ["sfx/sfx_resist_hit.wav"],
+	"shield_block": ["sfx/sfx_shield_block.wav"],
+	"stagger_break": ["sfx/sfx_stagger_break.wav"],
+	"landing": ["sfx/sfx_landing.wav"],
+	"skid": ["sfx/sfx_skid.wav"],
+	"level_up": ["sfx/sfx_level_up.wav"],
+	"pickup_material": ["sfx/sfx_pickup_material.wav"],
+	"unlock_card": ["sfx/sfx_unlock_card.wav"],
+	"gate_resonance_open": ["sfx/sfx_gate_resonance_open.wav"],
+	"gate_resonance_denied": ["sfx/sfx_gate_resonance_denied.wav"],
+	"repair_start": ["sfx/sfx_repair_start.wav"],
+	"repair_complete": ["sfx/sfx_repair_complete.wav"],
+	"repair_denied": ["sfx/sfx_repair_denied.wav"],
+	"sanctuary_cleanse": ["sfx/sfx_sanctuary_cleanse.wav"],
+	"sanctuary_secured": ["sfx/sfx_sanctuary_secured.wav"],
+	"sanctuary_menu_open": ["sfx/sfx_sanctuary_menu_open.wav"],
+	"sanctuary_menu_close": ["sfx/sfx_sanctuary_menu_close.wav"],
+	"sanctuary_repair_confirm": ["sfx/sfx_sanctuary_repair_confirm.wav"],
+	"step_dirt": ["sfx/sfx_step_dirt_1.wav", "sfx/sfx_step_dirt_2.wav",
+		"sfx/sfx_step_dirt_3.wav"],
+	"step_ford": ["sfx/sfx_step_ford_1.wav", "sfx/sfx_step_ford_2.wav",
+		"sfx/sfx_step_ford_3.wav"],
+	"step_wood": ["sfx/sfx_step_wood_1.wav", "sfx/sfx_step_wood_2.wav",
+		"sfx/sfx_step_wood_3.wav"],
 	"music_explore": ["music/music_west_explore_stem.ogg"],
 	"music_combat": ["music/music_west_combat_stem.ogg"],
 	"music_sanctuary": ["music/music_west_sanctuary_stem.ogg"],
 	"music_boss": ["music/music_west_boss_stem.ogg"],
+	"music_close": ["music/music_west_close_stem.ogg"],
 	"amb_battlefield": ["ambience/amb_battlefield_loop.ogg"],
 	"amb_briarford": ["ambience/amb_briarford_day_loop.ogg"],
 	"amb_road_ruins": ["ambience/amb_road_ruins_loop.ogg"],
+	"amb_aldenmere": ["ambience/amb_aldenmere_approach_loop.ogg"],
+	"amb_interior_hearth": ["ambience/amb_interior_hearth_loop.ogg"],
+	"amb_interior_night": ["ambience/amb_interior_night_loop.ogg"],
+	"amb_corruption_pool": ["ambience/sfx_corruption_pool_loop.ogg"],
+	"amb_sanctuary_hum": ["ambience/sfx_sanctuary_hum_loop.ogg"],
 }
 const MUSIC_CUES: Array[String] = [
-	"music_explore", "music_combat", "music_sanctuary", "music_boss"]
+	"music_explore", "music_combat", "music_sanctuary", "music_boss",
+	"music_close"]
 const AMBIENCE_CUES: Array[String] = [
-	"amb_battlefield", "amb_briarford", "amb_road_ruins"]
+	"amb_battlefield", "amb_briarford", "amb_road_ruins",
+	"amb_aldenmere", "amb_interior_hearth", "amb_interior_night",
+	"amb_corruption_pool", "amb_sanctuary_hum"]
 
 var _pool: Array[AudioStreamPlayer] = []
 ## Two players per looping channel so the next cue can fade in while
@@ -87,6 +173,9 @@ var _variant_index: Dictionary = {}
 var _volumes: Dictionary = {} ## bus StringName -> linear 0..1 last set
 var _music_base_db := 0.0
 var _ducked := false
+var _priority_ducked := false
+var _priority_timer: Timer = null
+static var _mix_applied := false ## Bus gains/limiter applied once.
 
 
 func _init() -> void:
@@ -122,7 +211,7 @@ func _resume_channels(create_players: bool) -> void:
 		music.play()
 	var ambience := current_ambience_player()
 	if _ambience_cue != "" and ambience != null and not ambience.playing:
-		ambience.volume_db = 0.0
+		ambience.volume_db = cue_gain_db(_ambience_cue)
 		ambience.play()
 
 
@@ -134,6 +223,11 @@ func _ensure_players() -> void:
 	if _pool.is_empty():
 		for i: int in POOL_SIZE:
 			_pool.append(_make_player("SFX"))
+	if _priority_timer == null:
+		_priority_timer = Timer.new()
+		_priority_timer.one_shot = true
+		_priority_timer.timeout.connect(_on_priority_duck_timeout)
+		add_child(_priority_timer)
 
 
 func _make_player(bus: String) -> AudioStreamPlayer:
@@ -144,6 +238,8 @@ func _make_player(bus: String) -> AudioStreamPlayer:
 
 
 ## Idempotent: safe if the integrator also defines buses in the project.
+## First call applies audit bus gains + master limiter exactly once
+## (static guard: later calls must not stomp HUD volume settings).
 func ensure_buses() -> void:
 	for bus_name: String in BUSES:
 		if AudioServer.get_bus_index(bus_name) == -1:
@@ -151,6 +247,51 @@ func ensure_buses() -> void:
 			AudioServer.add_bus(idx)
 			AudioServer.set_bus_name(idx, bus_name)
 			AudioServer.set_bus_send(idx, "Master")
+	if _mix_applied:
+		return
+	_mix_applied = true
+	for bus_name: String in BUS_GAIN_DB:
+		var idx := AudioServer.get_bus_index(bus_name)
+		if idx >= 0:
+			AudioServer.set_bus_volume_db(idx,
+				float(BUS_GAIN_DB[bus_name]))
+	_ensure_master_limiter()
+
+
+## Master limiter, ceiling -1 dB (audit: summed stems + telegraph
+## peaked +0.93 dBTP without it). Idempotent per Master bus.
+func _ensure_master_limiter() -> void:
+	var master := AudioServer.get_bus_index("Master")
+	if master < 0:
+		return
+	for i: int in AudioServer.get_bus_effect_count(master):
+		if AudioServer.get_bus_effect(master, i) is AudioEffectLimiter:
+			return
+	var limiter := AudioEffectLimiter.new()
+	limiter.ceiling_db = LIMITER_CEILING_DB
+	limiter.threshold_db = -3.0
+	AudioServer.add_bus_effect(master, limiter)
+
+
+func has_master_limiter() -> bool:
+	var master := AudioServer.get_bus_index("Master")
+	if master < 0:
+		return false
+	for i: int in AudioServer.get_bus_effect_count(master):
+		var effect := AudioServer.get_bus_effect(master, i)
+		if effect is AudioEffectLimiter:
+			return is_equal_approx(
+				(effect as AudioEffectLimiter).ceiling_db,
+				LIMITER_CEILING_DB)
+	return false
+
+
+static func cue_gain_db(cue: String) -> float:
+	return float(CUE_GAIN_DB.get(cue, 0.0))
+
+
+static func is_priority_duck_cue(cue: String) -> bool:
+	return cue.contains("telegraph") or PRIORITY_DUCK_CUES.has(cue)
 
 
 func cue_paths(cue: String) -> Array:
@@ -205,8 +346,14 @@ func play_cue(cue: String) -> bool:
 	player.bus = "UI" if cue.begins_with("ui_") \
 		or cue == "dialogue_advance" else "SFX"
 	player.stream = stream
-	player.volume_db = 0.0
+	player.volume_db = cue_gain_db(cue)
+	## Footstep/dash/swing variation (audit: 3 takes/surface is thin).
+	player.pitch_scale = randf_range(0.94, 1.06) \
+		if cue.begins_with("step_") or cue in ["dash", "blade_swing"] \
+		else 1.0
 	player.play()
+	if is_priority_duck_cue(cue):
+		duck_priority()
 	cue_played.emit(cue)
 	return true
 
@@ -227,7 +374,7 @@ func play_music(cue: String, fade_seconds: float = DEFAULT_FADE_SECONDS) -> bool
 	ensure_buses()
 	_ensure_players()
 	_music_active = _crossfade("music", _music_players, _music_active,
-		stream, fade_seconds, _music_target_db())
+		stream, fade_seconds, _music_target_db(cue))
 	_music_cue = cue
 	cue_played.emit(cue)
 	return true
@@ -248,7 +395,8 @@ func play_ambience(cue: String,
 	ensure_buses()
 	_ensure_players()
 	_ambience_active = _crossfade("ambience", _ambience_players,
-		_ambience_active, stream, fade_seconds, 0.0)
+		_ambience_active, stream, fade_seconds,
+		cue_gain_db(cue))
 	_ambience_cue = cue
 	cue_played.emit(cue)
 	return true
@@ -406,8 +554,35 @@ func is_ducked() -> bool:
 	return _ducked
 
 
-func _music_target_db() -> float:
-	return _music_base_db + (DUCK_DB if _ducked else 0.0)
+func _music_target_db(cue: String = "") -> float:
+	return _music_base_db + cue_gain_db(cue if cue != "" else _music_cue) \
+		+ (DUCK_DB if _ducked else 0.0) \
+		+ (PRIORITY_DUCK_DB if _priority_ducked else 0.0)
+
+
+## Tier-1 duck: music dips under telegraphs/player-hurt/death for a
+## short window, then restores (dialogue duck stacks). Off-tree the
+## state still applies to the target level; the timer runs in-tree.
+func duck_priority(seconds: float = PRIORITY_DUCK_SECONDS) -> void:
+	_priority_ducked = true
+	_apply_music_volume()
+	if _priority_timer != null and is_inside_tree():
+		_priority_timer.start(maxf(seconds, 0.05))
+
+
+func is_priority_ducked() -> bool:
+	return _priority_ducked
+
+
+func _on_priority_duck_timeout() -> void:
+	_priority_ducked = false
+	_apply_music_volume()
+
+
+func _apply_music_volume() -> void:
+	var player := current_music_player()
+	if player != null and (player.playing or not is_inside_tree()):
+		player.volume_db = _music_target_db()
 
 
 ## Integrator hookup: dialogue open/close + advance cue. Binding the
@@ -481,6 +656,13 @@ func validate() -> Dictionary:
 			failures.append("bus not created: " + bus_name)
 	for entry: String in missing_paths():
 		failures.append("cue file missing: " + entry)
+	if not has_master_limiter():
+		failures.append("master limiter missing/ceiling wrong")
+	var wired_files := {}
+	for cue: String in CUES:
+		for rel_path: String in CUES[cue]:
+			wired_files[rel_path] = true
 	return {"ok": failures.is_empty(), "failures": failures,
-		"cues": CUES.size(), "missing_cues": missing_cues(),
+		"cues": CUES.size(), "wired_files": wired_files.size(),
+		"missing_cues": missing_cues(), "limiter": has_master_limiter(),
 		"status": STATUS, "listening": LISTENING}

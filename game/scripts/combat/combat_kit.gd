@@ -20,7 +20,7 @@ extends ShardForms
 ## nodes with global_position, hp and take_damage(amount). Integrator:
 ## register Main's enemy roster here and preload this script in Elyra
 ## instead of shard_forms.gd (one line, outside this ticket's scope);
-## until then scenes/combat/combat_arena.tscn is the integrated proof.
+## (2D combat_arena proof deleted 2026-12-27; 3D arena proof owed.)
 ## Unlock gating is inherited: Sword Ch.2, Scythe Ch.4, ults Ch.8;
 ## debug_unlock_all is QA-only. Art/VFX status: candidate, not final.
 

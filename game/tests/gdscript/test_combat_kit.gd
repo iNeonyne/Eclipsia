@@ -222,25 +222,6 @@ func test_vfx_candidate_budget_and_bursts() -> void:
 	vfx.free()
 
 
-func test_arena_scene_integrates() -> void:
-	var scene: PackedScene = load("res://scenes/combat/combat_arena.tscn")
-	assert_true(scene != null)
-	var arena: Node = scene.instantiate()
-	# AutoworkTest is not in the tree; attach to root so _ready runs
-	# (wires kit + director + vfx + 6 dummies).
-	var root := (Engine.get_main_loop() as SceneTree).root
-	root.add_child(arena)
-	if arena.director == null:
-		arena._ready() ## Autowork tree never iterates: wire explicitly.
-	assert_eq(arena.dummies.size(), 6)
-	assert_eq(arena.director.live_enemy_count(), 6)
-	assert_eq(arena.kit.shard_positions().size(), 12)
-	arena.player_hp = 3.0
-	assert_true(arena.fire_ultimate())
-	assert_almost_eq(arena.player_hp, 1.0, 0.001) ## Floor in-scene.
-	root.remove_child(arena)
-	arena.free()
-
 
 func test_dawnbrand_locked_in_kit_until_unlock() -> void:
 	var kit := CombatKit.new() ## No debug unlock: real progression.

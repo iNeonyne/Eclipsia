@@ -1,4 +1,54 @@
-# Eclipsia Blazium — Assets manifest (Maker C, candidate256 import)
+# Eclipsia Blazium — Assets manifest
+
+## Current state (2026-12-27 studio cycle, post art-reset — supersedes below)
+
+- **No QC for art (Neonyne, 2026-12-27, "No need for qc for art"):** art does not wait for an independent art-QC verdict to be used/promoted; candidate art that passes maker quality/consistency/cut/fringe checks is **usable / production-usable**. Neonyne's identity/look verdict still wins and can reject/reopen any asset. This supersedes the independent art-QC / strictly-final art gate for **art only**; code review, playthrough, device and listening proof gates, and publish/send/spend, canon/identity and resume-after-stop gates, remain unchanged. Gate 1A still 0/2, Chapter 1 not ready. Manifest `status` for the current Chapter 1 art set was
+  promoted to `usable` on 2026-12-27 (test-only manifests left alone).
+  The strictly-final / candidate-QC-pending wording in the snapshot
+  below is superseded history, not a current gate.
+- **Strictly-final: 0 (historical, gate retired 2026-12-27).** Neonyne's art reset deleted all prior art
+  (7,432 files, 923.4 MiB; `docs/ART_RESET_2026-12-27.md`), including
+  the `assets/candidate256/` set manifest below — that section is
+  **history only**, do not restore or count it. Gate 1A 0/2,
+  Chapter 1 not ready, device NOT RUN.
+- **Candidate snapshot 2026-12-27 ~10:20 UTC** (parallel modular-asset
+  teams landing work — count rose 267→427 within a minute; recount
+  before quoting): **427 candidate PNGs** in `assets/` —
+  `world/west/props/` 148, `world/west/vegetation/` 116,
+  `world/west/cast/` 85, `world/west/vfx/` 32, `world/west/enemies/` 27,
+  `ui/` 16, `world/west/buildings/` 3 (cottage, workshop, sanctuary
+  shrine); counts include `_day`/`_n` (normal)/`_e` (emissive)
+  variants, not distinct objects. `world/west/ground/`: 0 PNGs yet. Audio kept through reset: 111 files (wav/ogg).
+  ~~Everything is candidate — not final until independent QC~~
+  (superseded 2026-12-27 by the no-art-QC rule above: current
+  Chapter 1 art is usable/production-usable after maker checks;
+  in-scene playthrough + device proof remain Gate 1A gates).
+- **Modular direction (Neonyne, 2026-12-27):** parts assembled in-game
+  over full-house-only assets; sprites separate, no baked light/shadow,
+  upper-left light, manifest `variant` field (`day` now; night/emissive
+  as added rows). Asset rules + cut route below still apply.
+- **Chapter 2 prep only:** `~/workspace/your_files/ch2-assets/`
+  (`PREP_REPORT_CH2.md`, `ASSET_LIST_CH2.md` — 63 art entries + 13 audio
+  reserve = 76/80 cap). No Ch.2 art generated, no dialogue drafted
+  (not authorised); nothing builds ahead of Chapter 1.
+- **Tools:** cut route = pixfix chroma (per-asset key colour) +
+  despill/choke (detail below); Pixelorama 1.2.5, cosprite 0.1.0
+  (localhost-only), spritefusion-sprite-normals, Laigter 1.13.1,
+  spritefusion-pixel-snapper (optional cleanup only), PixelLight 2D
+  1.1.0 addon (hand lights only — auto-glow made 103 lights), Resurrect
+  64 palette (reference first, hard lock only on approval), Sculta
+  0.5.1 (spatial reference only, not production art), OpenCode 2.6.7
+  idle. rembg/BiRefNet deleted, not the route. Versions/licences/
+  gotchas: `~/workspace/tools/APPS.md`. Project tools:
+  `tools/asset_validator.py` (run per asset ticket; `--self-test`
+  mutation must PASS), `tools/capture_*.gd/.sh` (real Blazium renderer
+  captures, internal; to Neonyne only on ask), `tools/proof_ladder.sh`,
+  `tools/residency_audit.py`, `tools/run_blazium.sh`. MCP/network
+  editor services off without security review + Neonyne go.
+
+---
+
+# Historical: candidate256 import manifest (deleted in art reset — do not count/restore)
 
 > **Engine (canon §34, Neonyne 2026-12-27): Blazium Engine 0.9.149
 > + GDScript** (MIT Godot fork, Godot 4.8 line), superseding
@@ -24,6 +74,21 @@ Unity `.meta` files were NOT copied.
 > `assets/ui/icon/` (192 main / 432 adaptive+monochrome / 512 splash) and
 > wired in the preset launcher/splash + `project.godot` config/icon and
 > boot_splash/image.
+
+## Asset rules (Neonyne, 2026-12-27)
+
+- **Keep sprites separate.** Each object is its own transparent PNG.
+  Don't bake lights or shadows into the art; leave the ground shadow out
+  (runtime/contact shadow is a separate sprite, never part of the object).
+- **Consistent light direction:** upper-left light on every asset, so
+  runtime lighting looks right.
+- **Manifest `variant` field:** every asset row carries `variant`, with
+  `day` as the only value for now. Night/emissive later = adding rows
+  (`variant: night` / `variant: emissive`), not restructuring.
+- **Key background colour chosen per asset (Neonyne 2026-12-27):** generate on a clean plain key background whose colour is opposite / absent from the subject, so cutouts stay easy. White only when subject has no white/pale parts (bad for white crystal/marble/hair); magenta/green key when subject lacks that colour (never magenta where purple corruption/scarf must survive, never green for foliage); black only when subject has no dark cloak/roof. Record key colour in manifest.
+- **Default cut route — combined pixfix chroma + despill/choke (Neonyne 2026-12-27, "Use it"):** (1) generate on the per-asset key colour above; (2) cut with pixfix chroma-key so the key is removed everywhere, including enclosed holes flood-fill cannot reach — e.g. magenta: `tools/bin/pixfix --no-config process in.png out.png --chroma-key FF00FF --chroma-tolerance 0.25 --no-quantize --grid-size 2 --overwrite` (substitute the asset's key hex; tune tolerance up for a noisy key — the 0.05 default left heavy residue in testing; `--remove-bg` mode is NOT the default for saturated keys); (3) despill/choke pass after pixfix: choke edge pixels carrying a strong key-colour tint (~1 px bite, up to 2 passes), despill/unmix the key colour in a ~2 px edge band while protecting matching subject colours, then trim to a binary-alpha (0/255) transparent PNG. Validate fringe + interior key-colour counts (target 0) and dark/light/saturated previews before calling it an asset. Evidence (shrine HQ on magenta, 2026-12-27): combined = 0 fringe / 0 interior magenta, ~1.4 s/image; pixfix alone = 701 fringe / 20 interior; flood-fill alone = 7,682 interior magenta left in enclosed gaps. Caveats: pixfix grid-2 snap slightly pixelates detail and choke trims thin tips — inspect thin detail, never choke harder to fix a loose key. Flood-fill alone or another route only when combined fails, with the reason recorded; rembg/BiRefNet was deleted 2026-12-27 and is not the route.
+
+- **Tool defaults (tooling integrator 2026-12-27, report `~/workspace/tooling-integrator/TOOLING_REPORT.md`):** normals = spritefusion-sprite-normals defaults for every asset type (architecture/vegetation/stone-emissive; Laigter recorded-exception only, alpha reapplied); PixelLight 2D = few hand `PLLight`s, `PLAuto.lights=false` always (auto-glow made 103 lights); Tiled = greybox/reference only, production maps = `TileMapLayer`+`TileSet`; spright atlases ≤2048, padding ≥2, no rotation, diffuse/`_n`/`_e` identical rects (batch10 native needs multiple sheets — 3.14x one 2048² sheet); Resurrect 64 palette = generation/consistency guide only, original colours kept, no hard lock/quantise of finished sprites.
 
 ## Counts (exact, verified on disk after import)
 

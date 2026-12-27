@@ -5,7 +5,9 @@ extends CanvasLayer
 ## must not be mixed in, per data/portraits.json), HP bar (+ damage
 ## ghost), cooldown bars (ATK / DASH / Dawnbrand), crystal form,
 ## objective, centre message, volume panel, debug overlay.
-## Built from plain Controls in code so the scene file stays tiny.
+## Surfaces are navy/gold UI-kit textures via UiKit (candidate kit,
+## independent QC pending); no plain flat plate remains.
+## Built from Controls in code so the scene file stays tiny.
 ##
 ## Layout: one full-rect Control root under this CanvasLayer; every
 ## element is positioned from the display safe area (punch-hole / notch
@@ -37,6 +39,7 @@ extends CanvasLayer
 ## AudioServer fallback remains for standalone HUD.
 
 signal volume_changed(bus: StringName, linear: float)
+signal journal_toggled(open: bool) ## Main locks input while open.
 
 const FORM_NAMES := {
 	"dual_blades": "Dual Blades · Radiance", "sword": "Sword · Ember",
@@ -49,10 +52,12 @@ const COOLDOWN_ROWS: Array = [
 	[&"skill_dawnbrand", "Dawnbrand", Color(1.0, 0.78, 0.25)],
 ]
 const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX", &"Ambience"]
-## Art reset 2026-12-27: zero art, no placeholder portrait.
-const PORTRAIT_TEXTURE: Texture2D = null
-const PORTRAIT_PATH := ""
-const PORTRAIT_SIZE := 96.0 ## display px; source is 464x464 candidate.
+## Candidate portrait wired by integrator 2026-12-27 (was null after the
+## art reset, leaving an empty black box in Main). Candidate, not final:
+## independent QC owed. Single asset; HP state is frame tint + label.
+const PORTRAIT_PATH := "res://assets/ui/portraits/portrait_elyra.png"
+const PORTRAIT_TEXTURE: Texture2D = preload(PORTRAIT_PATH)
+const PORTRAIT_SIZE := 96.0 ## display px; source is 256x256 candidate.
 const PORTRAIT_GAP := 12.0
 const LOW_FRACTION := 0.30 ## matches the existing "⚠ LOW" threshold.
 const CRITICAL_FRACTION := 0.15
@@ -70,19 +75,23 @@ var _elyra: Elyra = null
 var _root: Control
 var _plate: Panel
 var _portrait_frame: Panel
-var _portrait_frame_box: StyleBoxFlat
 var _portrait: TextureRect
 var _portrait_label: Label
 var _portrait_state: StringName = &"neutral"
 var _hp_bar: ProgressBar
 var _hp_ghost: ProgressBar
-var _hp_fill: StyleBoxFlat
+var _hp_fill: StyleBoxTexture
 var _hp_label: Label
 var _form_label: Label
 var _objective_label: Label
 var _message_label: Label
 var _debug_label: Label
 var _volume_button: Button
+var _journal_button: Button
+var _journal_panel: PanelContainer
+var _journal_label: Label
+var _journal_provider: Callable ## () -> Dictionary (JournalCodex.entries)
+var journal_open := false
 var _volume_panel: PanelContainer
 var _volume_sliders: Dictionary = {} ## bus -> HSlider
 var _volume_values: Dictionary = {} ## bus -> linear 0..1 (UI value)
@@ -107,22 +116,13 @@ func _ready() -> void:
 
 	_plate = Panel.new()
 	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var plate_box := StyleBoxFlat.new()
-	plate_box.bg_color = Color(0.04, 0.03, 0.09, 0.78)
-	plate_box.border_color = Color(1.0, 0.78, 0.28, 0.85)
-	plate_box.set_border_width_all(2)
-	plate_box.set_corner_radius_all(8)
-	_plate.add_theme_stylebox_override("panel", plate_box)
+	_plate.add_theme_stylebox_override("panel", UiKit.panel_style(&"hud", 0.0))
 	_root.add_child(_plate)
 
 	_portrait_frame = Panel.new()
 	_portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_portrait_frame_box = StyleBoxFlat.new()
-	_portrait_frame_box.bg_color = Color(0.05, 0.03, 0.09, 0.90)
-	_portrait_frame_box.border_color = PORTRAIT_FRAME_COLORS[&"neutral"]
-	_portrait_frame_box.set_border_width_all(3)
-	_portrait_frame_box.set_corner_radius_all(6)
-	_portrait_frame.add_theme_stylebox_override("panel", _portrait_frame_box)
+	_portrait_frame.add_theme_stylebox_override("panel",
+		UiKit.panel_style(&"portrait", 0.0))
 	_root.add_child(_portrait_frame)
 	_portrait = TextureRect.new()
 	_portrait.texture = PORTRAIT_TEXTURE
@@ -135,9 +135,9 @@ func _ready() -> void:
 	_portrait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_portrait_label.text = PORTRAIT_STATE_LABELS[&"neutral"]
 
-	_hp_ghost = _make_bar(Color(0.95, 0.85, 0.80, 0.55))
-	_hp_bar = _make_bar(Color(0.85, 0.30, 0.30))
-	_hp_fill = _hp_bar.get_theme_stylebox("fill") as StyleBoxFlat
+	_hp_ghost = _make_bar(&"ghost")
+	_hp_bar = _make_bar(&"hp")
+	_hp_fill = _hp_bar.get_theme_stylebox("fill") as StyleBoxTexture
 	_hp_label = _make_label(20, Color.WHITE)
 	_form_label = _make_label(20, Color(1.0, 0.85, 0.45))
 	_form_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -145,7 +145,10 @@ func _ready() -> void:
 	for row: Array in COOLDOWN_ROWS:
 		var action: StringName = row[0]
 		_cd_labels[action] = _make_label(17, Color(0.90, 0.88, 1.0))
-		_cd_bars[action] = _make_bar(row[2])
+		# Dawnbrand reads gold (ult fill); ATK/DASH tint the pale
+		# energy fill. Red stays danger-only, per kit palette law.
+		_cd_bars[action] = _make_bar(&"ult") if action == &"skill_dawnbrand" \
+			else _make_bar(&"energy", row[2])
 		_cd_prev[action] = 1.0
 	_objective_label = _make_label(19, Color(1.0, 0.88, 0.55))
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -161,6 +164,7 @@ func _ready() -> void:
 	add_child(_message_timer)
 
 	_build_volume_ui()
+	_build_journal_ui()
 	set_objective("Objective: cleanse the corrupted remnant")
 	_refresh_cooldowns()
 	get_viewport().size_changed.connect(_layout)
@@ -241,14 +245,52 @@ static func plate_layout(safe: Rect2) -> Dictionary:
 		"objective": objective}
 
 
+## Top-right controls geometry. Pure/static for Autowork overlap
+## proofs: JOURNAL/VOL sit right of the HUD plate, or below it when
+## the safe area is too narrow for both; journal/volume panels hang
+## below the buttons and never cover the plate (the old centred
+## journal hid the objective + cooldowns). All rects stay in safe.
+static func top_controls_layout(safe: Rect2, target: float) -> Dictionary:
+	var plate: Rect2 = plate_layout(safe)["plate"]
+	var vol_size := Vector2(target + 32.0, target)
+	var journal_size := Vector2(target + 80.0, target)
+	var vol_x := safe.end.x - 12.0 - vol_size.x
+	var journal_x := vol_x - 12.0 - journal_size.x
+	var buttons_y := safe.position.y + 12.0
+	if journal_x < plate.end.x + 12.0:
+		buttons_y = plate.end.y + 12.0 # narrow: stack below the plate
+	var buttons_bottom := buttons_y + target
+	var journal_w := minf(620.0, safe.size.x - 24.0)
+	var journal_pos := Vector2(safe.end.x - 12.0 - journal_w,
+		buttons_bottom + 12.0)
+	if journal_pos.x < plate.end.x + 12.0 \
+			and journal_pos.y < plate.end.y + 12.0:
+		journal_pos.y = plate.end.y + 12.0
+	var journal_h := minf(580.0, safe.end.y - 12.0 - journal_pos.y)
+	var volume_w := minf(340.0, safe.size.x - 24.0)
+	var volume_pos := Vector2(safe.end.x - 12.0 - volume_w,
+		buttons_bottom + 12.0)
+	if volume_pos.x < plate.end.x + 12.0 \
+			and volume_pos.y < plate.end.y + 12.0:
+		volume_pos.y = plate.end.y + 12.0
+	return {
+		"journal_button": Rect2(Vector2(journal_x, buttons_y), journal_size),
+		"volume_button": Rect2(Vector2(vol_x, buttons_y), vol_size),
+		"journal_panel": Rect2(journal_pos,
+			Vector2(journal_w, maxf(journal_h, 120.0))),
+		"volume_panel_pos": volume_pos, "volume_panel_w": volume_w,
+	}
+
+
 ## Estimated volume-panel rect (height from row count) for a safe rect.
 ## Pure/static so QA can prove the Ambience row still fits on screen.
 static func volume_panel_rect(safe: Rect2, target: float,
 		row_h: float = 68.0) -> Rect2:
 	var height := 16.0 * 2.0 + 28.0 + 4.0 \
 		+ float(VOLUME_BUSES.size()) * row_h
-	return Rect2(Vector2(safe.position.x + safe.size.x - 352.0,
-		safe.position.y + target + 20.0), Vector2(340.0, height))
+	var geo := top_controls_layout(safe, target)
+	return Rect2(geo["volume_panel_pos"],
+		Vector2(float(geo["volume_panel_w"]), height))
 
 
 func _layout() -> void:
@@ -281,38 +323,47 @@ func _layout() -> void:
 	_hp_bar.position = _hp_ghost.position
 	_hp_bar.size = _hp_ghost.size
 	_hp_label.position = Vector2(inner_x, plate_pos.y + 48.0)
-	_hp_label.size = Vector2(inner_w * 0.52, 28.0)
-	_form_label.position = Vector2(inner_x + inner_w * 0.40, plate_pos.y + 48.0)
-	_form_label.size = Vector2(inner_w * 0.60, 28.0)
-	var y := plate_pos.y + 84.0
+	_hp_label.size = Vector2(inner_w * 0.44, 28.0)
+	_form_label.position = Vector2(inner_x + inner_w * 0.46, plate_pos.y + 48.0)
+	_form_label.size = Vector2(inner_w * 0.54, 28.0)
+	var y := plate_pos.y + 82.0
 	for row: Array in COOLDOWN_ROWS:
 		var action: StringName = row[0]
 		var label := _cd_labels[action] as Label
-		label.position = Vector2(inner_x, y - 4.0)
-		label.size = Vector2(168.0, 24.0)
+		label.position = Vector2(inner_x, y - 2.0)
+		label.size = Vector2(200.0, 24.0) ## "Dawnbrand 🔒 LOCKED" must fit
 		var bar := _cd_bars[action] as ProgressBar
-		bar.position = Vector2(inner_x + 176.0, y)
-		bar.size = Vector2(maxf(inner_w - 176.0, 60.0), 14.0)
-		y += 26.0
+		bar.position = Vector2(inner_x + 208.0, y)
+		# 20px tall: 14px squashed the kit bar 9-slice to a line.
+		bar.size = Vector2(maxf(inner_w - 208.0, 60.0), 20.0)
+		y += 27.0
 	var objective: Rect2 = geo["objective"]
 	_objective_label.position = objective.position
 	_objective_label.size = objective.size
-	_debug_label.position = Vector2(plate_pos.x, plate_pos.y + 220.0)
+	_debug_label.position = Vector2(plate_pos.x, plate.end.y + 8.0)
 	_debug_label.size = Vector2(plate_w, 52.0)
-	var msg_w := minf(820.0, safe.size.x - 96.0)
+	# Centre message below the plate (and below debug when shown),
+	# never over either.
+	var msg_w := clampf(safe.size.x - 96.0, 200.0, 820.0)
 	_message_label.position = Vector2(
-		safe.position.x + (safe.size.x - msg_w) * 0.5, safe.position.y + 232.0)
+		safe.position.x + (safe.size.x - msg_w) * 0.5,
+		plate.end.y + (68.0 if debug_visible else 16.0))
 	_message_label.size = Vector2(msg_w, 72.0)
-	# Volume button/panel: top-right inside the safe area, clear of the
-	# touch button arc (which lives in the bottom-right).
+	# JOURNAL/VOL + panels: top-right inside the safe area, clear of
+	# the plate and of the touch button arc (bottom-right).
 	var target := maxf(72.0, _dp_units(MIN_TARGET_DP))
-	_volume_button.size = Vector2(target + 16.0, target)
-	_volume_button.position = Vector2(
-		safe.position.x + safe.size.x - target - 28.0, safe.position.y + 12.0)
-	_volume_panel.size = Vector2(340.0, 0.0) # height from content
-	_volume_panel.position = Vector2(
-		safe.position.x + safe.size.x - 352.0,
-		safe.position.y + target + 20.0)
+	var top := top_controls_layout(safe, target)
+	var vol_btn: Rect2 = top["volume_button"]
+	_volume_button.position = vol_btn.position
+	_volume_button.size = vol_btn.size
+	_volume_panel.size = Vector2(float(top["volume_panel_w"]), 0.0)
+	_volume_panel.position = top["volume_panel_pos"]
+	var journal_btn: Rect2 = top["journal_button"]
+	_journal_button.position = journal_btn.position
+	_journal_button.size = journal_btn.size
+	var journal_rect: Rect2 = top["journal_panel"]
+	_journal_panel.position = journal_rect.position
+	_journal_panel.size = journal_rect.size
 	for bus: StringName in _volume_sliders:
 		(_volume_sliders[bus] as HSlider).custom_minimum_size.y = \
 			_dp_units(MIN_TARGET_DP) ## 64dp floor, no discount
@@ -379,7 +430,79 @@ func toggle_debug() -> void:
 	debug_visible = not debug_visible
 	if _debug_label != null:
 		_debug_label.visible = debug_visible
+	_layout() # message moves below/above the debug block
 	_update_process_state()
+
+
+# ------------------------------------------------------- journal / codex
+
+## Integrator hook: provider returns JournalCodex.entries(state, side).
+## The HUD renders text only; unlock truth stays in SaveGame.
+func bind_journal(provider: Callable) -> void:
+	_journal_provider = provider
+	refresh_journal()
+
+
+func _build_journal_ui() -> void:
+	_journal_button = Button.new()
+	_journal_button.text = "JOURNAL"
+	_journal_button.add_theme_font_size_override("font_size", 20)
+	UiKit.style_button(_journal_button)
+	_journal_button.pressed.connect(toggle_journal)
+	_root.add_child(_journal_button)
+	_journal_panel = PanelContainer.new()
+	# Parchment journal panel: dark ink text, no white-on-paper.
+	_journal_panel.add_theme_stylebox_override("panel",
+		UiKit.panel_style(&"journal", 28.0))
+	_journal_panel.visible = false
+	_root.add_child(_journal_panel)
+	var scroll := ScrollContainer.new()
+	_journal_panel.add_child(scroll)
+	_journal_label = _make_label(19, UiKit.INK, false)
+	_journal_label.add_theme_constant_override("outline_size", 0)
+	_journal_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_journal_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(_journal_label)
+
+
+func toggle_journal() -> void:
+	set_journal_open(not journal_open)
+
+
+func set_journal_open(open: bool) -> void:
+	journal_open = open
+	if _journal_panel != null:
+		_journal_panel.visible = open
+	if open:
+		refresh_journal()
+	journal_toggled.emit(open)
+
+
+## Re-render from the provider (call after unlocks/dialogue finish).
+func refresh_journal() -> void:
+	if _journal_label == null or not _journal_provider.is_valid():
+		return
+	var data: Variant = _journal_provider.call()
+	if typeof(data) == TYPE_DICTIONARY:
+		_journal_label.text = JournalCodex.render_text(data)
+
+
+## Screen rects TouchControls must not treat as joystick/buttons
+## (a tap on VOL/JOURNAL must never start the stick, left-handed too).
+func ui_excluded_rects() -> Array[Rect2]:
+	var rects: Array[Rect2] = []
+	for button: Button in [_volume_button, _journal_button]:
+		if button != null:
+			rects.append(Rect2(button.position, button.size))
+	if journal_open and _journal_panel != null:
+		rects.append(Rect2(_journal_panel.position, _journal_panel.size))
+	return rects
+
+
+## Cooldown ready truth: full fraction, no time left, not locked.
+## Pure/static so dash-lock HUD state is Autowork-testable.
+static func cooldown_ready(fraction: float, left: float, locked: bool) -> bool:
+	return not locked and fraction >= 1.0 and left <= 0.0
 
 
 # ------------------------------------------------------------------ volume
@@ -388,17 +511,13 @@ func _build_volume_ui() -> void:
 	_volume_button = Button.new()
 	_volume_button.text = "VOL"
 	_volume_button.add_theme_font_size_override("font_size", 20)
+	UiKit.style_button(_volume_button)
 	_volume_button.pressed.connect(toggle_volume_panel)
 	_root.add_child(_volume_button)
 
 	_volume_panel = PanelContainer.new()
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.05, 0.04, 0.10, 0.94)
-	box.border_color = Color(1.0, 0.78, 0.28)
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(16.0)
-	_volume_panel.add_theme_stylebox_override("panel", box)
+	_volume_panel.add_theme_stylebox_override("panel",
+		UiKit.panel_style(&"settings", 24.0))
 	_volume_panel.visible = false
 	_root.add_child(_volume_panel)
 
@@ -417,6 +536,7 @@ func _build_volume_ui() -> void:
 		label.custom_minimum_size.x = 96.0
 		row.add_child(label)
 		var slider := HSlider.new()
+		UiKit.style_slider(slider)
 		slider.min_value = 0.0
 		slider.max_value = 1.0
 		slider.step = 0.01
@@ -503,8 +623,9 @@ func _update_process_state() -> void:
 func _process(delta: float) -> void:
 	if _hp_fraction <= 0.30 and _hp_fraction > 0.0:
 		_pulse += delta * 6.0
-		_hp_fill.bg_color = Color(1.0, 0.25, 0.20).lerp(
-			Color(0.55, 0.08, 0.08), 0.5 + 0.5 * sin(_pulse))
+		# Red danger fill (boss-fill texture) pulses in brightness.
+		var glow := 0.65 + 0.35 * (0.5 + 0.5 * sin(_pulse))
+		_hp_fill.modulate_color = Color(glow, glow, glow)
 	if not is_equal_approx(_ghost_fraction, _hp_fraction):
 		# Ghost drains toward real HP so recent loss stays readable.
 		_ghost_fraction = move_toward(_ghost_fraction, _hp_fraction,
@@ -548,7 +669,7 @@ func _refresh_cooldowns() -> void:
 		if locked:
 			fraction = 0.0
 			bar.value = 0.0
-		var ready := not locked and fraction >= 1.0 and left <= 0.0
+		var ready := cooldown_ready(fraction, left, locked)
 		var text := "%s %s" % [row[1],
 			"🔒 LOCKED" if locked else
 			"✓ READY" if ready else "%.1fs" % maxf(left, 0.0)]
@@ -590,10 +711,16 @@ func _on_health_changed(current: float, maximum: float) -> void:
 		suffix = "  ⚠ LOW"
 	_hp_label.text = "Elyra  HP %.0f / %.0f%s" % [current, maximum, suffix]
 	_update_portrait_state()
-	if _hp_fraction > 0.30:
-		_hp_fill.bg_color = Color(0.85, 0.30, 0.30)
-	elif _hp_fraction <= 0.0:
-		_hp_fill.bg_color = Color(0.35, 0.05, 0.05)
+	# Kit HP fill is green; red is danger-only, so low/down swaps to
+	# the red boss-fill texture instead of tinting green muddy.
+	var want_low := _hp_fraction <= 0.30
+	var want_path: String = UiKit.BAR_PATHS[&"hp_low"][1] if want_low \
+		else UiKit.BAR_PATHS[&"hp"][1]
+	if _hp_fill.texture == null \
+			or _hp_fill.texture.resource_path != UiKit.UI + want_path:
+		_hp_fill.texture = load(UiKit.UI + want_path) as Texture2D
+	_hp_fill.modulate_color = Color(0.45, 0.45, 0.45) \
+		if _hp_fraction <= 0.0 else Color.WHITE
 	_update_process_state()
 
 
@@ -605,10 +732,11 @@ func _update_portrait_state() -> void:
 			and _portrait_label.text != "":
 		return
 	_portrait_state = state
-	if _portrait_frame_box != null:
-		_portrait_frame_box.border_color = PORTRAIT_FRAME_COLORS[state]
-		_portrait_frame_box.set_border_width_all(
-			4 if state == &"critical" else 3)
+	if _portrait_frame != null:
+		# Kit frame tinted by HP state; label carries the same state
+		# in text, never colour alone.
+		_portrait_frame.modulate = Color.WHITE if state == &"neutral" \
+			else PORTRAIT_FRAME_COLORS[state]
 	if _portrait_label != null:
 		_portrait_label.text = PORTRAIT_STATE_LABELS[state]
 		_portrait_label.add_theme_color_override("font_color",
@@ -638,22 +766,13 @@ func _make_label(font_size: int, color: Color,
 	return label
 
 
-func _make_bar(fill: Color) -> ProgressBar:
+func _make_bar(kind: StringName, tint: Color = Color.WHITE) -> ProgressBar:
 	var bar := ProgressBar.new()
 	bar.min_value = 0.0
 	bar.max_value = 1.0
 	bar.value = 1.0
 	bar.show_percentage = false
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var background := StyleBoxFlat.new()
-	background.bg_color = Color(0.05, 0.03, 0.09, 0.85)
-	background.border_color = Color(1.0, 0.78, 0.28)
-	background.set_border_width_all(2)
-	background.set_corner_radius_all(4)
-	var fill_box := StyleBoxFlat.new()
-	fill_box.bg_color = fill
-	fill_box.set_corner_radius_all(4)
-	bar.add_theme_stylebox_override("background", background)
-	bar.add_theme_stylebox_override("fill", fill_box)
+	UiKit.style_bar(bar, kind, tint)
 	_root.add_child(bar)
 	return bar

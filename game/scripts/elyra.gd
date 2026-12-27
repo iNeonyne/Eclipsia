@@ -4,7 +4,7 @@ extends CharacterBody2D
 ## interpolation, 120 FPS render target (project.godot).
 ##
 ## Maker A scope: movement (16-dir facing + 16-dir atlas, 8-dir dash),
-## camera follow (CameraRig: deadzone/lookahead/clamp), 200 ms timestamped
+## camera is a separate 3D iso rig (owed, Playbook 50), 200 ms timestamped
 ## input buffer, dash i-frames, and shard forms via ShardForms
 ## (scripts/shard_forms.gd — canon §27 kits, §32 shard identity law).
 ##
@@ -37,7 +37,6 @@ signal repaired(hp_restored: float, integrity_restored: float)
 signal clean_dodge
 
 const CombatKitScene := preload("res://scripts/combat/combat_kit.gd")
-const CameraRigScene := preload("res://scripts/camera_rig.gd")
 
 const MAX_HP := 100.0
 const MOVE_SPEED := 235.0
@@ -77,6 +76,15 @@ const DIRECTIONS := 16
 const ATLAS_PATH := "res://assets/characters/elyra_atlas_16dir.png"
 const ATLAS_CELL := Vector2(96.0, 128.0) ## 16 rows x 5 cols.
 const ATLAS_FOOT := Vector2(48.0, 116.0) ## Foot pivot inside a cell.
+## Candidate 16-direction body + separate white-shard SpriteFrames
+## (integrator wiring 2026-12-27: the legacy atlas above is absent, so
+## Elyra drew nothing in Main; these sheets are the in-game body now).
+## Cell 160x168, foot pivot (80,160), display 112px tall (112/148).
+## Direction order matches facing_index (clockwise from east, screen).
+const BODY_FRAMES_PATH := "res://assets/characters/elyra/elyra_pixellab_spriteframes.tres" ## PixelLab Elyra v2 (Neonyne: implement 2026-12-27), 8-dir walk/idle mapped to 16 names, baked detached shards stripped; separate shard layer below.
+const SHARD_FRAMES_PATH := "res://assets/characters/elyra/elyra_shards_spriteframes.tres"
+const DIR_NAMES: Array[String] = ["e", "ese", "se", "sse", "s", "ssw",
+	"sw", "wsw", "w", "wnw", "nw", "nnw", "n", "nne", "ne", "ene"]
 const SPRITE_CANDIDATES: Array[String] = [
 	"res://assets/characters/elyra_front_idle.png",
 	"res://assets/elyra.png",
@@ -105,19 +113,12 @@ var iframe_left := 0.0
 var is_dashing := false
 var bounds := Rect2(70.0, 190.0, 1140.0, 470.0) ## Set by Main.
 var touch_move := Vector2.ZERO ## Fed by TouchControls via Main.
+var input_locked := false ## Dialogue/journal open: no buffer, no dash.
 var debug_move_override := Vector2.ZERO ## Autotest hook.
 var use_debug_move_override := false
 ## Soft auto-aim candidates (integrator wires enemies here; empty = off).
 ## On attack/skill, facing snaps to the nearest candidate inside a cone.
 var aim_candidates: Array[Node2D] = []
-## Camera world rect; empty = auto (current viewport, single-screen slice).
-var camera_world_bounds := Rect2()
-var camera_enabled := true
-## Integrator: Main currently ships its own FollowCamera. Elyra's rig only
-## auto-activates when no other Camera2D is current (standalone Elyra), so
-## the two never fight; set force_camera_rig to prefer this rig instead
-## (and remove Main's camera). Pick ONE camera at integration.
-var force_camera_rig := false
 
 var forms: CombatKit = CombatKitScene.new()
 ## Sibling CorruptedRemnants auto-register as combat targets (soft
@@ -125,7 +126,6 @@ var forms: CombatKit = CombatKitScene.new()
 ## Main needs no extra wiring; register_combat_target() stays public
 ## for explicit integrator use. Set false to opt out (QA scenes).
 var auto_register_sibling_enemies := true
-var camera_rig: CameraRig = null
 
 ## Legacy cooldown views, proxied to ShardForms so HUD/autotest reads and
 ## writes stay truthful (autotest zeroes these to force readiness).
@@ -150,6 +150,9 @@ var _buffered: Dictionary = {} ## action -> {expiry_frame, pressed_msec}
 var _walk_phase := 0.0
 var _atlas: Texture2D = null
 var _sprite: Texture2D = null
+var _body_sprite: AnimatedSprite2D = null
+var _shard_sprite: AnimatedSprite2D = null
+var _anim_name := ""
 var _dash_ghosts: Array[Dictionary] = [] ## {pos, row, col, life}
 
 
@@ -167,6 +170,12 @@ func _ready() -> void:
 		if ResourceLoader.exists(path):
 			_sprite = load(path) as Texture2D
 			break
+	# PixelLab cell 176, foot y=148, figure ~120px -> display 112px tall.
+	_body_sprite = _make_anim_sprite(BODY_FRAMES_PATH, "BodySprite",
+		Vector2(0.0, 88.0 - 148.0), 112.0 / 120.0)
+	_shard_sprite = _make_anim_sprite(SHARD_FRAMES_PATH, "ShardSprite",
+		Vector2(0.0, 84.0 - 160.0), 112.0 / 148.0)
+	_update_body_animation(true)
 	add_child(forms)
 	forms.facing = facing
 	forms.owner_max_hp = MAX_HP
@@ -177,26 +186,67 @@ func _ready() -> void:
 		call_deferred("_scan_for_combat_targets")
 	forms.form_changed.connect(func(form: int) -> void: form_changed.emit(form))
 	forms.switch_denied.connect(func(reason: String) -> void: switch_denied.emit(reason))
-	if camera_enabled:
-		call_deferred("_setup_camera_rig")
 
 
-func _setup_camera_rig() -> void:
-	if camera_rig != null or not is_inside_tree():
+func _make_anim_sprite(path: String, node_name: String,
+		sprite_offset: Vector2, sprite_scale: float) -> AnimatedSprite2D:
+	if not ResourceLoader.exists(path):
+		return null
+	var frames := load(path) as SpriteFrames
+	if frames == null:
+		return null
+	var sprite := AnimatedSprite2D.new()
+	sprite.name = node_name
+	sprite.sprite_frames = frames
+	sprite.offset = sprite_offset ## origin = foot centre
+	sprite.scale = Vector2.ONE * sprite_scale
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	return sprite
+
+
+## Current body/shard animation name, e.g. "run_se". Pure read for tests.
+func body_animation_name() -> String:
+	return _anim_name
+
+
+func _desired_animation() -> String:
+	var action := "idle"
+	if _hurt_flash_left > 0.0:
+		action = "hurt"
+	elif _attack_visual_left > 0.0 or _skill_visual_left > 0.0:
+		action = "attack"
+	elif is_dashing:
+		action = "dash"
+	elif velocity.length() > 170.0:
+		action = "run"
+	elif velocity.length() > 12.0:
+		action = "walk"
+	return action + "_" + DIR_NAMES[facing_index % DIRECTIONS]
+
+
+func _update_body_animation(force: bool = false) -> void:
+	if _body_sprite == null and _shard_sprite == null:
 		return
-	if not force_camera_rig and get_viewport().get_camera_2d() != null:
-		return ## Another camera (Main's FollowCamera) owns the view.
-	camera_rig = CameraRigScene.new()
-	camera_rig.target = self
-	camera_rig.world_bounds = camera_world_bounds if camera_world_bounds.size != Vector2.ZERO \
-		else Rect2(Vector2.ZERO, get_viewport_rect().size)
-	add_child(camera_rig)
+	var desired := _desired_animation()
+	if force or desired != _anim_name:
+		_anim_name = desired
+		for sprite: AnimatedSprite2D in [_body_sprite, _shard_sprite]:
+			if sprite != null and sprite.sprite_frames.has_animation(desired):
+				sprite.play(desired)
+	var tint := Color(1.6, 0.6, 0.6) if _hurt_flash_left > 0.0 else Color.WHITE
+	if iframe_left > 0.0 and not is_dashing \
+			and int(Time.get_ticks_msec() / 90) % 2 == 0:
+		tint.a = 0.55
+	for sprite: AnimatedSprite2D in [_body_sprite, _shard_sprite]:
+		if sprite != null:
+			sprite.modulate = tint
 
 
-## Queue an action (keyboard, touch button, or autotest) into the 200 ms
-## input buffer. Timestamped; expiry is in physics frames, extended by
-## any active hitstop so presses during hitstop are not eaten.
+
 func buffer_action(action: StringName) -> void:
+	if input_locked:
+		return ## Presses under dialogue/journal never queue behind it.
 	var hitstop_frames := int(ceil(_hitstop_left * 60.0))
 	_buffered[action] = {
 		"expiry_frame": Engine.get_physics_frames() + BUFFER_FRAMES + hitstop_frames,
@@ -211,8 +261,36 @@ func clear_input_buffer() -> void:
 
 
 ## Freeze simulation briefly (combat juice). Buffering still works.
+## Existing buffered presses get their expiry extended by the added
+## hitstop, not only presses made after it starts — otherwise a press
+## buffered just before a hit is eaten by the freeze it caused.
 func apply_hitstop(seconds: float) -> void:
+	var added := maxf(0.0, seconds - _hitstop_left)
 	_hitstop_left = maxf(_hitstop_left, seconds)
+	if added > 0.0:
+		var frames := int(ceil(added * 60.0))
+		for action: StringName in _buffered:
+			_buffered[action]["expiry_frame"] = \
+				int(_buffered[action]["expiry_frame"]) + frames
+
+
+## Lock/unlock player input (dialogue, journal). Locking cancels any
+## dash in flight and drops buffered presses, so the tree pausing
+## mid-dash cannot strand Elyra dashing (velocity/i-frames frozen)
+## or fire a queued action the moment dialogue closes.
+func set_input_locked(locked: bool) -> void:
+	input_locked = locked
+	if locked:
+		clear_input_buffer()
+		touch_move = Vector2.ZERO
+		cancel_dash()
+
+
+## End a dash now without touching its cooldown (dialogue/respawn).
+func cancel_dash() -> void:
+	is_dashing = false
+	_dash_left = 0.0
+	velocity = Vector2.ZERO
 
 
 func _physics_process(delta: float) -> void:
@@ -228,11 +306,12 @@ func _physics_process(delta: float) -> void:
 	forms.facing = facing
 	forms.tick(delta)
 
-	var move_input := _read_move_input()
+	var move_input := Vector2.ZERO if input_locked else _read_move_input()
 	if move_input.length() > 0.05 and not is_dashing:
 		set_facing(move_input.normalized())
 
-	_consume_buffer(move_input)
+	if not input_locked:
+		_consume_buffer(move_input)
 
 	if is_dashing:
 		_dash_left -= delta
@@ -251,10 +330,6 @@ func _physics_process(delta: float) -> void:
 	position = position.clamp(bounds.position, bounds.position + bounds.size)
 	if velocity.length() > 10.0:
 		_walk_phase += delta * 10.0
-	# Camera world follows the viewport while the slice is single-screen;
-	# a larger authored world sets camera_world_bounds explicitly.
-	if camera_rig != null and camera_world_bounds.size == Vector2.ZERO:
-		camera_rig.world_bounds = Rect2(Vector2.ZERO, get_viewport_rect().size)
 
 
 func _process(delta: float) -> void:
@@ -264,6 +339,7 @@ func _process(delta: float) -> void:
 		ghost["life"] = float(ghost["life"]) - delta
 	_dash_ghosts = _dash_ghosts.filter(
 		func(g: Dictionary) -> bool: return float(g["life"]) > 0.0)
+	_update_body_animation()
 	queue_redraw()
 
 
@@ -320,11 +396,14 @@ func _consume_buffer(move_input: Vector2) -> void:
 					_perform_dash(move_input)
 					consumed = true
 			&"form_switch":
-				consumed = forms.try_switch()
-				if not consumed and forms.switch_cooldown_left > 0.0:
-					pass ## Keep buffered: a press just before CD end fires.
-				elif not consumed:
-					consumed = true ## Denied (locked/ult): do not retry.
+				if is_dashing:
+					pass ## Dash-lock: morph waits out the dash (buffered).
+				else:
+					consumed = forms.try_switch()
+					if not consumed and forms.switch_cooldown_left > 0.0:
+						pass ## Keep buffered: a press just before CD end fires.
+					elif not consumed:
+						consumed = true ## Denied (locked/ult): do not retry.
 			&"ultimate":
 				consumed = _perform_ultimate()
 			&"skill_dawnbrand":
@@ -336,8 +415,12 @@ func _consume_buffer(move_input: Vector2) -> void:
 			&"attack":
 				consumed = _perform_attack()
 			&"interact":
-				interact_requested.emit()
-				consumed = true
+				# Dash-lock: interact must not open dialogue/rest mid-dash
+				# (dialogue pauses the tree with the dash frozen inside).
+				# It stays buffered and fires as the dash ends.
+				if not is_dashing:
+					interact_requested.emit()
+					consumed = true
 		if consumed:
 			_buffered.erase(action)
 
@@ -535,14 +618,14 @@ func heal_full() -> void:
 func respawn(at: Vector2) -> void:
 	position = at
 	velocity = Vector2.ZERO
-	is_dashing = false
+	cancel_dash()
+	dash_cooldown_left = 0.0
+	input_locked = false
 	iframe_left = 1.0
 	forms.reset_for_respawn()
 	_buffered.clear()
 	heal_full()
 	reset_physics_interpolation()
-	if camera_rig != null:
-		camera_rig.snap_to_target()
 
 
 func cooldown_fraction(action: StringName) -> float:
@@ -588,15 +671,18 @@ func _draw() -> void:
 		_draw_arc_sector(ATTACK_RADIUS, ATTACK_ARC_DEGREES,
 			Color(1.0, 0.95, 0.8, 0.4 * _attack_visual_left / 0.22))
 	_draw_ellipse(Vector2(0.0, 2.0), 20.0, 8.0, Color(0.0, 0.0, 0.0, 0.35))
-	for ghost: Dictionary in _dash_ghosts:
-		_draw_body(ghost["pos"] - global_position, int(ghost["row"]), int(ghost["col"]),
-			Color(1.0, 1.0, 1.0, 0.35 * float(ghost["life"]) / 0.22), 1.0)
-	var tint := Color(1.6, 0.6, 0.6) if _hurt_flash_left > 0.0 else Color.WHITE
-	if iframe_left > 0.0 and not is_dashing and int(Time.get_ticks_msec() / 90) % 2 == 0:
-		tint.a = 0.55
-	# Procedural dash candidate: stretch along dash direction, squash across.
-	var stretch := 1.18 if is_dashing else 1.0
-	_draw_body(Vector2.ZERO, atlas_row(is_dashing), _current_frame_column(), tint, stretch)
+	if _body_sprite == null:
+		# Legacy atlas fallback only; the AnimatedSprite2D body+shard
+		# layers draw themselves when present (dash ghosts included in
+		# the dash sheet, so no procedural stretch/ghost body here).
+		for ghost: Dictionary in _dash_ghosts:
+			_draw_body(ghost["pos"] - global_position, int(ghost["row"]), int(ghost["col"]),
+				Color(1.0, 1.0, 1.0, 0.35 * float(ghost["life"]) / 0.22), 1.0)
+		var tint := Color(1.6, 0.6, 0.6) if _hurt_flash_left > 0.0 else Color.WHITE
+		if iframe_left > 0.0 and not is_dashing and int(Time.get_ticks_msec() / 90) % 2 == 0:
+			tint.a = 0.55
+		var stretch := 1.18 if is_dashing else 1.0
+		_draw_body(Vector2.ZERO, atlas_row(is_dashing), _current_frame_column(), tint, stretch)
 	if iframe_left > 0.0 and is_dashing:
 		draw_arc(Vector2(0.0, -36.0), 34.0, 0.0, TAU, 32,
 			Color(1.0, 0.9, 0.55, 0.45), 2.0)

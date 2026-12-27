@@ -8,32 +8,38 @@ extends AutoworkTest
 func test_validate_measures_real_resources_and_passes() -> void:
 	var result := CastCatalog.validate()
 	assert_eq(result["status"], "candidate_not_final")
-	## Art reset 2026-12-27: zero art, validate honestly reports missing.
-	assert_eq((result["failures"] as Array).size(), 8)
+	## Integrator 2026-12-27: NPC bodies + 4 portraits wired; the two
+	## legacy Elyra catalogue entries still honestly report missing.
+	assert_eq((result["failures"] as Array).size(), 2)
 	assert_false(result["ok"])
 	var checked: Dictionary = result["checked"]
-	assert_eq(checked["portraits"], 0)
-	assert_eq(checked["cast"], 0)
-	assert_eq(checked["animations"], 0)
-	assert_eq(checked["frames"], 0)
+	assert_eq(checked["portraits"], 4)
+	assert_eq(checked["cast"], 3)
+	assert_eq(checked["animations"], 3)
+	assert_eq(checked["frames"], 3)
 
 
 func test_portraits_exact_size_and_no_substitute_faces() -> void:
-	for speaker: String in ["elyra", "nia", "maren"]:
-		assert_null(CastCatalog.load_portrait(speaker)) ## Zero art.
-	for speaker: String in ["alba", "repairer", "trader", "stage", "nobody"]:
+	for speaker: String in ["elyra", "nia", "maren", "alba"]:
+		assert_not_null(CastCatalog.load_portrait(speaker))
+	for speaker: String in ["repairer", "trader", "stage", "nobody"]:
 		assert_eq(CastCatalog.portrait_path(speaker), "")
 		assert_null(CastCatalog.load_portrait(speaker))
 	assert_eq(CastCatalog.speaker_name("maren"), "Maren Holt")
 	assert_eq(CastCatalog.speaker_name("stage"), "")
-	assert_gt(CastCatalog.check_portrait_size(Vector2(256, 256)).size(), 0)
+	assert_gt(CastCatalog.check_portrait_size(Vector2(464, 464)).size(), 0)
 	assert_eq(CastCatalog.check_portrait_size(
 		CastCatalog.PORTRAIT_SIZE).size(), 0)
 
 
 func test_every_frame_texture_matches_declared_cell() -> void:
-	for cast_id: String in CastCatalog.CAST:
-		assert_null(CastCatalog.load_frames(cast_id)) ## Zero art.
+	for cast_id: String in ["nia", "maren", "alba"]:
+		var frames := CastCatalog.load_frames(cast_id)
+		assert_not_null(frames)
+		assert_eq(frames.get_frame_texture(&"idle", 0).get_size(),
+			CastCatalog.cell_size(cast_id))
+	for cast_id: String in ["elyra_dash", "elyra_legacy16"]:
+		assert_null(CastCatalog.load_frames(cast_id)) ## Legacy, absent.
 
 
 func test_foot_inside_cell_and_geometry_rejects_bad_pivots() -> void:
@@ -48,11 +54,14 @@ func test_foot_inside_cell_and_geometry_rejects_bad_pivots() -> void:
 
 
 func test_idle_contract_per_cast() -> void:
-	for cast_id: String in ["nia", "maren", "alba", "elyra_dash",
-			"elyra_legacy16"]:
+	for cast_id: String in ["nia", "maren", "alba"]:
 		var frames := CastCatalog.load_frames(cast_id)
-		assert_null(frames) ## Zero art.
+		assert_not_null(frames)
+		## Honest static candidate: 1 frame passes, 2-frame floor fails.
+		assert_eq(CastCatalog.check_idle(frames, &"idle", 1).size(), 0)
 		assert_gt(CastCatalog.check_idle(frames, &"idle", 2).size(), 0)
+	for cast_id: String in ["elyra_dash", "elyra_legacy16"]:
+		assert_null(CastCatalog.load_frames(cast_id))
 
 
 func test_check_idle_rejects_fast_static_and_non_looping() -> void:
@@ -68,14 +77,14 @@ func test_check_idle_rejects_fast_static_and_non_looping() -> void:
 
 
 func test_foot_offset_and_prompt_position_track_cell_and_scale() -> void:
-	assert_eq(CastCatalog.foot_offset("nia", 1.0), Vector2(0, 142 - 278))
+	assert_eq(CastCatalog.foot_offset("nia", 1.0), Vector2(0, 320 - 616))
 	assert_eq(CastCatalog.foot_offset("unknown", 1.0), Vector2.ZERO)
 	var size := Vector2(180, 36)
 	var nia := CastCatalog.prompt_position("nia", 0.55, size)
 	var maren := CastCatalog.prompt_position("maren", 0.55, size)
 	assert_almost_eq(nia.x, -90.0, 0.001) ## Centred over the head.
-	## Taller cell -> higher prompt; bottom edge one gap above the head.
-	assert_lt(maren.y, nia.y)
+	## Same candidate cell -> same prompt height; gap above the head.
+	assert_almost_eq(maren.y, nia.y, 0.001)
 	assert_almost_eq(nia.y + size.y,
 		CastCatalog.head_top_y("nia", 0.55) - CastCatalog.PROMPT_HEAD_GAP,
 		0.001)

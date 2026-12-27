@@ -1,7 +1,0 @@
-name: "blazium_android_game_builds"
-title: "Blazium Android Game Builds"
-description: "Blazium Engine (Godot 4.8-base fork) Android export/proof: project.blazium detection, Autowork headless tests, headless import/run/export, Blazium export templates, JDK/SDK/keystore, early throwaway APK, freeze, device FPS/thermal, truthful status. Use for 'make the APK', export failed, demo ready. Not ticket process or level design. Triggers: Blazium, project.blazium, Autowork, export_presets, headless, APK, AAB, keystore, signing, delta update, thermal, FPS proof."
-include_in_prompt: true
-skill_improvement:
-  managed: true
-  status: active

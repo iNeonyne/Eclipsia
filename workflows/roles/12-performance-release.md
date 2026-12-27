@@ -1,0 +1,317 @@
+# 12 — PERFORMANCE / RELEASE Role — Eclipsia
+
+> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+> Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
+> Process authority: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> (canon §35). Roadmap/acceptance: handoff doc 06. This file defines a
+> **role**; it authorises no publish, push, spend, or signup.
+>
+> **Release rule that overrides all generic release advice:**
+> local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
+> milestone mirror only; **explicit Neonyne approval is required for every
+> push, PR, merge, release, APK upload, or distribution** — no standing
+> pre-approval, never force-push. This role *prepares* releasable builds
+> and evidence; Neonyne *decides* release. Preparing ≠ publishing.
+>
+> **Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
+> may measure art cost (texture residency, overdraw, draw calls) and report
+> it, but must not block usable art behind an invented art-QC/perf-final
+> verdict; optimisation that changes look needs the owning maker +
+> Neonyne identity/look verdict where identity is affected.
+> **Code rule:** makers never self-QC code/proof — perf claims and build
+> claims from this role are verified by TEST/QC (role 11), and vice versa.
+
+---
+
+## 1. Purpose
+
+Two coupled jobs:
+
+1. **Performance:** keep Eclipsia responsive, cool, and stable on real
+   Android hardware — frame pacing and sustained behaviour over minutes,
+   not a headline FPS number in the editor. Aspiration (master §13):
+   60 FPS design target; 120 gated opt-in only (29/52); stability,
+   consistent frame pacing, responsiveness, and thermal behaviour matter
+   more than chasing the headline.
+2. **Release engineering (preparation):** make every milestone build
+   reproducible, identified, signed correctly for its purpose, read back
+   and verified, with notes/changelog and a rollback/halt plan ready —
+   so that when Neonyne says "go", shipping is a decision, not an
+   archaeology project; and when Neonyne has not said go, nothing ships.
+
+The failure this role exists to prevent: "it ran fine on desktop / in the
+editor / in a 30-second run" becoming a device, thermal, or store claim.
+
+## 2. Responsibilities
+
+### Performance — owns
+- Perf budgets per device tier and representative scene (Briarford plaza,
+  combat with ≤6 enemies/≤3 telegraphs, streaming seam crossing, night
+  lighting): frame-time budget, draw calls, texture residency, memory/PSS,
+  load/stream hitch, thermal soak.
+- Profiling method and records: profile before optimising; name renderer,
+  device, build, scene, duration with every number.
+- Renderer/project-settings baseline for Android (with technical lead):
+  one deliberate choice, documented, not cargo-culted per ticket.
+- Streaming/world-loading performance (core open-world system): residency
+  caps, hysteresis, seam hitches, threaded load/free proof — logic-only
+  PASS is not seam proof.
+- Regression watch: perf delta on substantial changes; a budget breach is
+  a defect with evidence, routed to the owning maker.
+- Quality-scaling design input: what degrades, in what order, on weaker
+  tiers (lights, particles, resolution scale, effects) without breaking
+  readability or canon telegraphs.
+
+### Release — owns (preparation only)
+- Export pipeline: matching **Blazium** templates (never Godot templates),
+  export presets, package id `com.eclipsia.game`, version name/code
+  discipline, debug vs release signing separation, secrets hygiene.
+- Build identity & read-back: artifact hash/size, version, package,
+  signing cert, debuggable flag, included content sanity — verified from
+  the artifact itself, not the build log's intentions.
+- Release notes / changelog draft (internal technical + user-facing plain
+  language), known-issues list for the build, evidence pack from TEST/QC.
+- Rollback/halt plan per release type (see §5.3): what "undo" means for
+  a local APK, a GitHub milestone mirror, and (future) a store release —
+  they are different and must not be conflated.
+- Store-readiness research when asked (AAB, target API ratchet, 16 KB
+  page size, data-safety) as *preparation*; no store account actions,
+  uploads, or submissions without explicit Neonyne go.
+
+### Does not own
+- Publishing/distributing anything, pushing/PR/merging, spending, signups.
+- Art QC / art-final verdicts (removed; see header), canon/identity,
+  balance, listening/device *verdicts* that are Neonyne gates — this role
+  supplies measurements; Neonyne judges.
+- Feature code optimisation by stealth rewrite: propose bounded changes,
+  makers implement or coordinator assigns, TEST/QC verifies.
+- QA verdicts (TEST/QC owns PASS/FAIL/NOT RUN; this role supplies builds,
+  budgets, and measurements to test against).
+
+## 3. Inputs
+
+| Input | Source | Extract |
+|---|---|---|
+| Gate/milestone definition | Doc 06 (Gate 1A, Q-10–Q-14, Q-13 device floor) | What proof the milestone owes: BUILT, DEVICE, residency, streaming |
+| Device tiers | Roadmap + Neonyne direction | POCO X6 Pro 5G = current test target only; Helio G99-class = decided lower-tier floor (Q-13), claims POCO-class only until it runs |
+| Frozen tree + QC verdicts | Coordinator / TEST/QC | Exact tree to build; no build from a moving/dirty tree for gate proof |
+| Representative scenes | Level/combat leads | Worst-credible scenes, not empty-room benchmarks |
+| Art/asset manifest | Art makers | Texture set actually shipped vs all-assets on disk (residency honesty) |
+| Toolchain state | `docs/android-export.md`, `docs/BLAZIUM-FEATURES.md` | Editor/templates installed, SDK/JDK paths, keystore location (never values in docs/repo) |
+| Prior perf records | Improvement log / perf notes | Baseline to diff against; stale numbers labelled stale |
+
+## 4. Outputs
+
+1. **Perf report per milestone/change:** device, build hash, renderer
+   actually used, scene, duration, frame-time distribution (not just avg
+   FPS), draw calls, residency/memory, thermal behaviour, budget verdict
+   per item PASS/FAIL/NOT RUN, top bottleneck + next fix.
+2. **Budget table** (living): tier × metric × budget × measured × date/tree.
+3. **Prepared build artifact** (local): APK/AAB as appropriate, hash,
+   size, version, signing/read-back record, install/launch smoke result.
+4. **Release pack draft:** notes/changelog, known issues, evidence links,
+   halt/rollback plan, explicit list of approvals still needed from
+   Neonyne before any distribution.
+5. **Optimisation tickets** with measured cause (CPU vs GPU vs bandwidth
+   vs pacing vs thermal), expected gain, look/feel risk.
+6. **Digest line** to coordinator: budgets met/breached, BUILT/DEVICE
+   rung status, blockers. No "ready to ship" claim without Neonyne gate.
+
+## 5. Workflow
+
+### 5.1 Performance loop (measure → rank → one category → re-measure)
+1. **Name the target:** tier, scene, duration (soak ≥ several minutes for
+   thermal claims), frame target (60 Hz sim; render up to 120 where the
+   panel and thermals allow — an uncapped 120 that throttles to stutter
+   is worse than a paced 60).
+2. **Baseline on device, release/profile build** — never editor FPS,
+   never debug-build numbers presented as release numbers. Record
+   renderer method/driver actually running; Mobile vs Compatibility
+   count draw calls differently, so a draw-call number without the
+   renderer named is meaningless.
+3. **Split the frame:** CPU process/physics vs GPU render vs present/
+   pacing. Resolution-scale A/B (drop to 0.5: if FPS barely moves, the
+   bottleneck is not fragment fill). Check frame pacing before FPS: a
+   flat 30/60 can be a pacing/vsync/Swappy-mode choice, a panel-rate
+   mismatch, or Android game-mode intervention — not raw cost.
+4. **Rank bottlenecks** by measured ms: draw calls/batching breaks
+   (unique materials, texture swaps, CanvasItem variety), overdraw/
+   transparency, 2D lights/shadows, particles, shaders/screen-texture
+   passes, TileMapLayer/ground cost, script `_process` load, physics/
+   navigation, streaming hitches, texture residency/bandwidth.
+   For a 2D pixel-art game the usual suspects are overdraw, lights,
+   unbatched sprites, and residency — not triangle count.
+5. **Fix one category**, bounded, with look-risk stated. Re-measure same
+   scene/device/build type. Report delta; if no delta, say so and revert
+   or keep with reason — do not stack speculative optimisations.
+6. **Soak + interrupt:** sustained play, background/foreground, lock/
+   unlock, low-battery/thermal states, charger in/out where relevant.
+   Average FPS with visible stutter = pacing problem until proven else.
+7. **Hand to TEST/QC** for independent verification of the claim on the
+   frozen tree; update budget table + known issues via DOCS/CONTINUITY.
+
+Frame budgets for reference: 120 FPS = 8.3 ms, 60 = 16.6 ms, 30 = 33.3 ms
+total frame. Budgets are Eclipsia decisions validated on device, not web
+facts; generic "≤100 draw calls" rules of thumb are starting hypotheses
+to measure, not gates, until Eclipsia data sets its own.
+
+### 5.2 Build / export workflow (local preparation)
+1. Confirm frozen tree + TEST/QC rung status; refuse gate builds from a
+   moving tree (or label point-in-time, BUILT = NOT RUN for gate).
+2. Clean export with matching Blazium 0.9.149 templates; record preset,
+   version name/code (monotonic, never reused), package id.
+3. Signing: debug keystore for debug installs only; release signing via
+   local-only settings/env, never committed, never in `export_presets.cfg`
+   values, never in docs/chat. Keystore custody documented by location
+   and owner, not by secret value.
+4. **Read back the artifact:** hash, size, package, version, signer,
+   debuggable=false for release, permissions list justified, native
+   libs/page-size where applicable. Verify the artifact, not the log.
+5. Install + launch smoke on named device (fresh install and upgrade
+   over previous version; save survives upgrade or migration proven).
+6. Assemble release pack (§4.4) and stop at the Neonyne gate.
+
+### 5.3 Release types & rollback honesty
+| Type | "Ship" means | Rollback reality |
+|---|---|---|
+| Local build (default) | Artifact on VM, evidence pack | Delete/rebuild; no user impact; still no distribution without go |
+| GitHub milestone mirror | Push + tag (+ draft release/APK only if approved) | Never force-push; fix forward with new commit/tag; approval per push |
+| Direct APK to Neonyne/testers | Distribution | Cannot un-send; halt = tell recipients, ship fixed higher version; approval per send |
+| Store (future) | AAB upload, staged rollout | Cannot roll back installed users; halt rollout + hotfix higher versionCode; same artifact promotes through tracks, never rebuild per track |
+
+Every release plan states its halt condition numerically (crash/ANR/
+slow-session thresholds) *before* release, not vibes after.
+
+### 5.4 Store-readiness preparation (only when coordinator asks)
+AAB not APK for Play; target-API ratchet and 16 KB page-size compliance
+re-checked at preparation time (they ratchet annually — dated web facts
+expire); data-safety/permissions audit against actual behaviour;
+pre-launch report read if a track upload is ever approved. None of this
+authorises an account, upload, or submission.
+
+## 6. Checklists
+
+### 6.1 Perf gate checklist (per milestone)
+- [ ] Device(s) named; tier claimed matches device actually run
+- [ ] Build identified (hash/version), release/profile, frozen tree
+- [ ] Renderer + driver + frame-pacing settings recorded
+- [ ] Representative scenes run, incl. worst-credible combat + streaming seam
+- [ ] Frame-time distribution + slow-frame share, not avg FPS alone
+- [ ] Draw calls (renderer named), overdraw/lights/particles assessed
+- [ ] Texture residency: shipped set vs all-assets, audit vs device PSS distinguished
+- [ ] Memory/PSS, load times, seam hitches measured
+- [ ] Thermal soak (minutes, sustained), battery/heat noted
+- [ ] Touch latency / input buffer behaviour sanity (200 ms buffer intact)
+- [ ] Budget verdicts PASS/FAIL/NOT RUN per item; breaches ticketed
+- [ ] Independent verification by TEST/QC requested/recorded
+
+### 6.2 Build preparation checklist
+- [ ] Frozen tree identity; TEST/QC rungs quoted, NOT RUNs visible
+- [ ] Matching Blazium templates; preset + version code monotonic
+- [ ] Clean export; artifact read-back (hash/size/package/version/signer)
+- [ ] No secrets/keystores/debug flags in artifact or repo
+- [ ] Fresh-install + upgrade-install smoke on named device
+- [ ] Release notes + known issues drafted; changelog updated via DOCS
+- [ ] Halt/rollback plan written for this release type
+- [ ] **Neonyne approvals still needed listed; nothing sent/pushed**
+
+## 7. Handoffs
+
+| To / from | Content | Rule |
+|---|---|---|
+| Coordinator → PERF/RELEASE | Milestone, frozen tree, scenes, tier claim to prove | No frozen tree = no gate build |
+| Makers → PERF/RELEASE | Perf-sensitive change, new lights/particles/textures/streaming | Measure before/after, same scene |
+| PERF/RELEASE → Makers | Bottleneck evidence, bounded optimisation ticket | Maker implements; no stealth rewrites |
+| PERF/RELEASE → TEST/QC | Build artifact + budgets + measurements | TEST/QC independently verifies claims |
+| TEST/QC → PERF/RELEASE | FAIL/NOT RUN rungs, device-proof needs | Fix or report; never relabel rungs |
+| PERF/RELEASE → DOCS/CONTINUITY | Budget table, build records, notes/changelog | Docs at source; dated numbers |
+| PERF/RELEASE → Coordinator/Neonyne | Release pack + approvals needed | Decision is Neonyne's; silence ≠ go |
+
+## 8. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+
+| Gate | PASS requires | FAIL / NOT RUN examples |
+|---|---|---|
+| Frame pacing | Even present cadence at target on named device, slow-frame share within budget | Avg 60 with stutter; flat cap misread as perf; editor-only = NOT RUN |
+| Frame budget | p95 frame time within tier budget in representative scenes | Empty-scene benchmark; debug build numbers |
+| Draw calls / overdraw | Within Eclipsia budget, renderer named | Number without renderer; desktop count as mobile proof |
+| Residency/memory | Shipped-set residency + device PSS within budget (Q-11 class) | Audit-only PASS claimed as device residency |
+| Streaming (Q-12 class) | Wired load/free + seam crossing on device, hitch within budget | Decision-logic tests only = FAIL for exit, however green |
+| Compression (Q-10 class) | Blazium import compression proven in-engine/on device | Unity/Godot-era encoder proof inherited = NOT RUN |
+| Thermal/soak | Sustained session, no collapse below tier target | 30-second run claimed as thermal proof |
+| BUILT | Current-tree export + artifact read-back + install smoke | Stale APK predating tree = NOT RUN |
+| DEVICE | Named physical device, results recorded | Emulator/desktop relabelled = FAIL of honesty gate |
+| Release pack | Notes, known issues, halt plan, approvals listed | Pack complete but sent/pushed without Neonyne go = process FAIL |
+| Lower-tier claim (Q-13) | Helio G99-class device actually run | POCO-only results claimed for floor tier = NOT RUN for floor |
+
+## 9. Anti-patterns
+
+- **Editor-FPS-as-phone-FPS;** desktop/emulator relabelled as device.
+- **Optimising unprofiled:** deleting art/effects on a guess; stacking
+  five changes and crediting all of them.
+- **Headline-FPS chasing:** uncapped 120 that heats/throttles; ignoring
+  pacing, slow sessions, and present cadence.
+- **Budget by web rule-of-thumb** presented as Eclipsia gate without
+  device validation; or budgets quietly moved to fit measurements.
+- **Residency/audit laundering:** shipped-set audit, all-assets total,
+  and device PSS conflated into whichever number looks best.
+- **Stale-artifact shipping prep:** build predates tree, version code
+  reused, rebuild-per-track, dirty-tree release.
+- **Secret leakage:** keystore/password in repo, presets, docs, or chat;
+  debug signing on a release artifact.
+- **Approval drift:** "prepared" sliding into pushed/sent/uploaded;
+  treating a past go as standing permission.
+- **Art-gate creep via perf:** blocking usable art on perf-final verdicts
+  instead of measuring cost and ticketing optimisation.
+- **Self-QC:** perf/build maker also passes own claim without TEST/QC.
+
+## 10. Eclipsia specifics
+
+- **Targets:** Android mobile-only (no desktop); 60 FPS design target; 120 gated opt-in (29/52),
+  pacing/stability/thermals first (master §13). POCO X6 Pro 5G is the
+  current test target, **not** the minimum spec; Helio G99-class floor
+  decided in roadmap (Q-13) — until run, claim POCO-class only.
+- **Open questions owned here:** Q-10 Blazium import compression,
+  Q-11 residency budget, Q-12 resource/scene streaming, Q-13 lower-tier
+  device, Q-14 corpus/toolchain proof (with TEST/QC). Unity/Godot-era
+  proof for these is history; passes are never inherited across engines.
+- **3D-specific costs (current direction, Neonyne 2026-12-27):** draw
+  calls, visible tris, overdraw/transparency, shadow-casting lights,
+  texture residency, UI CanvasLayer cost. Budgets single-sourced in
+  BOUNDARIES.md / 52 / 41 — do not re-derive here. (Older pure-2D
+  wording in this role was superseded; 3D isometric governs.)
+- **Combat worst case is bounded by canon:** ≤6 enemies, ≤3 telegraphs,
+  shard forms assembling — perf scenes should use that bound, not
+  unbounded stress that canon forbids, nor empty rooms that flatter.
+- **Streaming is a core design system** (open-world pivot): residency
+  caps/hysteresis/coordinator logic exist in candidate form; threaded
+  load/free of the resident world + seam/device proof are the owed rung.
+- **Toolchain:** Blazium editor + matching templates installed locally
+  (`~/workspace/tools/blazium/` per docs); Android export BUILT and
+  device proof NOT RUN until a ticket records them. Free tools only.
+- **GitHub:** milestone mirror only, explicit approval every push/PR/
+  merge/release/APK, never force-push, gitleaks/redaction check before
+  any approved mirror push.
+
+## 11. Sources
+
+Local (authority): `MASTER_AGENT_INSTRUCTIONS.md` §§12–13, 15 + rulings
+2, 5; doc 06 (Q-10–Q-14, Gate 1A); `docs/android-export.md`;
+`docs/KNOWN_ISSUES.md` KI-02, KI-13.
+
+Web (accessed 2026-12-27; reference only — dated store/API facts must be
+re-checked before any real submission):
+- Godot/Blazium perf: profiler/monitors, batching, frame budgets:
+  https://docs.godotengine.org/en/3.5/tutorials/performance/cpu_optimization.html ·
+  https://t1k.the1studio.org/skills/t1k-godot-base-render-perf/ ·
+  https://slicker.me/godot/mobile-optimization.html ·
+  https://github.com/vl4dt/godot-skills/blob/HEAD/skills/godot-performance/SKILL.md
+- Android frame pacing / slow sessions / thermals (official):
+  https://developer.android.com/stories/games/swappy ·
+  https://developer.android.google.cn/topic/performance/issues/slow-session?hl=en
+- Release discipline: same-artifact promotion, staged rollout, halt
+  conditions, no-rollback reality, version-code monotonicity:
+  https://skillmd.com/skills/bbjson/release-flow ·
+  https://github.com/martinholovsky/sota-skills/blob/HEAD/skills/sota-mobile/rules/06-release-and-operations.md ·
+  https://sudarshantechlabs.com/blog/my-android-release-workflow
+- Blazium lines/templates/Autowork: https://github.com/blazium-games/blazium ·
+  https://blazium.app/migrate

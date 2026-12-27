@@ -26,6 +26,8 @@
   "delivered_millow": "bool",
   "delivered_ford": "bool",
   "cart_home": "bool",
+  "npc_trader_at_briarford": "bool",
+  "npc_repairer_at_briarford": "bool",
   "pot": [
    "kitchen",
    "carried",

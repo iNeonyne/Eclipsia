@@ -2,9 +2,8 @@ class_name WestLayout
 extends RefCounted
 ## Cycle8 Q2/Q8 — West battlefield -> Briarford layout data (production
 ## candidate greybox). Pure data + classification so the validator and the
-## TileMapLayer builder share one source of truth. Anchors match main.gd
-## exactly (spawn/shrine/boss/Briarford) so save/autotest contracts hold
-## when the integrator instances WestWorld and drops Main's _draw ground.
+## 3D greybox builder share one source of truth (px -> metres). Anchors
+## (spawn/shrine/boss/Briarford) preserve save/autotest contracts.
 ##
 ## Route grammar: one organic eastward road (Catmull-Rom through authored
 ## control points, varying width), shrine landmark west, gate chokepoint,
@@ -28,9 +27,15 @@ const ROAD_POINTS: Array[Vector2] = [
 enum Mat { WARM_CRACKED, CRACKED, DIRT_A, DIRT_B, DIRT_C, GRASS,
     GRASS_EDGE, STONE_PATH, SANCTUARY, BOSS_FLOOR, CORRUPTION, CLIFF,
     PLAZA, CORRUPTION_DEEP, ROAD_WORN, ASH }
+## Briarford plaza ellipse (canon: corruption NEVER in the plaza).
+## Overlay paints stone inside 0.62; the full ellipse is the
+## corruption-free guard, with an ash ecotone buffer on the
+## corruption approaches (south band / pool field) before it.
+const PLAZA_CENTER := Vector2(2960.0, 750.0)
+const PLAZA_RADII := Vector2(430.0, 300.0)
 const POOLS: Array[Vector2] = [
     Vector2(1050.0, 980.0), Vector2(1650.0, 1040.0), Vector2(1950.0, 460.0),
-    Vector2(2300.0, 1020.0), Vector2(520.0, 1180.0),
+    Vector2(2050.0, 1160.0), Vector2(520.0, 1180.0),
 ]
 ## [path, foot_pos, target_height, foot_box] — foot box only, never sprite.
 const PROPS: Array = [
@@ -48,12 +53,12 @@ const PROPS: Array = [
     ["res://assets/props/prop_wall_broken.png", Vector2(1250, 940), 110.0, Vector2(120, 26)],
     ["res://assets/props/prop_route_marker.png", Vector2(1150, 620), 120.0, Vector2(34, 18)],
     ["res://assets/props/prop_route_marker.png", Vector2(1550, 840), 120.0, Vector2(34, 18)],
-    ["res://assets/props/prop_route_marker.png", Vector2(1850, 640), 120.0, Vector2(34, 18)],
-    ["res://assets/props/prop_route_marker.png", Vector2(2620, 800), 120.0, Vector2(34, 18)],
+    ["res://assets/props/prop_route_marker.png", Vector2(1740, 600), 120.0, Vector2(34, 18)],
+    ["res://assets/props/prop_route_marker.png", Vector2(2540, 860), 120.0, Vector2(34, 18)],
     ["res://assets/props/prop_banner.png", Vector2(1400, 640), 150.0, Vector2(26, 16)],
     ["res://assets/props/prop_banner.png", Vector2(1720, 860), 150.0, Vector2(26, 16)],
-    ["res://assets/props/prop_banner.png", Vector2(1980, 560), 150.0, Vector2(26, 16)],
-    ["res://assets/props/prop_banner.png", Vector2(2280, 880), 150.0, Vector2(26, 16)],
+    ["res://assets/props/prop_banner.png", Vector2(1920, 470), 150.0, Vector2(26, 16)],
+    ["res://assets/props/prop_banner.png", Vector2(2340, 960), 150.0, Vector2(26, 16)],
     ["res://assets/props/prop_tree_sage.png", Vector2(1580, 560), 170.0, Vector2(40, 20)],
     ["res://assets/props/prop_rock.png", Vector2(1360, 1020), 52.0, Vector2(48, 20)],
     ["res://assets/props/prop_rubble_large.png", Vector2(1900, 980), 56.0, Vector2(72, 22)],
@@ -79,11 +84,6 @@ const SANCTUARIES: Array = [
     [&"western_shrine", "Western Shrine Sanctuary", SHRINE_POS],
     [&"briarford", "Briarford Sanctuary", BRIARFORD_SANCTUARY_POS],
 ]
-const LANDMARKS: Array = [
-    ["Western Awakening Battlefield", Vector2(560, 250)],
-    ["Corruption seals the Briarford road", Vector2(2450, 560)],
-    ["BRIARFORD", Vector2(2960, 300)],
-]
 
 static func road_samples() -> Array[Vector2]:
     var pts: Array[Vector2] = []
@@ -106,6 +106,22 @@ static func dist_to_road(p: Vector2, samples: Array[Vector2]) -> float:
     for i in samples.size() - 1:
         best = minf(best, _seg_dist(p, samples[i], samples[i + 1]))
     return best
+
+## X-bucketed road distance for per-pixel macro ground painting:
+## the road runs eastward, so only segments near p.x can be nearest
+## within overlay widths. Full dist_to_road stays for validators.
+static func dist_to_road_fast(p: Vector2, samples: Array[Vector2]) -> float:
+    var n := samples.size()
+    var approx := clampi(int((p.x - samples[0].x)
+        / maxf(samples[n - 1].x - samples[0].x, 1.0) * float(n - 1)), 0, n - 2)
+    var best := 1e18
+    for i in range(maxi(approx - 18, 0), mini(approx + 19, n - 1)):
+        var a := samples[i]
+        var ab := samples[i + 1] - a
+        var t := clampf((p - a).dot(ab)
+            / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
+        best = minf(best, p.distance_squared_to(a + ab * t))
+    return sqrt(best)
 
 static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
     var ab := b - a
@@ -137,12 +153,28 @@ static func ground_material(p: Vector2) -> int:
     # x=1100/1800/2480 — ecotone fields interleave across the line.
     if p.y < 142.0 + (noise(p, 240.0, 13) - 0.5) * 36.0:
         return Mat.CLIFF if noise(p, 180.0, 11) > 0.35 else Mat.CRACKED
+    var patch := noise(p, 460.0, 21)
+    var fine := noise(p, 300.0, 22)
     if p.y > 1358.0 + (noise(p, 240.0, 14) - 0.5) * 36.0:
+        if p.x >= 2480.0: # canon: corruption never in Briarford
+            return Mat.GRASS_EDGE if patch > 0.45 else Mat.DIRT_B
+        if p.x >= 2280.0: # ash ecotone buffer before the village
+            return Mat.ASH if patch > 0.4 else Mat.DIRT_B
         return Mat.CORRUPTION_DEEP if noise(p, 200.0, 12) > 0.4 else Mat.CORRUPTION
-    if p.x < 70.0 or p.x > 3330.0:
+    # Plaza guard: inside the full plaza ellipse the ground field is
+    # plaza stone / reclaiming grass by construction, whatever the
+    # zone seams do — corruption cannot enter Briarford's plaza.
+    var plaza_e := _ellipse(p, PLAZA_CENTER, PLAZA_RADII.x, PLAZA_RADII.y)
+    if plaza_e < 1.0:
+        if plaza_e < 0.62:
+            return Mat.PLAZA
+        return Mat.GRASS if fine > 0.35 else Mat.GRASS_EDGE
+    if p.x > 3330.0: # east apron past the gate (incl. beyond the
+        # world rect, to the painter's 448u apron): grass fields
+        # continue, never black void east of Briarford.
+        return Mat.GRASS if fine > 0.35 else Mat.GRASS_EDGE
+    if p.x < 70.0:
         return Mat.CRACKED
-    var patch := noise(p, 300.0, 21)
-    var fine := noise(p, 110.0, 22)
     var zx := p.x + (noise(p, 280.0, 61) - 0.5) * 340.0
     if zx >= 2480.0: # Briarford: reclaiming grass, plaza handled overlay.
         if patch > 0.62:
@@ -176,30 +208,45 @@ static func overlay_material(p: Vector2, samples: Array[Vector2]) -> int:
             return Mat.SANCTUARY
         if e < 1.0:
             return Mat.PLAZA
-    var plaza := _ellipse(p, Vector2(2960, 750), 430.0, 300.0)
+    var plaza := _ellipse(p, PLAZA_CENTER, PLAZA_RADII.x, PLAZA_RADII.y)
     if plaza < 0.62: # ellipse edge is the organic boundary, no x cut.
-        return Mat.PLAZA if noise(p, 150.0, 31) > 0.3 else Mat.STONE_PATH
+        return Mat.STONE_PATH if noise(p, 340.0, 31) > 0.86 else Mat.PLAZA
     var arena := _ellipse(p, BOSS_POS, 350.0, 225.0)
     if arena < 0.8:
-        return Mat.BOSS_FLOOR if noise(p, 160.0, 32) > 0.35 else Mat.ASH
+        return Mat.ASH if noise(p, 360.0, 32) > 0.88 else Mat.BOSS_FLOOR
     if arena < 1.0:
         return Mat.ASH
-    for i in POOLS.size():
-        var c := POOLS[i]
-        var ang := atan2(p.y - c.y, p.x - c.x)
-        var wobble := 0.78 + 0.34 * hash01(i, int((ang + PI) * 4.0), 41)
-        var e := _ellipse(p, c, (86.0 + float(i % 3) * 26.0) * wobble,
-            (40.0 + float(i % 3) * 12.0) * wobble)
-        if e < 0.62:
-            return Mat.CORRUPTION_DEEP
-        if e < 1.0:
-            return Mat.CORRUPTION
-        if e < 1.22:
-            return Mat.ASH # scorched ecotone, never hard purple rectangle.
-    var d := dist_to_road(p, samples)
+    if p.x < 2480.0: # pools never enter Briarford (canon)
+        for i in POOLS.size():
+            var c := POOLS[i]
+            var rx := 86.0 + float(i % 3) * 26.0
+            var ry := 40.0 + float(i % 3) * 12.0
+            var e := _ellipse(p, c, rx, ry)
+            if e > 1.55:
+                continue
+            # Angular lobing: pool outline is an irregular blob, never
+            # a rectangle/ellipse stamp at tile or macro scale.
+            var ang := atan2((p.y - c.y) / ry, (p.x - c.x) / rx)
+            e /= 1.0 + 0.22 * sin(3.0 * ang + float(i) * 1.7) \
+                + 0.13 * sin(5.0 * ang - float(i) * 0.9)
+            if plaza < 1.3: # ash buffer: pools stop before the plaza
+                if e < 1.1:
+                    return Mat.ASH
+                continue
+            # Smooth noise thresholds: lobed organic edge + scorched
+            # ecotone, never a hard purple diamond/rectangle.
+            var n := noise(p, 105.0, 41 + i)
+            var n2 := noise(p, 55.0, 71 + i)
+            if e < 0.42 + 0.34 * n:
+                return Mat.CORRUPTION_DEEP
+            if e < 0.78 + 0.38 * n + 0.10 * n2:
+                return Mat.CORRUPTION
+            if e < 1.08 + 0.42 * n:
+                return Mat.ASH
+    var d := dist_to_road_fast(p, samples)
     var width := 46.0 + 16.0 * noise(p, 420.0, 51) # road breathes organically.
     if d < width:
-        return Mat.STONE_PATH if noise(p, 130.0, 52) > 0.28 else Mat.ROAD_WORN
+        return Mat.ROAD_WORN if noise(p, 380.0, 52) < 0.14 else Mat.STONE_PATH
     if d < width + 34.0:
         return Mat.ROAD_WORN
     if d < width + 78.0:
@@ -247,6 +294,50 @@ static func validate_layout() -> Array[String]:
         errs.append("plaza_missing")
     if overlay_material(BOSS_POS, samples) < 0:
         errs.append("arena_missing")
+    # Quiet arena: no route prop inside the rim ellipse (telegraphs).
+    for prop in PROPS:
+        if _ellipse(prop[1], BOSS_POS, 350.0, 225.0) < 1.05:
+            errs.append("prop_in_arena:" + String(prop[0]))
+    for pool in POOLS:
+        if pool.x >= 2400.0:
+            errs.append("pool_in_briarford")
+    # Canon sample: no corruption ground/overlay east of the gate.
+    for gx in range(2520, 3400, 80):
+        for gy in range(200, 1500, 80):
+            var gp := Vector2(gx, gy)
+            var gm := overlay_material(gp, samples)
+            if gm < 0:
+                gm = ground_material(gp)
+            if gm == Mat.CORRUPTION or gm == Mat.CORRUPTION_DEEP:
+                errs.append("corruption_in_briarford")
+                gx = 3400
+                break
+    # Plaza ellipse grid: no corruption ground/overlay anywhere in it.
+    for gx in range(int(PLAZA_CENTER.x - PLAZA_RADII.x),
+            int(PLAZA_CENTER.x + PLAZA_RADII.x) + 1, 40):
+        for gy in range(int(PLAZA_CENTER.y - PLAZA_RADII.y),
+                int(PLAZA_CENTER.y + PLAZA_RADII.y) + 1, 40):
+            var gp := Vector2(gx, gy)
+            if _ellipse(gp, PLAZA_CENTER, PLAZA_RADII.x, PLAZA_RADII.y) >= 1.0:
+                continue
+            var gm := overlay_material(gp, samples)
+            if gm < 0:
+                gm = ground_material(gp)
+            if gm == Mat.CORRUPTION or gm == Mat.CORRUPTION_DEEP:
+                errs.append("corruption_in_plaza")
+                gx = int(PLAZA_CENTER.x + PLAZA_RADII.x)
+                break
+    # East of Briarford (gate wall to the painter's apron edge) is
+    # grass field, never void/corruption.
+    for gx in range(3340, 3849, 80):
+        for gy in range(200, 1301, 80):
+            var gp := Vector2(gx, gy)
+            var gm := ground_material(gp)
+            if gm != Mat.GRASS and gm != Mat.GRASS_EDGE:
+                errs.append("east_of_briarford_not_grass")
+                gx = 3849
+                break
+    errs.append_array(validate_village())
     return errs
 
 ## Parse-source check: required wiring tokens + road curvature read from
@@ -276,4 +367,190 @@ static func validate_source(text: String) -> Array[String]:
         dev = maxf(dev, _seg_dist(p, pts[0], pts[pts.size() - 1]))
     if dev < 40.0:
         errs.append("source_road_too_straight")
+    return errs
+
+## --- Greybox metrics (measured from the real controller, level_design
+## rule zero: geometry is sized in multiples of these, never eyeballed).
+## Elyra: MOVE_SPEED 235, dash 640x0.16=102px, foot ~28x14, visible
+## ~75px; camera view 1280x720; telegraph/arena quiet radius 350.
+const METRICS := {
+    "elyra_foot": Vector2(28, 14), "elyra_speed": 235.0,
+    "dash_distance": 102.0, "camera_view": Vector2(1280, 720),
+    "main_street_width": 150.0, "alley_width": 84.0,
+    "door_clearance": 72.0, "terrace_rise": 36.0, "steps_width": 90.0,
+}
+
+## Briarford village composition (organic, not a grid): north houses on
+## a raised terrace reached by steps from the sanctuary/plaza, market
+## stalls ringing the plaza off the road, south houses on a low rise
+## across a looping alley. Each row lists candidate asset ids — the
+## manifest loader places the first that exists in assets/, so batch
+## assets (cottage_c, tree, well, lamp...) densify the village with no
+## code change; a missing slot places nothing (no placeholder/invisible
+## wall). foot_half = footprint-diamond half extents (collision only).
+static func village_placements() -> Array[Dictionary]:
+    return [
+        {"slot": "north_cottage", "ids": ["west_house_cottage_a",
+            "west_house_cottage_b", "briarford_house"],
+            "pos": Vector2(2740, 472), "target_height": 330.0,
+            "foot_half": Vector2(148, 46), "foot_frac": Vector2(0.50, 0.88),
+            "flip": false, "terrace": "north"},
+        {"slot": "north_workshop", "ids": ["west_house_workshop",
+            "west_workshop", "briarford_workshop"],
+            "pos": Vector2(3132, 458), "target_height": 318.0,
+            "foot_half": Vector2(158, 48), "foot_frac": Vector2(0.50, 0.88),
+            "flip": false, "terrace": "north"},
+        {"slot": "south_cottage", "ids": ["west_house_cottage_b",
+            "west_house_cottage_a", "briarford_house"],
+            "pos": Vector2(2828, 1096), "target_height": 314.0,
+            "foot_half": Vector2(142, 44), "foot_frac": Vector2(0.50, 0.88),
+            "flip": true, "terrace": "south"},
+        {"slot": "south_workshop", "ids": ["west_house_workshop",
+            "west_workshop", "briarford_workshop"],
+            "pos": Vector2(3162, 1064), "target_height": 302.0,
+            "foot_half": Vector2(150, 46), "foot_frac": Vector2(0.50, 0.88),
+            "flip": true, "terrace": "south"},
+        {"slot": "plaza_stall_west", "ids": ["west_market_stall",
+            "market_stall", "prop_market_stall"],
+            "pos": Vector2(2702, 872), "target_height": 168.0,
+            "foot_half": Vector2(88, 28), "foot_frac": Vector2(0.50, 0.92),
+            "flip": false, "terrace": ""},
+        {"slot": "plaza_stall_east", "ids": ["west_market_stall",
+            "market_stall", "prop_market_stall"],
+            "pos": Vector2(3138, 842), "target_height": 168.0,
+            "foot_half": Vector2(88, 28), "foot_frac": Vector2(0.50, 0.92),
+            "flip": true, "terrace": ""},
+        {"slot": "plaza_tree", "ids": ["west_veg_tree_sage", "west_briarford_tree",
+            "briarford_tree", "west_tree_sage", "prop_tree_sage"],
+            "pos": Vector2(2600, 612), "target_height": 300.0,
+            "foot_half": Vector2(24, 14), "foot_frac": Vector2(0.50, 0.97),
+            "flip": false, "terrace": ""},
+        {"slot": "south_tree", "ids": ["west_veg_tree_orchard", "west_veg_tree_sage_b",
+            "west_briarford_tree", "briarford_tree"],
+            "pos": Vector2(3006, 1196), "target_height": 272.0,
+            "foot_half": Vector2(24, 14), "foot_frac": Vector2(0.50, 0.97),
+            "flip": true, "terrace": "south"},
+        {"slot": "plaza_well", "ids": ["west_prop_well", "west_well", "briarford_well",
+            "well", "prop_well"],
+            "pos": Vector2(3090, 664), "target_height": 112.0,
+            "foot_half": Vector2(46, 24), "foot_frac": Vector2(0.50, 0.92),
+            "flip": false, "terrace": ""},
+        {"slot": "garden_cottage", "ids": ["west_house_inn", "west_house_cottage_c",
+            "west_inn", "briarford_inn"],
+            "pos": Vector2(2662, 1038), "target_height": 292.0,
+            "foot_half": Vector2(134, 46), "foot_frac": Vector2(0.50, 0.88),
+            "flip": false, "terrace": "south"},
+        {"slot": "east_gate", "ids": ["west_gate_village_east",
+            "west_aldenmere_gate_sealed", "prop_gate"],
+            "pos": Vector2(3272, 762), "target_height": 250.0,
+            "foot_half": Vector2(92, 28), "foot_frac": Vector2(0.50, 0.90),
+            "flip": false, "terrace": ""},
+        {"slot": "plaza_lamp_west", "ids": ["west_prop_lamp_post",
+            "west_prop_lamp_double", "lamp_post"],
+            "pos": Vector2(2790, 648), "target_height": 124.0,
+            "foot_half": Vector2(12, 8), "foot_frac": Vector2(0.50, 0.98),
+            "flip": false, "terrace": ""},
+        {"slot": "plaza_lamp_east", "ids": ["west_prop_lamp_post",
+            "west_prop_lamp_double", "lamp_post"],
+            "pos": Vector2(3152, 698), "target_height": 124.0,
+            "foot_half": Vector2(12, 8), "foot_frac": Vector2(0.50, 0.98),
+            "flip": true, "terrace": ""},
+        {"slot": "garden_fence", "ids": ["west_prop_fence_straight",
+            "fence_straight"],
+            "pos": Vector2(2620, 942), "target_height": 72.0,
+            "foot_half": Vector2(72, 14), "foot_frac": Vector2(0.50, 0.94),
+            "flip": false, "terrace": ""},
+    ]
+
+## Street grammar: main street (road -> plaza -> east gate), north lane
+## (plaza -> steps -> terrace doors), south alley loop (plaza -> south
+## houses -> back to plaza; branches loop forward, no dead ends).
+static func streets() -> Array[Dictionary]:
+    return [
+        {"name": "main_street", "width": METRICS["main_street_width"],
+            "points": [Vector2(2480, 702), Vector2(2700, 724),
+                Vector2(2920, 758), Vector2(3050, 760), Vector2(3180, 760)]},
+        {"name": "north_lane", "width": METRICS["alley_width"],
+            "points": [Vector2(2950, 700), Vector2(2950, 566),
+                Vector2(2950, 522), Vector2(2740, 522), Vector2(3132, 514)]},
+        {"name": "south_alley", "width": METRICS["alley_width"],
+            "points": [Vector2(2840, 806), Vector2(2900, 920),
+                Vector2(2960, 990), Vector2(2960, 1032),
+                Vector2(3100, 1018),
+                Vector2(3062, 924), Vector2(3006, 812)]},
+    ]
+
+## Terraces (verticality): raised north shelf + low south rise. The
+## face is a diegetic blocker except at the steps gap, which the north
+## lane / south alley cross — drawn face = collision, no invisible wall.
+static func terraces() -> Array[Dictionary]:
+    return [
+        {"name": "north", "rise": METRICS["terrace_rise"],
+            "top": [Vector2(2552, 348), Vector2(2740, 306),
+                Vector2(2980, 296), Vector2(3220, 320), Vector2(3306, 408),
+                Vector2(3296, 548), Vector2(2552, 548)],
+            "edge_y": 548.0, "x_range": Vector2(2552, 3296),
+            "steps_x": Vector2(2905, 2995), "face_dir": 1.0},
+        {"name": "south", "rise": 24.0,
+            "top": [Vector2(2520, 1012), Vector2(2800, 992),
+                Vector2(3080, 996), Vector2(3306, 1030),
+                Vector2(3306, 1290), Vector2(2520, 1290)],
+            "edge_y": 1004.0, "x_range": Vector2(2520, 3306),
+            "steps_x": Vector2(2915, 3005), "face_dir": -1.0},
+    ]
+
+## Footprint diamond (2:1 iso) for a placement, world-space extents.
+static func foot_diamond(half: Vector2) -> PackedVector2Array:
+    return PackedVector2Array([Vector2(half.x, 0), Vector2(0, half.y),
+        Vector2(-half.x, 0), Vector2(0, -half.y)])
+
+static func validate_village() -> Array[String]:
+    var errs: Array[String] = []
+    var foot_w: float = (METRICS["elyra_foot"] as Vector2).x
+    for s in streets():
+        if float(s["width"]) < foot_w * 2.5:
+            errs.append("street_too_narrow:" + String(s["name"]))
+    # Placements inside the world, clear of the road centreline, and
+    # footprint cores never overlap (visual roofs may, feet may not).
+    var samples := road_samples()
+    var cores: Array[Rect2] = []
+    for p in village_placements():
+        var pos: Vector2 = p["pos"]
+        var half: Vector2 = p["foot_half"]
+        if not WORLD_RECT.grow(-40.0).has_point(pos):
+            errs.append("placement_outside:" + String(p["slot"]))
+        if dist_to_road(pos, samples) < half.y + 56.0:
+            errs.append("placement_on_road:" + String(p["slot"]))
+        if pos.x - half.x <= 2480.0: # village stays east of arena gate
+            errs.append("placement_crosses_gate:" + String(p["slot"]))
+        var core := Rect2(pos - half * 0.62, half * 1.24)
+        for other in cores:
+            if core.intersects(other):
+                errs.append("footprints_overlap:" + String(p["slot"]))
+        cores.append(core)
+    # Street centrelines stay out of footprint cores (walkable grammar).
+    for s in streets():
+        var pts: Array = s["points"]
+        for i in pts.size() - 1:
+            for step in 17:
+                var p: Vector2 = (pts[i] as Vector2).lerp(pts[i + 1],
+                    float(step) / 16.0)
+                for core in cores:
+                    if core.has_point(p):
+                        errs.append("street_blocked:" + String(s["name"]))
+    # Steps gaps align with the lanes that cross them.
+    for t in terraces():
+        var steps: Vector2 = t["steps_x"]
+        if steps.y - steps.x < float(METRICS["steps_width"]) - 1.0:
+            errs.append("steps_too_narrow:" + String(t["name"]))
+        if steps.x < (t["x_range"] as Vector2).x \
+                or steps.y > (t["x_range"] as Vector2).y:
+            errs.append("steps_outside_terrace:" + String(t["name"]))
+    # North houses really sit on the north terrace, south on the rise.
+    for p in village_placements():
+        var pos: Vector2 = p["pos"]
+        if String(p["terrace"]) == "north" and pos.y > 548.0:
+            errs.append("north_house_off_terrace:" + String(p["slot"]))
+        if String(p["terrace"]) == "south" and pos.y < 1004.0:
+            errs.append("south_house_off_rise:" + String(p["slot"]))
     return errs

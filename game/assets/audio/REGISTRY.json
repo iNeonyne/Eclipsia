@@ -1029,7 +1029,7 @@
   },
   {
    "id": "sfx_sanctuary_hum_loop",
-   "file": "sfx_sanctuary_hum_loop.wav",
+   "file": "sfx_sanctuary_hum_loop.ogg",
    "set": "H-08",
    "trigger": "shrine idle hum loop",
    "seed": 901,
@@ -1127,7 +1127,7 @@
   },
   {
    "id": "sfx_corruption_pool_loop",
-   "file": "sfx_corruption_pool_loop.wav",
+   "file": "sfx_corruption_pool_loop.ogg",
    "set": "H-09",
    "trigger": "corruption pool proximity loop",
    "seed": 1001,
@@ -1225,7 +1225,7 @@
   },
   {
    "id": "amb_battlefield_loop",
-   "file": "amb_battlefield_loop.wav",
+   "file": "amb_battlefield_loop.ogg",
    "set": "H-10",
    "trigger": "crater/approach/clearing bed 60s (wake near-silence = gain down in mix)",
    "seed": 1101,
@@ -1239,7 +1239,7 @@
   },
   {
    "id": "amb_briarford_day_loop",
-   "file": "amb_briarford_day_loop.wav",
+   "file": "amb_briarford_day_loop.ogg",
    "set": "H-11",
    "trigger": "village day: ford water + orchard leaves (no voices)",
    "seed": 1201,
@@ -1253,7 +1253,7 @@
   },
   {
    "id": "amb_interior_hearth_loop",
-   "file": "amb_interior_hearth_loop.wav",
+   "file": "amb_interior_hearth_loop.ogg",
    "set": "H-11",
    "trigger": "interior hearth/soup (meal)",
    "seed": 1205,
@@ -1267,7 +1267,7 @@
   },
   {
    "id": "amb_interior_night_loop",
-   "file": "amb_interior_night_loop.wav",
+   "file": "amb_interior_night_loop.ogg",
    "set": "H-11",
    "trigger": "night close: hearth-quiet + crickets",
    "seed": 1207,
@@ -1281,7 +1281,7 @@
   },
   {
    "id": "amb_road_ruins_loop",
-   "file": "amb_road_ruins_loop.wav",
+   "file": "amb_road_ruins_loop.ogg",
    "set": "H-12",
    "trigger": "Banner Road wind+banners / ruins echo / graves quiet (gain by zone)",
    "seed": 1301,
@@ -1295,7 +1295,7 @@
   },
   {
    "id": "amb_aldenmere_approach_loop",
-   "file": "amb_aldenmere_approach_loop.wav",
+   "file": "amb_aldenmere_approach_loop.ogg",
    "set": "H-12",
    "trigger": "Aldenmere approach dread layer (warns before pools, not telegraph-like)",
    "seed": 1304,
@@ -1309,7 +1309,7 @@
   },
   {
    "id": "music_west_explore_stem",
-   "file": "music_west_explore_stem.wav",
+   "file": "music_west_explore_stem.ogg",
    "set": "G-01",
    "trigger": "explore/title stem: sparse pluck+strings pad, West motif; 72bpm 8 bars loop 26.667s",
    "seed": 1400,
@@ -1323,7 +1323,7 @@
   },
   {
    "id": "music_west_combat_stem",
-   "file": "music_west_combat_stem.wav",
+   "file": "music_west_combat_stem.ogg",
    "set": "G-01",
    "trigger": "combat percussion stem (layer over explore); 72bpm 8 bars loop 26.667s",
    "seed": 1400,
@@ -1337,7 +1337,7 @@
   },
   {
    "id": "music_west_boss_stem",
-   "file": "music_west_boss_stem.wav",
+   "file": "music_west_boss_stem.ogg",
    "set": "G-01",
    "trigger": "boss stem: choir/bell + detuned corruption low layer; 72bpm 8 bars loop 26.667s",
    "seed": 1400,
@@ -1351,7 +1351,7 @@
   },
   {
    "id": "music_west_sanctuary_stem",
-   "file": "music_west_sanctuary_stem.wav",
+   "file": "music_west_sanctuary_stem.ogg",
    "set": "G-01",
    "trigger": "sanctuary/Briarford warm arrangement (same motif, major lift); 72bpm 8 bars loop 26.667s",
    "seed": 1400,
@@ -1365,7 +1365,7 @@
   },
   {
    "id": "music_west_close_stem",
-   "file": "music_west_close_stem.wav",
+   "file": "music_west_close_stem.ogg",
    "set": "G-01",
    "trigger": "close/title stinger variant: motif solo (G-01 variant, not a new track); 72bpm 8 bars loop 26.667s",
    "seed": 1400,
@@ -1617,5 +1617,6 @@
  "mix_headroom": {
   "risk": "combat stem layers over explore: summed peak measured -0.54 dBFS before SFX (QC-UI-AUDIO audio #5); telegraphs at -2..-3 dBFS on top will clip without ducking/limiting.",
   "integrator_requirement": "Implement tier-1 ducking (telegraphs/player-hurt/death duck music) + master limiter and prove in boss/combat mix on POCO before wiring sign-off. Alternative if ducking insufficient: re-export stems with -3 dB headroom (rms_db -20 -> -23) and re-measure LUFS. Stems NOT re-exported in this fix pass (note only, per ticket)."
- }
+ },
+ "installed": "2026-12-27 FIX cycle D: normalized pack installed (loops -18 LUFS, TP<=-1, ogg q6; sfx tier peaks + de-click); close stem repaired (first half repeated, listening NOT RUN); loop=true in .import"
 }

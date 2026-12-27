@@ -12,43 +12,42 @@ extends AutoworkTest
 ##   emitter: NO registry or emitter API exists yet, so that test is
 ##   PENDING (see test_pending_* below) — it must not fake-pass.
 
-const MainScript := preload("res://scripts/main.gd")
 
 # --- Caps -------------------------------------------------------------------
 
 func test_enemy_and_telegraph_caps_are_canon_values() -> void:
-	assert_eq(MainScript.MAX_ENEMIES, 6)
-	assert_eq(MainScript.MAX_SIMULTANEOUS_TELEGRAPHS, 3)
+	assert_eq(TelegraphDirector.MAX_ENEMIES, 6)
+	assert_eq(TelegraphDirector.MAX_TELEGRAPHS, 3)
+	assert_eq(TelegraphManager.MAX_LIVE_ENEMIES, 6)
+	assert_eq(TelegraphManager.MAX_SIMULTANEOUS_TELEGRAPHS, 3)
 
 func test_telegraph_token_pool_refuses_fourth_and_release_frees() -> void:
-	# Main is not added to the tree: _ready() (world build) must not run;
-	# the token pool is plain state and is exercised read-only.
-	var main: Node = MainScript.new()
+	# Token pool is plain logic (extracted from deleted Main))
+	var main := TelegraphPool.new()
 	var holders: Array[Node] = []
 	for i in 4:
 		holders.append(Node.new())
-	assert_true(main.try_acquire_telegraph(holders[0]))
-	assert_true(main.try_acquire_telegraph(holders[1]))
-	assert_true(main.try_acquire_telegraph(holders[2]))
-	assert_eq(main.active_telegraph_count(), 3)
+	assert_true(main.try_acquire(holders[0]))
+	assert_true(main.try_acquire(holders[1]))
+	assert_true(main.try_acquire(holders[2]))
+	assert_eq(main.active_count(), 3)
 	# The 4th simultaneous telegraph is refused, not queued or stacked.
-	assert_false(main.try_acquire_telegraph(holders[3]))
-	assert_eq(main.active_telegraph_count(), 3)
+	assert_false(main.try_acquire(holders[3]))
+	assert_eq(main.active_count(), 3)
 	# Re-acquiring as an existing holder is idempotent (no extra slot).
-	assert_true(main.try_acquire_telegraph(holders[0]))
-	assert_eq(main.active_telegraph_count(), 3)
+	assert_true(main.try_acquire(holders[0]))
+	assert_eq(main.active_count(), 3)
 	# Releasing a non-holder is a no-op; releasing a holder frees a slot.
-	main.release_telegraph(holders[3])
-	assert_eq(main.active_telegraph_count(), 3)
-	main.release_telegraph(holders[0])
-	assert_eq(main.active_telegraph_count(), 2)
-	assert_true(main.try_acquire_telegraph(holders[3]))
-	assert_eq(main.active_telegraph_count(), 3)
+	main.release(holders[3])
+	assert_eq(main.active_count(), 3)
+	main.release(holders[0])
+	assert_eq(main.active_count(), 2)
+	assert_true(main.try_acquire(holders[3]))
+	assert_eq(main.active_count(), 3)
 	for h in holders:
-		main.release_telegraph(h)
+		main.release(h)
 		h.free()
-	assert_eq(main.active_telegraph_count(), 0)
-	main.free()
+	assert_eq(main.active_count(), 0)
 
 # --- Windup floor -------------------------------------------------------------
 
@@ -210,7 +209,7 @@ func test_pending_particle_budget_registry_api_absent() -> void:
 	# this with: sum of worst-case emitter amounts <= 300 (500 with
 	# ult/boss peak) and each emitter amount <= 100.
 	var found := false
-	for script in [MainScript, CorruptedRemnant, ShardForms]:
+	for script in [TelegraphDirector, CorruptedRemnant, ShardForms]:
 		var constants: Dictionary = (script as Script).get_script_constant_map()
 		for key in constants:
 			if "PARTICLE" in String(key) or "EMITTER" in String(key):
@@ -392,50 +391,3 @@ func test_director_rejects_nan_polygon_and_nan_tick_unwedges() -> void:
 	director.free()
 	owner.free()
 
-func test_briarford_strike_matches_drawn_ellipse_arc() -> void:
-	# Drawn arc: ellipse sector (cos a * r, sin a * r * 0.62),
-	# a in facing +/- arc/2. Strike must be that shape exactly:
-	# no radius+24 reach, no distance<52 angle bypass.
-	var r := BriarfordCastCombat.ATTACK_RADIUS
-	var arc := BriarfordCastCombat.ATTACK_ARC
-	var squash := BriarfordCastCombat.ARC_Y_SQUASH
-	assert_almost_eq(squash, 0.62, 0.001)
-	# Exact radius along facing: boundary hits, 1 px beyond misses
-	# (the old radius+24 check hit at r+24).
-	assert_true(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(r, 0.0), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(r + 1.0, 0.0), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(r + 24.0, 0.0), r, arc))
-	# Ellipse squash: straight down the drawn reach is r*0.62, so a
-	# target 100 px below (geometric distance < r) is outside the arc.
-	assert_true(BriarfordCastCombat.strike_contains(
-			Vector2.DOWN, Vector2(0.0, r * squash), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.DOWN, Vector2(0.0, 100.0), r, arc))
-	# Angle in ellipse space: parametric 50 deg is inside the 56 deg
-	# half-arc; parametric 60 deg is outside even though its geometric
-	# angle (~47 deg, what the old check used) is inside.
-	var inside := Vector2(cos(deg_to_rad(50.0)) * 100.0,
-			sin(deg_to_rad(50.0)) * 100.0 * squash)
-	assert_true(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, inside, r, arc))
-	var outside := Vector2(cos(deg_to_rad(60.0)) * 100.0,
-			sin(deg_to_rad(60.0)) * 100.0 * squash)
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, outside, r, arc))
-	# No close-range bypass: point-blank behind / beside still misses.
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(-10.0, 0.0), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(0.0, -10.0), r, arc))
-	assert_true(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2.ZERO, r, arc)) ## Apex vertex.
-	# Non-finite input never hits.
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2(NAN, 0.0), Vector2(10.0, 0.0), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(NAN, 0.0), r, arc))
-	assert_false(BriarfordCastCombat.strike_contains(
-			Vector2.RIGHT, Vector2(10.0, 0.0), NAN, arc))

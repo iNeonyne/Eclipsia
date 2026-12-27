@@ -1,0 +1,127 @@
+{
+ "pan_shimmer_nearest": {
+  "thirds_32_64_128approx": [
+   {
+    "mean_abs_diff": 8.775,
+    "pct_px_changed_gt12": 8.62
+   },
+   {
+    "mean_abs_diff": 12.806,
+    "pct_px_changed_gt12": 14.67
+   },
+   {
+    "mean_abs_diff": 13.609,
+    "pct_px_changed_gt12": 17.4
+   }
+  ]
+ },
+ "pan_shimmer_mipmap": {
+  "thirds_32_64_128approx": [
+   {
+    "mean_abs_diff": 8.775,
+    "pct_px_changed_gt12": 8.62
+   },
+   {
+    "mean_abs_diff": 12.058,
+    "pct_px_changed_gt12": 15.21
+   },
+   {
+    "mean_abs_diff": 11.55,
+    "pct_px_changed_gt12": 17.95
+   }
+  ]
+ },
+ "nearest_vs_mipmap_still_p35": {
+  "mean_abs_diff": 0.493,
+  "pct_px_changed_gt12": 1.12
+ },
+ "astc_stone_4x4": {
+  "bytes": 65552,
+  "mean_abs_err": 0.0,
+  "max_err": 3,
+  "pct_px_err_gt12": 0.0,
+  "unique_colours": 21,
+  "orig_unique_colours": 7
+ },
+ "astc_stone_6x6": {
+  "bytes": 29600,
+  "mean_abs_err": 0.1,
+  "max_err": 20,
+  "pct_px_err_gt12": 0.02,
+  "unique_colours": 177,
+  "orig_unique_colours": 7
+ },
+ "astc_stone_8x8": {
+  "bytes": 16400,
+  "mean_abs_err": 0.43,
+  "max_err": 39,
+  "pct_px_err_gt12": 0.36,
+  "unique_colours": 339,
+  "orig_unique_colours": 7
+ },
+ "astc_wood_4x4": {
+  "bytes": 65552,
+  "mean_abs_err": 0.02,
+  "max_err": 5,
+  "pct_px_err_gt12": 0.0,
+  "unique_colours": 43,
+  "orig_unique_colours": 6
+ },
+ "astc_wood_6x6": {
+  "bytes": 29600,
+  "mean_abs_err": 0.07,
+  "max_err": 13,
+  "pct_px_err_gt12": 0.0,
+  "unique_colours": 113,
+  "orig_unique_colours": 6
+ },
+ "astc_wood_8x8": {
+  "bytes": 16400,
+  "mean_abs_err": 0.39,
+  "max_err": 39,
+  "pct_px_err_gt12": 0.21,
+  "unique_colours": 315,
+  "orig_unique_colours": 6
+ },
+ "memory_KB_with_mips": {
+  "128": {
+   "lossless_rgba8": 85,
+   "astc4x4": 21,
+   "astc6x6": 9,
+   "astc8x8": 5
+  },
+  "256": {
+   "lossless_rgba8": 341,
+   "astc4x4": 85,
+   "astc6x6": 38,
+   "astc8x8": 21
+  },
+  "512": {
+   "lossless_rgba8": 1365,
+   "astc4x4": 341,
+   "astc6x6": 152,
+   "astc8x8": 85
+  },
+  "1024": {
+   "lossless_rgba8": 5460,
+   "astc4x4": 1365,
+   "astc6x6": 606,
+   "astc8x8": 341
+  }
+ },
+ "screen_px_per_texel_ortho12_1080p": {
+  "32": 2.81,
+  "64": 1.41,
+  "128": 0.7
+ },
+ "screen_px_per_texel_ortho10": {
+  "32": 3.38,
+  "64": 1.69,
+  "128": 0.84
+ },
+ "screen_px_per_texel_ortho14": {
+  "32": 2.41,
+  "64": 1.21,
+  "128": 0.6
+ }
+}

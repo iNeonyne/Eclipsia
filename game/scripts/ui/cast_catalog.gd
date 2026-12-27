@@ -17,10 +17,11 @@ extends RefCounted
 
 const STATUS := "candidate_not_final"
 const PPU_NEW_ART := 256
-## Candidate portrait art on disk is 464x464 for every speaker who has
-## one; the overlay slots it at 192px. Mixed sizes would mean mixed
-## pixel density in the same UI slot, so exact size is the contract.
-const PORTRAIT_SIZE := Vector2(464, 464)
+## Candidate portrait art on disk is 256x256 for every speaker who has
+## one (assets/ui/portraits/, integrator repoint 2026-12-27). Mixed
+## sizes would mean mixed pixel density in the same UI slot, so exact
+## size is the contract.
+const PORTRAIT_SIZE := Vector2(256, 256)
 ## Idle is a breathing loop, not an action: calm speed band only.
 ## (Dash runs 25 fps and attack 12 fps; neither may pose as idle.)
 const IDLE_SPEED_MIN := 0.5
@@ -35,10 +36,10 @@ const FALLBACK_HEAD_TOP_Y := -170.0
 ## speaker id -> portrait texture ("" = no candidate art on disk; the UI
 ## must show the nameplate only, never a substitute face).
 const PORTRAITS := {
-	"elyra": "res://assets/ui/portrait_elyra.png",
-	"nia": "res://assets/ui/portrait_nia.png",
-	"maren": "res://assets/ui/portrait_maren.png",
-	"alba": "",
+	"elyra": "res://assets/ui/portraits/portrait_elyra.png",
+	"nia": "res://assets/ui/portraits/portrait_nia.png",
+	"maren": "res://assets/ui/portraits/portrait_maren.png",
+	"alba": "res://assets/ui/portraits/portrait_alba.png",
 	"repairer": "",
 	"trader": "",
 	"stage": "",
@@ -67,23 +68,26 @@ const CAST := {
 		"idle_anim": "idle_s", "idle_min_frames": 1,
 		"note": "legacy 16-dir migration input only, not 256 PPU production; static 1-frame idle",
 	},
+	## Integrator 2026-12-27: legacy assets/cast/*.tres absent after art
+	## reset (NPCs drew nothing); static single-frame candidate bodies
+	## from the Ch.1 cast batch, honestly 1-frame idle, not animated.
 	"nia": {
-		"frames": "res://assets/cast/nia_frames.tres", "ppu": 256,
-		"cell": Vector2(168, 284), "foot": Vector2(84, 278),
-		"idle_anim": "idle", "idle_min_frames": 2,
-		"note": "single-direction 2-frame idle candidate",
+		"frames": "res://assets/world/west/cast/char_nia.png", "ppu": 256,
+		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"idle_anim": "idle", "idle_min_frames": 1,
+		"note": "static single-frame candidate body; animation owed",
 	},
 	"maren": {
-		"frames": "res://assets/cast/maren_frames.tres", "ppu": 256,
-		"cell": Vector2(208, 324), "foot": Vector2(104, 318),
-		"idle_anim": "idle", "idle_min_frames": 2,
-		"note": "single-direction 2-frame idle candidate; Maren is a man",
+		"frames": "res://assets/world/west/cast/char_maren.png", "ppu": 256,
+		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"idle_anim": "idle", "idle_min_frames": 1,
+		"note": "static single-frame candidate body; Maren is a man; animation owed",
 	},
 	"alba": {
-		"frames": "res://assets/cast/alba_frames.tres", "ppu": 256,
-		"cell": Vector2(190, 314), "foot": Vector2(95, 308),
-		"idle_anim": "idle", "idle_min_frames": 2,
-		"note": "single-direction 2-frame idle candidate; no portrait art",
+		"frames": "res://assets/world/west/cast/char_alba.png", "ppu": 256,
+		"cell": Vector2(512, 640), "foot": Vector2(256, 616),
+		"idle_anim": "idle", "idle_min_frames": 1,
+		"note": "static single-frame candidate body; animation owed",
 	},
 }
 
@@ -109,6 +113,16 @@ static func load_frames(cast_id: String) -> SpriteFrames:
 	var path := String((CAST[cast_id] as Dictionary)["frames"])
 	if not ResourceLoader.exists(path):
 		return null
+	if path.ends_with(".png"):
+		## Static candidate body: one honest idle frame, calm loop.
+		var frames := SpriteFrames.new()
+		if frames.has_animation(&"default"):
+			frames.remove_animation(&"default")
+		frames.add_animation(&"idle")
+		frames.add_frame(&"idle", load(path) as Texture2D)
+		frames.set_animation_speed(&"idle", 1.0)
+		frames.set_animation_loop(&"idle", true)
+		return frames
 	return load(path) as SpriteFrames
 
 

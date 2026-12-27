@@ -1,0 +1,18 @@
+; P0-TEX-01 isolated texel-density test project. NOT the game project.
+config_version=5
+
+[application]
+config/name="P0-TEX-01 texel test"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=2340
+window/size/viewport_height=1080
+window/stretch/mode="disabled"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+textures/vram_compression/import_s3tc_bptc=false
+environment/defaults/default_clear_color=Color(0.55, 0.65, 0.75, 1)

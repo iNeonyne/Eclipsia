@@ -5,9 +5,9 @@ config_version=5
 [application]
 
 config/name="Eclipsia"
-config/description="Story action RPG — Western Awakening Battlefield first-area slice (Chapter 1: Ashes of the West)."
+config/description="Story action RPG — 3D isometric, mobile-only Android. Chapter 1 in production; 2D slice deleted 2026-12-27."
 run/main_scene="res://scenes/main.tscn"
-run/max_fps=120
+run/max_fps=60
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.008, 0.008, 0.024, 1)
 
@@ -95,5 +95,4 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0.043, 0.035, 0.078, 1)
-anti_aliasing/quality/msaa_2d=0
-2d/snap/snap_2d_transforms_to_pixel=false
+

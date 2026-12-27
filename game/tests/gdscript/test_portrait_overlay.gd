@@ -11,7 +11,7 @@ const Policy := preload("res://scripts/ui/touch_target_policy.gd")
 # ---------------------------------------------------------- nameplate mode
 
 func test_no_portrait_speakers_show_nameplate_not_hidden() -> void:
-	for speaker: String in ["alba", "repairer", "trader"]:
+	for speaker: String in ["repairer", "trader"]:
 		var overlay := Overlay.new()
 		assert_true(overlay.show_speaker(speaker), speaker)
 		assert_true(overlay.is_showing(), speaker)
@@ -21,11 +21,11 @@ func test_no_portrait_speakers_show_nameplate_not_hidden() -> void:
 
 
 func test_portrait_speakers_show_portrait_by_default() -> void:
-	## Art reset 2026-12-27: zero art -> nameplate, no placeholder face.
-	for speaker: String in ["elyra", "nia", "maren"]:
+	## Integrator 2026-12-27: candidate portraits wired -> portrait mode.
+	for speaker: String in ["elyra", "nia", "maren", "alba"]:
 		var overlay := Overlay.new()
 		assert_true(overlay.show_speaker(speaker), speaker)
-		assert_eq(overlay.mode(), "nameplate", speaker)
+		assert_eq(overlay.mode(), "portrait", speaker)
 		overlay.free()
 
 
@@ -34,12 +34,12 @@ func test_nameplate_only_supplement_hides_portrait_speakers() -> void:
 	## the overlay must not double them, only supplement nameplates.
 	var overlay := Overlay.new()
 	overlay.nameplate_only = true
-	for speaker: String in ["elyra", "nia", "maren"]:
-		## Zero art: portrait speakers are nameplate speakers now.
-		assert_true(overlay.show_speaker(speaker), speaker)
-		assert_true(overlay.is_showing(), speaker)
-		assert_eq(overlay.mode(), "nameplate", speaker)
-	for speaker: String in ["alba", "repairer", "trader"]:
+	for speaker: String in ["elyra", "nia", "maren", "alba"]:
+		## Portrait speakers are DialogueBox-owned: overlay stays hidden.
+		assert_false(overlay.show_speaker(speaker), speaker)
+		assert_false(overlay.is_showing(), speaker)
+		assert_eq(overlay.mode(), "hidden", speaker)
+	for speaker: String in ["repairer", "trader"]:
 		assert_true(overlay.show_speaker(speaker), speaker)
 		assert_eq(overlay.mode(), "nameplate", speaker)
 	overlay.free()
@@ -58,12 +58,13 @@ func test_stage_choice_empty_unknown_stay_hidden_both_modes() -> void:
 func test_toggling_nameplate_only_refreshes_current_speaker() -> void:
 	var overlay := Overlay.new()
 	assert_true(overlay.show_speaker("elyra"))
+	assert_eq(overlay.mode(), "portrait")
 	overlay.nameplate_only = true
-	assert_true(overlay.is_showing()) ## Zero art: nameplate either way.
+	assert_false(overlay.is_showing()) ## DialogueBox owns the portrait.
 	assert_eq(overlay.current_speaker(), "elyra")
 	overlay.nameplate_only = false
 	assert_true(overlay.is_showing())
-	assert_eq(overlay.mode(), "nameplate")
+	assert_eq(overlay.mode(), "portrait")
 	overlay.hide_portrait()
 	assert_false(overlay.is_showing())
 	assert_eq(overlay.current_speaker(), "")

@@ -1,7 +1,0 @@
-name: "eclipsia_game_dev"
-title: "Eclipsia Game Development"
-description: "Any Eclipsia work — canon/story/dialogue, Elyra/cast, pixel art/sprites, levels, combat/forms, Blazium GDScript, VFX/UI/audio, builds/testing — even if only Elyra/Nia/Maren/gods/sanctuaries/Western Battlefield named. Read canon docs named in skill first. Not other games or Genshin/Silver Palace news. Pair game_making_workflow (tickets/gates), level_design (maps), blazium_android_game_builds (APK). Triggers: crystal forms, Dawnbrand, Cinder Halo, Umbral Lance, Eclipse Requiem, Seraphine, Aevon, corruption, Gate 1A, Briarford, Aldenmere."
-include_in_prompt: true
-skill_improvement:
-  managed: true
-  status: active

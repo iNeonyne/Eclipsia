@@ -1,37 +1,20 @@
 extends AutoworkTest
-## Chapter 1 main-dialogue trigger coverage: every main sequence in
-## data/dialogue_ch1_main.json must have a literal call site in
-## scripts/main.gd (_play_main_sequence("...") at its world event),
-## a writer trigger rule, and working flag gating. Removing a call
-## site or a rule fails this test — unwired dialogue cannot regress
-## silently. Also pins flag order: flag_region_west_open is set in
-## Main only after the first meal, never on boss death.
-##
-## Second Bowl side coverage: every playable side sequence has a
-## literal _play_side_sequence("...") call site at its greybox
-## interact point, gated by SecondBowlQuest.can_start_sequence;
-## the conditional progress/abandon_reaccept bundles must never be
-## started as sequences and instead go through select_*_line() +
-## start_line; every finish routes through
-## SecondBowlQuest.on_dialogue_finished (meal-skip retry).
+## Chapter 1 dialogue trigger coverage (logic): every main/side
+## sequence has a writer trigger + rule and working flag gating.
+## NOTE 2026-12-27: 2D Main integrator deleted (3D pivot); literal
+## call-site coverage in the integrator is OWED again when the 3D
+## integrator lands — unwired dialogue must not regress silently.
+## Conditional Second Bowl bundles go through select_*_line() +
+## start_line; finishes route through on_dialogue_finished.
 
 
-func _main_source() -> String:
-	return FileAccess.get_file_as_string("res://scripts/main.gd")
 
-
-func test_every_main_sequence_has_a_call_site_in_main() -> void:
+func test_every_main_sequence_has_trigger_and_rule() -> void:
 	var registry := DialogueTriggerRegistry.new()
 	var main_ids := registry.main_sequence_ids()
 	assert_eq(main_ids.size(), 15)
-	var source := _main_source()
-	assert_true(source.length() > 0)
 	for seq_id_v: Variant in main_ids:
 		var seq_id := String(seq_id_v)
-		var direct := "_play_main_sequence(\"%s\")" % seq_id
-		var deferred := "_play_main_sequence.call_deferred(\"%s\")" % seq_id
-		assert_true(source.contains(direct) or source.contains(deferred),
-			"no call site in main.gd for " + seq_id)
 		assert_true(registry.trigger_for_sequence(seq_id) != "",
 			"no trigger label for " + seq_id)
 		assert_false(registry.rule_for_sequence(seq_id).is_empty(),
@@ -103,43 +86,9 @@ func test_sets_on_finish_chain_flags() -> void:
 		"flag_region_west_open"))
 
 
-func test_west_open_set_only_after_meal_and_legacy_load() -> void:
-	var source := _main_source()
-	var needle := "set_flag(\"flag_region_west_open\", true)"
-	# Exactly two sets, both meal-gated: the ch1_briarford finish
-	# case, and the legacy-save correction in _load_save_at_start
-	# (meal done but west shut would otherwise soft-lock, since
-	# the meal can never re-fire).
-	assert_eq(source.count(needle), 2,
-		"flag_region_west_open must be set exactly twice in main.gd")
-	var load_fn := source.find("func _load_save_at_start")
-	var load_end := source.find("func _sanctuary_by_id")
-	var legacy_set := source.find(needle)
-	assert_true(load_fn >= 0 and legacy_set > load_fn
-		and legacy_set < load_end,
-		"first west_open set must sit in _load_save_at_start")
-	var legacy_block := source.find("# Inverse legacy hole")
-	var legacy_guard := source.substr(legacy_block,
-		legacy_set - legacy_block) if legacy_block >= 0 else ""
-	assert_true(legacy_guard.contains(
-			"get_flag(\"flag_first_meal_done\")")
-		and legacy_guard.contains(
-			"not save_game.get_flag(\"flag_region_west_open\")"),
-		"legacy west_open set must be gated on meal done + west shut")
-	var meal_case := source.find("\"ch1_briarford\":")
-	var west_set := source.find(needle, legacy_set + needle.length())
-	assert_true(meal_case >= 0 and west_set > meal_case,
-		"second west_open set must sit in the ch1_briarford finish case")
-	# Boss death sets boss-defeated, not west-open.
-	var boss_died := source.find("func _on_enemy_died")
-	var boss_block := source.substr(boss_died, 1200)
-	assert_true(boss_block.contains("flag_remnant_boss_defeated"))
-	assert_false(boss_block.contains(needle))
 
-
-func test_every_side_sequence_has_a_call_site_in_main() -> void:
+func test_every_side_sequence_has_trigger_and_rule() -> void:
 	var registry := DialogueTriggerRegistry.new()
-	var source := _main_source()
 	# Side sequences = every registered sequence that is not main.
 	var main_ids := registry.main_sequence_ids()
 	var side_ids: Array[String] = []
@@ -153,41 +102,7 @@ func test_every_side_sequence_has_a_call_site_in_main() -> void:
 			"no trigger label for " + seq_id)
 		assert_false(registry.rule_for_sequence(seq_id).is_empty(),
 			"no trigger rule for " + seq_id)
-		if seq_id in SecondBowlQuest.CONDITIONAL_SEQUENCES:
-			# Conditional bundles: never a sequence start, in any form.
-			assert_false(source.contains(
-				"_play_side_sequence(\"%s\")" % seq_id),
-				"conditional bundle started as sequence: " + seq_id)
-			assert_false(source.contains(
-				"start_sequence(\"%s\")" % seq_id),
-				"conditional bundle started directly: " + seq_id)
-		else:
-			assert_true(source.contains(
-				"_play_side_sequence(\"%s\")" % seq_id),
-				"no side call site in main.gd for " + seq_id)
 
-
-func test_side_wiring_gates_and_selectors() -> void:
-	var source := _main_source()
-	# Starts gated by the quest logic; finishes routed through its
-	# hook (meal-skip retry marks nothing seen); conditional lines
-	# selected singly and played via start_line.
-	assert_true(source.contains("SecondBowlQuest.can_start_sequence("))
-	assert_true(source.contains("SecondBowlQuest.on_dialogue_finished("))
-	assert_true(source.contains("SecondBowlQuest.select_progress_line("))
-	assert_true(source.contains("SecondBowlQuest.select_abandon_line("))
-	assert_true(source.contains("SecondBowlQuest.select_reaccept_line("))
-	assert_true(source.contains("dialogue.start_line(line_id)"))
-	# Greybox interact points for every side beat exist in Main.
-	for point: String in ["ALBA_KITCHEN_POS", "ALBA_POT_POS",
-			"MILLOW_TURNOFF_POS", "FORD_CAMP_POS", "CART_POS",
-			"SHARED_TABLE_POS"]:
-		assert_true(source.contains(point),
-			"missing Second Bowl interact point " + point)
-	# Accept/defer choices go through the quest logic (journal
-	# unlocks), not raw choice sets alone.
-	assert_true(source.contains("SecondBowlQuest.accept("))
-	assert_true(source.contains("SecondBowlQuest.defer("))
 
 
 func test_registry_can_fire_side_gating_and_conditional_refusal() -> void:

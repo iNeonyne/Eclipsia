@@ -33,6 +33,32 @@ const JOURNAL_SECOND_BOWL_TITLE_COMPLETE := "jrnl_sq_west_second_bowl_title_comp
 const FLAG_FIRST_MEAL_DONE := "flag_first_meal_done"
 const FLAG_REGION_WEST_OPEN := "flag_region_west_open"
 const FLAG_DAWNBRAND_RESONANCE_DONE := "flag_dawnbrand_resonance_done"
+const FLAG_CH1_CLOSE_DONE := "flag_ch1_close_done"
+## Ch.2/Ch.3 close flags (proto quest machines quest_ch2_cinder_halo.gd /
+## quest_chapter3.gd own these exact strings; pinned here for save compat).
+const FLAG_CH2_CLOSE_DONE := "flag_ch2_close_done"
+const FLAG_CH3_CLOSE_DONE := "flag_ch3_close_done"
+## Save pin (Q-14): every ID a shipped save may contain, exact strings.
+## Renaming any value is a save-compat break; tests pin this table.
+## Skill applied ID is dawnbrand_arc (not dawnbrand); sanctuary IDs are
+## the greybox ids (western_awakening is the legacy default alias only).
+const PINNED_IDS := {
+	"schema_version": SCHEMA_VERSION,
+	"quest_second_bowl": QUEST_ID_SECOND_BOWL,
+	"codex_second_bowl": CODEX_SECOND_BOWL,
+	"journal_second_bowl_complete": JOURNAL_SECOND_BOWL_COMPLETE,
+	"journal_second_bowl_title_complete": JOURNAL_SECOND_BOWL_TITLE_COMPLETE,
+	"flag_first_meal_done": FLAG_FIRST_MEAL_DONE,
+	"flag_region_west_open": FLAG_REGION_WEST_OPEN,
+	"flag_dawnbrand_resonance_done": FLAG_DAWNBRAND_RESONANCE_DONE,
+	"flag_ch1_close_done": FLAG_CH1_CLOSE_DONE,
+	"flag_ch2_close_done": FLAG_CH2_CLOSE_DONE,
+	"flag_ch3_close_done": FLAG_CH3_CLOSE_DONE,
+	"skill_dawnbrand_arc": "dawnbrand_arc",
+	"sanctuary_western_shrine": "western_shrine",
+	"sanctuary_briarford": "briarford",
+	"form_dual_blades": "dual_blades",
+}
 ## Bounds so a corrupt/hostile save cannot grow state without limit.
 const MAX_WORLD_DELTAS := 512
 const MAX_PLAIN_DEPTH := 6
@@ -67,6 +93,7 @@ static func default_state() -> Dictionary:
 			"state": "not_offered", "objective_index": 0,
 			"delivered_millow": false, "delivered_ford": false,
 			"cart_home": false, "pot": "kitchen", "reward_granted": false,
+			"npc_trader_at_briarford": false, "npc_repairer_at_briarford": false,
 		}},
 		"discovered_sanctuaries": [], ## sanctuary ids; fast-travel set.
 			## Empty = none discovered yet (fresh game). Respawn target
@@ -160,6 +187,15 @@ static func validate(raw: Variant) -> Dictionary:
 	if not discovered.is_empty() and not discovered.has(out["sanctuary_id"]):
 		discovered.append(out["sanctuary_id"])
 
+	# Chapter increment pin: a save that finished ch1_close before the
+	# increment was wired is Chapter 2, not Chapter 1 forever (canon
+	# s31.3 play-window retirement keys off this). Idempotent, one-way.
+	if int(out["chapter"]) == 1 and bool(flags.get(FLAG_CH1_CLOSE_DONE, false)):
+		out["chapter"] = 2
+	if int(out["chapter"]) == 2 and bool(flags.get(FLAG_CH2_CLOSE_DONE, false)):
+		out["chapter"] = 3
+	if int(out["chapter"]) == 3 and bool(flags.get(FLAG_CH3_CLOSE_DONE, false)):
+		out["chapter"] = 4
 	out["world_deltas"] = _sanitise_world_deltas(migrated.get("world_deltas", {}))
 
 	var quests: Dictionary = (out["quests"] as Dictionary).duplicate(true)
@@ -222,13 +258,17 @@ static func _validate_quest(q: Dictionary) -> Dictionary:
 	var out := base.duplicate()
 	var qstate := _as_string(q.get("state", "not_offered"))
 	out["state"] = qstate if qstate in QUEST_STATES else "not_offered"
-	for key: String in ["delivered_millow", "delivered_ford", "cart_home", "reward_granted"]:
+	for key: String in ["delivered_millow", "delivered_ford", "cart_home", "reward_granted", "npc_trader_at_briarford", "npc_repairer_at_briarford"]:
 		# Strict bool: bool("false") == true would fake a delivery.
 		out[key] = q.get(key, false) if typeof(q.get(key, false)) == TYPE_BOOL else false
 	var pot := _as_string(q.get("pot", "kitchen"))
 	out["pot"] = pot if pot in POT_STATES else "kitchen"
 	# Cross-field sanity: completion implies the cart came home, and the
 	# once-only reward can never be granted a second time.
+	if out["cart_home"]:
+		# Backfill: cart home implies both NPCs arrived (old saves, no softlock).
+		out["npc_trader_at_briarford"] = true
+		out["npc_repairer_at_briarford"] = true
 	if out["state"] == "complete":
 		out["cart_home"] = true
 		out["delivered_millow"] = true
@@ -459,6 +499,18 @@ func set_flag(flag: String, value: bool = true) -> void:
 	state["quest_flags"] = flags
 
 
+## Advance exactly one chapter (ch1_close -> 2). One-way and
+## idempotent per call site: returns the new chapter, or the current
+## chapter unchanged when already past `from_chapter` (replayed close
+## beats / legacy saves can never skip or rewind chapters).
+func advance_chapter(from_chapter: int) -> int:
+	var current := int(state.get("chapter", 1))
+	if current == from_chapter:
+		state["chapter"] = current + 1
+		return current + 1
+	return current
+
+
 ## Discovered sanctuaries = fast-travel destinations. Returns true
 ## only when newly discovered (once-only guard for callers).
 func discover_sanctuary(sanctuary_id: String) -> bool:
@@ -518,8 +570,17 @@ func quest_state(quest_id: String = QUEST_ID_SECOND_BOWL) -> Dictionary:
 
 
 func set_quest_state(quest: Dictionary, quest_id: String = QUEST_ID_SECOND_BOWL) -> void:
+	if quest_id == "" or quest_id.length() > MAX_ID_LENGTH:
+		return
 	var quests: Dictionary = state.get("quests", {})
-	quests[quest_id] = _validate_quest(quest)
+	if not quests.has(quest_id) and quests.size() >= MAX_QUESTS:
+		return
+	# Only Second Bowl has a bespoke shape; future (Ch.2+) quests keep
+	# their plain data verbatim, matching validate()'s unknown-quest
+	# path instead of being mangled into Second Bowl fields.
+	quests[quest_id] = _validate_quest(quest) \
+			if quest_id == QUEST_ID_SECOND_BOWL \
+			else _sanitise_plain(quest, 0)
 	state["quests"] = quests
 
 

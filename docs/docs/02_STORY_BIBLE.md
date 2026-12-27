@@ -52,8 +52,8 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 
 ## Current production reality (implementation, not story)
 
-- Blazium Engine 0.9.149 + GDScript (canon §34, 2026-12-27; MIT Godot fork, Godot 4.8 line; supersedes same-day Godot 4.8 §33 and Unity + C# — both reference/history only), POCO Android, touch + keyboard; isometric dimetric only for now, side camera parked outside demo/first-area scope — do not write side-camera story segments for the current slice.
-- 120 FPS render + 60 Hz combat simulation. Current gate: Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
+- Blazium Engine 0.9.149 + GDScript (canon §34, 2026-12-27; MIT Godot fork, Godot 4.8 line; supersedes same-day Godot 4.8 §33 and Unity + C# — both reference/history only), POCO Android, **mobile-only, touch** (keyboard = dev/test input only, no desktop version); **3D isometric** (pixel-texture style; camera working lock −35.264°/45° ortho, P0), side camera parked outside demo/first-area scope — do not write side-camera story segments for the current slice.
+- 60 FPS design target (90/120 gated performance modes only, device-proven). Current gate: Gate 1A (formerly Phase 1A), Chapter 1 *Ashes of the West* Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, internal greybox only, never shipped/called production; no placeholder art in game) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - Agents-only development; Neonyne directs/decides/playtests; publishing only on explicit go. Repo `iNeonyne/Eclipsia`.
 - Chapter 1 dialogue (authorised by Neonyne 2026-12-26, text only, no voice acting; later chapters not authorised): candidate runtime data in `~/workspace/Eclipsia-Godot/data/` — `dialogue_ch1_main.json` (15 sequences incl. 6 early-arrival variants) + `dialogue_sq_west_second_bowl.json` (7 sequences, the one Ch.1 side quest, gdd §31), with Cycle 8 trigger/voice-knowledge registry `data/dialogue/triggers_ch1.json` + `data/dialogue/voice_knowledge_ch1.json` and quest machine `data/quests/sq_west_second_bowl.json` (candidate, independent QC owed; runtime trigger wiring is an integrator ticket, not claimed done). The old ink v1 / 9-scene / 'first_meal trigger not fired until Alba interaction exists' wording is superseded history. Chapter 1 draft v2 stays a non-canon draft, never a dialogue source.
 
@@ -660,8 +660,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Blazium resource/scene-streamed cells cut from authored greybox (Unity-era:
 Addressables), dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
-licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Blazium TileMapLayer maps (Tiled greybox/reference only, LDtk cut), Inkscape
+licences/paths: `~/workspace/tools/APPS.md`): Blender 3D models with pixel textures (64 px/m texel working lock), Blazium 3D chunk scenes, Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Blazium

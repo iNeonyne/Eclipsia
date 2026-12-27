@@ -1,0 +1,38 @@
+{
+ "nearest": {
+  "best_shift_dx_dy": [
+   5,
+   3
+  ],
+  "32": {
+   "mean_abs_diff": 2.459,
+   "pct_changed_gt12": 2.86
+  },
+  "64": {
+   "mean_abs_diff": 3.8,
+   "pct_changed_gt12": 4.13
+  },
+  "128": {
+   "mean_abs_diff": 4.24,
+   "pct_changed_gt12": 5.33
+  }
+ },
+ "mipmap": {
+  "best_shift_dx_dy": [
+   5,
+   3
+  ],
+  "32": {
+   "mean_abs_diff": 2.458,
+   "pct_changed_gt12": 2.86
+  },
+  "64": {
+   "mean_abs_diff": 3.473,
+   "pct_changed_gt12": 4.37
+  },
+  "128": {
+   "mean_abs_diff": 2.946,
+   "pct_changed_gt12": 4.82
+  }
+ }
+}

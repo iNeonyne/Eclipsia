@@ -100,6 +100,34 @@
 > 38 pass / 4 FAIL pins / 2 NOT RUN (exit 1), D4 sanctuary-ID
 > decision owed at seeding, seeding/EditMode/device NOT RUN.
 > Gate 1A 0/2, strictly-final 10, Q-1 RED. NOT RUN ≠ PASS.
+> **Studio-cycle docs revision (2026-12-27, post art-reset — supersedes
+> strictly-final/asset figures above and in STATE where they conflict;
+> no canon change, no gate upgraded):** Neonyne art reset deleted all
+> prior art (7,432 files; `Eclipsia-Godot/docs/ART_RESET_2026-12-27.md`),
+> so **strictly-final = 0** (the HD-10 are deleted history, not current
+> finals) and Gate 1A stays **0/2**, Chapter 1 not ready, device
+> **NOT RUN**. New modular West candidate art is landing in parallel
+> teams: snapshot 2026-12-27 ~10:20 UTC = **427 candidate PNGs** on disk
+> in `Eclipsia-Godot/assets/` (props 148, vegetation 116, cast 85,
+> VFX 32, enemies 27, UI 16, buildings 3; counts include
+> `_day`/`_n`/`_e` variants, not distinct objects; ground 0 PNGs yet;
+> count rose 267→427 within a minute as teams landed — recount), plus 111 audio files kept through
+> the reset — **all candidate, none final**, independent QC owed,
+> counts move as teams land work (live manifest:
+> `Eclipsia-Godot/docs/ASSETS.md`). **Chapter 2 prep only:**
+> `your_files/ch2-assets/PREP_REPORT_CH2.md` + `ASSET_LIST_CH2.md`
+> (63 art manifest entries + 13 audio reserve = 76/80 cap, 18 code-prep
+> tickets proposed, 0 dialogue drafted — Ch.2 dialogue not authorised);
+> prep authorises no Ch.2 building/generation ahead of Chapter 1.
+> **Tools:** Blazium headless CLI + Autowork is the proven route
+> (MCP/network editor services off); asset cut route = pixfix chroma
+> (per-asset key colour) + despill/choke; Pixelorama, cosprite
+> (localhost-only), spritefusion normals/snapper, Laigter, PixelLight 2D,
+> Resurrect 64 palette, Sculta (spatial reference only, not production
+> art), OpenCode idle — versions/licences/gotchas in
+> `~/workspace/tools/APPS.md`; project tools in `Eclipsia-Godot/tools/`
+> (asset_validator, capture_*, proof_ladder, residency_audit).
+> NOT RUN ≠ PASS; no publish/push/APK authorised by this revision.
 > **Engine change (Neonyne, 2026-12-27; canon §34): production is
 > Blazium Engine 0.9.149 + GDScript** (`~/workspace/Eclipsia-Godot`,
 > legacy folder name), superseding the same-day Godot 4.8 decision
@@ -121,6 +149,33 @@
 > This STATE digest is the board of record — briefs point here.
 
 ## STATE digest (2026-12-27 — read this first)
+
+- **Integrator final cycle (2026-12-27 ~11:05 UTC, supersedes test/asset
+  counts below where they conflict; no gate upgraded):** Blazium
+  0.9.149 import `PASS`; Autowork **205 tests / 5038 passing asserts /
+  0 failing** (34 orphans); autotest **32/32 PASS**; world-check
+  **39/39 PASS** (manifest ids 685, placed 128, missing 0, hand lights
+  6); greybox **17/17 PASS**; runtime 180 frames `PASS`; BUILT/APK
+  `NOT RUN` this cycle, DEVICE `NOT RUN`, listening/playtest/QC verdicts
+  `NOT RUN`. Ch.1 asset list coverage **116/116 ids present on disk**
+  in project (1155 PNGs incl. day/normal/emissive/variations; candidate
+  only, strictly-final still **0**); variations batch 120 PNGs
+  (flip/palette/scale/cluster/fence + transitions) in
+  `your_files/ch1-assets/variations/out/`, not all integrated.
+  Integrator wiring fixes: Elyra 16-dir body+separate shard
+  AnimatedSprite2D now in-game (was invisible: legacy atlas absent),
+  enemy/boss candidate sprites, Nia/Maren/Alba static candidate bodies,
+  HUD/dialogue candidate portraits, Dawnbrand label clipping.
+  Internal real-renderer captures inspected (village day/night, UI kit,
+  journal, Elyra/NPC/boss anchors; `.qc/integrator_final/`, not sent to
+  Neonyne): village props/houses rich but ground still reads as large
+  flat checker diamonds, black void at east edge, purple corruption in
+  Briarford plaza (canon violation), rectangular corruption pools,
+  greybox world labels visible/overlapping, main HUD plain vs UI-kit
+  candidate, Elyra/NPC animation + cast consistency QC owed.
+  **Gate 1A 0/2, Chapter 1 NOT ready.** Next: ground material/transition
+  rework + plaza corruption removal + void/camera bounds, independent
+  QC + playthrough, device proof (Neonyne gate).
 
 - **Direction:** open-world action RPG (gdd §30, Neonyne 2026-12-27,
   superseding §29 linear-with-branches). One connected, dense compact
@@ -156,8 +211,13 @@
   Ground fix-2 accounting is **220+129** (as given; adjudication
   accounting, not a landed or final count). West as built is still
   enclosed, not yet the §30 open region G1A-G requires.
-- **Strictly-final assets: 10** (the HD props, independent-QC promoted).
-  Everything else is candidate, FAIL-final, placeholder or missing —
+- **Strictly-final assets: 0** (2026-12-27 art reset deleted all prior
+  art incl. the former HD-10 finals; see header studio-cycle revision).
+  Candidate snapshot ~10:20 UTC: 427 modular West PNGs (props 148,
+  vegetation 116, cast 85, VFX 32, enemies 27, UI 16, buildings 3,
+  incl. variants; moving fast — recount) + 111 audio, all
+  candidate-not-final, QC owed. Everything else is candidate,
+  FAIL-final, placeholder or missing —
   see the queue in §5 for denominators. Elyra C Battlefield Wanderer
   hood-off is the approved identity (candidate sheet, not final).
   Game Icon B (crystal eclipse) is integrated (candidate; splash owed).
@@ -193,7 +253,7 @@
   and cadence honestly at that scale. Calling the current map a
   finished region would be a false claim.
 - **Velocity honesty:** chapters closed **0/12**, Gate 1A sub-gates
-  passed **0/2**, strictly-final assets **10**, ground fix-2
+  passed **0/2**, strictly-final assets **0** (post art-reset), ground fix-2
   **220+129** (as given; adjudication accounting, not landed/final).
   ETA **estimate ~4–8 more cycles** to Chapter 1 ready (basis: 0/12
   chapters, Gate 1A 0/2, Q-1 RED, Q-10–Q-14 in_review/FAIL, device
@@ -275,7 +335,7 @@
   Editor/headless evidence never substitutes for device evidence.
 - **Estimates and velocity honesty.** Measured velocity today is
   **zero chapters closed**: Gate 1A (both sub-gates) not passed (0/2),
-  C1 not done, strictly-final 10 assets, ground fix-2 220+129 (as
+  C1 not done, strictly-final 0 assets (post art-reset), ground fix-2 220+129 (as
   given; adjudication accounting, not landed/final), ground
   overhaul FAIL-final on independent review, no device verdict. The
   studio has closed many tickets and candidate packs, but ticket

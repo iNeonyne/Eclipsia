@@ -203,3 +203,142 @@ Blender (spatial reference), Tiled (greybox).
 
 ## Added 2026-12-27 (cosprite, Neonyne approved localhost-only)
 | cosprite | 0.1.0 (HEAD 50761a3) | `tools/cosprite/` (npm deps 157 MB, `--ignore-scripts`) | MIT | agent pixel-sprite editor (gracelungu/cosprite); server binds 127.0.0.1:4777 only — never expose (`--host 0.0.0.0` forbidden, it can start agents/shells). Run: `cd tools/cosprite && npm run build && node server/index.mjs`. CLI: `node bin/sprite.mjs info|render|from-png <file.sprite.json>`. Cottage test: `your_files/village-cosprite/` (.sprite.json + render). |
+
+## Added 2026-12-27 (spritefusion-sprite-normals, Neonyne approved)
+| spritefusion-sprite-normals | 0.1.0 (HEAD d14b067) | `tools/bin/spritefusion-sprite-normals` (src `tools/spritefusion-sprite-normals/`, Rust in `tools/rust/`) | MIT | normal maps from sprites/sheets/GIF for dynamic 2D lighting (Hugo-Dz). Build: `cargo build --release --locked` (Rust 1.101 user-local). Use: `spritefusion-sprite-normals sprite.png -o sprite_n.png` (defaults strength 1.5/detail 6/shape 1.15, OpenGL green). Engine: normal PNG = data texture, disable sRGB, same size/alpha as colour. Test: `your_files/ch1-assets/normals-test/` shrine+cottage normals + lit previews. |
+
+## Added 2026-12-27 (Lospec palette, Neonyne approved)
+| Resurrect 64 palette | 64 colours | `tools/palettes/resurrect-64.hex` + `.gpl` + `.png` + `README.md` | Kerrie Lake via Lospec (credit author; not relicensed) | full-game ramps fitting Eclipsia semantics (plum shadow, teal/blue-green, navy, corruption purple, crystal white). Source https://lospec.com/palette-list/resurrect-64 (.hex fetched 2026-12-27). Cottage palette-lock test `your_files/ch1-assets/palette-test/`: 197,517 colours -> 55/64 used, mean dE76 11.42, posterises/saturates — use as generation/reference palette first, hard lock only on approval. |
+
+## Added 2026-12-27 (Laigter, Neonyne approved)
+| Laigter | 1.13.1 AppImage (binary prints 1.12.0; 1.14.0 has no Linux asset) | `tools/laigter/laigter` wrapper → extracted `squashfs-root/usr/bin/laigter` (129 MB with AppImage) | GPL-3.0-or-later | normal/specular/occlusion/parallax maps from sprites (azagaya/laigter), official GitHub release AppImage SHA-256 verified `775572e0…a7c` vs release digest. xcb-only Qt: wrapper sets LD_LIBRARY_PATH to `tools/apps/libs` libEGL + `xvfb-run -a`. CLI: `tools/laigter/laigter --no-gui -d sprite.png -n -c -o -p -l outdir` (suffixes `_n/_s/_o/_p`). Test: `your_files/ch1-assets/laigter-test/` cottage+shrine maps + lit previews — normals plausible, occlusion near-all-white at default (weak), specular = blurry luminance. Supersedes earlier "Laigter skipped, no Linux release" note. |
+
+## Added 2026-12-27 (Pixel Snapper, Neonyne approved despite check)
+| spritefusion-pixel-snapper | 1.0.0 (HEAD 02f9315) | `tools/bin/spritefusion-pixel-snapper` (1.5 MB, src `tools/spritefusion-pixel-snapper/`) | MIT (Hugo Duprez) | AI pixel-art grid snapper + palette quantise (Hugo-Dz), Rust CLI. Build: `cargo build --release --locked` (Rust 1.101 in `tools/rust/`). Use: `spritefusion-pixel-snapper in.png out.png [COLORS] [--pixel-size N] [--palette hex,...]`. Test `your_files/ch1-assets/snapper-test/` cottage+shrine 16/32/64/128 colours: auto pixel-size ~5px shrinks 640-tall sprites to ~137px native grid, chunky, high detail lost — too coarse for Eclipsia high-detail style; `--pixel-size 2` + 128 colours (325x320) stays close to original. Verdict: optional cleanup only, not default. |
+
+## Added 2026-12-27 (PixelLight 2D, Neonyne approved)
+| PixelLight 2D | 1.1.0 | `Eclipsia-Godot/addons/pixel_light_2d/` (zip kept `tools/pixellight-2d/pixellight-2d-addon-only.zip` 19,154 B, SHA-256 `7b800706…34bc51`) | MIT (Antahonist) | Godot 4.3+ GDScript addon: auto normal maps (`name_n.png` found or generated), lights from glowing pixels / `_emit` image, base/silhouette LightOccluder2D, PLDayNight sun+sky tint+lights at dusk, PLLight presets (Torch/Campfire/Candle/Lantern/Magic/Neon/Moonlight/Lava, follow node). Source https://antahonist.itch.io/pixellight-2d-normal-maps-lights-for-godot — **addon-only zip only; demo town art NOT downloaded/licensed, never use**. Enabled in project.godot `[editor_plugins]`. Test `Eclipsia-Godot/tests/pixellight/shrine_night_test.tscn` (shrine+shrine_n+shrine_emit) real Blazium renderer xvfb capture `your_files/ch1-assets/pixellight-test/preview_shrine_pixellight_night.png`: PLDayNight 21:00 + 5 hand PLLights good. Warning: PLAuto auto-glow on detailed emissive mask made **103 PointLight2D** (preview_shrine_auto103lights.png) — too many for mobile; use few hand lights / merge, normals from spritefusion still preferred. |
+
+## Added 2026-12-27 (rembg + BiRefNet, Neonyne approved)
+| rembg | 2.0.98 | `tools/rembg/venv/` (785 MB, Python 3.12 venv, `rembg[cpu,cli]`, onnxruntime 1.32.0) | MIT | AI background removal / asset cutouts. Models in `tools/rembg/models/` via `REMBG_HOME=~/workspace/tools/rembg`: `birefnet-general` (928 MB, MIT weights) + `birefnet-general-lite` (214 MB, Swin-tiny, MIT). **Never use `bria-rmbg`** (CC BY-NC non-commercial). CLI: `REMBG_HOME=~/workspace/tools/rembg tools/rembg/venv/bin/rembg i -m birefnet-general-lite in.webp out.png`. Low-memory direct-ORT script: `tools/rembg/cut.py in out [1024]` (env `BIREFNET_MODEL` to switch). WARNING: BiRefNet fixed 1024×1024 input, CPU inference peak >~2 GB — OOM-killed 2026-12-27 when VM MemAvailable ~1.2 GB (shared cell); run only when several GB free, one image at a time. |
+
+## Added 2026-12-27 (sprite-gen, Neonyne approved — BLOCKED/quarantined)
+| sprite-gen | 4.7.0 (HEAD 927b393) | `tools/sprite-gen/` cloned only, NOT installed/run/tested | Apache-2.0 | aldegad/sprite-gen sprite/animation atlas pipeline. Clone failed an execution-risk check on 2026-12-27 — quarantined, do not install/build/run/import until Neonyne explicitly approves going ahead despite the check. Generation routes need own provider credential (codex/grok/gemini/openai) — no paid API per task; offline utilities/extraction/atlas/breathe are the intended test route after approval. Elyra idle/walk test NOT RUN. |
+
+## Update 2026-12-27 (rembg deleted, pixfix quarantined)
+- rembg **DELETED** 2026-12-27 at Neonyne's cancel: `tools/rembg/` verified path (venv+models+cut.py, 2.4 GB) removed, verified gone. Supersedes rembg section above. BiRefNet CPU inference was OOM-killed anyway; white-key flood-fill remains the fast cut route.
+- pixfix 0.2.0 (HEAD 73ffde4, lovelaced/pixfix) cloned to `tools/pixfix/`, MIT per Cargo.toml/README — clone **failed an execution-risk check**, quarantined: do not build/run/test until Neonyne explicitly approves going ahead despite the check. Intended use after approval: Rust CLI flood-fill/chroma cut (`pixfix process in.png out.png --remove-bg` / `--chroma-key`), grid snap, palette, sheet split; test cut cottage/shrine/Elyra vs current flood-fill edges+speed.
+
+## Update 2026-12-27 (pixfix built, Neonyne approved despite check)
+- pixfix 0.2.0 (lovelaced/pixfix, HEAD 73ffde4, MIT) built `cargo build --release --locked -p pixfix` PASS 5m03s, binary `tools/bin/pixfix` 5.8 MB. Supersedes quarantined note above.
+- Cut test cottage/shrine/Elyra: `pixfix --no-config process in out --remove-bg --bg-color FFFFFF --no-quantize --min-confidence 1.0 --overwrite` (min-confidence 1.0 = no grid snap, keep detail; grid-size min 2). Speed ~1.0-1.3 s/image. Binary alpha 0/255, near-white edge px cottage 1 / shrine 4 / Elyra 29. Previews `your_files/ch1-assets/pixfix-test/preview_all.png`, manifest.json there.
+- Honest: white-key shrine roof has small holes where white highlights connected to bg — use per-asset key colour opposite subject (rule recorded in asset lists/docs/templates 2026-12-27).
+
+## Update 2026-12-27 (combined cut route = default, Neonyne "Use it")
+- **Default asset cut route: pixfix chroma (per-asset key colour) + despill/choke.** Generate on key colour opposite/absent from subject (record `key_colour`); `tools/bin/pixfix --no-config process in.png out.png --chroma-key <HEX> --chroma-tolerance 0.25 --no-quantize --grid-size 2 --overwrite` (tune tolerance up for noisy key; 0.05 default bad; `--remove-bg` not default for saturated keys); then choke key-tinted edge px (~1 px, ≤2 passes) + despill/unmix key colour in ~2 px edge band, trim, binary alpha; validate fringe + interior key counts = 0, dark/light/saturated previews.
+- Evidence shrine HQ magenta (`your_files/ch1-assets/cut-combined/`): combined 0 fringe / 0 interior, ~1.4 s; pixfix alone 701/20; flood-fill alone 7,682 interior. Caveats: grid-2 slight pixelation, choke trims thin tips.
+- Recorded as default in Chapter 1 + village asset lists, `Eclipsia-Godot/docs/ASSETS.md`, `assets/README.md`, `eclipsia_game_dev` SKILL.md + asset-spec template, manifest template (`cut_route` field). rembg deleted, not the route.
+
+## Tooling integrator verdicts 2026-12-27 (internal report `~/workspace/tooling-integrator/TOOLING_REPORT.md`)
+- **Cut default:** pixfix chroma (per-asset key) + despill/choke (above). Re-verified shrine: pixfix alone 400 magenta edge px, combined 0.
+- **Normal default: spritefusion-sprite-normals (defaults, OpenGL) for architecture, vegetation and stone/emissive alike** — alpha match 100%, moderate even contrast, ~3 s/asset. Laigter (RGB, no alpha, 82 s/3, harsh p5 lit 0.047 on shrine, over-bevel) is a recorded-exception hero tool only, never mixed per-asset (consistency). Comparison: `tooling-integrator/normals/normal_comparison.png` + `metrics.json`.
+- **PixelLight 2D:** few hand `PLLight`s only; `PLAuto.lights=false` always (auto-glow = 103 lights on shrine), occluder/normal-apply only. Normals from spritefusion `_n.png`, not addon-generated.
+- **Tiled 1.12.2** re-verified headless: greybox/reference only; production = Blazium `TileMapLayer`+`TileSet`, no TMX importer.
+- **spright atlas:** batch10 native rects = 3.14x a 2048² sheet (one native sheet impossible). Half-scale test packs all 10 into one 2048×2048, 78.25% occupancy, padding 2, no rotation (`tooling-integrator/atlas/`). Production: multiple ≤2048 sheets at native, or one uniform adopted scale first; pack diffuse/`_n`/`_e` with identical rects.
+- **Resurrect 64:** guide/generation reference only, original colours kept, NO hard lock (sampled mean nearest RGB dist 28.9–36.4; hard lock posterises).
+
+## Update 2026-12-27 (sprite-gen installed/tested offline, Neonyne approved despite check)
+- sprite-gen 4.7.0 (aldegad/sprite-gen, HEAD 927b393, Apache-2.0) installed user-local: `tools/sprite-gen/.venv/bin/sprite-gen` (venv 102 MB, Python 3.12, Pillow 13.0.0, NumPy 2.5.5; `pip install -e .`). Supersedes quarantined note above. **Offline only, no paid API/provider used** — gen/video routes need own codex/grok/gemini/openai credential, not run.
+- Elyra test `your_files/ch1-assets/spritegen-test/`: `unpack-atlas` walk 6x16 cell 160x168 (1.7s, 96 frames) → `compose-atlas` (1.1s) repack **pixel-identical** to our `elyra_walk.png` (960x2688, 0 diff px) + manifest.json frame_layout + Aseprite JSON export (96 frames). `compose-gif` 16 direction GIFs (3.3s; fps defaults 6 on unpack — set fps in request, ours is walk 10). `inspect` PASS no errors/warnings; `inspect-motion` walk S: needs-review (no manual contacts/foot ROI), 1 exact duplicate frame, bbox height 148-150, bottom locked 160, no edge contact.
+- Compare vs our sheets: sprite-gen offline does **not** improve art/consistency — same pixels in/out. Value = atlas/manifest/GIF/QA packaging. Our sheets: identity consistent, green fringe 0, bottom mostly locked; walk/run only 5 unique poses per 6 frames (1 duplicate/dir), leg motion subtle. Real animation improvement needs generation provider or new pose sheets, not offline repack.
+
+## Update 2026-12-27 (SpriteTerrain run, Neonyne approved despite check)
+- SpriteTerrain 0.4.0 (`waterdolphinkiller/sprite-terrain`, HEAD b702b96, MIT) at `tools/sprite-terrain/`. Tests PASS (`verify_core`, `verify_template`). CLI: `node packages/cli/bin/spriteterrain.mjs generate|template-guide|from-template`. Note: 47-blob is square-tile autotiling (iso = preview), not drop-in 2:1 diamond TileSet; used its auto-seamless (half-shift cosine feather, studio `makeSeamlessImage`) on our grass/plaza/road textures + `from-template` 47-blob atlases (128px) and `generate --proj iso`. Outputs `your_files/ch1-assets/spriteterrain-test/`. Integrated: seamless sources in `Eclipsia-Godot/assets/world/west/ground/seamless_{grass,plaza,road_worn}.png`, sampled world-space into macro ground bake (`west_world.gd _apply_seamless_detail`, rebake `-- --bake-macro-ground` then re-import). Capture `.qc/spriteterrain/briarford_plaza.png`.
+
+## Added 2026-12-27 (Blender re-downloaded, Neonyne approved — 3D Elyra)
+- Blender 5.2.4 LTS portable Linux x64 at `tools/blender/blender` (1.2G extracted), GPL. Source official mirror mirrors.ocf.berkeley.edu/blender/release/Blender5.2 (download.blender.org 403 via proxy); tarball SHA-256 verified OK against blender-5.2.4.sha256 (kept in tools/blender/), archive deleted after extract. Verified headless: `blender --version` = Blender 5.2.4 LTS build 2026-11-10 hash cd5dc428cce1 exit 0; background Python OK.
+- Bundled addons verified enable headless: rigify, node_wrangler, io_scene_gltf2. Run with `BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts` for portable config/addons.
+- TexTools (franMarz/TexTools-Blender master 89cb4cf, GPL) installed `tools/blender-config/scripts/addons/textools/`, zip kept `tools/blender-addons/textools-master.zip` sha256 b21bbc4a…30ec. Verified enable headless TEXTOOLS_OK (harmless previews ResourceWarning on exit). UV layout/texel density/bake tools.
+- Material Maker 1.8 (RodZill4, MIT) at `tools/material-maker/material_maker_1_8_linux/material_maker.x86_64` (167M), tarball kept `tools/blender-addons/material_maker_1_8_linux.tar.gz` sha256 8e8eb705…13b3. Verified --help exit 0 (Godot 4.7.2). Procedural PBR + 3D paint, exports Blender/Godot. Headless export needs Vulkan — unverified on this VM (no GPU).
+- Already present for 3D Elyra: Krita 5.3.5 (texture paint), Sculta 0.5.1 (primitive reference), pixfix, spritefusion normals.
+- AI image-to-3D: no signup/spend done. Free no-signup hosted options researched (Depth3D 1/day, ImageTo3DGenerator 3/day TRELLIS.2, 3D Valley, 3D AI Studio Hunyuan3D-2) — uploading Elyra reference = external send/publish-adjacent, needs Neonyne explicit go + licence/privacy check before use. Local open models not viable here: TRELLIS.2 needs 24GB NVIDIA, TRELLIS 16GB, TripoSR ~6GB/CPU fallback (MIT, low detail). Meshy/Tripo free need signup; free output public/CC-BY or non-commercial — not for hero Elyra without paid/private.
+
+## Added 2026-12-27 (3D tools gap, Neonyne "Get them" — install pending approval)
+- Blender Extensions CLI sync OK but download install 403 via proxy for PolyQuilt_Fork, bsurfaces_gpl_edition, print3d_toolbox, mio3_uv, cloudrig, sculpt_subtools, sculpt_layers_multires, EdgeFlow, looptools, edit_mesh_tools, wiggle_bones. No spend/signup.
+- Sources cloned to `tools/blender-addons/src/`: PolyQuilt Fork (Dangry98, retopo, fe9d9b6), Mio3 UV 2.2.0 (GPL-3.0-or-later, Blender 5.0+, 5a1a212), 3D Print Toolbox 1.5.0 (GPL-3.0-or-later, mesh cleanup/checks, ae8093b). QRemeshify clone incomplete (empty worktree, auto-retopo GPL-3.0, ksami) — do not use until re-cloned/approved.
+- STOPPED before install/enable/headless test: downloaded addon code failed execution-risk check. Needs Neonyne explicit approval to install/enable/run these addons in Blender and verify headless. Sculpt/rig/texture gaps still covered by bundled Rigify + TexTools + Material Maker until then; Open Painter (GPL-3.0, Blender 5.2+) and CloudRig/Sculpt Subtools identified, not downloaded.
+
+## Update 2026-12-27 (Blender addons installed/enabled, Neonyne approved despite check)
+- Installed from cloned sources in `tools/blender-addons/src/` into `tools/blender-config/scripts/addons/`: **PolyQuilt_Fork 1.46.8** (manual retopo, GPL-3.0-or-later), **mio3_uv 2.2.0** (UV assistant, GPL-3.0-or-later, Blender 5.0+), **print3d_toolbox 1.5.0** (mesh cleanup/checks, GPL-3.0-or-later; installed from `print3d_toolbox/source/`). Supersedes "install pending approval" note above.
+- Enabled + preferences saved (`tools/blender-config/userpref.blend`, with textools). Run Blender with `BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts`.
+- Verified Blender 5.2.4: headless `-b --factory-startup` enable all three = `ALL_OK` exit 0; saved-prefs headless load lists all three (+textools; harmless TexTools previews ResourceWarning on exit); GUI under Xvfb enable all three OK. Functional smoke: `uv.mio3_align` present, `mesh.print3d_check_all` on cube = FINISHED. PolyQuilt is a viewport retopo tool — operators/drawing need GUI session.
+- Local patch (installed copy only, source clone untouched): `PolyQuilt_Fork/utils/draw_util.py` defers GPU shader creation when `bpy.app.background` (upstream creates shaders at import, which fails headless with "GPU functions for drawing requires the gpu module to be initialized"). GUI behaviour unchanged; re-apply if PolyQuilt is updated/reinstalled.
+
+## Added 2026-12-27 (3D iso tools research — gltfpack reinstalled)
+- gltfpack 1.3 (zeux/meshoptimizer, MIT) at `tools/bin/gltfpack` (4.0 MB binary; ubuntu zip 1.98 MB, sha256 `0666d9dc…06017` matched GitHub release digest; binary sha256 `59544104…e7da3`). Headless CLI verified `gltfpack -h` = 1.3. Use: GLB optimize/simplify (`-si`), quantize, KTX2/WebP texture encode. Caution: default merges/prunes nodes — use flags preserving names/skeleton for characters; verify Blazium import after packing, esp. `-c/-cc` EXT_meshopt_compression and `-tc` KTX2 support. Supersedes 2026-12-27 deletion (that was pure-2D era).
+- glTF Transform CLI 4.5.1 (@gltf-transform/cli, MIT) at `tools/gltf/node_modules/.bin/gltf-transform` (npm local, --ignore-scripts, 66MB with deps incl. gltfpack npm copy; native `tools/bin/gltfpack` preferred). Verified --version + inspect well GLB + optimize 1.41MB->879KB quantize/512 textures. Use inspect/validate/optimize/dedupe/prune/simplify; never join rigged characters; meshopt/KTX2 only after Blazium+Android import proof.
+
+## Deleted 2026-12-27 (Neonyne: delete unneeded tools)
+- Pixelorama (80M), OpenCode (259M + ~/.config/opencode + ~/.local/share/opencode 5.2M), cosprite (247M), sprite-gen (239M) deleted, verified absent. Theme Assist was not installed/present. Tiled + LibreSprite kept.
+
+## Deleted 2026-12-27 (Neonyne: delete not-needed first, 3D mobile pixel-texture direction)
+Deleted ~1.6G of 2D-sprite-era tools, verified absent: Tiled (46M), LibreSprite (94M), sprite-terrain (20M), laigter (129M), spritefusion-sprite-normals src+bin (85M), spritefusion-pixel-snapper src+bin (65M), pixfix src+bin (328M), pixellight-2d zip (112K, project addon copy untouched), spright (1.4M), pngquant wrapper+rootfs, rust toolchain (813M, only built deleted Rust tools). All re-downloadable free tools, no game/canon/art touched.
+Kept for 3D mobile: Blazium, Blender+addons/config, Sculta, Krita (texture paint), Material Maker, Inkscape (icons), LMMS, Audacity, SoX, jsfxr, gltfpack + glTF Transform, astcenc, oxipng, inklecate, scrcpy, gitleaks, git-lfs, uv, palettes.
+
+## Added 2026-12-27 (new free tools scan — CLI QA, Neonyne "look for new tools")
+Playbook finder used first (`workflows/find_playbook.py` → 22-tools-needed,
+41-asset-pipeline, 38-security). Installed + headless smoke-tested, free only:
+- **gdtoolkit 4.8.0** (MIT) `tools/uv-tools/bin/{gdformat,gdlint,gdparse,gd2py,gdradon}`
+  via `uv tool install "gdtoolkit==4.*"` (UV_TOOL_DIR/BIN_DIR under tools/uv-tools).
+  Smoke: gdparse project .gd OK, gdlint clean file OK. Caveat: gdformat can lose
+  data — `--check`/diff first, engine binary wins disputes.
+- **ruff 0.17.8** (MIT) `tools/uv-tools/bin/ruff` — Python/Blender scripts lint+format.
+- **Lefthook 2.3.3** (MIT) `tools/uv-tools/bin/lefthook` (uv tool) — git hooks wiring
+  gitleaks/gdlint/ruff/shellcheck/validator; hooks bypassable, QA runs commands explicitly.
+- **ShellCheck 0.12.0** (GPL-3.0 tool only) `tools/bin/shellcheck` — official GitHub
+  linux x86_64 tar.xz; agent shell-script lint.
+- **SVGO 4.1.0** (MIT) `tools/node-tools/node_modules/.bin/svgo` (npm --ignore-scripts,
+  node-tools 12M total) — SVG icon shrink, preserve viewBox. Smoke OK.
+- **glTF-Validator** (Apache-2.0, npm `gltf-validator` JS build, same node-tools) —
+  spec gate on Blender GLBs via node validateBytes. Smoke: well v2 GLB errors 0,
+  warnings 256 (review warnings, gate on errors=0).
+Deferred (researched, not installed): KTX-Software/toktx (until Blazium KHR_texture_basisu
+import proof), bundletool (AAB/Play stage), Perfetto trace_processor (device builds),
+shfmt, pygltflib/trimesh (overlap), OpenImageIO/libvips (overlap ffmpeg/PIL).
+Blender Extensions download still 403 via proxy; Bool Tool 2.1.0 / LoopTools /
+EasyWeight / EdgeFlow remain candidates via clone route after approval.
+Defer Phantom Camera, LimboAI/Terrain3D (GDExtension Android/Blazium spike first);
+skip Dialogic (alpha), inkgd (unmaintained), Interaction Kit, FoliageFlow.
+
+## Added 2026-12-27 (Neonyne approved "Sure": Ucupaint + PAWS + 4 Blazium addons)
+- **Ucupaint 3.0.2** (GPL-3.0-or-later, clone HEAD `9fa3f94`) installed
+  `tools/blender-config/scripts/addons/ucupaint/`, enabled in saved prefs,
+  updater auto-check disabled. Smoke PASS headless (Blender 5.2.4): quick node
+  setup + image/solid layers + mask, save/reload intact. Paint strokes/decals
+  NOT RUN (GUI). Trap: factory material named `Material` gets targeted —
+  unique material name in scripts.
+- **PAWS Bakery 0.5.1** (GPL-3.0-or-later, tag v0.5.1, HEAD `f0b2708`;
+  Bake Wrangler is paid — skip) installed `.../addons/paws_bakery/`, enabled
+  in saved prefs. **LFS trap:** clone's `assets/materials.blend` was a 131B
+  Git-LFS pointer; fixed via `tools/bin/git-lfs fetch` + manual copy (hooks
+  disabled in this env, `git lfs pull` checkout fails). Any re-clone must
+  repeat LFS fetch or baking breaks. Smoke: simple EMIT bake PASS under
+  **Xvfb GUI** (timer/modal wait, 64² PNG written, centre pixel = emission
+  colour); **FAIL in `-b` background** by design (expects RUNNING_MODAL,
+  writes no PNG) — agent bake scripts must use Xvfb GUI mode. Texture-set
+  bake / AO/normal maps NOT RUN.
+- Existing Blender addons (textools/PolyQuilt/mio3/print3d/glTF/rigify)
+  re-verified loading after install.
+- **Blazium addons cloned + smoke PASS, NOT integrated into game** (separate
+  decision): sources `tools/godot-addons/src/`, scratch project
+  `tools/addon-smoke/` (README + logs). All MIT, pure GDScript, no
+  GDExtension (Android risk low, device NOT RUN):
+  Dialogue Manager 4.3.0 (`e442efb`, needs Godot 4.6+, Blazium 0.9.149 OK;
+  `.dialogue` parse + line walk PASS), Godot State Charts 0.22.5
+  (`76d226a`; Idle→Run transition PASS), ProtonScatter 4.2.0 (`7198cc0`,
+  no tag — pin commit; scatter build → 1 MultiMesh, 12/12 instances PASS;
+  strip `demos/` 12M on integration, editor-bake plan), Beehave 2.9.4-dev
+  (`fe58915`, after v2.9.3; tree tick SUCCESS PASS). Integration must add
+  autoloads (DialogueManager, BeehaveGlobalMetrics, BeehaveGlobalDebugger)
+  — plugin list alone doesn't; prefer release tags v4.3.0/v2.9.3 or pin
+  commits deliberately. Headless debugger-error noise expected in CI.

@@ -7,7 +7,9 @@ extends Node2D
 ## shard-trail ribbons, corruption pools and danger-telegraph discs.
 ## No damage, no timing authority: combat calls in on confirmed events
 ## (hit tick, telegraph start/lock, pool placed) and drives progress.
-## Lead integrates: instance scenes/vfx/combat_vfx.tscn in the world at
+## ADAPT reference only (2D): scene + canvas shaders deleted 2026-12-27;
+## timing/cue logic salvages into GPUParticles3D/meshes/spatial shaders.
+## Lead integrates in the world at
 ## the ground-decal band (telegraphs above floor, below actors; sparks
 ## use a higher relative z), then call the spawn_* API below. Nothing
 ## here touches main/elyra/enemy scenes.
@@ -65,10 +67,6 @@ const COL_DANGER_FILL := Color(0.85, 0.10, 0.20)
 const COL_DANGER_RIM := Color(1.0, 0.30, 0.32)
 const COL_SANCTUARY_GOLD := Color(1.0, 0.82, 0.42)
 
-const SHADER_HIT_SPARK := preload("res://shaders/hit_spark.gdshader")
-const SHADER_SHARD_TRAIL := preload("res://shaders/shard_trail.gdshader")
-const SHADER_CORRUPTION := preload("res://shaders/corruption_pool.gdshader")
-const SHADER_TELEGRAPH := preload("res://shaders/danger_telegraph.gdshader")
 
 @export var backend: Backend = Backend.AUTO
 @export_range(1, MAX_LIGHTS_HARD) var max_lights: int = 8
@@ -345,7 +343,7 @@ func spawn_corruption_pool(at: Vector2, radius: float, seed_value: int = 1) -> i
 		return -1
 	var poly: Polygon2D = _make_ground_polygon(at, radius, true, seed_value)
 	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = SHADER_CORRUPTION
+	## canvas shader deleted 2026-12-27; spatial re-author owed.
 	mat.set_shader_parameter("seed", float(absi(seed_value) % 64) + 0.5)
 	mat.set_shader_parameter("pulse_amount", 0.35 if reduced_flash else 1.0)
 	mat.set_shader_parameter("cleanse", 0.0)
@@ -372,7 +370,7 @@ func spawn_danger_telegraph(at: Vector2, radius: float) -> int:
 		return -1
 	var poly: Polygon2D = _make_ground_polygon(at, radius, false, 0)
 	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = SHADER_TELEGRAPH
+	## canvas shader deleted 2026-12-27; spatial re-author owed.
 	mat.set_shader_parameter("progress", 0.0)
 	mat.set_shader_parameter("pulse_amount", 0.3 if reduced_flash else 1.0)
 	poly.material = mat
@@ -436,7 +434,7 @@ func begin_shard_trail(element: StringName = &"radiance", width_px: float = 14.0
 	gradient.set_color(1, Color(COL_CRYSTAL_CORE, 0.95))
 	line.gradient = gradient
 	var mat: ShaderMaterial = ShaderMaterial.new()
-	mat.shader = SHADER_SHARD_TRAIL
+	## canvas shader deleted 2026-12-27; spatial re-author owed.
 	mat.set_shader_parameter("edge_color", edge)
 	line.material = mat
 	# Stretched white texture so shader UV interpolates (0 tail -> 1
@@ -843,7 +841,7 @@ func _make_emitter(kind: Kind) -> Node2D:
 		emitter.material = blend
 	else:
 		var mat: ShaderMaterial = ShaderMaterial.new()
-		mat.shader = SHADER_HIT_SPARK
+		pass ## canvas shader deleted 2026-12-27; spatial re-author owed.
 		emitter.material = mat
 	var gradient: Gradient = Gradient.new()
 	gradient.set_color(0, Color(1.0, 1.0, 1.0, 1.0))

@@ -267,6 +267,9 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 					"retry": true, "applied": applied}
 			_flags(state)["flag_first_meal_done"] = true
 			applied.append("flag_first_meal_done")
+			# First meal opens the West atomically (§36); boss/outro never sets this.
+			_flags(state)["flag_region_west_open"] = true
+			applied.append("flag_region_west_open")
 		"sq_second_bowl_offer":
 			if skipped:
 				var d := defer(state)

@@ -18,9 +18,11 @@ func test_portrait_state_thresholds() -> void:
 
 
 func test_portrait_single_candidate_asset() -> void:
-	## Art reset 2026-12-27: zero art, no placeholder portrait.
-	assert_true(Hud.PORTRAIT_TEXTURE == null)
-	assert_eq(Hud.PORTRAIT_PATH, "")
+	## Candidate portrait wired 2026-12-27 (integrator): non-null, one
+	## asset only, never legacy expression swaps.
+	assert_true(Hud.PORTRAIT_TEXTURE != null)
+	assert_eq(Hud.PORTRAIT_PATH, "res://assets/ui/portraits/portrait_elyra.png")
+	assert_true(ResourceLoader.exists(Hud.PORTRAIT_PATH))
 	# Every state has a frame tint and a text label (never colour alone).
 	for state: StringName in [&"neutral", &"low", &"critical"]:
 		assert_true(Hud.PORTRAIT_FRAME_COLORS.has(state))
@@ -57,8 +59,8 @@ func test_plate_layout_no_overlap_phone_profiles() -> void:
 		assert_true(portrait.size.x > 0.0)
 		assert_true(portrait.end.x < float(geo["content_x"]))
 		assert_false(portrait.intersects(objective))
-		# Content column keeps room for cooldown label (168) + bar.
-		assert_gt(float(geo["content_w"]), 168.0 + 120.0)
+		# Content column keeps room for cooldown label (200+gap) + bar.
+		assert_gt(float(geo["content_w"]), 208.0 + 120.0)
 		# Portrait state label (below portrait) clears the objective.
 		assert_true(portrait.end.y + 4.0 + 24.0 <= objective.position.y)
 

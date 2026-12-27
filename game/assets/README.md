@@ -24,6 +24,19 @@ blue/teal on Elyra** — automated check: 0 blue/teal-dominant pixels in
 marble/vines, golden shrine, navy banners red cross, green reclaiming grass,
 purple corruption pools; corruption is not an element and never Elyra-red).
 
+## Asset rules (Neonyne, 2026-12-27)
+
+- **Keep sprites separate.** Each object is its own transparent PNG.
+  Don't bake lights or shadows into the art; leave the ground shadow out
+  (runtime/contact shadow is a separate sprite, never part of the object).
+- **Consistent light direction:** upper-left light on every asset, so
+  runtime lighting looks right.
+- **Manifest `variant` field:** every asset row carries `variant`, with
+  `day` as the only value for now. Night/emissive later = adding rows
+  (`variant: night` / `variant: emissive`), not restructuring.
+- **Key background colour chosen per asset (Neonyne 2026-12-27):** generate on a clean plain key background whose colour is opposite / absent from the subject, so cutouts stay easy. White only when subject has no white/pale parts (bad for white crystal/marble/hair); magenta/green key when subject lacks that colour (never magenta where purple corruption/scarf must survive, never green for foliage); black only when subject has no dark cloak/roof. Record key colour in manifest.
+- **Default cut route — combined pixfix chroma + despill/choke (Neonyne 2026-12-27, "Use it"):** (1) generate on the per-asset key colour above; (2) cut with pixfix chroma-key so the key is removed everywhere, including enclosed holes flood-fill cannot reach — e.g. magenta: `tools/bin/pixfix --no-config process in.png out.png --chroma-key FF00FF --chroma-tolerance 0.25 --no-quantize --grid-size 2 --overwrite` (substitute the asset's key hex; tune tolerance up for a noisy key — the 0.05 default left heavy residue in testing; `--remove-bg` mode is NOT the default for saturated keys); (3) despill/choke pass after pixfix: choke edge pixels carrying a strong key-colour tint (~1 px bite, up to 2 passes), despill/unmix the key colour in a ~2 px edge band while protecting matching subject colours, then trim to a binary-alpha (0/255) transparent PNG. Validate fringe + interior key-colour counts (target 0) and dark/light/saturated previews before calling it an asset. Evidence (shrine HQ on magenta, 2026-12-27): combined = 0 fringe / 0 interior magenta, ~1.4 s/image; pixfix alone = 701 fringe / 20 interior; flood-fill alone = 7,682 interior magenta left in enclosed gaps. Caveats: pixfix grid-2 snap slightly pixelates detail and choke trims thin tips — inspect thin detail, never choke harder to fix a loose key. Flood-fill alone or another route only when combined fails, with the reason recorded; rembg/BiRefNet was deleted 2026-12-27 and is not the route.
+
 ## Characters
 
 ### Elyra — `characters/elyra_atlas_16dir.png` (480x2048)

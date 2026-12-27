@@ -52,10 +52,10 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 
 ## Current production reality (implementation, not lore)
 
-- **Engine/platform:** Blazium Engine 0.9.149 + GDScript (canon §34, 2026-12-27; MIT Godot fork, Godot 4.8 line; supersedes same-day Godot 4.8 §33 and Unity + C#), POCO Android (POCO X6 Pro 5G), touch + keyboard. Unity/Godot material and proof are reference/history only; Blazium proof is re-earned, Gate 1A 0/2, Chapter 1 not ready, device NOT RUN.
-- **Camera:** isometric dimetric only for now; side camera parked as a later authored option, outside demo/first-area scope.
-- **Performance:** 120 FPS render + 60 Hz combat simulation, interpolation, input buffering.
-- **Current gate:** Gate 1A (formerly Phase 1A) — Chapter 1, *Ashes of the West*, Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, placeholder allowed if labelled) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
+- **Engine/platform:** Blazium Engine 0.9.149 + GDScript (canon §34, 2026-12-27; MIT Godot fork, Godot 4.8 line; supersedes same-day Godot 4.8 §33 and Unity + C#), POCO Android (POCO X6 Pro 5G), **mobile-only, touch** (keyboard = dev/test input only, no desktop version). Unity/Godot material and proof are reference/history only; Blazium proof is re-earned, Gate 1A 0/2, Chapter 1 not ready, device NOT RUN.
+- **Camera:** **3D isometric** (pixel-texture style; camera working lock −35.264°/45° ortho, P0); side camera parked as a later authored option, outside demo/first-area scope.
+- **Performance:** 60 FPS design target (90/120 gated performance modes only, device-proven); input buffer 200 ms.
+- **Current gate:** Gate 1A (formerly Phase 1A) — Chapter 1, *Ashes of the West*, Western Awakening Battlefield slice, in two sub-gates: 1A-Greybox (playable proof, internal greybox only, never shipped/called production; no placeholder art in game) then 1A-Production (production art/audio, POCO verdict); C1 passes only at 1A-Production (doc 06).
 - **Development/release:** agents-only development; Neonyne directs/decides/playtests; publishing only on Neonyne's explicit go. Repo: `iNeonyne/Eclipsia`.
 
 ## Concept, themes, tone
@@ -654,8 +654,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Blazium resource/scene-streamed cells cut from authored greybox (Unity-era:
 Addressables), dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
-licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Blazium TileMapLayer maps (Tiled greybox/reference only, LDtk cut), Inkscape
+licences/paths: `~/workspace/tools/APPS.md`): Blender 3D models with pixel textures (64 px/m texel working lock), Blazium 3D chunk scenes, Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Blazium

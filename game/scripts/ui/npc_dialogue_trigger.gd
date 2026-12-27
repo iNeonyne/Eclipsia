@@ -48,7 +48,7 @@ const SHADOW_COLOR := Color(0.0, 0.0, 0.0, 0.28)
 @export var npc_id: String = "nia" ## cast id in CastCatalog (nia/maren/alba)
 @export var trigger_id: String = "" ## writer trigger, e.g. meet_nia_maren
 @export var interact_radius: float = 110.0
-@export var world_scale: float = 0.55: ## 256 PPU art -> slice world units
+@export var world_scale: float = 0.20: ## 512x640 candidate cell -> ~112px body
 	set(value):
 		world_scale = value
 		if _sprite != null:

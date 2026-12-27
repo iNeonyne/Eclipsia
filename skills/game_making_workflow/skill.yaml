@@ -1,7 +1,0 @@
-name: "game_making_workflow"
-title: "Game Making Workflow (TGMA-adapted)"
-description: "Tickets/milestones/parallel agents/review/QA/release gate/skill find-merge-optimize for game work; coordinator decides agents, makers never self-QC. Use for roadmap, splitting work, 'keep working', 'is this ready'. Not canon/specs, level layout, or APK mechanics — pair those skills. Triggers: coordinator, parallel agents, dedupe/optimize skills, audit roadmap, scope budget, playtest, premortem."
-include_in_prompt: true
-skill_improvement:
-  managed: true
-  status: active

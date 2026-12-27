@@ -363,3 +363,122 @@
   figures relayed in the ticket. Gate 1A 0/2, Chapter 1 not ready,
   device/visual `NOT RUN`.
 - Review: independent QC pending (maker never self-QC).
+
+## 2026-12-27 — Ch.1 code/QA non-art slice (candidate, independent QC owed)
+- Completed: HUD/input dash-lock repair (Elyra input lock cancels dash +
+  drops buffer under dialogue/journal; interact/form-switch buffered not
+  fired mid-dash; hitstop extends existing buffer expiry; respawn clears
+  dash state; TouchControls HUD excluded rects so VOL/JOURNAL taps never
+  start the stick); journal/codex UI hooks (scripts/ui/journal_codex.gd
+  read-only entries, locked text never exposed, HUD JOURNAL button/panel,
+  main-quest place+person+reason); chapter increment (ch1_close -> 2 via
+  SaveGame.advance_chapter, legacy close-flag saves validate to 2, choice
+  sets one-step/integral only, Second Bowl objective retired in Ch.2+);
+  bounded streaming adoption (scripts/streaming_coordinator.gd wires
+  ResourceStreaming decisions + delta mirror into Main at 4 Hz; no
+  threaded load/free of resident West world — Q-12 device leg NOT RUN);
+  bounded main.gd extraction (telegraph token pool ->
+  scripts/telegraph_pool.gd, Main delegates, contract unchanged);
+  save pin (SaveGame.PINNED_IDS exact IDs incl. dawnbrand_arc).
+- Validation: import PASS; Autowork 198 tests / 4094 passing / 8 failing
+  asserts — all 8 in parallel test_world_assembly.gd (disjoint scope,
+  not this slice; baseline before slice 179/4004/0, this slice +10 tests
+  all passing); autotest PASS; headless run 180 PASS. Visual/device/
+  BUILT NOT RUN. Gate 1A 0/2, Chapter 1 not ready, no publish.
+
+## 2026-12-27 — FIX cycle D: audio wiring + journal capture + Q-12 bound
+- Completed: normalized audio pack installed over `assets/audio/`
+  (111/111 hash-verified vs audit MANIFEST; loops -18 LUFS/OGG q6,
+  SFX tier peaks + de-click, close stem repaired — second half now
+  -20.6 dB mean, was digital silence); `.import loop=true` x13;
+  REGISTRY loop filenames corrected .wav->.ogg x13; all 111 files in
+  cue map (68 previously unwired, telegraphs first: 4 enemy families
+  x5, boss telegraph/slam/sweep/stagger/rise/defeat, death, repair,
+  sanctuary, gate, dirt/ford/wood steps, close stem, 5 ambience);
+  master limiter ceiling -1 dB, Ambience bus -5 dB, combat stem
+  -6 dB layer, hum/pool -8 dB total, tier-1 priority duck -5 dB/0.7 s
+  (telegraphs/player-hurt/death, stacks with dialogue -8 dB);
+  main.gd call sites (enemy/boss telegraph+strike+hit+defeat, Elyra
+  hurt/heavy/low-HP/death/dash/footsteps/form/repair/skid, sanctuary
+  heal/secured/save, dialogue choice, journal open/close, Dawnbrand
+  ready/unlock, pot pickup, road-ruins ambience). Wired-but-uncalled
+  (no zone/mechanic yet, honest): rusher/shield/swarm families,
+  aldenmere/interior ambience, corruption-pool/sanctuary-hum loops
+  (single ambience channel), gate_resonance_denied, repair_start/
+  denied, sanctuary menu open/close, blade_finisher, weakness/resist/
+  shield_block/stagger_break, landing, level_up (ch1_close only).
+- Journal visual capture internal PASS (real Blazium/Xvfb 1280x720,
+  `.qc/journal.png`, seeded unlocks, panel readable/scrollable; NOT
+  sent to Neonyne). Capture tool: `tools/capture_journal.gd`.
+- Streaming Q-12 bounded honest: coordinator decision loop + delta
+  mirror already in Main; added coordinator Autowork test. Still NO
+  threaded load/free, seam hitch or device residency proof — Q-12
+  device leg NOT RUN / FAIL stands for exit purposes.
+- Validation: import PASS; Autowork 204 tests / 5027 passing asserts
+  / 0 failing; autotest PASS. Listening verdict, phone speaker,
+  device, BUILT/APK NOT RUN. No publish. Gate 1A/Ch1 unchanged.
+
+## 2026-12-27 — Integrator final cycle (wiring fixes + full proof)
+- Completed: Elyra 16-dir body + separate white-shard AnimatedSprite2D
+  wired in `scripts/elyra.gd` (idle/walk/run/dash/attack/hurt x 16 dirs,
+  foot pivot, hurt/iframe tint) — before this Elyra drew nothing in Main
+  (legacy `elyra_atlas_16dir.png` absent). Enemy/boss candidate sprites
+  (`enemy_remnant_soldier`, `boss_corrupted_remnant`), Nia/Maren/Alba
+  static candidate bodies via CastCatalog (1-frame idle, honest),
+  HUD + dialogue candidate portraits (`assets/ui/portraits/`, 256px),
+  Dawnbrand LOCKED label clipping fixed. Tests updated/added
+  (Elyra in-game wiring, cast catalogue, portrait overlay, HUD).
+- Validation (Blazium 0.9.149.release): import PASS; Autowork 205 tests
+  / 5038 passing asserts / 0 failing (34 orphans); autotest 32/32 PASS;
+  world-check 39/39 PASS (manifest ids 685 day677/normal266/emissive272,
+  placed 128, missing 0, hand lights 6, cells 1723, top_share 0.19);
+  greybox 17/17 PASS; runtime 180 PASS. BUILT/APK NOT RUN this cycle;
+  DEVICE NOT RUN; listening/playtest/independent QC NOT RUN.
+- Assets: Ch.1 list 116/116 ids present in project (1155 PNGs incl.
+  variants; ground339 buildings115 props145 vegetation116 cast85
+  enemies27 vfx32 ui~252 elyra54); variations/out 120 PNGs not all
+  integrated; 65 duplicate-content groups in project PNGs (mostly
+  `_day` aliases) — dedupe ticket owed. All candidate; strictly-final 0.
+- Visual (internal real-renderer Xvfb captures `.qc/integrator_final/`,
+  inspected, NOT sent to Neonyne): village day/night, UI kit, journal
+  (seeded 8, readable), Elyra/NPC/boss anchors. Defects: ground reads
+  as large flat checker diamonds; black zigzag void east of Briarford;
+  purple corruption in/near Briarford plaza (canon: never in plaza);
+  corruption pools rectangular carpets; night thatch emissive blowout;
+  greybox world labels visible and overlapping (Second Bowl points);
+  main HUD plain dark plate vs navy/gold UI-kit candidate (kit not
+  integrated); Elyra dark/small at spawn, animation transform-derived;
+  NPCs static; boss label behind HUD at anchor framing.
+- Review: integrator self-check only; independent QC owed (maker never
+  self-QC). Gate 1A 0/2, Chapter 1 NOT ready, no publish/push/APK.
+- Next: ground material/transition rework, plaza corruption removal,
+  camera/void bounds, label cleanup, UI-kit integration decision,
+  independent QC + full playthrough, device proof (Neonyne gate).
+
+## 2026-12-27 — Studio tiles cycle (SpriteTerrain ground, all materials)
+- SpriteTerrain v0.4.0 (MIT, Neonyne approved run) own tests PASS
+  (ALL_V9_CORE_CLI_MCP_TESTS_PASSED, template blob47 PASS). CLI has
+  no auto-seamless input mode; documented half-shift cosine feather
+  implemented in builder script
+  (your_files/ch1-assets/ground/sprite-terrain/build_sprite_terrain_tiles.py).
+- Seamless detail now covers all 16 WestLayout materials in
+  SEAMLESS_DETAIL (west_world.gd), sampled over macro field;
+  west_macro_ground.png rebaked. Seam ratios ≤1.14 (rule ≤1.5),
+  hash-check PASS, duplicate aliases removed from project.
+- Level: plaza ellipse corruption-free by construction + ash
+  ecotone buffer + lobed pools + east grass apron pinned in
+  west_layout.gd validate_layout(); world prompt labels
+  nearest-only in main.gd. 3 new Autowork tests.
+- Validation: import PASS, autotest PASS, playthrough 52/52 PASS,
+  world-check PASS (43/43 pre-removal; WORLD PASS after),
+  Autowork 215 tests / 6110 asserts / 0 failing. Real-renderer
+  captures .qc/tiles_cycle/ + .qc/tiles_cycle2/: checker diamonds
+  largely gone, cobble/grass texture reads; flat tan/grey macro
+  zones remain the main ground defect; Elyra v2 visible, right
+  scale, shards separate but small. Placed world assets removed
+  per Neonyne direction (concurrent), so cycle2 captures are
+  ground-only by design.
+- NOT RUN: device/FPS/touch, listening, Neonyne playtest/look
+  verdict. Gate 1A 0/2, Chapter 1 NOT ready. No publish/push/APK.
+- Next: macro zone value/texture unification, shard readability,
+  NPC prompt arbiter, device proof on Neonyne go.

@@ -25,6 +25,9 @@ extends CanvasLayer
 ## exist today; other speakers resolve once their art lands. Panel sits
 ## inside the display safe area and re-lays-out on resize. The
 ## typewriter _process runs only while a line is still revealing.
+## Surfaces are navy/gold UI-kit textures via UiKit (candidate kit,
+## independent QC pending): parchment dialogue panel with dark ink
+## text, navy nameplate, kit buttons; no plain flat plate.
 
 signal dialogue_started(sequence_id: String)
 signal line_shown(line_id: String, speaker: String)
@@ -144,6 +147,8 @@ func portrait_path_for(speaker: String, expression: String = "neutral") -> Strin
 					and String(mapped.get(key, "")) != "":
 				return _normalise_path(String(mapped[key]))
 	for candidate: String in [
+			"res://assets/ui/portraits/portrait_%s.png" % speaker,
+			"res://assets/ui/ui_portrait_%s.png" % speaker,
 			"res://assets/ui/portrait_%s.png" % speaker,
 			"res://assets/ui/%s_portrait_%s.png" % [speaker, expr],
 			"res://assets/ui/%s_portrait_neutral.png" % speaker]:
@@ -395,6 +400,7 @@ func _show(line: Dictionary) -> void:
 			btn.text = String(opt.get("text", ""))
 			btn.custom_minimum_size = Vector2(0.0, _dp_units(64.0))
 			btn.add_theme_font_size_override("font_size", 24)
+			UiKit.style_button(btn)
 			btn.pressed.connect(_on_choice.bind(line, opt))
 			_choice_box.add_child(btn)
 			if _choice_box.get_child_count() == 1:
@@ -402,15 +408,18 @@ func _show(line: Dictionary) -> void:
 				(func() -> void:
 					if first.is_inside_tree():
 						first.grab_focus()).call_deferred()
+		_layout_panel() # panel grows so choices never overflow it
 		line_shown.emit(current_line_id(), "choice")
 		return
 	var speaker := String(line.get("speaker", "stage"))
 	_apply_portrait(line)
 	_speaker_label.text = String(SPEAKER_NAMES.get(speaker, speaker))
+	_speaker_label.visible = _speaker_label.text != ""
+	_layout_panel()
 	_text_label.text = String(line.get("text", ""))
-	# Stage directions read as narration: italic-look via dimmer colour.
+	# Stage directions read as narration: dimmer ink on parchment.
 	_text_label.add_theme_color_override("font_color",
-		Color(0.82, 0.80, 0.90) if speaker == "stage" else Color.WHITE)
+		UiKit.INK_MUTED if speaker == "stage" else UiKit.INK)
 	_revealed = 0.0
 	_text_label.visible_characters = 0
 	set_process(true)
@@ -465,13 +474,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.05, 0.04, 0.10, 0.92)
-	box.border_color = Color(1.0, 0.78, 0.28)
-	box.set_border_width_all(2)
-	box.set_corner_radius_all(10)
-	box.set_content_margin_all(20.0)
-	_panel.add_theme_stylebox_override("panel", box)
+	_panel.add_theme_stylebox_override("panel",
+		UiKit.panel_style(&"dialogue", 28.0))
 	add_child(_panel)
 
 	var hbox := HBoxContainer.new()
@@ -479,13 +483,8 @@ func _build_ui() -> void:
 	_panel.add_child(hbox)
 
 	_portrait_frame = PanelContainer.new()
-	var frame_box := StyleBoxFlat.new()
-	frame_box.bg_color = Color(0.08, 0.06, 0.14, 0.95)
-	frame_box.border_color = Color(1.0, 0.78, 0.28, 0.9)
-	frame_box.set_border_width_all(2)
-	frame_box.set_corner_radius_all(8)
-	frame_box.set_content_margin_all(6.0)
-	_portrait_frame.add_theme_stylebox_override("panel", frame_box)
+	_portrait_frame.add_theme_stylebox_override("panel",
+		UiKit.panel_style(&"portrait", 8.0))
 	_portrait_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_portrait_frame.visible = false
 	hbox.add_child(_portrait_frame)
@@ -504,17 +503,24 @@ func _build_ui() -> void:
 
 	var top := HBoxContainer.new()
 	vbox.add_child(top)
-	_speaker_label = _make_label(24, Color(1.0, 0.85, 0.45))
-	_speaker_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_speaker_label = _make_label(24, UiKit.GOLD)
+	UiKit.style_nameplate(_speaker_label)
+	_speaker_label.custom_minimum_size = Vector2(220.0, 44.0)
+	_speaker_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	top.add_child(_speaker_label)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_child(spacer)
 	_skip_button = Button.new()
 	_skip_button.text = "Skip ▸▸"
-	_skip_button.custom_minimum_size = Vector2(_dp_units(96.0), _dp_units(64.0))
+	_skip_button.custom_minimum_size = Vector2(_dp_units(120.0), _dp_units(64.0))
 	_skip_button.add_theme_font_size_override("font_size", 22)
+	UiKit.style_button(_skip_button, "secondary")
 	_skip_button.pressed.connect(skip)
 	top.add_child(_skip_button)
 
-	_text_label = _make_label(27, Color.WHITE)
+	_text_label = _make_label(27, UiKit.INK)
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vbox.add_child(_text_label)
@@ -523,7 +529,7 @@ func _build_ui() -> void:
 	_choice_box.add_theme_constant_override("separation", 8)
 	vbox.add_child(_choice_box)
 
-	_hint_label = _make_label(18, Color(0.75, 0.72, 0.85))
+	_hint_label = _make_label(18, UiKit.INK_MUTED)
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	vbox.add_child(_hint_label)
 	if is_inside_tree():
@@ -556,15 +562,32 @@ func _layout_panel() -> void:
 	var safe := _safe_rect_units(view,
 		Vector2(DisplayServer.window_get_size()),
 		DisplayServer.get_display_safe_area())
-	_panel.offset_left = safe.position.x + 48.0
-	_panel.offset_right = -(view.x - (safe.position.x + safe.size.x) + 48.0)
+	var margin_x := minf(48.0, safe.size.x * 0.04)
+	_panel.offset_left = safe.position.x + margin_x
+	_panel.offset_right = -(view.x - (safe.position.x + safe.size.x) + margin_x)
 	_panel.offset_bottom = -(view.y - (safe.position.y + safe.size.y) + 36.0)
-	_panel.offset_top = _panel.offset_bottom - 220.0
+	_panel.offset_top = _panel.offset_bottom - panel_height(
+		_choice_box.get_child_count() if _choice_box != null else 0,
+		_dp_units(64.0), safe.size.y - 72.0)
 	if _skip_button != null:
-		_skip_button.custom_minimum_size = Vector2(_dp_units(96.0), _dp_units(64.0))
+		_skip_button.custom_minimum_size = Vector2(_dp_units(120.0), _dp_units(64.0))
 	if _choice_box != null:
 		for child: Node in _choice_box.get_children():
 			(child as Button).custom_minimum_size.y = _dp_units(64.0)
+
+
+## Panel height for a choice count. Pure/static for Autowork: base
+## line height, or top row + every >=64dp choice + hint + content
+## margins, clamped to the safe height so choices never overflow
+## the panel or the screen.
+static func panel_height(choices: int, choice_h: float,
+		max_h: float) -> float:
+	var needed := 220.0
+	if choices > 0:
+		needed = 28.0 * 2.0 + maxf(choice_h, 44.0) + 6.0 \
+			+ float(choices) * choice_h \
+			+ float(maxi(choices - 1, 0)) * 8.0 + 6.0 + 26.0
+	return clampf(needed, 160.0, maxf(max_h, 160.0))
 
 
 static func _safe_rect_units(view: Vector2, window_px: Vector2,
