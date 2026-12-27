@@ -7,7 +7,7 @@
 ## Authority
 - User explicit instruction > skills > defaults. Canon: docs/gdd-canon.md; roadmap: docs/06_ROADMAP_AND_ACCEPTANCE.md.
 - Neonyne directs the game and retains only owner gates: subjective verdict/locked canon or scope changes, paid spend, destructive deletion, releases/publication/APK send, and stop/resume.
-- Coordinator owns routine plans, tasks, team composition, delegation, parallelism, reviews, fixes, integration, source branch and draft PR delivery. No ticket-by-ticket approval for work already within the approved roadmap/canon/budget.
+- Coordinator owns routine plans, tasks, team composition, delegation, parallelism, reviews, fixes, integration and local checkpoints. No ticket-by-ticket approval for work already within the approved roadmap/canon/budget. The local Eclipsia working copy is authoritative.
 
 ## Autonomous agent runtime
 - Muse Code is the primary agent runtime. Load .agents/skills/eclipsia-autonomous-studio/SKILL.md for substantial work.
@@ -21,13 +21,12 @@
 - Execute dependency-ready work derived from approved roadmap, canon, budget and technical constraints without per-ticket approval.
 - Complete the full cycle: discover → plan → challenge → build → test → independent review → repair/retest → integrate → improve → report.
 - Automatically scan for whole-game improvements every substantial cycle: ground/terrain, natural transitions, watersheds, roads, city/settlement morphology, districts, landmarks, verticality, vegetation, POIs, traversal, encounter flow, pixel art, gameplay, UX, performance, audio, story, tools and skills.
-- After relevant validators, independent review and redacted Gitleaks scan pass, automatically push a dedicated feature branch and open a draft PR. Never push to or merge into main. No auto-merge.
-- If gh authentication or Gitleaks is unavailable, retain the local branch and report the blocker.
+- Ordinary development never fetches/pushes GitHub or opens PRs. After a major milestone completes, run tools/muse/mirror-milestone.sh to validate, Gitleaks-scan and mirror the local source snapshot/tag; optionally attach a signed APK and SHA-256 to an unpublished draft release. Never force-push or publish the draft without explicit owner go.
 
 ## Skills and apps
 - Process skill first: game_making_workflow. Domain skills: eclipsia_game_dev, level_design, unity_android_game_builds. Read only the routed references needed.
 - Auto-merge clearly useful missing skills only after licence/fit/capability review; merge gaps in original wording, not whole overlapping skills. Preserve one canonical rule owner.
-- Tool inventory and installation recipes: tools/APPS.md. Muse Code and GitHub CLI are required for automatic source PR delivery; do not place credentials in the repository.
+- Tool inventory and installation recipes: tools/APPS.md. Muse Code is the local development runtime. GitHub CLI and Gitleaks are used only by the explicit milestone mirror workflow; do not place credentials in the repository.
 
 ## Visual-art invariant
 - Eclipsia production art is pure 2D isometric pixel art, authored directly on the approved pixel grid. No 3D runtime assets, 3D renders, bakes, or 3D-to-sprite workflows. Blender is reference-only and optional.
