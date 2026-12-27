@@ -60,14 +60,15 @@ playtest or publish permission. Brainstorming is not a build go-ahead,
 and "stop / don't build" stops work at once. Framework V2 building is
 authorised (Neonyne, 2026-12-26) until Neonyne stops it.
 
-**GitHub source vs publish gate:** completed in-scope work is delivered
-automatically on a dedicated feature branch with a draft PR after relevant
-tests/validators, independent review, `git diff --check`, and a redacted
-Gitleaks scan. Never push directly to or merge into `main`. If GitHub CLI,
-authentication or network is unavailable, keep the local branch and report
-the blocker. GitHub Releases, stores, outreach, APK publication or sending
-still need Neonyne's explicit go for that channel/build, every time.
-Label local branch, PR, merged source and published build honestly.
+**Local development vs GitHub mirror:** Muse works in the local Eclipsia
+Unity project and local Git working copy. Local source, assets, commits,
+tests and progress are authoritative; ordinary development never fetches,
+pushes, creates PRs or treats GitHub as the workspace. Mirror only a
+completed major milestone with `tools/muse/mirror-milestone.sh`, after
+local validation and a redacted Gitleaks audit. A signed APK may be added
+to an unpublished draft release with a SHA-256 checksum. No routine
+uploads; draft/public release or APK sending outside the milestone archive
+still needs Neonyne's explicit go.
 
 **Source of truth, in order:** Neonyne's latest explicit decisions,
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs
