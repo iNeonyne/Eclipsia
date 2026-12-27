@@ -175,6 +175,8 @@ All final visual assets are authored directly as 2D pixel artwork. No 3D runtime
 
 Follow `docs/PIXEL_ART_PRODUCTION_BIBLE.md` for detailed pixel craft, materials, VFX, and visual acceptance; follow the Blazium pipeline documentation for import/rendering. Unity/Godot-specific material and proof is reference/history only; Blazium proof must be earned in the current engine.
 
+Follow **docs/docs/ASSET_FILE_FORMATS_AND_EXPORT.md** for source/export formats, PNG and audio rules, sprite-sheet metadata, manifest fields, and pre-integration validation. It supplements this bible; it does not override the art, palette, 256 PPU, or final-asset gates.
+
 Silhouettes must read at actual gameplay scale on the POCO X6 Pro 5G with HUD and touch controls present. Strong contrast; elements must not blend together. Backgrounds sit in a narrower value/saturation range than characters. Colour never carries critical information alone (pair shape/icon/motion/label); gameplay-critical shapes keep ≥3:1 local value contrast.
 
 Concept picture/example first, then consistency/QC approval, then batch. Greybox first for maps: assets fit the proven greybox (layout, collision, sorting, camera), never before it; no random prop scatter.
