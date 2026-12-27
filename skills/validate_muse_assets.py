@@ -16,6 +16,7 @@ MIRROR = ROOT / "tools/muse/mirror-milestone.sh"
 AUTOPILOT = ROOT / "tools/muse/install-autopilot.sh"
 AUTOPILOT_DOC = ROOT / "tools/muse/AUTOPILOT.md"
 DOC = ROOT / "docs/MUSE_AUTONOMOUS_STUDIO.md"
+AGENTS_DOC = ROOT / "AGENTS.md"
 
 errors: list[str] = []
 
@@ -144,6 +145,14 @@ try:
             fail(f"Muse documentation missing capacity fact: {phrase}")
 except OSError as exc:
     fail(f"cannot read Muse documentation: {exc}")
+
+try:
+    project_rules = AGENTS_DOC.read_text(encoding="utf-8")
+    for phrase in ("Ordinary development never fetches/pushes GitHub", "launcher explicitly requests 64", "required signed APK"):
+        if phrase.casefold() not in project_rules.casefold():
+            fail(f"AGENTS.md missing local-first studio rule: {phrase}")
+except OSError as exc:
+    fail(f"cannot read AGENTS.md: {exc}")
 
 for error in errors:
     print(f"ERROR: {error}")
