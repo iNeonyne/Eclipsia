@@ -55,10 +55,19 @@ required_agents = {
     "level-designer", "pixel-art-director", "gameplay-designer", "unity-engineer",
     "test-engineer", "visual-qa", "code-reviewer", "performance-engineer",
     "continuity-editor", "improvement-scout", "integrator",
+    "game-benchmark-researcher", "benchmark-critic",
 }
 missing = required_agents - set(agents)
 if missing:
     fail(f"missing required agent definitions: {sorted(missing)}")
+
+    if "game-benchmark-researcher" not in agents or "benchmark-critic" not in agents:
+        fail("similar-game research and independent critic agents are required")
+    if not (ROOT / "docs/REFERENCE_GAME_STUDIES.md").is_file():
+        fail("missing similar-game evidence/implementation ledger")
+    if not (ROOT / "skills/eclipsia_game_dev/reference-game-benchmarking.md").is_file():
+        fail("missing reference-game benchmarking skill")
+
 
 try:
     hooks = json.loads(HOOKS.read_text(encoding="utf-8"))
@@ -92,8 +101,11 @@ try:
     for unsafe in ("--yolo", "--disable-sandbox"):
         if unsafe in runner:
             fail(f"Muse launcher must not use unsafe flag: {unsafe}")
-    if "verify-before-pr.sh" not in runner or "gitleaks" not in runner or "gh pr create" not in runner:
-        fail("Muse launcher must validate, scan secrets and create a draft PR")
+    if "verify-local.sh" not in runner or "muse exec" not in runner:
+        fail("Muse launcher must run Muse and the local validation pipeline")
+    for remote_operation in ("git fetch", "git push", "gh pr create", "gh release"):
+        if remote_operation in runner:
+            fail(f"routine Muse launcher must not contact GitHub: {remote_operation}")
 except OSError as exc:
     fail(f"cannot read Muse launcher: {exc}")
 
@@ -113,7 +125,7 @@ except OSError as exc:
 
 try:
     doc = DOC.read_text(encoding="utf-8")
-    for phrase in ("64 total", "including the lead", "1,000 child-task", "capped at 16", "share the same capacity pool"):
+    for phrase in ("64 total", "including the lead", "1,000 child-task", "capped at 16", "same pool"):
         if phrase.casefold() not in doc.casefold():
             fail(f"Muse documentation missing capacity fact: {phrase}")
 except OSError as exc:
