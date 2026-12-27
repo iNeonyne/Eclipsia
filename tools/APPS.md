@@ -1,11 +1,12 @@
 # Free apps for Eclipsia (agents-only)
 
-## Autonomous agent and GitHub tools
+## Autonomous development and milestone archive tools
 
 | App | Licence / cost | Purpose | Setup |
 |---|---|---|---|
-| Muse Code (Meta) | CLI is free to install; model access follows the signed-in account/API plan and usage limits | Primary coding-agent runtime, custom agents, subagents, Workflows, skills and headless automation | Linux/macOS: curl -fsSL https://dev.meta.ai/install.sh | bash; run muse once to authenticate |
-| GitHub CLI (gh) | MIT, free | Host-side feature-branch push and draft PR creation after Muse exits and local checks pass | Install from https://cli.github.com/; run gh auth login once |
+| Muse Code (Meta) | CLI is free to install; model access follows the signed-in account/API plan and usage limits | Primary local coding-agent runtime, custom agents, subagents, Workflows, skills and headless automation | Linux/macOS: curl -fsSL https://dev.meta.ai/install.sh | bash; run muse once to authenticate |
+| GitHub CLI (gh) | MIT, free | Used only by the explicit milestone mirror script to push a source snapshot and upload an APK/checksum to an unpublished draft release | Install from https://cli.github.com/; run gh auth login before milestone mirroring |
+| Gitleaks | MIT, free | Redacted secret scan before milestone source/APK archive mirroring; no routine scans/pushes on each ticket | Existing portable binary in tools/bin/gitleaks; verify with tools/APPS.md recipe |
 
 Muse Workflows are part of Muse Code, not a separate app. Built-in observers
 (skill recall, memory recall, goal tracking and verification) are enabled by
