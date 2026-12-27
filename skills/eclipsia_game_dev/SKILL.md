@@ -58,11 +58,14 @@ playtest or publish permission. Brainstorming is not a build go-ahead,
 and "stop / don't build" stops work at once. Framework V2 building is
 authorised (Neonyne, 2026-12-26) until Neonyne stops it.
 
-**GitHub source vs publish gate:** hourly auto-upload is OFF
-(Neonyne, 2026-12-26, superseding the earlier hourly rule). Manual big
-upload of source to `iNeonyne/Eclipsia` only when Neonyne asks, after a
-secret audit. Publishing/releasing/sending an APK needs Neonyne's explicit
-go for that build, every time. Label published vs local honestly.
+**GitHub source vs publish gate:** completed in-scope work is delivered
+automatically on a dedicated feature branch with a draft PR after relevant
+tests/validators, independent review, `git diff --check`, and a redacted
+Gitleaks scan. Never push directly to or merge into `main`. If GitHub CLI,
+authentication or network is unavailable, keep the local branch and report
+the blocker. GitHub Releases, stores, outreach, APK publication or sending
+still need Neonyne's explicit go for that channel/build, every time.
+Label local branch, PR, merged source and published build honestly.
 
 **Source of truth, in order:** Neonyne's latest explicit decisions,
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs
