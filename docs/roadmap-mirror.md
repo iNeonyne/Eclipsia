@@ -178,11 +178,12 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   superseded history. The C production sheet is a candidate pending
   independent QC/playtest/device proof, not final; the legacy v3
   48-frame idle/walk sheet is a replaced set, not current.
-- **GitHub source delivery:** approved in-scope work is pushed to a
-  dedicated feature branch and opened as a draft PR after independent
-  review, relevant checks and a redacted Gitleaks scan. No direct push
-  to or automatic merge into `main`. **No release/APK publication or
-  send** — every release channel/build still needs Neonyne's explicit go.
+- **GitHub mirror:** local development is authoritative. Source is
+  mirrored only after a completed major milestone using
+  `tools/muse/mirror-milestone.sh`, after local validation and redacted
+  Gitleaks scans. A signed APK may be attached to an unpublished draft
+  release with SHA-256. No per-ticket uploads; do not publish the draft
+  without Neonyne's explicit release go.
 - **Building authorisation scope (current, supersedes every
   "building stopped / remains stopped / held" line below, which are
   pre-Framework-V2 history):** Framework V2 building is authorised and
