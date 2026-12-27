@@ -21,7 +21,7 @@ fi
 AGENTS_FILE="$ROOT/tools/muse/agents.json"
 PROMPT_TEMPLATE="$ROOT/tools/muse/STUDIO_PROMPT.md"
 VERIFY="$ROOT/tools/muse/verify-before-pr.sh"
-if [[ ! -s "$AGENTS_FILE" || ! -s "$PROMPT_TEMPLATE" || ! -x "$VERIFY" ]]; then
+if [[ ! -s "$AGENTS_FILE" || ! -s "$PROMPT_TEMPLATE" || ! -s "$VERIFY" ]]; then
   echo "Muse studio files are incomplete. Re-check the repository checkout." >&2
   exit 2
 fi
@@ -148,7 +148,7 @@ if [[ -z "$(git status --porcelain --untracked-files=all)" ]]; then
 fi
 
 echo "Running pre-PR validation..."
-"$VERIFY" 2>&1 | tee "$VALIDATION_LOG"
+bash "$VERIFY" 2>&1 | tee "$VALIDATION_LOG"
 
 echo "Staging and checking repository changes..."
 git add -A
