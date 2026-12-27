@@ -1,61 +1,90 @@
 # Eclipsia autonomous studio — Muse Code
 
-## Purpose
-Muse Code is the primary agent runtime for Eclipsia. The studio coordinator plans and executes approved in-scope work; specialist agents research, design, implement, test, review and improve in parallel where dependencies permit. This adapts the canonical team policy in skills/game_making_workflow/; it does not replace project canon or domain skills.
+## What this provides
 
-## Start here
-1. Install and authenticate Muse Code using Meta's official documentation: https://dev.meta.ai/docs/muse-code
-2. Open the Eclipsia repository and trust the project only after inspecting its scripts and hooks.
-3. Run muse skills list and confirm eclipsia-autonomous-studio is discovered from .agents/skills/.
-4. Validate the role definitions with python3 -m json.tool tools/muse/agents.json and bash -n tools/muse/run-studio.sh.
-5. Run: tools/muse/run-studio.sh "Audit the current milestone and continue all approved in-scope work".
+Muse Code is Eclipsia's primary coding-agent runtime. The lead plans work, delegates to task-selected specialists, tests, requests independent review, repairs defects, integrates and runs a whole-game improvement scan. Approved roadmap work proceeds without per-ticket permission.
 
-The launcher passes tools/muse/agents.json on every headless run, because Muse agent definitions are supplied per run rather than persisted globally. It requests execution capacity 64 by default; override with MUSE_EXECUTION_CAPACITY=8 or another value from 1–64. Active concurrency is still constrained by model, effort, account, CPU and runtime.
+## Install and authenticate
 
-## Team design
-The named agents in tools/muse/agents.json are selectable specialists, not a mandatory fixed-size roster. The lead assigns only roles needed for the dependency graph:
-- Planning/research: studio-planner, research-scout.
-- Design: level-designer, pixel-art-director, gameplay-designer.
-- Implementation: unity-engineer.
-- Verification: test-engineer, visual-qa, code-reviewer, performance-engineer, continuity-editor.
-- Continuous improvement: improvement-scout.
-- Integration/reporting: integrator.
+On Linux/macOS:
 
-A worker can further delegate independent subtasks when it materially helps. Every child needs a bounded deliverable, file ownership, acceptance and evidence. Parallel writers must use isolated worktrees. Reviewers and testers are independent from makers.
+    curl -fsSL https://dev.meta.ai/install.sh | bash
+    muse --version
+    cd /path/to/Eclipsia
+    muse
 
-## Actual concurrency limits
-"Unlimited subagents" is not a literal runtime capability. Eclipsia imposes no arbitrary team-size or hierarchy-depth policy: it can create as many useful task agents as Muse can support, queueing excess work. Meta's current Muse documentation states:
-- Workflows can create up to 1,000 child tasks over one workflow's lifetime.
-- Active workflow-child concurrency is CPU-derived and capped at 16.
-- Direct subagent concurrency depends on model/effort and can be configured up to 64; default capacity is lower.
-- Some workflow features depend on the installed build and rollout.
+On first run, trust the Eclipsia workspace and authenticate with the account or API-key flow you use for Muse. Model usage/quota follows that account; installing the CLI does not mean model inference is unlimited.
 
-These are Muse platform limits, not project-imposed caps. Check current official custom agents, workflows and extending/automation documentation before changing runtime settings:
-https://dev.meta.ai/docs/muse-code/agents
-https://dev.meta.ai/docs/muse-code/workflows
-https://dev.meta.ai/docs/muse-code/extending
+Install GitHub CLI for automatic PR delivery:
 
-## Automatic work loop
-The coordinator must not merely write a plan and stop. For a substantial task it should:
-1. Inspect repo state, canon, roadmap, progress, open defects, tests and screenshots.
-2. Plan and independently challenge a dependency-aware task graph.
-3. Start all ready independent tasks in isolated worktrees.
-4. Test changes with the narrowest relevant validators first.
-5. Run independent code, visual, level, narrative or performance review as applicable.
-6. Route findings back to the maker; repair, retest and re-review.
-7. Integrate reviewed work and run integrated validation on the frozen revision.
-8. Run the continuous-improvement scan, including whole-scene/world improvements.
-9. Update roadmap/progress and deliver one evidence-backed digest.
+    # Install from https://cli.github.com/
+    gh auth login
+    gh auth status
 
-For a new level, inspect macro-to-micro: region silhouette, terrain and watersheds, ground/ecotones, roads, water, settlement/city morphology, landmarks, verticality, vegetation, POIs, route readability, encounter spaces, collision, sorting and streaming seams. Do not treat ground texture as the entire level.
+Install/use Gitleaks as documented in tools/APPS.md. The launcher refuses automatic source delivery when GitHub CLI authentication or Gitleaks is missing. No credentials belong in this repository.
 
-## Automation boundaries
-Automatic inside approved scope: research, planning, ticket creation, task splitting, role assignment, implementation, local commits, tests, review loops, documentation/progress updates and improvement proposals.
+## Run
 
-Still owner-gated: locked canon or identity changes, subjective final look/feel verdicts, scope expansion, paid spend, destructive deletion, publishing/releases, sending APKs, and resuming after a stop. Never commit secrets or paid assets. Never convert this setup into scheduled source pushes or releases.
+From a clean checkout:
 
-## Notes
-- Muse Workflows are preferred for parallel groups and dependent stages. If unavailable, use subagents and maintain the same explicit stage gates.
-- Do not assume every worker inherits the lead's context. Include repo paths, canon, ticket scope, acceptance and evidence in each handoff.
-- Prefer fewer useful agents over spawning every named role. Agent count is a means, not a quality metric.
-- Never report PASS when a check was not run; use PASS / FAIL / BLOCKED / NOT RUN / UNVERIFIABLE.
+    tools/muse/run-studio.sh "Audit the current milestone, fix approved issues, test, review and improve"
+
+By default the launcher:
+1. Fetches the remote base branch and creates a fresh muse/studio-* feature branch.
+2. Runs Muse headlessly with the project trusted, approvals skipped, the OS sandbox retained, custom agents loaded and a bounded model-step count.
+3. Runs repository and game validators after Muse exits.
+4. Stages only repository changes, rejects build/signing artifacts, runs redacted Gitleaks scans, commits and pushes the feature branch.
+5. Opens a draft PR. It never pushes to or merges into main.
+
+Requires a clean working tree. To do local work without a push or PR:
+
+    MUSE_AUTO_PR=0 tools/muse/run-studio.sh "Your task"
+
+To tune resource and security settings:
+
+    MUSE_EXECUTION_CAPACITY=32 MUSE_MAX_MODEL_STEPS=120 MUSE_SANDBOX_NETWORK=proxy-only tools/muse/run-studio.sh "Your task"
+
+Supported variables:
+- MUSE_EXECUTION_CAPACITY: 1–64 total agents in the root direct-agent tree, including the lead. Default 64.
+- MUSE_MAX_MODEL_STEPS: model-step ceiling for a single headless run. Default 180.
+- MUSE_REASONING_EFFORT: Muse reasoning level. Default ultra.
+- MUSE_SANDBOX_NETWORK: unrestricted, proxy-only, or restricted. Default unrestricted for remote research; the OS filesystem sandbox stays enabled. Use proxy-only/restricted for tighter egress, understanding that remote research may stop for network approval or fail.
+- MUSE_AUTO_PR: default 1. Set 0 for local-only execution.
+- MUSE_BASE_BRANCH / MUSE_REMOTE: default main / origin.
+
+The launcher uses --disable-approval but deliberately does not use --yolo or --disable-sandbox. Unrestricted network grants outbound access; it does not remove workspace filesystem confinement. Review the current Muse permissions documentation before changing this posture: https://dev.meta.ai/docs/muse-code/permissions
+
+## Team and subagent limits
+
+Named specialists are in tools/muse/agents.json. They are selectable roles, not a mandatory static-size team. The lead should dispatch only useful roles and can delegate nested tasks when they are independently decomposable.
+
+Muse's documented limits are distinct:
+- Direct subagents: capacity 1–64 agents in a single root tree, including the lead. All descendants share the same capacity pool; Eclipsia defaults to 64 total.
+- Workflows: up to 1,000 child-task calls over a workflow's lifetime; active child concurrency is CPU-derived and capped at 16. Wider batches queue.
+- Workflow support varies by installed build and rollout. Enable Muse Code's Workflows setting to auto under /settings → Tools → Workflows when available. If absent, the lead must use bounded subagents and the same gates.
+
+There is no Eclipsia-imposed fixed team-size or hierarchy-depth cap. "Unlimited simultaneous agents" is not a real runtime capability, and child calls beyond direct capacity are rejected rather than becoming additional concurrent workers.
+
+## Built-in Muse observers
+
+Current Muse builds provide background observers for memory recall, skill recall, goal tracking and verification, enabled by default. The project does not duplicate these with redundant always-running agents. The named improvement-scout is a task specialist that performs the evidence-led whole-game improvement audit.
+
+## Project automation
+
+- .agents/skills/eclipsia-autonomous-studio/SKILL.md: mandatory project workflow.
+- .muse/hooks.json: read-only SessionStart workspace preflight; it does not run builds or mutate files.
+- tools/muse/STUDIO_PROMPT.md: reusable execution contract.
+- tools/muse/agents.json: specialist and generic child-agent definitions.
+- tools/muse/run-studio.sh: sandboxed headless run plus host-side validation, Gitleaks and draft PR delivery.
+- tools/muse/verify-before-pr.sh: deterministic repository and game validation.
+- skills/validate_muse_assets.py: checks definitions/hooks/runner/docs.
+
+## Improvement scope
+
+The improver must inspect whole experiences, not merely the object named in the request: region morphology, natural terrain, ground and ecotones, roads, settlements/cities, districts, landmarks, verticality, vegetation, POIs, traversal, combat spaces, camera/readability, collision/sorting, art cohesion, gameplay, performance, UX, story, audio, tools and skills. Ground improvement is the reference for evidence-based investigation, not a limit on the audit scope.
+
+## Approval boundaries
+
+Automatic: discovery, research, planning, ticket creation, role assignment, in-scope implementation, testing, independent reviews, repair loops, integration, documentation, feature-branch push and draft PR creation after checks.
+
+Still gated: changes to locked canon/identity or scope, subjective final look/feel verdicts, paid spend, destructive deletion, release/publishing/store actions, APK send, and resuming after an explicit stop. No auto-merge. No APK/release publication. A PR is proposed source, not a shipped game.
