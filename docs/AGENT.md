@@ -205,14 +205,16 @@ itself to [Confirmed] canon.
 - Directional pixel sprite parts on a rig, 16 directions for Elyra/major
   bosses; mirror only after an asymmetry audit. Shards/halo/shadow/VFX are
   separate rig/presentation layers, never baked into body frames.
-- Elyra anchors (production v3 colder/less-gold, Neonyne approved
-  2026-12-26): short white bob, half-lidded red eyes, flat mouth, muted
-  antique-gold halo/ear/belt accents only, black segmented armour dress
-  with gunmetal/silver trim, purple lining only, red eyes/gems only,
-  white floating crystal shards (separate layer). Supersedes v2, A3
-  Cloak Wanderer / porcelain mourner. Single definition: doc 04 §3 +
-  gdd-canon §26. Do not redesign without approval. Two PPU tiers
-  (48 characters/tiles/UI/VFX, 128 HD props), palette semantics,
+- Elyra anchors (C Battlefield Wanderer, hood off/down, Neonyne
+  approved 2026-12-26 after rejecting the v3 sprite): short white bob,
+  red eyes/gems, thin gold halo + round gold ear units, hood-down
+  tattered black cloak, purple scarf/lining only, black armour dress,
+  mechanical gloves/boots, white floating crystal shards (separate
+  layer). Supersedes v3 (rejected/replaced), v2, A3 and porcelain
+  mourner. Single definition: doc 04 §3 + gdd-canon §26. Do not
+  redesign without approval. Pure 2D at 256 PPU for new world-space
+  art (48/128 PPU assets are legacy migration inputs only; Sculta/
+  Blender are not the production pipeline), palette semantics,
   cast consistency, and candidate-vs-final honesty: doc 04 §§1,4–6,9.
 - **White/light presentation QA:** check every character, UI screen, and VFX
   set on white and light backgrounds as well as in-game scenes, at actual

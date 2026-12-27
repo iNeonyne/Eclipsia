@@ -48,7 +48,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 
 **Confirmed personality progression:** Beginning — cold, reserved, little understanding of emotions, distant, instinctively protective despite not understanding why. Ending — still quiet and reserved, but more expressive and emotionally human; understands relationships and loss; chooses her own purpose rather than following her original programming. The story must preserve her eventual freedom to choose her own purpose.
 
-**Confirmed appearance (production v3 colder/less-gold, Neonyne approved 2026-12-26):** short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, white floating crystal shards on a separate layer. A3/porcelain-mourner twin-tail design and v2 are superseded history. Per-character consistency is a hard rule.
+**Confirmed appearance (C Battlefield Wanderer, hood off/down — Neonyne approved 2026-12-26; v3 sprite rejected/replaced):** hood-down tattered black cloak, purple scarf/lining only, mechanical gloves/boots; short white bob, half-lidded red eyes, flat mouth, pale porcelain skin, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, mechanical gloves/legs, white floating crystal shards on a separate layer. A3/porcelain-mourner twin-tail design and v2 are superseded history. Per-character consistency is a hard rule.
 
 ### Crystal system (lore-facing summary; mechanics in Gameplay Spec)
 
@@ -614,7 +614,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
 licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity

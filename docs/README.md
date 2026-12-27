@@ -16,7 +16,9 @@ assumptions. Do not follow those parts.
   Unity 6000.3.31f1 project; repo copy `game/`). The old
   `ruinlight-demo` project was archived to recoverable trash
   `20261226-053205` on 2026-12-26 — not the production tree.
-- **Repository:** `iNeonyne/Eclipsia` (public).
+- **Repository:** `iNeonyne/Eclipsia` (public). Hourly auto-upload is OFF (Neonyne, 2026-12-26): manual big upload only when Neonyne asks, secret-audit first; publish/APK needs explicit go each time.
+- **Structure:** linear story with branches / wide-linear areas, not open world (gdd §29); streaming cells are technical loading only.
+- **Art:** pure 2D isometric pixel art, 256 PPU for new world-space art; Sculta/Blender are not the production pipeline; 48/128 PPU assets are legacy migration inputs. Strictly-final = 10 HD props; the rest is candidate until independent QC. Gate 1A not passed, Chapter 1 not done. Progress screenshots off unless Neonyne asks. Game Icon B (crystal eclipse) integrated; Unity licence currently fixed/active.
 - **Godot:** stopped. The Godot project/fork research is reference and a
   reusable-assets source only — never the production path, never a dependency
   the Unity build needs at runtime.
@@ -46,7 +48,7 @@ assumptions. Do not follow those parts.
   streaming modules are implemented in code — **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**;
   integrator wiring then landed (combat/enemy/boss/HUD wired, dash
   3.6 u / 0.32 s, buffer 200 ms, self-tests 9/9 suites, validators
-  65/65; Unity licence dead, no Play proof). Headless only. Nothing is
+  65/65; Unity licence was dead at that snapshot — since fixed/active, and Icon B crystal-eclipse integrated; no Play proof in that snapshot). Headless only. Nothing is
   POCO-proven, neither 1A-Greybox nor 1A-Production passed, no APK,
   no publish without
   Neonyne's explicit go. Difficulty presets are still open pending
@@ -170,4 +172,4 @@ in-game at phone size, and — for feel or performance claims — has POCO
 evidence. Unverified work is labelled unverified.
 
 
-**Elyra design (2026-12-26, production v3 colder/less-gold, Neonyne approved):** short white bob, half-lidded red eyes, flat mouth, muted antique-gold halo/ear/belt accents only, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, white floating crystal shards (separate layer). Supersedes v2, A3 Cloak Wanderer / porcelain mourner. Single identity definition: `docs/04_ART_ASSET_BIBLE.md` §3 + gdd-canon §26; strictly-final assets = 0, candidates are not final (doc 04 §1/§9).
+**Elyra design (approved identity, Neonyne 2026-12-26 — C Battlefield Wanderer, hood off/down; the earlier production v3 sprite was rejected and is a replaced set, not current):** short white bob, red eyes/gems, thin gold halo + round gold ear units, hood-down tattered black cloak, purple scarf/lining only, black armour dress, mechanical gloves/boots, white floating crystal shards as a separate layer. Pure 2D at 256 PPU; production candidate, not final until independent QC/playtest/device proof. Detail: doc 04 §3 + gdd-canon §26.

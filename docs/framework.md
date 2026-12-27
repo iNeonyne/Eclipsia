@@ -1,5 +1,8 @@
 # Eclipsia (formerly Ruinlight) — Game Framework
 
+> **Current direction (reconciled 2026-12-27; wins over conflicting text below, which is preserved as history):** linear story with branches / wide-linear areas, not open world (streaming cells technical only); pure 2D isometric pixel art at 256 PPU for new world-space art (Sculta/Blender not the production pipeline; 48/128 PPU legacy only); Elyra C Battlefield Wanderer hood-off is the approved identity (v3 rejected); strictly-final = 10 HD props, rest candidate until independent QC; Gate 1A not passed, Chapter 1 not done; hourly GitHub auto-upload OFF (manual big upload only when Neonyne asks, secret-audit first); progress screenshots off unless Neonyne asks; no APK/publish without explicit go; Icon B crystal-eclipse integrated; Unity licence currently fixed/active; production project `~/workspace/Eclipsia` (Framework V2).
+
+
 **Game name (Neonyne, 2026-12-26): Eclipsia** (formerly Ruinlight). Folder paths remain unchanged; skill slug renamed to `eclipsia_game_dev` 2026-12-26; repo renamed to `iNeonyne/Eclipsia` on 2026-12-26 (old `iNeonyne/Ruinlight` URL redirects; public, release v0.1.0 carried over); story canon is unchanged.
 
 Status: Canon framework, rewritten 2026-12-25

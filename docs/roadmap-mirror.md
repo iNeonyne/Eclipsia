@@ -1,9 +1,12 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
+- 2026-12-26 **QA frozen-gate prep (ticket D, docs/ledger only; no code/art/APK/publish/GitHub/delete):** truth-gate snapshot 14:56 UTC stamp `cb1fbbc8faef5a1e` (3,055 files) `run_gate.py --fast` = **RED (partial)**: validators **21/22** (sole red `validate_asset_naming` 8/9 — 10 cast256 8-dir sheets unregistered of 13 landed), benchmark **27 PASS / 10 WARN / 4 FAIL** (8-dir cast, Elyra/cast final, VFX final x4, Gate 1A/POCO), negative tests PASS, self-tests skipped in `--fast` (prior QA round 26/27, VisualKey regression; texture-memory + accessibility-text FAILs in `Eclipsia/Docs/QA-CH1-VERDICT-20261226.md`). Tree unfrozen under parallel edits — snapshot, not gate evidence. New frozen-tree procedure + ranked blockers/next tickets: `Eclipsia/Docs/GATE1A-FROZEN-TRUTH-GATE.md` (freeze protocol, stamp blind spots Docs/Maps/handoff, full-gate-only verdict, mutation spot-checks, in-engine/playtest/POCO checklist). Ledger refreshed: cast256 row added, audio **102/111 wired** (was 98), strictly-final still **10 HD props**, everything else candidate/missing. **Gate 1A (1A-Greybox + 1A-Production) not passed**; POCO proof needs Neonyne APK go.
+- 2026-12-26 **Release+improver prep (docs only, no build/publish/push/delete):** state = linear story with branches (gdd §29), pure-2D **256 PPU**, **Elyra C hood-off** candidate, **Tiled** West map (`Maps/west.tmx`); strictly-final **10 HD props**, candidates 141 city-world registry (16 integrated CityWorld256) + 16 Production256 + 18 Ch1Next256 (brief's "+12" has no matching family on disk — flagged), audio 111 clips/98 wired, VFX/cast FAIL-final, Gate 1A not passed. New: single asset ledger `Eclipsia/Docs/ASSET-STATUS-LEDGER-CH1.md` (+JSON), release plan `Eclipsia/Docs/RELEASE-PLAN-CH1.md` (package-id/keystore prepare-only, debug-console removal, licence map incl. Asset Store/DOTween exclusions, version/changelog draft, top-3 improver proposals), icon candidates A crystal+halo (recommended)/B Elyra bust/C eclipse + adaptive fg/bg/monochrome in `your_files/eclipsia-icon/` (candidate, not integrated; Unity icon slots still empty). Blockers needing Neonyne: icon pick, package-id confirm, keystore creation/backup + Asset Store EULA (gates), publish/APK go (not requested). Stale proof APK only; hourly GitHub upload stopped, nothing pushed.
+- 2026-12-26 **Elyra identity — C Battlefield Wanderer, hood off (Neonyne decision):** Neonyne rejected the v3 sprite ("Yeah no"), chose C Battlefield Wanderer with hood off, then confirmed ("Yes"). Approved identity: C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer. This supersedes production v3 colder/less-gold as the visual identity (v3 = replaced/rejected history). C production sheet is a production candidate pending independent QC/playtest/device proof — **not final**; new art pure 2D at 256 PPU. Docs updated: gdd-canon §26 (+ §2.2/front-matter pointers), handoff doc 04 §3/§4/§9/§12, roadmap doc 06 + mirror status lines. Story canon unchanged. No code/art/APK/publish/GitHub/delete in this docs ticket.
 - 2026-12-26 Neonyne verdict gate REMOVED, QC decides final: asset final promotion is now independent QC pass (checker≠maker: Consistency side-by-side + measured QC rubric + in-engine Playtest sorting/readability, device proof where applicable — touch/HUD, audio mix, VFX/combat perf, animation feel, streaming/thermal; static props/tiles owe no per-asset device proof). Neonyne informed, may reject/reopen; publish/APK/spend/delete/canon-identity remain Neonyne gates. Regrade (QC-RUBRIC §13, doc04 §1/§9, SPEC §9/E-04, eclipsia_game_dev + game_making_workflow skills/teams/art-team/orchestration/workflow-deltas updated): **HD-10 props FINAL (10 kinds incl. shrine idle/resonance/secured)** — 10/10 measured re-QC PASS, consistency contact/in-game, sorting walk-test 10/10 + Unity screenshots; **no POCO proof claimed**, Gate 1A-Production still owed/not passed. FAIL final honestly: Elyra v3 incomplete 48/109 + density gap, HD sweep/tiles/cast/enemies/boss/forms (independent re-QC/placement/single-pose), UI + audio (device proof owed), VFX all FAIL, PPU-48 env rejected, human-look concept-only. Strictly-final 0→10; Final Assets Space add is coordinator action. No publish/APK.
 - 2026-12-26 Ch1 HD PASS props integrated + HD scale standard locked: **HD props PPU128, point/no compression, foot pivot (0.5, 0.02), declared world heights vs Elyra 1.5u — wagon 3.2u, white crystal 2.4u, dead tree/grave 3.6u, signpost 2.2u, stall 3.2u, bush 1.6u, well 2.8u, Briarford house 4.0u (shrine 4.0u/tree 3.0u authored unchanged); footprint/collision/sorting unchanged for existing props, new wagon/well/bush props authored.** PASS props only per independent QC; FAIL tiles/VFX/props not integrated. Proof compile 8/8, self-tests 20/20, validators 65/65 + west_map ALL PASS, Unity screenshots your_files/ch1-hd-props-briarford-screenshot.png + ch1-hd-props-graves-screenshot.png. Gate 1A not passed; no publish/APK.
-- 2026-12-26 repair audit (PR #1, adapted): Elyra production v3 is the current approved identity; its integrated 48-frame 8-direction idle/walk sheet is a base set, not the 109-frame full-character target. Shrine runtime is the 354×512 HD sprite at 128 PPU with idle/resonance/secured state variants delivered as final-candidates (scale/alpha flicker pulse); shrine v3 animated sheets are historical/replaced. Shrine validator and E-04 docs target the HD asset + state variants. Gate 1A remains not passed; no device verdict or APK/publish.
+- 2026-12-26 repair audit (PR #1, adapted) [history — superseded by Elyra C hood-off entry above]: Elyra production v3 was then the approved identity; its integrated 48-frame 8-direction idle/walk sheet is a base set, not the 109-frame full-character target. Shrine runtime is the 354×512 HD sprite at 128 PPU with idle/resonance/secured state variants delivered as final-candidates (scale/alpha flicker pulse); shrine v3 animated sheets are historical/replaced. Shrine validator and E-04 docs target the HD asset + state variants. Gate 1A remains not passed; no device verdict or APK/publish.
 
-- 2026-12-26 Ch1 art honesty correction: **strictly-final assets = 0.** HD detailed-pixel props @ **PPU 128** integrated as final-candidates pending verdict (shrine single-sprite/no state frames, tree, Briarford house, wagon, white crystal, dead tree, signpost, stall, bush, well); Elyra **production v3 colder/less-gold** @ PPU 48 integrated (candidate, cast gate pending). PPU-48 env set Neonyne rejected ("way too bad") still renders where HD doesn't cover — candidate/rejected, NOT final. HD tiles FAIL 12/12, VFX FAIL all sets, gate/banner/column/pool/rubble/fence FAIL not integrated. UI/audio candidates conditional. Characters placeholder. Gate 1A not passed; no publish/APK/Final Assets.
+- 2026-12-26 Ch1 art honesty correction [history — superseded, strictly-final now 10 HD props]: **strictly-final assets were then 0.** HD detailed-pixel props @ **PPU 128** integrated as final-candidates pending verdict (shrine single-sprite/no state frames, tree, Briarford house, wagon, white crystal, dead tree, signpost, stall, bush, well); Elyra **production v3 colder/less-gold** @ PPU 48 integrated (candidate, cast gate pending). PPU-48 env set Neonyne rejected ("way too bad") still renders where HD doesn't cover — candidate/rejected, NOT final. HD tiles FAIL 12/12, VFX FAIL all sets, gate/banner/column/pool/rubble/fence FAIL not integrated. UI/audio candidates conditional. Characters placeholder. Gate 1A not passed; no publish/APK/Final Assets.
 > **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
 > the previous roadmap. Canonical source:
 > `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`
@@ -15,15 +18,12 @@
 > **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
 > Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
 > §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra redesign — current production v3 colder/less-gold, white crystals
-> (A3 porcelain-mourner/twin-tail concept superseded); **§27 crystal forms (Dual Blades/Sword/
-> Scythe, Neonyne 2026-12-26) is the latest canon section** and
-> supersedes the old 3-skill/no-manual-switching loadout (see Crystal
-> forms tickets below; Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
+> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra identity — approved C Battlefield Wanderer hood-off (hood-down tattered black cloak, purple scarf/lining only, white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, white shards separate; production v3 colder/less-gold rejected/superseded, A3 porcelain-mourner/twin-tail superseded); C production sheet candidate pending independent QC/playtest/device, not final; pure 2D 256 PPU; §27 crystal forms supersedes the old 3-skill/no-manual-switching loadout; §28 story polish; **§29 linear story with branches (Neonyne, 2026-12-26) is the latest canon section** and supersedes open-world design wording (Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
 > gdd §§3.3/4.3/4.5/5.7/6.1 (see STATE digest); difficulty presets are
 > still open and are not canon. Live status:
 > `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
 > open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
+- 2026-12-26 **Linear story with branches (Neonyne decision, gdd §29):** Eclipsia is not open world. One mandatory authored story spine; wide-linear chapter areas; optional branches to settlements/secrets/side quests/optional bosses/dungeons/shortcuts loop back or rejoin forward and never grant required story flags or skip beats. Streaming cells remain technical loading only. Chapter 1 spine = crater → sanctuary/Dawnbrand → resonance gate → Remnant → Briarford meal/close; Millow/Veywatch/Banner Shrine/graves/corruption are branches; Aldenmere stays a later gate. Roadmap/gates unchanged; no APK/publish.
 
 ## STATE digest (2026-12-26 — Framework V2 + Chapter 1 parallel-ticket integration (gameplay/West/dialogue/performance); neither 1A-Greybox nor 1A-Production passed)
 
@@ -163,8 +163,8 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   subagent cannot edit the Space; refresh notes in PROGRESS.
 - **Integrator wiring done (2026-12-26, next gate):** combat loop,
   enemy loop, boss and HUD wired; dash 3.6 u / 0.32 s with 200 ms input
-  buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead —
-  no Play-mode proof. Placeholder environment set: 20 sprites, labelled
+  buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead at that snapshot [history — since fixed/active; Icon B crystal-eclipse integrated] —
+  no Play-mode proof in that snapshot. Placeholder environment set: 20 sprites, labelled
   placeholder (not production art). Neither 1A-Greybox nor
   1A-Production is passed; no POCO verdict, no APK, no publish
   without Neonyne's explicit go.
@@ -173,14 +173,15 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   assets were deleted earlier that day (recoverable trash). Neither is
   the production tree; fresh art only via the Framework V2 pipeline
   (greybox → style lock → pilot → batch). Elyra's current approved
-  identity is production v3 colder/less-gold (short white bob, half-lidded
-  red eyes, black segmented armour dress, gunmetal/silver trim, purple
-  lining only, white separate crystals; gdd §26). The A3 porcelain-mourner
-  twin-tail concept is superseded history. The integrated 48-frame
-  idle/walk sheet is a base set, not the full character animation set.
+  identity is C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer (gdd §26). Production v3 colder/less-gold was
+  rejected by Neonyne; the A3 porcelain-mourner twin-tail concept is
+  superseded history. The C production sheet is a candidate pending
+  independent QC/playtest/device proof, not final; the legacy v3
+  48-frame idle/walk sheet is a replaced set, not current.
 - **GitHub:** docs, skills and Framework V2 game code uploaded to
-  `iNeonyne/Eclipsia` (2026-12-26); coordinator handles uploads
-  (hourly/after milestones, secret-audit first — Neonyne, 2026-12-26).
+  `iNeonyne/Eclipsia` (2026-12-26). **Hourly auto-upload is OFF**
+  (Neonyne, 2026-12-26, superseding the earlier hourly rule): manual
+  big upload only when Neonyne asks, secret-audit first.
   **No publish, no APK release** — publishing or sending any build
   still needs Neonyne's explicit go for that build.
 - **Building authorisation scope (current, supersedes every
@@ -188,8 +189,9 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   pre-Framework-V2 history):** Framework V2 building is authorised and
   in progress under coordinator-dispatched tickets in
   `~/workspace/Eclipsia` (greybox, combat, attack/save/sanctuary/
-  streaming, HUD, enemies, Elyra production v3 48-frame base sheet integrated
-  (8-dir idle/walk; remaining actions and cast-wide art deferred). Still needing Neonyne's explicit go each time:
+  streaming, HUD, enemies; Elyra C hood-off production sheet is a
+  candidate pending independent QC/playtest/device, not final
+  (legacy v3 sheet replaced; remaining actions and cast-wide art deferred). Still needing Neonyne's explicit go each time:
   publish/APK release or sending a build, spending, and deletions
   beyond the already-approved old-asset cleanup. A new "stop" from
   Neonyne stops building at once, as before.
@@ -319,9 +321,11 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
 
 **Current reality:** see STATE digest at top — fresh Framework V2
 project `~/workspace/Eclipsia`, greybox + mechanics built and
-integrator-proven headless (954/954 self-tests); Elyra production v3
-48-frame base sheet integrated (8-dir idle/walk), with full character
-actions and cast-wide approval still outstanding; old project/assets
+integrator-proven headless (954/954 self-tests); Elyra approved
+identity is C Battlefield Wanderer hood-off (gdd §26), its production
+sheet a candidate pending independent QC/playtest/device proof, not
+final (legacy v3 sheet replaced), with full character actions and
+cast-wide approval still outstanding; old project/assets
 deleted/archived; neither 1A-Greybox nor 1A-Production passed, no
 POCO/APK/publish. This paragraph supersedes the older pre-V2 snapshot.
 
@@ -830,13 +834,15 @@ labelled placeholder and never enters Final Assets.
 
 > Demoted 2026-12-26 (next-gate docs cleanup): Phase 2–9 arc gates are
 > **not** the roadmap anymore — C1–C12 chapter gates above are. This
-> section is kept only so its content/acceptance requirements (open
-> world, progression, art/audio completion, release plumbing,
-> post-launch) are not lost; fold each requirement into the chapter
-> gate that needs it. Do not cite phase numbers as current sequencing,
+> section is kept only so its content/acceptance requirements
+> (progression, art/audio completion, release plumbing, post-launch)
+> are not lost; fold each requirement into the chapter gate that
+> needs it. **§29 supersession:** every open-world requirement below
+> is retired as design scope — read it only as wide-linear
+> spine+branch area/streaming technique, never as open-world scope. Do not cite phase numbers as current sequencing,
 > and do not run this as a parallel plan.
 
-- **Phase 2 — Open-world foundation:** five-region Exodus-ring
+- **Phase 2 — Wide-linear region foundation (historical name: open-world foundation, superseded by gdd §29):** five-region Exodus-ring
   data/geography (West proven first): ring capitals/settlements as settled
   data (Kharum Gathering a seasonal capital-equivalent, never a permanent
   capital; Threnos unclaimed), four spoke roads + ring road with authored
@@ -858,7 +864,7 @@ labelled placeholder and never enters Final Assets.
   acceptance additions (adapted in original wording from
   `gamedev-skills-review/repo` commit `2edd54a`, Apache-2.0:
   `game-ai`, `save-systems`, `performance-optimization`): enemy AI
-  layer split proven in the open world — perception blackboard,
+  layer split proven in story areas/branches — perception blackboard,
   last-known/search (no through-wall omniscience), stuck test passing
   in every region/dungeon profile (progress-or-repath, never stuck
   forever), transition-flicker log clean, pathing respects the same
@@ -976,7 +982,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
 licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity

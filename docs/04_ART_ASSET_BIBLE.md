@@ -78,41 +78,47 @@ Never blur these, in docs, filenames, screenshots, or chat:
   Greybox first for maps: assets fit the proven greybox (layout,
   collision, sorting, camera), never before it; no random prop scatter.
 
-## 3. Elyra — visual identity (Confirmed; production v3, do not redesign)
+## 3. Elyra — visual identity (Confirmed; C Battlefield Wanderer, hood off — do not redesign)
 
-**Production v3 — colder, less gold (Neonyne approved 2026-12-26;
-gdd-canon §26). This is the single identity definition; other docs
+**C Battlefield Wanderer with hood off (Neonyne, 2026-12-26: rejected
+the v3 sprite — "Yeah no" — chose C with hood off, then "Yes";
+gdd-canon §26). This supersedes production v3 colder/less-gold as the
+visual identity. This is the single identity definition; other docs
 point here and to §26, they do not restate variants.**
 
-- Short white bob, half-lidded sharp red eyes, flat closed mouth,
-  pale porcelain skin, icy hair shading. Same face and hair silhouette
-  in every direction, expression, animation, concept, sprite, portrait.
-- Thin muted antique-gold halo circlet with red forehead gem; round
-  antique-gold ear units; gold limited to halo, ear units, and belt
-  clasp. All other trim matte gunmetal/silver-grey; no gold trails.
-  Halo/ear units **are** part of this design.
-- Black segmented armour dress, **purple lining only**; red reserved
-  for eyes and gems (forehead, chest), never the crystal/core colour.
+- **Hood-down tattered black cloak** — hood rests down/off her head,
+  never covering head, face, hair, halo or ear units.
+- **Purple scarf/lining only** — purple on Elyra is limited to the
+  scarf and cloak/dress lining; never crystals or effects.
+- Short white bob; **red eyes/gems** (red reserved for eyes and gems,
+  never the crystal/core colour). Same face and hair silhouette in
+  every direction, expression, animation, concept, sprite, portrait.
   No blue/teal on Elyra herself.
-- Mechanical gloves and legs, consistent proportions, readable joints
-  at cell scale.
-- **White crystal core and white floating crystal shards** — never
-  red, coral, or purple. Shards are a separate rig/VFX layer, never
-  baked into body frames, never covering face or core.
-- Superseded history, never for new art: A3 Cloak Wanderer,
-  porcelain-mourner/twin-tail, v2 (more gold), and the original
-  red-core design. Existing assets that do not match v3 are replaced
-  sets, not final assets.
+- **Thin gold halo; round gold ear units.** Halo/ear units **are**
+  part of this design; no gold trails.
+- **Black armour dress; mechanical gloves and boots**, consistent
+  proportions, readable joints at gameplay scale.
+- **White floating crystal shards, separate layer** — never red,
+  coral, or purple; never baked into body frames, never covering
+  face or core.
+- Superseded/rejected history, never for new art: production v3
+  colder/less-gold, A3 Cloak Wanderer, porcelain-mourner/twin-tail,
+  v2 (more gold), and the original red-core design. Existing assets
+  that do not match C hood-off are replaced sets, not final assets.
 - **Human-look / low-health robot reveal:** concept candidate only,
   not integrated, not canon, awaiting a Neonyne canon/identity decision.
 - Any future refinement still requires concept + identity-sheet
   review (§5) before a production batch; the identity itself is locked.
 
-**Integrated legacy base (candidate, not complete):** 48 frames
-(8 directions × idle 2 + walk 4), 96×128 cell, 48×72 body, PPU 48,
-foot pivot (0.5, 0.125), point filtering, in
-`~/workspace/Eclipsia/Assets/Presentation/Production/Elyra/`
-(runtime copy hash-identical). **Deferred completion target
+**Status:** the C hood-off production sheet is a **production
+candidate pending independent QC, in-engine playtest and device
+proof — not final** (§1 promotion rule; not Final Assets-eligible
+until it passes). New production art is **pure 2D at 256 PPU** (§6).
+The legacy v3 base (48 frames, 8 directions × idle 2 + walk 4,
+96×128 cell, 48 PPU, in
+`~/workspace/Eclipsia/Assets/Presentation/Production/Elyra/`) is a
+replaced set under the rejected v3 identity, not current.
+**Deferred completion target
 (109-frame plan):** 16-direction authored idle/turnaround, run, dash,
 melee/finisher, Dawnbrand charge/release/recovery, hit/heavy hit,
 low-health/damage, death, interaction, remaining portraits/actions.
@@ -146,10 +152,10 @@ skill, or enemy without palette approval. Quantified HD-prop limits
 | Colour | Allowed meaning | Forbidden |
 |---|---|---|
 | **White** (pale lavender/grey shade steps) | All crystals: Elyra's core, floating shards, crystal weapons/effects, sanctuary crystal, crystal clusters. White is the only crystal colour. | Red/coral/purple/gold crystal masses anywhere, incl. enemy chest diamonds that read as crystals. A thin gold *edge* is tolerable only if the shard still reads white on light and dark. |
-| **Purple** | (a) Corruption: black-violet, near-black core, cracks, pools, glow — visibly wrong, never cloth-flat. (b) Elyra's dress lining only: flat, deep, matte cloth, no glow/cracks. | Purple crystals, purple telegraphs, purple as general accent/curtain/cape/roof colour (reads as corruption); lining so large it becomes the garment's main colour. HD props (no Elyra lining): vivid purple only as corruption, otherwise ≤0.1% of opaque pixels. |
+| **Purple** | (a) Corruption: black-violet, near-black core, cracks, pools, glow — visibly wrong, never cloth-flat. (b) Elyra's scarf/lining only: flat, deep, matte cloth, no glow/cracks. | Purple crystals, purple telegraphs, purple as general accent/curtain/cape/roof colour (reads as corruption); lining so large it becomes the garment's main colour. HD props (no Elyra lining): vivid purple only as corruption, otherwise ≤0.1% of opaque pixels. |
 | **Red** | Elyra's eyes and gems; enemy telegraphs (coral/red fill + bright pulsing edge + shape redundancy); heraldic red cross on navy banners. Muted brick/terracotta roof material only, within QC-RUBRIC §3.1 limits (roof plane only, ≤35% opaque, never coral/telegraph red). | Red crystals/cores, red lining on Elyra, red capes/cloth/walls/awnings as decoration (dilutes telegraph meaning). Bright saturated red on an HD prop only as heraldic cross, ≤2% opaque. |
-| **Gold** | Elyra's halo/ear units/belt clasp (muted antique, §3); sanctuary/shrine fittings; Radiance warm white-gold edge; heal/repair/sanctuary soft gold motes. | Gold outline replacing the dark-plum outline; gold crystal shards; gold trails on Elyra. |
-| **Black / dark plum** | Elyra's segmented armour dress, selective outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies keep a rim/value step). |
+| **Gold** | Elyra's thin halo/round ear units (§3); sanctuary/shrine fittings; Radiance warm white-gold edge; heal/repair/sanctuary soft gold motes. | Gold outline replacing the dark-plum outline; gold crystal shards; gold trails on Elyra. |
+| **Black / dark plum** | Elyra's tattered hood-down cloak and armour dress, selective outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies keep a rim/value step). |
 | **Navy** | Banners with red cross and route/church signage, within QC-RUBRIC §3.1 limits (vivid navy ≤10% opaque per HD prop, ≤1 navy banner per village prop/scene rule). | Blue/teal on Elyra; navy roofs/awnings/walls or other decorative masses that spend the guidance signal. |
 
 Corruption is **not an element** and stays visually distinct from
@@ -272,7 +278,7 @@ not replace it. (Adapted in original wording from
 | Field group | Fields |
 |---|---|
 | Identity | Stable asset ID, role/gameplay use, path, status (`planned` / `in production` / `candidate` / `production` / `final` / `replaced`), placeholder-vs-candidate-vs-final label |
-| Technical | Dimensions/cell, frame/direction count, anchor (foot-centre pivot), declared PPU tier (48 / HD 128 + declared world height), alpha mode (binary for sprites), filtering/compression/mipmap policy, palette/style-reference version, sorting role, collision footprint if any |
+| Technical | Dimensions/cell, frame/direction count, anchor (foot-centre pivot), declared PPU (256 for new world-space art, §6; legacy tier + declared world height where applicable), alpha mode (binary for sprites), filtering/compression/mipmap policy, palette/style-reference version, sorting role, collision footprint if any |
 | Visual locks | Identity-sheet reference, silhouette/proportions, palette hex ramps, light direction, outline treatment, mirror policy, do-not-change list |
 | Source/provenance | Kind (authored / generated / licensed / CC0-reworked), creator or tool+version, source URL/order where applicable, date, licence name/version + terms location, attribution text/placement, restrictions, edits/derivatives and by whom, prompt/reference record for generated work |
 | Verification | Technical checks passed (exact size/frames, alpha present and not fully opaque, colour count within palette — HD props informational only per §6, no fake checkerboard/fringe), native-scale review, in-engine review, white/light/dark/battlefield presentation, contact-sheet review, approved by + date |
@@ -325,7 +331,7 @@ Space is a coordinator action, not yet done in that ticket.**
 
 | Set | Status |
 |---|---|
-| Elyra v3 base (48 frames, §3) | Production candidate, **FAIL final**: incomplete set (48 of 109-frame target; no attack/dash/hit/death), cast-wide consistency + Elyra-vs-HD density gap open; completion frames deferred |
+| Elyra C Battlefield Wanderer hood-off production sheet (§3) | Production candidate, **not final**: pending independent QC + in-engine playtest + device proof; pure 2D, 256 PPU. Legacy v3 48-frame sheet is a replaced set (rejected identity), not current/final |
 | HD props (10, incl. sanctuary shrine HD 354×512 @128 idle/resonance/secured) | **FINAL (10 kinds)**: 10/10 measured re-QC PASS (§6 HD amendment, §3.1 palette), consistency contact/in-game side-by-side, playtest sorting walk-test + Unity screenshots; device not per-asset applicable (static props), POCO scene gate still owed for Gate 1A |
 | HD environment/tiles/cast/enemies/boss/forms (no-placeholders + art-sweep passes) | Candidates, **FAIL final**: independent re-QC still owed, placement/wiring + variant tails open; cast/enemies/boss single south-facing pose sets (idle breath + attack lean), no 8-direction sheets or cast walk cycles; missing candidate = loud magenta + LogError, no placeholder fallback |
 | PPU-48 environment set | Rejected-but-retained replaced set where unreachable; never present as final |
@@ -426,8 +432,8 @@ future batches stay concept-first with Consistency/QC approval (Neonyne for new 
 ## 12. What is not open
 
 Engine (Unity + C#), pure 2D isometric dimetric pixel-art production,
-no 3D-rendered or hybrid assets, camera for now, Elyra v3 identity (§3),
-two-tier PPU with declared tier per asset (§6),
+no 3D-rendered or hybrid assets, camera for now, Elyra C Battlefield Wanderer hood-off identity (§3),
+pure 2D at 256 PPU for new world-space art (§6),
 point filtering with no compression, palette semantics (§4),
 per-character + cast-wide consistency gates (§5), no new placeholders
 and candidate-vs-final honesty (§1), and the Exodus-ring /

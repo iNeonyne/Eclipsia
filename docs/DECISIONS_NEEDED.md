@@ -1,7 +1,7 @@
 # Eclipsia — Decisions Needed
 
 Live list. Only genuinely open decisions; locked decisions live in `gdd-canon.md`,
-`framework.md`, `roadmap.md`. Updated 2026-12-26. **Latest delegated
+`framework.md`, `roadmap.md`. Updated 2026-12-27 (reconciliation: hourly GitHub auto-upload OFF — manual big upload only when Neonyne asks; linear story with branches/wide-linear, not open world; pure 2D 256 PPU, Sculta/Blender not production; Elyra C hood-off approved, v3 rejected; strictly-final = 10 HD props; Gate 1A not passed, Chapter 1 not done; screenshots off unless asked; Icon B integrated; Unity licence fixed/active). **Latest delegated
 canon/working outline: gdd §23 (lore fix-all) + §24 (story fix-all 12) —
 12-chapter outline Arcs I 1–4 / II 5–8 / III 9–12, finale Ch.12; they win
 over conflicting entries below. Live list synced to §23/§24 2026-12-26.**
@@ -193,7 +193,7 @@ over conflicting entries below. Live list synced to §23/§24 2026-12-26.**
   rewrite. Still open: exact resonance source/staging/tutorial.
 - **Maren is a man (he/him)** (Neonyne correction, 2026-12-26).
   Existing Maren sprite/portrait assets may need a visual redo to read
-  male — flagged only, do not regenerate (building stopped).
+  male — flagged only, not regenerated at that time [history].
 - **Maren lives with a permanent visible cost** (Neonyne, 2026-12-26):
   **a corrupted arm/hand and the loss of his healing magic; he starts learning healing via plants/herbal medicine**; Maren is present in the epilogue. Cost stays
   visible/permanent, never a cure loophole. Cause (gdd §24.7): sealed

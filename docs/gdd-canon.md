@@ -62,7 +62,7 @@
 > is a hard rule (§2.2). This integration closes only name/camera/scale;
 > every other open decision stays open (§19), including exact battlefield
 > layout/dimensions, sanctuary appearance, boss design/attack set,
-> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra as current production v3 — short white bob, half-lidded red eyes, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red gems/eyes only, and separate white floating shards (§26). The porcelain-mourner/twin-tail design is superseded history. Per-character consistency still governs.
+> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra's approved identity is now C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer (§26); any Elyra depiction in that reference that differs is not the current identity. The production v3 colder/less-gold design and the porcelain-mourner/twin-tail design are superseded/rejected history. Per-character consistency still governs.
 
 > **Camera now / side parked (updated 2026-12-26, Neonyne: "keep
 > isometric for now"):** **Isometric dimetric is the only current camera**
@@ -153,7 +153,7 @@ until then use it as the title in docs and builds. See §22.1.
 
 ## 2.2 Appearance
 
-> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — production v3 colder/less-gold, white crystals; the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
+> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer; production v3 colder/less-gold was rejected by Neonyne and the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
 
 Use the locked reference image
 `~/workspace/ruinlight-design/main-character-locked.png` as the canonical
@@ -1845,7 +1845,7 @@ No conventional weapons or armor are dungeon rewards.
 
 ## 18.4 Death
 
-Dying anywhere — dungeon or open world — returns the protagonist to the
+Dying anywhere — dungeon, branch or story area — returns the protagonist to the
 last sanctuary (§16). Dying in a dungeon also removes dungeon progress;
 story, crystal, and bestiary progress are kept.
 
@@ -2457,7 +2457,7 @@ Neonyne's explicit Q1–Q34 decisions stand. No building authorised.
    church lands Ch.9 (church lands on the old exodus road between North
    and East) → East return Ch.10 only when Kaizhar's dragon terms
    reopen the high pass, closed to a god-killer after Morvain → Center
-   Ch.11–12. Open-world gating must match: closed pass is visible,
+   Ch.11–12. Story-spine gating must match: closed pass is visible,
    explained, and reopened by story, never an invisible wall.
 9. **Elyra's ordinary want:** Alba's soup and a table people return to.
    She keeps the recipe from Ch.1, tries it with each region's
@@ -2675,7 +2675,7 @@ sanctuary counts, save slots) — not story holes.
 
 ---
 
-# 26. ELYRA REDESIGN — PORCELAIN MOURNER (Neonyne decision, 2026-12-26)
+# 26. ELYRA IDENTITY — C BATTLEFIELD WANDERER, HOOD OFF (Neonyne decision, 2026-12-26)
 
 **Decision (Neonyne, 2026-12-26): Elyra is redesigned from scratch —
 Option A, porcelain mourner, with white crystals (not red).** This
@@ -2698,8 +2698,8 @@ cast-wide consistency + Neonyne verdict gate Final Assets entry.
 This refines (not replaces) the porcelain-mourner identity below;
 torn dress is now mostly under the cloak.
 
-**Production design v2 (Neonyne, 2026-12-26, "I like this design more"
-+ "Yes like this"):** Elyra's current production design is the improved
+**Production design v2 [superseded history — see C hood-off below] (Neonyne, 2026-12-26, "I like this design more"
++ "Yes like this"):** Elyra's then-current production design was the improved
 version of Neonyne's uploaded design — short white bob, red eyes, gold
 halo circlet with red forehead gem, round gold ear units, black/gold
 segmented armour dress, purple lining, red chest gem, mechanical
@@ -2713,7 +2713,7 @@ Production sprite v2 integrated in Unity
 8 dirs idle/walk, 96x128, 48 PPU, foot pivot 0.5/0.125; runtime copy
 hash-identical). Story, identity, name and gameplay unchanged.
 
-**Production design v3 — colder, less gold (Neonyne, 2026-12-26,
+**Production design v3 — colder, less gold [rejected/superseded — see C hood-off below] (Neonyne, 2026-12-26,
 "Make her look colder" / "Too gold" / "Sure now make the needed
 sprites"):** same v2 identity, colder read — half-lidded sharp red
 eyes, flat closed mouth, paler porcelain skin, icy hair shading;
@@ -2724,17 +2724,26 @@ eyes/gems only, white crystals unchanged. Production sprite v3
 (48 frames, 8 dirs idle/walk, 96x128, 48 PPU) integrated in Unity,
 runtime copy hash-identical; v2 sheet retained as replaced set.
 
-Current Elyra visual anchors (latest approved production design v3):
+**Approved identity — C Battlefield Wanderer, hood off (Neonyne,
+2026-12-26):** Neonyne rejected the v3 sprite ("Yeah no"), chose
+**C Battlefield Wanderer with hood off**, then confirmed ("Yes").
+This supersedes production v3 colder/less-gold as Elyra's visual
+identity; v3 (and A3 Cloak Wanderer, porcelain mourner, and v2) is
+replaced/rejected history — do not use it for new art. Story canon,
+identity, name, creator/motive/reveal, personality and gameplay are
+unchanged; this is a visual-identity decision only.
 
-- **Short white bob, half-lidded sharp red eyes, flat closed mouth, and pale porcelain skin.** Preserve the same face and hair silhouette in every direction.
-- **Thin muted antique-gold halo circlet with red forehead gem; round antique-gold ear units; gold limited to halo, ear units, and belt clasp.** All other trim is matte gunmetal/silver-grey.
-- **Black segmented armour dress** with **purple lining only**; red is reserved for eyes and gems, never the crystal/core colour.
-- **Mechanical gloves and legs**, with consistent proportions and readable joints at the 96×128 cell scale.
-- **White crystal core and white floating crystal shards.** Shards remain a separate rig/VFX element, never baked into body frames and never covering the face or core.
-- Corruption is an outside influence, not an element; its black-violet/purple effects must remain visually distinct from Elyra's white crystal core/shards. Purple on Elyra is dress lining only.
-- **Current integrated base sheet:** 48 frames (8 directions × [idle 2 + walk 4]), 96×128 cell, 48×72 body, 48 PPU, foot pivot (0.5, 0.125), point filtering. This is a base movement set, not the complete character animation deliverable.
-- **Deferred completion target:** 16-direction authored idle/turnaround and the remaining run, dash, combat, hit, low-health/damage, death, interaction and other action frames. The 109-frame Art Bible target is a planned completion scope, not a delivered/integrated asset count.
-- Concept/identity is locked to production v3. A3 Cloak Wanderer / porcelain mourner and v2 are replaced history; do not use their twin-tails, cracked-face, torn-cloak, purple-crystal, or red-core designs for new art. Existing assets that do not match v3 remain replaced sets, not final assets.
+Current Elyra visual anchors (approved C Battlefield Wanderer, hood off):
+
+- **Hood-down tattered black cloak:** the hood rests down/off her head and never covers her head, face, hair, halo or ear units.
+- **Purple scarf/lining only:** purple on Elyra is limited to the scarf and cloak/dress lining — never crystals, effects or a general accent colour.
+- **Short white bob; red eyes/gems** (red reserved for eyes and gems, never the crystal/core colour). Preserve the same face and hair silhouette in every direction.
+- **Thin gold halo; round gold ear units.** Halo/ear units are part of this design.
+- **Black armour dress; mechanical gloves and boots**, with consistent proportions and readable joints at gameplay scale.
+- **White crystal shards separate:** white floating shards remain a separate rig/VFX layer, never baked into body frames and never covering the face or core.
+- Corruption is an outside influence, not an element; its black-violet/purple effects must remain visually distinct from Elyra's white crystals and from her flat purple scarf/lining.
+- **Status:** the C production sheet is a **production candidate pending independent QC, in-engine playtest and device proof — not final**, and not Final Assets-eligible until that promotion passes. New production art is **pure 2D at 256 PPU** (no 3D runtime/render/baked workflow); the legacy v3 48-frame 48 PPU sheet is a replaced set, not the current identity or a final asset.
+- **Deferred completion target:** 16-direction authored idle/turnaround and the remaining run, dash, combat, hit, low-health/damage, death, interaction and other action frames, re-authored to the C identity. The 109-frame Art Bible target is a planned completion scope, not a delivered/integrated asset count.
 
 ---
 
@@ -2981,3 +2990,45 @@ record; the outline is where beats are authored from).
     errand layer and never duplicates or gates Kaizhar's main terms.
     No new quest starts in Ch.8 after Tidebound or Ch.11 after
     Vexara's offer.
+
+# 29. LINEAR STORY WITH BRANCHES (Neonyne decision, 2026-12-26)
+
+Eclipsia is **not an open-world game**. It is a **story-linear,
+wide-linear action RPG**: one authored story spine that the player
+must follow, with optional branches off that spine.
+
+1. **Story spine is mandatory and ordered.** Chapters, regions,
+   major abilities/forms, bosses and revelations unlock in the
+   authored order (West Ch.1–3 → South Ch.4–5 → East Ch.6 → North
+   Ch.7 → Inland Sea Ch.8 → West/church Ch.9 → East return Ch.10 →
+   Center Ch.11–12 in the working outline). No branch may skip,
+   reorder or replace a required story beat, and there are no
+   branching endings.
+2. **Branches are optional places, not alternate story.** A branch
+   may lead to a settlement, sanctuary, secret, side quest, optional
+   boss, dungeon, lore site or shortcut. It must loop back to the
+   spine or rejoin it further forward; it may reward crystal
+   materials/upgrades, knowledge, access, bestiary data or a visible
+   world change, never a required story flag by a side route.
+3. **Wide-linear areas, not a seamless open world.** Each chapter
+   area is a connected authored space with a legible critical path,
+   decision points and bounded exploration. Earlier "open world /
+   seamless regions" wording is superseded as a design promise.
+   Invisible streaming cells/Addressables may remain as a technical
+   loading method inside an area; they do not make the game open
+   world and must not drive scope.
+4. **Backtracking and revisits are authored.** Discovered
+   sanctuaries allow fast travel; later chapters may revisit earlier
+   places with new story state. Future areas stay visibly and
+   diegetically gated (locked gate, broken bridge, corruption,
+   guarded pass) until the story opens them — never invisible walls.
+5. **Chapter 1 application.** Spine: wake in crater → first fight →
+   meet Nia/Maren → first sanctuary/Dawnbrand/Dual Blades → naming →
+   resonance gate/causeway → Remnant boss → Briarford first meal →
+   chapter close. Branches: Millow, Veywatch Post, Banner Road
+   Shrine, graves secret, corruption-front secret, Briarford
+   ford/orchard and settlement loops. Aldenmere approach is a
+   forward vista; the city remains a later-chapter gate. Branches
+   may be explored before the boss where the map already allows it,
+   but they cannot grant `remnant_broken`, open Aldenmere, or fire
+   the meal/close beats early.

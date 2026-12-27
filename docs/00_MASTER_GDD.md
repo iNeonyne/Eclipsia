@@ -94,9 +94,9 @@ white crystal core/shards. Reference:
   2026-12-26 replacing Mira]**. Naming staging settled (gdd §25.7);
   Chapter 1 dialogue v1 is drafted in Ink and is the only authorised dialogue source so far — do not invent or extend later-chapter lines.
 
-### Appearance **[Confirmed, production v3 colder/less-gold — Neonyne approved 2026-12-26]**
+### Appearance **[Confirmed identity: C Battlefield Wanderer, hood off/down — Neonyne approved 2026-12-26; earlier production v3 sprite rejected/replaced, not current]**
 
-Latest approved production v3, colder/less-gold: short white bob,
+Approved C hood-off identity (doc 04 §3, gdd-canon §26): hood-down tattered black cloak and purple scarf over the black armour dress; short white bob,
 half-lidded red eyes, flat mouth, pale porcelain skin, thin muted
 antique-gold halo circlet + red forehead gem, round antique-gold ear
 units, black segmented armour dress with gunmetal/silver trim (gold
@@ -277,8 +277,7 @@ specific elements/combo routes. Weaknesses are not revealed automatically.
 
 One enormous continent surrounded by oceans, mostly connected land divided by
 mountain ranges, enormous lakes, inland seas; varied climates; corruption
-distortions throughout. Open-world exploration with optional bosses and
-procedural dungeons. Geographical centre: ruins of the ancient divine
+distortions throughout. Story-linear, wide-linear exploration (Neonyne, 2026-12-26; gdd §29): one mandatory authored story spine with optional branches to settlements, secrets, side quests, optional bosses and dungeons. Not an open world; branches loop back or rejoin forward and never skip/reorder story beats. Geographical centre: ruins of the ancient divine
 capital, physically destroyed in the Divine War, surrounded by corrupted
 wilderness, ruined settlements, ancient battlefields. Central Region is most
 dangerous: dead forests, corrupted wilderness, ruined divine cities,
@@ -399,8 +398,7 @@ forgotten knowledge/documents. Do not build the whole capital in the demo.
 
 ### Travel and map **[Confirmed]**
 
-Regions connect via ancient roads, natural routes, dangerous shortcuts;
-unlock gradually through main story. **Route/gating (gdd §22.6/§24.8):**
+Regions connect via ancient roads, natural routes and dangerous shortcuts, but only along the authored story spine; they unlock gradually through main story. Optional branches leave and rejoin the spine; future regions remain visibly/diegetically gated until their chapter. **Route/gating (gdd §22.6/§24.8):**
 West Ch.1–3 → South Ch.4–5 → East Ch.6 → North Ch.7 → Inland Sea shore
 Ch.8 → West grave + church lands Ch.9 (church lands on the old exodus
 road between North and East) → East return Ch.10 → Center Ch.11–12.
@@ -670,7 +668,7 @@ resurrection/return.
 
 **Maren is a man (he/him) (Neonyne correction, 2026-12-26).** Existing
 Maren sprite/portrait assets may need a visual redo to read male —
-flagged, not regenerated (building stopped). Travelling healer, late
+flagged, not regenerated at that time [history]. Travelling healer, late
 friend of Nia's mother, escorting Nia home when they find Elyra. He
 **only suspects Elyra's identity** from forbidden texts describing an
 ultimate divine weapon. In Ch.3 Captain Vey's scouts **accuse** Elyra as
@@ -1043,7 +1041,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
 licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity

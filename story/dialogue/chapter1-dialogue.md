@@ -1,9 +1,9 @@
-# Eclipsia — Chapter 1: Ashes of the West — Dialogue v1
+# Eclipsia — Chapter 1: Ashes of the West — Dialogue v2
 
-**Status: first dialogue draft, authorised by Neonyne 2026-12-26 ("Write chapter 1 dialog first"). Text only, no voice acting. Fixed authored story.**
+**Status: final Chapter 1 story pass 2026-12-26 (104 lines, 9 scenes, validator 14/14); authorised by Neonyne 2026-12-26 ("Write chapter 1 dialog first"). Text only, no voice acting. Fixed authored story.**
 Source of truth for lines/IDs: `chapter1.ink` (compiled with inklecate 1.2.1 to `chapter1.json`). This file is generated from it for reading; edit the .ink, not this file.
 Game format (box length, choices, triggers): `GAME-FORMAT.md`; gate: `Eclipsia/Tools/validate_dialogue.py`. Each knot is one triggered scene ending DONE.
-Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resonance + Dual Blades assemble → naming (§25.7, no "El" in Ch.1) → remnant boss → Alba's first meal/register → quiet close. Hint tier only; no creator/purpose/entity reveal; no respawn reference.
+Canon staging: wake → first fight (tutorial remnants) → found by Nia/Maren → first sanctuary, Dawnbrand resonance + Dual Blades assemble → naming (§25.7, no "El" in Ch.1) → remnant boss → Alba's first meal/register → quiet close. Hint tier only; no creator/purpose/entity reveal; no respawn reference.
 
 
 ## ch1_wake
@@ -56,11 +56,11 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **ELYRA:** They shake. I do not know why.
 
-**MAREN:** Cold, shock, or damage — if it is damage, I need to see where, before we walk anywhere.
+**MAREN:** Cold, shock, or damage — if damage, I need to see where before we walk.
 
 **ELYRA:** The shards. They are cracked. They are... mine.
 
-**NIA:** Yours. Right. Maren, she has glass birds and no coat.
+**NIA:** Yours. Right. Maren, she has glass birds and no pack.
 
 **ELYRA:** They are not birds.
 
@@ -86,7 +86,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **ELYRA:** Maren Holt.
 
-**MAREN:** Healer, mostly. If the shaking gets worse on the road, you tell me before you fall, not after.
+**MAREN:** Healer, mostly. If the shaking worsens, tell me before you fall, not after.
 
 **ELYRA:** Why help me?
 
@@ -123,7 +123,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **MAREN:** Old songs. Half of them wrong, and I cannot tell which half.
 
-**NIA:** Songs later. Something is coming up the causeway. Hear it?
+**NIA:** Songs later. Something is waiting on the causeway. Hear it?
 
 **MAREN:** Remnants. They heard the light too, or the— either way, behind the shrine, Nia.
 
@@ -146,7 +146,7 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 **ELYRA:** Elyra.
 
-**NIA:** - Good. Elyra, the causeway. Maren, stop looking like that.
+**NIA:** Good. Elyra, the causeway. Maren, stop looking like that.
 
 **MAREN:** Like what? I am counting exits, that is all I am doing.
 
@@ -157,11 +157,11 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 ## ch1_boss_intro
 
-*The remnant wears a banner for a shroud. It remembers a war.*
+*The remnant wears a banner for a shroud. Maren stops at the clearing edge.*
 
 **ELYRA:** It is bigger. The blades are... ready.
 
-**MAREN:** Elyra, its left side drags — if the corruption holds it together, cut where it gathers.
+**MAREN:** Elyra — its left side drags. Cut where the corruption gathers!
 
 **ELYRA:** Where it gathers. Understood.
 
@@ -182,6 +182,8 @@ Canon staging: wake → found by Nia/Maren → first sanctuary, Dawnbrand resona
 
 
 ## ch1_briarford
+
+*Inside Alba's kitchen: soup steaming, the register by the door.*
 
 **NIA:** Aunt Alba! We brought herbs, and a person.
 

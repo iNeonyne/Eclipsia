@@ -50,9 +50,12 @@ below are reference pixels at that canvas.
 | Max words | **18** (warn ≥17) | One breath / one beat per box; keeps tap cadence even. |
 | Soft cap per knot | 24 box lines (warn) | One uninterrupted sequence before gameplay resumes; longer scenes split into knots with a gameplay beat between. |
 
-Chapter 1 today: 103 box lines, longest 94 chars / 18 words (one
-warning). That is the intended shape — mostly short lines, rare long
-ones, never a wall.
+Chapter 1 today: 104 box lines, longest 79 chars / 14 words (no
+warnings; +30% localisation = 103 chars, inside the reserved 3rd
+line). That is the intended shape — mostly short lines, rare long
+ones, never a wall. Non-dialogue Chapter 1 text (objectives,
+environmental, item/bestiary) lives in `chapter1-world-text.md` with
+its own localisation length check.
 
 ## Tags every line carries
 
@@ -64,7 +67,7 @@ Damage. #speaker:elyra #id:ch1_wake_002
 
 - `#speaker:<id>` — exactly one per spoken/stage line. Known Ch.1 ids:
   `elyra`, `nia`, `maren`, `alba`, `stage`. Plate names: Elyra, Nia,
-  Maren, Alba; `stage` shows no plate. A new speaking character needs
+  Maren Holt, Sister Alba; `stage` shows no plate. A new speaking character needs
   a registry entry here (and a scope-budget check) before use.
 - `#id:<stable_id>` — exactly one per line, unique file-wide,
   `ch<chapter>_<scene>_<nnn>`. IDs are forever: never reuse a retired
@@ -143,6 +146,40 @@ The boss is split intro/outro because pre- and post-fight lines cannot
 play in one box sequence: the fight happens between the two segments.
 The old single `ch1_boss` knot must not remain beside the pair; the
 validator fails if it does.
+
+## Chapter 1 presentation / staging spec (final story pass)
+
+Fixed staging order: road meet → escort → resonance → naming → boss →
+meal → close. These three presentation notes are binding on staging;
+the dialogue lines already assume them.
+
+- **Meal interior framing (`ch1_briarford`, `ch1_close`).** The meal
+  plays inside Alba's kitchen (interior cutaway at `marker_alba`),
+  never as an outdoor Briarford conversation: table and soup in frame,
+  register by the door (the sanctuary register Alba keeps), all four
+  speakers inside the interior footprint and in frame before
+  `first_meal` fires. The opening stage line `ch1_meal_000` establishes
+  the interior before Nia speaks. The close is the same interior at
+  night (bed, door that closes from inside); its final stage line
+  (sanctuary light still lit) is an exterior cut/fade after the
+  good-nights, not the same frame.
+- **Boss-intro voice distance (`ch1_boss_intro`).** Maren's tactical
+  call (`ch1_boss_003`) is spoken from the clearing edge beside/behind
+  Elyra's entry — staged in frame and within voice distance (runtime
+  gate: both companions within 5.0 ground units of Elyra, boss not yet
+  engaged) — never from the sanctuary, off-screen, or across the
+  arena. The stage line `ch1_boss_001` states his position; the line
+  itself is a short shouted call, not a lecture. Nia stays at the
+  clearing edge with him; neither companion enters the fight.
+- **Naming timing (`ch1_naming`).** Naming fires immediately behind
+  the resonance segment at the sanctuary — no free gameplay, combat
+  unpause or escort walk between Dawnbrand assembling and Nia naming
+  Elyra, and never before resonance or after the boss. The remnant is
+  *waiting* on the causeway (`ch1_sanc_015`), not charging, so the
+  naming pause costs nothing in-fiction; Maren's protest is urgency,
+  not a timer. Only after naming ends do the companions escort Elyra
+  to the clearing edge for the boss intro, where Maren first uses the
+  name in combat.
 
 ## Typewriter and input
 

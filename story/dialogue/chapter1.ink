@@ -1,4 +1,4 @@
-// Eclipsia — Chapter 1: Ashes of the West — dialogue v1
+// Eclipsia — Chapter 1: Ashes of the West — dialogue v2 (final Ch.1 story pass, 2026-12-26)
 // Authorised by Neonyne 2026-12-26 ("Write chapter 1 dialog first").
 // Text only, no voice acting. Fixed authored story, no branching.
 // Canon: gdd-canon §23-§28; staging chapter-outlines-detail Ch.1;
@@ -48,9 +48,9 @@ She is standing in it, Maren. Standing. Look at her hands. #speaker:nia #id:ch1_
 I am not hostile. #speaker:elyra #id:ch1_found_004
 Good. Sit down anyway. Your hands are shaking. #speaker:nia #id:ch1_found_005
 They shake. I do not know why. #speaker:elyra #id:ch1_found_006
-Cold, shock, or damage — if it is damage, I need to see where, before we walk anywhere. #speaker:maren #id:ch1_found_007
+Cold, shock, or damage — if damage, I need to see where before we walk. #speaker:maren #id:ch1_found_007
 The shards. They are cracked. They are... mine. #speaker:elyra #id:ch1_found_008
-Yours. Right. Maren, she has glass birds and no coat. #speaker:nia #id:ch1_found_009
+Yours. Right. Maren, she has glass birds and no pack. #speaker:nia #id:ch1_found_009
 They are not birds. #speaker:elyra #id:ch1_found_010
 Then they can be not-birds at the sanctuary. Up. Slowly. #speaker:nia #id:ch1_found_011
 What is your name? For the register, if we get that far. #speaker:maren #id:ch1_found_012
@@ -63,7 +63,7 @@ Aunt Alba says everything at length. Then she feeds you. Come on. #speaker:nia #
 Who are you? #speaker:elyra #id:ch1_found_019
 Nia. That is Maren Holt. He checks pulses and worries professionally. #speaker:nia #id:ch1_found_020
 Maren Holt. #speaker:elyra #id:ch1_found_021
-Healer, mostly. If the shaking gets worse on the road, you tell me before you fall, not after. #speaker:maren #id:ch1_found_022
+Healer, mostly. If the shaking worsens, tell me before you fall, not after. #speaker:maren #id:ch1_found_022
 Why help me? #speaker:elyra #id:ch1_found_023
 You are hurt and the road is ours. Eat later, questions later. Walk. #speaker:nia #id:ch1_found_024
 -> DONE
@@ -85,7 +85,7 @@ Two blades. Yours, though. They still look like yours. #speaker:nia #id:ch1_sanc
 Dawnbrand. That shape has a name in the old— no. Forget I said that. #speaker:maren #id:ch1_sanc_012
 What old thing, Maren Holt? #speaker:elyra #id:ch1_sanc_013
 Old songs. Half of them wrong, and I cannot tell which half. #speaker:maren #id:ch1_sanc_014
-Songs later. Something is coming up the causeway. Hear it? #speaker:nia #id:ch1_sanc_015
+Songs later. Something is waiting on the causeway. Hear it? #speaker:nia #id:ch1_sanc_015
 Remnants. They heard the light too, or the— either way, behind the shrine, Nia. #speaker:maren #id:ch1_sanc_016
 Behind me is better. Nothing reaches her there. #speaker:elyra #id:ch1_sanc_017
 -> DONE
@@ -108,9 +108,9 @@ Names are not kept safe, they are used. Use it. Fight. #speaker:nia #id:ch1_name
 
 === ch1_boss_intro ===
 // Beat 5a: remnant intro, triggered on clearing entry (pre-fight).
-The remnant wears a banner for a shroud. It remembers a war. #speaker:stage #id:ch1_boss_001 #trigger:remnant_boss_intro
+The remnant wears a banner for a shroud. Maren stops at the clearing edge. #speaker:stage #id:ch1_boss_001 #trigger:remnant_boss_intro
 It is bigger. The blades are... ready. #speaker:elyra #id:ch1_boss_002
-Elyra, its left side drags — if the corruption holds it together, cut where it gathers. #speaker:maren #id:ch1_boss_003
+Elyra — its left side drags. Cut where the corruption gathers! #speaker:maren #id:ch1_boss_003
 Where it gathers. Understood. #speaker:elyra #id:ch1_boss_004
 The blades sing white. The purple in it does not. #speaker:stage #id:ch1_boss_005
 -> DONE
@@ -127,7 +127,8 @@ I had a name to shout. It helped. #speaker:elyra #id:ch1_boss_010
 === ch1_briarford ===
 // Beat 6: Alba's first meal. Elyra's first food; soup recipe kept.
 // Alba enters the name in the register beside ordinary names.
-Aunt Alba! We brought herbs, and a person. #speaker:nia #id:ch1_meal_001 #trigger:first_meal
+Inside Alba's kitchen: soup steaming, the register by the door. #speaker:stage #id:ch1_meal_000 #trigger:first_meal
+Aunt Alba! We brought herbs, and a person. #speaker:nia #id:ch1_meal_001
 A person first, herbs second. Sit, child. You look hollow. #speaker:alba #id:ch1_meal_002
 I am Elyra. #speaker:elyra #id:ch1_meal_003
 Elyra, then. Eat first, child. The road waits outside. #speaker:alba #id:ch1_meal_004

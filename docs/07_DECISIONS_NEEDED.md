@@ -250,7 +250,7 @@ at 1A-Production.
   (he/him) (Neonyne correction, 2026-12-26); existing Maren
   sprite/portrait assets may need a visual redo to read male, and a
   future post-corruption variant with the corrupted arm/hand will be
-  needed — both flagged, not regenerated (building stopped).**
+  needed — both flagged, not regenerated at that time [history].**
   (Settled 2026-12-26: he only suspects from forbidden texts, is not
   certain, and does not lie about knowing; Q22 as bounded by gdd §23.1 —
   Captain Vey/scouts Ch.3 **accuse** Elyra as divine weapon/abomination,
@@ -269,12 +269,12 @@ Unity + C# (`~/workspace/ruinlight-demo`, repo `iNeonyne/Eclipsia`; Godot
 reference/reusable-assets only); isometric dimetric for now, side camera
 parked; POCO X6 Pro 5G touch + keyboard, safe-area/punch-hole; 120 FPS
 render + 60 Hz combat, interpolation, ~120 ms buffering, thermal ladder;
-48×72 hero in 96×128 cell, 48 PPU, foot pivot, point filtering/no compression;
+pure 2D at 256 PPU for new world-space art (legacy 48×72 hero in 96×128 cell at 48 PPU and 128 PPU HD props are migration inputs only), foot pivot, point filtering/no compression; Elyra C hood-off approved identity (v3 rejected); strictly-final = 10 HD props; Icon B crystal-eclipse integrated; Unity licence currently fixed/active; hourly GitHub auto-upload OFF (manual big upload only when Neonyne asks); progress screenshots off unless Neonyne asks;
 production first-area assets/UI/audio done, Unity integration in progress/not
 POCO-proven; crystal forms (gdd §27, Neonyne 2026-12-26: Dual Blades/Radiance Ch.1, Sword/Ember Ch.2, Scythe/Void Ch.4, each 3 skills + form-enhancing ultimate Ch.8, Form-button switching, placeholder art only — settled, not open), fixed elements, separate resources,
 hit-to-reveal bestiary, ~5% unmarked rares with Q200 unique drops, everything
 scales, death to last sanctuary (gameplay only, no in-story explanation/reference), no conventional gear, fixed authored story (chapter count not a hard limit — Neonyne, 2026-12-26; **12ch/3 arcs, finale Ch.12**, is the working outline Muse may change as the story needs — labelled history: superseded 15-chapter outline, do not author from it); unlocks Dawnbrand 1 / Cinder 2 / Severance 3 (limit §24.2) / Umbral 4 / Aegis 5 / Stoneheart+Stormstep 6 / Frostveil 7 / Tidebound+Eclipse 8 / grave 9; god deaths Morvain 7, Ashkar 10, Thalor 11 + Aevon 12; route/gating §24.8; side quests 2/region (10); no journey-begins/travelling-alone ending;
-**building stopped (Neonyne, 2026-12-26) until Neonyne says to resume**;
+Framework V2 building authorised under coordinator tickets until Neonyne stops it (pre-V2 "building stopped" is superseded history); Gate 1A not passed, Chapter 1 not done;
 agents-only development; free assets only/licence provenance/Asset Store
 files out of repo; Final Assets Space upkeep; publishing explicit go only. Elyra's body settled 2026-12-26: she can eat/drink/rest and learns to enjoy food/rest as part of becoming a person (not merely optional/needs). Nia's death settled 2026-12-26: end of Ch.3, shielding Elyra from a strong corrupted dragon-like monster (Q23; not necessarily a true dragon) because Elyra has not regained all her power yet (Ashwing the corrupted grave-wyvern, gdd §25.8). Names **Nia**, **Maren Holt**, and **Aevon** confirmed canon 2026-12-26. Elyra's post-ending life settled 2026-12-26: powers/crystals gone, she keeps the name **Elyra** and lives a quiet life helping people. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.**
 
@@ -488,7 +488,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
 licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity

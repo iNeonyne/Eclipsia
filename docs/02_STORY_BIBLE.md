@@ -456,8 +456,7 @@ from localization hand-off until they become approved final text.
   local one-scene figures. Side quests **2 per region (10)**. **Chapter
   count is flexible** — 12 chapters / 3 arcs (finale Ch.12) is the working
   outline, not a hard limit; no journey-begins/travelling-alone ending.
-- **Building is stopped** (Neonyne, 2026-12-26) until Neonyne says to
-  resume; narrative authoring above is planning, not a build go-ahead.
+- [History: building was stopped by Neonyne on 2026-12-26 at that point; superseded — Framework V2 building is authorised under coordinator tickets until Neonyne stops it (doc 06 STATE digest). Narrative authoring above is planning, not by itself a build go-ahead.]
 
 ## Guardrails — never break silently
 
@@ -621,7 +620,7 @@ collision/sorting contracts before art, validators before APK. Framework:
 Addressables cells cut from authored greybox, dedicated camera rig,
 foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
 licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-Sculta-first props (Blender fallback), Tiled maps (LDtk cut), Inkscape
+pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
 icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
 oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
 wired into the workflow (Neonyne): inklecate Ink compile gate before Unity

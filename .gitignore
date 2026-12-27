@@ -17,8 +17,8 @@ UserSettings/
 *.csproj
 *.sln
 # Asset Store / paid / gitignored packages
-Assets/Plugins/Demigiant/
-Assets/AssetStore*/
+**/Demigiant/
+**/AssetStore*/
 # Binaries / builds / apps
 *.apk
 *.aab
@@ -38,3 +38,6 @@ Assets/AssetStore*/
 __pycache__/
 *.pyc
 .write-lock
+**/AssetStorePackages/
+*.unitypackage
+**/Builds/

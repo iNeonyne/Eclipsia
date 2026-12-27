@@ -141,7 +141,7 @@ capped glow area, no large soft transparent stacks.
 
 ## Pixel-art rendering and sorting
 
-- Hero ~48×72 px in a 96×128 px cell; **two declared 2D raster tiers: 48 PPU for characters/tiles/UI/VFX and HD 128 PPU for approved detailed props only** (see Art Bible §6; the existing HD ground-tile exception remains separately unresolved); pivot = foot centre from metadata. All final source art is authored directly in 2D; no 3D renders or 3D-to-sprite pipeline. Import policy is centralised: **point
+- **New world-space production art is pure 2D at 256 PPU** (standard 2×1 ground diamond 512×256 px; Art Bible §6). Existing 48/128 PPU assets (incl. the legacy hero ~48×72 px in a 96×128 px cell and HD props) are legacy migration inputs only — no new 48/128 production tiers, never blindly upscale; pivot = foot centre from metadata. All final source art is authored directly in 2D; no 3D renders or 3D-to-sprite pipeline. Import policy is centralised: **point
   (nearest-neighbour) filtering, no compression** on pixel sprites, integer
   scaling, no arbitrary bitmap rotation. Verify identity colours and
   render-scale shimmer on device per character.
@@ -486,7 +486,7 @@ species trait/stat).
 ## Level collision and navigation contract
 
 Locked presentation values for every level check: **2D isometric
-dimetric, 48 PPU, foot-centre pivot, POCO X6 Pro 5G as the judging
+dimetric, 256 PPU for new world-space art (legacy 48/128 assets tracked as migration inputs), foot-centre pivot, POCO X6 Pro 5G as the judging
 device, 120 FPS render + 60 Hz simulation.** These are settled; level
 work does not reopen them.
 
@@ -547,7 +547,7 @@ dash-into-wall/corner cases are included, since touch is primary.
 
 Sorting follows the depth bands above (background → ground → decals →
 low props → Y-sorted actors/props by foot row → high props → VFX → world
-labels → screen UI) at 48 PPU with foot-centre pivots. No arbitrary
+labels → screen UI) with foot-centre pivots (256 PPU new art; legacy assets at their tracked source PPU until replaced). No arbitrary
 per-object order patches without a documented rule; pivot changes require
 re-checking every animation and prefab instance. Verify, with captures
 at gameplay scale on the POCO X6 Pro 5G:
@@ -567,7 +567,7 @@ at gameplay scale on the POCO X6 Pro 5G:
   while moving at 120 FPS render over the 60 Hz sim), and actors on
   different elevation/step if used.
 - Pixel stability while the camera moves: integer scaling, point
-  filtering, no shimmer/crawl on 48 PPU sprites.
+  filtering, no shimmer/crawl on pixel sprites (256 PPU new art; legacy sprites at source PPU).
 
 Static checks can only catch band/pivot misconfiguration; sorting and
 occlusion acceptance needs the visual/runtime captures above.
@@ -601,8 +601,7 @@ occlusion acceptance needs the visual/runtime captures above.
 
 ## Resume audit checklist (stopped/partial work)
 
-Building is stopped and the last fix pass may have left partial untested
-edits, so resuming starts with an audit of the real project — this is a
+[History: building was stopped at that point and the last fix pass may have left partial untested edits; superseded — Framework V2 building is authorised under coordinator tickets (doc 06 STATE digest).] Re-entering existing work starts with an audit of the real project — this is a
 checklist for re-entering existing work, **not** a mandatory restart, a
 new Phase 0, or a reason to redo finished production assets. Record each
 finding as observed (exact path/setting + evidence) or unknown (why, how
@@ -611,8 +610,8 @@ to verify, whether it blocks):
 - Git status/branch/commit, uncommitted and partial edits, what the
   stopped pass touched; Unity version, render pipeline, packages +
   lockfile vs the approved free set; build target/settings.
-- Scenes/prefabs/data assets present vs docs; camera, 48 PPU import
-  settings, sorting layers/axis, tilemap/cell setup, foot pivots.
+- Scenes/prefabs/data assets present vs docs; camera, sprite import
+  settings (256 PPU new art; legacy 48/128 tracked), sorting layers/axis, tilemap/cell setup, foot pivots.
 - Player controller, movement plane, input actions, physics layers,
   collision/navigation setup; animation/sprite hierarchy, SortingGroups,
   VFX; lighting/post/shaders actually in use.
@@ -635,7 +634,7 @@ to verify, whether it blocks):
   packages and similar free tooling) are implementation help only: no
   package owns canon, story, combat timing/rules, save format, progression,
   or gates. Cinemachine stays isometric; input feeds the ~120 ms buffer and
-  60 Hz sim; pixel-perfect presentation preserves 48 PPU integer scaling.
+  60 Hz sim; pixel-perfect presentation preserves integer scaling at each asset's tracked PPU (256 new art).
 - **DOTween is presentation-only**: UI/menu/dialogue tweens and cosmetic
   motion. It must never drive combat timing, hit resolution, cooldowns,
   telegraphs, or simulation state, and is kept unmodified per its licence.
@@ -645,12 +644,14 @@ to verify, whether it blocks):
 
 ## Production assets and integration state
 
-Asset status is honest-candidate, not done-final: **strictly-final = 0**,
-Gate 1A not passed, not yet POCO-proven (import settings, sorting,
+Asset status is honest-candidate, not done-final: **strictly-final = 10 HD props** (Art Bible §9),
+Gate 1A not passed, Chapter 1 not done, not yet device-proven (import settings, sorting,
 animation timing, readability, touch layout, FPS, thermals all still
-require on-device evidence). Elyra v3 base, HD props/shrine, HD
-environment/cast, UI, and audio are candidates pending verdict/device
-gates; all VFX sets FAIL final grading. Single status snapshot:
+require on-device evidence). Elyra C hood-off, cast/enemies/boss,
+environment/city-world, UI, and audio are candidates pending independent
+QC/playtest/device gates (asset final is QC-decided, not Neonyne verdict);
+all VFX sets FAIL final grading. Game Icon B (crystal eclipse) is
+integrated; Unity licence is currently fixed/active. Single status snapshot:
 `04_ART_ASSET_BIBLE.md` §9 (live detail in PROGRESS/QC docs). No new
 placeholders except authorised greybox/form tests (labelled,
 inventoried); placeholders must not ship in 1A-Production. Only
