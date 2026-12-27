@@ -5,7 +5,7 @@ Activate only relevant skills. Add game_making_workflow when work is ticketed/pa
 | Task | Skills |
 |---|---|
 | Muse Code/autonomous studio/subagents/workflows | eclipsia-autonomous-studio + game_making_workflow |
-| Benchmark similar games, design patterns, reference-game studies | eclipsia_autonomous_studio + eclipsia_game_dev (reference-game-benchmarking.md) + owning domain skill |
+| Benchmark similar games, design patterns, reference-game studies | eclipsia-autonomous-studio + eclipsia_game_dev (reference-game-benchmarking.md) + owning domain skill |
 | Write gameplay code (Eclipsia) | eclipsia_game_dev + game_making_workflow |
 | Create a new level | eclipsia_game_dev + level_design |
 | Design an environment | level_design + eclipsia_game_dev |
