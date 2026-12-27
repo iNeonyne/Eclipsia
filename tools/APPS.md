@@ -1,5 +1,18 @@
 # Free apps for Eclipsia (agents-only)
 
+## Autonomous agent and GitHub tools
+
+| App | Licence / cost | Purpose | Setup |
+|---|---|---|---|
+| Muse Code (Meta) | CLI is free to install; model access follows the signed-in account/API plan and usage limits | Primary coding-agent runtime, custom agents, subagents, Workflows, skills and headless automation | Linux/macOS: curl -fsSL https://dev.meta.ai/install.sh | bash; run muse once to authenticate |
+| GitHub CLI (gh) | MIT, free | Host-side feature-branch push and draft PR creation after Muse exits and local checks pass | Install from https://cli.github.com/; run gh auth login once |
+
+Muse Workflows are part of Muse Code, not a separate app. Built-in observers
+(skill recall, memory recall, goal tracking and verification) are enabled by
+default in current Muse builds; do not create duplicate always-on agents for
+those roles. Never store Muse/GitHub credentials in this repository.
+
+
 Installed 2026-12-26 as portable AppImages in `~/workspace/tools/apps/` (525 MB total).
 All free/open-source (GPL-family / MIT / BSD as per each project). No sudo, no system install.
 
