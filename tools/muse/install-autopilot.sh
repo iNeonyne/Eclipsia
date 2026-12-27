@@ -6,7 +6,7 @@ UNIT_DIR="$HOME/.config/systemd/user"
 SERVICE="$UNIT_DIR/eclipsia-muse-studio.service"
 TIMER="$UNIT_DIR/eclipsia-muse-studio.timer"
 
-if [[ "$1" == "--uninstall" ]]; then
+if [[ "$#" -gt 0 && "$1" == "--uninstall" ]]; then
   systemctl --user disable --now eclipsia-muse-studio.timer 2>/dev/null || true
   systemctl --user stop eclipsia-muse-studio.service 2>/dev/null || true
   rm -f "$SERVICE" "$TIMER"
