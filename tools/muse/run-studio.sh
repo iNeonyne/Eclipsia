@@ -89,7 +89,7 @@ muse exec \
   -c "agents.execution_capacity=$CAPACITY" \
   --prompt-file "$PROMPT_FILE"
 
-if [[ "\${MUSE_VERIFY_AFTER_RUN:-1}" == "1" ]]; then
+if [[ "${MUSE_VERIFY_AFTER_RUN:-1}" == "1" ]]; then
   echo "Running local repository and Unity-project validation..."
   bash "$VERIFY"
 else
