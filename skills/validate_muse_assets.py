@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Validate Eclipsia's Muse Code agents, project skill, hooks and launcher."""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AGENTS = ROOT / "tools/muse/agents.json"
+SKILL = ROOT / ".agents/skills/eclipsia-autonomous-studio/SKILL.md"
+HOOKS = ROOT / ".muse/hooks.json"
+RUNNER = ROOT / "tools/muse/run-studio.sh"
+DOC = ROOT / "docs/MUSE_AUTONOMOUS_STUDIO.md"
+
+errors: list[str] = []
+
+def fail(message: str) -> None:
+    errors.append(message)
+
+try:
+    agents = json.loads(AGENTS.read_text(encoding="utf-8"))
+except (OSError, json.JSONDecodeError) as exc:
+    fail(f"cannot parse tools/muse/agents.json: {exc}")
+    agents = {}
+
+allowed_keys = {"description", "prompt", "model", "effort", "tools", "disallowedTools"}
+for name, spec in agents.items():
+    if not re.fullmatch(r"[a-z]+(?:-[a-z]+)*", name):
+        fail(f"invalid Muse agent name: {name}")
+    if not isinstance(spec, dict):
+        fail(f"{name}: agent definition must be an object")
+        continue
+    unknown = set(spec) - allowed_keys
+    if unknown:
+        fail(f"{name}: unsupported Muse agent keys: {sorted(unknown)}")
+    for field in ("description", "prompt"):
+        if not isinstance(spec.get(field), str) or not spec[field].strip():
+            fail(f"{name}: missing non-empty {field}")
+    for field in ("model", "effort"):
+        if field in spec and not isinstance(spec[field], str):
+            fail(f"{name}: {field} must be a string")
+    for field in ("tools", "disallowedTools"):
+        if field in spec and (
+            not isinstance(spec[field], list)
+            or not all(isinstance(item, str) for item in spec[field])
+        ):
+            fail(f"{name}: {field} must be an array of strings")
+
+required_agents = {
+    "general-purpose", "workflow-subagent", "studio-planner", "research-scout",
+    "level-designer", "pixel-art-director", "gameplay-designer", "unity-engineer",
+    "test-engineer", "visual-qa", "code-reviewer", "performance-engineer",
+    "continuity-editor", "improvement-scout", "integrator",
+}
+missing = required_agents - set(agents)
+if missing:
+    fail(f"missing required agent definitions: {sorted(missing)}")
+
+try:
+    hooks = json.loads(HOOKS.read_text(encoding="utf-8"))
+    session_hooks = hooks["hooks"]["SessionStart"]
+    if not isinstance(session_hooks, list) or not session_hooks:
+        fail("SessionStart must contain at least one hook group")
+    for group in session_hooks:
+        for item in group.get("hooks", []):
+            if item.get("type") != "command" or not item.get("command"):
+                fail("SessionStart hook must be a non-empty command hook")
+            command = item.get("command", "")
+            if any(token in command for token in ("curl ", "wget ", "python ", "python3 ")):
+                fail("SessionStart hook must remain a small read-only inline command")
+except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+    fail(f"invalid .muse/hooks.json: {exc}")
+
+try:
+    skill = SKILL.read_text(encoding="utf-8")
+    if not re.search(r"(?m)^name:\s*eclipsia-autonomous-studio\s*$", skill):
+        fail("Muse project skill has the wrong name or missing frontmatter")
+    if not re.search(r"(?m)^description:\s*\S", skill):
+        fail("Muse project skill has no description")
+except OSError as exc:
+    fail(f"cannot read Muse project skill: {exc}")
+
+try:
+    runner = RUNNER.read_text(encoding="utf-8")
+    for flag in ("--trust-workspace", "--disable-approval", "--sandbox-network", "--max-model-steps", "--agents"):
+        if flag not in runner:
+            fail(f"Muse launcher is missing required flag: {flag}")
+    for unsafe in ("--yolo", "--disable-sandbox"):
+        if unsafe in runner:
+            fail(f"Muse launcher must not use unsafe flag: {unsafe}")
+    if "verify-before-pr.sh" not in runner or "gitleaks" not in runner or "gh pr create" not in runner:
+        fail("Muse launcher must validate, scan secrets and create a draft PR")
+except OSError as exc:
+    fail(f"cannot read Muse launcher: {exc}")
+
+try:
+    doc = DOC.read_text(encoding="utf-8")
+    for phrase in ("64 total", "including the lead", "1,000 child-task", "capped at 16", "share the same capacity pool"):
+        if phrase.casefold() not in doc.casefold():
+            fail(f"Muse documentation missing capacity fact: {phrase}")
+except OSError as exc:
+    fail(f"cannot read Muse documentation: {exc}")
+
+for error in errors:
+    print(f"ERROR: {error}")
+print(f"{'FAIL' if errors else 'PASS'}: Muse asset validation ({len(errors)} errors)")
+sys.exit(1 if errors else 0)
