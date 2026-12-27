@@ -34,5 +34,5 @@ produces is a sequencing bug in the map, not content to invent around.
 Per-area checks before calling a beat staged: collision/navigation
 contract + required traversal routes, sorting/occlusion captures,
 telegraph readability with touch controls, save/death/respawn state at
-each trigger, and POCO X6 Pro 5G evidence (120 FPS render + 60 Hz sim).
+each trigger, and current test device evidence (120 FPS render + 60 Hz sim).
 Demo placeholder dialogue stays until final dialogue is approved.

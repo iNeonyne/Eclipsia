@@ -107,7 +107,7 @@ models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
   Decide per game once (bars vs full-screen), not per scene whim.
 - Bars never cover captions/dialogue box, safe-area/punch-hole respected,
   acting extrema (halo, shards, weapon arcs) composed inside the safe
-  frame; check at POCO aspect + taller/shorter aspects, pixel sampling
+  frame; check at phone aspect + taller/shorter aspects, pixel sampling
   stays point-filtered (no bar-edge blur).
 - Reduced-motion option: bars snap instead of slide, camera moves shorten/
   cut, shake off (existing shake setting applies in scenes too).

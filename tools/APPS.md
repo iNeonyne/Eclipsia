@@ -1,19 +1,5 @@
 # Free apps for Eclipsia (agents-only)
 
-## Autonomous development and milestone archive tools
-
-| App | Licence / cost | Purpose | Setup |
-|---|---|---|---|
-| Muse Code (Meta) | CLI is free to install; model access follows the signed-in account/API plan and usage limits | Primary local coding-agent runtime, custom agents, subagents, Workflows, skills and headless automation | Linux/macOS: `curl -fsSL https://dev.meta.ai/install.sh \| bash`; run `muse` once to authenticate |
-| GitHub CLI (gh) | MIT, free | Used only by the explicit milestone mirror script to push a source snapshot and upload an APK/checksum to an unpublished draft release | Install from https://cli.github.com/; run gh auth login before milestone mirroring |
-| Gitleaks | MIT, free | Redacted secret scan before milestone source/APK archive mirroring; no routine scans/pushes on each ticket | Existing portable binary at `~/workspace/tools/apps/bin/gitleaks` (also found via PATH); no sudo |
-
-Muse Workflows are part of Muse Code, not a separate app. Built-in observers
-(skill recall, memory recall, goal tracking and verification) are enabled by
-default in current Muse builds; do not create duplicate always-on agents for
-those roles. Never store Muse/GitHub credentials in this repository.
-
-
 Installed 2026-12-26 as portable AppImages in `~/workspace/tools/apps/` (525 MB total).
 All free/open-source (GPL-family / MIT / BSD as per each project). No sudo, no system install.
 
@@ -79,6 +65,20 @@ Official GitHub releases, portable in `tools/bin/` (no sudo). SHA-256 verified w
 | uv / uvx | 0.14.0 | `bin/uv`, `bin/uvx` (38 MB) | MIT/Apache-2.0 | fast Python venv/package runner for agent scripts (`uvx ruff …` on demand, nothing else preinstalled) |
 
 Skipped this scan: Laigter (sprite normal maps — no Linux release, Qt build not worth it; fake lighting in shader/PIL), TexturePacker (paid; spright + Unity cover), Furnace/OpenMPT trackers (LMMS covers), butler/itch (no publish channel decided), bundletool (needs Java; Unity/Gradle cover), ImageMagick (PIL/ffmpeg cover), pandoc/Vale/lychee (docs Space + agents cover), Krita/OBS (as above).
+
+## Added 2026-12-27 (quality apps, Neonyne approved)
+
+| App | Version | Path | Licence | Use |
+|---|---|---|---|---|
+| Krita | 5.3.5 (git 1706bc8) | `apps/Krita.AppImage` (364 MB, sha256 `05bfa8e1…fa8`) | GPL-3.0 | **concept painting / colour scripts / paintovers only** — never production sprites (LibreSprite, 256 PPU pure 2D) |
+| oxipng | 10.2.1 | `tools/bin/oxipng` (already present, re-verified) | MIT | lossless PNG shrink for sprites/atlases; preferred over pngquant for pixel art |
+| SoX | 14.4.2 (`14.4.2+git20190427-5build1` debs) | `tools/bin/sox` wrapper → `tools/sox/rootfs/` (2.9 MB) | GPL-2.0/LGPL-2.1 | batch audio: normalise/trim/convert/stat (`sox in.wav out.ogg`, `sox in.wav -n stat`) |
+| pngquant | pkg 2.18.0-1build3 (binary prints libimagequant `4.0.3`) | `tools/bin/pngquant` wrapper → `tools/pngquant/rootfs/` (56 KB) | GPL-3.0 | lossy palette PNG shrink; only where lossy is acceptable, oxipng first for sprites |
+
+Gotchas:
+- Krita AppImage ships **xcb only** (no offscreen Qt plugin): run via `xvfb-run -a` with the recipe above (TMPDIR/HOME in workspace, `--appimage-extract-and-run`); verified `--version` headless that way. Source: download.kde.org/stable/krita/5.3.5 (5.3.5 chosen over 6.0.5 major).
+- SoX/pngquant: Ubuntu noble debs downloaded from azure.archive.ubuntu.com pool and extracted user-local (no system install; `apt-get update` hung via proxy, archive.ubuntu.com 403). SoX format plugins (ogg/mp3/flac/opus-read/wavpack/amr) live in `sox/rootfs/usr/lib/x86_64-linux-gnu/sox/`; libsox's compiled plugin path was patched in the extracted copy to `~/.soxfmt`, and the `tools/bin/sox` wrapper recreates that symlink + sets LD_LIBRARY_PATH. Extra codec libs (libflac14, libmad0, libid3tag0, libopusfile0, libwavpack1, libopencore-amr*) are extracted into the same rootfs. Opus is read-only in SoX (normal). Verified: synth WAV → stat/ogg/mp3/flac conversions.
+- This supersedes the "Skipped" Krita/pngquant/SoX notes below.
 
 ## Skipped (don't bloat)
 

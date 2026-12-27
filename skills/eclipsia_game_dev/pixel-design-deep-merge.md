@@ -9,7 +9,7 @@ PPU48/foot pivot, 48x72 hero, locked light, plum outline, 3-4 step
 hue-shifted ramps, no pillow/gradient/AA, palette audit, isolated-pixel
 and touching-tone checks, feature-scale lock, cast lineup, 47-tile
 autotile, seamless proof, frame budgets, procedural cycle generator,
-UI-as-UI audit, POCO readability gates. Sources/licences: THIRD_PARTY.md.
+UI-as-UI audit, device readability gates. Sources/licences: THIRD_PARTY.md.
 
 ## Contents
 - [Cluster craft: jaggies, banding, doublies](#cluster-craft-jaggies-banding-doublies)
@@ -28,7 +28,7 @@ UI-as-UI audit, POCO readability gates. Sources/licences: THIRD_PARTY.md.
 - Think in clusters, not pixels: every mark is a shape of 2+ pixels
   with a job (form turn, material break, identity cue). A 1px detail
   that is not a declared exception (eye glint, core spark, shard tip)
-  is noise at POCO size — grow it into a cluster or delete it.
+  is noise at phone size — grow it into a cluster or delete it.
 - Jaggies: a diagonal/curve reads clean when its step runs follow a
   deliberate rhythm (e.g. 3-2-3-2 or 2-1-2-1), not random 1-3-1-2.
   Fix the longest/shortest run first; one irregular step in an
@@ -151,7 +151,7 @@ region only. Depth beyond that:
   is just noise with extra steps.
 - Animated dither (pattern phase shifting per frame) only for
   water/corruption surfaces, phase-locked to the surface's own
-  cycle, checked in motion at POCO size; if it crawls, cut it.
+  cycle, checked in motion at phone size; if it crawls, cut it.
 - Dither is not a missing ramp step: if a form needs a mid-tone
   everywhere, add the ramp step by palette approval instead of
   checkerboarding the whole sprite.
@@ -186,7 +186,7 @@ Gaps:
 
 ## Sprites and mobile readability
 
-Existing POCO gates stand. Additions:
+Existing device gates stand. Additions:
 
 - Read order at a glance: silhouette -> accent -> face/core ->
   detail. If detail is noticed before the accent in the 0.7s

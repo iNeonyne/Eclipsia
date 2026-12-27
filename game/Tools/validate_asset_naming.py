@@ -26,13 +26,18 @@ spaces/double underscores. Canonical root Assets/Art/<Folder>/;
 integration roots Assets/Presentation/Production/ and
 Assets/Resources/Production/ are allowed while loading still uses
 them, but the category folder segment is still required. 256 sets
-live directly under Assets/{Presentation,Resources}/<Name>256/
-density roots (Production256, CityWorld256, ...; density root =
-container, prefix still checked, _256 suffix + 256 tier required
-there, no other tier may use a density root). Every registered sprite
-must declare declaredWorldHeight > 0. Paired Presentation/Resources
-copies share a pairId and must be byte-identical; unpaired duplicate
-basenames still fail (Resources.Load ambiguity).
+are Resources-only (ticket A3-1, 2026-12-27): they live directly
+under Assets/Resources/<Name>256/ density roots (Production256,
+CityWorld256, Ch1Next256, ...; density root = container, prefix
+still checked, _256 suffix + 256 tier required there, no other tier
+may use a density root). The Presentation <Name>256 pair trees were
+deleted; a manifest entry (or on-disk file) under
+Assets/Presentation/<Name>256/ is a stale registration, named in
+full by the stale check until the manifest owner prunes it -- it is
+never a required pair copy. Paired Presentation/Resources copies
+outside density roots share a pairId and must be byte-identical;
+unpaired duplicate basenames still fail (Resources.Load ambiguity).
+Every registered sprite must declare declaredWorldHeight > 0.
 
 Manifest: asset_naming_manifest.json beside this file. Every in-scope
 visual/animation file under Assets/ (png/webp/anim/controller/ttf/otf,
@@ -83,10 +88,14 @@ PREFIXES = {
 }
 ALLOWED_ROOTS = ["Assets/Art", "Assets/Presentation/Production",
                  "Assets/Resources/Production",
-                 "Assets/Presentation/Production256",
                  "Assets/Resources/Production256"]
+# Density roots are Resources-only (A3-1). STALE_DENSITY_ROOT_RE
+# matches the deleted Presentation pair trees so their leftover
+# manifest entries are reported as named stale registrations.
 DENSITY_ROOT_RE = re.compile(
-    r"^Assets/(?:Presentation|Resources)/[A-Za-z][A-Za-z0-9]*256/")
+    r"^Assets/Resources/[A-Za-z][A-Za-z0-9]*256/")
+STALE_DENSITY_ROOT_RE = re.compile(
+    r"^Assets/Presentation/[A-Za-z][A-Za-z0-9]*256/")
 LEGACY_TIERS = (48, 128)
 SCOPE_EXTENSIONS = {".png", ".webp", ".anim", ".controller", ".ttf", ".otf"}
 EXCLUDE_PREFIXES = ("Assets/ThirdParty/",)
@@ -170,11 +179,25 @@ def meta_errors(meta_text: str, ppu_tier: int) -> list[str]:
     return errors
 
 
+def is_stale_presentation_256(path: str) -> bool:
+    """Leftover registration under a deleted Presentation density
+    root (256 sets are Resources-only since A3-1)."""
+    return bool(STALE_DENSITY_ROOT_RE.match(path or ""))
+
+
 def entry_errors(entry: dict, root: pathlib.Path = ROOT,
                  check_files: bool = True) -> list[str]:
     errors = []
     path = entry.get("path", "")
     prefix = entry.get("prefix", "")
+    if is_stale_presentation_256(path):
+        # One named stale error, not a cascade of root/folder/
+        # missing-file errors: the fix is pruning this manifest
+        # entry (the Resources copy is canonical), by the manifest
+        # owner -- never recreating the Presentation pair copy.
+        return [f"stale Presentation density-root registration "
+                f"'{path}' (256 sets are Resources-only; prune this "
+                "manifest entry, do not recreate the pair copy)"]
     if prefix not in PREFIXES:
         return [f"unknown prefix '{prefix}' (expected one of {sorted(PREFIXES)})"]
     spec = PREFIXES[prefix]
@@ -233,8 +256,15 @@ def validate(manifest: dict, root: pathlib.Path = ROOT) -> Reporter:
     r.check("manifest prefixes match the standard",
             manifest.get("prefixes") == PREFIXES,
             f"manifest={sorted(manifest.get('prefixes', {}))}")
+    manifest_roots = manifest.get("allowedRoots")
     r.check("manifest allowed roots match the standard",
-            manifest.get("allowedRoots") == ALLOWED_ROOTS)
+            manifest_roots == ALLOWED_ROOTS,
+            "" if manifest_roots == ALLOWED_ROOTS else
+            f"stale manifest allowedRoots: extra="
+            f"{sorted(set(manifest_roots or []) - set(ALLOWED_ROOTS))} "
+            f"missing={sorted(set(ALLOWED_ROOTS) - set(manifest_roots or []))} "
+            "(256 density roots are Resources-only; manifest owner "
+            "updates allowedRoots)")
 
     grandfather = manifest.get("legacyGrandfather", {}).get("paths", [])
     new_assets = manifest.get("newAssets", [])
@@ -243,8 +273,16 @@ def validate(manifest: dict, root: pathlib.Path = ROOT) -> Reporter:
             len(grandfather) == len(set(grandfather)), f"{len(grandfather)} paths")
     r.check("newAssets has no duplicate paths",
             len(new_paths) == len(set(new_paths)), f"{len(new_paths)} entries")
+    # Stale Presentation density-root registrations are owned by
+    # the dedicated stale check below: excluding them here means
+    # the canonical Resources copy is a valid singleton, not half
+    # of a required pair, and each stale entry fails exactly once.
+    stale_256 = [e.get("path", "") for e in new_assets
+                 if is_stale_presentation_256(e.get("path", ""))]
+    live_assets = [e for e in new_assets
+                   if not is_stale_presentation_256(e.get("path", ""))]
     by_basename: dict[str, list[dict]] = {}
-    for e in new_assets:
+    for e in live_assets:
         by_basename.setdefault(pathlib.PurePosixPath(e.get("path", "")).name,
                                []).append(e)
     dup_bad = []
@@ -296,7 +334,9 @@ def validate(manifest: dict, root: pathlib.Path = ROOT) -> Reporter:
     r.check("every in-scope asset is grandfathered or registered new",
             not unregistered,
             f"onDisk={len(on_disk)} grandfathered={len(grandfather)} "
-            f"new={len(new_paths)} unregistered={unregistered[:10]}")
+            f"new={len(new_paths)} "
+            f"unregistered({len(unregistered)}, first 10)="
+            f"{unregistered[:10]}")
     ground_bad = []
     ground_registered = set()
     if ground_files:
@@ -325,18 +365,35 @@ def validate(manifest: dict, root: pathlib.Path = ROOT) -> Reporter:
             ground_bad.append(f"{p}: registered but missing on disk")
     r.check("ground-contract folder registered + 256 metas",
             not ground_bad,
-            "; ".join(ground_bad[:10])
-            or f"{len(ground_files)} ground files")
+            (f"ground_bad({len(ground_bad)}, first 10): "
+             + "; ".join(ground_bad[:10]))
+            if ground_bad else f"{len(ground_files)} ground files")
     stale = [p for p in grandfather if p not in set(on_disk)]
     r.check("grandfather list has no stale (deleted/renamed) entries",
-            not stale, f"stale={stale[:10]}")
+            not stale, f"stale({len(stale)})={stale}")
+    # Every stale Presentation density-root registration/file is
+    # named in full (no truncation): this list is the manifest
+    # owner's prune list, and it must be exactly the stale set.
+    stale_on_disk = [p for p in on_disk
+                     if is_stale_presentation_256(p)
+                     and p not in set(stale_256)]
+    r.check("no stale Presentation <Name>256 registrations "
+            "(256 sets are Resources-only)",
+            not stale_256 and not stale_on_disk,
+            f"staleRegistrations({len(stale_256)})={stale_256} "
+            f"staleOnDisk({len(stale_on_disk)})={stale_on_disk}"
+            if stale_256 or stale_on_disk else
+            "0 stale Presentation density-root entries")
 
     bad = []
-    for entry in new_assets:
+    for entry in live_assets:
         for err in entry_errors(entry, root):
             bad.append(f"{entry.get('path')}: {err}")
-    r.check("every new asset conforms (name/folder/ext/PPU/import meta)",
-            not bad, "; ".join(bad[:10]) or f"{len(new_assets)} new assets checked")
+    r.check("every live new asset conforms (name/folder/ext/PPU/import meta)",
+            not bad,
+            (f"bad({len(bad)}): " + "; ".join(bad)) if bad else
+            f"{len(live_assets)} live new assets checked "
+            f"({len(stale_256)} stale excluded, named above)")
     return r
 
 
@@ -460,6 +517,12 @@ def self_test() -> int:
                                                "legacyTier": True}),
         ("density root without _256 token",
          {**good_256, "path": "Assets/Resources/Production256/ENV_House.png"}),
+        ("stale Presentation Production256 pair registration",
+         {**good_256,
+          "path": "Assets/Presentation/Production256/ENV_BriarfordHouse_256.png"}),
+        ("stale Presentation CityWorld256 pair registration",
+         {**good_256,
+          "path": "Assets/Presentation/CityWorld256/ENV_BriarfordHouse_256.png"}),
         ("three-digit non-256 token",
          {**good_256, "path": "Assets/Resources/Production256/ENV_House_100.png"}),
         ("one-digit frame index", {**good, "path": "Assets/Art/Characters/CHAR_Elyra_Walk_SE_3.png"}),

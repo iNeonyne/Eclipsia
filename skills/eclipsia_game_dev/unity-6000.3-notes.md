@@ -32,7 +32,7 @@
   against the 6000.3 documentation or the installed package's own docs; do not use APIs introduced
   after 6000.3.
 - Eclipsia is 2D only: `Rigidbody2D`/`Collider2D`/`Physics2D`, sprite animation, isometric dimetric
-  camera, POCO target at 120 FPS render plus 60 Hz combat simulation. No 3D bodies, models or cameras.
+  camera, device target at 120 FPS render plus 60 Hz combat simulation. No 3D bodies, models or cameras.
 - Read settings as text where possible (scene/prefab YAML, `ProjectSettings/*.asset`, `.controller`,
   `.inputactions` JSON) before assuming Inspector state; agents verify by read-back.
 
@@ -75,7 +75,7 @@
   XML results, not just the exit code (`-runTests` runs without `-quit`; the test runner exits by
   itself).
 - Behaviour pass: assert a gameplay effect and frame progression, then phone-size screenshot/video and
-  POCO numbers where feel or performance is claimed. Report which checks ran and what is still
+  device numbers where feel or performance is claimed. Report which checks ran and what is still
   unverified; label simulation-only evidence as such.
 
 ## Input System at 120 render / 60 sim
@@ -101,7 +101,7 @@
   edges. `performed` callbacks enqueue timestamped intent; they never run combat logic directly. Touch
   joystick and buttons feed the same semantic actions as any other device.
 - Subscribe in `OnEnable`, unsubscribe in `OnDisable`, or handlers run twice. Verify with
-  `InputTestFixture` virtual devices in tests and a real POCO touch pass; a press verified only by
+  `InputTestFixture` virtual devices in tests and a real device touch pass; a press verified only by
   simulation is labelled as such.
 
 ## 2D collision, layer matrix and dash tunnelling
@@ -293,7 +293,13 @@ grafted above; only gaps follow. 3D/humanoid/6.7 material rejected.
   platform/scenes/defines come as one unit, and verify the profile
   and first enabled (boot) scene are the intended ones. Headless:
   launch batch mode already on the target platform, capture the log,
-  check process exit code and BuildReport together. Fresh-machine
+  check process exit code and BuildReport together. Batch
+  diagnosis branches on exit code first, then the log: a licence
+  failure (Editor exit 198 / no valid licence in log) is fixed
+  through the licence route before any retry, never by re-running
+  the same command; one Editor instance per project folder —
+  check for a running/locked Editor before launching a second.
+  Fresh-machine
   preflight: confirm Android C++ toolchain/NDK present before
   packaging; its absence fails IL2CPP in ways Mono never would, and
   Mono is not an equivalent fallback.

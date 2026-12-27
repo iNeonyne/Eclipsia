@@ -153,50 +153,27 @@ namespace Eclipsia.Gameplay.Enemies
 namespace Eclipsia.Gameplay.Enemies
 {
     /// <summary>
-    /// Strike-volume overlap from the telegraph snapshot (origin +
-    /// direction captured at windup begin). ASSUMPTION geometry, sized
-    /// from the role's preferred range so the volume the player read is
-    /// the volume that resolves: circle r = range+0.6, cone 120 deg at
-    /// range+0.6, line length range+1.2 / half-width 0.7, ring safe
-    /// inside 1.2 (step in) and live to range+0.6. This is overlap only:
-    /// wall clipping is resolved by the caller against
-    /// LevelLineOfSight.StrikeLine (StrikeOutcome.WallStopped), so cover
-    /// between the telegraph origin and Elyra stops the strike.
+    /// Strike-volume overlap from the telegraph snapshot. Delegates to
+    /// TelegraphVolume - the single geometry source the drawn shape
+    /// also reads (Q-3 drawn=strike; geometry constants live there,
+    /// not duplicated here). Overlap only: wall clipping is resolved
+    /// by the caller against LevelLineOfSight.StrikeLine
+    /// (StrikeOutcome.WallStopped), so cover between the telegraph
+    /// origin and Elyra stops the strike.
     /// </summary>
     public static class EnemyStrikeVolume
     {
         public static bool Overlaps(EnemyBrain brain, Vec2 playerPosition, float playerRadius)
         {
             if (brain == null || !brain.HasTelegraphVolume) return false;
-            return Overlaps(brain.ActiveTelegraph.Spec.Shape, brain.TelegraphOrigin,
-                brain.TelegraphDirection, brain.Profile.PreferredRange,
-                playerPosition, playerRadius);
+            return brain.ActiveVolume.Contains(playerPosition, playerRadius);
         }
 
         public static bool Overlaps(TelegraphShape shape, Vec2 origin, Vec2 direction,
             float preferredRange, Vec2 playerPosition, float playerRadius)
         {
-            float reach = preferredRange + 0.6f;
-            float dist = (playerPosition - origin).Length;
-            switch (shape)
-            {
-                case TelegraphShape.Circle:
-                    return dist <= reach + playerRadius;
-                case TelegraphShape.Ring:
-                    return dist >= 1.2f - playerRadius && dist <= reach + playerRadius;
-                case TelegraphShape.Cone:
-                    return ArcHitTest.IsInArc(origin, direction, playerPosition,
-                        playerRadius, reach, 120f);
-                case TelegraphShape.Line:
-                    Vec2 rel = playerPosition - origin;
-                    float along = rel.X * direction.X + rel.Y * direction.Y;
-                    float lateral = Math.Abs(rel.X * direction.Y - rel.Y * direction.X);
-                    return along >= -playerRadius
-                        && along <= preferredRange + 1.2f + playerRadius
-                        && lateral <= 0.7f + playerRadius;
-                default:
-                    return false;
-            }
+            return TelegraphVolume.ForEnemy(shape, origin, direction, preferredRange)
+                .Contains(playerPosition, playerRadius);
         }
     }
 }

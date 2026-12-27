@@ -69,6 +69,12 @@ namespace Eclipsia.Gameplay.Enemies
         /// that resolves (never re-aimed mid-windup).</summary>
         public Vec2 TelegraphOrigin { get; private set; }
         public Vec2 TelegraphDirection { get; private set; }
+        /// <summary>Shape-true strike/drawn volume snapshotted at windup
+        /// begin (Q-3): presentation draws exactly this, strike resolves
+        /// with exactly this. Valid while HasTelegraphVolume; kept after
+        /// resolve until the next tick/cancel so the strike consumer on
+        /// the resolve tick still reads the volume that was shown.</summary>
+        public TelegraphVolume ActiveVolume { get; private set; }
         public bool HasTelegraphVolume { get { return _telegraph != null; } }
 
         /// <param name="elyraMaxHp">Strike damage re-prices from % of this
@@ -167,6 +173,7 @@ namespace Eclipsia.Gameplay.Enemies
                 return false;
             }
             _telegraph = null;
+            ActiveVolume = default(TelegraphVolume);
 
             float dist = DistanceTo(perception.PlayerPosition);
             float preferred = Profile.PreferredRange;
@@ -219,6 +226,9 @@ namespace Eclipsia.Gameplay.Enemies
             Vec2 toPlayer = perception.PlayerPosition - Position;
             if (toPlayer.LengthSquared > 1e-6f)
                 TelegraphDirection = toPlayer.Normalized;
+            ActiveVolume = TelegraphVolume.ForEnemy(
+                spec.Shape, TelegraphOrigin, TelegraphDirection,
+                Profile.PreferredRange);
             _interruptHits = 0;
             Integrate();
             return false;
@@ -273,6 +283,7 @@ namespace Eclipsia.Gameplay.Enemies
         {
             if (_telegraph != null) _telegraph.Retire();
             _telegraph = null;
+            ActiveVolume = default(TelegraphVolume);
             _strike = null;
             _pool.ReleaseAll(Id);
         }

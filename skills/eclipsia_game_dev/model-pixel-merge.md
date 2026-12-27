@@ -60,7 +60,7 @@ Eclipsia: PPU 48, hero 48x72 in 96x128 cell, foot-centre pivot,
 Concept approved -> identity sheet -> pilot direction ->
 mannequin/3D guide -> palette snap -> sheet+metadata ->
 cast side-by-side white/light/dark/battlefield -> in-game
-POCO size. Props/buildings/sanctuary/boss arena best 3D-render
+phone size. Props/buildings/sanctuary/boss arena best 3D-render
 candidates; characters stay sprite-part rig.
 
 ## All props 3D-pixel (Neonyne, 2026-12-26)
@@ -139,7 +139,7 @@ make generation free) — no paid calls, MCP install, router.
 ## Pixel Art Forge selective merge (2026-12-26, gaps only)
 
 Measurable tells only; palette audit, locked light, form-shade,
-recipe+seed and cast/POCO gates above already cover the rest.
+recipe+seed and cast/device gates above already cover the rest.
 No scripts/install (upstream executes scripts — audit ideas only).
 
 - Feature-scale lock, large assets only: props/UI wider than Elyra
@@ -165,7 +165,7 @@ No scripts/install (upstream executes scripts — audit ideas only).
   stats. Outline colour is its own palette entry, never a ramp's
   darkest step, or it corrupts the measurement.
 - Asset brief + falsification sweep: before production, brief
-  names "must read as X at POCO size", feature scale, and what
+  names "must read as X at phone size", feature scale, and what
   the agent cannot verify + who must check it (Neonyne verdict /
   device); a blank field is an undecided decision, not a
   default. When a defect resists tuning, sweep one parameter
@@ -208,7 +208,7 @@ metadata/feet-anchor/loop-pop already held.
   recover for attacks, timed to combat ticks (60 Hz sim),
   not to render frames.
 - **Show it moving:** a cycle is reviewed as an animated
-  preview at native size + POCO size before sheet packing;
+  preview at native size + phone size before sheet packing;
   a contact sheet alone never approves timing. Frame naming
   `<cycle>_<direction><index>` with declared sheet order.
 - Reject: RPG Maker/Godot/PICO-8 sheet formats, plugin

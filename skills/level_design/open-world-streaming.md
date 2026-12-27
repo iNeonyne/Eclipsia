@@ -15,7 +15,7 @@ concepts only, Godot specifics stripped) — THIRD_PARTY.md.
 - **Cell = load unit, never a room.** Partition each region into
   spatial cells sized from measured traversal: a cell crossing at
   run/dash speed must take clearly longer than its worst measured
-  load+activate time on POCO, with margin. Author in greybox as
+  load+activate time on the current test device, with margin. Author in greybox as
   one continuous layout first, cut into cells after; paths,
   landmarks, arenas and sightlines ignore cell borders.
 - **Overlap seams.** Neighbouring cells overlap by at least the
@@ -68,7 +68,7 @@ concepts only, Godot specifics stripped) — THIRD_PARTY.md.
   outside active range, but telegraph fairness in active combat
   never degrades. No floating origin/HLOD needed at Eclipsia
   scale unless measurements say otherwise.
-- **Proof:** residency trace on POCO (resident vs active cells,
+- **Proof:** residency trace on the current test device (resident vs active cells,
   queue backlog, activation latency, peak memory, frame-time
   p95/max while sprinting/dashing across seams and fast
   travelling). Greybox the streaming with grey cells first:

@@ -1,7 +1,6 @@
 name: "level_design"
 title: "Level Design"
-description: "Greybox-first level design for 2D/isometric zones, arenas, hubs, cities, settlements and open-world regions. Covers measured player metrics, routes and soft-locks, natural landforms/ecology, ground/terrain material fields, transitions/ecotones, roads, water edges and vegetation habitat, settlement siting and city morphology, landmarks, pacing, encounters, 2.5D depth/camera/collision/sorting, POIs, streaming and uncoached playtests. Pair with the game's canon skill; do not invent lore or duplicate combat/story rules. Trigger words: city, town, village, capital, settlement, district, street layout, urban design, natural terrain, ground, grass, dirt, terrain tiles, transitions, ecotone, autotiling, road surface, plaza, field, water edge, marsh, vegetation habitat, biome, ecology, watershed, region map, open world, POI, route graph, streaming cells, greybox, bigger map, depth, camera, flat, clipping."
-category: "Creation"
+description: "Greybox-first 2D/isometric level, settlement, ground/terrain, POI and open-world region design: metrics, routes/soft-locks, camera/collision/sorting, streaming, uncoached playtest. Pair project canon skill; never invent lore. Triggers: city/village/capital, ground/grass/terrain/transitions, flat/clipping/camera, POI, route graph, streaming, greybox."
 include_in_prompt: true
 skill_improvement:
   managed: true

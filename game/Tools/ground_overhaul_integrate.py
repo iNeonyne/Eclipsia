@@ -451,7 +451,7 @@ def neutralize_contact_shadows():
     return changed
 
 
-def main() -> int:
+def main_legacy() -> int:
     if not PACK.exists():
         print(f"pack missing: {PACK}", file=sys.stderr)
         return 2
@@ -735,5 +735,350 @@ def main() -> int:
     return 0
 
 
+# ================= fix round 2 (2026-12-27) =================
+# Adjudicated integration: 220 integrate / 129 superseded (label
+# only, never deleted) from
+# ~/workspace/your_files/ground-fix2-adjudication/REPORT.md +
+# adjudication-manifest.json. Default run = fix2 (idempotent,
+# deterministic). --legacy re-runs the original pack integration
+# and OVERWRITES fix2 bases; always re-run fix2 after it.
+FIX2_DIR = pathlib.Path.home() / "workspace/your_files"
+FIX2_MANIFEST = (FIX2_DIR / "ground-fix2-adjudication"
+                 / "adjudication-manifest.json")
+FIX2_MANIFEST_OUT = ROOT / "Docs/GROUND-FIX2-MANIFEST.json"
+MATERIALS = ["shrine_ground", "grass_dry", "marble_cracked",
+             "water_deep", "water_shallow", "marsh_pool",
+             "ford_gravel", "road_regional", "road_local",
+             "road_desire", "road_service", "grass", "dirt",
+             "packed", "cobble", "marble", "ash", "cleansed",
+             "corrupted", "silt", "mud", "rock", "scree",
+             "field", "graves"]
+# Bases replaced by fix2 whose transition pairs are regenerated
+# from the new base_a textures (adjudication integrator owed 3).
+REGEN_MATERIALS = {"corrupted", "cleansed", "field", "graves",
+                   "ford_gravel", "marsh_pool", "silt",
+                   "water_deep", "water_shallow", "shrine_ground"}
+# Marble/dirt/rock bases also replaced; their handmade transition
+# pieces keep geometry and get the masked value transform below
+# (pool-frame repetition_fix port, simplified + idempotent).
+VALUE_MATERIALS = {"marble", "dirt", "rock"}
+# Pairs that must exist after fix2 (edge x4 + concave x4 each);
+# generated only when missing.
+REQUIRED_PAIRS = [
+    ("grass", "corrupted"), ("corrupted", "grass"),
+    ("cleansed", "corrupted"), ("corrupted", "cleansed"),
+    ("grass", "silt"), ("silt", "grass"),
+    ("silt", "water_deep"), ("water_deep", "silt"),
+    ("silt", "water_shallow"), ("water_shallow", "silt"),
+    ("water_shallow", "water_deep"), ("water_deep", "water_shallow"),
+    ("grass", "water_deep"), ("water_deep", "grass"),
+    ("grass", "water_shallow"), ("water_shallow", "grass"),
+    ("grass", "marsh_pool"), ("marsh_pool", "grass"),
+    ("silt", "marsh_pool"), ("marsh_pool", "silt"),
+    ("grass", "field"), ("field", "grass"),
+    ("grass", "graves"), ("graves", "grass"),
+    ("dirt", "field"), ("field", "dirt"),
+    ("ford_gravel", "dirt"), ("dirt", "ford_gravel"),
+    ("ford_gravel", "silt"), ("silt", "ford_gravel"),
+    ("ford_gravel", "water_shallow"),
+    ("water_shallow", "ford_gravel"),
+    ("grass", "cleansed"), ("cleansed", "grass"),
+    ("marble", "shrine_ground"), ("shrine_ground", "marble"),
+    ("grass", "shrine_ground"), ("shrine_ground", "grass"),
+    ("graves", "shrine_ground"), ("shrine_ground", "graves"),
+]
+
+
+def meta_text_for(rel_path: str, stem: str, size, pivot) -> str:
+    """Deterministic .meta for a fix2 destination. Existing metas
+    are preserved by the caller (GUID stability); this is only
+    for new files."""
+    text = META_TEMPLATE.read_text()
+    guid = hashlib.md5(rel_path.encode()).hexdigest()
+    sprite_id = hashlib.md5(f"sprite:{stem}".encode()).hexdigest()
+    internal = int.from_bytes(
+        hashlib.md5(f"internal:{stem}".encode()).digest()[:8],
+        "little", signed=True)
+    lines = []
+    for line in text.splitlines():
+        if line.startswith("guid:"):
+            line = f"guid: {guid}"
+        elif "second: TIL_Grass_256_0" in line:
+            line = f"    second: {stem}"
+        elif line.strip() == "name: TIL_Grass_256_0":
+            line = f"      name: {stem}"
+        elif "spriteID: 955dd933" in line:
+            line = f"      spriteID: {sprite_id}"
+        elif "8468612143394968921" in line:
+            line = line.replace("8468612143394968921", str(internal))
+        elif line.strip().startswith("spritePivot:"):
+            line = ("  spritePivot: {x: %s, y: %s}"
+                    % (pivot[0], pivot[1]))
+        elif line.strip() == "width: 512":
+            line = f"        width: {size[0]}"
+        elif line.strip() == "height: 256":
+            line = f"        height: {size[1]}"
+        lines.append(line)
+    return "\n".join(lines) + "\n"
+
+
+def parse_trans(stem: str):
+    if not stem.startswith("trans_"):
+        return None
+    rest = stem[len("trans_"):]
+    for centre in MATERIALS:
+        if not rest.startswith(centre + "_"):
+            continue
+        rest2 = rest[len(centre) + 1:]
+        for foreign in MATERIALS:
+            if rest2.startswith(foreign + "_"):
+                tail = rest2[len(foreign) + 1:]
+                parts = tail.rsplit("_", 1)
+                if len(parts) != 2 or parts[1] not in ("a", "b"):
+                    return None
+                kind_dirs = parts[0]
+                for kind in ("opposite", "peninsula", "concave",
+                             "convex", "island", "edge"):
+                    if kind_dirs == kind:
+                        return centre, foreign, kind, ""
+                    if kind_dirs.startswith(kind + "_"):
+                        return (centre, foreign, kind,
+                                kind_dirs[len(kind) + 1:])
+                return None
+    return None
+
+
+def diamond_clip(im):
+    """Cobble frame-breaker condition: alpha 0 outside the
+    512x256 diamond (30-45% of opaque px were outside)."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im.convert("RGBA")).copy()
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    outside = (np.abs(xx + 0.5 - w / 2) / (w / 2)
+               + np.abs(yy + 0.5 - h / 2) / (h / 2)) > 1.0
+    a[outside, 3] = 0
+    return Image.fromarray(a, "RGBA")
+
+
+def value_transform(im):
+    """Masked marble-value port: bright low-saturation pixels
+    (old marble regions, lum 134-145) scale to the new marble
+    band (~123); alpha untouched; idempotent (post-transform
+    lum <= ~126 no longer triggers)."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    rgb, alpha = a[:, :, :3], a[:, :, 3]
+    lum = rgb @ np.array([0.2126, 0.7152, 0.0722],
+                         dtype=np.float32)
+    sat = rgb.max(axis=2) - rgb.min(axis=2)
+    mask = (alpha > 128) & (lum > 130) & (sat < 42)
+    if mask.any():
+        scale = np.where(mask, 123.0 / np.maximum(lum, 1.0), 1.0)
+        rgb *= scale[:, :, None]
+    a[:, :, :3] = rgb
+    return Image.fromarray(np.clip(a, 0, 255).astype("uint8"),
+                           "RGBA")
+
+
+def main_fix2() -> int:
+    from PIL import Image
+    import numpy as np
+    if not FIX2_MANIFEST.exists():
+        print(f"fix2 manifest missing: {FIX2_MANIFEST}",
+              file=sys.stderr)
+        return 2
+    adjudication = json.loads(FIX2_MANIFEST.read_text())
+    integrate = adjudication["integrate"]
+    superseded = adjudication["superseded"]
+    assert len(integrate) == 220 and len(superseded) == 129, \
+        (len(integrate), len(superseded))
+    records, transforms = [], []
+    for entry in integrate:
+        src = FIX2_DIR / entry["source"]
+        dest = ROOT / entry["destination"]
+        if not src.exists():
+            print(f"fix2 source missing: {src}", file=sys.stderr)
+            return 2
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.open(src).convert("RGBA")
+        note = ""
+        if dest.name.startswith("decal_cobble_frame_breaker"):
+            im = diamond_clip(im)
+            note = "diamond-clipped at integration (condition)"
+            transforms.append(dest.name + ": " + note)
+        im.save(dest)
+        # Meta: preserve existing (GUID/atlas stability); new
+        # files get deterministic meta with contract pivot.
+        meta_path = pathlib.Path(str(dest) + ".meta")
+        if not meta_path.exists():
+            rel = entry["destination"][len("Assets/Resources/"):]
+            pivot = (0.5, 0) if im.size == (512, 384) else (0.5, 0.5)
+            meta_path.write_text(meta_text_for(
+                rel, dest.stem, im.size, pivot))
+        records.append({
+            "destination": entry["destination"],
+            "source": "your_files/" + entry["source"],
+            "owner": entry["owner"], "surface": entry["surface"],
+            "size": list(im.size), "status": "candidate",
+            "transform": note,
+            "sha256": hashlib.sha256(
+                dest.read_bytes()).hexdigest(),
+            "source_sha256": hashlib.sha256(
+                src.read_bytes()).hexdigest(),
+        })
+    # Folder meta for Pieces (new folder).
+    pieces = ROOT / "Assets/Resources/Production256/Pieces"
+    folder_meta = pieces.with_suffix(".meta")
+    if pieces.exists() and not folder_meta.exists():
+        guid = hashlib.md5(b"Production256/Pieces").hexdigest()
+        folder_meta.write_text(
+            "fileFormatVersion: 2\n" f"guid: {guid}\n"
+            "folderAsset: yes\nDefaultImporter:\n"
+            "  externalObjects: {}\n  userData: \n"
+            "  assetBundleName: \n  assetBundleVariant: \n")
+
+    def base_image(material):
+        path = DEST / f"ground_{material}_a.png"
+        return Image.open(path).convert("RGBA") \
+            if path.exists() else None
+
+    # Transition regeneration from new bases + value transform
+    # for marble/dirt/rock handmade pieces. The 7 pool-frame
+    # sample transitions were just copied above; regenerating
+    # only REGEN pairs leaves them (and other handmade pieces)
+    # intact apart from the value transform.
+    regenerated, value_fixed, generated_new = [], [], []
+    sample_stems = {pathlib.Path(e["destination"]).stem
+                    for e in integrate
+                    if e["destination"].split("/")[-1]
+                    .startswith("trans_")}
+    for path in sorted(DEST.glob("trans_*.png")):
+        parsed = parse_trans(path.stem)
+        if parsed is None:
+            continue
+        centre, foreign, kind, dirs = parsed
+        if centre in REGEN_MATERIALS or foreign in REGEN_MATERIALS:
+            c_im, f_im = base_image(centre), base_image(foreign)
+            if c_im is None or f_im is None:
+                continue
+            seed = int(hashlib.md5(path.stem.encode())
+                       .hexdigest()[:6], 16) % 997
+            compose_transition(c_im, f_im, kind, dirs,
+                               seed).save(path)
+            regenerated.append(path.stem)
+        elif (centre in VALUE_MATERIALS
+              or foreign in VALUE_MATERIALS) \
+                and path.stem not in sample_stems:
+            before = path.read_bytes()
+            value_transform(Image.open(path)).save(path)
+            if path.read_bytes() != before:
+                value_fixed.append(path.stem)
+    for centre, foreign in REQUIRED_PAIRS:
+        c_im, f_im = base_image(centre), base_image(foreign)
+        if c_im is None or f_im is None:
+            continue
+        pieces_wanted = [("edge", d) for d in "nesw"] + \
+            [("concave", d) for d in ("ne", "se", "sw", "nw")]
+        for kind, dirs in pieces_wanted:
+            stem = f"trans_{centre}_{foreign}_{kind}_{dirs}_a"
+            path = DEST / (stem + ".png")
+            if path.exists():
+                continue
+            seed = int(hashlib.md5(stem.encode())
+                       .hexdigest()[:6], 16) % 997
+            compose_transition(c_im, f_im, kind, dirs,
+                               seed).save(path)
+            meta_path = pathlib.Path(str(path) + ".meta")
+            if not meta_path.exists():
+                meta_path.write_text(meta_text_for(
+                    f"Production256/Ground/{stem}.png", stem,
+                    (512, 256), (0.5, 0.5)))
+            generated_new.append(stem)
+    # Corrupted skirt/trim regenerated from the new corrupted
+    # palette: s5 ash skirt/trim alpha masks filled with the
+    # ground_corrupted_a texture (s5 corrupted set superseded:
+    # bright purple band). Cliff-mesh fallback remains in code.
+    skirt_trim = []
+    corrupted = base_image("corrupted")
+    if corrupted is not None:
+        corr = np.asarray(corrupted).astype(np.float32)
+        for name in ("skirt_corrupted_s_a", "skirt_corrupted_w_a",
+                     "skirt_corrupted_sw_a", "trim_corrupted_e_a",
+                     "trim_corrupted_n_a", "trim_corrupted_ne_a"):
+            mask_name = name.replace("corrupted", "ash")
+            mask_path = DEST / (mask_name + ".png")
+            if not mask_path.exists():
+                continue
+            mask = np.asarray(Image.open(mask_path)
+                              .convert("RGBA")).astype(np.float32)
+            out = corr.copy()
+            out[:, :, 3] = mask[:, :, 3]
+            # Darken toward skirt value so it reads as elevation
+            # foot/lip, not a second field tile.
+            out[:, :, :3] *= 0.82
+            dest = DEST / (name + ".png")
+            Image.fromarray(np.clip(out, 0, 255).astype("uint8"),
+                            "RGBA").save(dest)
+            meta_path = pathlib.Path(str(dest) + ".meta")
+            if not meta_path.exists():
+                meta_path.write_text(meta_text_for(
+                    f"Production256/Ground/{name}.png", name,
+                    (512, 256), (0.5, 0.5)))
+            skirt_trim.append(name)
+    # Atlas accounting: contract prefixes pack (BuildAtlas in
+    # Assets/Editor/GroundOverhaulScreenshot.cs); original-name
+    # showcase pieces are recorded exclusions, pool decals and
+    # slope pieces live outside Ground and never pack.
+    contract_prefixes = ("ground_", "trans_", "decal_", "skirt_",
+                         "trim_", "anim_", "piece_")
+    ground_pngs = sorted(p.stem for p in DEST.glob("*.png"))
+    packable = [s for s in ground_pngs
+                if s.startswith(contract_prefixes)]
+    excluded = [s for s in ground_pngs if s not in set(packable)]
+    manifest = {
+        "status": "candidate, 0 final, Gate 1A not passed",
+        "adjudication_manifest_sha256": hashlib.sha256(
+            FIX2_MANIFEST.read_bytes()).hexdigest(),
+        "integrated_count": len(records),
+        "superseded_count_label_only": len(superseded),
+        "superseded": superseded,
+        "transforms": transforms,
+        "transitions_regenerated_from_new_bases": regenerated,
+        "transitions_value_transformed": value_fixed,
+        "transitions_generated_new_pairs": generated_new,
+        "corrupted_skirt_trim_regenerated": skirt_trim,
+        "atlas": {
+            "packable_contract_sprites": len(packable),
+            "excluded_original_name_showcase": excluded,
+            "excluded_reason": ("original-name showcase/placement "
+                                "pieces, not code-reachable via "
+                                "GroundField contract names; "
+                                "packed contract set is the "
+                                "renderer-budget surface"),
+            "excluded_outside_ground": [
+                "Production/decal_pool_corruption_{a,b,c} "
+                "(1280x1024 ground-rect UV, builder quad)",
+                "Production256/Pieces/* (512x384 slope faces, "
+                "bottom-centre pivot, sprite nodes)"],
+        },
+        "assets": records,
+    }
+    FIX2_MANIFEST_OUT.write_text(json.dumps(manifest, indent=1)
+                                + "\n")
+    print(f"fix2 integrated {len(records)}, superseded "
+          f"{len(superseded)} label-only, transitions regen "
+          f"{len(regenerated)}, value-fixed {len(value_fixed)}, "
+          f"new pairs {len(generated_new)}, corrupted "
+          f"skirt/trim {len(skirt_trim)}, atlas packable "
+          f"{len(packable)}, excluded {len(excluded)}")
+    print(f"manifest -> {FIX2_MANIFEST_OUT}")
+    return 0
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if "--legacy" in sys.argv:
+        raise SystemExit(main_legacy())
+    raise SystemExit(main_fix2())

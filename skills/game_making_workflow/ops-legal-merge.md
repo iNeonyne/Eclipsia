@@ -100,7 +100,7 @@ authorised by anything here.
 - Artifacts: name with version + commit + lane; monotonic
   versionCode from run number/commit count; retain release
   candidates + symbols/mapping for crash symbolication; expire
-  branch artifacts. CI green ≠ device verdict — POCO gate stays.
+  branch artifacts. CI green ≠ device verdict — device gate stays.
 - CI never publishes: store upload/release creation is a separate
   manual approval step (existing release gate), even if the
   pipeline could do it.

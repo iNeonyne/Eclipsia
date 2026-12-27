@@ -22,7 +22,9 @@
 //     skilled ult fill lands in the design 45-75 s window and one
 //     repair (25) takes roughly a pack clear, not one enemy.
 using System;
+using System.Collections.Generic;
 using Eclipsia.Core.Combat;
+using Eclipsia.Core.Difficulty;
 
 namespace Eclipsia.Gameplay.Enemies
 {
@@ -87,6 +89,65 @@ namespace Eclipsia.Gameplay.Enemies
             return RealisedDpsCh1(elyraLevel) * seconds;
         }
 
+        // ---- regional scaling (OW-5): price at the ENEMY level ----
+        // Enemy level comes from the regional band + danger gradient
+        // (Core RegionalScaling); HP is then priced from realised DPS
+        // at that enemy level, so equal-level TTK is exactly the
+        // authored band, deep ground early stretches TTK by the level
+        // delta, and a capped revisit shrinks it. Display data is
+        // returned alongside for the HUD hook (later ticket); this
+        // file renders nothing.
+
+        /// <summary>Scaled enemy level + display data for a spawn in a region.</summary>
+        public static EnemyLevelDisplay DisplayFor(
+            RegionId region, double dangerGradient, int elyraLevel,
+            int levelOffset = 0, bool allowAboveBand = false)
+        {
+            return RegionalScaling.DisplayFor(
+                RegionalScaling.BandFor(region), dangerGradient,
+                elyraLevel, levelOffset, allowAboveBand);
+        }
+
+        /// <summary>
+        /// Max HP for a regionally scaled enemy. Elite modifier carries
+        /// the authored +1 offset inside the band (its TTK tier already
+        /// prices the fight length; the offset prices the level delta).
+        /// </summary>
+        public static double MaxHpForScaled(
+            EnemyRole role, EnemyModifier modifier, int elyraLevel,
+            RegionId region, double dangerGradient)
+        {
+            int offset = (modifier & EnemyModifier.Elite) != 0 ? 1 : 0;
+            int enemyLevel = DisplayFor(
+                region, dangerGradient, elyraLevel, offset).EnemyLevel;
+            return MaxHpFor(role, modifier, enemyLevel);
+        }
+
+        /// <summary>
+        /// Remnant boss HP under regional scaling: main-quest boss, so
+        /// it scales with Elyra inside the West band (deep gradient,
+        /// no above-band offset - that is for optional bosses).
+        /// ASSUMPTION gradient 0.75 (causeway/remnant ground).
+        /// </summary>
+        public const double RemnantBossDangerGradient = 0.75;
+
+        public static double RemnantBossMaxHpScaled(int elyraLevel)
+        {
+            int enemyLevel = DisplayFor(
+                RegionId.West, RemnantBossDangerGradient, elyraLevel).EnemyLevel;
+            return RemnantBossMaxHp(enemyLevel);
+        }
+
+        /// <summary>Expected TTK (s) of a scaled enemy vs Elyra's realised DPS.</summary>
+        public static double ExpectedTtkSecondsScaled(
+            EnemyRole role, EnemyModifier modifier, int elyraLevel,
+            RegionId region, double dangerGradient)
+        {
+            double hp = MaxHpForScaled(
+                role, modifier, elyraLevel, region, dangerGradient);
+            return TtkBalance.TtkSeconds(hp, RealisedDpsCh1(elyraLevel));
+        }
+
         /// <summary>
         /// First-boss HP: 60 s at Ch.1 realised DPS. ASSUMPTION exception:
         /// the core boss band is 90-150 s, the greybox validator band for
@@ -112,6 +173,19 @@ namespace Eclipsia.Gameplay.Enemies
                 case TelegraphTier.Signature: return 0.28;
                 default: return 0.11;
             }
+        }
+
+        /// <summary>
+        /// Strike % after regional level scaling (before difficulty
+        /// sliders; DifficultyRules applies those and re-caps). A
+        /// higher-level enemy hits harder up to the telegraph band
+        /// ceiling, never past it - scaling cannot one-shot.
+        /// </summary>
+        public static double StrikeDamagePercentScaled(
+            TelegraphTier tier, int enemyLevel, int elyraLevel)
+        {
+            return RegionalScaling.ScaledStrikeDamagePercent(
+                tier, StrikeDamagePercent(tier), enemyLevel, elyraLevel);
         }
 
         public static AffinityProfile AffinitiesFor(EnemyRole role)
@@ -173,6 +247,63 @@ namespace Eclipsia.Gameplay.Enemies
                 repair = RepairPerKill;
                 ultimate = UltimatePerKill;
             }
+        }
+
+        /// <summary>
+        /// OW-5 integration self-tests: scaled HP/TTK at the West band
+        /// edges through the real pricing path. Empty = pass.
+        /// Integrator hook: call from EnemySelfTests/EditMode wrapper
+        /// (outside OW-5 file ownership); Core band maths is already
+        /// covered via DifficultySelfTests.
+        /// </summary>
+        public static List<string> RegionalPricingSelfTests()
+        {
+            var f = new List<string>();
+            // Equal level at both edges: TTK inside the tier band for
+            // every role (L1 safe gradient 0; L10 deep gradient 1).
+            foreach (EnemyRole role in Enum.GetValues(typeof(EnemyRole)))
+            {
+                TtkBand band = TtkBalance.BandFor(TierFor(role, EnemyModifier.None));
+                double lowEdge = ExpectedTtkSecondsScaled(
+                    role, EnemyModifier.None, 1, RegionId.West, 0.0);
+                double highEdge = ExpectedTtkSecondsScaled(
+                    role, EnemyModifier.None, 10, RegionId.West, 1.0);
+                if (!band.Contains(lowEdge))
+                    f.Add("ttk in band L1 safe edge " + role + " got " + lowEdge);
+                if (!band.Contains(highEdge))
+                    f.Add("ttk in band L10 deep edge " + role + " got " + highEdge);
+                // Under-level edge (L1 deep, enemy L6): stretched,
+                // bounded, never spongy (>1.35x band ceiling).
+                double deep = ExpectedTtkSecondsScaled(
+                    role, EnemyModifier.None, 1, RegionId.West, 1.0);
+                if (!(deep > lowEdge && deep <= band.MaxSeconds * 1.35))
+                    f.Add("ttk L1 deep bounded " + role + " got " + deep);
+                // Capped revisit (L20 deep, enemy L10): growth felt.
+                double revisit = ExpectedTtkSecondsScaled(
+                    role, EnemyModifier.None, 20, RegionId.West, 1.0);
+                if (!(revisit > 0.0 && revisit < highEdge))
+                    f.Add("ttk revisit shrinks " + role + " got " + revisit);
+            }
+            // Elite +1 offset stays in its (elite) TTK band at L6 deep.
+            double eliteTtk = ExpectedTtkSecondsScaled(
+                EnemyRole.FrontLine, EnemyModifier.Elite, 6, RegionId.West, 1.0);
+            if (!TtkBalance.BandFor(EnemyTier.Elite).Contains(eliteTtk))
+                f.Add("elite ttk in band got " + eliteTtk);
+            if (DisplayFor(RegionId.West, 1.0, 6, 1).EnemyLevel != 7)
+                f.Add("elite display level 7 at L6 deep");
+            // Boss scales inside the band: gradient 0.75 window is
+            // 5-9, so L1 floors to 5, L6 is even, L20 caps at 9.
+            if (!(Math.Abs(RemnantBossMaxHpScaled(1) - RemnantBossMaxHp(5)) < 1e-9
+                  && Math.Abs(RemnantBossMaxHpScaled(6) - RemnantBossMaxHp(6)) < 1e-9
+                  && Math.Abs(RemnantBossMaxHpScaled(20) - RemnantBossMaxHp(9)) < 1e-9))
+                f.Add("remnant boss hp scales within west band");
+            // Scaled strike: equal = authored, deep-early capped.
+            if (Math.Abs(StrikeDamagePercentScaled(TelegraphTier.Standard, 6, 6)
+                    - StrikeDamagePercent(TelegraphTier.Standard)) > 1e-9)
+                f.Add("scaled strike equal-level = authored");
+            if (StrikeDamagePercentScaled(TelegraphTier.Signature, 10, 1) > 0.35)
+                f.Add("scaled signature strike capped at 35%");
+            return f;
         }
     }
 }

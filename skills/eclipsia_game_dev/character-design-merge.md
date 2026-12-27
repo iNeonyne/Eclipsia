@@ -89,5 +89,5 @@ sexualised splash framing, or named-character/artist imitation.
 
 Concept picture → Neonyne verdict → identity sheet → cardinal
 turnaround → lineup gate → production batch → cast side-by-side
-+ POCO-size proof. Skipping a gate because a single image looks
++ phone-size proof. Skipping a gate because a single image looks
 good is how cast drift happened before; do not repeat it.

@@ -619,8 +619,17 @@ namespace Eclipsia.Gameplay
 
             public GroundField.GroundCellPlan Plan(int gx, int gy)
             {
-                return GroundField.Resolve(gx, gy, LegacyKey(gx, gy),
-                    Material(gx, gy), Material, Band);
+                var plan = GroundField.Resolve(gx, gy,
+                    LegacyKey(gx, gy), Material(gx, gy),
+                    Material, Band);
+                // Fix2 authored piece placement (bridge/ford/
+                // millrace/headland/scar/market/well).
+                plan.Piece256 = GroundField.PieceNameFor(gx, gy,
+                    plan.Material, plan.ForeignMaterial,
+                    VisualKeyMap.RoadClassAt(gx, gy),
+                    VisualKeyMap.StreamDistance(gx, gy),
+                    VisualKeyMap.StreamKindAt(gx, gy));
+                return plan;
             }
         }
 
@@ -646,11 +655,35 @@ namespace Eclipsia.Gameplay
         // _b variant, replacing the old per-cell hash speckle).
         // Null only when even the legacy tile is missing (magenta
         // upstream, as before).
+        /// <summary>Fix2 animated water/foam: when true, cells
+        /// with an Anim256 frame name use it (per-cell phase,
+        /// 160 ms frame). Default false = explicit static _a
+        /// fallback (water-families spec): merged meshes are
+        /// built once per cell, so runtime frame swapping
+        /// (UV swap on the water group) is still owed and
+        /// enabling this only changes the build-time frame.</summary>
+        public static bool AnimateGroundWater = false;
+
+        /// <summary>Fix2 cleansed-pool hook: set by the
+        /// streaming/save layer when a pool prop id is in
+        /// cleansed state (WorldDeltaStore DeltaKind.Cleansed);
+        /// null = no pool cleansed (variant a/b + HD core).</summary>
+        public static Func<string, bool> PoolCleansedCheck;
+
         private static Sprite GroundSpriteFor(
             GroundField.GroundCellPlan plan,
             out bool flipX, out bool flipY)
         {
             flipX = false; flipY = false;
+            // Authored piece override wins, never flipped
+            // (single-facing pieces).
+            Sprite piece = ProductionArt.Ground256(plan.Piece256);
+            if (piece != null) return piece;
+            if (AnimateGroundWater && plan.Anim256 != null)
+            {
+                Sprite anim = ProductionArt.Ground256(plan.Anim256);
+                if (anim != null) return anim;
+            }
             Sprite sprite = ProductionArt.Ground256(plan.Transition256);
             if (sprite != null) return sprite;
             sprite = ProductionArt.Ground256(plan.Canonical256);
@@ -682,6 +715,10 @@ namespace Eclipsia.Gameplay
             Sprite overlay = ProductionArt.Ground256(plan.Overlay256);
             if (overlay != null)
                 ground.AddSprite(overlay, centre, gx, gy, tint,
+                    sortingOrder);
+            Sprite decal = ProductionArt.Ground256(plan.Decal256);
+            if (decal != null)
+                ground.AddSprite(decal, centre, gx, gy, tint,
                     sortingOrder);
             Sprite skirt = ProductionArt.Ground256(plan.Skirt256);
             if (skirt == null)
@@ -727,13 +764,14 @@ namespace Eclipsia.Gameplay
                 // Depth: smooth rolling-light tint (see GroundTint),
                 // stable across cells/reloads/seams.
                 Color tint = GroundTint(zoneId, gx, gy, 0f);
-                if (IsGrassTile(plan.LegacyKey))
+                if (plan.Material == GroundField.Grass
+                    || plan.Material == GroundField.Field)
                     tint = CalmGrassTint(tint);
                 ground.AddSprite(sprite, centre, gx, gy, tint, -1000,
                     flipX, flipY);
                 AddGroundDecals(ground, plan, centre, gx, gy, tint,
                     -999);
-                AddGrassLayers(ground, plan.LegacyKey, zoneId, gx, gy,
+                AddGrassLayers(ground, plan, zoneId, gx, gy,
                     0f, -999);
             }
         }
@@ -783,10 +821,14 @@ namespace Eclipsia.Gameplay
         }
 
         private static void AddGrassLayers(GroundMerger ground,
-            string tileKey, string zoneId, float gx, float gy,
-            float band, int sortingOrder)
+            GroundField.GroundCellPlan plan, string zoneId,
+            float gx, float gy, float band, int sortingOrder)
         {
-            if (!IsGrassTile(tileKey)) return;
+            // Fix2 habitat gate on resolved material (shelf
+            // marble carried legacy tile_grass and grew tufts).
+            if (!GroundField.TuftHabitat(plan.Material,
+                    plan.ForeignMaterial)) return;
+            string tileKey = plan.LegacyKey;
             // Density by place: lush wilds/village margins, sparse
             // on the boss clearing and corruption fringe (combat
             // ground stays quiet, telegraphs readable).
@@ -800,14 +842,27 @@ namespace Eclipsia.Gameplay
             // tufts follow place, not uniform stipple.
             float moisture = VisualKeyMap.PatchNoise(
                 gx + 0.5f, gy + 0.5f, 8f, 231);
-            density *= 0.35f + moisture * 1.15f;
+            // Fix2 clumping: moisture squared + 3.5-tile clump
+            // field, real gaps instead of even stipple.
+            density *= 0.12f + 1.55f * moisture * moisture;
+            float clump = VisualKeyMap.PatchNoise(
+                gx + 0.5f, gy + 0.5f, 3.5f, 232);
+            density *= 0.25f + 1.30f * clump * clump;
+            if (plan.Material == GroundField.Field)
+                density *= 0.55f;
+            else if (plan.Material == GroundField.Graves)
+                density *= 0.5f;
+            else if (plan.Material == GroundField.Cleansed)
+                density *= 0.35f;
+            else if (plan.Material == GroundField.GrassDry)
+                density *= 0.45f;
             float streamDist = VisualKeyMap.StreamDistance(
                 gx + 0.5f, gy + 0.5f);
             if (streamDist < 3f) density *= 1.35f;
             float roadDist = VisualKeyMap.RoadDistance(
                 gx + 0.5f, gy + 0.5f);
             if (roadDist < 1.6f) density *= 0.45f;
-            density = Mathf.Clamp(density, 0.02f, 0.85f);
+            density = Mathf.Clamp(density, 0f, 0.9f);
             uint vh = GrassHash(gx, gy, 41);
             string tuftFile = "grass_tuft_hd";
             if (zoneId == "crater" || zoneId == "graves"
@@ -826,17 +881,17 @@ namespace Eclipsia.Gameplay
             float roll = (h & 0xffff) / 65535f;
             if (roll > density) return;
             // Cluster A: main tuft, jittered inside the diamond.
-            float jx = (((h >> 8) & 0xff) / 255f - 0.5f) * 0.55f;
+            float jx = (((h >> 8) & 0xff) / 255f - 0.5f) * 0.8f;
             float jy = (((h >> 16) & 0xff) / 255f - 0.5f) * 0.55f;
             float scaleA = baseScale
-                * (0.78f + ((h >> 24) & 0xff) / 255f * 0.50f);
+                * (0.62f + ((h >> 24) & 0xff) / 255f * 0.76f);
             bool flipA = (h & 0x10000) != 0;
             Color tintA = GrassTuftTint(zoneId, h, false);
             Vec2 footA = IsoMath.GroundToRender(
                 new Vec2(gx + 0.5f + jx, gy + 0.5f + jy), band);
             // Contact shade under the cluster (depth, sits in world).
             ground.AddSpriteScaled(tuft, footA, gx, gy,
-                new Color(0.20f, 0.30f, 0.18f, 0.28f),
+                new Color(0.20f, 0.30f, 0.18f, 0.18f),
                 sortingOrder, scaleA * 0.92f, flipA, -0.010f);
             ground.AddSpriteScaled(tuft, footA, gx, gy, tintA,
                 sortingOrder, scaleA, flipA, 0f);
@@ -845,11 +900,11 @@ namespace Eclipsia.Gameplay
             uint h2 = GrassHash(gx, gy, 29);
             // Cluster B follows moisture too (sparse in dry
             // patches instead of every other cluster).
-            if ((h2 & 0xffff) / 65535f > moisture * 0.85f) return;
+            if ((h2 & 0xffff) / 65535f > moisture * moisture * 0.9f) return;
             float kx = (((h2 >> 8) & 0xff) / 255f - 0.5f) * 0.7f;
             float ky = (((h2 >> 16) & 0xff) / 255f - 0.5f) * 0.7f;
             float scaleB = baseScale
-                * (0.48f + ((h2 >> 24) & 0xff) / 255f * 0.38f);
+                * (0.40f + ((h2 >> 24) & 0xff) / 255f * 0.55f);
             bool warm = (h2 & 0x70000) == 0x30000;
             Vec2 footB = IsoMath.GroundToRender(
                 new Vec2(gx + 0.5f + kx, gy + 0.5f + ky), band);
@@ -975,10 +1030,23 @@ namespace Eclipsia.Gameplay
                 Vec2 nw = new Vec2(t.Rect.X, t.Rect.MaxY);
                 // Warm rock strata, hard value split between faces
                 // (front-left light): SE face in shade, NW face lit.
-                CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
-                    sw, se, t.Band, new Color(0.58f, 0.50f, 0.48f), order - 2, -1f, job);
-                CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
-                    nw, sw, t.Band, new Color(0.95f, 0.86f, 0.76f), order - 2, -1f, job);
+                // Fix2 slope faces: authored 512x384 pieces
+                // per front-boundary cell (south edge = SE
+                // face, west edge = SW face, corner piece at
+                // the SW corner), sorted by base foot-Y at
+                // the terrace cliff order; collision stays at
+                // the upper tile edge (authored band data,
+                // unchanged). Cliff-mesh fallback when pieces
+                // are missing. Face drop art is 0.5u/band vs
+                // HeightBandLift 0.85: candidate, walk-test
+                // owed (fix2 report).
+                if (!BuildSlopeFaces(t, parent, order - 2, job))
+                {
+                    CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
+                        sw, se, t.Band, new Color(0.58f, 0.50f, 0.48f), order - 2, -1f, job);
+                    CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
+                        nw, sw, t.Band, new Color(0.95f, 0.86f, 0.76f), order - 2, -1f, job);
+                }
                 // Base contact AO: dark ground strip where the cliff
                 // meets the lower ground, so the terrace sits IN the
                 // world instead of floating over it.
@@ -1014,6 +1082,67 @@ namespace Eclipsia.Gameplay
                     new Color(1.04f, 1.02f, 1.0f), order, job, true); // neutral terrace top (was blue 1.10)
         }
 
+        /// <summary>Fix2 slope face placement. Returns false
+        /// when no face piece art is landed (cliff-mesh
+        /// fallback). Pivot bottom-centre; piece origin at
+        /// the upper cell's diamond centre render minus 1u
+        /// (512x384 canvas: diamond centre 256px above pivot).
+        /// Variants rotate a/b/c, never same adjacent.</summary>
+        private static bool BuildSlopeFaces(Terrace t,
+            Transform parent, int sortingOrder,
+            CellVisualBuildJob job)
+        {
+            if (ProductionArt.Piece256("cliff_face_se_a") == null
+                && ProductionArt.Piece256("cliff_face_sw_a")
+                    == null)
+                return false;
+            int x0 = Mathf.FloorToInt(t.Rect.X);
+            int x1 = Mathf.CeilToInt(t.Rect.MaxX) - 1;
+            int y0 = Mathf.FloorToInt(t.Rect.Y);
+            int y1 = Mathf.CeilToInt(t.Rect.MaxY) - 1;
+            for (int gx = x0; gx <= x1; gx++)
+            {
+                string name = gx == x0
+                    ? "cliff_corner_s"
+                    : "cliff_face_se_"
+                        + "abc"[((gx % 3) + 3) % 3];
+                PlaceSlopePiece(parent, t, name, gx, y0,
+                    sortingOrder, job);
+            }
+            for (int gy = y0 + 1; gy <= y1; gy++)
+            {
+                string name = "cliff_face_sw_"
+                    + "abc"[((gy % 3) + 3) % 3];
+                PlaceSlopePiece(parent, t, name, x0, gy,
+                    sortingOrder, job);
+            }
+            return true;
+        }
+
+        private static void PlaceSlopePiece(Transform parent,
+            Terrace t, string name, int gx, int gy,
+            int sortingOrder, CellVisualBuildJob job)
+        {
+            Sprite sprite = ProductionArt.Piece256(name);
+            if (sprite == null) return;
+            // Stack one face per band (0.5u drop each).
+            for (int band = 0; band < t.Band; band++)
+            {
+                SpriteRenderer sr = CreateSpriteNode(parent,
+                    "terrace_" + t.Id + "_" + name + "_" + gx
+                    + "_" + gy + "_" + band, job);
+                Vec2 centre = IsoMath.GroundToRender(
+                    new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
+                sr.transform.position = new Vector3(
+                    centre.X, centre.Y - 1f - band * 0.5f, 0f);
+                sr.sprite = sprite;
+                // Base foot-Y sorting at cliff order; talus/
+                // coping/shadow overlays are placement pieces
+                // in Pieces, not auto-placed (recorded).
+                sr.sortingOrder = sortingOrder;
+            }
+        }
+
         private static void BuildTerraceTileColumns(Terrace t, GroundMerger ground,
                                                     GroundSampler sampler,
                                                     float gxMin, float gxMax)
@@ -1039,13 +1168,14 @@ namespace Eclipsia.Gameplay
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
                 Color tint = GroundTint(zoneId, gx, gy, t.Band);
-                if (IsGrassTile(plan.LegacyKey))
+                if (plan.Material == GroundField.Grass
+                    || plan.Material == GroundField.Field)
                     tint = CalmGrassTint(tint);
                 ground.AddSprite(sprite, centre, gx, gy, tint,
                     order + 1, flipX, flipY);
                 AddGroundDecals(ground, plan, centre, gx, gy, tint,
                     order + 2);
-                AddGrassLayers(ground, plan.LegacyKey, zoneId, gx, gy,
+                AddGrassLayers(ground, plan, zoneId, gx, gy,
                     t.Band, order + 2);
             }
         }
@@ -1116,35 +1246,87 @@ namespace Eclipsia.Gameplay
                     // double-painted over it. No node.
                     return;
                 }
-                // Fix round: irregular lobed wash (was the exact
-                // footprint at alpha 0.85 - a purple rectangle
-                // in review captures). Main lobe inset, two
-                // offset satellite lobes at lower alpha break
-                // the rectangle; blocking footprint unchanged.
-                var poolMain = new Rect2(
-                    prop.Footprint.X + prop.Footprint.W * 0.07f,
-                    prop.Footprint.Y + prop.Footprint.H * 0.07f,
-                    prop.Footprint.W * 0.86f,
-                    prop.Footprint.H * 0.86f);
-                Diamond(parent, prop.Id, poolMain, prop.Band,
-                        new Color(0.30f, 0.12f, 0.42f, 0.42f),
-                        order - 300, job);
-                Diamond(parent, prop.Id + "_lobe_a",
-                        new Rect2(prop.Footprint.X - prop.Footprint.W * 0.10f,
-                                  prop.Footprint.Y + prop.Footprint.H * 0.28f,
-                                  prop.Footprint.W * 0.52f,
-                                  prop.Footprint.H * 0.52f),
+                // Fix round 2: flat lavender wash diamonds
+                // deleted. One textured quad over the exact
+                // footprint (ground-rect UV decal, perimeter
+                // crust dashes on the hazard edge = drawn ==
+                // footprint read), HD core shrunk x0.78 and
+                // darkened so the decal rim reads around it.
+                bool cleansed = PoolCleansedCheck != null
+                    && PoolCleansedCheck(prop.Id);
+                char variant = cleansed ? 'c'
+                    : ((prop.Id.GetHashCode() & 1) == 0
+                        ? 'a' : 'b');
+                Texture2D decal =
+                    ProductionArt.PoolDecalTexture(variant);
+                if (decal == null)
+                {
+                    // Dark fallback, never old 0.42/0.26 wash.
+                    Diamond(parent, prop.Id, prop.Footprint,
                         prop.Band,
-                        new Color(0.30f, 0.12f, 0.42f, 0.26f),
+                        new Color(0.16f, 0.12f, 0.24f, 0.30f),
                         order - 300, job);
-                Diamond(parent, prop.Id + "_lobe_b",
-                        new Rect2(prop.Footprint.X + prop.Footprint.W * 0.58f,
-                                  prop.Footprint.Y - prop.Footprint.H * 0.08f,
-                                  prop.Footprint.W * 0.48f,
-                                  prop.Footprint.H * 0.48f),
-                        prop.Band,
-                        new Color(0.30f, 0.12f, 0.42f, 0.26f),
-                        order - 300, job);
+                }
+                else
+                {
+                    MeshFilter filter;
+                    MeshRenderer renderer = CreateMeshNode(
+                        parent, prop.Id + "_decal", job,
+                        out filter);
+                    Vec2 centreRender = IsoMath.GroundToRender(
+                        centre, prop.Band);
+                    renderer.transform.position = new Vector3(
+                        centreRender.X, centreRender.Y, 0f);
+                    Rect2 fp = prop.Footprint;
+                    Vec2[] corners =
+                    {
+                        new Vec2(fp.X, fp.Y),
+                        new Vec2(fp.MaxX, fp.Y),
+                        new Vec2(fp.MaxX, fp.MaxY),
+                        new Vec2(fp.X, fp.MaxY),
+                    };
+                    var verts = new Vector3[4];
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Vec2 r = IsoMath.GroundToRender(
+                            corners[i], prop.Band);
+                        verts[i] = new Vector3(
+                            r.X - centreRender.X,
+                            r.Y - centreRender.Y, 0f);
+                    }
+                    var mesh = new Mesh
+                    {
+                        name = prop.Id + "_pool_decal",
+                        vertices = verts,
+                        uv = new[]
+                        {
+                            new Vector2(0f, 0f),
+                            new Vector2(1f, 0f),
+                            new Vector2(1f, 1f),
+                            new Vector2(0f, 1f),
+                        },
+                        colors = new[]
+                        {
+                            Color.white, Color.white,
+                            Color.white, Color.white,
+                        },
+                        triangles = new[] { 0, 1, 2, 0, 2, 3 },
+                    };
+                    mesh.RecalculateBounds();
+                    filter.sharedMesh = mesh;
+                    if (job != null) job.TrackOwnedMesh(mesh);
+                    if (Application.isPlaying)
+                        renderer.gameObject
+                            .AddComponent<MergedGroundMeshOwner>()
+                            .Mesh = mesh;
+                    renderer.sharedMaterial =
+                        GroundMaterial(decal);
+                    renderer.sortingOrder = order - 300;
+                    renderer.shadowCastingMode =
+                        UnityEngine.Rendering.ShadowCastingMode.Off;
+                    renderer.receiveShadows = false;
+                }
+                if (cleansed) return; // scar only, no HD core
                 Sprite pool = ProductionArt.HdProp("prop_corruption_pool");
                 if (pool == null)
                     Debug.LogError("[CANDIDATE] prop_corruption_pool missing");
@@ -1154,18 +1336,16 @@ namespace Eclipsia.Gameplay
                         parent, prop.Id + "_final", job);
                     Vec2 pc = IsoMath.GroundToRender(centre, prop.Band);
                     poolSr.transform.position = new Vector3(pc.X, pc.Y, 0f);
-                    // HD pool decal footprint-fit: sprite content
-                    // 383px wide at declared 1.9u height; scale so the
-                    // pool spans the authored footprint width (hazard
-                    // diamond underneath remains drawn == footprint).
                     float poolScale = prop.Footprint.W
                         / (383f / 128f
                            * (ProductionArt.HdPropWorldHeight(
                                "prop_corruption_pool")
-                              / (376f / 128f)));
+                              / (376f / 128f))) * 0.78f;
                     poolSr.transform.localScale =
                         new Vector3(poolScale, poolScale, 1f);
                     poolSr.sprite = pool;
+                    poolSr.color =
+                        new Color(0.78f, 0.76f, 0.84f, 1f);
                     poolSr.sortingOrder = order - 299;
                 }
                 return;

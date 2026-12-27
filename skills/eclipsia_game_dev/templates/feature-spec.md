@@ -5,7 +5,7 @@
 - Scope: current slice / full game; explicitly out of scope:
 
 ## Player experience
-What the player sees, chooses, and learns (touch-first on POCO X6 Pro
+What the player sees, chooses, and learns (touch-first on the current test device X6 Pro
 5G; semantic actions only, 200 ms buffer, 60 Hz sim decides outcomes).
 
 ## Rules and states
@@ -26,7 +26,7 @@ Focus loss, pause, device switching, death/respawn, scene transition,
 corrupt/old save, duplicate triggers:
 
 ## Acceptance criteria
-1. (evidence: test / capture / POCO measurement — skipped ≠ pass)
+1. (evidence: test / capture / device measurement — skipped ≠ pass)
 
 ## Open decisions
 -

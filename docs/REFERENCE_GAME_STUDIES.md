@@ -35,7 +35,7 @@ The developer's postmortem describes a high-detail pixel-art approach with varie
 - Make animation effort a budgeted resource: hero/enemy/boss animation priorities should be tied to combat readability and character identity, not raw frame count.
 - Validate HUD, skill feedback, onboarding and interaction comprehension with non-developers early instead of saving UX for polish.
 - Keep environmental lighting restrained and test it at native pixel scale; do not let post-processing blur or overpower 2D pixel clusters.
-- Preserve Eclipsia's authored structure — a open world (canon §30, superseding §29 linear-with-branches); ordered main-quest chain, diegetic gating, streaming is a core design system. Do not copy the game's roguelite/procedural room loop.
+- Preserve Eclipsia's authored linear-with-branches route structure (canon §29, not open world); do not copy the game's roguelite/procedural room loop.
 
 ### Hyper Light Drifter — combat feel and storytelling through space
 
@@ -88,6 +88,7 @@ No new Eclipsia mechanic or production system is marked as adopted solely becaus
 | RG-002 | Region and city morphology | Children of Morta, UNSIGHTED, Eastward, BotW/Elden Ring | Pending route/city benchmark against current West greybox | Watch | Not yet tested in Eclipsia | Next region/settlement task |
 | RG-003 | Pixel-art animation effort | Children of Morta | Pending animation priority and readability audit | Watch | Not yet tested in Eclipsia | Next hero/enemy animation batch |
 | RG-004 | Environmental storytelling | Hyper Light Drifter, Eastward | Pending battlefield/town visual-story pass | Watch | Not yet tested in Eclipsia | Next environment dressing task |
+| RG-005 | Open-world scope/phasing (dense compact continent) | Genshin Impact, BotW, Elden Ring, Children of Morta, Hades | Density-math region budget, anchor:field ratio, West-template→replication sequencing, per-region device gates — see `~/workspace/your_files/studio-roadmap-benchmark/BENCHMARK.md` (2026-12-27) | Watch | Research only; no Eclipsia prototype yet, Gate 1A not passed | Planner ratification + West greybox dead-time/seam/device tests |
 
 ## Study record template
 
@@ -105,4 +106,4 @@ For each new study, append a row to the ledger and add a compact evidence block:
 - **Independent review and playtest results:**
 - **Decision:** adopt / iterate / reject / watch
 - **What changed in Eclipsia and why:**
-- **Evidence path / commit / internal evidence capture / test result:** (evidence captures are internal QC material at the exact revision; progress screenshots to Neonyne stay off unless he asks)
+- **Evidence path / commit / screenshot / test result:**

@@ -151,6 +151,15 @@ namespace Eclipsia.Presentation
         // per tick; previously scanned every POI + a service lookup).
         private readonly List<PoiDef> _sanctuaryPois = new List<PoiDef>();
         private readonly List<float> _sanctuaryRadii = new List<float>();
+        // OW-3 fast travel: menu catalogue (authored POI names) +
+        // pending streaming-gated teleport. TryFastTravel is only
+        // called at commit, so an aborted wait mutates nothing.
+        private readonly List<SanctuaryCatalogueEntry>
+            _sanctuaryCatalogue = new List<SanctuaryCatalogueEntry>();
+        private string _pendingTravelTo = "";
+        private float _pendingTravelDeadline;
+        private readonly List<CellCoord> _travelPins =
+            new List<CellCoord>();
         // Game feel (presentation only): shake/flash/banners/numbers/
         // fades + AV sync cues, priced by GameFeelRules canon bands.
         private GameFeelDirector _feel;
@@ -253,6 +262,11 @@ namespace Eclipsia.Presentation
             _sanctuary.Register(new SanctuaryDef(
                 SanctuaryService.Gate1ASanctuaryId, "western_battlefield",
                 new Vec2(16f, 11f)) { Radius = 3f });
+            // Menu name is the authored POI name; the POI id
+            // (sanctuary_awakening) is not the service id.
+            _sanctuaryCatalogue.Add(new SanctuaryCatalogueEntry(
+                SanctuaryService.Gate1ASanctuaryId,
+                "First Sanctuary", "West"));
             for (int i = 0; i < _level.Pois.Count; i++)
             {
                 PoiDef poi = _level.Pois[i];
@@ -266,6 +280,8 @@ namespace Eclipsia.Presentation
                 _sanctuaryPois.Add(poi);
                 _sanctuaryRadii.Add(_sanctuary.TryGet(poi.Id, out def)
                     ? def.Radius : 3f);
+                _sanctuaryCatalogue.Add(new SanctuaryCatalogueEntry(
+                    poi.Id, poi.Name, "West"));
             }
             if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
@@ -400,6 +416,7 @@ namespace Eclipsia.Presentation
             candidateView.ClearedPacksProvider = ClearedPackIds;
             _pauseMenu = gameObject.AddComponent<PauseMenu>();
             _pauseMenu.Bind(_hud, _feel);
+            _pauseMenu.FastTravelRequested = RequestFastTravel;
         }
 
         /// <summary>Performance budgets/pooling/frame-stats/ladder
@@ -932,8 +949,10 @@ namespace Eclipsia.Presentation
             if (_pauseMenu != null)
             {
                 _pauseMenu.Blocked =
-                    _dialogue != null && _dialogue.IsOpen;
+                    (_dialogue != null && _dialogue.IsOpen)
+                    || _pendingTravelTo.Length > 0;
                 _pauseMenu.SanctuaryId = CurrentSanctuaryId();
+                RefreshTravelMenu();
                 // Journal facts: only beats Elyra has reached.
                 // Analysis/herb-bundle have no runtime system yet,
                 // so those entries stay locked (honest, not faked).
@@ -953,6 +972,10 @@ namespace Eclipsia.Presentation
                 // down (timeScale 0 also freezes deltaTime reads).
                 if (_pauseMenu.IsOpen) return;
             }
+            // Fast-travel transition: Elyra waits at the origin
+            // sanctuary under the fade while destination cells
+            // stream in; sim/staging/dialogue stand down.
+            if (PollPendingTravel()) return;
             ProductionAudio.SetDialogueDuck(
                 _dialogue != null && _dialogue.IsOpen);
             UpdateCombatLayer();
@@ -1316,15 +1339,7 @@ namespace Eclipsia.Presentation
             bool inSanctuary = sanctuaryId.Length > 0;
             if (inSanctuary && !_inSanctuary && !_loop.IsDead)
             {
-                // QC-03 respawn-regression guard: resting at the banner
-                // shrine before the remnant is broken heals/discovers
-                // but must not silently move the death point away from
-                // the boss (runback would double). Once the remnant is
-                // broken, banner rest moves respawn normally (Alba leg).
-                bool holdRespawn = sanctuaryId == "sanctuary_banner_road"
-                    && (_boss == null || !_boss.IsDead)
-                    && _sanctuary.LastSanctuaryId
-                        == SanctuaryService.Gate1ASanctuaryId;
+                bool holdRespawn = HoldRespawnFor(sanctuaryId);
                 RestResult rest = _sanctuary.Rest(sanctuaryId, _loop.Health,
                                                   !holdRespawn);
                 _loop.ResetForSanctuary();
@@ -1360,6 +1375,274 @@ namespace Eclipsia.Presentation
                 }
             }
             _inSanctuary = inSanctuary;
+        }
+
+        /// <summary>QC-03 respawn-regression guard, shared by rest
+        /// and fast-travel arrival: reaching the banner shrine
+        /// before the remnant is broken heals/discovers/travels but
+        /// must not silently move the death point away from the
+        /// boss (runback would double). Once the remnant is broken,
+        /// banner arrival moves respawn normally (Alba leg).</summary>
+        private bool HoldRespawnFor(string sanctuaryId)
+        {
+            return sanctuaryId == "sanctuary_banner_road"
+                && (_boss == null || !_boss.IsDead)
+                && _sanctuary.LastSanctuaryId
+                    == SanctuaryService.Gate1ASanctuaryId;
+        }
+
+        private SanctuaryTravelContext TravelContext()
+        {
+            bool inCombat = _boss != null && _boss.Engaged
+                && !_boss.IsDead;
+            for (int p = 0; p < _encounters.Count && !inCombat; p++)
+                for (int i = 0; i < _encounters[p].Actors.Count; i++)
+                {
+                    EnemyState state =
+                        _encounters[p].Actors[i].Brain.State;
+                    if (state == EnemyState.Alert
+                        || state == EnemyState.Combat)
+                    {
+                        inCombat = true;
+                        break;
+                    }
+                }
+            bool hold = HoldRespawnFor("sanctuary_banner_road");
+            return new SanctuaryTravelContext
+            {
+                CurrentSanctuaryId = CurrentSanctuaryId(),
+                InCombat = inCombat,
+                InBossRoom = _elyra.CurrentZoneId == "clearing"
+                    && (_boss == null || !_boss.IsDead),
+                HoldRespawnDestinationId =
+                    hold ? "sanctuary_banner_road" : "",
+                HoldRespawnNote = hold
+                    ? "Free travel — rest point held at "
+                        + "First Sanctuary until the remnant "
+                        + "is broken"
+                    : "",
+            };
+        }
+
+        private void RefreshTravelMenu()
+        {
+            if (_pauseMenu == null || _sanctuary == null) return;
+            SanctuaryTravelContext context = TravelContext();
+            string label;
+            _pauseMenu.TravelMainEnabled =
+                SanctuaryTravelModel.MainRow(_sanctuary,
+                    _sanctuaryCatalogue, context, out label);
+            _pauseMenu.TravelMainLabel = label;
+            if (_pauseMenu.IsOpen)
+                _pauseMenu.TravelRows =
+                    SanctuaryTravelModel.BuildRows(_sanctuary,
+                        _sanctuaryCatalogue, context);
+        }
+
+        /// <summary>PauseMenu confirm callback. Validates against
+        /// the same rows the player saw, then starts the streaming
+        /// transition; returns "" when accepted or the refusal line
+        /// to show in the menu. SanctuaryService is not called yet:
+        /// it judges at commit, after the destination is resident,
+        /// so a timed-out wait leaves all state untouched.</summary>
+        private string RequestFastTravel(string toSanctuaryId)
+        {
+            if (_pendingTravelTo.Length > 0)
+                return "Already travelling.";
+            SanctuaryTravelContext context = TravelContext();
+            List<SanctuaryTravelRow> rows =
+                SanctuaryTravelModel.BuildRows(_sanctuary,
+                    _sanctuaryCatalogue, context);
+            SanctuaryTravelRow row = null;
+            for (int i = 0; i < rows.Count; i++)
+                if (rows[i].Entry.Id == toSanctuaryId) row = rows[i];
+            if (row == null)
+                return SanctuaryTravelModel.RefusalText(
+                    FastTravelRefusal.NotDiscovered, context);
+            if (!row.CanTravel) return row.StatusText;
+            SanctuaryDef def;
+            if (!_sanctuary.TryGet(toSanctuaryId, out def))
+                return SanctuaryTravelModel.RefusalText(
+                    FastTravelRefusal.UnknownSanctuary, context);
+
+            _pendingTravelTo = toSanctuaryId;
+            // Assumed load latency is 1.5 s (StreamingConfig); 4 s
+            // bounds the wait honestly instead of fading forever.
+            _pendingTravelDeadline = Time.unscaledTime + 4f;
+            if (_streaming != null)
+            {
+                _streaming.PrepareTeleport(def.RespawnPoint);
+                PinTravelViewCells(def.RespawnPoint);
+            }
+            if (_feel != null)
+                _feel.FadeToBlack(
+                    (float)GameFeelRules.DeathFadeOutSeconds);
+            Debug.Log("[Gate1A] Fast travel: "
+                + context.CurrentSanctuaryId + " -> "
+                + toSanctuaryId + " (preparing destination).");
+            return "";
+        }
+
+        /// <summary>PrepareTeleport pins only the destination cell;
+        /// ViewReady also needs its camera-view neighbours, which
+        /// the origin load ring may not desire (future long hops).
+        /// Pin the view rect too; released on commit/abort.</summary>
+        private void PinTravelViewCells(Vec2 destination)
+        {
+            if (_streaming == null || _streaming.Manager == null)
+                return;
+            StreamingConfig config = _streaming.Manager.Config;
+            CellCoord min = CellCoord.FromWorld(new Vec2(
+                destination.X - config.CameraHalfWidth,
+                destination.Y - config.CameraHalfHeight),
+                config.CellSize);
+            CellCoord max = CellCoord.FromWorld(new Vec2(
+                destination.X + config.CameraHalfWidth,
+                destination.Y + config.CameraHalfHeight),
+                config.CellSize);
+            for (int y = min.Y; y <= max.Y; y++)
+                for (int x = min.X; x <= max.X; x++)
+                {
+                    var cell = new CellCoord(x, y);
+                    _streaming.Manager.SetPinned(cell, true);
+                    _travelPins.Add(cell);
+                }
+        }
+
+        private void ReleaseTravelPins()
+        {
+            if (_streaming != null)
+            {
+                _streaming.CommitTeleport();
+                if (_streaming.Manager != null)
+                    for (int i = 0; i < _travelPins.Count; i++)
+                        _streaming.Manager.SetPinned(
+                            _travelPins[i], false);
+            }
+            _travelPins.Clear();
+        }
+
+        /// <summary>True while a travel transition owns the frame.
+        /// Commits the hard cut once the destination view is
+        /// resident; aborts cleanly (no service call was made) if
+        /// streaming cannot ready it inside the deadline.</summary>
+        private bool PollPendingTravel()
+        {
+            if (_pendingTravelTo.Length == 0) return false;
+            SanctuaryDef def;
+            if (!_sanctuary.TryGet(_pendingTravelTo, out def))
+            {
+                AbortFastTravel("That sanctuary is not on "
+                    + "the network.");
+                return true;
+            }
+            bool ready = _streaming == null
+                || _streaming.ViewReady(def.RespawnPoint);
+            if (ready)
+            {
+                CommitFastTravel(def);
+                return true;
+            }
+            if (Time.unscaledTime >= _pendingTravelDeadline)
+            {
+                AbortFastTravel("The way is not clear yet — "
+                    + "try again.");
+                return true;
+            }
+            return true;
+        }
+
+        private void CommitFastTravel(SanctuaryDef def)
+        {
+            string toId = _pendingTravelTo;
+            _pendingTravelTo = "";
+            ReleaseTravelPins();
+            SanctuaryTravelContext context = TravelContext();
+            FastTravelResult result = SanctuaryTravelModel.Attempt(
+                _sanctuary, toId, context, _loop.Health);
+            if (!result.Success)
+            {
+                // State changed under the transition (combat found
+                // Elyra at the origin): service refused, nothing
+                // mutated, fade back where she stands.
+                string text = SanctuaryTravelModel.RefusalText(
+                    result.Refusal, context);
+                Debug.Log("[Gate1A] Fast travel refused at commit: "
+                    + result.Refusal + ".");
+                if (_feel != null)
+                {
+                    _feel.FadeIn(
+                        (float)GameFeelRules.RespawnFadeInSeconds);
+                    _feel.ShowBanner("SANCTUARY", text,
+                        (float)GameFeelRules.SanctuaryBannerSeconds,
+                        new Color(1f, 0.85f, 0.45f));
+                }
+                ProductionAudio.Play("sfx_ui_cancel", 0.5f, true);
+                return;
+            }
+
+            // Arrival counts as rest, exactly like UpdateSanctuary:
+            // hard cut, camera snap, sanctuary reset, difficulty
+            // boundary, autosave at the safe point (the held
+            // respawn point when QC-03 held it).
+            _elyra.Teleport(result.Destination.RespawnPoint);
+            if (_camera != null) _camera.Snap();
+            _loop.ResetForSanctuary();
+            ApplyDifficultyBoundary("fast travel");
+            _inSanctuary = true;
+            _wasDashing = false;
+            _lowHpWarned = false;
+            SanctuaryDef safeDef;
+            string safeId = result.RespawnMoved
+                ? toId : _sanctuary.LastSanctuaryId;
+            Vec2 safe = _sanctuary.TryGet(safeId, out safeDef)
+                ? safeDef.RespawnPoint
+                : result.Destination.RespawnPoint;
+            if (result.AutosaveRequested)
+                AutosaveAtSafeBoundary(safe, true, "fast travel");
+            ShrineStateView.SetAllState("secured");
+            ProductionAudio.Play("sfx_sanctuary_heal", 0.8f, true);
+            ProductionAudio.Play("sfx_sanctuary_secured", 0.7f, true);
+            string name = toId;
+            for (int i = 0; i < _sanctuaryCatalogue.Count; i++)
+                if (_sanctuaryCatalogue[i].Id == toId)
+                    name = _sanctuaryCatalogue[i].DisplayName;
+            if (_feel != null)
+            {
+                _feel.ResetFeel();
+                _feel.FadeIn(
+                    (float)GameFeelRules.RespawnFadeInSeconds);
+                _feel.PlayEvent(FeelEvent.SanctuaryRest);
+                _feel.ShowBanner("SANCTUARY",
+                    result.RespawnMoved
+                        ? name
+                        : name + " — rest point held at "
+                            + "First Sanctuary",
+                    (float)GameFeelRules.SanctuaryBannerSeconds,
+                    new Color(1f, 0.85f, 0.45f));
+            }
+            Debug.Log("[Gate1A] Fast travel arrived: " + toId
+                + ", healed " + (int)result.HealedAmount
+                + (result.RespawnMoved
+                    ? ", respawn set."
+                    : ", respawn held at first sanctuary "
+                        + "until the remnant is broken."));
+        }
+
+        private void AbortFastTravel(string reason)
+        {
+            Debug.Log("[Gate1A] Fast travel aborted: " + reason);
+            _pendingTravelTo = "";
+            ReleaseTravelPins();
+            if (_feel != null)
+            {
+                _feel.FadeIn(
+                    (float)GameFeelRules.RespawnFadeInSeconds);
+                _feel.ShowBanner("SANCTUARY", reason,
+                    (float)GameFeelRules.SanctuaryBannerSeconds,
+                    new Color(1f, 0.85f, 0.45f));
+            }
+            ProductionAudio.Play("sfx_ui_cancel", 0.5f, true);
         }
 
         private void Respawn()

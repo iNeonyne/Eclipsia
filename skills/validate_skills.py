@@ -2,18 +2,18 @@
 """Validate Eclipsia agent skills: structure, links, duplication, routing."""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).parent
-SKILLS = ["eclipsia_game_dev", "game_making_workflow", "level_design", "unity_android_game_builds"]
+SKILLS = ["eclipsia_game_dev", "game_making_workflow", "level_design", "unity_android_game_builds", "eclipsia-autonomous-studio"]
 errors, warnings = [], []
 entry_lines = {}
 for s in SKILLS:
     d = ROOT / s
     yaml, skill = d / "skill.yaml", d / "SKILL.md"
-    if not yaml.exists() or not skill.exists():
+    if not skill.exists() or (s != "eclipsia-autonomous-studio" and not yaml.exists()):
         errors.append(f"{s}: missing skill.yaml or SKILL.md"); continue
-    y = yaml.read_text()
-    for key in ("name:", "description:", "include_in_prompt:"):
+    y = yaml.read_text() if yaml.exists() else ""
+    for key in (("name:", "description:", "include_in_prompt:") if yaml.exists() else ()):
         if key not in y: errors.append(f"{s}/skill.yaml missing {key}")
-    if f'name: "{s}"' not in y: errors.append(f"{s}/skill.yaml name mismatch")
+    if yaml.exists() and f'name: "{s}"' not in y: errors.append(f"{s}/skill.yaml name mismatch")
     t = skill.read_text(); lines = t.splitlines(); entry_lines[s] = lines
     if len(lines) > 400: errors.append(f"{s}/SKILL.md {len(lines)} lines > 400 budget")
     for sec in ("Purpose", "Activation", "Required inputs", "Procedure", "Constraints", "Expected outputs", "References"):

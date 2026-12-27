@@ -43,7 +43,7 @@ win on any conflict.
   Critical HUD sits inside the safe area (decor may bleed); recompute the
   safe-area inset on every size/orientation change (cache last rect,
   keep last good layout if OS reports empty mid-rotation), never only at
-  startup. Verify POCO 20:9 punch-hole plus a size sweep; pixel UI scales
+  startup. Verify current test-device 20:9 punch-hole plus a size sweep; pixel UI scales
   in whole steps or shimmers.
 - Localisation-ready: strings externalised, containers size to content,
   layouts tolerate ~+30% text length without clipping, RTL mirroring
@@ -57,7 +57,7 @@ win on any conflict.
   1.0 if vertical must never clip), anchors/containers only, pivot =
   anchor corner. Safe area via Screen.safeArea corners → anchorMin/
   anchorMax on a full-screen parent, refreshed on change. Size sweep
-  screenshots (720p, ultrawide, POCO 20:9 punch-hole) checked for
+  screenshots (720p, ultrawide, current test-device 20:9 punch-hole) checked for
   clip/overlap before sign-off; synthetic navigation ≠ gamepad check.
   Inspect existing scaler/theme/fonts/screen code before adding UI.
 
@@ -150,7 +150,7 @@ rarity language, gear compare. Sources/licences in THIRD_PARTY.md.
   sliders (damage taken/dealt, timing windows, soft-auto-aim strength)
   without shaming; pause anywhere including cutscenes; no story gate
   on reflex-only input. Menu narration/TalkBack is an honest gap until
-  proven on POCO, not claimed.
+  proven on the current test device, not claimed.
 - Interruptibility: call/notification/backgrounding auto-pauses and
   never loses progress; suspend/resume restores focus, timers and
   touch state with no dead ends.
@@ -160,7 +160,7 @@ rarity language, gear compare. Sources/licences in THIRD_PARTY.md.
   direction asks. Minimap and compass are not both prominent — pick
   per area need, objective markers clamp to edges with distance and
   fade when close, marker-free option exists.
-- Audit method: screenshot every state at landscape sizes (POCO 20:9
+- Audit method: screenshot every state at landscape sizes (current test device 20:9
   punch-hole, 16:9, ultrawide; forced notch inset) — hub, combat
   horde, boss phase, low health, dialogue, toasts stacking, every
   panel. Each finding is a testable item: ID, area, problem +
@@ -171,7 +171,7 @@ rarity language, gear compare. Sources/licences in THIRD_PARTY.md.
   perceivable, clear under motion, honest in form, consistent, low
   workload, cheap to recover from mistakes, and who is excluded by
   the defaults? Real thumb reach, haptics and notch behaviour are
-  POCO-only verdicts, never headless claims.
+  device-only verdicts, never headless claims.
 
 ## Systems batch (2026-12-26 selective merge: save/dialogue/input/audio/AI/procedural)
 
@@ -314,7 +314,7 @@ capabilities with design contracts, not scope added to the demo.
   caption + damage numbers), one ratio scale in tokens; hierarchy
   must survive the squint test (three clear weight levels unread).
   Line height tightens as size grows; dialogue measure stays short
-  enough to scan on POCO, never full-width prose walls.
+  enough to scan on the current test device, never full-width prose walls.
 - Font licence is an asset gate like any other: free/OFL only,
   recorded in THIRD_PARTY, glyph coverage checked for every shipped
   locale/script before adoption (missing-glyph boxes are a build
@@ -498,7 +498,7 @@ caption/indicator pairing, licence/source, status.
   anticipation pose, never early enough to fake a telegraph.
 - Frequency ownership: telegraph, player-hurt, cooldown-ready own
   distinct bands/shapes; check worst-case stack (boss+weather+ult+UI)
-  for masking; identity survives POCO speaker + mono (sub is
+  for masking; identity survives phone speaker + mono (sub is
   headphone decoration).
 
 ### Priority, voices, attenuation
@@ -506,7 +506,7 @@ caption/indicator pairing, licence/source, status.
   2 combat contacts, 3 creature/world, 4 ambience events,
   5 decorative (culled first). Tier-1 ducks music/ambience briefly;
   dialogue ducks music more, ambience events pause.
-- Voice budget is a registry number from POCO profiling: per-category
+- Voice budget is a registry number from device profiling: per-category
   simultaneous cap, steal lowest-priority/oldest, cap identical
   retriggers per tick (multi-hit = one contact + intensity).
 - Attenuation per category in world units vs isometric view: full in

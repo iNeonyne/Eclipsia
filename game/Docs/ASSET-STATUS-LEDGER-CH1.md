@@ -15,7 +15,9 @@ Maker teams own status changes; QA/release owns this ledger's check.
   categories, staging `your_files/city-world-assets/`, QC 0 fail/0 warn
   after fix) — of which **16 integrated** as `CityWorld256` (+2 art-team
   houses reused; 44 placements), rest staged/unplaced candidates.
-- Production256: **35** top-level PNG sheets (16 env/tile + 17 cast/FX +
+- Production256: **35** top-level PNG sheets (38 recursive under
+  `Resources/Production256` in the Q-11 denominator — different
+  denominators, S4) (16 env/tile + 17 cast/FX +
   Elyra C body + white shards), all registered in `manifest_256.json`
   2026-12-27. Cast sheets exceed Android cap (6144 vs 3072, ~128
   effective PPU) — density decision owed, validator fails truthfully.
@@ -50,7 +52,9 @@ Maker teams own status changes; QA/release owns this ledger's check.
 ## Missing before Gate 1A-Production (not exhaustive design list)
 Elyra full actions + cast/enemy/boss 8-dir sheets; VFX final pass;
 256 tile transition pieces (20/pair cited); UI/audio device proof;
-icon integration; credits/privacy/changelog artefacts (drafted in
+splash integration + on-device launcher-mask check (Icon B already
+integrated candidate, all 18 slots filled — S8); credits/privacy/
+changelog artefacts (drafted in
 `RELEASE-PLAN-CH1.md`); POCO install/touch/120 FPS thermal verdict;
 fresh packaging proof on a frozen tree. Gate 1A (both sub-gates):
 **not passed**.

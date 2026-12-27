@@ -23,26 +23,6 @@ no wholesale install; this skill is the selective merge.
 
 Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water edges/transitions → `ground-terrain-design.md`. Flat/clipping/camera → Depth/camera section below. POI placement → `poi-placement-merge.md`. Streaming cells → `open-world-streaming.md` (technical loading only, not an open-world design promise). Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
 
-- [Rule zero](#rule-zero)
-- [Pipeline with gates](#pipeline-with-gates)
-- [Layout grammar](#layout-grammar)
-- [Guidance without arrows](#guidance-without-arrows)
-- [Pacing and encounters](#pacing-and-encounters)
-- [Depth, camera, collision, sorting (2.5D/isometric)](#depth-camera-collision-sorting-25disometric)
-- [Visual iteration method (screenshot discipline)](#visual-iteration-method-screenshot-discipline)
-- [Open world: streaming as core design system (canon §30)](#open-world-streaming-as-core-design-system-canon-30)
-- [POI placement: quantitative method](#poi-placement-quantitative-method-2026-12-26)
-- [Settlement and natural-world design](#settlement-and-natural-world-design)
-- [World-region production system](#world-region-production-system)
-- [Unity world-building gaps (2026-12-26 selective merge)](#unity-world-building-gaps-2026-12-26-selective-merge)
-- [World/level/open-world gaps (2026-12-26 selective merge)](#worldlevelopen-world-gaps)
-- [Secrets and rewards](#secrets-and-rewards)
-- [Playtest evidence](#playtest-evidence)
-- [Anti-patterns](#anti-patterns)
-- [Checklist](#checklist)
-- [Top-shortlist additions](#top-shortlist-additions)
-- [Isometric / encounter summaries](#isometric--encounter-summaries)
-- [Reference](#reference)
 
 
 ## Eclipsia comparative art and level-design standard
@@ -211,7 +191,7 @@ only — greybox/streaming/residency already held above.
   tallest terrace, longest dash) reused as regression proof
   whenever controller/camera metrics change.
 - **Streaming only if measured:** split cells/proxies only
-  when scene report + POCO memory/frame data demand it;
+  when scene report + device memory/frame data demand it;
   gate = seam sweep returns memory to baseline, integrate
   marker inside frame budget. Reject: Terrain/heightmap/
   ProBuilder/Splines adoption (2.5D sprites, Built-in RP),
@@ -295,23 +275,14 @@ metrics; invisible collision; dressing before playtest.
 - [ ] Streaming cells (technical loading inside a open-world area,
       not an open-world design promise): cells invisible, overlap seams
       walk-tested, predictive load + hysteresis, no pop-in/hitch on device
-- [ ] POI/landmark cadence ~30 s route travel (p90 ≤45 s);
-      delta persistence by
-      stable ID survives cell unload/reload and fast travel
-- [ ] Attractor loop: every POI arrival shows a next pull;
-      every lure pays off; markers discovered-only, no icon vomit
-- [ ] Signal colour registry: one meaning per hue, greyscale +
-      colour-vision backup cue, corruption/Elyra hues distinct
-- [ ] Master list + directory current; scatter plot shows no
-      undeclared dead zones or checklist clusters
-- [ ] Main-quest chain guided by choice/lures/diegetic barriers;
-      no invisible/flimsy barriers, no "on rails" in playtest
-- [ ] POI tiers budgeted; anchors authored with founding
-      reason, scatter seeded/masked, never over authored sites
-- [ ] Suitability + travel-time spacing + dead-time coverage
-      heatmap pass; cold zones fixed or justified in writing
-- [ ] Route graph: backbone + loops, shared trunks, junction
-      pulls visible; visibility graph has no orphan arrivals
+- [ ] POI cadence ~30 s (p90 ≤45 s), tiers budgeted, anchors
+      authored, scatter seeded/masked; suitability + travel-time
+      spacing + dead-time heatmap pass, cold zones justified
+- [ ] Attractor loop, route backbone+loops, visibility graph:
+      no orphan arrivals, no payoff-less lures, markers
+      discovered-only; delta persistence by stable ID
+- [ ] Signal colours one meaning per hue + greyscale backup;
+      main quest guided diegetically, no invisible barriers
 
 ## Top-shortlist additions
 Cell-centre mapping, manual camera view clamp per area (never

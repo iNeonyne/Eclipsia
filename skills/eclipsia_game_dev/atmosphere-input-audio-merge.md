@@ -12,7 +12,7 @@ no voice acting. Check current building state in roadmap/status.
   cancel/lost-capture/pause/background all funnel to one release path that
   zeroes stick and buttons (no stuck movement after interruption).
 - Floating stick anchored where thumb lands in left zone, deadzone ~10-18%
-  radius, response curve tuned on POCO; buttons opposite side, thumb-sized,
+  radius, response curve tuned on the current test device; buttons opposite side, thumb-sized,
   spacing so one thumb cannot hit two. Mock layout at real phone size first.
 - Gestures only where they beat buttons: no swipe-to-dash if it can misfire
   during combat; any gesture needs a button equivalent (accessibility).
@@ -71,7 +71,7 @@ no voice acting. Check current building state in roadmap/status.
 - Built-in RP: grade via palette LUT/overlay quads, vignette, bloom fake via
   additive glow sprites (existing). One grade stack order: world grade ->
   weather grade -> danger pulse -> UI untouched.
-- Every grade checked on POCO in bright room + dark room; telegraph/signal
+- Every grade checked on the current test device in bright room + dark room; telegraph/signal
   colours measured after grade, not before. Post never blurs pixel art
   (point sampling preserved), no depth-of-field on gameplay.
 
@@ -106,7 +106,7 @@ no voice acting. Check current building state in roadmap/status.
 
 ## Sound synthesis
 - Procedural SFX as recipes (oscillator/noise/envelope/filter params) baked
-  to files at build/authoring time, not runtime synth cost on POCO.
+  to files at build/authoring time, not runtime synth cost on the current test device.
 - Every effect starts immediately (no late attack), layered low+mid+high so
   phone speaker keeps the knock; measured loudness/clipping, variants with
   pitch jitter pooled, voice budget caps simultaneous copies.

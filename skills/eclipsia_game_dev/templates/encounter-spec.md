@@ -40,6 +40,6 @@
 - Selector eligibility + no-whiff fallback; cast-log, telegraph-only dodge, punish-math gates:
 
 ## Validation
-- Readability on POCO X6 Pro 5G, exploit routes, collision/pathing
+- Readability on the current test device, exploit routes, collision/pathing
   (player and enemy separately), difficulty, performance (≤6 live
   enemies norm, 120 FPS render + 60 Hz sim), save/progression state:

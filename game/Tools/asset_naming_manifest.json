@@ -1,7 +1,7 @@
 {
  "standardVersion": 2,
  "adopted": "2026-12-26",
- "note": "Naming/folder standard v2 (2026-12-26 validator cleanup): 256 PPU is the sole NEW production tier (PIXEL_ART_PRODUCTION_BIBLE); legacy 48/128 assets are grandfathered per-file or registered with explicit legacyTier=true and must not be mass-renamed (GUIDs/Resources paths) or blindly upscaled. Register every new asset in newAssets; paired Presentation/Resources copies share a pairId and must be byte-identical. validate_asset_naming.py fails on unregistered in-scope files. Audio/scenes/prefabs/code out of scope.",
+ "note": "Naming/folder standard v2 (2026-12-26 validator cleanup): 256 PPU is the sole NEW production tier (PIXEL_ART_PRODUCTION_BIBLE); legacy 48/128 assets are grandfathered per-file or registered with explicit legacyTier=true and must not be mass-renamed (GUIDs/Resources paths) or blindly upscaled. Register every new asset in newAssets. 256 density roots are Resources-only single-tree (2026-12-27, ticket A3-1): Assets/Resources/<Name>256/ is the sole copy, no Presentation pair tree and no pairId there; paired Presentation/Resources copies outside density roots still share a pairId and must be byte-identical. Pruned 69 stale Presentation <Name>256 registrations 2026-12-27 (their Resources copies remain registered; no asset deleted). validate_asset_naming.py fails on unregistered in-scope files. Audio/scenes/prefabs/code out of scope.",
  "prefixes": {
   "ENV": {
    "folder": "Environment",
@@ -88,7 +88,6 @@
   "Assets/Art",
   "Assets/Presentation/Production",
   "Assets/Resources/Production",
-  "Assets/Presentation/Production256",
   "Assets/Resources/Production256"
  ],
  "newAssets": [
@@ -221,1108 +220,487 @@
    "legacyTier": true
   },
   {
-   "path": "Assets/Presentation/Production256/ENV_BriarfordHouse_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_BriarfordHouse_256"
-  },
-  {
    "path": "Assets/Resources/Production256/ENV_BriarfordHouse_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_BriarfordHouse_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AlbaHouse_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_AlbaHouse_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AlbaHouse_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_AlbaHouse_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_MarketStall_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_MarketStall_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_MarketStall_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_MarketStall_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_VillageWell_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_VillageWell_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_VillageWell_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_VillageWell_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AncientTree_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.75,
-   "status": "candidate",
-   "pairId": "ENV_AncientTree_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AncientTree_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.75,
-   "status": "candidate",
-   "pairId": "ENV_AncientTree_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_MarbleWallBroken_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_MarbleWallBroken_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_MarbleWallBroken_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_MarbleWallBroken_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_NavyBanner_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 4.0,
-   "status": "candidate",
-   "pairId": "ENV_NavyBanner_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_NavyBanner_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 4.0,
-   "status": "candidate",
-   "pairId": "ENV_NavyBanner_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_VillageShrine_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_VillageShrine_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_VillageShrine_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_VillageShrine_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AlbaHearth_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_AlbaHearth_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AlbaHearth_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "ENV_AlbaHearth_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AlbaTable_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaTable_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AlbaTable_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaTable_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AlbaBed_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaBed_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AlbaBed_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaBed_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/ENV_AlbaShelves_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaShelves_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/ENV_AlbaShelves_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.5,
-   "status": "candidate",
-   "pairId": "ENV_AlbaShelves_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/TIL_Grass_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_Grass_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/TIL_Grass_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_Grass_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/TIL_DirtRoad_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_DirtRoad_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/TIL_DirtRoad_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_DirtRoad_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/TIL_MarblePlaza_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlaza_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/TIL_MarblePlaza_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlaza_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/TIL_Floorboards_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_Floorboards_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/TIL_Floorboards_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_Floorboards_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_HouseCottageThatch_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.4531,
-   "status": "candidate",
-   "pairId": "ENV_HouseCottageThatch_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_HouseCottageThatch_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.4531,
-   "status": "candidate",
-   "pairId": "ENV_HouseCottageThatch_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_HouseStoneSlate_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.6953,
-   "status": "candidate",
-   "pairId": "ENV_HouseStoneSlate_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_HouseStoneSlate_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.6953,
-   "status": "candidate",
-   "pairId": "ENV_HouseStoneSlate_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_HouseTimberTwoStorey_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.2344,
-   "status": "candidate",
-   "pairId": "ENV_HouseTimberTwoStorey_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_HouseTimberTwoStorey_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 3.2344,
-   "status": "candidate",
-   "pairId": "ENV_HouseTimberTwoStorey_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_MarketStallProduce_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallProduce_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_MarketStallProduce_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.5,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallProduce_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_MarketStallCloth_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.25,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallCloth_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_MarketStallCloth_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.25,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallCloth_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_MarketStallPottery_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.375,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallPottery_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_MarketStallPottery_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.375,
-   "status": "candidate",
-   "pairId": "ENV_MarketStallPottery_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_CleanStreamSegment_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.9453,
-   "status": "candidate",
-   "pairId": "ENV_CleanStreamSegment_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_CleanStreamSegment_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.9453,
-   "status": "candidate",
-   "pairId": "ENV_CleanStreamSegment_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_WoodenFootbridge_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.9141,
-   "status": "candidate",
-   "pairId": "ENV_WoodenFootbridge_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_WoodenFootbridge_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.9141,
-   "status": "candidate",
-   "pairId": "ENV_WoodenFootbridge_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/TIL_WaterClean_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_WaterClean_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/TIL_WaterClean_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_WaterClean_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/TIL_MarshReedsEdge_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarshReedsEdge_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/TIL_MarshReedsEdge_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarshReedsEdge_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/TIL_CobblePlaza_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_CobblePlaza_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/TIL_CobblePlaza_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_CobblePlaza_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/TIL_GrassCobbleTransition_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_GrassCobbleTransition_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/TIL_GrassCobbleTransition_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_GrassCobbleTransition_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_AlbaKitchenCounter_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.9531,
-   "status": "candidate",
-   "pairId": "ENV_AlbaKitchenCounter_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_AlbaKitchenCounter_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.9531,
-   "status": "candidate",
-   "pairId": "ENV_AlbaKitchenCounter_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_AlbaPantryShelves_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.2656,
-   "status": "candidate",
-   "pairId": "ENV_AlbaPantryShelves_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_AlbaPantryShelves_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.2656,
-   "status": "candidate",
-   "pairId": "ENV_AlbaPantryShelves_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_AlbaRugRound_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.3672,
-   "status": "candidate",
-   "pairId": "ENV_AlbaRugRound_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_AlbaRugRound_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.3672,
-   "status": "candidate",
-   "pairId": "ENV_AlbaRugRound_256"
-  },
-  {
-   "path": "Assets/Presentation/CityWorld256/ENV_AlbaWardrobe_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.0508,
-   "status": "candidate",
-   "pairId": "ENV_AlbaWardrobe_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/CityWorld256/ENV_AlbaWardrobe_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.0508,
-   "status": "candidate",
-   "pairId": "ENV_AlbaWardrobe_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_AncientMilestoneB_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.438,
-   "status": "candidate",
-   "pairId": "ENV_AncientMilestoneB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_AncientMilestoneB_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.438,
-   "status": "candidate",
-   "pairId": "ENV_AncientMilestoneB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_AncientMilestone_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.625,
-   "status": "candidate",
-   "pairId": "ENV_AncientMilestone_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_AncientMilestone_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.625,
-   "status": "candidate",
-   "pairId": "ENV_AncientMilestone_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_CleansedSprout_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.223,
-   "status": "candidate",
-   "pairId": "ENV_CleansedSprout_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_CleansedSprout_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.223,
-   "status": "candidate",
-   "pairId": "ENV_CleansedSprout_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_CorruptionSpikesB_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.324,
-   "status": "candidate",
-   "pairId": "ENV_CorruptionSpikesB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_CorruptionSpikesB_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.324,
-   "status": "candidate",
-   "pairId": "ENV_CorruptionSpikesB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_CorruptionSpikes_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.938,
-   "status": "candidate",
-   "pairId": "ENV_CorruptionSpikes_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_CorruptionSpikes_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.938,
-   "status": "candidate",
-   "pairId": "ENV_CorruptionSpikes_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_FootbridgeDamaged_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.41,
-   "status": "candidate",
-   "pairId": "ENV_FootbridgeDamaged_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_FootbridgeDamaged_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.41,
-   "status": "candidate",
-   "pairId": "ENV_FootbridgeDamaged_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_MossyBoulderB_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.555,
-   "status": "candidate",
-   "pairId": "ENV_MossyBoulderB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_MossyBoulderB_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.555,
-   "status": "candidate",
-   "pairId": "ENV_MossyBoulderB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_MossyBoulderCluster_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.461,
-   "status": "candidate",
-   "pairId": "ENV_MossyBoulderCluster_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_MossyBoulderCluster_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.461,
-   "status": "candidate",
-   "pairId": "ENV_MossyBoulderCluster_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_ShrubDry_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.5,
-   "status": "candidate",
-   "pairId": "ENV_ShrubDry_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_ShrubDry_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.5,
-   "status": "candidate",
-   "pairId": "ENV_ShrubDry_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_ShrubFloweringCreamB_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.5,
-   "status": "candidate",
-   "pairId": "ENV_ShrubFloweringCreamB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_ShrubFloweringCreamB_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.5,
-   "status": "candidate",
-   "pairId": "ENV_ShrubFloweringCreamB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_ShrubFloweringCream_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.418,
-   "status": "candidate",
-   "pairId": "ENV_ShrubFloweringCream_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_ShrubFloweringCream_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.418,
-   "status": "candidate",
-   "pairId": "ENV_ShrubFloweringCream_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_VineRuinWallB_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 2.0,
-   "status": "candidate",
-   "pairId": "ENV_VineRuinWallB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_VineRuinWallB_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 2.0,
-   "status": "candidate",
-   "pairId": "ENV_VineRuinWallB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_VineRuinWallChunk_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.949,
-   "status": "candidate",
-   "pairId": "ENV_VineRuinWallChunk_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_VineRuinWallChunk_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.949,
-   "status": "candidate",
-   "pairId": "ENV_VineRuinWallChunk_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/ENV_WarRemainsArmourStakes_256.png",
-   "prefix": "ENV",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.34,
-   "status": "candidate",
-   "pairId": "ENV_WarRemainsArmourStakes_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/ENV_WarRemainsArmourStakes_256.png",
    "prefix": "ENV",
    "ppuTier": 256,
    "declaredWorldHeight": 1.34,
-   "status": "candidate",
-   "pairId": "ENV_WarRemainsArmourStakes_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/TIL_AshBattlefieldB_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_AshBattlefieldB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/TIL_AshBattlefieldB_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_AshBattlefieldB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/TIL_AshBattlefield_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_AshBattlefield_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/TIL_AshBattlefield_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_AshBattlefield_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/TIL_MarblePlazaCrackedB_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlazaCrackedB_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/TIL_MarblePlazaCrackedB_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlazaCrackedB_256"
-  },
-  {
-   "path": "Assets/Presentation/Ch1Next256/TIL_MarblePlazaCracked_256.png",
-   "prefix": "TIL",
-   "ppuTier": 256,
-   "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlazaCracked_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Ch1Next256/TIL_MarblePlazaCracked_256.png",
    "prefix": "TIL",
    "ppuTier": 256,
    "declaredWorldHeight": 1.0,
-   "status": "candidate",
-   "pairId": "TIL_MarblePlazaCracked_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_ElyraCHoodOff_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_ElyraCHoodOff_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_ElyraCHoodOff_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_ElyraCHoodOff_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CRY_ElyraWhiteShards_Sheet_256.png",
-   "prefix": "CRY",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CRY_ElyraWhiteShards_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CRY_ElyraWhiteShards_Sheet_256.png",
    "prefix": "CRY",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CRY_ElyraWhiteShards_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_Nia_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Nia_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_Nia_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Nia_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_Maren_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Maren_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_Maren_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Maren_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_Alba_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Alba_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_Alba_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Alba_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemyFrontline_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyFrontline_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemyFrontline_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyFrontline_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemyFrontlineFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyFrontlineFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemyFrontlineFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyFrontlineFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemyRusher_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyRusher_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemyRusher_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyRusher_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemyRusherFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyRusherFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemyRusherFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyRusherFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemyShield_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyShield_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemyShield_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyShield_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemyShieldFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyShieldFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemyShieldFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyShieldFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemySwarm_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemySwarm_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemySwarm_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemySwarm_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemySwarmFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemySwarmFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemySwarmFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemySwarmFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemyCaster_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyCaster_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemyCaster_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyCaster_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemyCasterFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyCasterFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemyCasterFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyCasterFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_EnemyBruiser_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyBruiser_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_EnemyBruiser_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_EnemyBruiser_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_EnemyBruiserFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyBruiserFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_EnemyBruiserFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_EnemyBruiserFx_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/CHAR_BossRemnant_Sheet_256.png",
-   "prefix": "CHAR",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_BossRemnant_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_BossRemnant_Sheet_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_BossRemnant_Sheet_256"
-  },
-  {
-   "path": "Assets/Presentation/Production256/VFX_BossRemnantFx_Sheet_256.png",
-   "prefix": "VFX",
-   "ppuTier": 256,
-   "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_BossRemnantFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/VFX_BossRemnantFx_Sheet_256.png",
    "prefix": "VFX",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "VFX_BossRemnantFx_Sheet_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production/Tiles/TIL_Env256BaseGrass_A.png",
@@ -2092,29 +1470,26 @@
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Nia_Sheet_P0_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_Nia_Sheet_P1_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Nia_Sheet_P1_256"
+   "status": "candidate"
   },
   {
    "path": "Assets/Resources/Production256/CHAR_Nia_Sheet_P2_256.png",
    "prefix": "CHAR",
    "ppuTier": 256,
    "declaredWorldHeight": 3.0,
-   "status": "candidate",
-   "pairId": "CHAR_Nia_Sheet_P2_256"
+   "status": "candidate"
   }
  ],
  "legacyGrandfather": {
-  "note": "Per-file snapshot at adoption (2026-12-26) plus conscious adoption 2026-12-26 validator cleanup: 10 grass_tuft_*_hd 128-PPU legacy-HD family files (candidate, Presentation+Resources pairs) grandfathered by name -- legacy tier, not a precedent for new 128 production. Legacy assets keep names/GUIDs; do not mass-rename. New assets register in newAssets instead of joining this list. Re-snapshot only as an explicit integrator adoption act. Pruned 50 stale grandfather entries (deleted dead duplicates/replaced sets) 2026-12-26 via --prune-stale-grandfather; no on-disk asset was unregistered at prune time.",
-  "count": 742,
+  "note": "Per-file snapshot at adoption (2026-12-26) plus conscious adoption 2026-12-26 validator cleanup: 10 grass_tuft_*_hd 128-PPU legacy-HD family files (candidate, Presentation+Resources pairs) grandfathered by name -- legacy tier, not a precedent for new 128 production. Legacy assets keep names/GUIDs; do not mass-rename. New assets register in newAssets instead of joining this list. Re-snapshot only as an explicit integrator adoption act. Pruned 50 stale grandfather entries (deleted dead duplicates/replaced sets) 2026-12-26 via --prune-stale-grandfather; no on-disk asset was unregistered at prune time. Pruned 3 further stale grandfather entries 2026-12-27 (single-tree completion: deleted app_icon_1024 Presentation+Resources copies and vfx_boss_sweep_slam_sheet Presentation copy; no asset deleted by this prune).",
+  "count": 739,
   "paths": [
    "Assets/Presentation/Production/CastHD/alba_hd.png",
    "Assets/Presentation/Production/CastHD/alba_hd_idle.png",
@@ -2516,7 +1891,6 @@
    "Assets/Presentation/Production/UI/Icons/icon_pause.png",
    "Assets/Presentation/Production/UI/Icons/icon_radiance.png",
    "Assets/Presentation/Production/UI/Icons/icon_sanctuary.png",
-   "Assets/Presentation/Production/UI/Menus/app_icon_1024.png",
    "Assets/Presentation/Production/UI/Menus/icon_close.png",
    "Assets/Presentation/Production/UI/Menus/logo_eclipsia.png",
    "Assets/Presentation/Production/UI/Menus/menu_button_plate.png",
@@ -2565,7 +1939,6 @@
    "Assets/Presentation/Production/VFX/AmbientStaging/vfx_cast_shadow_blob_sheet.png",
    "Assets/Presentation/Production/VFX/AmbientStaging/vfx_shadow_large_sheet.png",
    "Assets/Presentation/Production/VFX/AmbientStaging/vfx_shadow_small_sheet.png",
-   "Assets/Presentation/Production/VFX/CombatFeedback/vfx_boss_sweep_slam_sheet.png",
    "Assets/Presentation/Production/VFX/CombatFeedback/vfx_enemy_telegraph_sheet.png",
    "Assets/Presentation/Production/VFX/CombatFeedback/vfx_feedback_extra_sheet.png",
    "Assets/Presentation/Production/VFX/CombatFeedback/vfx_hit_spark_sheet.png",
@@ -2584,7 +1957,6 @@
    "Assets/Presentation/Production/VFX/SanctuaryCorruption/vfx_shrine_glow_sheet.png",
    "Assets/Presentation/Production/VFX/SanctuaryCorruption/vfx_shrine_unlock_burst_sheet.png",
    "Assets/Presentation/Production/VFX/ch1-vfx-preview.png",
-   "Assets/Resources/Production/UI/app_icon_1024.png",
    "Assets/Resources/Production/UI/bar_boss_fill.png",
    "Assets/Resources/Production/UI/bar_boss_frame.png",
    "Assets/Resources/Production/UI/bar_boss_ghost.png",

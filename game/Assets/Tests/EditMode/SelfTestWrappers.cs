@@ -12,6 +12,7 @@ using Eclipsia.Gameplay.Dialogue;
 using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Streaming;
+using Eclipsia.Gameplay.Vfx;
 using Eclipsia.Presentation.Hud;
 using NUnit.Framework;
 
@@ -24,6 +25,7 @@ namespace Eclipsia.Tests
     public sealed class SelfTestWrappers
     {
         [Test] public void CombatCore() { AssertPass(CombatSelfTests.RunAll()); }
+        [Test] public void TelegraphVolume() { AssertPass(TelegraphVolumeSelfTests.RunAll()); }
         [Test] public void AttackChainAndPricing() { AssertPass(AttackSelfTests.RunAll()); }
         [Test] public void CrystalForms() { AssertPass(CrystalFormsSelfTests.RunAll()); }
         [Test] public void CrystalFormWiring() { AssertPass(CrystalFormWiringSelfTests.RunAll()); }
@@ -45,6 +47,7 @@ namespace Eclipsia.Tests
         [Test] public void Cast256() { AssertPass(Cast256SelfTests.RunAll()); }
         [Test] public void VisualKeys() { AssertPass(VisualKeySelfTests.RunAll()); }
         [Test] public void GroundField() { AssertPass(GroundFieldSelfTests.RunAll()); }
+        [Test] public void VfxRegistry() { AssertPass(VfxRegistrySelfTests.RunAll()); }
 
         private static void AssertPass(List<string> failures)
         {

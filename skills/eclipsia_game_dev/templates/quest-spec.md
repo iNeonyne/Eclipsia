@@ -24,7 +24,7 @@
   interruptible by combat/death, and resume point if interrupted:
 - Barks/ambient lines: trigger, priority vs story dialogue, cooldown
   and repeat cap, suppression during combat/cutscene:
-- Length/localisation: max characters per line for the POCO text box,
+- Length/localisation: max characters per line for the current test device text box,
   placeholder-vs-final status per line (demo placeholder dialogue is
   labelled, never silently promoted), translation notes for names/
   terms that must stay consistent (Elyra, sanctuary, crystal names):

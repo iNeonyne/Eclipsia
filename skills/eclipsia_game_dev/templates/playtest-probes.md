@@ -31,7 +31,7 @@ reason, not a quiet edit.
 |---|---|---|---|
 | | | | Neonyne |
 
-## Session execution (agent/POCO)
+## Session execution (agent/device)
 - App profile: build/hash, viewport, settings, checkpoint/reset, allowed actions, stop boundaries:
 - Adapter rung, led vs discovered, one question + prediction per trial:
 - Per-step expected/actual/outcome/evidence; stall class (bot gap vs game finding); known errors; limitations:

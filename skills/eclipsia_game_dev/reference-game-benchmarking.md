@@ -26,7 +26,7 @@ Starting portfolio and canonical first-pass map:
 - **UNSIGHTED** — interconnected ruined-city navigation, shortcuts, alternate routes, ability/tool reuse and consequence design; use route ideas, not its time-pressure mechanic.
 - **Eastward** — distinctive towns, layered settlements, quirky local characters, decay/rebirth through place and visual storytelling; visual storytelling reference, not a direct combat or camera match.
 - **Breath of the Wild / Elden Ring** — secondary macro-world references only: legibility, landmark networks, regional identity and handcrafted vertical composition. Never use their scale as Eclipsia scope guidance.
-The active working reference set is recorded in docs/REFERENCE_GAME_STUDIES.md and docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md.
+The active working reference set is recorded in ~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/REFERENCE_GAME_STUDIES.md and docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md.
 
 ## Procedure
 
@@ -93,7 +93,7 @@ If evidence supports the adaptation, the domain team implements it in a bounded 
 If evidence is weak or the adaptation does not improve the baseline, reject it or keep it as a clearly labelled experiment.
 
 ### 7. Learn permanently
-Update docs/REFERENCE_GAME_STUDIES.md with:
+Update ~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/REFERENCE_GAME_STUDIES.md with:
 - study date and scope;
 - references and source links;
 - adopted/rejected/watch decisions;
@@ -109,10 +109,10 @@ For every substantial benchmark task:
 3. a prototype or implementation ticket;
 4. validation results against the previous baseline;
 5. a decision: adopt, iterate, reject or watch;
-6. a durable note in docs/REFERENCE_GAME_STUDIES.md.
+6. a durable note in ~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/REFERENCE_GAME_STUDIES.md.
 A research-only report is incomplete when the requested task is to improve the game and a safe in-scope implementation can be made.
 
 ## References
 - Project benchmark: docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md
-- Project lessons ledger: docs/REFERENCE_GAME_STUDIES.md
+- Project lessons ledger: ~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/REFERENCE_GAME_STUDIES.md
 - Process / evidence: ../game_making_workflow/agent-decision-protocol.md and ../game_making_workflow/continuous-improvement-merge.md

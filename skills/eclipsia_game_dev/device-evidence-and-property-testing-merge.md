@@ -1,9 +1,9 @@
 # Device evidence + property testing gaps (2026-12-26)
 
 Own wording, gaps only. No install, router, scripts, code or text copied.
-Sources/licences: `THIRD_PARTY.md`. Open before POCO performance/ANR/memory
+Sources/licences: `THIRD_PARTY.md`. Open before device performance/ANR/memory
 tickets and before save/parser/state-machine test tickets. Existing rules
-win: 120 FPS render + 60 Hz sim, thermal soak on the POCO, placeholder vs
+win: 120 FPS render + 60 Hz sim, thermal soak on the current test device, placeholder vs
 production labelling, no publish/APK without Neonyne's go.
 
 ## 1. Android device evidence beyond the Unity Profiler
@@ -31,7 +31,7 @@ Rules:
 - Symptom first, tool second: "jank in clearing", "slow cold start",
   "killed after backgrounding" each name their capture before recording;
   vague "profile the game" captures produce unanswerable traces.
-- Emulator traces are method rehearsal only, never POCO evidence.
+- Emulator traces are method rehearsal only, never device evidence.
 - Traces can contain package/device details: keep them local, share only
   derived numbers, never upload a raw trace to a public repo.
 - Reject from source material: Compose/recomposition workflows (no Compose
@@ -86,13 +86,19 @@ Method:
   readiness is not permission to draft dialogue (still off until Neonyne).
 - `gitleaks`: secret audit before every GitHub push, replacing ad-hoc grep;
   a clean scan is reported, findings are never printed with their values.
-- `scrcpy`: POCO mirror/record for playtest evidence; recording runs are
+- `scrcpy`: device mirror/record for playtest evidence; recording runs are
   separate from FPS/thermal verdict runs (capture perturbs both).
 - `spright`: QA/web/external atlas sheets only; Unity SpriteAtlas remains
-  the in-engine route, pixel pages stay uncompressed at 48 PPU.
+  the in-engine route, pixel pages stay uncompressed at 256 PPU.
 - `astcenc`: ASTC encode/QA for non-pixel textures only, unless a ticket
   proves otherwise on device.
 - `jsfxr`: deterministic SFX synth from parameters/seed, cleaned in
   Audacity/ffmpeg; record seed+params so a sound is reproducible.
 - `uv`/`uvx`: agent Python scripts on demand; nothing preinstalled into
   the game or repo by virtue of being runnable.
+- Quality apps (Neonyne approved 2026-12-27; workflow in `SKILL.md`):
+  Krita = concept/paintover only, never production sprites (path TBD
+  verify in APPS.md); oxipng = lossless PNG shrink after packing
+  (`~/workspace/tools/bin/oxipng`), never lossy quantize on pixel art;
+  SoX = batch audio trim/convert/level with logged commands (path TBD
+  verify in APPS.md), loudness measured to −18 LUFS ±2 / −1 dBTP.

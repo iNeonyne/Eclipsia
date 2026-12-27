@@ -172,7 +172,7 @@ pickups, particles-as-objects or streamed scenery scripts. Rules:
   happen — subscribe only while the condition can be true, or
   disable the component until needed.
 - Count active per-frame callbacks in QA scenes; if
-  `ScriptRunBehaviourUpdate` shows in a POCO profile, consolidate
+  `ScriptRunBehaviourUpdate` shows in a device profile, consolidate
   the numerous-and-dumb ones behind one manager tick (plain C#
   `Tick(dt)` list, register/unregister on enable/disable) — only
   with profile evidence, never pre-emptively for a handful.
@@ -192,7 +192,7 @@ pattern catalogues as mandates, big-bang rewrites, refactor-as-
 redesign, other engines. Coding merge 2 also rejects: DOTS/ECS or
 URP migration as a performance fix, hexagonal/CQRS/microservice
 tiers for a single-player Unity game, mandatory update-manager or
-Burst/Jobs adoption without POCO profile evidence, upstream
+Burst/Jobs adoption without device profile evidence, upstream
 scripts/installers.
 
 ## Paradigm per system, editor tooling, hot-path residuals (yuki001/final-gap/top-shortlist fold 2026-12-26)

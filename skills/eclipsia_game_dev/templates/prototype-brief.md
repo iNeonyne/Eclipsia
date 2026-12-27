@@ -14,7 +14,7 @@
 - Scope ceiling: one mechanic/encounter, greybox allowed, placeholder
   assets labelled; explicitly out of scope (canon, final art, save
   compatibility, other regions/systems):
-- Success signal, observable on POCO X6 Pro 5G (feel, timing, FPS,
+- Success signal, observable on the current test device (feel, timing, FPS,
   completion) — pre-register keep/kill thresholds (see
   `playtest-probes.md`):
 - Failure signal that would kill the idea, not just delay it:

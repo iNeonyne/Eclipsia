@@ -1,46 +1,46 @@
 #!/usr/bin/env python3
 """Shared, read-only Production256 / cast256 scanner (stdlib only).
 
-Why this exists: the 256-PPU candidate set lives in TWO byte-identical
-trees (Assets/Presentation/Production256 = source pair,
-Assets/Resources/Production256 = runtime pair) plus a manifest
-(manifest_256.json) and runtime wiring in C# (ProductionArt.CharSpec
-Sheet/FxSheet, ElyraSprite sheet paths, CityWorld256 keys). The old
-validators each saw only one slice of that -- validate_ch1_art256 saw
-only manifest entries (Elyra C + white-shard sheets on disk and wired
-at runtime were invisible), validate_no_placeholders saw only
-``File = "..."`` legacy HD stems (cast256 ``Sheet = "..."`` stems were
-never existence/alpha checked), and validate_benchmark scanned only
-legacy CastHD ``*_se.png`` suffixes (8-direction Production256 sheets
-read as "0 directional"). This module is the one scan all three use.
+Single-tree truth (ticket A3-1, 2026-12-27): Production256 is
+Resources-only -- Assets/Resources/Production256 holds the sole copy
+of every sheet plus manifest_256.json, and runtime wiring in C#
+(ProductionArt.CharSpec Sheet/FxSheet, ElyraSprite sheet paths,
+CityWorld256 keys) loads from there. The old
+Assets/Presentation/Production256 pair tree was deleted and must not
+come back: any PNG reappearing there is a named stale-copy FAIL,
+never a required pair (same rule validate_ch1_art256.py and
+validate_asset_naming.py enforce for Presentation <Name>256 roots).
+This module is the one scan validate_no_placeholders.py and
+validate_benchmark.py use; validate_ch1_art256.py reuses its neutral
+helpers (PNG header size, disk stems, runtime wiring, meta needles,
+cell constants) for pixel QC.
 
 Truth rules (candidate != final, doc 04 s1):
 - Presence/geometry/wiring measured here is CANDIDATE evidence only.
   Nothing in this module promotes an asset to final; final still needs
   independent consistency + measured QC + in-engine playtest (+ device
   where applicable).
-- A PNG on disk in either Production256 tree that is not registered
-  in manifest_256.json is a registry FAIL, not silently adopted --
-  but it is still scanned (geometry/meta/pair) so the report covers
+- A PNG on disk in the Resources tree that is not registered in
+  manifest_256.json is a registry FAIL, not silently adopted --
+  but it is still scanned (geometry/meta) so the report covers
   it. Registering it is the art/integrator owner's edit, not a
   validator edit.
 - A runtime-wired sheet (CharSpec Sheet/FxSheet, ElyraSprite paths)
   missing from disk or from the manifest is a FAIL.
 - No pixel decoding here: PNG header size + manifest arithmetic +
-  meta text + byte-pair hash only, so the benchmark stays a fast
-  static gate. Pixel QC (alpha/palette) stays in
-  validate_ch1_art256.py.
+  meta text only, so the benchmark stays a fast static gate. Pixel
+  QC (alpha/palette) stays in validate_ch1_art256.py.
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import pathlib
 import re
 import struct
 
-PRES_REL = "Assets/Presentation/Production256"
 RES_REL = "Assets/Resources/Production256"
+# Deleted pair tree: checked only to name resurrected stale copies.
+STALE_PRES_REL = "Assets/Presentation/Production256"
 MANIFEST_NAME = "manifest_256.json"
 EXPECTED_DIRS = ["S", "SE", "E", "NE", "N", "NW", "W", "SW"]
 CAST_CELL = (512, 768)          # cast256/Elyra cell at 256 PPU (2x3 u)
@@ -61,14 +61,6 @@ def png_size(path):
     return struct.unpack(">II", head[16:24])
 
 
-def _sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-
 def disk_stems(directory):
     d = pathlib.Path(directory)
     if not d.exists():
@@ -76,19 +68,20 @@ def disk_stems(directory):
     return {p.stem for p in d.glob("*.png")}
 
 
-def load_manifest(pres_dir):
-    p = pathlib.Path(pres_dir) / MANIFEST_NAME
+def load_manifest(directory):
+    """manifest_256.json from `directory` (the Resources tree), or None."""
+    p = pathlib.Path(directory) / MANIFEST_NAME
     if not p.exists():
         return None
     return json.loads(p.read_text(errors="ignore"))
 
 
-def sheet_geometry_fails(entry, pres_size, res_size):
+def sheet_geometry_fails(entry, size):
     """Pure geometry contract for one manifest/runtime sheet entry.
 
     entry: dict with name, canvas_px, optional cell_px,
     rows_top_to_bottom, cols_left_to_right, category.
-    pres_size/res_size: PNG header sizes (or None if missing).
+    size: PNG header size of the sole Resources copy (or None).
     Returns a list of fail strings (empty = geometry holds).
     Mutation-tested in test_validators.py: wrong row order, a canvas
     that is not cell*cols x cell*rows, or a non-512x768 cast cell
@@ -97,11 +90,10 @@ def sheet_geometry_fails(entry, pres_size, res_size):
     name = entry.get("name", "?")
     fails = []
     canvas = tuple(entry["canvas_px"]) if entry.get("canvas_px") else None
-    for label, size in (("Presentation", pres_size), ("Resources", res_size)):
-        if size is None:
-            fails.append(f"{name}: missing/unreadable PNG in {label} pair")
-        elif canvas is not None and tuple(size) != canvas:
-            fails.append(f"{name}: {label} size {tuple(size)} != canvas {canvas}")
+    if size is None:
+        fails.append(f"{name}: missing/unreadable PNG in {RES_REL}")
+    elif canvas is not None and tuple(size) != canvas:
+        fails.append(f"{name}: Resources size {tuple(size)} != canvas {canvas}")
     if canvas is None:
         return fails
     cell = entry.get("cell_px")
@@ -203,16 +195,20 @@ def runtime_sheet_stems(root):
 
 
 def scan(root):
-    """Full Production256 audit. Returns a dict; `fails` is the
-    registry/geometry/pair/meta fail list (pixel QC excluded).
-    Every disk PNG in both trees is covered, registered or not."""
+    """Full Production256 audit (Resources-only single tree).
+
+    Returns a dict; `fails` is the registry/geometry/meta/stale-copy
+    fail list (pixel QC excluded). Every disk PNG in the Resources
+    tree is covered, registered or not; any PNG in the deleted
+    Presentation pair tree is a stale-copy fail.
+    """
     root = pathlib.Path(root)
-    pres, res = root / PRES_REL, root / RES_REL
-    manifest = load_manifest(pres)
+    res = root / RES_REL
+    manifest = load_manifest(res)
     entries = {}
     fails = []
     if manifest is None:
-        fails.append(f"{MANIFEST_NAME} missing in {PRES_REL}")
+        fails.append(f"{MANIFEST_NAME} missing in {RES_REL}")
         manifest = {"assets": []}
     if manifest.get("ppu") != 256:
         fails.append(f"manifest ppu {manifest.get('ppu')} != 256")
@@ -230,28 +226,30 @@ def scan(root):
             fails.append(f"{a['name']}: resources_key "
                          f"{a.get('resources_key')!r} != Production256/{a['name']}")
 
-    pres_disk, res_disk = disk_stems(pres), disk_stems(res)
+    res_disk = disk_stems(res)
+    stale_pres_disk = disk_stems(root / STALE_PRES_REL)
+    for name in sorted(stale_pres_disk):
+        fails.append(f"{name}: stale copy in deleted pair tree "
+                     f"{STALE_PRES_REL}/{name}.png; Production256 is "
+                     "Resources-only (remove the stale copy, never "
+                     "re-pair it)")
     stems, characters, elyra = runtime_sheet_stems(root)
-    unregistered = sorted((pres_disk | res_disk) - set(entries))
+    unregistered = sorted(res_disk - set(entries))
     for name in unregistered:
         wired = f", runtime-wired ({stems[name]})" if name in stems else ""
-        fails.append(f"{name}: on disk in Production256{wired} but NOT "
+        fails.append(f"{name}: on disk in {RES_REL}{wired} but NOT "
                      f"registered in {MANIFEST_NAME} "
                      "(registry gap; still scanned)")
-    for name in sorted(set(entries) - pres_disk):
-        fails.append(f"{name}: manifest entry missing Presentation PNG")
     for name in sorted(set(entries) - res_disk):
         fails.append(f"{name}: manifest entry missing Resources PNG")
-    for name in sorted(pres_disk ^ res_disk):
-        fails.append(f"{name}: present in only one Production256 pair tree")
 
     # Synthesise scan entries for unregistered disk sheets so geometry/
-    # meta/pair checks cover them too (canvas from the PNG header;
+    # meta checks cover them too (canvas from the PNG header;
     # cast-shaped sheets get the 512x768 / 8-dir contract). This does
     # NOT register them -- the registry fail above stands.
     scan_entries = dict(entries)
     for name in unregistered:
-        size = png_size(pres / (name + ".png")) or png_size(res / (name + ".png"))
+        size = png_size(res / (name + ".png"))
         entry = {"name": name, "category": "unregistered",
                  "canvas_px": list(size) if size else None}
         if size and size[1] == CAST_CELL[1] * 8 and size[0] % CAST_CELL[0] == 0:
@@ -262,24 +260,17 @@ def scan(root):
                                              range(size[0] // CAST_CELL[0])])
         scan_entries[name] = entry
 
-    pair_mismatch, meta_fails = [], []
+    meta_fails = []
     for name, entry in sorted(scan_entries.items()):
-        fails += sheet_geometry_fails(
-            entry, png_size(pres / (name + ".png")),
-            png_size(res / (name + ".png")))
-        pp, rp = pres / (name + ".png"), res / (name + ".png")
-        if pp.exists() and rp.exists() and _sha256(pp) != _sha256(rp):
-            pair_mismatch.append(name)
-            fails.append(f"{name}: Presentation/Resources pair not byte-identical")
-        for base in (pres, res):
-            meta_path = base / (name + ".png.meta")
-            if not meta_path.exists():
-                meta_fails.append(f"{name}: missing .meta in {base.name}")
-                continue
-            meta = meta_path.read_text(errors="ignore")
-            for needle in META_NEEDLES:
-                if needle not in meta:
-                    meta_fails.append(f"{name}: meta missing {needle} ({base.name})")
+        fails += sheet_geometry_fails(entry, png_size(res / (name + ".png")))
+        meta_path = res / (name + ".png.meta")
+        if not meta_path.exists():
+            meta_fails.append(f"{name}: missing .meta in {RES_REL}")
+            continue
+        meta = meta_path.read_text(errors="ignore")
+        for needle in META_NEEDLES:
+            if needle not in meta:
+                meta_fails.append(f"{name}: meta missing {needle} ({RES_REL})")
     fails += meta_fails
 
     # Optional non-PNG runtime keys: GroundAtlas is a SpriteAtlas
@@ -292,9 +283,9 @@ def scan(root):
     for stem, source in sorted(stems.items()):
         if stem in optional_stems:
             continue
-        if stem not in pres_disk or stem not in res_disk:
+        if stem not in res_disk:
             fails.append(f"{stem}: runtime-wired ({source}) but missing "
-                         "from a Production256 pair tree")
+                         f"from {RES_REL}")
         # runtime-wired-but-unregistered is already the registry fail
         # above (one fail per stem, not double-counted).
     # CharSpec Cols must agree with the manifest sheet grid.
@@ -316,10 +307,9 @@ def scan(root):
         "manifest": manifest,
         "entries": entries,
         "scan_entries": scan_entries,
-        "pres_disk": pres_disk,
         "res_disk": res_disk,
+        "stale_pres_disk": stale_pres_disk,
         "unregistered": unregistered,
-        "pair_mismatch": pair_mismatch,
         "runtime_stems": stems,
         "characters": characters,
         "elyra": elyra,

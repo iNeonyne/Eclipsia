@@ -77,7 +77,7 @@ only, unique materials never a progression gate.
   approach, render stall, wall closing during release, late entry,
   interrupted recovery; compare lock/contact/withdrawal ticks (ticks
   move = sim, sprite drift = presentation). Readability sound-off +
-  reduced motion at POCO size.
+  reduced motion at phone size.
 
 ## Slice structure (Phase 1A ladder)
 
@@ -527,7 +527,7 @@ row: startup/active/recovery/commit/cancels/cost/shape/outcome/
 feedback. Sim is contact authority, hit-once stable IDs, visuals
 downstream. Forbidden: unpunishable, unavoidable, dominant spam,
 hits outside telegraph. Telegraph > latency+reaction+dash i-frames
-on POCO; starting points light >=24t, heavy 36-60t, dash i-frames
+on the current test device; starting points light >=24t, heavy 36-60t, dash i-frames
 10-14t (playtest-tuned). Enemy FSM states declare prerequisites/
 exit/dwell/cooldown; perception→intent→motion, facing lock on
 commit, spacing slots + attack tokens. Boss phases never shorten a
@@ -566,7 +566,7 @@ parry/posture/hard lock-on without Neonyne.
 ### Hit intake: grace, interruption, stagger-lock
 Hitstop (clocks freeze) and hitstun (victim cannot act after) are
 separate tick values in data.
-- Post-hit grace ~0.4–0.7 s starting band (POCO-tuned): only landed
+- Post-hit grace ~0.4–0.7 s starting band (device-tuned): only landed
   damage opens it; absorbed hits never refresh it; short enough that
   eating a small hit to walk through a boss attack is never best
   line. Same-tick multi-hits: one authored order (largest lands,

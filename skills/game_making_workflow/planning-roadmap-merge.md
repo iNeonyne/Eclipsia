@@ -55,7 +55,7 @@ reset should orient in under a minute without re-reading history.
   playing ("player can cross the battlefield, unlock Dawnbrand, reach the
   sanctuary"), never "implement streaming system".
 - **Riskiest question first** inside a phase: the chunk that could kill
-  the phase (camera follow, clipping, POCO thermals, packaging) is
+  the phase (camera follow, clipping, device thermals, packaging) is
   scheduled and proven before content that depends on the answer.
 - **Dependencies before priority theatre:** foundation before features
   that use it, content may run parallel to systems only where files are

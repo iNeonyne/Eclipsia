@@ -66,12 +66,11 @@ owning team and are re-verified on a new frozen revision.
 | 3 | **Device** | Real-device install/FPS/thermal/touch verdict run | Numbers + screenshots; emulator is not a verdict |
 | 4 | **Publisher** | Store/GitHub release material prepared, never sent without explicit go per channel/version | Ready-to-publish packet awaiting Neonyne's go |
 
-Routine development is local-only: no GitHub fetch, push or PR. After a
-major milestone is complete, use `tools/muse/mirror-milestone.sh` to
-validate and mirror its source snapshot/tag; a signed APK may be attached
-to an unpublished draft release with checksum. Do not publish the draft,
-release, store listing or send an APK outside this archive without
-Neonyne's explicit go.
+Local-first (new rules 871c712): routine development never fetches/
+pushes/PRs. Completed major milestone only: validate, redacted gitleaks,
+mirror source/tag, signed APK + SHA-256 to unpublished draft release
+(pre-agreed archive). Publish draft/release/store or send APK outside
+archive always needs Neonyne explicit go.
 
 ## Audio team — soundtrack/music/SFX tickets (Neonyne, 2026-12-26)
 

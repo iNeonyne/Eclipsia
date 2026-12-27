@@ -222,9 +222,8 @@ def main() -> int:
     elyra = p256["elyra"] or {}
     check("characters", "Elyra C hood-off 256 sheet wired (candidate, 8-dir)",
           elyra.get("rows") == 8
-          and elyra.get("sheet") in p256["pres_disk"]
           and elyra.get("sheet") in p256["res_disk"]
-          and elyra.get("shard_sheet") in p256["pres_disk"],
+          and elyra.get("shard_sheet") in p256["res_disk"],
           f"ElyraSprite contract={elyra}; white shards separate layer; "
           "idle/walk cols only, no attack/dash/hurt/death body frames yet")
     check("characters", "superseded Elyra v3 sheet not runtime-reachable",
@@ -244,19 +243,18 @@ def main() -> int:
             == scan256.EXPECTED_DIRS
         and len(p256["entries"][v["sheet"]].get("cols_left_to_right", []))
             == v["cols"]
-        and v["sheet"] in p256["pres_disk"]
         and v["sheet"] in p256["res_disk"]
         and (not v["fx_sheet"] or v["fx_sheet"] in p256["entries"])]
     check("characters", "cast256 characters/enemies/boss have 8-dir sheets (candidate)",
           len(cast256_ok) == len(sheet_chars) and len(sheet_chars) >= 10,
           f"{len(cast256_ok)}/{len(sheet_chars)} CharSpec keys with "
-          f"manifest 8-dir rows S..SW + pair trees: {cast256_ok}")
+          f"manifest 8-dir rows S..SW + Resources-only tree: {cast256_ok}")
     check("characters", "ALL runtime character keys have 8-dir sheets",
           not legacy_chars,
           f"legacy single-pose HD remainder (no 256 sheet): {legacy_chars}; "
           "placed NPCs, candidate only (doc04 s9)")
     if p256["fails"]:
-        report("characters", "FAIL", "Production256 registry/pair/meta scan",
+        report("characters", "FAIL", "Production256 registry/Resources-only/meta scan",
                "; ".join(p256["fails"]))
     if "FAIL final" in doc04 or "FAIL final" in doc04.replace("**", ""):
         report("characters", "FAIL", "Elyra/cast final grading (doc04 s9)",

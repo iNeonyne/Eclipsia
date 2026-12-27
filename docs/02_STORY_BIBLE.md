@@ -22,7 +22,7 @@ Source-of-truth order: Neonyne's latest decisions → confirmed canon → workin
 **Confirmed:**
 
 - Main story is fixed and authored; **no player-choice branching storylines**.
-- Optional exploration, bosses, dungeons, and discoveries add context outside the main story; they must not branch it or gate it.
+- **Open world (Neonyne, 2026-12-27; gdd §30, supersedes §29 linear-with-branches):** the player explores the connected continent freely; the fixed authored story is delivered as an ordered main-quest chain inside the world. Optional exploration, bosses, dungeons and discoveries add context and power outside the main story; they must not branch it, gate it, skip/reorder its beats, or fire revelations early. Main quests wait at their places/people; wandering between beats is expected and supported.
 - Tone: tragic, mysterious, hopeful, bittersweet.
 - Themes: identity/purpose, humanity vs artificial life, sacrifice/redemption, consequences of divine conflict, freedom from intended purpose, hope after destruction, whether created beings can surpass their creators.
 - Memories and world history reveal progressively. Major memories permanently unlock combat abilities; smaller memories reveal lore/personality. Memory sources: major boss fights, divine ruins, relics, story events.

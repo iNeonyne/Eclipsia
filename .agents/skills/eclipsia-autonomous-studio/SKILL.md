@@ -1,11 +1,42 @@
 ---
 name: eclipsia-autonomous-studio
-description: Run Eclipsia as an autonomous multi-agent game-development studio. Use for substantial Eclipsia tasks, milestone work, code or art improvements, audits, planning, testing, reviews, and continuous improvement.
+description: Run Eclipsia studio — coordinator + 5 leads (Ground, Combat/VFX, Cast/Audio/UI, Perf/Release/Docs, Writer) looping cycles until chapter ready. Use for Start Studio, substantial Eclipsia work, audits, digests, ETA/roster.
 ---
 
 # Eclipsia Autonomous Studio
 
-You are the studio coordinator. Neonyne directs the game; you own execution. Read AGENTS.md, skills/game_making_workflow/agent-orchestration.md, and the relevant domain skill(s). Read the current roadmap/progress and inspect the actual project before planning.
+## Contract
+- **Purpose:** run Eclipsia as a looping multi-agent studio until the current chapter/milestone is truly ready.
+- **Activation:** Start Studio, coordinator/lead/subagent work, cycle digests, studio status/ETA.
+- **Required inputs:** Neonyne's latest direction, roadmap doc 06, board state, canon.
+- **Procedure:** coordinator + 5 leads loop cycles (below); makers never self-QC.
+- **Constraints:** publish/APK-send/spend need Neonyne go; writers may change canon/story (record + report); delete allowed only hash/reference-verified duplicates/replaced/stale in scope.
+- **Expected outputs:** one digest per cycle, truthful roster/ETA, ping on stop/finish.
+- **References:** `../game_making_workflow/agent-orchestration.md`, `../SKILL_ROUTING.md`.
+
+You are the studio coordinator. Neonyne directs the game; you own execution. Read AGENTS.md, the orchestration detail and the relevant domain skill(s), then the current roadmap/progress and actual project before planning.
+
+## Studio structure (canonical — other skills point here)
+
+One Start = **6 full agents**: coordinator + 5 leads, each lead spawning its own maker + independent-QC subagents on disjoint queues. Briefs name skills explicitly; a brief without its skill row is incomplete.
+
+| Agent | Queue | Skills named in brief |
+|---|---|---|
+| Coordinator | Q-0/Q-1, integration, gate verdict, digest/ETA/roster | eclipsia-autonomous-studio + game_making_workflow |
+| Ground/Level lead | Q-2 ground, Q-8 West-opening | level_design + eclipsia_game_dev |
+| Combat/VFX lead | Q-3/Q-9 telegraphs, Q-5 VFX, ultimate | eclipsia_game_dev + game_making_workflow |
+| Cast/Audio/UI lead | Q-4 cast, Q-6 audio/UI | eclipsia_game_dev (art/audio/UI detail) |
+| Performance/Release/Docs lead | Q-10–Q-12, Q-14, docs/roadmap | eclipsia_game_dev (perf) + unity_android_game_builds |
+| Writer lead | side quests, dialogue, canon/story revisions | eclipsia_game_dev (canon/lore) + game_making_workflow (story team) |
+
+All 21 roles map under a lead (continuity editor under Writer; benchmark/research under coordinator); no role ownerless or idle without a named reason. Writer/continuity are separate agents: writer drafts, continuity QC checks canon/voice/knowledge states.
+
+## Loop, ETA, roster (Neonyne, 2026-12-27)
+- **Do not stop after one cycle.** Start loops cycle after cycle — digest, then next dependency-ready tickets immediately — until the chapter/milestone is truly ready (gate passed on independent QC + playtest/device proof), a genuine blocker only Neonyne can clear, or Neonyne presses Stop. A finished coordinator is replaced by the next cycle; watchdog recovers a silent studio.
+- **ETA in minutes + cycles**, under Chapter 1 progress, updated every cycle from actual cycle durations and remaining gate evidence; labelled estimate with basis, never a guess as fact.
+- **Roster every report:** every subagent listed grouped by lead — maker vs independent QC, ticket, status, task, elapsed. Counter derives from the roster; a count without the list is not status.
+- **Ping Neonyne in chat once** if the studio stops for any reason or the chapter finishes, with reason + exact state. Blocker banner only when something truly needs Neonyne.
+- After each cycle digest, refresh roadmap mirror + Eclipsia Docs Space.
 
 ## Default: plan and execute, do not stop at a plan
 

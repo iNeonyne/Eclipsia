@@ -91,7 +91,7 @@ Neonyne approves a migration ticket.
   120 FPS; LDR framebuffer unless a measured effect needs HDR; damage
   vignette brief/edge-weighted/capped so it never hides telegraph edges;
   fullscreen flash area+frequency cap + reduced-flash option. Profile on
-  POCO at real resolution — editor GPU time is not evidence.
+  device at real resolution — editor GPU time is not evidence.
 - Data textures (noise/mask/ramp/palette): sRGB off, Clamp wrap, deliberate
   Point/Bilinear. Dissolve noise in sprite-local space, not world/atlas.
   Palette swap on authored indices/mask channel, never nearest-RGB
@@ -149,7 +149,7 @@ Neonyne approves a migration ticket.
   overlay; check warning/lock/fill-complete/active/impact/danger-end/
   cancel ticks; whiff/hit/block/kill/interrupt/cancel separately; one
   copy and max crowd; bright/dark/white/battlefield; reduced flash/shake;
-  POCO profile with real camera/enemy count/overlap.
+  device profile with real camera/enemy count/overlap.
 
 ## Telemetry — privacy-respecting, offline-first
 
@@ -270,7 +270,7 @@ go. No own backend, no UGS/PlayFab/Firebase default (metered lock-in).
   Settings, never a launch gate; sync failure never blocks play or
   modals during combat.
 - Tier 0: verify Auto Backup includes the save dir (exclude caches/device
-  IDs), test uninstall→reinstall restore on POCO; document as ~daily,
+  IDs), test uninstall→reinstall restore on the current test device; document as ~daily,
   latest-only safety net, not sync. Manual export/import via file picker:
   checksum + schema version, preview (chapter/sanctuary/level/playtime/
   date) before import, auto-backup current slot before overwrite.

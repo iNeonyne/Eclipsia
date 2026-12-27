@@ -6,7 +6,7 @@ playtest, within the canon guardrails in `canon-guardrails.md`.
 
 Canon anchors: 2D isometric pixel art (no 3D), no conventional gear,
 stats Health / Attack / Energy / Mobility only, fixed skill elements,
-everything scales, POCO 120 FPS render over 60 Hz combat simulation,
+everything scales, current test device 120 FPS render over 60 Hz combat simulation,
 200 ms timestamped input buffer consumed on simulation ticks.
 
 > Credit: selected methods distilled and rewritten for Eclipsia from
@@ -431,7 +431,7 @@ sections there.
   transparency axis, marker validation (detail isometric-merge).
   Manual camera view clamp per area (never Confiner2D, Camera
   follow above), sprite parallax, Impulse shake; pixel-perfect
-  extension needs POCO slow-pan test vs interpolation before adoption.
+  extension needs device slow-pan test vs interpolation before adoption.
   VFX ceilings, integer-snap particles, decal cap, juice-toggle test;
   reject PixelLab/MCP/iOS, global timeScale hitstop.
 - Design-review smallest experiment: every critique ends with smallest

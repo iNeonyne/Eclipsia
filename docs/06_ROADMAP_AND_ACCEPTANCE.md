@@ -1,1003 +1,1253 @@
 # Eclipsia — Development Roadmap & Acceptance Criteria
-- 2026-12-26 **QA frozen-gate prep (ticket D, docs/ledger only; no code/art/APK/publish/GitHub/delete):** truth-gate snapshot 14:56 UTC stamp `cb1fbbc8faef5a1e` (3,055 files) `run_gate.py --fast` = **RED (partial)**: validators **21/22** (sole red `validate_asset_naming` 8/9 — 10 cast256 8-dir sheets unregistered of 13 landed), benchmark **27 PASS / 10 WARN / 4 FAIL** (8-dir cast, Elyra/cast final, VFX final x4, Gate 1A/POCO), negative tests PASS, self-tests skipped in `--fast` (prior QA round 26/27, VisualKey regression; texture-memory + accessibility-text FAILs in `Eclipsia/Docs/QA-CH1-VERDICT-20261226.md`). Tree unfrozen under parallel edits — snapshot, not gate evidence. New frozen-tree procedure + ranked blockers/next tickets: `Eclipsia/Docs/GATE1A-FROZEN-TRUTH-GATE.md` (freeze protocol, stamp blind spots Docs/Maps/handoff, full-gate-only verdict, mutation spot-checks, in-engine/playtest/POCO checklist). Ledger refreshed: cast256 row added, audio **102/111 wired** (was 98), strictly-final still **10 HD props**, everything else candidate/missing. **Gate 1A (1A-Greybox + 1A-Production) not passed**; POCO proof needs Neonyne APK go.
-- 2026-12-26 **Release+improver prep (docs only, no build/publish/push/delete):** state = linear story with branches (gdd §29), pure-2D **256 PPU**, **Elyra C hood-off** candidate, **Tiled** West map (`Maps/west.tmx`); strictly-final **10 HD props**, candidates 141 city-world registry (16 integrated CityWorld256) + 16 Production256 + 18 Ch1Next256 (brief's "+12" has no matching family on disk — flagged), audio 111 clips/98 wired, VFX/cast FAIL-final, Gate 1A not passed. New: single asset ledger `Eclipsia/Docs/ASSET-STATUS-LEDGER-CH1.md` (+JSON), release plan `Eclipsia/Docs/RELEASE-PLAN-CH1.md` (package-id/keystore prepare-only, debug-console removal, licence map incl. Asset Store/DOTween exclusions, version/changelog draft, top-3 improver proposals), icon candidates A crystal+halo (recommended)/B Elyra bust/C eclipse + adaptive fg/bg/monochrome in `your_files/eclipsia-icon/` (candidate, not integrated; Unity icon slots still empty). Blockers needing Neonyne: icon pick, package-id confirm, keystore creation/backup + Asset Store EULA (gates), publish/APK go (not requested). Stale proof APK only; hourly GitHub upload stopped, nothing pushed.
-- 2026-12-26 **Elyra identity — C Battlefield Wanderer, hood off (Neonyne decision):** Neonyne rejected the v3 sprite ("Yeah no"), chose C Battlefield Wanderer with hood off, then confirmed ("Yes"). Approved identity: C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer. This supersedes production v3 colder/less-gold as the visual identity (v3 = replaced/rejected history). C production sheet is a production candidate pending independent QC/playtest/device proof — **not final**; new art pure 2D at 256 PPU. Docs updated: gdd-canon §26 (+ §2.2/front-matter pointers), handoff doc 04 §3/§4/§9/§12, roadmap doc 06 + mirror status lines. Story canon unchanged. No code/art/APK/publish/GitHub/delete in this docs ticket.
-- 2026-12-26 Neonyne verdict gate REMOVED, QC decides final: asset final promotion is now independent QC pass (checker≠maker: Consistency side-by-side + measured QC rubric + in-engine Playtest sorting/readability, device proof where applicable — touch/HUD, audio mix, VFX/combat perf, animation feel, streaming/thermal; static props/tiles owe no per-asset device proof). Neonyne informed, may reject/reopen; publish/APK/spend/delete/canon-identity remain Neonyne gates. Regrade (QC-RUBRIC §13, doc04 §1/§9, SPEC §9/E-04, eclipsia_game_dev + game_making_workflow skills/teams/art-team/orchestration/workflow-deltas updated): **HD-10 props FINAL (10 kinds incl. shrine idle/resonance/secured)** — 10/10 measured re-QC PASS, consistency contact/in-game, sorting walk-test 10/10 + Unity screenshots; **no POCO proof claimed**, Gate 1A-Production still owed/not passed. FAIL final honestly: Elyra v3 incomplete 48/109 + density gap, HD sweep/tiles/cast/enemies/boss/forms (independent re-QC/placement/single-pose), UI + audio (device proof owed), VFX all FAIL, PPU-48 env rejected, human-look concept-only. Strictly-final 0→10; Final Assets Space add is coordinator action. No publish/APK.
-- 2026-12-26 Ch1 HD PASS props integrated + HD scale standard locked: **HD props PPU128, point/no compression, foot pivot (0.5, 0.02), declared world heights vs Elyra 1.5u — wagon 3.2u, white crystal 2.4u, dead tree/grave 3.6u, signpost 2.2u, stall 3.2u, bush 1.6u, well 2.8u, Briarford house 4.0u (shrine 4.0u/tree 3.0u authored unchanged); footprint/collision/sorting unchanged for existing props, new wagon/well/bush props authored.** PASS props only per independent QC; FAIL tiles/VFX/props not integrated. Proof compile 8/8, self-tests 20/20, validators 65/65 + west_map ALL PASS, Unity screenshots your_files/ch1-hd-props-briarford-screenshot.png + ch1-hd-props-graves-screenshot.png. Gate 1A not passed; no publish/APK.
-- 2026-12-26 repair audit (PR #1, adapted) [history — superseded by Elyra C hood-off entry above]: Elyra production v3 was then the approved identity; its integrated 48-frame 8-direction idle/walk sheet is a base set, not the 109-frame full-character target. Shrine runtime is the 354×512 HD sprite at 128 PPU with idle/resonance/secured state variants delivered as final-candidates (scale/alpha flicker pulse); shrine v3 animated sheets are historical/replaced. Shrine validator and E-04 docs target the HD asset + state variants. Gate 1A remains not passed; no device verdict or APK/publish.
 
-- 2026-12-26 Ch1 art honesty correction [history — superseded, strictly-final now 10 HD props]: **strictly-final assets were then 0.** HD detailed-pixel props @ **PPU 128** integrated as final-candidates pending verdict (shrine single-sprite/no state frames, tree, Briarford house, wagon, white crystal, dead tree, signpost, stall, bush, well); Elyra **production v3 colder/less-gold** @ PPU 48 integrated (candidate, cast gate pending). PPU-48 env set Neonyne rejected ("way too bad") still renders where HD doesn't cover — candidate/rejected, NOT final. HD tiles FAIL 12/12, VFX FAIL all sets, gate/banner/column/pool/rubble/fence FAIL not integrated. UI/audio candidates conditional. Characters placeholder. Gate 1A not passed; no publish/APK/Final Assets.
-> **Canonical roadmap (Neonyne, 2026-12-26):** this handoff roadmap replaces
-> the previous roadmap. Canonical source:
-> `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`
-> (working docs used onward). `~/workspace/ruinlight-design/roadmap.md` is a
-> synced copy of this document — edit the canonical handoff doc first, then
-> sync the copy; on any conflict between the two copies, the handoff doc wins.
-> Canon itself still lives in `~/workspace/ruinlight-design/gdd-canon.md`
-> and wins over this roadmap on story/design conflicts.
-> **Canon revision line (2026-12-26, cite this one):** Q1–Q200 + World
-> Q1–Q50 base; §22 authorised working-canon proposals; §23 lore fix-all;
-> §24 story fix-all 12; §25 story completion (12-chapter working outline,
-> Ch.1 dialogue v1 drafted 2026-12-26 on Neonyne's go); §26 Elyra identity — approved C Battlefield Wanderer hood-off (hood-down tattered black cloak, purple scarf/lining only, white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, white shards separate; production v3 colder/less-gold rejected/superseded, A3 porcelain-mourner/twin-tail superseded); C production sheet candidate pending independent QC/playtest/device, not final; pure 2D 256 PPU; §27 crystal forms supersedes the old 3-skill/no-manual-switching loadout; §28 story polish; **§29 linear story with branches (Neonyne, 2026-12-26) is the latest canon section** and supersedes open-world design wording (Gate 1A-Greybox scope unchanged). Mechanics decisions applied 2026-12-26 to
-> gdd §§3.3/4.3/4.5/5.7/6.1 (see STATE digest); difficulty presets are
-> still open and are not canon. Live status:
-> `~/workspace/ruinlight-design/PROGRESS.md` and `CHANGELOG.md`;
-> open decisions: `07_DECISIONS_NEEDED.md` in the handoff package.
-- 2026-12-26 **Linear story with branches (Neonyne decision, gdd §29):** Eclipsia is not open world. One mandatory authored story spine; wide-linear chapter areas; optional branches to settlements/secrets/side quests/optional bosses/dungeons/shortcuts loop back or rejoin forward and never grant required story flags or skip beats. Streaming cells remain technical loading only. Chapter 1 spine = crater → sanctuary/Dawnbrand → resonance gate → Remnant → Briarford meal/close; Millow/Veywatch/Banner Shrine/graves/corruption are branches; Aldenmere stays a later gate. Roadmap/gates unchanged; no APK/publish.
+> **Canonical roadmap.** This file is the only roadmap. Canonical source:
+> `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/06_ROADMAP_AND_ACCEPTANCE.md`.
+> `~/workspace/ruinlight-design/roadmap.md` is a byte-identical mirror —
+> edit this file first, then mirror; on conflict this file wins.
+> Story/design canon lives in `~/workspace/ruinlight-design/gdd-canon.md`
+> and wins over this roadmap. Live counts/detail: `PROGRESS.md`,
+> `CHANGELOG.md`, `Eclipsia/Docs/ASSET-STATUS-LEDGER-CH1.md`,
+> `Eclipsia/Docs/GATE1A-FROZEN-TRUTH-GATE.md`; open decisions:
+> `07_DECISIONS_NEEDED.md`. Rebuilt 2026-12-27 for open-world canon §30
+> and the autonomous-studio workflow. No publish/push/spend/delete is
+> authorised by this document. **Revised 2026-12-27 after independent
+> critic SEND BACK:** West-opening ticket Q-8, counted C1 cap ledger
+> (§6.2), adopted POI/anchor budgets reconciled to West's 17 POIs
+> (§6.1), C2–C12 outline-only denominators (§7), velocity honesty
+> (§1), ability-vs-§27 spec tickets AB-1/AB-2, dialogue-authorisation
+> timing (§2.7), gate risk-scaling (§8), and missing tickets
+> Q-9–Q-14 (Signature telegraph, ASTC trial, residency budget,
+> Addressables on Android, lower-tier device, save corpus).
+> **Cycle-2 docs-truth revision (2026-12-27, continuous studio):**
+> Q-0 done (`d17bde29`), Q-1 RED (validators 95/5/4, benchmark
+> 30/4/11), Gate 1A 0/2, strictly-final 10, ground fix-2 220+129,
+> Q-10 in_review NOT locked, Q-11 in_review (149.1 MiB FAIL), Q-12
+> FAIL 4/16, Q-14 in_review — 44-case merged corpus of record
+> (manifest `8f207365bfdf921beb5da5bf28a98600ab2e4f7c9d0c9302667bde9ade4544f6`,
+> corpusVersion 2, candidate/NOT gate evidence), all 15 §11
+> decisions decided. ETA estimate ~4–8 more cycles to Chapter 1
+> ready (basis §1/STATE velocity; estimate, not a date/commitment).
+> No gate or asset is upgraded by this revision; NOT RUN ≠ PASS.
 
-## STATE digest (2026-12-26 — Framework V2 + Chapter 1 parallel-ticket integration (gameplay/West/dialogue/performance); neither 1A-Greybox nor 1A-Production passed)
+## STATE digest (2026-12-27 — read this first)
 
-Cold-start orientation; this digest supersedes the snapshot below where
-they conflict (snapshot retained as pre-Framework-V2 history). Live
-detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
+- **Direction:** open-world action RPG (gdd §30, Neonyne 2026-12-27,
+  superseding §29 linear-with-branches). One connected, dense compact
+  continent; fixed authored story as an ordered main-quest chain;
+  diegetic soft gating; everything scales in regional bands;
+  sanctuary-to-sanctuary fast travel, free; optional main-quest
+  marker/compass toggle (journal + landmarks default); streaming is a
+  core design system. Pure 2D isometric pixel art, 256 PPU for new
+  world-space art; Unity + C#; 120 FPS render / 60 Hz sim target on
+  most mobiles (POCO X6 Pro 5G is the current test target only).
+- **Production sequence — chapter by chapter (Neonyne, 2026-12-27):**
+  "We work chapter per chapter." Finish Chapter 1 (West, the first open
+  region) and pass its gate, including device proof, **before building
+  later chapters**. Later chapters/regions in this roadmap are
+  **planned only — not built ahead**, however ready their outlines are.
+  This is a production rule, not a player rule: in the finished game
+  exploration follows §30 soft gating within whatever scope is built
+  and unlocked; the studio simply does not build that scope early.
+  Planning, canon and paper design for later chapters may continue;
+  production tickets for C2+ content wait for the C1 gate (see §2).
+- **Current position:** Chapter 1 / Gate 1A, in the repair queue.
+  **Gate 1A is not passed — neither 1A-Greybox nor 1A-Production.**
+  Chapter 1 is not done or shippable. No current APK is published or
+  sent; only a stale proof APK exists. Building was stopped by Neonyne
+  on 2026-12-27 during ground fix round 2 integration, then resumed
+  the same day ("start studio"). **Q-0 resume audit is done
+  (`d17bde29`, as given); Q-1 frozen-tree truth gate is RED**
+  (validators 95/5/4, benchmark 30/4/11 — figures as given, component
+  labels not expanded here), so no gate verdict may be quoted.
+  Ground fix-2 accounting is **220+129** (as given; adjudication
+  accounting, not a landed or final count). West as built is still
+  enclosed, not yet the §30 open region G1A-G requires.
+- **Strictly-final assets: 10** (the HD props, independent-QC promoted).
+  Everything else is candidate, FAIL-final, placeholder or missing —
+  see the queue in §5 for denominators. Elyra C Battlefield Wanderer
+  hood-off is the approved identity (candidate sheet, not final).
+  Game Icon B (crystal eclipse) is integrated (candidate; splash owed).
+  Unity licence is fixed/active.
+- **Q-1 truth gate: RED** (cycle-1 board figures as given:
+  validators 95/5/4, benchmark 30/4/11; component labels/denominators
+  are not expanded in this roadmap and must be cited from the Q-1
+  report, never guessed). This supersedes the 2026-12-26 unfrozen
+  snapshot (validators 21/22, benchmark 27 PASS / 10 WARN / 4 FAIL).
+  A green frozen-tree full-gate rerun is owed before any gate
+  verdict is quoted; RED is not gate evidence of a pass.
+- **Current queue (in order, §5):** Q-0 resume audit done
+  (`d17bde29`, as given) → Q-1 truth gate RED, repair to green →
+  ground fix-2 completion + independent
+  re-review → telegraph shape truth incl. Signature (Q-3/Q-9) →
+  **West-opening Q-8** (borders/crossings/POI cadence at open scale)
+  → cast/Elyra density + consistency → VFX re-QC → residency/ASTC/
+  Addressables/save-corpus (Q-10–Q-12/Q-14) → 1A-Greybox verdict →
+  1A-Production (placeholder zero, POCO device proof, lower-tier
+  claim Q-13) → C1 pass. Nothing in C2+ production starts
+  before C1 passes.
+- **West scale honesty:** as built West is 128×128 u, ~24.6 s straight
+  crossing, 13 zones / **17 POIs** (6 road micro-pulls, 11 meaningful).
+  That is a dense **opening subregion**, not yet a completed open
+  region at §30 scale. §6.1 adopts completed-region POI/anchor budgets
+  and reconciles the 17 against them; Q-8 proves borders, crossings
+  and cadence honestly at that scale. Calling the current map a
+  finished region would be a false claim.
+- **Velocity honesty:** chapters closed **0/12**, Gate 1A sub-gates
+  passed **0/2**, strictly-final assets **10**, ground fix-2
+  **220+129** (as given; adjudication accounting, not landed/final).
+  ETA **estimate ~4–8 more cycles** to Chapter 1 ready (basis: 0/12
+  chapters, Gate 1A 0/2, Q-1 RED, Q-10–Q-14 in_review/FAIL, device
+  legs NOT RUN, ground re-review owed; estimate only, not a date).
+  There is **no measured chapter velocity** and therefore
+  no honest date, chapters-per-year, or whole-game duration estimate
+  (§1). C2–C12 are **outline-only** (§7): known fixed counts are
+  tabled, everything else is set at that chapter's start brief —
+  no percentage or date may be quoted for them before then.
+- **C1 cap ledger is over cap in places** (§6.2, counted): sanctuaries,
+  settlements-as-counted, speaking cast and on-disk asset pools all
+  exceed per-chapter caps as naively counted. Each overrun carries a
+  named grandfather-or-cut disposition with repayment; none is
+  silently grandfathered.
+- **Binding rules:** agents-only development (Neonyne directs, decides,
+  playtests, publish go/no-go; never asked for manual dev steps);
+  coordinator decides agent count/roles/tickets, one status digest;
+  asset final status by independent QC, not Neonyne verdict;
+  publish/spend/destructive delete/canon-identity remain Neonyne
+  gates (resume-after-stop was granted 2026-12-27, "start studio"); local checkout authoritative, GitHub
+  `iNeonyne/Eclipsia` archive mirror only at completed major
+  milestones (validation + redacted gitleaks, draft release, never
+  force-push); free assets/packages only unless Neonyne approves an
+  exception; no new placeholders (labelled greybox/form tests excepted);
+  progress screenshots off unless Neonyne asks (real Unity captures
+  only); Chapter 1 dialogue authorised, later dialogue not yet;
+  text-only dialogue, no voice acting.
+- **Decisions: ALL 15 in §11 are DECIDED (2026-12-27)** — studio-
+  delegated: #1 difficulty presets, #3 keystore not yet, #4 splash
+  dark landscape, #5 Ashes of the West = Ch1 title only, #8 Elyra
+  human-look rejected, #9 input buffer 200 ms locked, #10
+  playable-immediately opening, #12 C2 dialogue NOT authorised, #13
+  Banner Road demoted to shrine, #14 lower-tier Helio G99-class
+  (claims POCO-class only until it runs), #15 West opening
+  subregion. Neonyne: #2 package id `com.eclipsia.game` ("Sure"),
+  #6 menu music Later, #7 Unity Hub sign-in No need, #11 publish/APK
+  go "When I say". Nothing in §11 is waiting; publish/spend gates
+  still need Neonyne's explicit go each time.
 
-- **Chapter 1 parallel-ticket integration 2026-12-26 (integrator proof at
-  merge freeze: compile 8/8 assemblies, self-tests 20/20 suites,
-  validators 65/65, `validate_west_map` ALL PASS (313 props),
-  `validate_dialogue` 14/14, EditMode 27/27, real Unity screenshot
-  capture world visible with 1,117 active renderers vs 2,000 budget —
-  placeholder greybox editor capture, not a device result):**
-  - *Gameplay:* `remnant_broken` granted only on boss defeat
-    (GameSaveSession / `ElyraController.GrantRemnantBroken` /
-    GreyboxBootstrap; clearing entry grants nothing, asserted in
-    WestMapSelfTests + `validate_west_map`), boss arena-corner reset,
-    objective-stick fix, teleport zone sync, sanctuary
-    radius/no-aggro/autosave at any sanctuary.
-  - *West:* Aldenmere vista precinct sealed pre-boss via
-    `gate_aldenmere_checkpoint` keyed to `remnant_broken` (blocker
-    disabled on boss defeat), boundary walls as per-cell segments,
-    313 props, banner-road shrine POI aligned to its prop
-    (38.15,-6.2; west-side touch within the 3u rest radius). Baked
-    Addressables proof-subset cell scenes regenerated with merged
-    ground; Addressables content bundle not rebuilt.
-  - *Dialogue:* Alba interaction wired, `first_meal` +
-    `chapter1_close` fire (all 9 triggers), staging gate, chain fix,
-    Briarford autosave boundary, objective updates.
-  - *Performance:* sliced/pooled cell builds, cliff cache, zero-alloc
-    streaming tick, `RectBroadphase` (collision ~295→~2 candidates),
-    quality-ladder wiring, 1,117 renderers vs 2,000 budget.
-  Unproven: POCO FPS/thermal/feel and device playtest. **Gate 1A
-  (1A-Greybox and 1A-Production) not passed**; no publish, no APK.
-  Elyra A3 production art is separate-agent WIP, not in this sync.
-- **Current position: Framework V2 greybox + mechanics code landed
-  and integrator-proven headless (2026-12-26).** Fresh Unity
-  6000.3.31f1 project at `~/workspace/Eclipsia` (repo copy: `game/` in
-  `iNeonyne/Eclipsia`): Gate 1A greybox (crater → sanctuary terrace →
-  causeway → remnant clearing, exact iso footprints, Elyra controller
-  60 Hz sim + interpolation, camera rig, touch HUD, Ch.1 enemy pack),
-  Elyra white-crystal placeholder sprite set (placeholder, not
-  production art), and the mechanics modules below. Gate 1A (Western
-  Awakening Battlefield) is split into two sequential sub-gates —
-  **1A-Greybox** (playable proof, placeholder allowed) then
-  **1A-Production** (production art/audio, POCO verdict) — and
-  **neither is passed**: no playable-proof verdict, no POCO verdict,
-  no production art, no APK.
-- **Integration sync 2026-12-26 (4 tickets landed, coordinator-verified:
-  `run_self_tests.sh` 20/20 suites ALL GREEN, validators 65/65,
-  `validate_west_map` + `validate_west_placeholder` ALL PASS):**
-  - *CF-2 crystal form switching + HUD wiring — DONE* (headless/editor
-    proof only; placeholder form art only). Suites went 19/19 → 20/20
-    with the wiring tests. No POCO/Play feel proof; Gate 1A scope/verdict
-    unchanged (Dual Blades + Dawnbrand in Ch.1).
-  - *West placeholder props/tiles — DONE (placeholder, not production
-    art):* 16 new placeholder sprites + `PlaceholderVisualMap` mapping
-    West props/tiles to placeholder visuals.
-  - *Addressables loader proof — proof subset DONE, remainder unproven:*
-    `com.unity.addressables` 2.7.4 was already pinned (no new package);
-    2x2 proof cells, Linux editor bundle 592 KB, editor PlayMode load
-    283 ms (`Docs/ADDRESSABLES-PROOF.md` in the Unity project).
-    Unproven remainder: Android-player content, POCO runtime
-    load/unload + frame/thermal under streaming, full 16-cell
-    generation, delta persistence through real scene unload. Library
-    bundles are build output and are not committed.
-  - *Open-world performance audit + pooling + budgets — DONE:*
-    `Docs/PERFORMANCE-BUDGETS.md`. **Ground merge landed 2026-12-26:**
-    ground/terrace tiles combine into ≤2 meshes per cell (was 1024
-    tile renderers/cell, ~10k in the 3x3 ring); real Unity screenshot
-    capture logged 1,151 active renderers vs the 2000 budget
-    (placeholder greybox editor capture). No device FPS/thermal claim.
-  Honest labels: placeholder art, no POCO/Play feel proof, Gate 1A
-  (1A-Greybox and 1A-Production) **not passed**, no publish, no APK.
-- **Implemented in code [integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]:**
-  - *Attack* — `Assets/Core/Combat/` (stats, fixed-element skill
-    catalog + independent cooldowns, dash, telegraphs, TTK/balance,
-    validator) + `AttackChain`/`HitResolution` and
-    `Assets/Gameplay/Combat/ElyraAttackVerb.cs` (3-hit shard chain
-    90/100/140% ATK over 70 ticks, 120 ms buffer, soft-aim arc,
-    one hit per target per swing); enemy roles/tokens/brains in
-    `Assets/Gameplay/Enemies/`.
-  - *Save* — `Assets/Core/Save/`: versioned envelope + SHA-256,
-    refuse-newer, migrations, atomic write + backup fallback, corrupt
-    quarantine, separate throttled autosave. Pure C#, no package owns
-    the format.
-  - *Sanctuary* — `Assets/Gameplay/Sanctuary/`: discover / rest-heal /
-    fast-travel gating / death-return state machine on stable IDs,
-    wired to save sync; death→last sanctuary is gameplay only.
-  - *Streaming* — `Assets/Core/Streaming/` pure residency authority
-    (predictive load ring, pins/refcounts, epoch, delta persistence by
-    stable ID, seam-walk simulation) + `Assets/Gameplay/Streaming/`
-    adapter (`ICellLoader`, fake loader, `StreamingDirector`); Addressables
-    loader proof subset landed 2026-12-26 (see integration bullet) —
-    residency scaffolding + proof cells, not production content.
-  Each module carries framework-free self-tests (`RunAll()`).
-  **Integrator proof (2026-12-26): compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0.**
-  Headless proof only — not POCO, APK, production-art, 1A-Greybox or
-  1A-Production proof.
-- **Bigger West map greybox started (Neonyne, 2026-12-26):** 128x128u
-  West region around the Gate 1A opening (`Assets/Data/WestMapLevel.cs`:
-  13 zones, 17 POIs, 313 placeholder props (count updated at Chapter 1 integration); banner road, Briarford,
-  Millow, Veywatch Post, Aldenmere approach/gate vista (Gate-Widow stays
-  Ch.2), graves + corruption-front secrets; second sanctuary Banner Road
-  Shrine rest-wired). Streaming cells integrated: 16 cells of 32u
-  (`CellPartition` + `WestCellLoader` + `StreamingDirector` ground-plane
-  provider; global collision/heightfield, residency-driven cell visual
-  activation — greybox proof, Addressables memory streaming still later).
-  No-climb enforced (stairs only gain height; clearing north gap is a
-  one-way drop). Proof: compile 6/6, self-tests 15/15 suites,
-  validators 65/65 + `validate_west_map.py` ALL PASS (resonance gate
-  closed = clearing unreachable). Master list `Docs/WEST-MAP.md`,
-  preview `~/workspace/your_files/west-map/west-map-greybox-preview.png`
-  (placeholder, not production/Unity screenshot). Gate 1A scope/verdict
-  unchanged; final West map size open (128u ~25s crossing, dense).
-- **Story asset list (Neonyne, 2026-12-26):**
-  `~/workspace/ruinlight-design/story-asset-list.md` — full production
-  manifest needed for the story: cast (29 named + entity, variants),
-  bosses/trials/enemy families, crystal forms/skills/abilities, 5
-  regions/settlements/tiles/props/dungeons, chapter-unique staging,
-  UI/HUD/icons/map/bestiary/skill trees, VFX, music/SFX/ambience,
-  gate order and open items. Planning list, not canon; scope caps bind
-  each chapter ticket; deleted pre-restart assets count as not existing.
-- **Ticket D docs/GitHub prep (2026-12-26):** folder READMEs stale-fixed
-  (project README audit items 14–18: layout incl. HUD/Placeholder/Tools
-  suite, touch-primary controls, full package pins, gate identity,
-  integrator-wiring status; root/AGENTS/docs READMEs: 12-chapter working
-  outline not a lock, §26 white-crystal Elyra, Final Assets frozen;
-  story arc1–3 packs banner-labelled superseded §22/15-chapter history,
-  not to author from). Difficulty presets reconciled to **OPEN pending
-  Neonyne** in gdd §5.7, doc 03, doc 07 and `DECISIONS_NEEDED.md`
-  (decision note with options; no agent decision taken). Validators
-  `[ran: python3 Tools/run_validators.py → PASS 65/65]`; game code and
-  skills were already identical to the repo staging, so this push is
-  docs-only (WIP-safe while parallel tickets edit code). Docs Space
-  `eclipsia-docs` refresh (seed 17) is a parent action — depth-2
-  subagent cannot edit the Space; refresh notes in PROGRESS.
-- **Integrator wiring done (2026-12-26, next gate):** combat loop,
-  enemy loop, boss and HUD wired; dash 3.6 u / 0.32 s with 200 ms input
-  buffer; self-tests 9/9 suites, validators 65/65. Unity licence dead at that snapshot [history — since fixed/active; Icon B crystal-eclipse integrated] —
-  no Play-mode proof in that snapshot. Placeholder environment set: 20 sprites, labelled
-  placeholder (not production art). Neither 1A-Greybox nor
-  1A-Production is passed; no POCO verdict, no APK, no publish
-  without Neonyne's explicit go.
-- **Old project archived:** the previous Unity project was archived to
-  recoverable trash `20261226-053205` (2026-12-26) and production/final
-  assets were deleted earlier that day (recoverable trash). Neither is
-  the production tree; fresh art only via the Framework V2 pipeline
-  (greybox → style lock → pilot → batch). Elyra's current approved
-  identity is C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer (gdd §26). Production v3 colder/less-gold was
-  rejected by Neonyne; the A3 porcelain-mourner twin-tail concept is
-  superseded history. The C production sheet is a candidate pending
-  independent QC/playtest/device proof, not final; the legacy v3
-  48-frame idle/walk sheet is a replaced set, not current.
-- **GitHub mirror:** local development is authoritative. Source is
-  mirrored only after a completed major milestone using
-  `tools/muse/mirror-milestone.sh`, after local validation and redacted
-  Gitleaks scans. A signed APK may be attached to an unpublished draft
-  release with SHA-256. No per-ticket uploads; do not publish the draft
-  without Neonyne's explicit release go.
-- **Building authorisation scope (current, supersedes every
-  "building stopped / remains stopped / held" line below, which are
-  pre-Framework-V2 history):** Framework V2 building is authorised and
-  in progress under coordinator-dispatched tickets in
-  `~/workspace/Eclipsia` (greybox, combat, attack/save/sanctuary/
-  streaming, HUD, enemies; Elyra C hood-off production sheet is a
-  candidate pending independent QC/playtest/device, not final
-  (legacy v3 sheet replaced; remaining actions and cast-wide art deferred). Still needing Neonyne's explicit go each time:
-  publish/APK release or sending a build, spending, and deletions
-  beyond the already-approved old-asset cleanup. A new "stop" from
-  Neonyne stops building at once, as before.
-- **Gate identity (audit items 1+4, settled for docs):** Gate 1A is
-  two sequential sub-gates, never one blended verdict.
-  **1A-Greybox** is the playable proof of the Western slice —
-  layout/camera/collision/sorting, combat, sanctuary/death loop,
-  boss, touch layout — with placeholder art/audio **allowed** if
-  labelled placeholder wherever shown and listed in a placeholder
-  inventory. **1A-Production** fits production art/audio to that
-  proven greybox and is judged on the POCO (Neonyne's verdict).
-  The current tree is a 1A-Greybox *candidate* state — grey
-  primitives, placeholder Elyra sprites (labelled placeholder, not
-  production), Nia/Maren markers, **no dialogue**. That is **not**
-  1A-Greybox passed (no playable-proof evidence yet), **not**
-  1A-Production passed, and **not** C1 passed. Placeholder art/audio
-  must not ship in a 1A-Production build, be presented as production,
-  or enter the Final Assets Space; the old placeholder-dialogue demo
-  exception is superseded for Framework V2 — story is the 12-chapter
-  working outline with no dialogue for now. Passing 1A-Greybox
-  authorises production art/audio fitted to the proven layout; it
-  does not pass C1 and does not authorise content scale-up.
-- **Packaging proof sequencing (audit item 2):** R0 Android packaging
-  proof has **not** been done in the fresh project and no waiver is
-  recorded `[unproven: no APK built from ~/workspace/Eclipsia]`.
-  Greybox/HUD/combat code landed ahead of it; that deferral is an open
-  risk, not a pass. An installable-APK packaging proof is required
-  before a 1A-Greybox verdict (a packaging/smoke proof only — it is
-  not the POCO feel/thermal verdict, which belongs to
-  1A-Production) — do not inherit the v0.1.3 packaging-surprise
-  failure mode.
-- **Final Assets Space frozen:** slug `ruinlight-final-assets` is
-  frozen/history until the Framework V2 art pipeline (greybox → style
-  lock → pilot → batch) produces new final/production assets. Old
-  final assets were deleted; do not add placeholders, replaced sets,
-  or source/tool files, and do not treat its old contents/counts below
-  as current.
-- **One roadmap:** sequencing is **C1–C12 chapter gates** (Chapter 1 =
-  Gate 1A first, as 1A-Greybox → 1A-Production; C1 is complete only
-  when 1A-Production passes). The Phase 2–9 / arc-gate plan further down is
-  demoted to history — its content/acceptance requirements survive as
-  inputs to the chapter gates, but it is not a parallel roadmap and
-  its phase numbers must not be cited as current sequencing.
-- **Binding decisions:** agents-only development; Neonyne directs,
-  decides, playtests, publish go/no-go. Canon in `gdd-canon.md` (§25
-  story, §26 Elyra) wins on story/design conflict; doc 06 is the only
-  roadmap, `roadmap.md` its identical mirror. Mechanics §11 decisions
-  applied (repair-energy converter, neutral basic shards, level cap 50,
-  free sanctuary respec, time-only death penalty, ult Ch.8);
-  **difficulty presets still open** (not applied, needs Neonyne
-  approval); remaining scope counts stay trimmable/deferred proposal.
-  Canon revision: gdd §26 (Elyra redesign) is latest — see header. No side camera, Godot
-  production, gear/parry/stamina/lock-on, placeholder art/audio in
-  1A-Production builds (labelled placeholder allowed only in
-  1A-Greybox), or dialogue drafting for now.
-- **Blockers / open:** Addressables remainder
-  (Android-player content, POCO streaming proof, full 16 cells — proof
-  subset done, see integration bullet); sanctuary respawn-point authoring;
-  Elyra concept/identity sheet; Android packaging proof (not done, no
-  waiver — above), 1A-Greybox playable proof and the 1A-Production
-  POCO verdict still ahead; difficulty
-  presets open; movement-tune split to align before any feel verdict
-  (live controller `ElyraMetrics`: walk 3.2 u/s, dash 2.6 u / 0.16 s;
-  combat `DashRules`: dash 3.6 u / 0.32 s, input buffer 200 ms vs
-  controller 120 ms — code discrepancy flagged in mechanics proposal
-  §2, integrator to pick one tune).
-- **Next up:** regenerate Addressables cell scenes with merged ground
-  before the next content build, then next-gate tickets under the
-  coordinator (code, art and docs cleanup in parallel, disjoint files). 1A-Greybox and
-  1A-Production both remain **not passed**: no playable-proof or
-  POCO verdict, no APK, no publish, no production art yet.
+## 1. How to read this roadmap
 
-## Current status snapshot (2026-12-26, pre-Framework-V2 — history)
+- **Playable increments, not systems.** Every milestone is phrased as
+  something the player can do and Neonyne can judge by playing.
+  Foundation work (streaming, save, packaging) is ticketed inside or
+  before the chapter gate that needs it, never as a parallel phase
+  plan. There is no Phase 0 restart; current position is Gate 1A.
+- **Chapter gates C1–C12** (12-chapter / 3-arc working outline;
+  chapter count is not a hard limit — Neonyne 2026-12-26 — and changes
+  are made openly in canon/docs, never by silent accretion). C1 =
+  Gate 1A = 1A-Greybox → 1A-Production; C1 passes only when
+  1A-Production passes. Each later chapter inherits the
+  1A-Production evidence bar (§8, risk-scaled by tier) plus its
+  chapter-specific acceptance (§7). A chapter greybox alone never
+  passes its gate, and no tier passes with placeholders shipped.
+- **Stable IDs.** Gates/milestones keep their IDs forever: `G1A-G`,
+  `G1A-P`, `C1`–`C12`, `CF-1`–`CF-5`, `Q-*` queue items, `REL-*`
+  release gates. Retired items stay as tombstones (§12), never
+  renumbered or reused. Cite IDs in tickets/commits/reports.
+- **Status words, never blurred:** *placeholder* (test-only, labelled,
+  inventoried; no new ones), *candidate / production candidate*
+  (integrated, independent QC pending or FAIL-final), *production*
+  (approved direction, integrated), *final* (independent QC pass:
+  consistency side-by-side + measured rubric + in-engine playtest,
+  device proof where applicable — touch/HUD, audio mix, VFX/combat
+  perf and telegraphs, animation feel, streaming/thermal; static
+  props/tiles proven in editor at phone resolution + sorting
+  walk-test owe no per-asset device proof). Maker never checks own
+  work. Neonyne may reject/reopen anything; no verdict is awaited for
+  final promotion.
+- **Percentages carry denominators.** Any "% done" states which
+  checklist it counts and how many items pass / fail / are blocked /
+  not run. Asset counts split by status and by integrated vs on-disk.
+  A check not run is NOT RUN, never PASS, and downgrades the verdict;
+  verdicts use PASS / FAIL / BLOCKED / NOT RUN / UNVERIFIABLE.
+  Editor/headless evidence never substitutes for device evidence.
+- **Estimates and velocity honesty.** Measured velocity today is
+  **zero chapters closed**: Gate 1A (both sub-gates) not passed (0/2),
+  C1 not done, strictly-final 10 assets, ground fix-2 220+129 (as
+  given; adjudication accounting, not landed/final), ground
+  overhaul FAIL-final on independent review, no device verdict. The
+  studio has closed many tickets and candidate packs, but ticket
+  count is not chapter velocity — candidate packs that fail QC are
+  rework, not progress, and counting them as velocity is how the
+  Morta failure mode happens (planned 6 months, shipped after 5
+  years; benchmark RG-005). Therefore: **no calendar dates, no
+  chapters-per-year, no whole-game duration, and no replication
+  discount** ("region 2 will be cheaper per POI") may be quoted until
+  C1 actually passes. That replication claim is a hypothesis to be
+  tested at the C2/C4 region slices, not a planning input. This
+  roadmap commits to sequence and gates only. At C1 close the
+  coordinator records the first real velocity basis — tickets closed
+  vs sent back, fix rounds per queue item, manifest entries per POI/
+  anchor, agent/machine/waiting time split, build/device cycle times,
+  QC pass rate first-time — and only then forecasts C2 as a range
+  with that basis stated. Each later chapter re-forecasts from the
+  previous chapter's actuals; a forecast older than one chapter is
+  stale and must be labelled a guess. Dates move when velocity
+  disappoints; gates and the fully-made quality bar (§8) do not.
+- **MoSCoW + cut triggers** (§10): Must = gate fails without it;
+  Should/Could items carry a pre-agreed observable cut trigger.
+  Cutting a Must is a scope change needing Neonyne's approval.
 
-> History only. Everything in this snapshot — old project path, demo
-> versions, production-asset counts, Final Assets Space contents, and
-> "building stopped" — is superseded by the STATE digest above. Do not
-> cite it as current reality.
+## 2. Chapter-by-chapter production rule
 
-- **Current gate: Phase 1A** Western Awakening Battlefield slice in Unity
-  (`~/workspace/ruinlight-demo`, product “Eclipsia Demo v0.1.3”); isometric
-  dimetric for now, side camera parked; 120 FPS render + 60 Hz combat.
-- Production assets integrated: Elyra, environment, unified Nia/Maren/
-  enemy/boss, VFX, UI kit/ECLIPSIA logo/app icon, audio (4 loops + 24 SFX);
-  742 final-art PNGs imported; Final Assets Space (slug
-  `ruinlight-final-assets`) organized, 826 assets incl. audio previews.
-- **Dialogue:** placeholder beats ship in the demo (Neonyne decision
-  2026-12-26 — Nia/Maren awakening, sanctuary intro, Dawnbrand unlock);
-  final Chapter 1 dialogue later, not a Gate 1A blocker, labelled known
-  issue. Chapter 1 draft v2
-  (`~/workspace/ruinlight-design/content/chapter1-ashes-of-the-west-draft.md`)
-  stays a draft — lore may change, not locked canon, not integrated yet.
-- **Demo build status:** compile clean; Linux autotest PASS (QaChecks
-  0 failures; first area/sanctuary/dialogue/Dawnbrand/boss telegraph/final
-  art); screenshot set captured incl. title, awakening, sanctuary,
-  dialogue, Dawnbrand, boss arena, white/light/dark/battlefield
-  presentation (`~/workspace/your_files/ruinlight-demo/shots-firstarea-final/`).
-  **New Android APK not done yet:** Android packaging failed in Gradle
-  resolving `com.android.application 9.1.1` (plugin download/cache, not
-  game code); local-cache workaround/rebuild was in progress when **Neonyne stopped building (2026-12-26: "Stop building") — building remains stopped until Neonyne says to resume** [history: superseded for Framework V2 scope, see STATE authorisation], and any partial fix edits from that pass are untested. Not POCO-proven;
-  Gate 1A verdict still needs Neonyne's POCO playtest.
-- **Building stopped; publishing: explicit go only.** [history:
-  building authorisation now per STATE digest] Building was
-  stopped until Neonyne said to resume (2026-12-26). Separately, no
-  publish and no APK in chat for any build without Neonyne's explicit go
-  for that build. Historical builds: v0.1.0 published GitHub
-  release (pre-canon, placeholder art); v0.1.1/v0.1.2 local only,
-  unpublished; source not pushed. Repo `iNeonyne/Eclipsia` (renamed from
-  Ruinlight 2026-12-26, old URL redirects).
-- Packages: free Unity layer pinned (2D tools, Input System, Cinemachine,
-  Addressables, Ink) + DOTween 1.3.045 verbatim/gitignored,
-  presentation-only. Blocked: Virtual Joystick Pack + PixelBattleText
-  (Asset Store account download); Better Rule Tiles paid/skipped; URP
-  Flipbook VFX Lite deferred (Built-in RP). Packages never skip Gate 1A.
-- Godot project/fork research: stopped/reference/reusable-assets only
-  (Neonyne stayed with Unity 2026-12-26).
-- **Canon rework recorded (2026-12-26), no scope change:** the Exodus from
-  Threnos (races once together in the Center, fled outward after Aevon's
-  sacrifice, built the ring capitals Aldenmere / Kharum Gathering /
-  Karadun / Lirathen around ruined Threnos, warred over land, resources,
-  blame, and the gods) and the gods scattered (eight lesser gods once
-  under Aevon in one order centred on Threnos, separate ways after the
-  sacrifice, no successor; Protector/Purist are philosophies, not blocs)
-  are settled in docs 00/01/02/07 and propagated to docs 03/04/05 and this
-  roadmap. Gate 1A scope was unchanged and building remained stopped
-  at that point [history: superseded, see STATE digest].
+Neonyne, 2026-12-27: **"We work chapter per chapter."**
 
-**Current reality:** see STATE digest at top — fresh Framework V2
-project `~/workspace/Eclipsia`, greybox + mechanics built and
-integrator-proven headless (954/954 self-tests); Elyra approved
-identity is C Battlefield Wanderer hood-off (gdd §26), its production
-sheet a candidate pending independent QC/playtest/device proof, not
-final (legacy v3 sheet replaced), with full character actions and
-cast-wide approval still outstanding; old project/assets
-deleted/archived; neither 1A-Greybox nor 1A-Production passed, no
-POCO/APK/publish. This paragraph supersedes the older pre-V2 snapshot.
+1. **One chapter in production at a time.** All production capacity
+   (code, art, level, audio, QA) serves the current chapter gate —
+   today C1/Gate 1A — until it passes. Later chapters exist in this
+   roadmap as plans with acceptance criteria; no production tickets,
+   asset batches, map building or dialogue drafting for them start
+   early. (Chapter 1 dialogue is authorised; later dialogue is not.)
+2. **The gate is the unlock.** C(n+1) production starts only after
+   C(n) passes its full gate: production art/audio, placeholder
+   inventory zero for that chapter's shipped scope, frozen truth
+   gate green, and device proof (POCO thermal/touch/readability +
+   Neonyne playtest verdict). A greybox pass unlocks production work
+   *within* the same chapter, never the next chapter.
+3. **Exploration ≠ production order.** In-game, §30 soft gating lets
+   the player roam most of the built continent early, with Center and
+   god seats story-locked diegetically. That describes the finished
+   game's freedom inside built scope. It does not authorise building
+   South/East/North/Center content while West/C1 is unfinished; in a
+   C1 build, unbuilt scope is simply not present, and West's own
+   borders/locks (e.g. Aldenmere's gate) are diegetic, never
+   invisible walls.
+4. **Shared foundations are built just-in-time.** Streaming cells,
+   sanctuary network, scaling bands, journal/marker, save/world-state
+   are proven at West scale in C1 and extended chapter by chapter as
+   each region is built — designed world-capable, implemented only to
+   the current chapter's need. No speculative whole-continent build.
+5. **Paper work may run ahead, labelled as plan.** Canon, outlines,
+   region briefs, benchmarks and decision preparation for later
+   chapters are allowed and encouraged so each chapter starts ready;
+   they are never reported as built content and never consume the
+   current chapter's asset/scope budget.
+6. **Exceptions need a named reason.** A cross-chapter enabler (e.g.
+   CF-2 form-switch wiring, already landed headless ahead of C2) may
+   land early only when it is small, disjoint, placeholder-labelled
+   where applicable, and recorded here with its reason. It never
+   becomes a precedent for building the next chapter's content.
+7. **Dialogue authorisation timing.** Chapter 1 dialogue is authorised;
+   later chapters' dialogue is **not** authorised until Neonyne says
+   so, chapter by chapter. Timing rule so writing never stalls a
+   chapter and never runs ahead unauthorised: the coordinator asks for
+   C(n) dialogue authorisation **in the C(n−1) gate-pass digest**
+   (one decision among ≤3, with scene/trigger count from the outline),
+   so an authorised chapter starts with drafting unblocked. Before
+   authorisation, paper work only: outlines, voice cards, beat lists,
+   trigger maps — no drafted lines, no Ink, no integration. If
+   authorisation is declined or deferred, greybox/mechanics/art for
+   C(n) may proceed, but its gate **cannot pass** and no placeholder
+   dialogue ships; the chapter is reported blocked-on-authorisation,
+   not quietly filled with temp text. Authorisation for one chapter
+   never implies the next. Text only, no voice acting, always.
+8. **Chapter-start denominator brief.** C2–C12 are outline-only (§7).
+   Before any production ticket for C(n) is READY, the coordinator
+   publishes its denominator brief: countable checklist with planned
+   counts for zones/POIs by tier, settlements, sanctuaries, enemy
+   families/variants, boss/trial, side quests, speaking cast,
+   dialogue triggers/lines budget, form/ability unlock spec (AB-1),
+   manifest-entry allocation vs §6 caps, and the gate risk tier (§8).
+   Percentages for C(n) exist only against that brief. A chapter
+   without a denominator brief has no "% done" — only outline status.
 
-**Working model:** agents-only development — agents handle code, scenes,
-art/assets, builds, tests, screenshots, docs, and release preparation;
-Neonyne directs, decides, playtests, and gives publish go/no-go. Work
-proceeds in parallel within the approved scope; escalate genuine decisions
-(see `07_DECISIONS_NEEDED.md`), blockers, and publish permission — do not
-stop and wait for approval at every step, and do not expand scope silently.
-Publishing/release requires Neonyne's explicit go for that build. The
-Final Assets Space (slug `ruinlight-final-assets`) is **frozen/history**
-until Framework V2 produces new final/production assets; when it
-unfreezes, only those new finals go in, kept organized — placeholders,
-old/replaced sets, and source/tool files are excluded.
+## 3. Studio workflow (how every chapter is built)
 
-## Canon scope and labels
+The autonomous studio runs each chapter as dependency-aware tickets
+under one coordinator (skills: `eclipsia-autonomous-studio`,
+`eclipsia_game_dev`, `level_design`, `game_making_workflow`;
+benchmark ≥3 reference games for substantial work, lessons recorded
+in `REFERENCE_GAME_STUDIES.md`).
 
-Full-game canon is a fixed authored story (no branching), five regions,
-sanctuaries, optional bosses/dungeons, crystal progression, and no
-conventional gear. Settled canon now includes the Exodus ring and the
-scattered gods (above; docs 00/01/02, doc 07 Settled): concentrations are
-Exodus settlement patterns, real but never exclusive and never original
-homelands; blame myths are believed, never true, never species traits;
-the church's pantheon worship preserves the old shared order and Exodus
-sanctuary network without the gods acting as one, and its protect/hunt/use
-split (Q30) mirrors their fragmentation. **Working-canon proposals (§22)**
-— 8 elements, exact kit/abilities, chapter beats/route, god domains — are
-buildable replaceable data, not original Q answers; god names are
-confirmed (delegated Q26) and capital/settlement names are settled
-delegated small-detail canon. **Unresolved** — exact map positions/route
-layouts, Exodus dates/leaders/route order, named post-Exodus wars, gods'
-exact duties under Aevon / departure order and timing / any succession
-attempt, formulas, rosters, sanctuary count/locations, entity origin —
-must not be invented as canon (creator is settled: Aevon, finale-only
-reveal; Story Q1–Q34 stand as recorded in doc 07). Assistant-proposed
-§20 ideas are not canon. Demo scope remains only the Western slice.
+1. **Discover:** inspect git state, this roadmap, canon, open defects,
+   tests, actual assets; name stale/contradictory instructions.
+2. **Plan:** tickets with player-facing goal, acceptance with
+   denominators, owner role, files in/out, dependencies, risk,
+   rollback, evidence required. Riskiest question first (camera,
+   clipping, thermals, packaging before dependent content).
+3. **Challenge:** independent planner attacks missing acceptance,
+   hidden dependencies, canon conflicts, scope creep.
+4. **Execute:** dependency-ready tickets in parallel, disjoint file
+   ownership, separate worktree per parallel writer, one integrator.
+   Roles: implementer, reviewer, security, playtester, gardener,
+   designer, improver; specialist teams (art/code/level/story/audio/
+   QA/release) with maker ≠ checker throughout. Capacity: default 16
+   agents in the root tree, escalate only when the dependency graph
+   justifies it (pool max 64); never spawn for appearance.
+5. **Test:** focused tests first, then integrated validators/builds.
+   Visual/level work needs real Unity captures at the exact revision
+   (internal QC evidence; screenshots to Neonyne stay off unless
+   asked). Perf claims need real-device evidence. Mutation spot-check
+   test-bearing tickets: break it once, confirm a test goes red.
+   Iteration budget: 3 fix rounds against the same acceptance, then
+   re-scope/split/scrap decision — never loop silently.
+6. **Review:** independent reviewer on the frozen revision against
+   ticket acceptance and invariants; findings route back to the maker.
+7. **Integrate:** one integrator merges, verifies integrated =
+   reviewed revision, reruns the truth gate on the frozen tree.
+8. **Improve:** whole-experience scan each substantial cycle (world,
+   art, gameplay, engineering, experience, production); rank ≤3
+   actionable improvements with evidence/cost/risk; execute in-scope
+   safe ones, ticket larger ones, hold owner-gated ones.
+9. **Deliver:** update this roadmap + mirror, PROGRESS/CHANGELOG,
+   Docs Space, Final Assets Space (final/production only); one
+   evidence-backed digest to Neonyne — playable result, tickets
+   done/sent back/blocked, percentages with denominators, asset
+   counts by status, known broken/untested, ≤3 decisions needed.
+   GitHub mirroring only at a completed major milestone with
+   Neonyne's owner-go (§9).
 
-## Current gate — Gate 1A (= C1; formerly Phase 1A): Western Awakening Battlefield slice, in two sub-gates
+Ticket minimum fields: goal in player terms; source authority
+(canon/decision + label); files in/out; dependencies and approvals;
+scope-budget ledger line (§6); validation layers that apply (static,
+EditMode, PlayMode, manual/visual, device) with commands; rollback;
+evidence required + tests not run declared; risk flags (save format,
+updater, permissions, licences, secrets). Proof annotations inline:
+`[ran: …]`, `[seen: capture]`, `[device: model, numbers]`,
+`[unproven: why]` — unannotated claims are treated as unproven.
 
-Gate 1A is **split into two sequential sub-gates** (audit item 1).
-They are judged separately, in order, and neither verdict may be
-borrowed from the other:
+## 4. Open-world design system (canon §30 — what every chapter builds toward)
 
-1. **1A-Greybox — playable proof, placeholder allowed.** Proves the
-   slice *plays*: layout, camera, collision/sorting, combat,
-   sanctuary/death loop, boss, touch layout. Placeholder art/audio
-   (grey primitives, placeholder sprites, markers, silence or temp
-   audio) is allowed here only, labelled placeholder wherever shown
-   and listed in a placeholder inventory attached to the build.
-2. **1A-Production — production art/audio, POCO verdict.** Fits
-   production art/audio to the proven greybox, ships no placeholder,
-   and is judged by Neonyne's playtest on the POCO X6 Pro 5G
-   (fluidity, controls, 120 FPS thermals, sanctuary/bestiary/death
-   loop). **C1 passes only when 1A-Production passes**; content
-   scale-up waits for that verdict.
+Canon §30 (Neonyne 2026-12-27) supersedes §29 wherever they conflict.
+All other canon is preserved: fixed authored story, no branching
+endings, reveal order (creator truth finale-only; entity notices
+Elyra at Nia's death), Nia's death end of Ch.3, crystal forms and
+unlock beats, palette/art law (white crystals; purple scarf/lining
+only; red eyes/gems/telegraph only; corruption visually distinct),
+everything scales, death-to-sanctuary gameplay-only.
 
-Passing 1A-Greybox authorises production art/audio production fitted
-to the proven layout (greybox → style lock → pilot → batch) and
-fixes; it does not pass C1, does not prove feel/thermals/readability
-of final art, and must never be reported as "Gate 1A passed" without
-the sub-gate name. Any layout/mechanics change after 1A-Greybox
-reopens the affected greybox checks, and 1A-Production re-runs the
-greybox acceptance on the production build — production dressing
-must not hide a layout, collision, sorting or telegraph regression.
+1. **One connected continent, freely explored.** Five regions (West,
+   South, East, North, Center) form one continuous world traversed on
+   foot in any direction terrain and danger allow. Settlements,
+   sanctuaries, secrets, side quests, optional bosses, dungeons and
+   lore sites are places in the world, discoverable in any order
+   within built/unlocked scope; no loop-back requirement.
+2. **Ordered main-quest chain.** Beats, revelations, form unlocks and
+   god encounters fire in authored order and cannot be skipped,
+   reordered or replaced by exploration. Main quests wait at their
+   places/people; wandering and optional content between beats is
+   expected. No exploration reward grants a required story flag
+   early; dialogue triggers must tolerate out-of-order arrival (guard
+   lines, no early reveals).
+3. **Diegetic soft gating.** Most of the continent is reachable early
+   if the player can survive it (delegated decision, Muse,
+   2026-12-27); Center and god seats are story-locked with in-world
+   reasons (guarded passes, sealed gates, church cordons, resonance
+   locks, broken bridges, corruption fronts, terrain). Danger teaches
+   the route. Never invisible walls, never "come back later" UI.
+   Each region border gets ≥2 crossings (main road + dangerous/secret
+   route) so gating one never soft-locks exploration.
+4. **Regional-band scaling.** Everything scales within regional
+   min/max bands (Neonyne 2026-12-27) — no fixed-danger pockets that
+   stay deadly regardless of progression. Danger gradient rises
+   toward Center/corruption and god seats; enemy level is displayed;
+   optional bosses scale too. Bands are data per region/subzone,
+   tuned per chapter as that region is built.
+5. **Guidance without a funnel.** Landmarks, roads, banners,
+   sanctuary light, NPC directions, map fragments (shape, not icons)
+   and a main-quest journal (place + person + story reason, not a
+   pin-chase) lead by default. Optional main-quest marker/compass
+   toggle (Neonyne 2026-12-27); optional-content markers are
+   discovered-only; no icon vomit. Meaningful POI pull roughly every
+   30 s of route travel, p90 dead time ≤45 s; every POI arrival shows
+   a next pull; getting lost must be interesting, never empty.
+   Adopted POI/anchor budgets and the West-17 reconciliation are in
+   §6.1 — cadence is proven in travel time with road micro-pulls
+   excluded from "meaningful", never by POI count alone.
+6. **Sanctuaries are the network.** Discovered sanctuaries are
+   respawn, rest, repair, skill-reset and fast-travel nodes. Fast
+   travel is sanctuary-to-sanctuary only and free (Neonyne
+   2026-12-27); never in combat or dungeon boss rooms. Density: one
+   per settlement cluster plus route sanctuaries so death never costs
+   more than ~2 minutes of re-travel.
+7. **Streaming is a core design system.** Invisible cells sized to
+   camera + speed, predictive load + hysteresis, Addressables per
+   region/cell, LOD/proxy silhouettes for distant landmarks, delta
+   persistence by stable ID (cleared camps, cleansed pools, opened
+   shortcuts survive unload), seam sweep returns memory to baseline,
+   seam/hitch budgets enforced on device. Designed with the world,
+   proven chapter by chapter at the current region's scale.
+8. **Dense compact continent.** Handcrafted density over size
+   (Neonyne 2026-12-27); world area is capped by POI density at
+   production quality and the 120 FPS mobile budget, never by map
+   bragging. Smaller dense world beats large empty one — if density
+   or perf cannot be held, cut area/content, not quality (§10).
+9. **Chapter 1 / West is the first open region — built as an opening
+   subregion first.** Authored tutorial beats stay sequenced (wake →
+   first fight → Nia/Maren → sanctuary/Dawnbrand/Dual Blades →
+   naming), then the built West opens for free exploration; Remnant
+   boss and Briarford meal remain main-quest beats; Briarford/Millow/
+   Veywatch/graves/corruption front are freely explorable; Aldenmere's
+   gate is a diegetic story lock inside an explorable West, not a
+   chapter wall. Scale honesty: the built 128×128 u / 17-POI map is
+   the opening subregion of West; the completed West region (Aldenmere
+   interior C2, remaining field POIs and border crossings C2–C3, §6.1)
+   is finished across C1–C3 under the chapter-by-chapter rule.
+   Unbuilt West scope in a C1 build is diegetically closed or absent —
+   never empty traversable field pretending to be content (Q-8).
 
-The playable Unity opening of Chapter 1, *Ashes of the West*, before
-any content scale-up:
+Benchmarks (detail: `your_files/open-world-pivot/OPEN-WORLD-DESIGN-BRIEF.md`):
+Breath of the Wild (landmark/triangle guidance; reject tower-climb
+map ritual), Genshin Impact (mobile god-region proof, waypoint
+network, band scaling; reject gacha/checklist/storage bloat), Elden
+Ring (open field + authored legacy sites, grace network, map
+fragments, danger gating; reject punishment economy and wiki-opacity).
+Falsifiable first-open-region test: uncoached player, after tutorial
+beats, chooses a direction, finds a meaningful POI within p90 ≤45 s
+travel, can state where the main quest waits without a marker, and
+returns via sanctuary fast travel — on device at target FPS. Fail =
+guidance/density redesign, not more markers.
 
-- Elyra awakens among soldier remains near the abandoned Western kingdom.
-- Meets Nia and travelling healer Maren; first sanctuary established.
-- Crystal system damaged/partly locked; **Dawnbrand Arc** unlocks.
-- Basic enemy encounters with hit-to-reveal analysis; corrupted battlefield
-  remnant boss encounter; Chapter 1 completion state.
-- Bounded exploration/combat only — do not build the full capital or region.
-- Dialogue: **Chapter 1 v1 drafted** (Neonyne, 2026-12-26;
-  `content/dialogue/chapter1.ink`, inklecate-compiled, blind test
-  17/20), not yet integrated into Unity and not a Gate 1A-Greybox
-  blocker; later chapters await Neonyne's go. The pre-V2
-  placeholder-dialogue demo exception remains superseded.
-- Touch joystick + buttons (keyboard also supported), safe-area/punch-hole
-  correct on the POCO X6 Pro 5G; 120 FPS render + 60 Hz combat simulation
-  with interpolation and ~120 ms input buffering; thermal/dynamic-quality
-  ladder active. (Target in 1A-Greybox; proven on device only in
-  1A-Production.)
 
-Exact opening, naming staging, sanctuary flow, boss phases, Dawnbrand
-unlock presentation, and layout/pacing are the open decisions in
-`07_DECISIONS_NEEDED.md` — build around them without inventing canon;
-judge layout/pacing/combat from 1A-Greybox play and final feel/art
-from the 1A-Production POCO verdict.
+## 5. Current queue — Chapter 1 repair and Gate 1A (the only production work)
 
-### 1A-Greybox acceptance (playable proof; placeholder allowed)
+Status truth as of 2026-12-27. Counts are stamped snapshots from the
+asset ledger / truth-gate docs; re-derive before quoting at a gate.
+**Strictly-final = 10 HD props. Gate 1A (both sub-gates) not passed.
+Chapter 1 not done. No current APK published or sent.**
 
-All of the following, with evidence attached to the build. Production
-art/audio, cast consistency, final readability, sustained FPS/
-thermals and Neonyne's feel verdict are **not** required here and
-must not be claimed from greybox evidence:
+| ID | Item | Status truth | Exit evidence |
+|---|---|---|---|
+| Q-0 | Resume audit (building stopped mid ground fix-2, resumed 2026-12-27 "start studio") | **DONE (`d17bde29`, as given)** — audit artefact/commit to be cited verbatim at integration; Q-1 is now the blocking truth gate | Audit report: what landed, what is partial/broken, frozen baseline stamp; no new content until baseline is known |
+| Q-1 | Frozen-tree truth gate (`GATE1A-FROZEN-TRUTH-GATE.md`) | **RED** (cycle-1 board figures as given: validators 95/5/4, benchmark 30/4/11; component labels/denominators not expanded here — cite the Q-1 report, never guess). Supersedes the 2026-12-26 unfrozen snapshot (validators 21/22, benchmark 27 PASS/10 WARN/4 FAIL) | Full `run_gate.py` (never `--fast`) exit 0 on frozen tree, stamp before = after; validators 22/22; benchmark 0 FAIL; all self-test suites green; mutation spot-checks red-capable; independent reviewer signs the JSON, WARN/GAP lines untruncated |
+| Q-2 | Ground fix round 2 | Ground overhaul integrated as candidate (0 ground sets final); independent review FAILED it — corruption pools still flat purple rectangles, settlement composition/repetition/water/slope defects, transitions approximated, roads straight ribbons, no walk-test/device proof. Fix-2 candidate packs are on disk; fix-2 accounting is **220+129** (as given; adjudication accounting — 220 integrate + 129 superseded per independent Q-2 QC — not a fully-integrated, re-reviewed or final claim; independent re-review, walk-test and device proof remain owed per exit evidence) | Fix-2 fully integrated or explicitly reverted per pack; independent re-review PASS on the review rubric (same-camera honesty, material field, transitions/corners incl. water bank + cleansed↔corrupted, bent roads/flared junctions, repetition metrics, combat-quiet ground); sorting/collision walk-test; telegraphs readable over every ground material at phone size + grayscale |
+| Q-3 | Telegraph truth | FAIL-final: drawn telegraph shape ≠ strike shape — every enemy role draws the same ellipse whatever its cone/line/ring/circle strike volume; boss pool draws a ring over a filled-circle strike and boss sweep cone is never rotated to its direction; tier presentation is keyed by radius, not tier, and no Signature attack/sheet exists (independent QC + A2 audit, 2026-12-27) | Measured drawn-vs-strike shape match per telegraph type; readable by shape/value/motion/sound at phone size, bright + low light, grayscale/colour-vision backup cue; ≤3 simultaneous telegraphs, ≤6 normal live enemies held in encounter data |
+| Q-4 | Cast / Elyra | Elyra C hood-off candidate (full action set missing); cast256 17 PNGs / 10 characters candidate FAIL-final (Tomas/Vey 256 missing; 6144-high canvas vs 3072 Android cap ≈128 effective PPU until split; canvas audit denominator is 19 cast/FX sheets — Nia pilot split landed, remaining 18 sheets not migrated, all-19-resident at true 256 PPU ≈481.5 MiB ASTC, so residency-by-need is owed, not optional); cast HD 41 PNGs single-pose FAIL-final; 141 city-world registry candidates (16 integrated), 16 Production256 env, 18 Ch1Next256 (0 integrated), legacy 78 PNGs candidate/rejected mix | Identity sheets + cardinal turnaround approved before batches; cast side-by-side at same scale on white/marble/dark/battlefield, actual + enlarged; canvas-cap split landed with density re-QC; per-character consistency (same face/hair/outfit/palette across directions/actions/portrait); independent QC promotion per set — final count moves only then |
+| Q-5 | VFX | 4 sets V-01..V-04, 7–8 sheets, candidate FAIL-final all 4 | Re-QC per set: element identity (white crystals ≠ corruption ≠ Void), timing/readability in motion, sorting/occlusion, reduced shake/flash/VFX settings, POCO FPS in representative combat |
+| Q-6 | Audio / UI candidates | Audio 123 clips, 116/123 wired, 7 unwired, 0 final; UI 114 PNGs candidate; dialogue Ch.1 candidate (9 triggers, validator 14/14) | Listening pack verdict (Neonyne's ear) + POCO speaker/headphone mix; UI touch/HUD device proof, accessibility text floors + colour-blind simulation; dialogue in-game feel on device |
+| Q-7 | Packaging / device proof | No fresh packaging proof on current tree; stale proof APK only; texture memory FAIL if all resident — labelled denominators (S4): 1,998 textures / 3,120.8 MiB RGBA (all Assets) and `Production256` 38 sheets recursive / 2,028.4 MiB RGBA / 149.1 MiB effective ASTC, vs Q-4's 481.5 MiB for 19 cast/FX sheets at true 256 PPU and the ledger's 35 top-level PNG sheets (different denominators, not contradictions; the old unlabelled 1,790 MiB figure is retired). Addressables static audit 4/16 WestCells (Q-12); Linux-editor bundle 4,167,799 B (3.97 MiB / 4 cells, S6 — not 592 KB), per-cell cap re-baselined ≤1.25 MiB hard / 0.75 target; Android/POCO streaming NOT RUN | §9 device proof on frozen tree, after Neonyne APK go |
+| Q-8 | **West-opening: borders, crossings, POI cadence at open scale** | West as built is enclosed in effect: 128×128 u (~24.6 s crossing), Aldenmere vista sealed pre-boss + city gate closed, corruption front as de-facto wall, no authored region-border crossings, 17 POIs of which 6 are road micro-pulls; encounter pockets outside crater were combat-empty at last level QC. §30 requires an open region, not a wide-linear slice with the walls renamed | See Q-8 detail below the table. Exit: border/crossing register, cadence heatmap with micros excluded, uncoached open-region probe, no invisible walls — all before G1A-G verdict |
+| Q-9 | **Telegraph Signature attack + sheet** | No Signature attack/sheet exists (Q-3); signature band is spec'd (1.05 s nominal, boss-only, sole band above heavy; floor 0.45 s for every attack) but unbuilt and unmeasured | Signature spec + sheet per boss: drawn shape = strike shape measured, largest telegraph presentation, unique pose/shape/colour/sound cue readable at phone size + grayscale, ≤3 simultaneous telegraphs held, recovery window authored; Remnant Signature passes independent QC before G1A-P, and every later boss inherits the sheet requirement at its chapter brief |
+| Q-10 | **ASTC trial for pixel pages** | Current rule is uncompressed pixel pages + ASTC only for non-pixel art; all-resident texture memory FAILs (Q-4/Q-7) and cast256 at true 256 PPU ≈481.5 MiB ASTC if all 19 sheets resident — compression alone does not fix residency, and ASTC on pixel art risks palette/banding/point-sampling damage. **2026-12-27 in_review, NOT locked (not exit evidence):** headless ASTC trial run; ASTC 4×4 proposed for hero/cast/enemy/boss/UI/telegraph, 6×6 for ground/props/soft-VFX, 8×8 rejected for pixel/alpha; independent QC: trial numbers PASS, ASTC4 CONDITIONAL PASS **NOT LOCKED**, **ASTC 6×6 cast FAIL (alpha leak, max-err 171–239 — D3: 6×6 is not approved for cast)**, zoom-contact evidence FAIL; Unity-encoder re-measure, in-engine captures and POCO delta NOT RUN; adopting ASTC4 overturns the uncompressed-pixel rule = Neonyne/skill-amendment gate | Controlled trial on representative sheets (Elyra, cast, ground, UI): ASTC 4×4/6×6/8×8 vs uncompressed, measured MiB, side-by-side captures at phone size + enlarged, palette/edge damage scored by independent QC, device frame/residency delta. Decision recorded (adopt per page class / reject) before G1A-P residency lock; a rejected trial is a valid exit, an unrun trial is NOT RUN |
+| Q-11 | **Residency budget (numeric)** | **2026-12-27 in_review (not exit evidence):** provisional budget derived — textures+RT+transient ≤128 MiB hard / 96 target (textures alone ≤80/64), PSS ≤900/750 provisional; current all-`Production256`-resident (38 sheets recursive) 149.1 MiB effective ASTC = **FAIL** vs 80 and vs 128; validator on current-state manifest FAIL (7 breaches + 4 NOT RUN); independent QC: **NOT READY TO LOCK** (per-class allocations to rebalance, PSS/device NOT RUN). Resident built cells ≤13 enforced; the loader's 25 is the theoretical hysteresis ring, not the enforced resident count | Numeric budget set from device evidence: resident texture MiB, total PSS ceiling, resident cells, atlas pages, per-cell + neighbours + landmark proxies; validator/report enforces it in CI; seam sweep returns memory to baseline ± stated tolerance; worst-case route (settlement + combat + seam crossings) measured on POCO. Budget breach = gate FAIL, fixed by residency-by-need/cuts, never by raising the number silently |
+| Q-12 | **Addressables on Android** | **2026-12-27 FAIL 4/16, maker stage (not exit evidence):** static audit run — WestCells **4/16 FAIL**, 4 scene files, PackTogether not PackSeparately **FAIL**, `Resources/` 143,504,799 B **FAIL**; corrected bundle size Linux-editor 4,167,799 B (3.97 MiB / 4 cells, S6 — not 592 KB; ≤250 KB/cell target retired, cap re-baselined ≤1.25 MiB hard / 0.75 target per cell); Android bundle/content-state, Analyze duplicates and POCO load/streaming all NOT RUN, while §30 makes streaming a core design system | West-scale Addressables proof on device: cell load/unload at dash speed across seams, predictive load + hysteresis, no pop-in/hitch beyond stated ms budget, Analyze duplicated-dependencies clean, bundle/catalogue sizes recorded, `addressables_content_state.bin` archived with the build, delta persistence by stable ID through unload/reload/fast travel. Editor-only proof never substitutes |
+| Q-13 | **Lower-tier device (most-mobiles claim)** | Game targets most mobiles at 120 FPS; only test target is POCO X6 Pro 5G. A POCO pass proves POCO-class only — the most-mobiles claim is currently UNVERIFIABLE | Named lower-tier reference profile proposed by coordinator (SoC/GPU/RAM/refresh floor) for Neonyne decision (§11); same worst-case route + thermal soak on that tier, quality-ladder behaviour logged, 120→60→40 panel-divisor steps proven. Until it runs, every status claim says "POCO-class proven, lower tier NOT RUN" and REL-1 cannot claim most-mobiles support. No device available = BLOCKED with the claim downgraded, never assumed |
+| Q-14 | **Save corpus** | **2026-12-27 in_review (not exit evidence):** **44-case merged corpus of record** (`studio-prep/perf-cycle1/q14-merged/`, 38 pack-A + 6 deduped pack-B cases, 39 B cases not re-added dispositioned; manifest SHA-256 `8f207365bfdf921beb5da5bf28a98600ab2e4f7c9d0c9302667bde9ade4544f6`, corpusVersion 2, status candidate/NOT gate evidence, seededFrom null; Python validator PASS 44 cases/77 files, mutation red-capable). Old 38/45 packs tombstoned — quote 44 only. Real-build seeding, Unity/C# execution and device leg NOT RUN. **D4 owed:** record `sanctuary_banner_road` ↔ `millow_shrine` canonical-ID mapping at seeding — do not silently seed either ID set | Corpus started in C1 and grown every chapter: fresh/early/mid/post-boss/post-chapter saves, every schema version ever shipped to a gate, world-state deltas (cleared camps, cleansed pools, opened shortcuts, sanctuary network), unknown-ID and corrupt fixtures; corpus runs in CI on every save-format change; interrupted mid-save/mid-load and backup-restore proven against corpus copies. Corpus is a gate artefact, versioned with the build that produced it |
 
-- **Fresh-save playthrough** start → sanctuary → boss →
-  sanctuary/completion with no soft-locks, no blocking bugs, and
-  death returning Elyra to the last sanctuary. Placeholder markers
-  for Nia/Maren and temp staging are acceptable; the beats and state
-  transitions must be real, not scripted past.
-- **Level/camera proof:** critical path legible at every fork, one
-  West landmark orienting the slice, foot-box collision and foot-Y
-  sorting walk-tested against every prop type (no clipping, no
-  invisible walls), camera follow/deadzone/lookahead/clamp tested in
-  all directions and at arena edges, room-graph gating/soft-lock
-  check (Dawnbrand resonance) passing.
-- **Skill elements immutable at runtime**: Dawnbrand Arc is always
-  Radiance (Dual Blades form, gdd §27 — the only form in Gate 1A;
-  Form button hidden); no element swapping, no fourth skill slot.
-- **Independent resources**: individual skill cooldowns, crystal
-  repair energy, and ultimate gauge operate and display separately;
-  ultimate self-damage never drops Elyra below 1 HP; bestiary is
-  closed during combat; rare variants (if present) are unmarked with
-  no sound sting. Telegraphs readable by shape/value/motion at phone
-  size in placeholder form — final-art readability is re-judged in
-  1A-Production, and no telegraph may rely on placeholder audio.
-- **Compile + autotest**: clean Unity compile; automated tests pass,
-  including cooldown independence, resource separation, analysis,
-  save/load, and sanctuary behaviour; same input script at 30/60/120
-  render FPS gives the same combat outcomes.
-- **APK packaging proof**: installable Android build (ARM64/IL2CPP)
-  with version/build identity recorded and install/smoke-launch
-  evidenced, labelled a greybox/placeholder build; published vs local
-  labelled honestly; no publish/send without explicit go. This
-  proves packaging only — it is not a POCO feel, touch or thermal
-  verdict.
-- **Touch layout**: joystick walk/run bands, dash/attack/skill/
-  ultimate buttons, and interact reachable and responsive with
-  buffering (Editor/simulated input acceptable evidence here);
-  phone-size screenshots showing HUD and touch controls inside the
-  safe area, clear of the punch-hole; touch zones never hide
-  telegraphs; left-handed mirror works. Final touch feel is judged
-  on the POCO in 1A-Production.
-- **Placeholder inventory**: every placeholder asset, marker, temp
-  sound and missing system listed with its 1A-Production replacement;
-  every screenshot/video labelled greybox/placeholder. No placeholder
-  enters the Final Assets Space or is presented as production.
-- **Known issues** documented with the build, honestly labelled
-  (including everything not yet POCO-proven), with no claim presented
-  as verified that was only checked headless or in the Editor.
+**Q-8 detail — West-opening ticket (Must for G1A-G).** Player-facing
+goal: after the tutorial beats, Elyra can roam the built West in any
+direction terrain and danger allow, understand where the main quest
+waits without a marker, and never meet an invisible wall or an empty
+field pretending to be a region. Acceptance, all countable:
 
-### 1A-Production acceptance (production art/audio; POCO verdict)
+- **Border register:** every edge of the built West listed with its
+  diegetic treatment — terrain (ridge/stream/marsh), corruption front
+  (lethal-readable, cleansable later), guarded/sealed crossing, or
+  open route. Zero invisible walls, zero "come back later" UI;
+  walk-test hugs every border segment.
+- **Crossings:** each future region border touching West (South,
+  Center-ward, Aldenmere interior) has ≥2 authored crossing sites in
+  the completed-region plan (main road + dangerous/secret route, §4.3);
+  in the C1 build each site is present and diegetically closed with an
+  in-world reason the player can read, or open within built scope.
+  Gating one crossing never soft-locks exploration; one-way drops
+  prove return to sanctuary/exit in the route graph.
+- **POI cadence at open scale:** dead-time heatmap over authored routes
+  **and** free-roam desire lines, meaningful POIs only (minor+;
+  the 6 road micro-pulls excluded — they do not reset the beat clock),
+  reporting p50/p90/max against ~30 s pull / p90 ≤45 s. Current
+  validator figures (p90 ~8 s, max ~15 s) pass because the map is
+  small; Q-8 additionally requires content cadence — encounter pockets
+  or authored beats in every combat-labelled zone (≤6 live enemies,
+  ≤3 telegraphs), so legs like sanctuary→Briarford are not empty
+  walking. Fail = add minor POI/encounter within §6.1–§6.2 budgets or
+  shrink/relabel space, never add markers.
+- **Scale verdict recorded:** built West labelled opening subregion
+  (§4.9/§6.1) in every status claim until C2–C3 complete the region;
+  empty north/wilds cells either filled, cut, or explicitly justified
+  as quiet/danger space in the region brief.
+- **Uncoached probe:** fresh player, tutorial done, chooses a
+  direction, finds a meaningful POI within p90 ≤45 s, states where the
+  main quest waits marker-off, returns via sanctuary fast travel;
+  diary filed (hesitations, wrong turns, deaths, cold zones).
 
-All of the following, with evidence attached to the build.
-1A-Greybox must already have passed, and its acceptance is re-run on
-the production build (playthrough, resources, compile/autotest,
-save/load, sanctuary, camera/collision/sorting) — a production
-regression reopens the affected greybox check:
+Queue order is dependency order: Q-0 → Q-1 baseline → Q-2/Q-3/Q-4/Q-5
+in parallel (disjoint files, independent QC) with Q-8 greybox work
+alongside Q-2 (same layout truth) and Q-9 inside Q-3 → Q-10/Q-11/
+Q-12/Q-14 before any G1A-P residency/streaming/save claim → Q-1 rerun
+frozen → G1A-G verdict (Q-8 exit inside it) → production fitting →
+G1A-P verdict (Q-6/Q-7/Q-13 device evidence inside it). Fix rounds
+cap at 3 per item (§3); exhausting them triggers re-scope/split/scrap,
+not a fourth identical round.
 
-- **Production art, no placeholder shipped**: fresh Framework V2
-  production assets (greybox → style lock → pilot → batch; old
-  production assets were deleted) for Elyra, Nia, Maren, enemies,
-  boss, environment, VFX and UI, fitted to the proven greybox.
-  Placeholder inventory audited to zero in the shipped build.
-- **Production audio**: music/ambience/SFX/UI audio per the audio
-  acceptance below (mixer routing, loudness, telegraph cues with
-  visual counterparts), listened to on POCO speaker and headphones.
-  No temp/silence placeholders remain.
-- **Screenshots**: in-game captures at phone size showing production
-  assets, HUD, and touch controls inside the safe area, clear of the
-  punch-hole, labelled production with build version.
-- **Readability**: Elyra/Nia/Maren/enemy/boss identities consistent
-  per-character and cross-character (one sprite style family);
-  white/light/dark/battlefield presentation checks pass; contact
-  shadows ground every actor; binary alpha edges; telegraphs
-  readable at phone size in bright and low light.
-- **APK**: installable Android build (ARM64/IL2CPP) with
-  version/build identity and checksum recorded; published vs local
-  labelled honestly; no publish/send without Neonyne's explicit go
-  for that build.
-- **POCO proof**: on the POCO X6 Pro 5G, after a 15–20 minute thermal
-  soak in representative combat — sustained 120 FPS render target
-  (median/p95/worst frame reported), 60 Hz tick within budget,
-  quality-ladder steps and render scale logged, temperature/battery
-  drain recorded. A sustained miss after the ladder is a gate
-  failure to fix, not a silent retarget.
-- **Touch verdict**: joystick walk/run bands, dash/attack/skill/
-  ultimate buttons, and interact all reachable and responsive with
-  buffering on the POCO; touch zones never hide telegraphs;
-  left-handed mirror works.
-- **Known issues** documented with the build, honestly labelled,
-  with no claim presented as verified that was only checked in the
-  Editor.
+### Gate 1A — two sequential sub-gates, never one blended verdict
 
-Gate verdict (fluidity, controls, 120 FPS thermals,
-sanctuary/bestiary/death loop, production readability) comes from
-Neonyne's POCO playtest of the 1A-Production build, before content
-scale-up. Only then is Gate 1A / C1 passed.
+**G1A-G — 1A-Greybox (playable proof; placeholder allowed, labelled
+and inventoried).** Proves the West slice *plays* as the first open
+region. All of:
 
-## Cross-discipline acceptance and evidence matrix
+- [ ] Fresh-save playthrough: wake → first fight → Nia/Maren → first
+  sanctuary/Dawnbrand → naming → free exploration of West (Briarford/
+  Millow/Veywatch/graves/corruption front in any order) → Remnant
+  boss → Briarford meal/close, no soft-locks, no blocking bugs,
+  death returns to last sanctuary; main-quest beats cannot fire
+  early or out of order however the player roams.
+- [ ] Open-region proof: main-quest route legible at every fork without
+  markers; one West landmark orients the region; POI pull ~30 s,
+  p90 dead time ≤45 s on authored routes; journal (place + person)
+  sufficient unaided; marker/compass toggle works and defaults off;
+  Aldenmere gate diegetic, no invisible walls anywhere in West.
+- [ ] Level/camera: foot-box collision + foot-Y sorting walk-tested
+  against every prop type (no clipping, no invisible walls); camera
+  follow/deadzone/lookahead/clamp tested all directions + arena
+  edges; room/route-graph reachability + soft-lock + one-way-return
+  checks pass; streaming seams walk-tested, no pop-in/hitch in
+  editor proof (device seam proof belongs to G1A-P).
+- [ ] Combat/resources: Dual Blades + Dawnbrand only (Form button
+  hidden, CF-1); Dawnbrand always Radiance, no element swap, no 4th
+  skill slot; independent cooldowns / repair energy / ultimate gauge;
+  ultimate self-damage never drops Elyra below 1 HP (Neonyne balance
+  rule, gdd-canon 2026-12-25: balanced, never punishing/lethal, capped
+  tuning data, upgrades reduce it — recorded here as the canon/docs
+  note; already in canon, not a new decision); 200 ms input buffer into
+  60 Hz sim; telegraphs readable in placeholder form (final-art
+  readability re-judged in G1A-P; no telegraph relies on temp audio).
+- [ ] Save/sanctuary: discover/rest/repair/reset/fast-travel
+  (sanctuary-to-sanctuary, free, never in combat/boss room) and
+  death-return on stable IDs; save acceptance suite (§8) passes.
+- [ ] Compile + autotest clean; same input script at 30/60/120 render
+  FPS gives same combat outcomes; truth gate Q-1 green on frozen tree.
+- [ ] APK packaging proof: installable ARM64/IL2CPP build, version/
+  identity recorded, install/smoke-launch evidenced, labelled
+  greybox/placeholder; local vs published labelled; no publish/send
+  without go. Packaging proof ≠ POCO feel/thermal verdict.
+- [ ] Touch layout: joystick bands, dash/attack/skill/ultimate,
+  interact reachable with buffering (editor/simulated input OK here);
+  phone-size captures inside safe area, clear of punch-hole; touch
+  zones never hide telegraphs; left-handed mirror works.
+- [ ] Placeholder inventory attached (every placeholder/marker/temp
+  sound/missing system + its G1A-P replacement); uncoached playtest
+  diary filed (first confusing fork, hesitations, deaths, skips).
+- [ ] Q-8 West-opening exit: border register with zero invisible
+  walls, ≥2 crossing sites per future border (diegetically closed in
+  C1 scope), meaningful-POI cadence heatmap (micros excluded) +
+  encounter-content cadence, scale labelled opening subregion.
+- [ ] Q-14 save corpus seeded (C1 schema + world-state fixtures) and
+  Q-9 Signature telegraph present in placeholder-readable form.
 
-A gate or phase does not pass because the project compiles, an autotest is
-green, or a screenshot looks right in isolation. For Gate 1A, evidence is
-split by sub-gate: 1A-Greybox evidence covers gameplay/combat mechanics,
-level/camera/collision/sorting, save, compile/autotest, APK packaging and
-touch layout in placeholder form; 1A-Production adds art, animation/VFX,
-audio, readability and POCO evidence on the production build. Evidence
-from one sub-gate never substitutes for the other. Each area below needs its
-own evidence attached to the build/report; evidence states what was
-actually checked, on what build, and where (Editor, Linux autotest, or
-POCO). A check that was **skipped is not a pass** — record it as skipped
-or blocked, with the reason, and never present Editor-only results as
-POCO-proven.
+Passing G1A-G authorises production art/audio fitted to the proven
+layout *within Chapter 1*. It does not pass C1, does not prove
+feel/thermals/final readability, and never unlocks C2 production.
+Layout/mechanics changes after G1A-G reopen the affected checks.
 
-| Area | Minimum evidence before calling it done |
-|---|---|
-| Gameplay | Spec reference, reproducible playthrough/test, input and edge cases (buffering, cancel windows, death loop) |
-| Combat | Telegraph/readability review at phone size, hit/interruption behaviour, cooldown/resource independence verified |
-| Narrative | Canon label and source for each beat, quest-state and re-entry/skip/save-load review, any dialogue (none for now in V2) labelled by status; no early creator/trapped-consciousness confirmation, no Exodus history dump, blame myths never presented as truth, gods/church never written as unified blocs |
-| Art | In-camera capture (not just the asset file), import settings, per-character and cross-cast consistency, white/light/dark/battlefield presentation, source/licence recorded |
-| Animation/VFX | Timing and readability in motion, sorting/occlusion, reduced shake/flash/VFX settings reviewed |
-| Enemy/boss | State/phase coverage, telegraphs and recovery windows, arena bounds, exploit/soft-lock checks, scaling behaviour |
-| Level | Navigation/collision/sorting checks plus a full traversal/encounter playthrough; a validator reports only what it actually checks — passing missing-reference checks does not make a scene "valid" |
-| UI | Resolution/safe-area/punch-hole, touch and keyboard routes, accessibility checklist (Gameplay Spec), empty/error states |
-| Save | The save acceptance tests below, all passing or explicitly waived |
-| Architecture | Dependencies, lifecycle, and ownership reviewed (design detail lives in doc 05; acceptance here is that the review happened and findings are resolved or waived) |
-| Build | Reproducible build from a clean state, version/build identity recorded, smoke test on target |
-| Release | The release checklist below, including Neonyne's explicit publish/APK go for that build |
+**G1A-P — 1A-Production (production art/audio; device verdict on the POCO X6 Pro test target — a pass there does not prove the most-mobiles target).**
+G1A-G acceptance re-run on the production build; a production
+regression reopens the affected greybox check. All of:
 
-### Test separation — use the lightest test that proves the claim
+- [ ] Production art fitted to proven greybox, placeholder inventory
+  audited to **zero** in the shipped build; every shipped set final
+  by independent QC or explicitly listed candidate with gate impact
+  stated (candidate ≠ final; strictly-final count quoted with its
+  denominator).
+- [ ] Production audio: mixer routing, loudness, telegraph cues with
+  visual counterparts; listened to on POCO speaker + headphones.
+- [ ] Readability: cast one style family, white/light/dark/battlefield
+  presentation, contact shadows, telegraph shape truth (Q-3) at phone
+  size in bright + low light.
+- [ ] Device proof (§9): fresh APK on frozen tree; 15–20 min thermal
+  soak, sustained 120 FPS render / 60 Hz sim (median/p95/worst frame
+  ms), quality-ladder steps logged, temperature/battery recorded;
+  streaming seam crossings without hitch/pop-in; texture residency
+  within budget; touch/HUD verdict; audio mix verdict.
+- [ ] Q-9 Signature sheet final-QC'd; Q-10 ASTC trial decided per page
+  class; Q-11 numeric residency budget met on device; Q-12
+  Addressables streaming proven on Android at West scale; Q-14 save
+  corpus green in CI. Any of these NOT RUN downgrades the verdict by
+  name — G1A-P does not pass on editor substitutes.
+- [ ] Q-13 lower-tier result, or the claim explicitly downgraded to
+  POCO-class in the gate report (most-mobiles stays UNVERIFIABLE).
+- [ ] Neonyne POCO playtest verdict (fluidity, controls, thermals,
+  sanctuary/bestiary/death loop, readability, open-region guidance
+  without markers). **Only then Gate 1A / C1 passes** and C2
+  production may start.
 
-- **Static/editor checks:** clean compile, missing scripts/references,
-  duplicate or invalid stable IDs, invalid content data, scene/prefab
-  validation, import warnings/broken assets. Proves structure only.
-- **EditMode tests:** pure rules — skill/cooldown/resource maths,
-  progression prerequisites, quest-state transitions, save
-  serialization/migration logic, content validators. Proves logic, not
-  feel or presentation.
-- **PlayMode tests:** movement/collision, combat and damage, skill
-  activation, enemy state transitions, dialogue/quest progression, scene
-  transitions and persistence, UI/input switching, same input script at
-  30/60/120 render FPS giving the same combat outcomes.
-- **Manual/visual review:** readability at phone size, pixel stability,
-  sorting/occlusion, VFX clarity, animation timing, accessibility,
-  moment-to-moment comprehension. A green suite never substitutes for
-  looking at and playing the game.
-- **Target-device (POCO X6 Pro 5G):** installable APK, touch controls,
-  safe area, sustained 120 FPS render / 60 Hz simulation with median/p95/
-  worst frame, thermal soak, battery/temperature, load times. Gate
-  verdicts that depend on feel, thermals, or touch come from Neonyne's
-  POCO playtest, not from Editor or autotest results.
+## 6. Content budget and scope caps
 
-Record with every result: build/version, commit or source state, test
-environment, pass/fail/**skipped** counts, failure reproduction steps, and
-screenshots/video where the claim is visual. Skipped or blocked tests are
-listed with reasons and counted as not proven.
+Caps bound what agents may start; they never override Neonyne/canon.
+Every chapter ticket carries a one-line ledger (planned/used/
+remaining) at brief, greybox and art-batch start: forecast >90% of a
+cap warns; >100% stops new starts in that category until a cut plan
+brings it back under. Detail: `eclipsia_game_dev/scope-budget.md`.
 
-### Save acceptance tests (criteria; implementation design is doc 05)
+| Category | Whole-game cap | Per-chapter cap |
+|---|---|---|
+| Chapters | 12 working outline (3 arcs × 4); count not a hard limit | 1 main-region focus + ≤1 revisit/transition |
+| Regions / settlements | 5 regions, no 6th; ≤4 named settlements/region | ≤1 region debut, ≤1 new settlement |
+| Sanctuaries | 15 (3/region) | ≤2 new (1 story + 1 optional/corrupted); Ch.1/finale 1 |
+| Enemy families | 24 base; ≤1 rare + 1 corrupted variant each | ≤2 new base families (finale 0) |
+| Bosses | ≤11 main (Ch.8 Echo trial boss-free) + 5 optional (1/region, incl. Ashwing) | ≤1 main boss/trial, ≤1 optional unlock |
+| Side quests | 10 (2/region) | ≤1 newly unlocked (finale 0); micro-beats get no quest UI/rewards |
+| Speaking cast | existing production cast (canon §24.10) | ≤2 newly speaking characters |
+| New production assets | sum of chapter caps, no separate pool | ≤80 new manifest entries (100 region-debut/finale, 40 pure revisit); sub-caps 12 env prop/tile families, 4 VFX sets, 1 music track, 12 SFX |
 
-All of the following must behave safely — no crash, no silent wipe of
-progress, no soft-lock — before a build with saving is called done:
+Open-world additions (production caps, not canon): POI tiers
+(anchor/major/minor/micro) budgeted per region brief before placement
+— anchors authored story-first, scatter seeded/masked last, never
+over authored sites; route travel-time spacing and dead-time
+coverage (p50/p90/max) proven on heatmap before art; region area is
+capped by the §4 density + perf budgets, so area growth without POI
+budget is an automatic cap breach. Asset counting: 1 manifest entry
+= 1 authored deliverable (set/prop/tile family/VFX set/UI element/
+track/SFX); frames/directions inside a set don't multiply it; a
+palette/material variant is 1 entry, not a new family; placeholders
+scheduled to become production that chapter count against the cap.
 
-- **Fresh:** first launch with no save creates a clean profile and starts
-  the opening correctly.
-- **Overwrite:** starting over / overwriting an existing save asks first
-  and replaces exactly what it says it replaces.
-- **Interrupted:** killing the app mid-save (and mid-load) leaves either
-  the old or the new save intact and loadable, never a half-written one.
-- **Missing:** a deleted/missing save file (or missing slot) is treated
-  as "no save", not an error state.
-- **Old schema:** a save from an older version migrates forward, or is
-  refused with a clear player-facing message — never silently corrupted
-  or partially applied.
-- **Unknown IDs:** quest/item/skill/enemy IDs the current build does not
-  know are preserved or safely set aside, not a crash and not a reason to
-  discard the whole save.
-- **Corrupt:** a damaged/truncated save is detected, the player is told,
-  and any backup/recovery path offered actually restores a playable
-  state; story/crystal/bestiary progress rules (kept through death) still
-  hold after recovery.
+Cut order when over cap: (1) freeze new starts, count overrun in
+units; (2) cut optional first (side quest → environmental beat,
+optional boss → variant/rematch, extra sanctuary/settlement merged,
+no new fast-travel node); (3) reuse before authoring; (4) merge
+beats/subzones, demote speaking NPCs; (5) defer post-launch only if
+story/save/progression don't depend on it, no placeholder hooks
+shipped; (6) budget raise last — explicit Neonyne/coordinator
+decision naming equal units cut elsewhere or the accepted cost;
+borrowing names its repayment chapter; splitting to evade a cap is
+prohibited. Never cut locked canon beats, telegraph clarity,
+sanctuary save/death loop, accessibility, art consistency or
+120 FPS/60 Hz to meet budget — cut breadth before depth/quality.
 
-### Performance and audio acceptance
+### 6.1 Adopted POI/anchor budgets — reconciled to West's 17 POIs
 
-(Adapted in original wording from `gamedev-skills-review/repo` commit `2edd54a` (Apache-2.0): `performance-optimization`, `audio-design`.)
-Design budgets live in doc 05; this is the evidence bar. These are
-criteria — no performance/audio result is claimed here until measured
-on the POCO.
+Adopted from the roadmap benchmark (RG-005, `BENCHMARK.md` §5:
+Genshin/BotW/Elden Ring density, Children of Morta/Hades production
+scope), corrected for Eclipsia's caps. Benchmark hypothesis per region
+was anchor 3–5 / major 4–8 / minor 12–25 / micro 25–60. **Adopted
+completed-region budget** (one region, finished across its chapters):
 
-**Performance — measure, fix one bottleneck, re-measure:** (POCO
-performance evidence is a 1A-Production requirement; 1A-Greybox may
-record headless/sim-cost regression numbers only and must not claim
-sustained FPS, thermals or touch feel.)
+| Tier | Node duration | Adopted per completed region | Authoring |
+|---|---|---|---|
+| Anchor (capital/god seat, settlement, sanctuary, boss arena) | session / 20+ min | **4–5** | fully authored, story-first |
+| Major (corrupted site, optional-boss arena, dungeon/ruin, side-quest site) | 10–20 min | **6–8** | authored, kit-reuse |
+| Minor (camp, shrine, grave field, pool cluster, shortcut) | 2–5 min | **10–14** | authored placement, family reuse |
+| Micro (vista, lore prop, glint, environmental beat) | <1 min | **12–20**, main routes first, cut first | seeded/masked scatter, never over authored sites |
+| **Total** | | **32–47** | anchor+major target 25–35% of total |
 
-- Repeatable worst-case route saved (fixed seed/input script:
-  sanctuary → exploration → multi-enemy combat → combo/ultimate →
-  boss), profiled in a release-like build on the POCO X6 Pro 5G, not
-  the Editor. Report frame time in ms (median/p95/worst), not FPS
-  alone — a fixed FPS reading hides both improvement and regression.
-- CPU-vs-GPU triage recorded before fixing: main/render thread vs GPU
-  time decides whether the fix is simulation/AI/allocations/draw
-  submission or overdraw/shader/render-scale. Fixing the non-limiting
-  side is not progress; a change smaller than run-to-run spread
-  (≥3 runs, same route/device) is noise, kept or reverted on numbers.
-- Budgets enforced, not aspirational: 120 FPS render (8.33 ms) with
-  60 Hz sim, tick/draw-call/particle/allocation budgets from doc 05,
-  ~0 B/frame steady-state GC in combat, 20–30% thermal headroom.
-  First-use hitches (shader/VFX/enemy first appearance) checked on a
-  cold run, not only after caches warm.
-- Sustained, not cold: 15–20 minute thermal soak, first vs last
-  minute compared, quality-ladder steps/render scale/temperature/
-  battery logged. A sustained miss after the ladder is a gate
-  failure, never a silent retarget to 90/60 or an "Ultra"-style
-  quality tier that bypasses the ladder.
-- Headless/autotest frame checks may gate regressions in script/sim
-  cost only; they cannot establish GPU time, thermals, touch, or
-  pacing — those claims need the POCO run, labelled as such.
+Why micro is 12–20, not the benchmark's 25–60: Genshin micro-density
+is checklist content backed by a live-service economy Eclipsia
+rejects; Morta/Hades teach that authored nodes, not map area, are the
+currency at 256 PPU (Morta 6 months planned → 5 years shipped), and
+Eclipsia has no collectible economy to pay micros off with. Elden
+Ring's anchor:field lesson is adopted as a **ratio**, not a count:
+production money concentrates in anchors, the field reuses families
+and kits, and density is raised on revisits instead of area. If
+dead-time (p90 ≤45 s, meaningful POIs only) fails inside this budget,
+the region **shrinks** — spacing is never stretched and micros are
+never added past cap to wallpaper empty field.
 
-**Audio — routed, measured, listened to:** (production-audio
-acceptance for 1A-Production; 1A-Greybox may use labelled temp audio
-or silence, and no telegraph may rely on it.)
+**West reconciliation (counted, current build):** 17 POIs =
+**4 anchor** (First Sanctuary, Briarford, Remnant Clearing, Aldenmere
+Gate Vista) + **4 major** (Millow, Veywatch Post, Banner Road Shrine,
+Corruption Front) + **3 minor** (Awakening Crater, Battlefield Graves,
+West Wilds Ruin) + **6 micro** (road signposts). Meaningful = 11.
+Against the adopted completed-region budget West is anchor-complete
+but field-thin: anchor+major = 8/17 ≈ 47% (target 25–35%), minors and
+micros are 9 against a 22–34 completed-region allowance. That is the
+Elden ratio inverted in count — anchors clustered inside a ~25 s
+crossing with roads for a field — and it is exactly why the current
+map is an opening subregion, not a completed region. Completion
+across C2–C3 therefore adds **field, not anchors**: +15 to +30 POIs
+total (anchor +0–1, Aldenmere city replacing the vista anchor;
+major +2–4; minor +7–11; micro +6–14), reaching 32–47 with the ratio
+inside target. C1 additions, if Q-8 cadence fails, are minor/micro
+swaps inside §6.2 caps only — no new C1 anchor or major. Every other
+region brief adopts this table or records a reasoned deviation
+before placement; POI tiers are budgeted before art, scatter last.
 
-- Inventory evidence: every AudioSource routes to a named mixer group
-  (Master/Music/MusicDuck/SFX/Ambience/UI/Voice); none bypasses
-  sliders. Slider→dB mapping and mute-at-zero verified per slider;
-  ducking never overwrites the player's Music setting and does not
-  pump after dialogue lines.
-- Loudness measured over a captured representative session against
-  the target Neonyne approves in doc 07 item 9 (proposal ≈−18 LUFS
-  integrated, true peak ≤ −1 dBTP); no clipping at the busiest
-  moment, quiet transitions still audible, loop seams click-free.
-- Repeated SFX vary (take pool/no immediate repeat/pitch-volume
-  jitter) with capped polyphony; rare variants have no sound sting;
-  telegraph cues audible at default sliders with visual counterparts.
-- Adaptive music (to the scope doc 07 approves): intensity layers
-  don't oscillate at thresholds, segment switches land on bar/phrase
-  boundaries, stingers don't break the loop. Listened to on POCO
-  speaker and headphones; anything not heard/tested is reported as
-  such. No FMOD/Wwise — Unity built-in mixer only.
+### 6.2 C1 cap ledger — counted, grandfather-or-cut
 
-### Release checklist (any build leaving the workspace)
+Counted from the 2026-12-27 asset-ledger/level-QC snapshot; Q-0
+re-derives on the frozen tree before any gate quote. "Grandfather"
+means a recorded one-time exception with named repayment — never a
+silent cap raise. Default when no decision is recorded: **the cap
+wins and the cut applies.**
 
-- Scope is the approved scope for that build; known issues listed and
-  honestly labelled, including any placeholder content and anything not
-  POCO-proven; no known blocker shipped silently. A 1A-Greybox build
-  leaving the workspace is labelled greybox/placeholder in its name,
-  notes and screenshots, never as the demo or a production build; a
-  1A-Production build ships no placeholder (inventory audited to zero).
-- **Privacy/permissions:** Android permissions are the minimum the build
-  needs, each justified; any data collection or external service is
-  disclosed and approved before release, not after.
-- **Localization/accessibility:** shipped strings checked (fallback
-  behaviour included), accessibility defaults as decided in doc 07
-  verified on device.
-- **Attribution/licences:** credits complete; licences/provenance recorded
-  for code, packages, fonts, art, and audio; Asset Store restricted files
-  stay out of the public repo; no secrets in repo or artifact.
-- **Artifact identity:** version, build target, and **checksum** recorded
-  so the exact file Neonyne approved is the exact file released.
-- **Rollback:** a documented rollback/fix-forward path exists before
-  publishing (previous good build identified, save compatibility with it
-  stated).
-- **Owner sign-off and publish go:** Neonyne's explicit go for *that*
-  build is required to publish or send an APK — sign-off on scope or a
-  previous build's go does not carry over.
-- **Waivers:** Neonyne may waive a non-critical checklist item only
-  explicitly, with the reason and the risk accepted recorded next to the
-  build. A waiver never covers the publish/APK go itself, canon
-  guardrails, or describing untested/skipped work as tested.
+| Category | Cap | Counted C1 | Verdict / disposition |
+|---|---|---|---|
+| Settlements | ≤1 new/chapter; ≤4/region | West named 4/4 (Briarford, Millow, Veywatch, Aldenmere); C1 explorable villages 3 + Aldenmere gate only | **Over by 2 as counted. CUT/DEMOTE:** Briarford is the sole C1 settlement in the ledger; Millow/Veywatch count as major POI/outpost (canon names unchanged, no settlement systems or dressing depth), Aldenmere counts in C2. Alternative if coordinator rejects demotion: grandfather +2, repayment C2/C3 new settlements = Aldenmere only, then 0 |
+| Sanctuaries | Ch.1 = 1; 3/region | Built 2 (First + Banner Road); planned West 3/3 | **Over by 1. Decision before G1A-G:** default CUT/DEMOTE Banner Road to shrine POI (no respawn/fast-travel node — also fixes the respawn-regression trap, level QC-03); or GRANDFATHER 2 with repayment C2 ≤1 new (Aldenmere approach), C3 = 0 new in West, region total still 3 |
+| Speaking cast | ≤2 newly speaking/chapter | Elyra + Nia + Maren + Alba speaking in C1 (3 new besides protagonist) | **Over by 1. GRANDFATHER** core cast (canon meal/naming beats cannot be demoted without story damage), repayment: C2 ≤1 newly speaking character. Tomas/Vey stay one-scene/silent in C1 — any C1 line for them reopens this ledger |
+| Enemy families | ≤2 new base families/chapter; 24 whole-game | ≥6 named roles in C1 material (swarm, front-line, rusher, shield, caster, bruiser) + Remnant boss; role→family mapping not recorded | **UNVERIFIABLE as counted — BLOCKED cap claim.** Q-0 ledger ticket maps every C1 role to base family/variant: either the role set is ≤2 families with variants (recorded, with variant art counted in assets) or roles are cut from C1 shipped encounters to fit. No new family starts until mapped |
+| Bosses | ≤1 main + ≤1 optional unlock/chapter | 1 main (Remnant), 0 optional | Inside cap |
+| Side quests | ≤1 newly unlocked/chapter; 2/region | C1 newly unlocked 0; West planned 2/2 (Tomas, Veywatch register) | Inside cap; West side-quest budget is full — no third West quest without a cut |
+| VFX sets | ≤4/chapter | 4 sets V-01..V-04, all FAIL-final | At cap (100%): freeze new VFX sets in C1; Signature telegraph (Q-9) is drawn from the existing telegraph set budget, not a 5th set |
+| New production assets | ≤100 manifest entries (region debut); sub-caps 12 env families, 4 VFX, 1 music, 12 SFX | On-disk pools overlap and exceed any honest C1 count: 141 city-world registry candidates (16 integrated), 18 Ch1Next256 (0 integrated), 16 Production256 env, 35 Production256 sheets, 41 cast-HD PNGs, 114 UI PNGs, 123 audio clips (116 wired), 317 ground-pack candidates / 380 integrated files, 78 legacy PNGs. PNGs ≠ manifest entries, but no conversion makes all of this ≤100 | **Over — freeze required.** Q-0/Q-1 produce the counted shipped-C1 manifest (1 entry = 1 authored deliverable, §6 counting rules) frozen at **≤100 entries**; proposed allocation to freeze against: cast/enemy/boss sets 12, env prop/tile/ground families 12 (sub-cap), VFX 4 (sub-cap), UI elements 20, audio 13 (1 music + 12 SFX sub-cap), settlement/prop dressing 25, portraits/icon/splash/misc 14 = 100. Everything outside the frozen 100 is assigned in writing to C2, C3, deferred, or cut/rejected (legacy PPU48/128 and replaced sets are cut, never grandfathered). Grandfathering any entry past 100 requires equal entries cut from C2's cap, named in the ledger. Audio/UI pools are the clearest overruns: 123 clips and 114 PNGs ship only as their frozen entry counts, the rest wait for their chapter |
 
-## Chapter-by-chapter roadmap (12-chapter working outline, fix-all 2026-12-26)
+Ledger rule going forward: every chapter brief (§2.8) carries this
+table for its chapter at brief, greybox and art-batch start; >90%
+warns, >100% stops new starts in that category. Borrowing names its
+repayment chapter; splitting a deliverable to evade a cap is
+prohibited; cross-category offsets need the same explicit swap.
 
-One playable increment per chapter, story order, tracing gdd §23–§24 /
-doc 02 outline; invents no canon. **Chapter count is not a hard limit
-(Neonyne, 2026-12-26)** — 12 chapters / 3 arcs (I 1–4, II 5–8, III 9–12)
-is the current working outline. **Delivery is C1–C12 chapter gates**
-(one gate per chapter, in story order; C1 = Gate 1A, delivered as
-1A-Greybox → 1A-Production and complete only when 1A-Production passes).
-Foundation work (streaming, progression, packaging proof) is ticketed
-inside/before the chapter gate that needs it, not as separate arc
-phases. The old Phase 2–9 arc-gate sequencing is history (see "Later
-phases" below). Building authorisation: see STATE digest. **Route (gdd §24.8):** North Ch.7 →
-Inland Sea Ch.8 → West grave + church lands Ch.9 (church lands on the old
-exodus road between North and East) → East return Ch.10 only when
-Kaizhar's dragon terms reopen the high pass, closed to a god-killer after
-Morvain (visible, explained, reopened by story — never an invisible wall)
-→ Center Ch.11–12. Every chapter is built greybox-first, but its
-gate verdict inherits the **1A-Production** acceptance bar/evidence
-matrix above (production art/audio, POCO verdict) — a chapter greybox
-alone never passes its gate. Acceptance below is the
-chapter-specific addition. Bosses settled gdd §25 (no TBD slots).
+Hard out-of-scope until Neonyne says go: side camera, Godot
+production, gear/loot, parry/stamina/lock-on/auto-battle, gacha/
+rarity, monetisation/dark patterns, branching endings, voice acting,
+multiplayer/live-ops, URP/DOTS/DI/NavMesh/FMOD adoption, paid
+assets/packages/tools, later-chapter dialogue drafting, building
+later chapters ahead of the current gate (§2).
+
+## 7. Chapter-by-chapter roadmap (C1 in production; C2–C12 planned only)
+
+Story order traces gdd §23–§25 / doc 02; invents no canon. Route:
+West Ch.1–3 → South Ch.4–5 → East Ch.6 → North Ch.7 → Inland Sea
+Ch.8 → West grave + church lands Ch.9 → East return Ch.10 (high pass
+reopened by Kaizhar's dragon terms; closed to a god-killer after
+Morvain — visible, explained, reopened by story, never invisible) →
+Center Ch.11–12. Each chapter: greybox-first internally, region
+built/extended to production, gate = §8 evidence bar at its risk tier
++ chapter acceptance below + device proof + Neonyne verdict. The
+quality bar is fully-made at every tier — risk-scaling (§8) scales
+evidence breadth, never the bar itself. **Only C1 is in
+production. C2–C12 are OUTLINE-ONLY plans; building them waits for
+the previous gate (§2), and no percentage, date or velocity claim may
+be quoted for them** until their chapter-start denominator brief
+(§2.8) converts the outline into a countable checklist. The table
+below gives every count that is actually known today (canon-fixed
+beats + §6 cap ceilings); "at brief" means the count does not exist
+yet and inventing it now would be false precision. Dialogue for each
+chapter is authorised only per §2.7 (asked at the previous gate);
+ability unlocks only per AB-1/AB-2 below. Exploration inside each chapter follows §30: the built
+continent so far stays freely roamable (soft gating, band scaling,
+sanctuary network) while main quests advance in order.
+
+**C2–C12 known denominators (outline-only; ceilings are §6 caps, not
+plans):**
+
+| Ch. | Region | Boss/trial (fixed) | Form/ability (fixed) | Caps ceiling: assets / enemy fam. / side quest / speaking | POIs, zones, dialogue triggers, sanctuary & settlement counts |
+|---|---|---|---|---|---|
+| C2 | West/Aldenmere | 1 main (Gate-Widow) | Sword + Cinder Halo (CF-3) | ≤80 / ≤2 / ≤1 / ≤1 (C1 grandfather repayment, §6.2) | at brief; West POI completion share (§6.1) assigned here or C3 |
+| C3 | West | Ashwing encounter (survives; optional-boss slot Ch.9) | Corruption Severance (AB-1) | ≤80 / ≤2 / ≤1 / ≤2 | at brief; West region POI total must reach 32–47 by C3 close |
+| C4 | South debut | 1 main (Thornmother) | Scythe + Umbral Lance (CF-4) | ≤100 / ≤2 / ≤1 / ≤2 | at brief vs §6.1 completed-region budget (South finished across C4–C5) |
+| C5 | South | 1 main (Ashkar remnant) | Aegis Bloom (AB-1) | ≤80 / ≤2 / ≤1 / ≤2 | at brief; South POI total 32–47 by C5 close |
+| C6 | East debut | 1 main (Drowned Counterweight) | Stoneheart Guard + Stormstep (AB-1, unstacking spec owed) | ≤100 / ≤2 / ≤1 / ≤2 | at brief (East finished across C6 + C10 return) |
+| C7 | North debut | 1 main (Morvain) | Frostveil (AB-1) | ≤100 / ≤2 / ≤1 / ≤2 | at brief (North finished across C7–C8) |
+| C8 | North shore | 0 boss — Echo trial (fixed) | Tidebound Recall + 3 ultimates (CF-5/AB-1) | ≤80 / ≤2 / ≤1 / ≤2 | at brief; Arc II continuity save Ch.1–8 |
+| C9 | West/church lands revisit | 1 main (Corvin, lives) | — | ≤40 revisit / ≤2 / ≤1 / ≤2 | at brief; revisit density raised, area not (§6.1) |
+| C10 | East return | 1 main (Ashkar) | — | ≤40 revisit / ≤2 / ≤1 / ≤2 | at brief |
+| C11 | Center debut | 1 main (Thalor) | free-choice verbs (playable, counted at brief) | ≤100 / ≤2 / ≤1 / ≤2 | at brief; hardest streaming/perf scope |
+| C12 | Center finale | 1 main (Aevon's corpse) | powers lost (fixed) | ≤100 finale / **0** enemy fam. / **0** side quests / ≤2 | at brief; full-story carried-save completion |
+
+Whole-game ceilings behind the table: 5 regions, ≤4 settlements and
+3 sanctuaries per region, 24 enemy families, ≤11 main + 5 optional
+bosses, 10 side quests. A chapter brief that needs more than its
+ceiling is a cut-plan conversation before production, not after.
 
 ### Arc I — Awakening (Chapters 1–4)
 
-#### C1 — Chapter 1 — Ashes of the West (West)
+#### C1 — Chapter 1 — Ashes of the West (West, first open region) — IN PRODUCTION, gate not passed
 
-- **Player goal:** wake, meet Nia/Maren, first sanctuary, Dawnbrand.
-- **Boss:** corrupted battlefield remnant. **Ability:** Dual Blades form + Dawnbrand Arc (gdd §27; Gate 1A scope unchanged, placeholder form art only).
-- **Story beat:** Nia names her; Alba first meal; recipe want begins.
-- **Acceptance:** 1A-Greybox playable proof first (seamless slice; camera follow/clipping/sorting proven; placeholder allowed, labelled), then 1A-Production (production art/audio, POCO verdict); Nia/Alba/Maren voice cards pass blind test before dialogue authoring; C1 passes only at 1A-Production.
+- **Player can:** wake, meet Nia/Maren, establish first sanctuary,
+  unlock Dawnbrand, then freely explore West and finish the Remnant
+  main quest and Briarford meal.
+- **Boss/form:** corrupted battlefield remnant; Dual Blades +
+  Dawnbrand Arc only (CF-1).
+- **Acceptance:** §5 queue cleared; G1A-G then G1A-P checklists all
+  pass with evidence; Nia/Alba/Maren voice cards pass blind test;
+  falsifiable open-region test (§4) passes on device. C1 passes only
+  at G1A-P.
 
-#### C2 — Chapter 2 — The Marble Ruin (West)
+#### C2 — Chapter 2 — The Marble Ruin (West / Aldenmere) — planned, OUTLINE-ONLY
 
-- **Player goal:** explore Aldenmere/villages, protect Nia.
-- **Boss:** Gate-Widow of Aldenmere (corrupted gate-warden statue; Cinder shields Nia from falling masonry). **Ability:** Sword form unlock + Cinder Halo (succeeds); form-switch/HUD wiring ticket CF-2 lands before/with C2.
-- **Story beat:** ordinary life; Nia's Briarford place.
-- **Acceptance:** Cinder shield readable, brief/local limit taught in play; inherited 1A-Production bar applies.
+- **Player can:** enter Aldenmere (diegetic lock opens by story),
+  explore its districts and West villages, protect Nia.
+- **Boss/form:** Gate-Widow of Aldenmere; Sword form + Cinder Halo
+  unlock (CF-3; CF-2 switching already landed headless, placeholder
+  art only — production form art and device feel owed here).
+- **Acceptance:** Cinder shield readable, brief/local limit taught in
+  play; Aldenmere settlement morphology (districts, street hierarchy,
+  landmark navigation) passes level QC; West streaming/scaling bands
+  re-proven at enlarged scope; inherited §8 bar.
 
-#### C3 — Chapter 3 — What the Dead Leave (West)
+#### C3 — Chapter 3 — What the Dead Leave (West) — planned, OUTLINE-ONLY
 
-- **Player goal:** scouts, cleanse sanctuary, survive dragon-like monster.
-- **Boss:** Ashwing, corrupted grave-wyvern (Nia dies shielding Elyra; survives, optional Ch.9-return boss). **Ability:** Corruption Severance (limit shown).
-- **Story beat:** Vey accusation doubted; Maren silent; entity notices.
-- **Acceptance:** Severance limit playable before death; accusation staging never confirms creator; inherited 1A-Production bar applies.
+- **Player can:** face church scouts, cleanse a corrupted sanctuary,
+  survive Ashwing; Nia dies shielding Elyra (canon; entity notices
+  Elyra as crystals destabilise).
+- **Boss/form:** Ashwing, corrupted grave-wyvern (survives; optional
+  Ch.9-return boss); Corruption Severance, limit shown.
+- **Acceptance:** Severance limit playable before the death; Vey
+  accusation staging never confirms creator; Maren silent; sanctuary
+  cleansing world-state persists through streaming/save; §8 bar.
 
-#### C4 — Chapter 4 — Kingdom of Dust (South)
+#### C4 — Chapter 4 — Kingdom of Dust (South debut) — planned, OUTLINE-ONLY
 
-- **Player goal:** cross badlands, beastfolk clans.
-- **Boss:** Thornmother (sever corruption tethers; she lives scarred). **Ability:** Scythe form unlock + Umbral Lance (ticket CF-4).
-- **Story beat:** Pip refusal; Maren leaves; soup attempt.
-- **Acceptance:** South side quests 2 only; Pip not Nia replacement in voice/art; inherited 1A-Production bar applies.
+- **Player can:** cross into South (≥2 border crossings), meet
+  beastfolk clans, explore South settlements/sanctuaries freely
+  within soft gating.
+- **Boss/form:** Thornmother (sever corruption tethers; she lives
+  scarred); Scythe form + Umbral Lance (CF-4).
+- **Acceptance:** South region brief → landform/anchors/routes/
+  districts/ecology → greybox → art gates pass; band scaling proven
+  across West↔South; Pip refusal, Maren leaves; Pip not a Nia
+  replacement in voice/art; South side quests ≤2; §8 bar.
 
 ### Arc II — Revelation (Chapters 5–8)
 
-#### C5 — Chapter 5 — The Ember Remnant (South)
+#### C5 — Chapter 5 — The Ember Remnant (South) — planned, OUTLINE-ONLY
 
-- **Player goal:** Ashkar remnant, stabilise corruption.
-- **Boss:** Ashkar remnant. **Ability:** Aegis Bloom.
-- **Story beat:** made to kill a god; Seraphine clue.
-- **Acceptance:** remnant never Ashkar himself; clue noticeable, deniable; inherited 1A-Production bar applies.
+- **Player can:** confront the Ashkar remnant, stabilise corruption.
+- **Boss/form:** Ashkar remnant; Aegis Bloom.
+- **Acceptance:** remnant never Ashkar himself; Seraphine clue
+  noticeable and deniable; "made to kill a god" beat without creator
+  confirmation; §8 bar.
 
-#### C6 — Chapter 6 — Fortresses of Stone (East)
+#### C6 — Chapter 6 — Fortresses of Stone (East debut) — planned, OUTLINE-ONLY
 
-- **Player goal:** fortresses, lifts, dragon sighting.
-- **Boss:** Drowned Counterweight (corrupted lift-engine; hold platform, then rift-wind gallery). **Ability:** Stoneheart Guard + Stormstep.
-- **Story beat:** Selene dead-drop; Maren unsent letter.
-- **Acceptance:** two unlocks spaced by play, not stacked cutscene; inherited 1A-Production bar applies.
+- **Player can:** explore East fortresses/lifts, sight a dragon.
+- **Boss/form:** Drowned Counterweight (corrupted lift-engine);
+  Stoneheart Guard + Stormstep (modifiers, not parry verbs).
+- **Acceptance:** two unlocks spaced by play, not stacked cutscene;
+  verticality/lift traversal collision+sorting proven; Selene
+  dead-drop and Maren's unsent letter staged within bounded
+  knowledge; §8 bar.
 
-#### C7 — Chapter 7 — The Frozen Archive (North)
+#### C7 — Chapter 7 — The Frozen Archive (North debut) — planned, OUTLINE-ONLY
 
-- **Player goal:** archive, thaw routes.
-- **Boss:** corrupted Morvain (killed, mercy). **Ability:** Frostveil.
-- **Story beat:** world reaction to first god death; missing page.
-- **Acceptance:** thaw/world-state change visible; church/elf/god reactions in barks/quests; inherited 1A-Production bar applies.
+- **Player can:** explore North archive, thaw routes, kill corrupted
+  Morvain (mercy) — first god death.
+- **Boss/form:** corrupted Morvain; Frostveil.
+- **Acceptance:** thaw/world-state change visible and persistent;
+  church/elf/god reactions in barks/quests as individuals, never
+  blocs; missing-page beat; East high-pass closure explained
+  diegetically; §8 bar.
 
-#### C8 — Chapter 8 — The Inland Sea / Eclipse Memory (North shore)
+#### C8 — Chapter 8 — The Inland Sea / Eclipse Memory (North shore) — planned, OUTLINE-ONLY
 
-- **Player goal:** Tide shrine, memory dive.
-- **Boss:** none by design — Echo of Aurelith memory trial. **Ability:** Tidebound Recall + Eclipse Requiem climax (all three form ultimates unlock, ticket CF-5).
-- **Story beat:** Aurelith fragment; Nia-voice mimicry refused.
-- **Acceptance:** Eclipse alone as climax; mimicry wrong in voice-card terms; inherited 1A-Production bar applies.
+- **Player can:** reach the Tide shrine, dive the memory, refuse the
+  Nia-voice mimicry.
+- **Boss/form:** none by design — Echo of Aurelith memory trial;
+  Tidebound Recall + Eclipse Requiem climax, all three form
+  ultimates unlock (CF-5, form DPS parity ±10%/60 s, no boss requires
+  a specific form).
+- **Acceptance:** Eclipse alone as climax; mimicry wrong in
+  voice-card terms; inland-sea crossing/streaming proven; §8 bar.
+  Arc II close = mid-game continuity save Ch.1–8 end-to-end.
 
 ### Arc III — Truth (Chapters 9–12)
 
-#### C9 — Chapter 9 — The Hollow Choir (West grave → church lands)
+#### C9 — Chapter 9 — The Hollow Choir (West grave → church lands) — planned, OUTLINE-ONLY
 
-- **Player goal:** grave choice, church stronghold.
-- **Boss:** Father Corvin (defeated, lives confined to waystation service; Vey refuses hunt order, becomes road-warden). **Ability:** —.
-- **Story beat:** name chosen again; Maren confession; Selene power; Seraphine recognised.
-- **Acceptance:** grave quiet beat separate from boss; Maren cause traceable to Ch.6–7 clues; inherited 1A-Production bar applies.
+- **Player can:** revisit West grave, enter church stronghold,
+  choose her name again.
+- **Boss/form:** Father Corvin (defeated, lives confined to
+  waystation service; Vey refuses hunt order, becomes road-warden).
+- **Acceptance:** grave quiet beat separate from boss; Maren
+  confession cause traceable to Ch.6–7 clues; Selene takes power;
+  Seraphine recognised by Elyra alone; revisit world-state (West
+  changed by absence) proven; §8 bar.
 
-#### C10 — Chapter 10 — The Dragon's Terms (East return)
+#### C10 — Chapter 10 — The Dragon's Terms (East return) — planned, OUTLINE-ONLY
 
-- **Player goal:** reopen pass, defend Emberstep/Karadun.
-- **Boss:** Ashkar (normal god, killed defending people). **Ability:** —.
-- **Story beat:** Nia-shape refused; forges colder, fear.
-- **Acceptance:** Ashkar open challenge, no chosen massacre; cold-forge world state; inherited 1A-Production bar applies.
+- **Player can:** reopen the high pass on dragon terms, defend
+  Emberstep/Karadun, kill Ashkar (normal god, defending people).
+- **Acceptance:** Ashkar open challenge, no chosen massacre;
+  cold-forge world state; Nia-shape refused; East revisit density/
+  scaling re-proven; §8 bar.
 
-#### C11 — Chapter 11 — Capital of Ruin (Center)
+#### C11 — Chapter 11 — Capital of Ruin (Center debut) — planned, OUTLINE-ONLY
 
-- **Player goal:** storm-rift gate, ruined capital.
-- **Boss:** corrupted Thalor (killed). **Ability:** —.
-- **Story beat:** Vexara refused; free choice earned.
-- **Acceptance:** free-choice verbs serve-then-open (cook/serve soup, eat, open Threnos gate herself), not cutscene/menu; inherited 1A-Production bar applies.
+- **Player can:** pass the storm-rift gate into ruined Threnos,
+  refuse Vexara, earn free choice.
+- **Boss/form:** corrupted Thalor (killed).
+- **Acceptance:** Center story-lock opens diegetically only here;
+  free-choice verbs playable (cook/serve soup, eat, open the Threnos
+  gate herself), not cutscene/menu; Center density/streaming/perf at
+  hardest scope; §8 bar.
 
-#### C12 — Chapter 12 — Corpse of God / Eclipsia (Center → epilogue)
+#### C12 — Chapter 12 — Corpse of God / Eclipsia (Center → epilogue) — planned, OUTLINE-ONLY
 
-- **Player goal:** refuse mimic, free Aevon, absorb, go home.
-- **Boss:** Aevon's corpse (entity-controlled). **Ability:** — (powers lost).
-- **Story beat:** creator revealed by Aevon; quiet meal/garden.
-- **Acceptance:** finale verbs playable in order; absorption cost visible; no travelling-alone epilogue; inherited 1A-Production bar applies.
+- **Player can:** refuse the mimic, free Aevon, absorb/destroy
+  corruption, lose powers/crystals, go home to a quiet life.
+- **Boss/form:** Aevon's corpse (entity-controlled); powers lost.
+- **Acceptance:** finale verbs playable in canon order (kill/free
+  Aevon → absorb/destroy → powers lost → quiet meal/garden);
+  creator revealed by Aevon only here; absorption cost visible; no
+  travelling-alone epilogue; full-story completion from carried
+  save; canon checklist sign-off; §8 bar. Finale asset cap 100,
+  0 new enemy families/side quests (§6).
 
-### Crystal forms tickets (gdd §27, Neonyne 2026-12-26)
+### Crystal-form tickets (gdd §27)
 
-Design: `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`.
-**Placeholder art only for forms** (Neonyne) until production form art
-passes the identity-sheet/turnaround gate; placeholder form art is
-labelled placeholder and never enters Final Assets.
+Placeholder art only for forms until production form art passes the
+identity-sheet/turnaround gate; placeholder form art is labelled and
+never enters Final Assets.
 
-- **CF-1 Gate 1A-Greybox — unchanged scope:** Dual Blades + Dawnbrand
-  Arc only (Ch.1). No Form button (hidden with one form), no Sword/
-  Scythe, no ultimates in 1A-Greybox or 1A-Production.
-- **CF-2 Form-switch / HUD wiring — DONE 2026-12-26** (landed ahead of
-  C2; headless/editor proof, placeholder form art only, no POCO/Play
-  feel proof; Gate 1A verdict unchanged):
-  Form button cycles unlocked forms; 0.35 s morph (21 ticks) cancelling
-  basic recovery only, no i-frames, 1.0 s switch cooldown; skill/ult
-  buttons show current form's kit; per-skill cooldowns persist/tick
-  across forms; shared ult gauge; ultimate locks form (HUD shows why);
-  save/load of unlocked forms + current form; tests for cooldown
-  persistence, morph cancel rules, ult lock. Placeholder form art only.
-- **CF-3 Sword form (C2):** Ember basic chain 90/100/140, Cinder Halo
-  (S1, existing beat/numbers), Emberfall Cleave + Forgeheart Aegis
-  unlock milestones in Arc I; first real form-switch teaching beat.
-- **CF-4 Scythe form (C4):** Void basic chain 110/120/170 wide arcs,
-  Umbral Lance (S1, existing beat/numbers), Reaper's Toll + Grave Orbit
-  milestones; mark/harvest loop acceptance vs Sword/Dual Blades parity.
-- **CF-5 Ultimate variants (C8):** Eclipse Requiem Twin Seraphim /
-  Cinder Sovereign / Pale Harvest (400% burst, 12 s +35% / 2× cooldown
-  speed, form locked, shard wings); form DPS parity ±10%/60 s check;
-  no boss requires a specific form.
+- **CF-1 (C1):** Dual Blades + Dawnbrand only; Form button hidden.
+- **CF-2 — DONE 2026-12-26** (headless/editor proof, placeholder art,
+  no device feel proof; recorded early-landing exception, §2.6):
+  form cycling, 0.35 s morph cancelling basic recovery only, no
+  i-frames, 1.0 s switch cooldown, per-skill cooldowns persist across
+  forms, shared ultimate gauge, ultimate locks form, save/load of
+  unlocked + current form.
+- **CF-3 (C2):** Sword/Ember chain + Cinder Halo, Emberfall Cleave,
+  Forgeheart Aegis; first real form-switch teaching beat.
+- **CF-4 (C4):** Scythe/Void chain + Umbral Lance, Reaper's Toll,
+  Grave Orbit; mark/harvest parity vs other forms.
+- **CF-5 (C8):** ultimate variants (Twin Seraphim / Cinder Sovereign
+  / Pale Harvest); parity and no-required-form checks above.
 
-## Later phases (HISTORY — superseded sequencing, requirements retained)
+### Ability-unlock spec tickets vs §27 (AB-1/AB-2)
 
-> Demoted 2026-12-26 (next-gate docs cleanup): Phase 2–9 arc gates are
-> **not** the roadmap anymore — C1–C12 chapter gates above are. This
-> section is kept only so its content/acceptance requirements
-> (progression, art/audio completion, release plumbing, post-launch)
-> are not lost; fold each requirement into the chapter gate that
-> needs it. **§29 supersession:** every open-world requirement below
-> is retired as design scope — read it only as wide-linear
-> spine+branch area/streaming technique, never as open-world scope. Do not cite phase numbers as current sequencing,
-> and do not run this as a parallel plan.
+§27 fixes the form system (3 forms × basic chain + 3 skills +
+form-enhancing ultimate, Form button, no 4th skill button) and states
+the six major abilities (Severance Ch.3, Aegis Bloom Ch.5, Stoneheart
+Guard + Stormstep Ch.6, Frostveil Ch.7, Tidebound Recall Ch.8) "stay
+as-is: combo-route/passive additions, not form skills". That is a
+canon statement, not a spec: trigger, resource, HUD, form interaction
+and teaching beat for each ability are currently unspecified, and
+§27.2 leaves Skill 2/3 unlock nodes to a progression ticket that does
+not exist yet. Two tickets close this before the chapters that need
+them (paper/spec work may run ahead per §2.5; implementation waits
+for its chapter):
 
-- **Phase 2 — Wide-linear region foundation (historical name: open-world foundation, superseded by gdd §29):** five-region Exodus-ring
-  data/geography (West proven first): ring capitals/settlements as settled
-  data (Kharum Gathering a seasonal capital-equivalent, never a permanent
-  capital; Threnos unclaimed), four spoke roads + ring road with authored
-  broken/corrupted/tolled/guarded stretches, shortcuts/dangerous routes,
-  story region unlocks, fragment map, species/settlement data as
-  concentrations with rooted minorities and no exclusive territories,
-  church sanctuary network/corrupted cleansing/fast travel, individual
-  god-stance data with no Protector/Purist bloc state, blame-myth lore
-  flagged believed-but-false, procedural handcrafted-room dungeons,
-  optional bosses, enemy ecology/analysis/bestiary/rare variants,
-  world-state save/migration. Addressables: superseded by Framework V2 framework (persistent base + Addressables cells; loader proof subset done 2026-12-26, remainder unproven — see STATE digest).
-  **Gate 2:** unaided POCO route discover → cleanse sanctuary → fast travel →
-  dungeon → death loses dungeon progress → sanctuary; locked region truly
-  unreachable; map/bestiary locations correct; rares ~5% unmarked and absent
-  from shallow dungeon levels; optional-boss warning/scaling; streaming
-  FPS/thermal soak; no soft-locks or respawn violations; data validation
-  rejects exclusive territories, bloc state, Kharum-as-permanent-capital,
-  and myth-as-trait encodings. Phase 2
-  acceptance additions (adapted in original wording from
-  `gamedev-skills-review/repo` commit `2edd54a`, Apache-2.0:
-  `game-ai`, `save-systems`, `performance-optimization`): enemy AI
-  layer split proven in story areas/branches — perception blackboard,
-  last-known/search (no through-wall omniscience), stuck test passing
-  in every region/dungeon profile (progress-or-repath, never stuck
-  forever), transition-flicker log clean, pathing respects the same
-  footprints as the player with no corner-cutting; world-state save
-  corpus loads through the migration chain (one real save per shipped
-  version, unknown IDs preserved, autosave never clobbering manual
-  saves); streaming route profiled CPU-vs-GPU with the performance
-  acceptance above at region scale, not only in the first area.
-- **Phase 3 — Progression:** levels/XP sources, Offensive/Defensive/Mobility
-  trees with combo links and sanctuary-only resets, crystal upgrades/
-  materials, memories/major abilities, ultimate separate upgrades, visible
-  crystal/body damage and repair loop, tutorials/challenges for combos,
-  analysis, rares, dodge/counter, sanctuaries. **Gate 3:** full sanctuary →
-  explore/dungeon → rewards → progression → sanctuary loop on POCO; adding a
-  skill/element/combo/ability is data-only; fixed elements/reset restriction
-  cannot be bypassed.
-- **Phase 4 — Arc I Awakening (Ch.1–4):** fixed story content from
-  gdd §23–§24 / §22.6 outline beats, West expansion around ruined
-  Aldenmere and its settlements (Briarford/Millow/Veywatch Post), South
-  Ch.4 (Pip refusal, Maren leaves), girl/healer canon beats, corrupted
-  sanctuary, enemy/boss families, fixed skill/memory grants, optional
-  dungeons/bosses without main-story gating. The Exodus is revealed
-  progressively (ring-peoples battlefield, church waystations), never as
-  an early dump and never confirming Elyra's creator; Ch.3 Vey is an
-  accusation Elyra can doubt, not confirmation (§23.1). **Gate 4:**
-  Ch.1–4 end-to-end POCO playthrough, pacing/balance verdict, no
-  branching/invented lore/soft-locks.
-- **Phase 5 — Arc II Revelation (Ch.5–8):** divine history investigation
-  around the ring (South Ch.5 Ember Remnant/Aegis, East Ch.6 fortresses/
-  Stoneheart/Stormstep/Selene dead-drop, North Ch.7 Frozen Archive/
-  corrupted Morvain killed, Inland Sea Ch.8 Tidebound + Eclipse climax
-  alone), Exodus songs, guild memory, archive records, further
-  story-unlocked regions, remnants/relics/memories, deeper optional
-  content, mid-game balance. Selene/Corvin knowledge stays bounded
-  (§23.2); no church-leader boss or successor-ally payoff in this phase
-  (that is Ch.9, Phase 6). Gods are met as
-  scattered individuals with their own stances (Q29/Q31/Q32) and the
-  church's protect/hunt/use split mirrors their fragmentation;
-  Protector/Purist philosophies are never simplified to good vs evil or
-  written as unified blocs, and regions visibly change after cleansing
-  and god deaths (e.g. colder forges after Ashkar, Q33/Q34).
-  **Gate 5:** Ch.1–8 continuity save end-to-end, revelation/pacing verdict,
-  FPS/thermal soak at mid-game density.
-- **Phase 6 — Arc III Truth (Ch.9–12) and ending:** West grave + church
-  lands Ch.9 (name chosen again, Maren confession, Corvin boss, Selene
-  power, Seraphine recognised by Elyra alone), East return Ch.10 via the
-  dragon-terms-reopened high pass (route: gdd §24.8; Ashkar open
-  challenge, killed defending people, no chosen massacre), Center/
-  divine capital Ch.11–12 (corrupted Thalor Ch.11, free choice),
-  final memories/elements, hardest optional content, entity-controlled
-  Supreme God corpse final boss, choice to kill to protect the world (never
-  obedience; Aevon-as-creator revealed only in the finale, by Aevon), corruption absorbed/destroyed, entity
-  pushed back, powers/crystals lost, quiet epilogue keeping Elyra's name, no
-  post-credits. The return to Threnos is a memorial and garden — mixed
-  families in the ruins, roads/bridges repaired, ring capitals remaining,
-  no single race claiming the Center and no empire restored. **Gate 6:** Ch.9–12 + ending from carried save,
-  full-story completion (working outline Ch.9–12; chapter count is not a hard limit — Neonyne, 2026-12-26), canon checklist sign-off.
-- **Phase 7 — Art/audio/UI completion:** remaining regions/characters/enemies/
-  bosses/VFX/audio/UI/accessibility, concept-first per batch, per-character
-  and cross-cast consistency, white/light/dark/battlefield QA, Final Assets
-  Space upkeep (Space frozen/history until new V2 finals exist — see STATE digest). Exodus/gods art follows doc 04: shared Threnos root with
-  regional divergence, mixed populations in every region, no
-  Protector/Purist team colours or bloc iconography, Kharum with no
-  permanent-capital architecture. **Gate 7:** phone-size
-  readability/silhouette/telegraph and performance evidence across
-  representative content. Phase 7
-  acceptance additions (adapted in original wording from
-  `gamedev-skills-review/repo` commit `2edd54a`, Apache-2.0:
-  `create-game-assets`, `audio-design`, `input-systems`): every
-  production asset has a complete manifest record (identity/technical/
-  visual locks/source-licence-provenance/verification fields, doc 04)
-  with measured QA (size/alpha/colour checks + contact sheet beside
-  native-size capture) — no manifest, no production status; audio
-  passes the audio acceptance above across representative regions/
-  bosses, not only the first area; accessibility verified on POCO
-  including ≥4.5:1 text contrast (doc 03), binding audit clean
-  (doc 05), and the defaults Neonyne decided in doc 07 item 9.
-- **Phase 8 — Release plumbing:** versioning, save migration, small pack/
-  delta updater with exact sizes and consent, licence/secret audit, rollback/
-  fix-forward, store/release preparation. **Gate 8:** updater proven end to
-  end on POCO without routine whole-APK download; publish only on explicit go.
-- **Phase 9 — Post-launch:** fixes/approved additions only after Gate 8;
-  powers never return, no post-credits retcon, entity return remains
-  unresolved unless Neonyne decides, side camera only on explicit go.
+- **AB-1 — Major-ability spec (before C3 production; one spec sheet
+  per ability, 6/6):** exact trigger/input (no new button — combo
+  route, dash modifier, perfect-play proc, or sanctuary/world verb),
+  element and corruption interaction, cooldown/resource (never a
+  fourth resource without a decision), behaviour during form morph
+  (0.35 s), switch cooldown and ultimate form-lock, HUD/telegraph
+  presentation, skill-tree nodes that may modify it (never change
+  element, never gate story), save flags, teaching beat
+  (teach→develop→twist→combine) and its canon limit made playable
+  (e.g. Severance cannot purge full corruption — shown before Nia's
+  death, not explained after). Unstacking is specified, not assumed:
+  C6's two abilities are spaced by play with separate teaching beats;
+  C8 Tidebound + three ultimates is the climax stack and must prove
+  form DPS parity ±10%/60 s and no-required-form with Tidebound
+  active. Acceptance: 6 spec sheets reviewed against §27 invariants
+  by an independent checker; any ability needing a new button,
+  element swap or parry verb is a canon decision for Neonyne, not a
+  spec choice.
+- **AB-2 — Form Skill 2/3 progression spec (before C2 production):**
+  exact crystal-upgrade/tree milestones unlocking Skill 2 and Skill 3
+  for each form (6 unlocks), costs, respec rule, and proof that no
+  node gates story progress on rare/optional drops and no boss
+  requires a Skill 2/3 the player may not have. Dual Blades Skill 2/3
+  timing inside C1/C2 is stated explicitly so C1 balance is not tuned
+  around skills the player does not own.
 
-Each chapter gate (C1–C12) inherits the 1A-Production acceptance bar
-(each chapter greybox-first internally, placeholder labelled, but the
-gate verdict is production + POCO): fresh-save playthrough of its slice,
-immutable elements, independent resources, clean compile and autotest,
-phone-size production screenshots, installable APK, production art/audio
-with no placeholder shipped, POCO FPS/thermal/touch/readability evidence
-and Neonyne's verdict, and documented known issues.
+## 8. Cross-discipline acceptance and evidence matrix (every chapter gate)
 
-## Scope discipline
+A gate does not pass because the project compiles, an autotest is
+green, or a screenshot looks right alone. Evidence states what was
+checked, on what build/revision, and where (editor, headless, POCO).
+Skipped/blocked = not proven, listed with reason and denominator.
 
-The full game spans five regions. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.** The current demo gate
-is only the small Western slice, judged as 1A-Greybox (playable proof,
-placeholder allowed) then 1A-Production (production art/audio, POCO
-verdict); do not scale content on a greybox pass alone. Do not expand demo scope to all regions or
-chapters, do not confuse full-game GDD scope with current-gate scope, and do
-not build side-camera content. Free assets/packages only, with licence and
-provenance recorded; Asset Store restricted files stay out of the repo;
-approved packages/DOTween are presentation/implementation help only and own
-no gameplay rules.
+**Gate risk-scaling.** Every chapter gate is fully-made: production
+art/audio, placeholder inventory zero in shipped scope, frozen truth
+gate green, device proof, Neonyne verdict. What scales with risk is
+evidence breadth — how much must be re-proven — never that bar.
+Tier is assigned in the chapter denominator brief (§2.8) and can only
+be raised, not lowered, once production starts.
 
-## Rework applied (Neonyne approved 2026-12-26)
+| Tier | Applies to | Evidence breadth |
+|---|---|---|
+| **A — debut / finale / new system** | Region debuts (C4/C6/C7/C11), finale C12, first form/ability of a kind (C2 switch teaching, C3 Severance, C8 ultimates), streaming scale-up, save-schema change | Full matrix below; full capture matrix; uncoached probe; 15–20 min thermal soak on worst-case route; lower-tier spot check (Q-13) once profile exists; save-corpus full run |
+| **B — continuation** | Same-region chapters (C3/C5/C8), ability addition without new system | Full matrix for changed areas; regression subset for unchanged (truth gate + corpus + seam sweep still full); soak on chapter worst-case route; cast side-by-side for new/changed characters only |
+| **C — revisit** | C9/C10 revisits, no new region/system | Changed-area matrix + world-state/revisit proof; truth gate, corpus, placeholder-zero and device soak still full; capture matrix limited to changed areas |
 
-Proposal `~/workspace/ruinlight-design/rework-proposal/PROPOSAL.md` is now
-applied direction. Keep game/canon/story/Elyra locked; re-sequence build:
-R0 resume audit -> R1 Gate 1A-Greybox -> 1A-Production -> R2 thin streaming slice -> C1-C12 chapter
-gates (not arc gates), region packs just-in-time, dialogue one arc ahead
-(undrafted until Neonyne says), APK proof every gate, greybox/camera/
-collision/sorting contracts before art, validators before APK. Framework:
-3 layers (pure-C# rules/presentation/validated data), persistent base +
-Addressables cells cut from authored greybox, dedicated camera rig,
-foot-box collision + foot-Y sorting. Apps one-per-job (detail/versions/
-licences/paths: `~/workspace/tools/APPS.md`): LibreSprite sprites,
-pure-2D 256 PPU pixel art (Sculta/Blender not the production pipeline; Blender optional spatial reference only), Tiled maps (LDtk cut), Inkscape
-icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer,
-oxipng lossless PNG shrink, Git LFS large binaries. Added 2026-12-26 and
-wired into the workflow (Neonyne): inklecate Ink compile gate before Unity
-import (compiler readiness only — no dialogue drafting until Neonyne says),
-gitleaks secret audit before every GitHub push, scrcpy POCO mirror/record
-for playtest evidence (separate from FPS/thermal verdict runs), spright
-QA/web/external atlas sheets only (Unity SpriteAtlas stays in-engine),
-astcenc ASTC encode/QA for non-pixel textures only unless a ticket proves
-otherwise on device, jsfxr deterministic SFX synth (record seed+params,
-clean in Audacity/ffmpeg), uv/uvx agent Python scripts on demand.
-Cut/park: scatter-as-design, invisible walls, URP/DOTS/DI/NavMesh/FMOD
-(ticket+go), multiplayer/live-ops, Play/press spend until channel chosen,
-optional content cap 1/arc until C8. Building authorisation is as in
-the STATE digest (Framework V2 building authorised under coordinator
-tickets; the pre-V2 "building stopped" is superseded history);
-publish/APK explicit go each time. Outline decision: selective 1px dark-plum outline
-wins (2px chunk grid rejected for outline; chunky clusters still allowed).
-No-parry: Stoneheart/Frostveil are modifiers, not parry/perfect-dodge verbs.
+**Never scaled at any tier:** telegraph shape truth and readability,
+save integrity + corpus, canon/reveal-order checks, placeholder-zero,
+art consistency for anything shipped, 120 FPS/60 Hz device verdict,
+accessibility floors, Neonyne playtest verdict, NOT RUN ≠ PASS.
+A Tier C gate that fails a never-scaled item fails exactly as hard
+as Tier A. Risk-scaling exists so revisit chapters do not re-prove
+unchanged systems at debut cost — it is not a discount on quality,
+and quoting a Tier C pass as debut-grade proof is a false claim.
+
+| Area | Minimum evidence |
+|---|---|
+| Gameplay | Spec reference, reproducible playthrough, input edge cases (buffering, cancel windows, death loop) |
+| Combat | Telegraph shape truth incl. Signature sheet (Q-9) + readability at phone size/grayscale, hit/interruption behaviour, cooldown/resource independence, ability-vs-§27 spec compliance (AB-1/AB-2) |
+| Open world | Route-graph reachability/soft-lock/one-way-return, POI tier counts vs §6.1 + meaningful-POI dead-time coverage (micros excluded), guidance unaided (marker off), band-scaling spot checks, border register + crossings ≥2/region border (Q-8), sanctuary network + fast-travel rules, delta persistence through unload/reload/fast travel, Addressables seam proof on Android (Q-12) at Tier A |
+| Narrative | Canon label + source per beat, quest-state re-entry/skip/save-load review, out-of-order arrival tolerance, no early creator/trapped-consciousness confirmation, blame myths never truth, gods/church never unified blocs |
+| Art | In-camera capture (not just asset file), import settings (256 PPU, point/no compression, foot pivot), per-character + cross-cast consistency, white/light/dark/battlefield presentation, manifest + licence/provenance per asset |
+| Animation/VFX | Timing/readability in motion, sorting/occlusion, reduced shake/flash/VFX reviewed |
+| Enemy/boss | State/phase coverage, telegraphs + recovery windows, arena bounds, exploit/soft-lock checks, scaling behaviour, AI perception/search/stuck tests (no through-wall omniscience) |
+| Level | Metrics from real controller, greybox proven before art, navigation/collision/sorting walk-tests, traversal + encounter playthrough, uncoached playtest diary; a validator proves only what it checks |
+| UI | Resolution/safe-area/punch-hole, touch + keyboard routes, accessibility checklist, empty/error states, journal/marker-toggle behaviour |
+| Save | Save suite below; Q-14 versioned corpus through migration chain green in CI; autosave never clobbers manual saves |
+| Architecture | Dependencies/lifecycle/ownership reviewed (design in doc 05); findings resolved or waived on record |
+| Build | Reproducible build from clean frozen state, version/identity + checksum, smoke test on target; Q-11 residency budget + Q-10 ASTC decision evidenced; lower-tier claim labelled per Q-13 |
+| Release | §9 checklist incl. Neonyne's explicit publish/APK go for that build |
+
+**Test separation** — lightest test that proves the claim: static/
+editor (structure only) → EditMode (pure rules) → PlayMode (movement,
+combat, quest, persistence, same outcomes at 30/60/120 FPS) → manual/
+visual (readability, sorting, comprehension) → device (touch, safe
+area, sustained FPS/thermal, battery, load/streaming). Record build,
+revision, environment, pass/fail/skipped counts, reproduction steps,
+captures where visual.
+
+**Save acceptance** (all must behave safely — no crash, no silent
+wipe, no soft-lock): fresh profile; overwrite asks first; interrupted
+mid-save/mid-load leaves old or new intact; missing file = "no save";
+old schema migrates or is refused with a clear message; unknown IDs
+preserved/set aside safely; corrupt save detected, player told,
+backup actually restores; story/crystal/bestiary progress kept
+through death holds after recovery.
+
+**Performance acceptance** (device evidence; headless numbers gate
+regressions only): repeatable worst-case route (sanctuary →
+exploration → multi-enemy combat → combo/ultimate → boss, plus
+streaming seam crossings at region scale) in a release-like build on
+the POCO; frame time ms median/p95/worst, not FPS alone; CPU-vs-GPU
+triage before fixing; ≥3 runs, sub-spread changes are noise; budgets
+120 FPS render (8.33 ms) + 60 Hz sim, tick/draw-call/particle/
+allocation budgets from doc 05, ~0 B/frame steady-state GC in combat,
+20–30% thermal headroom; cold-run first-use hitches checked; 15–20
+min thermal soak, first vs last minute, ladder steps/render scale/
+temperature/battery logged. Sustained miss after the ladder = gate
+failure, never a silent retarget. Simulation, input buffering,
+interpolation and telegraph clarity never degrade for render scale.
+
+**Audio acceptance** (production chapters): every source routed to a
+named mixer group, none bypassing sliders; slider→dB + mute-at-zero
+verified; ducking never overwrites player setting or pumps; loudness
+measured over a representative session against the target Neonyne
+approves (§11; proposal ≈−18 LUFS integrated, true peak ≤−1 dBTP);
+no clipping at busiest moment, loop seams click-free; repeated SFX
+vary with capped polyphony; rare variants unmarked, no sting;
+telegraph cues audible with visual counterparts; adaptive music (to
+approved scope) switches on bar/phrase boundaries without threshold
+oscillation; listened to on POCO speaker + headphones. Unity built-in
+mixer only, no FMOD/Wwise.
+
+## 9. Release and device proof
+
+**Device proof (owed at G1A-P and every chapter gate; POCO X6 Pro 5G
+is the current test target, the game targets most mobiles):** fresh
+installable APK (ARM64/IL2CPP) built from the frozen, truth-gate-green
+tree — never a stale proof APK; version/build identity + SHA-256
+recorded; install + smoke launch; touch/HUD/safe-area verdict;
+15–20 min thermal soak in representative combat + streaming routes
+with sustained 120 FPS render / 60 Hz sim numbers (§8); texture
+residency measured within budget; audio speaker/headphone mix;
+Neonyne playtest verdict. Packaging proof (G1A-G) and device verdict
+(G1A-P) are different claims and are never substituted. **Claim
+language:** until Q-13 runs on a named lower-tier profile, device
+claims read "proven on POCO X6 Pro (POCO-class); most-mobiles /
+lower-tier NOT RUN" — in gate reports, release notes and status
+digests alike. REL-1 may not claim most-mobiles support on POCO
+evidence alone. Sending an
+APK anywhere needs Neonyne's explicit go for that build.
+
+**Milestone archive (GitHub new rules, commit 871c712):** local
+checkout authoritative; no routine fetch/push/PR. At a completed
+major milestone, after validation + redacted gitleaks and Neonyne's
+owner-go, mirror source + tag to `iNeonyne/Eclipsia` and upload the
+signed APK + SHA-256 to an unpublished draft release (pre-agreed
+archive, not a public release; source/docs milestones may mirror
+without an APK). Never force-push. Publishing the draft, releasing,
+or sending an APK outside the archive needs a separate explicit go.
+
+**Release gates:** `REL-1` first public build (only after C1 passes
+and Neonyne chooses channel/scope — channel not yet chosen; no
+Play/press spend until then); `REL-2` full-game release (after C12
+gate: versioning, save migration corpus, small pack/delta updater
+proven end-to-end on device with exact sizes + consent and no routine
+whole-APK download, licence/secret audit, rollback/fix-forward path,
+store/release preparation); post-launch fixes/approved additions
+only — powers never return, no post-credits retcon, entity return
+unresolved unless Neonyne decides, side camera only on explicit go.
+
+**Release checklist (any build leaving the workspace):** approved
+scope only; known issues honestly labelled incl. placeholders and
+anything not device-proven; greybox builds labelled greybox in name/
+notes/captures, production builds placeholder-zero; Android
+permissions minimal and justified, data collection/external services
+disclosed + approved before release; shipped strings checked with
+fallback behaviour; accessibility defaults as decided (§11) verified
+on device; credits complete, licences/provenance recorded, Asset
+Store restricted files out of the public repo, no secrets in repo or
+artifact; version + checksum recorded so the approved file is the
+released file; rollback path documented with save compatibility
+stated; Neonyne's explicit go for that build. Waivers: non-critical
+items only, explicit, reason + accepted risk recorded; never covers
+the publish go, canon guardrails, or calling untested work tested.
+
+## 10. Risks and pre-agreed cut triggers
+
+| Risk | Observable trigger | Pre-agreed response (cut breadth, never quality) |
+|---|---|---|
+| Ground/level quality loops (fix rounds repeat) | 3 fix rounds on same acceptance without independent PASS | Stop, re-read spec/assumptions; re-scope/split/scrap decision to Neonyne with what each round taught; shrink West dressing scope before touching layout truth |
+| Open-world density unaffordable | POI p90 dead time >45 s at production quality, or region asset forecast >100% cap | Shrink region area / merge subzones; demote minor POIs to micro-beats; never spread same content thinner |
+| Streaming/perf miss on device | Sustained FPS/thermal miss after quality ladder, seam hitches, residency over budget | Cut resident density/LOD distance, texture residency, VFX overdraw; smaller cells; never degrade sim/telegraphs, never silent FPS retarget |
+| Cast/art consistency failure | Side-by-side QC FAIL, canvas-cap density loss unfixable by split | Freeze new character batches; re-author from identity sheets; demote speaking NPCs to one-scene locals; cut optional cast before core cast |
+| Telegraph unfairness | Drawn ≠ strike shape, or unreadable at phone size/grayscale | Block encounter content on that telegraph; simplify attack set; never ship damage without readable telegraph |
+| Scope creep per chapter | Ledger >90% cap (warn) / >100% (stop) | §6 cut order: optional quests/bosses/sanctuaries first, reuse, merge; budget raise only by explicit decision with equal cuts |
+| Story/dialogue overrun | Dialogue drafting ahead of authorised chapter, reveal-order risk | Stop drafting; outline-only for later chapters; continuity check before integration |
+| Packaging surprise | APK build/install fails at gate time | Packaging proof is a G1A-G item, not a gate-day discovery; throwaway proof early each chapter |
+| Save/world-state corruption | Migration corpus or interrupted-save test fails | Block release; fix-forward + backup recovery before new content |
+| Licence/provenance gap | Asset/package without recorded licence, Asset Store files in repo | Remove from build/repo path, replace with free/CC0-fitting rework; security review before any mirror |
+| Velocity shortfall | Chapter gate evidence not closing at measured rate (today: 0 chapters closed, no basis at all — §1) | Re-plan chapter scope with MoSCoW cuts and stated basis; dates move, gates don't weaken; no replication discount assumed before it is measured at a region slice |
+| Anchor-heavy, field-empty region | Anchor+major share >35% of POIs, meaningful-POI cadence passes only because map is small, combat zones empty (West today: 47%, §6.1) | Add minor/micro field within §6.1 or shrink/relabel space (Q-8); never add anchors, markers or checklist micros past cap |
+| Ability stacking / §27 drift | Ability spec needs new button/element/parry, or C6/C8 unlocks stack without teaching space | AB-1/AB-2 spec gate before the chapter; unstack by play spacing; canon change goes to Neonyne, never smuggled in as spec |
+| Dialogue authorisation stall | C(n) dialogue not authorised at C(n−1) gate digest (§2.7) | Greybox/mechanics proceed, gate blocked-on-authorisation by name; no placeholder dialogue ships; ask again with scene counts, never draft ahead |
+| Residency/ASTC surprise | Q-11 budget cannot be met, or Q-10 trial shows ASTC damages pixel pages | Residency-by-need, atlas regrouping by co-use, density/LOD-distance cuts; uncompressed pages stay and content cuts pay for them — quality bar does not move |
+
+MoSCoW per chapter: **Must** = main-quest chain beats, boss/trial,
+form/ability unlock, region greybox→production, sanctuary network,
+save/streaming/perf/device proof. **Should** = side quests (≤ cap),
+optional sanctuary, settlement dressing depth. **Could** = optional
+boss, extra secrets/dungeons, cosmetic variants. **Won't (this
+chapter)** = next chapter's content (§2), out-of-scope list (§6).
+Should/Could items slip or cut on their triggers without a scope
+decision; Must cuts need Neonyne.
+
+## 11. Decisions for Neonyne (listed, not assumed)
+
+**ALL 15 DECIDED 2026-12-27** (record at end of this section).
+Items below keep their original framing as history; the decision
+record governs. Publish/spend still need Neonyne's explicit go.
+
+1. **Difficulty presets** — OPEN: proposal is presets + granular
+   assists, balance tuned at Standard, no hidden dynamic difficulty.
+   Until decided: single tuned difficulty, no preset UI, no claim of
+   difficulty options.
+2. **Package id** `com.eclipsia.game` — **DECIDED 2026-12-27
+   (Neonyne: "Sure")**. Locked as release identity; changing it
+   after any signed build breaks update continuity. Keystore §11.3.
+3. **Keystore** — create now or not yet; backup custody if created
+   (prepare-only until then; debug signing never ships).
+4. **Splash screen** pick (candidates made, not integrated); Icon B
+   is integrated, on-device launcher-mask check still owed.
+5. **Subtitle** "Ashes of the West" — keep as Chapter 1 title only,
+   game subtitle, or drop.
+6. **Menu music** — **DECIDED: Later (Neonyne, 2026-12-27)**;
+   listening verdict (free Asset Store pack fills the
+   gap but is very quiet; normalise + licence re-check owed) and
+   overall audio/accessibility defaults (sliders, ducking, loudness
+   target, shake/flash/aim-assist defaults — judged on POCO).
+7. **Unity Hub GUI sign-in step** — **DECIDED: No need (Neonyne,
+   2026-12-27)**; was needed to download remaining free
+   Asset Store items (Editor has no signed-in session; CLI sign-in
+   does not carry over). Agents-only rule means this account step is
+   Neonyne's; everything after it is agent work.
+8. **Elyra human-look / low-health robot reveal** — concept candidate
+   only, not integrated, not canon; canon/identity decision.
+9. **Input buffer confirmation** — implemented uniformly at 200 ms;
+    120 ms in older docs is stale. Recommendation: keep 200 ms;
+    confirm so docs/code lock to one number.
+10. **Opening/dialogue presentation details** for Gate 1A (intro
+    length, portrait+box vs in-world, sanctuary flow presentation,
+    boss phase design, Dawnbrand staging specifics) — judged from
+    G1A-G play, options prepared by coordinator.
+11. **Publish/APK go** — **DECIDED: "When I say" (Neonyne,
+    2026-12-27)** for any specific build, release channel
+    choice, and any spend — each time, explicitly; nothing in this
+    roadmap pre-authorises them.
+12. **C2 dialogue authorisation** — asked in the C1 gate-pass digest
+    per §2.7 (scene/trigger counts from outline); each later chapter
+    likewise at its predecessor's gate. Until asked and granted,
+    C2+ dialogue drafting is unauthorised.
+13. **Banner Road sanctuary** (§6.2): demote to shrine POI (default,
+    cap wins) or grandfather as C1's second sanctuary with C2/C3
+    repayment. Needed before G1A-G.
+14. **Lower-tier device floor** (Q-13): coordinator proposes a named
+    reference profile (SoC/GPU/RAM/refresh) for the most-mobiles
+    claim; Neonyne confirms the floor or accepts POCO-class-only
+    claims until REL-1.
+15. **West scale label** (§4.9/§6.1): confirm opening-subregion
+    labelling and C2–C3 region completion, or direct a larger C1 West
+    knowing it reopens cap ledger, POI budget and velocity basis.
+
+**Studio-delegated decisions (2026-12-27, Neonyne pressed "Let studio
+choose"; coordinator decided, recorded in Studio Live):** #1 difficulty
+presets + granular assists approved (Story/Standard/Relentless, tuned at
+Standard, no hidden dynamic difficulty, assists never lock story/rewards);
+#3 keystore not yet — create at first release-candidate/milestone-archive
+need, passwords via Secure Vault capture + second encrypted backup,
+debug signing never ships; #4 splash = dark landscape candidate,
+chapter-neutral, integration + launcher-mask check still owed; #5
+"Ashes of the West" is Chapter 1's title only, not the game subtitle;
+#8 human-look/low-health robot reveal rejected as canon — Elyra C
+mechanical identity always visible, low health read via crystals/HUD;
+#9 input buffer locked at 200 ms; #10 playable-immediately opening,
+portrait+box primary dialogue (in-world barks only), sanctuary rest menu;
+#12 C2 dialogue NOT authorised yet — ask again in the C1 gate-pass digest
+(§2.7), outline/voice-card paper work only until then; #13 Banner Road
+demoted to shrine POI (cap wins, no respawn/fast-travel node); #14
+lower-tier floor = Helio G99-class (Mali-G57 MC2, 6 GB, 120 Hz panel),
+claims stay POCO-class-only until Q-13 runs on that tier; #15 West
+confirmed as opening subregion, region completed across C2–C3.
+Publish/APK/spend, listening and device verdicts remain Neonyne's.
+**Neonyne decisions (2026-12-27):** #2 package id `com.eclipsia.game`
+("Sure", S2 applied); #6 menu music Later; #7 Unity Hub sign-in No
+need; #11 publish/APK go "When I say". With the studio-delegated
+#1/#3/#4/#5/#8/#9/#10/#12/#13/#14/#15 above, **all 15 §11 decisions
+are decided**; none is waiting.
+
+## 12. History (preserved; superseded items are tombstones, not current plan)
+
+- **Pre-restart era:** Ruinlight demo line (v0.1.0 published pre-canon
+  placeholder release; v0.1.1–v0.1.3 local only), 742 imported PNGs,
+  Final Assets Space 826 assets, Gradle packaging failure, building
+  stopped 2026-12-26. All superseded by the restart; old counts/paths
+  must not be cited as current.
+- **2026-12-26 restart:** Neonyne deleted all previously made assets
+  (recoverable trash), old project archived; fresh Framework V2 Unity
+  project at `~/workspace/Eclipsia`; game renamed Eclipsia; Elyra C
+  Battlefield Wanderer hood-off approved after v3 rejection; crystal
+  forms (§27) replaced the old loadout; Chapter 1 dialogue authorised
+  and drafted (Ink, 9 triggers); independent-QC final promotion
+  replaced Neonyne verdict gate; HD props promoted — strictly-final
+  0 → **10**, still the only finals; Gate 1A split G1A-G → G1A-P;
+  greybox/mechanics/combat/save/sanctuary/streaming code landed with
+  headless integrator proof (compile/self-tests/validators green at
+  merge freezes; editor captures only, no device verdict).
+- **2026-12-26 §29 (tombstone):** linear story with branches /
+  wide-linear areas. Superseded by §30 on 2026-12-27; spine+branch
+  wording is history. Its Chapter 1 beat order survives inside §30's
+  main-quest chain.
+- **Phase 2–9 arc gates (tombstone):** demoted 2026-12-26; sequencing
+  is C1–C12 chapter gates. Their requirements (progression, art/audio
+  completion, release plumbing, post-launch) survive folded into
+  §7–§9; phase numbers must not be cited as current sequencing.
+- **2026-12-27:** open-world pivot §30 (soft gating delegated to
+  Muse; regional-band scaling, sanctuary-to-sanctuary free fast
+  travel, optional marker toggle, dense compact continent decided by
+  Neonyne); Icon B integrated; Unity licence fixed/active; ground
+  overhaul candidate integrated then FAILED independent review;
+  building stopped during ground fix round 2 (partial edits possible,
+  tree unfrozen/known RED), then resumed the same day ("start
+  studio") with the Q-0 resume audit first in queue; GitHub local-first archive rules
+  (871c712) replaced hourly/manual uploads; chapter-by-chapter
+  production rule recorded (§2). Gate 1A status unchanged throughout:
+  **not passed**.
+- **2026-12-27 roadmap revision (critic SEND BACK):** Q-8 West-opening
+  ticket, Q-9–Q-14 missing tickets, adopted POI/anchor budgets
+  reconciled to West's counted 17 POIs (§6.1), counted C1 cap ledger
+  with grandfather-or-cut dispositions (§6.2), C2–C12 labelled
+  outline-only with known denominators tabled (§7), velocity honesty
+  (0 chapters closed, no dates/replication discount, §1), AB-1/AB-2
+  ability-vs-§27 spec tickets, dialogue-authorisation timing (§2.7),
+  gate risk-scaling with never-scaled bar (§8). Chapter-by-chapter
+  production and the fully-made quality bar unchanged; Gate 1A still
+  **not passed**.
+- **2026-12-27 cycle-2 docs-truth revision (continuous studio):**
+  Q-0 done (`d17bde29`); Q-1 RED (validators 95/5/4, benchmark
+  30/4/11); Gate 1A 0/2 and strictly-final 10 unchanged; ground
+  fix-2 220+129; **all 15 §11 decisions decided** (S2 package id
+  `com.eclipsia.game` DECIDED — Neonyne "Sure" — now applied, no
+  longer held; menu music Later and Unity Hub No need and publish
+  "When I say" per Neonyne; rest studio-delegated); Q-10
+  in_review NOT locked (ASTC 6×6 cast FAIL), Q-11 in_review 149.1
+  FAIL, Q-12 FAIL 4/16, Q-14 in_review 44-case merged corpus of
+  record (manifest `8f207365…`, corpusVersion 2, candidate/NOT gate
+  evidence, seeding/C#/device NOT RUN, D4 owed); ETA estimate ~4–8
+  more cycles (basis in STATE). Nothing upgraded to PASS/locked/final.
+- **Apps pipeline (current):** LibreSprite sprites (pure 2D, 256 PPU),
+  Tiled maps (LDtk cut), Inkscape icons, LMMS music, Audacity clean,
+  ffmpeg capture, PIL validator/packer only; Sculta/Blender not the
+  production pipeline (Blender optional spatial reference, never
+  renders production sprites); 48/128 PPU assets are legacy migration
+  inputs, never blindly upscaled. Paths/gotchas: `~/workspace/tools/APPS.md`.
+  Free assets/packages only (DOTween the approved exception);
+  CC0 only if it fits theme, recoloured/reworked.

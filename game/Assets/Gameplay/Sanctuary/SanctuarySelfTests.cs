@@ -22,6 +22,8 @@ namespace Eclipsia.Gameplay.Sanctuary
             SaveSyncRoundTrip(failures);
             UnknownIdsAreSafe(failures);
             RestCanHoldRespawn(failures);
+            // OW-3 presentation model + refusal matrix + held travel.
+            failures.AddRange(SanctuaryTravelSelfTests.RunAll());
             return failures;
         }
 

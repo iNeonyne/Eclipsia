@@ -15,7 +15,7 @@ All production visuals are directly authored 2D isometric pixel art. No 3D runti
 - **References (load selectively):** routing table below; `../SKILL_ROUTING.md`.
 
 Eclipsia (named by Neonyne 2026-12-26, formerly Ruinlight) is a
-dark-fantasy pixel action RPG in **Unity + C#** for most mobiles (120 FPS target; Neonyne's current phone is only the optimisation/test target).
+dark-fantasy pixel action RPG in **Unity + C#** for most mobiles (120 FPS target; Neonyne's current phone, POCO X6 Pro 5G, is only the optimisation/test target — never call it the platform, and lower-tier claims stay unproven until a named lower-tier device is tested).
 Use this skill for every Eclipsia ticket: design, lore/story/dialogue,
 characters, pixel art/sprites, levels/maps, combat/skills/balance,
 Unity C# code, shaders/VFX, UI, audio, cutscenes, weather/atmosphere,
@@ -39,7 +39,7 @@ file before acting; never work from this summary or memory alone.
 
 - **Placeholder:** test-only, labelled, inventory-tracked; no new placeholders (Neonyne 2026-12-26) except explicitly authorised greybox/form tests.
 - **Candidate / production candidate:** integrated, independent-QC-pending (consistency/QC/playtest, device where applicable). **Production:** approved direction, integrated. **Final:** independent QC pass per the promotion rule below; only final assets enter Final Assets. Strictly-final count is recorded in docs/PROGRESS, not assumed here.
-- **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; POCO proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
+- **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; device proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
 - **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting a Neonyne canon/identity decision (not an asset-final verdict).
 
 ## Fast route (read first, 10 seconds)
@@ -86,9 +86,9 @@ canon from memory or from this skill.
 
 **Current gate: Gate 1A, split 2026-12-26.** 1A-Greybox: playable
 Western Awakening Battlefield opening of Chapter 1, Ashes of the West,
-placeholder art allowed with a placeholder inventory, no production/POCO
+placeholder art allowed with a placeholder inventory, no production/device
 claims. 1A-Production: production art/audio, placeholder inventory zero,
-POCO thermal/touch/playtest verdict — Gate 1A/C1 passes only there. All
+device thermal/touch/playtest verdict — Gate 1A/C1 passes only there. All
 pre-restart asset collections were deleted by Neonyne (recoverable
 trash); never restore, reuse or present them, or the old Final Assets
 catalog, as current. New final/production assets go in the Eclipsia Final
@@ -233,7 +233,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   monetisation/dark patterns without Neonyne's explicit decision.
 - **200 ms input buffering** (timestamped, consumed on simulation
   ticks, buffered during hitstop) into a **60 Hz combat simulation**,
-  **120 FPS render** on the POCO, judged after a 15–20 minute thermal
+  **120 FPS render** on the current test device, judged after a 15–20 minute thermal
   soak in representative combat. Dynamic resolution/quality protect
   the render target; simulation, input buffering, interpolation and
   telegraph clarity never degrade. Numbers live in `design-specs.md`
@@ -256,6 +256,14 @@ Caps are hard, except chapter count, which Neonyne set as not a hard limit (2026
 
 Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets). Process rules are owned by `game_making_workflow`; this file holds only Eclipsia deltas (Gate 1A acceptance, save rules, app routing).
 
+## Quality apps: Krita, oxipng, SoX (Neonyne approved 2026-12-27)
+
+Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before use; never claim a tool ran without its output.
+
+- **Krita 5.3.5 (concept/paintover only):** colour scripts and genuinely different concepts before pixel work; output is never a production sprite — approved concepts re-authored at 256 PPU in LibreSprite, labelled concept/paintover.
+- **oxipng (lossless PNG, installed `~/workspace/tools/bin/oxipng`, 10.2.1 per APPS.md):** run on finished sprite/atlas/UI PNGs after packing, before Unity import/APK sizing claims. Lossless only — no pngquant/lossy quantize on pixel art (palette/alpha damage). Record before/after bytes; if a file grows or alpha/palette checks change, revert that file and report it. Smaller PNG ≠ smaller residency: texture memory is dimensions/format, not file size.
+- **SoX 14.4.2 (batch audio):** scriptable trim/convert/level where Audacity GUI does not scale; −18 LUFS ±2, −1 dBTP measured, source copy kept, command logged, listening + phone-speaker verdict still required.
+
 ## Ticket checklist
 
 - [ ] Scope-budget ledger vs caps (over cap = cut plan first); canon
@@ -270,7 +278,7 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
       `design-specs.md` or justified; level/VFX metrics; tree node jobs,
       caps, schema, validation, respec rule.
 - [ ] Perf: 120 FPS + 60 Hz sim, latency, draw calls, pools, atlases,
-      overdraw, resolution ladder, POCO thermal soak; Unity + C# at
+      overdraw, resolution ladder, device thermal soak; Unity + C# at
       `~/workspace/Eclipsia`, no Godot production dependency.
 - [ ] Evidence: compile, QA/autotest, packaging proof, phone-size
       screenshot/video, FPS where claimed; docs/roadmap/Space updated,
@@ -285,7 +293,7 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Lore/writing craft, voice cards, quests, environment, naming, entity, narrative packet | `lore-writing.md` (dialogue craft only — Chapter 1 dialogue authorised; later chapters no drafting until Neonyne says so; no voices) |
 | Level, camera, asset pipeline, VFX basics, combat/movement tuning, skill trees, balance, procedural | `design-specs.md` + `level_design` skill for maps |
 | Encounters, bosses, dungeons, balance/TTK, slice ladder | `encounters-balance-merge.md` |
-| Boss selector, combat generosity/latency, POCO playtest method, probes, narrative craft | `gap-skills-merge.md` |
+| Boss selector, combat generosity/latency, device playtest method, probes, narrative craft | `gap-skills-merge.md` |
 | Character/concept/cast design, silhouette, lineup, identity sheets | `character-design-merge.md` |
 | Historical 3D-to-pixel/model workflow notes — superseded; do not use for production | `model-pixel-merge.md` (read its 2D-only supersession notice) |
 | Pixel craft: clusters, AA/selout, palettes, materials, dither, tilesets, pixel UI/animation | `pixel-design-deep-merge.md` |
@@ -300,7 +308,7 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Code/review/refactor/debug discipline, architecture tiers, anti-pattern checklist | `coding-skills-merge.md` |
 | Shaders, VFX timing, telemetry, crash, cloud save, achievements, gamepad | `batch1-tech-merge.md` |
 | 120 FPS budgets, thermal gate, updater, approved free packages, import audit, release/keystore | `performance-and-packages.md` |
-| POCO device evidence, property/fuzz testing, new-app routing | `device-evidence-and-property-testing-merge.md` |
+| device evidence, property/fuzz testing, new-app routing | `device-evidence-and-property-testing-merge.md` |
 | Future-3D questions only (reference, NOT direction; no 3D models/NavMesh adoption) | `3d-reference-only.md` |
 | Sources, licences and rejected material for every merge | `THIRD_PARTY.md` |
 | Spec templates (substantial content only) | `templates/README.md`, `templates/character-spec.md`, `templates/encounter-spec.md`, `templates/skill-spec.md`, `templates/quest-spec.md`, `templates/asset-spec.md`, `templates/feature-spec.md`, `templates/level-beat-map.md`, `templates/playtest-probes.md`, `templates/prototype-brief.md` |

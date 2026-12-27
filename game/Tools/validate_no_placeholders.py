@@ -6,8 +6,10 @@ VisualKeyMap prop/tile key resolves to an HD prop / HD tile /
 HD character / shrine / tree in ProductionArt, the HD files exist
 with hard alpha, and every Production256/cast256 sheet runtime code
 can load (ProductionArt CharSpec Sheet/FxSheet, ElyraSprite body/
-shard, CityWorld256 keys) exists as a byte-identical pair in both
-Production256 trees with 256-PPU metas and manifest registration
+shard, CityWorld256 keys) exists in the Resources-only
+Production256 tree with 256-PPU metas and manifest registration
+(any PNG in the deleted Presentation pair tree is a stale-copy
+fail, never a required pair)
 (shared scan: production256_scan.py; pixel alpha/palette QC for
 those sheets is validate_ch1_art256.py). Candidate != final; this
 only proves placeholder reachability is zero in code+Resources
@@ -127,9 +129,11 @@ except ImportError:
     print("SKIP PIL checks")
 
 # --- Production256 / cast256 reachability (2026-12-27 code pass):
-# every sheet runtime code can load must exist in both pair trees,
-# byte-identical, 256-PPU meta, manifest-registered, with the
-# 8-direction geometry its wiring declares. Previously only the
+# every sheet runtime code can load must exist in the
+# Resources-only Production256 tree (single-tree, A3-1 2026-12-27;
+# a resurrected Presentation pair copy fails stale), 256-PPU meta,
+# manifest-registered, with the 8-direction geometry its wiring
+# declares. Previously only the
 # two Elyra sheets were pair-checked and CharSpec Sheet/FxSheet
 # stems were never existence-checked at all (the File= regex only
 # sees legacy HD stems), so a missing cast256 sheet would have
@@ -137,7 +141,7 @@ except ImportError:
 _p256 = scan256.scan(ROOT)
 check(not _p256["fails"],
       f"Production256 scan: {len(_p256['runtime_stems'])} runtime-wired "
-      f"sheets pair-identical/256PPU/registered, "
+      f"sheets in Resources-only tree/256PPU/registered, "
       f"{len(_p256['scan_entries'])} disk sheets covered "
       f"{_p256['fails']}")
 _sheet_chars = {k: v for k, v in _p256["characters"].items() if v["sheet"]}
@@ -148,8 +152,8 @@ check(len(_sheet_chars) >= 10,
 print("NOTE legacy single-pose HD character keys (no 256 sheet yet, "
       "candidate, not placeholder):", sorted(_legacy_chars))
 check(_p256["elyra"] is not None and _p256["elyra"]["rows"] == 8
-      and _p256["elyra"]["sheet"] in _p256["pres_disk"]
-      and _p256["elyra"]["shard_sheet"] in _p256["pres_disk"],
+      and _p256["elyra"]["sheet"] in _p256["res_disk"]
+      and _p256["elyra"]["shard_sheet"] in _p256["res_disk"],
       f"Elyra C hood-off + white-shard 256 sheets wired "
       f"{_p256['elyra']}")
 

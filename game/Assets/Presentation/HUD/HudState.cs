@@ -119,6 +119,17 @@ namespace Eclipsia.Presentation.Hud
         public float BossHp;
         public float BossMaxHp;
         public int BossPhase; // 1..3, phase ticks drawn at 66%/33%
+        /// <summary>OW-2 optional main-quest compass (canon §30.4):
+        /// drawn only when true. Gameplay pushes this from
+        /// GuidanceService.HudSnapshot; default false = journal +
+        /// landmarks only, no marker. Direction only, no distance.</summary>
+        public bool GuidanceCompassVisible;
+        /// <summary>Target bearing relative to heading, -180..180.</summary>
+        public float GuidanceCompassRelativeDeg;
+        /// <summary>Elyra heading 0..360 (0 = north), cardinal ticks.</summary>
+        public float GuidanceCompassHeadingDeg;
+        /// <summary>Target cardinal label N/NE/E/SE/S/SW/W/NW.</summary>
+        public string GuidanceCompassCardinal;
 
         public bool Dead { get { return Hp <= 0f; } }
         public float HpFraction { get { return Fraction(Hp, MaxHp); } }
@@ -206,6 +217,8 @@ namespace Eclipsia.Presentation.Hud
             s.UltimateUnlocked = false;
             s.Objective = "";
             s.BossName = "";
+            s.GuidanceCompassVisible = false; // OW-2: default OFF
+            s.GuidanceCompassCardinal = "";
             return s;
         }
 

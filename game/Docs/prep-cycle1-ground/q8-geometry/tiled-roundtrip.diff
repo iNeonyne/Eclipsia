@@ -1,0 +1,209 @@
+147c147,162
+<             Prop(level, "west_edge_n_0_a", -64f, 63f, 16f, 1f, 0, true, true, 3.5f, "crystal");
+---
+>             // ---- Q-8 border/crossing geometry (unified register):
+>             // 16 segments, continuous blocking coverage, diegetic kind
+>             // per segment (corruption crystal / retaining+city wall /
+>             // ridge rubble / deep-marsh pool / cordon gate). Crossing
+>             // mouths are closure props IN the border line: A2 x-38..-34
+>             // (n_0), S2 x-54..-50 (s_0), S1 x40..44 (s_3, lane x42),
+>             // E2 y-44..-41 (e_0, south-of-orchard lane), E1 y34..38
+>             // (e_3, east-postern lane). A1 is gate_aldenmere_vista
+>             // inside n_2. Greybox kinds only; final cliff/marsh/water
+>             // read is Q-2 (pool still renders corruption sprite).
+>             // Border pools: tall FLAG (blocks band-1 cells) but height
+>             // 0.05, pool kind = corruption-pool sprite; diegetic marsh
+>             // read is NOT proven here, it is a Q-2 condition (water/
+>             // marsh key + dressing). Literal invisible-wall = none.
+>             // west_edge_n_0: corruption ridge (A2 mouth x-38..-34)
+>             Prop(level, "west_edge_n_0_a", -64f, 63f, 16f, 1f, 0, true, true, 3.5f, "crystal"); // NW corruption ridge spine
+149c164
+<             Prop(level, "crossing_a2_corruption_seal", -38f, 63f, 4f, 1f, 0, true, true, 2.6f, "crystal");
+---
+>             Prop(level, "crossing_a2_corruption_seal", -38f, 63f, 4f, 1f, 0, true, true, 2.6f, "crystal"); // A2 mouth closure: corruption/resonance seal in border line
+151c166,167
+<             Prop(level, "west_edge_n_1_a", -32f, 63f, 8f, 1f, 0, true, true, 3.5f, "wall");
+---
+>             // west_edge_n_1: Aldenmere marble shelf retaining wall (built, labelled; Phase B cliff)
+>             Prop(level, "west_edge_n_1_a", -32f, 63f, 8f, 1f, 0, true, true, 3.5f, "wall"); // retaining wall, not generic perimeter
+155c171,172
+<             Prop(level, "west_edge_n_2_a", 0f, 63f, 8f, 1f, 0, true, true, 3.5f, "wall");
+---
+>             // west_edge_n_2: Aldenmere city precinct wall (A1 gate inside at y54)
+>             Prop(level, "west_edge_n_2_a", 0f, 63f, 8f, 1f, 0, true, true, 3.5f, "wall"); // city wall is the diegetic reason
+159c176,177
+<             Prop(level, "west_edge_n_3_a", 32f, 63f, 8f, 1f, 0, true, true, 2.8f, "rubble");
+---
+>             // west_edge_n_3: NE watch hills ridge (E1 continuation only; mouth is on e_3)
+>             Prop(level, "west_edge_n_3_a", 32f, 63f, 8f, 1f, 0, true, true, 2.8f, "rubble"); // ridge
+163,164c181,183
+<             Prop(level, "west_edge_s_0_a", -64f, -64f, 10f, 1f, 0, true, true, 0.05f, "pool");
+<             Prop(level, "crossing_s2_deep_marsh", -54f, -64f, 4f, 1f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_s_0: millrace marsh (S2 mouth x-54..-50)
+>             Prop(level, "west_edge_s_0_a", -64f, -64f, 10f, 1f, 0, true, true, 0.05f, "pool"); // deep marsh, blocking water
+>             Prop(level, "crossing_s2_deep_marsh", -54f, -64f, 4f, 1f, 0, true, true, 0.05f, "pool"); // S2 mouth closure: deep marsh under broken footbridge
+167c186,187
+<             Prop(level, "west_edge_s_1_a", -32f, -64f, 8f, 1f, 0, true, true, 1.8f, "rubble");
+---
+>             // west_edge_s_1: broken Exodus embankment + graves edge
+>             Prop(level, "west_edge_s_1_a", -32f, -64f, 8f, 1f, 0, true, true, 1.8f, "rubble"); // embankment
+171c191,192
+<             Prop(level, "west_edge_s_2_a", 0f, -64f, 8f, 1f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_s_2: marsh west flank of S1 (no mouth here; lane x42 is in s_3)
+>             Prop(level, "west_edge_s_2_a", 0f, -64f, 8f, 1f, 0, true, true, 0.05f, "pool"); // marsh flank
+175,176c196,198
+<             Prop(level, "west_edge_s_3_a", 32f, -64f, 8f, 1f, 0, true, true, 0.05f, "pool");
+<             Prop(level, "crossing_s1_flood", 40f, -64f, 4f, 1f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_s_3: SE Briar marsh + flooded causeway (S1 mouth x40..44)
+>             Prop(level, "west_edge_s_3_a", 32f, -64f, 8f, 1f, 0, true, true, 0.05f, "pool"); // marsh
+>             Prop(level, "crossing_s1_flood", 40f, -64f, 4f, 1f, 0, true, true, 0.05f, "pool"); // S1 mouth closure: flooded Exodus causeway in border line
+179c201,202
+<             Prop(level, "west_edge_w_0_a", -64f, -63f, 1f, 7.875f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_w_0: headwater marsh
+>             Prop(level, "west_edge_w_0_a", -64f, -63f, 1f, 7.875f, 0, true, true, 0.05f, "pool"); // deep marsh
+183c206,207
+<             Prop(level, "west_edge_w_1_a", -64f, -31.5f, 1f, 7.875f, 0, true, true, 3f, "rubble");
+---
+>             // west_edge_w_1: wilds ridge / spire foothills cliff
+>             Prop(level, "west_edge_w_1_a", -64f, -31.5f, 1f, 7.875f, 0, true, true, 3f, "rubble"); // ridge cliff
+187c211,212
+<             Prop(level, "west_edge_w_2_a", -64f, 0f, 1f, 7.875f, 0, true, true, 2.8f, "rubble");
+---
+>             // west_edge_w_2: wilds ridge cliff (north road turns east, no west promise)
+>             Prop(level, "west_edge_w_2_a", -64f, 0f, 1f, 7.875f, 0, true, true, 2.8f, "rubble"); // ridge cliff
+191c216,217
+<             Prop(level, "west_edge_w_3_a", -64f, 31.5f, 1f, 7.875f, 0, true, true, 3.2f, "crystal");
+---
+>             // west_edge_w_3: NW corruption ridge source
+>             Prop(level, "west_edge_w_3_a", -64f, 31.5f, 1f, 7.875f, 0, true, true, 3.2f, "crystal"); // corruption ridge
+195c221,222
+<             Prop(level, "west_edge_e_0_a", 63f, -63f, 1f, 7.875f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_e_0: Briar marsh deepening (E2 mouth y-44..-41, south-of-orchard lane)
+>             Prop(level, "west_edge_e_0_a", 63f, -63f, 1f, 7.875f, 0, true, true, 0.05f, "pool"); // deep marsh
+198c225
+<             Prop(level, "crossing_e2_deep_marsh", 63f, -44f, 1f, 3f, 0, true, true, 0.05f, "pool");
+---
+>             Prop(level, "crossing_e2_deep_marsh", 63f, -44f, 1f, 3f, 0, true, true, 0.05f, "pool"); // E2 mouth closure: deep marsh beyond broken planks
+200c227,228
+<             Prop(level, "west_edge_e_1_a", 63f, -31.5f, 1f, 7.875f, 0, true, true, 0.05f, "pool");
+---
+>             // west_edge_e_1: briar thicket + drainage ditch (NOT stream; stream is x~50)
+>             Prop(level, "west_edge_e_1_a", 63f, -31.5f, 1f, 7.875f, 0, true, true, 0.05f, "pool"); // ditch water, thicket dressing west
+204c232,233
+<             Prop(level, "west_edge_e_2_a", 63f, 0f, 1f, 7.875f, 0, true, true, 2.6f, "rubble");
+---
+>             // west_edge_e_2: east ruin ridge / watch shoulder cliff
+>             Prop(level, "west_edge_e_2_a", 63f, 0f, 1f, 7.875f, 0, true, true, 2.6f, "rubble"); // ridge cliff
+208,209c237,239
+<             Prop(level, "west_edge_e_3_a", 63f, 31.5f, 1f, 2.5f, 0, true, true, 3.2f, "rubble");
+<             Prop(level, "crossing_e1_cordon", 63f, 34f, 1f, 4f, 0, true, true, 2.6f, "gate");
+---
+>             // west_edge_e_3: NE ridge + church cordon (E1 mouth y34..38, postern lane)
+>             Prop(level, "west_edge_e_3_a", 63f, 31.5f, 1f, 2.5f, 0, true, true, 3.2f, "rubble"); // ridge south of E1 mouth
+>             Prop(level, "crossing_e1_cordon", 63f, 34f, 1f, 4f, 0, true, true, 2.6f, "gate"); // E1 mouth closure: church cordon in border line, aligned signpost_vey_east_postern (54,35.5)
+213c243,244
+<             Prop(level, "gate_s1_causeway_barrier", 40f, -62.2f, 4f, 0.8f, 0, true, true, 2.6f, "gate");
+---
+>             // ---- Q-8 crossing aprons + border dressing + cadence pockets
+>             Prop(level, "gate_s1_causeway_barrier", 40f, -62.2f, 4f, 0.8f, 0, true, true, 2.6f, "gate"); // church barrier on dry north end of flooded causeway
+217,224c248,255
+<             Prop(level, "rubble_s1_causeway_w", 38.8f, -62f, 1f, 3f, 0, true, false, 0.9f, "rubble");
+<             Prop(level, "rubble_s1_causeway_e", 44.2f, -62f, 1f, 3f, 0, true, false, 0.9f, "rubble");
+<             Prop(level, "rubble_s2_bridge_stub", -53.2f, -61.2f, 2.4f, 1.2f, 0, true, false, 0.9f, "rubble");
+<             Prop(level, "signpost_s2_ford", -55.5f, -58.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+<             Prop(level, "crystal_s2_tendril", -48.5f, -61f, 0.8f, 0.8f, 0, true, true, 2.6f, "crystal");
+<             Prop(level, "pool_s2_tendril", -49f, -59.5f, 3f, 2f, 0, false, false, 0.05f, "pool");
+<             Prop(level, "banner_e1_a", 61.8f, 33.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+<             Prop(level, "banner_e1_b", 61.8f, 38.3f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner");
+---
+>             Prop(level, "rubble_s1_causeway_w", 38.8f, -62f, 1f, 3f, 0, true, false, 0.9f, "rubble"); // causeway stones west flank
+>             Prop(level, "rubble_s1_causeway_e", 44.2f, -62f, 1f, 3f, 0, true, false, 0.9f, "rubble"); // causeway stones east flank
+>             Prop(level, "rubble_s2_bridge_stub", -53.2f, -61.2f, 2.4f, 1.2f, 0, true, false, 0.9f, "rubble"); // broken footbridge stub, mouth x-54..-50
+>             Prop(level, "signpost_s2_ford", -55.5f, -58.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost"); // west-bank apron
+>             Prop(level, "crystal_s2_tendril", -48.5f, -61f, 0.8f, 0.8f, 0, true, true, 2.6f, "crystal"); // corruption tendril east bank
+>             Prop(level, "pool_s2_tendril", -49f, -59.5f, 3f, 2f, 0, false, false, 0.05f, "pool"); // non-blocking tendril read
+>             Prop(level, "banner_e1_a", 61.8f, 33.4f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner"); // cordon banner south
+>             Prop(level, "banner_e1_b", 61.8f, 38.3f, 0.3f, 0.3f, 0, true, true, 2.8f, "banner"); // cordon banner north
+226,230c257,261
+<             Prop(level, "rubble_e2_causeway_stub", 60.8f, -43.2f, 1.8f, 1.2f, 0, true, false, 0.9f, "rubble");
+<             Prop(level, "signpost_e2_causeway", 57.5f, -41.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+<             Prop(level, "bush_e2_marsh_reeds", 61.5f, -45.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "crystal_a2_a", -39.5f, 61f, 0.8f, 0.8f, 0, true, true, 2.4f, "crystal");
+<             Prop(level, "pool_a2_tendril", -37f, 59.5f, 3f, 2f, 0, false, false, 0.05f, "pool");
+---
+>             Prop(level, "rubble_e2_causeway_stub", 60.8f, -43.2f, 1.8f, 1.2f, 0, true, false, 0.9f, "rubble"); // broken causeway planks at E2 mouth
+>             Prop(level, "signpost_e2_causeway", 57.5f, -41.5f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost"); // south lane, south of orchard_fence_s
+>             Prop(level, "bush_e2_marsh_reeds", 61.5f, -45.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds south flank
+>             Prop(level, "crystal_a2_a", -39.5f, 61f, 0.8f, 0.8f, 0, true, true, 2.4f, "crystal"); // seal flank crystal
+>             Prop(level, "pool_a2_tendril", -37f, 59.5f, 3f, 2f, 0, false, false, 0.05f, "pool"); // non-blocking corruption density south of seal
+232c263
+<             Prop(level, "banner_a1_cordon_a", 10.5f, 52.8f, 0.3f, 0.3f, 1, true, true, 2.8f, "banner");
+---
+>             Prop(level, "banner_a1_cordon_a", 10.5f, 52.8f, 0.3f, 0.3f, 1, true, true, 2.8f, "banner"); // A1 cordon dressing, shelf band 1
+235c266
+<             Prop(level, "rubble_border_n1_a", -24f, 60.5f, 2.6f, 1f, 0, true, false, 0.9f, "rubble");
+---
+>             Prop(level, "rubble_border_n1_a", -24f, 60.5f, 2.6f, 1f, 0, true, false, 0.9f, "rubble"); // retaining-wall foot rubble
+237,244c268,275
+<             Prop(level, "bush_border_s3_a", 52f, -60.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "bush_border_s2_a", 14f, -61.0f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "bush_border_s0_a", -60f, -60.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "bush_border_w0_a", -61.5f, -50.0f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "bush_border_e0_a", 60f, -52.0f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "bush_border_e1_a", 60.5f, -18.0f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush");
+<             Prop(level, "tree_border_e1_a", 60.5f, -8.0f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+<             Prop(level, "tree_border_w1_a", -61.5f, -20.0f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+---
+>             Prop(level, "bush_border_s3_a", 52f, -60.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds
+>             Prop(level, "bush_border_s2_a", 14f, -61f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds
+>             Prop(level, "bush_border_s0_a", -60f, -60.5f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds
+>             Prop(level, "bush_border_w0_a", -61.5f, -50f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds
+>             Prop(level, "bush_border_e0_a", 60f, -52f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // marsh reeds
+>             Prop(level, "bush_border_e1_a", 60.5f, -18f, 0.9f, 0.6f, 0, true, false, 1.15f, "bush"); // briar thicket
+>             Prop(level, "tree_border_e1_a", 60.5f, -8f, 0.8f, 0.8f, 0, true, true, 3f, "tree"); // briar thicket
+>             Prop(level, "tree_border_w1_a", -61.5f, -20f, 0.8f, 0.8f, 0, true, true, 3f, "tree");
+246,247c277,278
+<             Prop(level, "pool_border_n0_a", -58f, 58f, 4f, 2.5f, 0, false, false, 0.05f, "pool");
+<             Prop(level, "wagon_millow_road_cart", -26.5f, -15.5f, 2.4f, 1.3f, 0, true, true, 3.2f, "wagon");
+---
+>             Prop(level, "pool_border_n0_a", -58f, 58f, 4f, 2.5f, 0, false, false, 0.05f, "pool"); // corruption density gradient
+>             Prop(level, "wagon_millow_road_cart", -26.5f, -15.5f, 2.4f, 1.3f, 0, true, true, 3.2f, "wagon"); // herb-cart wreck
+249,250c280,281
+<             Prop(level, "marker_millow_road_lore", -23.5f, -17f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker");
+<             Prop(level, "grave_south_memorial_a", -19.5f, -36.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave");
+---
+>             Prop(level, "marker_millow_road_lore", -23.5f, -17f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker"); // lore glint
+>             Prop(level, "grave_south_memorial_a", -19.5f, -36.5f, 0.6f, 1f, 0, true, false, 0.8f, "grave"); // south graves memorial
+252,253c283,284
+<             Prop(level, "marker_south_memorial_lore", -18f, -37.2f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker");
+<             Prop(level, "stall_veywatch_scout_camp", 45.5f, 19.5f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall");
+---
+>             Prop(level, "marker_south_memorial_lore", -18f, -37.2f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker"); // lore glint
+>             Prop(level, "stall_veywatch_scout_camp", 45.5f, 19.5f, 2.2f, 1.2f, 0, true, true, 3.2f, "stall"); // scout camp, non-combat
+255,256c286,287
+<             Prop(level, "marker_veywatch_scout_lore", 46.5f, 21.5f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker");
+<             Prop(level, "signpost_north_road_spire", -40.2f, 18.0f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost");
+---
+>             Prop(level, "marker_veywatch_scout_lore", 46.5f, 21.5f, 0.5f, 0.5f, 0, false, false, 0.7f, "marker"); // lore glint
+>             Prop(level, "signpost_north_road_spire", -40.2f, 18f, 0.3f, 0.3f, 0, true, true, 1.9f, "signpost"); // north-road spire pull (Millow->corruption leg)
+593c624
+<             Prop(level, "gate_aldenmere_checkpoint", 14f, 48f, 4f, 0.6f, 0, false, true, 2.6f, "gate");
+---
+>             Prop(level, "gate_aldenmere_checkpoint", 14f, 48f, 4f, 0.6f, 0, false, true, 2.6f, "gate"); // Q-8b open cordon arch (vista teaser pre-boss); pylons below carry collision
+699c730
+<             Poi(level, "veywatch_road", "Veywatch Scout Camp", "landmark", 42f, 22f, "banner_road");
+---
+>             Poi(level, "veywatch_road", "Veywatch Scout Camp", "landmark", 42f, 22f, "banner_road"); // Q-8d minor, non-combat
+701c732
+<             Poi(level, "millow_road", "Millow Road Cart", "secret", -24f, -18f, "west_wilds");
+---
+>             Poi(level, "millow_road", "Millow Road Cart", "secret", -24f, -18f, "west_wilds"); // Q-8d minor (was road micro)
+703c734
+<             Poi(level, "south_graves_road", "South Graves Memorial", "secret", -18f, -38f, "west_wilds");
+---
+>             Poi(level, "south_graves_road", "South Graves Memorial", "secret", -18f, -38f, "west_wilds"); // Q-8d minor

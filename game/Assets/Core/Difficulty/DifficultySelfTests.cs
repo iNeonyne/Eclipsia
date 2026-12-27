@@ -19,6 +19,7 @@ namespace Eclipsia.Core.Difficulty
             RecoveryFloorHolds(failures);
             BoundaryApplication(failures);
             CustomLabelling(failures);
+            failures.AddRange(RegionalScalingSelfTests.RunAll());
             return failures;
         }
 

@@ -15,7 +15,8 @@ content wiring; it is not decided in this folder.
 |---|---|
 | `SanctuaryService.cs` | Registry, discover-once, rest (heal + respawn point + autosave request), fast-travel gating matrix, death respawn plan, save sync by stable ID |
 | `SanctuaryZone.cs` | Thin scene adapter: authored id/region/respawn point/radius, ground-plane `Contains()` (greybox has no physics triggers — poll on sim tick or key off `CurrentZoneId`) |
-| `SanctuarySelfTests.cs` | Framework-free `RunAll()`; empty = pass |
+| `SanctuaryTravelModel.cs` | OW-3 presentation model: discovered-only menu rows, refusal text, `Attempt()` delegating to the service (pure, no UnityEngine) |
+| `SanctuarySelfTests.cs` | Framework-free `RunAll()`; empty = pass (includes `SanctuaryTravelSelfTests` refusal matrix + QC-03 held travel) |
 
 ## Contract for the integrator
 
@@ -25,11 +26,19 @@ content wiring; it is not decided in this folder.
    authoring at the shrine (terrace centre is only a placeholder).
 2. Zone entry → `Discover(id)`; interact/rest → `Rest(id, health)`,
    then autosave if `AutosaveRequested`.
-3. Fast-travel UI lists discovered sanctuaries; call
-   `TryFastTravel(currentId, targetId, inCombat, health)` and show
-   the refusal reason. On success, prepare the destination before
-   committing the teleport (streaming rule), hard-cut via
-   `ElyraController.Teleport(def.RespawnPoint)`, autosave.
+3. Fast travel (OW-3, wired): the sanctuary menu
+   (`PauseMenu` page over `SanctuaryTravelModel` rows) lists
+   discovered sanctuaries only, free, armed second tap. The
+   integrator prepares the destination first
+   (`StreamingDirector.PrepareTeleport` + view-cell pins, fade,
+   `ViewReady` gate, bounded abort) and only then calls
+   `SanctuaryTravelModel.Attempt(...)` → `TryFastTravel(...)` as
+   the commit authority; on success hard-cut via
+   `ElyraController.Teleport(def.RespawnPoint)`, camera snap,
+   autosave. Boss-room presence folds into `inCombat` (§30).
+   `moveRespawn: false` is the QC-03 hold (pre-boss banner
+   arrival must not move the death point), same semantics as
+   `Rest`. Detail: `Docs/OW3-SANCTUARY-NETWORK.md`.
 4. On death: `OnDeath(health, level.Spawn)` → hard-cut to
    `plan.Position` (camera snaps, no interpolation smear), autosave.
 5. Save/load: `ApplyToSave(data)` before every write;

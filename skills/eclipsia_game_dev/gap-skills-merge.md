@@ -40,7 +40,7 @@ tokens, phases never shorten learned telegraphs). Added:
   volumes lit only in ACTIVE, telegraph vs true radius on
   ground plane, selector rejection reasons, cast log.
 - **Three-pose gate per boss move:** windup/active/recovery
-  key poses approved at POCO size in used facings before
+  key poses approved at phone size in used facings before
   in-betweens; fix a broken cel/part in place, never
   regenerate the set (identity consistency).
 - Same-tick feel: hitstop, sparks, impact sound, poise-crack
@@ -55,7 +55,7 @@ tokens, phases never shorten learned telegraphs). Added:
   ellipse smaller than her sprite. Enemy attack volumes stay
   exactly equal to telegraph — generosity never applies to
   enemy hits. Point-blank always hits (existing).
-- **Latency budget, measured on POCO:** touch sample → buffer
+- **Latency budget, measured on the current test device:** touch sample → buffer
   wait (avg half tick) → sim tick → interpolated render →
   display. Target <100 ms press-to-visible excluding
   intentional startup; record the stack, do not guess.
@@ -81,7 +81,7 @@ tokens, phases never shorten learned telegraphs). Added:
   sub-fairness telegraph tiers, long hitstop ranges, regex
   validation gates, source authority clauses.
 
-## App playtesting (Android/POCO method)
+## App playtesting (Android/device method)
 
 Method only; source is a development candidate, not proven
 autonomous QA. **Adviser hard-excluded:** never install its
@@ -129,7 +129,7 @@ SDK, set a key, or run it; no telemetry, no vendored scripts.
   never blended. Agent play is not engagement evidence and
   never replaces Neonyne/real-player judgement. Multitouch
   (stick hold + dash/skill), latency feel, haptics, audio,
-  fun remain human POCO gates; ADB cannot prove them.
+  fun remain human device gates; ADB cannot prove them.
 - Session evidence private, never in public repo.
 
 ## Unity play harness (probe / situations / journeys)

@@ -10,7 +10,7 @@
 - In-game purpose, silhouette, palette hexes, style-family check against
   Elyra + unified cast, signature details, do-not-change list:
 - Presentation: white/light/dark/battlefield at gameplay scale on
-  POCO X6 Pro 5G, contact shadow separate, binary alpha:
+  current test device, contact shadow separate, binary alpha:
 
 ## Technical requirements (locked values)
 - Dimensions/cell: · **256 PPU for new world-space art** (UI: screen-space rules) · legacy PPU + migration status if applicable · foot-centre pivot from metadata ·

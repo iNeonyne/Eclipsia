@@ -17,6 +17,7 @@ using System;
 using Eclipsia.Core;
 using Eclipsia.Core.Combat;
 using Eclipsia.Gameplay;
+using Eclipsia.Gameplay.Guidance;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TouchPhase = UnityEngine.InputSystem.TouchPhase;
@@ -477,6 +478,7 @@ namespace Eclipsia.Presentation.Hud
             DrawBars();
             DrawObjective();
             DrawBossBar();
+            DrawGuidanceCompass();
             DrawStick();
             DrawButton(HudAction.Attack, "ATK",
                 CrystalFormCatalog.ShortName(_state.CurrentForm), Coral);
@@ -694,6 +696,59 @@ namespace Eclipsia.Presentation.Hud
             GUI.color = WithAlpha(Pale, 1f);
             GUI.Label(textRect, text, centred);
             centred.alignment = old;
+        }
+
+        // OW-2 optional main-quest compass strip (canon §30.4).
+        // Draw-only: visibility/bearing rules live in
+        // MainQuestCompass (default OFF, direction only, hides on
+        // arrival). Gold diamond tick + cardinal letters, so the
+        // cue is shape + label, never colour alone. Sits under the
+        // boss bar, clear of the objective line and touch zones.
+        private void DrawGuidanceCompass()
+        {
+            if (!_state.GuidanceCompassVisible) return;
+            float s = _layout.Scale;
+            Rect2 boss = _layout.BossBar;
+            float w = Mathf.Min(460f * s, boss.W);
+            float x = boss.Center.X - w * 0.5f;
+            float y = boss.MaxY + 10f * s;
+            float h = 30f * s;
+            DrawRect(new Rect(x, y, w, h), WithAlpha(Ink, 0.55f));
+            DrawRect(new Rect(x, y + h - 2f * s, w, 2f * s),
+                WithAlpha(Gold, 0.55f));
+            // Centre tick = current heading.
+            DrawRect(new Rect(x + w * 0.5f - 1f * s, y + 3f * s,
+                2f * s, h - 6f * s), WithAlpha(Pale, 0.8f));
+            // Cardinal letters within ±90 degrees of heading.
+            string[] names = { "N", "E", "S", "W" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                float frac;
+                if (!MainQuestCompass.TryCardinalStripOffset(
+                        _state.GuidanceCompassHeadingDeg,
+                        i * 90f, out frac))
+                    continue;
+                float cx = x + w * 0.5f + frac * w * 0.5f;
+                GUI.color = WithAlpha(Pale, 0.9f);
+                GUI.Label(new Rect(cx - 16f * s, y, 32f * s, h),
+                    names[i], _smallStyle);
+            }
+            // Main-quest tick: diamond (rotated square via two
+            // stacked rects) pinned at the strip edge when behind.
+            float tickFrac = MainQuestCompass.StripOffsetFraction(
+                _state.GuidanceCompassRelativeDeg);
+            float tx = x + w * 0.5f + tickFrac * w * 0.5f;
+            float r = 7f * s;
+            DrawRect(new Rect(tx - r, y + h * 0.5f - 2f * s,
+                r * 2f, 4f * s), WithAlpha(Gold, 0.95f));
+            DrawRect(new Rect(tx - 2f * s, y + h * 0.5f - r,
+                4f * s, r * 2f), WithAlpha(Gold, 0.95f));
+            if (!string.IsNullOrEmpty(_state.GuidanceCompassCardinal))
+            {
+                GUI.color = WithAlpha(Gold, 0.95f);
+                GUI.Label(new Rect(tx - 24f * s, y + h, 48f * s, h),
+                    _state.GuidanceCompassCardinal, _smallStyle);
+            }
         }
 
         private void DrawStick()

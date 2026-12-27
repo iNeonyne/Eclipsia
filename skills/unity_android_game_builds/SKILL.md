@@ -14,15 +14,6 @@
 
 Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets/packages → `eclipsia_game_dev` `../eclipsia_game_dev/performance-and-packages.md`. Map/camera → `level_design`.
 
-- [Lock the scope before building](#lock-the-scope-before-building)
-- [Run parallel agents without collisions](#run-parallel-agents-without-collisions)
-- [Prove Android packaging early, then freeze the build](#prove-android-packaging-early-then-freeze-the-build)
-- [Review before the build, not after the user tests](#review-before-the-build-not-after-the-user-tests)
-- [Prove the updater with a real two-version test](#prove-the-updater-with-a-real-two-version-test)
-- [Keep progress reporting truthful](#keep-progress-reporting-truthful)
-- [Present the finished build](#present-the-finished-build)
-- [Alternatives for better results](#alternatives-for-better-results)
-- [Reference](#reference)
 
 ## Lock the scope before building
 
@@ -88,7 +79,7 @@ licences in `~/workspace/tools/APPS.md`. Build-relevant here:
 redacted `gitleaks` before milestone mirror push (local-first;
 draft APK archive pre-agreed, publish/APK-send outside archive still
 explicit go; findings never printed with values),
-`scrcpy` POCO recording separate from FPS/thermal verdict runs,
+`scrcpy` device recording separate from FPS/thermal verdict runs,
 `astcenc` non-pixel ASTC only, `spright` QA/web atlases only.
 
 Free Asset Store packs: verify the download route before promising
@@ -107,16 +98,6 @@ import ticket approves specific files.
 - Gradle/JDK/NDK/licence/signing/keystore/thermal budgets: `../eclipsia_game_dev/performance-and-packages.md` + `../eclipsia_game_dev/unity-6000.3-notes.md` (open before build tickets; this skill owns packaging proof, freeze, updater test, presentation).
 - Device evidence/app gates: `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md`.
 - Release gate/tickets/review: `../game_making_workflow/SKILL.md` §5/§8.
-
-## Alternatives for better results
-
-- Ship a smaller prototype that proves controls and performance before building the full feature set, when the open question is feel rather than content.
-
-- Reuse free under-the-hood systems such as joysticks and inventory while the design is moving, and replace them only when they limit the game.
-
-- Check any free or CC0 asset against the agreed art direction and licence before importing it, and recolour or rework it so it belongs in the game instead of looking pasted in.
-
-- Preview models with low-sample renders first and spend full render time only on the version the user has approved.
 
 ## Reference
 

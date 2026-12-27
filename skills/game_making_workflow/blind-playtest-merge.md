@@ -4,7 +4,7 @@ Black-box tester method. App-playtesting discipline, playtest
 probes, playtester role and Gate 1A checklist already held
 elsewhere are not repeated. Check current building state in the
 roadmap/status before running: if building is stopped, none of this
-runs. An emulator run is never a POCO verdict.
+runs. An emulator run is never a device verdict.
 
 - Black-box fresh tester: a fresh agent — never coordinator,
   implementer, reviewer, or a fork of a context that knows the

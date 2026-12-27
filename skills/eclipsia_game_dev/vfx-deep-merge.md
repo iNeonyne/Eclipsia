@@ -43,7 +43,7 @@ flashing effects. An effect not in the registry does not ship.
   2–4 px gutter, point filtering, no compression, integer scale only.
 - Shape first in flat silhouette at native size on white/dark/
   battlefield; ramp second; detail last. If the silhouette does not
-  read in greyscale at POCO size, more particles will not fix it.
+  read in greyscale at phone size, more particles will not fix it.
 - Expand → peak → disperse: brightest/largest frame is the impact
   tick, never mid-dissipation. Hold peak 1–2 ticks; dissipation
   shrinks and desaturates, it does not just fade (fade-only reads as
@@ -213,7 +213,7 @@ Beyond batch1 ground-shader contract:
 Measure fill, not counts. Full-screen equivalent (FSE) = transparent
 area drawn ÷ screen area at peak frame, counted with overlap.
 
-- Starting budgets to verify on POCO (playtest numbers, not canon):
+- Starting budgets to verify on the current test device (playtest numbers, not canon):
   basic hit ≤0.05 FSE peak; skill ≤0.25; ultimate ≤0.8 brief;
   boss signature ≤0.6; weather/ambient ≤0.3 sustained; whole-frame
   transparent total ≤1.5 FSE sustained, ≤2.5 for <0.5 s peaks.
@@ -235,7 +235,7 @@ area drawn ÷ screen area at peak frame, counted with overlap.
   sparks; telegraph boundaries, lock pulses, player marker and boss
   active edges are never cut at any tier.
 - Profile worst case, not hero case: max enemies + 3 telegraphs +
-  weather + ultimate on POCO after thermal soak; editor GPU time is
+  weather + ultimate on the current test device after thermal soak; editor GPU time is
   not evidence.
 
 ## Verification
@@ -244,5 +244,5 @@ Per effect: registry row complete; greyscale element test; native-
 size contact sheet white/dark/battlefield/worst-weather; per-tick
 sheet anticipation→dissipation with hitbox overlay for damaging
 effects; one copy and worst-case crowd; reduced flash/motion and
-muted still read; FSE measured and within budget; POCO soak profile
+muted still read; FSE measured and within budget; device soak profile
 for skill/ult/boss/weather tiers. Screenshot or it is not done.

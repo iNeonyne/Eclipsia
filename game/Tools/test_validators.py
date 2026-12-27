@@ -108,7 +108,9 @@ class Production256ScanTests(unittest.TestCase):
     each deliberately broken input must FAIL, the intact one pass.
     (The pre-fix scans were blind to cast256 sheets, accepted the
     superseded Elyra v3 as integrated, false-failed the Env256
-    folder reuse, and OOM-killed on 28M-px sheets.)"""
+    folder reuse, and OOM-killed on 28M-px sheets. Single-tree
+    since A3-1 2026-12-27: Resources-only, a resurrected
+    Presentation pair copy must FAIL stale.)"""
 
     GOOD = {"name": "CHAR_Test_Sheet_256", "category": "cast256-candidate",
             "canvas_px": [3584, 6144], "cell_px": [512, 768],
@@ -118,37 +120,37 @@ class Production256ScanTests(unittest.TestCase):
 
     def test_good_cast256_geometry_passes(self):
         self.assertEqual(scan256.sheet_geometry_fails(
-            dict(self.GOOD), (3584, 6144), (3584, 6144)), [])
+            dict(self.GOOD), (3584, 6144)), [])
 
     def test_swapped_direction_rows_fail(self):
         bad = dict(self.GOOD)
         bad["rows_top_to_bottom"] = ["SE", "S", "E", "NE",
                                      "N", "NW", "W", "SW"]
         self.assertTrue(scan256.sheet_geometry_fails(
-            bad, (3584, 6144), (3584, 6144)))
+            bad, (3584, 6144)))
 
     def test_canvas_cell_mismatch_fails(self):
         # 8 cols declared in code/manifest but canvas holds 7.
         bad = dict(self.GOOD)
         bad["cols_left_to_right"] = self.GOOD["cols_left_to_right"] + ["x"]
         self.assertTrue(scan256.sheet_geometry_fails(
-            bad, (3584, 6144), (3584, 6144)))
-        # Pair tree size disagrees with manifest canvas.
+            bad, (3584, 6144)))
+        # Resources size disagrees with manifest canvas.
         self.assertTrue(scan256.sheet_geometry_fails(
-            dict(self.GOOD), (3584, 6144), (3072, 6144)))
-        # Missing pair member.
+            dict(self.GOOD), (3072, 6144)))
+        # Missing sole Resources copy.
         self.assertTrue(scan256.sheet_geometry_fails(
-            dict(self.GOOD), (3584, 6144), None))
+            dict(self.GOOD), None))
 
     def test_wrong_cast_cell_and_tile_canvas_fail(self):
         bad = dict(self.GOOD, cell_px=[256, 384],
                    canvas_px=[1792, 3072])
         self.assertTrue(scan256.sheet_geometry_fails(
-            bad, (1792, 3072), (1792, 3072)))
+            bad, (1792, 3072)))
         tile = {"name": "TIL_Test_256", "category": "tile",
                 "canvas_px": [256, 128]}
         self.assertTrue(scan256.sheet_geometry_fails(
-            tile, (256, 128), (256, 128)))
+            tile, (256, 128)))
 
     def test_runtime_character_parse_sheet_vs_legacy(self):
         text = ('{ "cast_nia", new CharSpec { Sheet = "CHAR_Nia_Sheet_256",'
@@ -226,15 +228,17 @@ class Production256ScanTests(unittest.TestCase):
     def test_unregistered_runtime_sheet_fails_scan(self):
         """End-to-end on a synthetic tree: a runtime-wired sheet
         missing from manifest_256.json must FAIL the scan (the
-        Elyra/CRY registry gap), and registering it must clear it."""
+        Elyra/CRY registry gap), registering it must clear it, and
+        a resurrected Presentation pair copy must FAIL stale
+        (Resources-only single tree, A3-1)."""
         import json
         import tempfile
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
-            pres = root / scan256.PRES_REL
+            pres = root / scan256.STALE_PRES_REL
             res = root / scan256.RES_REL
-            pres.mkdir(parents=True); res.mkdir(parents=True)
+            res.mkdir(parents=True)
             (root / "Assets/Gameplay").mkdir(parents=True)
             (root / "Assets/Presentation").mkdir(parents=True, exist_ok=True)
             meta = "\n".join(scan256.META_NEEDLES)
@@ -245,24 +249,32 @@ class Production256ScanTests(unittest.TestCase):
                      "cols_left_to_right": ["idle0"],
                      "status": "candidate",
                      "resources_key": "Production256/CHAR_Test_Sheet_256"}
-            for base in (pres, res):
-                Image.new("RGBA", (512, 6144),
-                          (200, 200, 200, 255)).save(
-                              base / "CHAR_Test_Sheet_256.png")
-                (base / "CHAR_Test_Sheet_256.png.meta").write_text(meta)
+            Image.new("RGBA", (512, 6144),
+                      (200, 200, 200, 255)).save(
+                          res / "CHAR_Test_Sheet_256.png")
+            (res / "CHAR_Test_Sheet_256.png.meta").write_text(meta)
             (root / "Assets/Gameplay/ProductionArt.cs").write_text(
                 '{ "cast_test", new CharSpec { Sheet = '
                 '"CHAR_Test_Sheet_256", Cols = 1 } }')
             (root / "Assets/Presentation/ElyraSprite.cs").write_text("")
             manifest = {"status": "candidate", "ppu": 256, "assets": []}
-            (pres / scan256.MANIFEST_NAME).write_text(json.dumps(manifest))
+            (res / scan256.MANIFEST_NAME).write_text(json.dumps(manifest))
             result = scan256.scan(root)
             self.assertTrue(any("NOT registered" in f
                                 for f in result["fails"]), result["fails"])
             manifest["assets"] = [entry]
-            (pres / scan256.MANIFEST_NAME).write_text(json.dumps(manifest))
+            (res / scan256.MANIFEST_NAME).write_text(json.dumps(manifest))
             result = scan256.scan(root)
             self.assertEqual(result["fails"], [])
+            # Mutation: resurrecting the deleted Presentation pair
+            # copy is a stale-copy FAIL, never a required pair.
+            pres.mkdir(parents=True)
+            Image.new("RGBA", (512, 6144),
+                      (200, 200, 200, 255)).save(
+                          pres / "CHAR_Test_Sheet_256.png")
+            result = scan256.scan(root)
+            self.assertTrue(any("stale copy" in f
+                                for f in result["fails"]), result["fails"])
 
 
 if __name__ == "__main__":

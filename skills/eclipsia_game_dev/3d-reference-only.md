@@ -4,7 +4,7 @@
 > isometric pixel sprites, two PPU tiers (48 characters/tiles/UI/VFX; 128 HD props, declared world heights)**, fixed isometric dimetric camera, hero 48×72 px in a
 > 96×128 cell with foot-centre pivot. Nothing in this file authorises a 3D pivot, a side/3D camera, 3D assets in
 > the project, or new packages. **No NavMesh or behaviour-tree adoption without a tool-evaluation decision**
-> (recorded, with licence, cost, POCO performance and exit plan). **No unapproved tools** — free-only rule and
+> (recorded, with licence, cost, device performance and exit plan). **No unapproved tools** — free-only rule and
 > per-tool approval still apply. This file is reading material only (check current building state in roadmap/status);
 > not a ticket. If this file and canon/`SKILL.md` ever disagree, canon wins.
 
@@ -54,7 +54,7 @@ now** (the Eclipsia reason it stays parked). A trigger firing means "raise a dec
   to reach a target, patrol routes, or crowds — anywhere hand-authored steering fails.
 - **Why not now:** Eclipsia rooms are handcrafted, enemy counts are small (≤6 live), and movement is
   authored/steered inside a 60 Hz sim. NavMesh (like behaviour trees) needs a tool-evaluation decision first:
-  package approval, bake workflow in an agents-only pipeline, determinism, POCO cost, and how it interacts with
+  package approval, bake workflow in an agents-only pipeline, determinism, device cost, and how it interacts with
   telegraph fairness. Until then: no package, no surface, no agent.
 
 ## 3. Animator: blend trees, Avatar Masks, root motion, humanoid IK
@@ -106,7 +106,7 @@ now** (the Eclipsia reason it stays parked). A trigger firing means "raise a dec
   environment) gives PBR materials something to reflect. The discipline is a budget: light count, shadow
   casters, map sizes and bake settings chosen for the weakest target device, verified in a thermal soak, not in
   the editor.
-- **When it would matter:** a 3D scene that must look good on the POCO, choosing baked vs realtime, or
+- **When it would matter:** a 3D scene that must look good on the current test device, choosing baked vs realtime, or
   diagnosing flat/washed-out 3D renders and shadow acne/peter-panning.
 - **Why not now:** Eclipsia light is painted into sprites under one locked light direction (above/front-left,
   never flipping on mirror) with palette ramps — that *is* the lighting model, and it is what keeps the cast
@@ -175,7 +175,7 @@ now** (the Eclipsia reason it stays parked). A trigger firing means "raise a dec
 ## Adoption gate (applies to every section above)
 
 1. Neonyne explicitly opens the question (a trigger above is a prompt to ask, not permission).
-2. Tool-evaluation decision recorded: options, licence (free-only), POCO performance/thermal cost, determinism,
+2. Tool-evaluation decision recorded: options, licence (free-only), device performance/thermal cost, determinism,
 agents-only workflow fit, and how to remove it if it fails.
 3. Canon check: 2D isometric pixel identity, 48 PPU, fixed camera, telegraph fairness and the 120 FPS / 60 Hz
 budgets survive — or Neonyne changes them knowingly, in the docs first.

@@ -11,7 +11,7 @@ and stamps the tree before and after so a moved tree is reported
 instead of silently invalidating the result.
 
 Suites (all read-only; PYTHONDONTWRITEBYTECODE is forced):
-  1. run_validators.py --all     (22 validators)
+  1. run_validators.py --all     (24 validators: 5 core + 19 extra)
   2. validate_benchmark.py       (30P/11W/5F at 2026-12-27; FAILs are
                                   real Gate 1A gaps, kept visible)
   3. unittest negative tests     (broken data must FAIL)
@@ -35,10 +35,13 @@ Usage:
   python3 Tools/run_gate.py --stamp-only
   python3 Tools/run_gate.py --self-test
 
-Stamp scope: Assets + Tools + ProjectSettings + Packages (content
-hash per file). Docs/ is excluded (QA/benchmark prose is not the
-thing being gated; benchmark reads handoff doc 04/06 state outside
-this tree). A stamp proves which tree was tested, nothing more:
+Stamp scope: Assets + Tools + ProjectSettings + Packages + Docs +
+Maps + ArtSource256 (content hash per file; ~75 MB extra hashing is
+cheap). Docs/Maps/ArtSource256 are stamped because gate inputs live
+there (benchmark reads Docs/PERFORMANCE-BUDGETS.md, Tiled/art256
+validators read Maps/ and ArtSource256/) -- a mid-run edit there
+must report UNFROZEN, not silently change the verdict. A stamp
+proves which tree was tested, nothing more:
 static pass != runtime != visual != device.
 """
 from __future__ import annotations
@@ -54,10 +57,22 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "Tools"
-STAMP_DIRS = ["Assets", "Tools", "ProjectSettings", "Packages"]
+STAMP_DIRS = ["Assets", "Tools", "ProjectSettings", "Packages",
+              "Docs", "Maps", "ArtSource256"]
 NOTABLE = re.compile(r"\[FAIL\]|\[WARN\]|\bGAP\b|art_needed|"
                      r"^FAIL |candidate-unwired|FAILURES PRESENT|"
-                     r"EXCEPTION|SKIPPED")
+                     r"EXCEPTION|SKIPPED|Traceback|Error|"
+                     # Untagged failure details some validators print
+                     # (canvas-cap lists, ASTC drift, registry gaps):
+                     r"exceeds Android|Android format=|^DRIFT |"
+                     r"policy drift|not in ground manifest|"
+                     r"unregistered=|FAIL \d")
+KNOWN_ARGS = {"--fast", "--verbose", "--json", "--stamp-only",
+              "--self-test", "--help", "-h"}
+
+
+def unknown_args(argv: list[str]) -> list[str]:
+    return [a for a in argv if a not in KNOWN_ARGS]
 
 
 def tree_manifest() -> dict[str, str]:
@@ -72,10 +87,17 @@ def tree_manifest() -> dict[str, str]:
             if "__pycache__" in path.parts or path.suffix == ".pyc":
                 continue
             digest = hashlib.sha256()
-            with path.open("rb") as fh:
-                for chunk in iter(lambda: fh.read(1 << 20), b""):
-                    digest.update(chunk)
-            manifest[str(path.relative_to(ROOT))] = digest.hexdigest()
+            try:
+                with path.open("rb") as fh:
+                    for chunk in iter(lambda: fh.read(1 << 20), b""):
+                        digest.update(chunk)
+                manifest[str(path.relative_to(ROOT))] = digest.hexdigest()
+            except OSError as exc:
+                # File vanished/unreadable mid-stamp (parallel edit):
+                # record it so before/after stamps differ (UNFROZEN)
+                # instead of crashing the gate.
+                manifest[str(path.relative_to(ROOT))] = \
+                    f"<unreadable:{type(exc).__name__}>"
     return manifest
 
 
@@ -93,9 +115,15 @@ def count_lines(text: str) -> dict[str, int]:
     return {
         "pass": len(re.findall(r"\[PASS\]", text)),
         "fail": len(re.findall(r"\[FAIL\]", text))
-        + len(re.findall(r"^FAIL \S", text, re.M)),
+        + len(re.findall(r"^FAIL \S", text, re.M))
+        # A traceback is a failed check even if the suite exits 0.
+        + len(re.findall(r"^Traceback \(most recent call last\)",
+                         text, re.M)),
         "warn": len(re.findall(r"\[WARN\]", text)),
-        "gap": len(re.findall(r"\bGAP\b", text)),
+        # SKIPPED is a gap too: NOT RUN is never PASS, so a suite
+        # that skips a compile/check and exits 0 cannot go GREEN.
+        "gap": len(re.findall(r"\bGAP\b", text))
+        + len(re.findall(r"\bSKIPPED\b", text)),
     }
 
 
@@ -110,7 +138,11 @@ def notable_lines(text: str) -> list[str]:
 
 
 def verdict(suites: list[dict], frozen: bool, partial: bool) -> tuple[str, int]:
-    failed = [s for s in suites if s["exit"] != 0]
+    # FAIL lines / tracebacks force RED even when a suite exits 0 --
+    # a suite that prints FAIL and exits 0 is lying, which is the
+    # exact failure this gate exists to catch.
+    failed = [s for s in suites
+              if s["exit"] != 0 or s["counts"].get("fail", 0) > 0]
     gaps = sum(s["counts"]["warn"] + s["counts"]["gap"] for s in suites)
     if failed:
         label, code = "RED", 1
@@ -133,9 +165,14 @@ def run_suite(name: str, cmd: list[str], cwd: pathlib.Path,
         output = proc.stdout + proc.stderr
         code = proc.returncode
     except subprocess.TimeoutExpired as exc:
-        output = (exc.stdout or b"").decode(errors="replace") \
-            + f"\nTIMEOUT after 900s: {name}"
+        out = exc.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode(errors="replace")
+        output = out + f"\nTIMEOUT after 900s: {name}"
         code = 124
+    except OSError as exc:  # e.g. interpreter/bash missing: FAIL suite
+        output = f"Error: could not run {name}: {type(exc).__name__}: {exc}"
+        code = 127
     seconds = round(time.time() - start, 1)
     counts = count_lines(output)
     print(f"== {name}: exit {code} in {seconds}s "
@@ -152,13 +189,23 @@ def run_suite(name: str, cmd: list[str], cwd: pathlib.Path,
 
 def self_test() -> int:
     sample = ("[PASS] a\n[FAIL] b\n[WARN] c\nGAP: d\n"
-              "FAIL validate_x.py\nart_needed specs\n[PASS] e\n")
+              "FAIL validate_x.py\nart_needed specs\n[PASS] e\n"
+              "Traceback (most recent call last):\n"
+              "KeyError: 'sfx_sanctuary_hum_loop'\n"
+              "== compile X SKIPPED (no toolchain)\n")
     counts = count_lines(sample)
-    assert counts == {"pass": 2, "fail": 2, "warn": 1, "gap": 1}, counts
-    assert len(notable_lines(sample)) == 5, notable_lines(sample)
-    green = [{"exit": 0, "counts": {"warn": 0, "gap": 0}}]
-    gappy = [{"exit": 0, "counts": {"warn": 1, "gap": 0}}]
-    red = [{"exit": 1, "counts": {"warn": 0, "gap": 0}}]
+    assert counts == {"pass": 2, "fail": 3, "warn": 1, "gap": 2}, counts
+    assert len(notable_lines(sample)) == 8, notable_lines(sample)
+    assert len(notable_lines("x exceeds Android cap\nDRIFT 25:\n"
+                               "ok line\n")) == 2
+    assert unknown_args(["--json", "--bogus", "x"]) == ["--bogus", "x"]
+    assert unknown_args(["--fast", "--help"]) == []
+    assert {"Docs", "Maps", "ArtSource256"} <= set(STAMP_DIRS), STAMP_DIRS
+    green = [{"exit": 0, "counts": {"warn": 0, "gap": 0, "fail": 0}}]
+    gappy = [{"exit": 0, "counts": {"warn": 1, "gap": 0, "fail": 0}}]
+    red = [{"exit": 1, "counts": {"warn": 0, "gap": 0, "fail": 0}}]
+    lying = [{"exit": 0, "counts": {"warn": 0, "gap": 0, "fail": 1}}]
+    assert verdict(lying, True, False) == ("RED", 1)
     assert verdict(green, True, False) == ("GREEN", 0)
     assert verdict(gappy, True, False)[1] == 2
     assert verdict(green, True, True)[1] == 2  # --fast never plain green
@@ -170,6 +217,17 @@ def self_test() -> int:
 
 
 def main(argv: list[str]) -> int:
+    if "--help" in argv or "-h" in argv:
+        print(__doc__)
+        return 0
+    unknown = unknown_args(argv)
+    if unknown:
+        print(f"run_gate: unknown argument(s): {' '.join(unknown)}",
+              file=sys.stderr)
+        print("usage: python3 Tools/run_gate.py "
+              "[--fast] [--verbose] [--json] [--stamp-only] "
+              "[--self-test] [--help]", file=sys.stderr)
+        return 64
     if "--self-test" in argv:
         return self_test()
     verbose = "--verbose" in argv
@@ -215,7 +273,8 @@ def main(argv: list[str]) -> int:
             print(f"   ... and {len(changed) - 20} more")
 
     label, code = verdict(suites, frozen, partial)
-    failed = [s["name"] for s in suites if s["exit"] != 0]
+    failed = [s["name"] for s in suites
+              if s["exit"] != 0 or s["counts"].get("fail", 0) > 0]
     print(f"TRUTH GATE: {label} "
           f"(suites {len(suites) - len(failed)}/{len(suites)} passed"
           + (f"; failed: {', '.join(failed)}" if failed else "")

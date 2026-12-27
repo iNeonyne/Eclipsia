@@ -1,0 +1,650 @@
+--- a/Assets/Data/GroundField.cs
++++ b/Assets/Data/GroundField.cs
+@@ -71,6 +71,14 @@
+     ///   skirt_&lt;material&gt;_&lt;dirs&gt;_&lt;a|b&gt;  (elevation foot)
+     ///   trim_&lt;material&gt;_&lt;dirs&gt;_&lt;a|b&gt;   (elevation lip;
+     ///       skirt wins when both exist, cliff mesh is the fallback)
++    ///   Q-2 cliff-mesh fallback (2026-12-27, candidate): for
++    ///   CORRUPTED cells the skirt/trim flat decals are NOT
++    ///   emitted (both tile versions FAIL-final: purple fringe
++    ///   read as frame/halo on the terrace top). The plan sets
++    ///   CliffMesh + CliffEdgeMask/CliffDropBands instead and
++    ///   GreyboxLevelBuilder draws a vertical mesh face on the
++    ///   authored terrace edge. Other materials unchanged.
++    ///   Rollback/A-B: UseCliffMeshForCorrupted = false.
+     /// Atlas: pack Production256/Ground into one SpriteAtlas (or a
+     /// single sheet) at integration; the merger groups by texture,
+     /// so one atlas = one ground renderer per chunk x sorting.
+@@ -140,6 +148,14 @@
+     /// </summary>
+     public static class GroundField
+     {
++        /// <summary>Q-2 cliff-mesh fallback switch (candidate).
++        /// True: corrupted elevation edges render as builder
++        /// cliff mesh, skirt/trim decals suppressed. False:
++        /// legacy skirt/trim names + slope pieces (rollback /
++        /// QC A-B captures). Single source of truth: builder
++        /// reads this flag, never its own copy.</summary>
++        public static bool UseCliffMeshForCorrupted = true;
++
+         // Stable material ids (TerrainTransition treats them as
+         // opaque ints; never renumber, append only).
+         public const int Unknown = 0;
+@@ -844,6 +860,15 @@
+             public string Overlay256;    // decal, or null
+             public string Skirt256;      // elevation foot, or null
+             public string Trim256;       // elevation lip, or null
++            // Q-2 cliff-mesh plan (corrupted only, candidate):
++            // CliffMesh=true replaces Skirt256/Trim256 (both
++            // null); CliffEdgeMask bits are IsoTileSpec
++            // cardinal indices (N=1<<0, E=1<<2, S=1<<4,
++            // W=1<<6) whose neighbour band is lower;
++            // CliffDropBands is the largest band drop.
++            public bool CliffMesh;
++            public int CliffEdgeMask;
++            public int CliffDropBands;
+             // Fix round 2 hooks (candidate): authored piece
+             // override (bridge/ford/millrace/headland/scar/
+             // market/well), second decal layer (tuft cluster /
+@@ -982,6 +1007,10 @@
+             // cardinal neighbour band. Existing cliff faces + base
+             // AO + coping strips remain the fallback when no skirt
+             // or trim sprite exists yet.
++            // Q-2: corrupted cells take the cliff-mesh path
++            // instead (no flat fringe decal on the top diamond);
++            // mask/drop are recorded for every material so the
++            // builder and self-tests share one elevation truth.
+             if (bandAt != null)
+             {
+                 int band = bandAt(gx, gy);
+@@ -990,15 +1019,34 @@
+                 {
+                     int nx = gx + IsoTileSpec.NeighbourDx[i];
+                     int ny = gy + IsoTileSpec.NeighbourDy[i];
+-                    if (bandAt(nx, ny) < band)
++                    int drop = band - bandAt(nx, ny);
++                    if (drop > 0)
++                    {
+                         dirs += IsoTileSpec.NeighbourNames[i];
++                        plan.CliffEdgeMask |= 1 << i;
++                        if (drop > plan.CliffDropBands)
++                            plan.CliffDropBands = drop;
++                    }
+                 }
+                 if (dirs.Length > 0)
+                 {
+-                    plan.Skirt256 = "skirt_" + MaterialName(material)
+-                        + "_" + dirs + "_" + vab;
+-                    plan.Trim256 = "trim_" + MaterialName(material)
+-                        + "_" + dirs + "_" + vab;
++                    if (material == Corrupted
++                        && UseCliffMeshForCorrupted)
++                    {
++                        plan.CliffMesh = true;
++                        // Skirt256/Trim256 stay null: the mesh
++                        // face on the authored edge replaces
++                        // both FAIL-final tile versions.
++                    }
++                    else
++                    {
++                        plan.Skirt256 = "skirt_"
++                            + MaterialName(material)
++                            + "_" + dirs + "_" + vab;
++                        plan.Trim256 = "trim_"
++                            + MaterialName(material)
++                            + "_" + dirs + "_" + vab;
++                    }
+                 }
+             }
+             return plan;
+--- a/Assets/Gameplay/GreyboxLevelBuilder.cs
++++ b/Assets/Gameplay/GreyboxLevelBuilder.cs
+@@ -451,7 +451,7 @@
+             for (int i = 0; i < cellLevel.Terraces.Count; i++)
+             {
+                 Terrace terrace = cellLevel.Terraces[i];
+-                job.AddStep(3, delegate { BuildTerraceHead(terrace, parent, job); });
++                job.AddStep(3, delegate { BuildTerraceHead(terrace, parent, job, sampler); });
+                 int terraceRows = Math.Max(1, (int)Math.Ceiling(terrace.Rect.H));
+                 for (float gx = terrace.Rect.X; gx < terrace.Rect.MaxX; gx += 8f)
+                 {
+@@ -647,6 +647,7 @@
+         {
+             LastGroundGroupCount = 0;
+             LastGroundQuadCount = 0;
++            LastCorruptedCliffSegmentCount = 0;
+         }
+ 
+         // Sprite for one resolved cell, fallback order: directional
+@@ -720,8 +721,13 @@
+             if (decal != null)
+                 ground.AddSprite(decal, centre, gx, gy, tint,
+                     sortingOrder);
+-            Sprite skirt = ProductionArt.Ground256(plan.Skirt256);
+-            if (skirt == null)
++            // Q-2 cliff-mesh: corrupted elevation cells draw
++            // no skirt/trim flat decal (plan names are null;
++            // this guard is defence in depth so a stale plan
++            // can never re-paint the FAIL-final fringe).
++            Sprite skirt = plan.CliffMesh ? null
++                : ProductionArt.Ground256(plan.Skirt256);
++            if (skirt == null && !plan.CliffMesh)
+                 skirt = ProductionArt.Ground256(plan.Trim256);
+             if (skirt != null)
+                 ground.AddSprite(skirt, centre, gx, gy, tint,
+@@ -1016,7 +1022,8 @@
+         }
+ 
+         private static void BuildTerraceHead(Terrace t, Transform parent,
+-                                             CellVisualBuildJob job)
++                                             CellVisualBuildJob job,
++                                             GroundSampler sampler)
+         {
+             int order = -900 + t.Band * 10;
+             // Depth (not flat): extruded cliff faces on the two front
+@@ -1025,9 +1032,6 @@
+             // is a floating diamond and height does not read.
+             if (t.Band > 0)
+             {
+-                Vec2 sw = new Vec2(t.Rect.X, t.Rect.Y);
+-                Vec2 se = new Vec2(t.Rect.MaxX, t.Rect.Y);
+-                Vec2 nw = new Vec2(t.Rect.X, t.Rect.MaxY);
+                 // Warm rock strata, hard value split between faces
+                 // (front-left light): SE face in shade, NW face lit.
+                 // Fix2 slope faces: authored 512x384 pieces
+@@ -1040,13 +1044,13 @@
+                 // are missing. Face drop art is 0.5u/band vs
+                 // HeightBandLift 0.85: candidate, walk-test
+                 // owed (fix2 report).
+-                if (!BuildSlopeFaces(t, parent, order - 2, job))
+-                {
+-                    CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_se",
+-                        sw, se, t.Band, new Color(0.58f, 0.50f, 0.48f), order - 2, -1f, job);
+-                    CliffFace(parent, "terrace_" + t.Id + "_cliff_sw_nw",
+-                        nw, sw, t.Band, new Color(0.95f, 0.86f, 0.76f), order - 2, -1f, job);
+-                }
++                // Q-2: corrupted front-edge cells are drawn by
++                // BuildCorruptedCliffMesh below and skipped by
++                // both the slope pieces and the legacy mesh
++                // runs, so no cell ever gets two faces.
++                if (!BuildSlopeFaces(t, parent, order - 2, job, sampler))
++                    BuildLegacyCliffRuns(t, parent, order - 2, job, sampler);
++                BuildCorruptedCliffMesh(t, parent, order - 2, job, sampler);
+                 // Base contact AO: dark ground strip where the cliff
+                 // meets the lower ground, so the terrace sits IN the
+                 // world instead of floating over it.
+@@ -1067,16 +1071,11 @@
+                 // existing cliff material - no new art, two nodes
+                 // per terrace, sorted above terrace tiles/grass
+                 // (order+1/+2) and far below actors/props/stairs.
+-                Diamond(parent, "terrace_" + t.Id + "_trim_n",
+-                    new Rect2(t.Rect.X, t.Rect.MaxY - 0.28f,
+-                              t.Rect.W, 0.28f),
+-                    t.Band, new Color(0.42f, 0.38f, 0.36f),
+-                    order + 3, job, true);
+-                Diamond(parent, "terrace_" + t.Id + "_trim_e",
+-                    new Rect2(t.Rect.MaxX - 0.28f, t.Rect.Y,
+-                              0.28f, t.Rect.H),
+-                    t.Band, new Color(0.36f, 0.33f, 0.32f),
+-                    order + 3, job, true);
++                // Q-2: segmented when a back-edge cell is
++                // corrupted (mesh coping lip there, legacy
++                // Diamond runs elsewhere); whole-edge legacy
++                // Diamonds unchanged when none is.
++                BuildCopingTrim(t, parent, order + 3, job, sampler);
+             }
+             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
+                     new Color(1.04f, 1.02f, 1.0f), order, job, true); // neutral terrace top (was blue 1.10)
+@@ -1090,7 +1089,7 @@
+         /// Variants rotate a/b/c, never same adjacent.</summary>
+         private static bool BuildSlopeFaces(Terrace t,
+             Transform parent, int sortingOrder,
+-            CellVisualBuildJob job)
++            CellVisualBuildJob job, GroundSampler sampler)
+         {
+             if (ProductionArt.Piece256("cliff_face_se_a") == null
+                 && ProductionArt.Piece256("cliff_face_sw_a")
+@@ -1102,6 +1101,11 @@
+             int y1 = Mathf.CeilToInt(t.Rect.MaxY) - 1;
+             for (int gx = x0; gx <= x1; gx++)
+             {
++                // Q-2: corrupted cells (incl. the SW corner
++                // cell, whose corner sprite covers both faces)
++                // belong to the cliff mesh, never the pieces.
++                if (IsCorruptedCliffCell(sampler, gx, y0))
++                    continue;
+                 string name = gx == x0
+                     ? "cliff_corner_s"
+                     : "cliff_face_se_"
+@@ -1111,11 +1115,16 @@
+             }
+             for (int gy = y0 + 1; gy <= y1; gy++)
+             {
++                if (IsCorruptedCliffCell(sampler, x0, gy))
++                    continue;
+                 string name = "cliff_face_sw_"
+                     + "abc"[((gy % 3) + 3) % 3];
+                 PlaceSlopePiece(parent, t, name, x0, gy,
+                     sortingOrder, job);
+             }
++            // Pieces art landed: legacy whole-edge mesh must
++            // not also draw, even if every cell was skipped
++            // as corrupted (mesh owns those cells).
+             return true;
+         }
+ 
+@@ -1143,6 +1152,362 @@
+             }
+         }
+ 
++
++        // ---- Q-2 corrupted cliff-mesh fallback (candidate) ----
++        // Vertical mesh face on the authored terrace edge,
++        // replacing the FAIL-final skirt/trim flat decals for
++        // corrupted cells. Geometry carrier only: vertices are
++        // GroundToRender(edge endpoints, band / band-drop),
++        // textured with the existing cliff strata material
++        // (Sprites/Default, point filter, repeat) and vertex
++        // colours. No collider, no HeightField/band change:
++        // collision stays the authored terrace rect, so the
++        // drawn edge == the blocking edge. Sorting is the
++        // existing terrace cliff order (order-2: below top
++        // tiles +1 / decals +2 / coping +3, above base AO
++        // -998 and flat ground -1000); one merged mesh per
++        // terrace = one extra draw call per corrupted terrace.
++        // Value targets (maker prediction, QC measures):
++        // strata texture mean lum ~64; shade tint below lands
++        // the SE face ~lum 38, lit SW face ~lum 48, under the
++        // corrupted top (~52) and far above the Q-0 tile
++        // black-hole (~24-26). Violet-grey, low saturation:
++        // corruption reads by value + strata, not a purple
++        // fringe. Rollback: GroundField.UseCliffMeshForCorrupted.
++        private static readonly Color CorruptedCliffShade =
++            new Color(0.62f, 0.55f, 0.66f);
++        private static readonly Color CorruptedCliffLit =
++            new Color(0.78f, 0.70f, 0.84f);
++        private static readonly Color CorruptedCoping =
++            new Color(0.55f, 0.48f, 0.62f);
++
++        /// <summary>Corrupted cliff-mesh segments built by the
++        /// most recent terrace heads (accumulates; QC trigger
++        /// evidence that edge cells really resolved corrupted).
++        /// Reset with ResetGroundStats.</summary>
++        public static int LastCorruptedCliffSegmentCount
++        { get; private set; }
++
++        private static bool IsCorruptedCliffCell(
++            GroundSampler sampler, int gx, int gy)
++        {
++            return GroundField.UseCliffMeshForCorrupted
++                && sampler != null
++                && sampler.Material(gx, gy)
++                    == GroundField.Corrupted;
++        }
++
++        // Legacy CliffFace for non-corrupted runs only (slope
++        // pieces missing). Run endpoints clamp to the authored
++        // rect so fractional terraces keep exact edges.
++        private static void BuildLegacyCliffRuns(Terrace t,
++            Transform parent, int sortingOrder,
++            CellVisualBuildJob job, GroundSampler sampler)
++        {
++            int x0 = Mathf.FloorToInt(t.Rect.X);
++            int x1 = Mathf.CeilToInt(t.Rect.MaxX) - 1;
++            int y0 = Mathf.FloorToInt(t.Rect.Y);
++            int y1 = Mathf.CeilToInt(t.Rect.MaxY) - 1;
++            int run = -1;
++            for (int gx = x0; gx <= x1 + 1; gx++)
++            {
++                bool on = gx <= x1
++                    && !IsCorruptedCliffCell(sampler, gx, y0);
++                if (on && run < 0) run = gx;
++                if (!on && run >= 0)
++                {
++                    CliffFace(parent,
++                        "terrace_" + t.Id + "_cliff_sw_se_" + run,
++                        new Vec2(Mathf.Max(run, t.Rect.X), t.Rect.Y),
++                        new Vec2(Mathf.Min(gx, t.Rect.MaxX), t.Rect.Y),
++                        t.Band, new Color(0.58f, 0.50f, 0.48f),
++                        sortingOrder, -1f, job);
++                    run = -1;
++                }
++            }
++            run = -1;
++            for (int gy = y0; gy <= y1 + 1; gy++)
++            {
++                bool on = gy <= y1
++                    && !IsCorruptedCliffCell(sampler, x0, gy);
++                if (on && run < 0) run = gy;
++                if (!on && run >= 0)
++                {
++                    CliffFace(parent,
++                        "terrace_" + t.Id + "_cliff_sw_nw_" + run,
++                        new Vec2(t.Rect.X, Mathf.Min(gy, t.Rect.MaxY)),
++                        new Vec2(t.Rect.X, Mathf.Max(run, t.Rect.Y)),
++                        t.Band, new Color(0.95f, 0.86f, 0.76f),
++                        sortingOrder, -1f, job);
++                    run = -1;
++                }
++            }
++        }
++
++        private static void BuildCorruptedCliffMesh(Terrace t,
++            Transform parent, int sortingOrder,
++            CellVisualBuildJob job, GroundSampler sampler)
++        {
++            if (!GroundField.UseCliffMeshForCorrupted
++                || sampler == null) return;
++            int x0 = Mathf.FloorToInt(t.Rect.X);
++            int x1 = Mathf.CeilToInt(t.Rect.MaxX) - 1;
++            int y0 = Mathf.FloorToInt(t.Rect.Y);
++            int y1 = Mathf.CeilToInt(t.Rect.MaxY) - 1;
++            var verts = new List<Vector3>();
++            var uvs = new List<Vector2>();
++            var colours = new List<Color>();
++            var tris = new List<int>();
++            int segments = 0;
++            // South edge (renders as the SE face, in shade).
++            // u accumulates along the edge so strata repeat
++            // continuously across cells, never per-cell reset.
++            float u = 0f;
++            for (int gx = x0; gx <= x1; gx++)
++            {
++                float ax = Mathf.Max(gx, t.Rect.X);
++                float bx = Mathf.Min(gx + 1, t.Rect.MaxX);
++                if (IsCorruptedCliffCell(sampler, gx, y0))
++                {
++                    int drop = t.Band - sampler.Band(gx, y0 - 1);
++                    if (drop > 0 && bx > ax)
++                    {
++                        AddCliffSegment(verts, uvs, colours, tris,
++                            new Vec2(ax, t.Rect.Y),
++                            new Vec2(bx, t.Rect.Y),
++                            t.Band, drop, CorruptedCliffShade, u);
++                        segments++;
++                    }
++                }
++                u += (bx - ax) * 0.5f;
++            }
++            // West edge (renders as the SW face, lit). The SW
++            // corner cell contributes both faces; the two
++            // quads share the exact corner vertex, no gap.
++            u = 0f;
++            for (int gy = y0; gy <= y1; gy++)
++            {
++                float ay = Mathf.Max(gy, t.Rect.Y);
++                float by = Mathf.Min(gy + 1, t.Rect.MaxY);
++                if (IsCorruptedCliffCell(sampler, x0, gy))
++                {
++                    int drop = t.Band - sampler.Band(x0 - 1, gy);
++                    if (drop > 0 && by > ay)
++                    {
++                        AddCliffSegment(verts, uvs, colours, tris,
++                            new Vec2(t.Rect.X, by),
++                            new Vec2(t.Rect.X, ay),
++                            t.Band, drop, CorruptedCliffLit, u);
++                        segments++;
++                    }
++                }
++                u += (by - ay) * 0.5f;
++            }
++            if (segments == 0) return;
++            LastCorruptedCliffSegmentCount += segments;
++            Debug.Log("[Q2-CLIFFMESH] terrace " + t.Id + ": "
++                + segments + " corrupted face segments");
++            EmitCliffMesh(parent,
++                "terrace_" + t.Id + "_cliffmesh_corrupted",
++                verts, uvs, colours, tris, sortingOrder, job);
++        }
++
++        // One vertical face quad: top edge at band, bottom at
++        // band-drop, bottom vertex colour darkened x0.52
++        // (same gradient as the legacy CliffMesh). UV: u in
++        // half-edge-units (strata repeat every 2 ground
++        // units), v = drop * 0.8, matching CliffMesh exactly
++        // so mesh and legacy faces share texel scale.
++        private static void AddCliffSegment(
++            List<Vector3> verts, List<Vector2> uvs,
++            List<Color> colours, List<int> tris,
++            Vec2 a, Vec2 b, int band, int drop, Color colour,
++            float u0)
++        {
++            Vec2 topA = IsoMath.GroundToRender(a, band);
++            Vec2 topB = IsoMath.GroundToRender(b, band);
++            Vec2 botA = IsoMath.GroundToRender(a, band - drop);
++            Vec2 botB = IsoMath.GroundToRender(b, band - drop);
++            float edgeLen = Mathf.Sqrt(
++                (b.X - a.X) * (b.X - a.X)
++                + (b.Y - a.Y) * (b.Y - a.Y));
++            float u1 = u0 + edgeLen * 0.5f;
++            float v = Mathf.Max(0.25f, drop * 0.8f);
++            int baseIndex = verts.Count;
++            verts.Add(new Vector3(botA.X, botA.Y, 0f));
++            verts.Add(new Vector3(botB.X, botB.Y, 0f));
++            verts.Add(new Vector3(topB.X, topB.Y, 0f));
++            verts.Add(new Vector3(topA.X, topA.Y, 0f));
++            uvs.Add(new Vector2(u0, 0f));
++            uvs.Add(new Vector2(u1, 0f));
++            uvs.Add(new Vector2(u1, v));
++            uvs.Add(new Vector2(u0, v));
++            colours.Add(colour * 0.52f);
++            colours.Add(colour * 0.52f);
++            colours.Add(colour);
++            colours.Add(colour);
++            tris.Add(baseIndex); tris.Add(baseIndex + 1);
++            tris.Add(baseIndex + 2); tris.Add(baseIndex);
++            tris.Add(baseIndex + 2); tris.Add(baseIndex + 3);
++        }
++
++        private static void EmitCliffMesh(Transform parent,
++            string name, List<Vector3> verts, List<Vector2> uvs,
++            List<Color> colours, List<int> tris,
++            int sortingOrder, CellVisualBuildJob job)
++        {
++            var mesh = new Mesh { name = name };
++            mesh.SetVertices(verts);
++            mesh.SetUVs(0, uvs);
++            mesh.SetColors(colours);
++            mesh.SetTriangles(tris, 0);
++            mesh.RecalculateBounds();
++            MeshFilter filter;
++            MeshRenderer renderer = CreateMeshNode(
++                parent, name, job, out filter);
++            filter.sharedMesh = mesh;
++            if (job != null) job.TrackOwnedMesh(mesh);
++            if (Application.isPlaying)
++                renderer.gameObject
++                    .AddComponent<MergedGroundMeshOwner>()
++                    .Mesh = mesh;
++            renderer.sharedMaterial = CliffMaterial;
++            renderer.sortingOrder = sortingOrder;
++            renderer.shadowCastingMode =
++                UnityEngine.Rendering.ShadowCastingMode.Off;
++            renderer.receiveShadows = false;
++        }
++
++        // Back-edge (N/E) coping: no vertical face is visible,
++        // so the trim replacement is a thin sheared lip strip
++        // inside the top edge (same 0.28u footprint and order
++        // as the legacy Diamond trim), vertex-coloured
++        // corrupted coping on the cliff material instead of
++        // the FAIL-final flat trim decal.
++        private static void BuildCopingTrim(Terrace t,
++            Transform parent, int sortingOrder,
++            CellVisualBuildJob job, GroundSampler sampler)
++        {
++            int x0 = Mathf.FloorToInt(t.Rect.X);
++            int x1 = Mathf.CeilToInt(t.Rect.MaxX) - 1;
++            int y0 = Mathf.FloorToInt(t.Rect.Y);
++            int y1 = Mathf.CeilToInt(t.Rect.MaxY) - 1;
++            bool anyCorrupted = false;
++            for (int gx = x0; gx <= x1 && !anyCorrupted; gx++)
++                anyCorrupted = IsCorruptedCliffCell(sampler, gx, y1)
++                    && sampler.Band(gx, y1 + 1) < t.Band;
++            for (int gy = y0; gy <= y1 && !anyCorrupted; gy++)
++                anyCorrupted = IsCorruptedCliffCell(sampler, x1, gy)
++                    && sampler.Band(x1 + 1, gy) < t.Band;
++            if (!anyCorrupted)
++            {
++                Diamond(parent, "terrace_" + t.Id + "_trim_n",
++                    new Rect2(t.Rect.X, t.Rect.MaxY - 0.28f,
++                              t.Rect.W, 0.28f),
++                    t.Band, new Color(0.42f, 0.38f, 0.36f),
++                    sortingOrder, job, true);
++                Diamond(parent, "terrace_" + t.Id + "_trim_e",
++                    new Rect2(t.Rect.MaxX - 0.28f, t.Rect.Y,
++                              0.28f, t.Rect.H),
++                    t.Band, new Color(0.36f, 0.33f, 0.32f),
++                    sortingOrder, job, true);
++                return;
++            }
++            var verts = new List<Vector3>();
++            var uvs = new List<Vector2>();
++            var colours = new List<Color>();
++            var tris = new List<int>();
++            int run = -1;
++            for (int gx = x0; gx <= x1 + 1; gx++)
++            {
++                bool corrupted = gx <= x1
++                    && IsCorruptedCliffCell(sampler, gx, y1)
++                    && sampler.Band(gx, y1 + 1) < t.Band;
++                if (corrupted)
++                    AddCopingQuad(verts, uvs, colours, tris,
++                        new Rect2(Mathf.Max(gx, t.Rect.X),
++                            t.Rect.MaxY - 0.28f,
++                            Mathf.Min(gx + 1, t.Rect.MaxX)
++                                - Mathf.Max(gx, t.Rect.X), 0.28f),
++                        t.Band);
++                bool legacy = gx <= x1 && !corrupted;
++                if (legacy && run < 0) run = gx;
++                if (!legacy && run >= 0)
++                {
++                    float ax = Mathf.Max(run, t.Rect.X);
++                    Diamond(parent,
++                        "terrace_" + t.Id + "_trim_n_" + run,
++                        new Rect2(ax, t.Rect.MaxY - 0.28f,
++                            Mathf.Min(gx, t.Rect.MaxX) - ax, 0.28f),
++                        t.Band, new Color(0.42f, 0.38f, 0.36f),
++                        sortingOrder, job, true);
++                    run = -1;
++                }
++            }
++            run = -1;
++            for (int gy = y0; gy <= y1 + 1; gy++)
++            {
++                bool corrupted = gy <= y1
++                    && IsCorruptedCliffCell(sampler, x1, gy)
++                    && sampler.Band(x1 + 1, gy) < t.Band;
++                if (corrupted)
++                    AddCopingQuad(verts, uvs, colours, tris,
++                        new Rect2(t.Rect.MaxX - 0.28f,
++                            Mathf.Max(gy, t.Rect.Y), 0.28f,
++                            Mathf.Min(gy + 1, t.Rect.MaxY)
++                                - Mathf.Max(gy, t.Rect.Y)),
++                        t.Band);
++                bool legacy = gy <= y1 && !corrupted;
++                if (legacy && run < 0) run = gy;
++                if (!legacy && run >= 0)
++                {
++                    float ay = Mathf.Max(run, t.Rect.Y);
++                    Diamond(parent,
++                        "terrace_" + t.Id + "_trim_e_" + run,
++                        new Rect2(t.Rect.MaxX - 0.28f, ay, 0.28f,
++                            Mathf.Min(gy, t.Rect.MaxY) - ay),
++                        t.Band, new Color(0.36f, 0.33f, 0.32f),
++                        sortingOrder, job, true);
++                    run = -1;
++                }
++            }
++            if (verts.Count > 0)
++                EmitCliffMesh(parent,
++                    "terrace_" + t.Id + "_coping_corrupted",
++                    verts, uvs, colours, tris, sortingOrder, job);
++        }
++
++        private static void AddCopingQuad(
++            List<Vector3> verts, List<Vector2> uvs,
++            List<Color> colours, List<int> tris,
++            Rect2 rect, int band)
++        {
++            if (rect.W <= 0f || rect.H <= 0f) return;
++            Vec2 sw = IsoMath.GroundToRender(
++                new Vec2(rect.X, rect.Y), band);
++            Vec2 se = IsoMath.GroundToRender(
++                new Vec2(rect.MaxX, rect.Y), band);
++            Vec2 ne = IsoMath.GroundToRender(
++                new Vec2(rect.MaxX, rect.MaxY), band);
++            Vec2 nw = IsoMath.GroundToRender(
++                new Vec2(rect.X, rect.MaxY), band);
++            int baseIndex = verts.Count;
++            verts.Add(new Vector3(sw.X, sw.Y, 0f));
++            verts.Add(new Vector3(se.X, se.Y, 0f));
++            verts.Add(new Vector3(ne.X, ne.Y, 0f));
++            verts.Add(new Vector3(nw.X, nw.Y, 0f));
++            float u = Mathf.Max(rect.W, rect.H) * 0.5f;
++            uvs.Add(new Vector2(0f, 0f));
++            uvs.Add(new Vector2(u, 0f));
++            uvs.Add(new Vector2(u, 0.28f));
++            uvs.Add(new Vector2(0f, 0.28f));
++            for (int i = 0; i < 4; i++)
++                colours.Add(CorruptedCoping);
++            tris.Add(baseIndex); tris.Add(baseIndex + 1);
++            tris.Add(baseIndex + 2); tris.Add(baseIndex);
++            tris.Add(baseIndex + 2); tris.Add(baseIndex + 3);
++        }
++
+         private static void BuildTerraceTileColumns(Terrace t, GroundMerger ground,
+                                                     GroundSampler sampler,
+                                                     float gxMin, float gxMax)
+--- a/Assets/Data/GroundFieldSelfTests.cs
++++ b/Assets/Data/GroundFieldSelfTests.cs
+@@ -497,6 +497,49 @@
+                 delegate(int x, int y) { return GroundField.Grass; },
+                 delegate(int x, int y) { return 0; });
+             Expect(failures, "flat has no skirt", flat.Skirt256, null);
++            Expect(failures, "flat has no cliff mesh",
++                flat.CliffMesh.ToString(), "False");
++
++            // Q-2 cliff-mesh: corrupted raised cell (band 2,
++            // band 0 south) suppresses skirt/trim names and
++            // records mask (S = neighbour index 4) + drop 2.
++            var cliff = GroundField.Resolve(0, 0, "tile_crater",
++                GroundField.Corrupted,
++                delegate(int x, int y)
++                { return GroundField.Corrupted; },
++                delegate(int x, int y)
++                {
++                    return x == 0 && y == -1 ? 0 : 2;
++                });
++            Expect(failures, "corrupted cliff mesh on",
++                cliff.CliffMesh.ToString(), "True");
++            Expect(failures, "corrupted skirt suppressed",
++                cliff.Skirt256, null);
++            Expect(failures, "corrupted trim suppressed",
++                cliff.Trim256, null);
++            Expect(failures, "corrupted cliff mask S",
++                cliff.CliffEdgeMask.ToString(), "16");
++            Expect(failures, "corrupted cliff drop",
++                cliff.CliffDropBands.ToString(), "2");
++            // Grass raised cell keeps skirt/trim (unchanged).
++            Expect(failures, "grass no cliff mesh",
++                skirt.CliffMesh.ToString(), "False");
++            // Rollback flag restores legacy names.
++            GroundField.UseCliffMeshForCorrupted = false;
++            var rolled = GroundField.Resolve(0, 0, "tile_crater",
++                GroundField.Corrupted,
++                delegate(int x, int y)
++                { return GroundField.Corrupted; },
++                delegate(int x, int y)
++                {
++                    return x == 0 && y == -1 ? 0 : 1;
++                });
++            GroundField.UseCliffMeshForCorrupted = true;
++            Expect(failures, "rollback skirt name",
++                StripVariant(rolled.Skirt256),
++                "skirt_corrupted_s");
++            Expect(failures, "rollback cliff mesh off",
++                rolled.CliffMesh.ToString(), "False");
+         }
+ 
+         private static void CheckRoadHierarchy(List<string> failures)

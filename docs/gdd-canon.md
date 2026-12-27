@@ -580,15 +580,15 @@ canon (tuning data, playtest-revisable; no story canon changed):
   Interrupt points, not a poise bar, break enemy channels (proposal
   §11.8); clean dodge grants gauge only — no perfect-dodge slow-mo,
   parry or lock-on verb is added.
-- **Difficulty presets — STILL OPEN, pending Neonyne (2026-12-26):**
-  Story / Standard / Relentless slider bundles (proposal §5/§11.4) are
-  a working proposal only, **not applied and not canon**; the earlier
-  "adopted as working direction" wording here overstated it and is
-  corrected by this note. Do not build presets as decided. Proposed
-  principles if Neonyne approves: assists never lock story or rewards,
-  and there is no hidden rubber-banding. Recorded in doc 07 /
-  `DECISIONS_NEEDED.md`; approval, deferral, or rejection reopens/
-  closes this line.
+- **Difficulty presets — DECIDED 2026-12-27 (studio-delegated by
+  Neonyne, "Let studio choose"):** Story / Standard / Relentless slider
+  bundles plus granular assists are canon direction; balance is tuned at
+  Standard, assists never lock story or rewards, and there is no hidden
+  dynamic difficulty / rubber-banding. "Ashes of the West" is Chapter
+  1's title only, not the game subtitle. The human-look / low-health
+  robot-reveal concept is rejected as canon: Elyra's C mechanical
+  identity (halo, ear units, mechanical gloves/boots) is always
+  visible; low health is read via crystal dimming/scatter and HUD.
 - Boss order/answers per proposal §5 (Ch.1 Remnant … Ch.12 Aevon corpse;
   finale order refuse → free → absorb → lose powers, §24.11–12).
   Eclipse Requiem unlocks Ch.8 (fixing the old Ch.9 table entry).
@@ -2991,7 +2991,7 @@ record; the outline is where beats are authored from).
     No new quest starts in Ch.8 after Tidebound or Ch.11 after
     Vexara's offer.
 
-# 29. LINEAR STORY WITH BRANCHES (Neonyne decision, 2026-12-26)
+# 29. LINEAR STORY WITH BRANCHES (Neonyne decision, 2026-12-26 — SUPERSEDED by §30, 2026-12-27)
 
 Eclipsia is **not an open-world game**. It is a **story-linear,
 wide-linear action RPG**: one authored story spine that the player
@@ -3032,3 +3032,76 @@ must follow, with optional branches off that spine.
    may be explored before the boss where the map already allows it,
    but they cannot grant `remnant_broken`, open Aldenmere, or fire
    the meal/close beats early.
+
+
+# 30. OPEN WORLD (Neonyne decision, 2026-12-27 — supersedes §29)
+
+Eclipsia **is an open-world action RPG**. §29 (linear story with
+branches / wide-linear areas / "not open world" / streaming as
+technical-only) is superseded wherever it conflicts with this
+section. All other canon is preserved: fixed authored main story
+with no branching endings, Elyra/Aevon/entity truth and reveal
+order, Nia's death, crystal forms and unlock beats, palette/art
+law, everything-scales, death-to-sanctuary gameplay-only.
+
+1. **One connected world, freely explored.** The five regions
+   (West, South, East, North, Center) form one continuous
+   continent the player traverses on foot in any direction the
+   terrain and danger allow. Exploration order, route and pace are
+   the player's; former "branches" are now simply places in the
+   world — settlements, sanctuaries, secrets, side quests,
+   optional bosses, dungeons, lore sites — discoverable in any
+   order, with no loop-back requirement.
+2. **Main story delivered as ordered main quests inside the open
+   world.** The authored spine survives as a main-quest chain:
+   beats, revelations, form unlocks and god encounters fire in
+   authored order and cannot be skipped, reordered or replaced by
+   exploration. The player may wander, grow stronger and clear
+   optional content between beats; main quests wait at their
+   places/people until taken. No exploration reward grants a
+   required story flag early, and no reveal fires out of order
+   (creator truth stays finale-only; entity notices Elyra at
+   Nia's death, wherever the player has roamed before it).
+3. **Gating is diegetic, never invisible.** Access is limited by
+   danger (everything scales within regional bands; deep
+   corruption and Center are lethal early), terrain (mountains,
+   inland sea, broken bridges, corruption fronts), story locks
+   with in-world reasons (guarded passes, sealed gates, church
+   cordons, resonance locks) and ability/form requirements.
+   **Soft gating (delegated decision, Muse, 2026-12-27):** most
+   of the continent is reachable early if the player can survive
+   it; Center and god seats are story-locked diegetically.
+   Danger teaches the route. Never invisible walls, never
+   "come back later" UI. **Scaling (Neonyne, 2026-12-27):**
+   everything scales within regional bands — no fixed-danger
+   pockets that stay deadly regardless of progression.
+4. **Guidance without a funnel.** No quest-arrow dependency:
+   landmarks, roads, banners, sanctuary light, NPC directions,
+   map fragments and a main-quest journal entry (place + person,
+   not a pin-chase) lead the player. **Optional main-quest
+   marker/compass toggle (Neonyne, 2026-12-27):** journal +
+   landmarks are the default; players may turn on a main-quest
+   marker/compass. Optional-content markers are discovered-only;
+   no icon vomit. Getting lost must be interesting, never empty.
+5. **Sanctuaries are the open-world network.** Discovered
+   sanctuaries are respawn, rest, repair, skill-reset and
+   fast-travel nodes. **Fast travel (Neonyne, 2026-12-27):
+   sanctuary-to-sanctuary only, free** — the player must reach a
+   discovered sanctuary to travel; never in combat/dungeon boss
+   rooms.
+6. **Streaming is a real design system now.** Invisible cells,
+   Addressables, LOD/proxy discipline, delta persistence by
+   stable ID and seam/hitch budgets are core scope, designed
+   with the world — not a loading afterthought. **World size
+   (Neonyne, 2026-12-27): dense compact continent** — handcrafted
+   density over size, set by content density and the 120 FPS
+   mobile budget, never by map area bragging.
+7. **Chapter 1 / West is the first open region.** The current
+   West slice (crater, Briarford, Millow, Veywatch, Aldenmere
+   vista) becomes the opening open region: authored tutorial
+   beats (wake → first fight → Nia/Maren → sanctuary/Dawnbrand)
+   stay sequenced, then the region opens for free exploration;
+   Remnant boss and Briarford meal remain main-quest beats.
+   Aldenmere's gate becomes a diegetic story lock inside an
+   explorable West, not a chapter wall. Gate 1A scope/status is
+   unchanged by this pivot (still not passed; building paused).

@@ -140,11 +140,13 @@ namespace Eclipsia.Editor
                     SpriteAtlasExtensions.GetPackables(atlas);
                 if (existing != null && existing.Length > 0)
                     SpriteAtlasExtensions.Remove(atlas, existing);
-                // Fix round: pack contract sprites only
-                // (ground_/trans_/decal_). The 153 original-name
-                // showcase pieces stay in Resources for placement
-                // but out of the atlas page, so the generated
-                // reverse/new-pair pieces fit one 8192 page.
+                // Fix round 2: pack contract sprites only
+                // (ground_/trans_/decal_/skirt_/trim_/anim_/
+                // piece_). The 117 original-name showcase
+                // pieces stay in Resources for placement but
+                // out of the atlas (recorded exclusions in
+                // Docs/GROUND-FIX2-MANIFEST.json); pool decals
+                // and slope pieces live outside Ground.
                 var packables = new List<UnityEngine.Object>();
                 foreach (string guid in AssetDatabase.FindAssets(
                              "t:Sprite", new[] { GroundFolder }))
@@ -153,7 +155,11 @@ namespace Eclipsia.Editor
                     string stem = Path.GetFileNameWithoutExtension(path);
                     if (stem.StartsWith("ground_")
                         || stem.StartsWith("trans_")
-                        || stem.StartsWith("decal_"))
+                        || stem.StartsWith("decal_")
+                        || stem.StartsWith("skirt_")
+                        || stem.StartsWith("trim_")
+                        || stem.StartsWith("anim_")
+                        || stem.StartsWith("piece_"))
                         packables.Add(AssetDatabase
                             .LoadAssetAtPath<Sprite>(path));
                 }

@@ -1,6 +1,8 @@
 # Eclipsia — release identity decision brief (2026-12-27)
 
-Prep only. **No keystore created, package id unchanged, nothing built,
+Prep only. **Package id DECIDED 2026-12-27: `com.eclipsia.game`
+(Neonyne: "Sure") — S2 applied. No keystore created (not yet, studio
+decision), nothing built,
 published, sent or pushed.** Decisions below are Neonyne's; agents execute
 after the go. Companion: `RELEASE-PLAN-CH1.md`.
 
@@ -90,7 +92,7 @@ reused.
 
 ## What Neonyne needs to decide
 
-1. Package id: confirm `com.eclipsia.game`, or name a domain to reverse.
+1. Package id: DECIDED `com.eclipsia.game` (Neonyne "Sure", 2026-12-27).
 2. Keystore: go / not yet (creation + Secure Vault password capture).
 3. Splash: dark landscape (recommended), another candidate, or redo.
 4. Subtitle on splash: keep "Ashes of the West" or chapter-neutral.

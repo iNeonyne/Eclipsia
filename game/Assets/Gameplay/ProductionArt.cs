@@ -1080,6 +1080,67 @@ namespace Eclipsia.Gameplay
             return _cliffTex;
         }
 
+        // ---- Ground fix round 2 loaders (candidate) ----
+        private static readonly Dictionary<char, Texture2D>
+            _poolDecals = new Dictionary<char, Texture2D>();
+
+        /// <summary>Corruption pool footprint decal texture
+        /// (1280x1024 ground-rect UV: u = footprint x fraction,
+        /// v = footprint y fraction, image top = +y). Lives in
+        /// Resources/Production, never Ground256/atlas (the
+        /// 512x256 contract loader rejects it). Variant c is
+        /// the cleansed-sector scar. Null + LogError if
+        /// missing; builder falls back to a dark footprint
+        /// diamond, never the old lavender wash.</summary>
+        public static Texture2D PoolDecalTexture(char variant)
+        {
+            Texture2D cached;
+            if (_poolDecals.TryGetValue(variant, out cached))
+                return cached;
+            var tex = Resources.Load<Texture2D>(
+                "Production/decal_pool_corruption_" + variant);
+            if (tex != null) tex.filterMode = FilterMode.Point;
+            else Debug.LogError("[CANDIDATE] pool decal MISSING: "
+                + variant);
+            _poolDecals[variant] = tex;
+            return tex;
+        }
+
+        private static readonly Dictionary<string, Sprite>
+            _piece256 = new Dictionary<string, Sprite>();
+
+        /// <summary>Slope/terrace face piece (Production256/
+        /// Pieces, 512x384, 256 PPU, bottom-centre pivot) or
+        /// diamond piece (512x256, centre pivot). Null when
+        /// not landed; builder keeps cliff-mesh fallback.</summary>
+        public static Sprite Piece256(string name)
+        {
+            if (name == null) return null;
+            Sprite cached;
+            if (_piece256.TryGetValue(name, out cached))
+                return cached;
+            Sprite sprite = null;
+            var tex = Resources.Load<Texture2D>(
+                "Production256/Pieces/" + name);
+            if (tex != null
+                && ((tex.width == 512 && tex.height == 384)
+                    || (tex.width == 512 && tex.height == 256)))
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    tex.height == 384
+                        ? new Vector2(0.5f, 0f)
+                        : new Vector2(0.5f, 0.5f), 256f);
+            }
+            else if (tex != null)
+                Debug.LogWarning("[PIECE256] " + name + " is "
+                    + tex.width + "x" + tex.height
+                    + ", contract 512x384/512x256; ignoring");
+            _piece256[name] = sprite;
+            return sprite;
+        }
+
         // ---- UI textures (OnGUI DrawTexture; visuals only) ----
         private static readonly Dictionary<string, Texture2D> _ui =
             new Dictionary<string, Texture2D>();

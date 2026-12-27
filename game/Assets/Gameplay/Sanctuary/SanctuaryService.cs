@@ -68,6 +68,10 @@ namespace Eclipsia.Gameplay.Sanctuary
         public bool Success;
         public FastTravelRefusal Refusal;
         public SanctuaryDef Destination;   // non-null on success
+        /// <summary>False when the caller held the respawn point at an
+        /// earlier sanctuary (QC-03, same rule as RestResult); the
+        /// travel/heal still happened.</summary>
+        public bool RespawnMoved = true;
         public double HealedAmount;
         public bool AutosaveRequested;
     }
@@ -168,13 +172,24 @@ namespace Eclipsia.Gameplay.Sanctuary
         }
 
         /// <summary>
-        /// Fast travel is sanctuary-to-sanctuary only, to a discovered
-        /// and travel-enabled destination, never in combat. Arrival
-        /// counts as rest (heal + respawn point + autosave) —
-        /// ASSUMPTION, flagged for playtest; change here only.
+        /// Fast travel is sanctuary-to-sanctuary only, free, to a
+        /// discovered and travel-enabled destination, never in combat
+        /// (canon §30; the caller folds boss-room presence into
+        /// inCombat). Arrival counts as rest (heal + respawn point +
+        /// autosave) — ASSUMPTION, flagged for playtest; change here
+        /// only. Refusal order is part of the contract: unknown
+        /// destination, then not-at-a-discovered-sanctuary, then
+        /// combat, same, undiscovered, travel-disabled. A refusal
+        /// mutates nothing (no heal, no respawn move, no event).
         /// </summary>
+        /// <param name="moveRespawn">False = travel + heal only, keep
+        /// the current respawn point (QC-03 hold, same semantics as
+        /// Rest: travelling to a farther sanctuary before its story
+        /// gate must not silently lengthen the death runback).
+        /// Ignored when no respawn point exists yet.</param>
         public FastTravelResult TryFastTravel(string fromSanctuaryId, string toSanctuaryId,
-                                              bool inCombat, HealthState health)
+                                              bool inCombat, HealthState health,
+                                              bool moveRespawn = true)
         {
             var result = new FastTravelResult { Refusal = FastTravelRefusal.None };
             SanctuaryDef from, to;
@@ -191,9 +206,11 @@ namespace Eclipsia.Gameplay.Sanctuary
             if (!to.FastTravelEnabled)
             { result.Refusal = FastTravelRefusal.TravelDisabledHere; return result; }
 
-            LastSanctuaryId = toSanctuaryId;
+            bool moved = moveRespawn || LastSanctuaryId.Length == 0;
+            if (moved) LastSanctuaryId = toSanctuaryId;
             result.Success = true;
             result.Destination = to;
+            result.RespawnMoved = moved;
             result.HealedAmount = HealFull(health);
             result.AutosaveRequested = true;
             if (FastTravelled != null) FastTravelled(toSanctuaryId);

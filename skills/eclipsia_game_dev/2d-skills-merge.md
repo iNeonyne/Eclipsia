@@ -100,6 +100,29 @@ isometric dimetric, PPU48, authored frames stand.
   frames vs drawn cells; grid-misfit, empty frame in clip,
   pre-upscaled k×k block art, near-twin colours, duplicate frame
   → merge into longer duration. Audit real export PNG, never preview.
+- Pass card before audit (SkillMD vet 2026-12-27, own wording):
+  asset/subject/kind, native cell + margin/spacing, frame count,
+  per-frame durations against the 60 Hz sim tick, foot pivot and
+  allowed foot/centre drift, palette budget or locked palette,
+  binary-vs-soft alpha, actual background(s), display scale and
+  256 PPU import intent. A defaulted field is recorded as a
+  default, never silently treated as an art decision.
+- Check taxonomy, severity-ordered, one defect class per fix round
+  with re-audit: block = grid/frame-count/off-palette (report each
+  stray with its nearest legal colour); fix = empty frame,
+  pre-upscaled blocks, palette over budget, half-alpha in
+  binary-alpha art, loop last-frame repeat, non-integer display
+  scale; warn = near-twin colours, soft-edge halo risk, dust/
+  speckle, edge-touch (tiles exempt), duplicate frame, foot/centre
+  drift, loop-seam jump larger than normal steps, one-shot still
+  drawn on its last frame, frame duration not a whole number of
+  60 Hz ticks, silhouette edge too close in contrast to its real
+  background, oversize sheet vs the 3072 Android cap. Effects get
+  subject-aware rules: sparks and soft alpha are expected, an
+  empty final frame is a correct ending. Script verdict and
+  visual verdict are reported separately — neither substitutes
+  for the other, and in-game proof at real scale/speed is its
+  own line, done or NOT RUN.
 - Pass ledger per asset: verdict + accepted warnings with reasons +
   in-game proof done or not; never edit the card to fix a finding;
   re-run on changed PNGs.
@@ -162,7 +185,7 @@ isometric dimetric, PPU48, authored frames stand.
   readability → hierarchy → feedback timing → completeness →
   consistency → fit; state matrix capture or explicit N/A; contrast
   measured from captured glyph/background; colour-blind simulation;
-  verdicts cite evidence. Sizes/safe areas = POCO, not 1080p desk.
+  verdicts cite evidence. Sizes/safe areas = current test device, not 1080p desk.
 
 ## Tiled pipeline / RuleTile advanced / dual-grid Wang
 - Canonical: **Tiled authoring is the map source of truth, Unity

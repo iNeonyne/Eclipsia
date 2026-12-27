@@ -167,6 +167,9 @@ namespace Eclipsia.Data
         public const int RoadLocal = 22;
         public const int RoadDesire = 23;
         public const int RoadService = 24;
+        // Fix round 2 append (never renumber): shrine apron
+        // ground family (ground_shrine_ground_{a,b}).
+        public const int ShrineGround = 25;
 
         private static readonly string[] Names =
         {
@@ -175,7 +178,7 @@ namespace Eclipsia.Data
             "corrupted", "silt", "mud", "rock", "scree", "field",
             "graves", "water_deep", "water_shallow", "marsh_pool",
             "ford_gravel", "road_regional", "road_local",
-            "road_desire", "road_service",
+            "road_desire", "road_service", "shrine_ground",
         };
 
         public static string MaterialName(int material)
@@ -286,6 +289,14 @@ namespace Eclipsia.Data
                         streamDist, streamKind);
                 return Marble;
             }
+            // Fix2 ford: road cells inside the authored
+            // Briarford ford channel are ford gravel (stepping
+            // stones + foam collars), approaches flank them
+            // (PieceNameFor); road hierarchy resumes beyond.
+            if (streamKind == 0 && roadClass >= 0
+                && streamDist <= 0.8f
+                && gx >= 47 && gx <= 54 && gy >= -35 && gy <= -28)
+                return FordGravel;
             if (roadClass < 0 && streamKind >= 0)
             {
                 if (streamDist <= 0.8f
@@ -394,9 +405,20 @@ namespace Eclipsia.Data
                     + (VisualKeyMap.PatchNoise(gx, gy, 5f, 801)
                         - 0.5f) * 0.22f;
                 if (court < 1f)
+                {
+                    // Fix2: shrine apron cells (authored shrine
+                    // prop at 17,14) use the shrine-ground
+                    // family; the rest of the court stays marble.
+                    if (Ellipse(px, py, 18.2f, 14.8f, 2.6f, 2.0f)
+                            < 1f
+                        && (material == Cobble || material == Dirt
+                            || material == Grass
+                            || material == Marble))
+                        return ShrineGround;
                     return material == Cobble
                         || material == Dirt || material == Grass
                         ? Marble : material;
+                }
                 return material == Marble || material == Cobble
                     ? Grass : material;
             }
@@ -719,11 +741,16 @@ namespace Eclipsia.Data
             // less per-cell jitter (0.22 -> 0.10); same-variant
             // neighbour rate ~0.66 -> ~0.79 in simulation, so
             // dirt/marble variant fields stop reading as checker.
+            // Fix2 (pool-frame repetition spec): marble/dirt
+            // variant patches grow (7.5 -> 9.0) with less local
+            // jitter (0.10 -> 0.06) so alternation drops further.
+            bool quiet = material == Marble || material == Dirt;
             float patch = VisualKeyMap.PatchNoise(
-                gx, gy, 7.5f, 1000 + material * 17);
+                gx, gy, quiet ? 9.0f : 7.5f, 1000 + material * 17);
             float local = (IsoTileSpec.CellHash(
                 gx, gy, 2000 + material * 31) & 0xffff) / 65535f;
-            return 0.90f * patch + 0.10f * local;
+            return quiet ? 0.94f * patch + 0.06f * local
+                : 0.90f * patch + 0.10f * local;
         }
 
         /// <summary>Boundary-ownership softness rank (lower =
@@ -743,7 +770,8 @@ namespace Eclipsia.Data
                 case RoadLocal: return 2;
                 case Ash: case Corrupted: case Scree: return 3;
                 case Cobble: case Marble: case MarbleCracked:
-                case Rock: case RoadRegional: return 4;
+                case Rock: case RoadRegional:
+                case ShrineGround: return 4;
                 case WaterDeep: case WaterShallow:
                 case MarshPool: case FordGravel: return 5;
                 default: return 2;
@@ -816,6 +844,16 @@ namespace Eclipsia.Data
             public string Overlay256;    // decal, or null
             public string Skirt256;      // elevation foot, or null
             public string Trim256;       // elevation lip, or null
+            // Fix round 2 hooks (candidate): authored piece
+            // override (bridge/ford/millrace/headland/scar/
+            // market/well), second decal layer (tuft cluster /
+            // cobble frame-breaker / corruption island-tendril /
+            // wallfoot-foundation-threshold), animated water/
+            // foam frame name (static _a fallback is Base256/
+            // Overlay256; builder animates only when enabled).
+            public string Piece256;
+            public string Decal256;
+            public string Anim256;
         }
 
         /// <summary>Resolve one cell. materialAt/bandAt must be pure
@@ -925,6 +963,20 @@ namespace Eclipsia.Data
 
             plan.Overlay256 = OverlayName(
                 gx, gy, material, materialAt, bandAt, vab);
+            // Fix2 AO suppression (pool-frame spec 2B): when this
+            // cell paints a transition whose foreign material is
+            // built, the transition tongue already carries edge
+            // shading; contact AO over it was the black inset
+            // frame line. Keep AO on interior/base cells.
+            if (plan.Overlay256 != null
+                && plan.Overlay256.StartsWith("decal_contact_ao")
+                && piece.Kind != TransitionKind.Interior
+                && IsBuilt(piece.DominantForeignMaterial))
+                plan.Overlay256 = null;
+            plan.Decal256 = DecalName(gx, gy, material, piece,
+                materialAt);
+            plan.Anim256 = AnimName(gx, gy, material,
+                plan.Overlay256);
 
             // Elevation skirt/trim hooks: centre band above a
             // cardinal neighbour band. Existing cliff faces + base
@@ -1032,6 +1084,214 @@ namespace Eclipsia.Data
             return null;
         }
 
+        /// <summary>Fix2 tuft habitat gate (pool-frame spec +
+        /// repetition habitat deny-list): tufts only on living
+        /// ground, never on marble/paving/water/corrupted, and
+        /// never where a built/water/corrupted foreign tongue
+        /// owns part of the cell. Pure; builder + self-tests.</summary>
+        public static bool TuftHabitat(int material,
+            int foreignMaterial)
+        {
+            bool habitat = material == Grass
+                || material == GrassDry || material == Field
+                || material == Graves || material == Cleansed;
+            if (!habitat) return false;
+            int f = foreignMaterial;
+            if (f == Cobble || f == Marble
+                || f == MarbleCracked || f == ShrineGround
+                || f == RoadRegional || f == RoadLocal
+                || f == WaterDeep || f == WaterShallow
+                || f == MarshPool || f == Corrupted)
+                return false;
+            return true;
+        }
+
+        /// <summary>Fix2 animated water/foam hook: 4 frames,
+        /// 160 ms/frame, per-cell phase hash(gx,gy)%4 so a
+        /// channel does not pulse in unison; foam shares the
+        /// cell phase. Static fallback is the _a base/decal;
+        /// the builder swaps frames only when animation is
+        /// enabled (merged-mesh UV swap is the runtime owed
+        /// item, recorded in the fix2 report).</summary>
+        public static int AnimFrameAt(float timeSeconds,
+            int gx, int gy)
+        {
+            int phase = (int)(IsoTileSpec.CellHash(gx, gy, 6100)
+                & 3);
+            int frame = (int)Math.Floor(timeSeconds / 0.160f);
+            return ((frame + phase) % 4 + 4) % 4;
+        }
+
+        private static string AnimName(int gx, int gy,
+            int material, string overlay)
+        {
+            int f = AnimFrameAt(0f, gx, gy);
+            if (overlay != null
+                && overlay.StartsWith("decal_foam_edge_"))
+            {
+                // decal_foam_edge_<dir>_<a|b> -> _f<frame> (single
+                // dir only; multi-dir foam keeps static art).
+                string[] parts = overlay.Split('_');
+                if (parts.Length == 5 && parts[3].Length == 1)
+                    return "decal_foam_edge_" + parts[3] + "_f" + f;
+            }
+            switch (material)
+            {
+                case WaterDeep: return "anim_water_deep_a_f" + f;
+                case WaterShallow:
+                    return "anim_water_shallow_a_f" + f;
+                case MarshPool: return "anim_marsh_pool_a_f" + f;
+                default: return null;
+            }
+        }
+
+        /// <summary>Fix2 second decal layer, one per cell,
+        /// deterministic by cell hash: cobble frame-breaker on
+        /// 25-35% of cobble boundary cells (diamond-clipped at
+        /// integration), tuft cluster on habitat cells in
+        /// moisture clumps, corruption island/tendril on
+        /// corrupted interior/front cells, wallfoot where soft
+        /// ground meets a built neighbour (AO-suppressed
+        /// cells), foundation/threshold on built cells meeting
+        /// soft ground. Null = no decal (most cells).</summary>
+        private static string DecalName(int gx, int gy,
+            int material, TransitionPiece piece,
+            Func<int, int, int> materialAt)
+        {
+            uint h = (uint)IsoTileSpec.CellHash(gx, gy, 6200 + material);
+            float roll = (h & 0xffff) / 65535f;
+            bool boundary = piece.Kind != TransitionKind.Interior
+                && piece.DominantForeignMaterial >= 0;
+            if (material == Cobble && boundary && roll < 0.30f)
+                return "decal_cobble_frame_breaker_"
+                    + VariantSuffix((int)((h >> 16) % 3));
+            if (material == Corrupted)
+            {
+                if (boundary && roll < 0.45f)
+                    return "decal_corruption_tendril_"
+                        + (roll < 0.22f ? "a" : "b");
+                if (!boundary && roll < 0.30f)
+                    return "decal_corruption_island_"
+                        + (roll < 0.15f ? "a" : "b");
+                return null;
+            }
+            if (TuftHabitat(material,
+                    piece.DominantForeignMaterial))
+            {
+                float clump = VisualKeyMap.PatchNoise(
+                    gx + 0.5f, gy + 0.5f, 3.5f, 232);
+                if (roll < 0.10f + 0.35f * clump * clump)
+                    return "decal_tuft_cluster_"
+                        + VariantSuffix((int)((h >> 16) & 3));
+                return null;
+            }
+            // Built/soft contact decals (s5): direction toward
+            // the first cardinal neighbour of the other class.
+            for (int i = 0; i < 8; i += 2)
+            {
+                int nm = materialAt(
+                    gx + IsoTileSpec.NeighbourDx[i],
+                    gy + IsoTileSpec.NeighbourDy[i]);
+                string dir = IsoTileSpec.NeighbourNames[i];
+                if (IsSoft(material) && IsBuilt(nm) && roll < 0.6f)
+                    return "decal_wallfoot_" + dir + "_a";
+                if (IsBuilt(material) && IsSoft(nm))
+                {
+                    if (dir == "s" && roll < 0.5f)
+                        return material == Packed
+                            ? "decal_threshold_packed_s_a"
+                            : "decal_threshold_stone_s_a";
+                    if (dir == "w" && roll < 0.5f)
+                        return "decal_threshold_stone_w_a";
+                    if (roll < 0.35f)
+                        return "decal_foundation_edge_" + dir
+                            + "_a";
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Fix2 authored piece placement (pure;
+        /// builder sampler supplies stream/road context).
+        /// Returns a Ground piece/base name overriding the
+        /// resolved sprite, or null. Single-facing pieces are
+        /// never flipped by the builder. Authored coords are
+        /// the WestMap/TiledWestMap prop/stream anchors:
+        /// Briarford ford x~50.7 y-35..-28, Millow millrace
+        /// x~-51.9 (intake north, outflow south, footbridge
+        /// y-32..-28), wells and market stalls as listed.
+        /// Field plough axis is per 8-cell block (s set vs
+        /// t set); headland strip on field-block ends;
+        /// cleansed scar heart on strong cleansed cells.</summary>
+        public static string PieceNameFor(int gx, int gy,
+            int material, int foreignMaterial, int roadClass,
+            float streamDist, int streamKind)
+        {
+            // Wells / market stalls (authored prop cells).
+            if ((gx == 39 && gy == -29) || (gx == 46 && gy == 25)
+                || (gx == -39 && gy == -28))
+                return "piece_well_apron_a";
+            if ((gx == 44 && gy == -35) || (gx == 38 && gy == -34)
+                || (gx == -47 && gy == -35)
+                || (gx == -39 && gy == -36))
+                return "piece_market_stall_wear_a";
+            // Millrace (streamKind 1): race in channel, bank
+            // revetment on cobble banks, bridge deck/approaches
+            // at the footbridge gap, intake/outflow at ends.
+            if (streamKind == 1 && streamDist <= 0.8f)
+            {
+                if (gy >= -32 && gy <= -29)
+                    return "piece_bridge_deck_plank_a";
+                if (gy >= -18) return "piece_millrace_intake_a";
+                if (gy <= -43) return "piece_millrace_outflow_a";
+                return "piece_millrace_race_a";
+            }
+            if (streamKind == 1 && streamDist <= 1.7f
+                && material == Cobble)
+            {
+                if (gy >= -32 && gy <= -29)
+                    return gx < -52
+                        ? "piece_bridge_approach_sw_a"
+                        : "piece_bridge_approach_se_a";
+                return gx < -52
+                    ? "piece_millrace_bank_sw_a"
+                    : "piece_millrace_bank_se_a";
+            }
+            // Briarford ford: gravel approaches on both banks
+            // of the authored crossing (road cells in channel
+            // keep ford gravel surface via material override
+            // in the builder sampler).
+            if (streamKind == 0 && roadClass >= 0
+                && streamDist > 0.8f && streamDist <= 1.7f
+                && gx >= 47 && gx <= 54 && gy >= -35 && gy <= -28)
+                return gx < 50 ? "piece_ford_approach_sw_a"
+                    : "piece_ford_approach_se_a";
+            if (material == Field)
+            {
+                // Headland: field cell at a block end (foreign
+                // neighbour along the plough axis).
+                if (foreignMaterial >= 0
+                    && foreignMaterial != Field)
+                {
+                    uint hh = (uint)IsoTileSpec.CellHash(gx, gy, 6300);
+                    if ((hh & 0xffff) / 65535f < 0.35f)
+                        return "ground_field_headland_a";
+                }
+                int block = (int)(IsoTileSpec.CellHash(
+                    gx >> 3, gy >> 3, 6310) & 1);
+                if (block == 1)
+                    return "ground_field_t_"
+                        + VariantSuffix(VariantIndexAB(
+                            gx, gy, material));
+                return null;
+            }
+            if (material == Cleansed
+                && VisualKeyMap.PatchNoise(gx, gy, 5f, 6400)
+                    > 0.72f)
+                return "ground_cleansed_scar_a";
+            return null;
+        }
+
         public static bool IsWater(int material)
         {
             return material == WaterDeep
@@ -1049,7 +1309,8 @@ namespace Eclipsia.Data
             return material == Cobble || material == Marble
                 || material == MarbleCracked
                 || material == RoadRegional
-                || material == RoadLocal;
+                || material == RoadLocal
+                || material == ShrineGround;
         }
 
         private static bool IsSoft(int material)

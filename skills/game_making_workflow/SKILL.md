@@ -22,19 +22,6 @@ playable changes in the background.** Never one giant prompt-to-game build.
 
 Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
 
-- [0. Skill check before action (process first, user highest)](#0-skill-check-before-action-process-first-user-highest)
-- [1. Onboard once per game (designer + user)](#1-onboard-once-per-game-designer-user)
-- [2. Phases and milestones (designer proposes, user gates)](#2-phases-and-milestones-designer-proposes-user-gates)
-- [3. Tickets: the unit of work](#3-tickets-the-unit-of-work)
-- [4. The seven roles (available subagents or delegated workers)](#4-the-seven-roles-available-subagents-or-delegated-workers)
-- [5. Ticket pipeline (local CI/CD, portable workflow)](#5-ticket-pipeline-local-cicd-portable-workflow)
-- [6. Present: the user's review point](#6-present-the-users-review-point)
-- [7. Specialist teams](#7-specialist-teams)
-- [8. Release gate](#8-release-gate)
-- [Anti-patterns (learned the expensive way)](#anti-patterns-learned-the-expensive-way)
-- [Available connectors](#available-connectors)
-- [Alternatives for better results](#alternatives-for-better-results)
-- [Reference](#reference)
 
 
 ## 0. Skill check before action (process first, user highest)
@@ -87,14 +74,14 @@ never embedded in a skill.
 | Level/greybox/camera/streaming/POI method | level_design | Eclipsia layout specifics |
 | Android packaging/updater/build presentation | unity_android_game_builds | publish go, Gate criteria |
 | Installed-app routing | eclipsia_game_dev device-evidence §3 + tools/APPS.md | evidence-names-gate rule |
-| QA method (blind/exploratory/triage) | game_making_workflow | POCO profile, spatial diagnosis |
+| QA method (blind/exploratory/triage) | game_making_workflow | device profile, spatial diagnosis |
 | Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
 | Discipline-specific quality evidence | quality-gates.md | domain-specific thresholds and fixtures |
 | Visual regression capture/compare method | visual-regression.md | domain-specific capture fixtures and expected results |
 | Asset lifecycle/status/provenance | asset-lifecycle.md | asset-type technical fields and production rules |
 | Research/decision/evidence language | agent-decision-protocol.md | domain expertise and project authority |
 
-Which QA method when: deterministic rules/fixtures → scripted autotest/tick fixtures; save/parser/state invariants → property/fuzz (eclipsia device-evidence merge); unaided comprehension/first-run → blind playtest (`blind-playtest-merge.md`); new/risky surface hunting → exploratory charter (`final-gap-story-workflow.md`); UI layout/accessibility → visual capture matrix (eclipsia design-specs/ui-systems-specs); visual regression → golden screenshots (`release-qa-merge.md`); perf/thermal verdict → POCO device evidence/soak, never emulator/headless; acceptance vs ticket → independent reviewer. Pick by question asked, not habit; a pass in one method proves nothing about another.
+Which QA method when: deterministic rules/fixtures → scripted autotest/tick fixtures; save/parser/state invariants → property/fuzz (eclipsia device-evidence merge); unaided comprehension/first-run → blind playtest (`blind-playtest-merge.md`); new/risky surface hunting → exploratory charter (`final-gap-story-workflow.md`); UI layout/accessibility → visual capture matrix (eclipsia design-specs/ui-systems-specs); visual regression → golden screenshots (`release-qa-merge.md`); perf/thermal verdict → device evidence/soak, never emulator/headless; acceptance vs ticket → independent reviewer. Pick by question asked, not habit; a pass in one method proves nothing about another.
 
 
 ## 1. Onboard once per game (designer + user)
@@ -359,41 +346,30 @@ paste-ready briefs: `templates/roles.md`.
 - Reporting a bare percentage, asset count or time estimate with no
   denominator, status split or basis, so the user must ask what it means.
 
-## Available connectors
-
-- Use `the available connector-discovery mechanism` to find other connectors and `the available skill-discovery mechanism` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with the connector setup documentation available in the current agent environment, or build a custom connector.
-
-## Alternatives for better results
-
-- Prove feel and performance with a smaller playable slice before building the full feature set, when that is the open question.
-- Script the repeatable checks, such as builds, tests, screenshots and status refreshes, so agent time goes on judgement rather than polling.
-
 ## Reference
-
-- `templates/ticket.md` in this folder: the ticket form with goal, acceptance checks, scope and risk flags. Open it with the available file-reading tool when writing a ticket.
-- `templates/milestone.md` in this folder: the milestone form with playable result, gate, tickets and presentation. Open it with the available file-reading tool when proposing or presenting a milestone.
-- `templates/roles.md` in this folder: briefs for the generic roles plus art/code/level/story/audio/QA/release/improver team roles. Open it with the available file-reading tool when spawning role subagents.
-- `teams.md` / `art-team.md`: specialist team pipelines (§7). Open before dispatching a team ticket.
-- `team-gaps-merge.md`: per-team gap detail (colour script/set dressing/creature, settlement layout, spatial audio/layered SFX/score review, UTF/analyzers, perf-regression/accessibility-audit/lifecycle QA, Ink mechanics, licence map/APK trust/content advisory, improver eval/premortem/post-mortem). Open the owning team's section on team tickets.
-- `templates/review-handoff.md`: frozen-revision handoff to the reviewer. Open it when requesting review.
-- `templates/review-report.md`: reviewer verdict/findings form. Open it when reviewing.
-- `templates/decision-record.md`: lasting design/architecture decisions with options and approval. Open it when recording a decision.
-- `templates/tool-evaluation.md`: package/tool adoption check (maintenance date, security, alternatives, removal, fork delta). Open it before adding a dependency.
-- `planning-roadmap-merge.md`: planning detail; open when planning a phase/milestone (§2).
-- `publishing-store-merge.md`: storefront/trailer/press preparation. Open it before any public page or release material (also pointed to in §8).
-- `blind-playtest-merge.md`: black-box tester method. Open it before any blind playtest run (also pointed to in §8).
-- `release-qa-merge.md`: release/QA detail; open before store forms, outreach, beta, QA gate (§8).
-- `workflow-optimize-merge.md`: dispatch/debug/review detail; open before those (§5).
-- `ops-legal-merge.md`: IP/legal/CI/backup/security detail; open before those (§8).
-- `batch1-community-merge.md`: community/trailer detail; open before trailer/community/devlog work (§8).
-- `THIRD_PARTY.md`: sources/licences for the adaptations above. Open it when crediting or re-checking a source.
-- `final-gap-story-workflow.md`: localization process, exploratory QA charters, post-launch support. Open before localization, QA charter, or support planning.
-- `continuous-improvement-merge.md`: improvement loop; open at milestone close/failure/tool adoption.
-- `agent-orchestration.md`: dispatch/status rules; open before dispatching or reporting status.
-- `game-creator-merge.md`: agent-readable state snapshot beside screenshots, scripted input replay for QA/promo, one-highest-impact improve pass. Open before headless QA/promo capture or an improve pass.
-- `agents-md-merge.md`: minimal high-signal AGENTS.md creation/audit, exact tested commands, reference-don't-embed. Open when creating/updating AGENTS.md.
-- `skill-meta.md`: finding, vetting, merging and deduping skills. Open for any skill work (§0).
-- `quality-gates.md`, `visual-regression.md`, `asset-lifecycle.md`, `agent-decision-protocol.md`, `review-lifecycle.md`: discipline evidence, visual capture/compare, asset status/provenance, research/decision discipline and immutable review. Open the one matching the ticket (§5).
-- `art-team.md`: art pipeline roles and gates. Open before dispatching an art batch (§7).
+- `templates/ticket.md`
+- `templates/milestone.md`
+- `templates/roles.md`
+- `teams.md`
+- `team-gaps-merge.md`
+- `templates/review-handoff.md`
+- `templates/review-report.md`
+- `templates/decision-record.md`
+- `templates/tool-evaluation.md`
+- `planning-roadmap-merge.md`
+- `publishing-store-merge.md`
+- `blind-playtest-merge.md`
+- `release-qa-merge.md`
+- `workflow-optimize-merge.md`
+- `ops-legal-merge.md`
+- `batch1-community-merge.md`
+- `THIRD_PARTY.md`
+- `final-gap-story-workflow.md`
+- `continuous-improvement-merge.md`
+- `agent-orchestration.md`
+- `game-creator-merge.md`
+- `agents-md-merge.md`
+- `skill-meta.md`
+- `quality-gates.md`
+- `art-team.md`
+Open the file matching the ticket; detail lives there, not in this body.

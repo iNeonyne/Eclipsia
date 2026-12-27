@@ -45,7 +45,7 @@
   held pose ≥80 ms; player anticipation tiny, enemy long/clear. Naming
   `char_elyra_walk_se_03_cape_back.png` + metadata JSON (cell, PPU, pivot,
   palette/direction/mirror/parts/layer order/sockets/timings/identity
-  version). Readability gates: actual POCO size + HUD, 50%/25% shrink,
+  version). Readability gates: actual phone size + HUD, 50%/25% shrink,
   silhouette, grayscale, busy background, 0.7 s glance, colour-vision sim,
   low/bright light, 16-direction turn, thermal/FPS with full VFX.
 - Props/environment have painted volume directly in 2D pixel art: top/front/side planes, thickness, bevels, folds, stepped shading, overlap, and separate contact shadows. No 3D models, renders, bakes, or 3D-to-sprite workflows. Blender may be used only as optional spatial reference; Sculta is not part of production art. See `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`.

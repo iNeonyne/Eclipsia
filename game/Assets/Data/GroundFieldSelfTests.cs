@@ -28,6 +28,7 @@ namespace Eclipsia.Data
             CheckRoadHierarchy(failures);
             CheckComposition(failures);
             CheckAliases(failures);
+            CheckFix2Hooks(failures);
             CheckWestMapGroups(failures);
             return failures;
         }
@@ -439,15 +440,21 @@ namespace Eclipsia.Data
             Expect(failures, "water base A fallback",
                 foam.Base256A, "ground_water_deep_a");
 
-            // Contact AO: grass centre, cobble east.
+            // Contact AO suppression (fix2): grass centre,
+            // cobble east paints a built-foreign transition
+            // tongue, so AO over it is suppressed (was the
+            // black inset frame). AO kept case is in
+            // CheckFix2Hooks (raised neighbour, interior).
             var ao = GroundField.Resolve(0, 0, "tile_grass", GroundField.Grass,
                 delegate(int x, int y)
                 {
                     return x == 1 && y == 0
                         ? GroundField.Cobble : GroundField.Grass;
                 }, null);
-            Expect(failures, "contact AO name",
-                StripVariant(ao.Overlay256), "decal_contact_ao_e");
+            if (ao.Overlay256 != null && ao.Overlay256
+                    .StartsWith("decal_contact_ao"))
+                failures.Add("AO not suppressed over cobble "
+                    + "tongue: " + ao.Overlay256);
 
             // Corruption front: grass centre, corrupted north.
             var front = GroundField.Resolve(0, 0, "tile_grass", GroundField.Grass,
@@ -638,9 +645,9 @@ namespace Eclipsia.Data
             Expect(failures, "desire line preserved in plaza",
                 at("tile_dirt_path", 2, 9f, -1, 42, -33, 0),
                 GroundField.RoadDesire);
-            Expect(failures, "ford paving preserved",
+            Expect(failures, "ford channel is ford gravel",
                 at("tile_road", 1, 0.4f, 0, 50, -31, 0),
-                GroundField.RoadLocal);
+                GroundField.FordGravel);
             Expect(failures, "channel water preserved",
                 at("tile_crater", -1, 0.4f, 0, 50, -40, 0),
                 GroundField.WaterDeep);
@@ -650,6 +657,128 @@ namespace Eclipsia.Data
             Expect(failures, "wilds cobble scatter grass",
                 at("tile_stone", -1, 9f, -1, 20, -14, 0),
                 GroundField.Grass);
+        }
+
+        private static void CheckFix2Hooks(List<string> failures)
+        {
+            // Shrine material appended, never renumbered.
+            Expect(failures, "shrine material id",
+                GroundField.ShrineGround, 25);
+            Expect(failures, "shrine base name",
+                GroundField.BaseName(GroundField.ShrineGround, 0),
+                "ground_shrine_ground_a");
+            Expect(failures, "sanctuary shrine apron",
+                GroundField.MaterialAtCell("tile_stone", -1, 9f,
+                    -1, 18, 14, 1),
+                GroundField.ShrineGround);
+            // AO suppression: dirt centre, cobble east, dirt
+            // owns the boundary (transition foreign cobble,
+            // built) => overlay null. Interior dirt with cobble
+            // neighbour beyond ownership... raw resolve
+            // (ownership off) keeps the transition, so use a
+            // grass centre whose foreign is cobble but piece
+            // is interior via same-material neighbours except
+            // diagonal: AO only from cardinals, so instead
+            // verify suppression directly on the owned case
+            // and presence when foreign is not built (dirt
+            // centre, packed east: no AO at all) plus AO on a
+            // raised-neighbour soft cell (band hook).
+            var suppressed = GroundField.Resolve(0, 0,
+                "tile_dirt_path", GroundField.Dirt,
+                delegate(int x, int y)
+                {
+                    return x == 1 && y == 0
+                        ? GroundField.Cobble : GroundField.Dirt;
+                }, null, false);
+            if (suppressed.Overlay256 != null
+                && suppressed.Overlay256.StartsWith(
+                    "decal_contact_ao"))
+                failures.Add("AO not suppressed over built "
+                    + "tongue: " + suppressed.Overlay256);
+            var raised = GroundField.Resolve(0, 0, "tile_grass",
+                GroundField.Grass,
+                delegate(int x, int y)
+                {
+                    return GroundField.Grass;
+                },
+                delegate(int x, int y)
+                {
+                    return x == 1 && y == 0 ? 1 : 0;
+                }, false);
+            Expect(failures, "AO kept at raised neighbour",
+                StripVariant(raised.Overlay256),
+                "decal_contact_ao_e");
+            // Tuft habitat deny-list.
+            if (GroundField.TuftHabitat(GroundField.Marble, -1))
+                failures.Add("tufts allowed on marble");
+            if (!GroundField.TuftHabitat(GroundField.Grass, -1))
+                failures.Add("tufts denied on grass interior");
+            if (GroundField.TuftHabitat(GroundField.Grass,
+                    GroundField.Marble))
+                failures.Add("tufts allowed vs marble foreign");
+            if (GroundField.TuftHabitat(GroundField.Corrupted,
+                    -1))
+                failures.Add("tufts allowed on corrupted");
+            // Anim hook: frame range + phase spread + names.
+            var phases = new HashSet<int>();
+            for (int gx = 0; gx < 16; gx++)
+            {
+                int f = GroundField.AnimFrameAt(0f, gx, 0);
+                if (f < 0 || f > 3)
+                    failures.Add("anim frame out of range " + f);
+                phases.Add(f);
+            }
+            if (phases.Count < 2)
+                failures.Add("anim phase does not spread");
+            var water = GroundField.Resolve(3, 4, "tile_crater",
+                GroundField.WaterDeep,
+                delegate(int x, int y)
+                {
+                    return GroundField.WaterDeep;
+                }, null);
+            if (water.Anim256 == null
+                || !water.Anim256.StartsWith("anim_water_deep_a_f"))
+                failures.Add("water anim name: " + water.Anim256);
+            // Piece placement anchors.
+            Expect(failures, "millrace race piece",
+                GroundField.PieceNameFor(-52, -36,
+                    GroundField.WaterDeep, -1, -1, 0.4f, 1),
+                "piece_millrace_race_a");
+            Expect(failures, "footbridge deck piece",
+                GroundField.PieceNameFor(-52, -30,
+                    GroundField.WaterDeep, -1, 1, 0.4f, 1),
+                "piece_bridge_deck_plank_a");
+            Expect(failures, "well apron piece",
+                GroundField.PieceNameFor(39, -29,
+                    GroundField.Marble, -1, -1, 9f, -1),
+                "piece_well_apron_a");
+            Expect(failures, "ford approach piece",
+                GroundField.PieceNameFor(48, -31,
+                    GroundField.RoadLocal, -1, 1, 1.2f, 0),
+                "piece_ford_approach_sw_a");
+            // Frame-breaker rate on cobble boundary cells
+            // stays in the 25-35% band (hash roll < 0.30).
+            int breaker = 0, cells = 0;
+            for (int gy = 0; gy < 40; gy++)
+            for (int gx = 0; gx < 40; gx++)
+            {
+                var plan = GroundField.Resolve(gx, gy,
+                    "tile_stone", GroundField.Cobble,
+                    delegate(int x, int y)
+                    {
+                        return x % 2 == 0
+                            ? GroundField.Cobble
+                            : GroundField.Grass;
+                    }, null, false);
+                cells++;
+                if (plan.Decal256 != null && plan.Decal256
+                        .StartsWith("decal_cobble_frame_breaker"))
+                    breaker++;
+            }
+            float rate = (float)breaker / cells;
+            if (rate < 0.15f || rate > 0.45f)
+                failures.Add("frame-breaker rate " + rate
+                    + " outside 25-35% band (hash tolerance)");
         }
 
         private static void CheckWestMapGroups(List<string> failures)

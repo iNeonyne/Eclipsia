@@ -3,7 +3,10 @@
 #   1. Compile every asmdef assembly with Unity's bundled Roslyn (csc.dll),
 #      so Unity-facing files (SanctuaryZone, StreamingDirector, HUD, Editor
 #      tools, EditMode tests) are compile-checked, not just the pure rules.
-#   2. Run all framework-free self-test suites under Unity's bundled Mono.
+#   2. Run all framework-free self-test suites under Unity's bundled Mono
+#      (compiled with Roslyn when available: bundled mcs 6.13 cannot
+#      parse C# 7 local functions that Unity/Roslyn accept, and one
+#      such file would otherwise stop every suite from running).
 # Exit 0 = everything compiled and passed. Exit 2 = no toolchain found
 # (tests NOT run; never report that as a pass).
 #
@@ -119,6 +122,7 @@ using Eclipsia.Data;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Performance;
 using Eclipsia.Gameplay.Environment;
+using Eclipsia.Gameplay.Vfx;
 using Eclipsia.Gameplay.Streaming;
 using Eclipsia.Presentation.Hud;
 using Eclipsia.Core.Terrain;
@@ -159,6 +163,8 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("PixelPerfectCameraSelfTests", PixelPerfectCameraSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("ArtSpecSelfTests", ArtSpecSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("EnvVfx256SelfTests", EnvVfx256SelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("VfxRegistrySelfTests", VfxRegistrySelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("TelegraphVolumeSelfTests", TelegraphVolumeSelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)
@@ -209,8 +215,22 @@ Assets/Presentation/HUD/HudState.cs
 Assets/Presentation/HUD/HudSelfTests.cs
 EOF
 
-echo "== run self-tests (${#PURE[@]} pure sources, $MCS)"
-if "$MCS" -langversion:latest -out:"$TMP/selftests.exe" "${PURE[@]}" "$TMP/Program.cs"; then
+MONO_API="$EDITOR_DIR/Data/MonoBleedingEdge/lib/mono/4.8-api"
+if [ -n "$EDITOR_DIR" ] && [ -f "$EDITOR_DIR/Data/DotNetSdkRoslyn/csc.dll" ] \
+    && [ -f "$MONO_API/mscorlib.dll" ]; then
+    echo "== run self-tests (${#PURE[@]} pure sources, Roslyn csc + Mono)"
+    COMPILE=("$EDITOR_DIR/Data/NetCoreRuntime/dotnet"
+        "$EDITOR_DIR/Data/DotNetSdkRoslyn/csc.dll" /nologo
+        /langversion:9.0 /target:exe /nostdlib
+        "/r:$MONO_API/mscorlib.dll" "/r:$MONO_API/System.dll"
+        "/r:$MONO_API/System.Core.dll"
+        "/out:$TMP/selftests.exe" "${PURE[@]}" "$TMP/Program.cs")
+else
+    echo "== run self-tests (${#PURE[@]} pure sources, $MCS)"
+    COMPILE=("$MCS" -langversion:latest -out:"$TMP/selftests.exe"
+        "${PURE[@]}" "$TMP/Program.cs")
+fi
+if "${COMPILE[@]}"; then
     "$MONO" "$TMP/selftests.exe" "$@" || fail=1
 else
     echo "   FAILED to compile self-test exe"; fail=1

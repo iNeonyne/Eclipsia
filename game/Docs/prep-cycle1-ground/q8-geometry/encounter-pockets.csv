@@ -1,0 +1,8 @@
+pack_id,zone_id,threat,live,roles,max_simultaneous_telegraphs_ch1_token_cap,homes
+aldenmere_approach_guard,aldenmere_approach,8,4,Bruiserx1;FrontLinex1;Swarmx2,1,"(12,42);(8,44.5);(15,44);(10,39.5)"
+banner_road_ambush,banner_road,8,5,FrontLinex2;Rusherx1;Swarmx2,1,"(34,3);(32.5,5);(36.5,5.5);(34.8,1.8);(35,8.2)"
+corruption_front_guard,corruption_front,8,4,Casterx1;Shieldx1;Swarmx2,1,"(-45,46.5);(-41,41);(-48,38);(-37.5,43)"
+graves_secret_guard,graves,9,5,FrontLinex1;Rusherx1;Shieldx1;Swarmx2,1,"(15,-33);(12,-40);(17,-42);(15.5,-41);(10,-35)"
+millow_road_ambush,west_wilds,8,5,FrontLinex2;Rusherx1;Swarmx2,1,"(-27,-18);(-21,-14);(-24,-19);(-28,-15);(-20,-17)"
+south_graves_patrol,west_wilds,9,5,FrontLinex2;Shieldx1;Swarmx2,1,"(-20,-38);(-15,-41);(-17,-37);(-22,-41);(-14,-38)"
+spine_teach,crater,9,5,FrontLinex2;Shieldx1;Swarmx2,1,"(5.2,1.8);(9.8,0.2);(12,-2.2);(11.8,2.2);(9.2,4.2)"

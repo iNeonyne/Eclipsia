@@ -158,7 +158,7 @@ Only after all applicable greybox gates pass:
 - perform fixed-camera native-scale, grayscale, silhouette and repetition reviews;
 - profile actual scene memory, frame-time, draw/batch counts, texture memory and overdraw on the target Android device.
 
-Do not treat a documentation gate, static validator or desktop capture as proof of in-engine visual quality or POCO performance.
+Do not treat a documentation gate, static validator or desktop capture as proof of in-engine visual quality or device performance.
 
 **Gate passes when:** assets are independently reviewed, integrated and validated in a real Unity scene, and platform evidence is recorded.
 

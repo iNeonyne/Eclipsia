@@ -16,7 +16,7 @@ or Unity package tickets.
 ## Optimization: 120 FPS target
 
 **Target: 120 FPS render + 60 Hz combat simulation** (Neonyne decision,
-2026-12-26; supersedes the earlier 120 Hz simulation target). POCO panel
+2026-12-26; supersedes the earlier 120 Hz simulation target). current test-device panel
 is 120 Hz, so presentation gets an 8.33 ms frame budget while combat/world
 simulation ticks fixed at 60 Hz (dt 16.667 ms, normally every other rendered
 frame). Presentation interpolates transforms/shard orbit/VFX between the
@@ -49,7 +49,7 @@ a divisor cap from the ladder below only as explicit user setting.
 
 ### How to hit 8.33 ms
 
-- Unity render pipeline/quality tiers chosen by POCO profiling,
+- Unity render pipeline/quality tiers chosen by device profiling,
   dynamic resolution as first lever:
   render scale 0.75–0.85 default dynamic (floor ~0.65, ceiling 1.0),
   scale steps 0.05. Render scale scales game view, UI stays native.
@@ -148,7 +148,7 @@ Change one variable at a time; compare before/after.
 - Pin versions, update `THIRD_PARTY.md`, keep Asset Store restricted
   files out of the public repo/mirror, audit telemetry/ads/IAP/
   permissions/network/native code, measure APK size, and upgrade one
-  package at a time with compile/autotest/screenshot/POCO regression.
+  package at a time with compile/autotest/screenshot/device regression.
 
 ## Perf triage, shader admission, build-size discipline (selective graft)
 
@@ -163,7 +163,7 @@ Change one variable at a time; compare before/after.
   budget above. A fixed FPS reading hides change, so record frame time, tick time and p95/p99 slow frames on
   a repeatable worst-case route (multi-enemy combat, ultimate, boss telegraphs), saved as a test scene or
   input trace.
-- Profile a release-like Development build with the Profiler attached on the POCO, never the Editor or Deep
+- Profile a release-like Development build with the Profiler attached on the current test device, never the Editor or Deep
   Profile numbers as results. Separate working from waiting: CPU main thread, render thread, GPU frame time
   and present/sync stalls. The slower side sets the rate; fixing the other side changes nothing.
 - Diagnostic runs may lift caps/VSync for headroom; restore player settings and verify at the real cap.
@@ -176,7 +176,7 @@ Change one variable at a time; compare before/after.
   reusable buffers and pools are the fix. A spike with no collector activity is not a GC problem; look at
   shader first use, streaming or sync.
 - Report hardware, build, route, before/after typical and p95 frame time, bottleneck and fix; label
-  Editor/headless-only numbers as still needing the POCO soak.
+  Editor/headless-only numbers as still needing the device soak.
 
 ### First-use shader hitch and shader admission
 
@@ -185,10 +185,10 @@ Change one variable at a time; compare before/after.
   each skill, first ultimate, first boss telegraph.
 - Warm what combat will need during load/sanctuary behind the loading screen: instantiate pooled effects
   once, render each admitted material/variant combination off-screen or hidden, and preload the region's
-  atlases. Experimental pipeline-state tracing/warming APIs are not adopted without a ticket, POCO evidence
+  atlases. Experimental pipeline-state tracing/warming APIs are not adopted without a ticket, device evidence
   and Neonyne's approval.
 - Admission rule for any new shader/effect: named gameplay or identity need, fragment cost argued in texture
-  samples and screen coverage, POCO frame-time delta measured in the busy route, and a cheaper fallback
+  samples and screen coverage, device frame-time delta measured in the busy route, and a cheaper fallback
   tier. Few samples, prefer `mix`/`step`/`smoothstep`/`clamp` over per-pixel branches, and remember
   `discard`/alpha-test can cost more on tiled mobile GPUs and disables early depth rejection, so keep cutout
   area small.
@@ -198,7 +198,7 @@ Change one variable at a time; compare before/after.
   colour, at 1 hides all) and give outlines a transparent margin plus atlas UV clamping so neighbours don't
   bleed.
 - Compile-check every shader, then inspect in motion on light and dark backgrounds at phone size; a desktop
-  capture cannot establish POCO GPU behaviour or pixel readability.
+  capture cannot establish device GPU behaviour or pixel readability.
 
 ### Build-size discipline, with the pixel exemption
 
@@ -251,7 +251,7 @@ grafted above.
 - Automated frame-time regression gate: repeatable worst-case route
   reporting typical + p95/p99 ms, failing only on large regressions,
   explicitly unable to prove GPU time, first-use hitches or pacing;
-  the POCO soak remains the verdict.
+  the device soak remains the verdict.
 - Pooled objects still cost while idle: pools retain memory, so cap
   by budget and fully disable physics, callbacks, timers and
   coroutines when idle; never pool speculatively without measured
@@ -268,7 +268,7 @@ grafted above.
 ## Unity mobile sustained selective merge (2026-12-26, gaps only)
 
 Operational detail behind the already-merged ~65% sustained
-headline; budgets, thermal ladder, pooling and POCO gate above
+headline; budgets, thermal ladder, pooling and device gate above
 stand. Check current building state in roadmap/status before running.
 
 - Sustained vs cold budget, reconciled: 6-7 ms is a cold/peak
@@ -312,7 +312,7 @@ stand. Check current building state in roadmap/status before running.
   run under the splash — keep Resources/ near-empty, boot scene
   minimal, defer Addressables catalogue + first content load
   async after first frame, measure cold-start-to-interactive on
-  the POCO as a gated number.
+  the current test device as a gated number.
 - Reproducible release / keystore: passwords from env vars/
   secret store at build time only — never repo, ProjectSettings
   or GUI-only state; release build fails closed if signing env
@@ -347,7 +347,7 @@ stand. Check current building state in roadmap/status before running.
   adopted without a ticket; custom ladder stands.
 - Reject: store/IAP/ads/double-charge machinery, Scenario
   MCP/install/scripts, iOS/Xcode, Device Simulator as proof
-  (POCO gate governs), safe-area/touch detail already held.
+  (device gate governs), safe-area/touch detail already held.
 
 ## Batch 5 gaps: battery/thermal, compression, atlasing (2026-12-26)
 
@@ -356,7 +356,7 @@ effective-format audit and pixel exemption above stand.
 
 - **Refresh-rate arithmetic before battery claims:** a target rate
   that does not divide the panel refresh presents unevenly; caps
-  follow the canonical panel-divisor ladder above (120 Hz POCO:
+  follow the canonical panel-divisor ladder above (120 Hz current test device:
   120/60/40, never 90 — verify presented cadence on device),
   enable Optimized Frame
   Pacing on Android, and record presented cadence, not just
@@ -372,7 +372,7 @@ effective-format audit and pixel exemption above stand.
 - **Adaptive Performance is a sensor candidate, not a policy:**
   Unity 6.3 core feature with Android providers; adoption needs its
   own ticket proving its thermal signals beat the custom ladder's
-  synthetic-event tests on the POCO. Until then, do not add the
+  synthetic-event tests on the current test device. Until then, do not add the
   package or let it fight the ladder.
 - **Compress once, at the atlas:** source sprites keep the pixel
   whitelist; non-pixel pages take their ASTC format on the atlas,
@@ -380,7 +380,7 @@ effective-format audit and pixel exemption above stand.
   resident-but-unused sprites (analyzer-style report): low occupancy
   or many unused residents = regroup by co-use, not bigger pages.
   Variant (lower-res) atlases only for a named lower tier, never
-  as a silent POCO downgrade.
+  as a silent device downgrade.
 - **Packing settings are pixel risks:** rotation and tight packing
   can break whole-pixel alignment/pivots and alpha dilation can
   fringe outlines — default off for pixel pages unless a capture
@@ -391,6 +391,19 @@ effective-format audit and pixel exemption above stand.
 - Reject: 30 FPS battery defaults, iOS/PVRTC tables, URP-only
   settings, draw-call promises from atlasing alone (atlases cut
   texture binds; batches/SetPass judged by measurement).
+- Measured atlas/PPU proof (SkillMD vet 2026-12-27, generic
+  ideas only, own wording): judge an atlas by bound textures,
+  resident memory and unused-resident waste in the player, not
+  by batch/SetPass counts it may not move; grouping by co-use
+  is the human/agent decision no packer makes. One PPU chain
+  art→import→camera with whole-pixel foot pivots; shimmer is
+  judged in motion (slow sub-pixel camera pan at phone size),
+  never from a still. GUI-only editor state (Sprite Editor,
+  Tile Palette, Animator window) is authored through
+  serialization/APIs where possible and always read back —
+  an un-read-back editor setting is unproven. Upstream numbers
+  were URP/macOS measurements: re-measure on Built-in RP +
+  Android before using any as an Eclipsia threshold.
 
 
 ## Graphics API, target API 36, low memory, Addressables updates, manifest, pooling/profiling (final-gap/plugin/top-shortlist fold 2026-12-26)
@@ -409,7 +422,7 @@ need tool-evaluation ticket + Neonyne go, free-only; paid ones out.
 - vkQuality plugin (device/GPU/driver check, forces GLES Android ≤9
   or no Vulkan 1.1) is candidate ticket only — native plugin +
   launch-path + licence check need Neonyne go.
-- Acceptance: POCO soak on API POCO actually selects (log
+- Acceptance: device soak on API the current test device actually selects (log
   `SystemInfo.graphicsDeviceType`), plus one forced-GLES run; frame
   p95, missed-refresh, first-ultimate hitch compared. Silent fallback
   reported as GLES evidence, not Vulkan.
@@ -455,7 +468,7 @@ need tool-evaluation ticket + Neonyne go, free-only; paid ones out.
   owner + `Destroy` on pool/scene teardown; managed GC won't free
   native side. Addressables handle ledger in QA builds (load site,
   address, release site); non-zero after cell eviction = leak.
-- Incremental GC measured decision only: enable if POCO traces show
+- Incremental GC measured decision only: enable if device traces show
   collection pauses despite zero-alloc combat; record before/after p95.
 
 ### Addressables content updates + distribution authority

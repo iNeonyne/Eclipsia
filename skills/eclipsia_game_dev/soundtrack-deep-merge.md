@@ -104,7 +104,7 @@ plus Neonyne's ears decide.
 - Master chain: gentle bus compression → limiter as safety only (existing
   −18 LUFS ±2, −1 dBTP); loudness matched across cues so state changes
   don't jump volume; per-cue integrated + short-term loudness recorded.
-- Reference check on POCO speaker + cheap earbuds + headphones; anything
+- Reference check on the current test device speaker + cheap earbuds + headphones; anything
   judged only on studio-ish playback is unjudged. Agents report
   measurements; Neonyne listening verdict closes the cue.
 
