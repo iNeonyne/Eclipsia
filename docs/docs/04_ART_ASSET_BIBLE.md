@@ -61,29 +61,125 @@ Never blur these, in docs, filenames, screenshots, or chat:
   sheet / in-game screenshot, placeholder or candidate/production,
   local or published (builds).
 
-## 2. Art direction
+## 2. Art direction — detailed, richly illustrated isometric pixel art
 
-2D isometric dimetric pixel art (2:1 ground-diamond logic). All final visual assets are authored directly as 2D pixel artwork. No 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production workflow. Blender is optional spatial-reference/planning only; any render is reference-only and must never become a production sprite. Sculta is not part of the art pipeline.
+**Visual target (Neonyne, 2026-12-27):** Eclipsia uses highly detailed, hand-crafted 2D isometric pixel art, matching the visual qualities of the two newly supplied reference images: the richly planted stone manor/courtyard and the intricate multi-storey timber-framed town building. These references establish the desired level of craft, density, architectural complexity, material rendering, lighting, and environmental composition. They are visual references, not assets to copy.
 
-- **Painted volume (2D-only direction, 2026-12-26):** props/ruins/landmarks/nature/corruption should feel dimensional through authored top/front/side planes, thickness, folds, bevels, stepped pixel shading, overlap, and separate contact shadows. This is a 2D pixel-cluster treatment, not 3D geometry or a 3D-render source.
-- Follow **docs/PIXEL_ART_PRODUCTION_BIBLE.md** for composition, materials, pixel craft, VFX, and visual acceptance; follow `~/workspace/Eclipsia-Godot/docs/PIPELINE.md` for Blazium import/rendering (Unity/Godot pipeline wording is history, canon §34).
-- Follow **docs/docs/ASSET_FILE_FORMATS_AND_EXPORT.md** for source/export formats, PNG and audio rules, sprite-sheet metadata, manifest fields, and pre-integration validation. It supplements this bible; it does not override the art, palette, 256 PPU, or final-asset gates.
-- Silhouettes read at actual gameplay scale on the POCO X6 Pro 5G with
-  HUD and touch controls present. Strong contrast; elements must not
-  blend together. Backgrounds sit in a narrower value/saturation range
-  than characters. Colour never carries critical information alone
-  (pair shape/icon/motion/label); gameplay-critical shapes keep
-  ≥3:1 local value contrast.
-- Locked first-area style reference:
-  `~/workspace/ruinlight-design/first-area-style-reference.webp` —
-  warm cracked stone battlefield, white marble ruins/columns with
-  vines, golden sanctuary shrine, navy banners with red cross,
-  helmets/shields/swords among the remains, green reclaiming grass,
-  purple corruption pools. Implement consistently to this reference;
-  per-character consistency (§5) still governs.
-- Concept picture/example first, Consistency/QC approval, then batch (Neonyne approval only for new canon/identity direction).
-  Greybox first for maps: assets fit the proven greybox (layout,
-  collision, sorting, camera), never before it; no random prop scatter.
+The previous simplified/chunky interpretation is not the target. New work must not look like basic low-detail game sprites enlarged to fit a high-resolution canvas. Eclipsia should feel like a cohesive, richly illustrated pixel-art RPG world: detailed at native scale, readable at gameplay scale, and consistent across characters, architecture, terrain, vegetation, props, effects, and UI.
+
+### 2.1 Core visual principles
+
+- **High-detail pixel craft:** deliberate pixel clusters, controlled ramps, clean edges, purposeful highlights, material-specific texture, and carefully shaped silhouettes. Detail must be authored, not produced by noise, random speckles, blur, or automatic upscaling.
+- **Dimensional 2D construction:** communicate volume with authored top/front/side planes, thickness, bevels, stepped shading, cast shadows, occlusion, overlap, and carefully placed highlights. This remains pure 2D artwork; no 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production.
+- **Architectural richness:** buildings have believable structure, varied silhouettes, layered roof forms, visible support systems, deep-set openings, foundations, balconies, stairs, chimneys, drainage, and purposeful ornament. Complexity must remain structurally plausible.
+- **Material readability:** stone, timber, plaster, roof tile, metal, glass, soil, foliage, cloth, and water each need distinct value structure, edge treatment, texture scale, and highlight behavior.
+- **Layered composition:** foreground, playable midground, architecture, and background create depth. Every layer must support navigation and focal hierarchy rather than compete for attention.
+- **Natural density:** environments feel inhabited and ecologically coherent through clusters, growth patterns, paths, wear, and purposeful clutter. Avoid evenly distributed decoration and random prop scatter.
+- **Atmospheric light:** warm interior illumination, consistent directional light, contact shadows, ambient shading, and restrained atmospheric effects give spaces depth. Lighting must not destroy pixel clarity or gameplay contrast.
+- **Gameplay readability:** detail is subordinate to silhouettes, routes, interactables, enemy telegraphs, and player readability at the actual phone gameplay scale.
+
+### 2.2 Architecture and buildings
+
+Buildings are designed as complete architectural objects, not flat facades with decorative details pasted on.
+
+- Establish a distinctive silhouette before adding surface detail. Use varied heights, roof pitches, gables, dormers, chimneys, towers, extensions, and roof intersections where appropriate to the building's purpose and culture.
+- Roofs need coherent construction: clear ridge and eave lines, believable thickness, tile or shingle direction that follows each roof plane, controlled variation, edge caps, flashing or trim where appropriate, and consistent light/shadow logic. Avoid noisy repeated marks and random bright pixels.
+- Walls need readable construction systems: timber framing that appears load-bearing, stone foundations and piers, plaster or masonry infill, corner treatment, lintels, sills, braces, and believable transitions between materials.
+- Windows and doors must have depth: recesses, frames, sills, shutters or glazing, interior darkness or warm light, thresholds, hinges/handles where visible, and clear opening geometry.
+- Add balconies, stairs, railings, porches, awnings, gutters, downpipes, signs, lamps, benches, barrels, and other details only where they make architectural or narrative sense.
+- Give each building a clear use, local identity, construction logic, and relationship to its street or landscape. A home, workshop, inn, shrine, storehouse, and civic building should not be the same shell with different props.
+- Build modular components where reuse helps production, but avoid obvious copy-paste repetition. Vary rooflines, footprint, height, materials, openings, wear, and attached structures.
+- Inspect the complete building from the intended isometric camera. Ensure roof, walls, entrances, foundation, and ground contact read as one coherent object.
+
+### 2.3 Terrain, gardens, and natural environments
+
+Environment art must reach the same craft standard as architecture. The first supplied reference is especially important because the building, courtyard, paths, plants, rocks, fences, and lighting read as one designed place.
+
+- Construct ground from material regions and natural transitions, not a single flat fill or a repeated tile carpet.
+- Use deliberate paths, paving, worn edges, soil variation, grass clumps, moss, roots, stones, drainage, and ground-cover transitions to explain how a place formed and is used.
+- Vegetation needs identifiable structure and varied silhouettes: trunks, branches, leaf masses, shrubs, vines, grasses, flowers, and ground cover should have species-appropriate growth patterns and controlled cluster shapes.
+- Plants should grow from plausible locations, follow surfaces, respond to light and moisture, and interact with walls, roofs, fences, and paths. Vines attach and climb; they do not appear as disconnected green blobs.
+- Use layered foliage and occlusion to create depth, but preserve entrances, paths, interactables, and important architectural features.
+- Design gardens, courtyards, forests, ruins, and roads as compositions with focal points, secondary details, negative space, and navigable routes.
+- Rocks, roots, debris, flowers, and props must be grounded with contact shadows and consistent scale. Avoid floating objects and decoration that hides weak terrain construction.
+- Cities and settlements need street hierarchy, districts, public spaces, service routes, water/drainage logic, entrances, and culturally coherent building patterns. Avoid repetitive grids and random building placement.
+
+### 2.4 Lighting, depth, and presentation
+
+- Establish one consistent world-light direction for each scene and apply it across roofs, walls, foliage, props, characters, and ground.
+- Use strong but controlled contact shadows beneath buildings, objects, foliage clusters, balconies, roof overhangs, and characters.
+- Warm window and doorway light should imply occupied interiors and create focal points without washing out nearby materials.
+- Separate materials through value grouping, hue shifts, texture, edge highlights, and shadow color—not outlines alone.
+- Use ambient shading, 2D lights, particles, fog, weather, and shaders only where they reinforce the scene. Test performance and pixel stability on Android.
+- Compose against an appropriate environment background. Black transparency previews alone are not sufficient for judging an asset.
+- Keep foreground detail subordinate to the playable route and focal architecture. Avoid equal contrast and detail everywhere.
+
+### 2.5 Pixel-density and detail discipline
+
+The existing 256 PPU world-space standard in §6 remains binding. It defines scale; it does not automatically create high-quality art.
+
+- Author directly at the intended 256 PPU pixel grid and declared world dimensions. Do not upscale low-resolution artwork and call it high detail.
+- Use deliberate pixel clusters and controlled palette ramps. Avoid pseudo-pixel artwork with blended edges, off-grid texture, noisy dithering, or inconsistent cluster scale.
+- Keep texture frequency appropriate to the material and viewing distance. Roof tiles, stone blocks, timber grain, leaves, and grass need different cluster sizes and rhythms.
+- Preserve crisp edges and point filtering. No accidental smoothing, mipmaps, lossy compression, alpha fringe, or resampling.
+- Detail must survive at native asset resolution but remain legible at gameplay scale. Remove detail that becomes noise or merges into critical silhouettes.
+- Do not increase pixel density or file dimensions as a substitute for design, construction, or material definition.
+
+### 2.6 Style consistency across the whole game
+
+This is a game-wide art direction, not a building-only treatment. Apply the same craft principles to Elyra, NPCs, enemies, bosses, weapons, crystal shards, VFX, interiors, cities, forests, ruins, props, and world landmarks.
+
+- Maintain the existing locked Elyra identity and all canon-specific character rules in §3 and §5.
+- Maintain palette semantics in §4. The new references do not authorize navy roofs, decorative red masses, purple crystal colors, or other violations of gameplay color language. Region-specific material palettes must remain compatible with canon.
+- Characters and interactive objects must remain readable against the richer environments. Use value separation, controlled detail, silhouette clarity, and selective contrast.
+- Effects must share the same pixel craft and lighting logic while retaining their established gameplay color meanings.
+- UI may have its own screen-space scale and rendering rules, but must feel like part of the same visual world.
+- Avoid a mismatch where buildings are richly detailed but terrain, vegetation, characters, or props remain simplistic. Establish quality benchmarks for all major asset families before mass production.
+
+### 2.7 Visual benchmark and production gate
+
+Before mass-producing new buildings or environment assets, create and review three benchmark pieces:
+
+1. **Architecture benchmark:** one exceptional, complete rural/town building with complex but believable roof geometry, detailed walls, deep openings, foundation, and coherent ground contact.
+2. **Environment benchmark:** one complete courtyard, garden, or forest-edge scene containing terrain transitions, paths, vegetation, rocks, props, architecture, lighting, and foreground/background layers.
+3. **Character benchmark:** Elyra or an already approved character asset rendered in the same visual family, preserving the locked identity and required animation/consistency rules.
+
+Review each benchmark at native asset resolution, actual gameplay camera scale, and in a representative scene with HUD/touch controls where relevant. Compare silhouettes, detail density, palette, materials, lighting, pixel clusters, sorting, and readability side by side.
+
+Do not approve production batches until the independent reviewer confirms that all three benchmarks belong to one coherent Eclipsia style family. Reject assets that are merely detailed but poorly constructed, noisy, inconsistent, or unreadable.
+
+### 2.8 Reference use and originality
+
+The two user-supplied images are the primary visual-quality references for this direction: (1) the lush stone manor/courtyard with dense garden composition and warm windows; (2) the intricate multi-storey timber-framed building with complex roof sections, balconies, and detailed masonry.
+
+Study their transferable techniques: architectural construction, material rendering, layered foliage, pixel-cluster discipline, lighting, depth, and composition. Do not trace, copy, reproduce, or use their proprietary assets. Create original Eclipsia architecture, motifs, silhouettes, and environments.
+
+### 2.9 Production workflow
+
+1. Inspect the relevant canon, region identity, existing assets, and approved references.
+2. Produce a composition and silhouette plan before detailing.
+3. Define material palette ramps, light direction, pixel scale, world dimensions, and anchors.
+4. Build structural forms and large value groups first.
+5. Add material definition and architectural/natural detail in deliberate passes.
+6. Integrate the asset into a representative Blazium scene early; do not judge only on a transparent canvas.
+7. Capture actual renderer output at native and gameplay scales.
+8. Run technical validation and the measured QC rubric.
+9. Obtain independent consistency review against the benchmark pieces.
+10. Revise until accepted; only then expand into a batch.
+
+Concept images, generated images, mockups, and contact sheets are not production assets. All existing candidate/final status, provenance, independent-QC, playtest, and device-proof rules in this bible remain in force.
+
+### 2.10 Pure 2D construction rule
+
+All final visual assets are authored directly as 2D pixel artwork. No 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production workflow. Blender is optional spatial-reference/planning only; any render is reference-only and must never become a production sprite. Sculta is not part of the art pipeline.
+
+Follow `docs/PIXEL_ART_PRODUCTION_BIBLE.md` for detailed pixel craft, materials, VFX, and visual acceptance; follow the Blazium pipeline documentation for import/rendering. Unity/Godot-specific material and proof is reference/history only; Blazium proof must be earned in the current engine.
+
+Follow **docs/docs/ASSET_FILE_FORMATS_AND_EXPORT.md** for source/export formats, PNG and audio rules, sprite-sheet metadata, manifest fields, and pre-integration validation. It supplements this bible; it does not override the art, palette, 256 PPU, or final-asset gates.
+
+Silhouettes must read at actual gameplay scale on the POCO X6 Pro 5G with HUD and touch controls present. Strong contrast; elements must not blend together. Backgrounds sit in a narrower value/saturation range than characters. Colour never carries critical information alone (pair shape/icon/motion/label); gameplay-critical shapes keep ≥3:1 local value contrast.
+
+Concept picture/example first, then consistency/QC approval, then batch. Greybox first for maps: assets fit the proven greybox (layout, collision, sorting, camera), never before it; no random prop scatter.
 
 ## 3. Elyra — visual identity (Confirmed; C Battlefield Wanderer, hood off — do not redesign)
 
