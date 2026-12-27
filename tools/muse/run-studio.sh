@@ -61,10 +61,25 @@ if [[ "$AUTO_PR" == "1" ]]; then
 fi
 
 BRANCH=""
+EXISTING_PR_URL=""
 if [[ "$AUTO_PR" == "1" ]]; then
   git fetch "$REMOTE" "$BASE_BRANCH"
-  BRANCH="muse/studio-$(date -u +%Y%m%d-%H%M%S)-$"
-  git switch --create "$BRANCH" "$REMOTE/$BASE_BRANCH"
+  OPEN_STUDIO_BRANCH="$(gh pr list --state open --json headRefName,isDraft --jq '.[] | select(.isDraft == true) | select(.headRefName | startswith("muse/studio-")) | .headRefName' | head -n 1)"
+  if [[ -n "$OPEN_STUDIO_BRANCH" ]]; then
+    BRANCH="$OPEN_STUDIO_BRANCH"
+    git fetch "$REMOTE" "$BRANCH"
+    if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+      git switch "$BRANCH"
+      git merge --ff-only "$REMOTE/$BRANCH"
+    else
+      git switch --create "$BRANCH" "$REMOTE/$BRANCH"
+    fi
+    EXISTING_PR_URL="$(gh pr view "$BRANCH" --json url --jq .url)"
+    echo "Continuing existing draft PR: $EXISTING_PR_URL"
+  else
+    BRANCH="muse/studio-$(date -u +%Y%m%d-%H%M%S-%N)"
+    git switch --create "$BRANCH" "$REMOTE/$BASE_BRANCH"
+  fi
 else
   CURRENT_BRANCH="$(git branch --show-current)"
   if [[ -z "$CURRENT_BRANCH" ]]; then
@@ -72,7 +87,7 @@ else
     exit 2
   fi
   if [[ "$CURRENT_BRANCH" == "$BASE_BRANCH" ]]; then
-    BRANCH="muse/studio-local-$(date -u +%Y%m%d-%H%M%S)-$"
+    BRANCH="muse/studio-local-$(date -u +%Y%m%d-%H%M%S-%N)"
     git switch --create "$BRANCH"
   else
     BRANCH="$CURRENT_BRANCH"
@@ -213,5 +228,11 @@ fi
   echo
   echo "This PR was opened as a draft. It is not merged and does not publish an APK or release."
 } > "$BODY_FILE"
-gh pr create --draft --base "$BASE_BRANCH" --head "$BRANCH" --title "$PR_TITLE" --body-file "$BODY_FILE"
-echo "Draft PR created. No merge or release was performed."
+if [[ -n "$EXISTING_PR_URL" ]]; then
+  gh pr edit "$EXISTING_PR_URL" --title "$PR_TITLE" --body-file "$BODY_FILE"
+  echo "Existing draft PR updated: $EXISTING_PR_URL"
+else
+  gh pr create --draft --base "$BASE_BRANCH" --head "$BRANCH" --title "$PR_TITLE" --body-file "$BODY_FILE"
+  echo "Draft PR created."
+fi
+echo "No merge or release was performed."
