@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "\${BASH_SOURCE[0]}")/../.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 AGENTS_FILE="$ROOT/tools/muse/agents.json"
 
 if ! command -v muse >/dev/null 2>&1; then
@@ -23,7 +23,7 @@ PROMPT="Load the project skill eclipsia-autonomous-studio. Run the full autonomo
 
 # Capacity is a runtime ceiling, not a promise of simultaneous workers.
 # Muse enforces model/effort/account and CPU limits; excess workflow tasks queue.
-CAPACITY="\${MUSE_EXECUTION_CAPACITY:-64}"
+CAPACITY="${MUSE_EXECUTION_CAPACITY:-64}"
 if ! [[ "$CAPACITY" =~ ^[0-9]+$ ]] || (( CAPACITY < 1 || CAPACITY > 64 )); then
   echo "MUSE_EXECUTION_CAPACITY must be an integer from 1 to 64." >&2
   exit 2
