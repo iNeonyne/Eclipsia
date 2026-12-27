@@ -67,6 +67,7 @@ Never blur these, in docs, filenames, screenshots, or chat:
 
 - **Painted volume (2D-only direction, 2026-12-26):** props/ruins/landmarks/nature/corruption should feel dimensional through authored top/front/side planes, thickness, folds, bevels, stepped pixel shading, overlap, and separate contact shadows. This is a 2D pixel-cluster treatment, not 3D geometry or a 3D-render source.
 - Follow **docs/PIXEL_ART_PRODUCTION_BIBLE.md** for composition, materials, pixel craft, VFX, and visual acceptance; follow `~/workspace/Eclipsia-Godot/docs/PIPELINE.md` for Blazium import/rendering (Unity/Godot pipeline wording is history, canon §34).
+- Follow **docs/docs/ASSET_FILE_FORMATS_AND_EXPORT.md** for source/export formats, PNG and audio rules, sprite-sheet metadata, manifest fields, and pre-integration validation. It supplements this bible; it does not override the art, palette, 256 PPU, or final-asset gates.
 - Silhouettes read at actual gameplay scale on the POCO X6 Pro 5G with
   HUD and touch controls present. Strong contrast; elements must not
   blend together. Backgrounds sit in a narrower value/saturation range
