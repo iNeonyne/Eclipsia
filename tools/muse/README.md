@@ -1,33 +1,56 @@
 # Muse Code setup for Eclipsia
 
-Muse Code is the primary coding-agent runtime. Read docs/MUSE_AUTONOMOUS_STUDIO.md and .agents/skills/eclipsia-autonomous-studio/SKILL.md first.
+Read docs/MUSE_AUTONOMOUS_STUDIO.md and .agents/skills/eclipsia-autonomous-studio/SKILL.md.
 
-## Install
-Follow Meta's current official install and authentication guide: https://dev.meta.ai/docs/muse-code
+## Install and sign in
 
-Do not copy credentials into this repository. Do not disable Muse's sandbox or approval protections just to make a run appear more autonomous.
+Linux/macOS:
 
-## Run
-From the repository root:
+    curl -fsSL https://dev.meta.ai/install.sh | bash
+    muse --version
+    cd /path/to/Eclipsia
+    muse
 
-    tools/muse/run-studio.sh "Audit the current milestone, fix approved defects, test, review, and improve"
+Trust the repository when prompted. Sign in with the Muse account/API-key flow you use. Model usage is subject to that account's quota and billing. Official docs: https://dev.meta.ai/docs/muse-code
 
-The launcher loads agents.json on every muse exec, sets agents.execution_capacity to 64 by default (override with MUSE_EXECUTION_CAPACITY), and tells the lead to execute the complete studio loop. Muse may queue work or enforce a lower active limit based on model/effort, account, CPU and workflow availability.
+Install GitHub CLI from https://cli.github.com/ and authenticate once:
 
-For an interactive session, pass the definitions on startup:
+    gh auth login
+    gh auth status
 
-    muse --agents "$(cat tools/muse/agents.json)"
+Use Gitleaks from tools/APPS.md.
 
-For direct headless work without the wrapper:
+## Run the studio
 
-    muse exec --agents "$(cat tools/muse/agents.json)" \
-      "Load eclipsia-autonomous-studio and run the complete plan-build-test-review-improve loop."
+    tools/muse/run-studio.sh "Audit the current milestone and continue all approved in-scope work"
 
-## Validation
+The default host wrapper creates a fresh feature branch from origin/main, runs Muse inside its OS sandbox, validates the repository, scans secrets, pushes the feature branch and opens a draft PR. It refuses to start with a dirty checkout or without gh authentication/Gitleaks.
 
-    python3 -m json.tool tools/muse/agents.json >/dev/null
-    bash -n tools/muse/run-studio.sh
-    muse skills list
-    muse skills validate .agents/skills/eclipsia-autonomous-studio
+For local-only runs:
 
-Check the installed Muse version's current CLI help before changing flags. The launcher intentionally does not force unsafe auto-approval, disable sandboxing, push branches, publish releases, send APKs, spend money or delete user data.
+    MUSE_AUTO_PR=0 tools/muse/run-studio.sh "Your task"
+
+Tuning:
+
+    MUSE_EXECUTION_CAPACITY=64
+    MUSE_MAX_MODEL_STEPS=180
+    MUSE_REASONING_EFFORT=ultra
+    MUSE_SANDBOX_NETWORK=unrestricted
+
+The default network mode is unrestricted egress for research; the OS sandbox remains enabled. Choose proxy-only or restricted for tighter egress (remote research may then require network approval). The runner uses --disable-approval but never --yolo or --disable-sandbox.
+
+## Workflow setting
+
+In Muse Code, open /settings → Tools → Workflows and select auto when the feature is present. Workflow availability depends on the current Muse build and rollout. If unavailable, the studio falls back to subagents.
+
+## Files
+
+- .agents/skills/eclipsia-autonomous-studio/SKILL.md — project skill.
+- .muse/hooks.json — read-only session preflight hook.
+- agents.json — generic and specialist agent instructions.
+- STUDIO_PROMPT.md — execution contract.
+- run-studio.sh — sandboxed Muse plus host-side validation/PR runner.
+- verify-before-pr.sh — deterministic repository and Unity-project validation.
+- skills/validate_muse_assets.py — config validation.
+
+Never place tokens, API keys, GitHub credentials or private signing material in the repository. Never auto-merge PRs or publish APKs/releases.
