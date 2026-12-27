@@ -9,8 +9,9 @@ These games are references for specific strengths, not templates to copy.
 
 | Reference | Relevant strength | Apply to Eclipsia | Do not copy |
 |---|---|---|---|
-| **Children of Morta** | Closest isometric pixel-art action-RPG comparison; expressive frame-by-frame animation, rich biome palettes, readable combat, authored procedural room geometry | Stronger environment depth, animation quality, modular wall geometry, authored encounter patterns and biome identity | Its roguelite room repetition and large frame-by-frame animation burden |
-| **Hyper Light Drifter** | Distinctive silhouettes, large colour/value masses, memorable landmarks, restrained combat effects | A clearer Eclipsia silhouette language; fewer but stronger colour accents; readable attacks against busy scenery | Its specific palette, character design or visual motifs |
+| **Children of Morta** | Closest isometric pixel-art action-RPG comparison; expressive frame-by-frame animation, rich biome palettes, readable combat, Unity production tooling and lighting | Stronger environment depth, animation quality, modular wall geometry, authored encounter patterns, biome identity and production tooling | Its roguelite room repetition and large frame-by-frame animation burden |
+| **Hyper Light Drifter** | Distinctive silhouettes, large colour/value masses, memorable landmarks, enemy-role differentiation and strong hit feedback | A clearer Eclipsia silhouette language; fewer but stronger colour accents; readable attacks against busy scenery and more tactical enemy groups | Its specific palette, character design or visual motifs |
+| **CrossCode** | Fast action-RPG combat, movement/physics, ranged/melee interplay, puzzle verbs and progression | Combine a small number of Eclipsia's existing crystal/combat verbs with clear environmental and encounter challenges | Its full puzzle/gear complexity and different visual perspective |
 | **Eastward** | Dense environmental storytelling, layered towns/ruins, material identity and small visual discoveries | Give every ruin, camp, shrine and battlefield pocket a history that can be read without dialogue | Uncontrolled background detail that competes with mobile combat |
 | **Breath of the Wild** | Highly legible world structure through paths, edges, districts, nodes and landmarks | Use natural boundaries and recognisable route/settlement nodes so players can build a mental map | Its scale and traversal/systemic scope |
 | **Elden Ring** | Handcrafted, dense, vertically layered open-world spaces shaped by regional history | Derive terrain, landmarks and discoveries from each region's canon rather than empty map acreage | Its scale and combat assumptions |
@@ -18,6 +19,8 @@ These games are references for specific strengths, not templates to copy.
 
 Primary research:
 - Children of Morta postmortem: https://www.gamedeveloper.com/design/postmortem-children-of-morta
+- CrossCode official developer press kit: https://www.radicalfishgames.com/presskit/sheet.php?p=crosscode
+- Hyper Light Drifter developer's world/combat breakdown (PlayStation Blog, Mar 14, 2014): https://blog.playstation.com/?p=126359
 - Children of Morta level-design challenges: https://www.gamedeveloper.com/design/the-design-challenges-of-quot-children-of-morta-quot-
 - Children of Morta family/art production interview: https://www.gamedeveloper.com/design/making-family-matter-in-i-children-of-morta-i-
 - Hyper Light Drifter / Eitr / Morta visual comparison: https://wick.works/devlog/pixel-art
@@ -27,13 +30,39 @@ Primary research:
 - FromSoftware interview on Elden Ring's dense, handcrafted and vertically layered open field: https://www.ungeek.ph/2021/08/full-interview-fromsoftwares-yasuhiro-kitao-shares-big-elden-ring-details/
 - Unsighted level-design interview: https://www.gamedeveloper.com/design/exploring-meaningful-consequences-unsighted
 
+
+## 1.1 The mandatory reference-to-implementation loop
+
+The table above is not a moodboard. Use it as a working design-research set, then prove each adaptation in Eclipsia.
+
+For every substantial environment, art, gameplay, combat, UX or production change:
+1. Define the Eclipsia problem and baseline first; do not begin with "make it like X".
+2. Select at least three useful titles where the problem warrants comparison: one direct reference, one adjacent reference and one contrasting approach.
+3. Research developer postmortems/interviews/devlogs/technical talks and direct gameplay. Record source publication date separately from the game build/version. Label observed facts, interpretation and Eclipsia hypothesis separately.
+4. Compare how the pattern works, what player problem it solves, its trade-offs, what does not transfer, and what Eclipsia can adapt without copying.
+5. Build the smallest reversible Eclipsia prototype or implementation. Lock acceptance metrics and guardrails before judging it.
+6. Have independent QA/review compare the candidate against the same Eclipsia baseline. Adopt, iterate, reject or watch based on evidence.
+7. Record the study and its outcome in docs/REFERENCE_GAME_STUDIES.md. A research report without an Eclipsia test is not a completed improvement task when implementation is in scope.
+
+The benchmark must cover the whole game, not only scenery: combat feel and enemy roles, movement, skills and progression, bosses, route/settlement structure, environmental storytelling, pixel-art readability, animation workload, UI/UX, audio identity, mobile performance and production tooling. Do not select games only because their screenshots look similar.
+
+### Initial evidence-backed extraction
+
+- **Children of Morta:** its developer postmortem describes high-detail pixel art, varied background palettes, detailed animation, bespoke Unity editor tools and a custom 2D rendering pipeline. It also documents high animation labour and UX problems found late. Eclipsia should study its strengths and its production warnings: prioritise animation by gameplay value, validate UX early and prototype editor tools only where repeated authoring complexity justifies them. Developer postmortem: https://www.gamedeveloper.com/design/postmortem-children-of-morta
+- **Hyper Light Drifter:** its creative director describes fast, fair combat, meaningful control/visual/audio feedback, tactically distinct enemy behaviours, environmental storytelling and area-specific palettes/landmarks. Eclipsia should test better hit-confirm, enemy-role combinations and region identity without copying its exact visual motifs. Developer article: https://blog.playstation.com/?p=126359
+- **CrossCode:** the developer's press kit describes a 2D action RPG combining fast combat, physics and puzzle mechanics. Eclipsia should test shared combat/exploration verbs and arena puzzles only where they reinforce existing crystal-shard mechanics. Official press kit: https://www.radicalfishgames.com/presskit/sheet.php?p=crosscode
+- **UNSIGHTED:** its official store description highlights a ruined city, shortcuts, multiple map layers and reused tools/weapons; its real-time life-force countdown is not an Eclipsia requirement. Eclipsia should borrow route/shortcut readability, not urgency mechanics. https://store.steampowered.com/app/1062110/UNSIGHTED/
+- **Eastward:** Pixpil's co-founder describes dense distinctive towns, urban decay and renewal, lively characters and environment-led world identity. Eclipsia should use local culture, street logic and signs of adaptation/recovery to distinguish settlements, while preserving mobile combat readability. Developer interview: https://www.nintendo.com/en-ca/whatsnew/how-the-developers-began-making-then-remaking-eastward/
+
+Detailed hypotheses, source notes, the implementation ledger and study template live in docs/REFERENCE_GAME_STUDIES.md. The repeatable workflow lives in skills/eclipsia_game_dev/reference-game-benchmarking.md.
+
 ## 2. Eclipsia's visual identity: keep, sharpen, avoid
 
 ### Keep
 - Pure, directly authored 2D isometric pixel art. No 3D production renders or 2D/3D hybrid assets.
 - Detailed atmospheric pixel art (detail level C), with painted volume built from pixel clusters.
 - The first-area material identity: warm cracked battlefield stone, pale marble ruins, reclaiming green growth, golden sanctuary details, navy/red heraldry and visually distinct violet-black corruption.
-- Elyra's locked production-v3 identity and white crystal system. Existing canon/palette rules remain authoritative.
+- Elyra's current approved C Battlefield Wanderer identity in docs/gdd-canon.md §26 and the white crystal system. Existing canon/palette rules remain authoritative.
 - Strong contrast between the readable actor layer and quieter environment layer.
 
 ### Sharpen

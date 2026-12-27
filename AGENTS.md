@@ -2,40 +2,50 @@
 
 ## Overview
 - Dark-fantasy isometric pixel action RPG, Unity 6000.3.31f1 C#, Android-first, 120 FPS render / 60 Hz sim.
-- Story-driven 12-chapter working outline (not a hard limit). Start: `README.md`, then `docs/`, `story/`, `skills/`.
+- Story-driven 12-chapter working outline (not a hard limit). Start: README.md, then docs/, story/, skills/.
 
 ## Authority
-- User explicit instruction > skills > defaults. Canon: `docs/gdd-canon.md`; roadmap: `docs/06_ROADMAP_AND_ACCEPTANCE.md`.
-- Neonyne gates only: verdict, publish, spend, delete. Coordinator owns agents/tickets/parallelism.
-- No publish/APK send/spend/delete without explicit go. Agents-only development.
+- User explicit instruction > skills > defaults. Canon: docs/gdd-canon.md; roadmap: docs/06_ROADMAP_AND_ACCEPTANCE.md.
+- Neonyne directs the game and retains only owner gates: subjective verdict/locked canon or scope changes, paid spend, destructive deletion, releases/publication/APK send, and stop/resume.
+- Coordinator owns routine plans, tasks, team composition, delegation, parallelism, reviews, fixes, integration and local checkpoints. No ticket-by-ticket approval for work already within the approved roadmap/canon/budget. The local Eclipsia working copy is authoritative.
 
-## Skills
-- Always check/read relevant skill first: `skills/eclipsia_game_dev`, `level_design`, `game_making_workflow`, `unity_android_game_builds`.
-- Auto-merge missing useful skills: licence-check, gaps only, own wording, no router/install bloat.
-- Continuous improvement: look for better tools/methods, A/B same slice, remember declined.
+## Autonomous agent runtime
+- Muse Code is the primary agent runtime. Load .agents/skills/eclipsia-autonomous-studio/SKILL.md for substantial work.
+- Run tools/muse/run-studio.sh for full headless delivery; see docs/MUSE_AUTONOMOUS_STUDIO.md and tools/muse/README.md.
+- Named roles and default Muse subagents live in tools/muse/agents.json. Do not spawn every role by habit; dispatch based on dependencies.
+- No project-level fixed team-size or nesting cap. Muse direct-agent capacity is 1–64 total including the lead and shared by all descendants; Eclipsia defaults to 64. Muse Workflows are separate: up to 1,000 child-task calls per workflow lifetime, active concurrency CPU-derived and capped at 16. Workflow availability varies by build/rollout.
+- Use isolated worktrees for parallel writers. Makers never review/test their own work; QA never fixes its own findings. One integrator verifies the frozen integrated revision.
+- Current Muse builds include background observers for skill/memory recall, goal tracking and verification; avoid duplicate always-on observers.
 
-## Apps
-- Unity, LibreSprite for directly authored 2D sprites, Tiled for 2D maps, Inkscape icons, LMMS/Audacity audio, ffmpeg, Git LFS, oxipng. Blender is optional spatial-reference-only; never render production sprites. Sculta is not part of the production art pipeline. See `tools/APPS.md`.
+## Automatic delivery
+- Execute dependency-ready work derived from approved roadmap, canon, budget and technical constraints without per-ticket approval.
+- Complete the full cycle: discover → plan → challenge → build → test → independent review → repair/retest → integrate → improve → report.
+- Automatically scan for whole-game improvements every substantial cycle: ground/terrain, natural transitions, watersheds, roads, city/settlement morphology, districts, landmarks, verticality, vegetation, POIs, traversal, encounter flow, pixel art, gameplay, UX, performance, audio, story, tools and skills.
+- Ordinary development never fetches/pushes GitHub or opens PRs. After a major milestone completes, run tools/muse/mirror-milestone.sh to validate, Gitleaks-scan and mirror the local source snapshot/tag; optionally attach a signed APK and SHA-256 to an unpublished draft release. Never force-push or publish the draft without explicit owner go.
+
+## Skills and apps
+- Process skill first: game_making_workflow. Domain skills: eclipsia_game_dev, level_design, unity_android_game_builds. Read only the routed references needed.
+- Auto-merge clearly useful missing skills only after licence/fit/capability review; merge gaps in original wording, not whole overlapping skills. Preserve one canonical rule owner.
+- Tool inventory and installation recipes: tools/APPS.md. Muse Code is the local development runtime. GitHub CLI and Gitleaks are used only by the explicit milestone mirror workflow; do not place credentials in the repository.
 
 ## Visual-art invariant
 - Eclipsia production art is pure 2D isometric pixel art, authored directly on the approved pixel grid. No 3D runtime assets, 3D renders, bakes, or 3D-to-sprite workflows. Blender is reference-only and optional.
-- Before art work, read `docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity asset integration, read `game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. The 512×256@256 PPU ground-tile standard is the new production target; 256 PPU is the sole new authoring density. Treat 48/128 PPU content as legacy pending controlled migration, and never blindly upscale.
-- Do not produce visibly repetitive scenery by stamping the same distinctive assets around the map. Follow `game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md`; wall topology, connector coverage, collision, sorting, and streamed-boundary joins must be validated before wall art is accepted. A disconnected wall is a blocking defect, not polish.
+- Before art work, read docs/PIXEL_ART_PRODUCTION_BIBLE.md; before Unity asset integration, read game/Docs/PIXEL-ART-UNITY-PIPELINE.md. The 512×256@256 PPU ground-tile standard is the production target; 256 PPU is the sole new authoring density. Treat 48/128 PPU content as legacy pending controlled migration, and never blindly upscale.
+- Do not produce visibly repetitive scenery by stamping the same distinctive assets around the map. Follow game/Docs/WALL-CONNECTIVITY-AND-VARIATION.md; wall topology, connector coverage, collision, sorting, and streamed-boundary joins must be validated before wall art is accepted. A disconnected wall is a blocking defect, not polish.
 
-## Workflow
-- Greybox before art; verdict pilot before batch; placeholder labelled, never final.
-- Keep Docs Space + roadmap updated after changes. One status digest, no per-agent spam.
+## Workflow and proof
+- Greybox before art; pilot before batch; placeholder labelled, never final.
+- Keep Docs Space + canonical roadmap/progress updated after changes. One status digest, no per-agent spam.
 - Exact commands only in docs; verify before claiming done. File-scoped tests before full builds.
-
-## Verify
-- Greybox/validators: `python3 Tools/run_validators.py` and `bash Tools/run_self_tests.sh` (in Unity project `game/`).
-- Unity: EditMode tests + compile + screenshot; POCO proof for perf/touch claims.
+- Greybox validators: from game/, python3 Tools/run_validators.py and bash Tools/run_self_tests.sh.
+- Unity: EditMode tests + compile + screenshot; POCO proof for perf/touch claims. Mark unavailable checks NOT RUN, never pass by implication.
 
 ## Security
-- Never commit secrets, credentials, Unity Library/Logs, Asset Store/DOTween, APKs, deleted assets.
-- Audit secrets before push; free assets/packages only unless explicit exception.
+- Never commit secrets, credentials, Unity Library/Logs, Asset Store/DOTween, APKs, signing keys or deleted assets.
+- Redacted Gitleaks scan is required before every feature-branch push. Never expose secret values in reports.
+- Free assets/packages/tools only unless explicit owner approval.
 
 ## Conventions
 - Consistent art per character + one cast style family; strong contrast; white+dark+battlefield checks.
-- Never mirror Elyra. Current Elyra identity is production v3 (§26): short white bob, half-lidded red eyes, pale porcelain skin, muted antique-gold halo/ear/belt accents, black segmented armour dress with gunmetal/silver trim, purple lining only, red eyes/gems only, white crystal shards. Corruption purple must remain visually distinct from her white crystals; do not use the superseded porcelain-mourner/twin-tail design as current.
+- Never mirror Elyra. Follow the latest approved identity in docs/gdd-canon.md and the production art bible, not stale summaries in older notes. White crystal shards remain visually distinct from corruption purple.
 - Stable IDs never reused; removed items tombstoned.
