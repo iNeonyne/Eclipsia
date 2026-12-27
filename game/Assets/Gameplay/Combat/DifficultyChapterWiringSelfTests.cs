@@ -259,12 +259,56 @@ namespace Eclipsia.Gameplay.Combat
             store.SaveManual(GameSaveSession.ContinueManualSlot, legacy);
             GameSaveSession session = GameSaveSession.Load(store);
             var slice = new Chapter1Slice();
-            Check(failures, "boss-cleared legacy save restores complete",
-                session.RestoreChapter1(slice) == "ch1_slice_complete"
-                && slice.IsComplete);
+            Check(failures,
+                "boss-cleared legacy save restores to Briarford meal, "
+                + "not complete (closing beats still owed)",
+                session.RestoreChapter1(slice) == "ch1_briarford_meal"
+                && !slice.IsComplete && slice.DawnbrandUnlocked);
             Check(failures, "legacy save difficulty defaults standard",
                 session.RestoreDifficulty().ActiveLabel
                     == DifficultyPreset.Standard);
+
+            // Legacy stored terminal (old meaning: remnant broken)
+            // without the close flag demotes to the meal leg; meal
+            // flag alone lands on close; close flag is genuinely
+            // complete and never demoted.
+            var fs3 = new MemoryFileSystem();
+            var store3 = new SaveStore("saves", fs3);
+            var legacy3 = SaveData.NewGame();
+            legacy3.CurrentStepId = "ch1_slice_complete";
+            legacy3.ClearedEncounterIds.Add(
+                GameSaveSession.Gate1ABossClearedId);
+            store3.SaveManual(
+                GameSaveSession.ContinueManualSlot, legacy3);
+            var slice3 = new Chapter1Slice();
+            Check(failures, "legacy terminal without close flag -> meal",
+                GameSaveSession.Load(store3).RestoreChapter1(slice3)
+                    == "ch1_briarford_meal" && !slice3.IsComplete);
+
+            var fs4 = new MemoryFileSystem();
+            var store4 = new SaveStore("saves", fs4);
+            var legacy4 = SaveData.NewGame();
+            legacy4.CurrentStepId = "ch1_slice_complete";
+            legacy4.StoryFlags.Add("dialogue_seen.first_meal");
+            store4.SaveManual(
+                GameSaveSession.ContinueManualSlot, legacy4);
+            var slice4 = new Chapter1Slice();
+            Check(failures, "meal seen, close unseen -> close step",
+                GameSaveSession.Load(store4).RestoreChapter1(slice4)
+                    == "ch1_chapter_close" && !slice4.IsComplete);
+
+            var fs5 = new MemoryFileSystem();
+            var store5 = new SaveStore("saves", fs5);
+            var legacy5 = SaveData.NewGame();
+            legacy5.CurrentStepId = "ch1_briarford_meal";
+            legacy5.StoryFlags.Add("dialogue_seen.first_meal");
+            legacy5.StoryFlags.Add("dialogue_seen.chapter1_close");
+            store5.SaveManual(
+                GameSaveSession.ContinueManualSlot, legacy5);
+            var slice5 = new Chapter1Slice();
+            Check(failures, "close seen -> genuinely complete",
+                GameSaveSession.Load(store5).RestoreChapter1(slice5)
+                    == "ch1_slice_complete" && slice5.IsComplete);
 
             // Dawnbrand-only legacy save restores past the resonance step.
             var fs2 = new MemoryFileSystem();

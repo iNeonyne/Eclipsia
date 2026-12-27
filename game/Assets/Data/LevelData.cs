@@ -81,7 +81,7 @@ namespace Eclipsia.Data
         public string GoalZone;
 
         /// <summary>Smallest containing zone wins (same rule as
-        /// PlaceholderVisualMap.ZoneIdAt, so gameplay zone and tile
+        /// VisualKeyMap.ZoneIdAt, so gameplay zone and tile
         /// zone can never disagree). Authored rects should not overlap
         /// except the full-bounds west_wilds fallback, which loses to
         /// every real zone by area; validate_west_map.py reports any

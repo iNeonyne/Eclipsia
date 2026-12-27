@@ -18,6 +18,7 @@
 // and skip; while a scene is open the bootstrap pauses the sim and
 // hides the combat HUD, exactly like every other Ch.1 scene.
 using Eclipsia.Core;
+using Eclipsia.Gameplay.Content;
 
 namespace Eclipsia.Gameplay.Dialogue
 {
@@ -118,11 +119,11 @@ namespace Eclipsia.Gameplay.Dialogue
         {
             if (session == null) return "";
             if (session.HasSeen(CloseTrigger))
-                return "Chapter 1 complete. Rest in Briarford";
+                return WorldText.Text("obj_ch1_09_close");
             if (session.HasSeen(MealTrigger))
-                return "Return to Sister Alba in Briarford";
+                return WorldText.Text("obj_ch1_09_close");
             if (remnantDefeated || session.HasSeen(BossOutroTrigger))
-                return "Travel to Briarford and find Sister Alba";
+                return WorldText.Text("obj_ch1_07_road");
             return "";
         }
     }

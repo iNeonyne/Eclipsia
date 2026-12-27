@@ -6,8 +6,11 @@ No dialogue is drafted here. Canon anchors are from the ticket-C brief and
 `gdd-canon.md` §7.3.1 / story-world reference; layout numbers are working
 proposals, never canon.
 
-**Authored-data state (integrator, 2026-12-26):** `Assets/Data/WestMapLevel.cs`
-**has landed** — 128x128 bounds, 13 zones, 17 POIs, 323 props, validated by
+**Authored-data state (updated LEVEL walk-test, 2026-12-26):** layout
+remake v2 has landed — see `Docs/CH1-MAP-V2.md` (districts, streams,
+loops) and `Docs/CH1-BRANCH-WALKTEST.md` (branch/settlement BFS
+walk-test + findings F1–F5). `Assets/Data/WestMapLevel.cs`
+**has landed** — 128x128 bounds, 13 zones, 17 POIs, 401 props, validated by
 `Tools/validate_west_map.py` (ALL PASS: Ch.1 spine + sanctuary spokes with
 travel budgets, POI cadence/dead-time coverage, one-way drop + return loop,
 resonance gate closed = clearing unreachable, Aldenmere vista precinct
@@ -179,9 +182,9 @@ fix the sightline, not the HUD. Map markers discovered-only (icon-vomit test).
   places exceeds ~21 s, and the Ch.1 spine legs are ~6 s. Density is
   declared per subregion (settlement dense, wilds sparse, battlefield
   between), so short village legs are acceptable **if** the spaces between
-  carry encounters/beats rather than empty walking — but the open-world feel
-  Neonyne asked for (seamless regions, not felt chunks) is not proven by a
-  25-second-wide region. This is the top open decision below; do not
+  carry encounters/beats rather than empty walking — but the wide-linear
+  spine+branch structure (gdd §29, not open world) is the design target
+  for this ~25-second-wide chapter area. Map size remains an open decision; do not
   silently stretch coordinates in a later ticket without re-running density,
   streaming-cell and camera-clamp checks.
 - Meaningful POIs (17 minus 6 road micro-pulls = 11): longest

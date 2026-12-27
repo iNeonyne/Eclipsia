@@ -21,6 +21,7 @@ namespace Eclipsia.Presentation.Hud
             Rules(failures);
             FromCombatSeparation(failures);
             FormKit(failures);
+            ButtonTextures(failures);
             return failures;
         }
 
@@ -360,6 +361,29 @@ namespace Eclipsia.Presentation.Hud
         private static bool InRange(float v, float lo, float hi)
         {
             return v >= lo && v <= hi;
+        }
+
+
+        private static void ButtonTextures(List<string> failures)
+        {
+            Check(failures, "button base texture",
+                HudState.ButtonTexture(HudAction.Attack,
+                    false, false, false) == "btn_basic");
+            Check(failures, "button locked beats held/disabled",
+                HudState.ButtonTexture(HudAction.Skill1,
+                    true, true, true)
+                    == "btn_skill1_dawnbrand_locked");
+            Check(failures, "button pressed beats disabled",
+                HudState.ButtonTexture(HudAction.Dash,
+                    false, true, true) == "btn_dash_pressed");
+            Check(failures, "button disabled variant",
+                HudState.ButtonTexture(HudAction.Repair,
+                    false, true, false) == "btn_repair_disabled");
+            Check(failures, "button ult/form variants",
+                HudState.ButtonTexture(HudAction.Ultimate,
+                    false, false, false) == "btn_ultimate"
+                && HudState.ButtonTexture(HudAction.Form,
+                    false, true, false) == "btn_form_disabled");
         }
 
         private static void Check(List<string> failures, string name, bool condition)

@@ -2,8 +2,9 @@
 
 Prepared 2026-12-26 by RELEASE team (prep only). **No publish / APK
 send without Neonyne's explicit go per channel+version.** GitHub
-source auto-upload to `iNeonyne/Eclipsia` is authorised backup sync
-(gitleaks first), not a release.
+hourly auto-upload is **stopped** (2026-12-26 instruction) — no push
+was made for this refresh; any future sync is backup only, not a
+release, and needs gitleaks first.
 
 ## Verified state (2026-12-26 ~13:40 Asia/Damascus)
 
@@ -59,3 +60,83 @@ compatibility check on 6000.3.31f1 before use.
 - [ ] gitleaks clean on exact tree being pushed/released; no store-bought raw files in public repo
 - [ ] Changelog/release notes + Docs Space updated; GitHub snapshot synced
 - [ ] Updater two-version test with measured download bytes (only if updater is in scope for the release)
+
+## Refresh 2026-12-26 16:20 Asia/Damascus (prep only, no build/publish/push)
+
+Verdict: **NOT release-ready.** Blockers below are in addition to the
+gate checklist above; nothing here was built, published, sent or pushed.
+
+### Verified now
+- Settings unchanged: Unity 6000.3.31f1, `com.eclipsia.game`,
+  bundleVersion 0.1.0 / versionCode 1, minSdk 26 / targetSdk 36,
+  ARM64 (`AndroidTargetArchitectures: 2`), `scriptingBackend: {}`
+  (IL2CPP implicit, not pinned), `androidUseCustomKeystore: 0`,
+  Android icon textures empty (`m_BuildTargetIcons: []`, platform
+  icon slots `m_Textures: []`), single enabled scene
+  `Assets/Scenes/GreyboxGate1A.unity`.
+- Latest build attempt `Builds/ch1-20261226-1442/` (14:42 local)
+  produced **no APK** — log stops after project-path change
+  (53 lines, licensing access-token error noted, entitlement still
+  resolved). Only APK on disk remains the stale ticketc-proof
+  (26,610,951 bytes, sha256
+  `f40721df64020057c50ebc7d3eb8a281ec813ae19bb2aea13aee3b667f7ff3cd`),
+  packaging proof only, predates current integration.
+- Secret audit re-run: gitleaks 8.30.1 `--redact`, no leaks in
+  `Assets` (32.4 MB scanned, `--max-target-megabytes 2`),
+  `ProjectSettings`, `Packages`, `Docs` (2 PNGs >2 MB skipped).
+  No `.keystore/.jks/.pem/.p12/.unitypackage/.aar/AndroidManifest.xml`
+  under Assets/Packages/ProjectSettings; `AssetStorePackages/` empty.
+- Privacy/permissions surface is clean by construction:
+  UnityConnect, Analytics, Ads, Purchasing and cloud diagnostics all
+  `m_Enabled: 0`; `ForceInternetPermission: 0`,
+  `ForceSDCardPermission: 0`; no custom manifest; no URLs in game C#.
+  Still needs a written privacy/data inventory before any public
+  channel (none exists in project yet — no privacy/credits/changelog
+  file found).
+- GitHub staging `~/workspace/eclipsia-upload` is **dirty: 1006
+  modified files**, HEAD still `661a253` (10:33 UTC). Live project
+  has no `.git`. With hourly sync stopped, GitHub ≠ live tree; a
+  release identity (frozen tree + checksum) cannot be claimed from
+  the repo until a deliberate, gitleaks-first snapshot is authorised.
+
+### Licence inventory (current tree)
+| Item | Licence / state |
+|---|---|
+| Unity 6000.3.31f1 Personal + UPM packages (2D, Addressables 2.7.4, Cinemachine 3.1.5, Input System 1.20.0, UGUI, Test Framework + transitives in packages-lock) | Unity terms; pinned in manifest/lock |
+| EditorAttributes (pinned git commit) | Unlicense; editor-only, keep out of player dependency |
+| In-game Debug Console (pinned git commit) | MIT; **dev-only — must remove/disable for release** (no scene/prefab reference found) |
+| Ink runtime vendored `Assets/ThirdParty/InkRuntime/` | MIT, `LICENSE.txt` present |
+| Liberation Sans/Serif fonts | OFL, `LICENSE.txt` + FONT-README present; add to in-game credits |
+| Ch1 audio (111 files) | Original synth, registry in `Assets/Audio/audio_registry.json`; candidate, not final |
+| DOTween | Listed in Docs/THIRD_PARTY as approved/gitignored, but **absent** from Assets/Packages and unreferenced — confirm unused or record properly before release |
+| 8 Asset Store free assets | In My Assets, not downloaded (EULA acceptance is Neonyne's call); not used, raw files must never enter public repo |
+
+### Release blockers (ranked)
+1. **Gate 1A not passed** (Greybox and Production): strictly-final =
+   10 HD props only; Elyra incomplete (48/109, density gap), cast/
+   enemies/boss/tiles/forms candidates, VFX all FAIL, UI/audio owe
+   device proof (roadmap doc 06, CH1-NO-PLACEHOLDERS/AUDIO-AUDIT).
+2. **No POCO verdict**: install, touch, 120 FPS/thermal soak unproven;
+   headless/editor evidence does not substitute.
+3. **No shippable signing**: debug key only; release keystore +
+   backup + Secure Vault passwords is a Neonyne gate. Package id
+   `com.eclipsia.game` unconfirmed-final.
+4. **No fresh packaging proof on a frozen tree** (last attempt made
+   no APK; tree still moving under parallel teams, staging dirty).
+5. **Missing release artefacts**: app icon/splash, credits screen/
+   file, privacy inventory, changelog/release notes, age-rating
+   answers and store listing (parked until a channel is chosen;
+   GitHub is the storefront until then, separate go per channel).
+6. **Debug Console package still in manifest** — remove/disable and
+   re-prove packaging after removal; pin IL2CPP explicitly.
+7. **Updater**: none present in game code, so the two-version/
+   measured-bytes test is N/A unless updater enters release scope.
+8. Save-acceptance suite (fresh/overwrite/interrupted/missing/old
+   schema/unknown IDs/corrupt — roadmap doc 06) must pass on the
+   release candidate build, not only headless.
+
+Next prep steps (no build/publish without go): freeze + inventory
+placeholder/candidate list for the candidate build, draft credits/
+privacy/changelog, decide icon, confirm package id + keystore plan,
+then — only on Neonyne's go — packaging proof on the frozen tree and
+POCO verdict run.

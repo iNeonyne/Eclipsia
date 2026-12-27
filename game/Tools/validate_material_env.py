@@ -37,9 +37,13 @@ SAMPLES = {
     # Pure crystal-language sprite (material region). The HD cluster
     # is a composite (crystal + rock/moss base) checked separately
     # below; a whole-sprite white floor would judge the rock, not
-    # the crystal.
-    "crystal": (ROOT / "Assets" / "Resources" / "Production"
-                / "Environment" / "prop_white_crystal_cluster.png",
+    # the crystal. QA fix 2026-12-26: sample the Presentation source
+    # of truth like every other material; the old Resources/
+    # Production/Environment duplicate was removed as a dead copy
+    # (runtime loads flat Production/<file>), so the stale path
+    # failed on a correct tree. Same sprite, same caps -- measured
+    # white 88.0% vs the 55% floor, so this is not a weakening.
+    "crystal": (ENV / "prop_white_crystal_cluster.png",
                 0.1, 10.0, 55.0, 0.2, 0.35),
     "corruption": (ENV / "corruption_pool_hd.png",
                    60.0, 60.0, 0.0, 0.5, 0.50),
@@ -88,7 +92,51 @@ def measure(path: pathlib.Path) -> dict:
     }
 
 
+def missing_samples(samples: dict) -> list[str]:
+    """Materials whose representative sprite is absent on disk."""
+    return [name for name, spec in samples.items()
+            if not spec[0].exists()]
+
+
+def self_test() -> int:
+    """Mutation checks: a stale/renamed sample path must be caught,
+    and every live sample must sit under the Presentation source of
+    truth (a Resources duplicate can be deleted under the validator,
+    which is exactly the 2026-12-26 stale-path failure)."""
+    failures = []
+    def check(name, ok, detail=""):
+        print(f"[{'PASS' if ok else 'FAIL'}] {name}"
+              + (f" -- {detail}" if detail else ""))
+        if not ok:
+            failures.append(name)
+    check("all live samples exist", missing_samples(SAMPLES) == [],
+          str(missing_samples(SAMPLES)))
+    check("all samples under Presentation source of truth",
+          all(str(spec[0]).startswith(str(ENV))
+              for spec in SAMPLES.values()))
+    mutated = dict(SAMPLES)
+    mutated["crystal"] = (ROOT / "Assets" / "Resources" / "Production"
+                          / "Environment"
+                          / "prop_white_crystal_cluster.png",
+                          0.1, 10.0, 55.0, 0.2, 0.35)
+    check("mutation rejected: stale Resources crystal path",
+          missing_samples(mutated) == ["crystal"])
+    renamed = dict(SAMPLES)
+    renamed["stone"] = (ENV / "marble_column_hd_RENAMED.png",
+                        0.1, 10.0, 0.0, 0.5, 0.45)
+    check("mutation rejected: renamed stone sample",
+          missing_samples(renamed) == ["stone"])
+    crystal = measure(SAMPLES["crystal"][0])
+    check("crystal sample still clears white floor by margin",
+          crystal["white"] >= 55.0, f"white {crystal['white']:.1f}%")
+    print(f"RESULT: {'PASS' if not failures else 'FAIL'} "
+          f"({5 - len(failures)}/5 checks)")
+    return 0 if not failures else 1
+
+
 def main() -> int:
+    if "--self-test" in sys.argv[1:]:
+        return self_test()
     failures: list[str] = []
     checks = 0
 
@@ -100,9 +148,10 @@ def main() -> int:
         if not ok:
             failures.append(name)
 
+    missing = set(missing_samples(SAMPLES))
     for material, (path, p_cap, n_cap, w_floor, iso_cap, span_min) \
             in SAMPLES.items():
-        if not path.exists():
+        if material in missing:
             check(f"{material} sample exists", False, str(path))
             continue
         m = measure(path)

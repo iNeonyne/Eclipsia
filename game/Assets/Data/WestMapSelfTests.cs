@@ -214,6 +214,27 @@ namespace Eclipsia.Data
             if (LevelGraphValidator.Validate(gate1a).Count != 0)
                 failures.Add("Gate1A no longer validates");
 
+            // Tiled pipeline: generated map must equal authored West map.
+            LevelDef tiled = TiledWestMap.Build();
+            if (tiled.Id != level.Id || tiled.Props.Count != level.Props.Count
+                || tiled.Zones.Count != level.Zones.Count
+                || tiled.Edges.Count != level.Edges.Count
+                || tiled.Pois.Count != level.Pois.Count
+                || tiled.Terraces.Count != level.Terraces.Count
+                || tiled.Stairs.Count != level.Stairs.Count)
+                failures.Add("TiledWestMap counts differ from WestMapLevel");
+            for (int i = 0; i < level.Props.Count && i < tiled.Props.Count; i++)
+            {
+                PropDef ap = level.Props[i], tp = tiled.Props[i];
+                if (ap.Id != tp.Id || ap.Kind != tp.Kind || ap.Band != tp.Band
+                    || ap.Blocking != tp.Blocking || ap.Tall != tp.Tall
+                    || System.Math.Abs(ap.Footprint.X - tp.Footprint.X) > 0.001f
+                    || System.Math.Abs(ap.Footprint.Y - tp.Footprint.Y) > 0.001f
+                    || System.Math.Abs(ap.Footprint.W - tp.Footprint.W) > 0.001f
+                    || System.Math.Abs(ap.Footprint.H - tp.Footprint.H) > 0.001f)
+                { failures.Add("TiledWestMap prop differs: " + ap.Id); break; }
+            }
+
             return failures;
         }
 

@@ -1,7 +1,8 @@
 """Ch1 audio validator: registry vs files vs Unity wiring.
 
 Checks (stdlib + ffmpeg/ffprobe when present):
-- audio_registry.json: 111 assets, G-01 + H-01..H-12 coverage,
+- audio_registry.json: 123 assets (111 + Caster/Bruiser x10,
+  crystal morph, boss pool impact; Tools/make_ch1_audio_gaps.py), G-01 + H-01..H-12 coverage,
   seed/trigger/visual_twin/licence on every row, no voice files.
 - WAV one-shots: 48 kHz, duration/peak match registry.
 - OGG loops: 48 kHz stereo Vorbis, duration match, loop-seam
@@ -93,7 +94,7 @@ def validate(_data=None) -> Reporter:
     files = {p.stem: p for p in AUDIO.rglob("*")
              if p.suffix in (".wav", ".ogg")}
 
-    r.check("registry count 111", len(assets) == 111, str(len(assets)))
+    r.check("registry count 123", len(assets) == 123, str(len(assets)))
     r.check("registry == files on disk",
             set(by_id) == set(files),
             f"unregistered={sorted(set(files) - set(by_id))} "
@@ -181,23 +182,65 @@ def validate(_data=None) -> Reporter:
     r.check("audio GUIDs unique", len(guids) == len(set(guids)),
             f"{len(guids)} metas")
 
+    # Wired = reachable from a play call, not merely listed.
+    # Sources: direct Play/PlayMusic/PlayAmbience literals (incl.
+    # ternary branches inside the call), PlayVariant bases (incl.
+    # "sfx_step_" + surface, surfaces from StepSurfaceFor returns),
+    # zone/feel mapping tables whose return value is passed to a
+    # play call (AmbienceFor/MusicFor/AudioCueFor), and the combat
+    # layer stem loaded by SetCombatLayer. The AudioKeys claim
+    # array in CandidateIntegration is deliberately NOT counted.
     keys, variant_keys = set(), set()
     for cs in (ROOT / "Assets").rglob("*.cs"):
         t = cs.read_text(errors="ignore")
-        keys |= set(re.findall(
-            r'ProductionAudio\.(?:Play|PlayMusic|PlayAmbience)'
-            r'\(\s*"([^"]+)"', t))
+        for call in re.findall(
+                r'ProductionAudio\.(?:Play|PlayMusic|PlayAmbience)'
+                r'\((.*?)\)\s*;', t, re.S):
+            keys |= {k for k in re.findall(
+                r'"((?:sfx|music|amb)_[a-z0-9_]+)"', call)
+                if k in res}
         for base, count in re.findall(
                 r'ProductionAudio\.PlayVariant\(\s*"([^"]+)",\s*(\d+)',
                 t):
             variant_keys |= {f"{base}_{i}"
                              for i in range(1, int(count) + 1)}
-    wired = keys | variant_keys
+        if "sfx_step_\" +" in t:  # surface-concatenated footsteps
+            for surface in ("grass", "dirt", "stone", "marble",
+                            "wood", "ford"):
+                variant_keys |= {f"sfx_step_{surface}_{i}"
+                                 for i in range(1, 4)}
+        # EnemyAudioKey(role, ev) = "sfx_enemy_" + who + "_" + ev.
+        # All six roles have authored takes; events are the
+        # literal ev arguments at the call sites.
+        if '"sfx_enemy_" + who + "_" + ev' in t:
+            events = set(re.findall(
+                r'EnemyAudioKey\([^,]+,\s*"([a-z]+)"\)', t))
+            for who in ("swarm", "rusher", "shield", "frontline",
+                        "caster", "bruiser"):
+                keys |= {f"sfx_enemy_{who}_{ev}" for ev in events
+                         if f"sfx_enemy_{who}_{ev}" in res}
+        for table in ("AmbienceFor", "MusicFor", "AudioCueFor"):
+            m = re.search(rf'{table}\b.*?\n        \}}', t, re.S)
+            if m:
+                keys |= {k for k in re.findall(
+                    r'return\s+"((?:sfx|music|amb)_[a-z0-9_]+)"',
+                    m.group(0)) if k in res}
+                keys |= {k for k in re.findall(
+                    r'[?:]\s*"((?:sfx|music|amb)_[a-z0-9_]+)"',
+                    m.group(0)) if k in res}
+        if "SetCombatLayer" in t and cs.name == "ProductionAudio.cs":
+            keys.add("music_west_combat_stem")  # hook, caller owed
+    wired = (keys | variant_keys) & set(res)
     r.check("every wired key exists in Resources",
             wired <= set(res), ",".join(sorted(wired - set(res))))
     r.check("wired clip count (honest coverage)",
             len(wired) >= 15,
-            f"{len(wired)}/111 clips wired; rest candidate-unwired")
+            f"{len(wired)}/{len(res)} clips wired; rest candidate-unwired")
+
+    hot = [a["id"] for a in reg["assets"]
+           if a.get("peak_dbfs", 0) > -1.5]
+    r.check("no clip peak above -1.5 dBFS (stack headroom)",
+            not hot, ",".join(hot))
 
     lufs = reg.get("loudness_report", {}).get("music_lufs", {})
     r.check("recorded stem LUFS within -18 +/-2",

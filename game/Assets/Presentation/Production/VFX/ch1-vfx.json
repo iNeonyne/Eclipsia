@@ -4,7 +4,7 @@
   "gate": "1A final-or-fail QC fix pass",
   "ppu": 48,
   "spec": "ruinlight-design/chapter1-assets/SPEC.md s4 VFX 4 sets (V-01..V-04); Dual Blades + Dawnbrand only, no Sword/Scythe/ult/Twinfall/Waltz art; no characters",
-  "label": "VFX final-or-fail fix pass \u2014 QC-VFX.md final-or-fail section fixes applied, awaiting whole-set re-QC; NOT claimed final/production, not in Final Assets until re-QC + engine/POCO/Neonyne gates",
+  "label": "VFX candidate \u2014 5 combat sheets (dawnbrand/dual/heal/telegraph/boss) regenerated from recipe 2026-12-26 after re-QC found diverged/broken on-disk sheets; NOT final/production, not in Final Assets; independent QC + POCO + 256PPU re-author owed. See Docs/CH1-VFX-REQC.md",
   "blend_policy": "normal alpha for every effect (no additive): opaque plum/dark-coral edge carries white/gold/coral on white, marble and dark; preview composite == in-game composite",
   "iso_projection": "IsoMath.GroundToRender: render=(gx-gy, -(gx+gy)/2) screen px, ground px 48=1 unit; telegraph fill+outline classified per-pixel in ground space so drawn==true, spill impossible",
   "occluder_fade": {
@@ -94,8 +94,8 @@
           160
         ],
         "unique_colours": 6,
-        "opaque_px": 19594,
-        "semi_alpha_px": 5300,
+        "opaque_px": 20123,
+        "semi_alpha_px": 5290,
         "alpha_steps": [
           130,
           190,
@@ -113,7 +113,7 @@
         3.333
       ],
       "duration_s": 0.571,
-      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+      "status": "candidate re-QC fix 2026-12-26 (regenerated from make_vfx.py recipe; on-disk sheet had diverged/broken); NOT final \u2014 independent QC + in-engine playtest + POCO VFX perf/telegraph proof owed; 256PPU re-author still owed (batch 5)"
     },
     {
       "id": "vfx_dual_blade_slash",
@@ -174,7 +174,7 @@
         2.667
       ],
       "duration_s": 1.5,
-      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+      "status": "candidate re-QC fix 2026-12-26 (regenerated from make_vfx.py recipe; on-disk sheet had diverged/broken); NOT final \u2014 independent QC + in-engine playtest + POCO VFX perf/telegraph proof owed; 256PPU re-author still owed (batch 5)"
     },
     {
       "id": "vfx_dash_trail",
@@ -451,7 +451,7 @@
         1.0
       ],
       "duration_s": 2.5,
-      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+      "status": "candidate re-QC fix 2026-12-26 (regenerated from make_vfx.py recipe; on-disk sheet had diverged/broken); NOT final \u2014 independent QC + in-engine playtest + POCO VFX perf/telegraph proof owed; 256PPU re-author still owed (batch 5)"
     },
     {
       "id": "vfx_boss_sweep_slam",
@@ -529,7 +529,7 @@
         2.0
       ],
       "duration_s": 1.6,
-      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+      "status": "candidate re-QC fix 2026-12-26 (regenerated from make_vfx.py recipe; on-disk sheet had diverged/broken); NOT final \u2014 independent QC + in-engine playtest + POCO VFX perf/telegraph proof owed; 256PPU re-author still owed (batch 5)"
     },
     {
       "id": "vfx_hit_spark",
@@ -756,8 +756,8 @@
           128
         ],
         "unique_colours": 7,
-        "opaque_px": 7733,
-        "semi_alpha_px": 9957,
+        "opaque_px": 5904,
+        "semi_alpha_px": 10248,
         "alpha_steps": [
           45,
           85,
@@ -768,7 +768,7 @@
         ],
         "empty_frames": [],
         "min_frame_margin_px": 5,
-        "loop_first_last_diff_px": 1983
+        "loop_first_last_diff_px": 1943
       },
       "reduced_flash": "reduced-flash: half alpha, same shape/timing (telegraphs keep shape at every tier)",
       "world_size_units": [
@@ -776,7 +776,7 @@
         2.667
       ],
       "duration_s": null,
-      "status": "final-or-fail QC fix pass applied (2026-12-26); NOT claimed final/production until whole-set re-QC + in-engine slice, drawn-vs-true in game, 3-telegraph overlap screenshot, cast side-by-side, POCO thermal/FPS, Neonyne verdict"
+      "status": "candidate re-QC fix 2026-12-26 (regenerated from make_vfx.py recipe; on-disk sheet had diverged/broken); NOT final \u2014 independent QC + in-engine playtest + POCO VFX perf/telegraph proof owed; 256PPU re-author still owed (batch 5)"
     },
     {
       "id": "vfx_shrine_unlock_burst",

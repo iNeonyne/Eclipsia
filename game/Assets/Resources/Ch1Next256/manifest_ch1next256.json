@@ -1,0 +1,637 @@
+{
+ "status": "candidate-not-integrated-not-final",
+ "ppu": 256,
+ "note": "Palette-controlled next Ch1 dressing batch; see Docs/CH1-NEXT-BATCH-256.md. Variants/states grouped via variant_of, not new assets. Placement/collision = level team.",
+ "assets": [
+  {
+   "name": "ENV_MossyBoulderCluster_256",
+   "source": "city-world-assets/world-nature/03_mossy_boulder_cluster.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    448,
+    374
+   ],
+   "world_u": [
+    1.75,
+    1.461
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "ridge/habitat boulders",
+   "proposed_footprint_u": [
+    1.4,
+    0.7
+   ],
+   "proposed_blocking": true,
+   "colours_before": 66096,
+   "colours_after": 160,
+   "quantize_mae": 3.35,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_MossyBoulderCluster_256",
+   "sha256": "0096d72d36096893"
+  },
+  {
+   "name": "ENV_VineRuinWallChunk_256",
+   "source": "city-world-assets/world-nature/04_vine_ruin_wall_chunk.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    576,
+    499
+   ],
+   "world_u": [
+    2.25,
+    1.949
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "battle-line ruin wall",
+   "proposed_footprint_u": [
+    2.0,
+    0.6
+   ],
+   "proposed_blocking": true,
+   "colours_before": 98982,
+   "colours_after": 160,
+   "quantize_mae": 3.44,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_VineRuinWallChunk_256",
+   "sha256": "7f872f6c7244e5fc"
+  },
+  {
+   "name": "ENV_ShrubFloweringCream_256",
+   "source": "city-world-assets/world-nature/05_shrub_flowering_cream.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    384,
+    363
+   ],
+   "world_u": [
+    1.5,
+    1.418
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "Briarford hedgerow/garden",
+   "proposed_footprint_u": [
+    1.2,
+    0.6
+   ],
+   "proposed_blocking": false,
+   "colours_before": 61240,
+   "colours_after": 160,
+   "quantize_mae": 3.34,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_ShrubFloweringCream_256",
+   "sha256": "cdb5aafec6de17e8"
+  },
+  {
+   "name": "ENV_ShrubDry_256",
+   "source": "city-world-assets/world-nature/06_shrub_dry.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    355,
+    384
+   ],
+   "world_u": [
+    1.387,
+    1.5
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_ShrubFloweringCream_256",
+   "ch1_use": "dry battlefield shrub (state variant)",
+   "proposed_footprint_u": [
+    1.1,
+    0.6
+   ],
+   "proposed_blocking": false,
+   "colours_before": 45823,
+   "colours_after": 160,
+   "quantize_mae": 3.01,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_ShrubDry_256",
+   "sha256": "2280cd976ac4b3b6"
+  },
+  {
+   "name": "ENV_CorruptionSpikes_256",
+   "source": "city-world-assets/world-nature/07_corruption_spikes_cluster.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    512,
+    496
+   ],
+   "world_u": [
+    2.0,
+    1.938
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "corruption hazard (purple, distinct from white crystal)",
+   "proposed_footprint_u": [
+    1.6,
+    0.8
+   ],
+   "proposed_blocking": true,
+   "colours_before": 34374,
+   "colours_after": 160,
+   "quantize_mae": 1.85,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 3.052,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 1.997,
+   "resources_key": "Ch1Next256/ENV_CorruptionSpikes_256",
+   "sha256": "783857a4131a19ec"
+  },
+  {
+   "name": "ENV_CleansedSprout_256",
+   "source": "city-world-assets/world-nature/08_cleansed_sprout_cluster.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    320,
+    313
+   ],
+   "world_u": [
+    1.25,
+    1.223
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_CorruptionSpikes_256",
+   "ch1_use": "cleansed-ground state pair vs corruption",
+   "proposed_footprint_u": [
+    1.0,
+    0.5
+   ],
+   "proposed_blocking": false,
+   "colours_before": 43264,
+   "colours_after": 160,
+   "quantize_mae": 4.25,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_CleansedSprout_256",
+   "sha256": "8dbc091ff53d0cc0"
+  },
+  {
+   "name": "ENV_WarRemainsArmourStakes_256",
+   "source": "city-world-assets/world-nature/09_war_remains_armour_stakes.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    448,
+    343
+   ],
+   "world_u": [
+    1.75,
+    1.34
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "Western battlefield remains",
+   "proposed_footprint_u": [
+    1.5,
+    0.7
+   ],
+   "proposed_blocking": false,
+   "colours_before": 43637,
+   "colours_after": 160,
+   "quantize_mae": 2.72,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_WarRemainsArmourStakes_256",
+   "sha256": "e042f0a7d07c3620"
+  },
+  {
+   "name": "ENV_AncientMilestone_256",
+   "source": "city-world-assets/world-nature/10_ancient_milestone_marker.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    398,
+    416
+   ],
+   "world_u": [
+    1.555,
+    1.625
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": null,
+   "ch1_use": "route milestone",
+   "proposed_footprint_u": [
+    0.7,
+    0.4
+   ],
+   "proposed_blocking": true,
+   "colours_before": 50574,
+   "colours_after": 159,
+   "quantize_mae": 3.55,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 3.774,
+   "resources_key": "Ch1Next256/ENV_AncientMilestone_256",
+   "sha256": "6674c32e4acc3ddd"
+  },
+  {
+   "name": "ENV_ShrubFloweringCreamB_256",
+   "source": "city-world-assets/world-nature/11_shrub_flowering_cream_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    257,
+    384
+   ],
+   "world_u": [
+    1.004,
+    1.5
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_ShrubFloweringCream_256",
+   "ch1_use": "tall-oval shrub variant",
+   "proposed_footprint_u": [
+    0.8,
+    0.5
+   ],
+   "proposed_blocking": false,
+   "colours_before": 48043,
+   "colours_after": 160,
+   "quantize_mae": 3.91,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_ShrubFloweringCreamB_256",
+   "sha256": "096cea2c352aa5ba"
+  },
+  {
+   "name": "ENV_MossyBoulderB_256",
+   "source": "city-world-assets/world-nature/12_mossy_boulder_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    400,
+    398
+   ],
+   "world_u": [
+    1.562,
+    1.555
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_MossyBoulderCluster_256",
+   "ch1_use": "upright boulder variant",
+   "proposed_footprint_u": [
+    1.2,
+    0.7
+   ],
+   "proposed_blocking": true,
+   "colours_before": 55690,
+   "colours_after": 160,
+   "quantize_mae": 3.28,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 7.609,
+   "resources_key": "Ch1Next256/ENV_MossyBoulderB_256",
+   "sha256": "1dd9cd1a92241c8e"
+  },
+  {
+   "name": "ENV_VineRuinWallB_256",
+   "source": "city-world-assets/world-nature/13_vine_ruin_wall_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    508,
+    512
+   ],
+   "world_u": [
+    1.984,
+    2.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_VineRuinWallChunk_256",
+   "ch1_use": "damaged/ivy ruin variant",
+   "proposed_footprint_u": [
+    1.7,
+    0.6
+   ],
+   "proposed_blocking": true,
+   "colours_before": 108194,
+   "colours_after": 160,
+   "quantize_mae": 3.86,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 1.724,
+   "resources_key": "Ch1Next256/ENV_VineRuinWallB_256",
+   "sha256": "7be97518e7e8fdc2"
+  },
+  {
+   "name": "ENV_CorruptionSpikesB_256",
+   "source": "city-world-assets/world-nature/14_corruption_spikes_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    448,
+    339
+   ],
+   "world_u": [
+    1.75,
+    1.324
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_CorruptionSpikes_256",
+   "ch1_use": "low-wide corruption variant",
+   "proposed_footprint_u": [
+    1.4,
+    0.7
+   ],
+   "proposed_blocking": true,
+   "colours_before": 28245,
+   "colours_after": 160,
+   "quantize_mae": 1.83,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 1.297,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/ENV_CorruptionSpikesB_256",
+   "sha256": "ee5c0f1b3d9e7000"
+  },
+  {
+   "name": "ENV_AncientMilestoneB_256",
+   "source": "city-world-assets/world-nature/15_ancient_milestone_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    330,
+    368
+   ],
+   "world_u": [
+    1.289,
+    1.438
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_AncientMilestone_256",
+   "ch1_use": "leaning/cracked milestone variant",
+   "proposed_footprint_u": [
+    0.6,
+    0.4
+   ],
+   "proposed_blocking": true,
+   "colours_before": 41649,
+   "colours_after": 160,
+   "quantize_mae": 2.95,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 4.419,
+   "resources_key": "Ch1Next256/ENV_AncientMilestoneB_256",
+   "sha256": "1684c085727978b2"
+  },
+  {
+   "name": "ENV_FootbridgeDamaged_256",
+   "source": "city-world-assets/world-nature/16_wooden_footbridge_variant_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    544,
+    361
+   ],
+   "world_u": [
+    2.125,
+    1.41
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "variant_of": "ENV_WoodenFootbridge_256 (integrated)",
+   "ch1_use": "damaged footbridge variant (missing plank)",
+   "proposed_footprint_u": [
+    1.9,
+    0.9
+   ],
+   "proposed_blocking": false,
+   "colours_before": 53453,
+   "colours_after": 160,
+   "quantize_mae": 3.51,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.81,
+   "resources_key": "Ch1Next256/ENV_FootbridgeDamaged_256",
+   "sha256": "290b01d254922087"
+  },
+  {
+   "name": "TIL_AshBattlefield_256",
+   "source": "city-world-assets/terrain-tiles/tile_ash_battlefield.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_u": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "variant_of": null,
+   "ch1_use": "battlefield ground",
+   "proposed_footprint_u": [
+    2.0,
+    1.0
+   ],
+   "proposed_blocking": false,
+   "colours_before": 37,
+   "colours_after": 37,
+   "quantize_mae": 0.0,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/TIL_AshBattlefield_256",
+   "sha256": "9af6f66360812c4e"
+  },
+  {
+   "name": "TIL_AshBattlefieldB_256",
+   "source": "city-world-assets/terrain-tiles/tile_ash_battlefield_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_u": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "variant_of": "TIL_AshBattlefield_256",
+   "ch1_use": "battlefield ground variant b",
+   "proposed_footprint_u": [
+    2.0,
+    1.0
+   ],
+   "proposed_blocking": false,
+   "colours_before": 37,
+   "colours_after": 37,
+   "quantize_mae": 0.0,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/TIL_AshBattlefieldB_256",
+   "sha256": "037392c0c0278cd9"
+  },
+  {
+   "name": "TIL_MarblePlazaCracked_256",
+   "source": "city-world-assets/terrain-tiles/tile_marble_plaza_cracked.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_u": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "variant_of": null,
+   "ch1_use": "ruined marble plaza ground",
+   "proposed_footprint_u": [
+    2.0,
+    1.0
+   ],
+   "proposed_blocking": false,
+   "colours_before": 40,
+   "colours_after": 40,
+   "quantize_mae": 0.0,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/TIL_MarblePlazaCracked_256",
+   "sha256": "9864466b37377e19"
+  },
+  {
+   "name": "TIL_MarblePlazaCrackedB_256",
+   "source": "city-world-assets/terrain-tiles/tile_marble_plaza_cracked_b.png",
+   "status": "candidate-not-integrated-not-final",
+   "ppu": 256,
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_u": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "variant_of": "TIL_MarblePlazaCracked_256",
+   "ch1_use": "marble plaza variant b",
+   "proposed_footprint_u": [
+    2.0,
+    1.0
+   ],
+   "proposed_blocking": false,
+   "colours_before": 40,
+   "colours_after": 40,
+   "quantize_mae": 0.0,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "vivid_purple_pct": 0.0,
+   "bright_red_pct": 0.0,
+   "vivid_navy_pct": 0.0,
+   "resources_key": "Ch1Next256/TIL_MarblePlazaCrackedB_256",
+   "sha256": "63a66815e0cdc81d"
+  }
+ ]
+}

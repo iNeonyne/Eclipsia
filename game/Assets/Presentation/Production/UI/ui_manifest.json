@@ -1,6 +1,6 @@
 {
- "set": "Eclipsia Ch1 UI FINAL",
- "status": "FINAL (Neonyne final-only scope 2026-12-26); HUD buttons wired in TouchHud OnGUI, remaining UI loader-ready",
+ "set": "Eclipsia Ch1 UI candidate",
+ "status": "candidate (not final: independent QC + device touch/HUD proof owed; corrected 2026-12-27 Agent B -- previous FINAL claim contradicted asset ledger; strictly-final remains 10 HD props)",
  "style": "navy-black plate / gold trim / white crystal (canon s26); purple = corruption only (boss bar/marker, corruption icon); flat palette, supersampled edges; UI tier (not 48PPU world sprites)",
  "filtering_decision": "AA UI tier: BILINEAR + mipmaps in Unity (filterMode=1 installed UI .meta); world pixel sprites point/PPU48. QC-UI-AUDIO #7.",
  "palette": {

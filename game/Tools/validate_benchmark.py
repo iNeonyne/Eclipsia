@@ -25,7 +25,10 @@ Usage:
       # also subprocess the other Tools/validate_*.py (slow, ~15 s+;
       # known-stale validators will FAIL -- that is a finding, see doc)
 Stdlib only, except optional PIL for hard-alpha (WARN-skip without it,
-matching validate_no_placeholders.py).
+matching validate_no_placeholders.py). Production256/cast256 coverage
+comes from production256_scan.py (PNG headers + manifest + wiring,
+no pixel decode, so this stays a fast static gate); pixel QC for
+those sheets is validate_ch1_art256.py.
 """
 from __future__ import annotations
 
@@ -36,6 +39,9 @@ import re
 import struct
 import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import production256_scan as scan256
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HANDOFF = ROOT.parent / "eclipsia-handoff-review" / "Eclipsia_Agent_Handoff" / "docs"
@@ -103,7 +109,7 @@ def main() -> int:
 
     builder = read("Assets/Gameplay/GreyboxLevelBuilder.cs")
     prod_art = read("Assets/Gameplay/ProductionArt.cs")
-    vmap = read("Assets/Data/PlaceholderVisualMap.cs")
+    vmap = read("Assets/Data/VisualKeyMap.cs")
     west = read("Assets/Data/WestMapLevel.cs")
     doc04 = (HANDOFF / "04_ART_ASSET_BIBLE.md").read_text(errors="ignore") \
         if (HANDOFF / "04_ART_ASSET_BIBLE.md").exists() else ""
@@ -200,23 +206,58 @@ def main() -> int:
               not unreachable, f"unreachable={unreachable}")
     else:
         warn("sorting/nav", "greybox data reachability", "greybox.json missing/unreadable")
-    warn("sorting/nav", "West 128u navigation/soft-lock (BFS, flag states)",
+    warn("sorting/nav", "West story-linear wide-linear navigation/soft-lock (BFS, flag states)",
          "delegated: validate_west_map.py + Docs/CH1-LEVEL-QC.md; "
          "QC-01 teach-aggro / QC-02 empty combat zones / QC-03 respawn trap open there")
 
     # ---- 5. Readable characters ----
-    check("characters", "Elyra production v3 sheet integrated (candidate base)",
-          (ROOT / "Assets/Resources/Production/elyra_production_sheet.png").exists()
-          or (ROOT / "Assets/Presentation/Production/Elyra/elyra_production_sheet.png").exists())
+    # Production256/cast256 scan (2026-12-27): the old scan looked
+    # only for CastHD *_se.png suffixes and the superseded Elyra v3
+    # sheet, so the integrated 8-direction 256 sheets read as
+    # "0 directional" while v3-in-Presentation read as integrated.
+    # Truth now: Elyra C hood-off + 10 cast256 characters have
+    # 8-dir candidate sheets; cast_vey/cast_tomas are still legacy
+    # single-pose HD; final grading still FAILs below.
+    p256 = scan256.scan(ROOT)
+    elyra = p256["elyra"] or {}
+    check("characters", "Elyra C hood-off 256 sheet wired (candidate, 8-dir)",
+          elyra.get("rows") == 8
+          and elyra.get("sheet") in p256["pres_disk"]
+          and elyra.get("sheet") in p256["res_disk"]
+          and elyra.get("shard_sheet") in p256["pres_disk"],
+          f"ElyraSprite contract={elyra}; white shards separate layer; "
+          "idle/walk cols only, no attack/dash/hurt/death body frames yet")
+    check("characters", "superseded Elyra v3 sheet not runtime-reachable",
+          not (ROOT / "Assets/Resources/Production/elyra_production_sheet.png").exists(),
+          "v3 remains a replaced set under Presentation/ only")
     cast = sorted(p.name for p in (ROOT / "Assets/Presentation/Production/CastHD").glob("*_hd.png")) \
         if (ROOT / "Assets/Presentation/Production/CastHD").exists() else []
-    check("characters", "HD cast/enemy/boss candidate sprites present",
-          len(cast) >= 8, f"{len(cast)} *_hd.png in CastHD")
-    directional = [c for c in cast if re.search(r"_(se|sw|ne|nw|e|w|n|s)\.png$", c)]
-    check("characters", "cast/enemies/boss have directional (8-dir) sheets",
-          len(directional) >= 8,
-          f"directional files={directional}; single south pose + breath/lean "
-          "is candidate only (doc04 s9)")
+    check("characters", "legacy HD cast/enemy/boss candidate sprites present",
+          len(cast) >= 8, f"{len(cast)} *_hd.png in CastHD (legacy tier)")
+    sheet_chars = {k: v for k, v in p256["characters"].items() if v["sheet"]}
+    legacy_chars = sorted(k for k, v in p256["characters"].items()
+                          if v["legacy_file"])
+    cast256_ok = [
+        k for k, v in sorted(sheet_chars.items())
+        if v["sheet"] in p256["entries"]
+        and p256["entries"][v["sheet"]].get("rows_top_to_bottom")
+            == scan256.EXPECTED_DIRS
+        and len(p256["entries"][v["sheet"]].get("cols_left_to_right", []))
+            == v["cols"]
+        and v["sheet"] in p256["pres_disk"]
+        and v["sheet"] in p256["res_disk"]
+        and (not v["fx_sheet"] or v["fx_sheet"] in p256["entries"])]
+    check("characters", "cast256 characters/enemies/boss have 8-dir sheets (candidate)",
+          len(cast256_ok) == len(sheet_chars) and len(sheet_chars) >= 10,
+          f"{len(cast256_ok)}/{len(sheet_chars)} CharSpec keys with "
+          f"manifest 8-dir rows S..SW + pair trees: {cast256_ok}")
+    check("characters", "ALL runtime character keys have 8-dir sheets",
+          not legacy_chars,
+          f"legacy single-pose HD remainder (no 256 sheet): {legacy_chars}; "
+          "placed NPCs, candidate only (doc04 s9)")
+    if p256["fails"]:
+        report("characters", "FAIL", "Production256 registry/pair/meta scan",
+               "; ".join(p256["fails"]))
     if "FAIL final" in doc04 or "FAIL final" in doc04.replace("**", ""):
         report("characters", "FAIL", "Elyra/cast final grading (doc04 s9)",
                "doc04 s9 records Elyra FAIL final (48/109 frames, density gap) "
@@ -246,6 +287,20 @@ def main() -> int:
         warn("hd-env/materials", "tile files filed under CastHD/",
              f"{misplaced} live in Production/CastHD, not Environment/; "
              "naming/organisation ticket (parallel naming agent), not a render bug")
+    env256 = sorted(n for n in p256["entries"]
+                    if n.startswith(("ENV_", "TIL_")))
+    wired256 = sorted(n for n in env256 if n in p256["runtime_stems"])
+    check("hd-env/materials", "Production256 env/tile candidates registered (256 PPU)",
+          len(env256) >= 16 and all(
+              p256["entries"][n].get("canvas_px") == [512, 256]
+              for n in env256 if n.startswith("TIL_")),
+          f"{len(env256)} ENV/TIL manifest entries, tiles 512x256=2x1u; "
+          f"runtime-wired {len(wired256)}: {wired256}")
+    unwired256 = [n for n in env256 if n not in p256["runtime_stems"]]
+    if unwired256:
+        warn("hd-env/materials", "Production256 env candidates not runtime-wired",
+             f"{unwired256} registered but no literal Production256 key "
+             "in runtime code (candidate, placement owed)")
     warn("hd-env/materials", "palette semantics measured per asset (doc04 s4 / QC-RUBRIC s3.1)",
          "candidate sets owe independent re-QC; presence here is not a palette pass")
     warn("hd-env/materials", "3D-pixel volume (top/side faces, bevel, contact shadow) by eye",
@@ -284,11 +339,18 @@ def main() -> int:
           not (ROOT / "Assets/Resources/Placeholder").exists()
           and not (ROOT / "Assets/Gameplay/PlaceholderArt.cs").exists())
     stale = ROOT / "Tools/validate_west_placeholder.py"
-    if stale.exists() and "PlaceholderArt.cs" in stale.read_text(errors="ignore"):
+    stale_text = stale.read_text(errors="ignore") if stale.exists() else ""
+    # Repaired validator mentions PlaceholderArt.cs to assert its absence;
+    # hygiene fails only if a validator actually reads/opens the deleted file.
+    if re.search(r"PlaceholderArt\.cs[\"']\)\s*\.read_text"
+                 r"|open\([^)]*PlaceholderArt\.cs", stale_text):
         report("placeholders", "FAIL", "validator suite hygiene",
                "Tools/validate_west_placeholder.py still reads deleted "
                "PlaceholderArt.cs and crashes; retire/repair it (owner: tools) "
                "so --all is a trustworthy gate")
+    else:
+        check("placeholders", "validator suite hygiene (no validator reads "
+              "deleted PlaceholderArt.cs)", stale.exists())
     if (ROOT / "Assets/Presentation/Placeholder").exists():
         warn("placeholders", "Assets/Presentation/Placeholder/ still on disk",
              "unreachable per validate_no_placeholders.py, but a replaced set "

@@ -1,12 +1,14 @@
 using System.Collections.Generic;
+using Eclipsia.Data;
 using UnityEngine;
+using UnityEngine.U2D;
 
 namespace Eclipsia.Gameplay
 {
     /// <summary>
-    /// PRODUCTION prop loader (HD shrine + ancient tree, env/UI/VFX). Mirrors
-    /// PlaceholderArt's Resources pattern so GreyboxLevelBuilder can
-    /// swap one prop kind at a time with a placeholder fallback.
+    /// PRODUCTION prop loader (HD shrine + ancient tree, env/UI/VFX).
+    /// Resources pattern; missing art = LogError + null (caller shows
+    /// loud magenta), never a placeholder/substitute fallback.
     /// Sanctuary shrine HD (2026-12-26, Neonyne: detailed pixel
     /// look; v3 192x256 set retained as replaced set): 354x512
     /// concept-first HD sprite at PPU 128, foot pivot (0.5, 0.02),
@@ -75,7 +77,12 @@ namespace Eclipsia.Gameplay
                     new Rect(0, 0, tex.width, tex.height),
                     new Vector2(0.5f, 0.02f), 128f);
             }
-            else sprite = SanctuaryShrine(); // canonical fallback
+            else
+            {
+                Debug.LogError("[CANDIDATE] shrine state variant MISSING: "
+                    + state + " - canonical HD shown, no placeholder");
+                sprite = SanctuaryShrine();
+            }
             _shrineStates[state] = sprite;
             return sprite;
         }
@@ -141,10 +148,12 @@ namespace Eclipsia.Gameplay
         // HD SCALE STANDARD (locked, supersedes PPU48 for HD props):
         // HD props import at PPU 128, point filter, no compression,
         // foot pivot (0.5, 0.02) exactly like shrine/tree above.
-        // Elyra is 1.5u tall. Each prop declares ONE world height
-        // (content height above the foot pivot, QC scale table);
-        // HdPropScale = declared / (heightAbovePivotPx / 128), so
-        // pixel density is uniform per prop and never per-instance.
+        // Elyra is 1.5u tall. Each prop declares ONE base world
+        // height (content height above the foot pivot, QC scale
+        // table); HdPropScale = declared / (heightAbovePivotPx /
+        // 128). Per-instance authored HeightUnits override that
+        // base for column/wall/fence/gate/grave/rubble/crystal via
+        // HdPropScaleForAuthoredHeight (slice C, below).
         // Footprint/collision/sorting are authored data in
         // WestMapLevel/Gate1ALevel, shrunk centre-preserved to the
         // measured visual base (alpha content width at declared
@@ -316,6 +325,15 @@ namespace Eclipsia.Gameplay
             { "prop_grass_tuft", new HdPropSpec {
                 File = "grass_tuft_hd",
                 HeightAbovePivotPx = 231f, WorldHeightUnits = 0.55f } },
+            // HD wear variants (art-sweep candidates, measured alpha
+            // bbox 2026-12-26): torn banner / broken column replace
+            // the disabled PPU48 hash variants in the builder.
+            { "prop_banner_torn", new HdPropSpec {
+                File = "navy_banner_torn_hd",
+                HeightAbovePivotPx = 460f, WorldHeightUnits = 2.6f } },
+            { "prop_column_broken", new HdPropSpec {
+                File = "marble_column_broken_hd",
+                HeightAbovePivotPx = 382f, WorldHeightUnits = 2.2f } },
         };
         private static readonly Dictionary<string, Sprite> _hdProps =
             new Dictionary<string, Sprite>();
@@ -336,7 +354,8 @@ namespace Eclipsia.Gameplay
 
         /// <summary>Uniform scale mapping the HD sprite's height
         /// above pivot to its declared world height (scale table
-        /// above). One scale per prop kind, never per instance.</summary>
+        /// above). Base scale only: per-instance authored heights
+        /// go through HdPropScaleForAuthoredHeight below.</summary>
         public static Vector3 HdPropScale(string key)
         {
             HdPropSpec s;
@@ -347,6 +366,90 @@ namespace Eclipsia.Gameplay
             return new Vector3(scale, scale, 1f);
         }
 
+        // ---- Per-instance height authority (Ch1 env directive,
+        // slice C, 2026-12-27) ----
+        // Authored PropDef.HeightUnits is the scale authority for
+        // column/wall/fence/gate/grave/rubble/crystal: before this,
+        // one declared height per kind rendered every instance the
+        // same (column 3.0u whether authored 2.6 or 8, marble wall
+        // 1.55u whether 1.6/2.2/3.5, fence 1.05u whether 1.1 garden
+        // or 1.8 palisade, grave 1.15 vs 0.8, rubble 1.4 vs 0.9,
+        // corruption crystal 1.55 vs 2.6), so towers/spires read as
+        // pillars. Rendered height = authored, clamped to a sane
+        // per-family range (column cap 7.0: the 8.0 vista spire
+        // stays the tallest landmark without dwarfing the shelf).
+        // Broken column = authored x 2.2/3.0 (the declared broken/
+        // intact ratio), capped, so a broken ordinary column reads
+        // broken at its own authored class; the builder never
+        // hash-breaks authored >= 5 landmarks. Houses keep their
+        // declared heights (Millow 3.6/Veywatch 4.3 vs authored
+        // 3.2 is a settlement-silhouette choice, not trivially
+        // honourable without re-QC); every other family keeps its
+        // declared height exactly.
+        // Width handling keeps the foot pivot/footprint anchor and
+        // foot-Y sorting untouched: wall/fence segments and graves
+        // scale uniformly (segment diagonal must keep tiling along
+        // its iso axis; grave uniform lands on its 0.6u footprint),
+        // column/crystal width grows at sqrt(height ratio) so a
+        // 7u spire is a tower, not a 2.6u-wide card, and gate/
+        // rubble keep declared width (gate line and rubble pile
+        // read by footprint width; only height was wrong).
+        public static float HdPropRenderedHeight(string key,
+                                                 float authoredHeightUnits)
+        {
+            HdPropSpec s;
+            if (key == null || !HdProps.TryGetValue(key, out s))
+                return authoredHeightUnits;
+            float h = authoredHeightUnits;
+            if (key == "prop_column")
+                return Mathf.Clamp(h, 1.8f, 7.0f);
+            if (key == "prop_column_broken")
+                return Mathf.Clamp(h * (2.2f / 3.0f), 1.4f, 2.4f);
+            if (key.StartsWith("prop_wall_marble"))
+                return Mathf.Clamp(h, 1.2f, 3.5f);
+            if (key.StartsWith("prop_fence_"))
+                return Mathf.Clamp(h, 0.8f, 2.0f);
+            if (key == "prop_gate_marble")
+                return Mathf.Clamp(h, 2.2f, 3.6f);
+            if (key == "prop_grave")
+                return Mathf.Clamp(h, 0.55f, 1.0f);
+            if (key == "prop_rubble")
+                return Mathf.Clamp(h, 0.6f, 1.2f);
+            if (key == "prop_crystal_corruption")
+                return Mathf.Clamp(h, 1.4f, 3.0f);
+            if (key == "prop_white_crystal_cluster")
+                return Mathf.Clamp(h, 1.8f, 2.8f);
+            if (key == "prop_white_crystal_secret")
+                return Mathf.Clamp(h, 0.4f, 0.9f);
+            return s.WorldHeightUnits;
+        }
+
+        /// <summary>Scale for one authored instance: Y maps the
+        /// sprite's height above pivot to HdPropRenderedHeight;
+        /// X follows the family width rule above (uniform for
+        /// wall/fence/grave/white crystal and every family that
+        /// keeps its declared height).</summary>
+        public static Vector3 HdPropScaleForAuthoredHeight(
+            string key, float authoredHeightUnits)
+        {
+            HdPropSpec s;
+            if (key == null || !HdProps.TryGetValue(key, out s))
+                return Vector3.one;
+            float baseScale = s.WorldHeightUnits
+                / (s.HeightAbovePivotPx / 128f);
+            float ratio = HdPropRenderedHeight(key,
+                authoredHeightUnits) / s.WorldHeightUnits;
+            float widthExponent = 1f;
+            if (key == "prop_column" || key == "prop_column_broken"
+                || key == "prop_crystal_corruption")
+                widthExponent = 0.5f;
+            else if (key == "prop_gate_marble" || key == "prop_rubble")
+                widthExponent = 0f;
+            return new Vector3(
+                baseScale * Mathf.Pow(ratio, widthExponent),
+                baseScale * ratio, 1f);
+        }
+
         /// <summary>HD PASS prop sprite by key, PPU128, foot pivot
         /// (0.5, 0.02), point filter. Null if not an HD key or the
         /// file is missing (caller fails loudly, no fallback).</summary>
@@ -354,7 +457,11 @@ namespace Eclipsia.Gameplay
         {
             HdPropSpec s;
             if (key == null || !HdProps.TryGetValue(key, out s))
+            {
+                Debug.LogError("[CANDIDATE] unknown HD prop key: " + key
+                    + " - no placeholder fallback");
                 return null;
+            }
             Sprite cached;
             if (_hdProps.TryGetValue(key, out cached)) return cached;
             var tex = Resources.Load<Texture2D>("Production/" + s.File);
@@ -372,13 +479,32 @@ namespace Eclipsia.Gameplay
             return sprite;
         }
 
-        // ---- Chapter 1 candidate production environment (PPU48 set rejected by Neonyne; HD PPU128 props above supersede where integrated; strictly-final = 0) (E-01..E-14,
-        // excl. E-04 shrine above / E-11 interior) ----
-        // SCALE AUTHORITY (QC-ENVIRONMENT): authored size_px + pivot at
-        // PPU 48 ARE the world size. Loaders create sprites at 48 PPU and
-        // builders use scale 1 for these keys; PropScale and the JSON
-        // legacy_scale_multiplier must NOT be applied on top. Pivot table
-        // transcribed from ch1_environment_production.json entries.
+        // Layered-grass detail variants (candidate, reworked from
+        // grass_tuft_hd same family): tall/short/lush/dry/flower.
+        private static readonly Dictionary<string, Sprite> _grassTufts =
+            new Dictionary<string, Sprite>();
+        public static Sprite GrassTuft(string file)
+        {
+            Sprite cached;
+            if (_grassTufts.TryGetValue(file, out cached)) return cached;
+            var tex = Resources.Load<Texture2D>("Production/" + file);
+            Sprite sprite = null;
+            if (tex != null)
+            {
+                tex.filterMode = FilterMode.Point;
+                sprite = Sprite.Create(tex,
+                    new Rect(0, 0, tex.width, tex.height),
+                    new Vector2(0.5f, 0.02f), 128f);
+            }
+            else Debug.LogError("[CANDIDATE] grass tuft MISSING: " + file);
+            _grassTufts[file] = sprite;
+            return sprite;
+        }
+
+        // ---- Chapter 1 HD tiles only. The rejected PPU48 env set was
+        // deleted from Resources 2026-12-26 (recoverable trash) after
+        // every reachable key gained an HD replacement; Environment()
+        // below serves HD tiles and fails loudly for anything else.
         private static readonly Dictionary<string, Vector2> EnvPivots =
             new Dictionary<string, Vector2>
         {
@@ -401,32 +527,6 @@ namespace Eclipsia.Gameplay
             { "tile_graves_ground", new Vector2(0.5f, 0.5f) },
             { "tile_corruption_ground", new Vector2(0.5f, 0.5f) },
             { "tile_field", new Vector2(0.5f, 0.5f) },
-            { "prop_column", new Vector2(0.5f, 0.125f) },
-            { "prop_column_broken", new Vector2(0.5f, 0.1875f) },
-            { "prop_banner", new Vector2(0.5f, 0.087f) },
-            { "prop_banner_torn", new Vector2(0.5f, 0.087f) },
-            { "prop_wagon", new Vector2(0.5f, 0.1875f) },
-            { "prop_tree", new Vector2(0.5f, 0.125f) },
-            { "prop_tree_dead", new Vector2(0.5f, 0.125f) },
-            { "prop_bush", new Vector2(0.5f, 0.1875f) },
-            { "prop_grass_tuft", new Vector2(0.5f, 0.1875f) },
-            { "prop_rubble", new Vector2(0.5f, 0.1875f) },
-            { "prop_grave", new Vector2(0.5f, 0.1875f) },
-            { "prop_house_briarford", new Vector2(0.5f, 0.2292f) },
-            { "prop_house_millow", new Vector2(0.5f, 0.2292f) },
-            { "prop_house_veywatch", new Vector2(0.5f, 0.2292f) },
-            { "prop_signpost", new Vector2(0.5f, 0.1875f) },
-            { "prop_fence_wood", new Vector2(0.5f, 0.1875f) },
-            { "prop_fence_wood_ne", new Vector2(0.5f, 0.1875f) },
-            { "prop_wall_marble", new Vector2(0.5f, 0.1875f) },
-            { "prop_wall_marble_ne", new Vector2(0.5f, 0.1875f) },
-            { "prop_gate_marble", new Vector2(0.5f, 0.1562f) },
-            { "prop_stall_market", new Vector2(0.5f, 0.1719f) },
-            { "prop_corruption_pool", new Vector2(0.5f, 0.1875f) },
-            { "prop_white_crystal_cluster", new Vector2(0.5f, 0.1875f) },
-            { "prop_crystal_corruption", new Vector2(0.5f, 0.1875f) },
-            { "prop_stairs_terrace", new Vector2(0.5f, 0.1875f) },
-            { "prop_terrace_edge", new Vector2(0.5f, 0.1875f) },
         };
         private static readonly Dictionary<string, Sprite> _env =
             new Dictionary<string, Sprite>();
@@ -436,13 +536,11 @@ namespace Eclipsia.Gameplay
             return key != null && EnvPivots.ContainsKey(key);
         }
 
-        /// <summary>Candidate production env sprite by manifest id
-        /// (tile_*/prop_* incl. _b and _ne variants), native PPU48,
-        /// authored pivot. Null if not a production key / missing file
-        /// (caller falls back to placeholder, never grey-by-accident).</summary>
+        /// <summary>HD tile sprite by key, PPU128, centre pivot.
+        /// Null + LogError for any non-tile/unknown key: the PPU48
+        /// rejected set is gone and must never silently return.</summary>
         // HD tiles (maker-c-v2 PASS 15/18, PPU128, 256x128 = 2x1u,
-        // same world size as 96x48@48; centre pivot). Keys without an
-        // HD material (crater/graves) keep the PPU48 candidate tile.
+        // centre pivot), incl. crater/graves HD materials.
         private static readonly Dictionary<string, string> HdTiles =
             new Dictionary<string, string>
         {
@@ -472,7 +570,12 @@ namespace Eclipsia.Gameplay
         {
             Vector2 pivot;
             if (key == null || !EnvPivots.TryGetValue(key, out pivot))
+            {
+                Debug.LogError("[CANDIDATE] unknown env key: " + key
+                    + " - no placeholder fallback");
                 return null;
+            }
+            _ = pivot; // centre pivot for every HD tile
             string hdTile;
             if (HdTiles.TryGetValue(key, out hdTile))
             {
@@ -493,20 +596,122 @@ namespace Eclipsia.Gameplay
                 _env[key] = hdSprite;
                 return hdSprite;
             }
+            // Tile key with no HD material, or a prop key routed here
+            // by mistake: fail loudly, never load rejected PPU48 art.
+            Debug.LogError("[CANDIDATE] env key has no HD tile: " + key
+                + " - no placeholder fallback");
+            _env[key] = null;
+            return null;
+        }
+
+        // ---- Ground overhaul 256 tiles (GroundField contract) ----
+        // Contract names (ground_*, trans_*, decal_*, skirt_*,
+        // trim_*) resolve in order: SpriteAtlas
+        // Resources/Production256/GroundAtlas (REQUIRED once
+        // transition art lands - the merger groups by texture, so
+        // one atlas = one ground renderer per chunk x sorting;
+        // unpacked, the West map measures ~4050 groups vs 180
+        // legacy), then Resources/Production256/Ground/<name>,
+        // then legacy Env256 base aliases (GroundField.
+        // LegacyAliases). Missing = null, cached, NO LogError:
+        // absence is the designed pre-art state and the builder
+        // falls back to the legacy HD tile. A present-but-wrong-
+        // size texture warns once and is treated as missing, so a
+        // bad drop-in can never stretch or break the ground.
+        private static readonly Dictionary<string, Sprite> _ground256 =
+            new Dictionary<string, Sprite>();
+        private static SpriteAtlas _groundAtlas;
+        private static bool _groundAtlasTried;
+
+        public static bool GroundAtlasPresent
+        {
+            get { EnsureGroundAtlas(); return _groundAtlas != null; }
+        }
+
+        private static void EnsureGroundAtlas()
+        {
+            if (_groundAtlasTried) return;
+            _groundAtlasTried = true;
+            _groundAtlas = Resources.Load<SpriteAtlas>(
+                "Production256/GroundAtlas");
+        }
+
+        /// <summary>256 PPU ground tile by GroundField contract
+        /// name, centre pivot, 512x256. Null when not landed yet.</summary>
+        public static Sprite Ground256(string contractName)
+        {
+            if (contractName == null) return null;
             Sprite cached;
-            if (_env.TryGetValue(key, out cached)) return cached;
-            var tex = Resources.Load<Texture2D>(
-                "Production/Environment/" + key);
+            if (_ground256.TryGetValue(contractName, out cached))
+                return cached;
             Sprite sprite = null;
-            if (tex != null)
+            EnsureGroundAtlas();
+            if (_groundAtlas != null)
             {
-                tex.filterMode = FilterMode.Point;
-                sprite = Sprite.Create(tex,
-                    new Rect(0, 0, tex.width, tex.height), pivot, 48f);
+                sprite = _groundAtlas.GetSprite(contractName);
+                if (sprite != null
+                    && (Mathf.RoundToInt(sprite.rect.width) != 512
+                        || Mathf.RoundToInt(sprite.rect.height) != 256))
+                {
+                    Debug.LogWarning("[GROUND256] atlas sprite "
+                        + contractName + " is " + sprite.rect.width
+                        + "x" + sprite.rect.height
+                        + ", contract is 512x256; ignoring");
+                    sprite = null;
+                }
             }
-            else Debug.LogError("[CANDIDATE] env MISSING: " + key + " - no placeholder fallback");
-            _env[key] = sprite;
+            if (sprite == null)
+                sprite = Ground256Texture(
+                    "Production256/Ground/" + contractName,
+                    contractName);
+            if (sprite == null)
+            {
+                // Contract aliases (concave->convex, _b->_a,
+                // multi-dir decal->first dir): atlas first so
+                // aliased cells stay in the atlas renderer group.
+                string[] contractAliases =
+                    GroundField.ContractAliases(contractName);
+                for (int i = 0; i < contractAliases.Length
+                        && sprite == null; i++)
+                {
+                    if (_groundAtlas != null)
+                        sprite = _groundAtlas.GetSprite(
+                            contractAliases[i]);
+                    if (sprite == null)
+                        sprite = Ground256Texture(
+                            "Production256/Ground/"
+                                + contractAliases[i],
+                            contractName);
+                }
+            }
+            if (sprite == null)
+            {
+                string[] aliases =
+                    GroundField.LegacyAliases(contractName);
+                for (int i = 0; i < aliases.Length && sprite == null; i++)
+                    sprite = Ground256Texture(aliases[i], contractName);
+            }
+            _ground256[contractName] = sprite;
             return sprite;
+        }
+
+        private static Sprite Ground256Texture(string path,
+                                               string contractName)
+        {
+            var tex = Resources.Load<Texture2D>(path);
+            if (tex == null) return null;
+            if (tex.width != 512 || tex.height != 256)
+            {
+                Debug.LogWarning("[GROUND256] " + path + " is "
+                    + tex.width + "x" + tex.height
+                    + ", contract is 512x256 at 256 PPU; ignoring ("
+                    + contractName + ")");
+                return null;
+            }
+            tex.filterMode = FilterMode.Point;
+            return Sprite.Create(tex,
+                new Rect(0, 0, tex.width, tex.height),
+                new Vector2(0.5f, 0.5f), 256f);
         }
 
         // ---- VFX sheets sliced by ch1-vfx.json grid ----
@@ -534,7 +739,7 @@ namespace Eclipsia.Gameplay
                 Pivot = new Vector2(0.5f, 0.5f), Fps = 8f } },
             { "boss_telegraph", new SheetSpec { File = "vfx_boss_sweep_slam_sheet",
                 Cols = 8, Rows = 2, CellW = 192, CellH = 96,
-                Pivot = new Vector2(0.5f, 0.46f), Fps = 10f } },
+                Pivot = new Vector2(0.5f, 0.5f), Fps = 10f } }, // pivot=shape centre (was 0.46: drawn!=true shift)
             { "hit_spark", new SheetSpec { File = "vfx_hit_spark_sheet",
                 Cols = 5, Rows = 4, CellW = 64, CellH = 64,
                 Pivot = new Vector2(0.5f, 0.5f), Fps = 18f } },
@@ -596,31 +801,49 @@ namespace Eclipsia.Gameplay
             return 0;
         }
 
-        // ---- HD characters (NO-PLACEHOLDERS pass 2026-12-26) ----
-        // Cast/enemies/boss detailed-pixel candidates in Elyra v3
-        // style family (dark plum outline, chunky clusters), PPU128,
-        // foot pivot (0.5,0.02), one declared world height per key.
-        // Frames: 0 idle, 1 idle-breath, 2 attack lean (enemies/boss).
-        // Candidate, not final: single south-facing pose set, no
-        // 8-direction sheets yet; missing file = loud error, NO
-        // placeholder fallback.
+        // ---- Cast/enemies/boss 256 sheets (cast256 integrator
+        // 2026-12-26) ---- 8-direction candidate sheets in
+        // Resources/Production256 (CHAR_*_Sheet_256, registered in
+        // Tools/asset_naming_manifest.json, byte-identical
+        // Presentation pair), cell 512x768 at 256 PPU, foot pivot
+        // (0.5,128/768), rows S,SE,E,NE,N,NW,W,SW. NPC cols
+        // idle0,idle1,walk0-3,act (7); enemy/boss cols
+        // idle0,idle1,walk0-3,attack,hurt,death (9) + separate
+        // VFX_*Fx_Sheet_256 layer. Candidate, not final (independent
+        // QC owed). CharacterScale keeps each key's previously
+        // authored in-game WorldH (boss stays 3.10u) over the
+        // sheet's declared body height. Legacy single-pose HD keys
+        // with no 256 sheet yet (cast_vey/cast_tomas) keep their HD
+        // file; a missing sheet is a loud error, NO placeholder or
+        // legacy substitution for sheet keys.
         private sealed class CharSpec
         {
-            public string File; public float AbovePx; public float WorldH;
+            public string Sheet;      // Production256 stem, null=legacy HD
+            public string FxSheet;    // optional VFX layer stem
+            public int Cols;          // 7 npc / 9 enemy
+            public bool Split;        // sheet repacked into <=3072px
+                                      // parts (Android cap / 256 PPU
+                                      // density pilot, Nia 2026-12-27)
+            public float DeclaredH;   // sheet body height, world units
+            public string File;       // legacy HD stem (Sheet==null)
+            public float AbovePx;     // legacy HD height above pivot
+            public float WorldH;      // authored in-game height
         }
         private static readonly Dictionary<string, CharSpec> Characters =
             new Dictionary<string, CharSpec>
         {
-            { "cast_nia", new CharSpec { File = "nia_hd", AbovePx = 262f, WorldH = 1.30f } },
-            { "cast_maren", new CharSpec { File = "maren_hd", AbovePx = 302f, WorldH = 1.55f } },
-            { "cast_alba", new CharSpec { File = "alba_hd", AbovePx = 292f, WorldH = 1.45f } },
+            { "cast_nia", new CharSpec { Sheet = "CHAR_Nia_Sheet_256", Cols = 7, Split = true, DeclaredH = 1.125f, WorldH = 1.30f } },
+            { "cast_maren", new CharSpec { Sheet = "CHAR_Maren_Sheet_256", Cols = 7, DeclaredH = 1.4375f, WorldH = 1.55f } },
+            { "cast_alba", new CharSpec { Sheet = "CHAR_Alba_Sheet_256", Cols = 7, DeclaredH = 1.3125f, WorldH = 1.45f } },
             { "cast_vey", new CharSpec { File = "vey_hd", AbovePx = 302f, WorldH = 1.55f } },
             { "cast_tomas", new CharSpec { File = "tomas_hd", AbovePx = 302f, WorldH = 1.55f } },
-            { "enemy_frontline", new CharSpec { File = "enemy_frontline_hd", AbovePx = 302f, WorldH = 1.55f } },
-            { "enemy_rusher", new CharSpec { File = "enemy_rusher_hd", AbovePx = 292f, WorldH = 1.50f } },
-            { "enemy_swarm", new CharSpec { File = "enemy_swarm_hd", AbovePx = 174f, WorldH = 0.85f } },
-            { "enemy_shield", new CharSpec { File = "enemy_shield_hd", AbovePx = 321f, WorldH = 1.70f } },
-            { "boss_remnant", new CharSpec { File = "boss_remnant_hd", AbovePx = 458f, WorldH = 3.10f } },
+            { "enemy_frontline", new CharSpec { Sheet = "CHAR_EnemyFrontline_Sheet_256", FxSheet = "VFX_EnemyFrontlineFx_Sheet_256", Cols = 9, DeclaredH = 1.4375f, WorldH = 1.55f } },
+            { "enemy_rusher", new CharSpec { Sheet = "CHAR_EnemyRusher_Sheet_256", FxSheet = "VFX_EnemyRusherFx_Sheet_256", Cols = 9, DeclaredH = 1.4375f, WorldH = 1.50f } },
+            { "enemy_swarm", new CharSpec { Sheet = "CHAR_EnemySwarm_Sheet_256", FxSheet = "VFX_EnemySwarmFx_Sheet_256", Cols = 9, DeclaredH = 0.9375f, WorldH = 0.85f } },
+            { "enemy_shield", new CharSpec { Sheet = "CHAR_EnemyShield_Sheet_256", FxSheet = "VFX_EnemyShieldFx_Sheet_256", Cols = 9, DeclaredH = 1.50f, WorldH = 1.70f } },
+            { "enemy_caster", new CharSpec { Sheet = "CHAR_EnemyCaster_Sheet_256", FxSheet = "VFX_EnemyCasterFx_Sheet_256", Cols = 9, DeclaredH = 1.4375f, WorldH = 1.55f } },
+            { "enemy_bruiser", new CharSpec { Sheet = "CHAR_EnemyBruiser_Sheet_256", FxSheet = "VFX_EnemyBruiserFx_Sheet_256", Cols = 9, DeclaredH = 1.5625f, WorldH = 1.85f } },
+            { "boss_remnant", new CharSpec { Sheet = "CHAR_BossRemnant_Sheet_256", FxSheet = "VFX_BossRemnantFx_Sheet_256", Cols = 9, DeclaredH = 1.75f, WorldH = 3.10f } },
         };
         private static readonly Dictionary<string, Sprite> _chars =
             new Dictionary<string, Sprite>();
@@ -633,16 +856,148 @@ namespace Eclipsia.Gameplay
             CharSpec s;
             if (key == null || !Characters.TryGetValue(key, out s))
                 return Vector3.one;
-            float sc = s.WorldH / (s.AbovePx / 128f);
+            float sc = s.Sheet != null
+                ? s.WorldH / s.DeclaredH
+                : s.WorldH / (s.AbovePx / 128f);
             return new Vector3(sc, sc, 1f);
         }
+        /// <summary>Sheet row (S,SE,E,NE,N,NW,W,SW = 0..7) for a
+        /// ground-space facing vector; south is -Y in ground space
+        /// (toward viewer), matching Elyra facing convention.
+        /// Near-zero vector = south (0).</summary>
+        public static int CharacterDirectionRow(float x, float y)
+        {
+            if (x * x + y * y < 0.0001f) return 0;
+            float ang = Mathf.Atan2(-y, x) * Mathf.Rad2Deg; // 0=E,90=S
+            int oct = Mathf.RoundToInt((90f - ang) / 45f);
+            return ((oct % 8) + 8) % 8; // 0=S,1=SE,2=E,...7=SW
+        }
+        /// <summary>Legacy frame contract: 0 idle0, 1 idle1,
+        /// 2 attack/act, south row. Directional callers use
+        /// CharacterFrame.</summary>
         public static Sprite Character(string key, int frame)
+        {
+            int col = frame == 2 ? 6 : frame == 1 ? 1 : 0;
+            return CharacterFrame(key, 0, col);
+        }
+        /// <summary>One 8-dir sheet cell (row 0..7 S..SW, col per
+        /// NPC/enemy layout above), sliced at 256 PPU with foot
+        /// pivot; downscaled imports keep world size/pivot.
+        /// Legacy HD keys ignore row/col beyond frame mapping.
+        /// Null + LogError if missing/unknown; no fallback.</summary>
+        public static Sprite CharacterFrame(string key, int row, int col)
         {
             CharSpec s;
             if (key == null || !Characters.TryGetValue(key, out s))
+            {
+                Debug.LogError("[CANDIDATE] unknown character key: "
+                    + key + " - no placeholder fallback");
                 return null;
-            string suffix = frame == 2 ? "_attack"
-                : frame == 1 ? "_idle" : "";
+            }
+            if (s.Sheet == null)
+            {
+                string suffix = col == 6 ? "_attack"
+                    : col == 1 ? "_idle" : "";
+                return LegacyCharacter(key, s, suffix);
+            }
+            return SheetCell(s.Sheet, s.Cols, row, col, key, s.Split);
+        }
+        /// <summary>Separate FX-layer cell matching CharacterFrame
+        /// row/col (attack/death effects); null if key has no FX
+        /// sheet or it is missing (logged).</summary>
+        public static Sprite CharacterFxFrame(string key, int row, int col)
+        {
+            CharSpec s;
+            if (key == null || !Characters.TryGetValue(key, out s)
+                || s.FxSheet == null) return null;
+            return SheetCell(s.FxSheet, s.Cols, row, col, key + " fx");
+        }
+        private static Sprite SheetCell(string sheet, int cols,
+            int row, int col, string label, bool split = false)
+        {
+            row = Mathf.Clamp(row, 0, 7);
+            col = Mathf.Clamp(col, 0, cols - 1);
+            if (split) return SplitSheetCell(sheet, cols, row, col, label);
+            string cacheKey = sheet + ":" + row + ":" + col;
+            Sprite cached;
+            if (_chars.TryGetValue(cacheKey, out cached)) return cached;
+            var tex = Resources.Load<Texture2D>("Production256/" + sheet);
+            Sprite sprite = null;
+            if (tex != null && tex.width % cols == 0
+                && tex.height % 8 == 0)
+            {
+                int cw = tex.width / cols, ch = tex.height / 8;
+                if (cw * 768 == ch * 512)
+                {
+                    tex.filterMode = FilterMode.Point;
+                    // Cached cells must survive scene/streaming
+                    // unused-asset unloads (fake-null sprites).
+                    tex.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                    sprite = Sprite.Create(tex, new Rect(
+                        col * cw, tex.height - (row + 1) * ch, cw, ch),
+                        new Vector2(0.5f, 128f / 768f),
+                        256f * cw / 512f);
+                    sprite.hideFlags |=
+                        HideFlags.DontUnloadUnusedAsset;
+                }
+            }
+            if (sprite == null)
+                Debug.LogError("[CANDIDATE] cast256 sheet MISSING/invalid: "
+                    + sheet + " (" + label + ") - no placeholder fallback");
+            _chars[cacheKey] = sprite;
+            return sprite;
+        }
+        /// <summary>Split-sheet cell: the 3584/4608x6144 source
+        /// exceeds the 3072 Android texture cap and would import
+        /// at ~128 effective PPU, so cells are repacked row-major
+        /// (index=row*cols+col) into <=3072x3072 parts of 6x4
+        /// cells (Tools/split_cast256_sheet.py, byte-verified).
+        /// Part stem = sheet stem with _P&lt;n&gt; before _256.
+        /// Cells stay 512x768 at 256 PPU on Android; a downscaled
+        /// import (smaller cap) still keeps world size/pivot via
+        /// the proportional PPU below. Null + LogError if a part
+        /// is missing/invalid; no fallback to the capped source.
+        /// </summary>
+        private static Sprite SplitSheetCell(string sheet, int cols,
+            int row, int col, string label)
+        {
+            string cacheKey = sheet + ":split:" + row + ":" + col;
+            Sprite cached;
+            if (_chars.TryGetValue(cacheKey, out cached)) return cached;
+            int index = row * cols + col;
+            int part = index / 24, local = index % 24;
+            int lx = local % 6, ly = local / 6;
+            string stem = sheet.Substring(0, sheet.Length - 4)
+                + "_P" + part + "_256";
+            var tex = Resources.Load<Texture2D>("Production256/" + stem);
+            Sprite sprite = null;
+            if (tex != null && tex.width % 6 == 0
+                && tex.height % 768 == 0)
+            {
+                int cw = tex.width / 6;
+                int ch = cw * 768 / 512;
+                if (cw * 768 == ch * 512 && (ly + 1) * ch <= tex.height)
+                {
+                    tex.filterMode = FilterMode.Point;
+                    tex.hideFlags |= HideFlags.DontUnloadUnusedAsset;
+                    sprite = Sprite.Create(tex, new Rect(
+                        lx * cw, tex.height - (ly + 1) * ch, cw, ch),
+                        new Vector2(0.5f, 128f / 768f),
+                        256f * cw / 512f);
+                    sprite.hideFlags |=
+                        HideFlags.DontUnloadUnusedAsset;
+                }
+            }
+            if (sprite == null)
+                Debug.LogError("[CANDIDATE] cast256 split part "
+                    + "MISSING/invalid: " + stem + " (" + label
+                    + ") - no placeholder fallback");
+            _chars[cacheKey] = sprite;
+            return sprite;
+        }
+        private static Sprite LegacyCharacter(string key, CharSpec s,
+            string suffix)
+        {
             string cacheKey = key + suffix;
             Sprite cached;
             if (_chars.TryGetValue(cacheKey, out cached)) return cached;
@@ -687,8 +1042,22 @@ namespace Eclipsia.Gameplay
         {
             string file = form == "sword" ? "form_sword_hd"
                 : form == "scythe" ? "form_scythe_hd"
-                : "form_dual_blades_hd";
+                : form == "dual" ? "form_dual_blades_hd" : null;
+            if (file == null)
+            {
+                Debug.LogError("[CANDIDATE] unknown crystal form: "
+                    + form + " - no placeholder fallback");
+                return null;
+            }
             return MiscSprite(file, new Vector2(0.5f, 0.5f));
+        }
+        /// <summary>HD contact-shadow decal (centre pivot), replacing
+        /// the procedural diamond under actors. Null + LogError if
+        /// missing; callers keep the loud error, no diamond returns.</summary>
+        public static Sprite ContactShadow(bool large)
+        {
+            return MiscSprite(large ? "contact_shadow_large_hd"
+                : "contact_shadow_small_hd", new Vector2(0.5f, 0.5f));
         }
         public static Sprite DepthSkyline()
         { return MiscSprite("depth_skyline_hd", new Vector2(0.5f, 0f)); }
@@ -721,6 +1090,8 @@ namespace Eclipsia.Gameplay
             if (_ui.TryGetValue(name, out cached)) return cached;
             var tex = Resources.Load<Texture2D>("Production/UI/" + name);
             if (tex != null) tex.filterMode = FilterMode.Point;
+            else Debug.LogError("[CANDIDATE] UI texture MISSING: " + name
+                + " - no placeholder fallback");
             _ui[name] = tex;
             return tex;
         }

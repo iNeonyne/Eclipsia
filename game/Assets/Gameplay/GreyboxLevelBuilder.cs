@@ -8,14 +8,16 @@ using UnityEngine;
 namespace Eclipsia.Gameplay
 {
     /// <summary>
-    /// Builds the greybox from authored data: PLACEHOLDER sprites by
-    /// zone/kind (PlaceholderVisualMap, pure and self-tested) over the
+    /// Builds the level from authored data: candidate sprites by
+    /// zone/kind (VisualKeyMap, pure and self-tested) over the
     /// greybox depth rules - value hierarchy ground darkest -> props mid
     /// -> cast brightest, cliff faces, cast + contact shadows under
-    /// props, foot-Y sorting on everything, foot-box collision unchanged
-    /// (authored data owns it; visuals never move it). Grey volume is
-    /// only the fallback if a placeholder sheet is missing. Nothing here
-    /// is production art.
+    /// props, foot-Y sorting on everything, foot-box collision from
+    /// authored data (decorative crop/garden/meadow bushes and grave
+    /// plots reduced builder-side, TryCollisionFootprint; authored
+    /// data itself is never mutated). Missing candidate
+    /// art fails loudly (magenta); there is no grey/placeholder fallback.
+    /// Candidate art, not final.
     /// Flat ground shapes (tiles, terraces, stairs, pools, shadows) are
     /// true isometric footprints: a sheared quad whose four vertices are
     /// the ground rect's corners through IsoMath.GroundToRender (2:1
@@ -95,27 +97,30 @@ namespace Eclipsia.Gameplay
         /// with == null (fake-null) before use.</summary>
         public static SpriteRenderer BossRenderer;
 
-        private static Sprite _unitSprite;
+        private static Sprite _whiteQuadSprite;
 
-        public static Sprite UnitSprite
+        /// <summary>1x1 white quad: loud magenta error marker for
+        /// missing candidate art only (tinted at the call site),
+        /// never a silent substitute sprite.</summary>
+        public static Sprite WhiteQuadSprite
         {
             get
             {
-                if (_unitSprite == null)
+                if (_whiteQuadSprite == null)
                 {
                     var tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
                     tex.SetPixel(0, 0, Color.white);
                     tex.Apply();
                     tex.filterMode = FilterMode.Point;
                     // 1x1 px at 1 PPU = 1x1 unit quad, pivot at foot centre-bottom.
-                    _unitSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1),
+                    _whiteQuadSprite = Sprite.Create(tex, new Rect(0, 0, 1, 1),
                         new Vector2(0.5f, 0f), 1f);
                 }
-                return _unitSprite;
+                return _whiteQuadSprite;
             }
         }
 
-        private static Sprite _diamondSprite;
+        private static Sprite _isoDiamondSprite;
 
         /// <summary>
         /// Generated 2:1 iso diamond (128x64, point-filtered, centre pivot,
@@ -124,11 +129,11 @@ namespace Eclipsia.Gameplay
         /// telegraph footprints; authored ground rects use the exact
         /// sheared-quad mesh below so non-square footprints stay true.
         /// </summary>
-        public static Sprite DiamondSprite
+        public static Sprite IsoDiamondSprite
         {
             get
             {
-                if (_diamondSprite == null)
+                if (_isoDiamondSprite == null)
                 {
                     const int w = 128, h = 64;
                     var tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
@@ -145,10 +150,10 @@ namespace Eclipsia.Gameplay
                     tex.SetPixels32(pixels);
                     tex.Apply();
                     tex.filterMode = FilterMode.Point;
-                    _diamondSprite = Sprite.Create(tex, new Rect(0, 0, w, h),
+                    _isoDiamondSprite = Sprite.Create(tex, new Rect(0, 0, w, h),
                         new Vector2(0.5f, 0.5f), 128f);
                 }
-                return _diamondSprite;
+                return _isoDiamondSprite;
             }
         }
 
@@ -195,11 +200,66 @@ namespace Eclipsia.Gameplay
             for (int i = 0; i < level.Props.Count; i++)
             {
                 PropDef prop = level.Props[i];
-                if (prop.Blocking)
-                    built.Collision.Add(new Blocker(prop.Id, prop.Footprint, prop.Band, prop.Tall));
+                Rect2 footprint;
+                if (TryCollisionFootprint(prop, out footprint))
+                    built.Collision.Add(new Blocker(prop.Id, footprint, prop.Band, prop.Tall));
             }
 
             built.RenderBounds = RenderBoundsOf(level.GroundBounds);
+        }
+
+        /// <summary>Decorative-blocking reduction (Ch1 env
+        /// directive, slice C): collision follows use, not sprite
+        /// size (ground-terrain-design). Crop/garden/meadow bushes
+        /// are worked soft planting Elyra brushes through, so they
+        /// register no blocker; hedgerow/fence-substitute bushes
+        /// (id contains hedge/fence) and every other bush (road
+        /// edge, windbreak, bank, grove) keep their authored
+        /// footprint, so no boundary silently opens. Graves keep a
+        /// 0.3x0.3u centre footbox (the stone itself) instead of
+        /// the full 0.6x1.0 plot, so memorial rows no longer pinch
+        /// dash/retreat lines. Signpost/banner already author a
+        /// 0.3x0.3 pole footprint and keep blocking unchanged; no
+        /// duplicate-pair pinch logic is needed builder-side.
+        /// Authored data is never mutated; LOS occluders are a
+        /// separate kind-based set (bush/grave never occluded).
+        /// Returns false when the prop registers no blocker.</summary>
+        public static bool TryCollisionFootprint(PropDef prop,
+                                                 out Rect2 footprint)
+        {
+            footprint = prop != null ? prop.Footprint : new Rect2();
+            if (prop == null || !prop.Blocking) return false;
+            string id = prop.Id ?? "";
+            if (prop.Kind == "bush"
+                && id.IndexOf("hedge", StringComparison.Ordinal) < 0
+                && id.IndexOf("fence", StringComparison.Ordinal) < 0
+                && (id.IndexOf("crop", StringComparison.Ordinal) >= 0
+                    || id.IndexOf("garden", StringComparison.Ordinal) >= 0
+                    || id.IndexOf("meadow", StringComparison.Ordinal) >= 0
+                    || id.IndexOf("eastfield", StringComparison.Ordinal) >= 0))
+                return false;
+            if (prop.Kind == "grave")
+            {
+                Vec2 c = prop.Footprint.Center;
+                float w = Mathf.Min(0.3f, prop.Footprint.W);
+                float h = Mathf.Min(0.3f, prop.Footprint.H);
+                footprint = new Rect2(c.X - w * 0.5f, c.Y - h * 0.5f, w, h);
+            }
+            return true;
+        }
+
+        /// <summary>Clean-water pool ids (authored stream/millrace/
+        /// marsh watercourses) vs corruption pools. The pool kind
+        /// has one VisualKey (prop_corruption_pool), so the
+        /// builder owns this split by authored id; a clean-water
+        /// visual key remains a VisualKeyMap/art follow-up.</summary>
+        public static bool IsCleanWaterPool(PropDef prop)
+        {
+            if (prop == null || prop.Kind != "pool") return false;
+            string id = prop.Id ?? "";
+            return id.IndexOf("_stream_", StringComparison.Ordinal) >= 0
+                || id.IndexOf("millrace", StringComparison.Ordinal) >= 0
+                || id.IndexOf("_marsh", StringComparison.Ordinal) >= 0;
         }
 
         /// <summary>
@@ -213,8 +273,8 @@ namespace Eclipsia.Gameplay
         /// the parent root's active state (WestCellLoader builds cells
         /// inactive and activates on the manager's command).
         ///
-        /// Tile/prop placeholder choice is by authored zone/kind
-        /// (PlaceholderVisualMap). Cells carry no zones of their own
+        /// Tile/prop candidate choice is by authored zone/kind
+        /// (VisualKeyMap). Cells carry no zones of their own
         /// (CellPartition forbids copying global data), so the caller
         /// passes the SOURCE level's zones via the overload below;
         /// without them, tiles fall back to the wilds family. Ground
@@ -374,6 +434,11 @@ namespace Eclipsia.Gameplay
             // renderers in a 3x3 ring vs the 2000 budget). A cell now
             // costs <=2 ground renderers; see Docs/PERFORMANCE-BUDGETS.md.
             var ground = new GroundMerger(parent);
+            // Ground overhaul: one memoised material sampler per
+            // job, shared by ground + terrace columns, so neighbour
+            // resolution costs one TileKeyFor per cell (not nine)
+            // and sliced/sync builds resolve identically.
+            var sampler = new GroundSampler(cellLevel, sourceZones);
             Rect2 b = cellLevel.GroundBounds;
             int groundRows = Math.Max(1, (int)Math.Ceiling(b.H));
             for (float gx = b.X; gx < b.MaxX; gx += 8f)
@@ -381,7 +446,7 @@ namespace Eclipsia.Gameplay
                 float x0 = gx, x1 = Math.Min(gx + 8f, b.MaxX);
                 int tiles = (int)Math.Ceiling(x1 - x0) * groundRows;
                 job.AddStep(Math.Max(1, tiles / 8),
-                    delegate { BuildGroundColumns(cellLevel, ground, sourceZones, x0, x1); });
+                    delegate { BuildGroundColumns(cellLevel, ground, sampler, x0, x1); });
             }
             for (int i = 0; i < cellLevel.Terraces.Count; i++)
             {
@@ -393,7 +458,7 @@ namespace Eclipsia.Gameplay
                     float x0 = gx, x1 = Math.Min(gx + 8f, terrace.Rect.MaxX);
                     int tiles = (int)Math.Ceiling(x1 - x0) * terraceRows;
                     job.AddStep(Math.Max(1, tiles / 8),
-                        delegate { BuildTerraceTileColumns(terrace, ground, sourceZones, x0, x1); });
+                        delegate { BuildTerraceTileColumns(terrace, ground, sampler, x0, x1); });
                 }
             }
             job.AddStep(16, ground.Flush);
@@ -434,10 +499,10 @@ namespace Eclipsia.Gameplay
             if (prop.Kind == "pool") return 2;
             if (prop.Kind == "wall")
             {
-                string zoneId = PlaceholderVisualMap.ZoneIdAt(
+                string zoneId = VisualKeyMap.ZoneIdAt(
                     zones, prop.Footprint.Center);
                 Sprite sprite = PropSpriteFor(
-                    PlaceholderVisualMap.PropKeyFor(prop, zoneId));
+                    VisualKeyMap.PropKeyFor(prop, zoneId));
                 if (sprite != null)
                 {
                     float len = Mathf.Max(prop.Footprint.W, prop.Footprint.H);
@@ -475,53 +540,343 @@ namespace Eclipsia.Gameplay
             return new Rect2(minX, minY, maxX - minX, maxY - minY);
         }
 
+        // ---- Ground overhaul sampler + sprite resolution ----
+        // Memoised per build job: legacy key, material (road +
+        // watershed aware, GroundField.MaterialAtCell) and height
+        // band per cell. Neighbour transition resolution therefore
+        // costs one TileKeyFor per cell total, and every cell in
+        // the job (ground + terrace tops, sliced or sync) resolves
+        // against the same field. Freed with the job.
+        private sealed class GroundSampler
+        {
+            private readonly LevelDef _level;
+            private readonly IList<ZoneDef> _zones;
+            private readonly Dictionary<long, string> _legacy =
+                new Dictionary<long, string>();
+            private readonly Dictionary<long, int> _material =
+                new Dictionary<long, int>();
+            private readonly Dictionary<long, int> _band =
+                new Dictionary<long, int>();
+
+            public GroundSampler(LevelDef level, IList<ZoneDef> zones)
+            {
+                _level = level;
+                _zones = zones;
+            }
+
+            private static long Key(int gx, int gy)
+            {
+                return ((long)(gx + 512) << 32) | (uint)(gy + 512);
+            }
+
+            public string ZoneId(int gx, int gy)
+            {
+                return VisualKeyMap.ZoneIdAt(_zones,
+                    new Vec2(gx + 0.5f, gy + 0.5f));
+            }
+
+            public string LegacyKey(int gx, int gy)
+            {
+                string key;
+                if (_legacy.TryGetValue(Key(gx, gy), out key))
+                    return key;
+                key = VisualKeyMap.TileKeyFor(ZoneId(gx, gy), gx, gy);
+                _legacy[Key(gx, gy)] = key;
+                return key;
+            }
+
+            public int Material(int gx, int gy)
+            {
+                int material;
+                if (_material.TryGetValue(Key(gx, gy), out material))
+                    return material;
+                material = GroundField.MaterialAtCell(
+                    LegacyKey(gx, gy),
+                    VisualKeyMap.RoadClassAt(gx, gy),
+                    VisualKeyMap.StreamDistance(gx, gy),
+                    VisualKeyMap.StreamKindAt(gx, gy),
+                    gx, gy, Band(gx, gy));
+                _material[Key(gx, gy)] = material;
+                return material;
+            }
+
+            public int Band(int gx, int gy)
+            {
+                int band;
+                if (_band.TryGetValue(Key(gx, gy), out band))
+                    return band;
+                band = 0;
+                var centre = new Vec2(gx + 0.5f, gy + 0.5f);
+                for (int i = 0; i < _level.Terraces.Count; i++)
+                {
+                    Terrace t = _level.Terraces[i];
+                    if (t.Band > band && t.Rect.Contains(centre))
+                        band = t.Band;
+                }
+                _band[Key(gx, gy)] = band;
+                return band;
+            }
+
+            public GroundField.GroundCellPlan Plan(int gx, int gy)
+            {
+                return GroundField.Resolve(gx, gy, LegacyKey(gx, gy),
+                    Material(gx, gy), Material, Band);
+            }
+        }
+
+        /// <summary>Merged ground groups/quads from the most recent
+        /// GroundMerger flushes (accumulates; call
+        /// ResetGroundStats before a measured build). One group =
+        /// one MeshRenderer = one draw for ground. Atlas contract:
+        /// with Production256/GroundAtlas present this stays at
+        /// ~1-2 per chunk x sorting; unpacked 256 art explodes it
+        /// (Flush warns).</summary>
+        public static int LastGroundGroupCount { get; private set; }
+        public static int LastGroundQuadCount { get; private set; }
+
+        public static void ResetGroundStats()
+        {
+            LastGroundGroupCount = 0;
+            LastGroundQuadCount = 0;
+        }
+
+        // Sprite for one resolved cell, fallback order: directional
+        // transition 256, canonical transition 256 + flip, base 256
+        // variant, base 256 variant a, legacy HD tile (patch-coherent
+        // _b variant, replacing the old per-cell hash speckle).
+        // Null only when even the legacy tile is missing (magenta
+        // upstream, as before).
+        private static Sprite GroundSpriteFor(
+            GroundField.GroundCellPlan plan,
+            out bool flipX, out bool flipY)
+        {
+            flipX = false; flipY = false;
+            Sprite sprite = ProductionArt.Ground256(plan.Transition256);
+            if (sprite != null) return sprite;
+            sprite = ProductionArt.Ground256(plan.Canonical256);
+            if (sprite != null)
+            {
+                flipX = plan.FlipX; flipY = plan.FlipY;
+                return sprite;
+            }
+            sprite = ProductionArt.Ground256(plan.Base256);
+            if (sprite != null) return sprite;
+            sprite = ProductionArt.Ground256(plan.Base256A);
+            if (sprite != null) return sprite;
+            string legacy = plan.LegacyKey;
+            if (plan.Variant > 0
+                && ProductionArt.IsProductionEnvironmentKey(legacy + "_b"))
+                legacy += "_b";
+            return TileSpriteFor(legacy);
+        }
+
+        // Overlay/skirt/trim decal quad merged just above the
+        // ground tile (sorting preserved: ground, then overlay +
+        // grass tufts, then everything else). Missing decal art =
+        // no quad; existing cliff/AO/trim nodes remain the
+        // elevation fallback.
+        private static void AddGroundDecals(GroundMerger ground,
+            GroundField.GroundCellPlan plan, Vec2 centre,
+            float gx, float gy, Color tint, int sortingOrder)
+        {
+            Sprite overlay = ProductionArt.Ground256(plan.Overlay256);
+            if (overlay != null)
+                ground.AddSprite(overlay, centre, gx, gy, tint,
+                    sortingOrder);
+            Sprite skirt = ProductionArt.Ground256(plan.Skirt256);
+            if (skirt == null)
+                skirt = ProductionArt.Ground256(plan.Trim256);
+            if (skirt != null)
+                ground.AddSprite(skirt, centre, gx, gy, tint,
+                    sortingOrder);
+        }
+
         // One column band of ground tiles. Column chunking preserves
         // the synchronous build's exact tile insertion order into
         // the merger (gx outer, gy inner), so sliced and sync
         // builds produce identical merged meshes.
         private static void BuildGroundColumns(LevelDef level, GroundMerger ground,
-                                               IList<ZoneDef> zones,
+                                               GroundSampler sampler,
                                                float gxMin, float gxMax)
         {
-            // PLACEHOLDER tiles by authored zone (not production): 1x1
-            // ground diamond = 96x48 tile at 48 PPU, centre pivot,
-            // unscaled. Falls back to grey diamonds if a sheet is missing.
+            // Candidate tiles by authored zone: 1x1 ground diamond,
+            // centre pivot, unscaled. 256 transition/base art when
+            // landed, legacy HD fallback otherwise; missing legacy
+            // sheet fails loudly (magenta), never a grey tile.
             Rect2 b = level.GroundBounds;
             for (float gx = gxMin; gx < gxMax; gx += 1f)
             for (float gy = b.Y; gy < b.MaxY; gy += 1f)
             {
-                string zoneId = PlaceholderVisualMap.ZoneIdAt(zones,
-                    new Vec2(gx + 0.5f, gy + 0.5f));
-                string tileKey = PlaceholderVisualMap.TileKeyFor(zoneId, gx, gy);
-                // Candidate _b variants seeded by cell hash (deterministic
-                // across streaming seams), ~1/3 of eligible tiles.
-                int vhash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
-                if ((vhash & 3) == 0
-                    && ProductionArt.IsProductionEnvironmentKey(tileKey + "_b"))
-                    tileKey += "_b";
-                Sprite sprite = TileSpriteFor(tileKey);
+                int cx = Mathf.FloorToInt(gx);
+                int cy = Mathf.FloorToInt(gy);
+                string zoneId = sampler.ZoneId(cx, cy);
+                var plan = sampler.Plan(cx, cy);
+                bool flipX, flipY;
+                Sprite sprite = GroundSpriteFor(plan,
+                    out flipX, out flipY);
                 if (sprite == null)
                 {
-                    // candidate-only scope: missing candidate tile fails loudly
-                    // (magenta), never a placeholder/grey tile.
-                    Debug.LogError("[CANDIDATE] tile missing: " + tileKey);
+                    Debug.LogError("[CANDIDATE] tile missing: "
+                        + plan.LegacyKey);
                     ground.AddDiamond(new Rect2(gx, gy, 1f, 1f), 0f,
                         new Color(1f, 0f, 1f), -1000);
                     continue;
                 }
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), 0f);
-                // Depth: deterministic per-tile value variation so the
-                // ground plane never reads as one flat sheet, times the
-                // zone tint (corruption dark/purple, graves pale,
-                // settlements warm). Hash of tile coords only - stable
-                // across cells/reloads/seams.
-                ground.AddSprite(sprite, centre, gx, gy,
-                    GroundTint(zoneId, gx, gy, 0f), -1000);
+                // Depth: smooth rolling-light tint (see GroundTint),
+                // stable across cells/reloads/seams.
+                Color tint = GroundTint(zoneId, gx, gy, 0f);
+                if (IsGrassTile(plan.LegacyKey))
+                    tint = CalmGrassTint(tint);
+                ground.AddSprite(sprite, centre, gx, gy, tint, -1000,
+                    flipX, flipY);
+                AddGroundDecals(ground, plan, centre, gx, gy, tint,
+                    -999);
+                AddGrassLayers(ground, plan.LegacyKey, zoneId, gx, gy,
+                    0f, -999);
             }
         }
 
-        /// <summary>Zone ground tint (placeholder signal colours, one
+        // ---- Layered grass (Neonyne 2026-12-26: grass must look
+        // good, not flat/neon/noisy) ----
+        // Layer 1: calmer base (below) - the HD grass tiles are
+        // saturated; a desaturating multiply keeps reclaiming green
+        // without neon, so characters/telegraphs stay brightest.
+        // Layer 2: deterministic tuft clusters (existing HD tuft art,
+        // two sizes, flipped, warm/cool tinted) scattered by world
+        // hash on grass tiles only - breaks the diamond repeat and
+        // gives blade height over the flat tile. Layer 3: a second
+        // smaller offset cluster + sparse warm flower tint.
+        // All merged into the ground mesh (one extra texture group
+        // per chunk, no per-tuft renderers), sorted just above the
+        // ground and below every actor/prop, no collision, stable
+        // across streaming seams (world-coord hash only).
+        private static bool IsGrassTile(string tileKey)
+        {
+            return tileKey != null
+                && (tileKey.StartsWith("tile_grass")
+                    || tileKey == "tile_field");
+        }
+
+        private static Color CalmGrassTint(Color tint)
+        {
+            // Pull saturation down, keep value: mix toward the
+            // tint's own luminance, then a slight deep-green bias.
+            float lum = tint.r * 0.35f + tint.g * 0.55f + tint.b * 0.10f;
+            return new Color(
+                (tint.r * 0.55f + lum * 0.45f) * 0.92f,
+                (tint.g * 0.72f + lum * 0.28f) * 0.98f,
+                (tint.b * 0.55f + lum * 0.45f) * 0.88f,
+                tint.a);
+        }
+
+        private static uint GrassHash(float gx, float gy, int salt)
+        {
+            unchecked
+            {
+                uint h = (uint)((int)gx * 374761393
+                    + (int)gy * 668265263 + salt * 2246822519u);
+                h = (h ^ (h >> 13)) * 1274126177u;
+                return h ^ (h >> 16);
+            }
+        }
+
+        private static void AddGrassLayers(GroundMerger ground,
+            string tileKey, string zoneId, float gx, float gy,
+            float band, int sortingOrder)
+        {
+            if (!IsGrassTile(tileKey)) return;
+            // Density by place: lush wilds/village margins, sparse
+            // on the boss clearing and corruption fringe (combat
+            // ground stays quiet, telegraphs readable).
+            float density = 0.52f;
+            if (zoneId == "clearing" || zoneId == "crater") density = 0.16f;
+            else if (zoneId == "corruption_front") density = 0.20f;
+            else if (zoneId == "graves") density = 0.30f;
+            else if (tileKey.Contains("edge")) density = 0.34f;
+            // Habitat field (fix round): moisture patches at
+            // ~8-tile scale, lush near water, worn near roads -
+            // tufts follow place, not uniform stipple.
+            float moisture = VisualKeyMap.PatchNoise(
+                gx + 0.5f, gy + 0.5f, 8f, 231);
+            density *= 0.35f + moisture * 1.15f;
+            float streamDist = VisualKeyMap.StreamDistance(
+                gx + 0.5f, gy + 0.5f);
+            if (streamDist < 3f) density *= 1.35f;
+            float roadDist = VisualKeyMap.RoadDistance(
+                gx + 0.5f, gy + 0.5f);
+            if (roadDist < 1.6f) density *= 0.45f;
+            density = Mathf.Clamp(density, 0.02f, 0.85f);
+            uint vh = GrassHash(gx, gy, 41);
+            string tuftFile = "grass_tuft_hd";
+            if (zoneId == "crater" || zoneId == "graves"
+                || zoneId == "clearing")
+                tuftFile = (vh & 3) == 0
+                    ? "grass_tuft_short_hd" : "grass_tuft_dry_hd";
+            else if ((vh & 0xf) == 3) tuftFile = "grass_tuft_flower_hd";
+            else if ((vh & 3) == 0) tuftFile = "grass_tuft_tall_hd";
+            else if ((vh & 3) == 1) tuftFile = "grass_tuft_short_hd";
+            else if ((vh & 3) == 2) tuftFile = "grass_tuft_lush_hd";
+            Sprite tuft = ProductionArt.GrassTuft(tuftFile);
+            if (tuft == null) return;
+            float baseScale = ProductionArt.HdPropScale(
+                "prop_grass_tuft").x;
+            uint h = GrassHash(gx, gy, 11);
+            float roll = (h & 0xffff) / 65535f;
+            if (roll > density) return;
+            // Cluster A: main tuft, jittered inside the diamond.
+            float jx = (((h >> 8) & 0xff) / 255f - 0.5f) * 0.55f;
+            float jy = (((h >> 16) & 0xff) / 255f - 0.5f) * 0.55f;
+            float scaleA = baseScale
+                * (0.78f + ((h >> 24) & 0xff) / 255f * 0.50f);
+            bool flipA = (h & 0x10000) != 0;
+            Color tintA = GrassTuftTint(zoneId, h, false);
+            Vec2 footA = IsoMath.GroundToRender(
+                new Vec2(gx + 0.5f + jx, gy + 0.5f + jy), band);
+            // Contact shade under the cluster (depth, sits in world).
+            ground.AddSpriteScaled(tuft, footA, gx, gy,
+                new Color(0.20f, 0.30f, 0.18f, 0.28f),
+                sortingOrder, scaleA * 0.92f, flipA, -0.010f);
+            ground.AddSpriteScaled(tuft, footA, gx, gy, tintA,
+                sortingOrder, scaleA, flipA, 0f);
+            // Cluster B: smaller offset tuft on ~half the clusters,
+            // warm flower tint on a sparse subset.
+            uint h2 = GrassHash(gx, gy, 29);
+            // Cluster B follows moisture too (sparse in dry
+            // patches instead of every other cluster).
+            if ((h2 & 0xffff) / 65535f > moisture * 0.85f) return;
+            float kx = (((h2 >> 8) & 0xff) / 255f - 0.5f) * 0.7f;
+            float ky = (((h2 >> 16) & 0xff) / 255f - 0.5f) * 0.7f;
+            float scaleB = baseScale
+                * (0.48f + ((h2 >> 24) & 0xff) / 255f * 0.38f);
+            bool warm = (h2 & 0x70000) == 0x30000;
+            Vec2 footB = IsoMath.GroundToRender(
+                new Vec2(gx + 0.5f + kx, gy + 0.5f + ky), band);
+            Sprite tuftB = (h2 & 0x70000) == 0x30000
+                ? ProductionArt.GrassTuft("grass_tuft_flower_hd")
+                : ProductionArt.GrassTuft("grass_tuft_short_hd");
+            ground.AddSpriteScaled(tuftB != null ? tuftB : tuft, footB, gx, gy,
+                GrassTuftTint(zoneId, h2, warm), sortingOrder,
+                scaleB, (h2 & 0x20000) != 0, 0f);
+        }
+
+        private static Color GrassTuftTint(string zoneId, uint h,
+                                           bool warm)
+        {
+            float v = 1.02f + ((h >> 20) & 0x3f) / 63f * 0.34f;
+            if (warm) return new Color(v * 1.08f, v * 1.02f, v * 0.72f);
+            if (zoneId == "graves")
+                return new Color(v * 0.88f, v * 0.98f, v * 0.82f);
+            if (zoneId == "corruption_front")
+                return new Color(v * 0.80f, v * 0.92f, v * 0.86f);
+            bool cool = (h & 0x80000) != 0;
+            return cool
+                ? new Color(v * 0.82f, v * 0.98f, v * 0.86f)
+                : new Color(v * 0.95f, v * 1.02f, v * 0.78f);
+        }
+
+        /// <summary>Zone ground tint (candidate signal colours, one
         /// meaning per hue: gold sanctuary, purple corruption, warm
         /// settlement, pale graves; colour never carries meaning alone -
         /// tile pattern and props back it up).</summary>
@@ -529,13 +884,13 @@ namespace Eclipsia.Gameplay
         {
             switch (zoneId)
             {
-                case "corruption_front": return new Color(0.82f, 0.72f, 1.05f);
+                case "corruption_front": return new Color(0.88f, 0.80f, 0.98f);
                 case "graves": return new Color(0.92f, 0.95f, 0.88f);
                 case "briarford": return new Color(1.05f, 1.0f, 0.9f);
                 case "millow": return new Color(1.02f, 1.03f, 0.88f);
-                case "veywatch": return new Color(0.95f, 0.97f, 1.05f);
+                case "veywatch": return new Color(0.97f, 0.98f, 1.01f);
                 case "sanctuary": return new Color(1.06f, 1.02f, 0.92f);
-                case "aldenmere_approach": return new Color(0.98f, 0.96f, 1.02f);
+                case "aldenmere_approach": return new Color(0.99f, 0.98f, 1.0f);
                 case "crater": return new Color(0.94f, 0.9f, 0.88f);
                 default: return Color.white;
             }
@@ -550,10 +905,10 @@ namespace Eclipsia.Gameplay
         private static Color GroundTint(string zoneId, float gx,
                                         float gy, float band)
         {
-            float n = PlaceholderVisualMap.PatchNoise(gx, gy, 7f, 47);
+            float n = VisualKeyMap.PatchNoise(gx, gy, 7f, 47);
             int hash = ((int)gx * 73856093) ^ ((int)gy * 19349663);
             float detail = 0.98f + ((hash & 0xff) / 255f) * 0.04f;
-            float v = (0.68f + n * 0.34f) * detail
+            float v = (0.84f + n * 0.18f) * detail // fix round: was 0.68+0.34n dark patch rectangles
                 * (1f + band * 0.05f);
             Color tint = ZoneTint(zoneId);
             float warm = (n - 0.5f) * 0.08f;
@@ -564,7 +919,7 @@ namespace Eclipsia.Gameplay
 
 
         // Sprite lookup caches: TileSpriteFor runs per ground tile
-        // (~1024/cell) and PlaceholderArt.Tile builds a string cache
+        // (~1024/cell) and tile lookup builds a string cache
         // key per call; caching by visual key removes that per-tile
         // allocation + dictionary work after the first cell. Null
         // (missing sheet) is cached too. Process-life, bounded by
@@ -635,30 +990,63 @@ namespace Eclipsia.Gameplay
                     new Rect2(t.Rect.X - 0.55f, t.Rect.Y,
                               0.55f, t.Rect.H),
                     0f, new Color(0f, 0f, 0f, 0.24f), -998, job);
+                // N/E back-edge trim (slice C): the back edges have
+                // no cliff face (it faces away), so the lifted top
+                // met the lower ground behind it with a bare seam.
+                // A dark cliff-textured coping strip just inside
+                // the north (MaxY) and east (MaxX) top edges reads
+                // as edge stones and masks the seam, reusing the
+                // existing cliff material - no new art, two nodes
+                // per terrace, sorted above terrace tiles/grass
+                // (order+1/+2) and far below actors/props/stairs.
+                Diamond(parent, "terrace_" + t.Id + "_trim_n",
+                    new Rect2(t.Rect.X, t.Rect.MaxY - 0.28f,
+                              t.Rect.W, 0.28f),
+                    t.Band, new Color(0.42f, 0.38f, 0.36f),
+                    order + 3, job, true);
+                Diamond(parent, "terrace_" + t.Id + "_trim_e",
+                    new Rect2(t.Rect.MaxX - 0.28f, t.Rect.Y,
+                              0.28f, t.Rect.H),
+                    t.Band, new Color(0.36f, 0.33f, 0.32f),
+                    order + 3, job, true);
             }
             Diamond(parent, "terrace_" + t.Id, t.Rect, t.Band,
-                    new Color(1.05f, 1.02f, 1.10f), order, job, true);
+                    new Color(1.04f, 1.02f, 1.0f), order, job, true); // neutral terrace top (was blue 1.10)
         }
 
         private static void BuildTerraceTileColumns(Terrace t, GroundMerger ground,
-                                                    IList<ZoneDef> zones,
+                                                    GroundSampler sampler,
                                                     float gxMin, float gxMax)
         {
             int order = -900 + t.Band * 10;
-            // PLACEHOLDER zone tiles on the terrace top at band height
-            // (cliff faces above keep the height readable).
+            // Candidate zone tiles on the terrace top at band height
+            // (cliff faces above keep the height readable). Same
+            // material-field resolution as flat ground, so terrace
+            // edges get transition/skirt/trim hooks; sorting
+            // unchanged (tiles order+1, decals/tufts order+2, below
+            // the order+3 coping trim in BuildTerraceHead).
             for (float gx = gxMin; gx < gxMax; gx += 1f)
             for (float gy = t.Rect.Y; gy < t.Rect.MaxY; gy += 1f)
             {
-                string zoneId = PlaceholderVisualMap.ZoneIdAt(zones,
-                    new Vec2(gx + 0.5f, gy + 0.5f));
-                Sprite sprite = TileSpriteFor(
-                    PlaceholderVisualMap.TileKeyFor(zoneId, gx, gy));
+                int cx = Mathf.FloorToInt(gx);
+                int cy = Mathf.FloorToInt(gy);
+                string zoneId = sampler.ZoneId(cx, cy);
+                var plan = sampler.Plan(cx, cy);
+                bool flipX, flipY;
+                Sprite sprite = GroundSpriteFor(plan,
+                    out flipX, out flipY);
                 if (sprite == null) continue;
                 Vec2 centre = IsoMath.GroundToRender(
                     new Vec2(gx + 0.5f, gy + 0.5f), t.Band);
-                ground.AddSprite(sprite, centre, gx, gy,
-                    GroundTint(zoneId, gx, gy, t.Band), order + 1);
+                Color tint = GroundTint(zoneId, gx, gy, t.Band);
+                if (IsGrassTile(plan.LegacyKey))
+                    tint = CalmGrassTint(tint);
+                ground.AddSprite(sprite, centre, gx, gy, tint,
+                    order + 1, flipX, flipY);
+                AddGroundDecals(ground, plan, centre, gx, gy, tint,
+                    order + 2);
+                AddGrassLayers(ground, plan.LegacyKey, zoneId, gx, gy,
+                    t.Band, order + 2);
             }
         }
 
@@ -687,7 +1075,7 @@ namespace Eclipsia.Gameplay
                         ? new Vec2(slice.X, slice.MaxY)
                         : new Vec2(slice.MaxX, slice.Y);
                     CliffFace(parent, "stair_" + s.Id + "_riser_" + i,
-                        a, b, height, new Color(0.62f, 0.60f, 0.72f),
+                        a, b, height, new Color(0.62f, 0.59f, 0.54f), // neutral riser (was blue-grey)
                         order - 1, rise, job);
                 }
             }
@@ -711,12 +1099,52 @@ namespace Eclipsia.Gameplay
 
             if (prop.Kind == "pool")
             {
-                // Candidate corruption pool at authored PPU48 size (scale 1)
-                // over the true-footprint diamond (drawn == blocking
-                // footprint read). Missing final = loud error, no
-                // placeholder pool.
-                Diamond(parent, prop.Id, prop.Footprint, prop.Band,
-                        new Color(0.35f, 0.10f, 0.55f, 0.85f), order - 300, job);
+                // True-footprint diamond (drawn == blocking
+                // footprint read). Clean stream/millrace/marsh
+                // watercourses must not render the purple
+                // corruption diamond/sprite under the clean-stream
+                // overlay (one water system per course): they get a
+                // deep-teal footprint diamond only, no corruption
+                // sprite node. Corruption pools keep the purple
+                // diamond + HD pool sprite. Missing final = loud
+                // error, no candidate pool.
+                if (IsCleanWaterPool(prop))
+                {
+                    // Ground overhaul (2026-12-27): the
+                    // GroundField material field paints clean
+                    // water + banks; the teal footprint diamond
+                    // double-painted over it. No node.
+                    return;
+                }
+                // Fix round: irregular lobed wash (was the exact
+                // footprint at alpha 0.85 - a purple rectangle
+                // in review captures). Main lobe inset, two
+                // offset satellite lobes at lower alpha break
+                // the rectangle; blocking footprint unchanged.
+                var poolMain = new Rect2(
+                    prop.Footprint.X + prop.Footprint.W * 0.07f,
+                    prop.Footprint.Y + prop.Footprint.H * 0.07f,
+                    prop.Footprint.W * 0.86f,
+                    prop.Footprint.H * 0.86f);
+                Diamond(parent, prop.Id, poolMain, prop.Band,
+                        new Color(0.30f, 0.12f, 0.42f, 0.42f),
+                        order - 300, job);
+                Diamond(parent, prop.Id + "_lobe_a",
+                        new Rect2(prop.Footprint.X - prop.Footprint.W * 0.10f,
+                                  prop.Footprint.Y + prop.Footprint.H * 0.28f,
+                                  prop.Footprint.W * 0.52f,
+                                  prop.Footprint.H * 0.52f),
+                        prop.Band,
+                        new Color(0.30f, 0.12f, 0.42f, 0.26f),
+                        order - 300, job);
+                Diamond(parent, prop.Id + "_lobe_b",
+                        new Rect2(prop.Footprint.X + prop.Footprint.W * 0.58f,
+                                  prop.Footprint.Y - prop.Footprint.H * 0.08f,
+                                  prop.Footprint.W * 0.48f,
+                                  prop.Footprint.H * 0.48f),
+                        prop.Band,
+                        new Color(0.30f, 0.12f, 0.42f, 0.26f),
+                        order - 300, job);
                 Sprite pool = ProductionArt.HdProp("prop_corruption_pool");
                 if (pool == null)
                     Debug.LogError("[CANDIDATE] prop_corruption_pool missing");
@@ -753,33 +1181,42 @@ namespace Eclipsia.Gameplay
                 prop.Footprint.Y + castLen * 0.6f,
                 prop.Footprint.W + castLen * 0.5f,
                 prop.Footprint.H + castLen * 0.5f);
+            // Fix round: neutral warm shadows (was blue-purple
+            // 0.05,0.04,0.10 / 0.03,0.02,0.08 - the purple-grey
+            // AO rectangles in review captures). Purple is
+            // corruption only; shadow is value, not hue.
             Diamond(parent, prop.Id + "_cast_shadow", castRect, prop.Band,
-                    new Color(0.05f, 0.04f, 0.10f, 0.30f), order - 2, job);
-            Diamond(parent, prop.Id + "_shadow", prop.Footprint, prop.Band,
-                    new Color(0.03f, 0.02f, 0.08f, 0.48f), order - 1, job);
+                    new Color(0.04f, 0.035f, 0.03f, 0.20f), order - 2, job);
+            var contactRect = new Rect2(
+                prop.Footprint.X + prop.Footprint.W * 0.03f,
+                prop.Footprint.Y + prop.Footprint.H * 0.03f,
+                prop.Footprint.W * 0.94f,
+                prop.Footprint.H * 0.94f);
+            Diamond(parent, prop.Id + "_shadow", contactRect, prop.Band,
+                    new Color(0.035f, 0.03f, 0.026f, 0.36f),
+                    order - 1, job);
 
-            // PLACEHOLDER sprite by zone/kind/id (PlaceholderVisualMap);
-            // grey volume only if the sheet/key is missing.
-            string zoneId = PlaceholderVisualMap.ZoneIdAt(zones, centre);
-            string key = PlaceholderVisualMap.PropKeyFor(prop, zoneId);
-            // Candidate variants by deterministic id hash (battlefield wear):
-            // torn banners / broken columns, stable across cell reloads.
-            int idHash = 0;
-            for (int i = 0; i < prop.Id.Length; i++)
-                idHash = idHash * 31 + prop.Id[i];
-            // Torn-banner / broken-column hash variants disabled
-            // 2026-12-26: those variants are still PPU48 flat art and
-            // would mix style families beside the HD banner/column.
-            // Re-enable when HD torn/broken variants pass QC.
-            _ = idHash;
-            Sprite placeholder = PropSpriteFor(key);
+            // Candidate sprite by zone/kind/id (VisualKeyMap);
+            // missing/unknown = loud magenta below, never grey volume.
+            string zoneId = VisualKeyMap.ZoneIdAt(zones, centre);
+            string key = VisualKeyMap.PropKeyFor(prop, zoneId);
+            // Wear variants by deterministic id hash (stable across
+            // cell reloads): HD torn banner / broken column candidates
+            // (navy_banner_torn_hd / marble_column_broken_hd) replace
+            // the old disabled PPU48 variants, ~1 in 3 instances.
+            // Landmark integrity is authored, never hash-random
+            // (ground-terrain-design): authored HeightUnits >= 5
+            // (towers/spires/pylons) are excluded from the broken
+            // variant; ordinary columns keep the variation.
+            key = WearVariantKey(key, prop);
+            Sprite candidate = PropSpriteFor(key);
 
             // Long walls/fences repeat their segment sprite along the
             // footprint's long axis, each segment foot-Y sorted at its
             // own ground point, so a 128u region edge or a village fence
             // reads as a built boundary with depth, not one stretched
             // card. Footprint/collision are authored and unchanged.
-            if (placeholder != null && prop.Kind == "wall")
+            if (candidate != null && prop.Kind == "wall")
             {
                 // MODULAR WALLS (2026-12-26): straight modules repeat
                 // along the footprint axis; corner modules are added
@@ -802,7 +1239,14 @@ namespace Eclipsia.Gameplay
                         + segKey);
                     return;
                 }
-                float segScale = ProductionArt.HdPropScale(segKey).x;
+                // Authored height authority: marble wall 1.6/2.2/
+                // 3.5u and fence 1.1 garden / 1.8 palisade render
+                // at their authored height (uniform segment scale,
+                // so the diagonal keeps tiling; taller runs simply
+                // use fewer, larger modules).
+                float segScale = ProductionArt
+                    .HdPropScaleForAuthoredHeight(segKey,
+                        prop.HeightUnits).x;
                 // Module step <= ~half the rendered module width so
                 // neighbouring modules overlap along their own axis
                 // and the run reads as one connected wall/fence.
@@ -820,10 +1264,11 @@ namespace Eclipsia.Gameplay
             go.transform.position = new Vector3(footRender.X, footRender.Y, 0f);
             sr.sortingOrder = order;
 
-            if (placeholder != null)
+            if (candidate != null)
             {
-                sr.sprite = placeholder;
+                sr.sprite = candidate;
                 sr.color = key == "prop_column"
+                    || key == "prop_column_broken"
                     || key == "prop_grave" || key == "prop_gate_marble"
                     || key == "prop_wall_marble"
                     || key == "prop_wall_marble_ne"
@@ -831,7 +1276,7 @@ namespace Eclipsia.Gameplay
                 // SCALE AUTHORITY: Candidate env/shrine sprites are authored
                 // at world size PPU48 -> scale 1. PropScale is retired
                 // for final keys (kept only for out-of-scope character
-                // placeholders: cast/boss/marker). Shrine variants keep
+                // cast/boss/marker). Shrine variants keep
                 // ShrineScale so smaller authored shrines (3.0-3.5u)
                 // match their footprint heights.
                 if (key == "prop_sanctuary_shrine")
@@ -855,12 +1300,15 @@ namespace Eclipsia.Gameplay
                 }
                 else if (ProductionArt.IsHdPropKey(key))
                 {
-                    // Ch1 HD PASS props @ PPU128: one declared world
-                    // height per kind (ProductionArt scale table,
-                    // Elyra 1.5u). Footprint/collision/sorting are
-                    // authored data, unchanged.
-                    go.transform.localScale =
-                        ProductionArt.HdPropScale(key);
+                    // Ch1 HD PASS props @ PPU128: declared base
+                    // height per kind, overridden per instance by
+                    // authored HeightUnits for column/wall/fence/
+                    // gate/grave/rubble/crystal (ProductionArt
+                    // height authority; Elyra 1.5u). Foot pivot,
+                    // footprint anchor and foot-Y sorting unchanged.
+                    go.transform.localScale = ProductionArt
+                        .HdPropScaleForAuthoredHeight(key,
+                            prop.HeightUnits);
                 }
                 else if (ProductionArt.IsCharacterKey(key))
                 {
@@ -887,7 +1335,7 @@ namespace Eclipsia.Gameplay
                 // marker), never grey/placeholder volume.
                 Debug.LogError("[CANDIDATE] prop missing: " + key
                     + " (" + prop.Id + ")");
-                sr.sprite = UnitSprite;
+                sr.sprite = WhiteQuadSprite;
                 sr.color = new Color(1f, 0f, 1f);
                 go.transform.localScale = new Vector3(0.5f, 1f, 1f);
             }
@@ -897,12 +1345,125 @@ namespace Eclipsia.Gameplay
                 // fails loudly (magenta) so it can never ship silently.
                 Debug.LogError("[CANDIDATE] prop kind has no HD sprite: "
                     + prop.Kind + " (" + prop.Id + ", key=" + key + ")");
-                sr.sprite = UnitSprite;
+                sr.sprite = WhiteQuadSprite;
                 sr.color = new Color(1f, 0f, 1f);
                 go.transform.localScale = new Vector3(0.5f, 1f, 1f);
             }
         }
 
+
+        /// <summary>Deterministic wear variant for a prop key:
+        /// ~1 in 3 banners torn / ordinary columns broken by id
+        /// hash (stable across cell reloads). Authored landmarks
+        /// (HeightUnits >= 5: towers/spires/pylons) never hash-
+        /// break; their integrity is authored data.</summary>
+        public static string WearVariantKey(string key, PropDef prop)
+        {
+            if (prop == null || prop.Id == null) return key;
+            int idHash = 0;
+            for (int i = 0; i < prop.Id.Length; i++)
+                idHash = idHash * 31 + prop.Id[i];
+            if ((idHash & 0x7fffffff) % 3 != 0) return key;
+            if (key == "prop_banner") return "prop_banner_torn";
+            if (key == "prop_column" && prop.HeightUnits < 5f)
+                return "prop_column_broken";
+            return key;
+        }
+
+        /// <summary>Slice C self-tests (scale authority + clutter/
+        /// collision + clean water): empty = pass. Unity-facing
+        /// (ProductionArt scales), so compile-checked by
+        /// Tools/run_self_tests.sh phase 1 and runnable from the
+        /// editor/headless harness, not the pure Mono suites.</summary>
+        public static List<string> ScaleAuthoritySelfTests()
+        {
+            var failures = new List<string>();
+            Action<string, float, float> height = (key, authored, want) =>
+            {
+                float got = ProductionArt.HdPropRenderedHeight(key, authored);
+                if (Mathf.Abs(got - want) > 0.001f)
+                    failures.Add(key + " authored " + authored
+                        + " renders " + got + ", want " + want);
+            };
+            height("prop_column", 2.6f, 2.6f);
+            height("prop_column", 6f, 6f);
+            height("prop_column", 6.5f, 6.5f);
+            height("prop_column", 7f, 7f);
+            height("prop_column", 8f, 7f); // spire cap
+            height("prop_column_broken", 3f, 2.2f);
+            height("prop_wall_marble", 1.6f, 1.6f);
+            height("prop_wall_marble_ne_v3", 2.2f, 2.2f);
+            height("prop_wall_marble", 3.5f, 3.5f);
+            height("prop_fence_wood", 1.1f, 1.1f);
+            height("prop_fence_wood_ne", 1.8f, 1.8f);
+            height("prop_fence_post", 1.8f, 1.8f);
+            height("prop_gate_marble", 2.6f, 2.6f);
+            height("prop_gate_marble", 3f, 3f);
+            height("prop_grave", 0.8f, 0.8f);
+            height("prop_rubble", 0.9f, 0.9f);
+            height("prop_crystal_corruption", 2.6f, 2.6f);
+            height("prop_house_veywatch", 3.2f, 4.3f); // declared kept
+            height("prop_bush", 1.15f, 1.15f); // declared kept
+            // Scale Y actually reaches the rendered height; wall
+            // segments stay uniform, column width is sqrt-damped.
+            Vector3 wall = ProductionArt.HdPropScaleForAuthoredHeight(
+                "prop_wall_marble", 3.5f);
+            if (Mathf.Abs(wall.x - wall.y) > 0.0001f)
+                failures.Add("wall segment scale not uniform");
+            Vector3 spire = ProductionArt.HdPropScaleForAuthoredHeight(
+                "prop_column", 8f);
+            Vector3 pillar = ProductionArt.HdPropScaleForAuthoredHeight(
+                "prop_column", 3f);
+            if (spire.y <= pillar.y * 2f || spire.x >= spire.y)
+                failures.Add("spire scale not taller/narrower: " + spire);
+            // Collision reduction rules.
+            Func<string, string, bool> blocks = (id, kind) =>
+            {
+                Rect2 fp;
+                return TryCollisionFootprint(new PropDef(id,
+                    new Rect2(0f, 0f, 0.9f, 0.6f), 0, true, false,
+                    1.15f, kind), out fp);
+            };
+            if (blocks("bush_millow_crop_a", "bush"))
+                failures.Add("crop bush still blocks");
+            if (blocks("bush_briar_garden_a", "bush"))
+                failures.Add("garden bush still blocks");
+            if (blocks("bush_briar_meadow", "bush"))
+                failures.Add("meadow bush still blocks");
+            if (!blocks("bush_banner_hedge_a", "bush"))
+                failures.Add("hedge bush no longer blocks");
+            if (!blocks("bush_spine_reclaim", "bush"))
+                failures.Add("non-decorative bush no longer blocks");
+            Rect2 graveFp;
+            if (!TryCollisionFootprint(new PropDef("grave_a",
+                    new Rect2(0f, 0f, 0.6f, 1f), 0, true, false,
+                    0.8f, "grave"), out graveFp)
+                || Mathf.Abs(graveFp.W - 0.3f) > 0.001f
+                || Mathf.Abs(graveFp.H - 0.3f) > 0.001f
+                || Mathf.Abs(graveFp.Center.X - 0.3f) > 0.001f
+                || Mathf.Abs(graveFp.Center.Y - 0.5f) > 0.001f)
+                failures.Add("grave footbox not 0.3 centre: " + graveFp.W);
+            if (!blocks("signpost_ford", "signpost"))
+                failures.Add("signpost no longer blocks");
+            // Clean water split.
+            Func<string, bool> clean = id => IsCleanWaterPool(
+                new PropDef(id, new Rect2(), 0, true, false, 0.05f, "pool"));
+            if (!clean("pool_briar_stream_a") || !clean("pool_millrace_a")
+                || !clean("pool_briar_marsh"))
+                failures.Add("clean watercourse not recognised");
+            if (clean("pool_corruption_a") || clean("crater_pool_a"))
+                failures.Add("corruption pool read as clean water");
+            // Landmarks never hash-break, whatever the id.
+            for (int i = 0; i < 64; i++)
+            {
+                var tower = new PropDef("column_tower_" + i,
+                    new Rect2(), 0, true, true, 6.5f, "column");
+                if (WearVariantKey("prop_column", tower)
+                        == "prop_column_broken")
+                    failures.Add("landmark column hash-broke: " + tower.Id);
+            }
+            return failures;
+        }
 
         /// <summary>Wall/fence segment repetition along the long axis.
         /// Segments overlap ~half a sprite width so the boundary is
@@ -1015,6 +1576,7 @@ namespace Eclipsia.Gameplay
             public Vec2 Ground;
             public int Band;
             public bool Fence;
+            public float HeightUnits; // taller of the two runs
         }
 
         /// <summary>Perpendicular same-family wall junctions in this
@@ -1063,7 +1625,9 @@ namespace Eclipsia.Gameplay
                     if (!seen.Add(key)) continue;
                     result.Add(new WallJunction
                     {
-                        Ground = ends[e], Band = a.Band, Fence = aFence
+                        Ground = ends[e], Band = a.Band, Fence = aFence,
+                        HeightUnits = Mathf.Max(a.HeightUnits,
+                                                b.HeightUnits)
                     });
                 }
             }
@@ -1079,17 +1643,23 @@ namespace Eclipsia.Gameplay
             string name;
             if (junction.Fence)
             {
+                // Junction post follows the runs' authored height
+                // (1.1 garden vs 1.8 palisade), like the segments.
                 sprite = ProductionArt.HdProp("prop_fence_post");
-                scale = ProductionArt.HdPropScale("prop_fence_post").x;
+                scale = ProductionArt.HdPropScaleForAuthoredHeight(
+                    "prop_fence_post", junction.HeightUnits).x;
                 name = "fence_junction_post";
             }
             else
             {
                 // Existing HD terrace corner, scaled from its 2.0u
-                // declared height to the 1.55u marble wall height.
+                // declared height to the runs' authored marble
+                // wall height (1.6/2.2/3.5), like the segments.
                 sprite = ArtSweepArt.Sprite("terrace_wall_corner_hd");
                 scale = ArtSweepArt.Scale("terrace_wall_corner_hd").x
-                    * (1.55f / 2.0f);
+                    * (ProductionArt.HdPropRenderedHeight(
+                           "prop_wall_marble", junction.HeightUnits)
+                       / 2.0f);
                 name = "wall_junction_corner";
             }
             if (sprite == null)
@@ -1111,9 +1681,8 @@ namespace Eclipsia.Gameplay
 
         private static Sprite PropSpriteForUncached(string key)
         {
-            // Candidate environment props first; no placeholder fallback
-            // for final keys. Character keys (cast/boss/marker) stay
-            // placeholder - out of scope, flagged non-final.
+            // HD candidate props first; no placeholder fallback.
+            // Character keys resolve to HD cast/boss candidates.
             // Living trees use the ancient tree HD sprite (dead
             // trees keep prop_tree_dead); no placeholder fallback.
             if (key == "prop_tree")
@@ -1412,10 +1981,14 @@ namespace Eclipsia.Gameplay
             }
 
             /// <summary>Sprite tile quad centred at render centre, exact
-            /// sprite bounds (centre pivot) and sheet UVs.</summary>
+            /// sprite bounds (centre pivot) and sheet UVs. Flip flags
+            /// mirror UVs for canonical transition pieces
+            /// (TerrainTransition flip reduction); directional pieces
+            /// and bases are never flipped.</summary>
             public void AddSprite(Sprite sprite, Vec2 centre,
                                   float gx, float gy, Color colour,
-                                  int sortingOrder)
+                                  int sortingOrder,
+                                  bool flipX = false, bool flipY = false)
             {
                 Group g = GroupFor(sprite.texture, sortingOrder, gx, gy);
                 float hw = sprite.bounds.size.x * 0.5f;
@@ -1424,11 +1997,43 @@ namespace Eclipsia.Gameplay
                 float tw = sprite.texture.width, th = sprite.texture.height;
                 float u0 = r.x / tw, u1 = (r.x + r.width) / tw;
                 float v0 = r.y / th, v1 = (r.y + r.height) / th;
+                if (flipX) { float t = u0; u0 = u1; u1 = t; }
+                if (flipY) { float t = v0; v0 = v1; v1 = t; }
                 int b = g.Vertices.Count;
                 g.Vertices.Add(new Vector3(centre.X - hw, centre.Y - hh, 0f));
                 g.Vertices.Add(new Vector3(centre.X + hw, centre.Y - hh, 0f));
                 g.Vertices.Add(new Vector3(centre.X + hw, centre.Y + hh, 0f));
                 g.Vertices.Add(new Vector3(centre.X - hw, centre.Y + hh, 0f));
+                g.Uvs.Add(new Vector2(u0, v0));
+                g.Uvs.Add(new Vector2(u1, v0));
+                g.Uvs.Add(new Vector2(u1, v1));
+                g.Uvs.Add(new Vector2(u0, v1));
+                for (int i = 0; i < 4; i++) g.Colours.Add(colour);
+                g.Triangles.Add(b); g.Triangles.Add(b + 1); g.Triangles.Add(b + 2);
+                g.Triangles.Add(b); g.Triangles.Add(b + 2); g.Triangles.Add(b + 3);
+            }
+
+            /// <summary>Upright detail sprite (grass tuft) with its
+            /// foot at render-space foot, scaled/flipped, merged.
+            /// yOffset drops the contact-shade copy slightly.</summary>
+            public void AddSpriteScaled(Sprite sprite, Vec2 foot,
+                float gx, float gy, Color colour, int sortingOrder,
+                float scale, bool flip, float yOffset)
+            {
+                Group g = GroupFor(sprite.texture, sortingOrder, gx, gy);
+                float hw = sprite.bounds.size.x * 0.5f * scale;
+                float hh = sprite.bounds.size.y * scale;
+                Rect r = sprite.textureRect;
+                float tw = sprite.texture.width, th = sprite.texture.height;
+                float u0 = r.x / tw, u1 = (r.x + r.width) / tw;
+                float v0 = r.y / th, v1 = (r.y + r.height) / th;
+                if (flip) { float t = u0; u0 = u1; u1 = t; }
+                float y0 = foot.Y + yOffset;
+                int b = g.Vertices.Count;
+                g.Vertices.Add(new Vector3(foot.X - hw, y0, 0f));
+                g.Vertices.Add(new Vector3(foot.X + hw, y0, 0f));
+                g.Vertices.Add(new Vector3(foot.X + hw, y0 + hh, 0f));
+                g.Vertices.Add(new Vector3(foot.X - hw, y0 + hh, 0f));
                 g.Uvs.Add(new Vector2(u0, v0));
                 g.Uvs.Add(new Vector2(u1, v0));
                 g.Uvs.Add(new Vector2(u1, v1));
@@ -1464,6 +2069,28 @@ namespace Eclipsia.Gameplay
 
             public void Flush()
             {
+                int groups = 0, quads = 0;
+                foreach (KeyValuePair<GroupKey, Group> pair in _groups)
+                {
+                    if (pair.Value.Vertices.Count > 0)
+                    {
+                        groups++;
+                        quads += pair.Value.Vertices.Count / 4;
+                    }
+                }
+                LastGroundGroupCount += groups;
+                LastGroundQuadCount += quads;
+                // Renderer-budget guardrail: one group = one ground
+                // MeshRenderer/draw. Legacy + current 256 bases
+                // measure ~16 groups per 32x32 cell; unpacked
+                // transition art would measure hundreds. Warn (not
+                // fail) so the integrator packs the GroundAtlas.
+                if (groups > 64)
+                    Debug.LogWarning("[GROUND] merged ground groups "
+                        + groups + " for " + quads + " quads in one "
+                        + "cell build - pack Production256/GroundAtlas "
+                        + "(GroundField contract) before landing more "
+                        + "256 ground art");
                 foreach (KeyValuePair<GroupKey, Group> pair in _groups)
                 {
                     Group g = pair.Value;

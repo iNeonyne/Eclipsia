@@ -33,6 +33,7 @@ VALIDATORS = [
 # in one cannot mask the rest). Keep in sync when adding a validator.
 EXTRA_VALIDATORS = [
     "validate_dialogue.py",
+    "validate_world_text.py",
     "validate_difficulty_chapter1.py",
     "validate_gate1a_geometry.py",
     "validate_level_walk.py",
@@ -47,6 +48,9 @@ EXTRA_VALIDATORS = [
     "validate_iso_tiles.py",
     "validate_pixel_perfect_camera.py",
     "validate_asset_naming.py",
+    "validate_tiled_map.py",
+    "validate_ch1_art256.py",
+    "validate_env_vfx_256.py",
 ]
 
 

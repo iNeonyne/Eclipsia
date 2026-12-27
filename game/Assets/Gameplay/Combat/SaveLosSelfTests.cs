@@ -34,6 +34,7 @@ namespace Eclipsia.Gameplay.Combat
             SaveCapturePreserves(failures);
             BossClearedRestore(failures);
             RemnantFlagOnlyOnBossDefeat(failures);
+            ResonanceFactsReconcile(failures);
             return failures;
         }
 
@@ -506,5 +507,50 @@ namespace Eclipsia.Gameplay.Combat
                 !boss.Tick(new Vec2(0f, 28f), true, false, null)
                 && boss.LiveTelegraphCount == 0);
         }
+        // Save reconciliation regression: naming seen but the
+        // Dawnbrand unlock id + resonance flag dropped (legacy
+        // save) must restore both and advance the chain past
+        // "Resonate" - otherwise staging escorts companions past
+        // the shrine and the gated unlock soft-locks.
+        private static void ResonanceFactsReconcile(List<string> f)
+        {
+            var fs = new MemoryFileSystem();
+            var store = new SaveStore("saves", fs,
+                () => 990000000L);
+            var legacy = SaveData.NewGame();
+            legacy.StoryFlags = new List<string>
+            {
+                "dialogue_seen.meet_nia_maren",
+                "dialogue_seen.sanctuary_resonance",
+                "dialogue_seen.name_accept",
+            };
+            legacy.CurrentStepId = "ch1_dawnbrand_unlock";
+            store.SaveAutosave(legacy, TimeSpan.Zero);
+            GameSaveSession session = GameSaveSession.Load(store);
+            Check(f, "naming seen reconciles resonance flag",
+                session.HasStoryFlag(
+                    Gate1ALevel.ResonanceFlag));
+            var loop = new CombatLoop(1);
+            session.ApplyUnlocks(loop);
+            Check(f, "naming seen reconciles dawnbrand unlock",
+                loop.IsUnlocked(SkillId.Dawnbrand));
+            var slice = new Eclipsia.Gameplay.Content
+                .Chapter1Slice();
+            string step = session.RestoreChapter1(slice);
+            Check(f, "naming seen advances chain to causeway",
+                step == "ch1_causeway");
+            // No facts, no grant: a fresh save stays locked.
+            var fs2 = new MemoryFileSystem();
+            var store2 = new SaveStore("saves", fs2,
+                () => 991000000L);
+            GameSaveSession fresh = GameSaveSession.Load(store2);
+            var loop2 = new CombatLoop(1);
+            fresh.ApplyUnlocks(loop2);
+            Check(f, "fresh save dawnbrand stays locked",
+                !loop2.IsUnlocked(SkillId.Dawnbrand)
+                && !fresh.HasStoryFlag(
+                    Gate1ALevel.ResonanceFlag));
+        }
+
     }
 }

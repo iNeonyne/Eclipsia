@@ -10,13 +10,25 @@ pass ≠ runtime ≠ visual ≠ device.
 ```sh
 cd ~/workspace/Eclipsia/Tools
 python3 run_validators.py            # four greybox validators, exit 1 on any FAIL
-python3 run_validators.py --all      # + dialogue/difficulty/gate1a/level-walk/shrine/west-map/west-placeholder (one-command gate, QC-09)
+python3 run_validators.py --all      # 22 validators: core 5 + dialogue/difficulty/gate1a/level-walk/shrine/west-map/west-placeholder-unreachable/candidate/material/architecture/walls/no-placeholders/iso-tiles/pixel-perfect/asset-naming/tiled/ch1-art256 (one-command gate, QC-09; validate_benchmark.py stays separate -- its FAILs are real Gate 1A gaps, not stale checks)
 python3 validate_greybox.py          # each validator also runs alone
 python3 validate_collision_sorting.py
 python3 validate_camera.py
 python3 validate_combat.py
 python3 -m unittest test_validators -v   # negative tests: broken data must FAIL
+python3 run_gate.py                      # TRUTH GATE (QA): validators + benchmark + negative tests + self-tests, WARN/GAP/FAIL never truncated, tree stamp before/after (exit 0 green / 2 green-with-gaps / 1 red / 3 unfrozen)
+python3 qa_perf_accessibility_audit.py   # QA headless perf + accessibility audit (budget arithmetic, texture memory, touch/text dp; findings, not a gate, never a device verdict)
+python3 validate_asset_naming.py --prune-stale-grandfather  # drop grandfather entries for deleted files; refuses while any asset is unregistered
+python3 validate_material_env.py --self-test                # mutation tests: stale/renamed sample paths must be caught
+python3 validate_ch1_art256.py        # Production256/cast256 pixel QC: all 35 pair-tree sheets, streaming stats (candidate != final)
+python3 validate_benchmark.py         # benchmark gate incl. Production256 8-dir scan (30P/11W/5F, 2026-12-27)
 ```
+
+`production256_scan.py` is the shared read-only Production256/cast256
+scanner (manifest + both pair trees + runtime wiring, no pixel
+decode) used by `validate_ch1_art256.py`, `validate_no_placeholders.py`
+and `validate_benchmark.py`; its mutation/negative proof lives in
+`test_validators.py` (`Production256ScanTests`).
 
 Every validator accepts an optional path argument to validate a
 different data file with the same format.

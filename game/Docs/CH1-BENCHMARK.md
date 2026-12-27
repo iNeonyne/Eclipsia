@@ -24,9 +24,15 @@ in the first area is **candidate** or **FAIL-final**, however good it
 looks in a capture. Candidate ≠ final; static ≠ runtime ≠ visual ≠
 device; a skipped check is not a pass (doc 06).
 
-Gate script, run 2026-12-26:
-`python3 Tools/validate_benchmark.py` → **26 PASS / 11 WARN
-(candidate/unproven) / 5 FAIL, exit 1.** The 5 FAILs are the benchmark
+Gate script, run 2026-12-27 (code-team validator fix):
+`python3 Tools/validate_benchmark.py` → **30 PASS / 11 WARN
+(candidate/unproven) / 5 FAIL, exit 1**. The scan now covers
+Production256/cast256 via `Tools/production256_scan.py` (previously
+CastHD-suffix-only: integrated 8-dir sheets read as "0 directional"
+and superseded Elyra v3 in Presentation read as integrated). The
+5 FAILs are real: cast_vey/cast_tomas still legacy single-pose,
+Elyra C + white-shard sheets unregistered in manifest_256.json,
+cast final grading, VFX final grading, Gate 1A/POCO. The FAILs are the benchmark
 blockers in §3; the WARNs are manual/device/candidate items no script
 can pass. Do not weaken the script to go green — fix the game or
 update doc 04/06 with QC evidence, then re-run.
@@ -42,12 +48,13 @@ update doc 04/06 with QC evidence, then re-run.
 | `validate_level_walk.py` | PASS 10/10 | |
 | `validate_west_map.py` | PASS (ALL PASS) | 313 props, spine/spokes/cadence, vista sealed pre-boss |
 | `validate_candidate_integration.py` | PASS | 53 sprites, 35 UI, 26 audio keys, ~59 placement ids |
-| `validate_no_placeholders.py` | PASS | 22 prop + 16 tile keys HD-covered, hard alpha, no placeholder loader |
+| `validate_no_placeholders.py` | **FAIL 1** (2026-12-27) | 22 prop + 16 tile keys HD-covered, hard alpha, Env256 folder rule, 33 runtime Production256 sheets pair-checked; sole FAIL = Elyra C + CRY sheets unregistered in manifest_256.json (art/integrator owner) |
 | `validate_audio.py` | PASS 15/15 | candidate; only 27/111 clips wired by literal-key scan |
 | `validate_modular_walls.py` | PASS | module presence + hard alpha only (parallel ticket) |
-| `validate_shrine.py` | **FAIL exit 1** | 1 check: "SPEC E-04 states HD state variants delivered as candidates" — idle/resonance/secured HD files exist in `Assets/Resources/Production/`, spec text lags. Docs/spec fix, not a render bug; owner: shrine/spec ticket |
-| `validate_west_placeholder.py` | **FAIL, crashes** | Reads deleted `Assets/Gameplay/PlaceholderArt.cs` → FileNotFoundError. Stale validator from before the no-placeholders pass; retire or repair so `--all` is trustworthy. `validate_benchmark.py` FAILs on this deliberately |
-| `validate_benchmark.py` (new) | **26 PASS / 11 WARN / 5 FAIL** | this ticket; `--all-validators` delegates to the above |
+| `validate_shrine.py` | PASS (ALL PASS) | Repaired 2026-12-26: SPEC E-04 is status authority (HD state variants FINAL by independent QC, HD-10 legacy 128); in-Assets manifest/log candidate labels lag — asset-owner follow-up |
+| `validate_west_placeholder.py` | PASS (ALL PASS) | Repaired 2026-12-26 as placeholder-unreachable gate: loader/Resources sheet absent, markers map to cast sprites, legacy inventory integrity retained, authored-zone threading kept |
+| `validate_benchmark.py` | **30 PASS / 11 WARN / 5 FAIL** (2026-12-27) | `--all-validators` delegates to the above; FAILs are real Gate 1A gaps, deliberately not wired into `--all` |
+| `run_validators.py --all` | **PASS 22/22 validators** | validator cleanup 2026-12-26 (was 18/21); incl. `validate_ch1_art256.py` now wired in, read-only by default |
 
 ## 2. Benchmark checklist B-01…B-10
 
@@ -134,14 +141,17 @@ Verified, not redone (grass passes already landed):
   location) — none recorded; required before art sign-off.
 
 ### B-06 Readable characters (doc 04 §§3,5,7) — ❌ FAIL-final
-- ✅ Elyra production v3 base integrated (48 frames, 8-dir idle/walk,
-  96×128 @PPU48, candidate); 22 HD cast/enemy/boss `*_hd.png`
-  candidates in `CastHD/`; no placeholder cast reachable.
-- ❌ Cast/enemies/boss = single south-facing pose (breath idle +
-  attack lean, flip to facing): **no 8-direction sheets, no cast walk
-  cycles** [benchmark script: 0 directional files]. Elyra 48/109-frame
-  target: no attack/dash/hit/death body frames. Doc 04 §9: Elyra and
-  cast candidates **FAIL final**.
+- ✅ Elyra C hood-off 256 candidate sheet wired (8-dir idle/walk,
+  512×768 cells @256 PPU, white shards separate layer; superseded
+  v3 not runtime-reachable); 10 cast256 character/enemy/boss keys
+  have 8-dir candidate sheets (NPC 7 cols, enemy/boss 9 cols + FX
+  layer) [benchmark script: production256_scan]; 22 legacy HD
+  `*_hd.png` candidates remain in `CastHD/`; no placeholder cast
+  reachable.
+- ❌ cast_vey/cast_tomas still legacy single-pose HD (no 256 sheet);
+  Elyra C + white-shard sheets unregistered in manifest_256.json;
+  Elyra has no attack/dash/hit/death body frames yet. Doc 04 §9:
+  Elyra and cast candidates **FAIL final**.
 - ⬜ Cast-wide side-by-side (proportions, head size, pixel density,
   outline, face language, palette, light) on white / light marble /
   dark / battlefield, actual size + enlarged, with HUD/touch. Identity
@@ -213,9 +223,10 @@ Verified, not redone (grass passes already landed):
 
 ## 3. Exact remaining gaps (benchmark blockers, in order)
 
-1. **Characters FAIL-final** (B-06): 8-dir cast/enemy/boss sheets +
-   walk cycles; Elyra remaining ~61 frames (attack/dash/hit/death…);
-   Elyra-vs-HD density decision; cast side-by-side gate.
+1. **Characters FAIL-final** (B-06): cast_vey/cast_tomas 256 sheets;
+   register Elyra C + CRY in manifest_256.json; Elyra attack/dash/
+   hit/death frames; cast256 palette fails in validate_ch1_art256
+   (magenta/vivid-purple, cast owner); cast side-by-side gate.
 2. **VFX FAIL-final** (B-09): re-QC all 4 sets, telegraph measurement
    in engine, crystal rig in motion, POCO perf.
 3. **Gate 1A not passed** (B-05/B-10): QC-01…QC-05, QC-07, QC-08;
@@ -226,12 +237,12 @@ Verified, not redone (grass passes already landed):
    (≠ maker) consistency + measured rubric + in-engine playtest for
    grass/tiles, modular joins, HD env, materials/palette, UI (113),
    audio (27/111 wired); rooftops/roots/weather doc 07 decisions.
-5. **Validator hygiene**: retire/repair `validate_west_placeholder.py`
-   (crashes on deleted file); fix SPEC E-04 text so
-   `validate_shrine.py` passes; then `run_validators.py --all` +
-   `validate_benchmark.py --all-validators` are one trustworthy gate.
-   Consider wiring `validate_benchmark.py` into `--all` (integrator
-   owns `run_validators.py`; not edited here to avoid parallel clash).
+5. **Validator hygiene**: DONE 2026-12-26 — west-placeholder repaired
+   as unreachable gate, shrine validator aligned to SPEC E-04 final,
+   asset-naming standard v2 (256 new / legacy 48-128 flagged),
+   ch1-art256 wired into `--all` (read-only default);
+   `run_validators.py --all` PASS 22/22. `validate_benchmark.py`
+   stays out of `--all`: its 5 FAILs are real Gate 1A gaps.
 
 ## 4. How to run the gate / promote an item
 

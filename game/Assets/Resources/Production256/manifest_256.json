@@ -1,0 +1,1238 @@
+{
+ "status": "candidate",
+ "ppu": 256,
+ "pure2d": true,
+ "note": "Newly authored sheets; legacy HD used as subject/style reference only, never upscaled. Final requires independent QC+playtest.",
+ "assets": [
+  {
+   "name": "ENV_BriarfordHouse_256",
+   "category": "city",
+   "canvas_px": [
+    896,
+    896
+   ],
+   "world_units": [
+    3.5,
+    3.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "briarford_house_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_BriarfordHouse_256"
+  },
+  {
+   "name": "ENV_AlbaHouse_256",
+   "category": "city",
+   "canvas_px": [
+    832,
+    768
+   ],
+   "world_units": [
+    3.25,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "alba_house_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AlbaHouse_256"
+  },
+  {
+   "name": "ENV_MarketStall_256",
+   "category": "city",
+   "canvas_px": [
+    896,
+    768
+   ],
+   "world_units": [
+    3.5,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "briarford_market_stall_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_MarketStall_256"
+  },
+  {
+   "name": "ENV_VillageWell_256",
+   "category": "city",
+   "canvas_px": [
+    768,
+    896
+   ],
+   "world_units": [
+    3.0,
+    3.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "briarford_well_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_VillageWell_256"
+  },
+  {
+   "name": "ENV_AncientTree_256",
+   "category": "world",
+   "canvas_px": [
+    832,
+    960
+   ],
+   "world_units": [
+    3.25,
+    3.75
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "ancient_tree_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AncientTree_256"
+  },
+  {
+   "name": "ENV_MarbleWallBroken_256",
+   "category": "world",
+   "canvas_px": [
+    832,
+    640
+   ],
+   "world_units": [
+    3.25,
+    2.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "marble_wall_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_MarbleWallBroken_256"
+  },
+  {
+   "name": "ENV_NavyBanner_256",
+   "category": "world",
+   "canvas_px": [
+    512,
+    1024
+   ],
+   "world_units": [
+    2.0,
+    4.0
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "navy_banner_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_NavyBanner_256"
+  },
+  {
+   "name": "ENV_VillageShrine_256",
+   "category": "world",
+   "canvas_px": [
+    768,
+    640
+   ],
+   "world_units": [
+    3.0,
+    2.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "village_shrine_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_VillageShrine_256"
+  },
+  {
+   "name": "ENV_AlbaHearth_256",
+   "category": "interior",
+   "canvas_px": [
+    832,
+    768
+   ],
+   "world_units": [
+    3.25,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "alba_hearth_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AlbaHearth_256"
+  },
+  {
+   "name": "ENV_AlbaTable_256",
+   "category": "interior",
+   "canvas_px": [
+    832,
+    640
+   ],
+   "world_units": [
+    3.25,
+    2.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "alba_table_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AlbaTable_256"
+  },
+  {
+   "name": "ENV_AlbaBed_256",
+   "category": "interior",
+   "canvas_px": [
+    832,
+    640
+   ],
+   "world_units": [
+    3.25,
+    2.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "alba_bed_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AlbaBed_256"
+  },
+  {
+   "name": "ENV_AlbaShelves_256",
+   "category": "interior",
+   "canvas_px": [
+    640,
+    896
+   ],
+   "world_units": [
+    2.5,
+    3.5
+   ],
+   "pivot": [
+    0.5,
+    0.02
+   ],
+   "legacy_subject": "alba_shelves_hd",
+   "status": "candidate",
+   "resources_key": "Production256/ENV_AlbaShelves_256"
+  },
+  {
+   "name": "TIL_Grass_256",
+   "category": "tile",
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_units": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "legacy_subject": "tile_hd_grass_a",
+   "status": "candidate",
+   "resources_key": "Production256/TIL_Grass_256"
+  },
+  {
+   "name": "TIL_DirtRoad_256",
+   "category": "tile",
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_units": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "legacy_subject": "tile_hd_dirt_a",
+   "status": "candidate",
+   "resources_key": "Production256/TIL_DirtRoad_256"
+  },
+  {
+   "name": "TIL_MarblePlaza_256",
+   "category": "tile",
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_units": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "legacy_subject": "tile_hd_marble_plaza_a",
+   "status": "candidate",
+   "resources_key": "Production256/TIL_MarblePlaza_256"
+  },
+  {
+   "name": "TIL_Floorboards_256",
+   "category": "tile",
+   "canvas_px": [
+    512,
+    256
+   ],
+   "world_units": [
+    2.0,
+    1.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "legacy_subject": "tile_hd_floorboards",
+   "status": "candidate",
+   "resources_key": "Production256/TIL_Floorboards_256"
+  },
+  {
+   "name": "CHAR_Nia_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    3584,
+    6144
+   ],
+   "world_units": [
+    14.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "nia",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Nia_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "act"
+   ],
+   "declared_world_height_units": 1.125
+  },
+  {
+   "name": "CHAR_Maren_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    3584,
+    6144
+   ],
+   "world_units": [
+    14.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "maren",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Maren_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "act"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "CHAR_Alba_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    3584,
+    6144
+   ],
+   "world_units": [
+    14.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "alba",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Alba_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "act"
+   ],
+   "declared_world_height_units": 1.3125
+  },
+  {
+   "name": "CHAR_EnemyFrontline_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_frontline",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemyFrontline_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "VFX_EnemyFrontlineFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_frontline",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemyFrontlineFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "CHAR_EnemyRusher_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_rusher",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemyRusher_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "VFX_EnemyRusherFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_rusher",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemyRusherFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "CHAR_EnemyShield_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_shield",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemyShield_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.5
+  },
+  {
+   "name": "VFX_EnemyShieldFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_shield",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemyShieldFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.5
+  },
+  {
+   "name": "CHAR_EnemySwarm_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_swarm",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemySwarm_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 0.9375
+  },
+  {
+   "name": "VFX_EnemySwarmFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_swarm",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemySwarmFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 0.9375
+  },
+  {
+   "name": "CHAR_EnemyCaster_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_caster",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemyCaster_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "VFX_EnemyCasterFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_caster",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemyCasterFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.4375
+  },
+  {
+   "name": "CHAR_EnemyBruiser_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_bruiser",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_EnemyBruiser_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.5625
+  },
+  {
+   "name": "VFX_EnemyBruiserFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "enemy_bruiser",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_EnemyBruiserFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.5625
+  },
+  {
+   "name": "CHAR_BossRemnant_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "boss_remnant",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_BossRemnant_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.75
+  },
+  {
+   "name": "VFX_BossRemnantFx_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    4608,
+    6144
+   ],
+   "world_units": [
+    18.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "boss_remnant",
+   "status": "candidate",
+   "resources_key": "Production256/VFX_BossRemnantFx_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3",
+    "attack",
+    "hurt",
+    "death"
+   ],
+   "declared_world_height_units": 1.75
+  },
+  {
+   "name": "CHAR_ElyraCHoodOff_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    3072,
+    6144
+   ],
+   "world_units": [
+    12.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "elyra_c_hood_off",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_ElyraCHoodOff_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3"
+   ],
+   "declared_world_height_units": 1.375,
+   "note": "Elyra C hood-off approved identity (Neonyne 2026-12-26); candidate, independent QC/playtest/device owed; magenta/purple palette fails tracked in validate_ch1_art256."
+  },
+  {
+   "name": "CRY_ElyraWhiteShards_Sheet_256",
+   "category": "cast256-candidate",
+   "canvas_px": [
+    3072,
+    6144
+   ],
+   "world_units": [
+    12.0,
+    3.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "elyra_white_shards",
+   "status": "candidate",
+   "resources_key": "Production256/CRY_ElyraWhiteShards_Sheet_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+   ],
+   "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3"
+   ],
+   "declared_world_height_units": 1.375,
+   "note": "White crystal shards separate layer (canon s26); candidate, independent QC/playtest/device owed."
+  },
+  {
+   "name": "CHAR_Nia_Sheet_P0_256",
+   "category": "cast256-split-candidate",
+   "canvas_px": [
+    3072,
+    3072
+   ],
+   "world_units": [
+    12.0,
+    12.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "CHAR_Nia_Sheet_256",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Nia_Sheet_P0_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "split_of": "CHAR_Nia_Sheet_256",
+   "split_part": 0,
+   "split_cols": 7,
+   "note": "Row-major cell repack, <=3072px both axes so Android import keeps 256 PPU; loader ProductionArt split path. Source sheet retained until delete gate."
+  },
+  {
+   "name": "CHAR_Nia_Sheet_P1_256",
+   "category": "cast256-split-candidate",
+   "canvas_px": [
+    3072,
+    3072
+   ],
+   "world_units": [
+    12.0,
+    12.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "CHAR_Nia_Sheet_256",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Nia_Sheet_P1_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "split_of": "CHAR_Nia_Sheet_256",
+   "split_part": 1,
+   "split_cols": 7,
+   "note": "Row-major cell repack, <=3072px both axes so Android import keeps 256 PPU; loader ProductionArt split path. Source sheet retained until delete gate."
+  },
+  {
+   "name": "CHAR_Nia_Sheet_P2_256",
+   "category": "cast256-split-candidate",
+   "canvas_px": [
+    3072,
+    1536
+   ],
+   "world_units": [
+    12.0,
+    6.0
+   ],
+   "pivot": [
+    0.5,
+    0.1667
+   ],
+   "legacy_subject": "CHAR_Nia_Sheet_256",
+   "status": "candidate",
+   "resources_key": "Production256/CHAR_Nia_Sheet_P2_256",
+   "cell_px": [
+    512,
+    768
+   ],
+   "split_of": "CHAR_Nia_Sheet_256",
+   "split_part": 2,
+   "split_cols": 7,
+   "note": "Row-major cell repack, <=3072px both axes so Android import keeps 256 PPU; loader ProductionArt split path. Source sheet retained until delete gate."
+  }
+ ]
+}

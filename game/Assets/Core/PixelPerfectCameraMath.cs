@@ -43,14 +43,19 @@ namespace Eclipsia.Core
         public float ScreenPixelsPerUnit;   // screenHeight / (2 * ortho)
         public float TexelScreenPixels;     // 48-tier: integer when IsIntegerScale
         public float HdTexelScreenPixels;   // HD 128 tier: never integer on a phone (see above)
+        public float WorldTexelScreenPixels;// 256 production tier: sub-screen-px on phones,
+                                            // snapped fallback is its normal mode (ArtSpec)
         public float OrthoDeviationFraction;// ortho / targetOrtho - 1
         public float SnapGridUnits;         // world units per screen pixel = 1 / S
     }
 
     public static class PixelPerfectCameraMath
     {
-        public const int BasePpu = 48;              // ElyraMetrics.PixelsPerUnit tier
-        public const int HdPpu = 128;               // declared HD props only (doc 04 section 6)
+        public const int BasePpu = ArtSpec.LegacyBasePpu; // ElyraMetrics tier (legacy wired)
+        public const int HdPpu = ArtSpec.LegacyHdPpu;     // declared HD props (legacy wired)
+        public const int WorldPpu = ArtSpec.WorldPpu;     // 256 new production; camera still
+                                                          // grids to legacy base until the
+                                                          // character family migrates
         public const int CommonIntegerPixelsPerUnit = 384; // lcm(48,128): both tiers integer
         public const float MaxShrinkFraction = 0.10f;
         public const float MaxGrowFraction = 0.15f;
@@ -115,6 +120,7 @@ namespace Eclipsia.Core
                 ScreenPixelsPerUnit = screenPixelsPerUnit,
                 TexelScreenPixels = screenPixelsPerUnit / basePpu,
                 HdTexelScreenPixels = screenPixelsPerUnit / HdPpu,
+                WorldTexelScreenPixels = screenPixelsPerUnit / WorldPpu,
                 OrthoDeviationFraction = ortho / targetOrtho - 1f,
                 SnapGridUnits = screenPixelsPerUnit > 0f ? 1f / screenPixelsPerUnit : 1f / basePpu,
             };

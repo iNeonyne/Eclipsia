@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using Eclipsia.Core;
 using Eclipsia.Core.Combat;
 using Eclipsia.Data;
 using Eclipsia.Core.Difficulty;
 using Eclipsia.Core.Save;
 using Eclipsia.Core.Streaming;
+using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Combat;
 using Eclipsia.Gameplay.Content;
 using Eclipsia.Gameplay.Dialogue;
@@ -35,10 +37,14 @@ namespace Eclipsia.Tests
         [Test] public void IntegratorWiring() { AssertPass(IntegratorSelfTests.RunAll()); }
         [Test] public void DifficultyPresets() { AssertPass(DifficultySelfTests.RunAll()); }
         [Test] public void Chapter1Slice() { AssertPass(Chapter1SelfTests.RunAll()); }
+        [Test] public void WorldTextCatalog() { AssertPass(WorldTextSelfTests.RunAll()); }
         [Test] public void Dialogue() { AssertPass(DialogueSelfTests.RunAll()); }
         [Test] public void DifficultyChapterWiring() { AssertPass(DifficultyChapterWiringSelfTests.RunAll()); }
         [Test] public void WestMap() { AssertPass(WestMapSelfTests.RunAll()); }
-        [Test] public void PlaceholderVisuals() { AssertPass(PlaceholderVisualSelfTests.RunAll()); }
+        [Test] public void ArtSpec256() { AssertPass(ArtSpecSelfTests.RunAll()); }
+        [Test] public void Cast256() { AssertPass(Cast256SelfTests.RunAll()); }
+        [Test] public void VisualKeys() { AssertPass(VisualKeySelfTests.RunAll()); }
+        [Test] public void GroundField() { AssertPass(GroundFieldSelfTests.RunAll()); }
 
         private static void AssertPass(List<string> failures)
         {

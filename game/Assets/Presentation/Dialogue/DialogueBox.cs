@@ -1,4 +1,4 @@
-// Eclipsia placeholder dialogue box (Chapter 1 format ticket).
+// Eclipsia candidate dialogue box (Chapter 1; IMGUI view, production UI textures).
 // IMGUI like TouchHud (Presentation has no uGUI reference yet);
 // migrating to uGUI later replaces only this view. DialogueSession
 // owns lines/choices/seen-state; this box only displays + reports
@@ -36,6 +36,9 @@ namespace Eclipsia.Presentation.Dialogue
         private float _styledScale = -1f;
         private string _shownLineId = "";
         private float _lineStartedAt;
+        private bool _backlogOpen;
+        private bool _autoAdvance;
+        private float _autoAdvanceAt = -1f;
 
         public bool IsOpen
         {
@@ -51,10 +54,25 @@ namespace Eclipsia.Presentation.Dialogue
 
         private void Update()
         {
-            if (!IsOpen) return;
+            if (!IsOpen) { _backlogOpen = false; return; }
             TrackLine();
             PollKeyboard();
             PollPointer();
+            // Auto-advance (icon_auto toggle): a fully-shown line
+            // advances after a reading beat; choices never auto-pick,
+            // backlog pauses auto so reading history is safe.
+            if (_autoAdvance && !_backlogOpen
+                && !_session.AwaitingChoice && LineFullyShown)
+            {
+                if (_autoAdvanceAt < 0f)
+                    _autoAdvanceAt = Time.unscaledTime + 1.4f;
+                else if (Time.unscaledTime >= _autoAdvanceAt)
+                {
+                    _autoAdvanceAt = -1f;
+                    AdvanceOrComplete();
+                }
+            }
+            else _autoAdvanceAt = -1f;
         }
 
         private void TrackLine()
@@ -65,6 +83,26 @@ namespace Eclipsia.Presentation.Dialogue
             {
                 _shownLineId = id;
                 _lineStartedAt = Time.unscaledTime;
+                // Story-line cue (registry H-08 trigger: "Dual
+                // Blades assembly", visual twin "shards divide into
+                // two blade lines" = this stage line). Existing
+                // dialogue event, not a new gameplay event; priority
+                // so it ducks music like the resonance cue before it.
+                // Skipping the scene never reaches the line, so it
+                // correctly stays silent.
+                if (id == "ch1_sanc_009")
+                    ProductionAudio.Play(
+                        "sfx_dual_blades_assembly", 0.8f, true);
+                // Same pattern: registry H-08 trigger "cleanse/
+                // secured steady tone", visual twin "secured steady
+                // light" = boss-outro stage line "the shrine light
+                // steadies, and stays". Distinct from
+                // sfx_sanctuary_secured (sanctuary-rest cue in the
+                // bootstrap), so no double cue; skipping the outro
+                // keeps it silent.
+                else if (id == "ch1_boss_006")
+                    ProductionAudio.Play(
+                        "sfx_sanctuary_cleanse", 0.7f, true);
             }
         }
 
@@ -100,6 +138,9 @@ namespace Eclipsia.Presentation.Dialogue
             if (_session.AwaitingChoice) return;
             if (!LineFullyShown)
             {
+                // Tap-to-complete is a UI tap (registry H-01), not a
+                // dialogue advance: distinct, quieter cue.
+                ProductionAudio.Play("sfx_ui_tap", 0.4f);
                 _lineStartedAt = Time.unscaledTime - 10f;
                 return;
             }
@@ -112,6 +153,26 @@ namespace Eclipsia.Presentation.Dialogue
         {
             Keyboard kb = Keyboard.current;
             if (kb == null) return;
+            if (kb.bKey.wasPressedThisFrame)
+            {
+                _backlogOpen = !_backlogOpen;
+                ProductionAudio.Play("sfx_ui_tap", 0.4f);
+                return;
+            }
+            if (kb.aKey.wasPressedThisFrame)
+            {
+                _autoAdvance = !_autoAdvance;
+                ProductionAudio.Play("sfx_ui_tap", 0.4f);
+                return;
+            }
+            if (_backlogOpen)
+            {
+                if (kb.escapeKey.wasPressedThisFrame
+                    || kb.spaceKey.wasPressedThisFrame
+                    || kb.enterKey.wasPressedThisFrame)
+                    _backlogOpen = false;
+                return;
+            }
             if (kb.escapeKey.wasPressedThisFrame)
             {
                 ProductionAudio.Play("sfx_ui_skip", 0.6f);
@@ -158,6 +219,23 @@ namespace Eclipsia.Presentation.Dialogue
             if (tap == null) return;
 
             Rect box = BoxRect();
+            if (_backlogOpen)
+            {
+                _backlogOpen = false;
+                return;
+            }
+            if (BacklogRect(box).Contains(tap.Value))
+            {
+                _backlogOpen = true;
+                ProductionAudio.Play("sfx_ui_tap", 0.4f);
+                return;
+            }
+            if (AutoRect(box).Contains(tap.Value))
+            {
+                _autoAdvance = !_autoAdvance;
+                ProductionAudio.Play("sfx_ui_tap", 0.4f);
+                return;
+            }
             if (SkipRect(box).Contains(tap.Value))
             {
                 ProductionAudio.Play("sfx_ui_skip", 0.6f);
@@ -204,6 +282,20 @@ namespace Eclipsia.Presentation.Dialogue
         {
             float s = Scale;
             return new Rect(box.xMax - 132f * s, box.y + 14f * s,
+                118f * s, 52f * s);
+        }
+
+        private Rect BacklogRect(Rect box)
+        {
+            float s = Scale;
+            return new Rect(box.xMax - 262f * s, box.y + 14f * s,
+                118f * s, 52f * s);
+        }
+
+        private Rect AutoRect(Rect box)
+        {
+            float s = Scale;
+            return new Rect(box.xMax - 392f * s, box.y + 14f * s,
                 118f * s, 52f * s);
         }
 
@@ -270,17 +362,13 @@ namespace Eclipsia.Presentation.Dialogue
                     line.SpeakerName, _plateStyle);
             }
 
-            Rect skip = SkipRect(box);
-            DrawRect(skip, WithAlpha(Ink, 0.85f));
-            Texture2D skipIcon = ProductionArt.UiTexture("icon_skip");
-            if (skipIcon != null)
-            {
-                GUI.color = Color.white;
-                GUI.DrawTexture(new Rect(skip.x + 6f * s,
-                    skip.y + 6f * s, 40f * s, 40f * s), skipIcon);
-            }
-            GUI.color = WithAlpha(Pale, 1f);
-            GUI.Label(skip, "Skip >>", _hintStyle);
+            DrawDialogueButton(SkipRect(box), "icon_skip",
+                "Skip >>", s);
+            DrawDialogueButton(BacklogRect(box), "icon_backlog",
+                "Log", s);
+            DrawDialogueButton(AutoRect(box), "icon_auto",
+                _autoAdvance ? "Auto ON" : "Auto", s);
+            if (_backlogOpen) DrawBacklog(s);
 
             var body = new Rect(box.x + 36f * s, box.y + 74f * s,
                 box.width - 72f * s, box.height - 116f * s);
@@ -337,6 +425,72 @@ namespace Eclipsia.Presentation.Dialogue
             GUI.depth = previousDepth;
         }
 
+        private void DrawDialogueButton(Rect rect, string iconName,
+            string label, float s)
+        {
+            Texture2D plate = ProductionArt.UiTexture(
+                "menu_button_plate");
+            if (plate != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(rect, plate);
+            }
+            else DrawRect(rect, WithAlpha(Ink, 0.85f));
+            Texture2D icon = ProductionArt.UiTexture(iconName);
+            if (icon != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(new Rect(rect.x + 6f * s,
+                    rect.y + 6f * s, 40f * s, 40f * s), icon);
+            }
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(new Rect(rect.x + 44f * s, rect.y,
+                rect.width - 44f * s, rect.height),
+                label, _hintStyle);
+        }
+
+        private void DrawBacklog(float s)
+        {
+            float w = Mathf.Min(Screen.width * 0.72f, 1100f * s);
+            float h = Mathf.Min(Screen.height * 0.78f, 640f * s);
+            var panel = new Rect((Screen.width - w) * 0.5f,
+                (Screen.height - h) * 0.5f, w, h);
+            Texture2D tex = ProductionArt.UiTexture(
+                "dialogue_backlog_panel");
+            if (tex != null)
+            {
+                GUI.color = Color.white;
+                GUI.DrawTexture(panel, tex);
+            }
+            else DrawRect(panel, WithAlpha(Panel, 0.97f));
+            GUI.color = WithAlpha(Pale, 1f);
+            GUI.Label(new Rect(panel.x + 36f * s,
+                panel.y + 20f * s, panel.width - 72f * s,
+                40f * s), "Backlog  (tap / B to close)",
+                _plateStyle);
+            // Most recent lines that fit; stage lines italic-muted
+            // via the stage style, speakers named (never colour
+            // alone).
+            var lines = _session.Backlog;
+            float lineH = 58f * s;
+            int fit = Mathf.Max(1, Mathf.FloorToInt(
+                (panel.height - 110f * s) / lineH));
+            int start = Mathf.Max(0, lines.Count - fit);
+            float y = panel.y + 76f * s;
+            for (int i = start; i < lines.Count; i++)
+            {
+                DialogueLine l = lines[i];
+                string text = l.IsStage ? l.Text
+                    : l.SpeakerName + ":  " + l.Text;
+                GUI.color = WithAlpha(
+                    l.IsStage ? Muted : Pale, 1f);
+                GUI.Label(new Rect(panel.x + 36f * s, y,
+                    panel.width - 72f * s, lineH), text,
+                    _bodyStyle);
+                y += lineH;
+            }
+        }
+
         private void DrawRect(Rect rect, Color color)
         {
             GUI.color = color;
@@ -358,17 +512,21 @@ namespace Eclipsia.Presentation.Dialogue
                 _white.Apply(false, true);
                 _white.hideFlags = HideFlags.HideAndDontSave;
             }
-            float s = Scale;
+            // TextScale multiplies every base size; bases are
+            // >=31 ref-px so default 1.0 meets the 14dp floor
+            // (hint was 22 = 10dp, audit FAIL). Cache key folds
+            // the scale in so changing it restyles immediately.
+            float s = Scale * TextScale.Current;
             if (_bodyStyle == null || Mathf.Abs(s - _styledScale) > 0.01f)
             {
                 _styledScale = s;
                 _bodyStyle = MakeStyle(34f * s, FontStyle.Normal);
                 _stageStyle = MakeStyle(32f * s, FontStyle.Italic);
-                _plateStyle = MakeStyle(28f * s, FontStyle.Bold);
+                _plateStyle = MakeStyle(31f * s, FontStyle.Bold);
                 _plateStyle.alignment = TextAnchor.MiddleLeft;
-                _choiceStyle = MakeStyle(30f * s, FontStyle.Bold);
+                _choiceStyle = MakeStyle(32f * s, FontStyle.Bold);
                 _choiceStyle.alignment = TextAnchor.MiddleCenter;
-                _hintStyle = MakeStyle(22f * s, FontStyle.Bold);
+                _hintStyle = MakeStyle(31f * s, FontStyle.Bold);
                 _hintStyle.alignment = TextAnchor.MiddleCenter;
             }
         }

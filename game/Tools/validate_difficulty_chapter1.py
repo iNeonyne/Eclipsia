@@ -5,7 +5,7 @@ fairness caps out of Assets/Core/Difficulty/DifficultyPresets.cs and the
 objective steps out of Assets/Gameplay/Content/Chapter1Slice.cs, then
 recomputes the invariants in Python so a C#-side edit that breaks
 fairness (one-shot, sub-floor telegraph, moved caps) or chain order
-(sanctuary -> Dawnbrand -> remnant boss, placeholder-only dialogue)
+(sanctuary -> Dawnbrand -> remnant boss, dialogue-label IDs)
 fails here even before the C# self-tests run.
 
 Usage: python3 validate_difficulty_chapter1.py
@@ -35,7 +35,8 @@ WINDUP_FLOOR = {"Light": 0.45, "Standard": 0.60, "Heavy": 0.85,
                 "Signature": 1.05}
 EXPECTED_CHAIN = ["ch1_awakening", "ch1_sanctuary_nia_maren",
                   "ch1_dawnbrand_unlock", "ch1_causeway",
-                  "ch1_remnant_boss", "ch1_slice_complete"]
+                  "ch1_remnant_boss", "ch1_briarford_meal",
+                  "ch1_chapter_close", "ch1_slice_complete"]
 
 
 def parse_presets(text: str) -> dict:
@@ -75,13 +76,25 @@ def parse_caps(text: str) -> dict:
 
 
 def parse_chain(text: str) -> list:
-    """Step IDs + dialogue labels in authored order."""
+    """Step IDs + dialogue labels in authored order.
+
+    Scoped to the Steps array: step-id constants declared above it
+    (MealStepId etc.) are not chain order, and the closing steps
+    reference those constants, so resolve them from their
+    declarations before scanning the array body.
+    """
+    consts = dict(re.findall(
+        r'const string (\w+StepId) = "(ch1_[a-z_]+)"', text))
+    body = text.split("public static readonly Chapter1Step[] Steps", 1)[-1]
+    body = body.split("};", 1)[0]
+    for name, value in consts.items():
+        body = body.replace(name, f'"{value}"')
     steps = []
-    for m in re.finditer(r'"(ch1_[a-z_]+)"', text):
+    for m in re.finditer(r'"(ch1_[a-z_]+)"', body):
         step_id = m.group(1)
         if step_id not in [s["id"] for s in steps]:
             steps.append({"id": step_id})
-    labels = re.findall(r'"(placeholder:ch1_[a-z_]+)"', text)
+    labels = re.findall(r'"(dialogue:ch1_[a-z_]+)"', body)
     for step, label in zip(steps, labels):
         step["dialogue"] = label
     return steps
@@ -138,11 +151,11 @@ def validate_chain(steps: list) -> Reporter:
     r = Reporter("chapter 1 objective chain")
     ids = [s["id"] for s in steps]
     r.check("chain order awakening -> sanctuary -> Dawnbrand -> "
-            "causeway -> remnant boss -> complete",
+            "causeway -> remnant boss -> meal -> close -> complete",
             ids == EXPECTED_CHAIN, f"found={ids}")
-    r.check("every step dialogue is a placeholder label",
+    r.check("every step dialogue is a dialogue:ch1_* label",
             len(steps) == len(EXPECTED_CHAIN)
-            and all(s.get("dialogue", "").startswith("placeholder:")
+            and all(s.get("dialogue", "").startswith("dialogue:")
                     for s in steps))
     return r
 

@@ -116,7 +116,7 @@ namespace Eclipsia.Data
             Prop(level, "stairs_clear_side_w", -0.6f, 18f, 0.6f, 4f, 0, true, true, 1.6f, "wall");
             Prop(level, "stairs_clear_side_e", 2.4f, 18f, 0.6f, 4f, 0, true, true, 1.6f, "wall");
 
-            // ---- Clearing arena: corrupted battlefield remnant placeholder ----
+            // ---- Clearing arena: corrupted battlefield remnant (candidate boss) ----
             Prop(level, "remnant_boss", -1f, 29.5f, 2f, 2f, 2, true, true, 3.2f, "boss"); // home (0,30.5): stair-crest read, QC-04
             Prop(level, "clear_pillar_sw", -6f, 24f, 0.8f, 0.8f, 2, true, true, 3.0f, "column");
             Prop(level, "clear_pillar_se", 5.2f, 24f, 0.8f, 0.8f, 2, true, true, 3.0f, "column");

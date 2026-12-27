@@ -150,7 +150,7 @@ def main() -> int:
     check("builder sorts wall segments by segment centre",
           "SortingOrder(ground, prop.Band)" in builder)
     elyra = (ROOT / "Assets/Presentation/"
-             "ElyraPlaceholderSprite.cs").read_text()
+             "ElyraSprite.cs").read_text()
     check("Elyra sprite sorts with her height band (not 0)",
           elyra.count("_controller.HeightUnits) + 2") == 2
           and "GroundPosition, 0f" not in elyra)

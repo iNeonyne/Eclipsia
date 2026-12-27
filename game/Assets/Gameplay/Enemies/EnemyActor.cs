@@ -55,6 +55,10 @@ namespace Eclipsia.Gameplay.Enemies
                 EnemyPricing.AffinitiesFor(Brain.Role));
         }
 
+        /// <summary>Channel interrupts landed on this actor (monotonic;
+        /// presentation polls the edge for the stagger-break cue).</summary>
+        public int Interrupts { get; private set; }
+
         /// <summary>
         /// Landed-hit hook from the attack verb: interrupt points / aggro
         /// via the brain, death cleanup exactly once. Reward payment is
@@ -67,8 +71,9 @@ namespace Eclipsia.Gameplay.Enemies
                 Brain.Kill();
                 return;
             }
-            if (outcome.Kind == HitOutcomeKind.Applied)
-                Brain.OnHit();
+            if (outcome.Kind == HitOutcomeKind.Applied
+                && Brain.OnHit())
+                Interrupts++; // channel broken (stagger-break cue)
         }
 
         /// <summary>Cinder knockback: displacement only; collision stays movement code's job.</summary>

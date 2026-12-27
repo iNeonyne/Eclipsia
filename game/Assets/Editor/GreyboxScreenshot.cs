@@ -13,7 +13,7 @@ using UnityEngine;
 namespace Eclipsia.Editor
 {
     /// <summary>
-    /// Headless greybox screenshot proof (placeholder art, not production).
+    /// Headless screenshot proof (candidate art, not final).
     /// Batchmode usage (needs a display/Xvfb, not -nographics):
     ///   Unity -batchmode -quit -projectPath . \
     ///     -executeMethod Eclipsia.Editor.GreyboxScreenshot.CaptureGate1A \
@@ -84,6 +84,13 @@ namespace Eclipsia.Editor
                     // Sanctuary: Elyra beside Nia/Maren HD cast.
                     FrameHdProps(new Vec2(13f, 9f),
                         new Vec2(5f, 14.5f));
+                else if (ArgValue("-screenshotFocus") == "meet")
+                    // Road meet staging: Elyra on the approach road
+                    // south of the sanctuary stairs, Nia/Maren at
+                    // their road anchors (Chapter1Staging), not on
+                    // the sanctuary terrace.
+                    FrameHdProps(new Vec2(11f, 4f),
+                        new Vec2(6.8f, 10.3f));
                 else if (ArgValue("-screenshotFocus") == "enemies")
                     // Crater/approach enemy pack HD views.
                     FrameHdProps(new Vec2(7f, 0f),
@@ -96,6 +103,20 @@ namespace Eclipsia.Editor
                         new Vec2(69.75f, 2.8f));
                 else
                     StageFinalAssetProof();
+
+                // Companion views sync + static marker hide run in
+                // Update in play mode; edit-mode capture invokes
+                // them once here so the shot shows Nia/Maren exactly
+                // once, at their staged positions.
+                FieldInfo hideTimer = bootstrap.GetType().GetField(
+                    "_staticMarkerHideTimer",
+                    BindingFlags.Instance | BindingFlags.NonPublic);
+                MethodInfo syncCompanions = bootstrap.GetType()
+                    .GetMethod("SyncCompanions",
+                        BindingFlags.Instance | BindingFlags.NonPublic);
+                if (hideTimer != null) hideTimer.SetValue(bootstrap, 0f);
+                if (syncCompanions != null)
+                    syncCompanions.Invoke(bootstrap, null);
 
                 // Depth layers re-anchor to the framed camera
                 // (edit-mode capture never runs LateUpdate).

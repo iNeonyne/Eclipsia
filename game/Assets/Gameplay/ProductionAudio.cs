@@ -9,12 +9,19 @@ namespace Eclipsia.Gameplay
     /// Docs/CH1-AUDIO-AUDIT.md). No voice acting; dialogue is text.
     ///
     /// - Pooled one-shots: 12 voices, round-robin. Non-priority cues
-    ///   use voices 0..8; priority cues (telegraphs, player hurt,
-    ///   death, resonance) may also use reserved voices 9..11, so a
-    ///   footstep/UI flood can never steal a telegraph voice.
+    ///   use voices 0..8 only; priority cues (telegraphs, player
+    ///   hurt, death, resonance) use reserved voices 9..11 only, so
+    ///   a footstep/UI flood can never steal or cut a telegraph, and
+    ///   a 4th simultaneous priority cue steals the oldest priority
+    ///   voice, never a normal one. Same-key retriggers inside
+    ///   45 ms (30 ms priority) are dropped so stacked hits cannot
+    ///   sum into clipping; distinct telegraphs are unaffected.
     /// - Music: two looping sources crossfaded over one bar
     ///   (72 BPM = 3.333 s, registry crossfade rule); same-key
-    ///   PlayMusic is a no-op, never a restart.
+    ///   PlayMusic is a no-op, never a restart. Combat stem layers
+    ///   over explore via SetCombatLayer (sample-synced to the
+    ///   active stem, 1-bar fade in, slower fade out; auto-off on
+    ///   any non-explore stem). Caller owns aggro hysteresis.
     /// - Ambience: one looping source, 2 s crossfade on change.
     /// - Ducking: priority SFX duck music+ambience to 35% for the
     ///   cue length (max 2.5 s); open dialogue ducks to 55%
@@ -24,8 +31,12 @@ namespace Eclipsia.Gameplay
     ///   volume cap 0.9, music base 0.45, priority ducking. A true
     ///   DSP limiter (AudioMixer compressor) is a later mix-pass
     ///   item, not claimed here.
-    /// - Volumes are perceptual (squared) 0..1 sliders for a future
-    ///   settings screen; no settings UI exists yet.
+    /// - Volumes: master/music/SFX/ambience groups, perceptual
+    ///   (squared) 0..1, persisted in PlayerPrefs and driven by the
+    ///   pause/sanctuary menu Audio page. No AudioMixer asset: these
+    ///   group gains ARE the mixer (music/ambience sources ride them
+    ///   every frame in Update, one-shots bake them at Play time).
+    ///   Master multiplies every group, so 0 master = silence.
     /// Clips load from Resources/Production/Audio (byte copies of
     /// Assets/Audio candidates, checked by Tools/validate_audio.py).
     /// Missing clip = LogError once, no placeholder beep. Created by
@@ -46,21 +57,116 @@ namespace Eclipsia.Gameplay
         private readonly Dictionary<string, AudioClip> _clips =
             new Dictionary<string, AudioClip>();
         private AudioSource _musicA, _musicB, _ambienceA, _ambienceB;
+        private AudioSource _combatLayer;
+        private float _combatTarget;       // 0..1 requested intensity
+        private float _combatLevel;        // 0..1 current layer gain
         private bool _ambienceOnA = true;
         private bool _musicOnA = true;
         private float _musicFade;          // 0..1 progress to active
         private float _musicFadeSeconds = BarSeconds;
         private float _ambienceFade = 1f;
-        private string _ambienceFromKey = "";
-        private int _next, _nextPriority;
+        private int _next;
+        private int _nextPriority = Voices - ReservedVoices;
+        private readonly Dictionary<string, float> _lastPlay =
+            new Dictionary<string, float>();
+        private readonly Dictionary<string, int> _variantCursors =
+            new Dictionary<string, int>();
         private float _duckUntil;
         private bool _dialogueDuck;
         private string _musicKey = "";
         private string _ambienceKey = "";
 
-        public static float MusicVolume = 1f;
-        public static float SfxVolume = 1f;
-        public static float AmbienceVolume = 1f;
+        // Persisted volume groups (pause-menu Audio page).
+        // Setters clamp + stage PlayerPrefs; SaveVolumes flushes
+        // (slider drag must not hit disk every frame).
+        private const string MasterKey = "eclipsia.audio.master";
+        private const string MusicKey = "eclipsia.audio.music";
+        private const string SfxKey = "eclipsia.audio.sfx";
+        private const string AmbienceKey = "eclipsia.audio.ambience";
+        private static bool _volumesLoaded;
+        private static float _masterVolume = 1f;
+        private static float _musicVolume = 1f;
+        private static float _sfxVolume = 1f;
+        private static float _ambienceVolume = 1f;
+
+        private static void LoadVolumes()
+        {
+            if (_volumesLoaded) return;
+            _volumesLoaded = true;
+            _masterVolume = ClampVolume(
+                PlayerPrefs.GetFloat(MasterKey, 1f));
+            _musicVolume = ClampVolume(
+                PlayerPrefs.GetFloat(MusicKey, 1f));
+            _sfxVolume = ClampVolume(
+                PlayerPrefs.GetFloat(SfxKey, 1f));
+            _ambienceVolume = ClampVolume(
+                PlayerPrefs.GetFloat(AmbienceKey, 1f));
+        }
+
+        public static float ClampVolume(float v)
+        {
+            return float.IsNaN(v) ? 1f : Mathf.Clamp01(v);
+        }
+
+        /// <summary>Perceptual group gain under master:
+        /// master^2 * group^2. 0 master or 0 group = silence,
+        /// 1/1 = unity. Pure; unit-checkable without a scene.</summary>
+        public static float EffectiveGain(float master, float group)
+        {
+            return Perceptual(master) * Perceptual(group);
+        }
+
+        public static float MasterVolume
+        {
+            get { LoadVolumes(); return _masterVolume; }
+            set
+            {
+                LoadVolumes();
+                _masterVolume = ClampVolume(value);
+                PlayerPrefs.SetFloat(MasterKey, _masterVolume);
+            }
+        }
+
+        public static float MusicVolume
+        {
+            get { LoadVolumes(); return _musicVolume; }
+            set
+            {
+                LoadVolumes();
+                _musicVolume = ClampVolume(value);
+                PlayerPrefs.SetFloat(MusicKey, _musicVolume);
+            }
+        }
+
+        public static float SfxVolume
+        {
+            get { LoadVolumes(); return _sfxVolume; }
+            set
+            {
+                LoadVolumes();
+                _sfxVolume = ClampVolume(value);
+                PlayerPrefs.SetFloat(SfxKey, _sfxVolume);
+            }
+        }
+
+        public static float AmbienceVolume
+        {
+            get { LoadVolumes(); return _ambienceVolume; }
+            set
+            {
+                LoadVolumes();
+                _ambienceVolume = ClampVolume(value);
+                PlayerPrefs.SetFloat(AmbienceKey, _ambienceVolume);
+            }
+        }
+
+        /// <summary>Flush staged volume prefs to disk. Pause menu
+        /// calls this on slider release and on close.</summary>
+        public static void SaveVolumes()
+        {
+            LoadVolumes();
+            PlayerPrefs.Save();
+        }
         public static string CurrentMusicKey
         {
             get { return _instance != null ? _instance._musicKey : ""; }
@@ -82,10 +188,12 @@ namespace Eclipsia.Gameplay
 
         private void Build()
         {
+            LoadVolumes();
             for (int i = 0; i < Voices; i++)
                 _pool[i] = MakeSource(false);
             _musicA = MakeSource(true);
             _musicB = MakeSource(true);
+            _combatLayer = MakeSource(true);
             _ambienceA = MakeSource(true);
             _ambienceB = MakeSource(true);
         }
@@ -113,20 +221,33 @@ namespace Eclipsia.Gameplay
         }
 
         /// <summary>Pooled one-shot. priority=true ducks music and
-        /// may use reserved voices. pitchJitter is +/- fraction.</summary>
+        /// uses a reserved voice. pitchJitter is +/- fraction.
+        /// pan -1..1 (clamped +/-0.7 so a telegraph never vanishes
+        /// in one earbud); callers with a direction should pass the
+        /// sign of (source - player) x. Same-key retriggers inside
+        /// the cooldown are dropped (anti-stack/clipping).</summary>
         public static void Play(string key, float volume = 0.8f,
                                 bool priority = false,
-                                float pitchJitter = 0f)
+                                float pitchJitter = 0f,
+                                float pan = 0f)
         {
             if (_instance == null) return; // edit-mode capture: silent
+            float now = Time.unscaledTime;
+            float last;
+            if (_instance._lastPlay.TryGetValue(key, out last)
+                && now - last < (priority ? 0.03f : 0.045f))
+                return;
             AudioClip clip = _instance.Clip(key);
             if (clip == null) return;
+            _instance._lastPlay[key] = now;
             AudioSource voice;
             if (priority)
             {
                 voice = _instance._pool[_instance._nextPriority];
-                _instance._nextPriority =
-                    (_instance._nextPriority + 1) % Voices;
+                _instance._nextPriority = Voices - ReservedVoices
+                    + (_instance._nextPriority
+                       - (Voices - ReservedVoices) + 1)
+                      % ReservedVoices;
             }
             else
             {
@@ -138,26 +259,69 @@ namespace Eclipsia.Gameplay
             voice.clip = clip;
             voice.pitch = pitchJitter > 0f
                 ? 1f + Random.Range(-pitchJitter, pitchJitter) : 1f;
+            voice.panStereo = Mathf.Clamp(pan, -0.7f, 0.7f);
             voice.volume = Mathf.Clamp(volume, 0f, 0.9f)
-                * Perceptual(SfxVolume);
+                * EffectiveGain(MasterVolume, SfxVolume);
             voice.Play();
             if (priority)
-                _instance._duckUntil = Time.unscaledTime
+                _instance._duckUntil = now
                     + Mathf.Min(clip.length, 2.5f);
         }
 
         /// <summary>Play baseKey_1..baseKey_count, rotating takes so
-        /// repeats do not fatigue (footsteps, swings, hits, dash).</summary>
+        /// repeats do not fatigue (footsteps, swings, hits, dash).
+        /// Cursor is per base key: interleaved swing/hit/step calls
+        /// no longer skew each other's rotation.</summary>
         public static void PlayVariant(string baseKey, int count,
                                        float volume = 0.8f,
-                                       bool priority = false)
+                                       bool priority = false,
+                                       float pan = 0f)
         {
             if (_instance == null || count < 1) return;
-            int take = _instance._variantCursor % count + 1;
-            _instance._variantCursor++;
-            Play(baseKey + "_" + take, volume, priority, 0.03f);
+            int cursor;
+            _instance._variantCursors.TryGetValue(baseKey, out cursor);
+            _instance._variantCursors[baseKey] = cursor + 1;
+            Play(baseKey + "_" + (cursor % count + 1),
+                 volume, priority, 0.03f, pan);
         }
-        private int _variantCursor;
+
+        /// <summary>Adaptive combat layer hook (registry G-01:
+        /// combat percussion layers over explore, same 72 BPM /
+        /// 8-bar loop). intensity 0..1; fades in over 1 bar, out
+        /// over 2 bars. Sample-synced to the active stem on entry
+        /// so bars never drift. Caller owns hysteresis (aggro on,
+        /// clear + delay off) - this only moves gain. No-op gain
+        /// while a non-explore stem (boss/sanctuary/close) plays.</summary>
+        public static void SetCombatLayer(float intensity)
+        {
+            if (_instance == null) return;
+            _instance._combatTarget = Mathf.Clamp01(intensity);
+            if (_instance._combatTarget > 0f
+                && _instance._musicKey
+                    == "music_west_explore_stem"
+                && !_instance._combatLayer.isPlaying)
+            {
+                AudioClip clip =
+                    _instance.Clip("music_west_combat_stem");
+                if (clip == null) return;
+                AudioSource active = _instance._musicOnA
+                    ? _instance._musicA : _instance._musicB;
+                _instance._combatLayer.clip = clip;
+                _instance._combatLayer.volume = 0f;
+                _instance._combatLayer.Play();
+                // Same length/rate as explore: lock phase to it.
+                if (active.isPlaying && active.clip != null
+                    && active.clip.frequency == clip.frequency)
+                    _instance._combatLayer.timeSamples =
+                        active.timeSamples % clip.samples;
+            }
+        }
+
+        public static float CombatLayerLevel
+        {
+            get { return _instance != null
+                ? _instance._combatLevel : 0f; }
+        }
 
         public static void PlayMusic(string key)
         {
@@ -170,6 +334,8 @@ namespace Eclipsia.Gameplay
             AudioClip clip = _instance.Clip(key);
             if (clip == null) return;
             _instance._musicKey = key;
+            if (key != "music_west_explore_stem")
+                _instance._combatTarget = 0f; // boss/sanctuary own mix
             _instance._musicOnA = !_instance._musicOnA;
             AudioSource next = _instance._musicOnA
                 ? _instance._musicA : _instance._musicB;
@@ -184,8 +350,14 @@ namespace Eclipsia.Gameplay
         {
             if (_instance == null) return;
             _instance._musicKey = "";
+            _instance._combatTarget = 0f;
+            _instance._combatLevel = 0f;
+            _instance._combatLayer.Stop();
+            _instance._combatLayer.volume = 0f;
             _instance._musicA.Stop();
             _instance._musicB.Stop();
+            _instance._musicA.volume = 0f;
+            _instance._musicB.volume = 0f;
         }
 
         public static void PlayAmbience(string key)
@@ -194,7 +366,6 @@ namespace Eclipsia.Gameplay
                 return;
             AudioClip clip = _instance.Clip(key);
             if (clip == null) return;
-            _instance._ambienceFromKey = _instance._ambienceKey;
             _instance._ambienceKey = key;
             _instance._ambienceOnA = !_instance._ambienceOnA;
             AudioSource next = _instance._ambienceOnA
@@ -211,6 +382,8 @@ namespace Eclipsia.Gameplay
             _instance._ambienceKey = "";
             _instance._ambienceA.Stop();
             _instance._ambienceB.Stop();
+            _instance._ambienceA.volume = 0f;
+            _instance._ambienceB.volume = 0f;
         }
 
         /// <summary>Text dialogue open: music/ambience to 55%.</summary>
@@ -238,7 +411,8 @@ namespace Eclipsia.Gameplay
             if (_musicFade < 1f)
                 _musicFade = Mathf.Min(1f,
                     _musicFade + dt / _musicFadeSeconds);
-            float musicLevel = MusicBase * Perceptual(MusicVolume) * duck;
+            float musicLevel = MusicBase
+                * EffectiveGain(MasterVolume, MusicVolume) * duck;
             AudioSource active = _musicOnA ? _musicA : _musicB;
             AudioSource fading = _musicOnA ? _musicB : _musicA;
             float targetActive = musicLevel * Mathf.Sqrt(_musicFade);
@@ -251,10 +425,39 @@ namespace Eclipsia.Gameplay
                 && fading.volume <= 0.001f)
                 fading.Stop();
 
+            // Combat layer: in over 1 bar, out over 2 bars (removal
+            // slower than addition). Gain rides the same ducked
+            // music level; explore+combat summed peak at this base
+            // is ~-7 dBFS, so no limiter is needed for the layer.
+            // Contract: layer sounds only over the explore stem.
+            // PlayMusic zeroes the target on stem change, but a
+            // caller re-asserting intensity during boss/sanctuary/
+            // close (or before any stem) must not resurrect it.
+            float combatGoal =
+                _musicKey == "music_west_explore_stem"
+                    ? _combatTarget : 0f;
+            // Target asserted under another stem starts here when
+            // explore returns, even if the caller does not re-call.
+            if (combatGoal > 0f && !_combatLayer.isPlaying)
+                SetCombatLayer(_combatTarget);
+            float combatRate = combatGoal > _combatLevel
+                ? dt / BarSeconds : dt / (2f * BarSeconds);
+            _combatLevel = Mathf.MoveTowards(
+                _combatLevel, combatGoal, combatRate);
+            if (_combatLayer.isPlaying)
+            {
+                _combatLayer.volume =
+                    musicLevel * 0.9f * _combatLevel;
+                if (_combatLevel <= 0.001f && combatGoal <= 0f)
+                    _combatLayer.Stop(); // inactive stems paused
+            }
+
             if (_ambienceFade < 1f)
                 _ambienceFade = Mathf.Min(1f, _ambienceFade + dt / 2f);
             float ambLevel = _ambienceKey == "" ? 0f
-                : AmbienceBase * Perceptual(AmbienceVolume) * duck;
+                : AmbienceBase
+                    * EffectiveGain(MasterVolume, AmbienceVolume)
+                    * duck;
             AudioSource ambActive = _ambienceOnA ? _ambienceA : _ambienceB;
             AudioSource ambFading = _ambienceOnA ? _ambienceB : _ambienceA;
             ambActive.volume = Move(ambActive.volume,

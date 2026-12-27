@@ -139,6 +139,34 @@ namespace Eclipsia.Presentation.Hud
             return f < 0f ? 0f : (f > 1f ? 1f : f);
         }
 
+        /// <summary>Candidate UI button texture for an action/state
+        /// (pure name mapping; TouchHud only draws it). Locked =
+        /// story gate, disabled = temporarily unavailable (dead,
+        /// dash cooling, repair unaffordable, skill cooling),
+        /// pressed = finger down. Every named file exists in
+        /// Resources/Production/UI (validator-checked).</summary>
+        public static string ButtonTexture(HudAction action,
+            bool locked, bool disabled, bool held)
+        {
+            string baseName;
+            switch (action)
+            {
+                case HudAction.Attack: baseName = "btn_basic"; break;
+                case HudAction.Dash: baseName = "btn_dash"; break;
+                case HudAction.Skill1: baseName = "btn_skill1_dawnbrand"; break;
+                case HudAction.Skill2: baseName = "btn_skill2"; break;
+                case HudAction.Skill3: baseName = "btn_skill3"; break;
+                case HudAction.Ultimate: baseName = "btn_ultimate"; break;
+                case HudAction.Repair: baseName = "btn_repair"; break;
+                case HudAction.Form: baseName = "btn_form"; break;
+                default: baseName = "btn_basic"; break;
+            }
+            if (locked) return baseName + "_locked";
+            if (held) return baseName + "_pressed";
+            if (disabled) return baseName + "_disabled";
+            return baseName;
+        }
+
         public HudSkillSlot SlotFor(HudAction action)
         {
             switch (action)

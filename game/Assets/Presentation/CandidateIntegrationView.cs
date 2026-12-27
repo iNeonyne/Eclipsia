@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using Eclipsia.Core;
 using Eclipsia.Gameplay;
 using Eclipsia.Gameplay.Dialogue;
+using Eclipsia.Gameplay.Enemies;
 using Eclipsia.Presentation.Dialogue;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -27,6 +28,11 @@ namespace Eclipsia.Presentation
         /// <summary>Capture hook: force a stage in edit mode
         /// (screenshot tool), bypassing dialogue polling.</summary>
         public static CandidateIntegration.AlbaStage? ForcedStage;
+
+        /// <summary>Bootstrap-supplied cleared pack ids, so map
+        /// enemy-pack markers retire when a pack is actually
+        /// cleared (never a stale threat read).</summary>
+        public System.Func<HashSet<string>> ClearedPacksProvider;
 
         private sealed class Placed
         {
@@ -397,8 +403,11 @@ namespace Eclipsia.Presentation
         {
             GUI.depth = -12;
             Rect rect = MapButtonRect();
+            Texture2D plate = ProductionArt.UiTexture(
+                "menu_button_plate");
             Texture2D icon = ProductionArt.UiTexture("icon_map");
             GUI.color = Color.white;
+            if (plate != null) GUI.DrawTexture(rect, plate);
             if (icon != null) GUI.DrawTexture(rect, icon);
             Event e = Event.current;
             if (e != null && e.type == EventType.MouseDown
@@ -451,6 +460,24 @@ namespace Eclipsia.Presentation
                 card.width, 56f * s),
                 "Chapter 1 complete — Ashes of the West",
                 _cardStyle);
+            // Save row: the close autosave really landed before
+            // this card (bootstrap dialogue-finish boundary).
+            Texture2D slot = ProductionArt.UiTexture(
+                "save_slot_plate");
+            Texture2D saveIcon = ProductionArt.UiTexture(
+                "icon_save");
+            var saveRow = new Rect(card.x + 260f * s,
+                card.y + 396f * s, 600f * s, 64f * s);
+            GUI.color = Color.white;
+            if (slot != null) GUI.DrawTexture(saveRow, slot);
+            if (saveIcon != null)
+                GUI.DrawTexture(new Rect(saveRow.x + 14f * s,
+                    saveRow.y + 8f * s, 48f * s, 48f * s),
+                    saveIcon);
+            GUI.color = new Color(0.92f, 0.90f, 0.96f);
+            GUI.Label(new Rect(saveRow.x + 76f * s, saveRow.y,
+                saveRow.width - 76f * s, saveRow.height),
+                "Progress saved", _smallStyle);
         }
 
         private void DrawMap()
@@ -482,6 +509,33 @@ namespace Eclipsia.Presentation
             DrawMarker(inner, 0f, 27f, "marker_boss", s);
             DrawMarker(inner, CandidateIntegration.AlbaX,
                 CandidateIntegration.AlbaY, "marker_objective", s);
+            // Fast-travel sanctuaries (discovered shrines are the
+            // death-return points; travel itself is a later verb,
+            // the marker names the place, not a promise).
+            DrawMarker(inner, 18.5f, 8.5f, "marker_fast_travel", s);
+            DrawMarker(inner, 40.5f, -8.5f, "marker_fast_travel", s);
+            // Graves secret + corruption front read.
+            DrawMarker(inner, 14f, -38f, "marker_secret", s);
+            DrawMarker(inner, -43f, 43f, "icon_corruption", s);
+            // Live enemy packs at their authored homes' centroid;
+            // cleared packs retire via the bootstrap provider.
+            HashSet<string> cleared = ClearedPacksProvider != null
+                ? ClearedPacksProvider() : null;
+            List<WestPack> packs = WestEncounterPlacement.Build();
+            for (int i = 0; i < packs.Count; i++)
+            {
+                if (cleared != null
+                    && cleared.Contains(packs[i].Id)) continue;
+                float cx = 0f, cy = 0f;
+                for (int j = 0; j < packs[i].Homes.Count; j++)
+                {
+                    cx += packs[i].Homes[j].X;
+                    cy += packs[i].Homes[j].Y;
+                }
+                int n = Mathf.Max(1, packs[i].Homes.Count);
+                DrawMarker(inner, cx / n, cy / n,
+                    "marker_enemy_pack", s);
+            }
             if (_elyra != null)
                 DrawMarker(inner, _elyra.GroundPosition.X,
                     _elyra.GroundPosition.Y, "marker_player", s);
@@ -489,6 +543,7 @@ namespace Eclipsia.Presentation
             GUI.Label(new Rect(panel.x, panel.y - 52f * s,
                 panel.width, 48f * s),
                 "The West — Chapter 1", _cardStyle);
+            DrawMapLegend(panel, s);
             var close = new Rect(panel.xMax - 84f * s,
                 panel.y + 12f * s, 72f * s, 72f * s);
             Texture2D closeIcon =
@@ -502,6 +557,41 @@ namespace Eclipsia.Presentation
             {
                 ToggleMap();
                 e.Use();
+            }
+        }
+
+        private void DrawMapLegend(Rect panel, float s)
+        {
+            string[] icons =
+            {
+                "marker_player", "marker_objective",
+                "marker_sanctuary", "marker_fast_travel",
+                "marker_enemy_pack", "marker_secret",
+                "marker_boss", "icon_corruption",
+            };
+            string[] labels =
+            {
+                "Elyra", "Objective", "Sanctuary", "Shrine",
+                "Enemies", "Secret", "Remnant", "Corruption",
+            };
+            float x = panel.x + 16f * s;
+            float y = panel.yMax + 10f * s;
+            for (int i = 0; i < icons.Length; i++)
+            {
+                Texture2D icon = ProductionArt.UiTexture(icons[i]);
+                GUI.color = Color.white;
+                if (icon != null)
+                    GUI.DrawTexture(new Rect(x, y, 36f * s,
+                        36f * s), icon);
+                GUI.color = new Color(0.92f, 0.90f, 0.96f);
+                GUI.Label(new Rect(x + 40f * s, y,
+                    150f * s, 36f * s), labels[i], _smallStyle);
+                x += 190f * s;
+                if (x > panel.xMax - 180f * s)
+                {
+                    x = panel.x + 16f * s;
+                    y += 42f * s;
+                }
             }
         }
 

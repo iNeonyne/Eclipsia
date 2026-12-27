@@ -16,9 +16,11 @@ using Eclipsia.Core.Streaming;
 using Eclipsia.Gameplay.Sanctuary;
 using Eclipsia.Gameplay.Streaming;
 using Eclipsia.Presentation.Dialogue;
+using Eclipsia.Presentation.Environment;
 using Eclipsia.Presentation.Feel;
 using Eclipsia.Presentation.Hud;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Eclipsia.Presentation
 {
@@ -33,7 +35,7 @@ namespace Eclipsia.Presentation
     /// movement -> enemy pack (tokens, burn/mark ticking, death/
     /// rewards, leash reset) -> remnant boss (phases, <=3 telegraphs,
     /// clearing arena band 2) -> HUD (HP/repair/ult, cooldowns + locked
-    /// icons, boss bar, objective). Placeholder art is testing-only.
+    /// icons, boss bar, objective). Candidate art only; no placeholders.
     ///
     /// Save wiring (ticket A): GameSaveSession loads the newest valid
     /// autosave/manual save before the loop is built (level, unlocks,
@@ -52,7 +54,7 @@ namespace Eclipsia.Presentation
     ///
     /// Chapter 1 + difficulty wiring (integrator, Ticket B hooks): the
     /// Chapter1Slice chain drives the HUD objective / boss name /
-    /// placeholder dialogue label (zone entry, shrine resonance, boss
+    /// dialogue label ID (zone entry, shrine resonance, boss
     /// death; death never regresses it), and DifficultySelection prices
     /// strikes at resolve (band-capped, same-tick melt guard), windups
     /// at telegraph begin (floor-held), enemy/boss HP at spawn/reset,
@@ -95,8 +97,17 @@ namespace Eclipsia.Presentation
         private Vec2 _albaPosition;
         private bool _albaFound;
         private bool _albaHintLogged;
+        // Ch.1 companion staging (Chapter1Staging owns anchors,
+        // escort/follow movement and scene gates; these are only
+        // the runtime views replacing the static sanctuary markers).
+        private Chapter1Staging _staging;
+        private SpriteRenderer _niaView;
+        private SpriteRenderer _marenView;
+        private SpriteRenderer _niaShadow;
+        private SpriteRenderer _marenShadow;
+        private float _staticMarkerHideTimer;
         private DifficultySelection _difficulty;
-        private string _placeholderLabel = "";
+        private string _dialogueLabel = "";
         private string _lastZoneId = "";
         private bool _encounterWasCleared;
         private double _sameTickStrikePercent; // melt guard accumulator
@@ -105,12 +116,11 @@ namespace Eclipsia.Presentation
         private bool _bossClearAutosaved;
         private bool _saveBlockedLogged;
         private IElyraInputSource _input;
-        // CF-2 PLACEHOLDER crystal-form visual (white shards, element
-        // edge glow only; production form art is a later gate).
+        // CF-2 candidate crystal-form visual (white shards, element
+        // edge glow only; candidate, not final).
         private Transform _formVisualRoot;
         private SpriteRenderer _formEdge;
         private SpriteRenderer _formCrystal;
-        private SpriteRenderer _formCrystal2;
         private readonly List<EnemyView> _enemyViews = new List<EnemyView>();
         private readonly List<IAttackTarget> _targets = new List<IAttackTarget>();
         private readonly List<SpriteRenderer> _bossTelegraphViews =
@@ -144,10 +154,26 @@ namespace Eclipsia.Presentation
         // Game feel (presentation only): shake/flash/banners/numbers/
         // fades + AV sync cues, priced by GameFeelRules canon bands.
         private GameFeelDirector _feel;
+        private PauseMenu _pauseMenu;
+        private ElyraSprite _elyraSprite;
+        private float _bossFlashUntil;
+        private readonly List<string> _packIds =
+            new List<string>();
         private bool _bossWasEngaged;
         private int _bossPhaseSeen = 1;
         private double _bossLastHp = -1.0;
         private bool _dawnbrandWasReady;
+        // Audio-wiring observation state (presentation only; every
+        // cue below keys off a real sim/HUD state edge, never an
+        // invented event): last basic swing heard, dash-end edge,
+        // low-HP warn latch, combat-stem aggro hold (hysteresis
+        // the ProductionAudio.SetCombatLayer contract leaves to
+        // the caller), Alba companion-wait log latch.
+        private int _audioSwingIdSeen = -1;
+        private bool _wasDashing;
+        private bool _lowHpWarned;
+        private float _combatLayerHoldUntil;
+        private bool _albaCompanionWaitLogged;
         private readonly HashSet<BossTelegraph> _bossTelegraphsSeen =
             new HashSet<BossTelegraph>();
 
@@ -162,6 +188,8 @@ namespace Eclipsia.Presentation
             public double LastHp;
             public float FlashUntil;
             public bool WasTelegraphing;
+            public EnemyState LastState; // alert-cue edge (audio)
+            public int LastInterrupts; // stagger-break cue edge (audio)
         }
 
         private void Awake()
@@ -170,7 +198,7 @@ namespace Eclipsia.Presentation
 
             // Bigger West map greybox (Neonyne 2026-12-26): Gate 1A
             // opening embedded in a 128x128 region, 16 streaming cells.
-            // Placeholder only; Gate 1A scope/verdict unchanged.
+            // Candidate staging; Gate 1A scope/verdict unchanged.
             _level = WestMapLevel.Build();
             List<string> errors = LevelGraphValidator.Validate(_level);
             for (int i = 0; i < errors.Count; i++)
@@ -194,7 +222,7 @@ namespace Eclipsia.Presentation
                 Debug.LogError("[WestMap] Cell partition: " + cellErrors[i]);
             Debug.Log("[WestMap] " + cells.Count + " streaming cells, "
                       + _level.Zones.Count + " zones, " + _level.Pois.Count
-                      + " POIs (placeholder greybox).");
+                      + " POIs (candidate level).");
             _streaming = gameObject.AddComponent<StreamingDirector>();
             _streaming.Configure(new AddressableCellLoaderCore(
                 new AddressablesCellSceneBackend(),
@@ -241,8 +269,10 @@ namespace Eclipsia.Presentation
             }
             if (_save.HasLoadedSave) _sanctuary.LoadFromSave(_save.Data);
 
-            _elyra = BuildElyraPlaceholder();
-            BuildFormPlaceholder(_elyra.transform);
+            _elyra = BuildElyra();
+            _elyraSprite =
+                _elyra.GetComponentInChildren<ElyraSprite>();
+            BuildFormVisual(_elyra.transform);
             BuildVfxView();
             if (Application.isPlaying)
             {
@@ -261,11 +291,25 @@ namespace Eclipsia.Presentation
             _hud = new GameObject("TouchHud").AddComponent<TouchHud>();
             _input = new CompositeInputSource(_hud, new InputSystemAdapter());
             BuildDialogue();
+            // Mechanical shrine unlock shares the scene's spine
+            // order: no Dawnbrand flag/skill/gate before the road
+            // meet has played and the companions have arrived at
+            // the shrine, however fast Elyra reached it (the
+            // lambda reads _staging live; BuildCompanions below
+            // stages them before the first tick).
+            // Degraded mode only: if dialogue failed to load the
+            // meet can never be seen, so proximity grants as before
+            // rather than soft-locking the causeway.
+            _elyra.ResonanceGate = () => _dialogue == null
+                || Chapter1Staging.ResonanceUnlockAllowed(
+                    _dialogue, _staging, _elyra.GroundPosition,
+                    _elyra.HasResonance);
 
             BuildEncounters();
             BuildBoss();
+            BuildCompanions();
             _encounterWasCleared = AllEncountersCleared();
-            ConsumePlaceholderDialogue();
+            ConsumeDialogueLabel();
             // Chapter 1 opening scene, fresh chain only: a restored
             // save past awakening never replays the wake even if its
             // seen-flags predate dialogue wiring. first_combat is NOT
@@ -278,11 +322,40 @@ namespace Eclipsia.Presentation
             // before their scenes queue, so quitting mid-naming or
             // mid-outro left those beats unseen with nothing to
             // re-queue them. Re-queue what the world state proves is
-            // owed, in canon order (meal/close recover at Alba).
+            // owed, in canon order (meal/close recover at Alba) -
+            // but only where the speakers are staged: an owed meet
+            // must not play at the sanctuary, nor the outro wherever
+            // Elyra respawned. Sanctuary beats additionally need
+            // the companions present (same gate as the per-frame
+            // scenes): a follow-recovery save respawning at the
+            // shrine must not play resonance/naming to an empty
+            // terrace - held beats fire from QueueStagingDialogue
+            // once the companions reach her. Scenes owed elsewhere
+            // likewise fire from the per-frame staging gates when
+            // she arrives there.
             List<string> owed = Chapter1Dialogue.RecoveryTriggers(
                 _dialogue, _elyra.HasResonance, _save.IsBossCleared);
             for (int i = 0; i < owed.Count; i++)
-                QueueDialogue(owed[i]);
+            {
+                string stagedZone =
+                    Chapter1Staging.StagingZoneForTrigger(owed[i]);
+                bool sanctuaryBeat = owed[i] == "sanctuary_resonance"
+                    || owed[i] == "name_accept";
+                bool speakersPresent = !sanctuaryBeat
+                    || Chapter1Staging
+                        .CompanionsPresentForSanctuaryScene(
+                            _staging, _elyra.GroundPosition);
+                if ((stagedZone == ""
+                        || stagedZone == _elyra.CurrentZoneId)
+                    && speakersPresent)
+                    QueueDialogue(owed[i]);
+                else
+                    Debug.Log("[Gate1A] Dialogue recovery held: "
+                        + owed[i] + " plays in " + stagedZone
+                        + ", Elyra is in " + _elyra.CurrentZoneId
+                        + (speakersPresent ? "."
+                            : ", companions not present yet."));
+            }
             if (_save.IsBossCleared)
             {
                 _boss.MarkClearedFromSave();
@@ -319,8 +392,14 @@ namespace Eclipsia.Presentation
             // Alba interior cutaway + night close, ambient VFX,
             // map/card UI, zone/footstep audio hooks (candidates,
             // QC decides final; see Docs/CH1-CANDIDATE-INTEGRATION.md).
-            if (GetComponent<CandidateIntegrationView>() == null)
-                gameObject.AddComponent<CandidateIntegrationView>();
+            CandidateIntegrationView candidateView =
+                GetComponent<CandidateIntegrationView>();
+            if (candidateView == null)
+                candidateView =
+                    gameObject.AddComponent<CandidateIntegrationView>();
+            candidateView.ClearedPacksProvider = ClearedPackIds;
+            _pauseMenu = gameObject.AddComponent<PauseMenu>();
+            _pauseMenu.Bind(_hud, _feel);
         }
 
         /// <summary>Performance budgets/pooling/frame-stats/ladder
@@ -414,7 +493,12 @@ namespace Eclipsia.Presentation
             // objective would stick on "Resonate" forever.
             FeedChapterZone();
             _loop.Unlock(SkillId.Dawnbrand);
-            if (_chapter1.NotifyDawnbrandResonated())
+            // Resonance is a harder fact than the chain: if the
+            // chain lagged (degraded dialogue, early branch), it
+            // reconciles to the causeway instead of sticking on
+            // "Resonate" with Dawnbrand already granted.
+            if (_chapter1.NotifyDawnbrandResonated()
+                || _chapter1.AdvanceToAtLeast("ch1_causeway"))
                 OnChapterStepAdvanced("shrine resonance");
             ApplyDifficultyBoundary("shrine resonance");
             // Gate opens for movement and sight together, always.
@@ -432,13 +516,13 @@ namespace Eclipsia.Presentation
             }
             PlayVfx("unlock", 0);
             AutosaveAtSafeBoundary(_elyra.GroundPosition, true, "shrine resonance");
-            // Meet before resonance/naming, always: a restore beside
-            // the shrine can grant resonance before the sanctuary
-            // zone-entry meet ever queued, and naming without the
-            // meet would play the beats out of order.
-            QueueDialogue("meet_nia_maren");
-            QueueDialogue("sanctuary_resonance");
-            QueueDialogue("name_accept");
+            // Resonance/naming scenes are NOT queued here: the
+            // staging gates (QueueStagingDialogue) fire them at the
+            // sanctuary after the road meet has played, with
+            // Nia/Maren escorted to the shrine markers. The
+            // mechanical grant itself is gated on the same meet
+            // (ResonanceGate above), so this handler cannot run
+            // before it except in dialogue-failed degraded mode.
         }
 
         private GameSaveSession LoadSaveSession()
@@ -468,7 +552,15 @@ namespace Eclipsia.Presentation
         private void ApplyLoadedSave()
         {
             if (!_save.HasLoadedSave) return;
+            // Resonance scene / naming seen also proves the grant
+            // (legacy save missing the unlock id): without this,
+            // staging escorts companions to the clearing and the
+            // shrine gate can never open again - a soft-lock.
             if (_save.HasStoryFlag(Gate1ALevel.ResonanceFlag)
+                || _save.HasStoryFlag(
+                    "dialogue_seen.sanctuary_resonance")
+                || _save.HasStoryFlag("dialogue_seen.name_accept")
+                || _save.IsBossCleared
                 || _loop.IsUnlocked(SkillId.Dawnbrand))
             {
                 _elyra.Flags.Add(Gate1ALevel.ResonanceFlag);
@@ -595,7 +687,7 @@ namespace Eclipsia.Presentation
         /// means only one pool can engage at once, so the Ch.1
         /// single-attacker rule stays structural. Actor ids are unique
         /// across packs via cumulative idBase. Placement only here:
-        /// placeholder views, no character art.
+        /// candidate views.
         /// HP/strike damage priced by EnemyPricing (no placeholder 1.0).
         /// </summary>
         private void BuildEncounters()
@@ -620,6 +712,7 @@ namespace Eclipsia.Presentation
                 idBase += packs[p].Roles.Count;
                 liveTotal += encounter.LiveCount;
                 _encounters.Add(encounter);
+                _packIds.Add(packs[p].Id);
                 BuildEnemyViews(root, encounter);
             }
             SyncEnemyViews();
@@ -630,6 +723,16 @@ namespace Eclipsia.Presentation
                       + " per pack (Ch.1, difficulty "
                       + _difficulty.ActiveLabel
                       + "), HP priced from TTK bands x difficulty.");
+        }
+
+        private HashSet<string> ClearedPackIds()
+        {
+            var cleared = new HashSet<string>();
+            for (int i = 0; i < _encounters.Count
+                 && i < _packIds.Count; i++)
+                if (_encounters[i].Cleared)
+                    cleared.Add(_packIds[i]);
+            return cleared;
         }
 
         private bool AllEncountersCleared()
@@ -656,8 +759,9 @@ namespace Eclipsia.Presentation
                 var view = new EnemyView
                 {
                     Actor = actor,
-                    BaseColour = ColourForRole(actor.Brain.Role),
+                    BaseColour = Color.white, // HD sprite colours
                     LastHp = actor.Vitals.CurrentHp,
+                    LastInterrupts = actor.Interrupts,
                 };
 
                 var go = new GameObject("Enemy_" + actor.Brain.Role + "_" + actor.Id);
@@ -667,29 +771,41 @@ namespace Eclipsia.Presentation
                 var shadow = new GameObject("Shadow");
                 shadow.transform.SetParent(go.transform, false);
                 shadow.transform.localPosition = new Vector3(0f, -0.05f, 0f);
-                shadow.transform.localScale = new Vector3(0.9f, 0.9f, 1f);
+                shadow.transform.localScale = new Vector3(0.8f, 0.8f, 1f);
                 var shadowSr = shadow.AddComponent<SpriteRenderer>();
-                shadowSr.sprite = GreyboxLevelBuilder.DiamondSprite;
-                shadowSr.color = new Color(0f, 0f, 0f, 0.45f);
+                shadowSr.sprite = ProductionArt.ContactShadow(false);
                 shadowSr.sortingOrder = 0;
 
                 var body = new GameObject("Body");
                 body.transform.SetParent(go.transform, false);
                 string roleKey = RoleKey(actor.Brain.Role);
-                body.transform.localScale =
-                    ProductionArt.CharacterScale(roleKey);
                 view.Body = body.AddComponent<SpriteRenderer>();
-                view.Body.sprite = ProductionArt.Character(roleKey, 0);
-                if (view.Body.sprite == null)
-                    Debug.LogError("[CANDIDATE] enemy HD missing: "
-                        + roleKey + " - no placeholder fallback");
+                if (roleKey == null)
+                {
+                    // Missing role art: loud magenta marker (RoleKey
+                    // already logged), never a substitute sprite.
+                    view.BaseColour = new Color(1f, 0f, 1f);
+                    view.Body.sprite = GreyboxLevelBuilder.WhiteQuadSprite;
+                    view.Body.color = view.BaseColour;
+                    body.transform.localScale =
+                        new Vector3(0.55f, 1.4f, 1f);
+                }
+                else
+                {
+                    body.transform.localScale =
+                        ProductionArt.CharacterScale(roleKey);
+                    view.Body.sprite =
+                        ProductionArt.Character(roleKey, 0);
+                    if (view.Body.sprite == null)
+                        Debug.LogError("[CANDIDATE] enemy HD missing: "
+                            + roleKey + " - no placeholder fallback");
+                }
                 view.Body.sortingOrder = 2;
 
                 var telegraphGo = new GameObject("Telegraph_" + actor.Id);
                 telegraphGo.transform.SetParent(root.transform, false);
                 view.TelegraphRoot = telegraphGo.transform;
                 view.Telegraph = telegraphGo.AddComponent<SpriteRenderer>();
-                view.Telegraph.sprite = GreyboxLevelBuilder.DiamondSprite;
                 view.Telegraph.color = new Color(0.95f, 0.35f, 0.15f, 0.55f);
                 view.Telegraph.enabled = false;
 
@@ -716,7 +832,6 @@ namespace Eclipsia.Presentation
                 var go = new GameObject("BossTelegraph_" + i);
                 go.transform.SetParent(root.transform, false);
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sprite = GreyboxLevelBuilder.DiamondSprite;
                 sr.enabled = false;
                 _bossTelegraphViews.Add(sr);
             }
@@ -726,11 +841,14 @@ namespace Eclipsia.Presentation
                       + TelegraphRules.MaxConcurrentTelegraphs + ".");
         }
 
-        private static Color ColourForRole(EnemyRole role)
-        {
-            return Color.white; // HD sprite carries its own colours
-        }
 
+        private static readonly HashSet<EnemyRole> _missingRoleArt =
+            new HashSet<EnemyRole>();
+
+        /// <summary>cast256 sheet key per role (candidate art,
+        /// incl. Caster/Bruiser 2026-12-26). Roles without a sheet
+        /// return null (loud magenta body + LogError once per role)
+        /// instead of silently substituting another role.</summary>
         private static string RoleKey(EnemyRole role)
         {
             switch (role)
@@ -738,15 +856,106 @@ namespace Eclipsia.Presentation
                 case EnemyRole.Swarm: return "enemy_swarm";
                 case EnemyRole.Rusher: return "enemy_rusher";
                 case EnemyRole.Shield: return "enemy_shield";
-                default: return "enemy_frontline";
+                case EnemyRole.FrontLine: return "enemy_frontline";
+                case EnemyRole.Caster: return "enemy_caster";
+                case EnemyRole.Bruiser: return "enemy_bruiser";
+                default:
+                    if (_missingRoleArt.Add(role))
+                        Debug.LogError("[CANDIDATE] enemy role art MISSING: "
+                            + role + " - magenta marker, no placeholder"
+                            + " substitution");
+                    return null;
             }
+        }
+
+        /// <summary>Per-role audio key; all six roles have their
+        /// own authored takes (no frontline substitution).</summary>
+        private static string EnemyAudioKey(EnemyRole role, string ev)
+        {
+            string who = role == EnemyRole.Swarm ? "swarm"
+                : role == EnemyRole.Rusher ? "rusher"
+                : role == EnemyRole.Shield ? "shield"
+                : role == EnemyRole.Caster ? "caster"
+                : role == EnemyRole.Bruiser ? "bruiser" : "frontline";
+            return "sfx_enemy_" + who + "_" + ev;
+        }
+
+        /// <summary>Stereo pan for a ground-space source: iso render
+        /// x is (ground x - ground y), so direction is judged in
+        /// render space, scaled so a source ~6 render units away
+        /// sits near the ProductionAudio +/-0.7 clamp.</summary>
+        private float AudioPanFor(Vec2 ground)
+        {
+            float dx = (ground.X - ground.Y)
+                - (_elyra.GroundPosition.X - _elyra.GroundPosition.Y);
+            return Mathf.Clamp(dx / 8f, -0.7f, 0.7f);
+        }
+
+        /// <summary>Adaptive combat stem caller (was hook-only):
+        /// layers over the explore stem while any pack enemy is
+        /// Alert/Combat, holds 4 s after aggro clears so a pack
+        /// boundary does not pump the mix, and stays off under
+        /// dialogue (sim paused), the boss stem (boss engaged)
+        /// and any non-explore stem (sanctuary/close own the mix;
+        /// ProductionAudio also auto-offs there).</summary>
+        private void UpdateCombatLayer()
+        {
+            bool aggro = false;
+            for (int p = 0; p < _encounters.Count && !aggro; p++)
+                for (int i = 0; i < _encounters[p].Actors.Count; i++)
+                {
+                    EnemyState state =
+                        _encounters[p].Actors[i].Brain.State;
+                    if (state == EnemyState.Alert
+                        || state == EnemyState.Combat)
+                    {
+                        aggro = true;
+                        break;
+                    }
+                }
+            float now = Time.unscaledTime;
+            if (aggro) _combatLayerHoldUntil = now + 4f;
+            bool on = now < _combatLayerHoldUntil
+                && (_dialogue == null || !_dialogue.IsOpen)
+                && (_boss == null || !_boss.Engaged)
+                && ProductionAudio.CurrentMusicKey
+                    == "music_west_explore_stem";
+            ProductionAudio.SetCombatLayer(on ? 1f : 0f);
         }
 
         private void Update()
         {
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.f1Key.wasPressedThisFrame)
+                _showDebug = !_showDebug;
             if (_elyra == null || _loop == null) return;
+            if (_pauseMenu != null)
+            {
+                _pauseMenu.Blocked =
+                    _dialogue != null && _dialogue.IsOpen;
+                _pauseMenu.SanctuaryId = CurrentSanctuaryId();
+                // Journal facts: only beats Elyra has reached.
+                // Analysis/herb-bundle have no runtime system yet,
+                // so those entries stay locked (honest, not faked).
+                _pauseMenu.JournalObjective = Objective();
+                _pauseMenu.JournalFacts = new WorldTextFacts
+                {
+                    FirstFightDone = _dialogue != null
+                        && _dialogue.HasSeen("first_combat"),
+                    BossDefeated = _boss != null && _boss.IsDead,
+                    DawnbrandUnlocked = _chapter1 != null
+                        && _chapter1.DawnbrandUnlocked,
+                    MealSeen = _dialogue != null
+                        && _dialogue.HasSeen("first_meal"),
+                    CrystalShardSeen = true, // her own white shards
+                };
+                // Paused: sim, staging and dialogue gates stand
+                // down (timeScale 0 also freezes deltaTime reads).
+                if (_pauseMenu.IsOpen) return;
+            }
             ProductionAudio.SetDialogueDuck(
                 _dialogue != null && _dialogue.IsOpen);
+            UpdateCombatLayer();
             ObservePerformance();
             // Dialogue pauses the sim and hides combat HUD: taps are
             // advance/choose/skip only, never attack/dash/stick.
@@ -755,6 +964,7 @@ namespace Eclipsia.Presentation
             if (_dialogue != null && _dialogue.IsOpen)
             {
                 _hud.Visible = false;
+                SyncCompanions(); // speakers hold their marks
                 if (!_dialogueFpsCapped)
                 {
                     _dialogueFpsCapped = true;
@@ -762,8 +972,14 @@ namespace Eclipsia.Presentation
                 }
                 return;
             }
+            // Companions move only while the sim runs (never during
+            // a scene), then the staging gates judge arrival.
+            if (_staging != null)
+                _staging.Tick(Mathf.Min(Time.deltaTime, 0.25f),
+                    _elyra.GroundPosition, _elyra.CurrentZoneId);
+            SyncCompanions();
             QueueFirstCombatDialogue();
-            QueueZoneDialogue();
+            QueueStagingDialogue();
             QueueAlbaDialogue();
             if (_dialogue != null && _dialogue.IsOpen)
             {
@@ -793,7 +1009,7 @@ namespace Eclipsia.Presentation
                     TickSim(input);
             }
             _elyra.Render(_simAccumulator / ElyraMetrics.SimStep);
-            SyncFormPlaceholder();
+            SyncFormVisual();
             SyncVfxView();
             SyncEnemyViews();
             SyncBossViews();
@@ -825,14 +1041,34 @@ namespace Eclipsia.Presentation
             }
 
             RebuildTargets();
+            // Repair signature snapshot: crystal repair is the only
+            // same-tick repair-pool spend + HP gain (sanctuary heal
+            // spends nothing, kill rewards only add), so the
+            // complete cue keys off real pool/HP state. Repair is
+            // instant in the sim (no channel), so repair_start
+            // stays unwired rather than faking a channel.
+            double hpBeforeTick = _loop.Health.CurrentHp;
+            double repairBeforeTick = _loop.Repair.Current;
             CombatTickResult result = _loop.Tick(
                 _elyra.GroundPosition, _elyra.FacingGround, _targets,
                 input.AttackHeld, input.RunHeld);
             if (result.Frozen) return; // hitstop: world holds, cooldowns kept time
+            if (repairBeforeTick - _loop.Repair.Current > 0.01
+                && _loop.Health.CurrentHp > hpBeforeTick)
+                ProductionAudio.Play(
+                    "sfx_repair_complete", 0.65f, true);
             if (result.Refusal != null)
             {
                 // Never silent: denied tick + HUD reason (toast).
-                if (_feel != null) _feel.PlayEvent(FeelEvent.Refused);
+                // Repair refusals (the only "HP full" / repair-energy
+                // strings in CombatLoop) get their own cue instead
+                // of stacking the generic denied knock under it.
+                if (result.Refusal == "HP full"
+                    || result.Refusal.Contains("repair energy"))
+                    ProductionAudio.Play(
+                        "sfx_repair_denied", 0.55f);
+                else if (_feel != null)
+                    _feel.PlayEvent(FeelEvent.Refused);
                 Debug.Log("[Gate1A] Refused: " + result.Refusal);
             }
             if (result.HasFacingOverride)
@@ -843,33 +1079,97 @@ namespace Eclipsia.Presentation
                 _elyra.BeginDash(input.Move.LengthSquared > 0.01f
                     ? input.Move : _elyra.FacingGround);
             }
+            // Landing = dash-end edge (registry "fall/dash end";
+            // there is no fall/skid state to key a skid cue off).
+            bool dashingNow = _loop.Dash.IsDashing;
+            if (_wasDashing && !dashingNow && !_loop.IsDead)
+                ProductionAudio.Play("sfx_landing", 0.4f);
+            _wasDashing = dashingNow;
             if (result.HasDisplacement)
                 _elyra.Displace(result.Displacement); // step-in/Twinfall, no i-frames
             if (result.FormSwitchStarted)
+            {
+                ProductionAudio.Play(
+                    "sfx_crystal_morph", 0.7f, true);
                 Debug.Log("[Gate1A] Crystal form morph -> "
-                    + _loop.Verb.Forms.PendingForm + " (placeholder shards).");
+                    + _loop.Verb.Forms.PendingForm + " (candidate shards).");
+            }
             if (result.FormSwitchCompleted)
                 Debug.Log("[Gate1A] Crystal form: " + _loop.CurrentForm + ".");
+            // Basic swing whiff: SwingId increments per swing and
+            // HitIndex names the chain hit, so swing_1..4 play at
+            // swing start (startup, before the hit window) for the
+            // Dual Blades form the clips were authored for. Other
+            // forms have no swing clips yet and stay silent here
+            // rather than borrowing the wrong weapon's voice.
+            if (_loop.Verb.Chain.SwingId != _audioSwingIdSeen)
+            {
+                _audioSwingIdSeen = _loop.Verb.Chain.SwingId;
+                if (_loop.Verb.Chain.IsSwinging
+                    && _loop.CurrentForm == FormId.DualBlades)
+                    ProductionAudio.Play(
+                        _loop.Verb.Chain.HitIndex == 0
+                            ? "sfx_blade_swing_1"
+                            : _loop.Verb.Chain.HitIndex == 1
+                                ? "sfx_blade_swing_2"
+                                : _loop.Verb.Chain.HitIndex == 2
+                                    ? "sfx_blade_swing_3"
+                                    : "sfx_blade_swing_4", 0.45f);
+            }
+            bool dawnbrandCast = _loop.Verb.CurrentFormCast
+                == FormSkillId.DawnbrandArc;
             if (result.HitsLanded > 0)
             {
                 PlayVfx("slash", _slashRow);
                 _slashRow = (_slashRow + 1) % 4;
-                ProductionAudio.PlayVariant("sfx_blade_hit", 4, 0.7f);
+                // Contact cue by what actually landed: Dawnbrand
+                // impact on its resolve tick, finisher ring on the
+                // 4th chain hit's open window, blade hit otherwise
+                // (was: blade_hit for every source, incl. casts).
+                if (result.CastResolved && dawnbrandCast)
+                    ProductionAudio.Play(
+                        "sfx_dawnbrand_impact", 0.85f, true);
+                else if (_loop.Verb.Chain.IsHitWindowOpen
+                    && _loop.Verb.Chain.HitIndex == 3
+                    && _loop.CurrentForm == FormId.DualBlades)
+                    ProductionAudio.Play(
+                        "sfx_blade_finisher", 0.8f, true);
+                else
+                    ProductionAudio.PlayVariant(
+                        "sfx_blade_hit", 4, 0.7f);
+                // Affinity layer over the contact cue, from the
+                // sim's own quote (Dawnbrand Radiance: weak vs
+                // FrontLine/Caster/Bruiser/remnant, resisted by
+                // Shield). Once per tick; same-key cooldown in
+                // ProductionAudio stops multi-hit stacking.
+                if (result.WeaknessHits > 0)
+                    ProductionAudio.Play(
+                        "sfx_weakness_hit", 0.6f);
+                else if (result.ResistedHits > 0)
+                    ProductionAudio.Play(
+                        "sfx_resist_hit", 0.55f);
+                // One bundle per contact: a kill is the Kill
+                // bundle alone (was Finisher + Kill stacked).
                 if (_feel != null) _feel.PlayEvent(
-                    result.Kills > 0 ? FeelEvent.Finisher : FeelEvent.Hit);
+                    result.Kills > 0 ? FeelEvent.Kill
+                        : FeelEvent.Hit);
             }
             if (result.CastStarted)
             {
                 PlayVfx("dawnbrand", 0);
-                ProductionAudio.Play("sfx_dawnbrand_arc", 0.85f, true);
+                // Cast cue at activation; the arc itself sounds on
+                // the resolve tick below (was: arc at cast start).
+                if (dawnbrandCast)
+                    ProductionAudio.Play(
+                        "sfx_dawnbrand_cast", 0.7f, true);
                 if (_feel != null) _feel.PlayEvent(FeelEvent.Cast);
             }
-            if (result.Kills > 0)
-            {
+            if (result.CastResolved && dawnbrandCast)
                 ProductionAudio.Play(
-                    "sfx_enemy_frontline_defeat", 0.7f);
-                if (_feel != null) _feel.PlayEvent(FeelEvent.Kill);
-            }
+                    "sfx_dawnbrand_arc", 0.75f, true);
+            // Per-role defeat cue fires from SyncEnemyViews on
+            // the HP-to-zero edge (role known there; burn kills
+            // included). No generic frontline cue here.
             if (result.Kills > 0)
                 Debug.Log("[Gate1A] Kill x" + result.Kills
                           + " (repair " + (int)_loop.Repair.Current
@@ -877,6 +1177,7 @@ namespace Eclipsia.Presentation
 
             _elyra.SimulateTick(input, _loop.MoveSpeedScaleFor(input.RunHeld), _loop.Dash.IsDashing);
             FeedChapterZone();
+            UpdateSignWorldText();
             UpdateSanctuary();
 
             bool bossBurnKilled;
@@ -933,9 +1234,20 @@ namespace Eclipsia.Presentation
                 // here) before the boss-clear autosave captures it.
                 _elyra.GrantRemnantBroken();
                 _los.SetEnabled(WestMapLevel.AldenmereCheckpointGateId, false);
+                // The checkpoint gate really opens on this tick;
+                // gate-denied has no event (the gate blocks
+                // silently) and stays unwired.
+                ProductionAudio.Play(
+                    "sfx_gate_resonance_open", 0.55f);
                 Debug.Log("[Gate1A] remnant_broken granted; "
                           + "Aldenmere checkpoint gate open.");
-                if (_chapter1.NotifyRemnantDefeated())
+                // Boss death is a harder fact than the chain
+                // (early clearing entry can leave it a step
+                // behind): reconcile to the Briarford leg so the
+                // objective never sticks in the arena.
+                if (_chapter1.NotifyRemnantDefeated()
+                    || _chapter1.AdvanceToAtLeast(
+                        Chapter1Content.MealStepId))
                     OnChapterStepAdvanced("remnant defeated");
                 ApplyDifficultyBoundary("boss clear");
                 ClaimBossReward();
@@ -951,7 +1263,11 @@ namespace Eclipsia.Presentation
                 }
                 ProductionAudio.PlayMusic(
                     "music_west_sanctuary_stem");
-                QueueDialogue("remnant_boss_outro");
+                // Outro is staged, not instant: Nia/Maren leave the
+                // clearing edge and come to Elyra, and
+                // QueueStagingDialogue fires the scene once they
+                // have actually reached her in the clearing.
+                if (_staging != null) _staging.NotifyBossDefeated();
             }
 
             if (_loop.IsDead && _deathTicksLeft == 0)
@@ -1067,6 +1383,8 @@ namespace Eclipsia.Presentation
                 _feel.FadeIn((float)GameFeelRules.RespawnFadeInSeconds);
             }
             ProductionAudio.PlayMusic("music_west_explore_stem");
+            _wasDashing = false; // no landing cue across the cut
+            _lowHpWarned = false;
             _inSanctuary = _elyra.CurrentZoneId == "sanctuary";
             Debug.Log("[Gate1A] Respawn at "
                       + (plan.UsedFallbackSpawn ? "level spawn" : plan.SanctuaryId)
@@ -1077,6 +1395,12 @@ namespace Eclipsia.Presentation
 
         private void OnEnemyStrike(EnemyBrain brain)
         {
+            // Attack cue at telegraph resolve (hit, dash-dodged or
+            // wall-stopped: the attack really happened). Every
+            // role incl. Caster/Bruiser has its own authored take.
+            ProductionAudio.Play(
+                EnemyAudioKey(brain.Role, "attack"),
+                0.6f, false, 0f, AudioPanFor(brain.Position));
             bool overlaps = EnemyStrikeVolume.Overlaps(
                 brain, _elyra.GroundPosition, PlayerRadius);
             LineOfSightResult line = LevelLineOfSight.StrikeLine(
@@ -1091,8 +1415,17 @@ namespace Eclipsia.Presentation
             {
                 double damage = PricedStrikeDamage(
                     brain.ActiveTelegraph.Spec);
-                _loop.TakeDamage(damage);
-                ProductionAudio.Play("sfx_player_hit", 0.85f, true);
+                double shieldBefore = _loop.Health.ShieldHp;
+                double toHp = _loop.TakeDamage(damage);
+                // Shield absorb is a real block: block spark cue,
+                // and no HP-hit cue when nothing reached HP.
+                if (shieldBefore > _loop.Health.ShieldHp)
+                    ProductionAudio.Play(
+                        "sfx_shield_block", 0.7f, true);
+                if (toHp > 0.0)
+                    ProductionAudio.Play(
+                        "sfx_player_hit", 0.85f, true);
+                if (_elyraSprite != null) _elyraSprite.Flash();
                 if (_feel != null)
                 {
                     _feel.PlayEvent(FeelEvent.PlayerHurt);
@@ -1118,6 +1451,15 @@ namespace Eclipsia.Presentation
 
         private void OnBossStrike(BossTelegraph telegraph)
         {
+            // Impact at resolve for every kind (the ground/arc/
+            // pool is hit whether Elyra is): slam/sweep/pool each
+            // have their own authored clip, priority + panned.
+            ProductionAudio.Play(
+                telegraph.Kind == BossAttackKind.Slam
+                    ? "sfx_boss_slam"
+                    : telegraph.Kind == BossAttackKind.Sweep
+                        ? "sfx_boss_sweep" : "sfx_boss_pool",
+                0.85f, true, 0f, AudioPanFor(telegraph.Origin));
             bool overlaps = telegraph.Overlaps(_elyra.GroundPosition, PlayerRadius);
             // Sweep/Slam travel from the remnant and stop on cover;
             // Pool is placed at Elyra's snapshot and is exempt.
@@ -1131,9 +1473,15 @@ namespace Eclipsia.Presentation
             if (outcome == StrikeOutcome.CleanHit)
             {
                 double damage = PricedStrikeDamage(telegraph.Telegraph.Spec);
-                _loop.TakeDamage(damage);
-                ProductionAudio.Play(
-                    "sfx_player_heavy_hit", 0.9f, true);
+                double shieldBefore = _loop.Health.ShieldHp;
+                double toHp = _loop.TakeDamage(damage);
+                if (shieldBefore > _loop.Health.ShieldHp)
+                    ProductionAudio.Play(
+                        "sfx_shield_block", 0.75f, true);
+                if (toHp > 0.0)
+                    ProductionAudio.Play(
+                        "sfx_player_heavy_hit", 0.9f, true);
+                if (_elyraSprite != null) _elyraSprite.Flash();
                 if (_feel != null)
                 {
                     _feel.PlayEvent(FeelEvent.PlayerHeavyHurt);
@@ -1180,14 +1528,100 @@ namespace Eclipsia.Presentation
         }
 
         /// <summary>HUD objective is the Chapter 1 chain's current
-        /// step; once the remnant is broken the chain is terminal, so
-        /// the Alba closing beats own the objective instead.</summary>
+        /// step for the whole spine, closing beats included (meal /
+        /// close / complete are chain steps now). The Alba override
+        /// remains only as a legacy fallback for a save whose dialogue
+        /// seen-flags are ahead of a chain that could not reconcile
+        /// (e.g. dialogue JSON failed to load at boot).</summary>
         private string Objective()
         {
+            string chain = _chapter1 != null
+                ? _chapter1.ObjectiveText : "";
+            // World-text refinements for spine beats the 8-step
+            // chain folds together: first fight (obj 02) while
+            // still in the crater, naming (obj 05) between
+            // resonance and the name scene, meal (obj 08) once
+            // the road leg (obj 07) reaches Briarford.
+            if (_chapter1 != null && _dialogue != null)
+            {
+                string step = _chapter1.CurrentStepId;
+                if (step == "ch1_awakening"
+                    && _dialogue.HasSeen("first_combat"))
+                    chain = WorldText.Text("obj_ch1_02_fight");
+                else if (step == "ch1_causeway"
+                    && !_dialogue.HasSeen("name_accept"))
+                    chain = WorldText.Text("obj_ch1_05_name");
+                else if (step == Chapter1Content.MealStepId
+                    && _elyra != null
+                    && _elyra.CurrentZoneId
+                        == Chapter1Content.BriarfordZoneId)
+                    chain = WorldText.Text("obj_ch1_08_meal");
+            }
             string closing = AlbaInteraction.ObjectiveOverride(
                 _dialogue, _boss != null && _boss.IsDead);
-            if (closing != "") return closing;
-            return _chapter1 != null ? _chapter1.ObjectiveText : "";
+            // Chain wins once it has reached the closing leg; before
+            // that, a closing override can only mean legacy state.
+            string spine;
+            if (_chapter1 != null
+                && _chapter1.CurrentStepIndex
+                    >= Chapter1Content.Steps.Length - 3)
+                spine = chain;
+            else
+                spine = closing != "" ? closing : chain;
+            // Branch objective only while standing in the branch
+            // zone; it never moves or hides progress on the spine
+            // chain itself (leaving restores the spine objective).
+            if (_elyra != null && _chapter1 != null
+                && !_chapter1.IsComplete)
+            {
+                string branchId = WorldText
+                    .BranchObjectiveIdForZone(_elyra.CurrentZoneId);
+                if (branchId != "")
+                    return WorldText.Text(branchId);
+            }
+            return spine;
+        }
+
+        private string _signTextShownId = "";
+
+        /// <summary>Sign/plaque/grave world text: proximity toast
+        /// for mapped props (WorldText.SignTextIdForProp), shown
+        /// once per approach and re-armed after leaving radius.
+        /// Called every tick beside FeedChapterZone; the mapped
+        /// prop list is small, so the scan is trivial.</summary>
+        private void UpdateSignWorldText()
+        {
+            if (_elyra == null || _level == null || _hud == null)
+                return;
+            string nearestId = "";
+            float nearestSq = 2.2f * 2.2f;
+            Vec2 pos = _elyra.GroundPosition;
+            for (int i = 0; i < _level.Props.Count; i++)
+            {
+                PropDef prop = _level.Props[i];
+                string textId = WorldText.SignTextIdForProp(prop.Id);
+                if (textId == "") continue;
+                Vec2 c = prop.Footprint.Center;
+                float dx = c.X - pos.X, dy = c.Y - pos.Y;
+                float dSq = dx * dx + dy * dy;
+                if (dSq < nearestSq)
+                {
+                    nearestSq = dSq;
+                    nearestId = textId;
+                }
+            }
+            if (nearestId == "")
+            {
+                _signTextShownId = "";
+                return;
+            }
+            if (nearestId != _signTextShownId)
+            {
+                _signTextShownId = nearestId;
+                _hud.ShowWorldText(WorldText.Text(nearestId));
+                ProductionAudio.Play(
+                    "sfx_interact_prompt", 0.35f);
+            }
         }
 
         /// <summary>
@@ -1197,8 +1631,14 @@ namespace Eclipsia.Presentation
         /// </summary>
         private void FeedChapterZone()
         {
+            // Report the current zone every tick, not only on
+            // change: entering the clearing before the chain
+            // reached the causeway step used to latch _lastZoneId
+            // and the step never completed while Elyra stayed in
+            // the arena (objective stick). The chain ignores
+            // duplicate/out-of-order reports, so re-reporting is
+            // free and self-healing after teleports/restores.
             string zone = _elyra.CurrentZoneId;
-            if (zone == _lastZoneId) return;
             _lastZoneId = zone;
             if (_chapter1.OnZoneEntered(zone))
                 OnChapterStepAdvanced("zone " + zone);
@@ -1208,11 +1648,11 @@ namespace Eclipsia.Presentation
         {
             Debug.Log("[Gate1A] Chapter1 step -> " + _chapter1.CurrentStepId
                 + " (" + why + "): " + _chapter1.ObjectiveText);
-            ConsumePlaceholderDialogue();
+            ConsumeDialogueLabel();
         }
 
         /// <summary>
-        /// Ink runtime + placeholder box. Compiled chapter1.json ships
+        /// Ink runtime + dialogue box. Compiled chapter1.json ships
         /// in Resources/Dialogue (inklecate gate: validate_dialogue.py);
         /// seen scenes restore from story flags and never replay.
         /// Missing/corrupt JSON logs and disables dialogue, never
@@ -1297,13 +1737,156 @@ namespace Eclipsia.Presentation
                 QueueDialogue("first_combat");
         }
 
-        /// <summary>Zone-entry story triggers (exactly-once in session).</summary>
-        private void QueueZoneDialogue()
+        /// <summary>
+        /// Staged story triggers (exactly-once in session). Every
+        /// gate is Chapter1Staging's: speakers present, spine order
+        /// kept, zone + proximity judged - never zone entry alone.
+        /// Meet on the approach road after the first fight;
+        /// resonance + naming at the sanctuary after the meet;
+        /// boss intro at the clearing edge after naming, before
+        /// engage; outro once the companions reach Elyra.
+        /// </summary>
+        private void QueueStagingDialogue()
         {
+            if (_dialogue == null || _dialogue.IsOpen) return;
             string zone = _elyra.CurrentZoneId;
-            if (zone == "sanctuary") QueueDialogue("meet_nia_maren");
-            else if (zone == "clearing")
+            Vec2 pos = _elyra.GroundPosition;
+            if (Chapter1Staging.ShouldFireMeet(_dialogue, zone, pos))
+            {
+                QueueDialogue("meet_nia_maren");
+                return;
+            }
+            if (Chapter1Staging.ShouldFireResonance(
+                    _dialogue, _staging, zone, pos,
+                    _elyra.HasResonance))
+            {
+                QueueDialogue("sanctuary_resonance");
+                // Naming chains directly behind resonance (same
+                // sanctuary staging, §25.7 order); the session
+                // queue keeps the order and seen-once per scene.
+                if (!_dialogue.HasSeen("name_accept"))
+                    QueueDialogue("name_accept");
+                return;
+            }
+            if (Chapter1Staging.ShouldFireNaming(
+                    _dialogue, _staging, zone, pos))
+            {
+                QueueDialogue("name_accept");
+                return;
+            }
+            if (_boss != null && Chapter1Staging.ShouldFireBossIntro(
+                    _dialogue, _staging, zone, pos, _boss.Position,
+                    !_boss.IsDead, _boss.Engaged))
+            {
                 QueueDialogue("remnant_boss_intro");
+                return;
+            }
+            if (_boss != null && Chapter1Staging.ShouldFireBossOutro(
+                    _dialogue, _staging, zone, pos, _boss.IsDead))
+                QueueDialogue("remnant_boss_outro");
+        }
+
+        /// <summary>
+        /// Runtime Nia/Maren views driven by Chapter1Staging. The
+        /// authored marker_nia/marker_maren props stay in the map
+        /// data (anchors/objective), but their static cell sprites
+        /// are hidden so the companions exist exactly once, where
+        /// the staging puts them. Candidate cast art, same keys and
+        /// scale the static markers used; no new art.
+        /// </summary>
+        private void BuildCompanions()
+        {
+            bool meetSeen = _dialogue != null
+                && _dialogue.HasSeen("meet_nia_maren");
+            bool namingSeen = _dialogue != null
+                && _dialogue.HasSeen("name_accept");
+            bool mealSeen = _dialogue != null
+                && _dialogue.HasSeen("first_meal");
+            _staging = new Chapter1Staging(meetSeen, namingSeen,
+                _save.IsBossCleared, mealSeen, _elyra.CurrentZoneId);
+            // Follow movement resolves against the same global
+            // collision/height rules as Elyra (gate toggles shared),
+            // so companions slide along walls instead of clipping.
+            _staging.SetCollision(_collision, _heightField);
+            var root = new GameObject("Companions");
+            _niaView = BuildCompanionView(root.transform,
+                "Nia", "cast_nia", out _niaShadow);
+            _marenView = BuildCompanionView(root.transform,
+                "Maren", "cast_maren", out _marenShadow);
+            SyncCompanions();
+            Debug.Log("[Gate1A] Companions staged: " + _staging.Stage
+                + " (Nia " + _staging.NiaPosition
+                + ", Maren " + _staging.MarenPosition + ").");
+        }
+
+        private static SpriteRenderer BuildCompanionView(
+            Transform parent, string name, string characterKey,
+            out SpriteRenderer shadow)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            var sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = ProductionArt.Character(characterKey, 0);
+            go.transform.localScale =
+                ProductionArt.CharacterScale(characterKey);
+            var idle = go.AddComponent<CastIdleView>();
+            idle.CharacterKey = characterKey;
+            var shadowGo = new GameObject(name + "Shadow");
+            shadowGo.transform.SetParent(parent, false);
+            shadow = shadowGo.AddComponent<SpriteRenderer>();
+            shadow.sprite = ProductionArt.ContactShadow(false);
+            shadowGo.transform.localScale = new Vector3(0.8f, 0.8f, 1f);
+            return sr;
+        }
+
+        private void SyncCompanions()
+        {
+            if (_staging == null || _niaView == null) return;
+            PlaceCompanion(_niaView, _niaShadow, _staging.NiaPosition);
+            PlaceCompanion(_marenView, _marenShadow,
+                _staging.MarenPosition);
+            // Static marker sprites stream in with their cell and
+            // pooled nodes reset renderer.enabled on reuse, so
+            // re-hide on a slow timer instead of once at boot.
+            _staticMarkerHideTimer -= Time.deltaTime;
+            if (_staticMarkerHideTimer <= 0f)
+            {
+                _staticMarkerHideTimer = 0.5f;
+                HideStaticCompanionMarkers();
+            }
+        }
+
+        private void PlaceCompanion(SpriteRenderer view,
+            SpriteRenderer shadow, Vec2 ground)
+        {
+            float height = _heightField != null
+                ? _heightField.HeightAt(ground) : 0f;
+            Vec2 render = IsoMath.GroundToRender(ground, height);
+            view.transform.position =
+                new Vector3(render.X, render.Y, 0f);
+            int order = IsoMath.SortingOrder(ground, height);
+            view.sortingOrder = order;
+            shadow.transform.position =
+                new Vector3(render.X, render.Y, 0f);
+            shadow.sortingOrder = order - 1;
+        }
+
+        private static void HideStaticCompanionMarkers()
+        {
+            string[] names =
+            {
+                "marker_nia_hd", "marker_nia_shadow",
+                "marker_nia_cast_shadow",
+                "marker_maren_hd", "marker_maren_shadow",
+                "marker_maren_cast_shadow",
+            };
+            for (int i = 0; i < names.Length; i++)
+            {
+                GameObject go = GameObject.Find(names[i]);
+                if (go == null) continue;
+                Renderer r = go.GetComponent<Renderer>();
+                if (r != null) r.enabled = false;
+            }
         }
 
         /// <summary>
@@ -1328,7 +1911,24 @@ namespace Eclipsia.Presentation
                 namingReached, remnantDefeated);
             if (next != null)
             {
+                // Interior framing: the meal/close play in the
+                // cutaway alcove at Alba, so Nia/Maren must have
+                // reached Elyra there - not still walking the
+                // follow escort while their lines play. Follow
+                // catch-up guarantees they arrive (staging doc).
+                if (!Chapter1Staging.CompanionsPresentForAlbaScene(
+                        _staging, _elyra.GroundPosition))
+                {
+                    if (!_albaCompanionWaitLogged)
+                    {
+                        _albaCompanionWaitLogged = true;
+                        Debug.Log("[Gate1A] Alba: " + next
+                            + " held - companions still arriving.");
+                    }
+                    return;
+                }
                 _albaHintLogged = false;
+                _albaCompanionWaitLogged = false;
                 QueueDialogue(next);
                 return;
             }
@@ -1351,9 +1951,31 @@ namespace Eclipsia.Presentation
 
         private void OnDialogueSceneFinished(string triggerId)
         {
+            // Companions move to their next marks (meet -> escort to
+            // sanctuary, naming -> causeway/clearing edge, meal/
+            // close -> beside Alba).
+            if (_staging != null)
+                _staging.NotifySceneFinished(triggerId);
             // Persist seen-state with the next safe-boundary autosave
             // (story flags union); autosave now when already safe.
             _elyra.Flags.Add(Chapter1Dialogue.SeenFlag(triggerId));
+            // Closing beats advance the objective chain itself, so
+            // CurrentStepId persists meal/close/complete and chapter
+            // completion is save state, not just a dialogue flag.
+            // Advance BEFORE the autosaves below capture progress.
+            // A finished closing scene is a harder fact than the
+            // chain: heal a lagging chain forward (the slice alone
+            // stays strict so out-of-order reports never skip).
+            bool chainMoved = _chapter1 != null
+                && (_chapter1.NotifyDialogueSceneFinished(triggerId)
+                    || (triggerId == AlbaInteraction.MealTrigger
+                        && _chapter1.AdvanceToAtLeast(
+                            Chapter1Content.CloseStepId))
+                    || (triggerId == AlbaInteraction.CloseTrigger
+                        && _chapter1.AdvanceToAtLeast(
+                            Chapter1Content.CompleteStepId)));
+            if (chainMoved)
+                OnChapterStepAdvanced("dialogue " + triggerId);
             Debug.Log("[Gate1A] Dialogue finished: " + triggerId);
             if (AlbaInteraction.ShouldChainClose(triggerId, _dialogue))
             {
@@ -1370,17 +1992,17 @@ namespace Eclipsia.Presentation
                 AutosaveIfSafe("dialogue " + triggerId);
         }
 
-        /// <summary>Placeholder dialogue label, once per step entry.
-        /// Label only - no drafted lines (dialogue ticket owns text).</summary>
-        private void ConsumePlaceholderDialogue()
+        /// <summary>Dialogue label ID, once per step entry.
+        /// ID only - authored lines live in the Ink content.</summary>
+        private void ConsumeDialogueLabel()
         {
             string label;
             if (_chapter1 != null
-                && _chapter1.TryConsumePlaceholderDialogue(out label))
+                && _chapter1.TryConsumeDialogueLabel(out label))
             {
-                _placeholderLabel = label;
+                _dialogueLabel = label;
                 Debug.Log("[Gate1A] Dialogue label: " + label
-                    + " (placeholder, not authored text)");
+                    + " (label ID, authored text in Ink)");
             }
         }
 
@@ -1447,6 +2069,18 @@ namespace Eclipsia.Presentation
             if (dawnReady && !_dawnbrandWasReady && _feel != null)
                 _feel.PlayEvent(FeelEvent.DawnbrandReady);
             _dawnbrandWasReady = dawnReady;
+            // Low-HP warn on entering the HUD's own LowHp state
+            // (<=30%, LOW label + pulse are its visual twin),
+            // re-armed only above 35% so threshold oscillation
+            // cannot spam it. Priority: it must survive combat.
+            if (hudState.LowHp && !_lowHpWarned)
+            {
+                _lowHpWarned = true;
+                ProductionAudio.Play(
+                    "sfx_low_hp_warn", 0.6f, true);
+            }
+            else if (hudState.HpFraction > 0.35f)
+                _lowHpWarned = false;
         }
 
         private void SyncEnemyViews()
@@ -1463,6 +2097,27 @@ namespace Eclipsia.Presentation
                 view.Body.sortingOrder = order + 2;
                 view.Body.enabled = brain.State != EnemyState.Dead;
 
+                // Alert cue once per aggro (Idle/Return -> Alert
+                // edge; registry "once per aggro"), panned to the
+                // enemy. Caster/Bruiser takes owed (loud missing).
+                if (brain.State == EnemyState.Alert
+                    && view.LastState != EnemyState.Alert
+                    && view.LastState != EnemyState.Combat)
+                    ProductionAudio.Play(
+                        EnemyAudioKey(brain.Role, "alert"),
+                        0.55f, false, 0f, AudioPanFor(ground));
+                view.LastState = brain.State;
+
+                // Stagger-break: channel interrupt landed (Caster
+                // interrupt points reached; Brain.OnHit returned
+                // true). Priority + panned: the telegraph the
+                // player was reading just died, say so by ear.
+                if (view.Actor.Interrupts > view.LastInterrupts)
+                    ProductionAudio.Play(
+                        "sfx_stagger_break", 0.75f, true, 0f,
+                        AudioPanFor(ground));
+                view.LastInterrupts = view.Actor.Interrupts;
+
                 double hp = view.Actor.Vitals.CurrentHp;
                 if (hp < view.LastHp)
                 {
@@ -1475,23 +2130,50 @@ namespace Eclipsia.Presentation
                             new Vector3(render.X, render.Y + 1.0f, 0f),
                             view.LastHp - hp, view.Actor.MaxHp,
                             DamageNumberKind.Enemy);
+                    // Body layer under the weapon contact cue:
+                    // per-role hit, or defeat on the HP-to-zero
+                    // edge (burn kills included; exactly once
+                    // because LastHp then sits at/below zero).
+                    if (view.LastHp > 0.0 && hp <= 0.0)
+                        ProductionAudio.Play(
+                            EnemyAudioKey(brain.Role, "defeat"),
+                            0.7f, false, 0f, AudioPanFor(ground));
+                    else if (view.LastHp > 0.0)
+                        ProductionAudio.Play(
+                            EnemyAudioKey(brain.Role, "hit"),
+                            0.45f, false, 0f, AudioPanFor(ground));
                 }
                 view.LastHp = hp;
+                // Hot flash must read against the HD sprite's own
+                // colours: overbright warm tint (values >1 lift
+                // the sprite toward white), 70 ms, same frame as
+                // the damage number. Was (1,0.92,0.85) on a white
+                // base - effectively invisible.
                 view.Body.color = Time.unscaledTime < view.FlashUntil
-                    ? new Color(1f, 0.92f, 0.85f) : Color.white;
-                // HD frame: attack lean while telegraphing, breath
-                // idle otherwise; flip toward move/telegraph facing.
-                int eframe = brain.IsTelegraphing ? 2
-                    : (Mathf.Sin(Time.time * 2.2f + view.Actor.Id) > 0f
-                        ? 1 : 0);
-                Sprite es = ProductionArt.Character(
-                    RoleKey(brain.Role), eframe);
-                if (es != null && view.Body.sprite != es)
-                    view.Body.sprite = es;
+                    ? new Color(2.2f, 1.9f, 1.6f) : view.BaseColour;
+                // cast256 frame: 8-dir row from telegraph/move
+                // facing; attack col while telegraphing, walk cycle
+                // while moving, breath idle otherwise. No flipX:
+                // directions are authored rows.
                 Vec2 face = brain.IsTelegraphing
                     ? brain.TelegraphDirection : brain.MoveIntent;
-                if (face.X > 0.05f) view.Body.flipX = true;
-                else if (face.X < -0.05f) view.Body.flipX = false;
+                string syncKey = RoleKey(brain.Role);
+                if (syncKey != null)
+                {
+                    int row = ProductionArt.CharacterDirectionRow(
+                        face.X, face.Y);
+                    int col = brain.IsTelegraphing ? 6
+                        : brain.MoveIntent.LengthSquared > 0.01f
+                            ? 2 + (int)(Time.time * 7f
+                                + view.Actor.Id) % 4
+                            : (Mathf.Sin(Time.time * 2.2f
+                                + view.Actor.Id) > 0f ? 1 : 0);
+                    Sprite es = ProductionArt.CharacterFrame(
+                        syncKey, row, col);
+                    if (es != null && view.Body.sprite != es)
+                        view.Body.sprite = es;
+                    view.Body.flipX = false;
+                }
 
                 bool telegraphing = brain.IsTelegraphing;
                 view.Telegraph.enabled = telegraphing;
@@ -1518,8 +2200,10 @@ namespace Eclipsia.Presentation
                     // Circle true radius 30 ground px = 0.625u at PPU48
                     // (ch1-vfx.json true_geometry); scale = radius/0.625.
                     float radius = Mathf.Max(0.2f, clippedReach);
-                    Sprite tele = ProductionArt.VfxFrame("telegraph", 0,
-                        ProductionArt.TelegraphColumn(progress));
+                    // 256 telegraph sheets (env/VFX ticket B):
+                    // same 2x1u diamond, tier by true radius.
+                    Sprite tele = EnvVfx256View.TelegraphSprite(
+                        radius, progress);
                     if (tele != null)
                     {
                         view.Telegraph.sprite = tele;
@@ -1534,7 +2218,7 @@ namespace Eclipsia.Presentation
                     else
                     {
                         view.Telegraph.sprite =
-                            GreyboxLevelBuilder.DiamondSprite;
+                            GreyboxLevelBuilder.IsoDiamondSprite;
                         view.Telegraph.color = new Color(1f, 0f, 1f, 0.8f);
                         view.TelegraphRoot.localScale =
                             new Vector3(radius * 2f, radius * 2f, 1f);
@@ -1544,8 +2228,13 @@ namespace Eclipsia.Presentation
                     if (!view.WasTelegraphing)
                     {
                         view.WasTelegraphing = true;
+                        // Per-role telegraph identity (was frontline
+                        // for every role), priority + panned so the
+                        // warn reads by ear as well as shape.
+                        // Caster/Bruiser takes owed (loud missing).
                         ProductionAudio.Play(
-                            "sfx_enemy_frontline_telegraph", 0.75f, true);
+                            EnemyAudioKey(brain.Role, "telegraph"),
+                            0.75f, true, 0f, AudioPanFor(ground));
                     }
                 }
             }
@@ -1555,6 +2244,9 @@ namespace Eclipsia.Presentation
         {
             // Boss damage numbers on HP drop (ghost bar lags in HUD).
             double bossHp = _boss.Vitals.CurrentHp;
+            if (_bossLastHp > bossHp && bossHp >= 0.0)
+                _bossFlashUntil = Time.unscaledTime
+                    + (float)GameFeelRules.FlashSeconds;
             if (_feel != null && _bossLastHp > bossHp && bossHp >= 0.0
                 && GreyboxLevelBuilder.BossRenderer != null)
             {
@@ -1583,19 +2275,28 @@ namespace Eclipsia.Presentation
                 _bossTelegraphsSeen.Clear();
             // HD boss body: attack lean while telegraphing, breath
             // idle otherwise, hidden once dead (was: static
-            // placeholder prop that stayed after death).
+            // prop that stayed after death).
             SpriteRenderer bossSr = GreyboxLevelBuilder.BossRenderer;
             if (bossSr != null)
             {
                 bossSr.enabled = !_boss.IsDead;
                 if (!_boss.IsDead)
                 {
-                    int bframe = _boss.LiveTelegraphs.Count > 0 ? 2
+                    Vec2 bface = _boss.LiveTelegraphs.Count > 0
+                        ? _boss.LiveTelegraphs[0].Direction
+                        : (_elyra.GroundPosition - _boss.Position);
+                    int brow = ProductionArt.CharacterDirectionRow(
+                        bface.X, bface.Y);
+                    int bcol = _boss.LiveTelegraphs.Count > 0 ? 6
                         : (Mathf.Sin(Time.time * 1.4f) > 0f ? 1 : 0);
-                    Sprite bs = ProductionArt.Character(
-                        "boss_remnant", bframe);
+                    Sprite bs = ProductionArt.CharacterFrame(
+                        "boss_remnant", brow, bcol);
                     if (bs != null && bossSr.sprite != bs)
                         bossSr.sprite = bs;
+                    bossSr.color =
+                        Time.unscaledTime < _bossFlashUntil
+                            ? new Color(2.2f, 1.9f, 1.6f)
+                            : Color.white;
                 }
             }
             for (int i = 0; i < _bossTelegraphViews.Count; i++)
@@ -1646,7 +2347,7 @@ namespace Eclipsia.Presentation
                 }
                 else
                 {
-                    sr.sprite = GreyboxLevelBuilder.DiamondSprite;
+                    sr.sprite = GreyboxLevelBuilder.IsoDiamondSprite;
                     sr.color = new Color(1f, 0f, 1f, 0.8f);
                     sr.transform.localScale =
                         new Vector3(radius * 2f, radius * 2f, 1f);
@@ -1683,16 +2384,14 @@ namespace Eclipsia.Presentation
         /// candidates), element-tinted edge glow behind. Morph =
         /// shrink/orbit pulse. Candidate, not final.
         /// </summary>
-        private void BuildFormPlaceholder(Transform parent)
+        private void BuildFormVisual(Transform parent)
         {
             var root = new GameObject("CrystalForm");
             root.transform.SetParent(parent, false);
             _formVisualRoot = root.transform;
             _formEdge = MakeFormQuad(root.transform, "EdgeGlow", 3);
             _formCrystal = MakeFormQuad(root.transform, "WhiteCrystal", 4);
-            _formCrystal2 = MakeFormQuad(root.transform, "WhiteCrystal2", 4);
-            _formCrystal2.enabled = false;
-            SyncFormPlaceholder();
+            SyncFormVisual();
         }
 
         private static SpriteRenderer MakeFormQuad(
@@ -1705,7 +2404,7 @@ namespace Eclipsia.Presentation
             return sr;
         }
 
-        private void SyncFormPlaceholder()
+        private void SyncFormVisual()
         {
             if (_formVisualRoot == null || _loop == null || _elyra == null)
                 return;
@@ -1736,7 +2435,6 @@ namespace Eclipsia.Presentation
             _formCrystal.transform.localPosition = Vector3.zero;
             _formCrystal.flipX = facing.X < -0.05f;
             _formCrystal.color = Color.white; // white crystal
-            _formCrystal2.enabled = false;
             _formEdge.sprite = weapon;
             _formEdge.transform.localScale =
                 new Vector3(wscale * 1.10f, wscale * 1.10f, 1f);
@@ -1779,37 +2477,109 @@ namespace Eclipsia.Presentation
                 _elyra.GroundPosition, _elyra.Band) + 6;
         }
 
-        private static ElyraController BuildElyraPlaceholder()
+        private static ElyraController BuildElyra()
         {
             var root = new GameObject("Elyra");
             var controller = root.AddComponent<ElyraController>();
 
-            // Contact shadow: iso diamond over the 0.60x0.36 foot box
-            // (diamond width 0.96, height 0.48), sorted under the body.
+                        // HD contact-shadow decal under the body (replaces the
+            // procedural diamond), sorted under the body.
             var shadow = new GameObject("Shadow");
             shadow.transform.SetParent(root.transform, false);
             shadow.transform.localPosition = new Vector3(0f, -0.05f, 0f);
-            shadow.transform.localScale = new Vector3(0.96f, 0.96f, 1f);
+            shadow.transform.localScale = new Vector3(0.86f, 0.86f, 1f);
             var shadowSr = shadow.AddComponent<SpriteRenderer>();
-            shadowSr.sprite = GreyboxLevelBuilder.DiamondSprite;
-            shadowSr.color = new Color(0f, 0f, 0f, 0.45f);
+            shadowSr.sprite = ProductionArt.ContactShadow(false);
             shadowSr.sortingOrder = 1;
 
-            // Body: PRODUCTION Elyra sprite v2 (improved uploaded design, Neonyne approved), 96x128 cell at
-            // 48 PPU, foot pivot.
+            // Body: approved Elyra C hood-off candidate sheet (256),
+            // loaded by ElyraSprite with no fallback sheet.
             var body = new GameObject("Body");
             body.transform.SetParent(root.transform, false);
             var bodySr = body.AddComponent<SpriteRenderer>();
             bodySr.sortingOrder = 2;
-            body.AddComponent<ElyraPlaceholderSprite>().EnsureInitialized();
+            ElyraSprite sprite = body.AddComponent<ElyraSprite>();
+            sprite.EnsureInitialized();
 
             return controller;
         }
 
         private bool _showDebug;
+
+        /// <summary>Candidate enemy HP bars + status icons over
+        /// engaged/damaged enemies (bar_enemy_frame/fill,
+        /// status_burn/mark). World-anchored, under the HUD;
+        /// full-HP idle packs stay clean.</summary>
+        private void DrawEnemyBars()
+        {
+            Camera cam = Camera.main;
+            if (cam == null || _dialogue != null
+                && _dialogue.IsOpen) return;
+            float s = Mathf.Max(0.6f, Screen.height / 1080f);
+            Texture2D frame = ProductionArt.UiTexture(
+                "bar_enemy_frame");
+            Texture2D fill = ProductionArt.UiTexture(
+                "bar_enemy_fill");
+            int previousDepth = GUI.depth;
+            GUI.depth = 5; // under HUD (-10), over world
+            for (int i = 0; i < _enemyViews.Count; i++)
+            {
+                EnemyView view = _enemyViews[i];
+                EnemyBrain brain = view.Actor.Brain;
+                if (brain.State == EnemyState.Dead) continue;
+                double frac = view.Actor.MaxHp > 0.0
+                    ? view.Actor.Vitals.CurrentHp
+                        / view.Actor.MaxHp : 1.0;
+                bool show = frac < 0.999
+                    || brain.State == EnemyState.Alert
+                    || brain.State == EnemyState.Combat;
+                if (!show) continue;
+                Vec2 ground = brain.Position;
+                float height = _heightField != null
+                    ? _heightField.HeightAt(ground) : 0f;
+                Vec2 render = IsoMath.GroundToRender(
+                    ground, height);
+                Vector3 sp = cam.WorldToScreenPoint(new Vector3(
+                    render.X, render.Y + 1.85f, 0f));
+                if (sp.z < 0f) continue;
+                float w = 110f * s, h = 17f * s;
+                var bar = new Rect(sp.x - w * 0.5f,
+                    Screen.height - sp.y - h * 0.5f, w, h);
+                GUI.color = Color.white;
+                if (frame != null) GUI.DrawTexture(bar, frame);
+                if (fill != null && frac > 0.0)
+                    GUI.DrawTextureWithTexCoords(
+                        new Rect(bar.x, bar.y,
+                            bar.width * (float)frac, bar.height),
+                        fill, new Rect(0f, 0f, (float)frac, 1f));
+                float iconX = bar.xMax + 4f * s;
+                if (view.Actor.Vitals.IsBurning)
+                {
+                    Texture2D icon = ProductionArt.UiTexture(
+                        "status_burn");
+                    if (icon != null)
+                    {
+                        GUI.DrawTexture(new Rect(iconX, bar.y,
+                            h, h), icon);
+                        iconX += h + 2f * s;
+                    }
+                }
+                if (view.Actor.Vitals.IsMarked)
+                {
+                    Texture2D icon = ProductionArt.UiTexture(
+                        "status_mark");
+                    if (icon != null)
+                        GUI.DrawTexture(new Rect(iconX, bar.y,
+                            h, h), icon);
+                }
+            }
+            GUI.depth = previousDepth;
+            GUI.color = Color.white;
+        }
+
         private void OnGUI()
         {
-            if (Input.GetKeyDown(KeyCode.F1)) _showDebug = !_showDebug;
+            DrawEnemyBars();
             if (!_showDebug || _elyra == null) return;
             // Debug line sits below the HUD bars + objective (top-left).
             string flags = _elyra.HasResonance ? "dawnbrand_resonance" : "-";
@@ -1826,7 +2596,7 @@ namespace Eclipsia.Presentation
                 + " | flags: " + flags
                 + " | step: " + (_chapter1 != null ? _chapter1.CurrentStepId : "-")
                 + " | dialogue: " + (_dialogue != null && _dialogue.IsOpen
-                    ? _dialogue.ActiveTrigger : _placeholderLabel)
+                    ? _dialogue.ActiveTrigger : _dialogueLabel)
                 + " | difficulty: " + (_difficulty != null
                     ? _difficulty.ActiveLabel.ToString() : "-")
                 + " | save: " + (_save != null ? _save.State.ToString() : "-")

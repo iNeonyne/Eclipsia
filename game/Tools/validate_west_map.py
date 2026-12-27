@@ -38,7 +38,10 @@ cell it intersects, so no border visual pops at a seam), zone-rect
 overlaps (QC-07), meaningful-POI cadence excluding road micro-pulls
 (QC-02), encounter placement (QC-01/QC-02: standard-pack threat,
 spawn/respawn aggro margins, pack separation beyond combined aggro,
-combat-zone coverage) and boss entry read (QC-04).
+combat-zone coverage), boss entry read (QC-04) and lane-through-prop
+(P0: VisualKeyMap road centrelines sampled every 0.1u must not enter a
+blocking prop footprint interior, except declared wagon/stall/well
+termini).
 BFS states are (resonance gate open, remnant broken). Exit 0 = PASS.
 """
 import math
@@ -118,7 +121,7 @@ west_src = (ROOT / "Assets/Data/WestMapLevel.cs").read_text()
 props = parse_props(gate_src)
 terraces = [dict(id=m.group(1), x=num(m.group(2)), y=num(m.group(3)),
                  w=num(m.group(4)), h=num(m.group(5)), band=int(m.group(6)))
-            for m in TERRACE_RE.finditer(gate_src)]
+            for m in TERRACE_RE.finditer(gate_src + west_src)]
 stairs = [dict(id=m.group(1), x=num(m.group(2)), y=num(m.group(3)),
                w=num(m.group(4)), h=num(m.group(5)), frm=int(m.group(6)),
                to=int(m.group(7)), axis=m.group(8))
@@ -150,12 +153,18 @@ pois = [dict(id=m.group(1), name=m.group(2), kind=m.group(3),
 check('RegionId = "west"' in west_src, "WestMapLevel.RegionId == west")
 check("new Rect2(-64f, -64f, 128f, 128f)" in west_src,
       "GroundBounds expanded to Rect2(-64,-64,128,128)")
-check(sorted(removed) == ["clear_wall_n", "crater_rim_s", "crater_rim_w",
+check(sorted(removed) == ["approach_pool", "cause_column", "cause_wall_s",
+                          "clear_pool_a", "clear_pool_b", "clear_wall_n",
+                          "crater_pool_b", "crater_rim_s", "crater_rim_w",
                           "sanct_wall_e"],
-      f"opening walls replaced: {sorted(removed)}")
+      f"opening walls replaced + combat pools re-anchored: {sorted(removed)}")
 prop_ids = [p["id"] for p in props]
 check(len(set(prop_ids)) == len(prop_ids), f"prop ids unique ({len(props)} props)")
-check(not (set(removed) & set(prop_ids)), "removed opening walls absent")
+# cause_column is removed from the lane and re-authored in the bay
+# corner under the same id; every other removed prop stays absent.
+check(not ((set(removed) - {"cause_column", "clear_pool_a", "clear_pool_b",
+                             "crater_pool_b", "approach_pool"}) & set(prop_ids)),
+      "removed opening walls absent (cause_column + pools re-authored)")
 for needed in ("gate_resonance", "remnant_boss", "shrine", "shrine_banner_road",
                "gate_aldenmere_vista", "gate_aldenmere_checkpoint",
                "marker_alba", "marker_tomas", "marker_vey"):
@@ -237,6 +246,16 @@ while progressed:
                 held.add(z["grants"])
 check(reached == set(zone_by_id),
       f"every zone reachable in graph (flags held: {sorted(held)})")
+
+# Linear story + branches (gdd §29): only the sanctuary spine beat
+# grants a story flag in the zone graph; branch zones grant none, and
+# the boss/Aldenmere progression flags are never zone-granted.
+branch_zones = {"banner_road", "millow", "veywatch", "graves",
+                "corruption_front", "west_wilds"}
+check(all(zone_by_id[z]["grants"] == "" for z in branch_zones),
+      "branch zones grant no story flags (linear spine + branches)")
+check({z["id"] for z in zones if z["grants"]} == {"sanctuary"},
+      "only sanctuary zone grants a story flag in West graph")
 
 # POIs.
 POI_KINDS = {"sanctuary", "village", "boss", "landmark", "secret", "road", "ruin"}
@@ -436,9 +455,255 @@ d = leg(from_clearing, "sanctuary_awakening")
 check(d is not None and d <= 60,
       f"clearing -> sanctuary back via causeway: {secs(d) if d else d}")
 
+# --- Branch overlooks (verticality): stairs up, signposted drop loop ---
+# East ruin (band 1 over the Veywatch ridge lane) and south ruin (band 1
+# over the graves memorial lane): top reachable pre-boss via stairs,
+# far-edge drop is a short one-way exit looping back to a road, and the
+# drop face itself cannot be climbed (band rise with no stair cell).
+check(len(terraces) == 12 and len(stairs) == 11,
+      f"terraces={len(terraces)} stairs={len(stairs)} "
+      "(opening 3/3 + east/south ruin + wilds spire overlooks "
+      "+ causeway bay + Aldenmere vista shelf + Millow mill bank "
+      "+ orchard east bank + Veywatch shoulder + corruption ridge)")
+for name, top, foot, drop_top, landing in (
+        ("east ruin", (58, 44), (58, 34), (54, 45), (52, 45)),
+        ("south ruin", (12, -52), (10, -61), (9, -49), (9, -47)),
+        ("wilds spire", (-30, 8), (-41, 8), (-31, 4), (-30, 2)),
+        ("millow mill bank", (-56, -37), (-54, -29), (-54, -37),
+         (-53, -37)),
+        ("orchard east bank", (58, -37), (58, -30), (56, -37),
+         (55, -37)),
+        ("veywatch shoulder", (57, 31), (57, 23), (55, 31),
+         (54, 31)),
+        ("corruption ridge", (-57, 57), (-57, 47), (-54, 56),
+         (-51, 56))):
+    check(BAND[top] == 1 and pre_boss.get(top) is not None,
+          f"{name} overlook top {top} band 1 reachable pre-boss")
+    d = bfs(foot, True, False).get(top)
+    check(d is not None and d <= 20,
+          f"{name} stairs foot {foot} -> top {top}: "
+          f"{secs(d) if d else d}")
+    d = bfs(drop_top, True, False).get(landing)
+    check(d is not None and d <= 4,
+          f"{name} one-way drop {drop_top} -> landing {landing}: "
+          f"{secs(d) if d else d} (short = drop, not the long way round)")
+    check(BAND[landing] == 0 and BAND[drop_top] == 1
+          and not STAIR_CELL[landing] and not STAIR_CELL[drop_top],
+          f"{name} drop face unclimbable: landing band "
+          f"{BAND[landing]} -> top band {BAND[drop_top]}, no stair cell")
+    d = bfs(landing, True, False).get(poi_at["sanctuary_awakening"])
+    check(d is not None,
+          f"{name} drop landing loops back to sanctuary: "
+          f"{secs(d) if d else d} (no soft-lock)")
+
+# Millow mill bank: candidate orchard tree stays on band-0 bank east
+# of the terrace (not sunk), secret glint stands on band 1, and the
+# east-drop landing loops north along the bank strip to the
+# footbridge crossing cell (short loop, not around the stream source).
+_bank = next(t for t in terraces if t["id"] == "terrace_millow_mill_bank")
+check(not (_bank["x"] <= -53.6 <= _bank["x"] + _bank["w"]
+           and _bank["y"] <= -38.2 <= _bank["y"] + _bank["h"]),
+      "cand_millow_orchard (-53.6,-38.2) outside mill-bank terrace "
+      "(band-0 candidate sprite not sunk)")
+_secret = next(p for p in props if p["id"] == "crystal_millow_bank_secret")
+check(_secret["band"] == 1, "mill-bank secret glint stands on band 1")
+d = bfs((-53, -37), True, False).get((-52, -30))
+check(d is not None and d <= 12,
+      f"mill-bank drop landing -> footbridge loop: "
+      f"{secs(d) if d else d} (bank strip, no soft-lock)")
+
+# Orchard bank / Veywatch shoulder / corruption ridge (deferred
+# #3/#4/#6, safe footprints): band-0 candidate sprites and enemy
+# homes stay off the terraces (not sunk, no height combat), secret
+# glints stand on band 1, re-banded trees stand on their terrace,
+# and each drop landing loops short back to its branch lane.
+for _tid, _pts, _label in (
+        ("terrace_orchard_east_bank",
+         ((52.6, -38.6), (51.2, -30.8)),
+         "village-shrine/orchard candidate sprites"),
+        ("terrace_veywatch_shoulder",
+         ((50.9, 38.6), (51.2, 28.2)),
+         "veywatch tower/palisade candidate sprites"),
+        ("terrace_corruption_ridge",
+         ((-45, 46.5), (-41, 41), (-48, 38), (-37.5, 43)),
+         "corruption guard-pack homes")):
+    _t = next(t for t in terraces if t["id"] == _tid)
+    check(all(not (_t["x"] <= px <= _t["x"] + _t["w"]
+                   and _t["y"] <= py <= _t["y"] + _t["h"])
+              for px, py in _pts),
+          f"{_label} outside {_tid} (band-0, not sunk / no height combat)")
+for _sid in ("crystal_orchard_bank_secret",
+             "crystal_vey_shoulder_secret",
+             "crystal_corruption_ridge_secret",
+             "tree_orchard_f", "tree_ridge_a"):
+    _p = next(p for p in props if p["id"] == _sid)
+    check(_p["band"] == 1, f"terrace prop stands on band 1: {_sid}")
+for _label, _landing, _goal, _budget in (
+        ("orchard bank drop -> ford", (55, -37), (51, -31), 16),
+        ("veywatch shoulder drop -> east postern", (54, 31),
+         (54, 35), 8),
+        ("corruption ridge drop -> front secret POI", (-51, 56),
+         poi_at["corruption_front_secret"], 40)):
+    d = bfs(_landing, True, False).get(_goal)
+    check(d is not None and d <= _budget,
+          f"{_label} loop: {secs(d) if d else d} (no soft-lock)")
+
+# --- Aldenmere vista marble shelf (verticality deferred #2) ---
+# Court band 0 inside the checkpoint, stairs to a band-1 shelf carrying
+# the locked city gate. Sealed pre-boss, climbable post-boss, south-edge
+# drop loops back to the court, city side sealed in both states (above).
+check(BAND[(16, 53)] == 1 and poi_at["aldenmere_gate_vista"] == (16, 53),
+      "vista POI on marble shelf band 1 at (16, 53)")
+check(pre_boss.get((16, 53)) is None and post_boss.get((16, 53)) is not None,
+      "vista shelf sealed pre-boss, reachable post-boss")
+d = bfs((16, 47), True, True).get((16, 53))
+check(d is not None and d <= 12,
+      f"vista stairs checkpoint (16,47) -> shelf (16,53): "
+      f"{secs(d) if d else d}")
+d = bfs((12, 53), True, True).get((12, 51))
+check(d is not None and d <= 4,
+      f"vista shelf one-way drop (12,53) -> court (12,51): "
+      f"{secs(d) if d else d} (short = drop, not the long way round)")
+check(BAND[(12, 51)] == 0 and BAND[(12, 53)] == 1
+      and not STAIR_CELL[(12, 51)] and not STAIR_CELL[(12, 53)],
+      "vista shelf drop face unclimbable: court band 0 -> shelf band 1, "
+      "no stair cell (stairs are the only ascent)")
+d = bfs((12, 51), True, True).get((16, 53))
+check(d is not None and d <= 16,
+      f"vista court -> shelf return loop via stairs: "
+      f"{secs(d) if d else d} (drop cannot soft-lock)")
+for gid in ("vista_gate_wall_west", "vista_gate_wall_east",
+            "gate_aldenmere_vista", "column_vista_pylon_w",
+            "column_vista_pylon_e", "column_vista_spire_a",
+            "column_vista_spire_b", "column_vista_spire_c",
+            "bush_vista_reclaim_a", "bush_vista_reclaim_b"):
+    _g = next(p for p in props if p["id"] == gid)
+    check(_g["band"] == 1, f"shelf prop stands on band 1: {gid}")
+_grave = next(p for p in props if p["id"] == "grave_vista_memorial")
+check(not (14 <= _grave["x"] < 18 and 48.6 <= _grave["y"] < 52.6),
+      "grave_vista_memorial clear of the shelf stair rect")
+
+# --- 256 candidate placement anchors (Docs/CH1-LEVEL-PLACEMENT-256.md) ---
+# Level-verified anchors for the 13 clean unplaced Production256
+# candidates: authored footprint/band/blocking the integrator overlays,
+# or the walkable spot a swap-in occupies. Placement code itself is
+# gameplay/presentation-owned; these checks stop the anchors drifting.
+for aid, aband in (("well_briarford", 0), ("tree_wilds_e", 0),
+                   ("vista_gate_wall_west", 1),
+                   ("banner_briar_gate_a", 0)):
+    _a = next(p for p in props if p["id"] == aid)
+    check(_a["band"] == aband and _a["blocking"] and _a["tall"],
+          f"256 placement anchor {aid}: band {aband}, blocking+tall "
+          f"footprint {_a['w']}x{_a['h']} at ({_a['x']},{_a['y']})")
+check(pre_boss.get((53, -39)) is not None
+      and (53, -39) not in BLOCKED[(True, False)],
+      "village shrine 256 spot (52.6,-38.6) east-bank orchard walkable, "
+      "clear of blocking stream")
+check(pre_boss.get((45, -27)) is not None,
+      "Alba alcove 256 swap-in centre (44.75,-27.25) reachable pre-boss")
+
 unreached = [pid for pid in poi_at if leg(post_boss, pid) is None]
 check(not unreached,
       f"post-boss spawn -> every POI: unreached={unreached}")
+
+# --- Blocking watercourses (branch walk-test F2): clean water blocks,
+# crossings are exactly the authored ford / footbridge in the
+# settlement reaches. Corruption pools + wilds ponds stay non-blocking
+# hazard/shallow reads by design.
+WATERCOURSE = ("pool_briar_stream_north", "pool_briar_stream_a",
+               "pool_briar_stream_b", "pool_briar_marsh",
+               "pool_millow_stream_north", "pool_millrace_a",
+               "pool_millrace_b", "pool_millow_stream_south")
+prop_by_id = {p["id"]: p for p in props}
+check(all(prop_by_id[i]["blocking"] for i in WATERCOURSE),
+      "watercourse pools block movement (ford/footbridge are real)")
+check(all(not p["blocking"] for p in props if p["kind"] == "pool"
+          and p["id"] not in WATERCOURSE),
+      "corruption/wilds/crater pools non-blocking (hazard/shallow read)")
+for cell in ((51, -18), (51, -25), (51, -40), (51, -55),
+             (-52, -12), (-52, -24), (-52, -36), (-52, -55)):
+    check(cell in BLOCKED[(True, False)],
+          f"wade cell blocked by watercourse: {cell}")
+for cell in ((51, -31), (-52, -30)):
+    check(cell not in BLOCKED[(True, False)]
+          and pre_boss.get(cell) is not None,
+          f"authored crossing walkable + reachable: {cell} "
+          "(ford / footbridge)")
+
+
+def bfs_path(start, goal, resonance_open=True):
+    start, goal = tuple(start), tuple(goal)
+    parent = {start: None}
+    queue = deque([start])
+    blocked = BLOCKED[(resonance_open, False)]
+    while queue:
+        cx, cy = queue.popleft()
+        if (cx, cy) == goal:
+            break
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (cx + dx, cy + dy)
+            if n in parent or n in blocked:
+                continue
+            if not (-63 <= n[0] <= 63 and -63 <= n[1] <= 63):
+                continue
+            if BAND[n] > BAND[(cx, cy)] and not (STAIR_CELL[(cx, cy)]
+                                                 or STAIR_CELL[n]):
+                continue
+            parent[n] = (cx, cy)
+            queue.append(n)
+    if goal not in parent:
+        return None
+    path, cell = [], goal
+    while cell is not None:
+        path.append(cell)
+        cell = parent[cell]
+    return path[::-1]
+
+
+# Shortest green->orchard route must cross the stream column at the
+# ford rows; shortest yard->west-bank route at the footbridge rows.
+path = bfs_path(poi_at["briarford"], (56, -31))
+cross = [c for c in path if c[0] in (50, 51)] if path else []
+check(bool(cross) and all(-34 <= c[1] <= -29 for c in cross),
+      f"Briarford green -> orchard crosses stream only at ford rows: "
+      f"{cross}")
+path = bfs_path(poi_at["millow"], (-53, -30))  # west-bank lane cell (mill-bank stair wall now occupies (-55,-30))
+cross = [c for c in path if c[0] in (-52, -51)] if path else []
+check(bool(cross) and all(-31 <= c[1] <= -29 for c in cross),
+      f"Millow yard -> west bank crosses millrace only at footbridge "
+      f"rows: {cross}")
+
+# --- Ridge-loop payoff (F3) + causeway bay (F4) ---
+for needed in ("marker_ridge_scout_cache", "grave_ridge_scout",
+               "signpost_ridge_bend", "signpost_footbridge_east",
+               "signpost_footbridge_west"):
+    check(needed in prop_ids, f"branch payoff/signpost present: {needed}")
+check(pre_boss.get((55, 22)) is not None,
+      "ridge-bend scout cache reachable pre-boss (east-postern loop "
+      "payoff, no new POI)")
+check(BAND[(5, 13)] == 1 and pre_boss.get((5, 13)) is not None,
+      "causeway passing bay band 1 reachable (F4 widening)")
+check(all((x, 16) not in BLOCKED[(True, False)] for x in range(1, 9)),
+      "causeway main lane y=16 clear x1..8 (column moved to bay)")
+_col = prop_by_id["cause_column"]
+check(_col["y"] + _col["h"] <= 14,
+      f"cause_column footprint south of lane: y {_col['y']}.."
+      f"{_col['y'] + _col['h']}")
+
+# --- Fresh-state gating review (F1): settlements reachable before
+# Dawnbrand is intentional wide-linear design; what must hold is that
+# no branch grants a story flag (checked above), Alba/Tomas/Vey markers
+# are reachable but inert, and clearing/vista stay gated (checked
+# above). Interaction gating lives in AlbaInteraction (named +
+# remnant); Tomas/Vey have no interaction wired yet.
+for pid in ("briarford", "millow", "veywatch_post"):
+    check(leg(fresh, pid) is not None,
+          f"fresh state (no Dawnbrand): {pid} reachable by design (F1)")
+for marker, cell in (("marker_alba", (45, -28)),
+                     ("marker_tomas", (-39, -29)),
+                     ("marker_vey", (45, 29))):
+    check(fresh.get(cell) is not None,
+          f"fresh state: {marker} cell {cell} reachable (inert marker)")
 
 # --- POI cadence / dead time (level_design: beat ~every 30s, p90 <=45s)
 # Nearest-POI walkable leg from every POI (post-boss state, all open).
@@ -606,6 +871,72 @@ for needed in ("signpost_clear_north_inside", "banner_clear_south_a",
                "signpost_sanct_west", "cause_banner_north",
                "banner_spine_m_a", "banner_shortcut_a"):
     check(needed in prop_ids, f"signposting prop present: {needed}")
+
+
+# --- Lane-through-prop (P0): road centrelines vs blocking props ---
+# VisualKeyMap paints road ribbons on authored centrelines; a
+# centreline through a blocking footprint paints the lane under a
+# house/wagon/wall the player cannot walk through. Sample every
+# centreline at 0.1u and fail on any sample strictly inside a
+# blocking footprint (0.02u interior shrink, so grazing a face is
+# legal). Declared termini: a desire/service lane may END at a
+# wagon/stall/well face; samples inside that prop are exempt only
+# within 1.6u of the declared terminus point, so a lane crossing
+# through a declared prop elsewhere still fails. Props are never
+# moved for a lane -- reroute the centreline in VisualKeyMap.cs.
+LANE_TERMINI = {
+    "wagon_graves": (9.5, -41.5),        # graves spur ends at wagon
+    "stall_pilgrim_camp": (29.5, 17.3),  # pilgrim desire, stall face
+    "well_veywatch": (48.25, 25.4),      # barracks service, well apron
+}
+check(all(pid in prop_by_id and prop_by_id[pid]["blocking"]
+          for pid in LANE_TERMINI),
+      f"lane termini are blocking props: {sorted(LANE_TERMINI)}")
+_vk_src = (ROOT / "Assets/Data/VisualKeyMap.cs").read_text()
+_road_block = _vk_src.split("RoadSegments =", 1)[1].split("};", 1)[0]
+road_segments = [(num(m.group(1)), num(m.group(2)),
+                  num(m.group(3)), num(m.group(4)), m.group(5))
+                 for m in re.finditer(
+                     r"\{\s*([-\d.]+)f,\s*([-\d.]+)f,\s*"
+                     r"([-\d.]+)f,\s*([-\d.]+)f,\s*(Road\w+)\s*\}",
+                     _road_block)]
+check(len(road_segments) >= 100,
+      f"road centrelines parsed from VisualKeyMap.cs: "
+      f"{len(road_segments)} segments")
+_blocking = [q for q in props if q["blocking"]]
+_lane_hits = {}
+_lane_samples = 0
+_lane_exempt = 0
+for _si, (_ax, _ay, _bx, _by, _cls) in enumerate(road_segments):
+    _near = [q for q in _blocking
+             if q["x"] - 0.1 <= max(_ax, _bx)
+             and q["x"] + q["w"] + 0.1 >= min(_ax, _bx)
+             and q["y"] - 0.1 <= max(_ay, _by)
+             and q["y"] + q["h"] + 0.1 >= min(_ay, _by)]
+    _steps = max(1, math.ceil(math.hypot(_bx - _ax, _by - _ay) / 0.1))
+    for _ti in range(_steps + 1):
+        _px = _ax + (_bx - _ax) * _ti / _steps
+        _py = _ay + (_by - _ay) * _ti / _steps
+        _lane_samples += 1
+        for q in _near:
+            if (q["x"] + 0.02 < _px < q["x"] + q["w"] - 0.02
+                    and q["y"] + 0.02 < _py < q["y"] + q["h"] - 0.02):
+                _term = LANE_TERMINI.get(q["id"])
+                if _term is not None and math.dist(
+                        (_px, _py), _term) <= 1.6:
+                    _lane_exempt += 1
+                else:
+                    _lane_hits.setdefault(q["id"], []).append(
+                        f"seg{_si} {_cls} ({_ax},{_ay})->({_bx},{_by}) "
+                        f"at ({_px:.1f},{_py:.1f})")
+_lane_detail = "; ".join(
+    f"{pid} x{len(v)} e.g. {v[0]}"
+    for pid, v in sorted(_lane_hits.items()))
+check(not _lane_hits,
+      f"no road centreline sample inside a blocking prop interior "
+      f"({len(road_segments)} segments, {_lane_samples} samples, "
+      f"{_lane_exempt} declared-terminus samples exempt)"
+      + (f": {_lane_detail}" if _lane_detail else ""))
 
 print(f"INFO walkable cells fresh={len(fresh)} pre-boss={len(pre_boss)} "
       f"post-boss={len(post_boss)} props={len(props)} zones={len(zones)} "

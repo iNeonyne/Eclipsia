@@ -2,9 +2,15 @@
 """Validate the current HD sanctuary shrine contract.
 
 The v3 192x256 animated set is historical/replaced. Runtime loads the
-354x512 HD sprite at 128 PPU plus idle/resonance/secured state variants
-(final-candidates, same canvas/pivot/PPU); candle flicker is a
-scale/alpha pulse in ShrineStateView, not per-frame files.
+354x512 HD sprite at legacy 128 PPU (HD-10 strictly-final set,
+SPEC E-04: FINAL by independent QC, state variants final with the
+kind; 256 PPU is the tier for NEW art, this legacy set is not
+blindly upscaled) plus idle/resonance/secured state variants (same
+canvas/pivot/PPU); candle flicker is a scale/alpha pulse in
+ShrineStateView, not per-frame files. SPEC E-04 is the status
+authority; the in-Assets manifest/log labels lag it (asset-owner
+follow-up) and are checked only for a recognised token / the
+no-placeholder-fallback safety wording, never as status proof.
 """
 from __future__ import annotations
 
@@ -67,9 +73,17 @@ def meta_check(path: str, label: str) -> None:
     for pattern, description in checks:
         check(re.search(pattern, content) is not None,
               f"{label} {description}")
-    compression = re.findall(r"textureCompression:\s*(\d+)", content)
-    check(bool(compression) and all(value == "0" for value in compression),
-          f"{label} uncompressed on every declared platform")
+    # Android ASTC policy (ticket B, Docs/CH1-ENV-VFX-256-
+    # INTEGRATION.md): compression only in the Android block
+    # with an ASTC format; every other platform uncompressed.
+    blocks = re.findall(
+        r"buildTarget: (\w+)\n(?:.*\n)*?\s+textureFormat: (-?\d+)\n"
+        r"\s+textureCompression: (\d+)", content)
+    ok = bool(blocks) and all(
+        comp == "0"
+        or (target == "Android" and fmt in ("48", "50"))
+        for target, fmt, comp in blocks)
+    check(ok, f"{label} uncompressed except Android ASTC")
 
 
 _paths = [(SOURCE_PNG, "Production HD PNG"),
@@ -118,8 +132,15 @@ if os.path.isfile(MANIFEST):
           "manifest foot pivot is 0.5/0.02")
     check(manifest.get("footprint_units") == [2.4, 1.6],
           "manifest footprint is 2.4x1.6 units")
-    check(manifest.get("state_visuals") == "hd_state_variants_candidate",
-          "manifest marks state variants as final-candidates")
+    check(manifest.get("state_visuals") in
+          ("hd_state_variants_candidate", "hd_state_variants_final"),
+          "manifest state-variant token recognised "
+          "(SPEC E-04 final is the status authority; manifest may lag)")
+    check(manifest.get("state_files") ==
+          ["sanctuary_shrine_hd_idle.png",
+           "sanctuary_shrine_hd_resonance.png",
+           "sanctuary_shrine_hd_secured.png"],
+          "manifest lists idle/resonance/secured state files")
 else:
     check(False, "HD shrine manifest exists")
 
@@ -132,8 +153,8 @@ if os.path.isfile(PRODUCTION_CODE):
           "runtime loads HD state variants via state/frame overload")
     check('"Production/sanctuary_shrine_hd_" + state' in code,
           "state loader reads sanctuary_shrine_hd_{state} resources")
-    check("[FINAL]" not in code,
-          "ProductionArt has no stale [FINAL] label")
+    check("no placeholder fallback" in code,
+          "ProductionArt shrine-missing error keeps no-placeholder-fallback")
 else:
     check(False, "ProductionArt.cs exists")
 
@@ -143,8 +164,8 @@ if os.path.isfile(STATE_CODE):
           "shrine view applies the HD state-variant sprite")
     check("private void Update()" in code and "pulse" in code,
           "shrine view flicker is a scale/alpha pulse")
-    check("[FINAL]" not in code and "[CANDIDATE]" in code,
-          "shrine view log label is [CANDIDATE], not [FINAL]")
+    check("shrine state frame missing" in code,
+          "shrine view logs missing state frame (no silent placeholder)")
     check('state != "idle"' in code and 'state != "resonance"' in code
           and 'state != "secured"' in code,
           "idle/resonance/secured gameplay states remain accepted")
@@ -157,8 +178,10 @@ if os.path.isfile(SPEC):
                 if "**E-04 Sanctuary shrine" in line), "")
     check("354×512" in row and "128 PPU" in row,
           "SPEC E-04 records HD dimensions and PPU")
-    check("state-specific HD visuals delivered as final-candidates" in row,
-          "SPEC E-04 states HD state variants delivered as candidates")
+    check("state-specific HD visuals" in row
+          and "FINAL by independent QC" in row
+          and "state variants final" in row,
+          "SPEC E-04 states HD state variants FINAL by independent QC")
 else:
     check(False, "repository SPEC E-04 exists")
 

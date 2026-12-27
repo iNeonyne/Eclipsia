@@ -11,7 +11,7 @@
 //   - Every line carries #speaker:<id> #id:<stable id>; the first
 //     line of a scene also carries #trigger:<trigger id>.
 //   - Box budget: <=100 chars and <=18 words per line (fits the
-//     placeholder box in 2 wrapped lines with +30% localisation
+//     candidate dialogue plate in 2 wrapped lines with +30% localisation
 //     headroom); choices <=3, each <=32 chars; fixed story, so a
 //     choice is an acceptance verb, never a branch.
 //   - Seen scenes persist as story flags "dialogue_seen.<trigger>"
@@ -142,14 +142,24 @@ namespace Eclipsia.Gameplay.Dialogue
         }
 
         /// <summary>
-        /// Boot recovery, in canon order: scenes whose world-state
-        /// proof already happened but whose seen flag never landed
-        /// (quit mid-scene; the resonance/boss-clear autosave is
-        /// written before the scene queues). Without this, quitting
-        /// during sanctuary/naming or the boss outro lost those beats
+        /// Boot recovery: the EARLIEST scene whose world-state proof
+        /// already happened but whose seen flag never landed (quit
+        /// mid-scene; the resonance/boss-clear autosave is written
+        /// before the scene queues). Without this, quitting during
+        /// sanctuary/naming or the boss outro lost those beats
         /// forever - nothing re-queued them. Meal/close are excluded:
         /// AlbaInteraction recovers them in Briarford, where they are
         /// staged. Empty when nothing is owed.
+        ///
+        /// Earliest only, never the whole owed chain: the bootstrap
+        /// zone-filters recovery by staging zone, so queueing every
+        /// owed beat let a later beat whose zone matched play while
+        /// an earlier beat was held elsewhere (resonance/naming at
+        /// the sanctuary with the road meet unseen; the outro, where
+        /// Maren calls her Elyra, with naming unseen). Later beats
+        /// are not lost: once the earliest plays, the per-frame
+        /// staging gates / scene chains fire the rest in spine order
+        /// where their speakers are staged.
         /// </summary>
         public static List<string> RecoveryTriggers(
             DialogueSession session, bool resonanceReached,
@@ -157,16 +167,17 @@ namespace Eclipsia.Gameplay.Dialogue
         {
             var owed = new List<string>();
             if (session == null) return owed;
-            if (resonanceReached)
-            {
-                if (!session.HasSeen("meet_nia_maren"))
-                    owed.Add("meet_nia_maren");
-                if (!session.HasSeen("sanctuary_resonance"))
-                    owed.Add("sanctuary_resonance");
-                if (!session.HasSeen("name_accept"))
-                    owed.Add("name_accept");
-            }
-            if (remnantDefeated
+            // A broken remnant proves resonance happened mechanically
+            // (the causeway gate), even if its scene never landed.
+            bool proved = resonanceReached || remnantDefeated;
+            if (!proved) return owed;
+            if (!session.HasSeen("meet_nia_maren"))
+                owed.Add("meet_nia_maren");
+            else if (!session.HasSeen("sanctuary_resonance"))
+                owed.Add("sanctuary_resonance");
+            else if (!session.HasSeen("name_accept"))
+                owed.Add("name_accept");
+            else if (remnantDefeated
                 && !session.HasSeen("remnant_boss_outro"))
                 owed.Add("remnant_boss_outro");
             return owed;
@@ -186,6 +197,17 @@ namespace Eclipsia.Gameplay.Dialogue
         private readonly Queue<string> _queue = new Queue<string>();
         private string _activeTrigger;
         private int _linesThisScene;
+        // Backlog: every line actually shown this session, oldest
+        // first, capped. Presentation renders it (dialogue_backlog
+        // panel); skipping a scene records only lines reached, so
+        // the backlog never spoils unseen text.
+        private readonly List<DialogueLine> _backlog =
+            new List<DialogueLine>();
+        public const int MaxBacklogLines = 120;
+        public IReadOnlyList<DialogueLine> Backlog
+        {
+            get { return _backlog; }
+        }
 
         public DialogueLine Current { get; private set; }
         public bool IsOpen { get { return _activeTrigger != null; } }
@@ -287,6 +309,9 @@ namespace Eclipsia.Gameplay.Dialogue
                     "scene " + _activeTrigger + " exceeds "
                     + DialogueFormat.MaxLinesPerScene + " lines");
             Current = ParseLine(text, _story.currentTags);
+            _backlog.Add(Current);
+            if (_backlog.Count > MaxBacklogLines)
+                _backlog.RemoveAt(0);
             string problem = DialogueFormat.LineProblem(
                 Current.SpeakerId, Current.Text);
             if (problem != null)

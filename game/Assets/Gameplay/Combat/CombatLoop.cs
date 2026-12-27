@@ -43,6 +43,11 @@ namespace Eclipsia.Gameplay.Combat
         /// <summary>Hitstop tick: caller skips movement/enemy/boss ticks.</summary>
         public bool Frozen;
         public int HitsLanded;
+        /// <summary>Applied hits this tick whose affinity was Weak /
+        /// Resistant (presentation feedback: weakness ring / resist
+        /// thud cues; counted in ApplyHitRewards from the quote).</summary>
+        public int WeaknessHits;
+        public int ResistedHits;
         public int Kills;
         public bool DashStarted;
         public bool CastStarted;
@@ -837,6 +842,8 @@ namespace Eclipsia.Gameplay.Combat
                 ResolvedHit hit = hits[i];
                 if (hit.Outcome.Kind != HitOutcomeKind.Applied) continue;
                 result.HitsLanded++;
+                if (hit.Quote.IsWeakness) result.WeaknessHits++;
+                else if (hit.Quote.IsResisted) result.ResistedHits++;
                 Repair.Add(EnemyPricing.RepairPerLandedHit);
                 Ultimate.Add(EnemyPricing.UltimatePerLandedHit);
 

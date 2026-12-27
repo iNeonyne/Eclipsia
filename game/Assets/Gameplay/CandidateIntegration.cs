@@ -93,19 +93,22 @@ namespace Eclipsia.Gameplay
             var list = new List<CandidatePlacement>();
 
             // ---- Briarford variants/dressing (E-10) ----
+            // Overlay centres re-anchored to authored footprints
+            // (slice B): Alba house = house_briar_d centre
+            // (47.5,-25.95), door on its south face.
             var albaHouse = P("cand_alba_house", "alba_house_hd",
-                49.5f, -34.25f);
+                47.5f, -25.95f);
             albaHouse.NightSprite = "alba_house_night_hd";
             albaHouse.Overlay = true; albaHouse.Layer = 2;
             albaHouse.ScaleMul = 1.18f;
             list.Add(albaHouse);
             var houseB = P("cand_house_b", "briarford_house_b_hd",
-                49.25f, -27.5f);
+                36.6f, -30.95f); // house_briar_b new centre
             houseB.Overlay = true; houseB.Layer = 2;
             houseB.ScaleMul = 1.18f;
             list.Add(houseB);
             var albaDoor = P("cand_alba_house_door",
-                "alba_door_closed_hd", 49.5f, -32.4f);
+                "alba_door_closed_hd", 47.5f, -26.9f);
             albaDoor.Overlay = true; albaDoor.Layer = 3;
             albaDoor.ScaleMul = 0.8f;
             list.Add(albaDoor);
@@ -113,24 +116,34 @@ namespace Eclipsia.Gameplay
                 41.75f, -21.6f));
             list.Add(P("cand_briar_crates", "crates_barrels_hd",
                 44.9f, -32.6f));
+            // East bank of the Briar stream (pool_briar_stream_b
+            // x49.8-51.6 blocks): 52.6 is walkable orchard ground,
+            // clear of the water and of tree_orchard_d (53.8,-36.4).
             list.Add(P("cand_briar_village_shrine", "village_shrine_hd",
-                50.6f, -38.6f));
+                52.6f, -38.6f));
             var orchard = P("cand_briar_orchard", "orchard_tree_hd",
                 51.2f, -30.8f);
             orchard.SwaySprite = "orchard_tree_hd_sway";
             list.Add(orchard);
             list.Add(P("cand_briar_herbs", "herb_bundle_hd",
-                36.6f, -39.6f));
+                38.2f, -39.6f)); // east of moved house_briar_e
 
             // ---- Millow (E-13) / Veywatch (E-14) landmarks ----
-            list.Add(P("cand_millow_mill", "millow_mill_hd",
-                -43.4f, -24.2f));
-            list.Add(P("cand_millow_silo", "millow_silo_hd",
-                -45.9f, -25.6f));
+            var mill = P("cand_millow_mill", "millow_mill_hd",
+                -46f, -27.35f); // house_millow_c centre
+            mill.Overlay = true; mill.Layer = 2;
+            list.Add(mill);
+            var silo = P("cand_millow_silo", "millow_silo_hd",
+                -47.9f, -24.4f); // column_millow_tower centre
+            silo.Overlay = true; silo.Layer = 2;
+            list.Add(silo);
             list.Add(P("cand_millow_crates", "crates_barrels_hd",
                 -34.8f, -31.2f));
+            // West bank of the millrace (pool_millrace_b
+            // x-52.8..-51.0 blocks): -53.6 is walkable bank ground
+            // south of the footbridge gap, clear of the water.
             var millOrchard = P("cand_millow_orchard",
-                "orchard_tree_hd", -51.8f, -38.2f);
+                "orchard_tree_hd", -53.6f, -38.2f);
             millOrchard.SwaySprite = "orchard_tree_hd_sway";
             list.Add(millOrchard);
             list.Add(P("cand_vey_tower", "veywatch_tower_hd",
@@ -202,11 +215,11 @@ namespace Eclipsia.Gameplay
             string[,] shadows =
             {
                 { "cand_shadow_mill", "contact_shadow_large_hd",
-                    "-43.4", "-24.2" },
+                    "-46", "-27.35" },
                 { "cand_shadow_tower", "contact_shadow_large_hd",
                     "50.9", "38.6" },
                 { "cand_shadow_shrine", "contact_shadow_large_hd",
-                    "50.6", "-38.6" },
+                    "52.6", "-38.6" },
                 { "cand_shadow_memorial", "contact_shadow_small_hd",
                     "14.6", "-38.2" },
                 { "cand_shadow_crates", "contact_shadow_small_hd",
@@ -220,6 +233,7 @@ namespace Eclipsia.Gameplay
                     float.Parse(shadows[i, 3],
                         System.Globalization.CultureInfo.InvariantCulture));
                 sh.Layer = -5;
+                if (sh.Id == "cand_shadow_mill") sh.Overlay = true;
                 list.Add(sh);
             }
 
@@ -259,7 +273,7 @@ namespace Eclipsia.Gameplay
             window.Layer = -4;
             list.Add(window);
             list.Add(new CandidatePlacement("cand_night_shrine_point",
-                "night_shrine_point_hd", 50.6f, -37.4f,
+                "night_shrine_point_hd", 52.6f, -37.4f,
                 CandidateGroup.NightOnly));
             // occluder_fade_mask_hd deliberately NOT placed: in the
             // Unity capture it read as a flat purple rectangle, not
@@ -273,7 +287,7 @@ namespace Eclipsia.Gameplay
             list.Add(Ambient("cand_amb_leaves_briar",
                 "ambient_leaves_hd", 51.2f, -30.8f));
             list.Add(Ambient("cand_amb_leaves_millow",
-                "ambient_leaves_hd", -51.8f, -38.2f));
+                "ambient_leaves_hd", -53.6f, -38.2f));
             list.Add(Ambient("cand_amb_splash_well",
                 "ambient_splash_hd", 39.5f, -29.6f));
             list.Add(Ambient("cand_amb_splash_ford",
@@ -407,23 +421,50 @@ namespace Eclipsia.Gameplay
             }
         }
 
-        /// <summary>UI candidate sprites wired by this pass
-        /// (dialogue/HUD/map/card). Validator checks files exist.</summary>
+        /// <summary>UI candidate sprites wired in runtime code
+        /// (HUD/dialogue/boss/map/pause/feel; button state
+        /// variants via HudState.ButtonTexture). Validator
+        /// checks files exist + every entry is referenced.
+        /// Unwired remainder (no live system yet): app icon,
+        /// font atlas, material icons, analysis/freeze/slow
+        /// status, crystal-tree nodes, interact pressed/disabled.
+        /// </summary>
         public static readonly string[] UiSprites =
         {
-            "dialogue_plate", "dialogue_name_plate",
-            "dialogue_advance_chevron", "dialogue_choice_plate",
-            "icon_skip", "objective_line_plate", "icon_objective",
-            "bar_hp_frame", "bar_hp_fill", "bar_hp_ghost",
-            "bar_hp_low_pulse_frame", "bar_repair_frame",
-            "bar_repair_fill", "bar_repair_cost_tick",
-            "bar_ult_frame", "bar_ult_fill", "bar_ult_locked_fill",
-            "bar_boss_frame", "bar_boss_fill", "boss_nameplate",
-            "stick_base", "stick_knob", "icon_map", "icon_close",
-            "map_panel_plate", "marker_player", "marker_objective",
-            "marker_sanctuary", "marker_settlement", "marker_boss",
-            "card_plate", "logo_eclipsia", "icon_sanctuary_safe",
-            "btn_interact", "icon_interact",
+            "bar_boss_fill", "bar_boss_frame", "bar_boss_ghost",
+            "bar_enemy_fill", "bar_enemy_frame", "bar_hp_fill",
+            "bar_hp_frame", "bar_hp_ghost", "bar_hp_low_pulse_frame",
+            "bar_hp_shield_overlay", "bar_repair_cost_tick", "bar_repair_fill",
+            "bar_repair_frame", "bar_repair_ghost", "bar_ult_fill",
+            "bar_ult_frame", "bar_ult_ghost", "bar_ult_locked_fill",
+            "boss_nameplate", "btn_basic", "btn_basic_disabled",
+            "btn_basic_locked", "btn_basic_pressed", "btn_dash",
+            "btn_dash_disabled", "btn_dash_locked", "btn_dash_pressed",
+            "btn_form", "btn_form_disabled", "btn_form_locked",
+            "btn_form_pressed", "btn_interact", "btn_repair",
+            "btn_repair_disabled", "btn_repair_locked", "btn_repair_pressed",
+            "btn_skill1_dawnbrand", "btn_skill1_dawnbrand_disabled", "btn_skill1_dawnbrand_locked",
+            "btn_skill1_dawnbrand_pressed", "btn_skill2", "btn_skill2_disabled",
+            "btn_skill2_locked", "btn_skill2_pressed", "btn_skill3",
+            "btn_skill3_disabled", "btn_skill3_locked", "btn_skill3_pressed",
+            "btn_ultimate", "btn_ultimate_disabled", "btn_ultimate_locked",
+            "btn_ultimate_pressed", "card_plate", "cooldown_overlay",
+            "damage_numbers_atlas", "dialogue_advance_chevron", "dialogue_backlog_panel",
+            "dialogue_choice_plate", "dialogue_name_plate", "dialogue_plate",
+            "icon_auto", "icon_backlog", "icon_close",
+            "icon_corruption", "icon_fast_travel", "icon_heal",
+            "icon_interact", "icon_map", "icon_objective",
+            "icon_pause", "icon_radiance", "icon_reset",
+            "icon_sanctuary", "icon_sanctuary_safe", "icon_save",
+            "icon_skills_tree", "icon_skip", "logo_eclipsia",
+            "map_panel_plate", "marker_boss", "marker_enemy_pack",
+            "marker_fast_travel", "marker_objective", "marker_player",
+            "marker_sanctuary", "marker_secret", "marker_settlement",
+            "menu_button_plate", "objective_line_plate", "ready_flash_ring",
+            "sanctuary_menu_panel", "save_slot_plate", "slider_knob",
+            "slider_track", "status_burn", "status_mark",
+            "status_shield", "stick_base", "stick_knob",
+            "toggle_off", "toggle_on",
         };
 
         /// <summary>Audio keys newly hooked by this pass (zone

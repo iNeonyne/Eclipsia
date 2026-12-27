@@ -130,6 +130,7 @@ namespace Eclipsia.Gameplay
                     newest.Status == SaveLoadStatus.LoadedFromBackup;
                 SaveData data = newest.Data.Clone();
                 ReconcileRemnantFlag(data);
+                ReconcileResonanceFacts(data);
                 return new GameSaveSession(store,
                     fromBackup ? SaveSessionState.LoadedFromBackup
                                : SaveSessionState.Loaded,
@@ -289,33 +290,54 @@ namespace Eclipsia.Gameplay
         }
 
         /// <summary>
-        /// Restore the chain from the persisted step, reconciled against
-        /// harder facts in the same save: a cleared remnant means the
-        /// slice is complete and a Dawnbrand unlock means resonance
-        /// already happened, even if the stored step lags (legacy save
-        /// written before step persistence, or a boundary race). The
-        /// chain never restores behind those facts. Returns the step id
-        /// the chain now sits on.
+        /// Restore the chain from the persisted step, reconciled
+        /// forward-only against harder facts in the same save, even
+        /// if the stored step lags (legacy save written before step
+        /// persistence, or a boundary race): Dawnbrand unlock means
+        /// resonance happened, a cleared remnant means the Briarford
+        /// leg is owed (NOT chapter complete - the meal/close beats
+        /// are mandatory spine), and the Alba dialogue seen-flags
+        /// prove the meal/close already played. The chain never
+        /// restores behind those facts and never regresses past a
+        /// further stored step. Returns the step id now current.
         /// </summary>
         public string RestoreChapter1(Chapter1Slice chapter1)
         {
             if (chapter1 == null) return "";
             if (HasLoadedSave && !string.IsNullOrEmpty(Data.CurrentStepId))
                 chapter1.TryRestoreStepId(Data.CurrentStepId);
+            // Legacy terminal: before the closing steps existed,
+            // ch1_slice_complete meant "remnant broken", so a stored
+            // complete step without the close seen-flag is really
+            // the Briarford leg still owed, never chapter complete.
+            // (A genuine new complete always autosaves step + close
+            // flag together, so this cannot demote a finished game.)
+            if (chapter1.CurrentStepId == Chapter1Content.CompleteStepId
+                && !Data.StoryFlags.Contains(
+                    "dialogue_seen.chapter1_close"))
+                chapter1.TryRestoreStepId(Chapter1Content.MealStepId);
+            if (HasDawnbrandUnlock()
+                || Data.StoryFlags.Contains(
+                    Gate1ALevel.ResonanceFlag)
+                || Data.StoryFlags.Contains(
+                    "dialogue_seen.sanctuary_resonance")
+                || Data.StoryFlags.Contains(
+                    "dialogue_seen.name_accept"))
+                chapter1.AdvanceToAtLeast("ch1_causeway");
+            if (Data.StoryFlags.Contains(
+                    "dialogue_seen.remnant_boss_intro")
+                || Data.StoryFlags.Contains(
+                    "dialogue_seen.remnant_boss_outro"))
+                chapter1.AdvanceToAtLeast("ch1_remnant_boss");
             if (IsBossCleared)
-                chapter1.TryRestoreStepId("ch1_slice_complete");
-            else if (chapter1.CurrentStepIndex <= DawnbrandStepIndex()
-                     && HasDawnbrandUnlock())
-                chapter1.TryRestoreStepId("ch1_causeway");
+                chapter1.AdvanceToAtLeast(Chapter1Content.MealStepId);
+            // Seen-flag format owned by Chapter1Dialogue.SeenFlag;
+            // literals keep this file free of a Dialogue dependency.
+            if (Data.StoryFlags.Contains("dialogue_seen.first_meal"))
+                chapter1.AdvanceToAtLeast(Chapter1Content.CloseStepId);
+            if (Data.StoryFlags.Contains("dialogue_seen.chapter1_close"))
+                chapter1.AdvanceToAtLeast(Chapter1Content.CompleteStepId);
             return chapter1.CurrentStepId;
-        }
-
-        private static int DawnbrandStepIndex()
-        {
-            for (int i = 0; i < Chapter1Content.Steps.Length; i++)
-                if (Chapter1Content.Steps[i].UnlocksSkill == SkillId.Dawnbrand)
-                    return i;
-            return int.MaxValue;
         }
 
         private bool HasDawnbrandUnlock()
@@ -405,6 +427,58 @@ namespace Eclipsia.Gameplay
             else
             {
                 data.StoryFlags.Remove(WestMapLevel.RemnantBrokenFlag);
+            }
+        }
+
+        /// <summary>
+        /// Resonance facts reconcile in both directions like the
+        /// remnant flag: a resonance/naming scene seen, a cleared
+        /// remnant, or the meal/close beats all prove Dawnbrand
+        /// was granted, so the unlock id + resonance flag are
+        /// restored even if a legacy save dropped one of them.
+        /// Without this, staging escorts the companions past the
+        /// shrine and the gated unlock can never grant - a
+        /// soft-lock with the objective stuck on "Resonate".
+        /// The converse is NOT stripped: the flag/unlock alone
+        /// (degraded-dialogue grant) is a legitimate state.
+        /// </summary>
+        private static void ReconcileResonanceFacts(SaveData data)
+        {
+            if (data == null) return;
+            bool proved = data.ClearedEncounterIds.Contains(
+                    Gate1ABossClearedId)
+                || data.StoryFlags.Contains(
+                    "dialogue_seen.sanctuary_resonance")
+                || data.StoryFlags.Contains(
+                    "dialogue_seen.name_accept")
+                || data.StoryFlags.Contains(
+                    "dialogue_seen.remnant_boss_outro")
+                || data.StoryFlags.Contains(
+                    "dialogue_seen.first_meal")
+                || data.StoryFlags.Contains(
+                    "dialogue_seen.chapter1_close");
+            if (!proved) return;
+            if (!data.StoryFlags.Contains(
+                    Gate1ALevel.ResonanceFlag))
+            {
+                data.StoryFlags.Add(Gate1ALevel.ResonanceFlag);
+                data.StoryFlags.Sort(StringComparer.Ordinal);
+            }
+            bool hasUnlock = false;
+            for (int i = 0; i < data.UnlockedSkillIds.Count; i++)
+            {
+                SkillId skill;
+                if (TryParseSkillSaveId(
+                        data.UnlockedSkillIds[i], out skill)
+                    && skill == SkillId.Dawnbrand)
+                    hasUnlock = true;
+            }
+            if (!hasUnlock)
+            {
+                data.UnlockedSkillIds.Add(
+                    SkillSaveId(SkillId.Dawnbrand));
+                data.UnlockedSkillIds.Sort(
+                    StringComparer.Ordinal);
             }
         }
 

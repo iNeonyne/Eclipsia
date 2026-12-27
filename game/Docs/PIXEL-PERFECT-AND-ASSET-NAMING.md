@@ -157,3 +157,22 @@ those shared runners were deliberately not edited here (disjoint files).
   unchanged).
 - `python3 Tools/validate_asset_naming.py` — 9/9 (1048 grandfathered,
   0 new, 0 unregistered); `--self-test` 15/15 synthetic good/bad cases.
+
+## Update 2026-12-26 — naming standard v2 (validator cleanup)
+
+256 PPU is now the sole NEW production tier
+(`PIXEL_ART_PRODUCTION_BIBLE.md`); the 48 / PROP-128 table above is
+the superseded v1 standard. `validate_asset_naming.py` +
+`asset_naming_manifest.json` standardVersion 2: every prefix
+registers new sprites at 256 with `declaredWorldHeight`; legacy
+48/128 entries register only with explicit `legacyTier: true`
+(16 PROP wall/fence 128 candidates) or stay per-file grandfathered
+(1058 paths, incl. conscious adoption of 10 `grass_tuft_*_hd`
+128-PPU legacy-HD pairs — not a precedent for new 128 production).
+256 sets live under `Assets/{Presentation,Resources}/<Name>256/`
+density roots (Production256, CityWorld256) with trailing `_256`
+name token (only 3-digit token allowed); paired
+Presentation/Resources copies share a `pairId` and must be
+byte-identical (80 registered new assets). Verified:
+`validate_asset_naming.py` 9/9, `--self-test` 22/22,
+`run_validators.py --all` PASS 22/22 validators.

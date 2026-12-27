@@ -72,7 +72,9 @@ namespace Eclipsia.Presentation
                 mist.transform.localPosition = new Vector3(0f, 4.1f, 0f);
                 mist.transform.localScale = new Vector3(36f, 1.4f, 1f);
                 var msr = mist.AddComponent<SpriteRenderer>();
-                msr.sprite = Gameplay.GreyboxLevelBuilder.UnitSprite;
+                // Textured mist: the HD skyline sprite stretched
+                // low + faint (was a plain white quad band).
+                msr.sprite = Gameplay.ProductionArt.DepthSkyline();
                 msr.color = new Color(0.55f, 0.58f, 0.68f, 0.10f);
                 msr.sortingOrder = sortingOrder + 1;
             }

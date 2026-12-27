@@ -43,11 +43,17 @@ namespace Eclipsia.Core.Terrain
         public const float DiamondHeightUnits = 1f;
         public const float DiamondRatio = 2f; // width : height
 
-        // Locked PPU tiers (doc 04 section 6). Do not add a tier here.
-        public const int Tier48Ppu = 48;
+        // Densities derive from ArtSpec (central contract): 256 is the
+        // sole new-production tier (512x256 diamond); 48/HD-128 are
+        // legacy migration inputs, still valid until each tile family
+        // re-authors at 256. Do not add a tier here.
+        public const int Tier256Ppu = ArtSpec.WorldPpu;
+        public const int Tier256WidthPx = ArtSpec.GroundDiamondWidthPx;
+        public const int Tier256HeightPx = ArtSpec.GroundDiamondHeightPx;
+        public const int Tier48Ppu = ArtSpec.LegacyBasePpu;
         public const int Tier48WidthPx = 96;
         public const int Tier48HeightPx = 48;
-        public const int TierHdPpu = 128;
+        public const int TierHdPpu = ArtSpec.LegacyHdPpu;
         public const int TierHdWidthPx = 256;
         public const int TierHdHeightPx = 128;
 
@@ -117,6 +123,11 @@ namespace Eclipsia.Core.Terrain
         public static bool TryPixelSize(int ppu, out int widthPx,
                                         out int heightPx)
         {
+            if (ppu == Tier256Ppu)
+            {
+                widthPx = Tier256WidthPx; heightPx = Tier256HeightPx;
+                return true;
+            }
             if (ppu == Tier48Ppu)
             {
                 widthPx = Tier48WidthPx; heightPx = Tier48HeightPx;
@@ -141,7 +152,7 @@ namespace Eclipsia.Core.Terrain
             int wantW, wantH;
             if (!TryPixelSize(declaredPpu, out wantW, out wantH))
                 return "undeclared PPU tier " + declaredPpu
-                     + " (locked tiers are 48 and HD 128; 64x32 at "
+                     + " (256 production, 48/HD-128 legacy; 64x32 at "
                      + "PPU 32 is reference-only, see IsoTileSpec)";
             if (widthPx != wantW || heightPx != wantH)
                 return "tile is " + widthPx + "x" + heightPx

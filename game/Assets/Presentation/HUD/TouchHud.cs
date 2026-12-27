@@ -1,5 +1,5 @@
 // Eclipsia Framework V2 ticket B - touch HUD view + multitouch input.
-// Greybox implementation on core IMGUI + Input System touch: the
+// Candidate-UI implementation on core IMGUI + Input System touch: the
 // Presentation asmdef has no UnityEngine.UI (uGUI) reference and compile
 // files are outside this ticket's disjoint scope, so this draws with
 // GUI.DrawTexture and generated textures only - zero new dependencies.
@@ -36,6 +36,17 @@ namespace Eclipsia.Presentation.Hud
         public event Action<HudAction, HudDenied> Denied;
 
         public HudInputBuffer Buffer { get { return _buffer; } }
+
+        /// <summary>World-text toast (signs/plaques/graves from
+        /// the WorldText catalog): bottom-centre plate for a few
+        /// seconds, text-scale aware via _barStyle. Re-showing the
+        /// same text only extends it, never restarts a flicker.</summary>
+        public void ShowWorldText(string text, float seconds = 4f)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            _worldText = text;
+            _worldTextUntil = Time.unscaledTime + seconds;
+        }
         public bool AttackHeld { get; private set; }
         public Vec2 MoveScreen { get; private set; }   // screen space, y-up, 0..1
         public bool StickActive { get { return _stickTouchId != NoTouch; } }
@@ -79,10 +90,14 @@ namespace Eclipsia.Presentation.Hud
         // holds briefly then drains to the true value. Feedback only;
         // the true fraction + numbers beside it never lag.
         private float _hpGhost = 1f, _bossGhost = 1f;
+        private float _repairGhost = 1f, _ultGhost = 1f;
         private float _hpGhostHoldUntil, _bossGhostHoldUntil;
+        private float _repairGhostHoldUntil, _ultGhostHoldUntil;
         private HudAction _deniedAction;
         private string _deniedText = "";
         private float _deniedUntil;
+        private string _worldText = "";
+        private float _worldTextUntil;
 
         // Cached draw resources (no per-frame allocation in steady state).
         private Texture2D _disc;
@@ -129,6 +144,20 @@ namespace Eclipsia.Presentation.Hud
                 _bossGhostHoldUntil = now + 0.35f;
             if (!state.BossVisible || state.BossFraction > _bossGhost)
                 _bossGhost = state.BossFraction;
+            // Repair spend / ult activation drops get the same
+            // damage-lag ghost read as HP (bar_repair_ghost /
+            // bar_ult_ghost), so a spend is visible, not a teleport.
+            if (state.RepairFraction < _state.RepairFraction - 0.001f)
+                _repairGhostHoldUntil = now + 0.35f;
+            if (state.RepairFraction > _repairGhost)
+                _repairGhost = state.RepairFraction;
+            float ultNow = state.UltimateActive ? 1f
+                : state.UltimateFraction;
+            float ultBefore = _state.UltimateActive ? 1f
+                : _state.UltimateFraction;
+            if (ultNow < ultBefore - 0.001f)
+                _ultGhostHoldUntil = now + 0.35f;
+            if (ultNow > _ultGhost) _ultGhost = ultNow;
             _state = state;
         }
 
@@ -177,6 +206,14 @@ namespace Eclipsia.Presentation.Hud
                 _hpGhost = Mathf.Max(_state.HpFraction, _hpGhost - drain);
             if (now >= _bossGhostHoldUntil && _bossGhost > _state.BossFraction)
                 _bossGhost = Mathf.Max(_state.BossFraction, _bossGhost - drain);
+            if (now >= _repairGhostHoldUntil
+                && _repairGhost > _state.RepairFraction)
+                _repairGhost = Mathf.Max(_state.RepairFraction,
+                    _repairGhost - drain);
+            float ultFrac = _state.UltimateActive ? 1f
+                : _state.UltimateFraction;
+            if (now >= _ultGhostHoldUntil && _ultGhost > ultFrac)
+                _ultGhost = Mathf.Max(ultFrac, _ultGhost - drain);
             EnsureLayout();
             if (!_visible) return;
             PollTouches();
@@ -458,6 +495,7 @@ namespace Eclipsia.Presentation.Hud
                     ElementColour(CrystalFormCatalog
                         .GetForm(_state.CurrentForm).Element));
             DrawDeniedToast();
+            DrawWorldTextToast();
 
             GUI.color = previous;
             GUI.depth = previousDepth;
@@ -478,9 +516,31 @@ namespace Eclipsia.Presentation.Hud
             FillBar(hp, _state.HpFraction, hpColor, "bar_hp_fill");
             if (_state.Shield > 0f)
             {
+                // Candidate shield overlay, clipped to the shield
+                // segment exactly like a fill (never squashed).
                 float x = hp.X + hp.W * _state.HpFraction;
                 float w = Mathf.Min(hp.W * _state.ShieldFraction, hp.MaxX - x);
-                if (w > 0f) DrawRect(new Rect(x, hp.Y, w, hp.H), WithAlpha(Pale, 0.75f));
+                Texture2D shieldTex = ProductionArt.UiTexture(
+                    "bar_hp_shield_overlay");
+                if (w > 0f && shieldTex != null)
+                {
+                    GUI.color = WithAlpha(Color.white, 0.95f);
+                    GUI.DrawTextureWithTexCoords(
+                        new Rect(x, hp.Y, w, hp.H), shieldTex,
+                        new Rect(_state.HpFraction, 0f,
+                            w / hp.W, 1f));
+                }
+                else if (w > 0f)
+                    DrawRect(new Rect(x, hp.Y, w, hp.H),
+                        WithAlpha(Pale, 0.75f));
+                Texture2D shieldIcon = ProductionArt.UiTexture(
+                    "status_shield");
+                if (shieldIcon != null)
+                {
+                    GUI.color = WithAlpha(Color.white, 1f);
+                    GUI.DrawTexture(new Rect(hp.MaxX + 6f * s,
+                        hp.Y, hp.H, hp.H), shieldIcon);
+                }
             }
             int hpKey = Mathf.RoundToInt(_state.Hp) * 100000
                 + Mathf.RoundToInt(_state.MaxHp) + (_state.LowHp ? 1 : 0);
@@ -496,12 +556,26 @@ namespace Eclipsia.Presentation.Hud
             // Repair energy (separate pool; gold tick = 25-energy cost)
             Rect2 repair = _layout.RepairBar;
             DrawBarFrame(repair, "bar_repair_frame");
+            if (_repairGhost > _state.RepairFraction)
+                FillBar(repair, _repairGhost,
+                    WithAlpha(Pale, 0.55f), "bar_repair_ghost");
             FillBar(repair, _state.RepairFraction,
                 _state.RepairAffordable ? Crystal : VoidViolet,
                 "bar_repair_fill");
             float tickX = repair.X + repair.W * _state.RepairCostFraction;
-            DrawRect(new Rect(tickX - 1.5f * s, repair.Y - 2f * s, 3f * s, repair.H + 4f * s),
-                WithAlpha(Gold, 0.95f));
+            Texture2D tickTex = ProductionArt.UiTexture(
+                "bar_repair_cost_tick");
+            if (tickTex != null)
+            {
+                GUI.color = WithAlpha(Color.white, 1f);
+                GUI.DrawTexture(new Rect(tickX - 6f * s,
+                    repair.Y - 4f * s, 12f * s,
+                    repair.H + 8f * s), tickTex);
+            }
+            else
+                DrawRect(new Rect(tickX - 1.5f * s,
+                    repair.Y - 2f * s, 3f * s, repair.H + 4f * s),
+                    WithAlpha(Gold, 0.95f));
             int repairKey = Mathf.FloorToInt(_state.RepairEnergy) * 10
                 + (_state.RepairAffordable ? 1 : 0);
             if (repairKey != _repairTextKey)
@@ -516,7 +590,12 @@ namespace Eclipsia.Presentation.Hud
             // Ultimate gauge (separate pool; full/active stated in text)
             Rect2 ult = _layout.UltBar;
             DrawBarFrame(ult, "bar_ult_frame");
-            FillBar(ult, _state.UltimateActive ? 1f : _state.UltimateFraction,
+            float ultFracNow = _state.UltimateActive ? 1f
+                : _state.UltimateFraction;
+            if (_ultGhost > ultFracNow)
+                FillBar(ult, _ultGhost, WithAlpha(Pale, 0.55f),
+                    "bar_ult_ghost");
+            FillBar(ult, ultFracNow,
                 _state.UltimateFull || _state.UltimateActive ? Gold : Grey,
                 _state.UltimateFull || _state.UltimateActive
                     ? "bar_ult_fill" : "bar_ult_locked_fill");
@@ -580,7 +659,18 @@ namespace Eclipsia.Presentation.Hud
             if (!_state.BossVisible) return;
             Rect2 bar = _layout.BossBar;
             float s = _layout.Scale;
-            DrawBarFrame(bar);
+            // Candidate boss nameplate behind the name + authored
+            // boss frame (was: plain gold/ink rects).
+            Texture2D nameplate = ProductionArt.UiTexture(
+                "boss_nameplate");
+            if (nameplate != null)
+            {
+                GUI.color = WithAlpha(Color.white, 0.95f);
+                GUI.DrawTexture(new Rect(
+                    bar.X + bar.W * 0.22f, bar.Y - 34f * s,
+                    bar.W * 0.56f, 40f * s), nameplate);
+            }
+            DrawBarFrame(bar, "bar_boss_frame");
             // Corruption purple fill + phase ticks at 66%/33%: shape and
             // label carry the phase, colour never alone.
             if (_bossGhost > _state.BossFraction)
@@ -673,8 +763,21 @@ namespace Eclipsia.Presentation.Hud
             if (popLeft > 0f)
             {
                 float t = 1f - popLeft / 0.45f;
-                DrawDisc(button.Center, button.Radius * (1f + 0.18f * t),
-                    WithAlpha(Gold, 0.55f * (1f - t)));
+                float ringR = button.Radius * (1f + 0.18f * t);
+                Texture2D ring = ProductionArt.UiTexture(
+                    "ready_flash_ring");
+                if (ring != null)
+                {
+                    GUI.color = WithAlpha(Color.white,
+                        0.9f * (1f - t));
+                    GUI.DrawTexture(new Rect(
+                        button.Center.X - ringR,
+                        button.Center.Y - ringR,
+                        ringR * 2f, ringR * 2f), ring);
+                }
+                else
+                    DrawDisc(button.Center, ringR,
+                        WithAlpha(Gold, 0.55f * (1f - t)));
             }
 
             bool locked = false;
@@ -754,8 +857,22 @@ namespace Eclipsia.Presentation.Hud
             // cooldown veil and status text unchanged). Missing final
             // texture fails loudly once via loader cache + magenta disc,
             // never a placeholder disc stack.
+            bool disabled = _state.Dead
+                || (action == HudAction.Dash
+                    && _state.DashCooldownRemaining > 0f)
+                || (action == HudAction.Repair
+                    && !_state.RepairAffordable)
+                || ((action == HudAction.Skill1
+                        || action == HudAction.Skill2
+                        || action == HudAction.Skill3)
+                    && !locked
+                    && _state.SlotFor(action).CooldownRemaining > 0f)
+                || (action == HudAction.Ultimate && !locked
+                    && !_state.UltimateFull
+                    && !_state.UltimateActive);
             Texture2D btnTex = ProductionArt.UiTexture(
-                FinalButtonTexture(action, locked, held));
+                HudState.ButtonTexture(action, locked, disabled,
+                    held));
             if (btnTex != null)
             {
                 GUI.color = WithAlpha(Color.white, _state.Dead ? 0.55f : 1f);
@@ -773,16 +890,57 @@ namespace Eclipsia.Presentation.Hud
             // Cooldown sweep: dark veil over the un-ready fraction + seconds.
             if (cooldownFraction < 1f)
             {
-                float veilH = radius * 1.56f * (1f - cooldownFraction);
-                DrawRect(new Rect(
-                    button.Center.X - radius * 0.78f,
-                    button.Center.Y + radius * 0.78f - veilH,
-                    radius * 1.56f, veilH),
-                    WithAlpha(Ink, 0.62f));
+                // Candidate cooldown overlay clipped from the
+                // bottom by the un-ready fraction (same read as
+                // the old veil: full dark = just cast).
+                float veilH = radius * 2f * (1f - cooldownFraction);
+                Texture2D veil = ProductionArt.UiTexture(
+                    "cooldown_overlay");
+                if (veil != null)
+                {
+                    GUI.color = WithAlpha(Color.white, 0.85f);
+                    GUI.DrawTextureWithTexCoords(new Rect(
+                        button.Center.X - radius,
+                        button.Center.Y + radius - veilH,
+                        radius * 2f, veilH), veil,
+                        new Rect(0f, 0f, 1f,
+                            1f - cooldownFraction));
+                }
+                else
+                {
+                    float h2 = radius * 1.56f
+                        * (1f - cooldownFraction);
+                    DrawRect(new Rect(
+                        button.Center.X - radius * 0.78f,
+                        button.Center.Y + radius * 0.78f - h2,
+                        radius * 1.56f, h2),
+                        WithAlpha(Ink, 0.62f));
+                }
             }
 
+            // Element icon on skill buttons (Radiance in Ch.1;
+            // Ember/Void icons are owed with their chapters, the
+            // element name text below carries it until then).
+            if ((action == HudAction.Skill1
+                    || action == HudAction.Skill2
+                    || action == HudAction.Skill3)
+                && _state.SlotFor(action).Element
+                    == Element.Radiance)
+            {
+                Texture2D elemIcon = ProductionArt.UiTexture(
+                    "icon_radiance");
+                if (elemIcon != null)
+                {
+                    float iconR = radius * 0.34f;
+                    GUI.color = WithAlpha(Color.white, 0.95f);
+                    GUI.DrawTexture(new Rect(
+                        button.Center.X + radius * 0.45f,
+                        button.Center.Y - radius * 0.85f,
+                        iconR * 2f, iconR * 2f), elemIcon);
+                }
+            }
             float s = _layout.Scale;
-            bool paleFace = false; // FINAL button art: pale labels on dark face
+            bool paleFace = false; // candidate button art: pale labels
             DrawCenteredText(new Rect2(
                 button.Center.X - radius, button.Center.Y - 34f * s, radius * 2f, 40f * s),
                 label, _labelStyle, paleFace);
@@ -816,28 +974,29 @@ namespace Eclipsia.Presentation.Hud
             return _cooldownText[i];
         }
 
-        private static string FinalButtonTexture(HudAction action,
-                                                 bool locked, bool held)
+
+        private void DrawWorldTextToast()
         {
-            string baseName;
-            switch (action)
+            if (Time.unscaledTime > _worldTextUntil
+                || _worldText.Length == 0) return;
+            float s = _layout.Scale;
+            float w = Mathf.Min(Screen.width * 0.72f, 1100f * s);
+            float h = 64f * s * TextScale.Current;
+            var rect = new Rect2((Screen.width - w) * 0.5f,
+                Screen.height - h - 36f * s, w, h);
+            Texture2D plate = ProductionArt.UiTexture(
+                "objective_line_plate");
+            if (plate != null)
             {
-                case HudAction.Attack: baseName = "btn_basic"; break;
-                case HudAction.Dash: baseName = "btn_dash"; break;
-                case HudAction.Skill1: baseName = "btn_skill1_dawnbrand"; break;
-                case HudAction.Skill2: baseName = "btn_skill2"; break;
-                case HudAction.Skill3: baseName = "btn_skill3"; break;
-                case HudAction.Ultimate: baseName = "btn_ultimate"; break;
-                case HudAction.Repair: baseName = "btn_repair"; break;
-                case HudAction.Form: baseName = "btn_form"; break;
-                default: baseName = "btn_basic"; break;
+                GUI.color = WithAlpha(Color.white, 0.95f);
+                GUI.DrawTexture(ToRect(rect), plate);
             }
-            // Candidate UI: locked/pressed variants exist for
-            // every button; fall back to base if a file is absent
-            // (UiTexture returns null, disc drawing takes over).
-            if (locked) return baseName + "_locked";
-            if (held) return baseName + "_pressed";
-            return baseName;
+            else
+                DrawRect(ToRect(rect), WithAlpha(Ink, 0.88f));
+            GUI.color = Pale;
+            var textRect = new Rect(rect.X + 28f * s, rect.Y,
+                rect.W - 56f * s, rect.H);
+            GUI.Label(textRect, _worldText, _barStyle);
         }
 
         private void DrawDeniedToast()
@@ -849,7 +1008,15 @@ namespace Eclipsia.Presentation.Hud
                 button.Center.X - 130f * s,
                 button.Center.Y - button.Radius - 52f * s,
                 260f * s, 40f * s);
-            DrawRect(ToRect(rect), WithAlpha(Ink, 0.85f));
+            Texture2D toast = ProductionArt.UiTexture(
+                "menu_button_plate");
+            if (toast != null)
+            {
+                GUI.color = WithAlpha(Color.white, 0.95f);
+                GUI.DrawTexture(ToRect(rect), toast);
+            }
+            else
+                DrawRect(ToRect(rect), WithAlpha(Ink, 0.85f));
             DrawCenteredText(rect, _deniedText, _smallStyle);
         }
 
@@ -982,13 +1149,16 @@ namespace Eclipsia.Presentation.Hud
                 _white.hideFlags = HideFlags.HideAndDontSave;
             }
 
-            float s = _layout.Scale;
+            // TextScale multiplies every base size; bases are
+            // >=31 ref-px so default 1.0 meets the 14dp floor
+            // (label/small/bar were 30/21/23 = audit FAILs).
+            float s = _layout.Scale * TextScale.Current;
             if (_labelStyle == null || Mathf.Abs(s - _styledScale) > 0.01f)
             {
                 _styledScale = s;
-                _labelStyle = MakeStyle(30f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
-                _smallStyle = MakeStyle(21f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
-                _barStyle = MakeStyle(23f * s, TextAnchor.MiddleLeft, FontStyle.Bold);
+                _labelStyle = MakeStyle(32f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
+                _smallStyle = MakeStyle(31f * s, TextAnchor.MiddleCenter, FontStyle.Bold);
+                _barStyle = MakeStyle(31f * s, TextAnchor.MiddleLeft, FontStyle.Bold);
             }
         }
 

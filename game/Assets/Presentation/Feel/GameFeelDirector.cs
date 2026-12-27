@@ -283,12 +283,56 @@ namespace Eclipsia.Presentation.Feel
                 c.a = t < 0.6f ? 1f : 1f - (t - 0.6f) / 0.4f;
                 var rect = new Rect(sp.x - 60f, Screen.height - sp.y - 20f,
                                     120f, 40f);
+                // Candidate damage-number atlas: 11 glyphs
+                // (0-9, minus) x 2 rows (pale / gold emphasis),
+                // 96x128 cells in a 1056x256 sheet, measured.
+                // Boss + big hits use the gold row; player numbers
+                // tint the pale row red. Missing atlas = loud
+                // loader error + text fallback, never silent.
+                Texture2D atlas = ProductionArt.UiTexture(
+                    "damage_numbers_atlas");
+                if (atlas != null && DrawAtlasNumber(atlas, n,
+                        sp, size, c.a))
+                    continue;
                 GUI.color = new Color(0.05f, 0.03f, 0.09f, c.a * 0.9f);
                 GUI.Label(new Rect(rect.x + 2f, rect.y + 2f, rect.width,
                                    rect.height), n.Text, _numberStyle);
                 GUI.color = c;
                 GUI.Label(rect, n.Text, _numberStyle);
             }
+        }
+
+        private bool DrawAtlasNumber(Texture2D atlas, Number n,
+            Vector3 sp, int size, float alpha)
+        {
+            string text = n.Text;
+            if (string.IsNullOrEmpty(text)) return false;
+            for (int i = 0; i < text.Length; i++)
+                if (!(text[i] >= '0' && text[i] <= '9')
+                    && text[i] != '-')
+                    return false;
+            float glyphH = size * 1.5f;
+            float glyphW = glyphH * 0.75f; // 96x128 cell aspect
+            float totalW = glyphW * text.Length;
+            float x = sp.x - totalW * 0.5f;
+            float y = Screen.height - sp.y - glyphH * 0.5f;
+            int row = n.Kind == DamageNumberKind.Boss
+                || n.Emphasis > 0.55f ? 1 : 0;
+            GUI.color = n.Kind == DamageNumberKind.Player
+                ? new Color(1f, 0.45f, 0.45f, alpha)
+                : new Color(1f, 1f, 1f, alpha);
+            for (int i = 0; i < text.Length; i++)
+            {
+                int glyph = text[i] == '-' ? 10 : text[i] - '0';
+                // Atlas rows top-down in the file; GUI texcoords
+                // are bottom-up, so row 0 (pale) is v 0.5..1.
+                var uv = new Rect(glyph / 11f,
+                    row == 0 ? 0.5f : 0f, 1f / 11f, 0.5f);
+                GUI.DrawTextureWithTexCoords(
+                    new Rect(x + i * glyphW, y, glyphW, glyphH),
+                    atlas, uv);
+            }
+            return true;
         }
 
         private void DrawBanner(float now, float w, float h)
@@ -304,10 +348,25 @@ namespace Eclipsia.Presentation.Feel
             alpha = Mathf.Clamp01(alpha);
             float slide = (1f - alpha) * h * 0.02f; // ease-out settle
             GUI.depth = 10;
-            // Dim band behind the title so it reads on bright marble
-            // and dark battlefield alike.
-            DrawRect(new Rect(0, h * 0.16f + slide, w, h * 0.16f),
-                     new Color(0.04f, 0.03f, 0.08f, 0.55f * alpha));
+            // Candidate card plate behind the title so it reads on
+            // bright marble and dark battlefield alike (was: plain
+            // dim band). Boss banners use the boss nameplate.
+            Texture2D plate = ProductionArt.UiTexture(
+                _bannerTitle.Contains("REMNANT")
+                || _bannerTitle.Contains("Corrupted")
+                    ? "boss_nameplate" : "card_plate");
+            if (plate != null)
+            {
+                GUI.color = new Color(1f, 1f, 1f, 0.92f * alpha);
+                GUI.DrawTexture(new Rect(w * 0.18f,
+                    h * 0.145f + slide, w * 0.64f, h * 0.19f),
+                    plate);
+            }
+            else
+                DrawRect(new Rect(0, h * 0.16f + slide, w,
+                         h * 0.16f),
+                         new Color(0.04f, 0.03f, 0.08f,
+                             0.55f * alpha));
             DrawRect(new Rect(w * 0.5f - w * 0.16f, h * 0.16f + slide,
                               w * 0.32f, 3f),
                      WithAlpha(_bannerColour, alpha));

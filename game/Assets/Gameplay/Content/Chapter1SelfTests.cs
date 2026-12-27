@@ -14,8 +14,9 @@ namespace Eclipsia.Gameplay.Content
             FullChainWalk(failures);
             OutOfOrderIgnored(failures);
             DeathNeverRegresses(failures);
-            PlaceholderDialogueOncePerStep(failures);
+            DialogueLabelOncePerStep(failures);
             RestoreByStepId(failures);
+            ClosingSceneReconcilesLaggingChain(failures);
             return failures;
         }
 
@@ -23,7 +24,12 @@ namespace Eclipsia.Gameplay.Content
         {
             List<string> errors = Chapter1Content.Validate(Gate1ALevel.Build());
             for (int i = 0; i < errors.Count; i++)
-                f.Add("content validation: " + errors[i]);
+                f.Add("content validation (greybox spine): " + errors[i]);
+            // Live chapter level: closing zone/anchor must exist too.
+            List<string> westErrors =
+                Chapter1Content.Validate(WestMapLevel.Build());
+            for (int i = 0; i < westErrors.Count; i++)
+                f.Add("content validation (west): " + westErrors[i]);
             Check(f, "chapter 1 of 12-chapter outline",
                 Chapter1Content.ChapterNumber == 1
                 && Chapter1Content.CampaignChapterCount == 12);
@@ -35,6 +41,8 @@ namespace Eclipsia.Gameplay.Content
                 "ch1_dawnbrand_unlock",
                 "ch1_causeway",
                 "ch1_remnant_boss",
+                "ch1_briarford_meal",
+                "ch1_chapter_close",
                 "ch1_slice_complete",
             };
             Check(f, "chain length", Chapter1Content.Steps.Length == expected.Length);
@@ -72,10 +80,36 @@ namespace Eclipsia.Gameplay.Content
             Check(f, "boss step + boss bar name",
                 slice.CurrentStepId == "ch1_remnant_boss"
                 && slice.BossName == Chapter1Content.BossDisplayName);
-            Check(f, "remnant defeat completes slice",
-                slice.NotifyRemnantDefeated() && slice.IsComplete);
+            Check(f, "remnant defeat starts Briarford leg, not complete",
+                slice.NotifyRemnantDefeated() && !slice.IsComplete
+                && slice.CurrentStepId == "ch1_briarford_meal"
+                && slice.BossName == "");
+            Check(f, "meal objective is world-text road objective",
+                slice.ObjectiveTextId == "obj_ch1_07_road"
+                && slice.ObjectiveText
+                    == WorldText.Text("obj_ch1_07_road"));
+            // Zone entry alone never plays the closing scenes.
+            Check(f, "briarford entry does not skip meal",
+                !slice.OnZoneEntered("briarford")
+                && slice.CurrentStepId == "ch1_briarford_meal");
+            Check(f, "non-closing dialogue does not advance chain",
+                !slice.NotifyDialogueSceneFinished("remnant_boss_outro")
+                && !slice.NotifyDialogueSceneFinished("game_start"));
+            Check(f, "meal scene advances to close step",
+                slice.NotifyDialogueSceneFinished("first_meal")
+                && slice.CurrentStepId == "ch1_chapter_close"
+                && !slice.IsComplete);
+            Check(f, "duplicate meal scene ignored",
+                !slice.NotifyDialogueSceneFinished("first_meal"));
+            Check(f, "close scene completes chapter",
+                slice.NotifyDialogueSceneFinished("chapter1_close")
+                && slice.IsComplete
+                && slice.ObjectiveText
+                    == WorldText.Text("obj_ch1_09_close"));
             Check(f, "terminal step accepts nothing further",
-                !slice.NotifyRemnantDefeated() && !slice.OnZoneEntered("clearing"));
+                !slice.NotifyRemnantDefeated()
+                && !slice.NotifyDialogueSceneFinished("chapter1_close")
+                && !slice.OnZoneEntered("clearing"));
         }
 
         private static void OutOfOrderIgnored(List<string> f)
@@ -98,6 +132,20 @@ namespace Eclipsia.Gameplay.Content
             Check(f, "duplicate resonance ignored after unlock",
                 slice.NotifyDawnbrandResonated()
                 && !slice.NotifyDawnbrandResonated());
+            // Closing scenes before the boss can never skip the spine.
+            var early = new Chapter1Slice();
+            Check(f, "meal/close before boss ignored",
+                !early.NotifyDialogueSceneFinished("first_meal")
+                && !early.NotifyDialogueSceneFinished("chapter1_close")
+                && early.CurrentStepId == "ch1_awakening");
+            // Forward-only reconciliation helper.
+            Check(f, "advance-to-at-least moves forward once",
+                early.AdvanceToAtLeast("ch1_briarford_meal")
+                && !early.AdvanceToAtLeast("ch1_briarford_meal")
+                && !early.AdvanceToAtLeast("ch1_causeway")
+                && !early.AdvanceToAtLeast("ch9_nowhere")
+                && early.CurrentStepId == "ch1_briarford_meal"
+                && early.DawnbrandUnlocked);
         }
 
         private static void DeathNeverRegresses(List<string> f)
@@ -118,23 +166,23 @@ namespace Eclipsia.Gameplay.Content
                 slice.CurrentStepId == "ch1_remnant_boss");
         }
 
-        private static void PlaceholderDialogueOncePerStep(List<string> f)
+        private static void DialogueLabelOncePerStep(List<string> f)
         {
             var slice = new Chapter1Slice();
             string label;
-            Check(f, "awakening placeholder label once",
-                slice.TryConsumePlaceholderDialogue(out label)
-                && label == "placeholder:ch1_awakening");
+            Check(f, "awakening dialogue label once",
+                slice.TryConsumeDialogueLabel(out label)
+                && label == "dialogue:ch1_awakening");
             Check(f, "same step label not repeated",
-                !slice.TryConsumePlaceholderDialogue(out label));
+                !slice.TryConsumeDialogueLabel(out label));
             slice.OnZoneEntered("approach");
             Check(f, "next step label fires",
-                slice.TryConsumePlaceholderDialogue(out label)
-                && label == "placeholder:ch1_sanctuary_nia_maren");
+                slice.TryConsumeDialogueLabel(out label)
+                && label == "dialogue:ch1_sanctuary_nia_maren");
             for (int i = 0; i < Chapter1Content.Steps.Length; i++)
-                Check(f, "dialogue stays placeholder-labelled " + i,
-                    Chapter1Content.Steps[i].PlaceholderDialogueLabel
-                        .StartsWith("placeholder:"));
+                Check(f, "dialogue label stays dialogue:ch1_* " + i,
+                    Chapter1Content.Steps[i].DialogueLabelId
+                        .StartsWith("dialogue:"));
         }
 
         private static void RestoreByStepId(List<string> f)
@@ -147,9 +195,38 @@ namespace Eclipsia.Gameplay.Content
             Check(f, "unknown step id refused, state kept",
                 !slice.TryRestoreStepId("ch9_nowhere")
                 && slice.CurrentStepId == "ch1_remnant_boss");
+            Check(f, "restore to meal step keeps unlock, not complete",
+                slice.TryRestoreStepId("ch1_briarford_meal")
+                && slice.DawnbrandUnlocked && !slice.IsComplete);
             Check(f, "restore to start relocks Dawnbrand",
                 slice.TryRestoreStepId("ch1_awakening")
                 && !slice.DawnbrandUnlocked && slice.GrantedFlag == "");
+        }
+
+
+        // Objective stick regression: a closing scene that
+        // finished while the chain lagged (boss step) must move
+        // the objective forward, never stick on a played beat.
+        private static void ClosingSceneReconcilesLaggingChain(
+            List<string> f)
+        {
+            var slice = new Chapter1Slice();
+            slice.TryRestoreStepId("ch1_remnant_boss");
+            // Slice alone stays strict (meal before boss ignored);
+            // the bootstrap heals a lagging chain with
+            // AdvanceToAtLeast on the finished-scene fact.
+            Check(f, "meal at boss step ignored by slice",
+                !slice.NotifyDialogueSceneFinished("first_meal"));
+            Check(f, "bootstrap heal advances lagging chain",
+                slice.AdvanceToAtLeast(
+                    Chapter1Content.CloseStepId)
+                && slice.CurrentStepId
+                    == Chapter1Content.CloseStepId);
+            var slice3 = new Chapter1Slice();
+            Check(f, "non-closing scene never skips chain",
+                !slice3.NotifyDialogueSceneFinished(
+                    "meet_nia_maren")
+                && slice3.CurrentStepId == "ch1_awakening");
         }
 
         private static void Check(List<string> f, string name, bool ok)

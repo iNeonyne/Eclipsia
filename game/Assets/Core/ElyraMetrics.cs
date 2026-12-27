@@ -9,7 +9,9 @@ namespace Eclipsia.Core
     /// </summary>
     public static class ElyraMetrics
     {
-        public const float PixelsPerUnit = 48f;
+        // Legacy wired density; new production art is ArtSpec.WorldPpu (256).
+        // Elyra flips only when her native 256 sheet lands (ART-256-PORT).
+        public const float PixelsPerUnit = ArtSpec.LegacyBasePpu;
         public const float BodyWidthUnits = 1.0f;    // 48 px
         public const float BodyHeightUnits = 1.5f;   // 72 px
 

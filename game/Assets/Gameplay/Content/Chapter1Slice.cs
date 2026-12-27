@@ -1,27 +1,33 @@
 // Chapter 1 slice content wiring (Ticket B, Framework V2). Pure C#, no
 // UnityEngine. Objective chain for the Western Awakening Battlefield:
 //
-//   awakening (crater) -> Nia/Maren at the sanctuary -> Dawnbrand
-//   resonance at the shrine -> causeway -> corrupted battlefield
-//   remnant (clearing boss) -> slice complete.
+//   awakening (crater) -> first fight -> meet Nia/Maren on the
+//   approach road -> sanctuary/Dawnbrand resonance at the shrine
+//   -> naming -> causeway -> corrupted battlefield
+//   remnant (clearing boss) -> Briarford first meal with Sister Alba
+//   -> quiet chapter close -> Chapter 1 complete. The chain owns the
+//   whole story-linear spine including the closing beats; dialogue
+//   seen-flags alone no longer carry chapter completion.
 //
 // Canon guardrails: Dawnbrand unlocks by sanctuary/shrine resonance in
 // Ch.1 (never by protecting Nia; that is Cinder Halo in Ch.2), the boss
 // is the corrupted battlefield remnant, corruption is not an element,
 // death returns Elyra to the last sanctuary as gameplay only (the chain
 // never regresses on death and no step references respawning).
-// Dialogue is PLACEHOLDER LABELS ONLY ("placeholder:ch1_..."): no lines
-// are drafted here; the dialogue ticket replaces labels with authored
-// text keyed by the same stable IDs.
+// Step dialogue labels stay "dialogue:ch1_..." IDs only: authored
+// lines live in the Ink content (DialogueSession triggers), never here.
 //
-// Wiring (integrator, no bootstrap edit in this ticket): feed
-// OnZoneEntered(elyra.CurrentZoneId) on zone change, call
-// NotifyDawnbrandResonated() where shrine resonance is granted, call
-// NotifyRemnantDefeated() on boss death, push ObjectiveText into the
-// HUD snapshot, and show PlaceholderDialogueLabel once per step via
-// TryConsumePlaceholderDialogue(). Persist CurrentStepId; restore with
-// TryRestoreStepId(). Zone/prop IDs below are the authored Gate1ALevel
-// IDs and are cross-checked against that level in the self-tests.
+// Wiring: feed OnZoneEntered(elyra.CurrentZoneId) on zone change, call
+// NotifyDawnbrandResonated() where shrine resonance is granted,
+// NotifyRemnantDefeated() on boss death, and
+// NotifyDialogueSceneFinished(triggerId) when a dialogue scene ends
+// (first_meal / chapter1_close advance the closing steps; every other
+// trigger is ignored). Push ObjectiveText into the HUD snapshot.
+// Persist CurrentStepId; restore with TryRestoreStepId() plus
+// AdvanceToAtLeast() reconciliation from harder save facts. Spine
+// zone/prop IDs are Gate1ALevel IDs; closing IDs (briarford /
+// marker_alba) are WestMapLevel IDs, validated when the level under
+// check contains Briarford (the live bootstrap level does).
 using System.Collections.Generic;
 using Eclipsia.Core.Combat;
 using Eclipsia.Data;
@@ -35,7 +41,9 @@ namespace Eclipsia.Gameplay.Content
         SanctuaryReached = 1,    // Nia/Maren sanctuary terrace entered
         DawnbrandResonated = 2,  // shrine resonance granted Dawnbrand
         ClearingReached = 3,     // remnant arena entered
-        RemnantDefeated = 4,     // boss broken; slice complete
+        RemnantDefeated = 4,     // boss broken; Briarford leg begins
+        FirstMealFinished = 5,   // Alba first-meal scene ended/skipped
+        ChapterCloseFinished = 6,// quiet close scene ended/skipped
     }
 
     /// <summary>One authored objective step. Stable string ID; HUD text is one line.</summary>
@@ -46,24 +54,31 @@ namespace Eclipsia.Gameplay.Content
         public string ZoneId;
         /// <summary>Gate1ALevel prop the step points at ("" = none).</summary>
         public string AnchorPropId;
+        /// <summary>WorldText spine-objective ID for this step
+        /// (chapter1-world-text.md); HUD text resolves from the
+        /// catalog, never a second copy here.</summary>
+        public string ObjectiveTextId;
         /// <summary>One-line HUD objective while this step is current.</summary>
-        public string ObjectiveText;
-        /// <summary>Placeholder dialogue label ID, shown once on step entry. Never drafted text.</summary>
-        public string PlaceholderDialogueLabel;
+        public string ObjectiveText
+        {
+            get { return WorldText.Text(ObjectiveTextId); }
+        }
+        /// <summary>Dialogue label ID, shown once on step entry. Authored text lives in Ink.</summary>
+        public string DialogueLabelId;
         /// <summary>Event that completes this step (null on the terminal step).</summary>
         public Chapter1Event? CompletesOn;
         /// <summary>Skill this step unlocks (BasicChain = none).</summary>
         public SkillId UnlocksSkill;
 
         public Chapter1Step(string id, string zoneId, string anchorPropId,
-            string objectiveText, string placeholderDialogueLabel,
+            string objectiveTextId, string dialogueLabelId,
             Chapter1Event? completesOn, SkillId unlocksSkill)
         {
             Id = id;
             ZoneId = zoneId;
             AnchorPropId = anchorPropId;
-            ObjectiveText = objectiveText;
-            PlaceholderDialogueLabel = placeholderDialogueLabel;
+            ObjectiveTextId = objectiveTextId;
+            DialogueLabelId = dialogueLabelId;
             CompletesOn = completesOn;
             UnlocksSkill = unlocksSkill;
         }
@@ -79,39 +94,55 @@ namespace Eclipsia.Gameplay.Content
         public const string ShrinePropId = "shrine";
         public const string NiaMarkerPropId = "marker_nia";
         public const string MarenMarkerPropId = "marker_maren";
+        /// <summary>WestMapLevel closing zone + Alba marker prop.</summary>
+        public const string BriarfordZoneId = "briarford";
+        public const string AlbaMarkerPropId = "marker_alba";
+        public const string MealStepId = "ch1_briarford_meal";
+        public const string CloseStepId = "ch1_chapter_close";
+        public const string CompleteStepId = "ch1_slice_complete";
 
         /// <summary>The authored chain, in order. Last step is terminal.</summary>
         public static readonly Chapter1Step[] Steps =
         {
             new Chapter1Step(
                 "ch1_awakening", "crater", "crater_heart",
-                "Awaken. Fight east out of the crater",
-                "placeholder:ch1_awakening",
+                "obj_ch1_01_wake",
+                "dialogue:ch1_awakening",
                 Chapter1Event.LeftCrater, SkillId.BasicChain),
             new Chapter1Step(
-                "ch1_sanctuary_nia_maren", "sanctuary", NiaMarkerPropId,
-                "Reach the sanctuary terrace: Nia and Maren",
-                "placeholder:ch1_sanctuary_nia_maren",
+                "ch1_sanctuary_nia_maren", "approach", NiaMarkerPropId,
+                "obj_ch1_03_meet",
+                "dialogue:ch1_sanctuary_nia_maren",
                 Chapter1Event.SanctuaryReached, SkillId.BasicChain),
             new Chapter1Step(
                 "ch1_dawnbrand_unlock", "sanctuary", ShrinePropId,
-                "Resonate with the golden shrine",
-                "placeholder:ch1_dawnbrand_unlock",
+                "obj_ch1_04_sanctuary",
+                "dialogue:ch1_dawnbrand_unlock",
                 Chapter1Event.DawnbrandResonated, SkillId.Dawnbrand),
             new Chapter1Step(
                 "ch1_causeway", "causeway", Gate1ALevel.ResonanceGateId,
-                "Cross the causeway to the clearing",
-                "placeholder:ch1_causeway",
+                "obj_ch1_06_boss",
+                "dialogue:ch1_causeway",
                 Chapter1Event.ClearingReached, SkillId.BasicChain),
             new Chapter1Step(
                 "ch1_remnant_boss", "clearing", BossPropId,
-                "Break the corrupted battlefield remnant",
-                "placeholder:ch1_remnant_boss",
+                "obj_ch1_06_boss",
+                "dialogue:ch1_remnant_boss",
                 Chapter1Event.RemnantDefeated, SkillId.BasicChain),
             new Chapter1Step(
-                "ch1_slice_complete", "clearing", "",
-                "The remnant is broken",
-                "placeholder:ch1_slice_complete",
+                MealStepId, BriarfordZoneId, AlbaMarkerPropId,
+                "obj_ch1_07_road",
+                "dialogue:ch1_briarford_meal",
+                Chapter1Event.FirstMealFinished, SkillId.BasicChain),
+            new Chapter1Step(
+                CloseStepId, BriarfordZoneId, AlbaMarkerPropId,
+                "obj_ch1_09_close",
+                "dialogue:ch1_chapter_close",
+                Chapter1Event.ChapterCloseFinished, SkillId.BasicChain),
+            new Chapter1Step(
+                CompleteStepId, BriarfordZoneId, "",
+                "obj_ch1_09_close",
+                "dialogue:ch1_slice_complete",
                 null, SkillId.BasicChain),
         };
 
@@ -126,7 +157,7 @@ namespace Eclipsia.Gameplay.Content
         /// Content validation against the authored level: unique stable
         /// IDs, every zone/anchor exists, sanctuary before Dawnbrand
         /// before boss, only Dawnbrand unlocks in Ch.1, dialogue stays
-        /// placeholder-labelled. Empty list = valid.
+        /// labelled dialogue:ch1_*. Empty list = valid.
         /// </summary>
         public static List<string> Validate(LevelDef level)
         {
@@ -140,19 +171,33 @@ namespace Eclipsia.Gameplay.Content
 
             var seen = new HashSet<string>();
             int sanctuaryAt = -1, dawnbrandAt = -1, bossAt = -1;
+            int mealAt = -1, closeAt = -1;
+            // Gate1ALevel is the greybox spine only (no Briarford);
+            // WestMapLevel is the live chapter level. Closing-step
+            // zone/anchor checks apply exactly when Briarford exists
+            // in the level under check, so neither level can silently
+            // lose its anchors.
+            bool hasBriarford = zoneIds.Contains(BriarfordZoneId);
             for (int i = 0; i < Steps.Length; i++)
             {
                 Chapter1Step s = Steps[i];
                 if (string.IsNullOrEmpty(s.Id) || !seen.Add(s.Id))
                     errors.Add("duplicate/empty step id at " + i);
-                if (string.IsNullOrEmpty(s.ObjectiveText))
-                    errors.Add("step " + s.Id + " has no HUD objective");
-                if (s.PlaceholderDialogueLabel == null
-                    || !s.PlaceholderDialogueLabel.StartsWith("placeholder:"))
-                    errors.Add("step " + s.Id + " dialogue is not a placeholder label");
-                if (!string.IsNullOrEmpty(s.ZoneId) && !zoneIds.Contains(s.ZoneId))
+                if (WorldText.Find(s.ObjectiveTextId) == null
+                    || WorldText.Find(s.ObjectiveTextId).Kind
+                        != WorldTextKind.SpineObjective)
+                    errors.Add("step " + s.Id
+                        + " objective is not a spine world-text ID: "
+                        + s.ObjectiveTextId);
+                if (s.DialogueLabelId == null
+                    || !s.DialogueLabelId.StartsWith("dialogue:"))
+                    errors.Add("step " + s.Id + " dialogue label is not a dialogue:ch1_* ID");
+                bool closingStep = s.ZoneId == BriarfordZoneId;
+                if (!string.IsNullOrEmpty(s.ZoneId) && !zoneIds.Contains(s.ZoneId)
+                    && (!closingStep || hasBriarford))
                     errors.Add("step " + s.Id + " zone not in level: " + s.ZoneId);
-                if (!string.IsNullOrEmpty(s.AnchorPropId) && !propIds.Contains(s.AnchorPropId))
+                if (!string.IsNullOrEmpty(s.AnchorPropId) && !propIds.Contains(s.AnchorPropId)
+                    && (!closingStep || hasBriarford))
                     errors.Add("step " + s.Id + " anchor prop not in level: " + s.AnchorPropId);
                 if (s.UnlocksSkill != SkillId.BasicChain && s.UnlocksSkill != SkillId.Dawnbrand)
                     errors.Add("step " + s.Id + " unlocks a later-chapter skill: " + s.UnlocksSkill);
@@ -161,12 +206,18 @@ namespace Eclipsia.Gameplay.Content
                 if (s.Id == "ch1_sanctuary_nia_maren") sanctuaryAt = i;
                 if (s.UnlocksSkill == SkillId.Dawnbrand) dawnbrandAt = i;
                 if (s.Id == "ch1_remnant_boss") bossAt = i;
+                if (s.Id == MealStepId) mealAt = i;
+                if (s.Id == CloseStepId) closeAt = i;
             }
             if (Steps[Steps.Length - 1].CompletesOn.HasValue)
                 errors.Add("terminal step must not complete further");
             if (sanctuaryAt < 0 || dawnbrandAt < 0 || bossAt < 0
-                || !(sanctuaryAt < dawnbrandAt && dawnbrandAt < bossAt))
-                errors.Add("chain order must be sanctuary -> Dawnbrand -> remnant boss");
+                || mealAt < 0 || closeAt < 0
+                || !(sanctuaryAt < dawnbrandAt && dawnbrandAt < bossAt
+                     && bossAt < mealAt && mealAt < closeAt))
+                errors.Add("chain order must be sanctuary -> Dawnbrand -> remnant boss -> meal -> close");
+            if (hasBriarford && !propIds.Contains(AlbaMarkerPropId))
+                errors.Add("Alba marker missing from Briarford level");
             if (!propIds.Contains(NiaMarkerPropId) || !propIds.Contains(MarenMarkerPropId))
                 errors.Add("Nia/Maren sanctuary markers missing from level");
             if (!propIds.Contains(BossPropId))
@@ -202,6 +253,11 @@ namespace Eclipsia.Gameplay.Content
         }
         /// <summary>HUD-ready one-line objective for the current step.</summary>
         public string ObjectiveText { get { return CurrentStep.ObjectiveText; } }
+        /// <summary>WorldText ID behind ObjectiveText.</summary>
+        public string ObjectiveTextId
+        {
+            get { return CurrentStep.ObjectiveTextId; }
+        }
         /// <summary>Boss bar name while the boss step is current; "" otherwise.</summary>
         public string BossName
         {
@@ -270,10 +326,61 @@ namespace Eclipsia.Gameplay.Content
             return Notify(Chapter1Event.DawnbrandResonated);
         }
 
-        /// <summary>Remnant boss death.</summary>
+        /// <summary>Remnant boss death. Advances to the Briarford
+        /// meal step, never straight to complete: the closing beats
+        /// are mandatory spine, not optional branches.</summary>
         public bool NotifyRemnantDefeated()
         {
             return Notify(Chapter1Event.RemnantDefeated);
+        }
+
+        /// <summary>Alba first-meal scene finished or skipped
+        /// (skipping is a UI choice; the beat still happened).</summary>
+        public bool NotifyFirstMealFinished()
+        {
+            return Notify(Chapter1Event.FirstMealFinished);
+        }
+
+        /// <summary>Quiet chapter-close scene finished or skipped.</summary>
+        public bool NotifyChapterCloseFinished()
+        {
+            return Notify(Chapter1Event.ChapterCloseFinished);
+        }
+
+        /// <summary>
+        /// Dialogue-scene feed for the bootstrap: only the two Alba
+        /// closing triggers move the chain; every other scene
+        /// (wake/fight/meet/resonance/naming/boss intro/outro) is
+        /// owned by its own zone/resonance/boss feed and is ignored
+        /// here, so a replayed or recovered scene can never skip a
+        /// step. Returns true only on an actual advance.
+        /// </summary>
+        public bool NotifyDialogueSceneFinished(string triggerId)
+        {
+            if (triggerId == "first_meal")
+                return NotifyFirstMealFinished();
+            if (triggerId == "chapter1_close")
+                return NotifyChapterCloseFinished();
+            return false;
+        }
+
+        /// <summary>
+        /// Forward-only reconciliation from harder save facts (boss
+        /// cleared, dialogue seen-flags): move to stepId only if it
+        /// is ahead of the current step. Never regresses, unknown
+        /// IDs refused. Returns true on an actual move.
+        /// </summary>
+        public bool AdvanceToAtLeast(string stepId)
+        {
+            for (int i = 0; i < Chapter1Content.Steps.Length; i++)
+            {
+                if (Chapter1Content.Steps[i].Id != stepId) continue;
+                if (i <= _index) return false;
+                _index = i;
+                _dialoguePending = true;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -286,11 +393,11 @@ namespace Eclipsia.Gameplay.Content
         }
 
         /// <summary>
-        /// Placeholder dialogue label for the current step, once per step
+        /// Dialogue label ID for the current step, once per step
         /// entry. Returns false when already shown. The label is an ID
         /// for the dialogue system, not drafted text.
         /// </summary>
-        public bool TryConsumePlaceholderDialogue(out string label)
+        public bool TryConsumeDialogueLabel(out string label)
         {
             if (!_dialoguePending)
             {
@@ -298,7 +405,7 @@ namespace Eclipsia.Gameplay.Content
                 return false;
             }
             _dialoguePending = false;
-            label = CurrentStep.PlaceholderDialogueLabel;
+            label = CurrentStep.DialogueLabelId;
             return true;
         }
 

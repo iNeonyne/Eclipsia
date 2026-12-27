@@ -1,0 +1,49 @@
+# Asset pipeline report — 2026-12-26 14:14
+
+- Assets registered: **141** in 10 categories
+- Source size: **47.3 MB**
+- Exact duplicates: **0** groups; near-duplicate/variant pairs: **40**
+- QC fails: **0**; warnings: **0**
+- Runtime: 8.1s for scan+QC
+
+## Near-duplicate pairs (dhash distance ≤24/256 — variants or accidental remakes)
+- 0: city-dressing/haystack.png ↔ city-dressing/haystack_pale_dry.png
+- 1: settlement-props-2/02_bakery_oven_outdoor.png ↔ variants/02_bakery_oven_outdoor__weathered-mossy.png
+- 2: architecture-modules/balcony_timber.png ↔ variants/balcony_timber__greyed-timber.png
+- 2: city-architecture/marble_archway_intact.png ↔ city-architecture/marble_archway_intact_autumn.png
+- 2: houses/house_aldenmere_marble_townhouse.png ↔ variants/house_aldenmere_marble_townhouse__sage-roof.png
+- 2: settlement-props-2/03_apothecary_herb_rack.png ↔ variants/03_apothecary_herb_rack__autumn-dried.png
+- 2: settlement-props-2/05_archery_target.png ↔ variants/05_archery_target__weathered-faded.png
+- 3: houses/house_scout_lodge_log.png ↔ variants/house_scout_lodge_log__terracotta-roof.png
+- 3: houses/house_timber_two_storey.png ↔ variants/house_timber_two_storey__slate-roof.png
+- 3: settlement-props-2/01_blacksmith_anvil_forge.png ↔ variants/01_blacksmith_anvil_forge__slate-roof.png
+- 3: settlement-props-2/10_field_medical_cot.png ↔ variants/10_field_medical_cot__terracotta-blanket.png
+- 4: architecture-modules/chimney_stone.png ↔ variants/chimney_stone__soot-weathered.png
+- 4: city-architecture/stone_bridge_segment.png ↔ city-architecture/stone_bridge_segment_mossy_wet.png
+- 4: houses/house_stone_slate.png ↔ variants/house_stone_slate__terracotta-roof.png
+- 5: variants/06_supply_tent__sage-canvas.png ↔ variants/06_supply_tent__terracotta-canvas.png
+- 6: houses/house_orchard_farmhouse.png ↔ variants/house_orchard_farmhouse__sage-roof.png
+- 6: settlement-props-2/06_supply_tent.png ↔ variants/06_supply_tent__sage-canvas.png
+- 7: architecture-modules/roof_segment_slate.png ↔ variants/roof_segment_slate__terracotta.png
+- 7: city-dressing/lantern_post_lit.png ↔ city-dressing/lantern_post_unlit.png
+- 7: houses/house_cottage_thatch_small.png ↔ variants/house_cottage_thatch_small__weathered-damaged.png
+- 7: houses/house_miller_attached_shed.png ↔ variants/house_miller_attached_shed__slate-roof.png
+- 7: settlement-props-2/07_pilgrim_campfire.png ↔ variants/07_pilgrim_campfire__night-lit.png
+- 8: architecture-modules/dormer_window_module.png ↔ variants/dormer_window_module__slate-roof-night-lit.png
+- 8: architecture-modules/roof_segment_terracotta.png ↔ variants/roof_segment_terracotta__sage.png
+- 8: architecture-modules/stone_stairs_corner.png ↔ variants/stone_stairs_corner__moss-overgrown.png
+- 8: city-dressing/market_awning.png ↔ city-dressing/market_awning_sage.png
+- 8: terrain-tiles/tile_water_clean.png ↔ terrain-tiles/tile_water_clean_b.png
+- 9: city-architecture/aldenmere_townhouse_narrow.png ↔ city-architecture/aldenmere_townhouse_narrow_evening.png
+- 9: terrain-tiles/tile_ash_battlefield.png ↔ terrain-tiles/tile_ash_battlefield_b.png
+- 10: city-dressing/crop_row_wheat.png ↔ city-dressing/crop_row_wheat_green.png
+- 10: city-dressing/laundry_line.png ↔ city-dressing/laundry_line_variant.png
+- 11: houses/house_ruined_collapsed_roof.png ↔ variants/house_ruined_collapsed_roof__moss-overgrown.png
+- 11: settlement-props-2/06_supply_tent.png ↔ variants/06_supply_tent__terracotta-canvas.png
+- 13: architecture-modules/stone_stairs_straight.png ↔ variants/stone_stairs_straight__snow-dusted.png
+- 13: architecture-modules/wooden_door_arched_closed.png ↔ variants/wooden_door_arched_closed__weathered-mossy.png
+- 14: variants/house_timber_two_storey__night-lit.png ↔ variants/house_timber_two_storey__slate-roof.png
+- 15: architecture-modules/arched_window_dark.png ↔ architecture-modules/arched_window_lit.png
+- 15: houses/house_timber_two_storey.png ↔ variants/house_timber_two_storey__night-lit.png
+- 21: houses/house_cottage_thatch_small.png ↔ variants/house_cottage_thatch_small__snow-dusted.png
+- 22: variants/house_cottage_thatch_small__snow-dusted.png ↔ variants/house_cottage_thatch_small__weathered-damaged.png

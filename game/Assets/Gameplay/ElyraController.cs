@@ -38,7 +38,7 @@ namespace Eclipsia.Gameplay
     /// (3.6 u / 0.32 s, i-frames 0-0.26 s, 200 ms buffer, DashRules):
     /// in the bootstrap the CombatLoop owns DashState and drives this
     /// controller per tick (DrivenExternally); standalone it self-ticks
-    /// with the same rules. The visual is a child placeholder; this
+    /// with the same rules. The visual is a child candidate sprite; this
     /// transform is the foot pivot.
     /// </summary>
     public sealed class ElyraController : MonoBehaviour
@@ -60,6 +60,18 @@ namespace Eclipsia.Gameplay
         }
         /// <summary>Fired once, at the shrine: Dawnbrand resonance granted.</summary>
         public event Action ResonanceGranted;
+        /// <summary>Story gate on the mechanical shrine unlock,
+        /// supplied by the bootstrap (Chapter1Staging.
+        /// ResonanceUnlockAllowed: road meet played, companions
+        /// present at the shrine, not yet granted). Proximity to
+        /// the shrine alone never grants: reaching it before the
+        /// meet or ahead of the escort - branch, shortcut, drop,
+        /// sprint - leaves flag, skill and causeway gate
+        /// untouched until the meet has played and Nia/Maren
+        /// arrive. Null = no story
+        /// gate wired (standalone greybox), proximity grants as
+        /// before; the live bootstrap always wires it.</summary>
+        public Func<bool> ResonanceGate;
         /// <summary>True only after the remnant boss is defeated (or a
         /// cleared save restored) - never on clearing-zone entry.</summary>
         public bool HasRemnantBroken
@@ -252,8 +264,11 @@ namespace Eclipsia.Gameplay
             SyncCheckpointGate();
 
             // Dawnbrand resonance: granted at the shrine, not on zone entry,
-            // so the causeway gate is seen blocked before it opens.
-            if (!Flags.Contains(Gate1ALevel.ResonanceFlag))
+            // so the causeway gate is seen blocked before it opens - and
+            // only once the story gate allows it (road meet played; see
+            // ResonanceGate). Before the meet the shrine is inert.
+            if (!Flags.Contains(Gate1ALevel.ResonanceFlag)
+                && (ResonanceGate == null || ResonanceGate()))
             {
                 if (_shrineProp != null)
                 {

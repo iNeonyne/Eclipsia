@@ -1,0 +1,131 @@
+{
+ "discrepancies": [
+  "Production256 = 35 top-level PNG sheets (16 env/tile + 17 cast/FX + Elyra C body + white shards), all registered in manifest_256.json as of 2026-12-27.",
+  "UI count 114 PNGs cited; ui_manifest status corrected FINAL -> candidate 2026-12-27.",
+  "Cast256 sheets exceed Android maxTextureSize cap (6144 canvas vs 3072): effective ~128 PPU on Android until density decision; validate_ch1_art256 now fails this truthfully."
+ ],
+ "families": [
+  {
+   "count": 10,
+   "family": "hd_props_final10",
+   "owed": "none per-asset; scene POCO gate still owed",
+   "status": "final",
+   "unit": "kinds (11 PNGs incl sheet)"
+  },
+  {
+   "count": 2,
+   "family": "elyra_c_sheets_256",
+   "owed": "independent QC, playtest, device, full action set missing",
+   "status": "candidate",
+   "unit": "sheets (body+shards)"
+  },
+  {
+   "count": 41,
+   "family": "cast_hd",
+   "owed": "8-dir sheets, cast side-by-side, density gate",
+   "status": "candidate_fail_final",
+   "unit": "PNGs"
+  },
+  {
+   "count": 17,
+   "family": "cast256_8dir",
+   "owed": "independent QC/playtest/device; Android canvas-cap density decision (6144 vs 3072 cap); Tomas/Vey 256 sheets missing",
+   "status": "candidate_fail_final",
+   "unit": "PNG sheets in Production256 (10 characters + 7 FX)"
+  },
+  {
+   "count": 141,
+   "family": "city_world_registry",
+   "owed": "palette quantize/re-author + re-QC; 16 integrated as CityWorld256",
+   "status": "candidate",
+   "unit": "assets, 10 categories"
+  },
+  {
+   "count": 16,
+   "family": "city_world_256_integrated",
+   "owed": "palette, daytime lit-window fix",
+   "status": "candidate",
+   "unit": "assets, 44 placements"
+  },
+  {
+   "count": 16,
+   "family": "production256_env_tiles",
+   "owed": "placement integration of 13, QC",
+   "status": "candidate",
+   "unit": "assets (18 PNGs incl Elyra sheets)"
+  },
+  {
+   "count": 18,
+   "family": "ch1_next256_dressing",
+   "owed": "integration, placement, QC",
+   "status": "candidate",
+   "unit": "assets (8 base + 10 variants)"
+  },
+  {
+   "count": 78,
+   "family": "legacy_production_env",
+   "owed": "supersede with 256 sets; do not promote PPU48",
+   "status": "candidate_rejected_mix",
+   "unit": "PNGs"
+  },
+  {
+   "count": 114,
+   "family": "ui_sprites",
+   "owed": "device touch/HUD proof",
+   "status": "candidate",
+   "unit": "PNGs (113 cited in docs)"
+  },
+  {
+   "count": 4,
+   "family": "vfx_sets",
+   "owed": "re-QC, telegraph measurement, POCO FPS",
+   "status": "candidate_fail_final",
+   "unit": "sets V-01..V-04"
+  },
+  {
+   "count": 123,
+   "family": "audio_clips",
+   "owed": "116/123 wired; 7 unwired lack owner systems; listening/device mix owed",
+   "status": "candidate",
+   "unit": "clips, 102 wired / 9 unwired"
+  },
+  {
+   "count": 0,
+   "family": "crystal_forms_art",
+   "owed": "placeholder only; Gate 1A Dual Blades + Dawnbrand",
+   "status": "missing",
+   "unit": "production sets"
+  },
+  {
+   "count": 4,
+   "family": "app_icon_splash",
+   "owed": "Icon B integrated all 18 Android slots, registered exemptAssets in naming manifest 2026-12-27; on-device launcher mask + splash owed",
+   "status": "candidate_integrated",
+   "unit": "candidates + adaptive set"
+  },
+  {
+   "count": 1,
+   "family": "west_map_tiled",
+   "owed": "495 props at last layout snapshot; ground overhaul in flight, re-derive after it lands; dressing/QC/device owed",
+   "status": "candidate",
+   "unit": "Maps/west.tmx 128x128 iso"
+  },
+  {
+   "count": 104,
+   "family": "dialogue_ch1_ink",
+   "owed": "in-game feel/device; later chapters not authorised",
+   "status": "candidate",
+   "unit": "lines, 9 triggers"
+  },
+  {
+   "count": 380,
+   "family": "ground_overhaul",
+   "owed": "independent QC/playtest/POCO; animated water, field/graves families, peninsula/opposite/island; Docs/GROUND-OVERHAUL.md",
+   "status": "candidate",
+   "unit": "317 pack candidates represented, Production256/Ground files + GroundAtlas 1 page"
+  }
+ ],
+ "generated": "2026-12-27 (Agent B refresh, unfrozen tree: ground overhaul running)",
+ "note": "Snapshot of a moving tree; re-derive before quoting at a gate. Final = independent QC pass (checker != maker).",
+ "strictly_final": 10
+}

@@ -121,7 +121,7 @@ namespace Eclipsia.Gameplay.Streaming
         /// in world/render coordinates, so the parent must stay at
         /// identity transform.</param>
         /// <param name="sourceZones">Source level's zones, for
-        /// placeholder tile/prop choice by zone. Cells carry no zones
+        /// candidate tile/prop choice by zone. Cells carry no zones
         /// (global data, never copied); null = wilds tile fallback.</param>
         public WestCellLoader(Dictionary<CellCoord, LevelDef> partition,
                               Transform parent,

@@ -228,7 +228,8 @@ def draw_telegraph(im,kind,cx,cy,fill_t,lock=False):
                 rect(im,int(sx)-1,int(sy)-1,int(sx)+1,int(sy)+1,REDP,255)
 
 def draw_corruption_impact(im,kind,cx,cy,stage):
-    """Boss impact: black-violet/magenta ONLY, ground-projected inside the same
+    """Boss impact: irregular black-violet corruption mass, magenta edge ONLY,
+    ground-projected inside the same
     true shape as its telegraph. No white, no gold (Radiance language)."""
     for y in range(im.height):
         for x in range(im.width):
@@ -241,10 +242,13 @@ def draw_corruption_impact(im,kind,cx,cy,stage):
             elif fc<0.68: col=PURD
             elif fc<0.90: col=PURM
             else: col=PUR
-            # cracks: ground-space spokes / grid, clipped inside shape
-            th=math.atan2(gy,gx)
-            if not edge and fc>0.25 and abs(math.sin(6*th+stage))<0.14: col=PUR
-            if not edge and (abs((gx+stage*7)%18)<1.2 and abs(gy%14)<6): col=PURM if col==BLACKC else col
+            # irregular blotch bands (wrong growth, not radial spokes/web):
+            # ground-space value noise shifts the band boundary per patch
+            if not edge:
+                n=(math.sin(gx*0.21+stage*1.7)*math.sin(gy*0.17-stage)
+                   +0.6*math.sin((gx+gy)*0.09+stage*2.3))
+                v=fc+0.16*n
+                col=BLACKC if v<0.38 else (PURD if v<0.68 else (PURM if v<0.92 else PUR))
             px(im,x,y,col,[255,235,180][stage])
 
 # ---------------- V-01 ----------------
@@ -254,7 +258,7 @@ def fx_dawnbrand():
     No ring (ring language belongs to finisher/level-up). Normal-alpha."""
     frames=[]
     A=bezier((46,20),(124,44),(118,140)); B=bezier((46,140),(124,116),(118,20))
-    r1=[0.35,0.62,0.86,1,1,1,1,1]; r2=[0,0.28,0.58,0.86,1,1,1,1]
+    r1=[0.35,0.62,0.86,1,1,1,1,1]; r2=[0,0.38,0.72,1,1,1,1,1]  # both complete at peak f3
     th=[14,18,22,26,26,20,14,9]; al=[210,255,255,255,255,235,190,130]
     for i in range(8):
         im=img(160,160)
@@ -585,7 +589,7 @@ def fx_sanctuary():
         ring_backed(im,cx,106,int(r1),int(r1*0.42),GOLDD,240,2)
         ellipse_ring(im,cx,106,int(r2),int(r2*0.42),GOLD,210,2)
         bob=int(7*math.sin(ph)); bob2=int(7*math.sin(ph+2.1))
-        shard(im,cx,58+bob,21); shard(im,cx-24,74+bob2,10); shard(im,cx+24,74-bob2,10)
+        shard(im,cx,58+bob,14); shard(im,cx-24,74+bob2,10); shard(im,cx+24,74-bob2,10)
         star(im,cx,34+bob,6,GOLD)
         for k in range(7):  # rising motes: 9px/frame, wrap = loop
             x=16+k*11+int(3*math.sin(ph+k)); y=104-((i*9+k*15)%72)

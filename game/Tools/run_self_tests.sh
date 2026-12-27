@@ -142,10 +142,12 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("IntegratorSelfTests", IntegratorSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultySelfTests", DifficultySelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("Chapter1SelfTests", Chapter1SelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("WorldTextSelfTests", WorldTextSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DialogueSelfTests", DialogueSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("DifficultyChapterWiringSelfTests", DifficultyChapterWiringSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("WestMapSelfTests", WestMapSelfTests.RunAll),
-            new KeyValuePair<string, Func<List<string>>>("PlaceholderVisualSelfTests", PlaceholderVisualSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("VisualKeySelfTests", VisualKeySelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("GroundFieldSelfTests", GroundFieldSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("CellPartitionSelfTests", CellPartitionSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("PerformanceSelfTests", PerformanceSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("AddressableCellLoaderSelfTests", AddressableCellLoaderSelfTests.RunAll),
@@ -155,6 +157,8 @@ internal static class Program
             new KeyValuePair<string, Func<List<string>>>("ArchitectureKitSelfTests", ArchitectureKitSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("TerrainTransitionSelfTests", TerrainTransitionSelfTests.RunAll),
             new KeyValuePair<string, Func<List<string>>>("PixelPerfectCameraSelfTests", PixelPerfectCameraSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("ArtSpecSelfTests", ArtSpecSelfTests.RunAll),
+            new KeyValuePair<string, Func<List<string>>>("EnvVfx256SelfTests", EnvVfx256SelfTests.RunAll),
         };
         int failedSuites = 0, totalFailures = 0, ran = 0;
         foreach (var s in suites)
@@ -198,7 +202,8 @@ $(find Assets/Gameplay -name '*.cs' \
     ! -name PooledNodes.cs ! -name PerfMarkers.cs \
     ! -name PlaceholderArt.cs ! -name ProductionArt.cs ! -name ArtSweepArt.cs \
     ! -name ShrineStateView.cs ! -name CastIdleView.cs ! -name ProductionAudio.cs \
-    ! -name PoolStateEqualitySelfTest.cs | sort)
+    ! -name PoolStateEqualitySelfTest.cs \
+    ! -name Cast256SelfTests.cs | sort)
 Assets/Presentation/HUD/HudLayout.cs
 Assets/Presentation/HUD/HudState.cs
 Assets/Presentation/HUD/HudSelfTests.cs

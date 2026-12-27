@@ -25,7 +25,7 @@ namespace Eclipsia.Editor
     /// the same authored partition the runtime streams
     /// (WestMapLevel + CellPartition + GreyboxLevelBuilder.BuildCellVisuals),
     /// so a cell scene contains exactly the visuals WestCellLoader would
-    /// build for that cell — placeholder greybox, not production art.
+    /// build for that cell — candidate art, not final.
     ///
     /// Persistent base scene = Assets/Scenes/GreyboxGate1A.unity (Elyra,
     /// camera, HUD, managers, global collision); it is the only scene in
@@ -48,7 +48,7 @@ namespace Eclipsia.Editor
         /// (spawn crater (-1,-1), sanctuary (0,0), remnant clearing
         /// row 0). The other 12 West cells stay on the fallback loader
         /// until GenerateAllWestCellScenes is run; full-16 generation is
-        /// scripted the same way but commits 16 large placeholder scene
+        /// scripted the same way but commits 16 large candidate scene
         /// files, so it is an explicit menu action, not the default.</summary>
         public static readonly CellCoord[] ProofSubset =
         {
@@ -268,7 +268,7 @@ namespace Eclipsia.Editor
             out IList<ZoneDef> sourceZones)
         {
             LevelDef level = WestMapLevel.Build();
-            // Zones drive placeholder tile/prop choice in baked cell
+            // Zones drive candidate tile/prop choice in baked cell
             // scenes (cells themselves carry no zones).
             sourceZones = level.Zones;
             Dictionary<CellCoord, LevelDef> cells =
@@ -323,7 +323,7 @@ namespace Eclipsia.Editor
                     throw new InvalidOperationException(
                         "Failed to save cell scene " + path);
                 Debug.Log("[Addressables] Generated " + path + " ("
-                          + cellLevel.Props.Count + " props, placeholder).");
+                          + cellLevel.Props.Count + " props, candidate).");
             }
 
             AssetDatabase.Refresh();

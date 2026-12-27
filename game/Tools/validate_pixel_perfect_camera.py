@@ -26,9 +26,75 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from validator_common import Reporter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE_PPU, HD_PPU = 48, 128
+BASE_PPU, HD_PPU, WORLD_PPU = 48, 128, 256
 TARGET_ORTHO = 6.0
 MAX_SHRINK, MAX_GROW = 0.10, 0.15
+
+# C# constant resolution (QA fix 2026-12-26): the C# side moved its
+# literals behind ArtSpec indirection (BasePpu = ArtSpec.LegacyBasePpu),
+# so the old literal string-match ("BasePpu = 48") went stale and failed
+# on correct code. Parse and resolve the const chain numerically instead:
+# strictly stronger -- a changed value anywhere in the chain, a renamed
+# constant, or an unresolvable expression all fail, while a pure
+# refactor that keeps the values passes.
+_CONST_RE = re.compile(
+    r"public\s+const\s+(?:int|float|double)\s+(\w+)\s*=\s*([^;/]+);")
+
+
+def parse_cs_consts(text: str) -> dict[str, str]:
+    """Map const name -> raw RHS expression for one C# source text."""
+    return {name: rhs.strip() for name, rhs in _CONST_RE.findall(text)}
+
+
+def resolve_const(qualified: str, scopes: dict[str, dict[str, str]],
+                  _seen: tuple[str, ...] = ()) -> float | None:
+    """Resolve "Class.Name" to a number, following Class.Name references
+    into that class's scope (so WorldPpu = ArtSpec.WorldPpu is not a
+    self-cycle). None if missing, cyclic, or not number/reference."""
+    if qualified in _seen or "." not in qualified:
+        return None
+    cls, name = qualified.rsplit(".", 1)
+    rhs = scopes.get(cls, {}).get(name)
+    if rhs is None:
+        return None
+    if re.fullmatch(r"[+-]?[\d.]+f?", rhs):
+        return float(rhs.rstrip("f"))
+    if re.fullmatch(r"\w+\.\w+", rhs):
+        return resolve_const(rhs, scopes, _seen + (qualified,))
+    if re.fullmatch(r"\w+", rhs):  # same-class reference
+        return resolve_const(f"{cls}.{rhs}", scopes, _seen + (qualified,))
+    return None
+
+
+def cs_constants_ok(scopes: dict[str, dict[str, str]]) -> tuple[bool, str]:
+    """Exact-value contract between the C# constants and this mirror."""
+    expected = {
+        "PixelPerfectCameraMath.BasePpu": BASE_PPU,
+        "PixelPerfectCameraMath.HdPpu": HD_PPU,
+        "PixelPerfectCameraMath.WorldPpu": WORLD_PPU,
+        "PixelPerfectCameraMath.CommonIntegerPixelsPerUnit": 384,
+        "PixelPerfectCameraMath.MaxShrinkFraction": MAX_SHRINK,
+        "PixelPerfectCameraMath.MaxGrowFraction": MAX_GROW,
+        "ElyraMetrics.CameraOrthoHalfHeight": TARGET_ORTHO,
+        "ArtSpec.WorldPpu": WORLD_PPU,
+        "ArtSpec.LegacyBasePpu": BASE_PPU,
+        "ArtSpec.LegacyHdPpu": HD_PPU,
+    }
+    got = {name: resolve_const(name, scopes) for name in expected}
+    bad = {n: (got[n], want) for n, want in expected.items()
+           if got[n] is None or abs(got[n] - want) > 1e-9}
+    # ElyraMetrics.PixelsPerUnit is the wired character density: legacy
+    # 48 today, flips to WorldPpu 256 when Elyra's native sheet lands
+    # (ElyraMetrics comment). Either declared tier is correct; any
+    # other value (e.g. Unity's 100 default) is drift and fails.
+    ppu = resolve_const("ElyraMetrics.PixelsPerUnit", scopes)
+    if ppu not in (float(BASE_PPU), float(WORLD_PPU)):
+        bad["ElyraMetrics.PixelsPerUnit"] = (ppu, f"{BASE_PPU} or {WORLD_PPU}")
+    detail = ", ".join(f"{n.rsplit('.', 1)[1]}={got[n]}" for n in expected)
+    detail += f", PixelsPerUnit={ppu}"
+    if bad:
+        detail += f" MISMATCH {bad}"
+    return not bad, detail
 
 # (label, width, height) landscape phones; height drives the solve.
 PHONES = [
@@ -107,17 +173,19 @@ def validate() -> Reporter:
             all(abs(snap_axis(v, grid) / grid - round(snap_axis(v, grid) / grid)) < 1e-6
                 and abs(snap_axis(v, grid) - v) <= grid / 2 + 1e-9 for v in samples))
 
-    # C# sync: constants and wiring must match this mirror.
-    math_cs = (ROOT / "Assets/Core/PixelPerfectCameraMath.cs").read_text()
-    metrics_cs = (ROOT / "Assets/Core/ElyraMetrics.cs").read_text()
+    # C# sync: constants (resolved through ArtSpec indirection) and
+    # wiring must match this mirror exactly.
+    scopes = {cls: parse_cs_consts((ROOT / rel).read_text())
+              for cls, rel in (
+                  ("PixelPerfectCameraMath",
+                   "Assets/Core/PixelPerfectCameraMath.cs"),
+                  ("ElyraMetrics", "Assets/Core/ElyraMetrics.cs"),
+                  ("ArtSpec", "Assets/Core/ArtSpec.cs"))}
     camera_cs = (ROOT / "Assets/Presentation/GreyboxCamera.cs").read_text()
-    r.check("C# constants match mirror (48/128/384, band, ortho 6.0)",
-            "BasePpu = 48" in math_cs and "HdPpu = 128" in math_cs
-            and "CommonIntegerPixelsPerUnit = 384" in math_cs
-            and "MaxShrinkFraction = 0.10f" in math_cs
-            and "MaxGrowFraction = 0.15f" in math_cs
-            and "CameraOrthoHalfHeight = 6.0f" in metrics_cs
-            and "PixelsPerUnit = 48f" in metrics_cs)
+    constants_ok, detail = cs_constants_ok(scopes)
+    r.check("C# constants resolve to mirror values "
+            "(48/128/256/384, band 0.10/0.15, ortho 6.0)",
+            constants_ok, detail)
     r.check("GreyboxCamera wires solve + snap-within-bounds, rig untouched",
             "PixelPerfectCameraMath.Solve" in camera_cs
             and "SnapWithinBounds" in camera_cs
@@ -137,6 +205,51 @@ def self_test() -> int:
             solve(1152)["ortho"] == 6.0 and solve(1152)["scale"] == 2)
     r.check("snap halves round deterministically",
             snap_axis(0.5, 1.0) == 1.0 and snap_axis(-0.5, 1.0) == 0.0)
+    # Mutation checks for the C# constant resolver: correct indirection
+    # passes; every value drift / breakage must fail (never silently
+    # pass because a string moved).
+    good = {
+        "PixelPerfectCameraMath": parse_cs_consts(
+            "public const int BasePpu = ArtSpec.LegacyBasePpu;"
+            "public const int HdPpu = ArtSpec.LegacyHdPpu;"
+            "public const int WorldPpu = ArtSpec.WorldPpu;"
+            "public const int CommonIntegerPixelsPerUnit = 384;"
+            "public const float MaxShrinkFraction = 0.10f;"
+            "public const float MaxGrowFraction = 0.15f;"),
+        "ElyraMetrics": parse_cs_consts(
+            "public const float PixelsPerUnit = ArtSpec.LegacyBasePpu;"
+            "public const float CameraOrthoHalfHeight = 6.0f;"),
+        "ArtSpec": parse_cs_consts(
+            "public const int WorldPpu = 256;"
+            "public const int LegacyBasePpu = 48;"
+            "public const int LegacyHdPpu = 128;"),
+    }
+    r.check("resolver: ArtSpec indirection with correct values passes",
+            cs_constants_ok(good)[0], cs_constants_ok(good)[1])
+    flipped = {cls: dict(s) for cls, s in good.items()}
+    flipped["ElyraMetrics"]["PixelsPerUnit"] = "ArtSpec.WorldPpu"
+    r.check("resolver: Elyra density flipped to declared 256 tier passes",
+            cs_constants_ok(flipped)[0])
+    mutations = [
+        ("LegacyBasePpu 48->50", "ArtSpec", "LegacyBasePpu", "50"),
+        ("LegacyHdPpu 128->96", "ArtSpec", "LegacyHdPpu", "96"),
+        ("WorldPpu 256->128", "ArtSpec", "WorldPpu", "128"),
+        ("band shrink 0.10->0.25", "PixelPerfectCameraMath",
+         "MaxShrinkFraction", "0.25f"),
+        ("ortho 6.0->7.5", "ElyraMetrics", "CameraOrthoHalfHeight", "7.5f"),
+        ("PixelsPerUnit -> Unity default 100", "ElyraMetrics",
+         "PixelsPerUnit", "100f"),
+        ("BasePpu reference renamed/broken", "PixelPerfectCameraMath",
+         "BasePpu", "ArtSpec.NoSuchConstant"),
+        ("BasePpu expression unresolvable", "PixelPerfectCameraMath",
+         "BasePpu", "48 * 2"),
+    ]
+    for label, cls, const_name, rhs in mutations:
+        mutated = {c: dict(s) for c, s in good.items()}
+        mutated[cls][const_name] = rhs
+        r.check(f"mutation rejected: {label}",
+                not cs_constants_ok(mutated)[0],
+                cs_constants_ok(mutated)[1])
     print(r.render())
     return 0 if r.ok else 1
 
