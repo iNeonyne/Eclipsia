@@ -11,14 +11,14 @@ usage() {
 if [[ $# -lt 1 || $# -gt 2 ]]; then usage; exit 2; fi
 
 MILESTONE="$1"
-APK_INPUT="\${2:-}"
+APK_INPUT="${2:-}"
 if ! [[ "$MILESTONE" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$ ]]; then
   echo "Milestone ID may contain only letters, numbers, dot, underscore and hyphen." >&2
   exit 2
 fi
 
-REMOTE="\${ECLIPSIA_MIRROR_REMOTE:-origin}"
-MIRROR_BRANCH="\${ECLIPSIA_MIRROR_BRANCH:-main}"
+REMOTE="${ECLIPSIA_MIRROR_REMOTE:-origin}"
+MIRROR_BRANCH="${ECLIPSIA_MIRROR_BRANCH:-main}"
 TAG="milestone-$MILESTONE"
 
 if ! git rev-parse --show-toplevel >/dev/null 2>&1; then
