@@ -3,7 +3,7 @@
 ## Contract
 
 - **Purpose:** isometric level design, greybox, navigation, encounters spaces.
-- **Activation:** level/map/arena/hub/dungeon/open-world, flat/clipping/camera. Routing: `../SKILL_ROUTING.md`.
+- **Activation:** level/map/arena/hub/dungeon/open-world area, flat/clipping/camera. Routing: `../SKILL_ROUTING.md`.
 - **Required inputs:** player metrics, zone brief, project canon if any.
 - **Procedure:** greybox, playtest uncoached, art last.
 - **Constraints:** no clipping, camera follows, no soft-lock, depth readable.
@@ -19,11 +19,9 @@ level-design (Apache-2.0), rsc/agent-harness level-design (MIT listing)
 and gamestack level-design (MIT) — see THIRD_PARTY.md. No router,
 no wholesale install; this skill is the selective merge.
 
-## Contents
-
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water edges/transitions → `ground-terrain-design.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
+Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water edges/transitions → `ground-terrain-design.md`. Flat/clipping/camera → Depth/camera section below. POI placement → `poi-placement-merge.md`. Streaming cells → `open-world-streaming.md` (technical loading only, not an open-world design promise). Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
 
 - [Rule zero](#rule-zero)
 - [Pipeline with gates](#pipeline-with-gates)
@@ -32,7 +30,7 @@ Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water ed
 - [Pacing and encounters](#pacing-and-encounters)
 - [Depth, camera, collision, sorting (2.5D/isometric)](#depth-camera-collision-sorting-25disometric)
 - [Visual iteration method (screenshot discipline)](#visual-iteration-method-screenshot-discipline)
-- [Open world: seamless chunks, invisible streaming](#open-world-seamless-chunks-invisible-streaming)
+- [Open world: streaming as core design system (canon §30)](#open-world-streaming-as-core-design-system-canon-30)
 - [POI placement: quantitative method](#poi-placement-quantitative-method-2026-12-26)
 - [Settlement and natural-world design](#settlement-and-natural-world-design)
 - [World-region production system](#world-region-production-system)
@@ -190,9 +188,9 @@ Distilled 2026-12-26 from Serion89/gamedev (MIT) + create-game-assets
    transparency/pseudo-pixel/halos, contact sheet + in-game native
    capture before calling production.
 
-## Wide-linear areas: invisible streaming (technical only)
+## Open world: streaming as core design system (canon §30)
 
-Eclipsia (gdd §29): mandatory story spine + optional branches that loop back/rejoin forward; not open world. Inside an area, continuous movement and invisible streaming cells; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell/Addressables tickets; Addressables timing for Eclipsia is owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
+Eclipsia (gdd §30, superseding §29): open world, ordered main-quest chain, diegetic gating; continuous movement and streaming cells as core design system; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell/Addressables tickets; Addressables timing for Eclipsia is owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
 
 ## Unity world-building gaps (2026-12-26 selective merge)
 Own wording from scenario-labs/skills
@@ -294,8 +292,9 @@ metrics; invisible collision; dressing before playtest.
 - [ ] Camera follow/deadzone/lookahead/clamp tested all directions
 - [ ] Uncoached playtest logged; hesitations/deaths/skips fixed in grey
 - [ ] Secrets breadcrumbed, mandatory path never hidden
-- [ ] Open world: cells invisible, overlap seams walk-tested,
-      predictive load + hysteresis, no pop-in/hitch on POCO
+- [ ] Streaming cells (technical loading inside a open-world area,
+      not an open-world design promise): cells invisible, overlap seams
+      walk-tested, predictive load + hysteresis, no pop-in/hitch on device
 - [ ] POI/landmark cadence ~30 s route travel (p90 ≤45 s);
       delta persistence by
       stable ID survives cell unload/reload and fast travel
@@ -305,7 +304,7 @@ metrics; invisible collision; dressing before playtest.
       colour-vision backup cue, corruption/Elyra hues distinct
 - [ ] Master list + directory current; scatter plot shows no
       undeclared dead zones or checklist clusters
-- [ ] Linear spine hidden by choice/lures/diegetic barriers;
+- [ ] Main-quest chain guided by choice/lures/diegetic barriers;
       no invisible/flimsy barriers, no "on rails" in playtest
 - [ ] POI tiers budgeted; anchors authored with founding
       reason, scatter seeded/masked, never over authored sites
@@ -329,4 +328,7 @@ Detail: `isometric-encounters-summary.md` and canonically `../eclipsia_game_dev/
 - `templates/region-design-brief.md`: macro landform, ecology, canon and route planning. Use before POI placement in a new region.
 - `templates/settlement-brief.md`: founding logic, city/district morphology, streets and gameplay graph. Use for every named settlement.
 - `settlement-and-natural-world-design.md` and `world-region-production-system.md`: detailed design standard and production gates.
+- `ground-terrain-design.md` and `templates/ground-terrain-brief.md` in this folder: ground material fields, transitions, roads, water edges and terrain validation. Open before any ground, grass, road or terrain ticket.
+- `poi-placement-merge.md`, `open-world-streaming.md` and `open-world-gaps.md` in this folder: POI tiers/spacing, invisible streaming cells and settlement/master-list gaps. Open before placing POIs or splitting streaming cells.
+- `isometric-encounters-summary.md` in this folder: isometric encounter summary. Open only for iso-math or arena/dungeon tickets.
 - `THIRD_PARTY.md` in this folder: sources/licences for the selective merges above. Open it when crediting or re-checking a source.

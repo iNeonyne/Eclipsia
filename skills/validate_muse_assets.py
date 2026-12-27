@@ -95,11 +95,44 @@ try:
 except OSError as exc:
     fail(f"cannot read Muse project skill: {exc}")
 
+def unconditional_disable_approval(script: str) -> bool:
+    """True if --disable-approval appears outside an approval opt-in conditional.
+
+    Allowed only behind an explicit opt-in, e.g.
+      if [[ "${MUSE_DISABLE_APPROVAL:-0}" == "1" ]]; then ARGS+=(--disable-approval); fi
+      ${MUSE_DISABLE_APPROVAL:+--disable-approval}
+    A bare flag in the muse exec invocation (the old default) fails.
+    """
+    cond_stack: list[str] = []  # conditions of enclosing if/case blocks
+    for raw in script.splitlines():
+        line = raw.split("#", 1)[0] if not raw.lstrip().startswith("#") else ""
+        stripped = line.strip()
+        if re.match(r"(fi|esac)\b", stripped) and cond_stack:
+            cond_stack.pop()
+        if "--disable-approval" in line and not re.match(r"(echo|printf)\b", stripped):
+            same_line_optin = bool(
+                re.search(r"(?i)(approval[^\n]*(:\+|==|!=|=)|:\+[^\n]*--disable-approval|\bif\b[^\n]*approval)", line)
+            )
+            enclosing_optin = any("approval" in c.casefold() for c in cond_stack)
+            if not (same_line_optin or enclosing_optin):
+                return True
+        # Track block entry after handling the line (one-liners handled above).
+        m = re.match(r"\s*(?:if|elif)\s+(.*?)\s*;?\s*then\s*$", line)
+        if m:
+            cond_stack.append(m.group(1))
+        elif re.match(r"\s*case\s+.*\bin\s*$", line):
+            cond_stack.append(line)
+    return False
+
+
 try:
     runner = RUNNER.read_text(encoding="utf-8")
-    for flag in ("--trust-workspace", "--disable-approval", "--sandbox-network", "--max-model-steps", "--agents"):
+    for flag in ("--trust-workspace", "--sandbox-network", "--max-model-steps", "--agents"):
         if flag not in runner:
             fail(f"Muse launcher is missing required flag: {flag}")
+    # Approval bypass is opt-in only: never required, never unconditional.
+    if unconditional_disable_approval(runner):
+        fail("Muse launcher must not pass --disable-approval unconditionally; gate it behind an explicit approval opt-in")
     for unsafe in ("--yolo", "--disable-sandbox"):
         if unsafe in runner:
             fail(f"Muse launcher must not use unsafe flag: {unsafe}")
@@ -108,14 +141,33 @@ try:
     for remote_operation in ("git fetch", "git push", "gh pr create", "gh release"):
         if remote_operation in runner:
             fail(f"routine Muse launcher must not contact GitHub: {remote_operation}")
+    # Behavioural hooks: stop-flag, lockfile, modest defaults.
+    if ".eclipsia-stop" not in runner and "eclipsia/STOP" not in runner:
+        fail("Muse launcher must honour a stop flag (.eclipsia-stop / ~/.config/eclipsia/STOP) and refuse to resume after an explicit stop")
+    if "flock" not in runner:
+        fail("Muse launcher must take a flock lockfile so runs cannot overlap")
+    if not re.search(r"(CAPACITY\s*=\s*16\b|CAPACITY[^\n]*[:=]-?16\b|MUSE_EXECUTION_CAPACITY[^\n]*[:=]-?16\b)", runner):
+        fail("Muse launcher default capacity must be 16 (escalate per task, not max by default)")
+    if not re.search(r"(NETWORK\s*=\s*proxy-only|NETWORK[^\n]*[:=]-?proxy-only|MUSE_SANDBOX_NETWORK[^\n]*[:=]-?proxy-only)", runner):
+        fail("Muse launcher default network must be proxy-only")
+    if not re.search(r"(MAX_STEPS\s*=\s*60\b|MAX_STEPS[^\n]*[:=]-?60\b|MUSE_MAX_MODEL_STEPS[^\n]*[:=]-?60\b)", runner):
+        fail("Muse launcher default max model steps must be 60")
 except OSError as exc:
     fail(f"cannot read Muse launcher: {exc}")
 
 try:
     mirror = MIRROR.read_text(encoding="utf-8")
-    for required in ('if [[ $# -ne 2 ]]', 'apksigner verify --verbose', 'gitleaks', '--draft', 'gh release create', 'refs/tags/$TAG'):
+    for required in ('apksigner verify', 'gitleaks', '--draft', 'gh release create', 'refs/tags/$TAG'):
         if required not in mirror:
             fail(f"milestone mirror is missing required safety gate: {required}")
+    # Owner-go gate: explicit confirmation (typed milestone / owner-go token).
+    if not re.search(r"(?i)(owner[-_ ]?go|ECLIPSIA_OWNER|type[^\n]*milestone|read\s+-r[^\n]*(confirm|answer|go|milestone))", mirror):
+        fail("milestone mirror must require an explicit owner-go confirmation before pushing/uploading")
+    # APK is optional: source-only milestones must be possible.
+    if not re.search(r"(?i)(--no-apk|apk[^\n]*optional|optional[^\n]*apk)", mirror):
+        fail("milestone mirror must support an optional APK (--no-apk / source-only milestone)")
+    if not re.search(r"(--dry-run|DRY_RUN)", mirror):
+        fail("milestone mirror must support --dry-run (no push/release calls)")
     for unsafe in ("git push --force", "git push -f "):
         if unsafe in mirror:
             fail(f"milestone mirror must never rewrite history: {unsafe}")
@@ -133,27 +185,67 @@ try:
     for unsafe in ("--yolo", "--disable-sandbox"):
         if unsafe in installer:
             fail(f"autopilot installer must not use unsafe flag: {unsafe}")
+    if "Persistent=false" not in installer or "Persistent=true" in installer:
+        fail("autopilot timer must use Persistent=false (no catch-up run after a missed day / explicit stop)")
+    if "ExecStartPre" not in installer or ".eclipsia-stop" not in installer or "eclipsia/STOP" not in installer:
+        fail("autopilot service must ExecStartPre-check stop flags (.eclipsia-stop and ~/.config/eclipsia/STOP)")
+    for env_default in ("MUSE_EXECUTION_CAPACITY=16", "MUSE_MAX_MODEL_STEPS=60",
+                        "MUSE_REASONING_EFFORT=high", "MUSE_SANDBOX_NETWORK=proxy-only"):
+        if env_default not in installer:
+            fail(f"autopilot service default missing: {env_default}")
+    if "flock" not in installer or "digest" not in installer.casefold():
+        fail("autopilot installer must mention the runner flock lockfile and digest log")
     if not AUTOPILOT_DOC.is_file():
         fail("missing tools/muse/AUTOPILOT.md")
 except OSError as exc:
     fail(f"cannot read Muse autopilot installer: {exc}")
 
 try:
+    verify = (ROOT / "tools/muse/verify-local.sh").read_text(encoding="utf-8")
+    if "NOT RUN" not in verify or "INCOMPLETE" not in verify or "exit 4" not in verify:
+        fail("verify-local must report NOT RUN as INCOMPLETE with exit 4 (NOT RUN is not PASS)")
+    if "ECLIPSIA_GAME_DIR" not in verify or "workspace/Eclipsia" not in verify:
+        fail("verify-local must detect the game project in repo (game/), $ECLIPSIA_GAME_DIR and live (~/workspace/Eclipsia) layouts")
+    if "verify-local.sh" not in verify.split("bash -n", 1)[-1]:
+        fail("verify-local bash -n must include verify-local.sh itself")
+    if "POCO" in verify or "real-device" not in verify:
+        fail("verify-local must say real-device (not POCO) for device evidence gates")
+    if not (ROOT / "tools/muse/tests/test-scripts.sh").is_file():
+        fail("missing behavioural script tests tools/muse/tests/test-scripts.sh")
+except OSError as exc:
+    fail(f"cannot read verify-local: {exc}")
+
+try:
     doc = DOC.read_text(encoding="utf-8")
-    for phrase in ("1–64 agents", "including the lead", "1,000 child-task", "capped at 16", "shares that pool"):
-        if phrase.casefold() not in doc.casefold():
-            fail(f"Muse documentation missing capacity fact: {phrase}")
+    # Capacity facts: pool size + workflow cap, wording-tolerant.
+    for label, pattern in (
+        ("1-64 agent pool", r"1\s*[\u2013-]\s*64 agents"),
+        ("including the lead", r"including the lead"),
+        ("1,000 child-task workflow ceiling", r"1,?000 child-task"),
+        ("workflow concurrency capped at 16", r"(capped at 16|cap of 16|16 active)"),
+        ("shared pool", r"(shares that pool|share[sd]? (the|that|one) pool|shared pool)"),
+        ("launcher default capacity 16", r"(default[^.\n]*\b16\b|\b16\b[^.\n]*default|launcher[^.\n]*\b16\b)"),
+        ("APK optional wording", r"(?i)(--no-apk|apk[^.\n]*optional|optional[^.\n]*apk|source-only)"),
+    ):
+        if not re.search(pattern, doc, re.IGNORECASE):
+            fail(f"Muse documentation missing capacity/APK fact: {label}")
 except OSError as exc:
     fail(f"cannot read Muse documentation: {exc}")
 
 try:
     project_rules = AGENTS_DOC.read_text(encoding="utf-8")
-    for phrase in ("Ordinary development never fetches/pushes GitHub", "launcher explicitly requests 64", "required signed APK"):
-        if phrase.casefold() not in project_rules.casefold():
-            fail(f"AGENTS.md missing local-first studio rule: {phrase}")
+    for label, pattern in (
+        ("ordinary development never fetches/pushes GitHub",
+         r"(?i)ordinary development never (fetches/pushes|fetches|pushes)"),
+        ("launcher default capacity 16",
+         r"(?i)(launcher[^.\n]*default[^.\n]*\b16\b|default[^.\n]*capacity[^.\n]*\b16\b|capacity[^.\n]*default[^.\n]*\b16\b|launcher[^.\n]*\b16\b)"),
+        ("APK optional wording",
+         r"(?i)(--no-apk|apk[^.\n]*optional|optional[^.\n]*apk|source-only milestone)"),
+    ):
+        if not re.search(pattern, project_rules):
+            fail(f"AGENTS.md missing local-first studio rule: {label}")
 except OSError as exc:
     fail(f"cannot read AGENTS.md: {exc}")
-
 for error in errors:
     print(f"ERROR: {error}")
 print(f"{'FAIL' if errors else 'PASS'}: Muse asset validation ({len(errors)} errors)")

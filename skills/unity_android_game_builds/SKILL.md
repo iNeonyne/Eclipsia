@@ -10,8 +10,6 @@
 - **Expected outputs:** verified build state, FPS/thermal evidence.
 - **References (load selectively):** `../eclipsia_game_dev/performance-and-packages.md`, `../eclipsia_game_dev/unity-6000.3-notes.md`.
 
-## Contents
-
 ## Fast route
 
 Index: `~/workspace/custom-skills/INDEX.md`. Gradle/licence/signing/APK → this file. Tickets/gates → `game_making_workflow`. Eclipsia budgets/packages → `eclipsia_game_dev` `../eclipsia_game_dev/performance-and-packages.md`. Map/camera → `level_design`.
@@ -87,10 +85,22 @@ Release gate owned by `game_making_workflow` SKILL.md (§8). Build delta only: l
 Canonical routing: eclipsia_game_dev
 `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
 licences in `~/workspace/tools/APPS.md`. Build-relevant here:
-`gitleaks` with redaction before every feature-branch push/PR;
-never push/merge main automatically; publish/APK still explicit go;
+redacted `gitleaks` before milestone mirror push (local-first;
+draft APK archive pre-agreed, publish/APK-send outside archive still
+explicit go; findings never printed with values),
 `scrcpy` POCO recording separate from FPS/thermal verdict runs,
 `astcenc` non-pixel ASTC only, `spright` QA/web atlases only.
+
+Free Asset Store packs: verify the download route before promising
+them. A signed-in Unity CLI session does not prove the Editor has a
+signed-in session, and some owned packs are absent from the CLI media
+catalog, so check the Editor session and catalog coverage first, in a
+scratch project, and name the exact blocker (for example a GUI Unity
+Hub sign-in step only the account holder can do) instead of retrying
+headless routes. Check render-pipeline compatibility (a URP-only pack
+does not fit a Built-in RP project), licence and terms acceptance, and
+keep raw downloaded packs out of the live project and the repo until an
+import ticket approves specific files.
 
 ## Procedure routing (detail lives with owners)
 
@@ -110,4 +120,8 @@ never push/merge main automatically; publish/APK still explicit go;
 
 ## Reference
 
-- This skill has no detail files yet (gap: no THIRD_PARTY.md/templates; procedure detail routes to eclipsia_game_dev references above). Connector/skill discovery boilerplate: see `../game_making_workflow/SKILL.md`. Related skills are `game_making_workflow` for tickets, roles and milestone gates, and any project-specific skill for that game's canon, specs and budgets. Open a related skill with `muse.read` when a ticket needs its method.
+- `../eclipsia_game_dev/performance-and-packages.md`: Gradle/JDK/NDK, licence, signing, keystore, thermal budgets and approved packages. Open with `muse.read` before any build or packaging ticket.
+- `../eclipsia_game_dev/unity-6000.3-notes.md`: Unity version, import and build notes. Open before changing engine, package or import settings.
+- `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md`: device evidence and installed-app routing. Open before claiming device proof.
+- `../game_making_workflow/SKILL.md`: tickets, roles, release gate and connector/skill discovery. Open when a build needs its method.
+- This skill has no detail files of its own yet (no THIRD_PARTY.md or templates); procedure detail lives in the files above.

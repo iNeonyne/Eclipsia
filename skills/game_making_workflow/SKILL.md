@@ -18,8 +18,6 @@ Do not vendor TGMA code. Games, code and assets made with this workflow are ours
 Core idea: **the user designs and decides; agents deliver small, tested,
 playable changes in the background.** Never one giant prompt-to-game build.
 
-## Contents
-
 ## Fast route
 
 Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
@@ -122,7 +120,11 @@ release → live updates.
   Example: "move + dodge + one spell + one enemy feels fluid on the phone."
 - Milestone has testable goals and a measurable gate
   (device screenshot, FPS after thermal soak, loop completable unaided, …).
-- The coordinator continuously derives READY tickets from the approved roadmap/canon/budget and starts dependency-ready in-scope work automatically. The designer may propose reordering or scope changes, but does not pause routine execution for per-ticket approval. User approval is needed only for a new milestone/scope change, locked canon/identity changes, paid spend, destructive deletion, or a subjective verdict only the user can make.
+- The coordinator continuously derives READY tickets from the approved
+  roadmap/canon/budget and starts dependency-ready in-scope work
+  automatically; no per-ticket approval. User approval only for new
+  milestone/scope, locked canon/identity, paid spend, destructive
+  deletion, or subjective verdict.
 - User may play the milestone build and decide advance/iterate/scrap, and any user rejection reopens work — but asset final promotion does not await a user verdict: independent QC (consistency+QC+playtest, device where applicable; maker never checks own work) decides final, and the user is informed with evidence.
 - Keep the roadmap doc (and any roadmap Space/page) updated whenever
   something finishes or is added. Published version ≠ local version; label both.
@@ -160,7 +162,7 @@ Ticket template: `templates/ticket.md`. Minimum fields:
 
 Rules:
 
-- Tickets already authorised by the approved roadmap, canon, budget and technical constraints are READY by default once acceptance, dependencies, ownership and evidence are defined. Execute them automatically; do not make the user approve each ticket. Queueing or completing a ticket never authorises a release, APK send, paid spend, destructive deletion or scope/canon change.
+- Tickets authorised by approved roadmap/canon/budget are READY by default once acceptance/dependencies/ownership/evidence are defined; execute automatically. Completing a ticket never authorises release, APK send outside milestone archive, spend, destructive deletion, or scope/canon change.
 - One ticket = one isolated slice: disjoint files per parallel agent,
   one named integrator who merges, compiles and resolves conflicts.
   Use a git worktree/branch per ticket when tickets touch overlapping code.
@@ -229,14 +231,13 @@ approved ticket
   Measure FPS thermally soaked on the real device; never trust agent perf claims.
 - Test budget scales with change size: tiny ticket, tiny test set;
   save/updater/engine changes get the full gate.
-- Local delivery is the default: the local working copy, local commits,
-  tests and assets are authoritative. Routine tickets never fetch from,
-  push to, or open PRs on GitHub. After a major milestone is complete,
-  run tools/muse/mirror-milestone.sh to validate, secret-scan and mirror
-  the source snapshot/tag; a signed APK may be attached to an unpublished
-  draft release with a SHA-256 checksum. Never force-push or publish the
-  draft without the explicit release go. The GitHub mirror is not the
-  working directory.
+- Local delivery is default; routine tickets never fetch/push/PR on
+  GitHub. After a completed major milestone, mirror source snapshot/tag
+  after validation + redacted gitleaks; signed APK + SHA-256 may attach
+  to an unpublished draft release (pre-agreed archive). Never force-push
+  or publish the draft / send APK outside archive without explicit go.
+  (Eclipsia new rules, commit 871c712, Neonyne 2026-12-27; supersedes
+  local-first milestone-mirror only, owner-go prompt.)
 - Installed free apps are part of the pipeline, not optional extras
   (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
   `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
@@ -268,10 +269,23 @@ Detail: `review-lifecycle.md` (open before review/change-control tickets). Core:
 
 ## 6. Present: the user's review point
 
-After each milestone (or on request), present in one short message:
+After each milestone (or on request), present in one message that
+explains in plain words what changed, why it matters and what happens
+next. Never answer status with a bare code, count or two-word verdict;
+the user should not have to ask again to understand it.
 
 - What is playable now, version, where to get it (never APK in chat if user said so)
 - Tickets done / sent back / blocked, with evidence links (screenshots, tests)
+- Any percentage with its denominator: which gate checklist it counts,
+  how many items pass, fail, are blocked or are not run yet, and what
+  the remaining items are. A percentage without that basis is not status.
+- Asset counts split by status (placeholder / candidate / final) and by
+  integrated or only on disk, never one blended "assets ready" number.
+- Any time estimate as a range with its basis (remaining tickets,
+  known blockers, build/device proof still owed), labelled an estimate.
+  Separate agent working time, machine build time and waiting time.
+- What is running now, what is stopped, and the exact state work would
+  resume from, including partial or untested edits after a stop.
 - Decisions needed (max 3), each with checked options prepared in advance
 - Known broken / untested, honestly labelled
 - Next proposed milestone tickets, ready to approve or cut
@@ -342,6 +356,8 @@ paste-ready briefs: `templates/roles.md`.
   fix agents are still editing the same project.
 - Presenting placeholder, mock or mismatched-cast art as finished
   production work, or leaving the user to spot the mismatch.
+- Reporting a bare percentage, asset count or time estimate with no
+  denominator, status split or basis, so the user must ask what it means.
 
 ## Available connectors
 
@@ -378,3 +394,6 @@ paste-ready briefs: `templates/roles.md`.
 - `agent-orchestration.md`: dispatch/status rules; open before dispatching or reporting status.
 - `game-creator-merge.md`: agent-readable state snapshot beside screenshots, scripted input replay for QA/promo, one-highest-impact improve pass. Open before headless QA/promo capture or an improve pass.
 - `agents-md-merge.md`: minimal high-signal AGENTS.md creation/audit, exact tested commands, reference-don't-embed. Open when creating/updating AGENTS.md.
+- `skill-meta.md`: finding, vetting, merging and deduping skills. Open for any skill work (§0).
+- `quality-gates.md`, `visual-regression.md`, `asset-lifecycle.md`, `agent-decision-protocol.md`, `review-lifecycle.md`: discipline evidence, visual capture/compare, asset status/provenance, research/decision discipline and immutable review. Open the one matching the ticket (§5).
+- `art-team.md`: art pipeline roles and gates. Open before dispatching an art batch (§7).

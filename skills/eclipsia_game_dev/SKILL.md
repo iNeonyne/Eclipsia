@@ -2,7 +2,7 @@
 
 ## Pure 2D art rule (2026-12-26)
 
-All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
+All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `~/workspace/Eclipsia/Docs/PIXEL-ART-UNITY-PIPELINE.md`. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
 
 ## Contract
 
@@ -42,11 +42,9 @@ file before acting; never work from this summary or memory alone.
 - **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; POCO proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
 - **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting a Neonyne canon/identity decision (not an asset-final verdict).
 
-**Similar-game learning:** for substantial design, level, art, combat, UX, narrative or production work, use reference-game-benchmarking.md and update docs/REFERENCE_GAME_STUDIES.md with evidence-backed lessons and Eclipsia implementation results. Research must lead to a prototype/test where in-scope; do not copy proprietary expression.
-
 ## Fast route (read first, 10 seconds)
 
-Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Unity integration → `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
+Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Unity integration → `~/workspace/Eclipsia/Docs/PIXEL-ART-UNITY-PIPELINE.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
 
 ## Non-negotiable invariants
 
@@ -57,18 +55,21 @@ not ask Neonyne for manual editor, coding, asset, build or debugging
 steps. Bring decisions, playable builds, screenshots, evidence and
 blockers that truly need their choice, account approval, device
 playtest or publish permission. Brainstorming is not a build go-ahead,
-and "stop / don't build" stops work at once. Framework V2 building is
-authorised (Neonyne, 2026-12-26) until Neonyne stops it.
+and "stop / don't build" stops work at once. Whether building is
+currently authorised is live state, never embedded in this skill:
+check Neonyne's latest instruction and the roadmap status first, and
+resuming after an explicit stop needs a fresh go.
 
-**Local development vs GitHub mirror:** Muse works in the local Eclipsia
-Unity project and local Git working copy. Local source, assets, commits,
-tests and progress are authoritative; ordinary development never fetches,
-pushes, creates PRs or treats GitHub as the workspace. Mirror only a
-completed major milestone with `tools/muse/mirror-milestone.sh`, after
-local validation and a redacted Gitleaks audit. A signed APK may be added
-to an unpublished draft release with a SHA-256 checksum. No routine
-uploads; draft/public release or APK sending outside the milestone archive
-still needs Neonyne's explicit go.
+**Similar-game learning:** for substantial design, level, art, combat, UX, narrative or production work, use `reference-game-benchmarking.md` and update `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/REFERENCE_GAME_STUDIES.md` with evidence-backed lessons and Eclipsia implementation results. Research must lead to a prototype/test where in-scope; do not copy proprietary expression.
+
+**Local development vs GitHub mirror (new rules, commit 871c712,
+Neonyne 2026-12-27):** local checkout is authoritative; GitHub
+`iNeonyne/Eclipsia` is archive mirror only. Routine development never
+fetches/pushes/PRs. Mirror only a completed major milestone (validation +
+redacted gitleaks first); signed APK + SHA-256 may go to an unpublished
+draft release — that draft archive is pre-agreed. Publishing the draft,
+releasing, or sending an APK outside the milestone archive still needs
+Neonyne's explicit go. Never force-push. Label published vs local honestly.
 
 **Source of truth, in order:** Neonyne's latest explicit decisions,
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs
@@ -107,7 +108,7 @@ combat timing, save format or gates; unapproved plugins need a
 tool-evaluation ticket first. Reject paid generation routes named in
 the routed art files.
 
-**Story freedom, bounded:** dark fantasy is locked. The custom agent may change
+**Story freedom, bounded:** dark fantasy is locked. Agents may change
 the story as it sees fit, records changes in canon/docs, and tells
 Neonyne when done, without batch-asking — but locked invariants and
 Neonyne's decisions are never silently broken; craft never creates canon.
@@ -167,16 +168,14 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 - Isometric dimetric camera only for now. The side camera is parked as
   a later authored option outside demo and first-area scope; create no
   side segments, transitions, profile art or tickets for it until
-  Neonyne says go. Eclipsia is story-linear with branches, not open world
-  (Neonyne, 2026-12-26; gdd §29): one mandatory authored spine,
-  wide-linear areas, optional branches that loop back/rejoin forward
+  Neonyne says go. Eclipsia is open world (canon §30, superseding §29): ordered main-quest chain, diegetic gating, streaming core design system
   and never skip story beats. Invisible streaming cells are only a
   technical loading method, not a design promise or scope driver.
 
 ## Crystals and forms (gdd §26–§27, Neonyne 2026-12-26)
 
 - **White crystals (§26):** Elyra's crystal core, floating shards and
-  crystal effects are white — never red, coral or purple. Purple is dress lining only; dark red is eyes/gems/telegraph only. Corruption is not an element and stays visually
+  crystal effects are white — never red, coral or purple. Purple is scarf/lining only; dark red is eyes/gems/telegraph only. Corruption is not an element and stays visually
   distinct from the white crystals. Floating white shards are a
   separate rig/VFX layer, never baked into body frames, never covering
   face or core.
@@ -251,7 +250,7 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 
 ## Scope budget
 
-Caps are hard (chapter-count cap vs 'not a hard limit' is an open Neonyne decision — report, do not silently exceed 12): >90% of a cap = warn, >100% = stop and cut optional/reuse/merge before any budget raise; never cut canon, telegraph fairness, save integrity, accessibility, art consistency or FPS. Full cap table + ledger rules: `scope-budget.md` (open before scoping/roadmap tickets).
+Caps are hard, except chapter count, which Neonyne set as not a hard limit (2026-12-26; the 12-chapter plan is a working outline, changed openly in canon/docs, never by silent accretion): >90% of a cap = warn, >100% = stop and cut optional/reuse/merge before any budget raise; never cut canon, telegraph fairness, save integrity, accessibility, art consistency or FPS. Full cap table + ledger rules: `scope-budget.md` (open before scoping/roadmap tickets).
 
 ## Workflow, evidence and architecture invariants
 
@@ -263,8 +262,9 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
       check vs `canon-guardrails.md` (Elyra/Nia/Maren, Dawnbrand, remnant
       boss, corruption ≠ element ≠ white crystals, forms/resources/no
       gear/scaling/death/bestiary).
-- [ ] Camera/scale: isometric only, hero 48×72 in 96×128 cell, declared PPU tier (48 / HD props 128),
-      foot-centre pivot, Gate 1A greybox-then-production; identity sheet
+- [ ] Camera/scale: isometric only, 256 PPU for new world-space art
+      (48/128 PPU only as legacy migration input, never a new tier),
+      cell/pivot from `pixel-rig-spec.md`, Gate 1A greybox-then-production; identity sheet
       anchors/palette/mirror policy; cast side-by-side on light and dark.
 - [ ] Feel numbers (200 ms buffer/dash/aim/hitstop/telegraphs) from
       `design-specs.md` or justified; level/VFX metrics; tree node jobs,
@@ -309,6 +309,8 @@ Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets
 | Pixel/rig/identity-sheet detail | `pixel-rig-spec.md` |
 | Scope caps/ledger | `scope-budget.md` |
 | Workflow/evidence deltas | `workflow-deltas.md` |
+| Reference-game benchmarking method and ledger rules | `reference-game-benchmarking.md` |
+| Lore detail: dialogue, editing/production, entity naming, narrative, world | `lore-dialogue-detail.md`, `lore-editing-production-detail.md`, `lore-entity-naming-detail.md`, `lore-narrative-detail.md`, `lore-world-detail.md` (open the one matching the ticket, with `lore-writing.md`) |
 
 Beyond this: use the agent's available repository search and skill-discovery tools; if nothing
 fits, set up a maintained API/MCP via the custom-connector skill.
