@@ -7,6 +7,7 @@ Activate only relevant skills. Add `game_making_workflow` when work is ticketed/
 | Write gameplay code (Eclipsia) | eclipsia_game_dev + game_making_workflow |
 | Create a new level | eclipsia_game_dev + level_design |
 | Design an environment | level_design + eclipsia_game_dev |
+| Ground/terrain/grass/roads/water-edge design or fix | level_design (`ground-terrain-design.md`) + eclipsia_game_dev |
 | Build Android APK | unity_android_game_builds + game_making_workflow |
 | Investigate performance | unity_android_game_builds + eclipsia_game_dev |
 | Implement a combat system | eclipsia_game_dev + game_making_workflow |

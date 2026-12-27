@@ -231,10 +231,11 @@ approved ticket
 - Test budget scales with change size: tiny ticket, tiny test set;
   save/updater/engine changes get the full gate.
 - Publishing, uploads, payments and store actions always need explicit
-  user go, even when ticket work is pre-approved. (Eclipsia exception,
-  Neonyne 2026-12-26: GitHub auto-upload of game/docs/skills/story/tools
-  to `iNeonyne/Eclipsia` hourly + after milestones without asking, after
-  a `gitleaks` secret audit; publish/APK release still needs explicit go.)
+  user go, even when ticket work is pre-approved. (Eclipsia, Neonyne
+  2026-12-26: hourly GitHub auto-upload is OFF, superseding the earlier
+  hourly rule; manual big upload of game/docs/skills/story/tools to
+  `iNeonyne/Eclipsia` only when Neonyne asks, after a `gitleaks` secret
+  audit; publish/APK release still needs explicit go each time.)
 - Installed free apps are part of the pipeline, not optional extras
   (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
   `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/

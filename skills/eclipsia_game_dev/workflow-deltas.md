@@ -18,7 +18,7 @@
   icons, LMMS music, Audacity clean, ffmpeg capture, PIL validator/packer only, oxipng PNG
   shrink, Git LFS large binaries. Pin tool versions; production artwork is direct 2D pixel art only;
   vendor its code. Ticket evidence names the app gate run or why it was skipped.
-- Roadmap order after Gate 1A and its POCO verdict: Phase 2 open-world foundation, Phase 3
+- Roadmap order after Gate 1A and its POCO verdict: wide-linear region/branch foundation (gdd §29; not open world), Phase 3
   progression, Phases 4–6 Arcs I–III, Phase 7 art/audio/UI, Phase 8 release plumbing, Phase 9
   post-launch. Planning detail: `game_making_workflow/planning-roadmap-merge.md`; planning never
   invents features or canon, and there is no Phase 0 restart.

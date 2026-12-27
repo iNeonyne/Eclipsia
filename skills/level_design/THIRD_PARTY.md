@@ -86,3 +86,19 @@ text copied; ideas distilled and rewritten for Eclipsia/2.5D.
   Distilled into `poi-placement-merge.md` + SKILL.md POI
   section/checklist. Also fixed stale signal-colour line
   (Elyra white crystals, not red/coral core).
+- Ground-terrain batch 2026-12-27 (Neonyne: "Ground terrain skill"):
+  no dedicated installed skill existed; created
+  `ground-terrain-design.md` + `templates/ground-terrain-brief.md`
+  inside level_design (no fifth core skill, no router/install).
+  Sources checked: 0xheycat/isometric-game-skills
+  `seamless-isometric-terrain` + `autotiling-transitions` (MIT,
+  already merged 2026-12-26 — ComfyUI pipeline rejected again);
+  claude-dev-suite tile-design (MIT, already merged);
+  TerminalSkills/skills `tiled` (Apache-2.0) — terrain-set types
+  (corner/edge/mixed), intermediate-terrain chaining and isometric
+  terrain-tool notes distilled in own wording; Tiled official docs
+  (doc.mapeditor.org) for terrain/automapping behaviour;
+  MengTo/Skills `texture-3d-game-landscapes` (MIT) — physical reason
+  per surface and three detail scales, adapted from 3D to 2D fields.
+  Rejected: Scenario MCP skill (paid service dependency, scripts),
+  Godot tilemap skills (wrong engine), wholesale installs.

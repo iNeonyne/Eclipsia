@@ -56,9 +56,10 @@ Stop and ask Neonyne only for:
 1. **Verdict** — look/feel/story/design choice only he can judge
    (show concrete options/pictures prepared in advance).
 2. **Publish/send** — GitHub *release*, APK send, store, outreach:
-   explicit go each time, per channel/version. (Source auto-upload to
-   `iNeonyne/Eclipsia` hourly/after milestones is standing-authorised
-   after gitleaks; that is backup sync, not a release.)
+   explicit go each time, per channel/version. (Hourly GitHub
+   auto-upload is OFF, Neonyne 2026-12-26; manual big source upload to
+   `iNeonyne/Eclipsia` only when Neonyne asks, after gitleaks; that is
+   backup sync, not a release.)
 3. **Spend** — paid tools/assets/services, plan-heavy waves beyond
    the agreed scope.
 4. **Delete/scope** — deleting work, scrapping/changing locked

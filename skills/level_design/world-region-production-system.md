@@ -1,6 +1,6 @@
 # World-region and settlement production system
 
-**Purpose:** a repeatable, agent-ready workflow for turning Eclipsia's canon and world map into natural open-world regions, believable settlements, city layouts and tested playable spaces.
+**Purpose:** a repeatable, agent-ready workflow for turning Eclipsia's canon and world map into natural wide-linear chapter regions (story spine + branches, gdd §29), believable settlements, city layouts and tested playable spaces.
 **Authority:** Eclipsia canon/specs win. This system owns the production order and deliverables; detailed rules remain in the linked domain documents.
 
 ## 1. When to activate
@@ -33,7 +33,7 @@ Do not skip forward to scatter, city art or streaming because a map looks empty.
 1. Read the canon guardrails, story/world reference and scope budget for the requested region.
 2. Extract only confirmed facts: region identity, cultures and mixed-population rule, settlement names/functions, story order, divine/corruption changes and fixed landmarks.
 3. List unresolved facts and mark them OPEN / PROPOSED. Do not invent dialogue, new factions, gods, settlement names or historical events.
-4. State whether the task is a local playable slice, a settlement, a subregion or a whole region. A chapter slice is not automatically the full open-world region.
+4. State whether the task is a local playable slice, a settlement, a subregion or a whole region. A chapter slice is not automatically the full region; branches never skip the story spine.
 
 **Gate passes when:** canon sources, scope cap, scale target, confirmed facts and open questions are visible in the brief.
 
@@ -71,7 +71,7 @@ Score candidate sites against the settlement's role, record rejected sites and t
 
 **Gate passes when:** every settlement has a credible site/function explanation and fits its region's identity. No duplicate city silhouettes or generic settlement stamps.
 
-### Gate 3 — Regional route and open-world network
+### Gate 3 — Regional story-spine route and branch network
 
 Build the network from the approved landform and anchors:
 1. Connect required anchors with a sparse backbone following terrain cost.

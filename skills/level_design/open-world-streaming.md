@@ -1,12 +1,13 @@
-# Open world: seamless chunks and invisible streaming detail
+# Wide-linear areas: invisible streaming detail (technical only)
 
 > Moved verbatim from `level_design/SKILL.md` in the 2026-12-26 skills refactor (selective loading). Content preserved; this file is the canonical detail, SKILL.md keeps the stub.
 
-## Open world: seamless chunks, invisible streaming
+## Story-linear areas, invisible streaming
 
-Neonyne direction 2026-12-26: Eclipsia is open world, not small
-room chunks the player feels. Chunks exist only as a loading
-unit; the player walks one continuous world. Distilled own
+Neonyne direction 2026-12-26 (gdd §29): Eclipsia is story-linear
+with optional branches, not open world. Within a wide-linear
+chapter area, cells exist only as a loading unit; they must not
+create open-world scope or let branches skip the story spine. Distilled own
 wording from Nice-Wolf unity-level-design (MIT), jammyfu
 world-streaming (MIT) and Godot open-world concepts (LGPL-3.0,
 concepts only, Godot specifics stripped) — THIRD_PARTY.md.

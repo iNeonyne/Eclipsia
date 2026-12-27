@@ -8,7 +8,7 @@
 - **Procedure:** greybox, playtest uncoached, art last.
 - **Constraints:** no clipping, camera follows, no soft-lock, depth readable.
 - **Expected outputs:** greybox + playtest evidence.
-- **References (load selectively):** `poi-placement-merge.md`, `open-world-streaming.md`, `settlement-and-natural-world-design.md`, `world-region-production-system.md`, `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (mandatory for Eclipsia environment art, composition, wall/terrain kits or first-area improvements).
+- **References (load selectively):** `ground-terrain-design.md` (ground plane: material fields, transitions/ecotones, roads, water edges, vegetation habitat, built open space, terrain validation; template `templates/ground-terrain-brief.md`), `poi-placement-merge.md`, `open-world-streaming.md`, `settlement-and-natural-world-design.md`, `world-region-production-system.md`, `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (mandatory for Eclipsia environment art, composition, wall/terrain kits or first-area improvements).
 
 Use for any game level, zone, arena, hub or dungeon layout: blockout/
 greybox, metrics, landmarks, pacing, gating, camera/collision/sorting
@@ -23,7 +23,7 @@ no wholesale install; this skill is the selective merge.
 
 ## Fast route
 
-Index: `~/workspace/custom-skills/INDEX.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
+Index: `~/workspace/custom-skills/INDEX.md`. Ground/terrain/grass/roads/water edges/transitions → `ground-terrain-design.md`. Flat/clipping/camera → Depth/camera section below. POI/open-world placement → `poi-placement-merge.md`. Cities, settlements or natural regions → `settlement-and-natural-world-design.md` and `world-region-production-system.md`. Eclipsia map → also `../eclipsia_game_dev/isometric-merge.md` and `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md`. Combat numbers → not here, project skill.
 
 - [Rule zero](#rule-zero)
 - [Pipeline with gates](#pipeline-with-gates)
@@ -190,9 +190,9 @@ Distilled 2026-12-26 from Serion89/gamedev (MIT) + create-game-assets
    transparency/pseudo-pixel/halos, contact sheet + in-game native
    capture before calling production.
 
-## Open world: seamless chunks, invisible streaming
+## Wide-linear areas: invisible streaming (technical only)
 
-Continuous movement, invisible streaming cells, no room walls; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell/Addressables tickets; Addressables timing for Eclipsia is owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
+Eclipsia (gdd §29): mandatory story spine + optional branches that loop back/rejoin forward; not open world. Inside an area, continuous movement and invisible streaming cells; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell/Addressables tickets; Addressables timing for Eclipsia is owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
 
 ## Unity world-building gaps (2026-12-26 selective merge)
 Own wording from scenario-labs/skills

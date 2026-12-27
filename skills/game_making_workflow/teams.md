@@ -66,8 +66,9 @@ owning team and are re-verified on a new frozen revision.
 | 3 | **Device** | Real-device install/FPS/thermal/touch verdict run | Numbers + screenshots; emulator is not a verdict |
 | 4 | **Publisher** | Store/GitHub release material prepared, never sent without explicit go per channel/version | Ready-to-publish packet awaiting Neonyne's go |
 
-Source auto-upload to GitHub (hourly/milestone, gitleaks first) is
-backup sync, not a release; APK/release/store always need explicit go.
+Hourly GitHub auto-upload is OFF (Neonyne, 2026-12-26). Manual big
+source upload only when Neonyne asks, gitleaks first; that is backup
+sync, not a release. APK/release/store always need explicit go.
 
 ## Audio team — soundtrack/music/SFX tickets (Neonyne, 2026-12-26)
 

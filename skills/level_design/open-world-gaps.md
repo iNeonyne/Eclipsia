@@ -68,7 +68,7 @@ wilds sparse, battlefield in between), not uniform —
 the canonical ~30 s POI cadence (above) is the travel-feel
 check inside each declared density, not a global quota.
 
-**Hiding linearity (chapter spine inside open world).**
+**Wide-linear structure (chapter spine + optional branches, gdd §29; not open world).**
 The story route may be fixed; the player must still feel
 they chose it. Techniques, in preference order: real
 micro-choice (fork that rejoins, order of two objectives,

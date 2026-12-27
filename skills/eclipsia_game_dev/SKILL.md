@@ -58,8 +58,9 @@ playtest or publish permission. Brainstorming is not a build go-ahead,
 and "stop / don't build" stops work at once. Framework V2 building is
 authorised (Neonyne, 2026-12-26) until Neonyne stops it.
 
-**GitHub source vs publish gate:** source auto-uploads to
-`iNeonyne/Eclipsia` hourly and after milestones without asking, after a
+**GitHub source vs publish gate:** hourly auto-upload is OFF
+(Neonyne, 2026-12-26, superseding the earlier hourly rule). Manual big
+upload of source to `iNeonyne/Eclipsia` only when Neonyne asks, after a
 secret audit. Publishing/releasing/sending an APK needs Neonyne's explicit
 go for that build, every time. Label published vs local honestly.
 
@@ -160,9 +161,11 @@ Neonyne's decisions are never silently broken; craft never creates canon.
 - Isometric dimetric camera only for now. The side camera is parked as
   a later authored option outside demo and first-area scope; create no
   side segments, transitions, profile art or tickets for it until
-  Neonyne says go. Eclipsia is open world: seamless continuous regions
-  with invisible chunks; demo small chunks are not the target feel,
-  and greybox streaming proof comes before building on it.
+  Neonyne says go. Eclipsia is story-linear with branches, not open world
+  (Neonyne, 2026-12-26; gdd §29): one mandatory authored spine,
+  wide-linear areas, optional branches that loop back/rejoin forward
+  and never skip story beats. Invisible streaming cells are only a
+  technical loading method, not a design promise or scope driver.
 
 ## Crystals and forms (gdd §26–§27, Neonyne 2026-12-26)
 
@@ -184,18 +187,16 @@ Neonyne's decisions are never silently broken; craft never creates canon.
   ultimate gauge are separate resources; ultimate never drops Elyra
   below 1 HP.
 
-## Elyra and art invariants (detail: handoff `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/04_ART_ASSET_BIBLE.md` — §1 status words, §3 Elyra v3, §4 palette, §5 consistency, §6 two-tier PPU, §9 status snapshot — plus routed art files)
+## Elyra and art invariants (detail: handoff `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/04_ART_ASSET_BIBLE.md` — §1 status words, §3 Elyra C hood-off, §4 palette, §5 consistency, §6 256 PPU, §9 status snapshot — plus routed art files)
 
-- **Elyra = production v3, colder less-gold** (Neonyne approved
-  2026-12-26; production sprite integrated: short white bob,
-  half-lidded red eyes, flat mouth, paler porcelain skin, thin muted
-  antique-gold halo circlet + red forehead gem, round antique-gold ear
-  units, black segmented armour dress with matte gunmetal/silver trim
-  (gold accents only: halo/ears/belt clasp), purple lining, red chest
-  gem, mechanical gloves/legs, white floating crystal shards separate
-  layer; supersedes A3 Cloak Wanderer and porcelain-mourner identity,
-  gdd-canon §26). Purple = lining only, red = eyes/gems only, crystals
-  white. Halo/ear units ARE part of this design.
+- **Elyra = C Battlefield Wanderer, hood off/down** (Neonyne approved
+  2026-12-26 after rejecting v3 sprite; candidate sheet integrated:
+  short white bob, red eyes/gems, thin gold halo + round gold ear units,
+  hood-down tattered black cloak, purple scarf/lining only, black armour
+  dress, mechanical gloves/boots, white floating crystal shards separate
+  layer; supersedes v3/A3/porcelain-mourner, gdd-canon §26). Purple =
+  scarf/lining only, red = eyes/gems only, crystals white. Candidate,
+  not final until independent QC/playtest/device.
 - Consistent art **per character** is a hard rule: same face, hair,
   outfit, colours and proportions across directions, expressions,
   animations, concept, sprite and UI portrait. A character is one
