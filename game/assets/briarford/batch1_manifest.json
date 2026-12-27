@@ -1,0 +1,306 @@
+{
+  "batch_id": "BRIARFORD-BATCH-1",
+  "title": "Briarford Village — Modular Asset Batch 1",
+  "status": "CANDIDATE_NOT_UPLOADED",
+  "art_direction": "Detailed 2D isometric pixel art, detail level C; hand-painted pixel clusters, crisp edges, warm upper-left highlights, cool blue-green shadows.",
+  "engine": "Blazium Engine 0.9.149 + GDScript",
+  "assets": [
+    {
+      "id": "BRIARFORD-B1-01",
+      "name": "west_grass_tile",
+      "type": "tile",
+      "expected_size": "512x256",
+      "description": "Village grass field; seamless test pending",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/tiles/west_grass_tile.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-02",
+      "name": "west_plaza_tile",
+      "type": "tile",
+      "expected_size": "512x256",
+      "description": "Warm worn cobblestone plaza; seamless test pending",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/tiles/west_plaza_tile.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-03",
+      "name": "west_dirt_path_tile",
+      "type": "tile",
+      "expected_size": "512x256",
+      "description": "Packed warm-brown dirt path; seamless test pending",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/tiles/west_dirt_path_tile.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-04",
+      "name": "west_house_cottage_b",
+      "type": "building",
+      "expected_size": "TBD",
+      "description": "South-west cottage / Alba house candidate",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_house_cottage_b.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-05",
+      "name": "west_house_workshop",
+      "type": "building",
+      "expected_size": "TBD",
+      "description": "South-east workshop frontage",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_house_workshop.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-06",
+      "name": "west_sanctuary_shrine",
+      "type": "landmark",
+      "expected_size": "TBD",
+      "description": "White-marble sanctuary; purple excluded",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_sanctuary_shrine.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-07",
+      "name": "west_fence_straight",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Modular straight garden fence",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_fence_straight.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-08",
+      "name": "west_fence_gate",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Garden gate segment",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_fence_gate.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-09",
+      "name": "west_lamp_post",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Warm amber village lantern",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_lamp_post.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-10",
+      "name": "west_market_stall",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Bread, herbs and produce stall",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_market_stall.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-11",
+      "name": "west_crates_barrels",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Village storage prop cluster",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_crates_barrels.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-12",
+      "name": "west_herb_garden",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Herb bed with tools",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_herb_garden.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-13",
+      "name": "west_orchard_tree",
+      "type": "vegetation",
+      "expected_size": "TBD",
+      "description": "Tended apple tree",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_orchard_tree.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-14",
+      "name": "west_bush_flowers",
+      "type": "vegetation",
+      "expected_size": "TBD",
+      "description": "Flowering bush",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_bush_flowers.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-15",
+      "name": "west_banner_pole",
+      "type": "prop",
+      "expected_size": "TBD",
+      "description": "Navy route banner with white crystal emblem",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_banner_pole.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    },
+    {
+      "id": "BRIARFORD-B1-16",
+      "name": "west_village_gate",
+      "type": "landmark",
+      "expected_size": "TBD",
+      "description": "Welcoming east village entrance",
+      "status": "CANDIDATE_NOT_UPLOADED",
+      "runtime_path": "game/assets/props/west_village_gate.png",
+      "pivot": "to be measured",
+      "qa": [
+        "transparent PNG",
+        "pixel density",
+        "pivot and footprint",
+        "import settings",
+        "Y-sort/collision",
+        "in-engine readability"
+      ]
+    }
+  ],
+  "batch_gate": {
+    "status": "BLOCKED",
+    "blockers": [
+      "Candidate PNG binaries are not present in this PR.",
+      "Ground tile seam testing not performed.",
+      "Blazium import, pivots, collision, sorting and gameplay-scale review not performed."
+    ],
+    "second_batch": "deferred"
+  }
+}
