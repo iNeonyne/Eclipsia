@@ -63,7 +63,7 @@ fi
 BRANCH=""
 if [[ "$AUTO_PR" == "1" ]]; then
   git fetch "$REMOTE" "$BASE_BRANCH"
-  BRANCH="muse/studio-$(date -u +%Y%m%d-%H%M%S)-$$"
+  BRANCH="muse/studio-$(date -u +%Y%m%d-%H%M%S)-$"
   git switch --create "$BRANCH" "$REMOTE/$BASE_BRANCH"
 else
   CURRENT_BRANCH="$(git branch --show-current)"
@@ -72,12 +72,13 @@ else
     exit 2
   fi
   if [[ "$CURRENT_BRANCH" == "$BASE_BRANCH" ]]; then
-    BRANCH="muse/studio-local-$(date -u +%Y%m%d-%H%M%S)-$$"
+    BRANCH="muse/studio-local-$(date -u +%Y%m%d-%H%M%S)-$"
     git switch --create "$BRANCH"
   else
     BRANCH="$CURRENT_BRANCH"
   fi
 fi
+BASE_SHA="$(git rev-parse HEAD)"
 
 PROMPT_FILE="$(mktemp /tmp/eclipsia-muse-prompt.XXXXXX)"
 BODY_FILE="$(mktemp /tmp/eclipsia-muse-pr.XXXXXX)"
@@ -142,16 +143,35 @@ if [[ "$AUTO_PR" != "1" ]]; then
   exit 0
 fi
 
-if [[ -z "$(git status --porcelain --untracked-files=all)" ]]; then
-  echo "No repository changes were produced; no PR was created."
+if [[ "$(git branch --show-current)" != "$BRANCH" ]]; then
+  echo "Muse changed the coordinator checkout branch unexpectedly; refusing source delivery." >&2
+  exit 3
+fi
+if [[ -z "$(git status --porcelain --untracked-files=all)" && "$(git rev-parse HEAD)" == "$BASE_SHA" ]]; then
+  echo "No repository changes or commits were produced; no PR was created."
   exit 0
 fi
 
 echo "Running pre-PR validation..."
 bash "$VERIFY" 2>&1 | tee "$VALIDATION_LOG"
 
-echo "Staging and checking repository changes..."
+echo "Staging working-tree changes..."
 git add -A
+if [[ -n "$(git diff --cached --name-only)" ]]; then
+  git diff --cached --check
+  if [[ -z "$(git config user.name)" || -z "$(git config user.email)" ]]; then
+    echo "Git author identity is missing. Set git config user.name and user.email before automatic PR delivery." >&2
+    exit 2
+  fi
+  git commit -m "feat: autonomous Eclipsia studio delivery"
+fi
+
+if [[ "$(git rev-parse HEAD)" == "$BASE_SHA" ]]; then
+  echo "No committed repository changes exist; no PR was created."
+  exit 0
+fi
+
+echo "Checking changed file types..."
 while IFS= read -r -d '' path; do
   case "$path" in
     *.apk|*.aab|*.keystore|*.jks|*.unitypackage|*.p12|*.pfx|*.env|*.env.*|*/Library/*|*/Logs/*|Library/*|Logs/*)
@@ -159,27 +179,16 @@ while IFS= read -r -d '' path; do
       exit 3
       ;;
   esac
-done < <(git diff --cached --name-only -z)
-
-if [[ -z "$(git diff --cached --name-only)" ]]; then
-  echo "No staged changes; no PR was created."
-  exit 0
-fi
-git diff --cached --check
+done < <(git diff --name-only -z "$BASE_SHA"...HEAD)
 
 echo "Scanning changed files for secrets (100% redacted)..."
 while IFS= read -r -d '' path; do
   "$GITLEAKS" dir --redact --no-banner "$path"
-done < <(git diff --cached --name-only --diff-filter=ACMRT -z)
+done < <(git diff --name-only --diff-filter=ACMRT -z "$BASE_SHA"...HEAD)
 
-if [[ -z "$(git config user.name)" || -z "$(git config user.email)" ]]; then
-  echo "Git author identity is missing. Set git config user.name and user.email before automatic PR delivery." >&2
-  exit 2
-fi
-
-git commit -m "feat: autonomous Eclipsia studio delivery"
+git diff --check "$BASE_SHA"...HEAD
 echo "Scanning new commit history for secrets..."
-"$GITLEAKS" git --redact --no-banner --log-opts="$REMOTE/$BASE_BRANCH..HEAD" .
+"$GITLEAKS" git --redact --no-banner --log-opts="$BASE_SHA..HEAD" .
 
 git push --set-upstream "$REMOTE" "$BRANCH"
 
