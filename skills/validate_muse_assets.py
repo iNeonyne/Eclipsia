@@ -12,6 +12,8 @@ AGENTS = ROOT / "tools/muse/agents.json"
 SKILL = ROOT / ".agents/skills/eclipsia-autonomous-studio/SKILL.md"
 HOOKS = ROOT / ".muse/hooks.json"
 RUNNER = ROOT / "tools/muse/run-studio.sh"
+AUTOPILOT = ROOT / "tools/muse/install-autopilot.sh"
+AUTOPILOT_DOC = ROOT / "tools/muse/AUTOPILOT.md"
 DOC = ROOT / "docs/MUSE_AUTONOMOUS_STUDIO.md"
 
 errors: list[str] = []
@@ -94,6 +96,20 @@ try:
         fail("Muse launcher must validate, scan secrets and create a draft PR")
 except OSError as exc:
     fail(f"cannot read Muse launcher: {exc}")
+
+try:
+    installer = AUTOPILOT.read_text(encoding="utf-8")
+    if 'type "YES"' not in installer:
+        fail("autopilot installer must ask for explicit confirmation")
+    if "--uninstall" not in installer or "systemctl --user disable --now" not in installer:
+        fail("autopilot installer must provide a working uninstall path")
+    for unsafe in ("--yolo", "--disable-sandbox"):
+        if unsafe in installer:
+            fail(f"autopilot installer must not use unsafe flag: {unsafe}")
+    if not AUTOPILOT_DOC.is_file():
+        fail("missing tools/muse/AUTOPILOT.md")
+except OSError as exc:
+    fail(f"cannot read Muse autopilot installer: {exc}")
 
 try:
     doc = DOC.read_text(encoding="utf-8")
