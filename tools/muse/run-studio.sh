@@ -27,6 +27,11 @@ if [[ ! -s "$AGENTS_FILE" || ! -s "$PROMPT_TEMPLATE" || ! -s "$VERIFY" ]]; then
 fi
 python3 -m json.tool "$AGENTS_FILE" >/dev/null
 
+if [[ "${MUSE_REQUIRE_CLEAN:-0}" == "1" && -n "$(git status --porcelain --untracked-files=all)" ]]; then
+  echo "Scheduled Muse run skipped: local working tree is dirty." >&2
+  exit 0
+fi
+
 CAPACITY="$(printenv MUSE_EXECUTION_CAPACITY || true)"
 MAX_STEPS="$(printenv MUSE_MAX_MODEL_STEPS || true)"
 NETWORK="$(printenv MUSE_SANDBOX_NETWORK || true)"
