@@ -1,8 +1,12 @@
 # Eclipsia autonomous studio — Muse Code
 
-## What this provides
+## Operating model
 
-Muse Code is Eclipsia's primary coding-agent runtime. The lead plans work, delegates to task-selected specialists, tests, requests independent review, repairs defects, integrates and runs a whole-game improvement scan. Approved roadmap work proceeds without per-ticket permission.
+**Local first. GitHub is an archive mirror only.**
+
+Muse Code works against the local Eclipsia Unity project and the local Git working copy. It does not use GitHub as its development workspace, does not fetch at the start of ordinary sessions, and does not push every ticket or create routine PRs. Local commits, branches, tests, assets and progress are the authoritative development state.
+
+Only after a major milestone is complete does the team mirror that milestone to GitHub. When a signed APK is part of the milestone, the mirror script uploads it with a checksum to an unpublished draft GitHub release. It is not a public release until a human publishes it.
 
 ## Install and authenticate
 
@@ -13,78 +17,89 @@ On Linux/macOS:
     cd /path/to/Eclipsia
     muse
 
-On first run, trust the Eclipsia workspace and authenticate with the account or API-key flow you use for Muse. Model usage/quota follows that account; installing the CLI does not mean model inference is unlimited.
+On first run, trust the Eclipsia workspace and authenticate with the account or API-key flow you use for Muse. Model use follows that account's quota and billing; installing the CLI does not make inference unlimited.
 
-Install GitHub CLI for automatic PR delivery:
+Official installation and usage: https://dev.meta.ai/docs/muse-code
 
-    # Install from https://cli.github.com/
-    gh auth login
-    gh auth status
+## Run locally
 
-Install/use Gitleaks as documented in tools/APPS.md. The launcher refuses automatic source delivery when GitHub CLI authentication or Gitleaks is missing. No credentials belong in this repository.
+From the local repository root:
 
-## Run
+    tools/muse/run-studio.sh "Audit Eclipsia's current milestone, fix approved defects, test, review and improve"
 
-From a clean checkout:
+The runner:
+1. Uses the current local working copy, branch, commits and uncommitted changes.
+2. Loads project instructions, Muse skill, custom child-agent definitions and the task contract.
+3. Runs Muse headlessly with the OS sandbox still enabled and a bounded model-step count.
+4. Delegates independent tasks to child agents/workflows; writing children should request isolated Muse-managed worktrees.
+5. Runs local validators and self-tests after Muse exits.
+6. Leaves all source changes and commits local. There are no GitHub fetches, pushes, PRs or APK uploads in this routine path.
 
-    tools/muse/run-studio.sh "Audit the current milestone, fix approved issues, test, review and improve"
+Muse Code is also available interactively: \`muse\` from the local Eclipsia directory. The same project rules, skills and hooks load after workspace trust.
 
-By default the launcher:
-1. Fetches the remote base branch and creates a fresh muse/studio-* feature branch.
-2. Runs Muse headlessly with the project trusted, approvals skipped, the OS sandbox retained, custom agents loaded and a bounded model-step count.
-3. Runs repository and game validators after Muse exits.
-4. Stages only repository changes, rejects build/signing artifacts, runs redacted Gitleaks scans, commits and pushes the feature branch.
-5. Opens a draft PR. It never pushes to or merges into main.
+## Resource settings
 
-Requires a clean working tree. To do local work without a push or PR:
+Supported environment variables:
+- \`MUSE_EXECUTION_CAPACITY\`: 1–64 agents in the root direct-agent tree, including the lead. Default 64. Every descendant shares the same pool.
+- \`MUSE_MAX_MODEL_STEPS\`: model-step ceiling for a single headless run. Default 180.
+- \`MUSE_REASONING_EFFORT\`: Muse reasoning level. Default ultra.
+- \`MUSE_SANDBOX_NETWORK\`: unrestricted, proxy-only or restricted. Default unrestricted for remote reference research. The OS filesystem sandbox remains on.
+- \`MUSE_VERIFY_AFTER_RUN\`: default 1; set 0 only when you intentionally want to skip post-run local validators.
+- \`MUSE_REQUIRE_CLEAN\`: default 0. Set 1 for scheduled runs so autopilot skips when local manual changes are uncommitted.
 
-    MUSE_AUTO_PR=0 tools/muse/run-studio.sh "Your task"
+Muse direct-agent capacity is 1–64 total agents, including the lead. Muse Workflows are separate: up to 1,000 child-task calls over a workflow's lifetime, with CPU-derived active concurrency capped at 16. The team has no project-level fixed headcount or nesting cap; work is limited by the Muse runtime and model quota. Enable Workflows to \`auto\` under \`/settings\` → Tools → Workflows when available; otherwise the coordinator uses direct subagents.
 
-To tune resource and security settings:
+## Built-in Muse capabilities
 
-    MUSE_EXECUTION_CAPACITY=32 MUSE_MAX_MODEL_STEPS=120 MUSE_SANDBOX_NETWORK=proxy-only tools/muse/run-studio.sh "Your task"
+Muse Code already has four background observers for memory recall, skill recall, goal tracking and verification. They are enabled by default on current builds. Eclipsia uses those built-ins rather than creating duplicate always-running agents. Project-specific custom skills live under \`.agents/skills/\`, lifecycle hooks under \`.muse/hooks.json\`, and reusable team definitions in \`tools/muse/agents.json\`.
 
-Supported variables:
-- MUSE_EXECUTION_CAPACITY: 1–64 total agents in the root direct-agent tree, including the lead. Default 64.
-- MUSE_MAX_MODEL_STEPS: model-step ceiling for a single headless run. Default 180.
-- MUSE_REASONING_EFFORT: Muse reasoning level. Default ultra.
-- MUSE_SANDBOX_NETWORK: unrestricted, proxy-only, or restricted. Default unrestricted for remote research; the OS filesystem sandbox stays enabled. Use proxy-only/restricted for tighter egress, understanding that remote research may stop for network approval or fail.
-- MUSE_AUTO_PR: default 1. Set 0 for local-only execution.
-- MUSE_BASE_BRANCH / MUSE_REMOTE: default main / origin.
+## Project automation files
 
-The launcher uses --disable-approval but deliberately does not use --yolo or --disable-sandbox. Unrestricted network grants outbound access; it does not remove workspace filesystem confinement. Review the current Muse permissions documentation before changing this posture: https://dev.meta.ai/docs/muse-code/permissions
+- \`.agents/skills/eclipsia-autonomous-studio/SKILL.md\`: mandatory project operating contract.
+- \`.muse/hooks.json\`: read-only SessionStart workspace preflight.
+- \`tools/muse/STUDIO_PROMPT.md\`: reusable execution contract.
+- \`tools/muse/agents.json\`: specialist and generic child-agent definitions, including game-reference research roles.
+- \`tools/muse/run-studio.sh\`: local Muse execution; never touches GitHub.
+- \`tools/muse/verify-local.sh\`: local validation.
+- \`tools/muse/install-autopilot.sh\`: optional daily local-only systemd timer.
+- \`tools/muse/mirror-milestone.sh\`: explicit milestone-only source/APK mirror.
+- \`skills/validate_muse_assets.py\`: checks definitions, hooks and local runner.
 
-## Team and subagent limits
+## Learn from similar games — then implement
 
-Named specialists are in tools/muse/agents.json. They are selectable roles, not a mandatory static-size team. The lead should dispatch only useful roles and can delegate nested tasks when they are independently decomposable.
+Every substantial design, level, art, gameplay or UX task must consider relevant comparison games. The team should:
+1. Select the most relevant references for the actual problem (not always the same games).
+2. Dispatch independent research agents to study at least three useful references when meaningful.
+3. Prioritise official developer postmortems, developer interviews, design breakdowns and direct gameplay evidence; record URLs, publication dates and what was directly observed.
+4. Extract reusable principles rather than copying art, code, characters, layouts, audio, stories or distinctive proprietary expression.
+5. Map each lesson to an Eclipsia-specific change and a falsifiable hypothesis.
+6. Prototype the smallest meaningful slice, then independently compare it against the current Eclipsia baseline.
+7. Implement only improvements that satisfy tests, playtests and the project's visual, technical, lore and mobile constraints.
+8. Record adopted/rejected lessons and the reason in \`docs/REFERENCE_GAME_STUDIES.md\` so future tasks can build on them instead of rediscovering them.
 
-Muse's documented limits are distinct:
-- Direct subagents: capacity 1–64 agents in a single root tree, including the lead. All descendants share the same capacity pool; Eclipsia defaults to 64 total.
-- Workflows: up to 1,000 child-task calls over a workflow's lifetime; active child concurrency is CPU-derived and capped at 16. Wider batches queue.
-- Workflow support varies by installed build and rollout. Enable Muse Code's Workflows setting to auto under /settings → Tools → Workflows when available. If absent, the lead must use bounded subagents and the same gates.
+Starting references: Children of Morta (closest isometric pixel action-RPG and 2D production workflow), CrossCode (combat, movement, puzzle/encounter logic and progression), Hyper Light Drifter (responsive combat, visual storytelling and environmental mood), Unsighted (interconnected city routes and shortcuts), and Eastward (town density and environmental storytelling). Each is a source of selected techniques, not a template.
 
-There is no Eclipsia-imposed fixed team-size or hierarchy-depth cap. "Unlimited simultaneous agents" is not a real runtime capability, and child calls beyond direct capacity are rejected rather than becoming additional concurrent workers.
+## Milestone mirror (the only routine GitHub connection)
 
-## Built-in Muse observers
+After a major milestone is fully validated locally:
 
-Current Muse builds provide background observers for memory recall, skill recall, goal tracking and verification, enabled by default. The project does not duplicate these with redundant always-running agents. The named improvement-scout is a task specialist that performs the evidence-led whole-game improvement audit.
+    tools/muse/mirror-milestone.sh <milestone-id> [signed-apk-path]
 
-## Project automation
+The mirror:
+- requires a clean local working tree and final validation;
+- runs redacted Gitleaks directory and history scans;
+- refuses reused milestone tags and non-fast-forward source updates;
+- pushes source to the configured mirror branch and tags the milestone;
+- optionally verifies a signed APK with \`apksigner\`, creates a SHA-256 file and uploads both to a **draft GitHub release**.
 
-- .agents/skills/eclipsia-autonomous-studio/SKILL.md: mandatory project workflow.
-- .muse/hooks.json: read-only SessionStart workspace preflight; it does not run builds or mutate files.
-- tools/muse/STUDIO_PROMPT.md: reusable execution contract.
-- tools/muse/agents.json: specialist and generic child-agent definitions.
-- tools/muse/run-studio.sh: sandboxed headless run plus host-side validation, Gitleaks and draft PR delivery.
-- tools/muse/verify-before-pr.sh: deterministic repository and game validation.
-- skills/validate_muse_assets.py: checks definitions/hooks/runner/docs.
+Draft releases are not published automatically. There is no routine GitHub PR or per-ticket push. Never force-push, rewrite the mirror history, publish a release or send an APK outside the explicit milestone mirror workflow.
 
-## Improvement scope
+## Optional daily local autopilot
 
-The improver must inspect whole experiences, not merely the object named in the request: region morphology, natural terrain, ground and ecotones, roads, settlements/cities, districts, landmarks, verticality, vegetation, POIs, traversal, combat spaces, camera/readability, collision/sorting, art cohesion, gameplay, performance, UX, story, audio, tools and skills. Ground improvement is the reference for evidence-based investigation, not a limit on the audit scope.
+Linux/systemd instructions: \`tools/muse/AUTOPILOT.md\`. This timer runs only against the local checkout. It skips dirty working trees. It does not contact GitHub. It uses your Muse account quota and can be disabled at any time.
 
 ## Approval boundaries
 
-Automatic: discovery, research, planning, ticket creation, role assignment, in-scope implementation, testing, independent reviews, repair loops, integration, documentation, feature-branch push and draft PR creation after checks.
+Automatic inside approved scope: discovery, research, planning, ticket creation, role assignment, in-scope implementation, testing, independent reviews, repair loops, integration, local commits, progress updates and improvement proposals.
 
-Still gated: changes to locked canon/identity or scope, subjective final look/feel verdicts, paid spend, destructive deletion, release/publishing/store actions, APK send, and resuming after an explicit stop. No auto-merge. No APK/release publication. A PR is proposed source, not a shipped game.
+Still owner-gated: locked canon/identity or scope changes, subjective final look/feel decisions, paid spend, destructive deletion, release publication, sending an APK outside the milestone mirror archive, and resuming after an explicit stop. A draft archive upload is not a public release.
