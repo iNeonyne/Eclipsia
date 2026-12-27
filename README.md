@@ -4,6 +4,8 @@ Dark-fantasy story action RPG. Isometric pixel-action, Unity + C#, Android, 120 
 
 **Visual-art rule:** all production visuals are directly authored 2D isometric pixel art. Read `docs/PIXEL_ART_PRODUCTION_BIBLE.md` before any art batch and `game/Docs/PIXEL-ART-UNITY-PIPELINE.md` before Unity visual integration.
 
+**Autonomous development:** Muse Code is the primary coding-agent runtime. Read docs/MUSE_AUTONOMOUS_STUDIO.md, then run tools/muse/run-studio.sh "Your task" for the plan → delegate → build → test → independent review → improve → draft-PR workflow. Automatic source PR delivery requires Muse Code, GitHub CLI authentication and Gitleaks; there are no direct main pushes, PR merges or APK/release publications.
+
 **New agent: read in this order**
 1. `AGENTS.md` — working conventions (parallel subagents, skill-check, pure 2D pixel-art-only, agents-only dev; owner directs/playtests/publishes)
 2. `skills/eclipsia_game_dev/SKILL.md` + canon guardrails
