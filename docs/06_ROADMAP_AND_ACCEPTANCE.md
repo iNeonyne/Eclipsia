@@ -178,12 +178,11 @@ detail: `~/workspace/ruinlight-design/PROGRESS.md` / `CHANGELOG.md`.
   superseded history. The C production sheet is a candidate pending
   independent QC/playtest/device proof, not final; the legacy v3
   48-frame idle/walk sheet is a replaced set, not current.
-- **GitHub:** docs, skills and Framework V2 game code uploaded to
-  `iNeonyne/Eclipsia` (2026-12-26). **Hourly auto-upload is OFF**
-  (Neonyne, 2026-12-26, superseding the earlier hourly rule): manual
-  big upload only when Neonyne asks, secret-audit first.
-  **No publish, no APK release** — publishing or sending any build
-  still needs Neonyne's explicit go for that build.
+- **GitHub source delivery:** approved in-scope work is pushed to a
+  dedicated feature branch and opened as a draft PR after independent
+  review, relevant checks and a redacted Gitleaks scan. No direct push
+  to or automatic merge into `main`. **No release/APK publication or
+  send** — every release channel/build still needs Neonyne's explicit go.
 - **Building authorisation scope (current, supersedes every
   "building stopped / remains stopped / held" line below, which are
   pre-Framework-V2 history):** Framework V2 building is authorised and
