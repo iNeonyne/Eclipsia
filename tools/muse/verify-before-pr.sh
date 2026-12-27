@@ -7,7 +7,7 @@ cd "$ROOT"
 echo "== Muse configuration =="
 python3 -m json.tool tools/muse/agents.json >/dev/null
 python3 skills/validate_muse_assets.py
-bash -n tools/muse/run-studio.sh
+bash -n tools/muse/run-studio.sh tools/muse/install-autopilot.sh
 python3 -c "import ast, pathlib; [ast.parse(pathlib.Path(p).read_text()) for p in ['skills/validate_muse_assets.py','skills/validate_workflow_assets.py','skills/validate_skills.py']]"
 
 echo "== Shared workflow and skill validation =="
