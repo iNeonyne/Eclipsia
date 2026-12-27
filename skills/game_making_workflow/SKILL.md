@@ -229,13 +229,14 @@ approved ticket
   Measure FPS thermally soaked on the real device; never trust agent perf claims.
 - Test budget scales with change size: tiny ticket, tiny test set;
   save/updater/engine changes get the full gate.
-- Source delivery is automated after validation: push a dedicated
-  feature branch and open a draft PR after the independent review,
-  applicable validators/tests, git diff --check, and a redacted
-  gitleaks scan pass. Never push to or merge into main; no
-  auto-merge. If auth/tooling is missing, leave the feature branch local
-  and report the blocker. GitHub Releases, APK sends, stores, payments,
-  outreach and other public releases still need explicit user go.
+- Local delivery is the default: the local working copy, local commits,
+  tests and assets are authoritative. Routine tickets never fetch from,
+  push to, or open PRs on GitHub. After a major milestone is complete,
+  run tools/muse/mirror-milestone.sh to validate, secret-scan and mirror
+  the source snapshot/tag; a signed APK may be attached to an unpublished
+  draft release with a SHA-256 checksum. Never force-push or publish the
+  draft without the explicit release go. The GitHub mirror is not the
+  working directory.
 - Installed free apps are part of the pipeline, not optional extras
   (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
   `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/
