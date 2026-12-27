@@ -7,6 +7,7 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | If the task mentions… | Skill | Open first |
 |---|---|---|
 | Muse Code, autonomous studio, multi-agent orchestration, subagent fan-out, plan-build-test-review loops | eclipsia-autonomous-studio + game_making_workflow | .agents/skills/eclipsia-autonomous-studio/SKILL.md, then tools/muse/README.md and agent-orchestration.md |
+| Similar games, game benchmarks, learn from other titles, competitor research, adapt mechanics/art/level design from references | eclipsia_game_dev + game_making_workflow + owning domain skill | reference-game-benchmarking.md, docs/REFERENCE_GAME_STUDIES.md, docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md |
 | Eclipsia, Elyra, Nia, Maren, Seraphine, Aevon, gods, corruption, sanctuary, crystal shards/forms, dual blades, sword, scythe, Dawnbrand, Cinder, Umbral, Eclipse, ultimate, Gate 1A, West map, Briarford, Aldenmere, placeholder/production art for this game | eclipsia_game_dev | SKILL.md fast route → routed detail file |
 | Combat feel, balance, TTK, boss, telegraph, weakness, skill numbers (Eclipsia) | eclipsia_game_dev | design-specs.md, encounters-balance-merge.md |
 | Story, lore, canon, character truth, who knows what | eclipsia_game_dev | canon-guardrails.md (wins), story-world-reference.md |
