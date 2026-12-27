@@ -1,5 +1,14 @@
 # Visual regression and capture protocol
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Purpose: detect unintended visual changes in sprites, animation, UI, levels, lighting, sorting and camera output. A screenshot diff is a signal for review, not an automatic quality verdict.
 
 ## 1. Establish a capture fixture
@@ -9,7 +18,7 @@ For each representative scene, record:
 - Camera projection, position, rotation, orthographic size, pixel-perfect settings and render scale.
 - Resolution, aspect ratio, UI scale, quality settings and graphics API.
 - Player/enemy positions, animation state/frame, time-of-day, weather, random seed and gameplay state.
-- Capture tool, Unity version, platform, device/GPU and color-space settings.
+- Capture tool, pinned Blazium version, platform, device/GPU and renderer settings.
 - Whether the capture is editor, emulator or physical-device evidence.
 
 Prefer deterministic fixtures and fixed seeds. Capture the same gameplay state; do not compare unrelated frames.

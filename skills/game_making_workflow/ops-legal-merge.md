@@ -1,5 +1,14 @@
 # Ops & legal-adjacent gaps (IP, contracts, budget, CI/CD, Git/LFS, backup, security)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Merged 2026-12-26, own wording, gaps only. **Not legal, tax, or
 financial advice.** Agents prepare inventories, checklists, and
 questions; a qualified lawyer/accountant in the relevant
@@ -11,7 +20,7 @@ authorised by anything here.
 - [1. IP / trademark hygiene](#1-ip--trademark-hygiene)
 - [2. Contracts & collaborators](#2-contracts--collaborators)
 - [3. Budgeting](#3-budgeting)
-- [4. CI/CD for Unity Android](#4-cicd-for-unity-android)
+- [4. CI/CD for Blazium Android](#4-cicd-for-blazium-android)
 - [5. Git workflow & LFS](#5-git-workflow--lfs)
 - [6. Backup & disaster recovery](#6-backup--disaster-recovery)
 - [7. Security audit](#7-security-audit)
@@ -77,33 +86,36 @@ authorised by anything here.
 - Revenue/tax/pricing models are user decisions with professional
   advice; agents may model scenarios with labelled assumptions.
 
-## 4. CI/CD for Unity Android
+## 4. CI/CD for Blazium Android
 
-- Classify the lane before building the pipeline: branch gate
-  (fast: compile + EditMode + lint, minutes), nightly/package
-  candidate (Android package + PlayMode/headless + screenshots),
+- Classify the lane before building the pipeline: branch gate (fast:
+  headless parse/import + Autowork + lint, minutes), nightly/package
+  candidate (headless Android export + runtime boot + captures),
   release candidate (signed, approval-heavy, manual go). Android
   packaging on every branch is usually the slow mistake.
-- Pin everything: Unity version (ProjectVersion.txt), packages,
-  JDK/SDK/NDK, CI image/action versions (pin by tag/SHA, review
-  updates as tickets). A build that only works on one laptop is
-  unauditable; a build that floats versions is unreproducible.
-- GameCI route (MIT actions) is the free default candidate:
-  checkout with LFS, Library cache keyed on
-  Assets/Packages/ProjectSettings hashes, unity-test-runner,
-  unity-builder for Android. Cache is an optimisation, never
-  correctness: cache-miss build must pass, and deleting cache is
-  a diagnostic step with a named hypothesis, not a ritual.
-- Secrets only in CI secret store: Unity licence/serial, Android
-  keystore + passwords injected at runtime, never committed,
-  never printed, masked in logs. Fork PRs get no secrets.
+- Pin everything: Blazium editor version + matching Blazium export
+  templates (never another engine's templates; never the
+  0.9.83–0.9.142 launch-trap range), JDK 17/SDK, CI image/action
+  versions (pin by tag/SHA, review updates as tickets). A build that
+  only works on one laptop is unauditable; a build that floats
+  versions is unreproducible.
+- Headless route: `blazium --headless --import`, Autowork headless
+  run, `blazium --headless --export-release "<preset>" <output>`
+  (preset name exact from `export_presets.cfg`), output read back
+  (size, version, `apksigner verify`). Cache (`.godot/` import cache,
+  Gradle user home) is an optimisation, never correctness: cache-miss
+  build must pass, deleting cache is a diagnostic step with a named
+  hypothesis, not a ritual. No engine account/licence seat exists.
+- Secrets only in CI secret store: Android keystore + passwords
+  injected at runtime, never committed, never printed, masked in
+  logs. Fork PRs get no secrets.
 - Artifacts: name with version + commit + lane; monotonic
   versionCode from run number/commit count; retain release
   candidates + symbols/mapping for crash symbolication; expire
   branch artifacts. CI green ≠ device verdict — device gate stays.
 - CI never publishes: store upload/release creation is a separate
-  manual approval step (existing release gate), even if the
-  pipeline could do it.
+  manual approval step (existing release gate), even if the pipeline
+  could do it.
 
 ## 5. Git workflow & LFS
 
@@ -111,10 +123,10 @@ authorised by anything here.
   when collaborators exist; commit messages cite ticket/stable ID.
   History rewrites (force-push, migrate, filter-repo) need explicit
   user go + backup branch first.
-- Unity hygiene: .gitignore Library/Temp/Logs/UserSettings and
-  generated projects; commit .meta files with their assets;
-  text-serialise scenes/prefabs; one scene/prefab owner at a time
-  to avoid unmergeable YAML conflicts.
+- Blazium hygiene: .gitignore `.godot/` import caches, `android/build`
+  and exported binaries; commit `.uid`/`.import` metadata with their
+  assets/scripts; text-serialise scenes/resources (`.tscn`/`.tres`);
+  one scene owner at a time to avoid unmergeable conflicts.
 - LFS for large binaries (source art, audio masters, video):
   track patterns in committed .gitattributes before adding files;
   verify with `git lfs ls-files` + status before commit; pointer

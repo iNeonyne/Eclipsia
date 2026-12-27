@@ -1,5 +1,14 @@
 # Region design brief — <region>
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 **Status:** PROPOSED / GREYBOX / VALIDATED / REVIEWED  
 **Map revision:**  
 **Region scale and playable scope:**  

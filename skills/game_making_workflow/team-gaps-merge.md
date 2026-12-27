@@ -1,5 +1,14 @@
 # Team skill gaps merge 2026-12-26
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Selective gaps only, own wording; sources/licences in `THIRD_PARTY.md`.
 Canon, scope, free-only, no-VO, explicit-publish-go rules win over
 anything here. Open the section for the team on the ticket; domain
@@ -69,24 +78,28 @@ detail stays with its owner skill.
 
 ## Code team
 
-- **Unity Test Framework operating procedure**: EditMode and PlayMode
-  in separate test assemblies; EditMode default for pure rules,
-  PlayMode only where engine loop/physics/lifecycle is under test.
-  Plain tests preferred; coroutine tests wait on conditions with
-  timeouts, never fixed sleeps. Category lanes (smoke/save/combat/
-  device) selectable in batchmode with NUnit XML output; a lane
-  running zero tests is a failure. Expected log errors asserted
-  explicitly, never suppressed globally. PlayMode fixtures are
-  minimal scenes, not production scenes. Test list derives from
-  acceptance criteria; spec coverage (acceptance lines with no test)
-  is reported alongside code coverage.
-- **Analyzer-enforced rules**: top repeat-offender checklist items
-  become Roslyn rules in a committed ruleset so batchmode compile is
-  the gate, not reviewer memory. Start narrow (banned patterns with
-  no legitimate use = error; judgement calls = warning, suppression
-  needs a comment). Each rule lands with a violating sample proving
-  it fires; analyzer must match the Roslyn version Unity supports
-  or it silently does not load. No paid IDE/MCP dependency.
+- **Autowork operating procedure**: tests `extends AutoworkTest`,
+  files `test_*.gd`, methods `test_*`; discovery via
+  `.autoworkconfig.json` (`include_subdirectories` set deliberately).
+  Pure-rules tests default; scene/physics/lifecycle tests only where
+  the engine loop is under test, in minimal fixture scenes, not
+  production scenes. Headless run:
+  `blazium --headless --path <project> --aw-dir=res://tests/gdscript`;
+  read `user://autowork_results.json` (exit code = fail count) and
+  report pass/fail/pending. A lane running zero tests is a failure.
+  Category lanes (smoke/save/combat/device) selectable; expected
+  errors asserted explicitly, never suppressed globally. Waits are
+  condition-based with timeouts, never fixed sleeps. Test list
+  derives from acceptance criteria; spec coverage (acceptance lines
+  with no test) reported alongside code coverage. Never ship
+  Autowork in a release template; `--aw-e2e*` stays off.
+- **Lint-enforced rules**: top repeat-offender checklist items become
+  GDScript lint/validator rules (typed code, banned patterns) so the
+  headless parse/import gate catches them, not reviewer memory.
+  Start narrow (banned patterns with no legitimate use = error;
+  judgement calls = warning, suppression needs a comment). Each rule
+  lands with a violating sample proving it fires (mutation check).
+  No paid IDE/MCP dependency.
 
 ## QA team
 
@@ -111,8 +124,7 @@ detail stays with its owner skill.
   captures, not palette values. Engineering audit, not a legal
   conformance claim.
 - **Android lifecycle matrix** on device at named points (mid-combat,
-  mid-dialogue, sanctuary rest, during save, during Addressables
-  load): background→resume, force-stop→relaunch, low-memory kill,
+  mid-dialogue, sanctuary rest, during save, during threaded resource/PCK load): background→resume, force-stop→relaunch, low-memory kill,
   call/notification, audio-device disconnect, low-battery dialog.
   Assert auto-pause, no loss past last safe autosave, timers frozen
   while suspended, no stuck touch, audio focus recovered.

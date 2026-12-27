@@ -191,7 +191,7 @@ blockout, and do not fix a rectangular layout with decals.
   reproducible; never hash-randomise landmark integrity (broken/torn
   variants are authored per instance).
 - Performance: merge/instance ground detail, budget tufts/decals per
-  cell, no per-tile GameObjects for static terrain, atlas by family.
+  cell, no per-tile nodes for static terrain, atlas by family.
   Prove renderer/draw counts after a terrain pass, not before.
 
 ## Validation

@@ -170,7 +170,7 @@ user's explicit go for that channel/version.
   cycles, measured over repeated loops, not one snapshot).
 - Compare snapshots before/after a change and across area
   transitions: textures/sprites, audio, meshes, managed heap,
-  and Addressables/streamed content that failed to unload.
+  and PCK/streamed content that failed to unload.
   Unload claims need a snapshot showing the drop.
 - Budget per area/scene with headroom for the weakest target
   device; an area that only fits after the OS kills other

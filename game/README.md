@@ -1,87 +1,136 @@
-# Eclipsia — Framework V2 (fresh Unity project)
+# Eclipsia (Blazium Engine)
 
-Unity **6000.3.31f1**, Android-first (POCO X6 Pro 5G), isometric dimetric
-pixel action RPG. This is the fresh Framework V2 skeleton; the old
-`ruinlight-demo` project is not the production tree for this framework.
+> Production engine per canon §34 (Neonyne, 2026-12-27): **Blazium
+> Engine 0.9.149 + GDScript**, used fully — MIT Godot fork on the
+> Godot 4.8 line (latest stable 2026-12-26), superseding the
+> same-day Godot 4.8 decision (§33, history) and Unity (headless
+> licence blocker). No account, no royalty; `--headless`
+> automation. Former Ruinlight title superseded; game name is
+> **Eclipsia**. This folder keeps its legacy `Eclipsia-Godot` name.
+> `project.godot` opens unchanged in Blazium; conversion to
+> `project.blazium` is a toolchain step (not done by this docs
+> change). Android export requires matching Blazium templates —
+> **never Godot templates**. Godot/Unity proof is history: proof
+> is re-earned in Blazium, NOT inherited.
+
+Story action RPG — Western Awakening Battlefield first-area slice
+(Chapter 1: Ashes of the West). Elyra, isometric dimetric action,
+melee floating white crystal shards, Dawnbrand Arc, dash, sanctuary,
+one corrupted remnant with a telegraphed strike.
+
+> **Scope/status (truth, 2026-12-27): Gate 1A greybox slice only.**
+> Gate 1A is **not passed** and Chapter 1 is **not done** — this is not
+> the full chapter or the §30 open world. In scope: one battlefield
+> area, Elyra, one remnant enemy, sanctuary, `ch1_wake` dialogue.
+> Not in scope/yet: Nia/Maren NPCs or triggers, later dialogue
+> triggers, boss, final art (staged assets are candidates until
+> independent QC), device proof (POCO install/FPS/touch NOT RUN),
+> publish (needs Neonyne's go). Gate 1A **0/2**, Chapter 1 **not
+> ready**, device proof **NOT RUN**. Headless autotest 17/17 PASS
+> was Godot-era evidence (history); Blazium re-run is owed/NOT RUN.
+
+- **Engine:** Blazium Engine **0.9.149** (MIT Godot fork, Godot 4.8 line), GDScript only, no addons.
+- **Renderer:** Compatibility (`gl_compatibility`, including mobile).
+- **Display:** 1280×720 landscape design size, `canvas_items` stretch with
+  `expand` aspect (fills 20:9 phones such as the POCO X6 Pro; HUD/touch
+  controls anchor to the real viewport edges).
+- **Simulation:** 60 Hz physics ticks with physics interpolation on;
+  render target 120 FPS (`run/max_fps=120`, vsync enabled).
+- **Pixel art:** default canvas texture filter is nearest.
+
+> **Agents-only development.** Everything here is scripted/automated by
+> agents — code, art staging, builds, tests, docs, release prep. Neonyne
+> directs, decides, playtests, and gives publish go/no-go; no manual
+> editor/dev steps are expected of them. Reports carry evidence or
+> blockers only.
 
 ## Layout
 
-| Path | Contents |
-|---|---|
-| `Assets/Core` | Pure C# rules, **no UnityEngine**: metrics, iso math, foot-box collision, height bands, camera rig math, `Combat/` (attack chain/hit resolution/skills/dash/telegraphs/TTK), `Save/` (atomic versioned saves), `Difficulty/` (Story/Standard/Hard/Custom presets + fairness clamps), `Streaming/` (cell residency authority + delta persistence) |
-| `Assets/Data` | Authored level data (stable string IDs) + zone-graph validator |
-| `Assets/Gameplay` | Elyra controller (60 Hz sim + interpolation), greybox builder (exact iso diamond footprints), enemy brains and attack budgeting, `Combat/ElyraAttackVerb`, `Content/` (Chapter 1 objective chain), `GameSaveSession` (save wiring), `Sanctuary/` (discover/rest/fast-travel/death-return), `Streaming/` adapter (`ICellLoader` + fake loader + director; no Addressables loader yet) |
-| `Assets/Presentation` | Bootstrap (combat/enemy/boss/HUD wired), camera, Input System adapter, `HUD/` touch HUD, `Placeholder/` labelled placeholder sprites only (`Elyra/`, `Cast/` Nia+Maren, `Enemies/` incl. boss, `Environment/` 20 sprites) — never production art, never Final Assets |
-| `Assets/Editor` | Menu tools: open Gate 1A scene, validate level graph, `AndroidBuild` (permanent APK entry point, GRADLE_USER_HOME note in header; never publishes) |
-| `Assets/Scenes/GreyboxGate1A.unity` | Entry scene (bootstrap + camera only; world built from data) |
-| `Assets/Tests/EditMode` | NUnit contract tests for core math/collision/camera/graph |
-| `Assets/Resources/Placeholder` | Runtime-loaded placeholder copies (labelled placeholder) |
-| `Docs/` | `GREYBOX-GATE1A.md` + screenshots, `NEXT-GATE-NOTES.md` audit (items 1–13 done in docs cleanup, 14–18 = this README refresh) |
-| `Packages/manifest.json` | Pinned: 2D Animation 13.0.0, 2D Pixel Perfect 5.0.0, 2D Sprite/Tilemap 1.0.0, Tilemap Extras 6.0.0, Addressables 2.7.4, Cinemachine 3.1.5, Input System 1.20.0, Test Framework 1.6.0, uGUI 2.0.0 (+ built-in modules) |
-| `Tools/` | Headless validators: `run_validators.py` (one-command suite: greybox, camera, collision/sorting, combat), `validate_gate1a_geometry.py`, `test_validators.py`, `run_self_tests.sh` (Roslyn compile-all + 12 self-test suites, no editor launch) |
+| Path | What |
+| --- | --- |
+| `project.godot` | Engine/display/input/physics/rendering settings (hand-maintained; opens unchanged in Blazium; `project.blazium` conversion is a toolchain step) |
+| `scenes/main.tscn` | Main scene (single Node2D; actors are built in code) |
+| `scripts/main.gd` | West greybox world, wiring (save/dialogue/HUD/touch), combat mediation, respawn |
+| `scripts/elyra.gd` | Player: 16-direction facing, 200 ms input buffer, shard melee, dash + i-frames, Dawnbrand Arc |
+| `scripts/shard_forms.gd` | Crystal forms/kits (Gate 1A: Dual Blades + Dawnbrand real; rest canon-locked stubs) |
+| `scripts/camera_rig.gd` | Follow camera: deadzone, lookahead, world clamp |
+| `scripts/dialogue.gd` | Chapter 1 dialogue box (text only; data in `data/`, choice `sets` applied by Main) |
+| `scripts/save_game.gd` | Versioned JSON save (atomic write, .bak fallback, migration) |
+| `scripts/corrupted_remnant.gd` | Enemy AI: chase → 0.6 s true-radius telegraph → strike → recovery |
+| `scripts/sanctuary.gd` | Golden shrine landmark, interact ring; rest heals/repairs and saves (via Main) |
+| `scripts/hud.gd` | HP, cooldowns, crystal form, objective, messages, debug overlay (FPS / frame ms / tick) |
+| `scripts/touch_controls.gd` | Left virtual joystick + ATK/DASH/SKILL/SK2/SK3/FORM/ULT/USE buttons (multi-touch; mouse emulates touch on desktop; disabled during dialogue) |
+| `scripts/autotest.gd` | Deterministic headless checks (`--autotest`) |
+| `assets/` | Staged by the assets agent (not part of the code skeleton) |
+| `export_presets.cfg` | Owned by the toolchain/export agent |
 
-## Gate 1A greybox
+The game **runs before any assets land**: backdrop, Elyra, remnant, and
+sanctuary are drawn procedurally in the locked first-area style. If these
+files exist under `assets/`, they are picked up automatically (nearest
+filter, foot-pivot placement):
 
-Authored S-curve: **crater** (band 0, teach) → approach → **sanctuary**
-(band 1 terrace, breather, Dawnbrand resonance at the shrine landmark) →
-resonance gate → causeway → stairs → **clearing** (band 2, remnant arena).
-Grey primitives + labelled placeholder sprites (Elyra/cast/enemies/environment) — placeholder, not production art, must not ship in a Gate 1A build. **Gate identity:** this is the greybox/feel-proof tree serving Phase 1A; the canonical roadmap and Gate 1A acceptance bar live in handoff doc 06 (`docs/06_ROADMAP_AND_ACCEPTANCE.md` in the repo), layout detail in `Docs/GREYBOX-GATE1A.md`. Gate 1A is **not** passed. Controls (touch primary, Android-first): touch joystick + HUD buttons (dash, repair, Dawnbrand, ultimate; Cinder/Umbral locked until unlocked) — not yet device-tested; desktop fallback WASD / arrows / gamepad stick, Shift run, Space dash.
+- `assets/battlefield.png` (or `first_area.png` / `background.png`) — backdrop
+- `assets/characters/elyra_front_idle.png` (or `assets/elyra.png` / `hero.png`)
+- `assets/characters/enemy_remnant_front_idle.png` (or `assets/corrupted_remnant.png` / `enemy.png`)
+- `assets/props/prop_sanctuary_shrine.png` (or `assets/sanctuary.png` / `shrine.png`)
 
-## Verify
+## Controls
 
-```bash
-python3 Tools/run_validators.py   # one-command headless validator suite, no Unity needed
-bash Tools/run_self_tests.sh      # Roslyn compile-all + self-test suites (exit 2 = toolchain missing, tests NOT run)
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | WASD / arrows | Left virtual joystick |
+| Attack (crystal shards) | J / Z | ATK |
+| Dash (i-frames) | K / X / Space | DASH |
+| Dawnbrand Arc skill | L / C | SKILL |
+| Skill 2 / Skill 3 (canon-locked in Gate 1A) | I / V, O / B | SK2 / SK3 |
+| Form switch (Ch.2+) / Ultimate (Ch.8) | Q / Tab, R / G | FORM / ULT |
+| Interact (sanctuary) / advance dialogue | E | USE / tap dialogue |
+| Debug overlay | F1 / ` | — |
+
+Movement is dimetric: input walks along the diamond tile axes.
+Death returns Elyra to the sanctuary; resting there heals/repairs and
+saves (`user://eclipsia_save.json`). On a fresh start the `ch1_wake`
+dialogue plays (touch disabled while it is open, Skip available);
+seen dialogue, sanctuary, HP, form and quest flags load at start.
+Other Chapter 1 sequences are data-ready but have no in-world triggers
+yet (no Nia/Maren NPCs in the greybox).
+
+## Run / test (agent automation)
+
+```sh
+# Blazium binary path/name is set by the toolchain ticket (engine not
+# downloaded in the docs ticket); substitute it for <blazium> below.
+# One-time asset import (agent/CI, after assets/ changes):
+<blazium> --headless --path . --import
+
+# Play (desktop):
+<blazium> --path .
+
+# Deterministic autotest — prints AUTOTEST PASS/FAIL, exit code 0/1:
+<blazium> --headless --path . -- --autotest
 ```
 
-In Unity: open `Assets/Scenes/GreyboxGate1A.unity`, press Play; run
-EditMode tests via Test Runner. The project has been opened headless
-(`Library/`/`ProjectSettings/` populated); pinned package versions are
-listed in Layout above — registry patch recheck for 6000.3 is still
-`[unproven: not recorded as done]` before locking.
+> The `godot` commands and `tools/run_headless.sh` wiring from the
+> Godot era are history until the toolchain ticket repoints them at
+> the Blazium binary + matching Blazium export templates and
+> re-runs import/autotest/export. Do not cite Godot-era PASS/APK
+> evidence as Blazium proof.
 
-**Status (2026-12-26):** attack/save/sanctuary/streaming implemented —
-**[integrator proof: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**;
-then integrator wiring: combat loop, enemy loop, boss and HUD wired,
-dash 3.6 u / 0.32 s, input buffer 200 ms, self-tests 9/9 suites,
-validators 65/65 `[ran: python3 Tools/run_validators.py → PASS 65/65, 2026-12-26 ticket D]`.
-Then Ticket B hooks wired into bootstrap/combat (integrator):
-Chapter1Slice chain drives HUD objective/boss name/placeholder dialogue
-label (zone/resonance/boss-death feeds, death never regresses);
-DifficultyRules price strikes at resolve (band ceiling + same-tick melt
-guard), windups at telegraph begin (tier floor held), enemy/boss HP at
-spawn/reset, attack tokens (Ch.1 always 1), Elyra damage/soft-aim;
-pending difficulty applies only at encounter boundaries (sanctuary rest,
-resonance, respawn, encounter cleared, boss clear). `CurrentStepId` +
-difficulty sliders/label persist in the save (additive fields, schema
-stays v1; legacy saves reconcile from boss-cleared/Dawnbrand unlock).
-Difficulty + Chapter1 + wiring self-tests registered in the headless
-runner and EditMode wrappers; permanent Editor Android build script
-(`Assets/Editor/AndroidBuild.cs`, GRADLE_USER_HOME note in header).
-`[ran 2026-12-26: validators PASS 65/65; self-tests 12/12 suites ALL
-GREEN (Roslyn compile 6/6); Unity batchmode compile exit 0, 0 error CS;
-EditMode 21/21 passed]`. No Play-mode/POCO/production-art/Gate 1A proof
-yet. Difficulty presets (Story/Standard/Hard/Custom) are wired as a
-proposal but **still open, pending Neonyne** — not canon; default
-Standard, no settings UI yet (selection restores from save).
+Autotest checks: spawn, move, 16-direction facing, attack hits enemy,
+dash + i-frames, Dawnbrand Arc, sanctuary heal via interact, enemy
+telegraph windup and strike, project name, dialogue data, save
+self-test, choice sets, touch buttons/disable, HUD form. Autotest and
+greybox runs never read/write the real user save.
 
-Chapter 1 spine (CODE ticket, 2026-12-26): wake (`game_start` at boot)
--> first fight (`first_combat` on first enemy Alert/Combat, never at
-boot, never after meet/naming) -> meet Nia/Maren (sanctuary entry,
-queued before resonance so a shrine-side restore cannot reorder it)
--> sanctuary/Dawnbrand resonance -> naming -> remnant intro/outro ->
-Alba first meal -> close (AlbaInteraction gate + chain). Boot recovery
-re-queues meet/sanctuary/naming/outro when world state proves them but
-the seen flag never landed (quit mid-scene; resonance/boss autosaves
-precede their scenes); meal/close recover at Alba. Shipped
-`Resources/Dialogue/chapter1.json.txt` is byte-identical to inklecate
-output from `chapter1.ink` (md5 `0e6be397…`, checked 2026-12-26).
-`[ran 2026-12-26: Roslyn compile 8/8, self-tests 20/20 ALL GREEN,
-validators 65/65, validate_dialogue 14/14, validate_west_map ALL PASS,
-Unity batchmode screenshot exit 0 (edit-mode proof staging, not play;
-~/workspace/your_files/ch1-code-spine/unity-spawn.png), EditMode 27/27]`.
-Still unproven: PlayMode/device playthrough of the full spine, POCO
-120 FPS/thermal, production cast/enemy/boss art. Gate 1A not passed.
+## Reusable inputs (reference only — Unity/Godot code/scenes/proof are superseded/history)
 
-No APK/publish from this ticket. Android packaging proof is a separate
-milestone step requiring Neonyne's go.
+- Design: `~/workspace/ruinlight-design/` — `first-area/asset-checklist.md`,
+  `first-area/tickets.md`, `art-audio-ui/pixel-style-guide.md`,
+  `art-audio-ui/western-awakening-battlefield.md`,
+  `art-audio-ui/asset-manifest.json`, `content/arc1/` JSON,
+  `first-area-style-reference.webp`
+- Prior art sources for the assets agent to stage from:
+  `~/workspace/ruinlight-demo/Assets/Resources/FirstArea/first_area_atlas.png`,
+  `~/workspace/ruinlight-demo/Assets/Resources/HeroPixel/`
+- Canon guardrails: corruption is purple/black and is **not** an element;
+  red/coral is Elyra's core only; no blue/teal on Elyra.

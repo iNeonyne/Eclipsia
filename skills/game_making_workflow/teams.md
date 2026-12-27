@@ -10,7 +10,7 @@ stays separate whenever the change is non-trivial. Generic role
 definitions: `SKILL.md` §4; paste-ready briefs: `templates/roles.md`.
 Art team detail: `art-team.md`. Domain rules stay with their owner
 skill (canon `eclipsia_game_dev`, layout `level_design`, packaging
-`unity_android_game_builds`); teams own *who does/checks*, not domain truth.
+`blazium_android_game_builds`); teams own *who does/checks*, not domain truth.
 
 ## Code team — gameplay/systems/bugfix tickets
 
@@ -61,7 +61,7 @@ owning team and are re-verified on a new frozen revision.
 
 | # | Role | Job | Output / gate |
 |---|---|---|---|
-| 1 | **Builder** | Packaging proof, frozen build state, version/changelog (`unity_android_game_builds` owns method) | Local build + proof evidence |
+| 1 | **Builder** | Packaging proof, frozen build state, version/changelog (`blazium_android_game_builds` owns method) | Local build + proof evidence |
 | 2 | **Security** | Secret/licence scan, permissions, signing/updater, no store-bought files published | Clear / block with evidence |
 | 3 | **Device** | Real-device install/FPS/thermal/touch verdict run | Numbers + screenshots; emulator is not a verdict |
 | 4 | **Publisher** | Store/GitHub release material prepared, never sent without explicit go per channel/version | Ready-to-publish packet awaiting Neonyne's go |

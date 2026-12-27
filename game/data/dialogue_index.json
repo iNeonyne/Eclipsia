@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "chapter": 1,
+ "play_window": "ch1",
+ "text_only": true,
+ "status": "candidate (writer pack Cycle 6; independent QC owed)",
+ "files": [
+  "dialogue_ch1_main.json",
+  "dialogue_sq_west_second_bowl.json"
+ ],
+ "speaking_ledger": "2/2 full: Elyra, Nia, Maren Holt, Sister Alba + Millow Repairer (new #1) + ford Trader (new #2), unnamed, quest-scene only; zero ambient speakers",
+ "counts": {
+  "main_sequences": 15,
+  "main_lines": 122,
+  "side_sequences": 7,
+  "side_dialogue_lines": 46,
+  "objectives": 5,
+  "barks": 8,
+  "journal": 8,
+  "reward": 3
+ }
+}

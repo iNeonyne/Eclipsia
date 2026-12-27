@@ -1,7 +1,7 @@
 # Atmosphere / input / audio gaps merge (2026-12-26, batch 2/5)
 
 Own wording, gaps only. Existing rules win: isometric pixel sprites, no 3D
-models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
+models in game, Compatibility renderer, 120 FPS render / 60 Hz sim, text-only dialogue,
 no voice acting. Check current building state in roadmap/status.
 
 ## Touch gestures
@@ -32,7 +32,7 @@ no voice acting. Check current building state in roadmap/status.
 - Terrain costs (corruption pools, shallow water) as weights >=1 so heuristic
   stays admissible; dynamic blockers invalidate cached paths by cell version.
 - Fixtures: corner-cut, unreachable, dynamic blocker, crowd-to-one-goal,
-  admissibility vs Dijkstra on random grids. No NavMesh adoption without
+  admissibility vs Dijkstra on random grids. No navigation-mesh adoption without
   tool-evaluation ticket (existing rule).
 
 ## Weather
@@ -68,7 +68,7 @@ no voice acting. Check current building state in roadmap/status.
   events, pooled.
 
 ## Lighting / post
-- Built-in RP: grade via palette LUT/overlay quads, vignette, bloom fake via
+- Compatibility renderer: grade via palette LUT/overlay quads, vignette, bloom fake via
   additive glow sprites (existing). One grade stack order: world grade ->
   weather grade -> danger pulse -> UI untouched.
 - Every grade checked on the current test device in bright room + dark room; telegraph/signal

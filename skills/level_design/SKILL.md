@@ -137,10 +137,10 @@ Iterate blockout↔playtest many times; changing a grey box is minutes.
   bugs, not art polish.
 - **Camera is level design:** follow with deadzone (focus moves only
   by overflow beyond the box) + eased lookahead in move direction,
-  manual clamp of the view (not centre, never Confiner2D) to level
-  bounds, frame-rate-
-  independent smoothing (`1-exp(-rate*dt)`/SmoothDamp, LateUpdate,
-  interpolated target at 60 Hz sim/120 FPS render), hard-cut on
+  manual clamp of the view (not centre; Blazium `Camera2D` limits +
+  drag margins, never a confiner plugin) to level bounds, frame-rate-
+  independent smoothing (`1-exp(-rate*dt)` in `_process`, interpolated
+  target at 60 Hz sim/120 FPS render), hard-cut on
   teleport/respawn, shake as offset last. Never parented to player,
   never fixed per-frame lerp. Test all directions + corners + arena
   edges, headless trail-distance at two frame rates; objective/
@@ -170,11 +170,16 @@ Distilled 2026-12-26 from Serion89/gamedev (MIT) + create-game-assets
 
 ## Open world: streaming as core design system (canon §30)
 
-Eclipsia (gdd §30, superseding §29): open world, ordered main-quest chain, diegetic gating; continuous movement and streaming cells as core design system; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell/Addressables tickets; Addressables timing for Eclipsia is owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
+Eclipsia (gdd §30, superseding §29): open world, ordered main-quest chain, diegetic gating; continuous movement and streaming cells as core design system; meaningful POI pull roughly every 30s travel, p90 dead time <=45s. Detail: `open-world-streaming.md` (open for streaming/cell tickets; Eclipsia production engine is Blazium + GDScript — Blazium resource/scene streaming (threaded ResourceLoader/PCK), timing owned by `../eclipsia_game_dev/performance-and-packages.md` — not a Gate 1A blocker).
 
-## Unity world-building gaps (2026-12-26 selective merge)
+## World-building gaps (2026-12-26 selective merge; superseded-engine source)
+> Engine note (2026-12-27): Eclipsia production is Blazium +
+> GDScript. The principles below are engine-agnostic and still bind;
+> Superseded-engine tool names in them are history — read navigation/
+> terrain/proxy as their Blazium equivalents (`NavigationRegion2D`,
+> `TileMapLayer`), never as a superseded-engine dependency.
 Own wording from scenario-labs/skills
-`scenario-unity-world-building` (MIT, HEAD 2089362); gaps
+upstream world-building skill (MIT; provenance in THIRD_PARTY.md); gaps
 only — greybox/streaming/residency already held above.
 - **Structure → regenerable content → proof:** authored
   structure first, generated dressing must be regenerable
@@ -183,7 +188,7 @@ only — greybox/streaming/residency already held above.
 - **Fit proof, three bodies:** character fits every space
   (radius/height/slope/step), camera fits every doorway/
   occluder gap at follow extremes, player can reach every
-  required point — raycast/NavMesh-path/capture evidence,
+  required point — raycast/`NavigationAgent2D` path/capture evidence,
   not eyeballing. A space failing any fit is a layout bug,
   not an art problem.
 - **Level gym:** one small test scene holding every
@@ -193,9 +198,9 @@ only — greybox/streaming/residency already held above.
 - **Streaming only if measured:** split cells/proxies only
   when scene report + device memory/frame data demand it;
   gate = seam sweep returns memory to baseline, integrate
-  marker inside frame budget. Reject: Terrain/heightmap/
-  ProBuilder/Splines adoption (2.5D sprites, Built-in RP),
-  URP assumptions, Scenario MCP/scripts/install.
+  marker inside frame budget. Reject: 3D terrain/heightmap/
+  mesh-builder/spline adoption (pure 2D sprites, Blazium
+  Compatibility renderer), Scenario MCP/scripts/install.
 
 ## World/level/open-world gaps
 
@@ -285,9 +290,12 @@ metrics; invisible collision; dressing before playtest.
       main quest guided diegetically, no invisible barriers
 
 ## Top-shortlist additions
-Cell-centre mapping, manual camera view clamp per area (never
-Confiner2D — `../eclipsia_game_dev/design-specs.md` Camera follow),
+Cell-centre mapping, manual camera view clamp per area (`Camera2D`
+limits — `../eclipsia_game_dev/design-specs.md` Camera follow),
 marker validation, visual QA capture matrix, accessibility findings.
+Blazium map surface: `TileMapLayer` + `TileSet` (isometric shape, terrains,
+physics/navigation/custom-data layers, Y-sort, `set_cell` generation) is the
+production map representation; Tiled/TMX is greybox/reference only.
 
 ## Isometric / encounter summaries
 

@@ -1,5 +1,14 @@
 # Eclipsia UI and systems specs (detail)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Split verbatim from `design-specs.md` (2026-12-26 optimization); no
 rule changed. Open with `muse.read` before UI, HUD, save, dialogue,
 input, audio or enemy-AI tickets. Level, camera, asset, VFX, combat,
@@ -31,10 +40,11 @@ win on any conflict.
   if it was destroyed/hidden/disabled meanwhile. Headless check: open each
   screen, fail on null selection; walk menus pointer-free (initial focus,
   all directions, Back, reopen) and record lost focus.
-- Unity gotcha: with Active Input Handling on the Input System package, a
-  leftover legacy `StandaloneInputModule` makes UGUI ignore gamepad or
-  throw on start — the EventSystem needs `InputSystemUIInputModule`.
-  Audit every UI scene/prefab, not just the first that breaks.
+- Blazium gotcha: Control focus navigation needs explicit
+  `focus_neighbor_*` wiring and `ui_accept`/`ui_cancel` InputMap
+  actions; a screen with no initial `grab_focus()` strands gamepad
+  players (see focus rules above).
+  Audit every UI scene, not just the first that breaks.
 - HUD is event-driven with an initial push: gameplay emits Health/Energy/
   shard/cooldown/gauge changes, HUD subscribes and immediately receives
   current values once (events do not replay), never polls per frame, and
@@ -281,7 +291,7 @@ permadeath, branching-story or second dialogue system adopted.
 ### Procedural additions
 
 - Generate into plain serialisable data first (room graph, occupants,
-  rewards, decoration); Unity objects are built from it afterwards,
+  rewards, decoration); Blazium nodes/resources are built from it afterwards,
   so validation/digests/headless sweeps need no scene.
 - Seed sweep also records graph quality: critical-path length,
   entry-to-sanctuary and entry-to-boss distance, branch/dead-end
@@ -473,7 +483,7 @@ capabilities with design contracts, not scope added to the demo.
   distinguishable.
 
 
-## SFX registry, audio accessibility, UI motion, uGUI cost (final-gap/top-shortlist/plugin fold 2026-12-26)
+## SFX registry, audio accessibility, UI motion, Control cost (final-gap/top-shortlist/plugin fold 2026-12-26)
 
 Existing rules win (256 PPU for new world-space art; UI uses screen-space scaling, authored frames, no VO, −18 LUFS ±2 /
 −1 dBTP, pooled one-shots, UI transitions 120–250 ms interruptible,
@@ -576,7 +586,7 @@ scale rejected: shimmer); press = 1px shift + bevel invert.
   follows pointer untweened while held, settles on release,
   overscroll resists then returns. Menu animation unscaled time.
 
-### uGUI cost: canvas split + list virtualisation
+### Control cost: CanvasLayer split + list virtualisation
 - Split canvases by change frequency: static frames/background,
   semi-dynamic buttons/icons, per-frame HUD (HP/cooldowns); one dirty
   element rebuilds its whole canvas — never per-frame text on static
@@ -590,7 +600,7 @@ scale rejected: shimmer); press = 1px shift + bevel invert.
   objects under the pooling reset contract (performance file).
 - Text updates only on value change (cache last); cooldown/HP at
   display precision, not every sim tick.
-- Mockup→uGUI: element table/anchors/9-slice/±2px diff/aspect
+- Mockup→Control: element table/anchors/9-slice/±2px diff/aspect
   matrix. Safe-area hierarchy/cutout decor; ≥48dp targets, text sp
   100/200% in capture matrix (design-specs QA), no forced chords,
   haptics+visual, flash/motion reduction, auto-pause. TalkBack gap

@@ -1,7 +1,16 @@
 # Reference-game benchmarking and implementation loop
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 ## Purpose
-Use proven games as research material, not templates. The goal is to improve Eclipsia by identifying a design pattern, understanding why it works, adapting it to Eclipsia's canon/2D pixel-art/Unity/Android constraints, prototyping it, and measuring whether it actually improves the game.
+Use proven games as research material, not templates. The goal is to improve Eclipsia by identifying a design pattern, understanding why it works, adapting it to Eclipsia's canon/2D pixel-art/Blazium/Android constraints, prototyping it, and measuring whether it actually improves the game.
 
 ## Activation
 Required for substantial work on:
@@ -20,7 +29,7 @@ Choose the reference set for the question, not by habit. Use at least three usef
 Do not force a title into an area where it is not relevant.
 
 Starting portfolio and canonical first-pass map:
-- **Children of Morta** — closest comparison for isometric pixel-art action-RPG visual production, readable encounters, animation, biome identity and Unity-side production tooling.
+- **Children of Morta** — closest comparison for isometric pixel-art action-RPG visual production, readable encounters, animation, biome identity and production tooling.
 - **CrossCode** — action-RPG combat, movement/physics, ranged/melee/elemental puzzle logic, skill growth and dungeon pacing; not a direct isometric art match.
 - **Hyper Light Drifter** — sharp combat feedback, enemy role differentiation, environmental storytelling, palette-led regions and landmark composition; top-down rather than Eclipsia's isometric camera.
 - **UNSIGHTED** — interconnected ruined-city navigation, shortcuts, alternate routes, ability/tool reuse and consequence design; use route ideas, not its time-pressure mechanic.

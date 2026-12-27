@@ -65,7 +65,10 @@ to manage the team.
   another team's domain).
   Maker never checks their own work; coordinator assigns teams/roles
   without asking Neonyne.
-- **One integrator** merges, compiles, resolves conflicts, owns the
+- **One integrator** merges, runs the Blazium headless truth ladder (incl. Autowork)
+  (STATIC→AUTOTEST→IMPORTED→RUNTIME→BUILT→DEVICE, per
+  `../blazium_android_game_builds/SKILL.md`; lower rung ≠ higher),
+  resolves conflicts, owns the
   status digest. Parallel writers get disjoint files; overlapping
   code gets branches/worktrees or sequencing, decided by coordinator.
 - **Decision quality:** use `agent-decision-protocol.md` for research, option comparison, evidence language and the independent reviewer's challenge checklist. The coordinator records why the selected approach is the smallest reversible change that meets acceptance.
@@ -116,8 +119,11 @@ hold / don't build" from Neonyne overrides everything immediately.
   and integrated vs on disk, and time estimates are ranges with basis.
 - No per-agent progress pings. Blockers that need a gate decision are
   raised immediately with options; everything else waits for digest.
-- STATE digest at top of roadmap doc 06 stays the durable record;
-  chat digest mirrors it, never contradicts it.
+- STATE digest at top of roadmap doc 06 stays the durable record and
+  is the board of record — lead briefs point to it (queues: Perf/
+  Release/Docs owns Q-10 Blazium import compression, Q-11 residency,
+  Q-12 resource/scene streaming, Q-14 save corpus); chat digest
+  mirrors it, never contradicts it.
 
 ## Failure handling
 - Failed agent/ticket: coordinator retries once with corrected brief,
@@ -129,7 +135,9 @@ hold / don't build" from Neonyne overrides everything immediately.
   audit any partial edits, then restart from that verified state.
 - Unknown outcome of an irreversible action: stop, verify state,
   report plainly; never repeat blindly.
-- Licence/build/device blockers: state exact blocker, what was
+- Build/device/asset-licence blockers (Blazium needs no licence seat
+  or activation — canon §33; a licence blocker is never a reason to
+  return to a superseded engine): state exact blocker, what was
   proven, what is unproven, and the cheapest unblock option.
 
 ## Reference

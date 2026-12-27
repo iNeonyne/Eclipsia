@@ -66,5 +66,5 @@ itself always needs the user's explicit go per version/channel.
   agent's.
 - Reject: pricing/sale strategy, IAP/ads/monetisation
   assumptions, wishlist/festival/social-blitz programmes,
-  review/refund management, Godot factory tooling/generation
+  review/refund management, game-factory tooling/generation
   dependencies, router/install steps.

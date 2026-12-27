@@ -2,7 +2,7 @@
 
 ## Pure 2D art rule (2026-12-26)
 
-All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md`; before Unity visual integration, read `~/workspace/Eclipsia/Docs/PIXEL-ART-UNITY-PIPELINE.md`. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
+All production visuals are directly authored 2D isometric pixel art. No 3D runtime assets, 3D renders, baked renders, or 3D-to-sprite workflow. Blender is optional spatial reference only; Sculta is not an art-production dependency. Before creating or changing art, read `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md`; before Blazium visual integration, read the Blazium project README (path as the port ticket leaves it); Unity/Godot pipeline docs are reference only. New world-space production art uses 256 PPU; the standard 2×1 world-unit ground diamond is 512×256 px. UI uses independent screen-space scaling. Existing 48/128 PPU assets are legacy migration inputs only. Never blindly upscale them. Read `../../docs/ART_AND_LEVEL_DESIGN_BENCHMARK.md` when planning environment art, wall kits, area composition or level improvements.
 
 ## Contract
 
@@ -15,22 +15,21 @@ All production visuals are directly authored 2D isometric pixel art. No 3D runti
 - **References (load selectively):** routing table below; `../SKILL_ROUTING.md`.
 
 Eclipsia (named by Neonyne 2026-12-26, formerly Ruinlight) is a
-dark-fantasy pixel action RPG in **Unity + C#** for most mobiles (120 FPS target; Neonyne's current phone, POCO X6 Pro 5G, is only the optimisation/test target — never call it the platform, and lower-tier claims stay unproven until a named lower-tier device is tested).
+dark-fantasy pixel action RPG in **Blazium Engine + GDScript** (Neonyne 2026-12-27, superseding the same-day Godot canon §33 and Unity + C#) for most mobiles (120 FPS target; Neonyne's current phone, POCO X6 Pro 5G, is only the optimisation/test target — never call it the platform, and lower-tier claims stay unproven until a named lower-tier device is tested).
 Use this skill for every Eclipsia ticket: design, lore/story/dialogue,
 characters, pixel art/sprites, levels/maps, combat/skills/balance,
-Unity C# code, shaders/VFX, UI, audio, cutscenes, weather/atmosphere,
+Blazium GDScript code, shaders/VFX, UI, audio, cutscenes, weather/atmosphere,
 telemetry/crash reporting, cloud save/achievements, controller/gamepad,
 builds, testing and release — even when the request only mentions Elyra,
 Nia, Maren, a god/region, crystal shards, sanctuaries or the Western
 Awakening Battlefield without naming Eclipsia. Companion skills:
 `game_making_workflow` for tickets, roles and gates, `level_design`
-(mandatory for any map/zone/arena ticket) and `unity_android_game_builds`
-for Android packaging, updater and build presentation. Folder paths keep
-the old Ruinlight name. Production project (Framework V2, restarted from
-zero 2026-12-26): `~/workspace/Eclipsia`. Repo: public
-`iNeonyne/Eclipsia` (old Ruinlight URL redirects). Godot research and
-`~/workspace/ruinlight-godot` are stopped, reference and reusable-assets
-only; never build production in Godot.
+(mandatory for any map/zone/arena ticket). Android packaging is Blazium
+export now; `blazium_android_game_builds` owns export/proof. Folder paths keep the old Ruinlight name. Production project: the local Blazium project (path as the
+port ticket leaves it; GDScript only). Repo: public `iNeonyne/Eclipsia` (old Ruinlight URL
+redirects). The Unity project `~/workspace/Eclipsia` and
+`~/workspace/ruinlight-godot` are reference/reusable-assets only;
+never build production in Unity or stock Godot.
 
 This file holds invariants and routing only. Open the routed detail
 file before acting; never work from this summary or memory alone.
@@ -44,7 +43,7 @@ file before acting; never work from this summary or memory alone.
 
 ## Fast route (read first, 10 seconds)
 
-Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Unity integration → `~/workspace/Eclipsia/Docs/PIXEL-ART-UNITY-PIPELINE.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
+Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `~/workspace/ruinlight-design/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Blazium integration → project README + `../blazium_android_game_builds/SKILL.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK → `blazium_android_game_builds`. Tickets/agents → `game_making_workflow`.
 
 ## Non-negotiable invariants
 
@@ -75,7 +74,7 @@ Neonyne's explicit go. Never force-push. Label published vs local honestly.
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs
 in `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/` (README
 and AGENT, docs 00 Master GDD, 01 Lore, 02 Story, 03 Gameplay, 04 Art,
-05 Unity Technical, 06 Roadmap and Acceptance, 07 Decisions), then
+05 Technical (Blazium; legacy filename), 06 Roadmap and Acceptance, 07 Decisions), then
 marked working-canon proposals, then implementation suggestions. Agent
 assumptions are listed explicitly and never presented as canon. Label
 design material Confirmed, Working-canon proposal or Unresolved.
@@ -256,13 +255,14 @@ Caps are hard, except chapter count, which Neonyne set as not a hard limit (2026
 
 Detail: `workflow-deltas.md` (open before dispatch/evidence/architecture tickets). Process rules are owned by `game_making_workflow`; this file holds only Eclipsia deltas (Gate 1A acceptance, save rules, app routing).
 
-## Quality apps: Krita, oxipng, SoX (Neonyne approved 2026-12-27)
+## Apps vs Blazium native (audit 2026-12-27; detail `~/workspace/tools/APPS.md`)
 
-Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before use; never claim a tool ran without its output.
+Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before use; never claim a tool ran without its output. No importer plugins (Tiled/LDtk/Aseprite) without a tool-evaluation ticket.
 
-- **Krita 5.3.5 (concept/paintover only):** colour scripts and genuinely different concepts before pixel work; output is never a production sprite — approved concepts re-authored at 256 PPU in LibreSprite, labelled concept/paintover.
-- **oxipng (lossless PNG, installed `~/workspace/tools/bin/oxipng`, 10.2.1 per APPS.md):** run on finished sprite/atlas/UI PNGs after packing, before Unity import/APK sizing claims. Lossless only — no pngquant/lossy quantize on pixel art (palette/alpha damage). Record before/after bytes; if a file grows or alpha/palette checks change, revert that file and report it. Smaller PNG ≠ smaller residency: texture memory is dimensions/format, not file size.
-- **SoX 14.4.2 (batch audio):** scriptable trim/convert/level where Audacity GUI does not scale; −18 LUFS ±2, −1 dBTP measured, source copy kept, command logged, listening + phone-speaker verdict still required.
+- **Maps: Blazium `TileMapLayer` + `TileSet`, not Tiled.** Native isometric shape, terrains, physics/navigation/custom-data, Y-sort, `set_cell` code generation. Blazium ships a Tiled TMX importer — still greybox/reference only, never production source, without a tool ticket.
+- **Sprites: LibreSprite authors, Blazium plays.** Export sheet PNG → `SpriteFrames`/`AnimatedSprite2D`; `AnimationPlayer` for timed/multi-track. Krita 5.3.5 concept/paintover only, re-authored at 256 PPU in LibreSprite. Inkscape authors icons (Blazium SVG import rasterises at fixed scale; PNG where pixel-exact). PIL validates/packs (no atlas packer assumed).
+- **Audio: LMMS composes, Audacity edits, SoX batches, Blazium plays.** Music/ambience OGG Vorbis (loop-safe; avoid MP3 loops), short SFX WAV + engine QOA import, loop points in `.import`, adaptive via `AudioStreamInteractive`/buses. SoX: −18 LUFS ±2, −1 dBTP measured, source copy kept, command logged, listening + phone-speaker verdict still required.
+- **oxipng/pngquant do not shrink the APK:** Blazium re-encodes PNG → `.ctex` on import and the source PNG is not shipped. oxipng = repo/Docs/web images only; pngquant never on game art (lossy, zero benefit). Size levers are dimensions, atlas packing and import `compress/mode` (pixel art lossless + nearest).
 
 ## Ticket checklist
 
@@ -278,9 +278,9 @@ Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before u
       `design-specs.md` or justified; level/VFX metrics; tree node jobs,
       caps, schema, validation, respec rule.
 - [ ] Perf: 120 FPS + 60 Hz sim, latency, draw calls, pools, atlases,
-      overdraw, resolution ladder, device thermal soak; Unity + C# at
-      `~/workspace/Eclipsia`, no Godot production dependency.
-- [ ] Evidence: compile, QA/autotest, packaging proof, phone-size
+      overdraw, resolution ladder, device thermal soak; Blazium +
+      GDScript, no Unity/Godot production dependency.
+- [ ] Evidence: headless parse/import, Autowork, packaging proof, phone-size
       screenshot/video, FPS where claimed; docs/roadmap/Space updated,
       published vs local labelled, source secret-audited, no publish
       or APK send without go.
@@ -295,24 +295,21 @@ Paths/versions/licences in `~/workspace/tools/APPS.md` — verify there before u
 | Encounters, bosses, dungeons, balance/TTK, slice ladder | `encounters-balance-merge.md` |
 | Boss selector, combat generosity/latency, device playtest method, probes, narrative craft | `gap-skills-merge.md` |
 | Character/concept/cast design, silhouette, lineup, identity sheets | `character-design-merge.md` |
-| Historical 3D-to-pixel/model workflow notes — superseded; do not use for production | `model-pixel-merge.md` (read its 2D-only supersession notice) |
 | Pixel craft: clusters, AA/selout, palettes, materials, dither, tilesets, pixel UI/animation | `pixel-design-deep-merge.md` |
-| 2D sweep: parallax, fake lighting, masks, Animator, sheet audit, Tiled/RuleTile, fonts | `2d-skills-merge.md` |
+| 2D sweep: parallax, fake lighting, masks, sheet audit, fonts, TileMapLayer terrains (production = Blazium TileMapLayer/SpriteFrames per Apps audit above) | `2d-skills-merge.md` |
 | Vegetation construction/wind/placement; isometric math, sorting, footprints, terrain, pathfinding, streaming | `vegetation-merge.md`, `isometric-merge.md` |
 | VFX registry, flipbooks, element identity, corruption vs Void, telegraphs, boss/weather VFX | `vfx-deep-merge.md` (with `design-specs.md`) |
 | UI/UX/HUD, save/dialogue/input/audio/AI systems, typography/icons/map/tutorial/accessibility | `ui-systems-specs.md` |
 | Touch, pathfinding, weather, day/night, water, lighting/post, cutscene staging, music/SFX synthesis | `atmosphere-input-audio-merge.md` |
 | Soundtrack cue sheet, leitmotifs, region/god/boss themes, adaptive music, mix/master | `soundtrack-deep-merge.md` |
-| Cutscenes (Timeline gate, blocking, sprite acting, skip/captions, QA); localization checker gate | `cutscene-merge.md`, `localization-merge.md` |
-| Unity 6000.3 C#/meta/GUID, Input, collision/dash, Animator, data, Tilemap, build, out-of-scope guardrails | `unity-6000.3-notes.md` |
+| Cutscenes (AnimationPlayer gate, blocking, sprite acting, skip/captions, QA); localization checker gate | `cutscene-merge.md`, `localization-merge.md` |
+| Blazium export/builds/Autowork | `../blazium_android_game_builds/SKILL.md` |
 | Code/review/refactor/debug discipline, architecture tiers, anti-pattern checklist | `coding-skills-merge.md` |
 | Shaders, VFX timing, telemetry, crash, cloud save, achievements, gamepad | `batch1-tech-merge.md` |
 | 120 FPS budgets, thermal gate, updater, approved free packages, import audit, release/keystore | `performance-and-packages.md` |
 | device evidence, property/fuzz testing, new-app routing | `device-evidence-and-property-testing-merge.md` |
-| Future-3D questions only (reference, NOT direction; no 3D models/NavMesh adoption) | `3d-reference-only.md` |
 | Sources, licences and rejected material for every merge | `THIRD_PARTY.md` |
 | Spec templates (substantial content only) | `templates/README.md`, `templates/character-spec.md`, `templates/encounter-spec.md`, `templates/skill-spec.md`, `templates/quest-spec.md`, `templates/asset-spec.md`, `templates/feature-spec.md`, `templates/level-beat-map.md`, `templates/playtest-probes.md`, `templates/prototype-brief.md` |
-| Helper scripts (vendored; check licence header before reuse) | `scripts/check_unity_project.py` (broken .meta/missing script refs), `scripts/check_test_results.py` (NUnit XML), `scripts/build_report.py` (Build Report summary) |
 | Skill trigger metadata (do not duplicate into this file) | `skill.yaml` |
 | Pixel/rig/identity-sheet detail | `pixel-rig-spec.md` |
 | Scope caps/ledger | `scope-budget.md` |

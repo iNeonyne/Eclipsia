@@ -11,17 +11,34 @@ assumptions. Do not follow those parts.
 ## Current reality
 
 - **Title:** Eclipsia (formerly Ruinlight; use the old name only historically).
-- **Production engine:** Unity + C#.
-- **Production project:** `~/workspace/Eclipsia` (fresh Framework V2
-  Unity 6000.3.31f1 project; repo copy `game/`). The old
-  `ruinlight-demo` project was archived to recoverable trash
-  `20261226-053205` on 2026-12-26 — not the production tree.
+- **Production engine:** Blazium Engine 0.9.149 + GDScript (canon
+  §34, Neonyne 2026-12-27) — MIT Godot fork on the Godot 4.8 line,
+  latest stable 2026-12-26, no account/licence/royalty, headless.
+  Supersedes the same-day stock-Godot decision (§33, history) and
+  Unity + C# (Unity headless licence BLOCKED, batchmode exit 198,
+  0 entitlements). Android export needs matching **Blazium**
+  templates for the pinned version — never Godot templates.
+- **Production project:** `~/workspace/Eclipsia-Godot` (legacy folder
+  name; `project.godot` opens unchanged in Blazium, conversion to
+  `project.blazium` is a toolchain step — detect `project.blazium`
+  first, else `blazium/` keys in `project.godot`, else
+  `.autoworkconfig.json`). The Unity project `~/workspace/Eclipsia`
+  (Framework V2, Unity 6000.3.31f1) and stock-Godot state are
+  reference/reusable-assets only — no new production work there,
+  and Unity/Godot proof is historical, never Blazium gate evidence:
+  proof is re-earned rung by rung (STATIC→AUTOTEST/Autowork→
+  IMPORTED→RUNTIME→BUILT→DEVICE), device proof NOT RUN.
 - **Repository:** `iNeonyne/Eclipsia` (public). Hourly auto-upload is OFF (Neonyne, 2026-12-26): manual big upload only when Neonyne asks, secret-audit first; publish/APK needs explicit go each time.
-- **Structure:** linear story with branches / wide-linear areas, not open world (gdd §29); streaming cells are technical loading only.
-- **Art:** pure 2D isometric pixel art, 256 PPU for new world-space art; Sculta/Blender are not the production pipeline; 48/128 PPU assets are legacy migration inputs. Strictly-final = 10 HD props; the rest is candidate until independent QC. Gate 1A not passed, Chapter 1 not done. Progress screenshots off unless Neonyne asks. Game Icon B (crystal eclipse) integrated; Unity licence currently fixed/active.
-- **Godot:** stopped. The Godot project/fork research is reference and a
-  reusable-assets source only — never the production path, never a dependency
-  the Unity build needs at runtime.
+- **Structure:** open world (gdd §30, superseding §29
+  linear-with-branches): one connected dense compact continent,
+  fixed authored story as an ordered main-quest chain, diegetic
+  soft gating, everything scales in regional bands,
+  sanctuary-to-sanctuary fast travel (free), optional main-quest
+  marker toggle; streaming is a core design system.
+- **Art:** pure 2D isometric pixel art, 256 PPU for new world-space art; Sculta/Blender are not the production pipeline; 48/128 PPU assets are legacy migration inputs. Strictly-final = 10 HD props; the rest is candidate until independent QC. Gate 1A not passed, Chapter 1 not done. Progress screenshots off unless Neonyne asks. Game Icon B (crystal eclipse) integrated (Unity-era; Blazium launcher icons still owed).
+- **Unity / stock Godot:** reference/reusable-assets/history only
+  (canon §34). Never queue Unity builds, licence/Hub fixes, Asset
+  Store downloads, or stock-Godot production/templates.
 - **Camera:** isometric dimetric, for now and for the demo/first area. A side
   camera is a parked, later authored option outside demo scope: no side
   segments, transitions, or profile art in current work, and no tickets for it
@@ -30,7 +47,7 @@ assumptions. Do not follow those parts.
   buttons, plus keyboard support.
 - **Performance target:** 120 FPS render + 60 Hz combat simulation, with
   presentation interpolation between sim states and timestamped input
-  buffering (~120 ms). This is a target to prove on the POCO, not a proven
+  buffering (200 ms, locked). This is a target to prove on the POCO, not a proven
   result yet.
 - **Full-game scope:** five regions, all planned systems. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon; the superseded 15-chapter outline must not be authored from.**
   **Current gate:** Gate 1A (formerly Phase 1A) — a playable Chapter 1
@@ -48,7 +65,7 @@ assumptions. Do not follow those parts.
   streaming modules are implemented in code — **[integrator proof 2026-12-26: compile 6/6 (55 sources, 0 errors / 0 warnings), self-tests 954/954, EditMode 16/16 headless, mutations 5/5, streaming seam stall 0]**;
   integrator wiring then landed (combat/enemy/boss/HUD wired, dash
   3.6 u / 0.32 s, buffer 200 ms, self-tests 9/9 suites, validators
-  65/65; Unity licence was dead at that snapshot — since fixed/active, and Icon B crystal-eclipse integrated; no Play proof in that snapshot). Headless only. Nothing is
+  65/65; Unity licence was dead at that snapshot — later BLOCKED headless, hence canon §33 Godot, then §34 Blazium; Icon B crystal-eclipse integrated; no Play proof in that snapshot). Headless only; that Unity-era proof is history, re-earned in Blazium, never inherited. Nothing is
   POCO-proven, neither 1A-Greybox nor 1A-Production passed, no APK,
   no publish without
   Neonyne's explicit go. Difficulty presets are still open pending
@@ -112,7 +129,7 @@ Neonyne decisions, **[Working]** authorised proposals Neonyne may revise,
   separate crystal-repair energy and ultimate gauge; ultimate self-damage
   never lethal/below 1 HP **[Confirmed]**. Design:
   `~/workspace/ruinlight-design/crystal-forms/DESIGN.md`; placeholder art
-  only for forms until production form art passes its gate.
+  only for forms until production form art passes its gate. Weapons are her flying shards visibly assembling (§32) — never solid conventional weapons.
 - Hit-to-analyse enemies, bestiary outside combat only, no defeat counts,
   locations as region/spawn areas/conditions; rare variants ~5%, readable but
   unmarked, Q200 unique-material drops yes, never a farm gate **[Confirmed]**.
@@ -135,7 +152,7 @@ Detail: docs 01–07. Unresolved/non-canon lists: master §§15–16.
 2. `AGENT.md` — development rules, hierarchy, acceptance.
 3. `docs/00_MASTER_GDD.md` — consolidated design.
 4. `docs/01_LORE_WORLD_BIBLE.md` through `docs/07_DECISIONS_NEEDED.md` —
-   lore, story, gameplay, art, Unity technical design, roadmap/acceptance,
+   lore, story, gameplay, art, technical design (doc 05 filename keeps UNITY for link stability; body is Blazium-headed, Unity/Godot-era wording is labelled history), roadmap/acceptance,
    and genuinely open decisions, all rewritten to current reality.
 5. `docs/source/` — original consolidated GDD and first-area asset brief.
    Preserve confirmed Q/World-Q decisions and the distinction between
@@ -163,13 +180,16 @@ Detail: docs 01–07. Unresolved/non-canon lists: master §§15–16.
   then keep it organised and exclude placeholders, old replaced sets,
   and source/tool files.
 - Free assets only, each with recorded licence and provenance. Unity Asset
-  Store files stay out of the public repository.
+  Store files (historical downloads) stay out of the public repository.
 
 ## Acceptance in one line
 
-A change is done when it compiles clean, passes its tests/QA, is shown working
-in-game at phone size, and — for feel or performance claims — has POCO
-evidence. Unverified work is labelled unverified.
+A change is done when it is proven at the rung it claims —
+STATIC→AUTOTEST (Autowork)→IMPORTED→RUNTIME→BUILT→DEVICE in
+Blazium (canon §34), shown working in-game at phone size, and —
+for feel or performance claims — has POCO evidence. No Unity/
+Godot proof is inherited. Unverified work is labelled unverified;
+NOT RUN is never PASS.
 
 
 **Elyra design (approved identity, Neonyne 2026-12-26 — C Battlefield Wanderer, hood off/down; the earlier production v3 sprite was rejected and is a replaced set, not current):** short white bob, red eyes/gems, thin gold halo + round gold ear units, hood-down tattered black cloak, purple scarf/lining only, black armour dress, mechanical gloves/boots, white floating crystal shards as a separate layer. Pure 2D at 256 PPU; production candidate, not final until independent QC/playtest/device proof. Detail: doc 04 §3 + gdd-canon §26.

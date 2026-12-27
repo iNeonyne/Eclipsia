@@ -15,7 +15,7 @@ Use this matrix when writing ticket acceptance criteria. A discipline's gate is 
 
 | Discipline | Minimum acceptance evidence | Common blocking failures |
 |---|---|---|
-| Code / architecture | Compile or explicitly scoped static check; unit/EditMode tests for changed logic; API and dependency impact; reviewer checks error paths | Compile errors, hidden side effects, untested state transitions, unbounded allocations in hot paths |
+| Code / architecture | Compile or explicitly scoped static check; Autowork tests for changed logic; API and dependency impact; reviewer checks error paths | Compile errors, hidden side effects, untested state transitions, unbounded allocations in hot paths |
 | Gameplay / combat | Reproducible encounter setup; input/telegraph/damage/cooldown tests; recorded playtest observations; tuning rationale | Unreadable telegraphs, unavoidable damage without intended counterplay, broken state transitions |
 | Level design | Reachability/softlock checks; route and landmark screenshots; collision/height/sorting validation; playtest route notes | Inaccessible required path, misleading navigation, camera/sorting defects, branch without promised payoff |
 | 2D art / animation | Approved brief and style reference; native-size and gameplay-scale captures; silhouette/value/material checks; frame/pivot/import validation | Identity drift, unreadable silhouette, inconsistent pixel grid, wrong pivot, visual repetition that harms composition |

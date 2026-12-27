@@ -1,5 +1,14 @@
 # Gap-skills selective merge (2026-12-26)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, gaps only. Sources/licences in THIRD_PARTY.md.
 No install/router, no game building from this merge alone.
 **No lock-on, parry, stamina, branching story, paid adviser or
@@ -132,7 +141,7 @@ SDK, set a key, or run it; no telemetry, no vendored scripts.
   fun remain human device gates; ADB cannot prove them.
 - Session evidence private, never in public repo.
 
-## Unity play harness (probe / situations / journeys)
+## Blazium play harness (probe / situations / journeys)
 
 Structure as ideas, Eclipsia implementation own code/wording.
 **Rejected:** live-Editor eval/control surface, install
@@ -140,14 +149,14 @@ routes, probe shipping in release player, courier/2D-physics
 templates, soak before deterministic input exists.
 
 - **Probe:** read-only schema-versioned JSON snapshot from
-  live state — sim tick, render frame, timeScale, hitstop,
+  live state — sim tick, render frame, `Engine.time_scale`, hitstop,
   game state, room/wave/alive, hero foot pos/velocity/HP/
   combo, cooldown ticks, shards/repair/ult, sanctuary,
   dialogue, boss state, ready{}/allReady. Probe never writes.
   QA/debug activation only, absent/disabled in release with
   automated release check; no eval/command surface.
 - **Sample per sim tick**, not render frame: one timeline
-  line per FixedUpdate, paused/hitstop ticks counted, assert
+  line per physics tick, paused/hitstop ticks counted, assert
   sample count + tick contiguity first. Render/unscaled time
   in line only to diagnose freezes.
 - **Situations registry:** named moments (title, hub-
@@ -161,7 +170,7 @@ templates, soak before deterministic input exists.
   the real input funnel, asserting transitions/bounds, not
   exact values: no enemies before Dawnbrand, hero never in
   blocker/outside bounds, HP in range, cooldowns ≥0 and
-  decreasing, alive matches spawned, timeScale restored
+  decreasing, alive matches spawned, time scale restored
   within N ticks after hitstop/dialogue, camera in bounds.
   timeline.jsonl + violations summary in fresh run dir;
   exit code from violations; required-but-skipped = fail.

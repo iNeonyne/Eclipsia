@@ -1,102 +1,98 @@
 # Batch 1 tech merge (2026-12-26) — shaders, VFX timing, telemetry, crash, cloud save, achievements, gamepad
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, gaps only. Sources/licences/rejections in `THIRD_PARTY.md`
 (batch 1 entry). Existing hitstop/flash tiers, iso VFX layers, performance
 budgets, atomic local saves and blind-playtest rules are not repeated here.
-No building, no canon change, no URP migration, no paid services.
+No building, no canon change, no renderer migration, no paid services.
 
 ## Contents
-- [Unity shaders — Built-in RP only](#unity-shaders--built-in-rp-only)
+- [Blazium shaders — Compatibility renderer](#blazium-shaders--compatibility-renderer-canvas_item)
 - [VFX timing and layers](#vfx-timing-and-layers)
 - [Telemetry — privacy-respecting, offline-first](#telemetry--privacy-respecting-offline-first)
-- [Crash reporting — Unity Android](#crash-reporting--unity-android)
+- [Crash reporting — Blazium Android](#crash-reporting--blazium-android)
 - [Cloud save — offline-first, no backend assumed](#cloud-save--offline-first-no-backend-assumed)
 - [Achievements — local-first, no grind](#achievements--local-first-no-grind)
 - [Controller / gamepad](#controller--gamepad)
 
-## Unity shaders — Built-in RP only
+## Blazium shaders — Compatibility renderer, canvas_item
 
-No strong Built-in-specific skill exists; most Unity shader skills assume
-URP/Shader Graph/SRP/VFX Graph — reject those routes, take only
-pipeline-neutral measurement ideas. Eclipsia stays Built-in RP unless
-Neonyne approves a migration ticket.
+Eclipsia renders with Blazium's GL Compatibility renderer. Custom sprite
+effects are `canvas_item` shaders (`.gdshader`) on `ShaderMaterial`;
+verify every built-in/uniform against the pinned Blazium docs, never
+from memory of another engine's shader language.
 
-- Start custom sprite shaders from the `Sprites/Default` contract, not an
-  unlit 3D shader: `[PerRendererData] _MainTex`, `_Color`,
-  `_RendererColor`, `_Flip`, external-alpha properties if used,
-  `Queue=Transparent`, `CanUseSpriteAtlas=True`, `Cull Off`,
-  `Lighting Off`, `ZWrite Off`, premultiplied `Blend One OneMinusSrcAlpha`,
-  `UnitySprites.cginc` sampling/flip/pixel-snap. A shader sampling
-  `_MainTex` is not automatically SpriteRenderer-compatible — test atlas,
-  flip, renderer colour, masks, sorting, batching, scene preview.
-- Never quietly switch one effect to `Blend SrcAlpha OneMinusSrcAlpha`;
-  premultiplied vs not changes edge colours under tint/fade/dissolve.
-  Multiply by final alpha once, after flash/recolour/dissolve; check
-  semi-transparent pixels on black and white (fringe = alpha applied
-  twice or never).
-- Main sprite pass stays unlit; painted shading/palette/corruption marks
-  live in the sprite or a mask channel, not surface shaders or realtime
-  2D lights. Avoid GrabPass/depth-texture/projector tricks for ordinary
-  sprite effects.
-- One shared "uber-sprite" material; per-renderer values (flash, dissolve,
-  palette index, phase seed, outline colour, telegraph progress) via a
-  cached `MaterialPropertyBlock` — in Built-in RP this avoids the material
-  copy and batching break of `Renderer.material`. Never animate
-  `renderer.material` for flash/fade/dissolve. Cache `Shader.PropertyToID`s;
-  update only changed/animating values; reset block values on pool return.
-  This advice is Built-in-specific — re-check before any SRP move.
-- Keywords: numeric properties for per-actor state; `shader_feature_local`
-  only for genuinely absent material features; `multi_compile` reserved
-  for engine states (fog/instancing/pixel-snap/external alpha). Count
-  variants multiplicatively before adding one. Runtime state goes in
-  properties, not runtime keyword toggles. Keep fog out unless art
-  direction demands it. Warm up combat variants at load/sanctuary entry —
-  first ultimate/telegraph must not pay compile hitch at 120 FPS. Audit
-  Always Included Shaders on every addition.
-- Atlas-safe sampling: `_MainTex_TexelSize` is the atlas page, not the
-  sprite. Outline/edge shaders need the sprite UV rect (property block or
-  padded dedicated texture) and clamped neighbour samples; atlas padding
-  ≥ largest sampling radius. Point filtering/no compression for pixel
-  sprites; if mipmaps on, test outline/palette bleed at smallest zoom.
-  Prefer baked 1px outline when it never changes; shader outline only for
-  runtime colour/width/visibility. Fake glow with additive sprite/baked
-  halo before HDR bloom; cap additive area + sorting (20 overlapping
-  halos = fill-rate and readability failure).
-- Vertex displacement (jelly/sway/squash/bob) moves neither GameObject,
-  sorting pivot, collider nor bounds: expand bounds or use custom quad,
-  expect dynamic-batching loss (`DisableBatching` is a deliberate trade),
-  anchor the foot pivot (displacement grows with height), quantise to
-  whole art pixels to avoid crawling edges, never communicate gameplay
-  position via shader offset.
-- Shader time: `_Time` is scaled — hitstop freezes pulses/dissolves using
-  it. Decide per effect: telegraph fill = simulation time; menu/sanctuary
-  shimmer = unscaled (one global `_EclipsiaUnscaledTime` per frame, not
-  per material); hit flash readable during hitstop without extending the
-  danger window. Phase-seed repeated effects (vertex colour/block) so
-  identical enemies don't pulse in unison. Gameplay timing never derives
-  from shader time.
-- Ground telegraph shader: flat dimetric quad/sprite on a ground layer
-  below actors, shape authored in normalised local space. Three parts —
-  exact boundary (whole warning), progress fill (completes on active
-  tick), lock pulse (tracking stops). Boundary matches true hit area even
-  if fill is inset; hard/one-pixel edge; never colour alone (shape +
-  motion + pattern + sound + pose). Cancel removes/collapses it on the
-  cancel tick. Test on brightest/darkest floors, under actors, min zoom.
-- Occlusion: sorting groups/cutaway/fade-the-occluder before depth
-  textures. Fade via property block, restore smoothly, keep ground
-  shadow/foot marker visible; test overlapping occluders + telegraph +
-  additive VFX (transparent sorting traps).
-- Fullscreen: at most one combined `OnRenderImage` pass (grade/vignette/
-  damage tint). No default bloom/DoF/motion-blur/chromatic aberration at
-  120 FPS; LDR framebuffer unless a measured effect needs HDR; damage
-  vignette brief/edge-weighted/capped so it never hides telegraph edges;
-  fullscreen flash area+frequency cap + reduced-flash option. Profile on
-  device at real resolution — editor GPU time is not evidence.
-- Data textures (noise/mask/ramp/palette): sRGB off, Clamp wrap, deliberate
-  Point/Bilinear. Dissolve noise in sprite-local space, not world/atlas.
-  Palette swap on authored indices/mask channel, never nearest-RGB
-  matching. A mask channel only if the art pipeline keeps it consistent
-  across every direction/frame.
+- Start from the sprite contract: `TEXTURE`/`UV` sampling, `COLOR`
+  tint in/out, atlas-safe UVs. Test atlas, flip, modulate, masks,
+  Y-sort/z_index, batching and editor preview for every shader.
+- Alpha discipline: multiply by final alpha once, after
+  flash/recolour/dissolve; check semi-transparent pixels on black and
+  white (fringe = alpha applied twice or never). Never quietly change
+  blend mode (`render_mode blend_mix` vs `blend_add`/`blend_premul_alpha`)
+  on one effect — edge colours under tint/fade/dissolve change with it.
+- Main sprite pass stays unlit; painted shading/palette/corruption
+  marks live in the sprite or a mask channel, not realtime 2D lights.
+  Avoid screen-reading (`hint_screen_texture`) tricks for ordinary
+  sprite effects; they break batching and cost fill.
+- One shared material per effect family; per-actor values (flash,
+  dissolve, palette index, phase seed, outline colour, telegraph
+  progress) via shader instance uniforms where the pinned build
+  supports them, else a duplicated material with a named owner —
+  never mutate a shared material for one actor. Update only changed
+  values; reset on pool return.
+- Compile cost: warm combat shaders/materials at load/sanctuary entry
+  (instantiate pooled effects once behind the loading screen) — first
+  ultimate/telegraph must not pay compile hitch at 120 FPS. Count
+  shader variants before adding one; runtime state goes in uniforms,
+  not new shader permutations.
+- Atlas-safe sampling: outline/edge shaders need the sprite UV rect
+  and clamped neighbour samples; atlas padding ≥ largest sampling
+  radius. Nearest filtering, lossless import for pixel sprites; test
+  outline/palette bleed at smallest zoom. Prefer baked 1px outline
+  when it never changes; shader outline only for runtime
+  colour/width/visibility. Fake glow with additive sprite/baked halo
+  before post bloom; cap additive area + sorting.
+- Vertex displacement (jelly/sway/squash/bob) moves neither node,
+  sorting pivot, collider nor culling rect: expand the custom AABB /
+  `visibility_rect`, anchor the foot pivot, quantise to whole art
+  pixels, never communicate gameplay position via shader offset.
+- Shader time: `TIME` follows engine time scale — hitstop freezes
+  pulses/dissolves using it. Decide per effect: telegraph fill =
+  simulation time passed as a uniform; menu/sanctuary shimmer =
+  unscaled time uniform; hit flash readable during hitstop without
+  extending the danger window. Phase-seed repeated effects so
+  identical enemies don't pulse in unison. Gameplay timing never
+  derives from shader time.
+- Ground telegraph shader: flat dimetric quad/sprite on a ground
+  layer below actors, shape authored in normalised local space. Three
+  parts — exact boundary (whole warning), progress fill (completes on
+  active tick), lock pulse (tracking stops). Boundary matches true
+  hit area even if fill is inset; hard/one-pixel edge; never colour
+  alone (shape + motion + pattern + sound + pose). Cancel removes it
+  on the cancel tick. Test on brightest/darkest floors, under actors,
+  min zoom.
+- Occlusion: Y-sort/z bands, cutaway or fade-the-occluder before
+  depth tricks. Fade via uniform, restore smoothly, keep ground
+  shadow/foot marker visible; test overlapping occluders + telegraph
+  + additive VFX.
+- Fullscreen: at most one combined grade/vignette/damage-tint pass
+  (`CanvasLayer` + shader). No default bloom/DoF/motion-blur/
+  chromatic aberration at 120 FPS; damage vignette brief/edge-
+  weighted/capped so it never hides telegraph edges; fullscreen flash
+  area+frequency cap + reduced-flash option. Profile on device at
+  real resolution — editor GPU time is not evidence.
+- Data textures (noise/mask/ramp/palette): linear (non-sRGB) import,
+  clamp repeat, deliberate nearest/linear filtering. Dissolve noise
+  in sprite-local space, not world/atlas. Palette swap on authored
+  indices/mask channel, never nearest-RGB matching.
 
 ## VFX timing and layers
 
@@ -156,7 +152,7 @@ Neonyne approves a migration ticket.
 Headline: demo ships with zero remote collection by default (local logs +
 Play Android vitals). Any server later = vendor-neutral schema to an
 endpoint we control or self-hosted privacy analytics; reject
-Firebase/GameAnalytics/Unity-Analytics-style SDKs (identifier collection +
+Firebase/GameAnalytics-style analytics SDKs (identifier collection +
 lock-in outweigh free tiers). No ads/IAP metrics (ARPDAU/LTV/funnels).
 
 - Collect only to answer a named question with owner + action threshold;
@@ -212,50 +208,49 @@ lock-in outweigh free tiers). No ads/IAP metrics (ARPDAU/LTV/funnels).
   quit persist and send next launch. Server rejects unknown schema,
   oversized batches, unbounded props; rate-limit without storing IPs.
 
-## Crash reporting — Unity Android
+## Crash reporting — Blazium Android
 
-- Four failure classes: managed C# exceptions
-  (`logMessageReceivedThreaded` + unobserved-task/AppDomain; de-dupe by
-  signature to a counter; unhandled exceptions usually don't kill the
-  process — still defects), native IL2CPP/engine/plugin crashes (need
-  native handler or Play vitals; C# hooks can't see them), ANR/hangs
-  (async loads, responsive loading screen, vitals ANR clusters),
-  OOM/unclean exits (session marker cleared on clean quit; survivor =
-  unclean-exit event, enriched via `ApplicationExitInfo` on Android 11+;
-  ignore force-stop/self-exit).
-- Report contents minimum + scrubbed: exception type + normalised top
-  frames (no addresses/instance IDs/player values), build/version code,
-  Unity version, Android API, device class, RAM bucket, GPU family,
-  scene/area/chapter enum, active-play seconds, bounded breadcrumb ring
-  (~30–50 enum actions). No dialogue text, player names, user-data paths,
-  default screenshots, tokens. Crash consent separate from telemetry;
-  off = on-device log the player may share manually.
-- Symbolication per release, non-negotiable: archive per `version_code`
-  — git commit, Unity version, `symbols.zip` (Debugging level private,
-  symbol-table level to Play), R8 `mapping.txt` if minified, IL2CPP line
-  mapping. Symbols can't be recreated from a stripped build; missing
-  archive = pipeline P0. Upload to Play and crash backend before rollout,
-  verify upload logs. Upload token only in CI/build config, never in
-  player/public repo; client endpoint rate-limited + payload-capped.
-  Prove per release train on internal build: forced managed exception,
-  native crash, hang — each arrives symbolicated; Play vitals cluster
-  readable.
-- Backend stance: Sentry Unity SDK (MIT) is the right client shape
-  (native Android needs IL2CPP, offline caching, symbol upload); full
-  self-hosted Sentry server is too heavy and hosted Sentry is paid SaaS —
-  both rejected. Sentry-protocol self-hosted alternatives (e.g. GlitchTip
-  MIT) need a spike proving native-minidump symbolication depth before
-  being named the backend. Play Android vitals always on as zero-SDK
-  baseline (Play installs sharing diagnostics only — a floor, not truth;
+- Four failure classes: GDScript runtime errors (engine log/error
+  handling in QA builds; de-dupe by signature to a counter; a script
+  error that doesn't kill the process is still a defect), native
+  engine/plugin crashes (need native handler or Play vitals; script
+  hooks can't see them), ANR/hangs (async loads, responsive loading
+  screen, vitals ANR clusters), OOM/unclean exits (session marker
+  cleared on clean quit; survivor = unclean-exit event, enriched via
+  `ApplicationExitInfo` on Android 11+; ignore force-stop/self-exit).
+- Report contents minimum + scrubbed: error type + normalised top
+  frames (no addresses/instance IDs/player values), build/version
+  code, pinned Blazium version, Android API, device class, RAM
+  bucket, GPU family, scene/area/chapter enum, active-play seconds,
+  bounded breadcrumb ring (~30–50 enum actions). No dialogue text,
+  player names, user-data paths, default screenshots, tokens. Crash
+  consent separate from telemetry; off = on-device log the player may
+  share manually.
+- Symbolication per release, non-negotiable: archive per
+  `version_code` — git commit, pinned Blazium editor+template
+  versions, native symbols for the exact export, R8 `mapping.txt` if
+  minified. Symbols can't be recreated from a stripped build; missing
+  archive = pipeline P0. Upload to Play and crash backend before
+  rollout, verify upload logs. Upload token only in CI/build config,
+  never in player/public repo; client endpoint rate-limited +
+  payload-capped. Prove per release train on internal build: forced
+  script error, native crash, hang — each arrives symbolicated; Play
+  vitals cluster readable.
+- Backend stance: no paid SaaS and no heavy self-hosted server by
+  default; any Sentry-protocol alternative needs a spike proving
+  native-minidump symbolication depth for a Blazium export before
+  being named the backend, plus a tool-evaluation ticket. Play
+  Android vitals always on as zero-SDK baseline (a floor, not truth;
   re-check thresholds in Play Console before quoting).
-- Triage by normalised signature; rank by affected consented sessions +
-  crash-free impact per build, not raw count. Record first/last-seen
-  build, device/API/GPU clustering, symbols present. Startup/save-
-  corrupting = stop rollout; single-GPU native cluster = device
-  investigation; ANR rise after content = synchronous loads first; OOM =
-  memory budget. Fix → new version code → signature absent over stated
-  window with adequate n before "resolved"; tiny-sample silence is
-  unresolved. Raw reports ≤90 days, then signature aggregates only.
+- Triage by normalised signature; rank by affected consented
+  sessions + crash-free impact per build, not raw count. Record
+  first/last-seen build, device/API/GPU clustering, symbols present.
+  Startup/save-corrupting = stop rollout; single-GPU native cluster
+  = device investigation; ANR rise after content = synchronous loads
+  first; OOM = memory budget. Fix → new version code → signature
+  absent over stated window with adequate n before "resolved";
+  tiny-sample silence is unresolved. Raw reports ≤90 days, then
+  signature aggregates only.
 
 ## Cloud save — offline-first, no backend assumed
 
@@ -349,9 +344,10 @@ go. No own backend, no UGS/PlayFab/Firebase default (metered lock-in).
 
 ## Controller / gamepad
 
-- Bind abstract `<Gamepad>`, not product layouts. Android is a matrix
-  (Xbox One supported; PS4 from Android 10, PS5 from 12; Xbox 360 not in
-  checked Unity table); generic HID pads may appear as joystick — support
+- Bind InputMap actions, not product layouts (`Input.get_connected_joypads`,
+  joypad button/axis events). Android is a matrix (Xbox One supported;
+  PS4 from Android 10, PS5 from 12); generic HID pads may appear as
+  joystick — support
   explicitly or show "unsupported controller", never half-work scrambled.
   Vendor drivers vary per phone: test Xbox-family, PlayStation-family,
   generic Bluetooth, USB-C wired, disconnect/reconnect mid-combat.
@@ -372,9 +368,9 @@ go. No own backend, no UGS/PlayFab/Firebase default (metered lock-in).
   higher (~0.25) so drift doesn't steal soft-auto-aim; flick biases/
   switches target, release returns to soft-aim rule. Dash uses move
   input first, aim/facing only when move neutral.
-- Deadzones: Unity defaults inner 0.125 / outer 0.925 / button press 0.5
-  (release 75%) are the baseline. One radial stage only (built-in stick
-  processor + binding processor = double deadzone, numb feel); radial
+- Deadzones: inner 0.125 / outer 0.925 / button press 0.5 (release 75%)
+  are the starting baseline, set per InputMap action. One radial stage
+  only (action deadzone + code deadzone = double deadzone, numb feel); radial
   not per-axis (square dead region snaps diagonals); rescale remaining
   travel to 0–1 after inner removal. Settings: inner 0.00–0.40 step
   0.01, outer 0.85–1.00, per-stick/trigger sensitivity 0.50–1.50×
@@ -385,10 +381,9 @@ go. No own backend, no UGS/PlayFab/Firebase default (metered lock-in).
   Connecting a pad doesn't hide touch UI; first button press does, stick
   needs >~0.35 for two sampled frames (drift-proof); touch press switches
   back immediately. Unpairing can cancel actions/lose release callbacks —
-  test held dash/skill/attack across switches. On-screen controls create
-  a virtual `Gamepad`: never infer physical pad from `Gamepad.current`
-  alone; distinguish physical vs virtual devices; isolated on-screen
-  actions where needed. Disconnect mid-play: zero movement, cancel held
+  test held dash/skill/attack across switches. On-screen controls are
+  Control nodes feeding the same InputMap actions, never a fake joypad;
+  never infer a physical pad from touch state. Disconnect mid-play: zero movement, cancel held
   states, touch UI back within a frame, non-blocking notice, auto-pause
   only if combat active; reconnect needs fresh deliberate press. Menus
   stay usable by both methods.
@@ -407,7 +402,7 @@ go. No own backend, no UGS/PlayFab/Firebase default (metered lock-in).
   Kenney Input Prompts (CC0, incl. 16×16 pixel set) is a viable free
   source — restyle to Eclipsia UI, check dark + light screens; trademark/
   certification of button symbols is a separate check. Never colour alone.
-- Menus: `Navigate` Vector2 PassThrough + `Submit`/`Cancel`; D-pad and
+- Menus: `ui_*` navigation actions + `Submit`/`Cancel`; D-pad and
   left stick both navigate. Explicit first-selected element per screen,
   visible focus through scrolling, predictable back — no selection =
   gamepad soft-lock. Repeat ~0.35 s delay / ~0.12 s interval starting

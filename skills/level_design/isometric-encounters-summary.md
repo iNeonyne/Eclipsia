@@ -1,5 +1,14 @@
 # Isometric and encounter/dungeon summary (level_design)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 > Moved verbatim from `level_design/SKILL.md` in the 2026-12-26 skills refactor (selective loading). Content preserved; this file is the canonical detail, SKILL.md keeps the stub.
 
 ## Isometric specifics (2026-12-26 selective merge)
@@ -21,7 +30,7 @@ corners, bounded search, smoothing only with foot-radius
 sweep, grid path guides steering not replaces it; map layers
 ground/transition/objects/walkable/height separate, stable
 tile IDs, versioned+validated, scene stays source of truth.
-No router/Godot/Canvas/ComfyUI.
+No router/Canvas/ComfyUI.
 
 ## Encounters/dungeons additions (2026-12-26)
 Detail: eclipsia_game_dev/encounters-balance-merge.md. Encounter

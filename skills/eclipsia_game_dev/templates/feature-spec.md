@@ -15,7 +15,7 @@ exclusive species territory, reveal discipline.
 
 ## Data and persistence
 Authoring source, runtime owner, stable IDs, persisted slice, validation,
-migration. Mutable runtime state never in shared ScriptableObjects.
+migration. Mutable runtime state never in shared Resources.
 
 ## Presentation & dependencies
 Animation/VFX/audio/UI/accessibility; scenes, systems, assets, approved

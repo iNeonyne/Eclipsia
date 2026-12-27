@@ -1,5 +1,14 @@
 # Final gap merge D — story/workflow/QA/release/marketing/localization (2026-12-26)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, real gaps only. Audit verdict: story/writing
 (`eclipsia_game_dev/lore-writing.md`, ~6.1k words: consequence
 chains, voice cards, quest/env/codex, dark-fantasy, pacing/
@@ -59,8 +68,8 @@ RTL/per-script fonts, +30–40% expansion, automated checker
   the least. CJK is shorter in characters but needs height/
   point size, not width.
 - **Grammar lives in the message:** plurals/gender/select
-  branches inside the localized message (Unity Localization
-  Smart Strings), never `if count == 1` in code; test plural
+  branches inside the localized message (Blazium translation
+  plural forms / formatted strings), never `if count == 1` in code; test plural
   strings at 0/1/2/3/5/11/21/100 per shipped locale. Where an
   inserted name cannot agree grammatically, use a
   topic-comment shape ("Picked up: {item}") instead of a

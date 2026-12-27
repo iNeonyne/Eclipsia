@@ -1,24 +1,33 @@
 # 2D skills sweep — gaps only (2026-12-26)
 
-> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
+> **256 PPU (2026-12-26/27, supersedes any PPU48/128 statement below):** new world-space art at 256 PPU; 48/128 PPU assets are legacy migration inputs only. See `pixel-rig-spec.md`.
 
 All useful 2D areas re-checked against existing merges (pixel deep,
 character, isometric, vegetation, VFX deep, UI batch-3, atmosphere,
-batch-1 shaders, model/pixel, level design). Only non-duplicate gaps
-below. Own wording; licences/credits in THIRD_PARTY.md. No install,
-router, scripts, URP migration, or canon change. Built-in RP,
-isometric dimetric, PPU48, authored frames stand.
+batch-1 shaders, level design). Only non-duplicate gaps below. Own
+wording; licences/credits in THIRD_PARTY.md. No install, router,
+scripts, renderer migration, or canon change. Compatibility
+renderer, isometric dimetric, 256 PPU, authored frames stand.
 
 ## Contents
 - Parallax (isometric adaptation)
-- 2D lighting without URP / normal maps / long shadows
-- Sprite Masks
+- 2D lighting without realtime lights / normal maps / long shadows
+- Clipping / masks
 - Animation state machines (authored frames)
 - Sprite-sheet audit / trim contract
 - 2D physics joints, effectors, trigger occupancy
-- Vector/Inkscape + pixel fonts + TMP discipline
+- Vector/Inkscape + pixel fonts discipline
 - UI-kit state/density/stretch proof
-- Tiled pipeline / RuleTile advanced / dual-grid Wang
+- TileMapLayer pipeline / terrains / dual-grid Wang
 - Mockup-first tileset extraction / semantic catalog / seam scoring
 - Isometric spec validation / elevation data
 - Rejected / already covered
@@ -39,9 +48,10 @@ isometric dimetric, PPU48, authored frames stand.
 - Proof: coverage at camera clamp bounds + zoom steps + 4 diagonal
   directions; measure ratios/haze on a capture, not by eye alone.
 
-## 2D lighting without URP / normal maps / long shadows
-- No Light2D/ShadowCaster2D/Renderer2DData (URP-only). Built-in
-  route: baked shading default; fake lights only where they earn it.
+## 2D lighting without realtime lights / normal maps / long shadows
+- No realtime `PointLight2D`/`DirectionalLight2D` default (Compatibility
+  cost + pixel-art banding): baked shading default; fake lights only
+  where they earn it. Any light adoption needs device proof.
 - Fake point lights as shader uniforms (capped count per scene,
   recorded in ticket), distance falloff, quantized 3–5 lighting
   bands so pixel art never turns smooth/plastic.
@@ -57,43 +67,43 @@ isometric dimetric, PPU48, authored frames stand.
   shadow never moves collision/sorting truth. Budget: no full-screen
   additive overdraw; static environment stays baked.
 
-## Sprite Masks
-- SpriteMask = binary stencil from opaque pixels (Alpha Cutoff),
-  target opts in via maskInteraction VisibleInside/OutsideMask;
-  Custom Range limits to sorting layer/order window — design the
-  range per use so UI/VFX/unrelated bands never clip.
+## Clipping / masks
+- Blazium route: `CanvasItem.clip_children_mode` on a parent node,
+  `Polygon2D`/shader alpha-cutoff masks, or `BackBufferCopy` only
+  with device proof. Design the clip per use so UI/VFX/unrelated
+  bands never clip; verify Y-sort/z behaviour in an Android build,
+  not editor only.
 - Eclipsia uses: foreground cutaway around Elyra (complement to
   occluder fade), corruption pool/light-cone clipping, water edge,
   doorway reveal, transition wipe.
-- No soft feather from mask alone — feather is authored in the
-  clipped art or a second fade. SpriteMask ≠ _MaskTex secondary
-  mask map; never confuse in tickets.
-- Verify batching/stencil + ranges in Android build, not editor only.
+- No soft feather from a hard mask alone — feather is authored in
+  the clipped art or a second fade.
 
 ## Animation state machines (authored frames)
-- Blend trees/skeletal/IK/root-motion exclusions stand. If blend
-  tree ever revisited: sprite blend plays highest-weight clip (no
-  frame interpolation), quantize params to sector vectors, centre
-  idle loses last-facing, transition duration 0.
-- AnimatorOverrideController for enemy/NPC variants sharing one
-  topology; exit times in normalized time or differing clip lengths
-  silently break transitions.
-- Any State = true interrupts only (hit-stun/death/knockdown) with
-  Interruption Source + Transition Offset deliberate; routine flow
-  through Any State makes priority unreadable. Sub-state machines
-  group 16-dir locomotion vs skill states.
-- Write Defaults: one project-wide setting, uniform per layer;
-  mixed = stale part-sprite/visibility across states (pose
-  corruption). Test with part swaps before locking choice.
-- StateMachineBehaviour: presentation enter/exit cleanup only
-  (audio/VFX/overlay), never combat timing; verify field sharing
-  with two actors before storing per-actor state on it.
-- Animator culling for off-screen ambience (CullCompletely /
-  CullUpdateTransforms), never Elyra/combat actors; needs a Renderer
-  under the Animator or it silently does nothing; proof = update
-  cost ∝ visible actors. Delete zero-weight layers.
-- Update Mode (Normal/Animate Physics/Unscaled Time) chosen per
-  actor class against hitstop/pause policy, not timescale accident.
+- Blend trees/skeletal/IK/root-motion exclusions stand. Authored
+  frames play via `SpriteFrames`/`AnimatedSprite2D`; timed or
+  multi-track sequences via `AnimationPlayer`; `AnimationTree` only
+  where state blending earns its complexity over a GDScript state
+  machine.
+- Enemy/NPC variants sharing one topology reuse the same
+  `SpriteFrames` structure with swapped textures; differing clip
+  lengths must not silently break transition timing — exit conditions
+  in ticks/seconds, tested per variant.
+- True interrupts only (hit-stun/death/knockdown) bypass normal flow;
+  routine flow through an any-state path makes priority unreadable.
+  Group 16-dir locomotion vs skill states explicitly.
+- One project-wide reset policy for part-sprite visibility/pose on
+  state entry; mixed policy = stale part-sprite across states (pose
+  corruption). Test with part swaps before locking.
+- State enter/exit hooks: presentation cleanup only (audio/VFX/
+  overlay), never combat timing; per-actor state lives on the actor,
+  never on a shared state resource.
+- Off-screen ambience animation pauses (`AnimatedSprite2D` processing
+  off / `VisibleOnScreenNotifier2D`), never Elyra/combat actors;
+  proof = update cost ∝ visible actors.
+- Animation advance mode (idle vs physics callback, time-scale
+  behaviour) chosen per actor class against hitstop/pause policy,
+  not by accident.
 
 ## Sprite-sheet audit / trim contract
 - Three-way audit with exit code: declared frames vs metadata
@@ -135,24 +145,23 @@ isometric dimetric, PPU48, authored frames stand.
 
 ## 2D physics joints, effectors, trigger occupancy
 - Joints = articulated-prop exception only (banner, lift chain,
-  tendril), never cast: Hinge (pivot/limits/motor), Distance
-  max-only (chain/rope), Spring (frequency/damping), Slider
-  (lift/piston), Fixed (glue until break), Target (drag),
-  Friction/Relative (damping/offset). Breakable = finite Break
-  Force/Torque; Infinity default never breaks. Anchor vs connected
-  anchor local space; Enable Collision deliberate; null connected
-  body = fixed to world.
-- Effectors ambient only: Area (wind/current), Point (attract/
-  repel), Used By Effector flag on collider; never combat truth.
-  Platform/Surface/Buoyancy rejected (platformer/water, no use).
+  tendril), never cast: `PinJoint2D` (pivot/limits/motor),
+  `DampedSpringJoint2D` (chain/rope/spring), `GrooveJoint2D`
+  (lift/piston slider). Breakable = explicit break threshold in code;
+  default never breaks. Anchor local space and collision-between-
+  bodies deliberate; no connected body = fixed to world.
+- Area forces ambient only: `Area2D` gravity/damping overrides
+  (wind/current); never combat truth. Platformer/water effectors
+  rejected (no use).
 - Trigger occupancy: disabling/destroying/deactivating either
   collider inside a trigger fires NO exit event — enter/exit pairs
   stick on. Record overlaps, reconcile per physics tick, clear on
   disable, count per actor not per collider (foot-box+hitbox =
   multiple enters). Hits sanctuary/telegraph/pickup zones, pooled
-  enemies. Verify behaviour in Unity 6000.3 before relying on it.
+  enemies. Verify behaviour in the pinned Blazium build (Area2D
+  body/area entered-exited signals) before relying on it.
 
-## Vector/Inkscape + pixel fonts + TMP discipline
+## Vector/Inkscape + pixel fonts discipline
 - Headless Inkscape: CLI actions for text-to-path, booleans,
   simplify, trace, layer/object export, batch PNG/SVG, render
   verify. Pin Inkscape version; action names vary by version.
@@ -165,10 +174,9 @@ isometric dimetric, PPU48, authored frames stand.
 - Constructed display face: spec before drawing, control glyphs
   (n o H O) approved first, derivation chains, spacing before
   kerning, coverage gate, proof sheet, rights recorded.
-- TMP: static primary + bounded dynamic fallbacks, clear dynamic
-  data on build, padding-to-sampling ratio consistent, material
-  presets over duplicated font assets, no AutoSize on live counters.
-  Pixel roles choose bitmap/raster explicitly — SDF advice never
+- Fonts in Blazium: `FontFile`/`LabelSettings` with explicit sizes
+  per role, bounded fallbacks, no auto-shrink on live counters.
+  Pixel roles choose bitmap/raster explicitly — MSDF advice never
   applied blindly to pixel fonts.
 
 ## UI-kit state/density/stretch proof
@@ -187,32 +195,23 @@ isometric dimetric, PPU48, authored frames stand.
   measured from captured glyph/background; colour-blind simulation;
   verdicts cite evidence. Sizes/safe areas = current test device, not 1080p desk.
 
-## Tiled pipeline / RuleTile advanced / dual-grid Wang
-- Canonical: **Tiled authoring is the map source of truth, Unity
-  Tilemap is the imported runtime representation**
-  (`isometric-merge.md` Map data). Rework pipeline stands: Tiled maps. Layers: tile/object/group/
-  image; logic in custom properties on tiles/objects, never magic
-  tile IDs; dedicated invisible collision layer; external tilesets.
-- Terrain sets: Corner (16) vs Edge (16) vs Mixed (up to 256;
-  47-blob = reduced Mixed). Iso terrain brush needs tileset
-  Orientation + Grid Width/Height set. Tile transformations
-  (flip/rotate, prefer-untransformed) cut painted variants — but
-  never flip asymmetric authored art (Elyra rule generalises).
-- Automapping input→output rules; beware legacy regions trap.
-  GID flip bits, tileoffset, objectalignment, tilerendersize,
-  animated/collision tile editors, object templates/custom types
-  recorded in map spec before use.
-- SuperTiled2Unity (MIT) is a candidate importer only: ScriptedImporter
-  .tmx→prefab, atlas grouping+padding vs iso seams, custom
-  properties → import logic. Adoption needs PPU48/dimetric proof
-  ticket + Neonyne go; until then no silent source-of-truth switch.
-- Unity IsometricRuleTile specifics only as generated/imported
-  runtime data under the Tiled source of truth (never a parallel
-  hand-authored map):
-  m_RuleTransform mirror/rotate instead of variant painting;
-  don't-care = neighbour omitted, NOT NotThis (red-X trap); rule
-  order + default sprite; verify by readback (rule count, exactly
-  one sprite per rule); palette Grid cellLayout/cellSize readback.
+## TileMapLayer pipeline / terrains / dual-grid Wang
+- Canonical: **Blazium `TileMapLayer` + `TileSet` is the map source
+  of truth** (`isometric-merge.md` Map data): isometric tile shape,
+  terrains, physics/navigation/custom-data layers, Y-sort, `set_cell`
+  generation. Tiled/TMX is greybox/reference only (importer gated by
+  tool ticket); logic lives in TileSet custom data / scene metadata,
+  never magic tile IDs; dedicated invisible collision/navigation
+  layers.
+- Terrain sets: corner/edge/mixed peering bits (47-blob = reduced
+  mixed) authored as TileSet terrains with `terrain_set`/`terrain`
+  and peering-bit masks; verify by readback (terrain count, peering
+  bits, exactly one tile per rule) after any editor/tool edit.
+  Tile flips/alternatives cut painted variants — but never flip
+  asymmetric authored art (Elyra rule generalises).
+- Automapping-style generation is GDScript over `set_cell` with
+  recorded rules; generated cells are regenerable from seed/rules,
+  never hand-edited inside generated output.
 - Dual-grid corner-Wang for overlays (paths/shore/corruption edge
   over 47-tile base): data grid vs half-cell-offset display grid,
   16 corner tiles, only 4 display cells update per corner change,
@@ -249,9 +248,9 @@ isometric dimetric, PPU48, authored frames stand.
   + stairs-only terrace transitions already locked.
 
 ## Rejected / already covered
-URP 2D lighting wholesale, DOTS, Godot/Phaser/RPG-Maker formats,
-paid generation (fal/RetroDiffusion/Layer/SpriteCook), TexturePacker
-paid route, skeletal/IK/Sprite Library, platformer effectors,
+Realtime-lighting wholesale, Phaser/RPG-Maker formats, paid
+generation (fal/RetroDiffusion/Layer/SpriteCook), TexturePacker
+paid route, skeletal/IK, platformer effectors,
 multi-camera parallax default, MCP/editor-control machinery,
 scripts/installs from any source. Already covered and not repeated:
 camera follow, sorting/foot-box, palette/cluster/dither, vegetation,

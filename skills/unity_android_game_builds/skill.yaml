@@ -1,7 +1,0 @@
-name: "unity_android_game_builds"
-title: "Unity Android Game Builds"
-description: "Unity Android packaging/proof: early throwaway build, freeze, Gradle/signing/IL2CPP fixes, two-version updater test, device FPS/thermal, truthful status. Use for 'make the APK', packaging failed, demo ready. Not ticket process or level design. Triggers: install APK, licence expired, keystore, signing, updater, delta update, thermal, FPS proof."
-include_in_prompt: true
-skill_improvement:
-  managed: true
-  status: active

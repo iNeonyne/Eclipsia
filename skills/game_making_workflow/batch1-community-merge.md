@@ -1,5 +1,14 @@
 # Batch 1 community merge (2026-12-26) — trailer production, community/Discord, devlog/social
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, gaps only beyond `publishing-store-merge.md` (GitHub
 storefront, trailer truthfulness/gameplay-first-3–5s/real captures, key
 art, 10-second test, press kit, per-release checklist — not repeated).
@@ -33,8 +42,8 @@ No posting/publishing without Neonyne's explicit go per post/channel.
 - Pixel-art capture: native resolution, nearest-neighbour/integer
   scaling, sprites checked on dark battlefield and light backgrounds,
   vertical cut keeps Elyra/shards/enemies/HUD readable without smoothing.
-  Unity Recorder is editor-only — device footage still needed for
-  performance claims. Free stack: OBS/FFmpeg/Kdenlive; avoid tools with
+  Editor capture is not device footage — device footage still needed
+  for performance claims. Free stack: OBS/FFmpeg/Kdenlive; avoid tools with
   company-licence limits when a free equivalent exists.
 - Audio gate: game's own music/SFX preferred; rights documented for any
   external track; temp music removed before export; intelligible muted,

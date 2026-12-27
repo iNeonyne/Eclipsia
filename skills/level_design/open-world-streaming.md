@@ -1,5 +1,14 @@
 # Wide-linear areas: invisible streaming detail (technical only)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 > Moved verbatim from `level_design/SKILL.md` in the 2026-12-26 skills refactor (selective loading). Content preserved; this file is the canonical detail, SKILL.md keeps the stub.
 
 ## Story-linear areas, invisible streaming
@@ -8,9 +17,8 @@ Neonyne direction 2026-12-26 (gdd §29): Eclipsia is story-linear
 with optional branches, not open world. Within a wide-linear
 chapter area, cells exist only as a loading unit; they must not
 create open-world scope or let branches skip the story spine. Distilled own
-wording from Nice-Wolf unity-level-design (MIT), jammyfu
-world-streaming (MIT) and Godot open-world concepts (LGPL-3.0,
-concepts only, Godot specifics stripped) — THIRD_PARTY.md.
+wording from upstream level-design/world-streaming skills
+(provenance in THIRD_PARTY.md; engine specifics stripped).
 
 - **Cell = load unit, never a room.** Partition each region into
   spatial cells sized from measured traversal: a cell crossing at
@@ -41,10 +49,11 @@ concepts only, Godot specifics stripped) — THIRD_PARTY.md.
   shared atlases/materials. Stale requests (fast travel, death,
   direction reversal) are cancelled/invalidated by epoch, never
   activated late.
-- **Unity route:** persistent base scene (player, camera, HUD,
-  managers) + Addressables additive cell scenes, async load/
-  unload, handles released on eviction. No synchronous scene
-  loads in traversal, no loading screen inside a region.
+- **Blazium route:** persistent base scene (player, `Camera2D`,
+  HUD `CanvasLayer`, autoload managers) + cell scenes/resources via
+  threaded `ResourceLoader` (PCK packs where profiling proves need),
+  async load/unload, references released on eviction. No synchronous
+  scene loads in traversal, no loading screen inside a region.
   Fast travel/death: prepare and validate destination cell
   first, keep source recoverable until commit, hard-cut camera.
 - **Failure is visible, not silent:** if residency cannot keep

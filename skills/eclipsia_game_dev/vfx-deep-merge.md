@@ -4,7 +4,7 @@
 
 Own wording, gaps only beyond `design-specs.md` VFX section and
 `batch1-tech-merge.md` (timing/layers/shader contract). Sources/licences
-in `THIRD_PARTY.md`. Built-in RP, 256 PPU for new world-space sprite art, 120 FPS render / 60 Hz sim.
+in `THIRD_PARTY.md`. Compatibility renderer, 256 PPU for new world-space sprite art, 120 FPS render / 60 Hz sim.
 No building, no canon change. Colour language already fixed in
 design-specs is not repeated; this file adds identity, production and
 budget discipline per effect family.
@@ -20,7 +20,7 @@ budget discipline per effect family.
 - [Telegraphs deep](#telegraphs-deep)
 - [Weather and ambient particles](#weather-and-ambient-particles)
 - [Boss VFX](#boss-vfx)
-- [Performance budgets, Built-in RP](#performance-budgets-built-in-rp)
+- [Performance budgets, Compatibility renderer](#performance-budgets-compatibility-renderer)
 - [Verification](#verification)
 
 ## Effect registry
@@ -184,8 +184,8 @@ Beyond batch1 ground-shader contract:
   density scales down in combat, at low quality tier, and whenever
   telegraphs are active; it never scales up over a boss arena.
 - Particles spawn in a camera-relative box, wrap/recycle, no
-  per-particle C# update; one ParticleSystem (Shuriken) per weather
-  type, pooled across areas. VFX Graph is not adopted (Built-in RP,
+  per-particle GDScript update; one GPUParticles2D/CPUParticles2D per
+  weather type, pooled across areas. No VFX-graph addon is adopted (Compatibility renderer,
   compute variance on Android) without a migration ticket.
 - Weather never changes telegraph contrast below the checked floor:
   verify worst-weather screenshot per region before shipping a state.
@@ -208,7 +208,7 @@ Beyond batch1 ground-shader contract:
   markers) are telegraphs with boss timing rules, budgeted at
   worst-case overlap with adds.
 
-## Performance budgets, Built-in RP
+## Performance budgets, Compatibility renderer
 
 Measure fill, not counts. Full-screen equivalent (FSE) = transparent
 area drawn ÷ screen area at peak frame, counted with overlap.

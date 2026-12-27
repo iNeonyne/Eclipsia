@@ -1,5 +1,14 @@
 # Eclipsia production authority: `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` defines the current pure 2D art direction. This file is the supplemental pixel-craft technique reference and must not be used to reintroduce 3D workflows, new PPU tiers, or palette changes.
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 # 2D pixel design — deep selective merge (2026-12-26)
 
 > **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
@@ -288,5 +297,5 @@ held. The classic principles, translated:
   stay optional editors under existing tool rules, recipes and
   palette files remain the source of truth.
 - 16x16/32x32 tiny-sprite contracts, side-view/platformer
-  assumptions, RPG Maker/Godot sheet formats (already rejected).
+  assumptions, RPG Maker sheet formats (already rejected).
 - Named-artist/game imitation as a style target.

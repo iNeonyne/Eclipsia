@@ -33,7 +33,7 @@ a manifest row is not integrated, and a row without a spec is untracked.
 | Kind / variant (base, corrupted, directional set) + supersedes ID | |
 | Source file + export preset/version; content hash of the export | |
 | Import settings (PPU, filter, compression, atlas/page, padding) | |
-| Size on disk + in build; Addressables group / build inclusion | |
+| Size on disk + in build; PCK pack / export inclusion | |
 | Dependencies (materials, atlases, audio, other assets) | |
 | Licence/provenance + reviewer verdict + verified-in build/revision | |
 Hash or GUID changing without a spec change is a review flag, not a

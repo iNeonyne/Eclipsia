@@ -8,7 +8,8 @@ description: Run Eclipsia studio — coordinator + 5 leads (Ground, Combat/VFX, 
 ## Contract
 - **Purpose:** run Eclipsia as a looping multi-agent studio until the current chapter/milestone is truly ready.
 - **Activation:** Start Studio, coordinator/lead/subagent work, cycle digests, studio status/ETA.
-- **Required inputs:** Neonyne's latest direction, roadmap doc 06, board state, canon.
+- **Required inputs:** Neonyne's latest direction, roadmap doc 06 (STATE digest is the board of record — briefs point there, never to a separate board), canon §33.
+- **Engine:** Blazium Engine (MIT Godot 4.8-base fork) + GDScript only (Neonyne 2026-12-27, superseding canon §33 Godot choice). Unity/Godot trees are reference only; no gate evidence from them. Headless CLI route — JustAMCP/remote/ACP/Hub/store modules off unless a ticket adopts them. Pin Blazium 0.9.149 editor + matching Blazium templates (never Godot templates; 0.9.83–0.9.142 Android launch trap); Gate 0/Gate 2 proof re-earned in Blazium.
 - **Procedure:** coordinator + 5 leads loop cycles (below); makers never self-QC.
 - **Constraints:** publish/APK-send/spend need Neonyne go; writers may change canon/story (record + report); delete allowed only hash/reference-verified duplicates/replaced/stale in scope.
 - **Expected outputs:** one digest per cycle, truthful roster/ETA, ping on stop/finish.
@@ -23,10 +24,10 @@ One Start = **6 full agents**: coordinator + 5 leads, each lead spawning its own
 | Agent | Queue | Skills named in brief |
 |---|---|---|
 | Coordinator | Q-0/Q-1, integration, gate verdict, digest/ETA/roster | eclipsia-autonomous-studio + game_making_workflow |
-| Ground/Level lead | Q-2 ground, Q-8 West-opening | level_design + eclipsia_game_dev |
-| Combat/VFX lead | Q-3/Q-9 telegraphs, Q-5 VFX, ultimate | eclipsia_game_dev + game_making_workflow |
-| Cast/Audio/UI lead | Q-4 cast, Q-6 audio/UI | eclipsia_game_dev (art/audio/UI detail) |
-| Performance/Release/Docs lead | Q-10–Q-12, Q-14, docs/roadmap | eclipsia_game_dev (perf) + unity_android_game_builds |
+| Ground/Level lead | Q-2 ground (TileMapLayer/TileSet terrains, Y-sort, foot-box collision), Q-8 West-opening | level_design + eclipsia_game_dev |
+| Combat/VFX lead | Q-3/Q-9 telegraphs, Q-5 VFX, ultimate (GDScript, Autowork fixtures) | eclipsia_game_dev + game_making_workflow |
+| Cast/Audio/UI lead | Q-4 cast (SpriteFrames/AnimatedSprite2D), Q-6 audio/UI (Control/CanvasLayer, AudioStreamInteractive) | eclipsia_game_dev (art/audio/UI detail) |
+| Performance/Release/Docs lead | Q-10 Blazium import compression, Q-11 residency, Q-12 resource/scene streaming, Q-14 save corpus, headless import/Autowork/export proof ladder, docs/roadmap | eclipsia_game_dev (perf) + blazium_android_game_builds |
 | Writer lead | side quests, dialogue, canon/story revisions | eclipsia_game_dev (canon/lore) + game_making_workflow (story team) |
 
 All 21 roles map under a lead (continuity editor under Writer; benchmark/research under coordinator); no role ownerless or idle without a named reason. Writer/continuity are separate agents: writer drafts, continuity QC checks canon/voice/knowledge states.
@@ -37,6 +38,16 @@ All 21 roles map under a lead (continuity editor under Writer; benchmark/researc
 - **Roster every report:** every subagent listed grouped by lead — maker vs independent QC, ticket, status, task, elapsed. Counter derives from the roster; a count without the list is not status.
 - **Ping Neonyne in chat once** if the studio stops for any reason or the chapter finishes, with reason + exact state. Blocker banner only when something truly needs Neonyne.
 - After each cycle digest, refresh roadmap mirror + Eclipsia Docs Space.
+
+## Speed rules (Cycle 3–5 evidence, 2026-12-27)
+Bottlenecks measured: cycles 5–8 min but prep-only; leads at depth 2 cannot spawn, so coordinator serially spawns QC; validator defects repeat (tautological/hardcoded/mutation-blind); integration deferred to cycle end; roster/heartbeat overhead.
+1. **Flat dispatch:** main chat spawns coordinator + 5 leads as top-level (depth 1) agents in parallel, not nested under coordinator — leads then spawn own maker/QC (depth 2). Coordinator integrates/digests, does not serially spawn QC. Fallback if nested: batch-spawn all QC in one parallel block the moment maker packs land.
+2. **Batch QC:** one QC agent per lead pack, all QC spawned same turn; QC brief = rerun validator + 3 mutations + patch-apply check, verdict only.
+3. **Validator template mandatory:** `../game_making_workflow/templates/validator.py` — parse source (never hardcode expected geometry/values), mutation self-test must fail, read-only. Pack without template compliance = auto FAIL-prep, no QC time wasted.
+4. **Integrate same cycle:** any pack PASS-prep integrates immediately in dependency order by coordinator/integrator while other leads continue; never wait for all 5. Headless truth-ladder proof (STATIC→AUTOTEST→IMPORTED→RUNTIME; BUILT/DEVICE at their gates, per `blazium_android_game_builds`) runs once per cycle on the integrated Blazium project tree, not per pack; a lower rung never substitutes for a higher one.
+5. **Ticket sizing:** one defect list = one maker pass ≤1 cycle; split packs >3 defects. Reuse prior pack (copy-forward + delta), never rebuild from scratch; benchmark results cached in pack README, re-benchmark only on new question.
+6. **Reporting diet:** roster/ETA snapshot at cycle start, mid (only if changed), digest — max 3/cycle; activity one line per lead slice. Heartbeat 20–30 min only if silent.
+7. **No prep-only cycles:** every cycle must integrate ≥1 PASS pack or name the exact blocker; two prep-only cycles in a row = escalate ticket split/re-scope.
 
 ## Default: plan and execute, do not stop at a plan
 
@@ -59,7 +70,7 @@ For substantial tasks, run the complete workflow: discover → plan → independ
 2. Plan: create dependency-aware tickets with player-facing goals, acceptance, owner, files in/out, risk, rollback and proof.
 3. Challenge: independent planner reviews missing acceptance, hidden dependencies, canon conflicts, scope creep and verification gaps.
 4. Execute: start every dependency-ready in-scope task, parallelising disjoint work.
-5. Test: run focused tests first, then integrated validators/builds. Visual and level tasks require internal evidence captures (real Unity captures at the exact revision, stored locally for QC; progress screenshots to Neonyne stay off unless he asks); performance claims require real-device evidence when specified — the game targets most mobiles and Neonyne's current phone is only the optimisation/test target. NOT RUN is never PASS: any required check that did not run downgrades the overall verdict and is named.
+5. Test: run focused tests first, then integrated validators/builds. Visual and level tasks require internal evidence captures (real Blazium captures at the exact revision, stored locally for QC; progress screenshots to Neonyne stay off unless he asks); performance claims require real-device evidence when specified — the game targets most mobiles and Neonyne's current phone is only the optimisation/test target. NOT RUN is never PASS: any required check that did not run downgrades the overall verdict and is named.
 6. Review: independent reviewer checks the frozen revision against ticket acceptance, domain skills and project invariants.
 7. Repair: route findings back to the maker; fix, rerun affected tests and re-review. If progress stalls, diagnose and split/reassign rather than looping blindly.
 8. Integrate: one integrator merges reviewed work, resolves conflicts and verifies the integrated revision matches the reviewed revision.
@@ -72,7 +83,7 @@ Inspect the affected experience, not merely the requested object. Consider:
 - World/level: regional silhouette, landforms/watersheds, natural ground/ecotones, roads, water, vegetation ecology, settlement footprints/districts, architecture variety, landmarks, verticality, POIs, route clarity, traversal dead space, encounter rhythm, camera, collision, sorting, seams and repetition.
 - Pixel art: silhouette, value grouping, palette, 256 PPU consistency, texture scale, material readability, animation consistency, tile repetition and phone-scale readability.
 - Gameplay: input, combat clarity, enemy counterplay, cooldown/resource feedback, progression, encounter pacing and save/load integrity.
-- Engineering: architecture, coupling, memory/allocations, Addressables, Android lifecycle, thermal stability, build reproducibility and crash handling.
+- Engineering: architecture, coupling, memory/allocations, Blazium resource/scene streaming + import compression, Android lifecycle, thermal stability, build reproducibility and crash handling.
 - Experience: HUD, onboarding, accessibility, touch targets, text, audio and narrative continuity.
 - Production: tool/skill gaps, repetitive manual work, slow tests, duplicated docs/assets, licences, dependency health and review rework.
 
@@ -82,7 +93,7 @@ Rank no more than three actionable improvements per cycle with evidence, expecte
 
 ## Local delivery and owner gates
 
-- Muse works only in the local Eclipsia application/project and local Git working copy. Local source, assets, commits, tests and progress are authoritative.
+- Muse works only in the local Blazium project (path as the port ticket leaves it) and local Git working copy; Unity/Godot trees are read-only reference. Local source, assets, commits, tests and progress are authoritative.
 - Ordinary development must not fetch from, push to, or create PRs on GitHub. Do not treat GitHub as the working directory.
 - After a major milestone is complete and Neonyne gives the owner-go at the mirror prompt (typing the exact milestone id; anything else aborts), use `tools/muse/mirror-milestone.sh` to run final local validation (NOT RUN is never PASS), secret scans, mirror the source snapshot and tag, and — only when an APK is included — attach it plus SHA-256 checksum to an unpublished draft release. The APK is optional (`--no-apk` for source/docs milestones, never force an APK build to mirror); an included APK's signing certificate must match the pinned release-cert SHA-256 with debug certificates rejected, and a partial mirror must be resumable without force-push or tag reuse.
 - Never force-push or publish the draft/release without a separate explicit release go.

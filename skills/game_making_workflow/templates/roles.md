@@ -141,7 +141,7 @@ fixes return to owning team, re-verified on new frozen revision.
 
 ## Release team
 Builder: packaging proof + frozen build + changelog (method:
-`unity_android_game_builds`). Security: secret/licence/permissions/
+`blazium_android_game_builds`). Security: secret/licence/permissions/
 signing scan, clear or block. Device: real-device install/FPS/
 thermal/touch numbers. Publisher: packet prepared, never sent
 without Neonyne's explicit go per channel/version.

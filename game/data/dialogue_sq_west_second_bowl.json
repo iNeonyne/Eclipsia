@@ -1,0 +1,513 @@
+{
+ "schema_version": 1,
+ "kind": "side_quest_dialogue",
+ "chapter": 1,
+ "play_window": "ch1",
+ "text_only": true,
+ "status": "candidate",
+ "quest_id": "sq_west_second_bowl",
+ "title_accept": "Alba's Pot",
+ "title_complete": "The Second Bowl",
+ "source": "cycle6-writer/side/01-second-bowl-polished.md (verbatim)",
+ "opens_after_flags": [
+  "flag_first_meal_done",
+  "flag_region_west_open"
+ ],
+ "speakers": {
+  "elyra": "Elyra",
+  "alba": "Sister Alba",
+  "repairer": "Millow Repairer",
+  "trader": "Ford Trader"
+ },
+ "new_speakers_ledger": "2/2 (Millow Repairer, ford Trader; unnamed, quest-scene only, no bark arc)",
+ "state_schema": {
+  "state": [
+   "not_offered",
+   "offered",
+   "active",
+   "abandoned",
+   "complete"
+  ],
+  "objective_index": "0-4",
+  "delivered_millow": "bool",
+  "delivered_ford": "bool",
+  "cart_home": "bool",
+  "pot": [
+   "kitchen",
+   "carried",
+   "returned"
+  ],
+  "completion_flag": "state_sq_west_second_bowl_complete"
+ },
+ "reward_rule": "knowledge + world change only; granted once on complete scene end",
+ "sequences": [
+  {
+   "id": "sq_second_bowl_offer",
+   "trigger": "second_bowl_offer",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_offer_01",
+     "speaker": "alba",
+     "text": "Hands cold again, child? Sit a moment."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_02",
+     "speaker": "elyra",
+     "text": "I ate here. I remember."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_03",
+     "speaker": "alba",
+     "text": "Good. Then carry this pot for me."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_04",
+     "speaker": "alba",
+     "text": "Cart's stuck at the ford again."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_05",
+     "speaker": "alba",
+     "text": "Millow repairers miss supper. Trader too."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_06",
+     "speaker": "alba",
+     "text": "Road's rough past the stones, child."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_07",
+     "speaker": "alba",
+     "text": "You cross it easier than I can."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_08",
+     "speaker": "elyra",
+     "text": "Two bowls. Then we push the cart home."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_offer_09",
+     "speaker": "alba",
+     "text": "That's it. Mind the pot stays level."
+    },
+    {
+     "id": "sq_second_bowl_offer_choice",
+     "type": "choice",
+     "options": [
+      {
+       "id": "dlg_sq_west_second_bowl_choice_accept",
+       "speaker": "elyra",
+       "text": "I will carry it.",
+       "next": "dlg_sq_west_second_bowl_accept_01",
+       "sets": {
+        "quest_state": "active",
+        "objective_index": 0
+       }
+      },
+      {
+       "id": "dlg_sq_west_second_bowl_choice_defer",
+       "speaker": "elyra",
+       "text": "Not yet.",
+       "next": "dlg_sq_west_second_bowl_defer_01",
+       "sets": {
+        "quest_state": "offered"
+       }
+      }
+     ]
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_accept_01",
+     "speaker": "alba",
+     "text": "Knew you would. Pot's by the fire.",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_defer_01",
+     "speaker": "alba",
+     "text": "Soup keeps, child. So does the asking."
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_progress",
+   "trigger": "second_bowl_progress",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_reoffer_01",
+     "speaker": "alba",
+     "text": "Pot's still warm, child. Two doors waiting.",
+     "when": "offered, talk again",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_00a",
+     "speaker": "alba",
+     "text": "Level, child. Soup first, questions after.",
+     "when": "active, no delivery, pot carried",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_00b",
+     "speaker": "alba",
+     "text": "Pot's by the fire when you're ready.",
+     "when": "active, no delivery, pot in kitchen",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_01a",
+     "speaker": "alba",
+     "text": "One door fed. One still waiting, child.",
+     "when": "one delivery done",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_01b",
+     "speaker": "elyra",
+     "text": "The pot is lighter. I will finish.",
+     "when": "one delivery done, reply",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_02a",
+     "speaker": "alba",
+     "text": "Both fed. Cart next, if the wheel held.",
+     "when": "both done, cart not home",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_prog_03a",
+     "speaker": "alba",
+     "text": "Table's set, child. Your bowl too.",
+     "when": "cart home, not yet sat",
+     "next": "__end__"
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_millow",
+   "trigger": "second_bowl_millow_delivery",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_millow_01",
+     "speaker": "repairer",
+     "text": "Mind the step. Hinge is new."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_millow_02",
+     "speaker": "elyra",
+     "text": "Alba sent soup. It is still warm."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_millow_03",
+     "speaker": "repairer",
+     "text": "Alba remembers everyone. Come in, then."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_millow_04",
+     "speaker": "repairer",
+     "text": "Bowl first. Names after, if you like."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_millow_05",
+     "speaker": "elyra",
+     "text": "Elyra. Alba sent me to two doors."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_millow_06",
+     "speaker": "repairer",
+     "text": "Wheel again. Eating first, with that one."
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_ford",
+   "trigger": "second_bowl_ford_delivery",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_ford_01",
+     "speaker": "trader",
+     "text": "Cart's stuck, friend. Ford's shallow, though."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_ford_02",
+     "speaker": "elyra",
+     "text": "Alba sent soup. For you."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_ford_03",
+     "speaker": "trader",
+     "text": "Then Alba's road is never shut. Sit."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_ford_04",
+     "speaker": "elyra",
+     "text": "The cart. Can it move tonight?"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_ford_05",
+     "speaker": "trader",
+     "text": "Eating first. Wheel after. Then we push."
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_cart",
+   "trigger": "second_bowl_cart_push",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_cart_01",
+     "speaker": "trader",
+     "text": "Shoulder here. Slow over the stones.",
+     "when": "push begins"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_cart_02",
+     "speaker": "elyra",
+     "text": "It is heavy. That seems correct.",
+     "when": "halfway, optional"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_cart_03",
+     "speaker": "trader",
+     "text": "There. Alba's wall, Alba's table.",
+     "when": "cart parks"
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_complete",
+   "trigger": "second_bowl_complete",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_done_01",
+     "speaker": "alba",
+     "text": "Sit, child. Yours is the full one."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_done_02",
+     "speaker": "repairer",
+     "text": "Hinge held. So did the soup."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_done_03",
+     "speaker": "trader",
+     "text": "Road's open when the table is."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_done_04",
+     "speaker": "elyra",
+     "text": "I carried it. Now I am eating it."
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_done_05",
+     "speaker": "alba",
+     "text": "That's supper, child. Eat while it's warm."
+    }
+   ]
+  },
+  {
+   "id": "sq_second_bowl_abandon_reaccept",
+   "trigger": "second_bowl_abandon_reaccept",
+   "lines": [
+    {
+     "id": "dlg_sq_west_second_bowl_abandon_00",
+     "speaker": "alba",
+     "text": "Soup keeps, child. So does the invitation.",
+     "when": "abandoned, no delivery",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_abandon_01",
+     "speaker": "alba",
+     "text": "One door remembers you. Other can wait.",
+     "when": "abandoned, one delivery",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_abandon_02",
+     "speaker": "alba",
+     "text": "Fed is fed. Cart will keep, child.",
+     "when": "abandoned, both done",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_reaccept_00",
+     "speaker": "alba",
+     "text": "Pot's warm again. Two doors, child.",
+     "when": "re-accept, no delivery",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_reaccept_01",
+     "speaker": "alba",
+     "text": "Fresh pot. One door still waiting.",
+     "when": "re-accept, one delivery",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_reaccept_02",
+     "speaker": "alba",
+     "text": "Just the cart now. Shoulder ready?",
+     "when": "re-accept, both done",
+     "next": "__end__"
+    },
+    {
+     "id": "dlg_sq_west_second_bowl_reaccept_03",
+     "speaker": "alba",
+     "text": "Table never got cleared, child. Sit.",
+     "when": "re-accept, cart home",
+     "next": "__end__"
+    }
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "index": 0,
+   "id": "obj_sq_west_second_bowl_00_pot",
+   "text": "Take Alba's pot.",
+   "done_when": "Interact; `pot=carried`, dash off; dropping/leaving returns pot to kitchen, never deletes it"
+  },
+  {
+   "index": 1,
+   "id": "obj_sq_west_second_bowl_01_millow",
+   "text": "Carry a bowl to the repairers at Millow.",
+   "done_when": "Door interact carrying pot, play §4.3; `delivered_millow`"
+  },
+  {
+   "index": 2,
+   "id": "obj_sq_west_second_bowl_02_ford",
+   "text": "Carry a bowl to the trader at the ford.",
+   "done_when": "Camp interact carrying pot, play §4.4; `delivered_ford`"
+  },
+  {
+   "index": 3,
+   "id": "obj_sq_west_second_bowl_03_cart",
+   "text": "Push the cart back to Briarford.",
+   "done_when": "Both deliveries done; push interact, escort pace, no timer/fail, remnants do not target cart; `cart_home`"
+  },
+  {
+   "index": 4,
+   "id": "obj_sq_west_second_bowl_04_sit",
+   "text": "Sit and eat.",
+   "done_when": "Interact with set place, §4.6 scene (skippable after first viewing); `state=complete` + reward"
+  }
+ ],
+ "barks": [
+  {
+   "id": "bark_sq_west_second_bowl_alba_pre_01",
+   "speaker": "alba",
+   "gate": "Alba, after-meal, before offer, ch1",
+   "text": "Knock twice, child. Kettle's on."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_pre_02",
+   "speaker": "alba",
+   "gate": "Alba, after-meal, before offer, ch1",
+   "text": "Kettle's on, child. Sit if the road let you."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_active_01",
+   "speaker": "alba",
+   "gate": "Alba, state=active, ch1",
+   "text": "Level pot, warm doors. That's all."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_active_02",
+   "speaker": "alba",
+   "gate": "Alba, state=active, ch1",
+   "text": "Cart rolls back when it is fed, child."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_return",
+   "speaker": "alba",
+   "gate": "Alba, active/abandoned, return within ch1",
+   "text": "Road kept you, child. Soup kept too."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_post_01",
+   "speaker": "alba",
+   "gate": "Alba, complete, at table, ch1 play only",
+   "text": "Table's set for whoever's road-worn."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_alba_post_02",
+   "speaker": "alba",
+   "gate": "Alba, complete, at table, ch1 play only",
+   "text": "Bowl's washed, child. It stays where hands find it."
+  },
+  {
+   "id": "bark_sq_west_second_bowl_elyra_pot",
+   "speaker": "elyra",
+   "gate": "Elyra, idle, pot=carried, rare, ch1",
+   "text": "Warm. Heavy. Do not spill it."
+  }
+ ],
+ "journal": [
+  {
+   "id": "jrnl_sq_west_second_bowl_title_accept",
+   "speaker": "elyra",
+   "written_when": "accept",
+   "text": "Alba's Pot"
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_title_complete",
+   "speaker": "elyra",
+   "written_when": "complete",
+   "text": "The Second Bowl"
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_accept",
+   "speaker": "elyra",
+   "written_when": "accept",
+   "text": "Alba asked me to carry soup to two doors. The cart is stuck. I said yes."
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_millow",
+   "speaker": "elyra",
+   "written_when": "Millow delivery",
+   "text": "The repairers opened the door as I reached it. Bowl first, they said. Names after. I gave mine."
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_ford",
+   "speaker": "elyra",
+   "written_when": "ford delivery",
+   "text": "The trader made room on the log first. Then eating. The wheel could wait."
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_cart",
+   "speaker": "elyra",
+   "written_when": "cart home",
+   "text": "We pushed the cart to Briarford. Nobody hurried. It arrived anyway."
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_abandon",
+   "speaker": "elyra",
+   "written_when": "abandon",
+   "text": "I put the pot down. The pot is back in Alba's kitchen."
+  },
+  {
+   "id": "jrnl_sq_west_second_bowl_complete",
+   "speaker": "elyra",
+   "written_when": "complete",
+   "text": "Alba fed me before she knew whether I would stay. I carried food to two doors. The pot was heavy. That seemed correct."
+  }
+ ],
+ "reward": [
+  {
+   "id": "rwd_sq_west_second_bowl_codex_title",
+   "kind": "codex `codex_west_alba_soup` title",
+   "text": "Alba's Soup — Kitchen Note"
+  },
+  {
+   "id": "rwd_sq_west_second_bowl_codex_body",
+   "kind": "codex body",
+   "text": "Bread, herbs, water, patience. Alba measures nothing. Names fill the margins. No sermon in it."
+  },
+  {
+   "id": "rwd_sq_west_second_bowl_world",
+   "kind": "world-change toast",
+   "text": "The shared table stays set outside Alba's kitchen."
+  }
+ ]
+}

@@ -1,38 +1,47 @@
 # Cutscene deep merge (2026-12-26)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, gaps only beyond `atmosphere-input-audio-merge.md` (control-loss
 ladder, shot list, 180-degree line, skip end-state, spline camera already
 there — not repeated). Existing rules win: isometric pixel sprites, no 3D
-models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
+models in game, Compatibility renderer, 120 FPS render / 60 Hz sim, text-only dialogue,
 **no voice acting; Chapter 1 dialogue authorised, later chapters no dialogue drafting until Neonyne resumes it**. Scenes are staged from the 12-chapter outline beats, not new lines.
 
-## Engine route: Timeline/Cinemachine decision gate
-- Cinemachine 3.1.8 is already in the project; Timeline
-  (`com.unity.timeline`) is **not** in `Packages/manifest.json`. Adding it is
-  a free official package but still needs its own ticket + Neonyne go, like
-  every package. Until then, do not write Timeline-dependent plans as fact.
+## Engine route: AnimationPlayer / code sequencer decision gate
+- Blazium native route only: `AnimationPlayer` (+ `AnimationTree`
+  where blending earns it) for authored multi-actor scenes, GDScript
+  sequencer for short beats. No cutscene plugin/addon without its own
+  tool-evaluation ticket + Neonyne go.
 - Choose per scene complexity, not by fashion:
-  - **Code sequencer** (coroutine/state list in C#): short boss reveals,
-    unlock stingers, sanctuary beats — few actors, code-owned state.
-  - **Timeline + Cinemachine** (if approved): long multi-actor scenes where
-    scrubbing/retiming in editor beats code edits; shot clips cut when
-    adjacent, blend when overlapped; Timeline overrides Brain priority and
-    hands control back to highest-priority gameplay camera on finish.
+  - **Code sequencer** (GDScript state list / `await` chain): short
+    boss reveals, unlock stingers, sanctuary beats — few actors,
+    code-owned state.
+  - **AnimationPlayer**: long multi-actor scenes where scrubbing/
+    retiming in the editor beats code edits; method-call tracks and
+    signals bridge to gameplay; camera moves are keyframed
+    `Camera2D` offset/zoom or a cutscene camera that hands control
+    back to the gameplay camera on finish.
   - Never both driving the same actor/camera in one scene.
-- Timeline authoring rules if adopted: Play On Awake off for triggered
-  scenes, Wrap Mode None (stopped event fires), one PlayableDirector per
-  scene instance with bindings checked at load (missing binding = fail loud
-  in QA, never silent frozen actor), track offsets = scene offsets so actors
-  start where gameplay left them, Activation track post-playback state set
-  explicitly per track (Active/Inactive/Revert), no scene-object references
-  baked into the shared Timeline asset (bindings live on the instance).
-- Signals are the bridge to gameplay (flags, spawns, quest steps): named
-  Signal assets, one receiver, handlers idempotent. State-changing signals
-  get Retroactive on (fire even if skipped past) + Emit Once; cosmetic
-  signals (dust, sting) Retroactive off so skip does not replay noise.
-- Verify package/API claims against installed versions (Unity 6000.3,
-  Cinemachine 3.x namespace `Unity.Cinemachine`, `CinemachineCamera` not
-  VirtualCamera) before writing code; 2.x examples are traps.
+- AnimationPlayer authoring rules: autoplay off for triggered scenes,
+  one player per scene instance with node paths checked at load
+  (missing path = fail loud in QA, never silent frozen actor), track
+  offsets = scene offsets so actors start where gameplay left them,
+  post-playback state set explicitly per track, no gameplay-state
+  references baked into the shared animation resource.
+- Signals are the bridge to gameplay (flags, spawns, quest steps):
+  named signals, one receiver, handlers idempotent. State-changing
+  signals fire even if skipped past (skip applies end-state);
+  cosmetic signals (dust, sting) do not replay noise on skip.
+- Verify API claims against the pinned Blazium version's docs before
+  writing code; examples from other engines/versions are traps.
 
 ## In-engine staging / blocking
 - Block before covering: mark floor positions (entrances, exits, playable
@@ -91,7 +100,7 @@ models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
   final state, never raw Stop mid-pose: actors at exit marks, doors/props
   final, retroactive state signals fired once, camera/HUD/input/grade/audio
   restored via the one restore path (existing rule).
-- Pause anywhere including cutscenes (existing): freezes sim, Timeline/
+- Pause anywhere including cutscenes (existing): freezes sim, AnimationPlayer/
   sequencer clock, audio ducking state; resume continues, never restarts.
   Backgrounding/call auto-pauses; on return, scene state intact, no
   double-fired signals.
@@ -113,11 +122,11 @@ models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
   cut, shake off (existing shake setting applies in scenes too).
 
 ## Camera (isometric cutscene specifics)
-- Shot cameras are CinemachineCameras at fixed isometric angle: vary
+- Shot cameras are Camera2D nodes at fixed isometric angle: vary
   distance/position/target, never orbit/roll/FOV tricks that break the
   dimetric read or pixel scale. Zoom = orthographic size change in steps
   that keep PPU readability; test sprite shimmer at each size.
-- Priority bands: gameplay follow lowest, scene shots above; Timeline shot
+- Priority bands: gameplay follow lowest, scene shots above; AnimationPlayer shot
   clips or sequencer priority swaps, one owner only. Blend times authored
   per cut (hard cut for shock/reveal, eased blend for travel), return blend
   to gameplay tested from every entry position (existing rule).
@@ -127,7 +136,7 @@ models in game, Built-in RP, 120 FPS render / 60 Hz sim, text-only dialogue,
   (existing rule) — check at shot extremes, not just centre.
 
 ## Audio sync
-- One clock owns the scene: sequencer/Timeline time drives text slots,
+- One clock owns the scene: sequencer/AnimationPlayer time drives text slots,
   stingers, ducking; music crossfades on bar lines into scene stem, back
   on exit (existing adaptive rules). No independent timers that drift.
 - Sync points authored as markers (impact, reveal, unlock) with audio

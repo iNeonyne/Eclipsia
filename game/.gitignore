@@ -1,15 +1,26 @@
-/[Ll]ibrary/
-/[Tt]emp/
-/[Oo]bj/
-/[Bb]uild/
-/[Bb]uilds/
-/[Ll]ogs/
-/[Uu]ser[Ss]ettings/
+# Godot 4
+.godot/
+*.tmp
+
+# Exported builds / packages (agents produce these; never commit binaries)
+build/
+exports/
 *.apk
 *.aab
-*.keystore
+*.pck
+*.zip
 
-# Unity Asset Store raw files: never redistribute in public repo
-*.unitypackage
-/AssetStorePackages/
-/Assets/ThirdParty/AssetStore/
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets / local signing material — never commit
+*.keystore
+*.jks
+.env
+.env.*
+
+# Multiuser Editor access list (local credentials, do not commit).
+.multiuser_access_list.json

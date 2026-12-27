@@ -1,5 +1,14 @@
 # Eclipsia design specs (detail)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Open with `muse.read` before level, VFX, combat, movement, skill-tree
 or crystal-upgrade tickets. Numbers are starting defaults to tune by
 playtest, within the canon guardrails in `canon-guardrails.md`.
@@ -50,8 +59,9 @@ everything scales, current test device 120 FPS render over 60 Hz combat simulati
   peak → sanctuary/reward valley → higher peak.
 - West slice first: awakening battlefield → ruined capital edge → sanctuary
   → corrupted pockets → first boss/memory. Density over size; no huge empty
-  continent. Persistent Unity scene + streamed chunk scenes/Addressables
-  or asset bundles, proximity loading with hysteresis/overlap seams,
+  continent. Persistent base scene + streamed cell scenes/resources
+  (threaded `ResourceLoader`, PCK packs where proven), proximity
+  loading with hysteresis/overlap seams,
   region/chapter/dungeon content packs only where profiling proves need.
   Natural barriers gate story unlocks; roads/shortcuts + sanctuary fast
   travel. Illustrated map reveals by exploration/fragments/landmarks;
@@ -79,8 +89,8 @@ everything scales, current test device 120 FPS render over 60 Hz combat simulati
   Failures are fixed or recorded as deliberate exceptions; spawn density
   and music intensity read the same table so build cannot drift from plan.
 - Isometric: dimetric 2:1, cell Y 0.5, 48 px per world unit (legacy
-  “48 PPU” scale wording). Foot-centre pivot, Unity sorting layers/order and
-  explicit depth bands; verify tile/prop/actor sorting on
+  legacy scale wording; new art 256 PPU). Foot-centre pivot, Y-sort +
+  explicit z depth bands; verify tile/prop/actor sorting on
   device. Canonical sorting-layer list lives in `isometric-merge.md`
   (Depth sorting and occlusion) — do not restate a second list here.
   Telegraphs above floor, never hidden under player VFX. Foreground
@@ -92,13 +102,13 @@ everything scales, current test device 120 FPS render over 60 Hz combat simulati
 
 Neonyne verdict: camera did not follow. Camera is a gate, not polish.
 
-- Use Cinemachine rig first for follow (already approved package);
-  bounds are a **manual view clamp** (below), never Cinemachine
-  Confiner2D — the greybox-proven centre-clamp formula is canonical.
+- Blazium `Camera2D` follow (position smoothing + drag margins as
+  starting point); bounds are a **manual view clamp** (below) via
+  camera limits — the greybox-proven centre-clamp formula is canonical.
   Camera on its own branch, never parented to Elyra
   (inherits bumps, fights interpolation).
-- Frame-rate-independent smoothing only: `1 - exp(-rate*dt)` or
-  `Vector3.SmoothDamp` in LateUpdate. Fixed `Lerp(pos,target,0.1)` per
+- Frame-rate-independent smoothing only: `1 - exp(-rate*dt)` in
+  `_process`. Fixed `lerp(pos,target,0.1)` per
   frame is banned — feel changes between 60/120 FPS. Follow the
   interpolated transform (60 Hz sim, 120 FPS render); follow after
   movement resolves, never before (one-frame lag/jitter).
@@ -108,7 +118,7 @@ Neonyne verdict: camera did not follow. Camera is a gate, not polish.
 - Manual clamp, clamp the view not the centre: centre limits = level
   rect shrunk by half-view at current zoom/aspect; centre on any axis
   where level is smaller than view. Never show outside level/black
-  past edge. No Confiner2D (see above).
+  past edge. No confiner plugin (see above).
 - Teleport/respawn/sanctuary return: hard-cut and reset smoothing
   state; a smoothed camera slingshotting across the map fails.
 - Shake is an additive offset applied last, after follow+lookahead+
@@ -384,8 +394,8 @@ Seeded dungeon arrangement/placement only; geometry stays handcrafted.
 
 - Own the randomness: a dedicated seeded PRNG passed explicitly to every
   chooser — no global generator, time or frame inputs. Ship our own small
-  PRNG (fixed integer arithmetic, e.g. 64-bit splitmix-style in C#
-  `ulong`) so seeds survive engine/runtime/library updates; pin first
+  PRNG (fixed integer arithmetic, e.g. 64-bit splitmix-style in
+  GDScript integers) so seeds survive engine/runtime updates; pin first
   outputs for a known seed in a test; bounded draws reject out-of-range
   values instead of biased modulo.
 - Child seeds per purpose (roguelike salvage, this only): stable-hash
@@ -421,19 +431,19 @@ sections there.
 ## Visual QA matrix, camera residuals, smallest experiment (top-shortlist/yuki001 fold 2026-12-26)
 
 - Visual QA capture: overlay HUD capture, popup coverage, settle
-  before shot, crop/colour/contrast probes, Roslyn traps, clone
-  batchmode Linux xvfb (llvmpipe layout only, never perf verdict).
+  before shot, crop/colour/contrast probes, headless Blazium
+  captures on Linux (layout only, never perf verdict).
   Capture matrix resolution/safe-area/accessibility; findings in
   BLOCKING table. Accessibility capture per ui-systems-specs
   (≥48dp, sp 100/200%, flash/motion reduction, auto-pause).
-- One CellToWorld centre mapping for tiles/anchors/telegraphs/
-  picking (GetCellCenterWorld trap); foot pivot, Sort Point=Pivot,
-  transparency axis, marker validation (detail isometric-merge).
-  Manual camera view clamp per area (never Confiner2D, Camera
-  follow above), sprite parallax, Impulse shake; pixel-perfect
-  extension needs device slow-pan test vs interpolation before adoption.
-  VFX ceilings, integer-snap particles, decal cap, juice-toggle test;
-  reject PixelLab/MCP/iOS, global timeScale hitstop.
+- One cell-centre mapping (`TileMapLayer.map_to_local`/`local_to_map`)
+  for tiles/anchors/telegraphs/picking; foot pivot, Y-sort, marker
+  validation (detail isometric-merge). Manual camera view clamp per
+  area (`Camera2D` limits, Camera follow above), sprite parallax,
+  trauma shake; pixel-snap needs device slow-pan test vs
+  interpolation before adoption. VFX ceilings, integer-snap
+  particles, decal cap, juice-toggle test; reject PixelLab/MCP/iOS,
+  global time-scale hitstop.
 - Design-review smallest experiment: every critique ends with smallest
   falsifiable prototype/playtest settling top finding (one greybox
   room, one encounter fixture, one blind diary run), pass/fail stated

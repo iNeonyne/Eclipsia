@@ -18,8 +18,8 @@ authority (doc/decision + canon label) they rest on.>
 | Layer | Command/action | Result | Evidence (path/output) |
 |---|---|---|---|
 | Static/editor | | | |
-| Unit/EditMode | | | |
-| PlayMode/headless | | | |
+| Autowork unit | | | |
+| Headless runtime | | | |
 | Manual/visual | | | |
 | Device/build | | | |
 

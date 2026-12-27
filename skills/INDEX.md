@@ -17,16 +17,16 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | VFX, telegraph look, element identity, weather look | `eclipsia_game_dev` | `vfx-deep-merge.md` |
 | HUD, UI, menus, tutorial, accessibility, save/input systems | `eclipsia_game_dev` | `ui-systems-specs.md` |
 | Music, SFX, soundtrack, adaptive audio | `eclipsia_game_dev` (+ `game_making_workflow` audio team) | `soundtrack-deep-merge.md`, `atmosphere-input-audio-merge.md`, `teams.md` audio section |
-| FPS, thermal, packages, Addressables, updater budget (Eclipsia) | `eclipsia_game_dev` | `performance-and-packages.md` |
-| device evidence, profiling, fuzz/property tests, app routing (gitleaks, inklecate, scrcpy, spright, astcenc, jsfxr, uv) | `eclipsia_game_dev` | `device-evidence-and-property-testing-merge.md` §3, `~/workspace/tools/APPS.md` |
-| Map, level, zone, arena, dungeon, greybox, blockout, bigger map | `level_design` (+ project skill) | SKILL.md pipeline; Eclipsia also `isometric-merge.md` |
+| FPS, thermal, packages, Blazium import compression (Q-10), resource/scene streaming (Q-12), updater budget (Eclipsia) | `eclipsia_game_dev` | `performance-and-packages.md` |
+| device evidence, profiling, fuzz/property tests, app routing (gitleaks, inklecate, scrcpy, spright, jsfxr, uv) | `eclipsia_game_dev` | `device-evidence-and-property-testing-merge.md` §3, `~/workspace/tools/APPS.md` |
+| Map, level, zone, arena, dungeon, greybox, blockout, bigger map, TileMapLayer, TileSet, terrains, Y-sort | `level_design` (+ project skill) | SKILL.md pipeline; Eclipsia also `isometric-merge.md` |
 | City, town, village, capital, settlement layout, urban districts, streets, gates, city scale | `level_design` + `eclipsia_game_dev` | `settlement-and-natural-world-design.md`, `world-region-production-system.md`, settlement template; canon guardrails first |
 | Natural world, region scale, terrain, watersheds, biomes, ecology, organic roads, regional morphology | `level_design` + `eclipsia_game_dev` | `world-region-production-system.md`, `settlement-and-natural-world-design.md`, region template; POI/streaming detail after macro layout |
 | Ground, grass, dirt, terrain tiles, transitions, ecotones, autotiling, road surface, plaza paving, fields, water edge, marsh, vegetation habitat, ground flat/checkerboard/rectangular patches | `level_design` + `eclipsia_game_dev` | `ground-terrain-design.md`, `templates/ground-terrain-brief.md`; settlement/region morphology first for new areas |
 | Flat, depth, height, stairs, terrace, parallax, shadows, clipping, sorting, camera not following, player lost | `level_design` | Depth/camera/collision section |
 | POI, point of interest, open world, streaming cells, chunk seam, dead time, route graph, settlement placement | `level_design` | `poi-placement-merge.md`, `open-world-gaps.md`, `open-world-streaming.md`; region/city morphology first for new areas |
 | Tickets, roadmap, milestones, gates, scope budget, cut list, split between agents, parallel, coordinator, keep working, review, playtest method, release gate, find/merge/dedupe/optimize skills, continuous improvement | `game_making_workflow` | SKILL.md §0–§5; dispatch `agent-orchestration.md`; roadmap `planning-roadmap-merge.md`; decisions `agent-decision-protocol.md` |
-| APK, Gradle, signing, keystore, Unity licence, IL2CPP, ARM64, install on the current test device, updater/delta, packaging failed, demo ready | `unity_android_game_builds` | SKILL.md; Eclipsia budgets in `performance-and-packages.md` |
+| APK, Blazium export, project.blazium, GDScript, Autowork, export_presets, headless import/run/export, signing, keystore, ARM64, install on the current test device, updater/delta, packaging failed, demo ready | `blazium_android_game_builds` | SKILL.md; Eclipsia budgets in `performance-and-packages.md` |
 | Skill architecture/routing/validation, refactor skills | `game_making_workflow` | `SKILLS_ARCHITECTURE.md`, `SKILL_ROUTING.md`, `skill-meta.md`, `validate_skills.py`, `validate_workflow_assets.py` |
 | Teams (art/code/level/story/audio/QA/release/improver), team roles, review lifecycle | `game_making_workflow` | `teams.md`, `art-team.md`, `review-lifecycle.md`, `templates/roles.md` |
 | Acceptance criteria and discipline-specific quality evidence | `game_making_workflow` + domain skill | `quality-gates.md`; domain skill owns exact technical thresholds |
@@ -34,11 +34,11 @@ domain). Canonical owners: full rule lives with its owner; others point.
 | Asset IDs, provenance, promotion to final, retirement, manifest | `game_making_workflow` + domain skill | `asset-lifecycle.md`, `templates/asset-manifest-entry.yaml`; domain skill owns asset-specific technical fields |
 | Agent research, choosing tools/approaches, evidence language, independent challenge | `game_making_workflow` | `agent-decision-protocol.md`, `agent-orchestration.md` |
 | Ideas/improvements for the other teams, retrospective, better way/tool, improvement ledger | `game_making_workflow` (improver team) | `teams.md` improver section, `continuous-improvement-merge.md` |
-| Colour script, set dressing, creature design, settlement layout, spatial audio, layered SFX, score review, Unity Test Framework, analyzer rules, perf regression, accessibility audit, Android lifecycle, Ink tunnels/threads/lists, licence map, APK checksum/SBOM, content advisory, eval calibration, premortem, post-mortem | `game_making_workflow` (owning team) + domain skill | `team-gaps-merge.md` owning-team section |
+| Colour script, set dressing, creature design, settlement layout, spatial audio, layered SFX, score review, Blazium/Autowork headless tests, analyzer rules, perf regression, accessibility audit, Android lifecycle, Ink tunnels/threads/lists, licence map, APK checksum/SBOM, content advisory, eval calibration, premortem, post-mortem | `game_making_workflow` (owning team) + domain skill | `team-gaps-merge.md` owning-team section |
 | Pixel/rig spec, scope budget (Eclipsia) | `eclipsia_game_dev` | `pixel-rig-spec.md`, `scope-budget.md` |
 | Open-world streaming/gaps detail | `level_design` | `open-world-streaming.md`, `open-world-gaps.md` |
 | Genshin / Silver Palace news | none of these | web search; label leaks unconfirmed |
-| Other game, no Eclipsia content | `game_making_workflow` / `level_design` / `unity_android_game_builds` as fits | never `eclipsia_game_dev` |
+| Other game, no Eclipsia content | `game_making_workflow` / `level_design` / `blazium_android_game_builds` as fits | never `eclipsia_game_dev` |
 
 ## Discovery rules for agents
 

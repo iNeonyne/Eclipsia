@@ -1,5 +1,14 @@
 # World-region and settlement production system
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 **Purpose:** a repeatable, agent-ready workflow for turning Eclipsia's canon and world map into natural wide-linear chapter regions (story spine + branches, gdd §29), believable settlements, city layouts and tested playable spaces.
 **Authority:** Eclipsia canon/specs win. This system owns the production order and deliverables; detailed rules remain in the linked domain documents.
 
@@ -160,7 +169,7 @@ Only after all applicable greybox gates pass:
 
 Do not treat a documentation gate, static validator or desktop capture as proof of in-engine visual quality or device performance.
 
-**Gate passes when:** assets are independently reviewed, integrated and validated in a real Unity scene, and platform evidence is recorded.
+**Gate passes when:** assets are independently reviewed, integrated and validated in a real Blazium scene (headless import/runtime + capture), and platform evidence is recorded.
 
 ## 3. Eclipsia application: recommended next map pass
 

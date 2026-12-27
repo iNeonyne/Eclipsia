@@ -1,5 +1,14 @@
 # Soundtrack / music deep gaps (2026-12-26 selective merge)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 Own wording, gaps only. Existing rules win: score-as-data stems/bar-line
 crossfade, region+Elyra+god motifs, seamless loop + tail wrap, phone check,
 stingers separate, silence valid (`atmosphere-input-audio-merge.md`); −18
@@ -133,7 +142,7 @@ plus Neonyne's ears decide.
 - Per adaptive cue: stems same length/tempo/start, named
   `cueid_stem_role.ogg` (pad/bass/lead/percussion/texture), plus full mix
   reference, cue-sheet row, plan file, loudness report. Stems start at
-  same scheduled dspTime, identical loop length (existing Unity rule);
+  same scheduled playback time, identical loop length;
   alignment re-checked after several loops in engine.
 - Stem count budgeted (decode/memory): default ≤5 per cue; extra stem
   needs justification in sheet. Inactive stems paused, not silent-playing.

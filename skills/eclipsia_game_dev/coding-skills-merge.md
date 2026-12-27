@@ -1,8 +1,17 @@
 # Coding skills selective merge (2026-12-26)
 
-Own wording, gaps only. Existing rules win: `unity-6000.3-notes.md`
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
+Own wording, gaps only. Existing rules win: `../blazium_android_game_builds/SKILL.md`
 (.meta/GUID, FormerlySerializedAs, statics/domain reload, Awaitable
-cancellation, ScriptableObject = config not runtime state),
+cancellation, Resource = config not runtime state),
 `game_making_workflow` (immutable review freeze, UNVERIFIABLE,
 mutation check, iteration budget), SKILL.md architecture checklist.
 **No DI container, no router/install, no game building from this merge.**
@@ -17,17 +26,17 @@ template on a consistent codebase. A second competing style is a defect
 even if the new style is "cleaner".
 
 Layer test for every new/changed system — name the layer in the ticket:
-- **Rules (pure C#):** combat math, cooldowns, scaling, quest/save
+- **Rules (pure GDScript, no scene tree):** combat math, cooldowns, scaling, quest/save
   logic. No `UnityEngine` types it does not need, no `Update`, no
-  scene lookups; testable in EditMode without booting a scene, and
+  scene lookups; testable in Autowork without booting a scene, and
   values match design docs (drift between doc number and code number
   is a finding, not a tuning choice).
-- **Presentation (MonoBehaviour):** reads rules state, drives sprites/
+- **Presentation (nodes/scenes):** reads rules state, drives sprites/
   UI/audio/camera. It never mutates health, cooldowns or save data
   directly; it sends intents and renders results.
-- **Data/infrastructure:** ScriptableObject/JSON definitions, save
-  files, Addressables, input actions. Definitions immutable at
-  runtime; runtime state in plain C# objects keyed by stable IDs.
+- **Data/infrastructure:** Resource (.tres)/JSON definitions, save
+  files, PCK packs, InputMap actions. Definitions immutable at
+  runtime; runtime state in plain GDScript objects keyed by stable IDs.
 
 Findings checklist (severity + file/symbol, per workflow review form):
 dependency direction (rules → presentation is a blocker), one
@@ -70,33 +79,36 @@ visualisation — foot box, collision shapes, sort keys, camera bounds
 drawn in a QA build — not guesswork from screenshots. A fix without
 a repro that now passes is UNVERIFIABLE, never done.
 
-## 3. Refactoring hazards (Unity-specific)
+## 3. Refactoring hazards (Blazium/GDScript-specific)
 
-Unity references live outside code: scenes/prefabs/assets point at
-scripts by GUID and fields by name, buttons/animation events call
-methods by string. Compiling clean proves almost nothing.
+Blazium references live outside code: scenes (`.tscn`) point at scripts
+and resources by path/UID, exported properties are stored by name in
+scene files, and signal connections may be stored in the scene.
+Headless parse/import clean proves almost nothing about wiring.
 
 Before any refactor: map first, edit second — responsibilities,
-serialized fields, string-wired callers (UnityEvents, animation
-events, SendMessage), prefab/scene usages, save-format fields.
-Characterization first: tests or a scripted route capturing current
-behaviour, including behaviour that looks wrong (flag it, do not
-silently "fix" it inside a refactor).
+`@export` fields, signal connections (code + scene-stored), scene/
+resource usages, save-format fields. Characterization first: Autowork
+tests or a scripted route capturing current behaviour, including
+behaviour that looks wrong (flag it, do not silently "fix" it inside a
+refactor).
 
 Rules:
 - Behaviour-preserving steps only; never mix refactor + behaviour
-  change in one revision. Each step compiles and passes its checks
-  alone; small checkpoint commits so a bad step reverts in one move.
-- Renamed serialized field → `[FormerlySerializedAs]` (already in
-  unity notes) **and** verify Inspector values survived on real
-  prefabs/scenes, not just defaults. Snapshot key Inspector values
-  before, compare after.
-- Renamed/moved script → move `.meta` with it, class name = file
-  name, then grep scenes/prefabs for missing-script GUIDs.
-- Renamed method → grep string callers first; a button wired by name
-  breaks silently.
-- Moving types between assemblies → check every referencing asmdef
-  and serialized type names in assets.
+  change in one revision. Each step passes headless parse/import +
+  Autowork alone; small checkpoint commits so a bad step reverts in
+  one move.
+- Renamed `@export` field → update every scene/resource storing it
+  (grep `.tscn`/`.tres`) **and** verify values survived on real
+  scenes, not just defaults. Snapshot key exported values before,
+  compare after.
+- Renamed/moved script → keep its `.uid` with it, run headless import
+  (editor scan) before other scripts reference its `class_name`, then
+  grep scenes for stale paths/UIDs.
+- Renamed signal/method → grep scene-stored connections and string
+  callers first; a connection wired by name breaks silently.
+- Moving types between folders/autoloads → check every referencing
+  scene, preload path and serialized type name in resources.
 - Name the smell and the technique (long method → extract, feature
   envy → move, shotgun surgery → consolidate) in the ticket; vague
   "cleanup" tickets are rejected. Gardener role ranks, implementer
@@ -115,7 +127,7 @@ complexity ceiling, and exceeding it needs evidence, not taste:
   No new interface unless a second implementation already exists.
 - **System** (combat, streaming, save): pure-rules core + presentation
   + data per §1, fixtures, stable IDs. This is Eclipsia's ceiling.
-- **Platform** (engine migration, DOTS/URP, DI container, new
+- **Platform** (engine migration, renderer change, DI container, new
   pipeline): never a side-effect of a feature ticket; own
   tool-evaluation ticket + Neonyne go.
 
@@ -130,58 +142,61 @@ tier was overshot; simplify before adding. Every new boundary
 states its reason (different change rate, testability, streaming
 unit); a boundary with no reason is removed.
 
-## 5. Unity anti-pattern checklist (run after every code edit)
+## 5. GDScript anti-pattern checklist (run after every code edit)
 
 Grep-able pass over changed files; each hit is fixed or carries a
-one-line justification comment. Severity: blocker in hot paths,
-major elsewhere.
+one-line justification comment. Severity: blocker in hot paths, major
+elsewhere.
 
-- Scene searches at runtime: `FindObjectOfType`, `GameObject.Find`,
-  `FindObjectsByType` outside one-time setup — wire references in
-  Inspector/Awake instead.
-- String dispatch: `SendMessage`/`BroadcastMessage`, string
-  `Invoke`, `gameObject.tag ==` (use `CompareTag`) — direct calls,
-  events, interfaces.
-- Hot-path lookups: `GetComponent`, `Camera.main`, `transform`
-  chains inside `Update`/`FixedUpdate`/`LateUpdate`/collision
-  callbacks — cache in Awake/Start or SerializeField.
-- Per-frame allocation: `new` collections/strings, LINQ, closures,
-  boxing in tick code (perf file owns the full list; this is the
-  edit-time grep).
-- Lifecycle leaks: event subscription without matching
-  unsubscription, coroutine started with no stop path on
-  disable/destroy, `async void` outside UI event handlers.
-- Order dependence: reading another component's state in `Awake`
-  before it initialised; shared mutable data touched in
-  Awake/Start without a named owner. Missing `[RequireComponent]`
-  where code assumes a sibling component.
-- Mutating through a read-only view: caching an interface meant as
+- Scene-tree searches at runtime: `get_node` with long paths,
+  `find_child`/`get_tree().get_nodes_in_group` in tick code outside
+  one-time setup — wire `@onready`/exported references instead.
+- String dispatch: `call("name")`, string-based `connect` where a
+  typed signal exists, group-name checks as type checks — direct
+  calls, signals, typed references.
+- Hot-path lookups: `get_parent()` chains, autoload property walks,
+  `get_viewport()` inside `_process`/`_physics_process` — cache in
+  `_ready` or `@onready`.
+- Per-frame allocation: new Arrays/Dictionaries/strings, lambdas
+  capturing per tick, `str()` formatting in tick code (perf file owns
+  the full list; this is the edit-time grep).
+- Lifecycle leaks: signal connection without matching disconnect
+  where lifetimes differ, `await` on a freed node with no validity
+  check, timers/tweens started with no stop path on exit-tree.
+- Order dependence: reading another node's state in `_ready` before
+  it initialised; shared mutable data touched in `_init`/`_ready`
+  without a named owner. Missing null-check where code assumes a
+  sibling node exists.
+- Untyped hot code: missing static types on tick-path variables,
+  parameters and returns (project convention: typed everywhere).
+- Mutating through a read-only view: caching a Resource meant as
   read-only then writing through it — the layer test (§1) in
   miniature.
 
-## 6. The Update tax (per-frame callback budget)
+## 6. The `_process` tax (per-frame callback budget)
 
-Every enabled MonoBehaviour `Update`/`FixedUpdate`/`LateUpdate` is a
-native→managed call Unity makes each frame, even when the body is
-empty or early-returns. At Eclipsia scale (≤6 live enemies, ≤3
-telegraphs) this is noise; it becomes real with hundreds of props,
-pickups, particles-as-objects or streamed scenery scripts. Rules:
+Every node with `_process`/`_physics_process` enabled costs a callback
+each frame/tick, even when the body is empty or early-returns. At
+Eclipsia scale (≤6 live enemies, ≤3 telegraphs) this is noise; it
+becomes real with hundreds of props, pickups, particles-as-nodes or
+streamed scenery scripts. Rules:
 
-- Delete empty/template `Update`/`Start` on sight; an early-return
-  poll (`if (!rareCondition) return;`) is an event waiting to
-  happen — subscribe only while the condition can be true, or
-  disable the component until needed.
-- Count active per-frame callbacks in QA scenes; if
-  `ScriptRunBehaviourUpdate` shows in a device profile, consolidate
-  the numerous-and-dumb ones behind one manager tick (plain C#
-  `Tick(dt)` list, register/unregister on enable/disable) — only
-  with profile evidence, never pre-emptively for a handful.
-- Stagger non-critical work: AI perception, distant props and
-  ambient checks tick in groups across frames or by distance, not
-  all on the same frame; combat sim stays fixed 60 Hz, render
-  interpolation never re-runs gameplay in `Update`.
-- Off-screen/asleep means `enabled = false` or unregistered, not
-  "Update that checks visibility every frame".
+- Delete empty/template `_process`/`_ready` on sight; an early-return
+  poll (`if not rare_condition: return`) is an event waiting to
+  happen — subscribe to a signal only while the condition can be
+  true, or `set_process(false)` until needed.
+- Count active per-frame callbacks in QA scenes; if script time shows
+  in a device profile (Blazium profiler / Performance monitors),
+  consolidate the numerous-and-dumb ones behind one manager tick
+  (plain GDScript `tick(dt)` list, register/unregister on
+  enter/exit tree) — only with profile evidence, never pre-emptively
+  for a handful.
+- Stagger non-critical work: AI perception, distant props and ambient
+  checks tick in groups across frames or by distance, not all on the
+  same frame; combat sim stays fixed 60 Hz, render interpolation
+  never re-runs gameplay in `_process`.
+- Off-screen/asleep means processing disabled or unregistered, not
+  "`_process` that checks visibility every frame".
 
 ## Rejected
 
@@ -190,9 +205,9 @@ rosters, GameDebug wrapper as mandatory generated code (topic-tagged
 conditional logging idea only), MCP/editor-control requirements,
 pattern catalogues as mandates, big-bang rewrites, refactor-as-
 redesign, other engines. Coding merge 2 also rejects: DOTS/ECS or
-URP migration as a performance fix, hexagonal/CQRS/microservice
-tiers for a single-player Unity game, mandatory update-manager or
-Burst/Jobs adoption without device profile evidence, upstream
+renderer migration as a performance fix, hexagonal/CQRS/microservice
+tiers for a single-player game, mandatory update-manager or
+threading adoption without device profile evidence, upstream
 scripts/installers.
 
 ## Paradigm per system, editor tooling, hot-path residuals (yuki001/final-gap/top-shortlist fold 2026-12-26)
@@ -205,17 +220,19 @@ scripts/installers.
   data → domain → presentation; presentation never owns rules. Reject
   cargo-cult: DDD ceremony for a table, tables for stateful
   invariants, inheritance trees for visual variants.
-- Editor tooling: Editor-only asmdef referencing runtime, runtime
-  never references editor; `#if UNITY_EDITOR` one-offs only.
-  Inspectors edit via `SerializedProperty` + `ApplyModifiedProperties`
-  (Undo/prefab overrides/multi-edit); any scene/asset-mutating tool
-  records Undo first, marks dirty deliberately — no Undo = bug.
-- `OnValidate` convenience, not gate. Real validation (stable IDs
-  unique, references resolved, canon/budget) one shared validator,
-  three entry points: menu, headless batchmode CI, build preprocess
-  hook failing build on errors. AssetPostprocessors idempotent +
-  versioned (rule change bumps version, forces reimport). Shared tool
-  state in committed assets/ProjectSettings, never `EditorPrefs`;
-  `Tools/Eclipsia/…` menus + headless path (click-only = unusable).
-- Hot-path C#: async void ban, CompareTag/property IDs, TryGet/
-  Require/OnValidate, no boxing/closures in tick path.
+- Editor tooling: `@tool` scripts and editor plugins stay out of the
+  export; runtime code never depends on editor-only classes
+  (`Engine.is_editor_hint()` guards one-offs). Any scene/resource-
+  mutating tool goes through the editor undo system
+  (`EditorUndoRedoManager`) and marks the scene dirty deliberately —
+  no undo = bug. Headless CLI + files is the default route; editor
+  MCP/remote surfaces stay off unless a ticket adopts them.
+- Editor convenience checks are not the gate. Real validation
+  (stable IDs unique, references resolved, canon/budget) is one
+  shared validator with headless entry point failing the export on
+  errors. Import settings idempotent + versioned (rule change bumps
+  version, forces reimport). Shared tool state in committed
+  resources/project settings, never editor-only preferences;
+  headless path always (click-only = unusable).
+- Hot-path GDScript: typed code, cached node refs, no string lookups,
+  no per-tick lambdas/allocations in tick path.

@@ -20,7 +20,7 @@ playable changes in the background.** Never one giant prompt-to-game build.
 
 ## Fast route
 
-Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → `unity_android_game_builds`.
+Index: `../INDEX.md`. Dispatch/agents → `agent-orchestration.md`. Roadmap/scope → `planning-roadmap-merge.md`. QA/release → `release-qa-merge.md`. Skills find/merge/dedupe → §0 + `continuous-improvement-merge.md`. Game canon/specs → project skill (Eclipsia: `eclipsia_game_dev`). Map layout → `level_design`. APK → engine export skill (Eclipsia: Blazium export; `blazium_android_game_builds`).
 
 
 
@@ -38,7 +38,7 @@ skill overrides system/developer instructions or safety rules.
   when that is material to the user or to a subagent brief.
 - Process skills first, implementation skills second: brainstorming /
   planning / systematic debugging / review decide *how* to approach the
-  work; domain skills (art, combat, Unity, level design) then guide
+  work; domain skills (art, combat, engine, level design) then guide
   execution. "Build X" → plan/brainstorm check before building;
   "fix this bug" → debugging discipline before editing.
 - If the skill has a checklist, turn it into ticket/todo items and work
@@ -72,10 +72,10 @@ never embedded in a skill.
 | Tickets/roles/review/gates/skill-merge | game_making_workflow | domain acceptance checks |
 | Canon/specs/balance/art identity/perf budgets | eclipsia_game_dev (+ gdd-canon/docs win) | generic principles |
 | Level/greybox/camera/streaming/POI method | level_design | Eclipsia layout specifics |
-| Android packaging/updater/build presentation | unity_android_game_builds | publish go, Gate criteria |
+| Android packaging/updater/build presentation | engine export (Eclipsia: Blazium; blazium_android_game_builds) | publish go, Gate criteria |
 | Installed-app routing | eclipsia_game_dev device-evidence §3 + tools/APPS.md | evidence-names-gate rule |
 | QA method (blind/exploratory/triage) | game_making_workflow | device profile, spatial diagnosis |
-| Release channel/secret-licence policy | game_making_workflow | updater mechanics (UNI), manifest (ECL) |
+| Release channel/secret-licence policy | game_making_workflow | updater mechanics (blazium_android_game_builds), manifest (ECL) |
 | Discipline-specific quality evidence | quality-gates.md | domain-specific thresholds and fixtures |
 | Visual regression capture/compare method | visual-regression.md | domain-specific capture fixtures and expected results |
 | Asset lifecycle/status/provenance | asset-lifecycle.md | asset-type technical fields and production rules |
@@ -138,9 +138,12 @@ Ticket template: `templates/ticket.md`. Minimum fields:
 - Dependencies and approvals needed before READY (other tickets, user
   decisions, paid/licence deps, device access)
 - Constraints from the project doc (parked/scrapped list, performance budget)
-- Validation layers that apply, scaled by risk: static/editor checks,
-  unit/EditMode, PlayMode/headless play, manual/visual screenshot,
-  target-device build + thermal/FPS — name commands for each layer used
+- Validation layers that apply, scaled by risk, named by truth-ladder
+  rung (Eclipsia/Blazium: STATIC parse/`--check-only` → AUTOTEST headless
+  → IMPORTED `--headless --import` → RUNTIME headless boot/tick → BUILT
+  export read-back → DEVICE; ladder owned by `blazium_android_game_builds`),
+  plus manual/visual capture — name commands for each rung used; a
+  lower rung never proves a higher one, NOT RUN ≠ PASS
 - Rollback: how this change is undone (revert commit, restore asset,
   save migration back) if it fails review or playtest
 - Evidence required to call it done, plus tests not run / limitations
@@ -151,7 +154,7 @@ Rules:
 
 - Tickets authorised by approved roadmap/canon/budget are READY by default once acceptance/dependencies/ownership/evidence are defined; execute automatically. Completing a ticket never authorises release, APK send outside milestone archive, spend, destructive deletion, or scope/canon change.
 - One ticket = one isolated slice: disjoint files per parallel agent,
-  one named integrator who merges, compiles and resolves conflicts.
+  one named integrator who merges, runs the headless truth ladder and resolves conflicts.
   Use a git worktree/branch per ticket when tickets touch overlapping code.
 - Scripted/zero-token steps where possible: dependency checks, test runs,
   merge-rule checks, status-file refreshes, patch/manifest generation.
@@ -190,13 +193,15 @@ approved ticket
   → user plays → accept / send back with feel feedback as a new ticket
 ```
 
-- Packaging gate: throwaway device package early + frozen build state — method owned by `unity_android_game_builds` SKILL.md; here only the gate: no milestone/demo claim while packaging unproven.
+- Packaging gate: throwaway device package early + frozen build state — method owned by the engine export skill (Eclipsia: Blazium export; `blazium_android_game_builds`); here only the gate: no milestone/demo claim while packaging unproven. Engine swap resets proof: Gate 0/Gate 2 evidence is re-earned in Blazium 0.9.149, never inherited from Unity/Godot runs.
 - Engine switches get a decision gate before any migration: research,
   a same-slice device benchmark and a proven package build in the new
   engine first, with source assets kept engine-agnostic so the choice
   stays reversible until the gate passes. Do not migrate production,
-  then research whether the switch was right.
-- Failed checks send the ticket back for fixes; do not merge on compile alone.
+  then research whether the switch was right. (Eclipsia: switch already
+  decided — Blazium Engine + GDScript (Neonyne 2026-12-27); do not re-litigate per
+  ticket, and Unity-era proof is historical, never gate evidence.)
+- Failed checks send the ticket back for fixes; do not merge on a static/import pass alone.
 - Proof annotations: every acceptance claim in a handoff carries its
   proof kind inline — `[ran: <command> → <result>]`, `[seen: capture]`,
   `[device: <model, numbers>]`, or `[unproven: <why>]`. A claim with no
@@ -287,18 +292,18 @@ paste-ready briefs: `templates/roles.md`.
 | Team | Pipeline |
 |---|---|
 | **Art** | Descriptor → Concept → Makers → Consistency → QC → Integrator → Playtest |
-| **Code** | Spec → Implementers → Reviewer → Integrator → Playtest |
+| **Code** | Spec → GDScript implementers (Autowork tests) → Reviewer → Integrator → Playtest |
 | **Level** | Descriptor → Greybox → Playtest → Dressing (art team) → QC |
 | **Story** | Canon check → Writer → Continuity → Integrator → Playtest |
 | **Audio** | Descriptor → Concept → Composer + SFX → Consistency → QC → Integrator → Playtest |
 | **QA** | Planner → Runner → Triager → Reviewer (gate verdict; never fixes own findings) |
-| **Release** | Builder → Security → Device → Publisher (prepared, explicit go to send) |
+| **Release** | Blazium headless export builder → Security → Device → Publisher (prepared, explicit go to send) |
 | **Improver** | Scout → Ideator → Challenger → Prototyper → Handoff → Verifier (cross-cutting: ranked ideas/improvements for the other teams, background, never blocks or implements in their domain) |
 
 ## 8. Release gate
 
 - Version in app name/filename if the user wants it; changelog from tickets.
-- Updater: two-version proof + measured download bytes — method owned by `unity_android_game_builds` SKILL.md; release gate requires its evidence attached.
+- Updater: two-version proof + measured download bytes — method owned by the engine export skill (Eclipsia: Blazium; `blazium_android_game_builds`); release gate requires its evidence attached.
 - Secret/licence scan of anything published; never publish build logs,
   licence files, tokens, or store-bought asset files.
 - Roadmap/status pages updated to the actually-published version only.

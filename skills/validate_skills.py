@@ -2,7 +2,7 @@
 """Validate Eclipsia agent skills: structure, links, duplication, routing."""
 import pathlib, re, sys
 ROOT = pathlib.Path(__file__).parent
-SKILLS = ["eclipsia_game_dev", "game_making_workflow", "level_design", "unity_android_game_builds", "eclipsia-autonomous-studio"]
+SKILLS = ["eclipsia_game_dev", "game_making_workflow", "level_design", "blazium_android_game_builds", "eclipsia-autonomous-studio"]
 errors, warnings = [], []
 entry_lines = {}
 for s in SKILLS:
@@ -92,7 +92,7 @@ for task, skills in [
     ("Write gameplay code", ["eclipsia_game_dev", "game_making_workflow"]),
     ("Create a new level", ["eclipsia_game_dev", "level_design"]),
     ("Character art integration", ["eclipsia_game_dev", "game_making_workflow"]),
-    ("Build Android APK", ["unity_android_game_builds", "game_making_workflow"]),
+    ("Build Android APK", ["blazium_android_game_builds", "game_making_workflow"]),
     ("Bug investigation", ["game_making_workflow"]),
     ("Independent code review", ["game_making_workflow"]),
 ]:
@@ -101,6 +101,40 @@ for task, skills in [
         errors.append(f"routing table missing/incorrect row: {task} -> {skills}")
 if "SKILLS_ARCHITECTURE.md" not in (ROOT / "INDEX.md").read_text():
     errors.append("INDEX.md missing architecture routing row")
+
+# Blazium-first enforcement (Neonyne 2026-12-27, superseding Godot/Unity):
+# every entry/top file routes Blazium; superseded-engine production
+# instructions must not reappear outside THIRD_PARTY provenance.
+for rel in [f"{s}/SKILL.md" for s in SKILLS] + ["INDEX.md", "SKILL_ROUTING.md", "SKILLS_ARCHITECTURE.md", "SKILL_DEPENDENCIES.md"]:
+    if "Blazium" not in (ROOT / rel).read_text():
+        errors.append(f"{rel} missing Blazium routing")
+for dead in ("eclipsia_game_dev/3d-reference-only.md", "eclipsia_game_dev/model-pixel-merge.md", "SKILL_AUDIT.md"):
+    if (ROOT / dead).exists():
+        errors.append(f"deleted superseded file present: {dead}")
+forbidden_active = ("unity route", "unity profiler", "unity test framework", "ci/cd for unity",
+    "addressables", "cinemachine", "editmode", "playmode", "monobehaviour",
+    "scriptableobject", "built-in rp", "il2cpp", "confiner2d", "navmesh",
+    "ruletile", "ugui", "dotween", "unity shaders", "unity android export",
+    "unity package", "unity scene", "unity import", "unity sorting")
+for f in ROOT.rglob("*.md"):
+    if "THIRD_PARTY" in f.name or f.name == "SKILL_VALIDATION.md":
+        continue
+    low = f.read_text().lower()
+    for phrase in forbidden_active:
+        if phrase in low:
+            errors.append(f"{f.relative_to(ROOT)} contains superseded-engine instruction: {phrase}")
+    for dead_ref in ("3d-reference-only.md", "model-pixel-merge.md", "SKILL_AUDIT.md"):
+        if dead_ref in f.read_text():
+            errors.append(f"{f.relative_to(ROOT)} references deleted file {dead_ref}")
+studio = (ROOT / "eclipsia-autonomous-studio/SKILL.md").read_text()
+for phrase in ("TileMapLayer", "Autowork", "headless", "0.9.149"):
+    if phrase not in studio:
+        errors.append(f"studio skill missing Blazium queue/proof term: {phrase}")
+level = (ROOT / "level_design/SKILL.md").read_text()
+for phrase in ("TileMapLayer", "Camera2D"):
+    if phrase not in level:
+        errors.append(f"level_design missing Blazium term: {phrase}")
+
 for w in warnings: print("WARN", w)
 for e in errors: print("ERROR", e)
 print(f"{'FAIL' if errors or warnings else 'PASS'}: {len(errors)} errors, {len(warnings)} warnings, "

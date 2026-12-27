@@ -1,5 +1,14 @@
 # Encounters / bosses / dungeons / balance (2026-12-26 selective merge)
 
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
+
 **Contents**
 
 - Encounters as decisions
@@ -185,7 +194,7 @@ continuation, loss/retry, one complete objective, mobile baseline.
 - Variance simulated, percentiles reported (p10/p50/p90 time-to-
   upgrade); p90 for anything required unreasonable → deterministic
   source. Rare materials proven optional by the sim.
-- Tables as source of truth (CSV/JSON → generated Unity data),
+- Tables as source of truth (CSV/JSON → generated Blazium Resources/data),
   validator asserts monotonic costs, no walls, chapter income ≥
   expected spend, respec conserves points, no zero-benefit nodes.
   Tuning diff reported in minutes/sessions, one variable at a time.

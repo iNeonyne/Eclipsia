@@ -44,7 +44,7 @@ Use YAML, JSON or CSV consistently within a project. The reusable YAML entry tem
 | `animation` | Frame size, frame count, frame rate/timing, loop and event notes where applicable |
 | `palette_material` | Palette/material family reference |
 | `collision_sorting` | Collision footprint, sorting anchor/layer or explicit N/A |
-| `integration_target` | Scene, prefab, addressable group, UI screen or audio bus |
+| `integration_target` | Scene, TileMapLayer, PCK pack, UI screen or audio bus |
 | `evidence` | Brief, previews, validation logs, captures, review and playtest references |
 | `known_limits` | Unverified assumptions, platform limits, known defects |
 | `supersedes` | Optional prior asset ID/revision |

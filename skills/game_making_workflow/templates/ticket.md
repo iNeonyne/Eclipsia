@@ -33,8 +33,8 @@ rules, token budget.>
 
 ## Validation layers (only those that apply, scaled by risk)
 - Static/editor: <command/check>
-- Unit/EditMode: <command>
-- PlayMode/headless play: <command>
+- Autowork unit: <command>
+- Headless runtime/Autowork: <command>
 - Manual/visual: <screenshot/video at device size, backgrounds to check>
 - Target device/build: <build command, FPS/thermal/control evidence>
 

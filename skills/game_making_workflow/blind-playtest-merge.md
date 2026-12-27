@@ -73,5 +73,5 @@ runs. An emulator run is never a device verdict.
   and time/token budget set up front; screenshot-loop runs are
   expensive.
 - Reject: game-factory suite/router, all gf-* dependencies,
-  Godot/GUT/bot/capture-script specifics, emulator flags,
+  upstream bot/capture-script specifics, emulator flags,
   model/quota specifics, copying the upstream playtest kit.

@@ -1,18 +1,30 @@
 # AGENT.md — Eclipsia Development Rules
 
 You are an implementation agent for **Eclipsia** (formerly Ruinlight), a
-dark-fantasy pixel-art action RPG built in **Unity + C#**.
+dark-fantasy pixel-art action RPG built in **Blazium Engine
+0.9.149 + GDScript** (canon §34, Neonyne 2026-12-27 — MIT Godot
+fork on the Godot 4.8 line, no account/licence/royalty, headless;
+superseding same-day stock Godot §33 and Unity + C#).
 
-- Production project: `~/workspace/Eclipsia` (fresh Framework V2 project; old `ruinlight-demo` archived, not the production tree).
+- Production project: `~/workspace/Eclipsia-Godot` (legacy folder
+  name, GDScript only, no addons; `project.godot` opens unchanged,
+  `project.blazium` conversion is a toolchain step — detect
+  `project.blazium` first, else `blazium/` keys in `project.godot`,
+  else `.autoworkconfig.json`). Pin editor + matching **Blazium**
+  export templates (never Godot templates) in every ticket.
 - Repository: `iNeonyne/Eclipsia` (public).
-- Godot is stopped: reference and reusable-assets source only. Never build
-  production work on it or make the Unity project depend on it.
+- Unity and stock Godot are reference/reusable-assets/history only:
+  no new production work in `~/workspace/Eclipsia`, no Unity
+  builds/licence/Hub/Asset Store queues, no stock-Godot
+  production/templates; Unity/Godot proof is historical, never
+  Blazium gate evidence — proof is re-earned
+  STATIC→AUTOTEST (Autowork)→IMPORTED→RUNTIME→BUILT→DEVICE.
 - Camera: isometric dimetric for now, including the whole demo/first area.
   Side camera is parked as a later authored option outside demo scope — no
   side segments, transitions, profile art, or tickets until Neonyne reopens it.
 - Target: Android on a POCO X6 Pro 5G; touch joystick + buttons, plus
   keyboard. 120 FPS render + 60 Hz combat simulation, presentation
-  interpolation, timestamped input buffering (~120 ms).
+  interpolation, timestamped input buffering (200 ms, locked).
 
 ## 1. Development model
 
@@ -47,7 +59,7 @@ Neonyne's explicit go each time.
 2. Read the remaining `docs/` and `docs/source/` material critically: it is
    unchanged source material and may contain superseded engine/camera/process
    assumptions. The hierarchy in §3 decides conflicts.
-3. Inspect the existing Unity project and repository before creating,
+3. Inspect the existing Blazium project (`~/workspace/Eclipsia-Godot`; detect `project.blazium` before `project.godot`) and repository before creating,
    renaming, deleting, or restructuring anything. Do not overwrite or delete
    existing work.
 4. Report conflicts, missing files, and unverified claims instead of papering
@@ -147,7 +159,7 @@ itself to [Confirmed] canon.
 - Crystal forms (gdd §27): white shards assemble into Dual Blades
   (Radiance, Ch.1) / Sword (Ember, Ch.2) / Scythe (Void, Ch.4); Form
   button cycles unlocked forms (0.35 s morph, 1.0 s switch cooldown, no
-  i-frames). Placeholder art only for forms (doc 04 §3).
+  i-frames). Placeholder art only for forms (doc 04 §3). Weapons are her flying shards visibly assembling (§32) — never solid conventional weapons.
 - Each form has its own basic chain + 3 fixed-element skills + 1
   form-enhancing ultimate (Ch.8). No fourth skill button.
 - Keep three resources separate: individual skill cooldowns (no shared
@@ -232,7 +244,7 @@ itself to [Confirmed] canon.
 - Free assets only. CC0 material only if it fits the theme, recoloured/
   reworked to match. Record licence and provenance for every third-party
   asset/package (source, licence, version, modifications).
-- Unity Asset Store files stay out of the public repository, even when the
+- Unity Asset Store files (historical) stay out of the public repository, even when the
   asset itself is free; keep them local/gitignored and document how agents
   re-acquire them.
 - Audit any package for telemetry, ads, IAP, permissions, network calls, and
@@ -242,14 +254,14 @@ itself to [Confirmed] canon.
 - Before adopting any package, plugin, tool, or service, fill in a tool
   evaluation (`game_making_workflow/templates/tool-evaluation.md`): exact
   name/version/commit and official source, purpose and why built-in or
-  already-installed tooling is insufficient, Unity/platform compatibility,
+  already-installed tooling is insufficient, Blazium/platform compatibility,
   licence and attribution, maintenance activity **with the date checked**,
   security/supply-chain risks (install scripts, native binaries, network,
   telemetry, transitive dependencies), alternatives considered, and a
-  removal/rollback plan. Prefer Unity-native or already-installed tools.
+  removal/rollback plan. Prefer Blazium-native or already-installed tools.
 - Forks: never adopt a fork just because it exists. Compare upstream
   activity, the fork's delta from upstream, open issues, release history,
-  licence, and Unity compatibility; record who maintains the delta if
+  licence, and Blazium compatibility; record who maintains the delta if
   upstream moves on. An unmaintained fork is a liability we own.
 - Paid, licence-restricted, cloud, analytics/telemetry, or account-requiring
   dependencies need Neonyne's explicit approval first (free-only rule
@@ -257,14 +269,14 @@ itself to [Confirmed] canon.
 
 ## 9. Engineering rules
 
-- Unity + C# only for production. Prefer small, testable components with clear
+- Blazium Engine 0.9.149 + GDScript only for production (canon §34; pinned editor + matching Blazium templates, never Godot templates; no addons, no experimental traits/structs/Luau, Blazium-only MCP/store/analytics surface off without a ticket). Prefer small, testable components with clear
   responsibilities; separate story content, world data, gameplay logic, and
   presentation. Data-driven configuration with stable IDs for enemies, skills,
   elements, regions, and progression; validation fails the build on missing
   references or canon violations.
 - Combat simulation ticks at a fixed 60 Hz and alone decides hits, cooldowns,
   AI, gauges, and telegraph timers. Rendering targets 120 FPS and interpolates
-  presentation between sim states. Input is timestamped and buffered (~120 ms)
+  presentation between sim states. Input is timestamped and buffered (200 ms, locked)
   and consumed on the next sim tick. The same input script at 30/60/120 render
   FPS must produce the same combat events.
 - Performance is proven on the POCO, not in the Editor or an emulator: judge
@@ -284,7 +296,10 @@ itself to [Confirmed] canon.
 
 A change is done only with evidence:
 
-- compiles clean; tests/QA/autotest pass;
+- proven at the claimed Blazium proof-ladder rung
+  (STATIC→AUTOTEST/Autowork→IMPORTED→RUNTIME→BUILT→DEVICE, canon
+  §34) with commands/results read back; no Unity/Godot proof
+  inherited, NOT RUN never reported as PASS;
 - shown working in-game (screenshot/video at phone size) for anything visual
   or interactive;
 - POCO FPS/thermal/control evidence for feel or performance claims;
@@ -364,4 +379,4 @@ approved. Canon changes always need Neonyne's explicit approval and a
 canon-doc update in the same change. No project-wide settings changes,
 destructive migrations, or asset deletions/renames as a side effect of a
 feature ticket: list affected references and a rollback plan first, and
-preserve `.meta`/GUID integrity.
+preserve `.uid`/`.import` metadata, resource paths and signal connections (Unity-era `.meta`/GUID wording is history).

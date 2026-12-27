@@ -1,21 +1,30 @@
 # Isometric selective merge (2026-12-26)
 
-> **Two PPU tiers (2026-12-26, supersedes any single-tier PPU48 statement below):** 48 characters/tiles/UI/VFX; 128 HD detailed props with declared height. See `pixel-rig-spec.md`.
+> **Engine note (2026-12-27):** Eclipsia production is Blazium Engine
+> (MIT Godot 4.8-base fork, pin 0.9.149) + GDScript — Neonyne decision
+> superseding Unity and stock Godot. Unity/Godot tool, API and package
+> names below are historical source material: read them as their Blazium
+> equivalents (scenes/nodes, TileMapLayer, SpriteFrames, Autowork,
+> headless export via `blazium_android_game_builds`), never as a
+> production dependency or gate evidence. Engine-neutral design/budget
+> rules below still stand.
 
-Own wording, gaps only. Eclipsia: Unity, dimetric 2:1, PPU 48,
-foot-centre pivot, continuous movement (not tile-stepping),
-open-world cells invisible. Existing rules win: one
-`CellToWorld` centre mapping (tea-x), Sort Point=Pivot +
-transparency axis, canonical sorting layers below, foot-box
-collision, greybox first. No router, Godot, or Canvas renderer.
-Map source of truth: Tiled authoring, Unity import (Map data).
+> **256 PPU (2026-12-26/27, supersedes any PPU48/128 statement below):** new world-space art at 256 PPU, 512×256 px ground diamond; 48/128 PPU assets are legacy migration inputs only. See `pixel-rig-spec.md`.
+
+Own wording, gaps only. Eclipsia: Blazium + GDScript, dimetric 2:1,
+256 PPU, foot-centre pivot, continuous movement (not tile-stepping),
+open-world cells invisible. Existing rules win: one cell-centre
+mapping (`TileMapLayer.map_to_local`/`local_to_map`), Y-sort by foot
+pivot, canonical sorting bands below, foot-box collision, greybox
+first. No router or Canvas renderer. Map source of truth: Blazium
+`TileMapLayer` + `TileSet` (Map data).
 
 ## Coordinate authority (grid math)
 
 - One derived transform owns placement, telegraphs, picking and
-  path conversion; the imported Unity `Grid`/`Tilemap` is that
-  runtime transform (authored in Tiled, see Map data) —
-  never hand-roll a second grid↔screen formula beside it.
+  path conversion; the `TileMapLayer` isometric transform
+  (`map_to_local`/`local_to_map`, see Map data) is that runtime
+  transform — never hand-roll a second grid↔screen formula beside it.
   Reference shape only: screen offset grows with (col−row)
   horizontally and (col+row) vertically at half tile size.
 - No magic pixel offsets to make it "look right": offsets break
@@ -45,8 +54,8 @@ UIWorld (level/weakness labels, floating text) → UI.
   behind their front wall and under her in front of it.
 - Deterministic tie-breaks: depth, then height band, then
   stable ID — never creation order that changes per load.
-  Static props sort once; movers re-sort on movement (Unity
-  transparency sorting does this; do not add a per-frame
+  Static props sort once; movers re-sort on movement (Blazium
+  Y-sort on the layer/parent does this; do not add a per-frame
   manual sort of the whole scene).
 - Very tall structures: split into stackable slices, low/
   cutaway south walls, or fade foreground occluders (existing
@@ -134,28 +143,25 @@ UIWorld (level/weakness labels, floating text) → UI.
   tiles referenced by stable ID/atlas index, never raw pixel
   coordinates. Version the format; validate dimensions and
   index range on load, fail loudly.
-- **Source of truth (canonical): Tiled authoring, Unity import.**
-  `.tmx`/`.tsx` in the repo are the authored map source (apps
-  pipeline: Tiled maps, LDtk cut); Unity `Grid`/`Tilemap` scenes in
-  Addressables streaming cells are the generated runtime
-  representation — imported/regenerated, never hand-edited as a
-  second source that can drift from Tiled. Importer adoption
-  (SuperTiled2Unity candidate or custom) still needs its
-  PPU48/dimetric proof ticket + Neonyne go (`2d-skills-merge.md`);
-  until it lands, hand-built Tilemap greybox is provisional test
-  geometry, not map canon.
+- **Source of truth (canonical): Blazium `TileMapLayer` + `TileSet`.**
+  Native isometric tile shape, terrains, physics/navigation/
+  custom-data layers, Y-sort and `set_cell` code generation are the
+  production map representation, streamed as scenes/resources by
+  cell. Tiled/TMX (Blazium ships an importer) is greybox/reference
+  only, never production source, without a tool-evaluation ticket +
+  Neonyne go; a TMX import must never become a second source that
+  can drift from the TileMapLayer scenes.
 
 ## Rejected
 
-Router/meta-skill, Godot TileMapLayer/Y-sort APIs, Canvas2D
-renderer and its performance rules, ComfyUI/SDXL prompts,
+Router/meta-skill, Canvas2D renderer and its performance rules,
+ComfyUI/SDXL prompts,
 checkpoints, LoRAs and farm-game painterly style, 8-direction
 character generation (Elyra is 16-dir part rig), pan/zoom
 camera (follow camera is locked), hex/square grids,
 platformer slopes, LDtk/Tilesetter adoption without a
-tool-evaluation ticket, install scripts. (Tiled itself is the
-canonical map authoring tool — Map data above; only its Unity
-importer route is gated.)
+tool-evaluation ticket, install scripts. (Tiled is greybox/reference
+only — Map data above; its importer route is gated.)
 
 ## Pixelfx-iso gaps (2026-12-26 selective merge)
 Own wording from faustobdls/pixelfx_iso (MIT, HEAD 6ea0fed);
@@ -180,5 +186,5 @@ gaps only — projection/sorting/depth already held above.
   at the ground point, separating as height rises — that
   separation is the height cue, so never bake it into sprite.
 - Reject: pixelfx CLI/library adoption, its tile size (16px
-  half-tile) vs Eclipsia PPU48 contract, 8-direction acts
+  half-tile) vs Eclipsia 256 PPU contract, 8-direction acts
   (Elyra 16-dir part rig), scripts/install.
