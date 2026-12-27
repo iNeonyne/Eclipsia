@@ -122,8 +122,7 @@ release → live updates.
   Example: "move + dodge + one spell + one enemy feels fluid on the phone."
 - Milestone has testable goals and a measurable gate
   (device screenshot, FPS after thermal soak, loop completable unaided, …).
-- Designer proposes the next milestone's tickets from the roadmap;
-  the user approves, cuts, or reorders before agents start.
+- The coordinator continuously derives READY tickets from the approved roadmap/canon/budget and starts dependency-ready in-scope work automatically. The designer may propose reordering or scope changes, but does not pause routine execution for per-ticket approval. User approval is needed only for a new milestone/scope change, locked canon/identity changes, paid spend, destructive deletion, or a subjective verdict only the user can make.
 - User may play the milestone build and decide advance/iterate/scrap, and any user rejection reopens work — but asset final promotion does not await a user verdict: independent QC (consistency+QC+playtest, device where applicable; maker never checks own work) decides final, and the user is informed with evidence.
 - Keep the roadmap doc (and any roadmap Space/page) updated whenever
   something finishes or is added. Published version ≠ local version; label both.
@@ -161,7 +160,7 @@ Ticket template: `templates/ticket.md`. Minimum fields:
 
 Rules:
 
-- Only approved tickets run. Queueing a ticket ≠ approving a release.
+- Tickets already authorised by the approved roadmap, canon, budget and technical constraints are READY by default once acceptance, dependencies, ownership and evidence are defined. Execute them automatically; do not make the user approve each ticket. Queueing or completing a ticket never authorises a release, APK send, paid spend, destructive deletion or scope/canon change.
 - One ticket = one isolated slice: disjoint files per parallel agent,
   one named integrator who merges, compiles and resolves conflicts.
   Use a git worktree/branch per ticket when tickets touch overlapping code.
@@ -230,12 +229,14 @@ approved ticket
   Measure FPS thermally soaked on the real device; never trust agent perf claims.
 - Test budget scales with change size: tiny ticket, tiny test set;
   save/updater/engine changes get the full gate.
-- Publishing, uploads, payments and store actions always need explicit
-  user go, even when ticket work is pre-approved. (Eclipsia, Neonyne
-  2026-12-26: hourly GitHub auto-upload is OFF, superseding the earlier
-  hourly rule; manual big upload of game/docs/skills/story/tools to
-  `iNeonyne/Eclipsia` only when Neonyne asks, after a `gitleaks` secret
-  audit; publish/APK release still needs explicit go each time.)
+- Local delivery is the default: the local working copy, local commits,
+  tests and assets are authoritative. Routine tickets never fetch from,
+  push to, or open PRs on GitHub. After a major milestone is complete,
+  run tools/muse/mirror-milestone.sh to validate, secret-scan and mirror
+  the source snapshot/tag; a signed APK may be attached to an unpublished
+  draft release with a SHA-256 checksum. Never force-push or publish the
+  draft without the explicit release go. The GitHub mirror is not the
+  working directory.
 - Installed free apps are part of the pipeline, not optional extras
   (Eclipsia, Neonyne 2026-12-26). Canonical routing: eclipsia_game_dev
   `../eclipsia_game_dev/device-evidence-and-property-testing-merge.md` §3; versions/paths/

@@ -42,6 +42,8 @@ file before acting; never work from this summary or memory alone.
 - **Final promotion is by independent QC, not Neonyne verdict (Neonyne, 2026-12-26):** an asset/set is final only when a checker who did not make it passes all of (1) Consistency side-by-side, (2) measured QC rubric, (3) in-engine Playtest (sorting/collision/readability in context, real screenshots), and (4) device proof **where applicable** — touch/HUD, audio mix/speaker, VFX/combat perf and telegraphs, animation feel, streaming/thermal claims. Static props/tiles proven by editor playtest at phone resolution + sorting walk-test do not owe per-asset device proof; POCO proof remains the scene/Gate 1A-Production gate. Neonyne is informed and may reject/reopen anything (direction always wins), but no verdict is awaited. Publish/APK, spend, delete, and canon/identity changes remain Neonyne gates.
 - **Elyra human-look / low-health robot reveal:** concept candidate only, not integrated, not canon, awaiting a Neonyne canon/identity decision (not an asset-final verdict).
 
+**Similar-game learning:** for substantial design, level, art, combat, UX, narrative or production work, use reference-game-benchmarking.md and update docs/REFERENCE_GAME_STUDIES.md with evidence-backed lessons and Eclipsia implementation results. Research must lead to a prototype/test where in-scope; do not copy proprietary expression.
+
 ## Fast route (read first, 10 seconds)
 
 Symptom index for all skills: `~/workspace/custom-skills/INDEX.md`. Full routing table at end of this file. Combat/forms/balance → `design-specs.md` + `encounters-balance-merge.md`. Story/canon → `canon-guardrails.md`. Art/sprites → `../../docs/PIXEL_ART_PRODUCTION_BIBLE.md` + `pixel-rig-spec.md` + `pixel-design-deep-merge.md`; Unity integration → `../../game/Docs/PIXEL-ART-UNITY-PIPELINE.md`. Map/depth/POI → `level_design` skill + `isometric-merge.md`. APK/Gradle → `unity_android_game_builds`. Tickets/agents → `game_making_workflow`.
@@ -58,11 +60,15 @@ playtest or publish permission. Brainstorming is not a build go-ahead,
 and "stop / don't build" stops work at once. Framework V2 building is
 authorised (Neonyne, 2026-12-26) until Neonyne stops it.
 
-**GitHub source vs publish gate:** hourly auto-upload is OFF
-(Neonyne, 2026-12-26, superseding the earlier hourly rule). Manual big
-upload of source to `iNeonyne/Eclipsia` only when Neonyne asks, after a
-secret audit. Publishing/releasing/sending an APK needs Neonyne's explicit
-go for that build, every time. Label published vs local honestly.
+**Local development vs GitHub mirror:** Muse works in the local Eclipsia
+Unity project and local Git working copy. Local source, assets, commits,
+tests and progress are authoritative; ordinary development never fetches,
+pushes, creates PRs or treats GitHub as the workspace. Mirror only a
+completed major milestone with `tools/muse/mirror-milestone.sh`, after
+local validation and a redacted Gitleaks audit. A signed APK may be added
+to an unpublished draft release with a SHA-256 checksum. No routine
+uploads; draft/public release or APK sending outside the milestone archive
+still needs Neonyne's explicit go.
 
 **Source of truth, in order:** Neonyne's latest explicit decisions,
 then `~/workspace/ruinlight-design/gdd-canon.md`, then the working docs

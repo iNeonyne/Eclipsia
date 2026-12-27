@@ -66,9 +66,12 @@ owning team and are re-verified on a new frozen revision.
 | 3 | **Device** | Real-device install/FPS/thermal/touch verdict run | Numbers + screenshots; emulator is not a verdict |
 | 4 | **Publisher** | Store/GitHub release material prepared, never sent without explicit go per channel/version | Ready-to-publish packet awaiting Neonyne's go |
 
-Hourly GitHub auto-upload is OFF (Neonyne, 2026-12-26). Manual big
-source upload only when Neonyne asks, gitleaks first; that is backup
-sync, not a release. APK/release/store always need explicit go.
+Routine development is local-only: no GitHub fetch, push or PR. After a
+major milestone is complete, use `tools/muse/mirror-milestone.sh` to
+validate and mirror its source snapshot/tag; a signed APK may be attached
+to an unpublished draft release with checksum. Do not publish the draft,
+release, store listing or send an APK outside this archive without
+Neonyne's explicit go.
 
 ## Audio team — soundtrack/music/SFX tickets (Neonyne, 2026-12-26)
 
