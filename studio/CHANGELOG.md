@@ -1,4 +1,12 @@
-# Eclipsia Studio — CHANGELOG (append-only history)
+# Eclipsia Studio — CHANGELOG (append-only history) 
+
+## 2026-12-28 — Studio workflow contract
+
+- Added `OPERATING-CONTRACT.md` as the single operational authority for precedence, continuous cycles, ticket requirements, research, independent QA, evidence, approval gates and completion.
+- Added the `eclipsia-studio` agent skill, a non-destructive ticket scaffold, and a workflow validator for contract pointers and finder targets.
+- Updated root `AGENTS.md`, studio/workflow indexes, router and boundaries to route agents through the contract.
+- Reconciled the creative target as detailed HD-2D: 3D environments with traditional detailed 2D pixel-art characters; retained existing environment work and required in-engine prototypes before broad conversion. Text-only dialogue preserved.
+- No existing playbooks, canon files, production assets or historical evidence deleted. Automated validation and CI integration remain pending; no readiness gate upgraded.
 
 > Discipline (GiantWaffle-style): newest entry on top, dated, one entry
 > per cycle/change; past entries are never rewritten — a correction is a
@@ -635,11 +643,3 @@ after A/B. Nothing published/spent/pushed.
 - 2026-12-28 cycle2 docs sync (workflows/studio): counts verified on disk — 120 topic Playbooks (01–120, no gaps) + 18 roles + 31 tool files + 120 finder routes; studio README/00/01/02/STATUS/CURRENT counts already correct, newest lines updated. BOUNDARIES rule 7 reconciled revived vs deleted: LibreSprite/Laigter revived + Pixelorama/COA/Importality/rectpack/free-tex-packer/colorgram installed (owner 22, no new tool files, counts unchanged); Tiled/pixfix/spritefusion-normals/SpriteTerrain/spright/pngquant/OpenCode/cosprite/sprite-gen/rembg still deleted; Unfaker/Pixel-Snapper clones BLOCKED (execution-risk); workflows README + tools/README + tools/krita + tools/laigter stale deleted/default-generator lines fixed. Anomaly flagged, not acted on: Rust toolchain deleted 2026-12-27 but `tools/rust/` (~1.1 GB) present again 2026-12-28 unrecorded in APPS.md — not an approved route, coordinator keep/delete decision owed. No canon change, no install/delete/publish/spend.
 
 - 2026-12-28 cycle3 docs sync (workflows/studio): counts re-verified on disk — 120 topics 01–120 no gaps/dupes, 18 roles (+README), 31 tool files (+README), 120 ROUTER rows, 120 finder routes; workflows/roles/tools indexes complete, no stale entries. Fixed 9 broken refs in ROUTER.md + find_playbook.py (`roles/05-gameplay-combat`→`04-…` ×7, `77-targeting-soft-lock`→`…-aim`, `57-ci-headless-automation`→`57-ci-headless-build-test-automation`); all refs now resolve, finder smoke PASS. Tools verified: revived LibreSprite/Laigter/Pixelorama present; deleted Tiled/pixfix/spritefusion-normals/SpriteTerrain/spright/pngquant absent; DELETED/REVIVED banners correct. Rust anomaly decision pack written (`studio/RUST-ANOMALY-DECISION-2026-12-28.md`, LEDGER D11): 1.1 GB, stable minimal, 450 cached crates, activity 07:34–08:23 local today, no approved consumer (Unfaker/Snapper BLOCKED) — recommend keep-quarantined, decide delete-vs-adopt at unblock gate. No delete/install/canon/publish/spend.
-
-## 2026-12-28 — Studio workflow contract
-
-- Added `OPERATING-CONTRACT.md` as the single operational authority for precedence, continuous cycles, ticket requirements, research, independent QA, evidence, approval gates and completion.
-- Added the `eclipsia-studio` agent skill, a non-destructive ticket scaffold, and a workflow validator for contract pointers and finder targets.
-- Updated root `AGENTS.md`, studio/workflow indexes, router and boundaries to route agents through the contract.
-- Reconciled the creative target as detailed HD-2D: 3D environments with traditional detailed 2D pixel-art characters; retained existing environment work and required in-engine prototypes before broad conversion. Text-only dialogue preserved.
-- No existing playbooks, canon files, production assets or historical evidence deleted. Automated validation and CI integration remain pending; no readiness gate upgraded.
