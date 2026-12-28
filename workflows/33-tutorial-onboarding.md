@@ -11,10 +11,11 @@ first, must learn — by *doing*, inside Briarford's story, not in a classroom:
 
 1. Move with a floating joystick and read an isometric field. **[L]**
 2. Attack with soft auto-aim, dash out of a telegraph. **[L]**
-3. Use the Chapter 1 kit only: **Dual Blades + Dawnbrand (S1)**. Sword is
-   Ch2, Scythe Ch4, S2/S3 have no Ch1 grant, ultimate is Ch8 (49/70) — none
-   is taught, hinted as owned, or gated on in Ch1. Form-swap/ultimate
-   teaching below is DEFERRED to their unlock chapters. **[L]**
+3. Use the Chapter 1 kit only: **Dual pure-crystal daggers (combat layer
+   only, idle hidden, 0 floating crystals, PB-D2) + Dawnbrand (S1)**.
+   Sword/Scythe are PAUSED/spec-ready (D26) — no Ch2/Ch4 schedule, never
+   taught, hinted as owned, or gated on; S2/S3 have no Ch1 grant, ultimate
+   is Ch8 (49/70). Ultimate teaching below is DEFERRED to its unlock. **[L]**
 4. Use the one Ch1 sanctuary — the battlefield sanctuary (95): respawn point, heal/rest beat. **Ch1
    cooking = Second Bowl hearth + sanctuary hearth only, buffs never heal
    (PB-D9/78).** Fast travel needs a second sanctuary (Ch2, 46) — DEFERRED,
@@ -46,7 +47,7 @@ taught in Chapter 1); forcing veterans through unskippable basics on replay.
 3. **Just-in-time, never front-loaded.** Teach a verb in the seconds before
    it is first needed, in the place it is needed **[S2][S3]**. A prompt
    shown 3 minutes early is a prompt forgotten.
-4. **Motivation before controls.** Show the promise first — Elyra, shards,
+4. **Motivation before controls.** Show the promise first — Elyra (no floating shards, PB-D2),
    a threat, a person to protect — then the button that answers it.
    Teaching controls before the player knows why is the first named
    tutorial failure mode **[S3]**.
@@ -79,12 +80,12 @@ without all four beats scheduled. Template **[S1]**, filled for Eclipsia **[P]**
 | # | Verb | Introduce (safe) | Demand (forced use) | Consequence | Combine with |
 |---|---|---|---|---|---|
 | 1 | Move (floating stick) | Wake/walk beat, empty lane | Gate/door only reachable by walking | — (never punished) | Camera follow |
-| 2 | Interact / talk | One NPC, big prompt | Accept first quest | Story gate stays shut | Move |
+| 2 | Interact / talk | One NPC, big prompt | Accept first quest | Quest refuses early beat (soft gate, D28 — traversal stays open) | Move |
 | 3 | Attack (soft auto-aim) | Breakable / training target | One slow enemy, alone | Enemy can hit for chip damage | Move (strafe) |
 | 4 | Dash | Open ground, no enemy | One telegraphed charger, no/low damage | Same charger, real damage | Attack after dash |
 | 5 | Read telegraph (0.45 s floor **[L]**) | Slow, wide, obvious floor shape | Must leave the shape | Standing in it hurts, clearly | Dash |
 | 6 | Dawnbrand S1 (only Ch1 skill) | Dummy / clustered weak foes | Fight where it visibly helps | Cooldown waste = slower kill | Attack chain |
-| 7 | Form swap — DEFERRED Ch2 (Sword) | Safe plaza/shrine moment, shards assemble | Enemy/ward favouring second form | Wrong form = slower, not blocked | Skill of new form |
+| 7 | Form swap — PAUSED (Sword/Scythe, PB-D2; spec-ready only, no schedule) | Only if a later decision unpauses a form: safe plaza/shrine moment | Enemy/ward favouring second form | Wrong form = slower, not blocked | Skill of new form |
 | 8 | Skills 2–3 — DEFERRED (no Ch1 grant) | As unlocked, one at a time | Encounter built for each | As above | Swap mid-fight |
 | 9 | Ultimate — DEFERRED Ch8 (hurts Elyra **[L]**) | Scripted low-stakes burst, HP cost shown | Mini-boss/elite where it turns the fight | Self-damage is the lesson; never lethal in teaching **[P]** | Dash out after |
 | 10 | Sanctuary (rest/respawn) | Arrive, attune, heal | Die-or-return beat teaches respawn | Death = wake at the one Ch1 sanctuary, quest intact | Cooking/rest beat (78) |
@@ -115,11 +116,11 @@ No account, no settings wall, no difficulty lecture before movement
 
 | Time | Beat | Player does | Prompt (max) | Exit risk controlled |
 |---|---|---|---|---|
-| 0:00 | Cold open: Briarford in trouble, Elyra present, shards visible | Watches ≤20 s, skippable **[P]** | "Tap to skip" only | Long unskippable intro |
+| 0:00 | Cold open: Briarford in trouble, Elyra present, no floating crystals (PB-D2) | Watches ≤20 s, skippable **[P]** | "Tap to skip" only | Long unskippable intro |
 | ~0:20 | Control handed over mid-scene, lane ahead is empty and lit | Drags anywhere left side; stick appears under thumb | Ghost thumb + "Drag to move" (3 words) | "Where is the joystick?" — floating stick answers by appearing |
 | ~0:40 | Walk to the person calling for help; camera follows, no enemies | Moves, stops, Interact button pulses in its permanent slot | "Talk" on the button itself | Button hunting; positions never move later |
 | ~1:15 | Short dialogue (text **[L]**), quest accepted, marker appears | Taps through, chooses a reply if offered | Marker explained by use, not text | Dialogue wall: cap first exchange **[P]** ≤6 boxes |
-| ~1:45 | Debris/corrupted growth blocks path; shards assemble into first form | Taps Attack; soft auto-aim snaps to target; object breaks | Attack button pulses; no text needed | Aim anxiety on touch — auto-aim proves itself |
+| ~1:45 | Debris/corrupted growth blocks path; Dual daggers drawn (combat layer) | Taps Attack; soft auto-aim snaps to target; object breaks | Attack button pulses; no text needed | Aim anxiety on touch — auto-aim proves itself |
 | ~2:30 | First enemy, alone, slow, generous HP, telegraphs widely | Attacks, maybe gets clipped for chip damage | None, or "Attack" fading | First fight must be winnable by mashing Attack **[P]** |
 | ~3:15 | Second enemy type or same enemy charges with floor telegraph | Sees shape, moves/dashes out (Dash unlocks here) | Dash button appears + "Dash!" as telegraph starts | Teaching dash *before* need wastes it; here need is visible |
 | ~4:00 | Small group (≤3 **[P]**, well under max 6 **[L]**; attack-token pool 1, sequential telegraphs) | Attack chain + dash out; Dawnbrand is **not** yet owned — it wakes at the sanctuary (§5), never before attunement | None new | No verb taught before it is owned; crowd read without a skill crutch |
@@ -145,7 +146,7 @@ Goal: sanctuary loop + Dawnbrand + a fight that needs two verbs together. (No fo
 3. **Dawnbrand depth (~10–12 min).** Safe practice with S1 timing/arc,
    then a short fight where it is visibly better than basic attacks but
    basics still work — favour, never hard-gate, in teaching. Form swap is
-   Ch2 (Sword) and is not previewed as an owned verb.
+   paused (PB-D2) and is not previewed as an owned verb.
 4. **Combine fight (~12–15 min).** 3–4 enemies **[P]**, telegraphs
    **sequential — Ch1 attack-token pool = 1** (07/17; the ≤3
    simultaneous-telegraph cap is a late-game ceiling, never the
@@ -155,9 +156,9 @@ Goal: sanctuary loop + Dawnbrand + a fight that needs two verbs together. (No fo
 
 By 15:00 the player has: moved, talked, attacked, dashed, read a telegraph,
 used Dawnbrand, attuned the sanctuary, and died-or-could-have.
-Anything not yet owned (Sword/Scythe, S2/S3, ultimate, fast travel) is
-*not* hinted with locked grey buttons demanding explanation; locked slots
-show a shard silhouette only **[P]**.
+Anything not yet owned (S2/S3, ultimate, fast travel) is *not* hinted with
+locked grey buttons demanding explanation. Paused Sword/Scythe (PB-D2) get
+no locked slot or silhouette at all — nothing promises them.
 
 ## 6. Minutes 15–60 — depth without a second tutorial **[P]**
 
@@ -167,8 +168,8 @@ Each later unlock repeats the four beats at smaller scale. No new UI tour.
   unlock one per story beat, ≥10 min apart **[P]**; first use against a
   target that flatters it; cooldown radial is the teacher (tap during
   cooldown = gentle shake + remaining time, never a text scolding).
-- **Sword (Ch2) / Scythe (Ch4):** swap teaching pattern applies at those
-  unlocks, not in Ch1 hour 1.
+- **Sword/Scythe (PAUSED, PB-D2):** no unlock chapter; if a later decision
+  unpauses one, the swap teaching pattern applies then, not in Ch1 hour 1.
 - **Ultimate — DEFERRED Ch8:** unlock at a scripted elite/mini-boss. First activation:
   brief slow-motion **[P]**, form enhances, HP cost visibly deducted but
   floored so teaching cannot kill (canon: ultimate damages Elyra, never
@@ -386,8 +387,9 @@ is honest; a gate not run cannot be called passed in any digest.
 - **All buttons live from second one**, greyed skills demanding reading.
 - **Modal popup during a telegraph** — the player reads, dies, learns
   to hate prompts.
-- **Hard-gating teaching fights** ("only Scythe can hurt this") before
-  swap is fluent; favour, don't force, until combine stage.
+- **Hard-gating teaching fights** ("only Scythe can hurt this") — paused
+  forms gate nothing ever (PB-D2); for live verbs, favour, don't force,
+  until combine stage.
 - **Punishing first attempts**: real damage on first telegraph, death
   before sanctuary, XP/progress loss in hour 1.
 - **Prompt that never retires**, or retires before first success.
@@ -403,8 +405,8 @@ is honest; a gate not run cannot be called passed in any digest.
 ## 13. Open decisions (for Neonyne / studio, not assumed here)
 
 1. Cold-open length and skip gesture; how much story before first input?
-2. RESOLVED by canon (49/70): Dual + Dawnbrand Ch1, Sword Ch2, Scythe
-   Ch4, ultimate Ch8. Remaining: exact Dawnbrand teach beat.
+2. RESOLVED (PB-D2/D26): Dual daggers + Dawnbrand Ch1, Sword/Scythe
+   PAUSED (no chapter), ultimate Ch8. Remaining: exact Dawnbrand teach beat.
 3. Is "Skip tutorial" on New Game, or only after one completion?
 4. Ultimate teaching (Ch8, DEFERRED): scripted elite vs mini-boss; slow-motion or not?
 5. Difficulty/assist offer point: after first sanctuary vs pause-only

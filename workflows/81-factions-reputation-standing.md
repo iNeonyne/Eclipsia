@@ -61,7 +61,11 @@ travellers, corrupted-god cult remnants. Writers own the roster
 | Restoration | faction co-funds/blocks projects (79) |
 
 Never: combat power, skill unlocks, ending access (65 one ending),
-main-path completion. A hostile faction always leaves a story path
+main-path completion. Standing access is a `sealed_by_story`
+interactable lock / quest refusal only (D28): never a border/wall
+ring, checkpoint wall, or story-flag region-load gate — traversal
+and proximity loading stay open regardless of standing. A hostile
+faction always leaves a story path
 (sneak, intermediary, Selene-style ally) — standing can make the
 road harder or kinder, never closed.
 
@@ -110,7 +114,8 @@ cap. Telemetry (23): deed completion rates, hostile-path usage.
 ## 8. Anti-patterns
 
 Reputation bars/hearts · faction grind quests · both-sides farming ·
-attack-on-sight towns · standing-gated endings/power · decay timers ·
+attack-on-sight towns · standing-gated endings/power · standing-
+gated region traversal/loading (D28) · decay timers ·
 secret deeds instantly known · named NPCs as respawning fodder.
 
 ## 9. Gates (FA1/FA5/FA6 NOT RUN; FA2–FA4 DEFERRED)

@@ -22,7 +22,9 @@ deferred until ≥4 bosses exist. Fishing rejected unless a region needs it.
   arenas/enemies (06/61), modifiers from status/elements (76),
   clear fail/retry in <10 s, no stamina/energy gating.
 - Difficulty assists (34) apply inside trials; trial completion
-  never required for endings (65).
+  never required for endings (65). A trial arena is a local
+  authored space, never a world border: entry/exit and region
+  loading stay open/soft-gated (D28, BOUNDARIES pointer).
 - Cost rule: minigame/trial tickets state reuse %; [Proposal]
   ≥80% of verbs/assets/arena reused and 0 new control schemes,
   else it is a feature needing a roadmap slot (10), not side
@@ -31,7 +33,10 @@ deferred until ≥4 bosses exist. Fishing rejected unless a region needs it.
 
 ## 2. Chapter 1 slice
 None shipped. One prototype candidate only if time remains after
-vertical slice: shard-target practice at the battlefield edge /
+vertical slice: Dual-dagger target practice at the battlefield edge /
+(D26/PB-D2: short pure-crystal daggers, separate combat-only layer,
+idle hidden, 0 floating idle crystals D24; no Sword/Scythe trial
+verb — paused, no chapter schedule),
 Briarford outskirts (teaches aim 77; not Veywatch — church spur,
 Ch3 pressure, 21/62),
 reward = dialogue + materials.

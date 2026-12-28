@@ -4,6 +4,8 @@
 > Owner: this file owns objective types+objective failure (92 death, 87 event-ignore, 13 quest writing, 66 flags). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 98 maker; unblock = body evidence.
 
+**D28 audit sync (2026-12-28):** no borders / open soft gating wins — early or out-of-order arrival is exploration, quest machines refuse the beat and set **no flag**; a `reach` objective must never be fenced by a border/wall ring or a story-flag load gate (proximity streaming only, 20/21). `sealed_by_story` may lock a gate interactable/shortcut, never traversal. D24–D27 state no objective rule here.
+
 ## 0. Verdict
 [Proposal] Every objective is a contract the player can read:
 what, where, what failure costs, and how retry works — failure

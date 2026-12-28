@@ -28,7 +28,10 @@ inside a RED telegraph (07).
   full consumption for zero healing.
 - Anti-softlock: at 1 HP with no consumables, a survivable route
   back to a sanctuary always exists; death (92) is the floor,
-  never a stuck save.
+  never a stuck save. That route is never closed by a border/wall
+  ring or story-flag load gate (D28 open soft gating, BOUNDARIES
+  pointer): a `sealed_by_story` lock on the route needs a named
+  alternate path at authoring time.
 - Status cleanse is separate from HP (76): sanctuary rest clears
   statuses (78 §4/76), meals never heal or cleanse; bitterleaf (71)
   is the field cleanse. Rest is not a general cure-all beyond 76 rules.

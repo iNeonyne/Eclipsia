@@ -113,6 +113,216 @@ class StaleCheckTests(unittest.TestCase):
         make_repo(self.root / "empty")
         self.assertEqual(sc.check_handoffs(self.root / "empty")[0][0], "PASS")
 
+    # --- handoff indexed/link tightening ---
+
+    def handoff_statuses(self, root=None):
+        return sorted(s for s, _, _ in sc.check_handoffs(root or self.root))
+
+    def test_substring_mention_does_not_index(self):
+        # xa.md / a.md.bak / A.md contain or resemble a.md; none is it.
+        make_repo(self.root, handoffs=("a.md",),
+                  index_text="see xa.md, a.md.bak and A.md\n")
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("a.md", results[0][2])
+
+    def test_index_section_only_counts_entries(self):
+        # Prose above ## Index (even under an Index-titled H1) is not
+        # an entry; the backticked table row inside it is.
+        make_repo(self.root, handoffs=("a.md", "b.md"), index_text=(
+            "# Handoffs — Index & Rules\n\na.md is mentioned in prose.\n"
+            "\n## Index\n\n| Path |\n|---|\n| `b.md` |\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("'a.md'", results[0][2])
+        self.assertNotIn("b.md", results[0][2])
+
+    def test_backticked_missing_in_index_section_fails(self):
+        # Real index lists paths in backticks, not links: a deleted
+        # handoff still listed there is indexed-but-missing = FAIL,
+        # even when no handoff files remain at all.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n| `a.md` |\n| `gone.md` |\n"
+            "| `studio/handoffs/also-gone.md` |\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+        self.assertIn("gone.md", results[0][2])
+        make_repo(self.root / "empty", index_text=(
+            "## Index\n\n| `gone.md` |\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "empty"),
+                         ["FAIL"])
+
+    def test_dead_link_fails_even_with_no_handoffs(self):
+        make_repo(self.root, index_text="- [gone](gone.md)\n")
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+
+    def test_link_forms_resolve_and_external_ignored(self):
+        make_repo(self.root, handoffs=("a.md", "b c.md", "d.md"),
+                  index_text=(
+                      "- [a](./a.md#section)\n"
+                      "- [b](<b%20c.md> \"title\")\n"
+                      "- [d][dref] [ext](https://example.com/gone.md) "
+                      "[mail](mailto:x@example.com) [top](#index)\n"
+                      "\n[dref]: d.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+
+    def test_wrong_path_link_no_basename_fallback(self):
+        # sub/a.md is dead even though a.md exists at the top, and
+        # the link text alone does not index a.md.
+        make_repo(self.root, handoffs=("a.md",),
+                  index_text="- [a.md](sub/a.md)\n")
+        self.assertEqual(self.handoff_statuses(), ["FAIL", "WARN"])
+
+    def test_link_outside_handoffs_checked_not_indexing(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "- [current](../CURRENT.md) [gone](../gone.md)\n"
+            "- [a](a.md)\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+        self.assertIn("../gone.md", results[0][2])
+
+    def test_non_md_link_checked_dir_link_ok(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "- [a](a.md) [evidence](evidence/) [img](missing.png)\n"))
+        (self.root / "studio" / "handoffs" / "evidence").mkdir()
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+        (self.root / "studio" / "handoffs" / "missing.png").write_bytes(b"x")
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+
+    def test_fenced_examples_index_and_link_nothing(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n```\n| `a.md` | [x](gone.md)\n```\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+
+    def test_multiple_indexes_warn_secondary_not_a_handoff(self):
+        make_repo(self.root, handoffs=("a.md",),
+                  index_text="## Index\n\n(no entries yet)\n")
+        (self.root / "studio" / "handoffs" / "INDEX.md").write_text(
+            "- [a](a.md)\n")
+        results = sc.check_handoffs(self.root)
+        # WARN x2: multiple indexes + a.md unindexed in README (the
+        # index of record); INDEX.md itself is not an unindexed file.
+        self.assertEqual(self.handoff_statuses(), ["WARN", "WARN"])
+        self.assertTrue(any("multiple index" in d for _, _, d in results))
+
+    def test_non_handoff_files_ignored_nested_warns(self):
+        make_repo(self.root, handoffs=("a.md", "TEMPLATE-x.md"),
+                  index_text="- [a](a.md)\n")
+        d = self.root / "studio" / "handoffs"
+        (d / ".gitkeep").write_text("")
+        (d / "notes.txt").write_text("not a handoff\n")
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+        (d / "archive").mkdir()
+        (d / "archive" / "old.md").write_text("# old\n")
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("archive/old.md", results[0][2])
+
+    def test_broken_symlink_handoff_fails(self):
+        make_repo(self.root, index_text="## Index\n\n| `a.md` |\n")
+        try:
+            os.symlink("gone.md",
+                       self.root / "studio" / "handoffs" / "a.md")
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks unavailable")
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+
+    def test_empty_index_warns(self):
+        make_repo(self.root, index_text="\n")
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+
+    def test_index_section_ends_at_next_heading(self):
+        # Entries after the Index section, and backticked paths into
+        # other directories inside it, neither index nor fail.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\nState: `studio/CURRENT.md`, "
+            "`workflows/BOUNDARIES.md`.\n"
+            "\n## Archive\n\n| `a.md` |\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+
+    def test_root_relative_link_indexes(self):
+        make_repo(self.root, handoffs=("a.md",),
+                  index_text="- [a](/studio/handoffs/a.md)\n")
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+
+    # --- heading / HTML edges ---
+
+    def test_setext_and_html_index_headings(self):
+        # Setext H2 and HTML H2 are Index headings too: prose above
+        # them does not index, entries below them do, and the section
+        # ends at the next heading of any form.
+        make_repo(self.root, handoffs=("a.md", "b.md"), index_text=(
+            "a.md in prose.\n\nIndex\n-----\n\n| `b.md` |\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("'a.md'", results[0][2])
+        make_repo(self.root / "html", handoffs=("a.md", "b.md"),
+                  index_text=(
+                      "<h1>Handoffs</h1>\na.md in prose.\n"
+                      '<h2 id="idx">Index</h2>\n| `b.md` |\n'
+                      "<h2>Archive</h2>\n| `a.md` |\n"))
+        results = sc.check_handoffs(self.root / "html")
+        self.assertEqual(self.handoff_statuses(self.root / "html"),
+                         ["WARN"])
+        self.assertIn("'a.md'", results[0][2])
+
+    def test_markup_and_indented_atx_index_heading(self):
+        make_repo(self.root, handoffs=("a.md", "b.md"), index_text=(
+            "a.md in prose.\n\n  ## **[Index](#index)**\n\n"
+            "| `b.md` |\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("'a.md'", results[0][2])
+        # 4-space indent is a code block, not a heading: no Index
+        # section, so the whole file counts (and nothing FAILs).
+        make_repo(self.root / "code", handoffs=("a.md",), index_text=(
+            "    ## Index\n\n| `a.md` |\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "code"),
+                         ["PASS"])
+
+    def test_duplicate_index_sections_unioned_ancestor_dropped(self):
+        make_repo(self.root, handoffs=("a.md", "b.md", "c.md"),
+                  index_text=(
+                      "# Index\n\nc.md in prose under the title.\n"
+                      "\n## Index\n\n| `a.md` |\n"
+                      "\n## Notes\n\n(none)\n"
+                      "\n## Index\n\n| `b.md` |\n"))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        self.assertIn("'c.md'", results[0][2])
+
+    def test_html_links_index_and_dead_html_link_fails(self):
+        make_repo(self.root, handoffs=("a.md", "b.md", "c&d.md"),
+                  index_text=(
+                      "## Index\n\n"
+                      '<a href="a.md">a</a> '
+                      "<A HREF='b.md'>b</A> "
+                      '<a href=c&amp;d.md>c</a> '
+                      '<img src="missing.png">\n'))
+        results = sc.check_handoffs(self.root)
+        self.assertEqual(self.handoff_statuses(), ["FAIL"])
+        self.assertIn("missing.png", results[0][2])
+
+    def test_html_anchor_text_alone_does_not_index(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            '## Index\n\n<a href="sub/a.md">a.md</a>\n'))
+        self.assertEqual(self.handoff_statuses(), ["FAIL", "WARN"])
+
+    def test_html_comment_and_pre_examples_index_nothing(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n<!-- | `a.md` | [x](gone.md) -->\n"
+            "<pre>| `a.md` | <a href=\"gone.md\">x</a></pre>\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+
+    def test_html_code_path_indexes_and_missing_fails(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n| <code>a.md</code> |\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+        make_repo(self.root / "gone", index_text=(
+            "## Index\n\n| <code>gone.md</code> |\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "gone"),
+                         ["FAIL"])
+
     def test_main_nonzero_only_on_fail(self):
         # WARN-only repo (old state files, counts correct): exit 0.
         make_repo(self.root, state_age_h=10000.0)

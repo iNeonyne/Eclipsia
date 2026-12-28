@@ -2,114 +2,114 @@
  "portraits": {
   "elyra_expr01_cold-android": {
    "stage": "H0 full",
-   "halo_px": 15318,
-   "hole_filled_px": 3937,
-   "recomposite_diff_px": 8,
-   "opaque_px": 245453,
-   "purple_share_opaque": 0.0,
+   "halo_px": 14074,
+   "hole_filled_px": 708,
+   "recomposite_diff_px": 15,
+   "opaque_px": 232010,
+   "purple_share_opaque": 0.0139,
    "alpha_bbox": [
-    25,
-    49,
-    483,
-    640
+    36,
+    47,
+    474,
+    694
    ]
   },
   "elyra_expr02_curious": {
    "stage": "H1 hairline",
-   "halo_px": 15339,
-   "hole_filled_px": 3852,
-   "recomposite_diff_px": 16,
-   "opaque_px": 247041,
-   "purple_share_opaque": 0.0,
+   "halo_px": 14170,
+   "hole_filled_px": 720,
+   "recomposite_diff_px": 63,
+   "opaque_px": 234503,
+   "purple_share_opaque": 0.0146,
    "alpha_bbox": [
-    25,
-    48,
-    486,
-    640
+    36,
+    46,
+    476,
+    694
    ]
   },
   "elyra_expr03_gentle": {
    "stage": "H2 cracked",
-   "halo_px": 17558,
-   "hole_filled_px": 3949,
-   "recomposite_diff_px": 9,
-   "opaque_px": 245987,
-   "purple_share_opaque": 0.0,
+   "halo_px": 16153,
+   "hole_filled_px": 776,
+   "recomposite_diff_px": 23,
+   "opaque_px": 234688,
+   "purple_share_opaque": 0.0134,
    "alpha_bbox": [
-    27,
-    48,
-    486,
-    640
+    38,
+    46,
+    476,
+    694
    ]
   },
   "elyra_expr04_hurt": {
    "stage": "H2/H3 chip",
-   "halo_px": 13725,
-   "hole_filled_px": 925,
-   "recomposite_diff_px": 44,
-   "opaque_px": 216520,
-   "purple_share_opaque": 0.0,
+   "halo_px": 12708,
+   "hole_filled_px": 897,
+   "recomposite_diff_px": 72,
+   "opaque_px": 230714,
+   "purple_share_opaque": 0.0124,
    "alpha_bbox": [
-    30,
-    48,
-    486,
-    640
+    40,
+    46,
+    476,
+    694
    ]
   },
   "elyra_expr05_determined": {
    "stage": "H3 segment missing",
-   "halo_px": 12977,
-   "hole_filled_px": 1042,
-   "recomposite_diff_px": 55,
-   "opaque_px": 222893,
-   "purple_share_opaque": 0.0,
+   "halo_px": 11928,
+   "hole_filled_px": 1015,
+   "recomposite_diff_px": 102,
+   "opaque_px": 235921,
+   "purple_share_opaque": 0.0199,
    "alpha_bbox": [
-    25,
-    34,
-    483,
-    640
+    36,
+    33,
+    474,
+    694
    ]
   },
   "elyra_expr06_wonder": {
    "stage": "H3 fractured",
-   "halo_px": 13899,
-   "hole_filled_px": 1049,
-   "recomposite_diff_px": 89,
-   "opaque_px": 227764,
-   "purple_share_opaque": 0.0,
+   "halo_px": 12714,
+   "hole_filled_px": 905,
+   "recomposite_diff_px": 64,
+   "opaque_px": 240386,
+   "purple_share_opaque": 0.0202,
    "alpha_bbox": [
-    25,
-    29,
-    486,
-    640
+    36,
+    28,
+    476,
+    694
    ]
   },
   "elyra_expr07_grief": {
    "stage": "H3/H4 half",
-   "halo_px": 5566,
-   "hole_filled_px": 592,
-   "recomposite_diff_px": 43,
-   "opaque_px": 212846,
-   "purple_share_opaque": 0.0,
+   "halo_px": 5116,
+   "hole_filled_px": 497,
+   "recomposite_diff_px": 55,
+   "opaque_px": 226302,
+   "purple_share_opaque": 0.0224,
    "alpha_bbox": [
-    26,
-    32,
-    486,
-    640
+    37,
+    31,
+    476,
+    694
    ]
   },
   "elyra_expr08_human-smile": {
    "stage": "H4 broken/gone",
-   "halo_px": 2816,
-   "hole_filled_px": 198,
-   "recomposite_diff_px": 43,
-   "opaque_px": 208645,
-   "purple_share_opaque": 0.0,
+   "halo_px": 2635,
+   "hole_filled_px": 229,
+   "recomposite_diff_px": 80,
+   "opaque_px": 222717,
+   "purple_share_opaque": 0.0212,
    "alpha_bbox": [
-    25,
-    93,
-    486,
-    640
+    36,
+    89,
+    476,
+    694
    ]
   }
  },
@@ -601,13 +601,13 @@
  "summary": {
   "portrait_canvas": [
    512,
-   640
+   720
   ],
   "expressions": 8,
-  "max_recomposite_diff_px": 89,
+  "max_recomposite_diff_px": 102,
   "purple_share_range": [
-   0.0,
-   0.0
+   0.0124,
+   0.0224
   ],
   "weapon_timeline_frames": 23,
   "weapon_keys": 11,

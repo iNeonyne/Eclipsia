@@ -4,6 +4,8 @@
 > Owner: security/privacy programme owner; analytics = 23, Play declaration = 35. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: Ch1 legs NOT RUN; keystore/Play/release legs BLOCKED on §14 decisions or DEFERRED to release (2026-12-28); owner = this file; unblock = §12 evidence.
 
+**D24–D28 audit sync (2026-12-28):** checked — no Elyra-identity (D24–D26), RAM-budget (D27), or gating (D28) rule is restated here, so nothing below contradicts them; security/privacy rules unchanged. Budget/gating truth stays BOUNDARIES/20/21, identity truth BOUNDARIES PB-D2/D4.
+
 ## 0. Hard gates — read first
 
 1. **Release/APK/distribution and any push outside the

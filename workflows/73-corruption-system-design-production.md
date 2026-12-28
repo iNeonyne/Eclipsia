@@ -4,6 +4,8 @@
 > Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/04 + roles/13; unblock = body evidence.
 
+**D24–D26 audit sync (2026-12-28):** shard/crystal references below are story/finale canon or paused forms — idle Elyra carries **0 floating crystals** (D24), the live weapon is the D26 Dual pure-crystal daggers on a separate combat layer (Sword/Scythe paused), and identity follows D25 (no ear units, no chest/side core, blue 8-orb spine core, purple scarf + inside lining <15% — purple here stays corruption + scarf only). Nothing below reintroduces an orbiting idle companion.
+
 **73 resolution:** Purple = corruption (+Elyra scarf) only; danger/telegraphs **RED**, white = Elyra/sanctuary; fallen #14101C heraldry banners (small red cross, 30 §4.1) read by damage/absence — never white banner fields. Accessibility IN SCOPE (non-colour stage reads mandatory).
 
 ## 1. Verdict in one page

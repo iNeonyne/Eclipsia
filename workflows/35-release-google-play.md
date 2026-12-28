@@ -63,7 +63,9 @@ Pipeline **[P]**, scripted and repeatable (no hand-clicked releases):
    (targetSdk ≥36 **[S3]**, package id, versionCode), check native
    libs for 16 KB alignment **[S8]**, confirm no debug flag, confirm
    signing certificate is the upload key.
-5. **Install-test the exact build** on device (Neonyne device gate for
+5. **Install-test the exact build** on device (D27: 12 GB RAM class first,
+   no hard RAM cap, leave headroom — guides in BOUNDARIES, not restated
+   here; Neonyne device gate for
    verdict): fresh install, upgrade-over-previous, save migration,
    first-5-minutes tutorial (`33`), one boss, sanctuary fast travel,
    interruption/resume, offline launch.

@@ -44,8 +44,13 @@ reconcile in one ticket; do not quote two budgets.
   absent there is designed around (baked/ambient light, fog,
   alpha-scissor), never waited for.
 - **HD-2D cost shape:** 3D town meshes + 256×384 sprite actors
-  (one layered quad/actor, `41` §17.6) + 12 separate shard sprites.
-  **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Transparent sprite overdraw and shadow casters
+  (one layered quad/actor, `41` §17.6) + Dual daggers as a separate
+  combat-only layer, idle hidden (PB-D2: 0 floating idle crystals;
+  Sword/Scythe paused). **No 12-shard route:** existing 12-shard
+  code/candidates are non-conforming prototype material, paused/
+  spec-ready only — no 12-draw allowance is budgeted for them.
+  Dual-layer draws are counted as authored in capture, inside
+  BOUNDARIES PB-D15 (pointer only). Transparent sprite overdraw and shadow casters
   are first-class costs, not afterthoughts.
 - **Levers in order:** (1) 3D resolution scale, (2) transparent
   overdraw (tight sprite quads to frame bbox), (3) shadow-casting
@@ -164,7 +169,7 @@ Consequences `[Proposal]`:
 `[Proposal]` Eclipsia rules:
 
 - Repeated props/trees/rocks/fences → **MultiMesh partitioned by
-  streaming cell**; shards = 12 separate Sprite3D, never MultiMesh (chunk size = culling granularity; one MultiMesh for
+  streaming cell**; Dual daggers = separate combat-only sprite layer, never MultiMesh, never 12 idle shard sprites (PB-D2) (chunk size = culling granularity; one MultiMesh for
   the whole map defeats culling and LOD).
 - Static unique architecture → merge by material atlas per chunk, balanced
   against culling (one giant merged town mesh is always drawn).
@@ -212,7 +217,7 @@ baked, emissive-faked, or blob shadows for small props.
 avoid pop at the 8-per-mesh limit; split large ground/architecture meshes
 so per-mesh light limits and culling behave. Bake indirect + static
 positional lights per area; keep directional dynamic for day/night (24);
-probes `Once` at settlements/interiors. Dynamic emissive (shards,
+probes `Once` at settlements/interiors. Dynamic emissive (Dual dagger crystals in combat,
 corruption) won't bounce — fake with a few unshadowed lights. Lightmap
 UV2 + texel density become asset-pipeline requirements (41); `[Verify]`
 LightmapGI bake works in the Blazium editor before committing.
@@ -315,7 +320,7 @@ goldens (§9.5).
   Mali-primary/Adreno-secondary `[Proposal]`:
   - **Opaque modelled silhouettes by default** (roofs, crates, rocks,
     characters). Geometry is cheap; transparency is not.
-  - **Alpha scissor** for foliage/fences/banners/shards with hard pixel
+  - **Alpha scissor** for foliage/fences/banners/Dual daggers with hard pixel
     edges — preserves depth write, shadows, sorting sanity. **Trim cutout
     quads tightly to the silhouette**; minimal transparent texels inside
     the quad matters more than the scissor-vs-blend debate.
@@ -335,7 +340,7 @@ goldens (§9.5).
   richer flipbooks over many plain ones, shrink/fade near camera, no
   full-screen flash quads. Sort-order bugs: `sorting_offset`/render
   priority deliberately, tested under `gl_compatibility`. Trails/SDF
-  collision are Mobile-only (absent here) — shard trails use ribbon/
+  collision are Mobile-only (absent here) — Dual dagger trails use ribbon/
   stretched billboard/CPU particles.
 - `[Proposal — starting gates, unmeasured]` Worst combat view: opaque
   overdraw ≲1.5× average, total ≲2.5×, no large region >~4×; transparent
@@ -400,8 +405,9 @@ goldens (§9.5).
 
 Cast has no skinning/bones. Cost = atlas residency (`41` §17.3),
 transparent overdraw (tight quads), alpha-scissor shadow casters,
-and per-actor draws. Shards: 12 separate sprites = 12 draws (§1;
-shared atlas/material cuts binds, not draws — no batching claim).
+and per-actor draws. Dual daggers: separate combat-only layer,
+idle hidden so idle adds no crystal draws (§1, PB-D2); combat draws
+counted in capture — no 12-shard allowance, no batching claim.
 
 ### 8.4 2D/UI canvas
 
@@ -547,14 +553,16 @@ proves nothing):
 1. **Worst-view plaza (primary):** densest iso view producible — max
    buildings/props/trees in frustum, longest street sightline (most depth
    layers/overdraw), stalls, banners, lamps on, NPC crowd at design max,
-   Elyra + shards, scripted combat burst at fixed timestamp. Camera:
+   Elyra idle (0 floating crystals, PB-D2), scripted combat burst at fixed timestamp. Camera:
    slow pan + push-in spline, 60 s loop, no input, deterministic seed,
    fixed time-of-day.
-2. **Combat stress:** max enemies + Ch1 kit (Dual/Dawnbrand) VFX worst
-   case; all-forms/ultimate sequence is a dev-only stress scene (Sword
-   Ch2, Scythe Ch4, ultimate Ch8 — never a Ch1 content gate).
+2. **Combat stress:** max enemies + Ch1 kit (Dual daggers/Dawnbrand)
+   VFX worst case. No all-forms sequence: Sword/Scythe are paused
+   (PB-D2), not a Ch2/Ch4 schedule, and never a Ch1 content gate.
 3. **Traversal/streaming:** fastest legitimate movement across chunk
-   boundaries — hitches, pipeline compiles, texture uploads.
+   boundaries and region proximity load/unload (D28: 155 m / 225 m,
+   eligible regardless of story flags, no borders) — hitches,
+   pipeline compiles, texture uploads.
 Plus cold-start capture: install → first controllable frame → first combat.
 
 Freeze content hash per §10 run set; any content change re-baselines. Log
@@ -580,7 +588,7 @@ gates currently **NOT RUN**.
 | G6 | Visual parity | `gl_compatibility` goldens accepted per preset; no identity feature missing |
 | G7 | Thermal | 30-min soak ends below THERMAL_STATUS_SEVERE; last-5-min p95 degradation ≤15% vs first-5-min |
 | G8 | Battery | Drain ≤ agreed %/hour at Medium (set from first soak, then frozen) |
-| G9 | Memory | PSS + VRAM in budget, no growth trend across soak |
+| G9 | Memory | PSS + VRAM vs D27 guides (~512 MiB sprites / ~1.5–2 GB game, 12 GB class first, leave headroom): over-guide = WARN debt, not a hard-cap FAIL by budget alone; no growth trend across soak |
 | G10 | Budgets | Draw calls / primitives / overdraw at worst view within BOUNDARIES authoritative table (BOUNDARIES.md pointer; no numbers restated), revised only by evidence recorded in BOUNDARIES |
 
 ## 11. Profiling stack and diagnostic logic
@@ -618,8 +626,13 @@ gates currently **NOT RUN**.
 `[Proposal]` Escalation order: in-game recorder (every run) → Visual
 Profiler (category) → AGI system/Perfetto (overlap, pacing) → AGI frame/
 Arm Performance Advisor (which pass/draw/shader) → vendor tools when those
-devices enter the matrix. Test matrix minimum: POCO (Mali) + one Adreno +
-one low-end Compatibility device, cold and after 20 min.
+devices enter the matrix. Test matrix (D27-softened): POCO (Mali,
+12 GB class) first is the minimum/gating device, cold and after 20 min;
+one Adreno device is added when available for vendor coverage. A low-end
+Compatibility device is a later, optional expansion (lower tiers are
+optimization debt under D27, no hard RAM cap), not a matrix minimum:
+its absence or a miss there is WARN debt / a blocked lower-tier claim,
+never by itself a FAIL of the 12 GB-class-first claim.
 
 ### 11.3 Diagnostic logic `[Proposal]`
 
@@ -759,7 +772,7 @@ rig — 121); town meshes LOD-swap on shared materials (41). Never duplicate ide
   blob/fake shadows + fake glow halos before dynamic lights/bloom.
 - **Occlusion:** roof/wall fade for player (43) + occluder/distance
   culling for town; transparent objects few, split small alpha surfaces.
-- **Pooling/streaming:** pool shards/VFX/enemies/projectiles (118);
+- **Pooling/streaming:** pool Dual-layer/VFX/enemies/projectiles (118);
   chunk + threaded load, spatial tick staggering (115/117/21); never
   synchronous chunk load, never move occluders at runtime.
 - **Shader masks:** one material, mask channels drive damage/corruption/

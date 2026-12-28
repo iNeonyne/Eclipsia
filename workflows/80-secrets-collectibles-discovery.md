@@ -12,7 +12,7 @@ Secrets should make the world feel observant, layered and rewarding to explore�
 
 **Core laws**
 - Discoveries are finite, authored and thematically grouped; no infinite collectible grind.
-- No missable character power, shard form, required quest item or main-story truth is hidden behind an optional secret.
+- No missable character power, Dual/Dawnbrand progression, required quest item or main-story truth is hidden behind an optional secret.
 - A secret must have a reason to exist in its location and a reward that reinforces the place, character, history or player convenience.
 - Discovery is primarily diegetic. Map markers and completion counts never replace world-readable clues.
 - Optional secrets may reward mastery and curiosity, but never punish players who prefer the authored main path.
@@ -46,7 +46,7 @@ Rules:
 - Do not hide an interactable solely by placing it under foliage, behind a camera crop or in a colour-only contrast.
 - The player should be able to infer a plausible action; avoid invisible pixel-hunts.
 - Use environmental storytelling (32), level composition (06), isometric readability (50), interaction prompts (42) and puzzle grammar (75) as appropriate.
-- A secret requiring a specific unlocked shard form must not appear as a mandatory route before that form is guaranteed. Optional early sightings may advertise a future revisit.
+- A secret may require only verbs Elyra is guaranteed to have (Dual daggers + Dawnbrand, D26/PB-D2). Paused Sword/Scythe lock nothing, optional secrets included, until a later decision unpauses them — no chapter schedule, no "future form" revisit advertising. Secret access is soft gating only (D28): no border/wall ring or story-flag load gate hides a secret route.
 
 ## 3. Placement and pacing
 
@@ -69,7 +69,7 @@ Each set definition records:
 - Whether each member is missable, revisitable or state-dependent.
 - Reward at partial milestones, if any, and final completion.
 - Save key, journal language and any NPC/world reaction.
-- Dependencies on quests, forms, streaming cells or chapter states.
+- Dependencies on quests, guaranteed verbs (never paused Sword/Scythe, PB-D2), streaming cells or chapter states.
 
 Rules:
 - Prefer small, curated sets over large counts. Do not set a target before the content/reward budget exists.
@@ -90,7 +90,7 @@ Match reward value to discovery effort and narrative importance.
 | Difficult optional mastery | Cosmetic/world recognition, rare authored lore, satisfying cache | Exclusive combat power or missable ending |
 
 Reward rules:
-- Character power and mandatory shard progression follow the main authored progression and their owning systems (49/70); secrets do not bypass their balance.
+- Character power and mandatory Dual/Dawnbrand progression follow the main authored progression and their owning systems (49/70); secrets do not bypass their balance.
 - Key items and inventory data follow 71. A collectible should not be disguised as an ordinary item if its meaning is unique.
 - Currency and consumable rewards are budgeted against chapter income and economy rules (19/48); no farm loop.
 - Lore rewards must respect canon, knowledge tiers and reveal caps (13/59). A collectible never reveals a central mystery earlier than the story permits.
@@ -116,7 +116,7 @@ Validation:
 - Set membership references existing IDs; no duplicate member or phantom completion.
 - Discovery and reward flags persist through save/load, death and streaming unload/reload.
 - Re-entering a cell cannot duplicate a one-time reward.
-- A discovery requiring a quest/form state is reachable in the authored order; optional future-form secrets remain optional.
+- A discovery requiring a quest state is reachable in the authored order; no discovery requires a paused form (PB-D2).
 - A missable item cannot own mandatory progression, combat power, a required story flag or a reveal prerequisite.
 - Reward references resolve and obey economy, inventory and canon rules.
 - Streaming boundaries do not unload a secret's visible clue while leaving an impossible interaction state.
@@ -125,7 +125,7 @@ Validation:
 
 - Infinite collectible counts, farming, daily resets or repeated random drops.
 - Global map full of icons, omniscient radar or completion percentage as the main motivation.
-- Hidden power, required shard forms, mandatory lore or ending access behind optional secrets.
+- Hidden power, required Dual/Dawnbrand progression, mandatory lore or ending access behind optional secrets; any secret gated by paused Sword/Scythe.
 - Pixel-hunts, colour-only cues, invisible interactions or unfair camera occlusion.
 - Repeated chest-in-corner placement with no location-specific meaning.
 - Lore fragments that contradict canon or reveal protected mysteries early.
@@ -147,7 +147,7 @@ Validation:
 Chapter 1 should prove the discovery language with a small number of high-quality examples, not mass content:
 - One visible-but-not-yet-reachable clue that advertises a future optional revisit, if level pacing supports it.
 - One short environmental detour with a useful modest cache.
-- One optional shard/environment puzzle reward that follows 75's rules — Ch1 form scope is Dual + Dawnbrand only; no Sword/Scythe-gated secret in Ch1.
+- One optional Dual/environment puzzle reward that follows 75's rules — scope is Dual + Dawnbrand only; Sword/Scythe are paused (PB-D2), so no Sword/Scythe-gated secret in any chapter until unpaused.
 - One character- or place-specific keepsake with a short authored reaction.
 - A few purely environmental secrets that are not collectible UI entries.
 
@@ -158,7 +158,7 @@ The exact count and rewards remain [Proposal] until the Briarford route and econ
 - [ ] Discovery type, purpose and location-specific meaning stated.
 - [ ] Far/near/immediate signals are legible at gameplay zoom.
 - [ ] Route/action is fair; no pixel-hunt or colour-only cue.
-- [ ] Optional future-form gate is revisitable and never blocks the main path.
+- [ ] No secret gated by paused Sword/Scythe (PB-D2) or by a border/story-flag load gate (D28); secret routes never block the main path.
 - [ ] Set is finite, thematic and has stable unique member IDs.
 - [ ] Reward effort/value approved by 19/48 and 71 as relevant.
 - [ ] No optional secret gates mandatory power, required lore or ending.

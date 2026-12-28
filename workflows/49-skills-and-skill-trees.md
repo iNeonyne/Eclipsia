@@ -23,7 +23,7 @@ layer in every ticket:
 |---|---|---|---|
 | **Active skill (verb)** | A button press with timing, shape, cost, whiff | A Dual Blades gap-close flurry | "Do I press it *now*, here?" |
 | **Node** | A purchasable modifier on a verb, form, or Elyra | "Flurry leaves shard echoes" | "What kind of strong am I?" |
-| **Build** | The whole set of nodes + attunements + habits | Mobile dash-dancer vs planted Sword trader | "Who is my Elyra?" |
+| **Build** | The whole set of nodes + attunements + habits | Mobile dash-dancer vs planted Dual trader (Sword/Scythe paused, PB-D2) | "Who is my Elyra?" |
 | **Loadout/attunement** | The subset active right now, changeable at sanctuary | Which capstone is attuned | "What does this fight/region ask?" |
 
 A tree earns its place only if it makes the player **give something up** [S]:
@@ -59,9 +59,12 @@ level", it belongs to level growth, not the tree.
 
 **[L] Locked (canon/brief, via `07`/`19`/`48`):**
 
-- 3 shard forms first — **Dual Blades / Sword / Scythe**; shards visibly
-  assemble into the form, never a solid standalone weapon.
-- Each form: basic combo + **3 skills + 1 ultimate**.
+- **Dual only (PB-D2):** short pure-crystal daggers, separate
+  combat-only layer, idle hidden, **0 floating idle crystals**.
+  Sword/Scythe are **paused** pending a later decision — not a
+  chapter schedule; 12-shard assembly machinery is paused/spec-ready.
+- Dual: basic combo + **3 skills + 1 ultimate** (paused forms keep
+  their spec-ready skill sets below, unproduced).
 - Ultimate enhances the form, damages enemies, and **damages Elyra herself,
   never below 1 HP**.
 - Dash, soft auto-aim, input buffer **200 ms**, enemy telegraphs ≥0.45 s,
@@ -71,11 +74,11 @@ level", it belongs to level growth, not the tree.
   Umbral Lance Ch4, Eclipse Requiem Ch8) stay story-gated, never purchasable.
 - Sanctuaries: death returns to last sanctuary; free sanctuary fast travel.
 - Mobile-only: touch is the primary input; every skill must work with the
-  fixed thumb layout in `29` (Attack/Dash/Skill×3/Ultimate + form swap).
+  fixed thumb layout in `29` (Attack/Dash/Skill×3/Ultimate; no form swap while Sword/Scythe paused, PB-D2).
 
 **Open decisions (studio/Neonyne, flagged not assumed):**
 
-- Shared slot cooldowns across forms vs independent cooldowns (`48` §5.2
+- If Sword/Scythe are ever unpaused: shared slot cooldowns across forms vs independent cooldowns (`48` §5.2
   prefers shared slots [P]) — decide before skill data is authored.
 - Exact tree size/point income (this file §7 counted candidate is the single
   tree source; `19` §4.2 owns point income only — reconciled 2026-12-28).
@@ -83,7 +86,7 @@ level", it belongs to level growth, not the tree.
 - Which canon crystal/tree nodes grant S2/S3 (studio LEDGER D12 source
   DECIDED 2026-12-28, BOUNDARIES approvals record; nodes/beats unnamed,
   no Ch1 grant — Ch1 availability itself is canon-locked above:
-  Dual + Dawnbrand only, Sword Ch2, Scythe Ch4, ultimate Ch8).
+  Dual + Dawnbrand only; Sword/Scythe paused, PB-D2).
 - Whether capstone attunement is per-form or one global attunement (§7.3).
 
 ## 3. Reference games: take / adapt / reject
@@ -94,7 +97,7 @@ for a **single-character, story, mobile** action RPG — not a loot grinder.
 | Reference | Take | Adapt | Reject for Eclipsia |
 |---|---|---|---|
 | **Alabaster Dawn / CrossCode** (Radical Fish) | Per-weapon trees whose payoff is new **Combat Arts** (verbs), not only stats; break-gauge synergy; timed-input branches | Per-**form** trunks; arts = skill mutations; break = one skill job among several | 8 weapons' worth of separate progression; gem/crafting layers on top (no gear [L]) |
-| **Hades** (Supergiant) | Few fixed **verb sockets** (Attack/Special/Cast/Dash/Call) that all modifiers attach to; additive % pool so stacking has diminishing returns; Mirror-style pick-one-of-a-pair for identity | Sockets = Skill Slot 1/2/3 + Dash + Ultimate per form; forks = pick-one pairs | Run-random drafts as the main build system (Eclipsia is authored story, not roguelike runs) |
+| **Hades** (Supergiant) | Few fixed **verb sockets** (Attack/Special/Cast/Dash/Call) that all modifiers attach to; additive % pool so stacking has diminishing returns; Mirror-style pick-one-of-a-pair for identity | Sockets = Skill Slot 1/2/3 + Dash + Ultimate for Dual (paused forms spec-ready); forks = pick-one pairs | Run-random drafts as the main build system (Eclipsia is authored story, not roguelike runs) |
 | **Last Epoch** | **Each active skill has its own small tree**; form/conversion/trigger nodes change what a skill *is*; trees deliberately not completable (20 points), powerful nodes mutually exclusive; limited equipped/specialised slots force choice | Per-skill mutation forks inside each form trunk (§7); slot scarcity already exists via 3 skills/form | 100+ trees' content volume; loot/gear supplying the numbers |
 | **Diablo II → III → IV arc** | Diablo II: too few points to max everything = each point shuts a door. Diablo IV: cheap tree respec, permanence pushed to slower systems | Cheap/free sanctuary respec; permanence = story unlocks + crystal investment | Diablo II no-respec bricked characters; Diablo III removing the tree entirely (no identity); guide-copying as the intended path |
 | **Path of Exile** | Keystones with real tradeoffs; scarcity law (own ~10% of the web); pathing cost as a decision | 1–2 keystone-style rule nodes per form with a downside | 1,300-node web on a phone; needing a third-party planner = UX failure [S]; respec priced in regret orbs |
@@ -122,13 +125,13 @@ Every skill gets a brief answering, in plain words:
 
 1. **Question:** what situation is this the answer to? (gap-close, crowd
    clear, single-target punish, break, escape, setup, payoff — §5)
-2. **Fantasy:** what do the shards *do*? (split, assemble, orbit, shatter,
-   reform — the assembly must read at iso distance, freeze-frame countable)
-3. **Input:** which thumb button, tap vs hold vs drag-aim (`29`); what the
-   same slot does in the other forms (slot identity, §4.3).
+2. **Fantasy:** what do the Dual daggers *do*? (strike, cross, echo —
+   must read at iso distance; no idle-crystal assembly, PB-D2)
+3. **Input:** which thumb button, tap vs hold vs drag-aim (`29`);
+   slot identity (§4.3; paused-form slot meanings spec-ready only).
 4. **Shape & targeting:** cone/arc/line/ring/point; soft-aim behaviour;
    target cap; what happens on whiff (movement, recovery, refund?).
-5. **Timing:** startup/active/recovery, cancel windows (dash/form-swap),
+5. **Timing:** startup/active/recovery, cancel windows (dash; form-swap only if unpaused),
    i-frames if any, commitment class (safe / committed / all-in).
 6. **Limiter:** cooldown / charges / energy / HP / condition (§6) — one
    primary limiter, named.
@@ -154,10 +157,11 @@ categories → pay** with longer cooldown, higher cost, narrower shape, or
 greater commitment. This stops the classic dominant skill that is best
 damage *and* safest *and* most available.
 
-### 4.3 Slot identity across forms [P]
+### 4.3 Slot identity [P] (Dual live; paused forms spec-ready)
 
-With 3 forms × 3 skills = 9 skills on 3 thumb buttons, the slot must mean
-something stable or touch memory never forms (`48` §5.2, `29`):
+Dual's 3 skills sit on 3 thumb buttons; the slot must mean something
+stable or touch memory never forms (`48` §5.2, `29`). The 3-form ×
+3-skill reading below is retained spec-ready only (PB-D2):
 
 | Slot | Job family [P] | Limiter starting point [P, from `48`] |
 |---|---|---|
@@ -166,13 +170,11 @@ something stable or touch memory never forms (`48` §5.2, `29`):
 | Skill 3 | Form-defining: big shape, setup or payoff | Cooldown 14–20 s |
 | Ultimate | Form enhancement window + burst, HP cost [L] | Shared energy + self-damage + internal cooldown |
 
-Within a slot, forms differ by **shape and question**, not by slot job:
-e.g. Slot 2 = Dual Blades cross-slash (AoE), Sword guard-break thrust
-(break), Scythe pull-in (grouping) — same thumb, same rough cadence,
-different decision. Shared slot cooldowns [P] mean form-swapping changes
-what the button does, never refreshes it — forms stay identities, not
-cooldown containers. **Viable without swapping, advantageous with it**;
-forced swapping is a chore, rewarded swapping is expression (`48`).
+Within a slot, live Dual skills differ by **shape and question**, not
+by slot job (e.g. Slot 2 = Dual cross-slash, AoE). Spec-ready only:
+Sword guard-break thrust / Scythe pull-in would share the slot job if
+unpaused, with shared cooldowns [P] so swapping never refreshes a
+button. No swapping exists while paused (PB-D2).
 
 ### 4.4 Ultimates
 
@@ -185,8 +187,8 @@ Design rules (numbers in `48` §5.5 / `19` §4.3, not re-decided here):
 - Self-damage generates no energy and triggers no "on damage taken" bonuses.
 - UI shows the HP cost **before** activation (ghost segment on the HP bar);
   a cost the player discovers afterwards feels like a bug.
-- Each form's ultimate enhances *that form's* fantasy (speed/echoes,
-  reach/waves, ring/field) — not three recolours of one burst.
+- Dual's ultimate enhances its fantasy (speed/echoes); paused-form
+  ultimates (reach/waves, ring/field) are spec-ready only (PB-D2).
 
 ## 5. Skill taxonomy: coverage without mandatory counters
 
@@ -204,10 +206,10 @@ jobs; no single job may become a mandatory key for a lock:
 | Payoff | "Now cash it in" | Payoff that needs a specific other form (forced swap) |
 | Sustain | "I'm losing slowly" | Healing that removes sanctuary/death stakes |
 
-Rules [P]: each form covers ≥4 jobs across combo+3 skills+ultimate; each
-job is covered by ≥2 forms (differently); resistance never blocks HP
-damage, break, **and** status at once (`48` §5.4) — the "wrong" form still
-progresses the fight, just slower.
+Rules [P]: Dual covers ≥4 jobs across combo+3 skills+ultimate;
+resistance never blocks HP damage, break, **and** status at once
+(`48` §5.4) — Dual always progresses the fight. (≥2-form job coverage
+is spec-ready only if Sword/Scythe unpause, PB-D2.)
 
 ## 6. Limiters: one primary per verb
 
@@ -243,12 +245,13 @@ conditions control *setup* [S]. Assign deliberately (`48` §5.3 table):
 
 Practical sourced default: **three trunks, ~five tiers deep, one cross-link
 per tier**, ~15–20 meaningful nodes + capstones — small enough to balance,
-broad enough that two players differ by hour three [S]. Eclipsia's trunks
-are the three forms, plus a small shared Elyra trunk.
+broad enough that two players differ by hour three [S]. Eclipsia's live
+trunks are Dual plus a small shared Elyra trunk; Sword/Scythe trunks
+below are paused/spec-ready sizing only (PB-D2), not production scope.
 
 ### 7.2 Counted candidate structure
 
-Per form trunk (×3 forms):
+Per form trunk (Dual live; ×3 only if Sword/Scythe unpause):
 
 | Element | Positions | Ownable max | Notes |
 |---|---:|---:|---|
@@ -262,8 +265,21 @@ Per form trunk (×3 forms):
 Shared Elyra trunk: **12 positions** — pick-one tiers for dash, sanctuary,
 survival, exploration; verb/rule only, no raw +damage.
 
-**Totals: 78 positions, 66 ownable.** Point income candidate [P, from
-`19`]: 1 point/level → 49 by cap 50, +1 per form unlock. Fork/capstone
+**Totals if all three forms existed: 78 positions, 66 ownable**
+(spec-ready sizing only while Sword/Scythe are paused, PB-D2).
+
+**Live-tree recount note (2026-12-28):** the live Dual+Elyra tree is
+**34 positions** (Dual 22 + shared Elyra 12), not 78. Ownable is
+**30 only on the full-tree arithmetic above** (Dual 18 + shared 12);
+the shared trunk's pick-one-tier wording implies fewer than 12 ownable,
+so shared ownable must be resolved in the recount before any live
+scarcity figure is quoted. Likewise the 49-point income, 78–84-point
+full ownable cost, and ~60% affordance below are paused-full-tree
+sizing, **not** live-tree numbers — against ~30 live ownable they
+cannot carry over. Recount live positions/ownable/cost/income and
+rerun the §13 solver (SKL2) before production or locking point income;
+do not cite 78/66/~60% as the Chapter 1 tree. Point income candidate [P, from
+`19`]: 1 point/level → 49 by cap 50, +1 per form unlock (none while paused). Fork/capstone
 nodes cost 2 points, others 1 → full ownable cost ≈ 78–84 points, so a
 finished build affords **~60%** — inside the sourced 40–70% scarcity band
 [S]. Crystal essence (`19`) gates top tiers/capstones so points alone
@@ -271,8 +287,8 @@ cannot rush a capstone in Chapter 2. **Validate with the solver (§13)
 before locking**; if typical builds afford >70%, cut points or raise fork
 costs — do not add filler nodes to dilute.
 
-Depth ≤5 tiers per trunk; one cross-link per tier between adjacent form
-trunks (hybrid pressure valve); no node buried behind >2 prerequisite
+Depth ≤5 tiers per trunk; one cross-link per tier between adjacent trunks
+(hybrid pressure valve; form cross-links spec-ready while paused); no node buried behind >2 prerequisite
 nodes that the player would not want on their own (**prerequisite tax**
 ban [S]).
 
@@ -281,11 +297,10 @@ ban [S]).
 - **Forks:** hard exclusivity (A xor B) — the highest meaning-per-node
   structure [S], and the highest respec pressure, so respec must be cheap (§12).
 - **Capstones:** soft exclusivity — unlock freely, **attune one** per
-  loadout at a sanctuary (`19` [P]). Open decision: per-form attunement
-  vs one global. Global is the stronger identity choice; per-form is
-  kinder to form-swappers. Prototype both, decide with telemetry (§15).
+  loadout at a sanctuary (`19` [P]). Per-form vs global attunement is
+  an open decision only if Sword/Scythe unpause (PB-D2).
 - **Keystones (optional, ≤1 per form):** rule flip **with a downside**
-  (e.g. "shards never reform: +break, −dash charges") — build-enabling
+  (e.g. "daggers never echo: +break, −dash charges") — build-enabling
   for some, build-breaking for others [S]. A keystone picked by >90% of
   builds is a tax, not a choice: fold it into baseline or add downside [S].
 
@@ -296,8 +311,9 @@ ban [S]).
 - Gear/affixes/gems (no gear [L]).
 - Difficulty assists (`34` — never make a player spend build points to
   make the game playable for them).
-- Exploration keys that soft-lock regions (diegetic gating is world
-  design, `21`; a build choice must never brick progression).
+- Exploration keys that lock regions (D28: no borders/open soft
+  gating — `sealed_by_story` interactables, quest refusal and band
+  scaling only; a build choice must never brick progression).
 
 ## 8. Node design
 
@@ -363,9 +379,9 @@ in player voice — 3 pure, 2 hybrid, 1 "wrong but fun" — before any node
 exists. Examples [P, illustrative not canon]:
 
 1. "I never stop dashing; Dual Blades echoes punish everything I pass."
-2. "I plant with Sword, trade hits behind shard guard, break bosses fast."
-3. "I sweep crowds with Scythe and spend HP on ultimates to end fights."
-4. "I mark with Scythe pull, swap to Dual Blades, execute the group."
+2. (Paused/spec-ready, PB-D2) "I plant with Sword, trade hits behind guard."
+3. (Paused/spec-ready) "I sweep crowds with Scythe and spend HP on ultimates."
+4. (Paused/spec-ready) "I mark with Scythe pull, swap to Dual, execute."
 5. "I play safe: dash charges, sanctuary attunements, slow but unkillable."
 6. "I live at low HP on purpose and cash ultimates as comebacks."
 
@@ -386,7 +402,8 @@ an internal cooldown, or a cut (`48` degenerate-loop audit).
 
 - **No choice before vocabulary:** the first point arrives after the
   player has used dash + one skill in real fights; first spend offers
-  3 understandable shared-trunk nodes, not 78 positions [S progressive
+  3 understandable shared-trunk nodes, not the live 34 positions
+  (§7.2 recount note) [S progressive
   disclosure]. Show the full tree for planning, but highlight only what
   is reachable and relevant now.
 - **Story verbs arrive with a teach fight** (§4.1 line 10), then the tree
@@ -424,12 +441,13 @@ an internal cooldown, or a cut (`48` degenerate-loop audit).
 The tree screen is one of the densest information displays in the game,
 handed to the player when they are least equipped to parse it [S]. Rules:
 
-- **One trunk per tab** (Dual Blades / Sword / Scythe / Elyra), shared
-  centre visible; never a 78-node wall. Pinch/pan only inside a trunk,
+- **One trunk per tab** (Dual / Elyra live; Sword/Scythe tabs only if
+  unpaused, PB-D2), shared centre visible; never a 78-node wall (paused-full-tree
+  sizing; live tree is 34 positions, §7.2). Pinch/pan only inside a trunk,
   with an overview strip showing where you are in the trunk [P] (tree UI only — not a world minimap; 46 owns map UX and Ch1 has no live minimap).
 - **Visual weight = actual weight:** capstones/forks large with distinct
   art; magnitude nodes small, uniform, low-contrast [S]. Regional identity
-  per form (colour + icon + shard silhouette) so navigation works before
+  per trunk (colour + icon + dagger silhouette) so navigation works before
   reading [S]. Colour law holds: white crystal = Elyra/sanctuary, purple
   = corruption/scarf only, red = danger/small heraldic — form colours must
   not borrow danger red for player skills (`07`).
@@ -499,13 +517,12 @@ Budget by type before authoring; verb/fork nodes are the expensive ones:
 Cut order when scope bites (`10` MoSCoW): magnitude nodes first, then
 shared-trunk breadth, then second capstone per form. **Never** cut fork
 animation/VFX reads to save cost — an invisible choice is a trap node.
-Chapter 1 player scope [Canon]: Dual Blades + Dawnbrand (S1) only;
+Chapter 1 player scope [Canon]: Dual daggers + Dawnbrand (S1) only;
 S2/S3 locked throughout Ch1 (LEDGER D12 source decided, granting nodes unnamed).
-Vertical-slice staging [P] may stage a second form / S2/S3 beats in dev
-builds — one fork per staged skill, shared trunk tier 1–2, no capstones —
-to prove the loop (spend → feel difference → respec → try other side)
-before authoring 78 positions, without granting them in Ch1. Full tree is
-Chapter 2+ production, sized after slice verdict.
+Sword/Scythe are paused (PB-D2), not staged in dev builds as a second
+form and not Chapter 2+ production by schedule; vertical-slice staging
+[P] proves the loop on Dual forks + shared trunk tier 1–2, no capstones.
+Full-tree sizing is recounted after slice verdict and any unpause decision.
 
 ## 15. Testing and QC gates
 **Gates (2026-12-28): NOT RUN;** owner = 49 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
@@ -522,13 +539,13 @@ substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):
 | **SKL5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
 | **SKL6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
 | **SKL7 Respec/save** | Free sanctuary respec, presets, orphan cascade (DEFERRED leg: patch-migration golden saves — no shipped save to migrate) |
-| **SKL8 Device** | Ch1 rotation + form swap (DEFERRED leg: full 9-skill rotation — later forms, 70 §15) at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
+| **SKL8 Device** | Ch1 Dual rotation (no form swap/9-skill leg while Sword/Scythe paused, PB-D2) at 60 FPS target on 12 GB-class POCO first (D27 guides, no hard RAM cap), thermal soak (`08`/`29`) — NOT RUN until device proof |
 
 **Telemetry (local-first, `23`):** node pick rate, fork split, live
 fraction (% nodes in ≥1% of builds), build entropy, respec count, skill
-cast/whiff/share per form, ultimate casts + HP paid. Red flags: pick
+cast/whiff/share for Dual, ultimate casts + HP paid. Red flags: pick
 rate <1% (trap/dead) or >90% (tax); cast rate ~0 or always-on-cooldown;
-form time share <10% or >65% (`48`). Segment by chapter/preset/skill
+Dual skill time share <10% or >65% (`48`; form share only if unpaused). Segment by chapter/preset/skill
 cohort — raw usage without context misleads (`48` §10).
 
 **Playtest questions:** "Describe your build in one sentence" (identity
@@ -545,7 +562,7 @@ choice overload tell [S].
 - Mandatory counter skills; double-counter stacking (form + element).
 - Press-on-cooldown rotations; hoard-forever ultimates; self-refunding loops.
 - Respec priced to punish experimentation; no-respec bricked builds.
-- 78-node wall on a phone; colour-only states; naked stats; hidden path cost.
+- 78-node wall on a phone (live tree: 34 positions, §7.2); colour-only states; naked stats; hidden path cost.
 - Forks/capstones without their own animation/VFX/icon read.
 - Difficulty assists or progression keys sold as build nodes.
 - Balance patches that strand saves or invalidate builds without refund.

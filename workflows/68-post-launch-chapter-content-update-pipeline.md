@@ -85,7 +85,9 @@ Three candidate routes, judged on cost (free-only [Canon]), policy, Blazium real
 
 ## 4. Size budgets — install, update, installed
 
-All numbers `[Proposal]`, starting budgets to replace with measured Chapter 1 actuals; stricter owner budget wins interim (BOUNDARIES). Measure compressed download size as Play Console calculates it, not raw `.aab` size `[Sourced]` (§16); 57 stage 8/10 already records pack and APK sizes — extend the report, don't invent a second tool.
+Install/download sizes only — not a RAM cap (D27: no hard RAM cap, 12 GB
+class first, resident-sprite/full-game guides in BOUNDARIES). All numbers
+`[Proposal]`, starting budgets to replace with measured Chapter 1 actuals; stricter owner budget wins interim (BOUNDARIES). Measure compressed download size as Play Console calculates it, not raw `.aab` size `[Sourced]` (§16); 57 stage 8/10 already records pack and APK sizes — extend the report, don't invent a second tool.
 
 ### 4.1 Budgets
 
@@ -149,7 +151,7 @@ Additive content (new quest, new flag, new item) bumps **none** of the schema ax
 
 `[Proposal]` extending 20 §5 / 57 §8 (goldens committed, reviewed, never auto-updated; maker never self-approves a golden change):
 
-- **Capture points per chapter:** fresh start, mid-chapter (each main-quest stage boundary at least once), chapter-end boundary save, 100%-side-content save, death/respawn state, every difficulty preset, each weapon form unlocked/equipped *in that chapter* (Ch1 goldens cover Dual Blades + Dawnbrand S1 only — no Sword/Scythe/ultimate states exist to capture, 49/70).
+- **Capture points per chapter:** fresh start, mid-chapter (each main-quest stage boundary at least once), chapter-end boundary save, 100%-side-content save, death/respawn state, every difficulty preset, each live weapon form unlocked/equipped *in that chapter* (Ch1 goldens cover Dual daggers + Dawnbrand S1 only — Sword/Scythe paused, PB-D2, no states exist to capture; no ultimate state in Ch1, 49/70).
 - **Corpus is append-only.** Goldens from shipped chapters are never edited or deleted (deletion rules [Canon] do not apply to compatibility evidence; they are small JSON). A golden that no longer loads is a failing test, not a stale fixture.
 - **CI assertion per golden** (57 stage 6): load → migrate → validate invariants (quest states legal, sanctuary known, inventory non-negative, flags typed, position resolvable or sanctuary fallback — 20 §3) → re-save → reload → state equal.
 - **Count floor** (57 §8): golden count is a floored metric; a chapter release that adds no goldens fails review, and lowering the floor needs the named-deletion ticket 57 requires.
@@ -229,7 +231,7 @@ Chapter content lands in a world the player may be standing in. `[Proposal]` Per
 | Golden saves asserted | Ch1+Ch2 corpus | Ch1–Ch5 corpus | Full corpus |
 | Boss/encounter anchors | Ch1–2 bosses | All shipped bosses | All shipped bosses |
 | Sanctuary/fast-travel pairs | All shipped | All shipped (sampled pairs + all new) | Sampled + all new `[Proposal]` |
-| Traversal soak (20 Testing) | Shipped regions | New region + border crossings to old | New region + crossings |
+| Traversal soak (20 Testing) | Shipped regions | New region + open crossings to old (D28: no borders, soft gating only, proximity load regardless of story flags) | New region + crossings |
 | Visual goldens (57 stage 9) | Changed rigs + Ch1 hero rigs | Changed + hero rigs per region | Changed + hero rigs |
 
 `[Proposal]` Sampling is allowed only where 58 allows it: homogeneous, proven-pipeline checks. Save migration, quest-gate logic, and balance anchors are never sampled — they are the compatibility contract.

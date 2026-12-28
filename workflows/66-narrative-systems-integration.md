@@ -130,12 +130,12 @@ Main chain (ordered `[Canon]`; requires/forbids/sets from `triggers_ch1.json`, w
 | `ch1_sanctuary` | found | `flag_dawnbrand_resonance_done` | visiting shrine solo before found: early variant, **no** resonance, no Dawnbrand implication |
 | `ch1_naming` | resonance | `flag_elyra_named` | before: Elyra is nameless — journal/objectives must not use "Elyra" as known name (§9) |
 | `ch1_boss_intro` | named | — | arena entry pre-naming: refused by diegetic gate or early variant; never intro text |
-| `ch1_boss_outro` | named, boss defeated event | `flag_remnant_boss_defeated`, `flag_remnant_boss_outro_done` | death mid-boss: respawn at sanctuary, intro seen, outro pending; **west does not open here** |
-| `ch1_briarford` (first meal) | boss outro | `flag_first_meal_done` **+ `flag_region_west_open`** atomically `[Canon §36.6]` | early Briarford variants set early-seen flags only; skip-before-viewing = retry, no flags; Alba public-tier, no shards/origin lines |
+| `ch1_boss_outro` | named, boss defeated event | `flag_remnant_boss_defeated`, `flag_remnant_boss_outro_done` | death mid-boss: respawn at sanctuary, intro seen, outro pending; **no traversal/region gate changes here (D28 no borders)** |
+| `ch1_briarford` (first meal) | boss outro | `flag_first_meal_done` **+ `flag_region_west_open`** atomically `[Canon §36.6]` — story-state flag only: D28 open soft gating, it must never gate traversal, region load, or streaming eligibility | early Briarford variants set early-seen flags only; skip-before-viewing = retry, no flags; Alba public-tier, no shards/origin lines |
 | `ch1_close` | first meal + Nia's want witnessed + Seraphine trace on Second Bowl's first errand `[Canon §36.2]` | `flag_ch1_close_done`, chapter→2 | Second Bowl unfinished at close: Ch.1 text retires (`play_window: ch1`), quest state/table/cart persist, completion waits for a later chapter's authorised aged pass `[Canon §31.3]` — never expired/botched; journal records the light only as "unknown" |
 | Early visits ×6 | wake (solo) / found (escort) | `flag_early_<place>[_escort]_seen` only | never set main flags; retire at first meal / chapter close |
 
-Second Bowl (side; opens after `flag_first_meal_done` + `flag_region_west_open`, play window ch1, ages out at close):
+Second Bowl (side; offer unlocks after `flag_first_meal_done` + `flag_region_west_open` story flags — quest-offer gating only, D28: traversal/load stay open — play window ch1, ages out at close):
 
 | Stage | Gate | Truthful surfaces |
 |---|---|---|

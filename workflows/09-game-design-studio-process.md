@@ -4,6 +4,8 @@
 > Owner: 09 — game design process, pillars, GDD, slice content. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**D24–D28 audit sync (2026-12-28):** the shard-form-switching concept/pillar/core-loop text below is **paused/spec-ready**, not the live Ch1 fantasy — idle **0 floating crystals** (D24), live weapon = Dual short pure-crystal daggers, separate combat layer (D26), Sword/Scythe paused, identity per D25 locked refs. Do not pitch, prototype-gate, or slice-scope form-switching until a later decision unpauses it. Open-world text reads under D28: no borders, soft gating only (quest refusal, `sealed_by_story` interactables, band scaling).
+
 ## 1. Purpose
 
 A Game Design Document (GDD) in a big studio is not a novel about the game. It has three jobs:
@@ -46,7 +48,7 @@ Big studios (AAA and large AA) use roughly the same phase names, borrowed from f
 - Player fantasy in the player's words ("I am…"), not a feature list.
 - 3–5 design pillars (see §5), each with what it *rules out*.
 - Audience, platforms, session length, 2–3 reference games (and how Eclipsia differs).
-- The **concept question**: the one thing the proof-of-concept must answer. For Eclipsia, a candidate shape is: *"Does switching crystal-shard forms mid-fight (Dual Blades/Sword/Scythe) feel fast and readable in locked isometric view on a phone touchscreen?"* — to be confirmed by Neonyne, not assumed here.
+- The **concept question**: the one thing the proof-of-concept must answer. For Eclipsia, a candidate shape is: *"Does Dual pure-crystal dagger combat (separate layer, D26) feel fast and readable in locked isometric view on a phone touchscreen?"* — form-switching/Sword/Scythe are paused (D24/D26), not the concept question.
 - Explicit non-goals / "not doing" list. This is often the most useful line on the page.
 
 Do not write lore, level lists, or skill tables in concept. If the concept question fails, all of that is waste.
@@ -226,7 +228,7 @@ Drafted only from the context given for this file, as an example of the format:
 
 | # | Pillar (experience) | Rules out | Serves it | Would cut |
 |---|---|---|---|---|
-| 1 | **Shards become weapons in your hands** — fast, readable form-switching combat is the fantasy | Slow menu-based weapon swapping; solid standalone weapons that hide the shards | Dual Blades/Sword/Scythe assembly animation, dash, soft auto-aim | A crafting system for separate physical swords |
+| 1 | **Crystal daggers in your hands** — fast, readable Dual combat is the fantasy (D26; form-switching paused) | Slow menu-based weapon swapping; floating idle crystals (D24: idle 0) | Dual pure-crystal dagger layer, dash, soft auto-aim | A crafting system for separate physical swords; Sword/Scythe until unpaused |
 | 2 | **A dark story you walk through** — Briarford and the 5 regions feel lived-in and mournful, not like arenas | Empty open space, repetitive grid towns, lore only in menus | Chapter quest chain, sanctuary rhythm, distinct regional architecture | Procedurally generated filler quests with no story |
 | 3 | **Readable and beautiful on a phone** (mobile-only) — locked isometric clarity at a glance | Tiny text, low-contrast enemies blending into ground, camera fighting the player | Strong silhouettes, contrast, touch-first HUD | Dense PC-only UI panels |
 | 4 | **Power costs Elyra** — ultimates and crystal progression carry a price (per existing canon direction) | Free power with no trade-off; grind with no new choices | Ultimate self-cost, crystal progression choices | Pure stat-grind gear treadmill |

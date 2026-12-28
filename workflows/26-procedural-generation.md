@@ -35,10 +35,10 @@ strong recommendation).**
 
 | Layer | Authored (human) | Generated (PCG) | Forbidden |
 |---|---|---|---|
-| Continent shape, coast, region borders | Paper map, macro heightmap, 5 region identities (L) | Detail noise, erosion, micro-relief inside authored masks | Random continent/region layout per save |
+| Continent shape, coast, region identities (no borders/wall rings, D28) | Paper map, macro heightmap, 5 region identities (L) | Detail noise, erosion, micro-relief inside authored masks | Random continent/region layout per save |
 | Main quest, chapters, bosses, cutscene staging | 100% authored (L) | Nothing | Procedural main-quest objectives/order |
 | Capitals, Briarford, named villages, sanctuaries | Layout, districts, streets, landmark, NPC/service placement (06) | Dressing scatter, prop variants, crowd/ambient routines inside authored zones | WFC/random town layout for named towns |
-| Roads/paths between named places | Route intent, endpoints, bridges/fords, gating | Least-cost path smoothing, roadbed carve, roadside dressing | Roads that reroute story geography |
+| Roads/paths between named places | Route intent, endpoints, bridges/fords, soft gating only (D28: `sealed_by_story` interactables + quest refusal + band scaling; never a border or story-flag load gate) | Least-cost path smoothing, roadbed carve, roadside dressing | Roads that reroute story geography |
 | Terrain surface | Height bands, cliffs, terraces, arena/town pads | Splat/material masks from slope/height/moisture/curvature, detail noise | Noise terrain that moves a pad/arena/quest site |
 | Vegetation, rocks, ground clutter | Ecotope rules, density painting, keep-clear zones, hero trees | Deterministic scatter (Poisson/jittered grid), variant/rotation/scale/tint | Scatter in plazas, arenas, door swings, quest staging |
 | Ruins, camps, shrines, POIs (unnamed/optional) | Template atoms (hand-built), tier, reward class | Which template, where (solver), rotation, dressing, guard composition | Fully random POI geometry; POI on main-quest critical path without author review |
@@ -217,7 +217,7 @@ Rules:
 - Corruption is a mask with canon law: lobed pools, ash buffer, density
   rising toward source; **never in Briarford plaza** (L). Cellular/noise
   lobing offline; authored sources and safe zones.
-- Rivers: authored main courses (they gate regions, carry bridges/fords);
+- Rivers: authored main courses (they carry bridges/fords and shape routes; they never border-gate a region, D28 — crossings/walk-arounds stay open, soft gating only);
   generated detail = banks, tributary streams, wetness mask feeding
   vegetation density (willows/reeds near water, S ecotope logic).
 - Iso readability: terrain must read at gameplay zoom — terraces, cliff
@@ -458,7 +458,7 @@ resources, validate, then instantiate (S).
 |---|---|---|
 | V1 Determinism | Same inputs twice, and chunks in shuffled order → identical placement hash; golden hash matches or version bumped |
 | V2 Seam | 2×2 chunk block generated in 4 orders = single-pass reference union; no duplicated/missing cross-border features (S) |
-| V3 Connectivity | Nav/A* path exists: sanctuary↔town↔quest sites↔region exits; every POI entrance reachable; no authored site enclosed by scatter/cliffs |
+| V3 Connectivity | Nav/A* path exists: sanctuary↔town↔quest sites↔region crossings (open, D28 — sealed gates walk-around-able by design); every POI entrance reachable; no authored site enclosed by scatter/cliffs |
 | V4 Traversal | Slope classes: critical routes within walkable grade; road grade ≤ cap; pads flat within tolerance; stairs/ramps at authored crossings only |
 | V5 Placement legality | Zero instances in keep-clear masks; footprint overlaps = 0 for blockers; min spacing respected; nothing in water unless aquatic; nothing floating/sunk beyond class tolerance |
 | V6 Combat readability | Arena/anchor zones: occluder count/height within cap; telegraph floor visible; spawn points on nav, not in geometry; alive ≤6, telegraphs ≤3 by composition table |
@@ -469,7 +469,7 @@ resources, validate, then instantiate (S).
 | V11 Streaming | Cell load/unload/reload → identical content; no pop-in inside near ring at dash speed; activation within frame budget (20); memory returns after unload |
 | V12 Save/delta | Open chest/kill elite/collect node → save → stream out/in → delta persists, no duplicate reward; old generator version save loads or migrates explicitly |
 | V13 Visual | Real-renderer screenshots at gameplay zoom: fixed viewpoints per region/town/arena; human/agent review vs readability, transitions, contact grounding (master ruling 1; screenshots to Neonyne only on ask) |
-| V14 Device | Worst-view FPS/thermal/memory on POCO + lower tier (08); PASS/FAIL/NOT RUN honest, never inferred from desktop |
+| V14 Device | Worst-view FPS/thermal/memory on 12 GB-class POCO first (D27 guides/WARN, no hard RAM cap; lower tier = later optimisation, 08); PASS/FAIL/NOT RUN honest, never inferred from desktop |
 
 ### 10.2 Expressive range, adapted (S)
 
@@ -533,7 +533,11 @@ ruin, same camp, same composition. Defences stack — no single trick:
 ## 12. Streaming integration (with 20)
 
 - **Cells 64 m LOCKED (PB-D8)**, load 3×3 / keep 5×5 rings, hysteresis, predictive
-  queue, threaded `ResourceLoader`, frame-budgeted activation (20) —
+  queue, threaded `ResourceLoader`, frame-budgeted activation (20).
+  Region eligibility is proximity-only (D28: load 155 m / unload
+  225 m, every non-dormant region eligible regardless of story
+  flags; generated content never adds a border/wall ring or
+  story-flag load gate) —
   PCG adds: baked scatter/POI data ships **inside cell manifest**;
   runtime regen (if used) runs on `WorkerThreadPool` building data only,
   main thread instantiates via deferred calls (S: threads build data,

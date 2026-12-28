@@ -23,7 +23,7 @@ Summary only — `gdd-canon.md` wins; do not re-table beyond this. Section refs 
 
 - **Shape** `[Canon §12, §22.6, §23–§25]`: 12 chapters, arcs I Awakening (1–4) / II Revelation (5–8) / III Truth (9–12); count is a working outline, not a hard limit.
 - **Reveal spine** `[Canon]`: Aevon created Elyra to protect the world from the outside entity; Elyra learns this **only in the Ch.12 finale, from Aevon** — hints allowed, no earlier confirmation. Purpose caps: "made to kill a god" Ch.5 → partial Ch.8 → free choice Ch.11 → creator Ch.12 (content/caps owned by 59; 62 only schedules the slots).
-- **Fixed beats** `[Canon]`: Dawnbrand/Dual Blades Ch.1 via sanctuary resonance (naming precedes the first meal; Second Bowl opens after it and carries the Seraphine trace); Cinder Halo/Sword Ch.2 as first protection choice for Nia, and it *succeeds*; Severance Ch.3, Nia dies end of Ch.3 shielding Elyra from Ashwing, entity first notices Elyra then; Umbral Lance/Scythe Ch.4, Maren leaves; Aegis Bloom Ch.5; Stoneheart + Stormstep Ch.6; corrupted Morvain killed (mercy) + Frostveil Ch.7; Tidebound + Eclipse Requiem Ch.8, Nia-voice mimicry refused; Maren returns partially corrupted and lives, Corvin defeated and lives, Selene takes power, Vey refuses and resigns — all Ch.9, Seraphine recognised Ch.10; Ashkar (the one normal god) killed defending people Ch.10, Nia-shape refused; Ch.11 order is Vexara refused → corrupted Thalor killed at the storm-rift gate → serve-then-open free choice.
+- **Fixed beats** `[Canon, as amended PB-D2/D24–D26]`: Dawnbrand/Dual (pure-crystal daggers, combat layer only, 0 idle crystals) Ch.1 via sanctuary resonance (naming precedes the first meal; Second Bowl opens after it and carries the Seraphine trace); Cinder Halo Ch.2 as first protection choice for Nia, and it *succeeds* — Sword is PAUSED/spec-ready, no Ch.2 schedule; Severance Ch.3, Nia dies end of Ch.3 shielding Elyra from Ashwing, entity first notices Elyra then; Umbral Lance Ch.4, Maren leaves — Scythe likewise PAUSED, no Ch.4 schedule; Aegis Bloom Ch.5; Stoneheart + Stormstep Ch.6; corrupted Morvain killed (mercy) + Frostveil Ch.7; Tidebound + Eclipse Requiem Ch.8, Nia-voice mimicry refused; Maren returns partially corrupted and lives, Corvin defeated and lives, Selene takes power, Vey refuses and resigns — all Ch.9, Seraphine recognised Ch.10; Ashkar (the one normal god) killed defending people Ch.10, Nia-shape refused; Ch.11 order is Vexara refused → corrupted Thalor killed at the storm-rift gate → serve-then-open free choice.
 - **Ending order** `[Canon §15, §24.11–12, §36.1]`: refuse the Aevon-mimic → real Aevon reveals creator/motive → player verb kill/free Aevon → absorb/destroy corruption → lose powers/crystals → quiet helping life from the Garden Rows/Threnos memorial-garden home, keeps the name Elyra, meal epilogue echoing Alba's first meal; Briarford grave visited, not home. No travelling-alone ending, no post-credits scene, powers never return.
 - **Elyra's want** `[Canon §24.9, §28.2]`: Alba's soup and a table people return to, kept from Ch.1, tried per region, earned at Ch.11's free choice and the epilogue. False belief: *if she becomes strong/useful enough, she earns her place and no one dies for her.* Chapter structure is audited against both (§4, §15).
 - **Authorisation** `[Canon]`: Ch.1 dialogue authorised; later chapters are outline only. This Playbook proposes structure for them; it drafts nothing.
@@ -106,7 +106,7 @@ Load is not length. A short chapter can be overloaded (Ch.9) and a long one ligh
 | Major beat (death, betrayal, confession, power change) | 3 | Nia dies; Maren confesses; Selene takes power |
 | Reveal at cap (new truth tier reached) | 3 | "made to kill a god" Ch.5; creator Ch.12 |
 | Boss/trial with argument | 2 | Gate-Widow; Thornmother; Echo trial |
-| New form/system/ultimate | 2 | Sword Ch.2; Scythe Ch.4; Eclipse Ch.8 |
+| New form/system/ultimate | 2 | Eclipse Ch.8 (Sword/Scythe paused, PB-D2 — count only if a later decision unpauses one, in its then-chosen chapter) |
 | New region/hub first entry | 2 | South Ch.4; Center Ch.11 |
 | New speaking cast (recurring) | 1 each | Runa; Branka; Jun/Sol |
 | World-change shown | 1 | thaw Ch.7; colder forges Ch.10 |
@@ -146,7 +146,7 @@ Escalation is not one dial labelled "bigger". Eclipsia has five, and a chapter s
 1. **Stakes** — who is endangered: Elyra → Nia/table → village → region → world. Canon turns this at Ch.3 (personal), Ch.7 (regional thaw/hunt), Ch.10–12 (world).
 2. **God proximity** — names in prayers → hunt-sign/remnant → trial/help → confrontation → death → corpse. This is the back-loaded dial: proximity stays low until Ch.7.
 3. **Entity attention** — unnoticed (Arc I) → testing (Arc II) → hunting the person (Arc III) `[Canon §23.8]`. The best-behaved dial; one trace per chapter, escalating in wrongness, refusals differing in verb `[Canon §28.6]`.
-4. **System power** — Dual Blades → Sword → Scythe → abilities → Eclipse → loss of all of it. Turns Ch.1, 2, 4, 5–8, then reverses Ch.12. Front-loaded by design; that is correct — power is the promise, cost is the plot.
+4. **System power** — Dual daggers → abilities → Eclipse → loss of all of it (Sword/Scythe paused, PB-D2; no Ch.2/Ch.4 form turns unless unpaused later). Turns Ch.1, 5–8, then reverses Ch.12. Front-loaded by design; that is correct — power is the promise, cost is the plot.
 5. **Emotional cost** — belonging gained → lost → carried → chosen → surrendered. Turns at every table beat; the dial that must never rest for two chapters running.
 **God-kill back-loading, diagnosed** `[Proposal]`: the promise "made to kill a god" is capped at Ch.5 `[Canon]`, but the first god *death* is Ch.7 and two of three deaths sit in Ch.10–11. The problem is not the death dates — Morvain-as-mercy, Ashkar-as-defence, Thalor-as-weaponisation is a strong moral ladder (kill solves → kill costs → kill refused-as-tool) `[Canon §28.2]`.
 
@@ -204,10 +204,10 @@ Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load 
 
 | Ch | Title / place `[Canon]` | Load | Weight-3 | Boss/trial | New system | Pull type (proposed) |
 |---|---|---|---|---|---|---|
-| 1 | Ashes of the West | 8* | — | Remnant (2) | Dual Blades + Dawnbrand (S1) | decision + reversal echo (canon §36.2) |
-| 2 | The Marble Ruin | 5 | — | Gate-Widow (2) | Sword/Cinder | decision |
+| 1 | Ashes of the West | 8* | — | Remnant (2) | Dual daggers + Dawnbrand (S1) | decision + reversal echo (canon §36.2) |
+| 2 | The Marble Ruin | 5 | — | Gate-Widow (2) | Cinder (Sword paused, PB-D2) | decision |
 | 3 | What the Dead Leave | 11 | Nia dies | Ashwing (event) | Severance | reversal (entity notices) |
-| 4 | Kingdom of Dust | 7 | — | Thornmother (2) | Scythe | interruption |
+| 4 | Kingdom of Dust | 7 | — | Thornmother (2) | — (Scythe paused, PB-D2) | interruption |
 | 5 | The Ember Remnant | 6 | made to kill a god | remnant standard | Aegis Bloom | revelation |
 | 6 | Fortresses of Stone | 8 | — | Drowned Counterweight (2) | Stoneheart + Stormstep | countdown (pass/records) |
 | 7 | The Frozen Archive | 9 | Morvain dies | Morvain (2) | Frostveil | reversal (hunt hardens) |
@@ -222,12 +222,12 @@ Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load 
 - **Ch.1:** pull is canon §36.2 (Nia's want + light that stayed, Second Bowl carries the trace). Staging risk is now dilution — a third pull, or explaining the light, breaks the trace cap.
 - **Ch.2 / Ch.5:** strengthened by causality/kind in canon §36.3 (Nia's risk causes Ch.3 exposure; Ch.5 stabilisation choice, Aegis after costly protection). Re-score before calling either thin.
 - **Ch.9:** §36.3 scheduling applies (grave = short playable rest, Maren's cost opens, confession after Corvin, Selene's power as one world-change beat, Seraphine = missing page only, consequences Ch.10). The pre-§36 score of 13 is stale; felt load is a playtest question (ARC4/ARC8), not a settled overload.
-- **God ladder:** proximity turns are canon §36.3 (Ch.2 domain misused, Ch.4 Scythe shape feared, Ch.5 hunt-standard marks her, Ch.6 Thalor help refusable / Morvain's sealed place); deaths remain Ch.7/10/11.
+- **God ladder:** proximity turns are canon §36.3 (Ch.2 domain misused, Ch.4 shape feared (paused-Scythe reading only if unpaused, PB-D2), Ch.5 hunt-standard marks her, Ch.6 Thalor help refusable / Morvain's sealed place); deaths remain Ch.7/10/11.
 - **Ch.10→11:** differentiation is verb and kind: Ch.10 public daylight defence, Ch.11 Vexara refused while help is needed → Thalor at the private storm-rift gate → serve-then-open. If Ch.11 opens with travel and talk, it reads as Ch.10 again.
 
 ## 16. Chapter 1 hook: canon ruling and rejected options
 
-Constraint set `[Canon]`: wake → meet Nia/Maren → sole Ch1 sanctuary (battlefield, 95)/Dawnbrand/Dual Blades → naming → Remnant boss → Briarford first meal → Second Bowl → close. Corruption never in Briarford plaza; church traces + Veywatch only, no hunt/naming of Elyra; Tomas/Vey do not speak in Ch.1; at most one Seraphine trace per chapter until Ch.5, never combining into confirmation `[Canon §36.1.7, §36.2]`.
+Constraint set `[Canon]`: wake → meet Nia/Maren → sole Ch1 sanctuary (battlefield, 95)/Dawnbrand/Dual daggers → naming → Remnant boss → Briarford first meal → Second Bowl → close. Corruption never in Briarford plaza; church traces + Veywatch only, no hunt/naming of Elyra; Tomas/Vey do not speak in Ch.1; at most one Seraphine trace per chapter until Ch.5, never combining into confirmation `[Canon §36.1.7, §36.2]`.
 
 - **Adopted A — The light that stayed `[Canon §36.2]`.** On Second Bowl's first errand Elyra passes the sanctuary and its light is still lit after she leaves; nobody explains it, journal records only "unknown". The variant where a sanctuary lights *before* she reaches it is Ch.5's clue — using it in Ch.1 would spend it early and breach the trace cap.
 - **Rejected B — The register question.** A damaged facing page / hand Maren recognises would stack a second origin trace on the light and plant Maren's silence as a Ch.1 mystery; canon keeps the register ordinary (Elyra beside ordinary names) and Maren's suspicion unspoken until Ch.3.
@@ -254,7 +254,7 @@ Canon §28.7 moved Selene-power consequences and Vey's accountability into Ch.10
 - Ch.5 `[Canon §36.3]`: climax verb is the stabilisation choice (protect water/people vs chase Ashkar's standard, cost either way); Aegis Bloom follows the costly protection; close echo is a second sanctuary lighting before Elyra reaches it. Do not add a second boss or a second reveal.
 ### God escalation — turn proximity before Ch.7
 
-Without moving any death `[Canon §36.3]`: Ch.2 a god's domain misused at mortal scale; Ch.4 South clans fear the Scythe shape; Ch.5 Ashkar's hunt-standard marks Elyra with gameplay cost; Ch.6 Thalor's help refusable at a price and Morvain's sealed place open-or-leave-sealed.
+Without moving any death `[Canon §36.3]`: Ch.2 a god's domain misused at mortal scale; Ch.4 South clans fear her shape (paused-Scythe reading only if unpaused, PB-D2); Ch.5 Ashkar's hunt-standard marks Elyra with gameplay cost; Ch.6 Thalor's help refusable at a price and Morvain's sealed place open-or-leave-sealed.
 
 ### Thalor Ch.11 — differentiate by verb, kind, and open
 

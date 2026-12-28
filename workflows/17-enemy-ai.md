@@ -227,7 +227,7 @@ it last confirmed, and how sure am I?* Everything else is brain.
   stand on an enemy's shoulder unnoticed (S pattern).
 - **LOS ray** from enemy eye height (~1.4–1.7 m, T) to Elyra's chest,
   against the occluder layer only (walls, large props, terrain) —
-  never against other enemies or Elyra's own shards. One ray per
+  never against other enemies or Elyra's Dual daggers. One ray per
   perception tick is enough at this scale; multi-ray (head/chest/feet)
   is stealth-game fidelity we do not need (S contrast).
 - **Height matters in iso** (§7): an enemy on a terrace sees over a
@@ -252,7 +252,7 @@ it last confirmed, and how sure am I?* Everything else is brain.
 ### 5.2 Hearing and noise
 
 - Gameplay emits **noise events** `(position, radius, kind)`: sprint/
-  dash landing (small), shard skills and ultimates (large), breaking
+  dash landing (small), Dual/Dawnbrand skills and ultimates (large), breaking
   props, boss roars, a dying enemy's cry. Enemies inside the radius
   gain awareness and a stimulus position; they do **not** gain a
   confirmed target through walls.
@@ -553,7 +553,7 @@ variants change the question, not only HP.
 
 | Archetype | Question it asks | Behaviour signature | Token / pacing | Counterplay to protect |
 |---|---|---|---|---|
-| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, Dawnbrand arc (Scythe arcs from Ch4), stagger interrupts |
+| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, Dawnbrand arc, stagger interrupts (Sword/Scythe paused, PB-D2 — no counterplay may assume them) |
 | **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens only when pool ≥2 (Ch1: holds the single token, §8.1); long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
 | **Ranged / caster** | "Will you move and switch targets?" | Holds firing band (T: 7–11 m), strafes, repositions when Elyra closes or LOS breaks; projectile/area telegraphs with travel time | Ranged sub-pool; longer per-attack cooldown | Close distance, break LOS, dash the projectile line; must not fire from occlusion or off-screen without audio + edge cue |
 | **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage (2 only when pool ≥2; Ch1 pool 1); long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
@@ -580,12 +580,12 @@ data (§10), not code branches.
 
 Poise threshold per archetype; player hits accumulate stagger damage
 (decaying over time, T); break → Stagger state, token released,
-brief stagger immunity after so Dual Blades cannot stun-lock. Which
+brief stagger immunity after so Dual daggers cannot stun-lock. Which
 wind-ups are interruptible is per-attack data with a visible tell
 (poise flash vs. armour flash). Elyra's form identity matters:
-Dual Blades builds stagger fast, Scythe breaks in fewer hits (T,
-workflow 07) — enemy poise values are tuned against that, not in
-isolation.
+Dual daggers build stagger fast (T, workflow 07) — enemy poise
+values are tuned against Dual + Dawnbrand only; paused Sword/Scythe
+(PB-D2, no chapter schedule) tune nothing until unpaused.
 
 ### 9.3 Respecting dash and soft auto-aim
 
@@ -606,7 +606,8 @@ isolation.
   slides sideways out of a committed combo feels like the game
   stealing hits.
 - Recovery windows (T: 0.5–1.0 s, workflow 07) are sized so
-  dash-out → punish is real for every *unlocked* form (Ch1: Dual; slow Scythe from Ch4).
+  dash-out → punish is real for Dual + Dawnbrand (the only kit,
+  PB-D2/D26; Sword/Scythe paused).
 
 ## 10. Data model: everything tunable, nothing buried
 
@@ -647,6 +648,11 @@ Eclipsia is open-world with an ordered main-quest chain and regional
 bands (canon). Enemy difficulty must make geography readable: a
 dangerous place looks dangerous, returning stronger feels stronger,
 and wandering early is risky but not a wall of invisible numbers.
+Bands are soft gating only (D28): no border/wall ring or story-flag
+load gate keeps Elyra out of a region — band scaling, quest refusal
+and `sealed_by_story` interactable locks are the whole toolkit, and
+encounter activation follows proximity-loaded regions (BOUNDARIES
+pointer), never story-flag eligibility.
 
 ### 11.1 Bounded regional bands (recommended model)
 
@@ -666,7 +672,7 @@ and wandering early is risky but not a wall of invisible numbers.
   plaza: no combat, workflow 06/07). Their danger/safety is
   communicated by art, barks, quest text, and enemy silhouette —
   never discovered by dying to a reskinned fodder with 10× damage.
-- Scale from **combat-relevant power** (level + crystal progression),
+- Scale from **combat-relevant power** (level + Dual/Dawnbrand progression),
   not total character level alone, so non-combat progression cannot
   silently make fights harder (S caution).
 - Bosses and story encounters are **fixed** (authored stats, phase
@@ -760,7 +766,7 @@ AI bugs are timing bugs; they need harnesses, not hope.
   | Stationary | Stands in arena | Token leaks, telegraph overlap, DPS/time-to-kill, impact spacing |
   | Kiter | Runs a fixed loop, never attacks | Leash, stall/wedge, search/return, slot stability |
   | Dasher | Dashes on telegraph start (reaction-delayed variants: 0.25/0.4 s) | Telegraph fairness: escapable at human reaction + dash startup? |
-  | Brawler | Soft-aim attacks nearest, dashes sometimes | Stagger lock, poise tuning, form usage, clear time |
+  | Brawler | Soft-aim attacks nearest, dashes sometimes | Stagger lock, poise tuning, Dual/Dawnbrand usage, clear time |
   | Wanderer | Random walk with seed | Wedges, navmesh holes, band-edge falls, chain-aggro |
 - **Assertions every run:** alive ≤ 6 (L); live telegraphs ≤ staged
   token pool (1 Ch1 / 2 / 3, §8.1 — not merely the ≤3 ceiling);

@@ -4,6 +4,8 @@
 > Owner: interiors, roof/wall occlusion & transitions (systems A/B/C). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**D24–D28 audit sync (2026-12-28):** read every 'shard forms' below as the D26 Dual pure-crystal daggers (separate combat-only layer, idle hidden, 0 floating crystals D24); Sword/Scythe are paused, not interior-design requirements. A locked door is a `sealed_by_story` interactable lock (D28) — never a border/wall ring or story-flag load gate. Resident-exterior cost is judged against the D27 ~512 MiB sprite / ~1.5–2 GB game **guides** (WARN debt), not a hard RAM cap.
+
 ## 0. The one-paragraph answer
 
 Three different problems are routinely conflated; solve them separately
@@ -84,7 +86,7 @@ Decision rules:
   NPC visibly uses. "Realism" alone does not earn an interior on a
   phone budget `[Proposal]`.
 - **Combat indoors is a separate decision** (open decision §15):
-  shard forms + dash + telegraphs need floor area and camera headroom;
+  Dual dagger combat (D26) + dash + telegraphs need floor area and camera headroom;
   default `[Proposal]` Ch1 interiors are safe/social, combat stays
   outdoors/arena. If combat indoors is ever allowed, the room is
   designed as an arena first (07) and classed `enterable_scene`.
@@ -216,7 +218,7 @@ Policy rules:
   a telegraph is a level bug.
 - **Multiple occluders in a row** (two houses, house+tree): fade all
   groups the rays hit, restore each independently with hysteresis.
-- **Never fade gameplay information:** ground telegraphs, shard forms,
+- **Never fade gameplay information:** ground telegraphs, Dual dagger layer (D26; paused shard forms if ever unpaused),
   interact prompts render/read above the fade (prompt UI is screen
   space; telegraph decals must not be depth-buried under a faded roof
   — test explicitly, §13).

@@ -250,7 +250,7 @@ tickets and triage refer to them.
 | 2 | `secrets` | `gitleaks` on working tree / staged diff (38 owns policy; full-history scan is milestone-only, §9) | exit 0, findings = 0 | 120 s |
 | 3 | `import` | `blazium --headless --path . --import` + log grep | exit 0 **and** no unexpected `ERROR:`/`Failed loading resource`; imported-file count reported | 600 s cold / 180 s warm |
 | 4 | `parse` | `--check-only --script` for **every** `.gd` in `scripts/`+`tests/` (40: import sees only loaded scripts; check-only sees named files — neither substitutes) | files checked = files found (> 0); no `Parse Error`/`SCRIPT ERROR:` | 300 s |
-| 5 | `assets` | 41's validators as called: `~/workspace/tools/bin/gltf-transform validate` on new/changed GLBs (**Khronos glTF-Validator is NOT INSTALLED** — never invoke it; glTF-Transform validate is the installed route), `~/workspace/tools/bin/gltfpack -noq -kn -km` dry-check only (never rewrites in verify), `asset_validator.py` (§3), manifest/budget audit | assets checked ≥ manifest floor; GLB validate errors = 0 | 300 s |
+| 5 | `assets` | 41's validators as called: `~/workspace/tools/bin/gltf-transform validate` on new/changed GLBs (**Khronos glTF-Validator is NOT INSTALLED** — never invoke it; glTF-Transform validate is the installed route), `~/workspace/tools/bin/gltfpack -noq -kn -km` dry-check only (never rewrites in verify), `asset_validator.py` (§3), manifest/budget audit (D27: no hard RAM cap — ~512 MiB sprite / ~1.5–2 GB game are guides, BOUNDARIES pointer; residency-audit FAIL/G6 NOT PASS is reported as-is, never waived or rounded up; identity validators pin D24–D26/PB-D2 — idle 0 crystals, Dual daggers combat-only, Sword/Scythe paused — a 12-shard-count validator is a stale-oracle defect) | assets checked ≥ manifest floor; GLB validate errors = 0; guide breaches reported as WARN/FAIL per BOUNDARIES, not a hard cap | 300 s |
 | 6 | `unit` | Autowork headless `--aw-dir=res://tests/gdscript --aw-include-subdirs --aw-json=… --aw-junit=…` | JUnit+JSON exist, fresh (mtime ≥ stage start), tests ≥ floor, asserts ≥ floor, failures = 0, orphans = 0 | 600 s |
 | 7 | `playthrough` | `run_blazium.sh playthrough` route | checks ≥ floor (52-check heritage, re-floored after reuse audit), exit 0, no `SCRIPT ERROR:` | 600 s |
 | 8 | `smoke` | main scene `--headless --quit-after 300`; then `--export-pack "Android"` + `--main-pack … --quit-after 300` (catches preset-excluded files, illegal `res://` writes — 40 §6.1) | both exit 0, logs clean vs allowlist, `.pck` exists + size recorded | 300 s |
@@ -568,7 +568,10 @@ game/tools/proof_ladder.sh --with-apk <out.apk>  # BUILT rung; DEVICE always NOT
      unless an 08-owned profiling ticket ran them
 ```
 
-Rules: device stage never runs in default/milestone mode; the go is
+Rules: device proof targets the 12 GB RAM class first with headroom
+left (D27, no hard RAM cap — BOUNDARIES pointer); a lower-tier run
+is breadth evidence, never a hard-cap gate. Device stage never runs
+in default/milestone mode; the go is
 per-run (standing permission does not exist `[Canon]`); uninstall/
 data-clear (`adb uninstall`, `pm clear`) only if ticket states it —
 save-data destruction on Neonyne's phone is not a default. Launch

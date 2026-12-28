@@ -4,6 +4,8 @@
 > Owner: animation/combat feel for 2D sprite cast. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**D24–D26 audit sync (2026-12-28):** **Dual is the only live form** — short pure-crystal daggers with glowing white cracks on a separate combat-only layer, idle hidden with **0 floating crystals** (D24/D26). Sword/Scythe columns, form-switch, shard-orbit/assembly, and 'shard law' text below are **paused/spec-ready**, never Ch1 production or a feel gate; where they conflict with D24–D26, D24–D26 win. Dual feel work = dagger-layer timing/trails/impact, not orbiting shards assembling a weapon.
+
 ## 1. The one asymmetry that runs everything
 
 **Elyra is instant. Enemies are readable.** That single rule resolves most
@@ -89,7 +91,7 @@ is a tuning seed for the metrics arena, not canon. All values ms at any fps.
 | Trauma add on connect | 0.08–0.15 | 0.18–0.28 | 0.30–0.45 |
 | Knockback | Small, keeps enemy in combo | Medium, repositions | Large, clears space |
 | Dash-cancel opens | Early recovery | Mid recovery | Late recovery (commitment is the cost) |
-| Shard motion | Shards orbit/streak, reassemble per cut | Shards form blade, hold shape through arc | Shards form long crescent, trail lingers |
+| Shard motion (paused reading; live Dual = dagger layer, D26) | Shards orbit/streak, reassemble per cut | Shards form blade, hold shape through arc | Shards form long crescent, trail lingers |
 | Audio character | Bright, short, crystalline ticks | Mid body, clean ring | Low whoosh, deep body, long tail |
 
 Rules that keep the table honest:
@@ -101,7 +103,7 @@ Rules that keep the table honest:
   Scythe unresponsive, cut startup and add recovery — not the reverse.
 - **Recovery is the price.** Ender recovery is where Elyra is punishable;
   dash-cancel (§7) is the skilled escape, priced per form above.
-- **Form switch is a combat verb, not a menu.** Switch animation: shards
+- **Form switch is a combat verb, not a menu (PAUSED, D26 — Dual only live).** Switch animation: shards
   burst apart and reassemble, 180–280 ms total `[Proposal]`, usable as a
   cancel from mid/late recovery (§7), brief shard-flash on completion so the
   new form reads at iso zoom. Switching must never be so slow that players
@@ -115,7 +117,7 @@ Rules that keep the table honest:
   purple/red pulse on Elyra + distinct audio sting at activation, so the
   player learns "this costs me" from feedback, never from a wiki. Ultimate
   never drops Elyra below 1 HP `[Canon]`.
-- **Shard law in motion:** at any freeze-frame, shards are countable separate
+- **Shard law in motion (PAUSED forms only, D24/D26):** at any freeze-frame, shards are countable separate
   crystals assembling the shape — no solid blade, no hilt `[Canon]`. Trails
   (15 §6) may streak between shard positions but must not fuse them into a
   solid weapon silhouette. This is a feel issue too: the *assembly* is
