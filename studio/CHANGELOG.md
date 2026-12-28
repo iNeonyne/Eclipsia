@@ -6,7 +6,8 @@
 - Added the `eclipsia-studio` agent skill, a non-destructive ticket scaffold, and a workflow validator for contract pointers and finder targets.
 - Updated root `AGENTS.md`, studio/workflow indexes, router and boundaries to route agents through the contract.
 - Reconciled the creative target as detailed HD-2D: 3D environments with traditional detailed 2D pixel-art characters; retained existing environment work and required in-engine prototypes before broad conversion. Text-only dialogue preserved.
-- No existing playbooks, canon files, production assets or historical evidence deleted. Automated validation and CI integration remain pending; no readiness gate upgraded.
+- Restored the missing Playbook 80 because the index, ownership table, router and finder already depended on it; corrected the validator's 3-digit playbook counting and tool-index exclusion.
+- CI PASS on `a58c59b8d1cd794ef58b7a9a749af9b75b79d6f1`: Python compile, 120 routes / 0 missing targets, inventory 120/18/31, and ticket-scaffold tests. No existing playbooks, canon files, production assets or historical evidence deleted; no game-readiness gate upgraded.
 
 > Discipline (GiantWaffle-style): newest entry on top, dated, one entry
 > per cycle/change; past entries are never rewritten — a correction is a
