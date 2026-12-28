@@ -423,7 +423,7 @@ Costs are relative agent-effort units until timed; the house test must return ac
 - Schedule honesty: no date/percent claims from this model. Report pieces production / recipes baked / gates passed with PASS/FAIL/NOT RUN; Chapter 1 readiness is Neonyne's call on playtest + device proof, never internal counts [Canon].
 
 ## 17. QC gates — all NOT RUN
-**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/06; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
+**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/06; checker = independent checker for code/data/proof claims (PB-D14: no art-QC gate — look verdict = Neonyne); unblock = named evidence here.
 
 Independent QC reruns proof claims; makers never self-QC [Canon]. Each gate: PASS / FAIL / NOT RUN / BLOCKED with evidence link.
 

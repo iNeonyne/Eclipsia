@@ -4,7 +4,7 @@
 > Owner: 2D sprite character production (cast, portraits, shard sprites); coverage 61, 63, 67, 70, 73, 86, 110, 120, 121, 122, 123, 126, 127, 128 (accountable for 121 cast contract with role 08) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = role 05; unblock = in-engine capture + Neonyne look verdict (§8, PB-D14).
 
-> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 ## 1. Purpose
 

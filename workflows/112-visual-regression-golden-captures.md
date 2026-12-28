@@ -26,8 +26,10 @@ stays Neonyne's, art has no independent QC gate [Canon].
   (39: never edit goldens to pass); intentional art change
   updates goldens in the same ticket, old set kept in history.
 - Headless-blank or wrong-renderer captures are invalid proof.
-  Current renderer is `gl_compatibility` (lock); if 52 ever
-  changes it, goldens are a new separate set, never mixed.
+  Current renderer is `gl_compatibility` (PB-D6 lock — 52 cannot
+  change it; no flip/fallback tier). Only a formal PB-D6 lock
+  change by Neonyne/coordinator would start a new separate
+  golden set, never mixed with this one.
 - Suite stays small (20–50 from real failures, 39); escaped
   visual bugs become permanent goldens.
 

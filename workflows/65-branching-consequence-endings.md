@@ -413,7 +413,8 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 
 ## 19. QC gates — PASS / FAIL / NOT RUN / BLOCKED
 **Gates (2026-12-28):** owner = roles/02 + roles/13; checker =
-independent code QC (PB-D14, art = user); unblock = named evidence
+independent non-maker checker (code/data legs: role 11; PB-D14:
+no art-QC gate, look verdict = Neonyne); unblock = named evidence
 here. **Ch1 legs NOT RUN** until ledger governance is applied to
 canon §36.5 rows and Chapter 1 choice work lands in game; legs
 needing later chapters/epilogue are **DEFERRED** and BRN8 is

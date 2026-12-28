@@ -863,7 +863,7 @@ readability — pair with captures + tasks.
 | Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
-**Gates (2026-12-28): NOT RUN;** owner = 50 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
+**Gates (2026-12-28): NOT RUN;** owner = 50 playbook maker (this file); checker = independent checker for code/data/proof claims (PB-D14: no art-QC gate — look verdict = Neonyne); unblock = named evidence here.
 - **ISO-1 Camera contract:** pitch −35.264°/yaw 45°/ortho ~9 m verified in scene; same scene/size/
   encounter on phone, verdict recorded; contract fields (§5) written in
   ticket; reference captures at 16:9 / 19.5:9 / 20:9 / 21:9, cutout both

@@ -4,7 +4,7 @@
 > Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: Ch1 legs NOT RUN; full-kit/release legs DEFERRED (2026-12-28); owner = this role; unblock = §9 evidence.
 
-> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core) and §11.3 presentation below. Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core) and §11.3 presentation below. Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast PB-D1, isometric 3D town, renderer PB-D6).
 **Identity anchors given in the brief:** ink / gold UI, text dialogue
@@ -375,16 +375,16 @@ Durations and flash limits: 16 §3.3 + §10.
 - [ ] Benchmarks (≥3) noted; what was borrowed/refused recorded
 
 **Touch & layout**
-- [ ] Targets ≥48 dp (primary 56–64), gaps ≥8 dp, opposite actions separated
+- [ ] Targets/gaps meet 16 §5 numbers (owner — not restated here, §6), opposite actions separated
 - [ ] Thumb zones respected; centre clear; left-hand mirror works
 - [ ] Safe areas padded; notch/gesture-bar/rounded corners checked
-- [ ] Aspect ratios checked: 19.5:9, 16:9 (Android phones); anchors/containers only
+- [ ] Aspect ratios checked per 16 §11 (Android phones); anchors/containers only
 
 **Text & accessibility**
-- [ ] Contrast measured and recorded (≥4.5:1 body, ≥3:1 large/icons)
+- [ ] Contrast measured and recorded against 16 §10 ratios (owner)
 - [ ] Body text parchment-on-ink (or measured equivalent), not gold paragraphs
-- [ ] Large-text (200%) pass: no clipping, no overlap, targets still ≥48 dp
-- [ ] Longest strings +30% expansion pass; tabular numerals; no layout jitter
+- [ ] Large-text pass per 16 §10: no clipping, no overlap, targets still meet 16 §5
+- [ ] Longest-string expansion pass per 16 §9/§10; tabular numerals; no layout jitter
 - [ ] Meaning never colour/sound/haptic alone; colourblind simulation checked
 - [ ] Reduced motion/flash respected; touch focus visible
 

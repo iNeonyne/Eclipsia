@@ -4,7 +4,7 @@
 > Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118, 124. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 HD-2D cast in 3D isometric town (locks/precedence: header + BOUNDARIES).
 Roadmap/acceptance: `../../studio/03-ROADMAP-P0-P1.md`. This file defines a
@@ -57,7 +57,8 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 - Profiling method and records: profile before optimising; name renderer,
   device, build, scene, duration with every number.
 - Renderer/project-settings baseline for Android (with technical lead):
-  one deliberate choice, documented, not cargo-culted per ticket.
+  locked `gl_compatibility` (PB-D6) — not a per-ticket choice and
+  no Forward+/Mobile fallback tier; settings documented, not cargo-culted.
 - Streaming/world-loading performance (core open-world system): residency
   caps, hysteresis, seam hitches, threaded load/free proof — logic-only
   PASS is not seam proof.
@@ -338,7 +339,9 @@ Local (authority): `../../studio/OPERATING-CONTRACT.md` §§12–13, 15 + ruling
 
 Web (accessed 2026-12-27; reference only — dated store/API facts must be
 re-checked before any real submission):
-- Godot/Blazium perf: profiler/monitors, batching, frame budgets:
+- Godot/Blazium perf: profiler/monitors, batching, frame budgets
+  (3.5-era page below is historical only — re-verify against
+  Blazium 0.9.149 / Godot 4 docs before quoting, 44):
   https://docs.godotengine.org/en/3.5/tutorials/performance/cpu_optimization.html ·
   https://t1k.the1studio.org/skills/t1k-godot-base-render-perf/ ·
   https://slicker.me/godot/mobile-optimization.html ·

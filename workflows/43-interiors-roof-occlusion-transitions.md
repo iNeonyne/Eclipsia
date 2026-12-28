@@ -425,8 +425,8 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   no occluders baked from fade groups; test occlusion culling only
   inside scene interiors/dungeons, keep only on measured win.
 - **Budgets** `[Proposal, validate vs 08/29]`: per enterable building
-  interior ≤ ~15 draw calls, ≤2 real lights (shadow-casting subset counts toward the BOUNDARIES 1 directional + ≤2 dynamic cap; Medium preset ≤1 local, 52 §9.1), interior tris within the
-  03 house-shell envelope (1,500–4,000 exterior) plus a similar
+  interior ≤ ~15 draw calls, ≤2 real lights (shadow-casting subset counts toward the BOUNDARIES 1 directional + ≤2 dynamic cap; the active preset cap governs — Medium ≤1 local, 52 §9.1 — so ≤2 is a High/Ultra ceiling, never a Medium entitlement), interior tris within the
+  41 house-shell envelope (1,500–4,000 exterior; 69 owns the kit interface, 03 does not model house shells) plus a similar
   interior allowance; town worst-view (plaza + revealed interior +
   combat) is the device-proof shot, not an empty street.
 - **No per-frame allocations** in detection: raycasts on a fixed
@@ -438,7 +438,7 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   10-second capture.
 
 ## 13. QA gates
-**Gates (2026-12-28): NOT RUN;** owner = 43 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
+**Gates (2026-12-28): NOT RUN;** owner = 43 playbook maker (this file); checker = independent checker for code/data/proof claims (PB-D14: no art-QC gate — look verdict = Neonyne); unblock = named evidence here.
 
 Makers never self-QC `[Canon]`; PASS/FAIL/BLOCKED/NOT RUN honest.
 Extends 24 gate G5.
