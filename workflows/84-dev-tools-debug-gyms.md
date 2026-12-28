@@ -60,7 +60,7 @@ it — gyms are tests, not museums.
 
 ## 3. Headless & CLI surface (agent-first)
 
-- One entry, verified present: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`). No verify-tier script exists — do not cite one until 57 creates it. Gym runners print verdicts, not logs (74): PASS/FAIL + artefact paths.
+- One named entry: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`) — verify present on the identified tree before citing either as proof (undated presence claims are not evidence). No verify-tier script is claimed here — do not cite one until 57 creates it and it is verified on-tree. Gym runners print verdicts, not logs (74): PASS/FAIL + artefact paths.
 - Debug commands callable headless (spawn, set flag, teleport,
   capture) so agents reproduce bugs without a human at a dev
   keyboard (dev-only exception above).

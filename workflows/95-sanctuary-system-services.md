@@ -50,3 +50,56 @@ do not seed icons/IDs either way) · activation staging/skip.
 ## 4. Gates (NOT RUN)
 Owner: 95 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only (data audit: 0 runtime-added entries) · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 (BLOCKED on LEDGER D4 ruling, §1 — not a plain NOT RUN) shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity = 20 SAV2/SAV3 (owner gate, pointer only — no duplicate criterion).
+
+## 5. Worked examples [Proposal — NOT RUN]
+### 5.1 Battlefield sanctuary services (SN1/SN3)
+Wake at the sole Ch1 sanctuary (§2): activation witnessed
+in-world (§1), then rest+heal (96), cooking station (78),
+save point (20) and respawn anchor (92) from the closed
+service list — nothing beyond it. Pass reading: no aggro,
+telegraph, hazard or corruption inside the authored radius
+(SN1 log); death returns Elyra here (SN3). A shop/storage/
+crafting addition would be a scope decision, not this ticket
+(§1; vendors → 82).
+### 5.2 Exit not camped (SN5)
+Pull an enemy toward the sanctuary edge: it leashes/resets
+at the boundary (17) and does not camp the exit. Pass
+reading: Elyra can leave and re-enter without an ambush
+waiting on the radius line; safety inside never becomes a
+trap at the door (§1).
+### 5.3 Ledger + D4 boundary (SN2/SN4 BLOCKED)
+Audit the ledger: authored cleansings only, early visits set
+`flag_early_*_seen` only, no story credit (§1, 66) — SN2.
+Sanctuary-vs-shrine identity stays OPEN under LEDGER D4
+(§1): until it closes, seed no sanctuary/shrine IDs, icons
+or white-crystal language either way, and SN4 stays BLOCKED
+on the ruling, not a plain NOT RUN (§4). No worked example
+here presumes the D4 outcome.
+
+## 6. Failure modes
+| Failure | Symptom | Root cause to check first | Gate |
+|---|---|---|---|
+| Safety breach | Aggro/telegraph/hazard inside radius | Radius/leash (17) not enforced | SN1 |
+| Exit camped | Enemy waits on the radius line | Leash/reset missing at edge (§1) | SN5 |
+| Ledger over-credit | Early visit grants story credit | Runtime-added entry; §36/66 breach | SN2 |
+| Service creep | Shop/storage/crafting at sanctuary | Closed list (§1) extended without scope decision | SN1 |
+| Wrong respawn anchor | Death returns elsewhere in Ch1 | Anchor not the battlefield sanctuary (§2) | SN3 |
+| D4 pre-seeded | Shrine/sanctuary IDs, icons or white-crystal language seeded pre-ruling | LEDGER D4 still open; §1/§3 do-not-seed breached | SN4 |
+| Keeper as vendor | Sanctuary keeper sells goods | Vendors → 82 (§1) | SN1 |
+
+## 7. Evidence template (copy per ticket)
+```text
+95 evidence — <ticket> — <date> — maker: <name> — checker: <name, not maker>
+Tree/commit: <hash>  Device/build: <device, dev build id>
+  Service matrix: <per sanctuary vs closed list (§1); Ch1 = battlefield only (§2)>
+SN1/SN5 safety: <inside-radius aggro/telegraph/hazard log; leash/exit test>
+SN2 ledger audit: <authored-only check; runtime-added entries count>
+SN3 respawn: <death-return anchor observed>
+SN4 D4: <BLOCKED on LEDGER D4 ruling — no IDs/icons seeded either way;
+  test only once ruled>
+SN6 save integrity: <20 SAV2/SAV3 verdict ref (pointer only)>
+Verdicts: SN1 <PASS|FAIL|NOT RUN> SN2 < > SN3 < > SN4 <BLOCKED-D4>
+  SN5 < > SN6 <pointer>
+  (NOT RUN until the logs/audit above exist; SN4 cannot pass
+  before the D4 ruling, whatever the build does)
+```

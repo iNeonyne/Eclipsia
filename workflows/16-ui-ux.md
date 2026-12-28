@@ -467,7 +467,7 @@ Teach one verb, let the player use it, then teach the next: move →
 interact → attack → dash → Dawnbrand S1 (Ch1 kit complete;
 form-switch Ch2, ultimate Ch8, 33), each prompted in
 context at the moment of first need, dismissible by doing the action.
-Prompts show the current input device's glyph. A controls screen exists
+Prompts show the touch glyph (mobile-only Android, PB-D12; no keyboard/gamepad glyphs). A controls screen exists
 for reference but is never the tutorial. First-session test: a fresh
 player reaches the first sanctuary without external help (§12).
 
@@ -562,7 +562,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
   polling every frame where a signal exists; cooldown sweeps update in
   `_process` only while cooling down. No string formatting allocations
   per frame for static labels.
-- Strings live in tables/keys (localisation excluded for Eclipsia); layout is tested with longest plausible strings +40% expansion so text never clips.
+- Strings live in tables/keys (localisation excluded for Eclipsia); layout is tested with the longest plausible shipped strings so text never clips (no localisation-expansion planning — localisation excluded, BOUNDARIES rule 6).
 
 
 ## 12. Workflow steps and QC checklist
@@ -591,9 +591,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
    with measured values and the date/device they came from.
 
 ### 12.2 QC checklist (all must pass or be explicitly waived with reason)
-> Gate status 2026-12-28: NOT RUN until run; owner: 16 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
-
-> Gate owner: 16 (UI/HUD system, touch controls; accessibility owner role 09, PB-D11). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+(Gate status/owner: §12 header above — NOT RUN 2026-12-28.)
 
 **Layout & scaling**
 - [ ] Passes every §11.2 case: no overlap, no clipping, centre clear,
@@ -602,7 +600,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
       nothing interactive under camera/gesture bar.
 - [ ] UI scale 0.75 / 1.0 / 1.5 and text size 85% / 100% / 130%:
       no clipped text, no targets below floor.
-- [ ] Longest strings (+40% expansion) fit; numbers tabular.
+- [ ] Longest shipped strings fit; numbers tabular.
 
 **Touch & input**
 - [ ] All targets ≥48 dp, spacing ≥8 dp; primaries per §5.1; hit area
@@ -630,7 +628,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
 - [ ] Empty, locked, error, and first-time states designed and shown.
 - [ ] Pause semantics correct (timers/cooldowns/telegraphs frozen);
       combat starting under an open panel behaves as contracted.
-- [ ] Every string is a translation key; no text baked into images;
+- [ ] Every string is a string-table key; no text baked into images;
       font/icon licences recorded.
 - [ ] Toasts/banners queue correctly, max visible respected, never
       cover the skill cluster or dialogue choices.

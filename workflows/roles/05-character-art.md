@@ -88,8 +88,12 @@ trim LOCKED), or a direction count below the
   night, beside approved cast and town reference (internal inspection
   mandatory; sent to Neonyne only on ask). Status is
   `blockout / candidate / production` only (58 §11A.1): `production`
-  (maker conformance + technical validation) ≠ Neonyne-look-approved,
-  and Neonyne-look-approved art is 0 until Neonyne's look verdict
+  (maker conformance + technical validation) ≠ Neonyne-look-approved.
+  Elyra candidate/identity look verdict is **PASS 2026-12-28**
+  (BOUNDARIES approvals record) — that does not claim
+  transparent/shard defects are fixed, does not settle the 123-Q1
+  D24–D26 identity conflict above, and approves no other cast/final
+  art; every other sprite still needs its own Neonyne look verdict
   (PB-D14, no independent art-QC gate).
 
 ## 5. Workflow
@@ -209,7 +213,9 @@ animation starts.
 ### Chapter 1 scope discipline
 Chapter 1/western region first (Briarford, Millow, Veywatch Post,
 Aldenmere direction): Elyra + Ch1 cast + Briarford NPC family + Ch1
-enemy set before later-chapter cast. Cooking is Ch1 content (props/
+enemy set before later-chapter cast. Design Millow/Trader and fix
+cast art are **authorised** 2026-12-28 (BOUNDARIES) — authorised is
+not designed, fixed, or look-approved; verdicts remain owed per asset. Cooking is Ch1 content (props/
 food sprites via 06, character interaction poses via 08). No
 placeholder shipped as `production`; `blockout` labelled `blockout` (58 §11A.1).
 

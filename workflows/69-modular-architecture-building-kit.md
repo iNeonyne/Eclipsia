@@ -393,11 +393,11 @@ Planning envelope until 06 confirms layout: **16 buildings** (3 hero in-place [C
 
 - Of these, **structural core** (ground+walls+roofs+doors/windows+ stairs/porch+chimney = 48) must exist before street production; trim/mounts/open/sealed sets may trail by one batch [Proposal].
 - Variants inside the count: wear states are texture/ramp variants (§8), not extra geometry, except damaged/ruined geometry variants deferred until story placement demands them — budget +6 pieces contingency, unspent until 32/06 name the buildings [Proposal].
-- Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4 pieces, shared across heroes; furniture is 03 props, not kit [Proposal].
+- Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4 pieces, shared across heroes; furniture is 03 props, not kit [Proposal]. Programme total is therefore **74 unique pieces** (70 BOM + 4 hero-interior delta), not 70 all-in.
 - Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at **128 px/m town texel density** (64 px/m superseded; owner 04/BOUNDARIES) [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
 ### 15.2 Placement estimate (what the BOM buys)
 
-16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 45–60 draws if *all* visible (3 heroes × 6–8 + 11 facades × 2–3 + shrine/gate, §7.2); a plaza view sees a subset — K9 measures the real worst view, no plaza number is claimed here [Proposal estimate]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
+16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 40–57 draws for heroes+facades if *all* visible (3 heroes × 6–8 = 18–24 + 11 facades × 2–3 = 22–33, §7.2), plus shrine/gate draws not yet estimated; a plaza view sees a subset — K9 measures the real worst view, no plaza number is claimed here [Proposal estimate]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
 
 ### 15.3 Later cultures (delta estimate)
 
@@ -438,7 +438,7 @@ Independent QC reruns proof claims; makers never self-QC [Canon]. Each gate: PAS
 | K7 Canon seal | No sanctuary/corruption pieces in ordinary recipes; colour-law scan; ≤1 cross banner/building; facade honesty (no ajar/glow tease) | NOT RUN |
 | K8 Pipeline round-trip | Blender→GLB→Blazium 0.9.149: groups/names/collision suffixes survive; gltfpack `-noq -kn -km` only; EXT_mesh_gpu_instancing behaviour recorded either way | NOT RUN |
 | K9 Worst-view budget | Plaza combat view on device: draw calls vs BOUNDARIES PB-D15 (pointer only), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
-| K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | NOT RUN |
+| K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | DEFERRED (beyond Ch1/West slice, BOUNDARIES rule 8; not a Ch1 NOT RUN) |
 
 Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; K8 with first bake; K9 at first full street on device; K10 before second region production. A FAIL stops the batch it covers, not the studio: fix the shared artefact (piece/sheet/recipe rule) before fixing instances (54 §13.3 mechanism).
 

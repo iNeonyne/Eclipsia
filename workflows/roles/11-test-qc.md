@@ -87,7 +87,10 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
   verdicts that are Neonyne gates — TEST/QC prepares evidence; Neonyne
   decides where the studio contract says so.
 - Publishing, pushing, APK distribution, spend, signups — explicit Neonyne
-  approval every time; TEST/QC never authorises these.
+  approval; TEST/QC never authorises these. Recorded exception, not a
+  blanket: **push go 2026-12-28** (BOUNDARIES approvals record) authorises
+  push only — still zero 2D/3D assets without separate approval, no
+  force-push, no APK publish/send.
 - Performance budgets themselves (PERFORMANCE/RELEASE owns budgets;
   TEST/QC tests *against* them and reports breaches) — see role 12.
 - Documentation truth (DOCS/CONTINUITY owns it; TEST/QC flags
@@ -315,7 +318,9 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
   coverage (15 sequences), meal-flag/west-open + legacy-save soft-lock,
   Dawnbrand locked before resonance, NPC prompt gating context,
   streaming decision logic vs wired coordinator (logic PASS ≠ seam/device
-  proof, Q-12), residency audit ≠ device PSS (Q-11).
+  proof, Q-12), residency audit ≠ device PSS (Q-11). Residency go
+  2026-12-28 (BOUNDARIES) authorises implementation; it is not residency
+  proof and does not upgrade any NOT RUN.
 - **Current baseline discipline:** counts quoted in docs (e.g. Autowork
   205/5038, autotest 32/32 at a 2026-12-27 cycle) are point-in-time on a
   parallel-edited tree. TEST/QC re-runs on the identified tree and quotes

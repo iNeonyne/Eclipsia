@@ -1083,8 +1083,10 @@ A Playbook nobody has executed is candidate, however fluent.
   the calendar. Rank re-verification by usage × staleness × risk of
   being wrong; `last_verified` moves only after material checking.
 - **Dedup/merge:** periodic lexical sweep of titles/headings/
-  objectives; humans decide merge vs distinct scope. Merged file
-  becomes a tombstone/redirect excluded from finder results —
+  objectives; humans decide merge vs distinct scope. Merged/cut file is
+  deleted once references are grep-clean (BOUNDARIES merges/cuts
+  end state: stubs deleted, no tombstone), with index/ROUTER/finder
+  synced in the same change —
 
 ### 21A.7 Gates PM1–PM5 (all NOT RUN)
 **Gates (2026-12-28): NOT RUN;** owner = 44 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.

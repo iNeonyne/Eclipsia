@@ -125,6 +125,8 @@ role-12 ticket. Blender: town only, via role 06.
 
 ## 8. QC gates
 
+> Gate status 2026-12-28: NOT RUN until run; owner: role 08; unblock: in-engine capture + Neonyne look verdict (no art-QC gate, PB-D14); animation-code claims need independent code QC (role 11).
+
 | Gate | Pass condition | Fail example |
 |---|---|---|
 | Direction | Guaranteed-direction set (PB-D1) coherent, identity marks correct side | Flipped asymmetric mark |

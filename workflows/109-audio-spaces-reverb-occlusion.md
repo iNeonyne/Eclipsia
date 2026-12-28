@@ -26,8 +26,9 @@ Few zones, authored, crossfaded — no per-wall simulation.
   only places them in a space (zone reverb/occlusion).
 - **Numeric budgets [Proposal, prove on device]:** voices ≤24
   concurrent total (music ≤2 streams, ambience ≤4 layers,
-  pooled SFX ≤16, critical telegraph/aggro reserved ≥2 and
-  never stolen); reverb zones ≤8 per 64 m cell, ≤2 active
+  pooled SFX ≤16 **including** critical telegraph/aggro reserved
+  ≥2 inside that cap, never stolen — component maxima sum to 22,
+  leaving 2 voices of headroom under the ≤24 total); reverb zones ≤8 per 64 m cell, ≤2 active
   presets crossfading; zone crossfade 0.8–1.5 s with ≥1 m
   hysteresis; occlusion step = low-pass 800 Hz + −6 dB
   (critical audio floor: ≥−3 dB, low-pass ≥2 kHz, always
@@ -52,3 +53,51 @@ Zone map + presets · budget profiler run · boundary crossfade
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
 AS1 budgets in §1 held in profiler (voices/layers/CPU/memory) worst view · AS2 critical audio (telegraph/aggro) never occluded below audibility floor in zone-boundary test; no hard cuts (crossfade times logged) · AS3 Neonyne listening verdict, plaza corruption-free. Owner: 109 maker; AS1/AS2 independent code QC. NOT RUN.
+
+## 5. Worked examples [Proposal — NOT RUN]
+### 5.1 Seven-signature walk (AS1/AS3)
+Walk plaza → street → orchard → ford → shrine terrace →
+battlefield sanctuary → hero interior (§2) in one pass,
+logging zone, preset and ambience stack per leg (14 buses).
+Pass reading: each space is recognisable by ear (§0), plaza
+stays corruption-free [Canon], sanctuary reads as quiet
+safety (95). The shrine terrace is an open structure, not an
+interior zone (43); facade houses carry no interior zone.
+### 5.2 Boundary crossfade (AS2)
+Cross a zone boundary back and forth across the hysteresis
+band (§1): crossfade runs its §1 course, no hard cut, no
+flapping between presets when standing on the boundary
+(43 enter/exit states). Log crossfade times (§4); a cut or
+a flap is AS2 FAIL even if each preset sounds right alone.
+### 5.3 Occluded emitter, critical floor (AS2)
+Place a non-critical emitter behind a building/wall: it
+takes the authored §1 occlusion step. Trigger a telegraph/
+aggro cue from the same occluded position: it stays at or
+above the §1 critical-audio floor, always audible
+(07 fairness). Footstep material choice itself is 99's;
+109 only places it in the zone (§1).
+
+## 6. Failure modes
+| Failure | Symptom | Root cause to check first | Gate |
+|---|---|---|---|
+| Hard cut at boundary | Ambience/music snaps between zones | Crossfade/hysteresis not applied (43) | AS2 |
+| Boundary flapping | Presets oscillate standing on an edge | Hysteresis band missing or ignored (§1) | AS2 |
+| Critical cue buried | Telegraph/aggro inaudible behind wall | Occlusion applied below the §1 floor (07) | AS2 |
+| Voice/layer overrun | Dropouts, stolen critical voices | §1 budgets exceeded; reserved voices not protected | AS1 |
+| Corruption in plaza | Corruption layer audible in plaza | State-layer table (73) breach [Canon] | AS3 |
+| Facade interior zone | Facade house sounds like an interior | Zone map ignores 43 hero-interior slice (§2) | AS1 |
+| Budget claimed unmeasured | §1 numbers cited with no profiler run | No device profiler capture (§3) | AS1 |
+
+## 7. Evidence template (copy per ticket)
+```text
+109 evidence — <ticket> — <date> — maker: <name> — independent QC: <name, not maker>
+Tree/commit: <hash>  Device/build: <device, dev build id; speaker/headphones>
+  Zone map: <seven Ch1 signatures (§2), preset + layer stack each>
+AS1 profiler: <worst-view voices/layers/CPU/memory vs §1 budgets>
+AS2 boundary/occlusion: <crossfade times logged; boundary-flap test;
+  occluded critical-cue audibility vs §1 floor; hard cuts Y/N>
+AS3 listening: <Neonyne verdict ref; plaza corruption-free Y/N>
+Verdicts: AS1 <PASS|FAIL|NOT RUN> AS2 < > AS3 < >
+  (NOT RUN until profiler + listening evidence exist on device;
+  editor playback closes neither AS1 nor AS3)
+```

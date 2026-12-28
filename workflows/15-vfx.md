@@ -264,7 +264,7 @@ Custom ribbons are the trail route in Compatibility (particle trails unavailable
 
 ### 7.2 Enemy hitting Elyra / corruption hits
 
-Purple directional spray + Elyra flash + brief screen-edge vignette (purple-dark, not full red wash) + stronger shake than Elyra-dealt hits. The player must instantly know *they* were hit vs *they hit something* — different colour, different screen response, different sound. I-frame/dash-through feedback: shards flare white, soft ring at feet, no damage vignette.
+Red directional spray + Elyra flash + brief red screen-edge vignette (not full red wash) + stronger shake than Elyra-dealt hits; purple spray/tint only where the hit is corruption-caused (§1.2). The player must instantly know *they* were hit vs *they hit something* — different colour, different screen response, different sound. I-frame/dash-through feedback: shards flare white, soft ring at feet, no damage vignette.
 
 ### 7.3 Shake and hit-stop guardrails
 
@@ -284,7 +284,7 @@ Canon law `[Canon]`: weapons are Elyra's flying white shards visibly assembling 
 - **Idle orbit:** shards hover around Elyra with gentle bob/rotation, slight lag behind movement (spring toward orbit slots). Idle sparkle: rare tiny motes, very dim — idle must never compete with a telegraph.
 - **Assembly motion:** on form change/skill, shards fly from orbit slots to form slots along curved paths (ease-out, slight overshoot/settle), each with a short ribbon trail + a soft chime-synced glint flash as it locks. Assembly time ~0.25–0.45 s `[Proposal]` and is *part of skill execution* — input buffer (200 ms, canon/studio) must not be eaten by pretty assembly; if gameplay needs instant response, shards assemble during the wind-up, not before it.
 - **Convergence sparkle:** a small scripted mote burst pulled into the forming weapon (no sub-emitter/`emit_particle()` dependence) sells "gathering" without hiding shards. Cap it hard; shards themselves are the show.
-- **Ultimate state:** form enhances (canon): shards gain gold edge emission, trails lengthen slightly, halo brightens, ground ring pulses once on activation. Self-damage (canon, never below 1 HP) reads as a brief purple-dark crackle *on Elyra herself* + HP bar feedback — the one place purple touches Elyra's own effects, deliberately, so the cost is visible. Telegraph this in UI before activation per 07.
+- **Ultimate state:** form enhances (canon): shards gain gold edge emission, trails lengthen slightly, halo brightens, ground ring pulses once on activation. Self-damage (canon, never below 1 HP) reads as a brief dark-red crackle *on Elyra herself* + HP bar feedback (70-Q1 resolved dark-red; purple = corruption + scarf/lining only, PB-D5), so the cost reads as harm, not corruption. Telegraph this in UI before activation per 07.
 - **Recall/disperse:** shards break formation and stream back to orbit; trails fade, no popping. On dash, shards tuck close (streamlined silhouette = speed read).
 
 ### 8.2 Per-form VFX identity
@@ -402,7 +402,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 1. Can a fresh viewer point to Elyra, the danger area, and what just got hit, within one second?
 2. Is the telegraph edge exactly the damage edge (edge-stand test passed)?
 3. Does the effect ever hide Elyra, an enemy wind-up, or another telegraph?
-4. Is purple only ever danger/corruption, white-gold only ever Elyra/sanctuary?
+4. Is purple only ever corruption (+ Elyra scarf/lining), RED only ever danger/telegraphs, white-gold only ever Elyra/sanctuary (PB-D5)?
 5. Freeze-frame: can you count Elyra's shards in form? Is the form identifiable by silhouette?
 6. On the test phone, release build: frame time holds in worst case; no first-use hitch (prewarmed); pool counters show no exhaustion/instancing.
 7. Low tier: same read, plainer — telegraphs and shard forms unchanged.
@@ -425,7 +425,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 
 ## 14. Step-by-step: building one effect
 
-1. **Write the read in one sentence** on the ticket: "Player sees a purple cone fill for 0.8 s, then shards of corruption erupt inside it; safe outside the edge." If you cannot, the design is not ready to build.
+1. **Write the read in one sentence** on the ticket: "Player sees a RED cone telegraph (shape+colour, PB-D5 — never purple fill) for 0.8 s, then shards of corruption erupt inside it; safe outside the edge." If you cannot, the design is not ready to build.
 2. **Pick technique** from §3 table; list layers (mesh / particles / shader / decal / light) with a count/size budget from §11.
 3. **Check the library first** (§5.1 shaders, pooled scenes): parameterise before creating. New shader/scene needs a reason recorded on the ticket.
 4. **Block out at gameplay zoom** in the real arena scene with Elyra + a dummy enemy: shape, size, timing first, grey/white materials. Judge silhouette before colour.
@@ -511,8 +511,6 @@ inward ticks, HP chunk) so colour is never the sole signal. Form
 identity is silhouette (70), never form colours.
 
 ### 16.5 Gates — all NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 15 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
-
 > Gate owner: 15 (VFX construction + telegraph presentation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 | Gate | Proof |

@@ -481,7 +481,7 @@ Independent QC decides code/proof claims only; makers never self-QC code/proof, 
 | 70-Q4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
 | 70-Q5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
 | 70-Q6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |
-| 70-Q7 | Trail implementation contest: batched ribbon (here) vs GPUParticles trails (15 recipe) | 15 + prototype measure; VS-A |
+| 70-Q7 | RESOLVED route: batched custom ribbon (here/15 §6.1); GPUParticles trails are unavailable on locked `gl_compatibility` (PB-D6, 15 §4) and are not a contest option — only ribbon cost/points remain to measure | 15 + prototype measure; VS-A |
 | 70-Q8 | Skill working beats §9 vs final skill designs/names (07/49/writers) | Lead B; beats re-staged if jobs change |
 | 70-Q9 | Local vs global hitstop effect on shard springs | 25 Gate F3; before feel lock |
 
