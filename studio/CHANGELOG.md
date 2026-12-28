@@ -1,5 +1,13 @@
 # Eclipsia Studio — CHANGELOG (append-only history)
 
+## 2026-12-28 — Studio workflow overhaul
+- Reworked root agent instructions into an Eclipsia-only operating contract.
+- Added workflow index, operating architecture, and skills/playbooks/tools policy.
+- Replaced stale Muse execution instructions with the current Blazium/local-first contract.
+- Added standard-library validator, unit tests, and GitHub Actions validation.
+- Preserved the specialist library and historical evidence; no bulk file deletion.
+
+
 > Discipline (GiantWaffle-style): newest entry on top, dated, one entry
 > per cycle/change; past entries are never rewritten — a correction is a
 > new dated entry naming what it supersedes. This file is history, not
