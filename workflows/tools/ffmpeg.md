@@ -1,21 +1,11 @@
 # FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
-> Blazium/Godot + GDScript, agents headless. Design authority:
-> [../14-audio-music.md](../14-audio-music.md) (loudness §5, formats §7).
-> Siblings: [lmms.md](lmms.md) · [audacity.md](audacity.md) ·
-> [sox.md](sox.md) · [jsfxr.md](jsfxr.md).
-> **Listening/viewing verdict = Neonyne gate** for sound and look;
-> agents measure/report PASS/FAIL/NOT RUN. Sending/publishing any
-> capture, GIF, MP4 or trailer needs explicit Neonyne go — progress
-> visuals are off unless Neonyne asks (real renderer only, never mock).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF. Status (verified 2026-12-28): INSTALLED. ffmpeg/ffprobe 9.1 at `/usr/bin/ffmpeg`. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
-| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
+| Item | Value (local, `~/workspace/tools/ENV.md`) |
 |---|---|
 | Version | **9.1** (`/usr/bin/ffmpeg` + `/usr/bin/ffprobe`, system present) |
 | Licence | LGPL-2.1-or-later core; this build is `--enable-gpl` (libx264/libx265) — use freely, do not redistribute the binary as part of the game |
@@ -110,7 +100,7 @@ Blazium movie frames → MP4 (deterministic capture route):
 ```bash
 # --write-movie forces fixed-fps; --quit-after = frame count.
 # Verify in pinned Blazium 0.9.149; check for .wav audio sidecar, never assume.
-tools/blazium/blazium (machine-local, wiped) --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) \
+~/workspace/tools/blazium/blazium --headless --path game \
   --write-movie /tmp/movie/frame.png --fixed-fps 60 --quit-after 600
 ffmpeg -framerate 60 -i /tmp/movie/frame%08d.png -i /tmp/movie/audio.wav \
   -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
@@ -178,14 +168,14 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
 
 ## Verdict
 
-~~**KEEP — encode/loudness/capture/trailer backbone.** The only LUFS-~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — encode/loudness/capture/trailer backbone.** The only LUFS-
 honest tool in the set and the route from masters/frames to shippable
 OGG and reviewable MP4/GIF. Discipline required: two-pass loudnorm,
 explicit `-ar`, whole-file loops, no MP3 loops, no publish without gate.
 
 ## Sources
 
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (9.1, capture/encode),
+- Local: `~/workspace/tools/ENV.md` (9.1, capture/encode),
   `workflows/14-audio-music.md` §§5, 7–9;
   `ffmpeg -encoders/-filters` verified locally for this playbook
 - Godot/Blazium command line (`--write-movie/--fixed-fps/--quit-after`):

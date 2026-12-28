@@ -1,36 +1,10 @@
 # 75 — Puzzle Design (shard-form & environmental puzzles)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns…. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> Owner (BOUNDARIES): puzzle grammar, teach/test/twist sequencing, hint
-> ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout,
-> 33 owns onboarding, 70 owns shard presentation, 42 owns interaction,
-> 13 owns quest words. Scout gap 2026-12-27: "puzzle" scattered in 12
-> files, owned by none. Labels: [Canon] [Sourced] [Proposal].
-> Canon/master/Neonyne latest direction win. Gates NOT RUN.
+**75 resolution:** Church/route mechanisms read white/red-cross; purple = corruption to sever/cleanse; danger RED. Shard puzzles use the 12 separate 2D shard sprites.
 
 ## 0. Verdict
 
@@ -62,7 +36,7 @@ Rules:
   forever (visual-language consistency). Same look = same behaviour;
   a lookalike that does nothing is a defect, not decoration.
 - Colour law applies: white crystal = Elyra/sanctuary mechanisms only;
-  purple = corruption to sever/cleanse; navy = church/route mechanisms.
+  purple = corruption to sever/cleanse; white/red-cross = church/route mechanisms.
   Never colour-code puzzle answers rainbow-style (30).
 - Form affinity is a preference, never a hard lock on the main path
   unless that form is guaranteed unlocked (49/66 order protection).

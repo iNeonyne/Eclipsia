@@ -1,42 +1,15 @@
 # 82 — Vendors, Shops & Services
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
-
-> Owner (BOUNDARIES): vendor/shop/service design, stock rules, buy/
-> sell flow, service NPCs. 19 owns prices/curves, 71 item definitions,
-> 16 UI system, 47 NPC routines, 81 standing effects. Scout gap
-> 2026-12-27: "shopkeeper" in only 2 files. Labels: [Canon]
-> [Proposal]. Gates NOT RUN.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
 Shops in Eclipsia are **people with a stall**, not vending menus:
 a named keeper, a place in town life, stock that reflects region
-and story state. [Proposal] Chapter 1: **3–4 vendors/services**
-(market stall, repairer, inn/hearth, travelling trader) — enough to
+and story state. [Proposal] Chapter 1: **exactly 4 vendors/services**
+(market stall, repairer stall, inn/hearth, travelling trader) — enough to
 teach buying, selling, and services; no shop in every building, no
 gear shop ever [Canon no conventional gear].
 
@@ -45,14 +18,14 @@ gear shop ever [Canon no conventional gear].
 | Type | Sells / does | Notes |
 |---|---|---|
 | General stall | consumables, ingredients (78) | Briarford market, restoration-linked (79) |
-| Repairer | shard/kit repair service, project help (79) | artificial-being repairer is a story person, not a menu |
-| Inn / hearth | rest, meals, rumours (78/13) | Second Bowl is the Ch1 heart |
+| Repairer stall | presents repair service (rules/outputs: 93), project help (79) | artificial-being repairer is a story person, not a menu |
+| Inn / hearth | NPC-served meals, rumours (78/13); player cooking Ch1 = sanctuary only (95/78) | Second Bowl is the Ch1 heart; inn meal = buff, not HP heal (96) |
 | Travelling trader | rotating regional goods, rare ingredient | appears by phase/route (47/72), cart-home flag exists in quest data |
 | Faction service | archive, blessing, passage (81) | standing-gated, often non-coin cost |
-| Sanctuary keeper | cleansing, ledger, fast-travel help (46) | never sells power |
+| Sanctuary keeper | — not a vendor; sanctuary services owned by 95 (pointer only) | never sells power; no shop UI at sanctuary |
 
 Services are verbs with scenes where it matters (repair = short
-beat + bark), instant where it doesn't (buy 3 potions). No service
+beat + bark), instant where it doesn't (buy draughts up to carry cap, 96). No service
 requires a minigame; no haggling system in Chapter 1 [Proposal] —
 prices are honest, standing/quests change them (81), players don't
 argue with a slider.
@@ -68,9 +41,10 @@ argue with a slider.
   the trader brings them. Restoration (79) deepens stock visibly.
 - **Never sold:** unique secret rewards (80), recipes (78 learned
   from people), key items, skill unlocks, gear, corruption goods
-  in Briarford plaza [Canon]. Healing item availability follows the
-  open healing-model decision (71) — vendor design must survive
-  either answer.
+  in Briarford plaza [Canon]. Healing is LOCKED: sanctuary rest +
+  limited draughts only (96 owns caps; 93 crafting feeds same pool).
+  Draught stock here is capped per restock [Proposal: 3] so vendors
+  cannot bypass the cap.
 - Sell-back: player can sell consumables/ingredients at a loss
   (19 rate); quest/key/recipe items unsellable; selling a gift from
   a named NPC triggers a bark if witnessed (81 deed, small).
@@ -123,9 +97,9 @@ shop in every house · real-money anything · keeper frozen 24 h.
 
 ## 8. Gates (all NOT RUN)
 
-- VD1 Ch1 vendor list 3–4, keepers carded, routines placed.
+- VD1 Ch1 vendor list = the 4 named in §9, keepers carded, routines placed.
 - VD2 stock/state/price validator + economy sheet signed (19/48).
-- VD3 buy/sell/undo flow phone capture; ≤2 menu depth.
+- VD3 buy/sell/undo phone capture; ≤2 menu depth, ≤3 taps to buy 1 draught, undo toast 5 s.
 - VD4 restoration/standing stock changes visible + explained.
 - VD5 exploit simulation: no infinite coin/consumable loop.
 - VD6 closed-shop and keeper-absent states honest in capture.

@@ -1,30 +1,7 @@
 # 10 — Audio Role: Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence/tool status: BOUNDARIES.
 
 > **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
 > town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
@@ -32,12 +9,12 @@
 > superseded/historical — see §11.1). Audio design below is
 > renderer-agnostic; positional-audio deltas are flagged where they
 > differ.
-> **Identity anchors:** navy/gold UI (UI sounds must feel like that
+> **Identity anchors:** white/gold UI (UI sounds must feel like that
 > world — §11.3), **text dialogue, no voice acting** (L).
 > **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
 > starting point, **(T)** to-tune placeholder. Never present (S)/(T)
 > as locked canon.
-> **Process authority:** master directive (canon §35); core loop
+> **Process authority:** studio contract (canon §35); core loop
 > Inspect → Research → Design → Prototype → Implement → Test →
 > Capture → Review → Improve. **Listening/device verdicts need
 > Neonyne's explicit go (L)** — the role prepares evidence, it does
@@ -136,7 +113,7 @@ larger team these split, but the deliverables and gates stay the same.
 
 ## 3. Inputs
 
-1. **Canon/design truth:** master directive + `gdd-canon.md` facts
+1. **Canon/design truth:** studio contract + `gdd-canon.md` facts
    that shape sound: crystal-shard forms (Dual Blades/Sword/Scythe,
    3 skills + ultimate, ultimate self-damage), dash, soft auto-aim,
    sanctuaries (respawn/fast travel), corruption vs radiance,
@@ -155,7 +132,7 @@ larger team these split, but the deliverables and gates stay the same.
    attack class).
 5. **Technical constraints:** target devices (POCO X6 Pro 5G current
    test target, L; 60 FPS design target (120 gated opt-in) ⇒ audio CPU
-   budget is small), APK size budget, free-tools-only rule (LMMS/Audacity/ffmpeg are NOT INSTALLED locally — local: Blazium + Blender + Git LFS only), no paid APIs/
+   budget is small), APK size budget, free-tools-only rule (ffmpeg INSTALLED at `/usr/bin/ffmpeg` for capture/loudness; LMMS/Audacity NOT INSTALLED locally — tool status: BOUNDARIES), no paid APIs/
    libraries without explicit go (L).
 6. **Benchmarks:** ≥3 reference games for substantial work (L) —
    listen specifically for adaptive structure, UI sound palette,
@@ -270,7 +247,7 @@ against personal taste alone.
 ### 5.9 Improve
 Tune (T) values (hold times, duck amounts, variation counts, bus
 levels) from playtest; log changes in audio bible + loudness log.
-Delete replaced/non-needed audio material per master ruling
+Delete replaced/non-needed audio material per studio ruling
 (hash/reference-verified, reported; licence-provenance records kept
 labelled historical, L).
 
@@ -324,7 +301,7 @@ Master
 | Combat feedback | swing whiff, hit flesh/armour/crystal, block/parry, enemy windup/telegraph charge (per class), enemy death, boss phase sting | Telegraph cue starts *with* visual, resolves at active frame |
 | Enemies | idle/aggro barks (non-verbal), attack, hurt, death, corruption effects | ≤6 alive (L) bounds density; cap simultaneous barks |
 | World | footsteps per surface (grass/stone/wood/water…), door, chest, breakable, pickup, sanctuary attune/heal/fast-travel, region transition | Surface via parameter/switch, not separate code paths |
-| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); navy/gold palette §11.3 |
+| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); white/gold palette §11.3 |
 | Dialogue | text blip per speaker class (optional, mutable, off-able), choice select, page advance | Blips fatigue fast: very quiet, pitch-varied, setting to disable |
 | Ambience | region beds (West fields, village, interior, cave, sanctuary), weather, water, wildlife spots, corruption zones | Beds loop seamlessly; spots randomised, never metronomic |
 
@@ -420,7 +397,7 @@ Visual > audio > haptic feedback priority; never skip visual (S).
 | In | Writers | Scene/chapter mood briefs, stinger/silence moments, speaker classes for blips | Mood brief (3 adjectives + references) |
 | In | Level/World | Region/interior list, ambience zones, emitter placements, sanctuary locations | Zone map; Audio returns zone/trigger requirements |
 | In | UI/UX | UI trigger list + priorities, slider contract, caption needs | Event-name table (see 09-ui-ux.md §8) |
-| In | Art | Visual identity (navy/gold, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
+| In | Art | Visual identity (white/gold, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
 | Out | Engineering | Bus layout, `Audio` API, event registry, parameter list, format/budget spec | In-repo docs + implemented singleton |
 | Out | UI/UX | Implemented UI sounds + levels, haptic triggers, caption text for audio cues | Trigger table marked done + capture |
 | Out | QA / independent QC | Test scene, event list, captures, loudness log, known issues | Listening packet; verdict PASS/FAIL/NOT RUN |
@@ -519,8 +496,8 @@ Godot 4.x API parity. (Flagged for parent digest, same as UI file.)
   layer under movement/hurt sounds is available as identity —
   tasteful, optional, Neonyne identity verdict applies.
 
-### 11.3 Navy/gold UI palette (brief L → design T)
-UI sounds: soft gold-metal ticks, muted crystal confirms, deep navy
+### 11.3 White/gold UI palette (brief L → design T)
+UI sounds: soft gold-metal ticks, muted crystal confirms, deep ink
 "thock" cancels — short, quiet, consistent family (one palette, like
 one button family). Error = dull, low, non-punishing. Quest complete
 / level up / sanctuary attune share a motif family at escalating
@@ -550,11 +527,11 @@ scale. No casino/gacha sparkle language.
 4. Briarford ambience + Explore/Combat/Sanctuary music states.
 5. Sanctuary attune/travel/respawn, quest/level/unlock stingers.
 6. Region ambience variants, boss system, polish layers.
-Chapter readiness follows master directive gates — audio internal
+Chapter readiness follows studio contract gates — audio internal
 pass ≠ chapter ready, listening verdict still required (L).
 
 ### 11.6 Tools & constraints (L)
-LMMS (music), Audacity (clean/edit), ffmpeg (capture/loudness) — all NOT INSTALLED locally (local: Blazium + Blender + Git LFS only); install via 22 policy. Free assets/tools only, CC0 only
+ffmpeg (capture/loudness) INSTALLED (`/usr/bin/ffmpeg`); LMMS (music) and Audacity (clean/edit) NOT INSTALLED locally — install those via 22 policy only (tool status: BOUNDARIES). Free assets/tools only, CC0 only
 if it fits theme and is reworked, no paid APIs, no signup/spend
 without explicit Neonyne go. Headless CLI route for engine work;
 network editor services off without security review + go.
@@ -590,6 +567,6 @@ Web research for this file (accessed 2026-12-27; no signup/spend).
 - Accessibility: no essential information by sound alone:
   https://satyajiit.dev/writing/accessible-mobile-games/
 
-Project-internal sources: master directive + reconciliation rulings
+Project-internal sources: studio contract + reconciliation rulings
 (`../../studio/OPERATING-CONTRACT.md`),
 canon facts via AGENTS.md/MEMORY.md summaries (marked L).

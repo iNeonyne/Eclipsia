@@ -1,35 +1,8 @@
 # 81 — Factions, Reputation & Standing (memory, not meters)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); narrative → 13 words/system, 59 truth/reveal, 62–66 structure/arcs/scene/branching/state (roles/02+13).
-
-> Owner (BOUNDARIES): faction standing model, reputation memory,
-> faction services/hostility rules. 59 owns faction truth/culture,
-> 13 dialogue/quests, 31 NPC memory bits, 65 consequence tiers,
-> 82 services. Scout gap 2026-12-27: "reputation" in only 1 file.
-> Labels: [Canon] [Proposal]. Gates NOT RUN.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -141,16 +114,17 @@ secret deeds instantly known · named NPCs as respawning fodder.
 ## 9. Gates (all NOT RUN)
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.
-- FA2 split-faction choice scene readable; consequences witnessed.
+- FA2 split-faction choice: ≥4/5 testers state who gains/loses standing; witness deed logged (66).
 - FA3 hostile state leaves main path; telegraph before combat.
-- FA4 standing feedback readable in barks/journal/services capture.
+- FA4 capture shows all 3 feedback channels changed: bark + journal entry + service line.
 - FA5 Ch1 canon cap: church traces only, no faction management UI.
 - FA6 save/migration + identity-reveal state flip rehearsal (66).
 
 ## 10. Worked Chapter 1 slice [Proposal]
 
-Church = traces only: navy banner, Veywatch scout rumour, one
-hardliner bark, Selene letter seed. No standing UI, no faction
+Church = traces only, exactly: 1 plain undyed banner (
+white/purple/red reserved by colour law), 1 Veywatch scout rumour,
+1 hardliner bark, 1 Selene letter seed. No standing UI, no faction
 quests. Deeds seeded: helped Briarford (town), witnessed at
 sanctuary (keepers), trader helped (merchants). Ch3 identity reveal
 is the first big standing flip; Ch1 data model must already support

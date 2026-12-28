@@ -1,24 +1,21 @@
 # Playbook: uv / uvx — agent Python runner for Eclipsia
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: Eclipsia (3D isometric, pixel-texture, mobile-only Android,
-> Blazium/Godot, agents headless). Agents write lots of small Python:
-> asset validators/packers (PIL), manifest checks, texture/atlas QA,
-> log/report crunching. uv runs those reproducibly without polluting the
-> VM or the game repo. Game code is GDScript — uv never ships in the APK.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: uv / uvx — agent Python runner for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: system Python 3.12.3 + Pillow + `~/workspace/tools/python-tools` venv…. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
-| uv / uvx | **0.14.0** (both verified `--version` 2026-12-27), MIT/Apache-2.0 (Astral) |
-| Binaries | `tools/bin/uv (machine-local, wiped)`, `tools/bin/uvx (machine-local, wiped)` (38 MB; SHA-256 verified at install per APPS.md) |
+| uv / uvx | Historical: **0.14.0** once recorded — **NOT INSTALLED now**, no local verification stands; MIT/Apache-2.0 (Astral) upstream |
+| Binaries | Historical only: `tools/bin/uv`, `tools/bin/uvx` — **not present now**, do not cite as current |
 | System Python | python3 with PIL 10.2.0 + fontTools 4.46.0 already present (APPS.md) |
 | Rule | Nothing else preinstalled: tools come on demand via uvx, pinned |
 
+> **HISTORICAL / NOT RUNNABLE:** uv/uvx NOT INSTALLED — do not run:
+
 ```bash
+# HISTORICAL ONLY — uv/uvx not present
 export PATH=$HOME/workspace/tools/bin:$PATH
 uv --version; uvx --version; python3 --version
 ```
@@ -65,7 +62,7 @@ uv --version; uvx --version; python3 --version
 5. Upgrades are tickets: bump pin → re-run the validator suite → record
    in APPS.md/digest. No `@latest` in anything that gates quality.
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
 1. Decide shape: one-off tool → `uvx`; reusable script → PEP 723 file;
    multi-module pipeline → uv project with lockfile.
@@ -74,16 +71,18 @@ uv --version; uvx --version; python3 --version
 3. For QC evidence, re-run with `--locked`/`--frozen` + pinned tool and
    paste command + versions into the ticket.
 4. If a tool becomes a standing dependency, record it (name, version,
-   licence, why) in `tools/APPS.md (machine-local record, wiped/not in repo)`.
+   licence, why) in `~/workspace/tools/ENV.md`.
 
-## Exact agent commands
+## Exact agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 
 ```bash
 export PATH=$HOME/workspace/tools/bin:$PATH
 
 # --- one-off tools, pinned (uvx = uv tool run, ephemeral env) ---
 uvx ruff@0.14.0 --version            # example pin — use the ticket's pinned version
-uvx ruff@0.14.0 check game (historical name Eclipsia-Godot; machine-local, not a current repo path)/tools/
+uvx ruff@0.14.0 check game/tools/
 uvx --from httpie@3.2.4 http --version   # command name != package name
 uvx --isolated ruff@0.14.0 check .       # ignore any installed-tool env
 
@@ -105,7 +104,7 @@ uv lock --script /tmp/check_atlas.py                 # optional script lockfile
 uv run --no-project --with pillow==10.2.0 python -c "import PIL; print(PIL.__version__)"
 
 # --- project with lockfile (standing pipeline) ---
-cd tools/eclipsia-pipeline (machine-local, wiped)    # example location, ticket decides
+cd tools/eclipsia-pipeline    # example location, ticket decides
 uv init --python 3.12                    # only when creating; writes pyproject.toml
 uv add "pillow==10.2.0"                  # updates pyproject + uv.lock + .venv
 uv lock                                  # re-resolve after manual edits
@@ -165,6 +164,6 @@ offline jobs; everything else goes through uv with pins.
 
 ## Sources
 
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; `uv/uvx --version`, `uv tool run --help` verified 2026-12-27.
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); historical uv verification claims are withdrawn.
 - uv docs: https://docs.astral.sh/uv/
 - PEP 723 inline script metadata: https://peps.python.org/pep-0723/

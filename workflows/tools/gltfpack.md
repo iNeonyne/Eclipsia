@@ -1,21 +1,15 @@
 # gltfpack — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: **3D isometric, pixel-texture, mobile-only Android,
-> Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Companion contract: `workflows/41-asset-pipeline-import-validation.md`
-> §7.2 (allowed/banned optimiser flags) — that file wins on conflict.
-> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gltfpack. Status (verified 2026-12-28): INSTALLED. gltfpack 1.3. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
-- **gltfpack 1.3** (meshoptimizer, zeux), `tools/bin/gltfpack (machine-local, wiped)`
+- **gltfpack 1.3** (meshoptimizer, zeux), `~/workspace/tools/bin/gltfpack`
   (4.0 MB native binary, reinstalled 2026-12-27 for the 3D iso pivot;
-  ubuntu zip SHA-256 matched GitHub release digest per APPS.md).
-  **MIT.** Verified locally: `tools/bin/gltfpack -h` prints `gltfpack 1.3`.
+  ubuntu zip SHA-256 matched GitHub release digest per install record).
+  **MIT.** Verified locally: `~/workspace/tools/bin/gltfpack -h` prints `gltfpack 1.3`.
 - A second copy rides inside glTF Transform's npm deps
-  (`tools/gltf/…`); the native `tools/bin/gltfpack` is preferred —
+  (`tools/gltf/…`); the native `~/workspace/tools/bin/gltfpack` is preferred —
   one pinned binary, no Node in the loop.
 
 ## Eclipsia use
@@ -77,30 +71,29 @@ Also NOT for:
 
 ## Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
+export PATH="$HOME/workspace/tools/bin:$PATH"
 GT=tools/gltf/node_modules/.bin/gltf-transform
 $GT inspect  asset.glb
 $GT validate asset.glb
 
 # ONLY engine-safe gltfpack route (playbook 41 §7.2):
-tools/bin/gltfpack -i in.glb -o out.glb -noq -kn -km -r report.json
+~/workspace/tools/bin/gltfpack -i in.glb -o out.glb -noq -kn -km -r report.json
 #   -noq  disable quantization -> no extensions (larger file: the point)
 #   -kn   keep named nodes + meshes on named nodes (sockets/suffixes)
 #   -km   keep named materials, disable named-material merging
 #   -r    JSON report for the manifest
 
 # LOD copy simplification (never the only LOD0; kit = lock borders):
-tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
+~/workspace/tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
 #   -si R target tri/point ratio; -se E error cap (default 0.01)
 #   -sa aggressive / -sp permissive: ticket-only, capture-compare
 
 # Extensions audit (must print []):
-python3 - <<'PY'
+python3 - out.glb <<'PY'
 import json,struct,sys
 d=open(sys.argv[1],'rb').read(); n=struct.unpack('<I',d[12:16])[0]
 g=json.loads(d[20:20+n]); print(g.get('extensionsRequired',[]))
 PY
-out.glb
 ```
 Animation note: default resamples at 30 Hz (`-af`); `-noq` route still
 reorders/prunes — verify clip names, loop flags, length after import.
@@ -138,7 +131,7 @@ reorders/prunes — verify clip names, loop flags, length after import.
 | Device FPS/thermal claim | measured on POCO X6 Pro | regression | **default: NOT RUN** |
 
 ## Verdict
-~~**KEEP — restricted.** Keep the binary for `-noq -kn -km` static~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — restricted.** Keep the binary for `-noq -kn -km` static
 merge/prune and LOD-copy simplification with the audit chain above.
 Demote/ban every compression/quantization/texture-encode mode for
 engine-bound GLBs until a recorded Blazium 0.9.149 smoke test (one
@@ -148,6 +141,6 @@ playbook 41 §7.2 first, this file second.
 ## Sources
 - https://meshoptimizer.org/gltf/
 - https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (1.3 pin, path, caution),
+- Local: `~/workspace/tools/ENV.md` (1.3 pin, path, caution),
   `workflows/41-asset-pipeline-import-validation.md` §7.2/§8/§13,
-  `tools/bin/gltfpack -h` (flag wording verified 2026-12-27).
+  `~/workspace/tools/bin/gltfpack -h` (flag wording verified 2026-12-27).

@@ -1,21 +1,10 @@
 # 17 — Enemy AI Workflow (Perception, Brains, Steering, Tokens)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 17 — enemy AI, perception, attack tokens. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project:** Eclipsia — 3D isometric story action RPG, Godot/Blazium
-> (Blazium 0.9.149, Godot 4.8 line — see workflow 01), Android mobile-only (no desktop).
-> **Companions:** 07 combat design (telegraphs/dash/forms — this file is the
-> *brain* that drives those attacks), 01 iso camera/nav basics, 06 level
-> design (arenas, ingress, safe pockets), 08 mobile performance.
-> **Status of numbers:** **(L) Locked Eclipsia rule** from the brief,
-> **(S) Sourced starting point** from a cited source, **(T) To-tune
-> placeholder** to be replaced by playtest/simulation data. Never present
-> (S)/(T) as locked canon. Canon + master directive win on conflict.
+> Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow.
 
 ## 1. Purpose and hard bounds
 

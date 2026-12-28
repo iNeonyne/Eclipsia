@@ -1,35 +1,8 @@
 # 95 — Sanctuary System & Services
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
-
-> Owner (BOUNDARIES): sanctuary as a system — activation, closed
-> service list, safety rules, cleanse ledger. 21 spacing, 06 map
-> type, 92 respawn, 46 travel UX, 78 rest, 73 cleanse rules.
-> Scout gap 2026-12-27: sanctuary in 76 files, no owner row.
-> [Canon] [Proposal]. No new services = no scope growth.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns sanctuary system+closed service list (96 healing, 92 death, 46 travel UX, 78 cooking/rest). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Canon] Sanctuary = white-crystal safety, respawn and fast-travel
@@ -37,11 +10,12 @@ node. It is a promise the game never breaks: inside, Elyra is safe
 and can recover; outside, the world is dangerous again.
 
 ## 1. Rules
-- Closed service list: activate/discover, rest+heal (96/78), save
-  point (20), respawn anchor (92), sanctuary-to-sanctuary travel
-  (46), authored cleanse/resonance beats (73/13). Adding a service
-  (shop, crafting station, storage) is a scope decision, not a
-  sanctuary ticket.
+- Closed service list (owned here; mechanics by pointer): activate/
+  discover, rest+heal (96), Ch1 cooking station (78), save point (20),
+  respawn anchor (92), sanctuary-to-sanctuary travel (46), authored
+  cleanse/resonance beats (73/13). Adding a service (shop, storage,
+  crafting station) is a scope decision, not a sanctuary ticket.
+  Vendors/shops → 82; sanctuary keeper is not a vendor.
 - Safety: no enemy aggro, telegraph, hazard or corruption inside
   the authored radius [Proposal]; enemies leash/reset at the edge
   (17), never camp the exit. Corruption never in Briarford plaza
@@ -57,15 +31,13 @@ and can recover; outside, the world is dangerous again.
   only what a sanctuary does and guarantees.
 
 ## 2. Chapter 1 slice
-Battlefield wake sanctuary teaches safety/respawn; Briarford shrine
-+ floating white crystal is the town anchor. No fast-travel network
-needed beyond the authored pair.
+Exactly 1 Ch1 sanctuary: battlefield wake (teaches safety/respawn/
+cooking). Briarford shrine + floating white crystal = landmark only —
+not respawn/travel/heal node (SN4). No fast-travel network in Ch1.
 
 ## 3. Ticket checklist
 Service matrix per sanctuary · safety radius + leash test · ledger
 flag audit · shrine/sanctuary icon split · activation staging/skip.
 
 ## 4. Gates (NOT RUN)
-SN1 safety radius holds · SN2 ledger authored-only · SN3 respawn/
-travel anchor correct · SN4 shrine never acts as sanctuary ·
-SN5 exit not camped · SN6 save integrity (20).
+SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity (20).

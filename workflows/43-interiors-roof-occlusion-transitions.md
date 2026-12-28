@@ -1,42 +1,10 @@
 # 43 — Interiors, Roof/Wall Occlusion & Transitions
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 43 — Interiors, Roof/Wall Occlusion & Transitions. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project lock `[Canon]`:** Eclipsia — story dark-fantasy action RPG,
-> **3D isometric** (fixed orthographic camera), Blazium **0.9.149**
-> (Godot 4.8 line) / GDScript, Blender GLB models, pixel-style textures,
-> **mobile-only Android, no desktop**, Briarford (Chapter 1) first,
-> Elyra crystal-shard combat. Free tools only; no paid add-ons — cited
-> commercial patterns are reimplemented, never bought.
->
-> **Companions:** `01-godot-3d-isometric.md` §7 (occlusion seed),
-> `03-prop-modeling.md` (modular kit), `06-level-town-design.md`
-> (Briarford districts, south-edge rule), `20-save-streaming.md`
-> (cells, threaded loading, transition state machine),
-> `21-world-design-open-world.md` (towns/streaming),
-> `24-shader-lighting-3d-iso.md` §10 (dither fade, X-ray, gate G5),
-> `08-mobile-performance-godot.md`, `29-mobile-only-android.md`.
-> This file is the **decision + system** layer above 01 §7 / 24 §10:
-> which buildings are enterable, how entering/leaving works end to end,
-> and what the kit must therefore be split into. It does not replace
-> their shader/camera detail.
->
-> **Labels:** `[Sourced]` = documented/measured externally (Sources §16),
-> `[Canon]` = Neonyne/canon/master-directive direction,
-> `[Proposal]` = Eclipsia starting choice, not proven — validate in
-> greybox and on device at gameplay zoom, `[Verify in Blazium]` =
-> check in the actual 0.9.149 build, `[gate]` = pass/fail checkpoint.
-> Canon + master directive win on any conflict. Numbers without a
-> source are proposals, never quote them as facts.
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns interiors/occlusion; interior value band, zone tint and sprite readability floor follow 04 EF3/EF8 per-map presets, same density inside and out (EF1).
-
-
+**Gate ownership:** owner = 43 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. The one-paragraph answer
 
 Three different problems are routinely conflated; solve them separately
@@ -365,7 +333,7 @@ blended on entry; plaza sun settings never leak indoors `[Proposal, 24]`.
   pale by day; window light shafts are fake (decal/quad), not volumetrics.
 - **LightmapGI** only for fixed-time interiors, and only on the Mobile
   renderer: baked lightmaps are near-free at runtime and suit mobile
-  `[Sourced]`, but baking needs Forward+/Mobile (not Compatibility),
+  `[Sourced]`, but LightmapGI baking needs Forward+/Mobile — unavailable under locked gl_compatibility, so no lightmap route;
   UV2 on every baked mesh, and re-bakes on layout change `[Sourced]`.
   Note 24's warning: project renderer state must be settled (gate G0)
   before any of this is tuned. Default Ch1 `[Proposal]`: no lightmaps;
@@ -453,8 +421,7 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   `[Sourced]`.
 - **Occlusion culling** (`OccluderInstance3D`, CPU-rasterised buffer,
   occludee AABB must be fully hidden `[Sourced]`): most effective in
-  indoor scenes with many small rooms, benefits the Mobile renderer
-  (no depth prepass) `[Sourced]` — but an elevated iso camera sees
+  indoor scenes: gl_compatibility only (locked); occlusion culling proof NOT RUN.
   over most walls, so outdoor benefit is limited (20), it costs CPU
   every frame, and **a baked occluder for a roof that fades will cull
   things that should now be visible** `[Proposal warning]`. Rule:
@@ -588,7 +555,7 @@ External (accessed 2026-12-27):
   Mobile-renderer benefit):
   https://docs.godotengine.org/en/4.1/tutorials/3d/occlusion_culling.html
   and https://docs.godotengine.org/en/4.0/classes/class_occluderinstance3d.html
-- Godot LightmapGI (runtime cost, Mobile/Forward+ only, UV2, static):
+- Godot LightmapGI (Mobile/Forward+ only — NOT available under gl_compatibility; do not route):
   https://docs.godotengine.org/en/4.2/tutorials/3d/global_illumination/using_lightmap_gi.html
   and https://docs.godotengine.org/en/4.1/classes/class_lightmapgi.html
 - Godot NavigationLink3D (links route, don't move agents):

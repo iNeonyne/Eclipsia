@@ -1,42 +1,19 @@
 # Role 04 — Gameplay / Combat Programming (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. Precedence/tool status: BOUNDARIES.
 
 > **Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
 > Blazium/Godot (GDScript), Blender-authored assets, mobile-first, built by an
 > agent team.
-> **Companion workflows:** `../07-combat-design.md` (combat craft detail),
+> **Topic workflows:** `../07-combat-design.md` (combat craft detail),
 > `../06-level-town-design.md` (arenas), `../01-godot-3d-isometric.md`,
 > `../08-mobile-performance-godot.md`, `03-level-town-design.md` (sister role).
 > **Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
 > point to tune, **(T)** to-tune placeholder. Locked: telegraph floor
 > **0.45 s**, **≤6 enemies alive / ≤3 simultaneous telegraphs**, boss phases
 > **66% / 33% HP**, shard forms **Dual Blades / Sword / Scythe**, each
-> **3 skills + 1 ultimate**, dash + soft auto-aim (L, master directive /
+> **3 skills + 1 ultimate**, dash + soft auto-aim (L, studio contract /
 > workflow 07). Canon §32 shard law wins over generalities: weapons are
 > Elyra's flying white shards visibly assembling — never solid/conventional,
 > no hilt, freeze-frame countable-shards test (L).
@@ -138,7 +115,7 @@ Eclipsia, success is four contracts:
 | Input | From | Form it must arrive in |
 |---|---|---|
 | Combat brief per enemy/boss/form: fantasy, question asked, attack list, counters, teach→test plan | Combat design / planner | One page each, before numbers in code |
-| Canon constraints | `gdd-canon.md` / master directive | Shard law (§32), forms/skills/ultimates (L), ultimate self-damage rule if canon requires it — confirmed, not assumed |
+| Canon constraints | `gdd-canon.md` / studio contract | Shard law (§32), forms/skills/ultimates (L), ultimate self-damage rule if canon requires it — confirmed, not assumed |
 | Arena/pocket specs | Role 03 | Bounds, ingress points, safe pocket, exit lanes (O6) |
 | Animation set + timing intent | Animation role | Clips with event markers; pose silhouettes readable at iso distance |
 | VFX/audio cue assets | VFX/audio roles | Per-outcome signatures; telegraph sound family per enemy class |
@@ -240,11 +217,7 @@ Order: movement + dash → one form basic combo → soft auto-aim → form switc
   dash-cancel vs. form-switch at defined cancel windows (reference: hold/
   delay branches in Alabaster Dawn hands-on reports, S). Starting template
   startup 80 ms / active 60 ms / recovery 200 ms (S example, T per form).
-- **Input buffering:** press slightly early is remembered, fires on first
-  legal frame; 100–150 ms default, per-action overrides (S); Eclipsia start
-  150 ms attack/skill, 100 ms dash (T). Buffer ages in real time and survives
-  hit-stop/slow-mo/pause, or attacks "randomly" vanish (S). Mobile may need
-  slightly longer windows for touch latency (S, T).
+- **Input buffering:** press slightly early is remembered, fires on first legal frame; **200 ms LOCKED** for Eclipsia (all actions; per-action overrides need a canon/topic change, not a local tune). Buffer ages in real time and survives hit-stop/slow-mo/pause, or attacks "randomly" vanish (S).
 - **Hit-stop:** 2–5 frames light, 6–12 kills, hard cap ~20–30; cap cumulative
   so Dual Blades chains don't feel laggy (S).
 - **Forgiveness:** hurtbox smaller than visual body (~70–85%, S), generous
@@ -417,7 +390,7 @@ logs, frame-count captures, debug-command reproduction — not "felt good".
 - C2: Metrics block version published; role 03 re-walked affected areas.
 - C3: Tuning log archived; every number in shipped data is (L), (S)-tuned, or
   flagged (T) with an owner — no mystery values.
-- C4: Accessibility options present or explicitly deferred with ticket.
+- C4: Accessibility options present (owner role 09; combat supplies shape+colour+audio cue redundancy).
 - C5: No placeholder enemy/skill labelled final; candidate vs. final stated.
 
 ---

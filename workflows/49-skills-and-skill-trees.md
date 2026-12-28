@@ -1,22 +1,18 @@
 # 49 — Skills & Skill Trees (Active Verbs, Builds, Respec)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
+**Gate ownership:** owner = 49 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
+## 0. Pointers (duplication trim)
 
-> **Project:** Eclipsia — story-driven dark-fantasy action RPG, **3D isometric,
-> mobile-only Android** (Neonyne locks 2026-12-27), Blazium/Godot, pixel-style
-> textures. Canon/`gdd-canon.md` and the master directive win on conflict.
-> **Labels:** **[L]** locked canon/Neonyne direction · **[S]** sourced
-> starting point from cited research · **[P]** proposal in this file, to be
-> tuned by prototype + playtest. Never present [S]/[P] as canon.
-> **Related playbooks:** `07` combat (encounters/telegraphs), `25` combat
-> feel/frame data, `19` economy/progression (XP/crystal/points economy),
-> `48` game balance (viability/dominance/math), `34` difficulty, `16` UI/UX,
-> `29` mobile-only, `33` tutorial, `40` coding. This file owns **what a
-> skill is, how skills differ, and how the tree turns points into a build**.
-> It does not re-decide numbers owned by `48` or currencies owned by `19`.
+Balance/dominance math `48`, combat rules `07`, feel `25`,
+economy `19`, icons `51`, budgets BOUNDARIES.md. Healing is
+**sanctuary + draughts** and Ch.1 cooking is **at sanctuary**
+(`78/96`) — no skill/node may create a healing/cooking bypass.
+RED telegraphs; accessibility in scope (tree UI §12: text size,
+contrast, not-colour-alone, tap targets).
 
 ## 1. Purpose: four different things that get called "skills"
 

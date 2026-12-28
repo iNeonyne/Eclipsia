@@ -1,13 +1,8 @@
 # 10 — How Big Studios Build Game Roadmaps & Milestones
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> Research synthesis for Eclipsia. Process reference only — not canon, not a schedule.
-> Companion draft: `eclipsia-roadmap-draft.md` in this folder.
-> Sources cited with full URLs verbatim from search results (see §11). No dates are promised here.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 10 — roadmap/milestones/gates/cut order. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. The core idea in plain words
 
@@ -166,7 +161,7 @@ Rules:
 Big studios run **parallel discipline tracks** (design, gameplay/code, art/animation, level/world, audio, UI/UX, QA, production/release) against shared milestones. Roadmap shows tracks × phases; iterations synchronise them into integrated builds.
 
 - Each track needs: pipeline (how a unit goes from start to in-game QC-passed), unit cost, WIP limit, and handoff contracts (formats, naming, budgets: tris/texture/draw calls/audio/UI states).
-- **Definition of Done (DoD)** per work type, unshakeable at First Playable/slice: e.g. asset = modelled, UV/textured, rigged/animated if needed, imported, lit, performance-checked, captured in-engine, independent QC passed, manifest/docs updated. "Modelled in Blender" is not done; "in build, at quality, on device" is done.
+- **Definition of Done (DoD)** per work type, unshakeable at First Playable/slice: e.g. cast asset = 2D sprite set (02/05) or town asset = modelled/UV/textured in Blender (03/12), imported, lit, performance-checked, captured in-engine, independent code/proof QC passed, art look user-approved (no art-QC gate), manifest/docs updated. "Made" is not done; "in build, at quality, on device" is done.
 - Integration cadence: frequent integrated builds (not big-bang merges), automated smoke tests where feasible, regular playtests with fresh eyes, capture/inspection in the real renderer for visual work.
 - Release/device proof is its own track, not a final-week surprise: named RC build, supported-device matrix (reference/mid/low tiers), full sessions (first launch, complete loop, save/resume, interruptions, offline), sustained performance (frame time, memory, thermal/battery, startup, download/installed size), store declarations/screenshots/rating reconciled with the actual build. Emulator-only testing misses device-specific crashes/rendering.
 

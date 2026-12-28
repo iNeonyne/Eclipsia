@@ -1,18 +1,14 @@
 # LibreSprite — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: LibreSprite. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Unfaker (allowed) + Pillow/ImageMagick + spritepacker (installed). Precedence/tool status: BOUNDARIES.
 
 ~~> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
-> LibreSprite 1.3 reinstalled `tools/apps/LibreSprite.AppImage (machine-local, wiped)`
-> sha256 fd90bdd…f30, `--version` PASS. Job now: indexed/palette/tag/.ase
-> sprite authoring + batch sheet CLI for bigger 2D characters; Krita primary
-> painting, Pixelorama frame management, Importality → SpriteFrames.
-> Deleted 2026-12-27 in 2D cleanup; HD-2D direction supersedes that.
+> Historical only: LibreSprite is NOT installed. Current sprite route: Unfaker + Pillow/ImageMagick + spritepacker (installed); Aseprite NOT installed (paid).
 
 
 ## Version / path / licence
-- **1.3**, `tools/apps/LibreSprite.AppImage (machine-local, wiped)` (94 MB), **GPL-2.0** (Aseprite fork). Verified headless `--version` locally. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
+- Historical record only: **1.3** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); no local `--version` verification stands. **GPL-2.0** upstream (Aseprite fork).
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. In 3D iso, LibreSprite's job shifts from "character sprites" to **pixel textures for meshes** plus any true 2D elements (billboards, VFX flipbooks, UI pixel icons, decals).
 
 ## Eclipsia use
@@ -25,20 +21,22 @@
 - Concept painting / soft illustration → Krita. Vector icons needing clean scaling → Inkscape.
 - 3D modelling/UV/baking → Blender; texture *placement* is a UV problem, not a LibreSprite problem.
 - Large photographic/soft textures where pixel grid is not the style — forcing them through LibreSprite just posterises.
-- Normal generation → spritefusion-normals/Laigter. Background cutout → pixfix route.
+- Normal generation → no default generator installed (spritefusion-normals/laigter deleted, NOT INSTALLED); topic 04 SL rules govern — do not hand-paint normals. Background cutout → pixfix route (also NOT INSTALLED; Pillow/ImageMagick chroma route).
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 1. Ticket states: final texture size (power-of-two for tiling 3D textures unless justified), texel density target, palette/reference, tiling axes, alpha mode (opaque / cutout binary / blended), mip behaviour expectation.
 2. Author at **final size** (or integer multiple, downscale nearest only). Indexed/palette discipline where practical; Resurrect 64 is a guide, not a hard lock (APPS.md).
 3. Tiling textures: paint with tile preview on; check 3×3 repeat for seams, obvious repetition, directional bias. Remember 3D iso sees top faces large — ground/roof textures need macro variation in-engine (vertex colour/second detail), not just a perfect tile.
 4. Save master `.ase`; export PNG via CLI (below). Validate with PIL: size, alpha values, palette count, edge-wrap diff for tiling.
 5. Blazium import: pixel textures = nearest filter; mipmaps **on** for 3D world textures (minification shimmer on mobile otherwise — unlike 2D sprites), compression per ticket (lossless for hero/small, VRAM ETC2/ASTC only with quality proof). Capture in-scene at iso distance; QC there.
 
-## Exact headless / agent commands
+## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 AppImage recipe (workspace TMPDIR/HOME mandatory; `/tmp` is 512 MB):
 
 ```bash
-cd tools/apps (machine-local, wiped)
+cd tools/apps
 mkdir -p .tmp .home
 run_ls() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -79,6 +77,6 @@ rm -rf .tmp .home
 ~~**KEEP — primary pixel authoring/batch tool**, re-scoped from 2D sprites to pixel textures + 2D leftovers. Godot/Blazium has no pixel editor; nothing replaces it.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path, recipe, keep verdict).
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream docs below are historical reference.
 - https://libresprite.dev/docs/cli/
 - https://libresprite.dev/docs/export/

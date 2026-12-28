@@ -1,37 +1,8 @@
 # 84 — Dev Tools, Debug Menus & Test Gyms
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): in-game dev/debug tooling, cheat flags, test
-> gyms, debug overlays, tester builds. 57 owns CI/headless pipeline,
-> 40 code craft, 27 QA method, 38 security, 56 authoring tools.
-> Scout gap 2026-12-27: "debug menu" in only 2 files. Hidden dev
-> keyboard is an open P0 decision — this file proposes the safe shape.
-> Labels: [Sourced] [Proposal]. Gates NOT RUN. Nothing here ships
-> enabled to players without explicit Neonyne go.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns dev/debug tools+gyms (57 CI/headless, 40 code, 27 QA, 38 security). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -54,7 +25,7 @@ zoo, no paid addons without approval, no network debug services
   **State** (flags/quest/stage viewer, set flag with audit log) ·
   **Teleport** (sanctuary/POI/chunk list, 46/20) ·
   **Spawn** (enemy/NPC/item by id, 61/71) ·
-  **Combat** (god mode, infinite shards, kill target, status apply
+  **Combat** (god mode, dev-only shard refill — 12-shard lock unchanged in saves, kill target, status apply
   76, poise viewer, targeting score log 77) ·
   **Time** (pause/step/slow-mo, phase set 72) ·
   **Render** (FPS/frame graph, draw calls, tris, overdraw view,
@@ -86,8 +57,7 @@ it — gyms are tests, not museums.
 
 ## 3. Headless & CLI surface (agent-first)
 
-- One entry: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`) today; `tools/verify.sh` tiers are a [Proposal — NOT PRESENT] (57) + gym runners that print
-  verdicts, not logs (74 token law): PASS/FAIL + artefact paths.
+- One entry, verified present: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`). No verify-tier script exists — do not cite one until 57 creates it. Gym runners print verdicts, not logs (74): PASS/FAIL + artefact paths.
 - Debug commands callable headless (spawn, set flag, teleport,
   capture) so agents reproduce bugs without a human at a keyboard.
   Command registry is data-driven; `help` lists all, unknown
@@ -124,9 +94,9 @@ evidence captures unlabelled · paid addon without approval.
 
 ## 7. Gates (all NOT RUN)
 
-- DV1 debug layer toggle/lock verified in debug + release exports.
+- DV1 debug toggle works in debug export; release export grep = 0 debug scene ids/commands.
 - DV2 cheat audit log + dev_tainted save marking works.
-- DV3 gyms list exists, deterministic, headless verdict output.
+- DV3 all 7 gyms in §2 exist, deterministic (fixed seed), headless PASS/FAIL + artefact path.
 - DV4 command registry help/unknown/loud-fail; CLI reproduction.
 - DV5 tester build bug bundle end-to-end; release grep clean.
 - DV6 addon spike verdict recorded (adopt/reject + licence).
@@ -135,10 +105,9 @@ evidence captures unlabelled · paid addon without approval.
 
 [Sourced] Free Godot dev console, release-locked by default:
 https://lost-rabbit-digital.itch.io/rabbit-developer-console
-Live inspector/cheat/time-control panel pattern (paid, reference):
+Live inspector/cheat/time-control panel pattern (paid, NOT INSTALLED, reference only):
 https://deckhand-tools.itch.io/devdeck
-Godot debugging tools overview:
-https://docs.godotengine.org/en/3.0/tutorials/debug/overview_of_debugging_tools.html?highlight=profiling
+(Godot 3.0 debug docs removed: wrong engine line for Blazium 0.9.149 — verify current docs before citing.)
 
 ## 9. Worked first slice [Proposal]
 
@@ -146,7 +115,7 @@ Ticket 1: debug panel skeleton (State/Teleport/Spawn/Time/Render)
 behind dev flag + audit log + dev_tainted marking. Ticket 2:
 combat arena + metrics gyms deterministic headless. Ticket 3:
 capture command + contact-sheet burst for 58 evidence. Ticket 4:
-release-export grep gate in the proposed verify.sh [NOT PRESENT] (57); until it exists, run via `game/tools/run_blazium.sh`. Addon spike (Rabbit
+release-export grep gate (57 owns creating any tier runner; none exists yet); until then run via `game/tools/run_blazium.sh`. Addon spike (Rabbit
 Console) runs parallel as a verdict ticket, not a dependency.
 
 ## 10. Ticket checklist

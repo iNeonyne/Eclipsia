@@ -1,35 +1,37 @@
 # Krita — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Krita. Status (verified 2026-12-28): NOT INSTALLED. Replacement: installed sprite route (Unfaker + Pillow/ImageMagick + spritepacker). Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
-- **5.3.5** (git `1706bc8`), `tools/apps/Krita.AppImage (machine-local, wiped)` (364 MB, sha256 `05bfa8e1…fa8`), **GPL-3.0**. Source: download.kde.org/stable/krita/5.3.5 (chosen over 6.0.5 major). Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
+- Historical record only: **5.3.5** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not cite that path as current. **GPL-3.0** upstream.
 - Context: Eclipsia = **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. Krita is a paint program, not a 3D or pixel-grid editor.
 
 ## Eclipsia use
 - **Concept painting, colour scripts, paintovers** of Blazium screenshots / greybox captures — decide look before building.
-- **Texture paint (secondary):** large soft albedo work that will be downscaled/quantised into a pixel texture (e.g. painted stone/wood base, hand-painted variation overlay, emissive mask painting, roughness/AO touch-up). Paint at 2–4× final texture size, then reduce + palette-snap in Krita/PIL/LibreSprite (54 recipe; LibreSprite revived 2026-12-28); never ship the soft original as a "pixel texture".
+- **Texture paint (secondary):** large soft albedo work that will be downscaled/quantised into a pixel texture (e.g. painted stone/wood base, hand-painted variation overlay, emissive mask painting, roughness/AO touch-up). Paint at 2–4× final texture size, then reduce + palette-snap in Krita/PIL/LibreSprite (54 recipe; LibreSprite NOT installed); never ship the soft original as a "pixel texture".
 - Reference sheets: Elyra/character turnaround paintover, prop colour variants, UI mood frames (final icons → Inkscape, 51).
 
 ## When NOT to use
-- Production pixel textures at final resolution: Krita touch-up/cluster surgery only per 54 (hard brush, palettize); route final pixel work to LibreSprite/Pixelorama (revived/installed 2026-12-28, tools/libresprite + 22).
+- Production pixel textures at final resolution: Krita touch-up/cluster surgery only per 54 (hard brush, palettize); route final pixel work to the installed Unfaker/Pillow/ImageMagick/spritepacker route (LibreSprite/Aseprite NOT installed).
 - UV unwrapping, baking, sculpting, retopo → Blender. Krita has no mesh/UV-island workflow for agents.
-~~- Normal-map generation → Laigter hero-exception only (revived 2026-12-28; spritefusion-normals DELETED, no default generator — 04 SL rules govern); do not hand-paint normals.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+- Normal-map generation → no default generator installed (laigter/spritefusion-normals deleted, NOT INSTALLED — topic 04 SL rules govern); do not hand-paint normals.
 - Anything requiring a live GUI session as proof: agents are headless; a `.kra` nobody exported proves nothing.
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 1. Start from a real capture (Blazium renderer screenshot) or a flat UV/texture template PNG with known dimensions; record canvas size, colour space (sRGB, 8-bit/channel for game textures), and target final texture size in the ticket.
 2. Paint on named layers: `base`, `variation`, `emissive`, `paintover-notes`. Keep a locked reference layer; never flatten the master `.kra`.
 3. For textures: check tiling early (wrap-around preview / offset 50% and paint the seam); keep detail scale consistent with texel density of neighbouring assets — zoom to final in-game size, not 400%.
 4. Export PNG per layer/output via CLI (below). Then pixel-ify: downscale nearest or area as ticket specifies, palette/quantise check, trim/alpha validation in PIL.
 5. Import into Blazium, capture in-scene at iso camera distance on a phone-sized viewport; independent QC judges there, not in Krita.
 
-## Exact headless / agent commands
+## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 Krita AppImage ships **xcb only** (no offscreen Qt plugin) — `QT_QPA_PLATFORM=offscreen` fails. Use xvfb + workspace TMPDIR/HOME (`/tmp` is 512 MB and fills during extraction; extraction cache ~1.3 GB if left):
 
 ```bash
-cd tools/apps (machine-local, wiped)
+cd tools/apps
 mkdir -p .tmp .home
 TMPDIR=$PWD/.tmp HOME=$PWD/.home \
 LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -67,6 +69,6 @@ rm -rf .tmp .home   # always clean extraction cache
 ~~**KEEP — concept/texture-paint only.** Demote any "final pixel asset from Krita" claim on sight; final pixel work is 54 craft + LibreSprite/Pixelorama + in-engine QC (revived/installed 2026-12-28).~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version, path, xcb/xvfb gotcha, recipe).
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream docs below are historical reference.
 - https://docs.krita.org/en/reference_manual/linux_command_line.html
 - https://docs.krita.org/en/reference_manual.html

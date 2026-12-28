@@ -1,61 +1,32 @@
-# 24 — Shader & Lighting for 3D Isometric Pixel-Style Eclipsia
+# 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — ⚠️ Current-state warning (checked 2026-12-27); 1. The look decision in one page; 2. Renderer feature matrix (Mobile target); 3. Lighting architecture (the rig); 4. Shadows under an orthographic iso camera; 5. Pixel-style rendering: textures, resolution, AA; 6. Outlines; 7. Day/night system; 8. Emissive, crystals and glow; 9. Fog and atmosphere. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
+## Renderer lock (fact-checked)
 
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**
-> (orthographic camera), Blazium **0.9.149** (Godot 4.8 line) / GDScript,
-> Blender GLB models, pixel-style textures, Android mobile-only (no desktop), Elyra
-> crystal-shard combat, Briarford (Chapter 1) first. Free tools only.
-> Companion files: `01-godot-3d-isometric.md` (camera/occlusion),
-> `04-pixel-textures-3d.md` (texel density/palette),
-> `08-mobile-performance-godot.md` (budgets/profiling), `15-vfx.md`.
->
-> **Labels used everywhere:** `[Sourced]` = documented/measured externally,
-> `[Proposal]` = our starting choice, not proven,
-> `[Verify in Blazium]` = must be checked in the actual 0.9.149 build
-> (Blazium may lag/lead upstream Godot), `[gate]` = pass/fail checkpoint.
-> Numbers without a source are proposals to validate on device at gameplay
-> zoom — never quote them as facts. Canon + master directive win on conflict.
+`game/project.godot` sets `renderer/rendering_method="gl_compatibility"`
+and `.mobile="gl_compatibility"`, features `("4.8", "GL Compatibility")`.
+**gl_compatibility is LOCKED** — this file is written for Compatibility
+only. Mobile (Vulkan) / Forward+ columns below are reference for what
+NOT to design around; there is no renderer flip ticket.
 
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns lighting rig/placement and look; sprite shared-light response, readability floor, contact grounding and per-map presets follow 04 EF3/EF4/EF7/EF8 + sprite lighting maps SL1–SL8.
-
-
-## ⚠️ Current-state warning (checked 2026-12-27)
-
-`game/project.godot` currently sets
-`renderer/rendering_method="gl_compatibility"` **and**
-`renderer/rendering_method.mobile="gl_compatibility"`, with
-`config/features=PackedStringArray("4.8", "GL Compatibility")`.
-This document is written for the **Mobile renderer** as briefed.
-That is a real mismatch, not a detail:
-
-- Switching renderer requires restart and usually lighting/material
-  rework `[Sourced]`.
-- LightmapGI *baking* needs RenderingDevice hardware; Compatibility can
-  render baked lightmaps but not bake them (older docs said unsupported
-  entirely — recheck in Blazium) `[Sourced][Verify in Blazium]`.
-- GPUParticles3D: older docs said absent on Compatibility (no compute);
-  P0 Batch 1 capture (2026-12-27) found they **do render** on
-  Compatibility in this build — treat as `[Verify in Blazium]` per
-  effect, and correct 08/15/29 wording when next touched.
-- Glow quality, colour precision (Compatibility RGBA8 LDR vs Mobile
-  RGB10A2 medium-dynamic-range), MSAA alpha-to-coverage, FXAA/SMAA,
-  debanding, decals-per-surface and depth precision (reverse-Z on
-  Mobile, not Compatibility) all differ `[Sourced]`.
-
-**[gate G0]** P0 Batch 1 working direction (2026-12-27): **Mobile
-(Vulkan) primary, Compatibility fallback/low tier, Forward+ banned on
-Android**; final lock BLOCKED (VM has no Vulkan, Mobile visual proof
-NOT RUN, device proof owed), shared project not flipped. Do not tune
-lighting on one renderer and ship another; SSAO excluded from shared
-look (absent on Mobile).
+- GPUParticles3D **does run** in Compatibility (transform-feedback
+  path; verified in-build capture + Godot 4.7/4.8 reports). What it
+  lacks: particle trails, sub-emitters, SDF colliders, and
+  `emit_particle()` — design VFX without those; CPUParticles3D is the
+  fallback for small counts. Per-effect Blazium proof still owed
+  (owner: 24; evidence: capture + frame time, NOT RUN until recorded).
+- No compute/RenderingDevice, no volumetric fog, no SDFGI/VoxelGI/
+  SSR/SSIL, no FXAA/SMAA/TAA/FSR2, LDR colour, ETC2 textures.
+  Glow is the simplified Compatibility glow — cost it on device.
+- Cast is HD-2D 2D sprites (256×384, 8/16-dir) in the 3D town:
+  sprite lighting = shared-light tint/rim in the sprite shader or
+  baked value + contact shadow; never a skinned-mesh toon shader.
+  12 shards are separate sprites. Dark ground/heraldry = #14101C;
+  white=sanctuary, purple=corruption+Elyra scarf, red=danger+RED
+  telegraphs.
 
 ## 1. The look decision in one page
 
@@ -63,12 +34,12 @@ Three viable families. Pick by prototype capture, not by taste in chat.
 
 | Family | Recipe | Strengths | Risks |
 |---|---|---|---|
-| **A. Hybrid toon-pixel `[Eclipsia proposal — recommended]`** | `StandardMaterial3D` Diffuse=Toon / Specular=Disabled (or Toon) for world kit; one custom `light()` toon shader for Elyra/cast/enemies; pixel textures Nearest+mipmaps; selective outlines; vertex-colour AO; 1 shadowed directional + ambient/sky fill | Fast to author, materials inspectable by agents, day/night still works, cheap | Built-in toon gives one terminator step, softness tied to roughness `[Sourced]`; two material families must be colour-matched |
+| **A. Hybrid HD-2D `[Eclipsia proposal — recommended]`** | `StandardMaterial3D` Diffuse=Toon / Specular=Disabled for 3D town kit; 2D cast sprites (256×384, 8/16-dir) with shared-light tint/rim + contact shadow, shards as separate sprites; pixel textures Nearest+mipmaps; selective outlines on props; vertex-colour AO; 1 shadowed directional + ambient/sky fill | Fast to author, materials inspectable by agents, day/night still works, cheap | Built-in toon gives one terminator step, softness tied to roughness `[Sourced]`; two material families must be colour-matched |
 | **B. Full custom toon everywhere** | One spatial shader family with banded `light()`, coloured shadow tint, rim, dither-fade + outline variants for everything | Total control: bands, shadow colour, night tint in one place | Every material feature (alpha scissor, emission mask, vertex colour, fog, lightmap) must be reimplemented/tested; shader-variant and maintenance cost; easy to break lightmaps/decals |
 | **C. Unshaded + baked vertex AO** | Unshaded materials, AO/gradient baked into vertex colours in Blender, fake blob shadows, emissive accents | Cheapest possible, very "pixel diorama", zero light cost | No real day/night, no lamp light on actors, flat at night, shadows don't ground combat; Neonyne already rejected "flat" repeatedly |
 
-**Recommendation `[Proposal]`:** A, with B's custom shader only
-where it earns it (actors, crystals, occluders). Revisit only if A/B
+**Recommendation `[Proposal]`:** A, with custom shaders only
+where they earn it (sprite shared-light, crystals, occluders). Revisit only if A/B
 side-by-side captures at Briarford plaza show A cannot hit the palette.
 
 Non-negotiables from Neonyne direction (memory/canon): strong contrast,
@@ -76,14 +47,14 @@ elements must not blend, consistent style family across cast, quality +
 consistency are hard rules, no placeholders, real-Blazium-renderer
 captures for visual verdicts (sent only when asked).
 
-## 2. Renderer feature matrix (Mobile target)
+## 2. Renderer feature matrix (Compatibility LOCKED; other columns = do-not-design-around)
 
 `[Sourced]` from Godot renderer overview (latest docs; Blazium 4.8 line
 — verify each row we depend on):
 
 | Feature | Mobile | Compatibility | Forward+ | Eclipsia consequence |
 |---|---|---|---|---|
-| Lighting model | Forward single-pass | Forward single-pass, shadowed lights multi-pass | Clustered forward | Mobile: cost scales per light per mesh |
+| Lighting model | Forward single-pass | Forward single-pass, shadowed lights multi-pass | Clustered forward | Compatibility: shadowed lights are multi-pass — cap shadowed lights |
 | Omni/Spot per mesh | 8 + 8, 256/view | 8 + 8 (adjustable) | 512/cluster | Plaza lamp overlap is the budget, not total lamp count |
 | DirectionalLights | 8 | 8 | 8 | Sun+moon possible; shadowed ones are the cost |
 | LightmapGI | Supported | Render only, bake needs RenderingDevice | Supported | Bake on desktop editor either way |
@@ -97,8 +68,8 @@ captures for visual verdicts (sent only when asked).
 | FXAA / SMAA | ✔ | ❌ | ✔ | FXAA blurs pixel edges — test, don't assume |
 | TAA / FSR2 | ❌ | ❌ | ✔ | No temporal smoothing for dither/shimmer |
 | Screen / depth texture in shader | ✔ | ✔ | ✔ | Depth outlines possible; costed (§6) |
-| Normal/roughness buffer | ❌ | ❌ | ✔ | **No normal-based screen outlines on Mobile** |
-| Compute shaders | ✔ (penalty on old devices) | ❌ | ✔ | GPUParticles3D OK on Mobile only |
+| Normal/roughness buffer | ❌ | ❌ | ✔ | **No normal-based screen outlines in Compatibility** |
+| Compute shaders | ✔ | ❌ | ✔ | No compute in Compatibility; GPUParticles3D still runs (transform feedback), minus trails/sub-emitters/SDF/`emit_particle()` |
 | Decals | ✔ 8/surface | ✔ 8/surface, 64/view (newer docs) | ✔ | Blob shadows / light pools / grime (§3) |
 | Colour precision | RGB10A2 MDR | RGBA8 LDR | RGBA16F HDR | Emissive>1 + glow threshold behaves differently per renderer |
 | Depth | 24-bit reverse-Z | 24-bit, no reverse-Z | 32-bit reverse-Z | Depth-shader maths from pre-4.3 tutorials is wrong on Mobile |
@@ -240,7 +211,7 @@ defaults (PSSM 4 splits over 100 m).
   `[Verify in Blazium]` enum names/behaviour.
 - [ ] **Max distance:** `directional_shadow_max_distance` = visible
   ground diagonal + caster-height margin, not 100. Worked example
-  `[Proposal]`: camera size (ortho height) **12 m [superseded → ortho ~9 m] (P0 working lock, pitch −35.264°/
+  `[Proposal]`: camera size (ortho height) **~9 m (P0 working lock, pitch −35.264°/
   yaw 45°)**, 16:9 → visible width ≈21 m, ground diagonal ≈24 m;
   shadow distance ~30–38 m covers tall casters at frame edge. Recompute from the
   locked camera size (workflow 01) and record the maths.
@@ -292,7 +263,7 @@ default]`:** render at device resolution (or 3D scale 0.75–1.0),
 pixel-art textures with Nearest filtering + mipmaps, toon banding,
 selective outlines. Crisp, readable telegraphs/UI, scales to 120 FPS
 target. Pixel-ness comes from texture texel density (workflow 04,
-64 px/m [superseded → 128 px/m town] candidate) + palette + banding.
+128 px/m candidate) + palette + banding.
 
 **Route 2 — Low-res render + nearest upscale:** SubViewport at e.g.
 480×270 / 640×360, integer upscale, UI outside at native res
@@ -311,10 +282,9 @@ scaling (letterbox or non-integer = uneven pixels).
   01). Anisotropy: test 2×/4× on ground plane at iso angle; ground
   is the most oblique surface and benefits most; cost is bandwidth.
 - [ ] MSAA 3D 2× `[Eclipsia proposal start]`: geometry edges clean,
-  no blur, tile GPUs handle MSAA well; alpha-scissor foliage needs
-  alpha-to-coverage (Mobile supports it `[Sourced]`) or it stays
-  aliased. FXAA/SMAA: screen-space, blurs pixel texture edges —
-  only if MSAA cost fails device test. TAA unavailable on Mobile.
+  no blur, tile GPUs handle MSAA well; alpha-scissor foliage has no alpha-to-coverage in Compatibility —
+  it stays aliased or uses alpha-hash. No FXAA/SMAA/TAA in
+  Compatibility; MSAA + resolution scale are the only AA levers.
 - [ ] **Vertex snapping (PSX wobble): reject** `[Proposal]`.
   It fights iso readability, roof lines and telegraph precision.
   Pixel style ≠ PS1 instability for Eclipsia.
@@ -357,10 +327,10 @@ Methods compared:
    pass sorting. `[Verify in Blazium]`
 3. **Depth-only screen outline:** fullscreen pass, Sobel/Roberts on
    `hint_depth_texture`; catches silhouettes + creases, one pass for
-   whole scene, but: normal buffer unavailable on Mobile so crease
+   whole scene, but: normal buffer unavailable in Compatibility so crease
    detection is depth-only `[Sourced]`, fullscreen cost at native res,
    outlines buildings/ground too unless masked, depth maths must be
-   reverse-Z correct (Mobile), ortho depth distribution needs care.
+   no reverse-Z in Compatibility — depth maths must match, ortho depth distribution needs care.
 4. **Baked edge darkening:** texture/vertex-colour darkening near
    edges + bevel geometry catching light. Zero runtime cost, no
    silhouette against busy background.
@@ -369,7 +339,7 @@ Methods compared:
 for Elyra/enemies/interactables only; Method 4 for world. Outline
 colour = very dark desaturated violet/near-black from palette, never
 pure black; thickness tuned at gameplay zoom (~1.5–2.5 px screen
-equivalent), constant because ortho distance is fixed. Skinned meshes:
+equivalent), constant because ortho distance is fixed. 2D cast sprites: outline is baked into the sprite / alpha edge, never a hull;
 hull pass must use same skeleton/weights — test cloak/hair/shards;
 shards get emissive rim instead of hull.
 
@@ -463,9 +433,9 @@ light pools / halo sprites / pooled omni (§3).
   fresnel-ish rim in custom shader + small additive halo sprite;
   energy keyed to form/ultimate state. No per-shard dynamic light;
   ultimate may borrow one pooled omni, measured `[Proposal]`.
-- [ ] **Glow/bloom (Environment):** Mobile supports glow `[Sourced]`
+- [ ] **Glow/bloom (Environment):** Compatibility supports simplified glow `[Sourced]`
   but it's a multi-level fullscreen cost and Mobile colour precision
-  is RGB10A2 MDR — HDR threshold behaviour differs from Forward+.
+  is LDR — emissive>1 threshold behaviour differs from Forward+.
   `[Proposal]` Default OFF; fake glow first. Enable only
   with: threshold above lit-surface values (only emissive blooms),
   few levels, High tier only, device-measured. Bloom over pixel
@@ -482,7 +452,7 @@ light pools / halo sprites / pooled omni (§3).
 
 ## 9. Fog and atmosphere
 
-Volumetric fog is Forward+-only `[Sourced]`. Mobile atmosphere =
+Volumetric fog is Forward+-only `[Sourced]`. Compatibility atmosphere =
 depth fog + height fog + sprites + colour grading.
 
 **Ortho warning:** depth fog measures distance from camera. Under an
@@ -574,7 +544,7 @@ maintenance, QC surface.
 | `world_toon` (or StandardMaterial Toon) | Buildings, props, ground | Albedo nearest, vertex-colour AO multiply, emission mask optional, alpha-scissor variant for foliage | 1 texture sample ideal; no screen/depth reads |
 | `actor_toon` (custom `light()`) | Elyra, cast, enemies | 2–3 bands, coloured shadow tint, rim, hit-flash instance uniform, outline next pass | `light()` runs per light per pixel `[Sourced]` — keep maths tiny |
 | `crystal` | Shards, shrine crystal | Emissive + rim + pulse (global time/night), alpha-scissor or opaque | Additive halo separate, capped |
-| `outline_hull` | Actors/interactables next pass | Unshaded, cull_front, normal push | +1 draw call per outlined mesh |
+| `outline_hull` | 3D props/interactables next pass (cast outline is baked in sprite) | Unshaded, cull_front, normal push | +1 draw call per outlined mesh (BOUNDARIES pointer) |
 | `occluder_fade` | Roofs/walls variant of world | Bayer dither discard, instance `fade_amount` | Discard cost; occluders only |
 | `sky_gradient` (or ProceduralSky) | Sky | Keyframed gradient, stars/moon optional | Frame-edge only; keep cheap |
 | `mist_sprite` / halo | Atmosphere, lamps | Soft alpha, depth fade | Overdraw cap |
@@ -634,8 +604,7 @@ void vertex() { VERTEX += NORMAL * thickness; }
 void fragment() { ALBEDO = outline_color; }
 ```
 
-Hard-edged meshes split this outline at corners `[Sourced]` — actors
-are smooth-shaded, fine; blocky props stay un-outlined (§6) or need
+Hard-edged meshes split this outline at corners `[Sourced]` — cast sprites never use hulls (outline baked in); blocky props stay un-outlined (§6) or need
 smooth normals baked into vertex colour and read in `vertex()`.
 
 Dither fade core (inside occluder fragment):
@@ -675,31 +644,30 @@ Extends workflow 08; shader-specific discipline:
 - [ ] **Shader variants:** each render-mode/feature toggle
   (alpha scissor, emission, fade) is a variant; keep family small
   (§11), prewarm combat materials before fights (first-use hitch).
-- [ ] **Vertex cost:** hull outlines + shadow pass + main pass =
-  skinned Elyra drawn 3×; keep actor triangle budget honest
-  (workflow 02) and shadow casters simplified.
+- [ ] **Vertex cost:** hull outlines (props only) + shadow + main pass;
+  cast sprites are quads — keep shadow casters simplified.
 - [ ] **Resolution scale** is the big lever: 3D scale High 1.0 /
-  Medium 0.85 / Low 0.67–0.75, bilinear on Mobile (FSR Forward+-only)
+  Medium 0.85 / Low 0.67–0.75, bilinear (FSR Forward+-only, unavailable)
   `[Sourced, workflow 08]`; UI native. Pixel textures tolerate
   scale-down better than PBR detail — use that.
 - [ ] **Quality tiers** map to: resolution scale, MSAA 2×/off,
   shadow atlas 2048/1024, shadow distance, real lamp count,
-  glow on/off, mist count, outline on enemies on/off (Elyra always).
+  glow on/off, mist count, sprite outline baked in (no runtime toggle).
   Renderer itself is not a runtime setting `[Sourced]`.
 
 **[gate G6]** Device proof (workflow 08 method): Briarford plaza
 worst case — Elyra + max enemies + ultimate + NPCs + lamps at night —
 on POCO X6 Pro **and** a weaker mid-range phone, release build,
 sustained minutes (thermals), frame time + draw calls recorded.
-Editor/Forward+ numbers prove nothing about Android.
+Editor numbers prove nothing about Android; proof = gl_compatibility on device.
 
 ## 13. Implementation order (tickets)
 
-1. **P0 Renderer lock** (G0): flip to Mobile, re-capture, record.
+1. **P0 Renderer lock** (G0): gl_compatibility is LOCKED — capture in it, record; no flip.
 2. **P0 Lighting prototype scene:** one street corner (house, roof,
    lamp, well, tree, Elyra stand-in, enemy stand-in) with rig §3,
-   four day/night states, A/B: Standard-Toon vs custom actor shader,
-   ambient sky vs colour, fill on/off, MSAA 2× vs FXAA vs none,
+   four day/night states, A/B: Standard-Toon town vs sprite shared-light,
+   ambient sky vs colour, fill on/off, MSAA 2× vs none,
    Route 1 vs Route 2 pixel rendering. Capture set → independent QC.
 3. **P1 Shadow tuning** (G2) on prototype, then plaza.
 4. **P1 Outline + occlusion** (G3, G5): hull/stencil verify, dither
@@ -722,19 +690,19 @@ relighting a town is the expensive version of this lesson.
 - [ ] Elyra/enemy/telegraph readability in shadow and behind roof
 - [ ] Shared-material check: fade/flash affects one object only
 - [ ] Draw calls + frame time in worst view, release build, device
-- [ ] No Forward+-only feature silently absent on Mobile
+- [ ] No Mobile/Forward+-only feature silently absent in gl_compatibility
 - [ ] Palette: shadow tint, outline, fog, emissive hues from palette
 - [ ] Independent QC (maker ≠ checker), PASS/FAIL/NOT RUN recorded
 
 ## 15. Failure modes (seen in sources / project history)
 
-- Tuning on Compatibility/Forward+, shipping Mobile — look changes,
+- Tuning on any other renderer, shipping gl_compatibility — look changes,
   features vanish silently.
 - Rotating sun only for day/night → blue sky at midnight, light from
   under ground `[Sourced]`.
 - Every lamp a shadowed omni → atlas thrash, thermal throttle.
 - Outline everything → doubled draw calls, colouring-book town.
-- Normal-buffer screen outline designed, then discovered Mobile has
+- Normal-buffer screen outline designed, then discovered Compatibility has
   no normal buffer `[Sourced]`.
 - Pre-4.3 depth shader maths on Mobile reverse-Z → broken outlines/
   soft particles.
@@ -775,7 +743,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
   raise key. Rim/back edge separates Elyra/enemies from ground;
   in iso, rim comes from actor shader (§11), not a placed light.
 - [ ] Hue-shift shadows cool (indigo/violet) and highlights warm;
-  never just darken albedo. Corruption purple vs navy heraldry at
+  never just darken albedo. Corruption purple vs dark #14101C heraldry at
   night separates by value/shape/motion, not hue alone (30 §4.9).
 
 ### 16.2 Practicals: motivated light pools

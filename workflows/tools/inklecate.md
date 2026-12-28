@@ -1,27 +1,23 @@
 # Playbook: inklecate — Ink dialogue compiler gate for Eclipsia
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: Eclipsia (3D isometric, pixel-texture, mobile-only Android,
-> Blazium/Godot, agents headless). Dialogue is text-only. **Chapter 1
-> dialogue is authorised; later chapters are not yet** — the compiler gate
-> never authorises writing. Writers/continuity may revise canon within the
-> dark-fantasy vision and record it; inklecate only proves `.ink` compiles.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: inklecate — Ink dialogue compiler gate for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: none installed — dialogue data validation via Python/ripgrep + in-engine checks until a role-12…. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
-| inklecate | **1.2.1**, MIT (inkle) |
-| Binary | `tools/bin/inklecate (machine-local, wiped)` (62 MB, self-contained; SHA-256 verified at install per APPS.md) |
-| Usage line (verified) | `inklecate <options> <ink file>` — no `--help`/`--version` flag; bad flags print usage |
+| inklecate | Historical: **1.2.1** once recorded — **NOT INSTALLED now**, no local verification stands; MIT (inkle) upstream |
+| Binary | Historical only: a former `tools/bin/` path was once recorded — **not present now**, do not cite as current |
+| Usage line (historical) | `inklecate <options> <ink file>` — no `--help`/`--version` flag was recorded historically; not verified on any current binary |
 | Output | compiled story JSON for an Ink runtime (C#/JS ports; Blazium needs a GDScript Ink runtime or a ticketed bridge — see Gotchas) |
 
-## Eclipsia use
+## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-- **Compile gate:** every `.ink` change must compile clean with the pinned
-  inklecate before it is committed/imported into the Blazium project.
+> **HISTORICAL / NOT RUNNABLE:** inklecate is NOT INSTALLED (BOUNDARIES Tool Status). The compile-gate discipline below is a historical record only — do not run its commands and do not claim a compile gate exists until a role-12 install ticket installs and re-verifies it. Current route: Python/ripgrep + in-engine dialogue checks.
+
+- **Compile gate (historical, NOT RUN):** every `.ink` change was to compile clean with a pinned
+  inklecate before commit/import — that gate does not exist locally now.
   Catches syntax errors, bad diverts (`-> knot`), missing INCLUDEs,
   duplicate knots — in seconds, headless, no editor.
 - **Stats gate:** `-s` word/knot counts to spot accidental dialogue bloat
@@ -52,7 +48,7 @@
 If (1) is no: stop, report BLOCKED on authorisation. Compiling existing
 authorised files for regression checks is always allowed.
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
 1. Author/edit `.ink` (one entry file per chapter/scene, `INCLUDE` shared
    files; keep knots named after scene beats for reviewability).
@@ -67,13 +63,16 @@ authorised files for regression checks is always allowed.
 6. Import into Blazium per the runtime ticket; in-engine dialogue proof is
    a separate PASS/FAIL.
 
-## Exact agent commands
+## Exact agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 
 ```bash
-INK=$HOME/workspace/tools/bin/inklecate
+# HISTORICAL ONLY — inklecate not present; do not run
+INK=inklecate  # historical name only, no local binary
 
 # Compile gate (entry file pulls its INCLUDEs)
-$INK -o /tmp/ch1.json game (historical name Eclipsia-Godot; machine-local, not a current repo path)/dialogue/ch1/main.ink
+$INK -o /tmp/ch1.json game/dialogue/ch1/main.ink
 echo "exit=$?"        # must be 0; errors print with file:line
 
 # Verbose timings (slow INCLUDE graphs)
@@ -99,7 +98,7 @@ done
 python3 -c "import json;d=json.load(open('/tmp/ch1.json'));print(sorted(d)[:5])"
 ```
 
-Flags (from the binary's own usage): `-o <file>` output, `-c` count all
+Flags (historical, from the former binary's recorded usage): `-o <file>` output, `-c` count all
 visits, `-p` play mode, `-j` JSON protocol output (for tools like Inky —
 not for game import), `-s` stats JSON, `-v` verbose timings,
 `-k` keep playing after end, `-x <dir>` compiler plugins (do not use
@@ -126,7 +125,7 @@ without a ticket — plugin code execution).
 - External functions (`EXTERNAL`) compile fine but explode at runtime if
   the Blazium side doesn't bind them; list every EXTERNAL in the ticket.
 
-## QC checklist
+## QC checklist — NOT RUN (inklecate NOT INSTALLED; every item below is NOT RUN until an install ticket re-verifies it)
 
 - [ ] PASS/FAIL/NOT RUN — authorisation gate checked (chapter/scene allowed)
 - [ ] PASS/FAIL/NOT RUN — entry `.ink` compiles exit 0, zero ERROR lines
@@ -139,12 +138,10 @@ without a ticket — plugin code execution).
 
 ## Verdict
 
-~~**KEEP — compile gate only.** inklecate 1.2.1 is the fast headless proof~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
-that authorised dialogue is syntactically sound. It grants no writing
-authorisation and no in-game claim.
+~~**KEEP — compile gate only.**~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only). No current compile gate, binary, or KEEP verdict stands; authorised-dialogue syntax proof is NOT RUN via inklecate. It grants no writing authorisation and no in-game claim.
 
 ## Sources
 
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; binary usage output verified 2026-12-27.
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); historical binary-usage claims are withdrawn as current verification.
 - Ink / inklecate: https://github.com/inkle/ink
 - Ink writing docs: https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md

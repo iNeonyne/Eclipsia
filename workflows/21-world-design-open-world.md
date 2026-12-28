@@ -1,84 +1,8 @@
 # 21 — World Design: Open World, Regions, Routes, Gating, Density
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-> **Status:** candidate — expanded in place 2026-12-27 from the 124-line
-> thin version flagged by the audit thin-file rule. Nothing here is
-> device- or playtest-proven: Chapter 1 is not ready, Gate 1A is 0/2,
-> device proof is NOT RUN. Every size/spacing number below is a
-> proposal to validate in greybox + on device, never a fact.
-> **Scope:** Eclipsia — **mobile-only Android, landscape**, 3D isometric
-> dark-fantasy action RPG, Blazium 0.9.149 (Godot 4.8-line fork) +
-> GDScript, pixel-texture art on 3D models, 60 FPS design target.
-> Chapter 1 first and fully; later chapters are not built until
-> Chapter 1 proof exists (Chapter 2 prep only while waiting on art).
-> Canon (`gdd-canon.md`) + master directive + Neonyne's latest
-> direction win over this file on any conflict. BOUNDARIES.md is the
-> tie-breaker between Playbooks.
-
-**Labels** (per [44 research method](44-how-to-research-game-dev.md)): `[Canon]`
-Neonyne/studio-adopted truth · `[Sourced]` stated by a cited source · `[Observed]` our own
-measurement/playtest (none yet for world scale — say so) · `[Inference]` reasoning from
-evidence, chain shown · `[Proposal]`/`[P]` Eclipsia rule/budget derived from sources, adopt
-then validate · `[Unknown]` explicitly not known. Never blur these; a proposal quoted later
-as fact is the failure 44 warns about.
-
-**Boundary — this file OWNS** macro world design: continent scale, the five regions and
-their identity at macro level, the route graph, gating between regions/routes, POI density
-and spacing, sanctuary spacing, macro density budgets, and how Briarford/the West connects
-outward to the continent.
-
-**This file does NOT own** (summarise + link only, never re-specify): town/level layout
-([06](06-level-town-design.md)), terrain/ground/ roads/water production
-([53](53-terrain-ground-roads-water.md)), vegetation
-([45](45-vegetation-nature-foliage-performance.md)), map/navigation/fast-travel UX
-([46](46-map-navigation-fast-travel-quest-tracking.md)), save/streaming implementation
-([20](20-save-streaming.md)), lore truth and continuity governance
-([59](59-lore-worldbuilding-canon-continuity.md)), environmental-storytelling placement
-craft ([32](32-environment-storytelling.md)), ambient NPC/town life
-([47](47-ambient-npc-town-life-companion.md)), procedural generation
-([26](26-procedural-generation.md)), interiors
-([43](43-interiors-roof-occlusion-transitions.md)). Also cited, not owned: iso
-contract/camera pitch ([50](50-isometric-game-design.md)), mobile performance proof
-([08](08-mobile-performance-godot.md)), renderer cost ([52](52-rendering-godot-mobile.md)),
-economy/rewards ([19](19-economy-progression.md)), balance coherence
-([48](48-game-balance.md)), writing/quests
-([13](13-game-writing-story-dialogue-lore-quests.md)), art/colour law
-([30](30-art-direction-bible.md)), QA method ([27](27-qa-playtest.md)), QC verdicts
-([58](58-qc-quality-control.md)). Locomotion/move-speed is owned by [60](60-character-controller-physics-collision.md)
-(run 4.5 m/s seed `[Proposal]`; this file's 5.0 m/s assumption must reconcile at
-D-W1) and enemy roster by [61](61-enemy-creature-roster-design.md) — both landed
-2026-12-27 in the same batch as this expansion.
-
-**What changed vs the thin version**
-
-- Corrected stale scope: the thin file said "mobile+desktop". Dead scope per BOUNDARIES
-  precedence rule 1 — this is mobile-only Android, 3D isometric, pixel-texture art. No other
-  platform, no pure-2D production route is assumed anywhere below.
-- Kept, because still
-  valid: small-dense principle, design in travel minutes, beat-cadence tiers, sightline
-  chain, BotW triangle rule adapted to iso, Lynch legibility, gradual biome transitions,
-  roads worth following, soft gating, anti-pattern list, and the original sources (retained
-  in §17).
-- Added: continent size proposal with maths (§2), five region sheets grounded in
-  canon settlements (§5), route graph with travel times and backtracking budget (§6), gating
-  catalogue tied to form/skill unlock chapters (§7), POI type/spacing/reward rules (§8),
-  sanctuary spacing maths reconciled against 46 (§9), per-screen density and streaming-cell
-  implications (§10), Briarford/West worked example (§11), world-state change across
-  chapters (§12), reference adopt/adapt/reject incl. failure cases (§4), metrics and WLD QC
-  gates (§13–14), open decisions (§16).
-- Moved out (was re-specified here, owners exist):
-  town layout detail → 06, streaming implementation detail → 20. This file keeps only the
-  macro implications (cell size vs route spacing, §10).
-
-Excluded topics per studio brief are not researched or proposed here.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Decision questions (44: decision-first)
 
@@ -104,26 +28,15 @@ density, cut per-screen dressing (45/53/52 budgets), do not cut route structure.
 
 ## 2. Core verdict: continent size
 
-### 2.1 The speed assumption everything hangs on
+### 2.1 The speed lock everything hangs on
 
-`[Unknown]` Elyra's locked move speed does not exist yet. No Playbook owns locomotion
-metrics (no 60), 06 lists "run speed (m/s)" as a metrics-block input still to lock, and no
-greybox timing has been measured `[Observed: grep of 06/07/25/50, 2026-12-27]`. Per
-`[Sourced]` density practice, locomotion must lock before map size because nothing
-downstream survives a speed change (§17, source 1). Until then this file designs against an
-explicit assumption and states sensitivity, so a later speed lock rescales metres, not
-minutes:
-
-| Assumption `[Proposal]` | Value | Why |
-|---|---|---|
-| Sustained travel run | **5.0 m/s** | Mid-band of sourced walk 3.5 / sprint 6 m/s examples; fast enough for phone sessions, slow enough that a 50 m screen takes ~10 s to cross and telegraphs stay readable (07/50 own combat speeds) |
-| Combat strafe / reposition | slower, not a travel verb | Owned by combat feel (25); never size routes by it |
-| Dash | burst only, not sustained travel | Gap/arena sizing input for 06; if dash becomes a travel verb, re-derive §8 spacing |
-| Mount / vehicle / glide | **none** `[Canon: no such system]` | No speed ladder; density maths never halves mid-game (contrast §4 Genshin/BotW) |
-
-Sensitivity `[Inference]`: at 4.5 m/s every pure-travel time below grows ~11%; at 6.0 m/s it
-shrinks ~17%. Minutes targets in §8–9 are the contract; metres are derived. **Open decision
-D-W1 (§16): lock Elyra travel speed in greybox before locking continent metres.**
+Move speed is **LOCKED at 4.5 m/s**. All pure-travel times below are
+route metres ÷ 4.5; minutes targets are the contract, metres derived.
+Dash is burst only, never sustained travel; no mount/vehicle/glide.
+Combat strafe is slower and owned by 25 — never size routes by it.
+If the lock ever changes, rescale metres, not minutes, and re-derive
+§6.2/§8/§9 in the same change (owner: 21; evidence: greybox timing
+capture, NOT RUN until recorded).
 
 ### 2.2 Size proposal
 
@@ -134,16 +47,16 @@ a story word, not a production unit. The playable continent is a compact, dense,
 landmass: Threnos/Center in the middle, four regions around it `[Canon: ring map]`, ocean at
 the rim, inland sea/lakes and mountain ranges as region dividers `[Canon]`.
 
-Maths at 5.0 m/s `[Inference from §2.1]`:
+Maths at locked 4.5 m/s `[Inference from §2.1]`:
 
 | Measure | Metres (route, not straight line) | Pure travel | Experienced (beats/combat/dialogue) |
 |---|---|---|---|
-| West rim → East rim through Center edge | ~2,100–2,400 m | 7–8 min | 15–25 min — a session, not a commute; fast travel exists for returns |
-| Adjacent region capital → capital (e.g. Aldenmere → Kharum) | ~900–1,200 m | 3–4 min | 8–15 min first time; shortcut/loop cuts return to ~2 min pure |
-| One region crossing (entry gate → capital) | ~600–850 m | 2–2.8 min | 6–12 min first time |
-| Village → village inside a region | ~300–500 m | 60–100 s | 2–5 min |
-| Sanctuary → next sanctuary on main route | ~400–650 m | 80–130 s | 3–5 min (see §9 reconciliation with 46) |
-| Main objective → nearest discovered sanctuary | ≤450 m | ≤90 s | death-run budget, §9 |
+| West rim → East rim through Center edge | ~2,100–2,400 m | 7.8–8.9 min | 15–25 min — a session, not a commute; fast travel exists for returns |
+| Adjacent region capital → capital (e.g. Aldenmere → Kharum) | ~900–1,200 m | 3.3–4.4 min | 8–15 min first time; shortcut/loop cuts return to ~2 min pure |
+| One region crossing (entry gate → capital) | ~600–850 m | 2.2–3.1 min | 6–12 min first time |
+| Village → village inside a region | ~300–500 m | 67–111 s | 2–5 min |
+| Sanctuary → next sanctuary on main route | ~400–650 m | 89–144 s | 3–5 min (see §9 reconciliation with 46) |
+| Main objective → nearest discovered sanctuary | ≤405 m | ≤90 s | death-run budget, §9 |
 
 Why not bigger `[Inference, triangulated §4]`: area grows with the square of side length
 while authored content grows linearly with team time; doubling side length quadruples the
@@ -179,8 +92,8 @@ load to cross (§10).
   pure-travel seconds at locked speed, then metres.
 - **Sightline chain** `[Sourced]`: before the player finishes the current thing, the next
   thing is already visible — or audible, or rumoured by an NPC (47/13 own delivery). In iso
-  the chain is short-range: the visible ground footprint is roughly 45–60 m wide `[Inference
-  from 50: Elyra 10–14% of screen height proposal, pitch A/B −30° vs −35.264° undecided]`,
+  the chain is short-range: the visible ground footprint is the locked ortho view (~9 m, yaw 45°,
+  pitch −35.264°, 128 px/m),
   so "visible" means landmark silhouettes over roofs/ridges, light, smoke, banner lines and
   road bends, not BotW-style horizon towers. Every view contains a goal or a question; an
   open plain spends curiosity at once.
@@ -201,7 +114,7 @@ load to cross (§10).
   settlement (06 owns placement inside towns). Landmark clones are banned (§15): three
   identical towers navigate worse than one tower + one crane.
 - **Colour law is navigation** `[Canon]`: white = sanctuary/crystal (Elyra/sanctuary only),
-  purple = corruption (+ Elyra's scarf), navy = route/church, red = danger. Macro design
+  purple = corruption (+ Elyra's scarf), dark #14101C = route/church heraldry, red = danger + RED telegraphs. Macro design
   never spends these colours decoratively; a white light on a ridge must mean sanctuary, a
   purple pool must mean corruption. 30 owns the law; this file owns not breaking it at
   continent scale.
@@ -331,11 +244,11 @@ sites/routes/borders/distances remain open in canon and are proposed here.
 
 ### 5.1 West — grief and ordinary life (opening region)
 
-- **Identity** `[Canon]`: warm cracked stone, white marble ruins, navy banners, green nature
+- **Identity** `[Canon]`: warm cracked stone, white marble ruins, dark #14101C banners, green nature
   reclaiming plains/coast/ancient settlements. Battlefield Wanderer opening; first meal;
   ordinary kindness among remains.
 - **Capital/hub** `[Canon]`: **Aldenmere** — ruined post-exodus majority-human capital,
-  white marble/navy/broken plazas, no king; scavengers/church villages/relic traders in
+  white marble/dark #14101C/broken plazas, no king; scavengers/church villages/relic traders in
   safer outer districts, remnant soldiers + corruption pools inner. Destination and warning,
   **not a functioning hub in Chapter 1**.
 - **Settlements** `[Canon]`: **Briarford** (Sister Alba's village, first meal), **Millow**
@@ -346,7 +259,7 @@ sites/routes/borders/distances remain open in canon and are proposed here.
   plains with ruin pockets. Ford/river geography at Briarford (06 owns town layout; 53 owns
   ford build).
 - **Architecture culture** `[Canon/Inference]`: post-exodus human rebuilding in Threnos
-  marble vocabulary — navy banner + small red cross civic identity at Briarford (06), white
+  marble vocabulary — dark #14101C banner + small red cross civic identity at Briarford (06), white
   marble ruin grammar at Aldenmere; villages timber/stone, clustered, varied.
 - **Enemies/corruption** `[Canon macro]`: remnant soldiers replaying the war, corruption
   pools (purple, never Briarford plaza), corrupted battlefield remnant boss Ch.1. Danger
@@ -509,25 +422,25 @@ Graph rules `[Proposal]`:
   either loops back or ends in a major POI with a far-side shortcut (§6.3) — no 3-minute
   dead-end corridors.
 
-### 6.2 Node/edge table (pure travel at 5.0 m/s, `[Proposal]`)
+### 6.2 Node/edge table (pure travel at locked 4.5 m/s, `[Proposal]`)
 
 | Edge | Route m | Pure | Role |
 |---|---|---|---|
-| Awakening Battlefield → Briarford | 250–350 | 50–70 s | Ch.1 teach leg (33/06 own content) |
-| Briarford → Millow | 300–400 | 60–80 s | village pair, herb/food road |
-| Briarford → Veywatch Post | 350–450 | 70–90 s | church spur, Ch.3 pressure |
-| Briarford → Aldenmere outer | 450–600 | 90–120 s | Ch.2 main leg |
-| Aldenmere outer → inner (legacy complex) | 250–400 | 50–80 s | danger step inside one node |
-| Millow → South entry gate | 500–700 | 100–140 s | Ch.4 region transition corridor |
-| South entry → Kharum | 400–550 | 80–110 s | gathering reveal leg |
-| Kharum → Dustmarket | 350–500 | 70–100 s | caravan road |
-| Dustmarket → East foothills/Liftgate | 600–800 | 2–2.7 min | Ch.6 transition, longest early leg — needs mid sanctuary/shrine (§9) |
-| Liftgate → Karadun | 350–500 | 70–100 s | vertical leg (lifts/stairs) |
-| Karadun → Goldspine Roost | 300–450 | 60–90 s | terms-gated spur → Ch.10 main |
-| Church-lands road → Lirathen | 550–750 | 110–150 s | Ch.7 entry (geography D-W4) |
-| Lirathen → Tidewatch Shore | 400–550 | 80–110 s | Ch.8 shore leg |
-| Any region capital → Center approach gate | 450–700 | 90–140 s | danger spur, telegraphed |
-| Asha's Sanctuary → Threnos gate | 350–500 | 70–100 s | Ch.11 main leg |
+| Awakening Battlefield → Briarford | 250–350 | 56–78 s | Ch.1 teach leg (33/06 own content) |
+| Briarford → Millow | 300–400 | 67–89 s | village pair, herb/food road |
+| Briarford → Veywatch Post | 350–450 | 78–100 s | church spur, Ch.3 pressure |
+| Briarford → Aldenmere outer | 450–600 | 100–133 s | Ch.2 main leg |
+| Aldenmere outer → inner (legacy complex) | 250–400 | 56–89 s | danger step inside one node |
+| Millow → South entry gate | 500–700 | 111–156 s | Ch.4 region transition corridor |
+| South entry → Kharum | 400–550 | 89–122 s | gathering reveal leg |
+| Kharum → Dustmarket | 350–500 | 78–111 s | caravan road |
+| Dustmarket → East foothills/Liftgate | 600–800 | 2.2–3.0 min | Ch.6 transition, longest early leg — needs mid sanctuary/shrine (§9) |
+| Liftgate → Karadun | 350–500 | 78–111 s | vertical leg (lifts/stairs) |
+| Karadun → Goldspine Roost | 300–450 | 67–100 s | terms-gated spur → Ch.10 main |
+| Church-lands road → Lirathen | 550–750 | 122–167 s | Ch.7 entry (geography D-W4) |
+| Lirathen → Tidewatch Shore | 400–550 | 89–122 s | Ch.8 shore leg |
+| Any region capital → Center approach gate | 450–700 | 100–156 s | danger spur, telegraphed |
+| Asha's Sanctuary → Threnos gate | 350–500 | 78–111 s | Ch.11 main leg |
 
 Edges are route metres including bends/terraces, not straight-line map distance; winding
 factor ~1.2–1.4 over crow-flies is assumed in §2.2 `[Inference]`. Roads are worth following
@@ -601,21 +514,21 @@ Rules `[Proposal]`:
 
 ### 8.1 Tiers and spacing `[Proposal, tiers Sourced §4.1]`
 
-Spacing is along travelled routes at 5.0 m/s, not per km². Counts are per region (West sized
+Spacing is along travelled routes at locked 4.5 m/s, not per km². Counts are per region (West sized
 first, §11; later regions inherit the budget, not a quota to fill with clones).
 
 | Tier | Gap on route | Metres | Per region | Content time | Examples (macro only) |
 |---|---|---|---|---|---|
-| Landmark | 3–5 min | 900–1,500 | 1 regional + global sightlines | — (orientation) | Aldenmere tower, Karadun high gate, Lirathen lake glare |
-| Major POI | 2–3 min | 600–900 | 3–4 | 5–15 min | capital complex, legacy ruin, gathering, archive, roost |
-| Minor POI | 60–90 s | 300–450 | 6–9 | 1–3 min | camp, shrine, ruin pocket, ford event, trader, resonance point |
-| Micro-beat | 30–45 s | 150–225 | 14–20 | 5–20 s | ambush pocket, vista, lore object (32), herb/resource cluster, shortcut mouth |
+| Landmark | 3–5 min | 810–1,350 | 1 regional + global sightlines | — (orientation) | Aldenmere tower, Karadun high gate, Lirathen lake glare |
+| Major POI | 2–3 min | 540–810 | 3–4 | 5–15 min | capital complex, legacy ruin, gathering, archive, roost |
+| Minor POI | 60–90 s | 270–405 | 6–9 | 1–3 min | camp, shrine, ruin pocket, ford event, trader, resonance point |
+| Micro-beat | 30–45 s | 135–203 | 14–20 | 5–20 s | ambush pocket, vista, lore object (32), herb/resource cluster, shortcut mouth |
 | Quiet stretch | 1 per leg | 200–350 | 2–3 | travel | geography/weather/sound only — deliberate contrast (§4.1) |
 
 Continent totals implied: ~17 major, ~35 minor, ~85 micro `[Inference]`. That is the
 authoring bill §2.2 must pay; if the bill is too high, shrink metres — never stretch gaps
 past tier maxima and call it the same design. Density per screen `[Proposal]`: any single
-iso screen (~45–60 m wide footprint, §3) holds at most 1 major/minor attractor + 2 micro
+locked ortho view (~9 m, §3) holds at most 1 major/minor attractor + 2 micro
 cues; screens with zero cues are allowed only inside a declared quiet stretch. Cluster at
 nodes, thin on legs: uniform spacing is banned (§15) because it reads as a spreadsheet and
 saturates one verb (§4.1).
@@ -670,17 +583,17 @@ it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 ### 9.1 Spacing maths and reconciliation with 46
 
 46 §8.4 proposes adjacent sanctuaries 3–6 min walk apart, West 3–4 sanctuaries, objectives
-  within ~90 s of a discovered sanctuary. At 5.0 m/s pure, 3–6 min is 900–1,800 m — longer
+  within ~90 s of a discovered sanctuary. At locked 4.5 m/s pure, 3–6 min is 810–1,620 m — longer
   than a whole region crossing in §2.2. `[Inference]` 46's number only coheres as
   **experienced time** (beats, combat, dialogue, detours), not pure locomotion. This file
   proposes the reconciled contract, flagged for coordinator sync (46 is not edited here):
 
-- Adjacent sanctuaries on a main route: **400–650 m route, 80–130 s pure, ~3–5 min
+- Adjacent sanctuaries on a main route: **400–650 m route, 89–144 s pure, ~3–5 min
   experienced** `[Proposal]`.
-- Any main-quest objective: **≤450 m / ≤90 s pure** from some
+- Any main-quest objective: **≤405 m / ≤90 s pure** from some
   discovered sanctuary once its region is opened (keeps 46's objective rule, which was
   already in pure terms).
-- Boss/legacy-complex runback: **≤225 m / ≤45 s pure** from
+- Boss/legacy-complex runback: **≤203 m / ≤45 s pure** from
   sanctuary or far-side shortcut exit to boss door; no mandatory fight on the runback path
   `[Proposal]` (Elden Ring punishment rejected §4.2; death already costs position + session
   time).
@@ -696,9 +609,8 @@ it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 ### 9.2 Shrine vs sanctuary
 
 `[Proposal on Canon demotion]` Banner Road's demotion sets the vocabulary: a **sanctuary**
-is a full node — white crystal, respawn, rest/heal, fast-travel endpoint, save/autosave
-anchor (20), story weight. A **shrine** is a minor POI — resonance, lore, small heal/rest
-beat, map annotation — with **no respawn, no fast travel**. Shrines fill micro/minor cadence
+is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (sanctuary-only)**, fast-travel endpoint, save/autosave
+anchor (20), story weight. A **shrine** is a minor POI — resonance, lore, map annotation — **no healing** (healing = sanctuary + limited draughts only) — with **no respawn, no fast travel**. Shrines fill micro/minor cadence
 between sanctuaries without diluting sanctuary meaning; if every white light teleports, none
 of them feel like arrival (46 §2.1 adapt). Colour law holds: both may use white crystal
 grammar, sanctuary at landmark scale, shrine at human scale `[Inference — art gate 30]`.
@@ -715,8 +627,8 @@ never.
 
 This file sets macro density; owners set numbers. Cite, don't re-derive (BOUNDARIES rule 3):
 
-- Per-screen worst view: draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), visible
-  tris ≤250k pre-shadow, skinned ≤12 — BOUNDARIES provisional table (owners 29/41/52). Macro
+- Per-screen worst view: draw calls per BOUNDARIES pointer, visible
+  tris ≤250k pre-shadow, 2D cast sprites per BOUNDARIES pointer (owners 29/41/52). Macro
   duty: no route node may require exceeding these to read correctly; if a capital vista
   needs more, it is a backdrop/proxy composition (20), not more near geometry.
 - Device
@@ -732,7 +644,7 @@ Streaming implications `[Proposal, implementation owned by 20]`:
 
 - Cell size **64 m × 64 m** stands (20's proposal; thin version agreed): ~28×28 bounding
   grid over 1.8 km, ~250–350 land cells after ocean/void subtraction `[Inference]`. Route
-  spacing (§6.2) crosses a cell every ~13 s pure — load ring must stay ahead at dash-burst
+  spacing (§6.2) crosses a 64 m cell every ~14 s pure at 4.5 m/s — load ring must stay ahead at dash-burst
   speed, which is 20's hysteresis/ring design (near 3×3, keep larger), not re-derived here.
   - Macro rules for cell authoring: content belongs to one cell by origin;
   landmarks/sanctuaries sit near cell centres, never on four-cell corners; gate chokepoints
@@ -908,7 +820,7 @@ Reject in review; each ban names its failure case (§4.3):
 - Decoration as ground/density fix: scatter over flat,
   unreadable geography (53/26 own production; macro rejects the result).
 - Colour-law
-  spending: white/purple/navy/red used decoratively at macro scale (§3).
+  spending: white/purple/dark #14101C/red used decoratively at macro scale (§3).
 - Corruption in
   Briarford plaza `[Canon]` — instant FAIL.
 - Hub-and-spoke tree graph; region reachable
@@ -922,16 +834,16 @@ Reject in review; each ban names its failure case (§4.3):
 
 | # | Decision | Proposal here | Owner |
 |---|---|---|---|
-| D-W1 | Elyra travel speed lock (60 seeds run 4.5 m/s `[Proposal]`) | This file assumes 5.0 m/s; lock in greybox, re-derive metres | Lead B (60) + Lead A; coordinator arbitrates |
+| D-W1 | Elyra travel speed | **LOCKED 4.5 m/s**; greybox timing evidence NOT RUN, owner 21 | Closed (lock); evidence owed |
 | D-W2 | Continent size lock | 1.8×1.8 km bounding, 1.2–1.5 km² traversable (§2.2) | Coordinator; Neonyne informed (scope) |
 | D-W3 | Fast-travel origin: strict sanctuary→sanctuary vs anywhere-safe | Strict stands `[Canon]`; 46 D1 already flags it | **Neonyne** (canon wording) |
 | D-W4 | North first-entry geography (high pass closed `[Canon]`) | Church-lands/shore road (§5.4) | Writers + coordinator |
-| D-W5 | Sanctuary spacing reconciliation with 46 §8.4 | Pure 80–130 s / experienced 3–5 min (§9.1); 46 §8.4 synced 2026-12-27 | 21 owns spacing metres/minutes; 46 owns fast-travel UX |
+| D-W5 | Sanctuary spacing reconciliation with 46 §8.4 | Pure 89–144 s / experienced 3–5 min (§9.1) | 21 owns spacing metres/minutes; 46 owns fast-travel UX |
 | D-W6 | Global landmark final list/heights | §3 candidates | Art lead (30) + writers (59); identity-level sample to Neonyne if look changes |
 | D-W7 | Gate verbs for Ch.5–8 unlocks (Aegis/Stoneheart/Frostveil/Tidebound) | Verb-gates like §7 if writers assign | Writers + combat |
 | D-W8 | Enemy roster/danger bands per region (61 owns roster) | Macro presence only (§5); 61 Ch1 roster + regional families | Lead B (61) + Lead A |
 | D-W9 | Region order beyond West | **Closed**: canon order West→South→East→North→return→Center; listed so nobody re-opens it as a design choice | Canon |
-| D-W10 | Camera pitch −30° vs −35.264° (sightline/footprint maths) | Design holds under both; footprint re-measured after A/B | 50/01, phone A/B owed |
+| D-W10 | Camera | **LOCKED ortho yaw 45° pitch −35.264° ~9 m, 128 px/m** | Closed (lock) |
 
 ## 17. Sources
 
@@ -1113,9 +1025,9 @@ Size is felt as travel time × density; gross rectangle is marketing.
 Always state gross / traversable / interior separately.
 
 - Keep full-game continent 1.8×1.8 km gross (3.24 km²), 1.2–1.5 km²
-  traversable (37–46%). At 5 m/s: 6.0 min edge-to-edge, 8.5 min
-  diagonal, sanctuaries 400–650 m = 80–130 s. Credible ONLY with a
-  meaningful beat every 40–60 s (200–300 m); sanctuary spacing alone
+  traversable (37–46%). At locked 4.5 m/s: 6.7 min edge-to-edge, 9.4 min
+  diagonal, sanctuaries 400–650 m = 89–144 s. Credible ONLY with a
+  meaningful beat every 40–60 s (180–270 m); sanctuary spacing alone
   does not prevent empty travel. Per region ≈0.24–0.30 km² traversable
   (≈500×550 m equivalent) — density must be exceptional, reuse across
   chapters mandatory.

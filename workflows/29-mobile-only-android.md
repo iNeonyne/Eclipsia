@@ -1,23 +1,8 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Direction lock (Neonyne, 2026-12-27): Eclipsia is mobile-only. No desktop.**
-> Android phones first and only. Landscape, two-thumb, 3D isometric action RPG,
-> Blazium/Godot, Elyra crystal-shard combat (dash, soft auto-aim, 3 skills +
-> ultimate per form, form swap, text dialogue).
-> Companions: `08-mobile-performance-godot.md` (renderer/budgets deep),
-> `16-ui-ux.md` (HUD/dialogue), `27-qa-playtest.md` (proof ladder).
-> Where older files said desktop, this file supersedes: desktop
-> keyboard/mouse/gamepad layouts, Forward+ desktop look, and ultrawide checks
-> are **out of scope**. Editor-on-VM is a build tool, never a target platform.
->
-> **Number labelling:** `[S]` sourced, `[P]` Eclipsia proposal to tune on
-> device. Never quote `[P]` as a standard. Publish/spend/signup gates need
-> explicit Neonyne go — this file authorises none of them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. What mobile-only changes
 
@@ -107,8 +92,7 @@ right thumb is free for combat. Spend that on clarity, not more buttons.
   Dash must work while left thumb never lifts.
 - `[S]` Forgiveness starting points: input buffer 83–133 ms, dodge cancels
   last 30–40% of attack recovery. **Flag:** existing Eclipsia 200 ms buffer
-  is above this — `[P]` A/B on device; maybe dash ~200 ms, skills shorter
-  (over-long buffer queues a skill no longer wanted after a dash).
+  is above this — `[P]` A/B on device; buffer is LOCKED 200 ms for all verbs — do not shorten per-verb without a user decision.
 - `[S]` Aim model (Diablo Immortal): tap skill = auto-aim nearest; hold-drag
   from button = manual aim + ground telegraph, release fires. `[P]` Adopt:
   tap = soft auto-aim (canon), drag = line/AoE precision, drag back onto
@@ -172,7 +156,7 @@ right thumb is free for combat. Spend that on clarity, not more buttons.
   Tune on POCO X6 Pro (budget motors smear short pulses).
 - `[P]` Cheap settings that fix mis-taps: button size, HUD opacity,
   drag-to-reposition + reset, left-handed mirror, haptics on/off+intensity,
-  dialogue text size/speed. (No separate accessibility programme — Neonyne
+  dialogue text size/speed. (Accessibility is in scope — see Renderer/settings; Neonyne
   deprioritised it; these are mis-tap fixes.)
 
 ### Touch testing
@@ -229,27 +213,20 @@ Never design around sustained 120.**
   ladder works without ADPF plugin; don't block Ch.1 on ADPF.
 - `[P]` Balanced tuned thermally sustainable indefinitely on mid tier.
 
-### Renderer
+### Renderer — gl_compatibility LOCKED
 
-- `[S]` Godot: Forward+ / Mobile (Vulkan, default mobile, compute → GPU
-  particles, ~2018+ devices) / Compatibility (GLES, widest/oldest, **no
-  compute — GPUParticles silently absent**, verify Blazium). Forward+ never
-  Android. Mobile has no depth prepass → occlusion culling pays off.
-  Resolution scaling bilinear all renderers; FSR Forward+-only — plan
-  bilinear upscale only. Per-platform override exists.
-- `[P]` **Primary Mobile (Vulkan); Compatibility fallback flavour only if
-  low tier fails.** Author Compatibility-safe subset where cheap (simple
-  materials, baked static light, capped dynamic lights, CPU-particle
-  fallback for critical VFX). One AAB Mobile first; second flavour rather
-  than dragging main build down.
-- `[P]` **Never switch renderer late** — lighting/fog/glow/particles differ.
-  Decide by vertical-slice bake-off, same scene both renderers, 20-min soak,
-  low/mid/high devices, before Ch.1 content scales. Note: project currently
-  `gl_compatibility` per workflow 24 — flip + re-capture is a known ticket. [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
-- `[P]` Iso helps: fixed angle, limited view, aggressive far plane, chunk
-  culling, baked occlusion. Exploit ruthlessly.
-- **Blazium caveat `[P]`:** all Godot renderer claims re-tested in actual
-  Blazium 0.9.149 on real phone. Docs ≠ proof for the fork.
+- `[LOCK]` `gl_compatibility` only (project.godot `rendering_method`
+  + `.mobile`). No Mobile (Vulkan) primary, no Forward+, no flip
+  ticket, no per-platform renderer override.
+- GPUParticles3D runs in Compatibility (transform feedback); trails,
+  sub-emitters, SDF colliders and `emit_particle()` do not — VFX
+  must not depend on them. No compute/volumetric fog/SDFGI/SSR/
+  FXAA/SMAA/TAA/FSR2. Simplified glow, LDR, ETC2 textures.
+- Never switch renderer late: lighting/fog/glow/particles differ;
+  a change is a user decision + full re-light/re-proof (28 §3.3).
+- Accessibility in scope: text size/speed, shake off, colour never
+  sole channel (RED telegraphs + shape/motion), hold/toggle and
+  remap where 27 §7.5 requires; settings persist across update.
 
 ### Draw calls, triangles, overdraw
 
@@ -264,17 +241,17 @@ Never design around sustained 120.**
 
 | Metric | Low 30/60 | Mid 60 default | High 90 | High 120 |
 |---|---:|---:|---:|---:|
-| Draw calls (BOUNDARIES: design ≤120 / target ≤150 / ship-block >300) | ≤80 | **≤120 design** | ≤150 target | ≤120 |
-| Visible tris | ≤150k | **≤250k pre-shadow (BOUNDARIES single source; older ≤350k/≤500k tiers superseded)** | ≤250k | ≤250k |
+| Draw calls | BOUNDARIES pointer only — do not restate numbers here | | | |
+| Visible tris | ≤150k | **≤250k pre-shadow** | ≤250k | ≤250k |
 | Shadow tris | ≤60k | ≤120k | ≤180k | ≤100k |
 | Dynamic lights | 1 dir + ≤2 pt | 1 + ≤4 | 1 + ≤6 | 1 + ≤3 |
 | Transparent layers avg | ≤2 | ≤3 | ≤4 | ≤2–3 |
-| Skinned chars | ≤12 | ≤20 | ≤30 | ≤20 |
+| 2D cast sprites on screen | ≤12 | ≤20 | ≤30 | ≤20 |
 | Particles alive | ≤800 | ≤2,000 | ≤3,500 | ≤1,500 |
 
-`[P]` Asset LOD0 caps: Elyra 15–20k; major NPC 8–12k; common enemy 4–8k;
-crowd NPC 1.5–3k; building module 1–4k shared; tree 800–2,500 (alpha
-foliage = overdraw); small prop 100–600; shard instanced 20–200.
+`[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps: building
+module 1–4k shared; tree 800–2,500 (alpha foliage = overdraw); small
+prop 100–600; shards are separate sprites, not instanced meshes.
 LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 - `[S]` MultiMesh = thousands of instances, one draw; no per-instance
@@ -300,10 +277,9 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 - `[S]` Pixel-art warning: VRAM compression ~4× smaller but shifts flat
   colours; ETC2 worst (44.2% px off ≥16 levels), ASTC 4×4 best compressed
   (3.9%) still alters alpha edges.
-- `[P]` **ASTC primary, ETC2 fallback flavour.** Albedo/ORM ASTC 6×6; hero
-  face/cloak + normals 4×4/5×5; distant foliage/lightmaps/sky 8×8; UI/text
-  lossless or ASTC 4×4 after QC, never ETC2. Remaining 2D pixel UI/VFX
-  lossless + nearest. Caps: hero atlas 1024–2048; enemy/NPC 512–1024 shared;
+- `[P]` **ETC2 only (gl_compatibility LOCKED; ASTC inert).** 3D albedo/ORM
+  ETC2; UI/text and 2D cast/UI/VFX lossless + nearest (compression shifts
+  flat pixel colours). Caps: cast atlas 1024–2048; enemy/NPC 512–1024 shared;
   district atlases 1024–2048; no solo 1024 small props; mips everything but UI.
 - `[P]` Texture resident: Low ≤200 MB, Mid ≤350, High ≤600 (anchors `[S]`
   250 low / 500 mid; proposal tighter for framebuffers/shadows/streaming).
@@ -317,8 +293,8 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
   low-memory trim drops caches/mip bias. Measure `dumpsys meminfo` PSS.
 - `[P]` Size: initial download ≤350 MB (ideally ≤250), installed Ch.1
   ≤1.2 GB, full game ≤4–6 GB via chapter packs. Engine+code+UI+fonts
-  ≤80 MB, audio Ch.1 ≤120, textures ASTC ≤400 disk, meshes/anim ≤200.
-  AAB arm64-only Play; ASTC targeting; install-time Ch.1, on-demand later;
+  ≤80 MB, audio Ch.1 ≤120, textures ETC2 ≤400 disk, meshes/anim ≤200.
+  AAB arm64-only Play; ETC2 textures; install-time Ch.1, on-demand later;
   delta-friendly packing. Report per milestone: raw AAB, bundletool
   per-device download, installed, .pck breakdown. Test APK ≠ Play size.
 - `[S]` 120 Hz display +15–25% display power vs 60; rendering 120 vs 60
@@ -337,7 +313,7 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 `[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, scale 0.5–0.67,
 shadows off/blob, 30 stable. **Mid design target: 6–8 GB, Dimensity
-8000/Snapdragon 7 class, POCO X6 Pro upper-mid, Mobile Vulkan, scale
+8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES D6; Mobile Vulkan wording superseded), scale
 0.75–0.9, 1 shadow light, 60 sustained.** High: flagship, scale 0.9–1.0,
 90 sustained, 120 performance mode.
 
@@ -359,238 +335,22 @@ battery ≤18%/h, PSS ≤1.4 GB, 0–1 thermal step-downs no FPS drop.
 Every claim reported as device+SoC/GPU+RAM+Android+renderer+preset+scale+
 route+duration+cold/warm+median/p95/p99+battery+PSS. Bare "120 FPS" = marketing.
 
-Implementation order `[P]`: renderer bake-off → chunk/cull/LOD/MultiMesh/
-atlas + draw ceiling in debug/CI → baked light, 1 shadow light → ASTC
+Implementation order `[P]`: gl_compatibility lock → chunk/cull/LOD/MultiMesh/
+atlas + BOUNDARIES draw pointer in debug/CI → baked light, 1 shadow light → ETC2
 pipeline + import audit → adaptive ladder + presets → pools/async/shader
 pre-warm → AAB/size/API checks → soak in definition of done, independent
 QC verifies on device, makers don't self-certify FPS.
 
-## 4. Play Store workflow
+## 4. Play Store — pointer (owner: 35)
 
-Research date 2026-12-27. No signup/spend/upload performed. Recheck official
-pages before acting; rules move yearly. **Every step below that spends,
-signs up, uploads, or publishes needs explicit Neonyne go.**
-
-### Hard gates, late 2026
-
-1. Signed **AAB**, not APK (new apps since Aug 2021 `[S]`).
-2. **Target Android 16 / API 36+** new phone/tablet apps+updates from
-   31 Aug 2026 `[S]`; extension ended 1 Nov 2026. API 35 availability rule
-   doesn't help a new submission.
-3. **Play App Signing** + protected upload keystore.
-4. New **personal** account: closed test **≥12 testers opted in continuously
-   14 days** + production-access application `[S]`.
-5. Listing, privacy policy, Data safety, content rating, target audience,
-   ads, app-access declarations before closed test properly begins.
-6. **16 KB page-size** support (target API 35+ scope; updates blocked from
-   1 Feb 2027 `[S]`). Native engine `.so` = in scope, verify alignment +
-   launch in 16 KB environment + Play bundle explorer clean.
-
-Biggest schedule risk: verification, genuine testers, 14 days without
-opt-outs, review, late discovery Blazium targets wrong API / unaligned libs.
-
-### Account
-
-- `[S]` One-time **US$25**, no annual fee; identity/contact verification;
-  personal may need physical non-rooted Android 10+ device via Play Console
-  app; organization needs D-U-N-S (up to ~30 days), docs, verified website.
-- Personal: simpler, 12/14 rule if created after 13 Nov 2023, legal info may
-  display. Organization: only if genuine entity exists; never fictitious
-  shortcut. `[P]` Assume personal; recruit **18–25 testers** so departures
-  don't restart cohort.
-
-### Identity, versioning, export
-
-- Package ID permanent: `com.eclipsia.game` (confirmed). Changing = new
-  listing, lose installs/ratings/update path.
-- Version code strictly increases every upload incl. test/rejected/discarded;
-  never reuse. Scheme e.g. 10000=1.0.0, +1 hotfix, 10100=1.1.0 `[P]`.
-- AAB: Play generates per-device APKs (ABI/density/language). APK local test
-  only; AAB every Play track; test exact AAB-derived build via track.
-- **Blazium risk:** don't infer target API from version/docs (public docs
-  lag). Inspect actual AAB: target/min/compile SDK, ABIs (arm64-v8a),
-  version code/name, cert fingerprint, native lib alignment. Target ≤35 =
-  not Play-ready whatever preset says.
-- minSdk = product decision (performance/features/coverage/support), not
-  forced old-device support. Decide explicitly.
-- Signing: upload key (developer `.keystore`, RSA ≥2048, Google can reset)
-  vs app signing key (Google-held, signs player APKs, unretrievable).
-  Godot: keystore+key password same, alphanumeric long, password manager.
-  Custody: generate outside repo, ≥2 encrypted backups separate places,
-  alias/passwords in vault, record SHA-1/256 fingerprints, clean-env export
-  test, restricted access, never debug keystore, never commit. Services
-  (Sign-In/Play Games/Firebase) register **Play app-signing fingerprint**,
-  not upload fingerprint.
-- Export: JDK 17 + Android SDK, templates matching exact Blazium, Android
-  build template, Gradle build ON, format AAB, package/version/arch/min/
-  target set, release keystore via secure env, Export With Debug OFF,
-  inspect+test bundle. Regenerate stale `android/build` on engine upgrade.
-  Blazium 0.9.83–0.9.142 Android launch bug reportedly fixed 0.9.149 —
-  still prove launch from actual AAB. arm64-v8a in; armeabi-v7a only if
-  worth testing cost; x86 out unless Chromebook/emulator strategy. No debug
-  tools/cheats/placeholders/verbose sensitive logs in release.
-
-### Size limits (official, recheck)
-
-`[S]` Compressed download: base 500 MB, feature module 500 MB, asset pack
-1.5 GB, modules+install-time packs 4 GB, fast-follow/on-demand 30 GB,
-whole app 34 GB, ≤100 packs, >200 MB mobile-data warning. `[P]` Stay far
-under (§3 size budgets); chapter packs = engineering feature in Godot/
-Blazium, don't design Ch.1 around unproven asset delivery. Measure via
-Play Console/bundletool per device, not raw AAB.
-
-### Tracks and 12/14 rule
-
-- Internal: ≤100 testers, fast, can start before full setup, does **not**
-  satisfy production access. Verify AAB install/launch/update/version.
-- Closed: email lists/Google Groups, not public-searchable, setup complete
-  first, **satisfies 12/14**.
-- Open: public join, public listing; new personal accounts only after
-  production access. Public beta.
-- Production: selected countries, review; first release no staged %;
-  updates staged.
-- `[S]` 12/14: personal accounts created after 13 Nov 2023; was 20, cut to
-  12 Dec 2024 (old guides obsolete). At application ≥12 currently opted in,
-  each continuously preceding 14 days; opt-out+rejoin restarts that tester;
-  internal ≠ closed unless opted into closed; testers must actually install/
-  use — application asks conduct/feedback/issues/readiness. No fake/bought
-  testers (policy + useless evidence).
-- `[P]` Tester plan: 18–25 real users, varied makers/tiers/Android/aspect/
-  refresh, ≥1 low/mid, structured feedback, "don't opt out" instruction,
-  one mid-test update proving Play update path if stable. Allow days–week+
-  application review; not day-15 approval.
-
-### Listing and declarations
-
-- Text `[S]`: name ≤30 chars, short ≤80, full ≤4,000, support email,
-  privacy URL, category/contact. Accurate only: no keyword stuffing, no
-  "#1/best/Editor's Choice" unawarded, no prices in graphics, real gameplay
-  screenshots, no others' IP, no promised absent features/chapters.
-- Graphics `[S]`: icon 512×512 32-bit PNG alpha ≤1,024 KB; feature
-  1024×500 JPEG/24-bit PNG no alpha; screenshots ≥2, ≤8/device type, phone
-  sides 320–3,840 px, JPEG/24-bit PNG no alpha ≤8 MB, long ≤~2.3× short.
-  `[P]` Credible game set: shard combat, Briarford exploration, form/boss,
-  dialogue, sanctuary/progression, distinct region/time if real. Landscape
-  fits iso. Tablet shots only if supported — else test large-screen or
-  deliberately restrict availability. Video optional YouTube public/unlisted,
-  ads off, not age-restricted, embeddable, gameplay fast.
-- Localisation: only languages supportable accurately; English-only game
-  must not imply more. (Neonyne deprioritised localisation — ship honest.)
-- App content declarations: privacy, ads, reviewer app-access, target
-  audience, content rating, Data safety, news/COVID/government/financial/
-  health normally no, account deletion if accounts. Reviewers reach full
-  game; offline no-login stated clearly; credentials if gated.
-
-### Privacy / Data safety
-
-- `[S]` Data safety mandatory even no-collection; privacy policy link still
-  required. Policy: stable public non-geofenced URL, browser-readable, not
-  PDF-only, labelled, developer-associated, listing-linked, in-game
-  accessible, consistent with declaration. Covers accessed/collected/shared,
-  why, third parties, security, retention/deletion, contact, children,
-  account deletion if applicable.
-- Collection includes SDKs: analytics/crash/ads/auth/cloud/multiplayer/
-  plugins/device IDs transmitted. Local-only saves ≠ transmitted, still
-  declare per Google definitions.
-- `[P]` Lowest-risk Ch.1: no account, no ads SDK, no third-party analytics,
-  no identifier crash SDK unless declared, local saves, minimal permissions,
-  no location/contacts/mic/camera/storage, INTERNET only if needed (consider
-  removing if fully offline). Add SDK later → update policy+Data safety
-  **before** that release. Accounts later → in-app + web deletion path.
-
-### Rating, audience, policy
-
-- `[S]` IARC questionnaire mandatory; violence/blood/sex/language/drugs/
-  gambling/UGC/location/purchases/fear. Answer darkest content actually in
-  build (corruption/death/gods/monsters/weapons). Misrepresent = rerate/
-  removal/suspension; update questionnaire if later chapters stronger.
-- Target audience separate; children in audience → Families policy (ads/
-  data/content/SDK strict). Dark-fantasy ARPG: don't select young-child
-  groups for reach; youngest group genuinely fitting, explicit decision.
-- Ads declaration truthful incl. SDK promo; no-ads = ensure no bundled SDK
-  displays promo. Later ads fit rating/audience.
-- IP/provenance register: fonts, music/SFX, stock/CC0 attribution,
-  AI-asset terms, names, store graphics. "Generated/found" ≠ rights record.
-- Quality: fresh-install complete playthrough, save/load + update-over-save,
-  interruption (call/notify/switch/lock/low battery/process death), aspect/
-  cutout/refresh/nav variety, offline, no optional permissions, vitals +
-  pre-launch report crashes/ANR/compat.
-- Permissions minimal, feature-visible; sensitive = declarations/review.
-  UGC/chat/leaderboard names later = moderation/report/block/child-safety.
-  Paid random/gacha later = odds + regional gambling review; avoid.
-
-### Pricing / IAP — one-way door
-
-- `[S]` Paid → free allowed; **free → paid same package impossible** (new
-  package/listing). Decide before first public free offer: paid upfront /
-  free+IAP / free+ads / completely free / free chapter + paid unlock.
-- Paid: simple premium story fit, no ads/energy design; install friction,
-  refund/review risk if Ch.1 short/unstable, regional pricing.
-- Free+unlock: lower friction, needs Play Billing plugin, products, restore,
-  refunds/pending/entitlement, clear free-vs-paid disclosure, licence
-  testers. Plugin maintenance/API/16 KB/Data safety = release-critical.
-- `[S]` Digital goods in Play app generally must use Play Billing; no
-  steering external except permitted programs/regions.
-- `[S]` Fees 2026 region/install-dependent; practical planning ~**15%**
-  under US$1M annual (10% service + 5% billing in rolled-out markets;
-  15% reduced tier elsewhere), standard higher, subscriptions 10+5.
-  Recheck official fee page + buyer region/tax/refunds before pricing.
-- Merchant/tax/payout setup depends Neonyne country/legal status; verify
-  before paid model. Developer account ≠ payout guarantee.
-
-### Timeline, updates, rollout
-
-- `[S]` New-account review up to 7 days+, exceptional longer; ≥1 week
-  buffer; avoid changing bundle/listing/declarations mid-review. Managed
-  publishing not for first publication same way; closed track controls timing.
-- `[P]` Ready-build timeline: verification days, internal 1–3 d, listing/
-  declarations days, closed ≥14 d, access review days–week+, production
-  review ≤7 d+, contingency ≥1 week → **5–7 weeks account→launch**.
-  Organization D-U-N-S can add ~month.
-- Update flow: fix → version code++ → signed AAB same upload key → internal
-  → closed/open → pre-launch/vitals/feedback → production notes → review →
-  staged rollout → monitor vitals/reviews/crash/ANR/save → increase %.
-  Promote exact tested bundle, don't rebuild "identical".
-- Staged rollout updates only, random cohort, country-limitable.
-  `[P]` 5–10% → 24–48 h → 25 → 50 → 100; small base = few users, testing
-  still matters; save-corruption = halt immediately.
-- Halting fully-rolled release restores previous for not-yet-updated; can't
-  halt first track release; doesn't uninstall bad version — fixed higher
-  version code still required.
-- Save compatibility every update: format version, migration, pre-migration
-  backup, upgrade tests from each recent public version, rollback/hotfix
-  without deleting progress. Save corruption > crash severity.
-- Availability explicit: countries, tablet/Chromebook, min Android, hardware
-  features, languages, content/consumer law. Don't default all countries
-  if unlocalised/unsupported/restricted/tax-unreviewed/server-absent.
-  Device exclusion evidence-based, not convenience.
-
-### Release sequence checklist
-
-- [ ] A. Engineering proof: Blazium+templates exact, clean Gradle preset,
-  release AAB, target API 36+, ABIs/alignment, Play-derived install devices,
-  fresh+update+save+Ch.1 complete, download size, no debug/placeholder/
-  excess permissions.
-- [ ] B. Account/legal: personal vs org, identity/payments/tax, US$25 only
-  on Neonyne go, verification, monetisation decided, privacy URL, support.
-- [ ] C. Store/policy: permanent package, listing text/graphics, Data
-  safety, rating, audience/ads, reviewer access, countries/devices, pricing.
-- [ ] D. Testing: internal exact RC, fixes new version code, recruit 18–25,
-  closed only when genuinely playable, ≥12 continuous 14 d, structured
-  feedback/devices, mid-test update, document for access application.
-- [ ] E. Launch: access application, respond Google, promote tested RC or
-  final higher code, production review ≥1 week, publish only Neonyne go,
-  monitor crash/ANR/reviews/refunds/support first 72 h.
-- [ ] F. Post-launch: internal/closed every update, staged rollout, save
-  migration tests, declarations updated on feature change, annual target-API
-  deadline tracked, key/account access audited.
-
-### Decisions still Neonyne/studio
-
-Account type; monetisation; youngest audience; countries; tablet support/
-tolerate/exclude; min Android/device tier; online features (account/cloud/
-analytics/crash/leaderboards/none); Ch.1 scope honesty (complete paid /
-free prologue / early access); support capacity; tester recruitment source.
+Release, tracks, signing, listing, Data safety, rating, pricing and
+rollout are owned by `35-release-google-play.md`; privacy programme
+by `38-security-privacy.md`; analytics inventory by
+`23-analytics-telemetry.md`. Do not maintain a second Play workflow
+here. Mobile-only facts this file hands to 35: package ID
+`com.eclipsia.game` (truth: `game/export_presets.cfg`
+`package/unique_name`; absent from project.godot), landscape,
+touch-first, device tiers (§3). Gate owner: 35; evidence there.
 
 ## 5. Sources
 

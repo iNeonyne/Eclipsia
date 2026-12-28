@@ -1,34 +1,10 @@
 # 06 — Game Maps & Map Making: Level + Town Design & Production
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Step-by-step workflow; 4. Checklists; 5. Metrics summary (sourced vs. locked vs. to-tune); 6. Pitfalls; 7. Eclipsia / Briarford application; 8. Map types — contracts (what kind of map is this?); 9. Topology catalogue (graph shapes); 10. Arena & encounter-space patterns. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 06 — single-map design + production. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project:** Eclipsia — 3D isometric story action RPG, **mobile-only
-> Android** (no desktop), Blazium 0.9.149/GDScript, pixel-texture style,
-> Chapter 1 (Briarford/West) first. Expanded 2026-12-27 from town/level
-> principles into the full map-making Playbook (map types, topologies,
-> production pipeline, validation).
-> **Boundary (BOUNDARIES.md):** 06 owns **single-map design + production** —
-> one map's internal graph, districts, circulation, beat staging, greybox→
-> final pipeline and map-level validation. Neighbours keep their numbers:
-> **21** continent/regions/spacing, **46** map-screen/navigation UX,
-> **53** ground/roads/water production, **50** iso contract/arena readability,
-> **60** controller/physics/collision law, **69** building-kit grid/modules,
-> **43** interiors/occlusion, **47** NPC routines, **20** streaming/save,
-> **61** enemy roster/composition. 06 summarises + links; it never re-derives.
-> **Status of numbers:** **(L)** locked/canon, **(S)** sourced starting point
-> (tune it), **(P/T)** proposal/to-tune, **verify** = prove in Blazium/device.
-> All gates in this file are **NOT RUN** until a map ticket executes them;
-> Chapter 1 is not ready, Gate 1A 0/2.
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns town layout/circulation; whether the town fits the detailed 2D cast (quiet ground, focal clusters, EF6 H-ratio doors/stalls, Briarford fix order) is judged by 04 EF2/EF6/EF9.
-
+> Summary: 1. Purpose; 2. Principles; 3. Step-by-step workflow; 4. Checklists; 5. Metrics summary (sourced vs. locked vs. to-tune); 6. Pitfalls; 7. Eclipsia / Briarford application; 8. Map types — contracts (what kind of map is this?); 9. Topology catalogue (graph shapes); 10. Arena & encounter-space patterns; 11. Map-making production pipeline (brief → shipped); 12. Automated map validation + playtest evidence; 13. Reference verdicts (adopt / adapt / reject); 14. Sources.
 
 ## 1. Purpose
 
@@ -75,7 +51,7 @@ Scale guidance strength to the cost of a wrong turn (S):
 | Leading lines | Road edges, fences, banner poles, tree rows converging on the plaza/shrine |
 | Framing | Gate/arch/alley mouth framing the shrine terrace or the ford |
 | Landmark pull ("weenie") | One tall, unique silhouette visible over roofs (shrine, bell/banner tower) |
-| Contrast/colour | Navy banners with a small red cross = Briarford civic identity; reserve saturated corruption colours for danger only |
+| Contrast/colour | Charcoal-black banners with gold trim = Briarford civic identity; reserve saturated corruption colours for danger only |
 
 ### 2.3 Landmarks, districts, paths, edges, nodes
 
@@ -217,7 +193,7 @@ visible in a flythrough.
 
 **Camera note:** working lock from P0 Batch 1 is **pitch −35.264° / yaw 45° /
 orthographic / size 12 m [superseded → ortho ~9 m]** (true isometric; −30° is 2:1 dimetric, 26.57° is
-screen slope, never pitch — 50 §2). Phone A/B vs −30° is still owed, so design
+screen slope, never pitch — 50 §2). −30° dimetric rejected; design
 occlusion/sightlines against the working rig and re-check if it flips. The old
 2D TileMap branch is dead scope (3D lock) and was removed 2026-12-27.
 
@@ -381,7 +357,7 @@ the greybox's readability.
 | Greybox playtesters before art | 3 external (+ self runs) | S |
 | Time-to-complete tolerance at art gate | ±30% of target | S |
 | Comfortable vs. stretch vs. impossible gap (jump games) | 75% / 90% / 115%+ of max | S — adapt to dash gaps (T) |
-| Iso camera example | pitch −30°, yaw 45°, ortho size 10; −35.264° = true iso; 26.57° is screen slope, not pitch (50 §2) | S example, lock own (T) |
+| Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m |
 | Max enemies alive / simultaneous telegraphs | 6 / 3 | **L** |
 | Telegraph floor | 0.45 s | **L** (see workflow 07) |
 | Street/alley/door widths, arena diameters, node spacing | from metrics block | T until controller measured |
@@ -396,7 +372,7 @@ the greybox's readability.
   streets, plazas and transitions before placing assets.
 - **Identical landmarks / identical banners.** If every banner, house and tree
   looks different *or* identical at random, orientation dies. One civic
-  identity (navy + small red cross for Briarford), varied within the family.
+  identity (charcoal-black + gold trim for Briarford), varied within the family.
 - **Designer blindness.** You know where everything is; readability failures
   are invisible to the builder (S). Naive testers or it did not happen.
 - **Cutting the troughs.** Removing release beats makes pacing exhausting and
@@ -422,7 +398,7 @@ corruption pressing the east edge — safety and threat readable from one screen
 
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
-| Plaza | Central node, meeting place, quest crossings | Well + banner poles, navy banners, small red cross | Market stalls, notice board, NPC crossings, festival state |
+| Plaza | Central node, meeting place, quest crossings | Well + banner poles, charcoal-black banners, gold trim | Market stalls, notice board, NPC crossings, festival state |
 | Shrine terrace | Primary landmark, story/sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance beat staging |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows (contrast with organic streets), press/barrels | Pickers' routines, side quest, hidden path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion + sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
@@ -471,7 +447,7 @@ corruption gradient must be confirmed by writers before hardening.
 
 - [ ] From ford arrival, shrine visible; from shrine, plaza + orchard + east
       edge all identifiable (landmark + mental map).
-- [ ] Navy/red-cross heraldry consistent on banners, gate, warden post;
+- [ ] Charcoal-black/gold-trim heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
 - [ ] Orchard rows do not occlude player/telegraphs (canopy height/fade test).
 - [ ] Ford crossing reads crossable (shallows, stones, ruts) and its gating
@@ -652,7 +628,7 @@ occlusion culling = A/B on device, default OFF for open iso until proven
 visibility ranges = far-ring chunk proxies, `Disabled` hysteresis not fade
 on mobile (P) · automatic mesh LOD default ON (41 owns per-class) ·
 LightmapGI candidate indirect-only, bake at MAP-7 not during layout (verify
-Mobile renderer/Android/UV2).
+gl_compatibility/Android/UV2).
 
 **Streaming (20 owns system):** hand-rolled threaded loading
 (`load_threaded_request` → status → get; get blocks if unfinished — S);
@@ -662,7 +638,7 @@ instantiate hitch measured on device (verify). State variants (story ×
 time-of-day 72 × corruption 73 × cleansing) as toggled subscenes/data layers,
 validated per state, not just default.
 
-**Per-map budgets (consume, don't re-derive):** draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), ≤250k tris (BOUNDARIES); worst-view test
+**Per-map budgets (consume, don't re-derive):** draw calls per BOUNDARIES.md (pointer only), ≤250k tris (BOUNDARIES); worst-view test
 points declared in brief; instancing list per chunk; sanctuary near cell
 centre, boundaries on cell edges + geography (21).
 
@@ -736,7 +712,7 @@ Neonyne verdict — three separate rungs, never conflated.
 
 **Open decisions:** Briarford sanctuary node identity; ford/orchard/market
 invention confirmation (writers); camera pitch phone A/B (−35.264° working);
-metrics lock (P0-LVL-01: speed 4.5 vs 5.0 m/s, street/plaza dimensions);
+metrics lock (P0-LVL-01: speed locked 4.5 m/s, street/plaza dimensions);
 occlusion/LightmapGI device A/B; dungeon length/session split; secret count
 per map. **Gates MAP-1…MAP-8: NOT RUN.**
 ## 14. Sources

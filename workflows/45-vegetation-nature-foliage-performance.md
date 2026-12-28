@@ -1,12 +1,10 @@
 # 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Scope, inputs, canon constraints; 2. Reference games — take / adapt / reject; 3. Construction taxonomy — geometry vs cards vs crossed planes; 4. The canopy A/B test (decide once, before vertical slice); 5. Building each plant class (Blender, pixel-texture 3D iso); 6. Materials, alpha and texture rules; 7. Wind sway — cheap mobile shader; 8. Instancing, chunking, LOD, impostors; 9. Budgets — per asset, per screen, per chunk. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
+**Gate ownership:** owner = 45 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27. Eclipsia: story dark-fantasy action RPG, **3D isometric, orthographic camera, pixel-style textures, mobile-only Android touch (no desktop), Blazium 0.9.149 / Godot 4.8-line + GDScript, Blender models, free tools only**. Chapter 1 (Briarford / West) first, vertical slice next. Canon/master directive win on any conflict with this file.
 
 > **How to read numbers — every number in this file is one of:**
@@ -32,7 +30,7 @@ Researched 2026-12-27. Eclipsia: story dark-fantasy action RPG, **3D isometric, 
 4. **Wind is one cheap vertex shader, shared by all vegetation** `[Eclipsia proposal, §7]`. Two sine terms (slow sway + small flutter), weight painted into vertex colour, phase from instance custom data / world position, gust travelling in world space. No noise texture fetch, no per-frame GDScript, no skeleton. Amplitude in centimetres, not metres — at iso zoom, big sway reads as jelly and hides telegraphs.
 5. **Vegetation never hides gameplay** `[canon-adjacent: local 07/15/24/43]`. Elyra, enemies and telegraphs must read through, over or around every plant. Tall masses go on the far side of play space, camera-side planting stays low, arenas have keep-clear radii, and canopy occlusion uses the same dither-fade + X-ray safety net as roofs (`43 §5`). A tree that hides a telegraph is a level bug, not an art choice.
 6. **Density is budgeted per screen, not per km²** `[Eclipsia proposal, §9]`. The ortho camera sees a known, small ground area; budgets are written as "instances/tris/draw calls in the worst visible screen" and enforced by the scatter bake (`26 §7.3`), not wished for.
-7. **Corruption and sanctuary colour law applies to plants exactly as to everything else** `[Canon, §1.2]`: purple = corruption, white crystal = sanctuary/Elyra only, corruption never in Briarford plaza, navy = Briarford heraldry. No purple flowers as decoration, no white crystal trees as set dressing.
+7. **Corruption and sanctuary colour law applies to plants exactly as to everything else** `[Canon, §1.2]`: purple = corruption, white crystal = sanctuary/Elyra only, corruption never in Briarford plaza, dark `#14101C` = Briarford heraldry. No purple flowers as decoration, no white crystal trees as set dressing.
 
 What this file does **not** do: re-decide prop budgets (`03`/`41`), texel density/palette (`04`), frame/draw-call totals (`08`), VFX and telegraph design (`15`), world/region structure (`21`), lighting/shader family (`24`), scatter algorithm/seed architecture (`26`), or roof/occlusion policy (`43`). It plugs vegetation into those decisions.
 
@@ -51,7 +49,7 @@ Out of scope (owned elsewhere): terrain/ground material itself (`21`/ `26` + gro
 - **Purple = corruption.** No decorative purple foliage, flowers or glow-plants in healthy areas. Purple enters vegetation only as corruption stages (§12.3), increasing toward corrupted zones.
 - **White crystal = sanctuary / Elyra only.** No crystal trees, crystal flowers or white-crystal undergrowth as generic fantasy dressing. Sanctuary planting is healthy, pale/gold-accented *living* growth around the crystal, never crystal itself (`15 §9.2`).
 - **Corruption never in Briarford plaza.** Plaza planting is tended, healthy, civic: planters, a hero tree, hedges, flower beds. The first corrupted plant the player sees is a story beat outside the plaza, placed by a writer/level designer, not by scatter.
-- **Navy banners = Briarford heraldry** (small red cross). Vegetation must not compete: no navy-blue flower drifts massed under banners where they would read as heraldry, and banner poles keep a vegetation keep-clear so the banner silhouette stays clean.
+- **Dark `#14101C` banners = Briarford heraldry** (small red cross). Vegetation must not compete: no dark `#14101C` flower drifts massed under banners where they would read as heraldry, and banner poles keep a vegetation keep-clear so the banner silhouette stays clean.
 - **Five regions, distinct identity** `[Canon; local 21]`: West (humans/battlefield — Aldenmere, Briarford, Millow, Veywatch), South (beastfolk), East (dwarves/dragons), North (elves), Center (mixed/ artificial beings, ruined Threnos). Each region's vegetation is part of its nameable identity (§12.1), not a recolour.
 - **Chapter 1 first.** Only West/Briarford vegetation is production scope now. Other regions get species *direction* (§12) so West assets are not built in a way that blocks them — no production assets for later chapters before Chapter 1 is ready.
 
@@ -200,7 +198,7 @@ General rules inherited, not repeated: real scale 1 unit = 1 m, base pivot at gr
 
 ### 5.5 Reeds, crops, orchard, wetland
 
-- Reeds: blade-geometry tufts taller (**0.8–1.4 m** `[Proposal]`) at water edges only, keep-clear from crossings/fords where combat happens; reflection is not required on Mobile renderer — fake with darker water-edge ground band (`24` owns water/atmosphere).
+- Reeds: blade-geometry tufts taller (**0.8–1.4 m** `[Proposal]`) at water edges only, keep-clear from crossings/fords where combat happens; reflection is not required under gl_compatibility — fake with darker water-edge ground band (`24` owns water/atmosphere).
 - Wheat/crops: instanced crossed cards or blade tufts in **rows** with head colour band; fields are a West/Briarford identity element (farmed, tended land vs battlefield wilds). Harvest state variants (green → gold → stubble) are story/season states (§12.2), built as tint + height-scale variants of one mesh where possible.
 - Orchard: lower, rounder canopies in grid rows with fruit dots; rows must not create a maze that hides enemies — row spacing **≥ 3 m** with clear sight lanes `[Proposal]`.
 
@@ -379,7 +377,7 @@ Because screen distance is near-constant (§1.3), LOD is organised by **ring aro
 
 ## 9. Budgets — per asset, per screen, per chunk
 
-Frame/draw-call totals are single-source in BOUNDARIES (design ≤120 / target ≤150 / ship-block >300) and scene tris by `41` (≤250k visible pre-shadow `[local 41 §5.2]`). Vegetation gets a **share** of those totals, below. All vegetation numbers are `[Proposal]` until device proof.
+Frame/draw-call totals are single-source in BOUNDARIES (BOUNDARIES budget) and scene tris by `41` (≤250k visible pre-shadow `[local 41 §5.2]`). Vegetation gets a **share** of those totals, below. All vegetation numbers are `[Proposal]` until device proof.
 
 ### 9.1 Per-screen budget (worst visible screen, Medium tier)
 
@@ -524,7 +522,7 @@ Pipeline, naming, export preset, banned extensions and validator layers are `41`
 - GLB via scripted preset `[local 41 §7.1]`; vertex colours must survive export (glTF `COLOR_0`) — validator asserts presence and channel ranges, because wind silently dies if colours are dropped `[Proposal]`.
 - Import: Generate LODs on for trees/bushes, off for cards/tufts (§8.3); material sampling nearest-mipmap per `04` lock (imported materials must not default to Linear `[local 04]`); alpha scissor + threshold set on card material, verified in scene walk `[local 41 §8.3]`.
 - Wrapper/inherited scenes for hero trees; MultiMesh source meshes referenced by chunk bake, not hand-placed instances in level scenes `[local 41 §7.4]`.
-- Free tools only `[Canon]`: Blender (+ built-in Sapling/tree add-ons if licence/version verified), Krita/Material Maker for atlas (`04`), scripted scatter in GDScript/Python. Paid foliage packs/add-ons (SpeedTree, paid wind packs) are rejected — techniques may be studied, assets/shaders not copied without licence check recorded in manifest (`41 §10`).
+- Free tools only `[Canon]`: Blender (+ built-in Sapling/tree add-ons if licence/version verified), Pillow/ImageMagick for atlas (Krita/MaterialMaker NOT installed), scripted scatter in GDScript/Python. Paid foliage packs/add-ons (SpeedTree, paid wind packs) are rejected — techniques may be studied, assets/shaders not copied without licence check recorded in manifest (`41 §10`).
 
 ### 13.3 Automated validation additions `[Eclipsia proposal, extends local 41 §8]`
 Assert per vegetation asset/chunk: tris ≤ class budget; materials = shared `mat_veg_*`; atlas texture + filter correct; alpha mode correct per class (blend = FAIL); vertex colours present, R=0 at base verts, ranges 0–1; AABB size vs brief; pivot at base; card transparent-margin ratio ≤20% (sampled from alpha); chunk instance/tris/draw counts ≤ §9.3; keep-clear mask violations = 0; corruption mask = 0 in Briarford plaza; no purple albedo in healthy-region atlas cells (palette check `04`). Automation cannot judge silhouette/readability — those are judged gates (§15) `[local 41 §8.4]`.
@@ -533,7 +531,7 @@ Assert per vegetation asset/chunk: tris ≤ class budget; materials = shared `ma
 - Alpha-blend foliage; huge rectangular leaf cards; card canopy without §4 test; transparent margin >20%.
 - One tree/bush model repeated everywhere; per-instance rainbow tint; uniform Poisson park planting; confetti flower mixes.
 - Grass carpet hiding bad ground; tufts taller than shin in combat areas; planting inside keep-clear/arena/plaza-authored zones.
-- Purple decorative plants; white-crystal plants; glowing healthy plants at night; navy flower masses under banners.
+- Purple decorative plants; white-crystal plants; glowing healthy plants at night; dark `#14101C` flower masses under banners.
 - World-wide MultiMesh; zero/world AABB; unsorted `visible_instance_count` truncation; per-frame instance buffer rebuilds; a physics body per tree.
 - Whole forest swaying in sync; wind from `NODE_POSITION_WORLD`; trunk bases sliding (R≠0 at base); storm sway hiding telegraphs.
 - Every plant casting shadows; rectangle card shadows; dithered checkerboard shadow under faded canopy; blob decals per plant eating `15` decal budget.
@@ -829,7 +827,7 @@ Grounding failure, not triangle failure `[Sourced: grass realism research]`:
   (editor-only at most, must bake into chunk format), Spatial Gardener
   (painting, stale), Terrain3D (GDExtension, adopting terrain for grass
   inverts architecture), Fernscatter (proprietary licence), paid kits
-  (free-only rule, Forward+/compute). Build own ~200-line system.
+  (free-only rule; Forward+/compute unavailable under gl_compatibility). Build own ~200-line system.
 
 ### 17.8 States — shape + density + value + motion, not recolour
 
@@ -861,7 +859,7 @@ tips (half blade bright) · card strips from above · shell carpet · uniform
 park scatter · grid ghost (jitter too small / axis-aligned) · density cliff
 (hard mask edge, canopy ring) · wheat moiré (rows alias at ortho pitch) ·
 night mismatch (chunk light selection) · story leak (lush battlefield, purple
-healthy, corruption plaza, navy flower mass) · telegraph hiding (tall/dense/
+healthy, corruption plaza, dark `#14101C` flower mass) · telegraph hiding (tall/dense/
 dark AO/wheat in combat) · shimmer in motion (stills lie) · mip baldness on
 cards · pop (ring/tier/colour — §17.5/17.7 fixes) · Low tier bald (no ground
 compensation).
@@ -967,7 +965,7 @@ an unlabelled capture, its recipe is wrong (GR3).
   bend grows with height², tip lowers as it bends; combined lean+wind+bend
   is clamped so blades never fold through ground or telegraphs.
 - **Night:** grass drops value faster than paths/actors; tips keep a faint
-  separation from ground, accents dim first. Purple-vs-navy separation is
+  separation from ground, accents dim first. Purple-vs-dark `#14101C` separation is
   by value/shape/motion, never hue alone (`24`/`30`).
 
 ### 17.14 Interaction tiers (gameplay, not simulation)

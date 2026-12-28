@@ -1,28 +1,8 @@
 # 35 — Release & Google Play Playbook (AAB, Tracks, Signing, Rollout)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project:** Eclipsia — story-driven dark-fantasy action RPG, **3D isometric,
-> pixel-texture style, mobile-only Android (no desktop)**, Blazium 0.9.149 /
-> Godot + GDScript. Chapter 1: Briarford.
-> **Authority:** canon / master directive win. **Publish / spend / identity /
-> device / listening verdicts are Neonyne gates** — every upload, track
-> promotion, store-listing publication and rollout step in this file needs
-> explicit Neonyne go for that step. This playbook authorises nothing.
-> **Labels:** **[L]** locked canon/brief · **[S]** sourced, date-stamped ·
-> **[P]** Eclipsia proposal/procedure.
-> **Volatile-facts warning:** Play requirements change yearly. Every
-> requirement below was checked **2026-12-27** against official Google
-> sources where possible (§14). Re-verify each **[S]** item in Play
-> Console / official help *before* acting on it; a stale playbook is a
-> rejection letter.
-> **Out of scope:** monetization/pricing decisions (noted only as a gate),
-> localization, accessibility programme, marketing/ASO strategy.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: release/Google Play owner: AAB, tracks, signing, declarations, rollout. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -57,6 +37,11 @@ when (decides 12/14 rule), in whose name, and who holds admin access?
 Until answered, every date in §10 is relative, not calendar.
 
 ## 3. Build pipeline: Blazium/Godot → signed AAB
+
+Package ID truth: `com.eclipsia.game` (`game/export_presets.cfg`
+`package/unique_name`; absent from `game/project.godot`). Changing
+it = new Play listing. Renderer: gl_compatibility LOCKED.
+
 
 Godot-family Android export facts **[S1][S2]**: AAB export needs the
 Android build template / Gradle build setup; Play uploads must be
@@ -173,7 +158,7 @@ Chapter 1 scope; no features "coming soon" presented as present; no
 awards/rankings/testimonials claims **[S11]**. Identity assets (icon,
 key art, Elyra likeness) are Neonyne identity gates before upload.
 
-## 7. Data safety & privacy (declaration, not programme)
+## 7. Data safety & privacy declaration (owner here; programme = 38, inventory = 23)
 
 Rule **[S10]**: every app on closed/open/production tracks completes
 Data safety + privacy policy, including "collects nothing" apps;

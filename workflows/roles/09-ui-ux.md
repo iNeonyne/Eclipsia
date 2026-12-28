@@ -1,37 +1,10 @@
 # 09 — UI/UX Role: Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence/tool status: BOUNDARIES.
 
-> **Project:** Eclipsia — mobile-first isometric action RPG (brief for this
-> role file: "mobile 3D iso"; canonical master directive on disk says
-> Blazium 0.9.149 / GDScript, 3D isometric pixel-texture, Android mobile-only (no desktop) —
-> see §11.1. This role is deliberately renderer-agnostic so it survives
-> either reading; where the two differ, the difference is flagged).
-> **Identity anchors given in the brief:** navy / gold UI, text dialogue
+> **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
+> **Identity anchors given in the brief:** ink / gold UI, text dialogue
 > (no voice acting).
 > **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
 > **(S)** sourced starting point from a cited guide, **(T)** to-tune
@@ -51,7 +24,7 @@ that is not the world itself** — and, just as much, the *absence* of UI
 where the world should speak. In a fast isometric action RPG on a phone,
 UI failure is gameplay failure: a thumb covering Elyra, a skill button
 8 px too small, a dialogue box that teaches players to mash through the
-story, a gold-on-navy label that vanishes in sunlight.
+story, a gold-on-ink label that vanishes in sunlight.
 
 One-sentence charter:
 
@@ -69,7 +42,7 @@ Success looks like:
    that look like choices, a log for missed lines.
 4. The same screens work at 60 FPS design-target devices (120 gated opt-in) and on a small,
    notched, low-end Android phone in landscape, with large text on.
-5. Navy/gold identity is unmistakable in a screenshot with the world
+5. White/gold identity is unmistakable in a screenshot with the world
    cropped out — and still passes contrast rules (§6.3).
 
 The role is **not**: marketing/store art, world/level art, icon
@@ -91,7 +64,7 @@ how numbers are shown).
 | Touch controls layout | Virtual joystick (or tap-to-move decision with Combat/Game Design), skill arc/cluster, dash placement, left-handed mirror, control size/opacity/reposition settings |
 | Menus & panels | Title, pause, settings (incl. accessibility), save/load slots, character/crystal progression, inventory (consumables/key items — see §11.4, no conventional gear), quest journal, map + sanctuary fast-travel, codex/lore, shop/trade if any, death/respawn-to-sanctuary, chapter-complete |
 | Dialogue presentation | Text box, name plate, portrait frame, typewriter rules, choices, log/history, skip/auto policy, text-speed + text-size settings |
-| Design system | Navy/gold tokens, typography scale, spacing scale, panel/button/slot states (normal/pressed/disabled/focused/selected/locked), nine-patch/StyleBox specs, icon grid + naming, motion/feedback timings |
+| Design system | White/gold tokens, typography scale, spacing scale, panel/button/slot states (normal/pressed/disabled/focused/selected/locked), nine-patch/StyleBox specs, icon grid + naming, motion/feedback timings |
 | Accessibility (UI side) | Contrast, text scaling, touch targets, colour-independent meaning, reduced motion/flash, remappable/scalable controls, subtitle-equivalent for audio cues (with Audio) |
 | Localisation readiness | String keys (no baked text in images), expansion room, RTL/numeral notes, longest-string testing |
 | UI implementation in engine | Blazium/Godot `Control` scenes, one project `Theme`, anchors/containers, safe-area handling, touch focus order (mobile-only) |
@@ -127,14 +100,14 @@ currencies, energy timers, or gacha trays; see anti-patterns §10).
 
 Do not start a screen from a blank canvas. Required inputs, in order:
 
-1. **Canon/design truth:** `gdd-canon.md` + handoff docs 00–07
+1. **Canon/design truth:** `gdd-canon.md` + canon + studio docs
    (gameplay, art, roadmap/acceptance). Locked facts that shape UI:
    three shard forms (Dual Blades / Sword / Scythe), 3 skills +
    ultimate per form, ultimate also damages Elyra (never below 1 HP),
    dash, soft auto-aim, sanctuaries = respawn + fast travel,
    levels + crystal progression, **no conventional gear**, text-only
    dialogue, optional quest-marker toggle, ≤6 enemies / ≤3 telegraphs,
-   telegraph floor 0.45 s (all L, master directive ruling 4).
+   telegraph floor 0.45 s (all L, studio contract ruling 4).
 2. **A player-task statement** per screen: "The player comes here to
    ___; they leave when ___; the one primary action is ___."
    If nobody can write this, the screen is not ready to design.
@@ -143,7 +116,7 @@ Do not start a screen from a blank canvas. Required inputs, in order:
    ranges and longest values (max level, 7-digit currency if any,
    longest skill/item/NPC name) — layout is tested against extremes,
    not averages (S).
-4. **Art direction:** navy/gold identity, Elyra C "Battlefield
+4. **Art direction:** white/gold identity, Elyra C "Battlefield
    Wanderer" hood-off identity, icon style family, portrait set,
    game Icon B (crystal eclipse) as a motif source.
 5. **Platform constraints:** landscape-first (T — confirm; action RPG
@@ -161,7 +134,7 @@ Do not start a screen from a blank canvas. Required inputs, in order:
 
 **Missing-input rule:** if a data contract or canon fact is missing,
 design the layout with a labelled (T) assumption, log the open
-question in the handoff, and do not silently invent a system
+question in the brief, and do not silently invent a system
 (e.g. a mana bar, stamina, or gear slots) to fill the space.
 
 ---
@@ -215,7 +188,7 @@ Check platform guidance numbers (§6) rather than remembering them.
    journal, codex). Anything that cannot be tiered does not go on HUD.
 3. Wireframe in greyscale at device aspect ratio with thumb zones.
    Hierarchy must work without colour or ornament.
-4. Apply navy/gold system (§6.3); check contrast numerically.
+4. Apply white/gold system (§6.3); check contrast numerically.
 5. Specify every state, including empty, locked, disabled-with-reason,
    and error. A disabled button that doesn't say *why* is a bug.
 
@@ -310,22 +283,22 @@ its states, strings, sounds, and accessibility pass are in.
   use; record provenance).
 - Never bake text into panel/icon art (localisation, scaling).
 
-### 6.3 Navy/gold system (brief L; values T — verify contrast)
+### 6.3 White/gold system (brief L; values T — verify contrast)
 Proposed starting tokens, to be confirmed against real captures:
 
 | Token | Starting value (T) | Use |
 |---|---|---|
-| `navy-900` | `#0B1226` | Panel base, dialogue box |
-| `navy-700` | `#16224A` | Raised panel, button normal |
-| `navy-500` | `#24356E` | Button pressed/selected fill |
+| `ink-900` | `#14161C` | Panel base, dialogue box |
+| `ink-700` | `#1E2129` | Raised panel, button normal |
+| `ink-500` | `#2A2E3A` | Button pressed/selected fill |
 | `gold-500` | `#C9A227` | Borders, ornaments, icons, name plates |
 | `gold-300` | `#E8C96A` | Highlights, focus ring, important numerals |
-| `parchment` | `#F2EAD8` | Body text on navy |
+| `parchment` | `#F2EAD8` | Body text on ink |
 | `danger` | reserved red, shape+icon paired | Telegraphs, low HP, self-damage warning |
 | `success` | reserved, icon paired | Quest complete, sanctuary attuned |
 
 Rules:
-- **Body text is parchment on navy, never gold on navy** for paragraphs
+- **Body text is parchment on ink, never gold on ink** for paragraphs
   (gold is for accents/headings). Contrast: **≥4.5:1** normal text,
   **≥3:1** large text and meaningful icons/borders (WCAG AA, S).
   Measure the actual token pairs with a contrast tool and record the
@@ -383,7 +356,7 @@ Rules:
   Decide by playtest, record the decision, don't ship both half-done.
 
 ### 6.5 Dialogue UI (text-only, L)
-- Bottom-anchored narrow panel, navy plate, gold name plate,
+- Bottom-anchored narrow panel, ink plate, gold name plate,
   portrait frame left (consistent crop across aspect ratios),
   continue indicator that pulses only when the line is complete.
 - Typewriter reveal ~30–60 chars/s (S), punctuation pauses, driven by
@@ -459,7 +432,7 @@ Rules:
 
 **Text & accessibility**
 - [ ] Contrast measured and recorded (≥4.5:1 body, ≥3:1 large/icons)
-- [ ] Body text parchment-on-navy (or measured equivalent), not gold paragraphs
+- [ ] Body text parchment-on-ink (or measured equivalent), not gold paragraphs
 - [ ] Large-text (200%) pass: no clipping, no overlap, targets still ≥48 dp
 - [ ] Longest strings +30% expansion pass; tabular numerals; no layout jitter
 - [ ] Meaning never colour/sound/haptic alone; colourblind simulation checked
@@ -494,7 +467,7 @@ Rules:
 | Out | Engineering | Implemented scenes + Theme + string keys + state spec | In-repo; engineering wires data binding where UI can't |
 | Out | QA / independent QC | Captures, checklist, device matrix, known (T) items | Review packet; QC verdict PASS/FAIL/NOT RUN |
 | Out | Coordinator | Status in studio digest format: Done / Proof / Visual / Review / Blocked / Next | One digest, no per-screen spam (L) |
-| Gate | Neonyne | Identity/look verdicts (navy/gold direction, title screen, Elyra presentation), publish/spend gates | Only via coordinator; screenshots only on ask (L) |
+| Gate | Neonyne | Identity/look verdicts (white/gold direction, title screen, Elyra presentation), publish/spend gates | Only via coordinator; screenshots only on ask (L) |
 
 **Handoff quality bar:** the receiver can start without asking a
 question the packet should have answered. If they must ask, the
@@ -515,7 +488,7 @@ gate cannot waive an earlier failure, it can only re-run it.
 | **G3 Accessibility** | Contrast, targets, large text, colour-independence, reduced motion | Measured contrast table, target-size audit, 200% text captures, colourblind sim | Independent QC |
 | **G4 Device** | Does it survive a real phone (notch, sunlight, thumbs, interruptions)? | Named device (POCO X6 Pro 5G is current test target, L), mis-tap notes, FPS note with Performance | QA / device holder; NOT RUN if not run — never implied |
 | **G5 Playtest** | Can a cold player complete the task unaided? | Task-test notes, time/errors, verbatim confusion points | Playtest lead (not the maker) |
-| **Identity** | Does it look like Eclipsia (navy/gold, Elyra, title)? | Capture set | Neonyne verdict wins (L); art-QC exemption does not remove identity gate |
+| **Identity** | Does it look like Eclipsia (white/gold, Elyra, title)? | Capture set | Neonyne verdict wins (L); art-QC exemption does not remove identity gate |
 | **Release** | Strings frozen, settings persist, save slots safe, no placeholder UI left | Checklist §7 complete, placeholder sweep | Coordinator; publish needs explicit Neonyne go (L) |
 
 Fail handling: FAIL returns to the owning step with the evidence
@@ -530,7 +503,7 @@ checks are never presented as Chapter readiness (L).
    right-click menus, 12 px text. Touch has no hover (S).
 2. **HUD as inventory of systems** — every feature demands permanent
    screen space; centre fills up; telegraphs hide under banners.
-3. **Gold body text on navy** (or any unmeasured "looks fine" pair) —
+3. **Gold body text on ink** (or any unmeasured "looks fine" pair) —
    identity colour ≠ reading colour.
 4. **Colour-alone meaning** — red/green rarity, coloured dots for
    quest types, HP that only changes hue.
@@ -611,7 +584,7 @@ identical under either; the deltas if/when 3D iso is confirmed:
 - Chapter structure: chapter title cards, chapter-complete summary
   (time, quests, unlocks) — template reused Ch1→Ch12 outline (L).
 - Five regions with distinct cultures (L): map/journal region
-  accents may tint per region, but navy/gold system and component
+  accents may tint per region, but white/gold system and component
   shapes stay constant — culture shows in map art/ornament motif,
   not in five different button families.
 - Elyra presentation: portrait/name plate consistent with approved
@@ -636,17 +609,33 @@ Foundation > Core gameplay > World > Chapter 1 > Polish (L). UI order:
 5. Journal + map/sanctuary travel.
 6. Progression (crystal) + inventory (consumables/key items).
 7. Codex, chapter cards, polish motion.
-Gate 1A / Chapter 1 readiness claims follow master directive —
+Gate 1A / Chapter 1 readiness claims follow studio contract —
 UI internal pass ≠ chapter ready (L).
 
-### 11.6 Tools (NOT INSTALLED locally except Blazium/Blender/Git LFS, L)
+### 11.6 Tools (PIL/Pillow INSTALLED; Inkscape/LibreSprite/Pixelorama/Krita NOT INSTALLED, L)
 Blazium editor (headless CLI + Autowork is the proven route; MCP/
 network editor services off without security review + explicit go),
-Inkscape/LibreSprite/Pixelorama/Krita/PIL are NOT INSTALLED locally — candidate tools only, install via 22 policy. Free tools/assets only
+PIL/Pillow is INSTALLED (system python3, PIL 10.2.0 — raster/mock checks); Inkscape/LibreSprite/Pixelorama/Krita are NOT INSTALLED locally — candidate tools only, install via 22 policy (tool status: BOUNDARIES). Free tools/assets only
 unless Neonyne approves an exception (L). No signup/spend for this
 role's research or production without explicit go.
 
 ---
+
+
+## Accessibility ownership (role 09 — in scope)
+
+Accessibility is IN scope for Eclipsia and role 09 is its accountable
+owner (not deferred polish, not another role's afterthought). Role 09
+owns: contrast (measured, white/gold on ink), text scaling, touch
+target sizes, colour-independent meaning (white/purple/red RED
+telegraphs also differ by shape/fill/audio cue — colour alone never
+carries danger), reduced motion/flash, remappable/scalable touch
+controls, and subtitle-equivalent cues for audio information (with
+role 10). Roles 04 (telegraphs), 02 (readability criteria), 10 (audio
+cues) and 18 (numbers) supply inputs; 09 signs the accessibility
+checklist per screen and the G3 gate. A screen is not done until its
+accessibility pass is recorded PASS/FAIL/NOT RUN with evidence.
+
 
 ## 12. Sources
 
@@ -689,6 +678,6 @@ locking.
   first-press-completes rule:
   https://aigamedev.ai/tutorials/game-dialogue-box-design/
 
-Project-internal sources: master directive + reconciliation rulings
+Project-internal sources: studio contract + reconciliation rulings
 (`../../studio/OPERATING-CONTRACT.md`),
 `gdd-canon.md` via AGENTS.md/MEMORY.md summaries (canon facts marked L).

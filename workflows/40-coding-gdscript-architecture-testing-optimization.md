@@ -1,49 +1,24 @@
 # 40 — Coding: GDScript, Godot Architecture, Testing, Code Optimization
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
->
-> **Summary card (long file, >800 lines):** covers — 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use; 1. Executive coding rules; 2. GDScript craft; 3. Language boundaries; 4. Godot architecture; 5. Testing strategy; 6. Headless checks and local-first CI; 7. Code optimization (CPU/script only; art/asset budgets in 04/08/22); 8. Checklists; 9. Open verifications before freeze. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-Eclipsia Studio Playbook. Researched 2026-12-27 in four parallel tracks
-(GDScript craft / architecture / testing+local CI / code optimization).
-
-**Scope:** Eclipsia — 3D isometric story action RPG, **mobile-only Android**,
-Blazium 0.9.149 (Godot 4.8-line fork) + GDScript, pixel-texture 3D, agents
-write all code (Neonyne does not code and must never be asked for manual
-editor/dev steps). Canon/master directive win on conflict. Related:
-[01 Godot 3D iso](01-godot-3d-isometric.md),
-[08 mobile performance](08-mobile-performance-godot.md),
-[20 save/streaming](20-save-streaming.md),
-[27 QA/playtest](27-qa-playtest.md),
-[28 engine deep](28-engine-blazium-godot-deep.md),
-[29 mobile-only](29-mobile-only-android.md).
-
-**Labels:** `[Sourced]` = stated by cited source. `[Proposal]` = Eclipsia
-rule/budget derived from sources — adopt, then validate on device/in build.
-`[Verify]` = confirm against the installed Blazium 0.9.149 binary before
-treating as law; most public docs are upstream Godot 4.2–4.6 and Blazium is
-a fork (typed dictionaries, warning names, Autowork CLI flags, MultiMesh /
-AnimationMixer / NavigationAgent3D APIs).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use
 
 - Project `game/`: 87 `.gd` files;
   `scenes/{world,combat,ui,vfx}`, `scripts/{world,combat,ui,audio,demo}`,
   `data/{dialogue,quests}`, `tests/gdscript/test_*.gd`,
-  `scripts/autotest.gd` + playthrough harness.
+  playthrough harness.
 - Prior proof on record: Autowork 215 tests / 6,110 asserts PASS,
   playthrough 52 checks. Treat as historical until re-run at a freeze.
 - **No `gdscript/warnings/*` settings in `project.godot`, no
   `gdlintrc`/`.gdlintrc`** — strict typing and lint are currently
   unenforced by configuration, whatever the code style happens to be.
 - Current gameplay code is still the **2D slice** (e.g. `Vector2` movement
-  in autotest). The 3D-iso direction (Neonyne, 2026-12-27) supersedes it:
+  in playthrough). The 3D-iso direction (Neonyne, 2026-12-27) supersedes it:
   this playbook is written for the 3D target; 2D code is migration input,
-  not a pattern to copy. Renderer is still `gl_compatibility` (flip ticket [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
+  not a pattern to copy. Renderer is still `gl_compatibility` (flip ticket
   flagged in 24/28/29), physics 60 TPS.
 - GitHub `iNeonyne/Eclipsia` is milestone mirror only; every push needs
   explicit Neonyne approval. Therefore **local verify is the real CI** (§6).
@@ -74,7 +49,7 @@ AnimationMixer / NavigationAgent3D APIs).
    Maths buried in `_physics_process` is untestable by construction and is
    rejected in review, not compensated with more playthrough tests.
 7. **Autowork + custom harness; no second framework.** Autowork (native,
-   already proven) for unit/scene tests; `scripts/autotest.gd` playthrough
+   already proven) for unit/scene tests; playthrough harness (`game/tools/run_blazium.sh playthrough`)
    for the assembled game. Do not add GUT/GdUnit4 (§5.1).
 8. **Exit code is never proof.** Runners can exit 0 with zero tests run.
    Every gate asserts counts (tests ≥ floor, asserts > 0, checks ≥ floor)
@@ -677,7 +652,7 @@ exact pixels/frame-perfect timing.
 | L0 Static | gate | Parse, lint, warnings, import, scene/resource load + reference audits | `--check-only`, gdlint, import (§6) |
 | L1 Unit | ~60–70% | `RefCounted`/`Resource` rules, no tree/physics, seeded RNG injected: shard/skill maths, ultimate self-damage floor, progression, quest FSM, dialogue graph validation, save round-trip, loot fixed-seed, iso grid maths, regional scaling | Autowork headless |
 | L2 Scene/integration | ~20–30% | One scene/system in tree: signals, timers, areas, few physics frames; sanctuary respawn; aggro→attack→death chain; dialogue advance; streaming load/unload/free; touch→action mapping (logic level) | Autowork headless; real-input cases Xvfb |
-| L3 Playthrough/smoke | ~5–10%, broad | Real main scene scripted route: boot→menu→new game→Briarford→combat→sanctuary save→reload→dialogue→clean quit (existing 52-check harness) | `scripts/autotest.gd` headless + Xvfb |
+| L3 Playthrough/smoke | ~5–10%, broad | Real main scene scripted route: boot→menu→new game→Briarford→combat→sanctuary save→reload→dialogue→clean quit (existing 52-check harness) | `game/tools/run_blazium.sh playthrough` headless |
 | L4 Visual/device/human | manual-gated | Screenshot regression, Android device FPS/touch/feel, Neonyne verdicts | Xvfb captures; device NOT RUN until proven |
 
 - Don't test `[Sourced/Proposal]`: engine behaviour, exact pixels in unit
@@ -811,46 +786,32 @@ exact pixels/frame-perfect timing.
   placeholder for a failed script — the log line is the signal.
 
 ```bash
-blazium --version                                    # record in every report
-blazium --headless --path . --import                 # fresh checkout / asset+class_name changes
-blazium --headless --path . --check-only --script res://scripts/<file>.gd
-blazium --headless --path . --quit-after 300         # main-scene smoke
-gdlint scripts/ tests/ && gdformat --check scripts/ tests/
-mkdir -p build/android
-blazium --headless --path . --export-pack "Android" build/android/eclipsia.pck
-blazium --headless --main-pack build/android/eclipsia.pck --quit-after 300
-blazium --headless --path . --export-release "Android" build/android/eclipsia.apk  # import first!
-xvfb-run -a blazium --path . --resolution 1280x720 --fixed-fps 30 \
-  --write-movie build/visual/<rig>/f.png --quit-after 61
+# Real entry points (bare `blazium` is NOT on PATH; do not invent it):
+game/tools/run_blazium.sh import      # headless import
+game/tools/run_blazium.sh autowork    # Autowork tests (res://tests/gdscript)
+game/tools/run_blazium.sh playthrough # Chapter 1 route walk
+game/tools/run_blazium.sh run         # main-scene smoke
+game/tools/proof_ladder.sh            # proof ladder (see script header)
+~/workspace/tools/bin/gdlint game/scripts game/tests
+~/workspace/tools/bin/gdformat --check game/scripts game/tests
 ```
 
-`[Verify]` flag parity on Blazium 0.9.149. Pack-smoke catches files the
-preset filters excluded and illegal `res://` writes. Android gates:
-preset audit (package `com.eclipsia.game`, arch, SDK, permissions vs
-allowlist), APK size budget + delta; export success ≠ device proof.
+Export/pack commands are added only via a checked-in script with
+recorded smoke output — never as bare-binary one-liners in docs.
+Android gates: preset audit (package `com.eclipsia.game` from
+`game/export_presets.cfg`, arch, SDK, permissions vs allowlist),
+APK size budget + delta; export success ≠ device proof.
 
-### 6.2 `tools/verify.sh` — the gate `[Proposal]`
+### 6.2 Verification gate — real entry points only
 
-One entry point, identical locally and (only at approved milestone push)
-in GitHub Actions; YAML contains no logic. Hooks are convenience, never
-the gate (`--no-verify` exists). No `act`/Docker requirement — the VM is
-the build machine while GitHub is mirror-only.
-
-```
-tools/verify.sh            # set -euo pipefail; each stage timed, PASS/FAIL + counts
-  0 env        blazium --version, gdtoolkit versions, git status report
-  1 static     gdlint, gdformat --check (if adopted), banned-pattern greps, audits
-  2 import     --headless --import                      (+ log grep)
-  3 parse      --check-only EVERY .gd in scripts/+tests/ (+ log grep)
-  4 unit/scene Autowork headless, JUnit+JSON            (count floors)
-  5 playthrough scripts/autotest.gd headless            (checks ≥ floor)
-  6 goldens    save/dialogue/quest diff                (no auto-update)
-  7 smoke+pack --quit-after 300; --export-pack; --main-pack smoke
-  8 milestone  --export-release Android APK + size/preset audit
-tools/verify.sh --fast            # static + parse + filtered Autowork (agent inner loop)
-tools/verify.sh --visual          # Xvfb screenshot suite
-tools/verify.sh --update-goldens  # explicit only, prints diffs
-```
+There is no `tools/verify.sh`, `validate_content.py`, or
+`scripts/autotest.gd` — do not write commands for them. The gate is:
+`game/tools/run_blazium.sh all` (import → autowork → playthrough →
+run) plus `game/tools/proof_ladder.sh`, gdtoolkit from
+`~/workspace/tools/bin/`, and gitleaks. A future single wrapper may
+be proposed as a ticket; until it exists and is smoke-proven, docs
+name the real scripts. Independent code QC (never the maker) runs
+the gate and records PASS/FAIL/NOT RUN with counts + log paths.
 
 - **Count floors:** last-known-good counts (Autowork tests/asserts,
   playthrough checks) checked in; fewer than floor = FAIL even if all
@@ -919,7 +880,7 @@ proof.
   combat view, **p95 not average**, validate on POCO X6 Pro *and* a weaker
   mid-range phone: main-thread CPU ≤11 ms; `_physics_process` script
   ≤3.0 ms; `_process` script ≤2.0 ms; physics sim ≤3.0 ms; nav+animation
-  ≤1.5 ms; render submission consistent with ≤120 draw calls (29);
+  ≤1.5 ms; render submission consistent with BOUNDARIES draw-call pointer;
   ≥2 ms unallocated headroom (driver/OS/thermal). Exceeding a sub-budget
   needs a ticket with profiler evidence, not a vibe. 120 FPS is a gated
   Performance mode (29), never the design target that code is tuned to.
@@ -1158,7 +1119,7 @@ proof.
 - [ ] Definitions read-only; runtime state separate; `validate()` updated
 - [ ] Canon enforcement owner + test present (§4.9 map)
 - [ ] Tests by layer added; count floors raised in same commit; goldens reviewed
-- [ ] `verify.sh` (or `--fast` + full before done) PASS with counts + log path
+- [ ] `game/tools/run_blazium.sh all` + proof ladder PASS with counts + log path (independent QC)
 - [ ] Independent reviewer (maker never self-QC); proof rung stated, NOT RUN named
 
 ### 8.2 Hot-loop review

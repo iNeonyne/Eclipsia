@@ -1,10 +1,10 @@
 # 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
+**Gate ownership:** owner = 59 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (worldbuilding
 theory/methods · reference-game lore systems · Eclipsia canon grounding),
 synthesised by one writer. Direction: Eclipsia is a **3D isometric,
@@ -15,7 +15,7 @@ is story/design truth, the master directive is process authority,
 Neonyne's latest direction wins over both. **This Playbook invents no
 canon** — it is the system for generating, governing, rationing and
 auditing lore inside canon. Excluded, never researched here:
-localization, accessibility, marketing, monetization.
+localization, marketing, monetization (accessibility is IN SCOPE).
 
 **Labels:** `[Canon]` locked in gdd-canon/BOUNDARIES · `[Sourced]`
 supported by a cited source in §18 · `[Proposal]` Eclipsia
@@ -182,7 +182,7 @@ Full audit trail: canon §§ cited.
   character/dialogue/codex may reference respawning.
 - **Colour law** `[Canon, owner 30]`: white = crystal/sanctuary/
   Elyra only; purple = corruption + scarf; red = danger/eyes/gems/
-  small heraldic cross; navy = West banner field. Summarise +
+  small heraldic cross; dark `#14101C` = West banner field. Summarise +
   link 30, never re-table.
 
 **Known stale/inconsistent canon wording** (flag, don't copy):
@@ -609,7 +609,7 @@ via `find_playbook.py` route; checklists below become ticket items.
 Ring 1 shown — Alba's Seraphine practice (visible rite, §8),
 notice board (church notice, missing post, salvage rules, torn
 pamphlet = West politics in 6 texts), war graves + salvage
-economy, navy banner/small red cross heraldry, sanctuary old and
+economy, dark `#14101C` banner/small red cross heraldry, sanctuary old and
 safe, corruption absent from plaza, first sighting outside village
 gradient. Ring 2 implied — Aldenmere ruin, Exodus blame myth
 (West version, believed, false), church disagreement about Elyra.

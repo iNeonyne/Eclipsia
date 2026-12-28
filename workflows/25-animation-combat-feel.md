@@ -1,41 +1,8 @@
 # 25 — Animation + Combat Feel / Game-Feel Juice (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**
-> (locked ortho camera, not free-orbit), Blazium 0.9.149 (Godot 4.x line) /
-> GDScript, Android mobile-only (no desktop). Elyra fights with **flying white crystal shards
-> that visibly assemble** into **Dual Blades / Sword / Scythe** (never solid
-> conventional weapons, no hilt, freeze-frame countable-shards test). Each form:
-> 3 skills + an ultimate that enhances the form and damages Elyra herself
-> (never below 1 HP). Dash + soft auto-aim. Chapter 1 first.
->
-> **Locked numbers this file must never break `[Canon]`:** enemy telegraph
-> **floor 0.45 s**; **≤6 enemies alive**; **≤3 simultaneous telegraphs**;
-> **input buffer 200 ms**; boss phases **66% / 33% HP** (workflow 18).
->
-> **How to read numbers:** `[Canon]` = locked, do not tune away.
-> `[Sourced]` = from a cited source in §17. `[Proposal]` = Eclipsia starting
-> value to validate in-engine + on device; never quote it as proven.
-> If this file conflicts with canon / master directive, canon wins — flag it.
->
-> **Companions:** `05-rig-animation.md` (rig/clips), `07-combat-design.md`
-> (when attacks may hurt, tokens, combos), `15-vfx.md` (how effects are built,
-> reserved colours: white/gold = Elyra/sanctuary, purple = corruption/danger),
-> `18-boss-design.md` (phases/arena), `14-audio-music.md`, `08-mobile-performance`.
-> **This file owns:** how combat *feels in time* — anticipation, frame data,
-> hitstop, shake, cancels, buffer behaviour, VFX/audio sync, iso readability
-> of motion. It does not own damage numbers, VFX construction, or boss kits.
->
-> **Known conflict to reconcile (integrator):** workflow 07 §2.7/§5 lists a
-> 150 ms attack / 100 ms dash buffer as a tuning start. The locked buffer is
-> **200 ms `[Canon]`** — 07 should be updated to match; until then this file
-> and canon govern. Do not silently implement 100/150 ms.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: animation/combat feel for 2D sprite cast. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. The one asymmetry that runs everything
 
@@ -154,9 +121,9 @@ Rules that keep the table honest:
   solid weapon silhouette. This is a feel issue too: the *assembly* is
   Elyra's anticipation language, replacing a conventional wind-up.
 
-## 4. Anticipation + animation craft (3D iso specifics)
+## 4. Anticipation + animation craft (HD-2D sprite iso specifics)
 
-Classic principles, translated for small-on-screen 3D:
+Classic principles, translated for 256×384 2D sprites (8-dir guaranteed/16 stretch) in the 3D town:
 
 - **Counter-movement first (enemies + heavy player moves):** anticipation
   goes opposite the strike — pull back before lunging, coil before sweeping.
@@ -170,15 +137,15 @@ Classic principles, translated for small-on-screen 3D:
   here), ease into recovery with overshoot past neutral, then settle.
   Linear interpolation through a swing = weightless, however good the model.
 - **Power chain:** hips → torso → shoulder → arm → shard tip, each lagging
-  ~1 frame (at 60 fps) behind the previous `[Sourced pattern]`. In 3D this
-  is keyframed offset, not simulation. Shards lag *most* — they are flying
+  ~1 frame (at 60 fps) behind the previous `[Sourced pattern]`. In sprite animation this
+  is per-direction frame offset / part-layer lag, not simulation. Shards lag *most* — they are flying
   crystals, their slight delay behind the hand sells both weight and magic.
 - **Follow-through + secondary motion:** cloak, scarf, hair, and loose
   shards continue 2–4 frames after the body stops, overshoot, settle with
   diminishing amplitude `[Sourced]`. Elyra's tattered cloak is her biggest
   readability asset in motion — it must trail *opposite* dash/attack
   direction so direction reads from silhouette alone.
-- **Squash & stretch: pose, not jelly.** In 3D, do not scale Elyra's mesh
+- **Squash & stretch: pose, not jelly.** Do not scale Elyra's sprite
   like a cartoon (breaks the dark-fantasy tone and the shard silhouette).
   Get compression from pose: crouch depth, shoulder drop, root height
   ±3–6% `[Proposal]` on land/impact, stretch from full extension at strike
@@ -339,7 +306,7 @@ locked `[Sourced]`:
   shown by blink/tint, movement free. Pick in 07 config; this file only
   requires it be *visible* — invisible mercy reads as enemy misses.
 
-## 9. Telegraphs: spending the 0.45 s floor well
+## 9. Telegraphs: spending the 0.45 s floor well (RED telegraphs; purple is corruption/scarf only, never a telegraph)
 
 Floor 0.45 s `[Canon]` is a *minimum for the fastest, lightest* enemy hit,
 not a default. Scale with punishment + reposition demand `[Sourced]`:

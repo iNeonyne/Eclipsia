@@ -1,30 +1,7 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence/tool status: BOUNDARIES.
 
 > Workflow reference for the agent(s) who design the game and shape its
 > roadmap. Research synthesis of big-studio design practice, scaled to
@@ -33,21 +10,9 @@
 > modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
 > AI agents.
 >
-> **Authority note — read first.** Canon/story truth
-> (`../../story/gdd-canon.md`) and the master directive
-> (`../../studio/OPERATING-CONTRACT.md`, canon
-> §35) win on conflict with this file. Live conflict: master directive §2
-> says pure 2D isometric pixel art, "do not convert the game to 3D"; this
-> workflow library records a later 2026-12-27 pivot to 3D isometric +
-> Blender. Design work must flag which assumption each spec depends on,
-> and the pivot must be reconciled in canon/master/roadmap by Neonyne's
-> explicit decision before production-scale design (content counts,
-> budgets, chapter scope) is locked on either basis. Writers/continuity
-> may revise canon/story within the dark-fantasy vision, recording changes
-> in canon/docs and reporting in the digest; identity/publish/spend gates
-> are unchanged.
+> **Authority:** canon + studio contract win on conflict; 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
 >
-> Companion files: `01-coordinator-producer.md` (delivery partner),
+> Related files: `01-coordinator-producer.md` (delivery partner),
 > `../09-game-design-studio-process.md` (GDD/preproduction depth),
 > `../10-roadmap-studio-process.md` (milestone/estimation depth),
 > `../eclipsia-roadmap-draft.md` (P0–P6 draft), `../06-level-town-design.md`,
@@ -155,10 +120,10 @@ at preproduction.
 
 | Input | Source | What design extracts |
 |---|---|---|
-| Canon + master directive | `gdd-canon.md` (incl. §30 open world, §32 shard law), master §3/§6/§7 | Locked fantasy, forms/skills, world structure, non-negotiables |
+| Canon + studio contract | `gdd-canon.md` (incl. §30 open world, §32 shard law), studio contract | Locked fantasy, forms/skills, world structure, non-negotiables |
 | Director direction & verdicts | Neonyne | Identity, taste, what felt wrong/right; latest word wins |
-| Story outline & cast | Handoff docs 01/02, writers | Chapter beats, character arcs, dialogue authorisation scope (Ch1 yes; later chapters ask) |
-| Roadmap/acceptance + caps | Handoff doc 06 | Content budgets, POI caps, Gate 1A, cut triggers |
+| Story outline & cast | Canon/story docs, writers (role 02) | Chapter beats, character arcs, dialogue authorisation scope (Ch1 yes; later chapters ask) |
+| Roadmap/acceptance + caps | `../../studio/03-ROADMAP-P0-P1.md` | Content budgets, POI caps, Gate 1A, cut triggers |
 | Reference games (≥3 for substantial work) | Research | Transferable techniques + explicit take/leave; never copy assets/expression |
 | Prototype/playtest evidence | Fresh testers, captures, metrics | Behaviour: stuck points, deaths, quit points, emergent play |
 | Technical constraints & budgets | Engineering/perf role | Camera, input, FPS tiers, poly/texture/draw-call/light budgets, streaming limits |
@@ -484,7 +449,7 @@ Owner:             Dependencies in/out:
   (Sword/Scythe full sets P2→P3) → only by Neonyne decision: quality bar,
   a whole form, a whole Ch1 area, boss, platform. Never cut telegraph
   readability, playtest/QC, device proof, save integrity.
-- **Reference set** (master directive): Children of Morta (iso atmosphere/
+- **Reference set** (studio contract): Children of Morta (iso atmosphere/
   readability), CrossCode (world/puzzles), Hyper Light Drifter (visual
   language/combat), Unsighted (structure/encounters), Eastward (detailed
   settlements), Tunic (connectivity/secrets), Death's Door (pacing/
@@ -534,6 +499,35 @@ replace with measured Eclipsia data.
   https://neuralprojectinstitute.com/project-management/industries/game-development-project-management/
 - Scope/cut discipline (synthesis, heuristics only):
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
-- Internal canon/process (govern on conflict): master directive, canon,
-  handoff doc 06 paths in the header; sibling workflow files 06/07/09/10
+- Internal canon/process (govern on conflict): studio contract, canon,
+  sibling workflow files 06/07/09/10
   and `eclipsia-roadmap-draft.md` in `../`.
+
+## Writer / Narrative ownership (role 02 — no separate writer role)
+
+Role 02 is the accountable owner for writing/narrative delivery; role 13
+owns canon/continuity records, role 09 owns dialogue UI presentation,
+role 05 owns 2D portraits. Topic files own craft rules (13 writing
+system, 59 lore, 62–66 structure/arcs/scene/branching/state, 64 line
+craft, 67 portraits); this section owns RACI/handoffs only.
+
+- **Owns:** narrative structure and chapter beats; quest/dialogue
+  authorisation scope (Chapter 1 dialogue authorised; later chapters
+  need Neonyne go); writer briefs (voice, word budgets, knowledge
+  tiers, choice classes); naming; journal/codex content; foreshadowing
+  plant/payoff ledger handoff to role 13.
+- **Decides (A):** scene/quest structure within canon; dialogue system
+  requirements handed to gameplay (04) and UI (09). Canon/identity
+  changes stay Neonyne-gated; writers may revise canon/story within the
+  dark-fantasy vision, recorded in canon/docs + digest.
+- **Handoffs:** → 13 continuity check before text locks; → 09 text
+  surfaces (2D portraits, text-only dialogue, no voice acting);
+  → 04/16 narrative-state flags and reachability proof (topic 66);
+  → 10 audio cues for dialogue/stingers. Cooking Ch1, healing
+  sanctuary+draughts, and shard law are canon inputs, not writer
+  inventions.
+- **Gate:** text is done when continuity (13) passes, flags are
+  reachable in-engine, and strings fit the 09 UI at accessibility text
+  scales — prose quality alone is not a PASS. Code/state claims get
+  independent code QC (11); look/identity verdicts are Neonyne's.
+

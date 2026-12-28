@@ -1,34 +1,7 @@
 # 107 — Map Discovery & Fog of War
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): what the map knows — revealed areas,
-> landmark discovery, marker memory, fast-travel knowledge.
-> 46 map UX/markers, 21 world/gating, 80 secrets, 95 sanctuary
-> travel. Scout gap 2026-12-28: "fog of war/map fog" in
-> 0 files. [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: what the map knows (reveal/discovery/knowledge state) ONLY. Map UX, markers, fast-travel UI = 46 (pointer, not duplicated here). Neighbours: 21 gating, 80 secrets, 95 sanctuary. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] The map remembers where Elyra has been, not where
@@ -42,9 +15,9 @@ of unexplored percentages.
 - Fog hides geography, never safety information already earned:
   visited sanctuaries stay known and travel-eligible (95/46);
   unvisited sanctuary shows only after discovery.
-- Marker memory: player-placed markers persist (46); authored
-  objective markers follow marker-mode law (Full/Direction/Off)
-  and never reveal fog by themselves.
+- Markers/fast-travel UI/marker modes = 46 (pointer only).
+  107 supplies only the knowledge state 46 renders; authored
+  objective markers never reveal fog by themselves.
 - Early-visit law holds [Canon §36]: seeing a later area sets
   only early-seen flags; map reveal does not unlock its story,
   hosts, or fast travel (East pass closed till Ch10).
@@ -61,6 +34,4 @@ rehydrate of revealed set (20) · early-visit audit · marker-
 mode interaction test.
 
 ## 4. Gates (NOT RUN)
-MF1 reveal=presence only · MF2 sanctuary knowledge correct ·
-MF3 no fog completion % · MF4 early-visit no story unlock ·
-MF5 spoiler names hidden · MF6 save round-trip.
+MF1 reveal = presence/sight-line only; objective markers never reveal fog (46 interaction test) · MF2 early-visit sets no story/host/fast-travel unlock; unrevealed names hidden · MF3 revealed set + sanctuary knowledge round-trip save/load. Owner: 107 maker, independent code QC. NOT RUN.

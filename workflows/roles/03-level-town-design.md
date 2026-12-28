@@ -1,34 +1,11 @@
 # Role 03 — Level / Town Design (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 69, 72, 73, 75, 79, 80, 85, 87, 89–91, 95, 97, 99, 102, 107, 111.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: level/town layout and playable space; coverage 69, 72, 73, 75, 79, 80, 85, 87, 89–91, 95, 97, 99, 102, 107, 111. Precedence/tool status: BOUNDARIES.
 
 > **Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
 > Blazium/Godot, Blender-authored assets, mobile-first, built by an agent team.
-> **Companion workflows:** `../06-level-town-design.md` (craft detail),
+> **Topic workflows:** `../06-level-town-design.md` (craft detail),
 > `../01-godot-3d-isometric.md` (camera/engine), `../07-combat-design.md`
 > (encounters), `04-gameplay-combat.md` (this folder, the sister role).
 > **Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
@@ -36,7 +13,7 @@
 > present (S)/(T) as canon. Locked here: telegraph floor **0.45 s**, **≤6
 > enemies alive / ≤3 simultaneous telegraphs**, boss phases **66% / 33% HP**,
 > shard forms **Dual Blades / Sword / Scythe**, each **3 skills + 1 ultimate**
-> (L, master directive / workflow 07).
+> (L, studio contract / workflow 07).
 > **Maker ≠ QC.** The agent who builds a level never passes its own gate.
 > Independent QC, integrator, and Neonyne gates (publish / canon-identity /
 > device verdict) sit outside this role.
@@ -138,12 +115,12 @@ report; never bury it in geometry.
 | Chapter/area brief: story beats, entry/exit, target duration | Planner / writers | Node list of beats, not prose only |
 | Player verbs on entry vs. exit (dash? which shard forms/skills unlocked?) | Gameplay/combat (04) | Verb list + metrics block values |
 | Metrics block: run speed, accel/turn, dash distance/duration/cooldown, capsule, step height, interact radius | 04 | Measured numbers, versioned; a walkable metrics room scene |
-| Camera rig: orthographic size, pitch/yaw, visible ground footprint | Engine/camera owner | Locked rig; example starting point pitch −30°, yaw 45°, size 10 [superseded example — current ortho ~9 m]; −35.264° = true iso, 26.57° is screen slope not pitch; A/B lock owed (50 §2) |
+| Camera rig: orthographic size, pitch/yaw, visible ground footprint | Engine/camera owner | Locked rig: pitch **−35.264°**, yaw 45°, ortho ~9 m; 26.57° is screen slope, never a camera pitch |
 | Enemy roster + telegraph shapes/radii per archetype | 04 | AttackData radii; ≤6/≤3 caps (L) |
 | Cast/NPC list with homes, jobs, relationships | Writers | Per-NPC function + routine intent |
 | Art direction: district palettes, heraldry, danger language, asset kit list | Art lead / prop role | Visual-language table (what colour/shape means what) |
 | Performance budget: target device, frame budget, draw-call/instancing limits | Perf/release role | Numbers, not "make it fast" |
-| Canon constraints | `gdd-canon.md` / master directive | e.g. corruption never in Briarford plaza; white crystal = Elyra/sanctuary only |
+| Canon constraints | `gdd-canon.md` / studio contract | e.g. corruption never in Briarford plaza; white crystal = Elyra/sanctuary only |
 
 **Input quality gate:** if verbs/metrics/camera are unlocked, this role
 delivers brief + graph + beat sheet only, and labels any greybox
@@ -419,7 +396,7 @@ east edge — safety and threat readable from one screen.
 ### District / node plan
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
-| Plaza | Central node, meeting place, quest crossings | Well + banner poles; navy banners, small red cross (heraldry) | Market stalls, notice board, NPC crossings, festival state |
+| Plaza | Central node, meeting place, quest crossings | Well + banner poles; white banners, small red cross (heraldry) | Market stalls, notice board, NPC crossings, festival state |
 | Shrine terrace | Primary landmark, sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance staging |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows vs. organic streets; press/barrels | Pickers' routines, side quest, hidden-path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion/sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
@@ -466,7 +443,7 @@ Elyra/sanctuary only, never generic decoration.
 ### Briarford-specific checks
 - [ ] From ford arrival the shrine is visible; from shrine, plaza + orchard +
       east edge all identifiable.
-- [ ] Navy/red-cross heraldry consistent on banners, gate, warden post;
+- [ ] White/red-cross heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
 - [ ] Orchard canopy never occludes player/telegraphs (height/fade test).
 - [ ] Ford reads crossable (shallows, stones, ruts); gating state visible

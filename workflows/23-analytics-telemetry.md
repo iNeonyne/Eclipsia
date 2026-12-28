@@ -1,31 +1,8 @@
 # 23 — Analytics, Telemetry, Privacy & Playtest Metrics
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project lock:** Eclipsia — story-driven dark-fantasy isometric action RPG,
-> Blazium 0.9.149 (Godot 4 line) / GDScript, Android mobile-only (no desktop), Chapter 1 first.
-> The brief for this file says **3D isometric**; the master directive's art lock
-> governs rendering, and nothing in this workflow depends on 2D vs 3D.
->
-> **Business-model assumption `[assumption]`:** premium / paid-up-front, **no ads,
-> no IAP, no battle pass, no account** unless Neonyne explicitly changes it.
-> Therefore there are no ad, attribution, store-funnel, ARPDAU, or whale metrics
-> in the default plan. If monetisation changes, this file must be revised before
-> any SDK is added — that is a spend/publish/identity-adjacent gate, not a
-> telemetry detail.
->
-> **How to read labels:** `[Sourced]` = supported by a source listed at the end.
-> `[Proposal]` = a starting choice/budget to validate, not a web fact
-> and not canon. `[assumption]` = stated in the brief or inferred and flagged.
-> Vendor prices/limits are as reported in Dec 2026 sources and **must be
-> re-checked before any signup**; this research did **no signup and no spend**.
->
-> **Authority note:** workflow proposal only. Canon + master directive win on
-> conflict. Publishing, sending builds to testers, spending, signing up for a
-> vendor, and collecting real player data each need the relevant Neonyne gate.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: analytics events/metrics only; privacy programme = 38, Play declaration = 35. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -146,7 +123,7 @@ forever `[Sourced]`. Godot ships no analytics service of its own `[Sourced]`.
 - Never retry during gameplay-critical moments in a way that competes for
   bandwidth/CPU with streaming; telemetry yields to the game, always.
 - On consent withdrawal: stop collection immediately, delete the local queue
-  and install ID, and (remote) send/queue a deletion request per §8.
+  and install ID, and (remote) send/queue a deletion request per 38.
 
 ### 3.3 Performance budget `[Eclipsia proposal — validate on device]`
 
@@ -457,104 +434,16 @@ traffic, most A/B tests will be underpowered for months, so prefer sequential
 before/after reads with version segmentation and qualitative confirmation, and
 say so honestly in reports `[Proposal]`.
 
-## 8. Privacy, consent & player rights
+## 8. Privacy — pointer (owner: 38)
 
-> **Not legal advice.** Rules differ by country and change; the summary below is
-> for design decisions and for asking the right questions. A commercial release
-> needs a proper privacy review for the actual launch regions, entity, and
-> vendor setup `[Sourced guidance]`.
-
-### 8.1 The legal shape (EU/UK/US, design-level)
-
-- **Pseudonymous ≠ anonymous.** A random install ID tied to one device's
-  gameplay history is personal data under GDPR; per-player event logs are
-  rarely anonymous `[Sourced]`. Design as if data-protection law applies,
-  because it does.
-- **Two separate questions in Europe:** (1) GDPR lawful basis for processing
-  (consent Art. 6(1)(a) or legitimate interests Art. 6(1)(f) with a documented
-  balancing test + right to object); (2) ePrivacy Art. 5(3) consent for
-  *storing/reading information on the device* (the analytics ID), unless
-  strictly necessary for a service the player requested — saving progress
-  usually fits, an analytics-only ID usually doesn't `[Sourced]`. This is why
-  many EU studios ask consent anyway.
-- **UK divergence:** UK PECR now has a narrow statistical-purposes exception
-  (in force Feb 2026 per sources): collecting statistics about service use to
-  improve it, with clear information and an easy, free opt-out; it does not
-  cover advertising/secondary uses `[Sourced]`. Do not build one flow that
-  assumes the UK exception covers the EU.
-- **France/CNIL-style exemptions** for audience measurement exist under strict
-  conditions (own use, anonymous statistics only, retention limits) `[Sourced]`
-  — too narrow and jurisdiction-specific to be Eclipsia's default design.
-- **Children:** COPPA (US) covers services directed to under-13s or with actual
-  knowledge of collecting from them; persistent identifiers are personal
-  information, with a narrow internal-operations exception (analytics solely
-  for internal operations, no profiling/contact) and otherwise verifiable
-  parental consent `[Sourced]`. Eclipsia is dark fantasy — set the age rating
-  honestly, do not market to children, never ask age in-game to "check"
-  (that creates data + actual-knowledge problems), and keep analytics
-  minimised/opt-in so the residual risk stays low. GDPR child-consent ages
-  (13–16 by member state) and the UK Children's Code point the same way:
-  default-off, no profiling, no dark patterns `[Sourced]`.
-- **US state laws (e.g. California):** with no sale/sharing, no ads, and opt-in
-  analytics, exposure is small; still honour access/deletion requests and a
-  "do not sell/share" statement that is simply true `[Proposal]`.
-- **GDPR principles as engineering requirements:** purpose limitation, data
-  minimisation, storage limitation, security, accountability `[Sourced]`.
-  Each maps to a concrete feature below — if a principle has no feature, the
-  design is unfinished.
-
-### 8.2 Consent UX `[Proposal]`
-
-- **When:** after first launch reaches a calm moment (title screen), before any
-  remote collection or ID creation. Never mid-dialogue/combat. Declining must
-  not block, delay, or degrade the game in any way.
-- **Copy (plain words, localised):** what is collected (gameplay events like
-  quest progress, deaths, performance summaries), why (find confusing/hard/
-  broken parts), what is **never** collected (name, location, ads ID, save
-  files), who receives it (named vendor or "only us"), retention period, and
-  how to change/delete. Link the full privacy notice. No pre-ticked box, no
-  "Accept" bigger/brighter than "No thanks", no repeated nagging (re-ask at
-  most on a major version with materially changed collection, with fresh
-  consent for the change).
-- **Granularity:** two toggles — (1) gameplay analytics, (2) crash/performance
-  reports. Both default off in EU/UK flow; a single global default-off flow is
-  simpler and safer than geo-detecting players (geo-detection itself processes
-  location/IP). `[Eclipsia proposal: one global opt-in flow.]`
-- **Settings parity:** Settings → Privacy shows current state, both toggles,
-  "Delete my analytics data" (local queue + ID erased immediately; remote
-  deletion requested and confirmed), and "Export my analytics data" (the local
-  JSONL / a request route). Withdrawing must be as easy as giving `[Sourced]`.
-- **Proof:** store consent state + version + timestamp locally; send
-  `consent_version` in the envelope. Declines are counted in aggregate only
-  (a counter with no ID) so consent rate (§6.3) is measurable without tracking
-  decliners.
-- **Playtest consent** is separate, explicit, and per-round (§7.1) — a tester
-  agreeing to share a log file is not consent to remote analytics.
-
-### 8.3 Retention, rights, security `[Proposal]`
-
-| Data | Retention proposal | Notes |
-|---|---|---|
-| Raw remote events | 13 months max, then delete or irreversibly aggregate | Aligns with common tracker-lifetime guidance `[Sourced]`; shorter (6 mo) if beta-only |
-| Aggregates (funnels by version) | Indefinite | No IDs, small-cell suppression (hide groups <10 players) |
-| Crash reports | 90 days | Stack traces + device model; delete symbols mapping separately |
-| Playtest logs/notes | Delete after round report + fixes verified, ≤6 months | Tester codes, not names, in stored notes |
-| Consent records | Life of install + proof period | Minimal: state, version, timestamp |
-
-- **Rights handling:** access/export, deletion, objection/withdrawal via
-  in-game controls (§8.2) plus a contact route in the privacy notice. With no
-  accounts, the install ID shown in Settings → Privacy is the lookup key the
-  player can quote. Deletion must propagate to the vendor (contractual DPA
-  requirement, §9) and be verifiable.
-- **Security:** HTTPS/TLS only, no secrets in the client (publishable/write-only
-  keys only; a shipped key must be unable to read data `[Sourced pattern]`),
-  least-privilege dashboard access, 2FA on vendor accounts, no player data in
-  chat/docs/screenshots. Event payloads are untrusted input server-side:
-  validate schema, cap sizes, rate-limit per install ID.
-- **Privacy notice contents:** controller identity + contact, purposes + lawful
-  basis, data categories (mirror §5), recipients/processors + countries,
-  retention, rights + how to exercise them, children statement, changes log.
-  One notice, versioned, linked in-game and on store pages.
+Privacy programme, consent bar, retention, rights and security are
+owned by `38-security-privacy.md` (§5 analytics bar, §7 alignment).
+This file owns only the analytics consequence: **default = no remote
+collection**; local/playtest metrics only until 38's bar is met and
+the user approves. Any event added here must pass 38 §5 before it
+ships; consent UX copy is reviewed against 38, not re-derived here.
+Gate owner: 38 for privacy PASS/FAIL; 23 for event-schema PASS/FAIL;
+evidence: event registry diff + 38 checklist, NOT RUN until recorded.
 
 ## 9. Vendor & build-vs-buy evaluation (no signup, no spend)
 
@@ -599,38 +488,18 @@ regardless of dashboards.
 ### 9.3 Crash pipeline is separate
 
 Gameplay analytics and crash reporting have different data (stack traces,
-device model, OS build), different consent toggle (§8.2), and possibly
+device model, OS build), different consent toggle (38 §5), and possibly
 different vendors. Never put stack traces in gameplay events; never put
 quest/dialogue history in crash breadcrumbs beyond area/build context.
 Symbol/debug-file upload is part of the release checklist if Sentry-class
 tooling is adopted; without symbols, native stacks are near-useless `[Sourced]`.
 
-## 10. Store & platform declarations
+## 10. Store declarations — pointer (owner: 35)
 
-- **Google Play Data safety:** every published app completes it, including
-  closed/open/production tracks and apps collecting nothing (privacy policy
-  link still required); internal-testing-only is exempt `[Sourced]`.
-  "Collected" = data transmitted off device, including by SDKs; on-device-only
-  processing is not collection `[Sourced]`. Local-only telemetry therefore
-  declares no collection — one more reason it is the Ch1 default. If remote
-  opt-in ships: declare app interactions + device/other IDs (the install ID)
-  for analytics, crash logs/diagnostics if crash reporting ships, encryption
-  in transit, deletion route, optional (not required) collection `[Sourced
-  categories]`. The form must cover all versions/countries/ages and match the
-  privacy notice; SDK behaviour is the developer's responsibility `[Sourced]`.
-- **Apple (only if iOS/macOS store release happens):** App Privacy labels
-  (data linked/not linked to identity, purposes incl. analytics), privacy
-  manifests for SDKs, and ATT permission **only** if tracking as Apple defines
-  it (linking with other companies' data for ads/measurement, or data-broker
-  sharing) `[Sourced]`. Eclipsia's opt-in first-party analytics with no ads
-  should not need ATT — do not show the prompt "just in case", and ensure no
-  SDK triggers it.
-- **Steam/desktop [superseded — mobile-only Android, dead scope]:** disclose telemetry in the store description + privacy
-  notice; Steam achievement stats are a free, aggregate cross-check on
-  completion funnels if achievements mirror chapter milestones (mind spoilers
-  in achievement names) `[Proposal]`.
-- **Age ratings:** answer content/data questionnaires consistently with §8;
-  "collects no data" claims must remain literally true for the shipped build.
+Play Data safety / declarations are owned by
+`35-release-google-play.md` §7, aligned to 38's single truth. This
+file supplies only the event/data inventory 35 declares from; never
+maintain a second declaration table here.
 
 ## 11. Analysis cadence & reporting
 
@@ -737,7 +606,7 @@ touch dodge-window review, re-measure next build; do not touch boss HP yet.
 |---|---|---|
 | 1 | Confirm premium/no-ads/no-IAP/no-account assumption, or revise this file | Neonyne |
 | 2 | Launch regions + legal entity → privacy review scope (EU representative question if targeting EU from outside `[Sourced]`) | Neonyne + adviser |
-| 3 | Age rating target (dark fantasy) → children-privacy posture (§8.1) | Neonyne / design |
+| 3 | Age rating target (dark fantasy) → children-privacy posture (38) | Neonyne / design |
 | 4 | Blazium 0.9.149: HTTPRequest, UUID, thermal/memory APIs, SDK compatibility — verify in-engine, Godot docs may drift | Engineering spike (G0) |
 | 5 | Chapter 1 quest-stage registry IDs finalised so F2 steps are stable | Design (workflows 13/19/20) |
 | 6 | Device-tier definitions for perf segmentation | Workflow 08 |

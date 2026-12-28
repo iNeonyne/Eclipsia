@@ -1,34 +1,10 @@
 # 50 — Isometric Game Design
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. The one-sentence contract; 2. Terminology correction — read before touching any camera; 3. History in one page — why iso keeps returning; 4. Reference teardown — adopt / adapt / reject; 5. Camera contract — lock before asset production; 6. Movement, aim, and the depth ambiguity; 7. Level grammar for a locked iso camera; 8. Arenas and encounter space; 9. Telegraphs, AoE, projectiles, feedback; 10. Mobile iso: scale, thumbs, value, texels. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 50 — Isometric Game Design. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric,
-> orthographic, locked camera**, Blazium/Godot, Blender models with
-> pixel-style textures, **mobile-only Android, no desktop**, Elyra
-> crystal-shard combat (Dual Blades / Sword / Scythe, dash, soft auto-aim),
-> Briarford town in Chapter 1. Canon and the master directive win on any
-> conflict with this file; flag the conflict instead of silently following it.
->
-> **Labels:** `[Sourced]` = supported by a cited source. `[derived]` =
-> geometry/math consequence. `[Proposal]` = Eclipsia starting rule or number
-> to validate in greybox / on device — never quote it to Neonyne as proven.
-> Several iso-specific web sources are practitioner guides, not studies;
-> their numeric bands are hypotheses until Eclipsia playtests confirm them.
->
-> **Scope of this playbook:** the *design* of isometric play — what the view
-> gives/takes, projection choice, camera contract, movement/aim feel, level
-> and arena grammar, height, occlusion, secrets, mobile readability, art
-> value rules, pitfalls, and QC gates. Engine implementation lives in
-> `01-godot-3d-isometric.md` + `28-engine-blazium-godot-deep.md`; town layout
-> in `06`/`21`; interiors in `43`; combat numbers in `07`/`48`; touch layout
-> in `29`; art bible in `30`. This file is the spatial contract that binds
-> them: **camera ↔ ground plane ↔ height ↔ combat readability**.
-
+**Gate ownership:** owner = 50 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 ## 1. The one-sentence contract
@@ -86,8 +62,7 @@ right, because this exact confusion was already in Playbook 01 (fixed
 - `[Sourced]` Why 2:1 existed: a 30° line steps irregularly on square pixels;
   2:1 steps exactly 2px across / 1px down, giving clean 64×32 tiles.
 - `[Proposal]` **Key consequence for Eclipsia:** with real 3D geometry, the
-  pixel-tile reason for 2:1 largely evaporates. Choose pitch for character
-  readability, combat readability, occlusion, and phone framing — not 1990s
+  pixel-tile reason for 2:1 largely evaporates. Pitch is recorded −35.264° (below); vocabulary only:
   inheritance. 2:1 still matters only if billboard sprites / diamond ground
   art / texel snapping depend on it.
 
@@ -120,12 +95,7 @@ right, because this exact confusion was already in Playbook 01 (fixed
   identical world ranges look different by direction. `[Proposal]` Not for
   Eclipsia's main combat camera; symmetry is a gameplay feature in a fast
   shard ARPG. A small authored yaw offset for a cutscene vista is safer.
-- `[Proposal]` **Decision procedure, not a coin flip:** A/B **−30° vs
-  −35.264°** in one town screen + one combat arena + one boss-telegraph
-  scene, same ortho size, on a phone. Judge Elyra identity, foot placement,
-  north-movement feel, occlusion strip, façade-vs-roof emphasis. A custom
-  −33° is legitimate in pure 3D only if nothing depends on either ratio —
-  record it as deliberate custom dimetric. **Open decision until that test.**
+- **Decision RECORDED (2026-12-28): pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m. CLOSED** — no A/B, no custom −33°, no per-area variant. Material above is vocabulary/history.
 
 ### Orthographic vs perspective
 
@@ -262,7 +232,7 @@ translated to soft-aim touch.
 doors, roofs, shadows, and character proportions. Record the contract in the
 area ticket; every asset obeys it. Implementation: `01` §2.
 
-**Contract fields:** projection (ortho) · yaw 45° · pitch (−30° vs −35.264°,
+**Contract fields:** projection (ortho) · yaw 45° · pitch −35.264° (RECORDED,
 §2 test) · ortho `size` in metres per zoom state · reference aspect ·
 Elyra screen anchor · look-ahead/deadzone · occlusion policy · behaviour at
 each aspect ratio · near/far.
@@ -560,7 +530,7 @@ node / open shortcut; no long blind backtrack; no required story items in
 optional secrets. Ability-gated secrets shown early (cracked crystal seal,
 high ledge + reward, too-wide gap, consistent corruption barrier) so the
 player remembers "return here", not "decoration". One cue family: small
-navy/gold glyph = secret/route near (white crystal stays Elyra/sanctuary only, canon); corrupted
+dark `#14101C`/gold glyph = secret/route near (white crystal stays Elyra/sanctuary only, canon); corrupted
 glyph = danger; teach once in Ch1, reuse forever.
 
 ---
@@ -682,7 +652,7 @@ enemy projectiles differ from shards by shape/motion/sound/shadow, not
 colour alone. Form-switch = distinct silhouette + sound + floor-ring shape
 per form, not colour alone.
 - `[Sourced]` Flat AoE projectors clip on ramps/stairs/uneven terrain; Godot
-  Decal projects in an AABB (Mobile/Forward+, not Compatibility) and suits
+  Decal needs Mobile/Forward+ — unavailable under locked gl_compatibility; use ground quad/mesh instead. It would suit
   blob shadows. `[Proposal]` World-space decal/mesh conforming to target
   floor, cull layers so telegraphs don't paint characters/roofs/props. AoE
   crossing a height edge: clip visibly at edge + damage that band only, or
@@ -748,8 +718,8 @@ contact via shadow/dirt ring/worn patch/grass exclusion/base trim. A cluster
 answers one question (who works here / what happened / where people gather /
 what's dangerous / what changed) or it's noise. Story state changes layout
 and routes (shutters, torn banners, barricade, offerings), not only dialogue.
-Reserved language: danger colour = telegraph/damage only; crystal/white glow
-= Elyra/sanctuary only per canon (major interactables use gold/navy, not white); navy/red = Briarford civic
+Reserved language: **RED = telegraph/damage only**; crystal/white glow
+= Elyra/sanctuary only per canon (major interactables use gold/dark `#14101C`, not white); dark `#14101C`/red = Briarford civic
 identity; background never borrows enemy/telegraph saturation+value.
 `[Sourced]` Diablo IV VFX philosophy weighs player skills, telegraphs,
 traps, damage areas, character states together across areas/lighting.
@@ -1008,7 +978,7 @@ readability — pair with captures + tasks.
 | Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
-- **ISO-1 Camera contract:** pitch A/B (−30° vs −35.264°) same scene/size/
+- **ISO-1 Camera contract:** pitch −35.264°/yaw 45°/ortho ~9 m verified in scene; same scene/size/
   encounter on phone, verdict recorded; contract fields (§5) written in
   ticket; reference captures at 16:9 / 19.5:9 / 20:9 / 21:9, cutout both
   sides, HUD in live insets. NOT RUN until device test exists.
@@ -1053,29 +1023,14 @@ still image never proves readability.
 
 ---
 
-## 14. Open decisions (record, don't bury in prose)
+## 14. Decisions (recorded / open)
 
-1. Pitch −30° (2:1) vs −35.264° (true iso) — §2 A/B verdict. *(Supersedes
-   the old "−30° vs −26.57°" wording, which was geometrically wrong.)*
-2. Default ortho `size` (metres) + zoom-state sizes; Elyra % band final
-   (10–14% vs 12–18% test range).
-3. Narrowest supported aspect; tablet support yes/no; aspect-cap policy.
-4. Any player-controlled zoom; range/steps.
-5. Combat across height bands: aim/telegraph rule exact wording.
-6. Max simultaneous major telegraphs at 6 enemies (canon cap 3 to confirm
-   in mobile test); Ch1 active-attacker start count.
-7. Dash across gaps/drops/ford water/height edges — allowed where, taught how.
-8. Cover heights blocking shards/projectiles; destructible policy.
-9. South-wall height limit + fade rules per biome/interior; x-ray scope
-   (Elyra only / + active enemies / all NPCs).
-10. Interior count in Briarford; any indoor combat (`43`).
-11. Secret marker policy (exact / vague area / none) with `46`.
-12. Telegraph colour/pattern language + non-hue alternatives with `15`/`07`.
-13. Arena lock language (gate/barrier/corruption wall — visible only).
-14. Look-ahead/deadzone/anchor values after phone playtest — no sourced
-    ARPG numbers exist; these come from Eclipsia testing, not citation.
-
----
+1. **Pitch −35.264° vs −30°: RECORDED −35.264° (2026-12-28),
+   yaw 45°, ortho ~9 m, 128 px/m. CLOSED** — not an open
+   decision, no A/B owed. (Supersedes old "−30° vs −26.57°"
+   wording, geometrically wrong: 26.565° is screen slope.)
+2. Remaining open items keep owner + unblock in their sections;
+   gates NOT RUN until run (owner 50 for iso contract).
 
 ## Sources
 
@@ -1161,5 +1116,5 @@ Mobile/art/QC:
 camera/projection, level/combat, mobile/art/QC), single-writer synthesis.
 Candidate status: no independent verifier pass on citations yet, no device
 proof run — gates ISO-1…ISO-10 are NOT RUN until Briarford greybox + phone
-playtest exist. Excluded topics (localization, accessibility, marketing,
+playtest exist. Accessibility IN SCOPE (2026-12-28 lock); see header.
 monetization) not researched per Neonyne direction.*

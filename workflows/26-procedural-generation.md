@@ -1,23 +1,8 @@
 # 26 — Procedural Generation (PCG): Authored World, Generated Dressing
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-Researched 2026-12-27 for Eclipsia: open connected continent, 3D isometric
-action RPG (task direction 2026-12-27; note master directive text still says
-pure 2D — flag, do not silently resolve), Blazium 0.9.149/GDScript,
-Android mobile-only (no desktop), hand-authored ordered main quest, 5 regions, Briarford
-first, no conventional gear. Canon/master + workflows 06/19/20/21 win on
-conflict. Labels: **L** = locked/canon/task direction, **S** = sourced
-general practice, **P** = Eclipsia proposal/budget — validate in greybox,
-headless tests and on device; never quote P as proven.
-
-Cross-refs: 06 level/town, 07 combat, 08 mobile performance, 17 enemy AI,
-19 economy/progression, 20 save/streaming, 21 world/open world.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: procedural generation: authored world, generated dressing. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Verdict in one page
 
@@ -289,7 +274,7 @@ landmark, entrance reveal, NPC routes/services). PCG roles only:
 2. **Building variants**: modular kit (03) assembled by authored plot
    assignment; generator may propose roof/wall/trim/awning combinations
    from culture-legal sets, author approves per building. Consistency law:
-   same culture kit, no random heraldry/colours (canon: navy banner, small
+   same culture kit, no random heraldry/colours (canon: dark #14101C banner, small
    red cross in West; white crystal = Elyra/sanctuary only).
 3. **Ambient life**: crowd/NPC routine variation, animals, smoke, laundry,
    birds — seeded schedules inside authored routes/zones; never block

@@ -9,8 +9,11 @@ Usage:
   python3 workflows/find_playbook.py --write-router            # regenerate ROUTER.md
 
 Output: primary playbook(s) to read first, supporting ones, owning role(s).
-Canon/master directive win on conflict. Excluded topics (localization,
-accessibility, marketing, monetization) are never routed to dedicated research.
+Canon/master directive win on conflict. Locked decisions + tool status:
+workflows/BOUNDARIES.md (single source, 2026-12-28). Excluded topics
+(localization, marketing, monetization) and dead scope (desktop/WASD/
+keyboard/gamepad — mobile-only Android) are fenced, never routed.
+Accessibility is IN SCOPE (baseline, owner role 09). Pixel Snapper BANNED.
 """
 import re, sys
 from pathlib import Path
@@ -24,11 +27,11 @@ ROUTES = [
   "house building prop well stairs cottage workshop shrine stall lamp fence gate banner tree rock model models modelling modeling blender mesh sculpt bevel layers layered construction shell trim dressing decal decals collections modifier stack uv layers vertex color shape keys kitbash professional workflow professional tricks studio pipeline asset pipeline stages review gates high poly low poly bake masks trim sheets",
   ["03-prop-modeling.md", "12-blender-3d-modeling-deep.md"],
   ["41-asset-pipeline-import-validation.md", "04-pixel-textures-3d.md", "30-art-direction-bible.md", "43-interiors-roof-occlusion-transitions.md"],
-  ["roles/06-prop-environment-art.md", "roles/07-texture-material.md"]),
- ("Make / fix Elyra or a character model",
+  ["roles/06-prop-environment-art.md"]),
+ ("Make / fix Elyra sprite / HD-2D cast character (121 contract; 02 = 3D town/props only)",
   "elyra character sprite sprites hd-2d hd2d hero cast npc townsfolk villager design identity card want verb motif voice modular kit clone diversity registry naming model body face hair cloak outfit silhouette proportions human anatomy proportions head units base mesh body variants morph shape keys outfit layering clipping skin hands feet image-to-3d image to 3d prompt making turnaround character sheet concept prompt blender workflow reference study benchmark rough model value masses velvet cloth dress flare hem panels cloak panels hair locks hairstyle fringe bangs side locks bob ponytail braid beard scalp cap solid locks hair cards flyaway ahoge parting hair colour highlight band vroid hair spring hair normal editing semi-realistic anime heroine vroid vrm avatar sample base female male hair sample mtoon springbone godot-vrm licence cc0 template cast archetype volumetric clothing clothes clothing volume flat clothing folds fold geometry ease thickness rim hem cuff collar drape garment sculpt cloth brush layer separation 2d-character-design hd2d-cast bigger-characters eight-direction-sheet turnaround anti-clone cast-matrix proportion-bands mirror-asymmetry design-for-rig damage-state robotic-damage injured-elyra hp-stage portrait-damage",
-  ["02-blender-character.md", "31-character-design.md"],
-  ["12-blender-3d-modeling-deep.md", "05-rig-animation.md", "30-art-direction-bible.md", "41-asset-pipeline-import-validation.md"],
+  ["121-hd2d-sprite-cast-contract.md", "31-character-design.md"],
+  ["120-ai-2d-sprite-cleanup-consistency.md", "04-pixel-textures-3d.md", "05-rig-animation.md", "30-art-direction-bible.md", "41-asset-pipeline-import-validation.md"],
   ["roles/05-character-art.md", "roles/08-rig-animation.md"]),
  ("Rig / animate a character, walk run dash attack animation, 2D rig cutout mesh deform HD2D frame-by-frame combat animation",
   "rig rigify animate character sprite hd-2d animation walk run dash idle attack hurt weights bones skeleton cloak locomotion blend additive ik look-at procedural mocap keyframe principles silhouette damage-state injured limp transition oneshot control-rig ik-fk pole space-switching twist corrective blendshape morph deformation creature quadruped prop-rig pivot rigify-versioning migration springbone jiggle secondary-motion squash stretch twoboneik fabrik ccdik playable-character player-character control-return cancel-window input-buffer foot-skate dialogue-swap density-swap deformation-extremes skeleton2d bone2d polygon2d 2d-rig cutout mesh-deform hd2d sprite-rig layered-parts hidden-caps subviewport-sprite3d directions-16 frame-by-frame cel-animation smear-frame contact-pose part-swap redrawn-poses 2d-animation hd2d-animation spriteframes animatedsprite3d uneven-holds on-twos attack-poses ultimate-pose",
@@ -39,12 +42,12 @@ ROUTES = [
   "texture material pixel palette colour color ramp oklch swatch governance skin hair clothing dye day night fog ui tokens delta uv texel paint closest nearest emissive normal map atlas pixelart 3d style valheim eastward hd2d octopath alabaster texel snapping camera snap subviewport shimmer mipmap bias posterize toon outline alpha scissor pixel design bigger characters pixeldesign sprite design character sprite hd-2d canvas size cluster selout palette ramp eight direction hd2d character sprite lighting normal map specular mask emissive mask rim ao clamped lighting maps",
   ["04-pixel-textures-3d.md", "30-art-direction-bible.md"],
   ["54-hand-painted-pixel-texture-production.md", "12-blender-3d-modeling-deep.md", "24-shader-lighting-3d-iso.md", "41-asset-pipeline-import-validation.md"],
-  ["roles/07-texture-material.md"]),
+  ["roles/06-prop-environment-art.md"]),
  ("Environment fit: make 3D town fit detailed 2D cast, Elyra flat pasted-on fix EF1 EF9",
   "environment fit env cohesion flat pasted belongs detailed cast sprite town elyra density ratio texel value saturation selout edge scale grounding contact shadow shared light preset briarford hd2d octopath diorama mismatch painterly deform",
   ["04-pixel-textures-3d.md"],
   ["01-godot-3d-isometric.md", "06-level-town-design.md", "24-shader-lighting-3d-iso.md", "30-art-direction-bible.md", "31-character-design.md", "54-hand-painted-pixel-texture-production.md"],
-  ["roles/07-texture-material.md", "roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
+  ["roles/06-prop-environment-art.md", "roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
  ("Import an asset into Godot/Blazium, GLB export, validate asset, model QC",
   "import export glb gltf validate validation pipeline lod collision pivot scale naming manifest optimise optimize gltfpack model qc mesh topology non-manifold degenerate normals uv stretch texel bleed defect catalogue capture matrix seeded tris triangle budget wireframe topology decimate retopology polycount primitives overdraw polygon distribution density allocation shares gradient 256x384 character-atlas sprite-atlas astc etc2 texture-memory atlas-packing streaming-packs frame-economy",
   ["41-asset-pipeline-import-validation.md"],
@@ -164,17 +167,17 @@ ROUTES = [
   "vfx particles effects glow bloom emissive halo trails shader effect",
   ["15-vfx.md", "24-shader-lighting-3d-iso.md"],
   ["25-animation-combat-feel.md", "08-mobile-performance-godot.md"],
-  ["roles/04-gameplay-combat.md", "roles/07-texture-material.md"]),
+  ["roles/04-gameplay-combat.md", "roles/06-prop-environment-art.md"]),
  ("Lighting / shader / day night / shadows / look",
   "lighting shader day night shadow sun lamp glow fog outline toon look renderer practical focal value pools interior region card",
   ["24-shader-lighting-3d-iso.md"],
   ["52-rendering-godot-mobile.md", "30-art-direction-bible.md", "28-engine-blazium-godot-deep.md", "08-mobile-performance-godot.md"],
-  ["roles/07-texture-material.md", "roles/12-performance-release.md"]),
+  ["roles/06-prop-environment-art.md", "roles/12-performance-release.md"]),
  ("Rendering / renderer / Vulkan / resolution scale / MSAA / draw calls / overdraw / presets",
   "rendering renderer vulkan compatibility forward mobile resolution scale dynamic msaa smaa fxaa draw calls overdraw instancing multimesh culling lod hlod impostor backdrop card atlas trim vertex colour baked ao occlusion pooling streaming shader mask trick stack presets graphics settings bake-off profiling gpu frame pacing thermal",
   ["52-rendering-godot-mobile.md"],
   ["24-shader-lighting-3d-iso.md", "08-mobile-performance-godot.md", "28-engine-blazium-godot-deep.md", "29-mobile-only-android.md"],
-  ["roles/12-performance-release.md", "roles/07-texture-material.md"]),
+  ["roles/12-performance-release.md", "roles/06-prop-environment-art.md"]),
  ("Art direction / concept art / style consistency / reference board",
   "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
   ["30-art-direction-bible.md"],
@@ -192,7 +195,7 @@ ROUTES = [
   ["roles/04-gameplay-combat.md", "roles/12-performance-release.md"]),
  ("Engine choice / Blazium vs Unity / engine limits",
   "engine blazium godot unity fork renderer vulkan compatibility version upgrade",
-  ["28-engine-blazium-godot-deep.md", "11-godot-blazium-vs-unity-3d-iso.md"],
+  ["28-engine-blazium-godot-deep.md"],
   ["22-tools-needed-3d-iso.md", "29-mobile-only-android.md"],
   ["roles/12-performance-release.md", "roles/01-coordinator-producer.md"]),
  ("Code / GDScript / architecture / bug fix / refactor",
@@ -218,7 +221,7 @@ ROUTES = [
  ("QA / testing / playtest / proof",
   "qa test testing playtest proof verify verification bug report device test",
   ["27-qa-playtest.md"],
-  ["58-qc-quality-control.md", "40-coding-gdscript-architecture-testing-optimization.md", "36-community-feedback.md"],
+  ["58-qc-quality-control.md", "40-coding-gdscript-architecture-testing-optimization.md"],
   ["roles/11-test-qc.md"]),
  ("QC / quality control / independent review / acceptance gate / verdict",
   "qc quality control independent review inspection acceptance gate verdict pass fail blocked defect triage severity escape golden bvt maker checker art qc art quality asset review look verdict gold standard calibration evidence pack",
@@ -239,7 +242,7 @@ ROUTES = [
   "team agents parallel subagents leading coordinator leads spawn tickets workflow studio org token tokens cost context brief lean budget expensive autonomous autonomy loop cycles checkpoint resume reserve simulated playtest bots self-play vibe vibecoding vibe-coding spike production promotion gate wip frozen senses harness decision packet precedence touch-map touchmap behavioural behavioral giantwaffle changelog playable turnaround not-run aging",
   ["39-agents-parallel-work.md"],
   ["09-game-design-studio-process.md", "10-roadmap-studio-process.md"],
-  ["roles/14-team-making.md", "roles/15-team-leading.md", "roles/16-agents-game-making.md", "roles/01-coordinator-producer.md"]),
+  ["roles/14-team-making.md", "roles/14-team-making.md", "roles/16-agents-game-making.md", "roles/01-coordinator-producer.md"]),
  ("Puzzle / environmental puzzle / shard puzzle / hint",
   "puzzle puzzles environmental shard sever pressure plate brazier hint aha teach test twist mechanism switch",
   ["75-puzzle-design-shard-environment.md"],
@@ -467,16 +470,21 @@ ROUTES = [
   ["119-deterministic-fixed-tick-replay.md"],
   ["27-qa-playtest.md", "57-ci-headless-build-test-automation.md", "40-coding-gdscript-architecture-testing-optimization.md"],
   ["roles/11-test-qc.md", "roles/12-performance-release.md"]),
+ ("HD-2D sprite cast contract / Elyra NPC enemy sprite spec / 256x384 8-dir cast",
+  "elyra sprite sprites npc enemy cast contract spec specification 256x384 8-dir eight direction 16-dir hd-2d hd2d detailed cast sheet atlas shard layer damage state robotic skin hands portrait",
+  ["121-hd2d-sprite-cast-contract.md"],
+  ["120-ai-2d-sprite-cleanup-consistency.md","31-character-design.md","04-pixel-textures-3d.md","05-rig-animation.md"],
+  ["roles/05-character-art.md"]),
  ("Make HD-2D character sprite / AI 2D sprite cleanup / consistency / Unfaker (Track B only)",
   "make hd-2d hd2d character sprite sprites 256x384 eight-direction 8-dir ai cleanup clean generated consistency unfaker unfake palette-lock alpha-cleanup identity-drift direction-consistency batch naming rejection fake-pixel grid-snap despill matte",
-  ["120-ai-2d-sprite-cleanup-consistency.md", "tools/unfaker.md"],
-  ["04-pixel-textures-3d.md","31-character-design.md","41-asset-pipeline-import-validation.md","30-art-direction-bible.md"],
-  ["roles/05-character-art.md","roles/07-texture-material.md"]),
+  ["120-ai-2d-sprite-cleanup-consistency.md"],
+  ["121-hd2d-sprite-cast-contract.md","tools/unfaker.md","04-pixel-textures-3d.md","31-character-design.md","41-asset-pipeline-import-validation.md","30-art-direction-bible.md"],
+  ["roles/05-character-art.md","roles/06-prop-environment-art.md"]),
  ("Token cost / lean briefs / context budget / cheaper agents",
   "token tokens cost context brief lean budget expensive optimize optimisation optimization fork cache compaction handoff return size",
   ["74-token-economy-lean-briefs.md"],
   ["39-agents-parallel-work.md", "44-how-to-research-game-dev.md"],
-  ["roles/01-coordinator-producer.md", "roles/15-team-leading.md"]),
+  ["roles/01-coordinator-producer.md", "roles/14-team-making.md"]),
  ("Research a topic / find guides / benchmark games",
   "research guides benchmark reference games study learn investigate compare options playbook making write playbook authoring template lifecycle prune fresh executor",
   ["44-how-to-research-game-dev.md"],
@@ -495,13 +503,23 @@ ROUTES = [
  ("Release / Google Play / APK AAB / store listing / testers",
   "release google play apk aab store listing testers publish signing rollout",
   ["35-release-google-play.md", "29-mobile-only-android.md"],
-  ["36-community-feedback.md", "38-security-privacy.md", "27-qa-playtest.md"],
+  ["38-security-privacy.md", "27-qa-playtest.md"],
   ["roles/12-performance-release.md"]),
- ("Community / feedback / playtesters / Discord / patch notes",
+ ("Playtester feedback triage / patch notes (topic 36 cut 2026-12-28)",
   "community feedback playtesters discord patch notes testers triage",
-  ["36-community-feedback.md"],
+  ["27-qa-playtest.md"],
   ["27-qa-playtest.md", "35-release-google-play.md"],
   ["roles/11-test-qc.md", "roles/13-docs-continuity.md"]),
+ ("Git LFS / large files / LFS pointers / asset storage in git",
+  "git-lfs lfs large file files pointer pointers smudge clean filter asset storage",
+  ["tools/git-lfs.md", "37-version-control-backup.md"],
+  ["38-security-privacy.md", "41-asset-pipeline-import-validation.md"],
+  ["roles/12-performance-release.md"]),
+ ("Accessibility baseline / text scale / reduce flash shake / touch zone size / telegraph shape",
+  "accessibility a11y text scale font size reduce flash shake screenshake touch zone target size colourblind colorblind contrast readable telegraph shape",
+  ["16-ui-ux.md"],
+  ["29-mobile-only-android.md", "07-combat-design.md", "83-front-end-game-flow-screens.md"],
+  ["roles/09-ui-ux.md"]),
  ("Version control / Git / backup / GitHub",
   "git github version control backup restore lfs branch mirror",
   ["37-version-control-backup.md"],
@@ -517,26 +535,26 @@ ROUTES = [
   ["23-analytics-telemetry.md"],
   ["38-security-privacy.md", "27-qa-playtest.md"],
   ["roles/11-test-qc.md", "roles/12-performance-release.md"]),
- ("Tool: Blender / Sculta / Material Maker (commands, gotchas)",
+ ("Tool: Blender + addons (commands, gotchas)",
   "blender sculta material maker bpy headless addon rigify polyquilt texeltools mio3 ucupaint paws bakery",
   ["tools/blender.md", "tools/blender-addons.md"],
-  ["tools/sculta.md", "tools/material-maker.md", "12-blender-3d-modeling-deep.md"],
+  ["12-blender-3d-modeling-deep.md", "03-prop-modeling.md"],
   ["roles/06-prop-environment-art.md"]),
- ("Tool: audio/video CLI (LMMS Audacity SoX jsfxr ffmpeg)",
+ ("Tool: audio/video CLI (ffmpeg jsfxr rfxgen)",
   "lmms audacity sox jsfxr ffmpeg render stem loop loudness encode capture",
-  ["tools/lmms.md", "tools/audacity.md"],
-  ["tools/sox.md", "tools/jsfxr.md", "tools/ffmpeg.md", "14-audio-music.md"],
+  ["tools/ffmpeg.md", "14-audio-music.md"],
+  ["tools/jsfxr.md", "tools/ktx-rfxgen-ci-linters.md"],
   ["roles/10-audio.md"]),
  ("Tool: engine/device/release CLI (Blazium scrcpy adb gitleaks uv inklecate)",
   "blazium scrcpy adb gitleaks uv inklecate android toolchain keystore aab apk device install",
-  ["tools/blazium.md", "tools/scrcpy-adb.md"],
-  ["tools/android-toolchain.md", "tools/gitleaks.md", "tools/uv.md", "tools/inklecate.md", "35-release-google-play.md"],
+  ["tools/blazium.md", "tools/android-toolchain.md", "tools/gitleaks.md"],
+  ["tools/scrcpy-adb.md", "tools/uv.md", "tools/inklecate.md", "35-release-google-play.md"],
   ["roles/12-performance-release.md"]),
- ("Tool: HD-2D sprite tools + texture/icon/optimize CLI (LibreSprite Laigter Unfaker Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools)",
+ ("Tool: HD-2D sprite tools + texture/icon/optimize CLI (Unfaker LibreSprite Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools spritepacker imagemagick gdtoolkit)",
   "libresprite laigter unfaker krita inkscape gltfpack gltf-transform oxipng pngquant astcenc pil pillow fonttools svgo shellcheck gdtoolkit gdlint ruff lefthook pixfix tiled spright spritefusion spriteterrain sprite-terrain pixellight pixelorama",
-  ["tools/libresprite.md", "tools/laigter.md", "tools/unfaker.md"],
-  ["tools/gltfpack.md", "tools/gltf-transform.md", "tools/krita.md", "tools/inkscape.md", "tools/oxipng-pngquant.md", "tools/astcenc.md", "tools/pil-fonttools.md", "41-asset-pipeline-import-validation.md"],
-  ["roles/12-performance-release.md", "roles/07-texture-material.md"]),
+  ["tools/unfaker.md"],
+  ["tools/libresprite.md", "tools/gltfpack.md", "tools/gltf-transform.md", "tools/krita.md", "tools/inkscape.md", "tools/oxipng-pngquant.md", "tools/astcenc.md", "tools/pil-fonttools.md", "tools/spritepacker.md", "tools/imagemagick.md", "tools/gdtoolkit.md", "tools/ripgrep-node-python.md", "tools/ktx-rfxgen-ci-linters.md", "41-asset-pipeline-import-validation.md"],
+  ["roles/12-performance-release.md", "roles/06-prop-environment-art.md"]),
  ("Terrain / ground / roads / paths / cliffs / water / river / water physics",
   "terrain ground road roads path paths cliff cliffs elevation height slope aspect landform erosion drainage valley ridge saddle terrace talus biome ecotone water river ford bridge splat vertex colour color diorama chunk navmesh buoyancy floating current wading splash waterfall depth swim swimming physics",
   ["53-terrain-ground-roads-water.md"],
@@ -546,7 +564,7 @@ ROUTES = [
   "paint painting hand painted ucupaint paws bakery bake ao trim sheet atlas cluster grime edge wear krita wall house texture craft",
   ["54-hand-painted-pixel-texture-production.md"],
   ["04-pixel-textures-3d.md", "30-art-direction-bible.md", "41-asset-pipeline-import-validation.md"],
-  ["roles/07-texture-material.md"]),
+  ["roles/06-prop-environment-art.md"]),
  ("Cutscene / cinematic / dialogue staging / scene blocking / skip",
   "cutscene cinematic staging dialogue scene blocking marks letterbox skip replay setpiece boss intro director talk scene",
   ["55-cutscene-dialogue-staging.md"],
@@ -625,31 +643,34 @@ ROUTES = [
 ]
 
 # --- negative routing fences (2026-12-28 lock) ---------------------------
-EXCLUDED = {
-    "localization", "localisation", "l10n", "i18n", "accessibility",
-    "a11y", "marketing", "monetization", "monetisation",
+EXCLUDED = {  # accessibility is IN SCOPE baseline (2026-12-28, role 09)
+    "localization", "localisation", "l10n", "i18n",
+    "marketing", "monetization", "monetisation",
 }
+DEAD_SCOPE = {"desktop", "wasd", "keyboard", "gamepad", "ultrawide",
+              "mouse controls", "pc port", "steam deck"}
 # Tools whose playbooks are historical records: NOT INSTALLED locally.
-# Installed locally (machine-local): Blazium, Blender, Git LFS only.
+# Installed truth = BOUNDARIES.md Tool Status table (2026-12-28 verified):
+# Blazium, Blender+addons/config, Git LFS, JDK17, Android SDK+adb,
+# ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow/fontTools, ffmpeg,
+# ripgrep, Node, ~/workspace/tools/bin (gdtoolkit, spritepacker, oxipng,
+# pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint,
+# shellcheck, pre-commit). Only the below remain NOT INSTALLED.
 NOT_INSTALLED = {
-    "sculta": "tools/sculta.md", "material maker": "tools/material-maker.md",
-    "material-maker": "tools/material-maker.md", "krita": "tools/krita.md",
+    "sculta": "BOUNDARIES.md", "material maker": "BOUNDARIES.md",
+    "material-maker": "BOUNDARIES.md", "krita": "tools/krita.md",
     "libresprite": "tools/libresprite.md", "inkscape": "tools/inkscape.md",
-    "tiled": "tools/tiled.md", "pixfix": "tools/pixfix.md",
-    "spritefusion": "tools/spritefusion-normals.md",
-    "laigter": "tools/laigter.md", "pixellight": "tools/pixellight-2d.md",
-    "spriteterrain": "tools/spriteterrain.md",
-    "sprite terrain": "tools/spriteterrain.md",
-    "gltfpack": "tools/gltfpack.md", "gltf-transform": "tools/gltf-transform.md",
-    "spright": "tools/spright.md", "oxipng": "tools/oxipng-pngquant.md",
-    "pngquant": "tools/oxipng-pngquant.md", "astcenc": "tools/astcenc.md",
-    "pillow": "tools/pil-fonttools.md", "fonttools": "tools/pil-fonttools.md",
-    "lmms": "tools/lmms.md", "audacity": "tools/audacity.md",
-    "sox": "tools/sox.md", "jsfxr": "tools/jsfxr.md",
-    "ffmpeg": "tools/ffmpeg.md", "scrcpy": "tools/scrcpy-adb.md",
-    "inklecate": "tools/inklecate.md", "gitleaks": "tools/gitleaks.md",
-    "uvx": "tools/uv.md", "android toolchain": "tools/android-toolchain.md",
-    "unfaker": "tools/unfaker.md", "unfake": "tools/unfaker.md",
+"pixfix": "tools/pixfix.md",
+    "spritefusion": "BOUNDARIES.md",
+    "laigter": "BOUNDARIES.md", "pixellight": "BOUNDARIES.md",
+    "spriteterrain": "BOUNDARIES.md",
+    "sprite terrain": "BOUNDARIES.md",
+    "spright": "BOUNDARIES.md",
+"astcenc": "tools/astcenc.md",
+    "lmms": "BOUNDARIES.md", "audacity": "BOUNDARIES.md",
+    "sox": "BOUNDARIES.md", "jsfxr": "tools/jsfxr.md",
+    "inklecate": "tools/inklecate.md", "uv": "tools/uv.md",
+"scrcpy": "tools/scrcpy-adb.md",
     "pixelorama": "tools/libresprite.md",
 }
 BANNED = ("pixel snapper", "pixel-snapper", "pixelsnapper",
@@ -685,9 +706,18 @@ def _fence(query):
     if hit:
         return ("excluded",
                 f"⛔ FENCE — excluded topic(s): {', '.join(hit)}. Localization, "
-                "accessibility, marketing and monetization are excluded by "
-                "the user: no dedicated research, no playbook, and NOT routed "
-                "to Playbook Scout. Drop the topic or get explicit user go.")
+                "marketing and monetization are excluded by the user: no "
+                "dedicated research, no playbook, and NOT routed to Playbook "
+                "Scout. Drop the topic or get explicit user go. "
+                "(Accessibility is IN SCOPE baseline — owner role 09.)")
+    dead = sorted(t for t in DEAD_SCOPE if f" {t} " in q)
+    if dead:
+        return ("excluded",
+                f"⛔ FENCE — dead scope: {', '.join(dead)}. Eclipsia is "
+                "mobile-only Android (2026-12-28 lock): no desktop, WASD/"
+                "keyboard, gamepad or ultrawide work, and NOT routed to "
+                "Playbook Scout. Touch controls: workflows/29-mobile-only-"
+                "android.md + workflows/16-ui-ux.md (role 09).")
     return None
 
 def _not_installed_notes(query):
@@ -695,24 +725,25 @@ def _not_installed_notes(query):
     notes = []
     for name, path in sorted(NOT_INSTALLED.items()):
         if f" {name.replace('-', ' ')} " in q or f" {name} " in q:
-            extra = (" Unfaker is ALLOWED (Track B only) but not installed/"
-                     "verified locally." if name in ("unfaker", "unfake") else "")
             notes.append(
-                f"⚠️ NOT INSTALLED (2026-12-28): {name} is not on this "
-                f"machine (installed locally: Blazium, Blender, Git LFS "
-                f"only). workflows/{path} is a historical reference — do "
-                f"not run its commands or assume its paths exist; reinstall "
-                f"only via an approved ticket.{extra}")
+                f"⚠️ NOT INSTALLED (2026-12-28, BOUNDARIES Tool Status): "
+                f"{name} is not on this machine and has no runnable "
+                f"route here. See workflows/{path} (deleted per-tool "
+                f"files point at BOUNDARIES.md) — do not run its "
+                f"commands or assume its paths exist; reinstall only "
+                f"via an approved ticket.")
     return notes
 
 # Intent boosts: (regex on normalised query, {route-label prefix: boost}).
 # Keeps known golden/misrouted queries on their owning playbooks.
 INTENT_BOOSTS = [
     (r"\bsave\b.*\bcorrupt|\bcorrupt\w*\b.*\bsave\b",
-     {"Save / load": 40, "Fault recovery": 36}),
-    (r"\b(hd 2d|hd2d)\b.*\bcharacter\b.*\bsprite\b|\bcharacter sprite\b",
-     {"Make HD-2D character sprite": 44, "Make / fix Elyra": 38,
-      "Rig / animate": 34, "Texture / material": 30}),
+     {"Fault recovery": 48, "Save / load": 40}),
+    (r"\belyra\b.*\bsprite\b|\bsprite\b.*\belyra\b|\b(hd 2d|hd2d)\b.*\bcharacter\b.*\bsprite\b|\bcharacter sprite\b",
+     {"HD-2D sprite cast contract": 52, "Make HD-2D character sprite": 44,
+      "Make / fix Elyra": 38, "Rig / animate": 30, "Texture / material": 26}),
+    (r"\bgit lfs\b|\blfs\b", {"Git LFS": 40}),
+    (r"\baccessibility\b|\ba11y\b", {"Accessibility baseline": 40}),
     (r"^weather\b|\bweather\b(?!.*\b(vfx|effect|particle))",
      {"Weather / rain": 24}),
     (r"^corruption$|\bcorruption system\b|\bcleanse\b.*\bcorruption\b",
@@ -762,11 +793,21 @@ def show(route):
     print("  Then: name these in the ticket/brief; turn checklists into ticket items.")
 
 def grep(term):
+    fence = _fence(term)
+    if fence:  # banned/excluded/dead-scope terms return the fence only,
+        print(fence[1])  # never command lines from historical mentions
+        return 0
     term_l = term.lower(); hits = []; total = 0
     for p in sorted(ROOT.rglob("*.md")):
         if p.name in ("ROUTER.md",): continue
         for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
-            if term_l in line.lower():
+            low = line.lower()
+            if ("snapper" in low or any(
+                    b.replace("-", " ") in low.replace("-", " ")
+                    for b in BANNED)) and not re.search(
+                       r"banned|do not|never|not use|strike|delete", low):
+                continue  # never surface Pixel Snapper command lines
+            if term_l in low:
                 total += 1
                 if len(hits) < 40:
                     hits.append((p, i, line.strip()[:160]))
@@ -796,11 +837,12 @@ def render_router(existing=""):
      "into ticket items. Faster: `python3 workflows/find_playbook.py \"<task>\"`",
      "Search inside playbooks: `python3 workflows/find_playbook.py --grep \"<term>\"`\n",
      "**Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**\n",
-     "**Fences (2026-12-28): excluded topics (localization, accessibility,",
-     "marketing, monetization) are never routed — not even to Playbook Scout.",
-     "Pixel Snapper is BANNED (Unfaker allowed, Track B only). Local tools:",
-     "Blazium + Blender + Git LFS only; every other tool playbook is a",
-     "NOT INSTALLED historical record.**\n",
+     "**Locked decisions + tool status: `BOUNDARIES.md` (single source,",
+     "2026-12-28). Fences: excluded topics (localization, marketing,",
+     "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",
+     "routed — not even to Playbook Scout. Accessibility is IN SCOPE",
+     "baseline (owner role 09). Pixel Snapper is BANNED (mention only as",
+     "banned; Unfaker allowed). Navy/blue anywhere is a violation.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",

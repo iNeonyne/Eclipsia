@@ -1,13 +1,10 @@
 # pixfix — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `tools/APPS.md (machine-local record, wiped/not in repo)`.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
-- **0.2.0** (HEAD `73ffde4`, lovelaced/pixfix), binary `tools/bin/pixfix (machine-local, wiped)` (5.8 MB, built `cargo build --release --locked -p pixfix`), **MIT**. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (built 2026-12-27 after explicit approval despite execution-risk check).
+- Historical record only: **0.2.0** (lovelaced/pixfix) was once recorded at `tools/bin/pixfix` — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not re-download without Neonyne go. **MIT** upstream.
 ~~- Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. pixfix is the **default cut route** for generated/painted assets needing transparency.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Eclipsia use
@@ -27,23 +24,25 @@ Choose key **opposite/absent from subject**, record `key_colour` in the asset ma
 - Magenta bad for purple/corruption subjects. Green bad for foliage. Black bad for dark cloak/outline art.
 - Generate on flat key: no shadow, gradient, checkerboard, floor plane, or baked ground shadow. Neutral midday upper-left light; no baked light/shadow/base in the asset itself.
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 1. Pick + record key colour before generation; prompt/paint flat key background.
 2. Cut with pixfix chroma (command below; tolerance tuned: 0.25 starting point for noisy generated keys, upstream default 0.05 is too tight and leaves fringe).
 3. **Despill/choke (mandatory second half):** choke key-tinted edge pixels ~1px (≤2 passes — more eats thin tips), despill/unmix key colour in ~2px edge band, trim to content, force binary alpha 0/255. (Studio PIL step; pixfix alone left 400–701 magenta edge px on shrine test, combined route = 0 fringe / 0 interior, ~1.4 s/asset.)
 4. Validate: fringe count = 0, interior key-colour count = 0, previews on dark + light + saturated backgrounds, silhouette intact (thin tips, holes where intended only).
 5. Record in manifest: `key_colour`, `cut_route: pixfix-chroma+despill/choke`, tolerance, choke passes. Import to Blazium as cutout (alpha scissor) unless ticket says blended.
 
-## Exact headless / agent commands
+## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 ```bash
 # Default cut (per-asset key, e.g. magenta FF00FF — substitute recorded key)
-tools/bin/pixfix (machine-local, wiped) --no-config process in.png out.png \
+tools/bin/pixfix --no-config process in.png out.png \
   --chroma-key FF00FF --chroma-tolerance 0.25 \
   --no-quantize --grid-size 2 --overwrite
 # Inspect first if unsure (no writes)
-tools/bin/pixfix (machine-local, wiped) --no-config analyze in.png
-tools/bin/pixfix (machine-local, wiped) --version
-tools/bin/pixfix (machine-local, wiped) process --help   # full flag list for pinned build
+tools/bin/pixfix --no-config analyze in.png
+tools/bin/pixfix --version
+tools/bin/pixfix process --help   # full flag list for pinned build
 ```
 
 - `--no-config`: ignore any `.pixfix.toml` in cwd — pipeline must be reproducible from the command alone.
@@ -71,5 +70,5 @@ tools/bin/pixfix (machine-local, wiped) process --help   # full flag list for pi
 ~~**KEEP — default cut route** (pixfix chroma + despill/choke). Alternatives need ticketed evidence beating 0-fringe/0-interior at ~1.4 s.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (build, cut tests, combined-route adoption 2026-12-27).
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream repo below is historical reference.
 - https://github.com/lovelaced/pixfix

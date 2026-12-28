@@ -1,80 +1,74 @@
-# Unfaker (Unfake.js) — Playbook (Eclipsia)
+# Unfaker (unfake-cli) — Playbook (Eclipsia)
 
-> ✅ **ALLOWED by the user (2026-12-28), Track B only.** ~~Pixel Snapper~~
-> is **BANNED** — Unfaker is the allowed fake-pixel cleanup route instead.
-> ⚠️ **NOT INSTALLED / NOT VERIFIED (2026-12-28):** Unfaker is not among the
-> locally installed tools (Blazium, Blender, Git LFS only, machine-local).
-> This file unblocks it as a candidate; first install/build/run needs an
-> approved ticket recording exact upstream, version/commit, licence and
-> hash. Do not upload unreleased cast art to any hosted/browser demo —
-> run locally only.
-
-Context: HD-2D detailed 2D cast **256x384**, 8-direction guaranteed /
-16-direction stretch, isometric 3D town, mobile-only Android,
-Blazium 0.9.149. Design authority:
-`workflows/120-ai-2d-sprite-cleanup-consistency.md` (Track A detailed cast
-vs Track B fake-pixel); this file is the per-tool companion.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Unfaker (unfake-cli). Status (verified 2026-12-28): INSTALLED. Unfaker 1.4.0 allowed, Track B fake-pixel cleanup only (120); Pixel Snapper BANNED. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
-- **Unfake.js / Unfaker** (jenissimo): browser tool + Rust/WASM core +
-  native CLI (`unfake detect/snap/downscale/quantize`, JSON manifest),
-  per playbook 120 §4. **MIT** for Unfake itself; its quantization path
-  uses imagequant/libimagequant (GPL-3.0-or-later or paid commercial) —
-  arm's-length local tool use only; embedding the core/libimagequant into
-  a distributed tool or the game needs a licence decision first
-  (playbook 120 §4).
-- No verified local version/path yet (NOT INSTALLED above). Record them
-  here in the install ticket; do not quote a version from memory.
+- **unfake-cli 1.4.0** (jenissimo/unfake.js, tag commit
+  `663686899e8394dfda25efd7f2a947f008c6f676`), static-pie x86_64
+  musl binary at `~/workspace/tools/unfaker/unfake`; tarball +
+  `README-INSTALL.txt` beside it. **MIT**; quantization uses
+  imagequant/libimagequant — local arm's-length tool use only, do
+  not embed in distributed game/tool without a licence decision.
+- No `--version` flag. Verified 2026-12-28 by running `--help` and
+  each subcommand `--help` on the installed binary; **only commands
+  verified that way are documented below.**
+
+## Verified commands (exact, from `--help` 2026-12-28)
+
+```sh
+~/workspace/tools/unfaker/unfake --help
+# Commands: detect, snap, downscale, quantize, eval-bghira, help
+
+# Detect pixel grid scale (fractional, e.g. 10.24, for resampled grids)
+~/workspace/tools/unfaker/unfake detect <input.png> [--method runs|acpeak|tiled|auto] [--integer] [--manifest m.json]
+#   -m/--method default: tiled
+
+# Snap image to grid (crop to aligned bounds); --scale required
+~/workspace/tools/unfaker/unfake snap <input.png> --scale <SCALE> [-o out.png] [--manifest m.json]
+
+# Downscale by block factor; --scale required (non-integer samples a fractional grid)
+~/workspace/tools/unfaker/unfake downscale <input.png> --scale <SCALE> [-o out.png] [--method nearest|median|mode|dominant|qvote] [--dom-threshold 0.15] [--no-align] [--no-elastic] [--manifest m.json]
+#   -m/--method default: dominant; --no-elastic keeps a fixed grid
+#   where hand-drawn cells jitter around the scale
+
+# Quantize palette (RGB only; alpha copied through untouched)
+~/workspace/tools/unfaker/unfake quantize <input.png> [-o out.png] [-c <COLORS>] [--palette "#112233,#445566"|palette.txt] [--reserve-color "#RRGGBB"] [--reserve-tolerance 0] [--manifest m.json]
+#   -c/--colors default: 16 (incl. reserved colour when set)
+```
+
+`eval-bghira` exists (detector evaluation on a corpus) — not a
+production route; not documented further.
 
 ## Eclipsia use (Track B only)
 
-- True fake-pixel sources only: visible chunky cells with inconsistent
-  size/position, drifting grid, colour bleeding between cells (small
-  icons, retro props, a deliberately pixel-grid variant if 04/30 choose
-  that medium). Scale detection → grid snap → dominant/median downscale
-  to native 1× → fixed-palette quantization → alpha binarization, with
-  manifest output (playbook 120 Track B).
-- **Never Track A:** Elyra/NPC/portrait detailed 256x384 cast gets no
-  grid snapping and no aggressive quantization — alpha hygiene, soft
-  palette lock, identity/direction conformance and hand-fix only
-  (playbook 120 Track A).
-- Morph/jaggy cleanup OFF by default on faces/eyes/highlights (eats
-  1-px identity detail). Slice sheets first and process per frame;
-  verify frame widths/registration afterwards — tool output is a
-  *candidate* entering hand-fix + gates, never a final asset.
+- Fake-pixel cleanup of generated/painted bases before palette/alpha
+  conformance (roles 05/06, topic 120): detect grid → snap/downscale
+  → quantize to the recorded ramp (fixed `--palette` preferred over
+  free quantization for cast consistency).
+- **Sanity-check detected scale before downscaling** (install smoke
+  2026-12-28: default `tiled` reported 15 for a 16 px-cell 256 px
+  test; `auto`/`runs` reported 16 on the clean version). Cross-check
+  with `--method auto` and known canvas maths (256×384 cast).
+- Reserve-colour: protect a locked signal colour (e.g. shard white,
+  RED telegraph) with `--reserve-color` so quantization cannot drift
+  it; verify alpha untouched after quantize (RGB-only contract).
+- Manifests (`--manifest`) record scale/palette/params per asset —
+  keep with the asset manifest entry.
+- After Unfaker: Pillow/ImageMagick conformance checks, spritepacker
+  atlas, oxipng last. Maker conformance only — no art-QC gate;
+  Neonyne look verdict decides. Candidate ≠ final.
 
 ## When NOT to use
 
-- Detailed HD-2D cast sprites (Track A), on-grid authored pixel art, or
-  as a substitute for regenerating/hand-fixing a bad source.
-- Hosted demos with unreleased art; paid tiers/services without explicit
-  user go; embedding its quantization core without a licence decision.
-
-## Step workflow (after install ticket)
-
-1. Ticket names the Track B source, why it is fake-pixel (400% cell-size
-   test, playbook 120), target native size and fixed palette.
-2. Detect scale, sanity-check the detected cell size against the source;
-   snap/downscale per frame; quantize to the fixed palette only.
-3. Re-run alpha/palette/identity/width checks (playbook 120 metrics);
-   hand-fix; record tool version + parameters + manifest in the ticket.
-
-## QC checklist
-
-- [ ] PASS/FAIL/NOT RUN — install ticket recorded upstream/version/hash/licence
-- [ ] PASS/FAIL/NOT RUN — Track B test passed; no Track A cast processed
-- [ ] PASS/FAIL/NOT RUN — per-frame widths, alpha, palette re-validated
-- [ ] PASS/FAIL/NOT RUN — before/after at in-game size; detail loss accepted
-
-## Verdict
-
-**ALLOWED — Track B primary candidate, NOT INSTALLED.** Unblocked
-2026-12-28 (~~Pixel Snapper~~ BANNED; Unfaker allowed). Adoption proof
-(bake-off/gates in playbook 120) is NOT RUN until the install ticket.
+- As a substitute for designing at 256×384 with the locked palette;
+  cleanup cannot rescue wrong identity/silhouette (role 05).
+- Batch-default on every sprite without per-asset scale verification.
+- Any hosted demo with unreleased art. Pixel Snapper for anything —
+  BANNED, no exceptions.
 
 ## Sources
 
-- Playbook `workflows/120-ai-2d-sprite-cleanup-consistency.md` §3–§4.
-- Upstream (verify at install time): https://jenissimo.itch.io/unfaker
-  (evaluation only — never upload unreleased art).
+- Installed binary `--help` output (2026-12-28) + `~/workspace/tools/unfaker/README-INSTALL.txt` (source, hash, smoke).
+- Internal: `../120-ai-2d-sprite-cleanup-consistency.md`, `../BOUNDARIES.md`.

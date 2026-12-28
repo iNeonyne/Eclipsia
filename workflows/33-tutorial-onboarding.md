@@ -1,25 +1,8 @@
 # 33 — Tutorial & Onboarding Playbook (First 5 / 15 / 60 Minutes)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project:** Eclipsia — story-driven dark-fantasy action RPG, **3D isometric,
-> pixel-texture style, mobile-only Android (no desktop)**, Blazium 0.9.149 /
-> Godot + GDScript. Chapter 1: Briarford.
-> **Authority:** canon / master directive win over this file. Publish, spend,
-> identity, device and listening verdicts are Neonyne gates; this playbook
-> authorises none of them.
-> **Number labels, used on every number that matters:**
-> **[L]** locked canon/brief rule · **[S]** sourced (URL in §13) ·
-> **[P]** Eclipsia proposal — tune by playtest, never quote as a standard.
-> **Companions:** `07-combat-design.md`, `16-ui-ux.md`, `18-boss-design.md`,
-> `27-qa-playtest.md`, `29-mobile-only-android.md`, `34-difficulty-balancing.md`.
-> **Out of scope here:** monetization, localization, accessibility programme,
-> marketing. Do not add those sections to this file; route them elsewhere.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: tutorial/onboarding; accessibility in scope. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -30,7 +13,7 @@ first, must learn — by *doing*, inside Briarford's story, not in a classroom:
 2. Attack with soft auto-aim, dash out of a telegraph. **[L]**
 3. Swap crystal-shard forms (Dual Blades / Sword / Scythe), use 3 skills +
    ultimate per form, and understand the ultimate also hurts Elyra. **[L]**
-4. Use a sanctuary: respawn point, heal/rest beat, fast travel. **[L]**
+4. Use a sanctuary: respawn point, heal/rest beat, **Ch1 cooking (sanctuary-only)**, fast travel. **[L]** Healing elsewhere = limited draughts only.
 5. Talk, accept a quest, follow (or deliberately ignore) a marker, open the
    menu, save/quit/resume safely on mobile.
 

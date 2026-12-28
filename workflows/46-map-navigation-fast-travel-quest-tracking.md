@@ -1,24 +1,10 @@
 # 46 — Map / Navigation UX, Fast Travel & Quest Tracking
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Scope:** Eclipsia — story dark-fantasy action RPG, 3D isometric, pixel
-> textures, **mobile-only Android touch, landscape**, Blazium/Godot GDScript.
-> Chapter 1 = Briarford / West first; compact open continent, 5 regions.
-> **Canon locks used here:** sanctuaries = respawn + free
-> sanctuary-to-sanctuary fast travel; optional quest-marker toggle;
-> landmark navigation preferred; diegetic soft gating; ordered main-quest
-> chain inside a freely traversable world.
-> **Number labels:** `[Canon]` locked rule · `[Sourced]` reference-game or
-> engine fact from §17 sources · `[Proposal]` Eclipsia starting value to
-> validate on device/playtest — never present a proposal as canon.
-> **Excluded by brief:** localization, accessibility programme, marketing,
-> monetization. (Colour-independence of icons is still required here as a
-> map-legibility rule inherited from `16-ui-ux.md`, not a programme.)
-
+**Gate ownership:** owner = 46 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. Cross-references — what this file does NOT duplicate
 
 | Topic | Owner | This file adds |
@@ -107,7 +93,7 @@ finding the area map fragment; player beacons appear on compass + as light in wo
 remove fog.
 
 - **Take:** *directional, imprecise* guidance as a first-class layer between "exact pin" and "nothing" — this becomes our middle marker mode (§7.2); guidance drawn as a soft trail/ray on the map, not a route line; player beacon visible on compass edge (§4).
-- **Adapt:** Eclipsia is story-led with an ordered main chain (`21`) and a journal (`13`, `16`), so we keep the journal and tracked objective Elden Ring refuses; guidance ray points to the *area/landmark*, journal gives words. Grace-gold becomes shard-white/navy per colour law (§10) — gold stays UI trim/objective accent only (16), never a world-guidance colour that could read as loot.
+- **Adapt:** Eclipsia is story-led with an ordered main chain (`21`) and a journal (`13`, `16`), so we keep the journal and tracked objective Elden Ring refuses; guidance ray points to the *area/landmark*, journal gives words. Grace-gold becomes shard-white/dark `#14101C` per colour law (§10) — gold stays UI trim/objective accent only (16), never a world-guidance colour that could read as loot.
 - **Reject:** no-quest-log purity and map-fragment hunting as gating. Mobile sessions + story clarity beat FromSoftware opacity here; a player returning after a week must be recoverable (§1 outcome 2).
 
 ### 2.6 Synthesis — the Eclipsia guidance stack
@@ -215,7 +201,7 @@ vendors, collectibles: never. A compass that ticks everything is a minimap with 
 
 ### 5.3 Player position & facing
 
-Elyra arrow: white shard-diamond with navy outline (§10), always visible, pulse ring on open so the eye lands on it. Facing = movement
+Elyra arrow: white shard-diamond with dark `#14101C` outline (§10), always visible, pulse ring on open so the eye lands on it. Facing = movement
 facing mapped through the same world→map transform (§11.3); when idle, last facing. Indoors/underground: arrow moves to sub-map (§5.6); on
 continent map it sits at the entrance POI with a "inside" badge — never floating over roofs.
 
@@ -235,7 +221,7 @@ dp across zoom (counter-scaled), so zooming reveals *more*, not *bigger*.
 
 Two classes (BotW-adapted §2.3):
 
-- **Go-pin (1):** "take me there" — compass tick (§4), clears on arrival, placed by long-press or card action. Navy route diamond (§10).
+- **Go-pin (1):** "take me there" — compass tick (§4), clears on arrival, placed by long-press or card action. Dark `#14101C` route diamond (§10).
 - **Stamps (≤30):** persistent notes, map-only, 6 types with shape+colour: danger, loot/return-later, locked/blocked, NPC, resource, question. Optional short label from preset list (no free text in Ch.1 — keyboard over map is friction; revisit §14-D6). Delete via tap → card → Remove; "clear all stamps" in legend sheet with confirm.
 
 Pins are save data (§11), stored as map-space coordinates + type, never as scene references, so world edits cannot orphan them.
@@ -271,7 +257,7 @@ Discovered ──(rest at sanctuary / talk / read)──────────
 
 - Reveal radius around Elyra while exploring: 60 m world units, soft edge (feathered mask), updated at 4 Hz max, written to a persistent reveal mask texture (§11.4). Roads reveal slightly wider (75 m) — travelling the road literally draws the road, reinforcing route learning.
 - Reveal is **live** (not bench-gated, §2.2 reject) and **never re-fogs**. Death does not roll back discovery (Hollow Knight keeps explored rooms on death `[Sourced]`; same here — knowledge is not loot).
-- Fog visual: deep navy wash + faint contour/silhouette, **not** black void and not parchment cloud. Discovered land uses the map art (§10.3); the contrast discovered/undiscovered must survive greyscale (16 rule).
+- Fog visual: deep dark `#14101C` wash + faint contour/silhouette, **not** black void and not parchment cloud. Discovered land uses the map art (§10.3); the contrast discovered/undiscovered must survive greyscale (16 rule).
 
 ### 6.3 Sanctuary pulse
 
@@ -369,7 +355,7 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
 - Blocked states explain themselves in the card/button, never silent grey: "In combat", "During story moment", "Undiscovered — reach it on foot first". Blocked in: combat aggro, boss, dialogue, cutscene, falling/climbing, interior dungeon unless at its entrance sanctuary.
 - Cancel: during fade before claim, back cancels; after claim, no cancel (state machine integrity, `20` §12) — show progress instead.
 - Failure: abort to origin sanctuary with plain message (`20` §12 verify step); never strand, never duplicate Elyra, never lose quest state.
-- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (navy route, §10) — teaches geography while loading, turning wait into orientation. If load is fast (<800 ms `[Proposal]`), skip straight through; do not pad to show the art.
+- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (dark `#14101C` route, §10) — teaches geography while loading, turning wait into orientation. If load is fast (<800 ms `[Proposal]`), skip straight through; do not pad to show the art.
 
 ### 8.3 Sanctuary discovery rules
 
@@ -455,20 +441,20 @@ Production rules:
 | Colour | Means | Never means |
 |---|---|---|
 | **White / crystal-white** | Sanctuary, Elyra arrow, attunement light `[Canon: white crystal = Elyra/sanctuary only]` | Generic POI, loot, vendor |
-| **Navy** | Route/go-pin, player authorship, fog wash, UI surfaces (16 identity) | Danger, corruption |
+| **Dark `#14101C`** | Route/go-pin, player authorship, fog wash, UI surfaces (16 identity) | Danger, corruption |
 | **Purple** | Corruption, corrupted places/enemies, danger-by-corruption `[Canon]` | Quest objective, player pin, "magic" decoration |
 | **Gold** | Tracked objective accent + UI trim only (16) | Currency on map, rarity, sanctuary |
 | Region palettes | Terrain/district identity (21 region sheets) | Marker semantics — a green icon must not mean "safe" by accident |
 
 Every icon also differs by **shape** (16 greyscale rule): sanctuary = filled white diamond in ring; objective = gold diamond outline; go-pin
-= navy teardrop; town = house glyph; capital = larger house + banner; vendor = dot-in-square; healer = cross-in-circle; danger = triangle;
+= dark `#14101C` teardrop; town = house glyph; capital = larger house + banner; vendor = dot-in-square; healer = cross-in-circle; danger = triangle;
 corrupted = cracked diamond, purple; rumoured = hollow version of its icon; seen-not-attuned sanctuary = hollow white diamond. Greyscale
 capture is a QC gate (§13), not a nicety.
 
 ### 10.3 Icon & label production
 
 - One icon atlas for map family (16 §13), authored at 96×96, displayed 24–36 dp `[Proposal]`, mipmapped; silhouette-first design reviewed at 24 dp on a real phone in sunlight (29), not at 400% in an editor.
-- Labels: text rendered runtime (never baked), parchment-white with navy halo/shadow, size tiers by place rank, collision pass §5.4. Region names letterspaced caps; place names sentence case; rumoured italic.
+- Labels: text rendered runtime (never baked), parchment-white with dark `#14101C` halo/shadow, size tiers by place rank, collision pass §5.4. Region names letterspaced caps; place names sentence case; rumoured italic.
 - New POI type = new shape + legend entry + filter decision + data enum (§11) in one ticket; no icon ships without its legend row.
 
 ## 11. Data model
@@ -604,7 +590,7 @@ without device access — report BLOCKED/NOT RUN honestly in the digest (approve
 7. **Two truths:** signpost name ≠ map name; journal direction anchor undiscovered; map art geography ≠ walkable geography.
 8. **Silent blocks:** greyed Travel with no reason; marker pointing into unloaded cell; objective with no journal direction.
 9. **Pin soup:** unlimited pins, free-text everywhere, pins that tick on compass (only go-pin ticks, §4.2).
-10. **Colour-law breaks:** purple objective, white vendor, gold sanctuary, navy danger — or any meaning carried by colour alone.
+10. **Colour-law breaks:** purple objective, white vendor, gold sanctuary, dark `#14101C` danger — or any meaning carried by colour alone.
 11. **Map as loading pad:** artificial delay to show art; fake progress bar. 12. **Withholding basics:** buying map/position/compass
 function; re-fogging on death; discovery lost on patch.
 

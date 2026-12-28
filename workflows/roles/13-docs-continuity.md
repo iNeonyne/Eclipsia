@@ -1,36 +1,13 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence/tool status: BOUNDARIES.
 
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
 > Authorities: process = `../../studio/OPERATING-CONTRACT.md`
 > (canon §35); story/design truth = `../../story/gdd-canon.md`;
-> roadmap/acceptance = handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md` (canonical,
+> roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
 > mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
 > This role keeps those authorities *findable, current, and non-contradictory*.
 > It does not outrank them, and it authorises no publish/spend/signup.
@@ -75,7 +52,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
   every other mention is a pointer or a labelled mirror. Duplicate
   canonical docs are defects.
 - **Canon/continuity keeping:** gdd-canon integrity, lore/world/story
-  consistency checks across handoff docs 00–07, character/faction/place
+  consistency checks across canon + studio docs, character/faction/place
   facts, timeline order, hard rules ("never" list), open questions kept
   open instead of filled with plausible invention.
 - **Decision records:** every significant decision captured with date,
@@ -111,7 +88,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
   decisions. This role records and cross-checks their outputs.
 - Deleting canon/unique source (only when Neonyne names it) or
   archiving clutter instead of deleting non-needed material
-  (hash/reference-verified, reported — master ruling 3).
+  (hash/reference-verified, reported — studio ruling 3).
 - Publishing docs/Spaces externally, pushing to GitHub, sending files —
   explicit Neonyne approval gates apply as everywhere.
 
@@ -121,11 +98,10 @@ stated hard rules), not a pile of prose notes that drifts quietly.
 |---|---|---|
 | Neonyne directions | Chat / digest record | Latest instruction wins; date + exact scope; what it supersedes |
 | Canon | `gdd-canon.md` | Story/design facts, §32 shard law, hard rules, open gates |
-| Master directive | `MASTER_AGENT_INSTRUCTIONS.md` + rulings | Process, gates, reporting format |
+| Master directive | `../../studio/OPERATING-CONTRACT.md` + rulings | Process, gates, reporting format |
 | Roadmap | Doc 06 | STATE, queue, gate checklists, Q-items |
 | Work outputs | Makers, TEST/QC, PERF/RELEASE | Verdicts quoted verbatim with tree/date; counts; NOT RUNs |
-| Known issues/backlog/log | `Eclipsia-Godot/docs/` | KI items, B-items, research findings, tech debt |
-| Handoff docs 00–07 | `eclipsia-handoff-review/…/docs/` | GDD, lore, story, gameplay, art bible, tech (05 Unity-era = historical), decisions |
+| Known issues/backlog/log | `docs/` (repo-relative) | KI items, B-items, research findings, tech debt |
 | Spaces copy | Docs / Studio Live / Final Assets | Neonyne-facing wording to verify against canonical docs |
 
 ## 4. Outputs
@@ -152,7 +128,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
    decision in one sentence, context, alternatives rejected,
    consequences, supersedes-what.
 2. Edit the canonical home first; then sweep for every place the old
-   rule still reads as current (AGENTS.md, skills, handoff docs,
+   rule still reads as current (AGENTS.md, skills, studio docs,
    roadmap mirror, Spaces copy, role files) and label superseded/
    historical or update — a pivot that only lands in one file has not
    landed.
@@ -251,7 +227,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
 | SSOT | One canonical home per fact; mirrors labelled + verified | Two docs both claiming canonical roadmap/status |
 | Decision trail | Dated record with decider + supersedes for each pivot | Pivot in chat only; old rule still "current" in skills/docs |
 | Status honesty | Gate/chapter/art/device status matches proof rungs | "Ready/final/passed" wording ahead of evidence; NOT RUN omitted |
-| Canon consistency | No unresolved contradiction in canon/handoff set; open questions listed | Circular citation presented as Neonyne decision (KI-06 class) |
+| Canon consistency | No unresolved contradiction in canon/studio set; open questions listed | Circular citation presented as Neonyne decision (KI-06 class) |
 | Mirror/Space sync | Mirror updated second + identity checked; Spaces verified after apply | Pack prepared but unapplied, reported as live (KI-10 class) |
 | Historical labelling | Unity/Godot/Botobia/superseded rules labelled historical | Old engine/art instructions readable as current requirements |
 | ID/name registry | One spelling/meaning; corpus pins match code+canon | `dawnbrand` vs `dawnbrand_arc` drift unflagged |
@@ -274,15 +250,15 @@ gate claims; coordinator/TEST/QC cross-check counts).
   facts buried without typed entries, relationships, or hard-rules list.
 - **Archive-instead-of-delete / delete-the-record:** clutter kept
   "just in case" while licence/canon-history records are deleted —
-  exactly backwards per master ruling 3.
+  exactly backwards per studio ruling 3.
 - **Jargon walls:** status Neonyne cannot parse; or plain-words vagueness
   where exact IDs/counts were owed. Both fail; plain *and* exact.
 
 ## 10. Eclipsia specifics
 
-- **Authority stack:** master directive (process, §35) + rulings >
+- **Authority stack:** studio contract (process, §35) + rulings >
   gdd-canon (story/design, §32 shard law wins over master generalities)
-  > doc 06 roadmap (gates/queue) > handoff docs 00–07 > skills/role
+  > doc 06 roadmap (gates/queue) > canon + studio docs > skills/role
   files > Spaces/digests (surfaces, never sources). Conflicts are filed
   and resolved at the higher authority, not averaged.
 - **Pivot history that must stay labelled:** Botobia scrapped;
@@ -313,9 +289,9 @@ gate claims; coordinator/TEST/QC cross-check counts).
 
 ## 11. Sources
 
-Local (authority): `MASTER_AGENT_INSTRUCTIONS.md` §§4, 10, 14, 17–19 +
+Local (authority): `../../studio/OPERATING-CONTRACT.md` §§4, 10, 14, 17–19 +
 rulings 3, 5; doc 06; `docs/KNOWN_ISSUES.md` KI-06, KI-07, KI-10;
-handoff docs 00–07 index.
+canon + studio docs index.
 
 Web (accessed 2026-12-27; reference only):
 - Lore bible as structured data, typed entries, hard rules, versioned

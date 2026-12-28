@@ -1,44 +1,21 @@
 # 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. What "balanced" means for Eclipsia; 2. The coherence map — ten balance types; 3. Reference games — take / adapt / reject; 4. Principles (the short list every ticket is judged against); 5. Combat/build balance across options; 6. Progression, pacing, and reward balance; 7. Math methods; 8. Data governance — one source of truth for agents; 9. Simulation and sensitivity analysis; 10. Telemetry, playtest metrics, and interpretation traps. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric,
-> pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
-> Blazium 0.9.149 / Godot + GDScript, Blender modelling, Chapter 1
-> (Briarford) first. Researched 2026-12-27 in three parallel tracks
-> (theory/methods · reference games + combat/build balance ·
-> progression/pacing/rewards + the balance-designer job), synthesised by
-> one writer.
-> **Authority:** Neonyne's latest direction and canon/story truth win over
-> this file. Publish/send/spend, canon/identity, listening/device verdicts
-> are Neonyne gates.
-> **Labels:** **[L]** locked canon/brief · **[S]** sourced (URL in §16) ·
-> **[P]** Eclipsia proposal — a starting hypothesis to prove by simulation
-> + device playtest, never quoted as a proven fact. **[Synthesis]** =
-> standard inference combining cited sources. Combined labels (e.g.
-> [S/P]) mean sourced pattern, Eclipsia values proposed.
-> **Owner role:** Balance Designer, `roles/18-balance-designer.md`
-> (accountable Lead B, dotted line to Lead E for independent QC).
->
-> **Boundaries — read this first.** This file is the *coherence layer*: how
-> locally-correct numbers are checked **against each other** so one system
-> does not silently break another. It does not re-specify:
-> `07` combat design (what the verbs are) · `17` enemy AI · `18` boss
-> patterns · `19` economy/progression (XP/crystal/coin faucets, sinks,
-> curves) · `25` combat feel/frame data · `34` difficulty (presets,
-> assists, TTK bands, death loop, no hidden DDA). Where those files own a
-> number, this file owns the **cross-check**: dominance, breakpoints,
-> reward-per-minute, phase-skips, degenerate loops, and whether all bands
-> hold *simultaneously*.
-> **Out of scope:** monetization, localization, accessibility programme,
-> marketing (Neonyne exclusions, 2026-12-27).
-
+**Gate ownership:** owner = 48 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
+
+## 0. Pointers (duplication trim)
+
+Numbers owned elsewhere are pointers here, never second tables:
+combat rules/telegraphs `07`, feel/buffer 200 ms `25`, difficulty
+`34`, economy `19`, skills/tree `49`, cooking `78` (**Ch.1 cooking
+at sanctuary only**), healing `96` (**sanctuary + draughts** —
+flask wording below = draught charges, refilled at sanctuary;
+no free/cooldown healing, no enemy-drop healing economy),
+budgets BOUNDARIES.md. This file owns coherence/dominance math.
 
 ## 1. What "balanced" means for Eclipsia
 
@@ -413,7 +390,7 @@ the primary energy generator; Skill 1 short cooldown **4–6 s** (reliable
 form expression); Skill 2 **8–12 s** (utility/break/mobility/AoE);
 Skill 3 **14–20 s** (form-defining); dash **2 charges**, sequential
 refill; ultimate = shared energy + self-damage + minimum internal
-cooldown; healing = flask charges refilled at sanctuary, not a cooldown
+cooldown; healing = draught charges refilled at sanctuary, not a cooldown
 skill. Passive cooldown reduction capped at **20–25%** total; active
 refunds capped per second and never refunding their own generator
 indefinitely **[S pattern, Dead Cells]**.
@@ -511,14 +488,14 @@ contracts:
   displacement/brief lockout/telegraphed root with dash escape; never
   root/slow + 3 telegraphs with no escapable gap; post-hit
   invulnerability ~0.6–1.0 s against multi-enemy instant deletion.
-- **Healing/attrition:** flask 2–3 charges in Chapter 1, 35–45% max HP
+- **Healing/attrition:** draught 2–3 charges in Chapter 1, 35–45% max HP
   each, 0.8–1.2 s use, movable at reduced speed or dash-cancellable
   (early cancel = partial heal or refund + lockout, never silent full
   consumption for zero healing); refilled at sanctuary. A normal
   sanctuary-to-sanctuary route consumes 0–2 charges for an average
   player. Returning after every encounter = healing too scarce or travel
   too safe/profitable; ignoring sanctuaries = healing too plentiful or
-  damage too low. Enemy health drops, if any, are capped per encounter —
+  damage too low. Enemy health drops do not exist (healing = sanctuary + draughts) —
   no infinite sustain.
 
 ### 5.7 Encounter and boss budgets
@@ -1147,7 +1124,7 @@ boss unbuilt, no device build. Name blocker/owner. NOT RUN blocks any
    (§5.4) once enemy families exist.
 4. Form job assignment final (which form leads break/AoE/mobility) and
    whether break/stagger is a core axis or boss-only.
-5. Healing model: flask-only vs flask + limited Rally recovery; whether
+5. Healing model: draught-only vs draught + limited Rally recovery; whether
    self-damage is ever recoverable.
 6. Respec cost (free vs flat coin) and catch-up multiplier visibility.
 7. Canonical table format/location and generation route to `.tres`

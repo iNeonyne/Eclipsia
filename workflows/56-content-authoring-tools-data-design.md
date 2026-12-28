@@ -1,53 +1,10 @@
 # 56 — Content Authoring Tools & Data Design
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
->
-> **Summary card (long file, >800 lines):** covers — 0. Decision question and verdict in one page; 1. Principles; 2. Reference approaches — take / adapt / reject; 3. Data format decision matrix; 4. Stable IDs, rename & migration policy; 5. Schema versioning; 6. Validation layers & error messages; 7. Referential integrity & canon-lock validators; 8. Generated vs authored; merge strategy; diff-ability; 9. Editor tooling scope discipline. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 56 — Content Authoring Tools & Data Design. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Boundary header (BOUNDARIES.md rule 3).**
-> **Owns:** how agents safely create/edit game content *as data* —
-> encounters, quests, dialogue, tuning rows, POIs, NPC routines,
-> definitions — i.e. format choice per content type, schemas, stable
-> IDs, schema versioning/migration, validation layers, referential
-> integrity, canon-lock validators, generated-vs-authored discipline,
-> merge-conflict strategy for parallel agents, editor-tooling scope,
-> and the addon integration decision framework + verdicts for the four
-> smoke-tested addons.
-> **Does not own:** coding architecture/testing craft (**40** — this
-> file links it, never restates it) · balance numbers/coherence
-> (**48**) · writing/quest/dialogue *content* (**13**) · asset
-> manifest/import (**41**) · save format (**20**) · enemy AI behaviour
-> (**17**) · NPC routine *design* (**47**) · PoiDef/map semantics
-> (**46**) · SkillDef/NodeDef design (**49**) · version-control policy
-> (**37**) · combat rules (**07**), boss design (**18**), colour law
-> itself (**30**). Where those files own a number or a meaning, this
-> file owns only *where it is stored, how it is validated, and how an
-> agent may change it without breaking three other agents' work*.
-> **Supersedes:** nothing. It reconciles one tension between 40 §4.5
-> (`.tres` definitions, JSON graphs, CSV bulk >~50 rows) and 48 §8
-> (canonical tables, `.tres` generated): §3.3 below. If that
-> reconciliation is rejected, 40+48 win and this file is edited.
->
-> **Project lock [Canon]:** Eclipsia, Neonyne-directed dark-fantasy
-> action RPG; agents-only development (Neonyne does not code, directs
-> from mobile; coordinator + leads + parallel subagents, disjoint file
-> ownership, one integrator); 3D isometric, mobile-only Android,
-> Blazium 0.9.149 / GDScript, Blender, pixel textures, Chapter 1 first.
-> No paid/signup/spend. MCP/network editor services off without
-> security review + explicit Neonyne go. Excluded, never re-propose:
-> localization, accessibility, marketing, monetization.
->
-> **Labels [per 44]:** `[Sourced]` stated by a cited source ·
-> `[Canon]` Neonyne/canon/master-directive truth · `[Proposal]`
-> Eclipsia rule derived from sources, adopt then validate ·
-> `[Verify]` confirm on installed Blazium 0.9.149 before treating as
-> law. Gates report `PASS / FAIL / NOT RUN / BLOCKED`; NOT RUN is
-> first-class, never omitted.
-
+**Gate ownership:** owner = 56 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 ## 0. Decision question and verdict in one page
@@ -393,9 +350,9 @@ consequences in the diff.
 
 | Layer | Runs where | Catches | Must not be the only place |
 |---|---|---|---|
-| L0 Author-time | Agent's own check before submitting: formatter + `validate_content.py --only <files>` | Syntax, formatting, closed-schema, ID grammar | Anything cross-file |
+| L0 Author-time | Agent's own check before submitting: gdformat/gdlint (tools/bin) + `python3 game/tools/asset_validator.py --self-test` | Syntax, formatting, closed-schema, ID grammar | Anything cross-file |
 | L1 Import/editor | Headless import; `_get_configuration_warnings()`; `@export_range`/enum hints (40 §2.6) | Broken `ext_resource`, missing exports, out-of-range in Inspector | Canon locks, references |
-| L2 Local CI (the gate) | `tools/verify.sh` stage (40 §6): full validator + Autowork data tests + reference audit + count floors | Schema, references, canon locks, duplicates, generated drift, known-bad fixtures still fail | Feel/balance quality |
+| L2 Local CI (the gate) | `game/tools/proof_ladder.sh` + `run_blazium.sh autotest` (verify.sh/validate_content.py do not exist): validator/finder tests + Autowork data tests + reference audit + count floors | Schema, references, canon locks, duplicates, generated drift, known-bad fixtures still fail | Feel/balance quality |
 | L3 Pack/export | `--export-pack` smoke loads every registered data file from PCK (40 P5) | Export-filter omissions, `.res` conversion surprises | — |
 | L4 Runtime | Game boot in debug/autotest: registry loads, asserts in debug, graceful fallback in release (20) | Last-resort corruption | Authoring errors (too late) |
 | L5 Playtest/QC | Human/agent playtest, independent QC (27) | Readability, pacing, "valid but wrong" | Anything a machine can check |
@@ -406,7 +363,7 @@ full verify.
 
 ### 6.2 Validator contract [Proposal]
 
-One entry point, e.g. `tools/validate_content.py` (Python, uv, ruff-clean; gdtoolkit/gdlint
+Real entry points: `game/tools/asset_validator.py` (Python+Pillow) + gdtoolkit/gdlint in tools/bin
 cover GDScript, shellcheck covers shell wrappers [Canon context tools]):
 
 - Inputs: whole `data/` tree + definition `.tres` set + schemas + alias/tombstone registry +
@@ -837,8 +794,7 @@ No gate is claimed PASS by this document. Updating a gate to PASS requires the r
 
 ## 16. Open decisions
 
-1. Validator implementation home/language confirmation: Python `tools/validate_content.py`
-   proposed; confirm against studio tooling (uv/ruff) and 40 verify.sh staging. Owner:
+1. Content-validator extension (proposal, not existing): extend asset_validator.py; owner:
    coordinator/40.
 2. `.tres` stored-key vs class-property check feasibility headless on Blazium 0.9.149
    `[Verify]` — if infeasible, fallback is text-parse of `.tres` keys in Python validator.

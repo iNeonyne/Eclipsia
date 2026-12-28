@@ -1,33 +1,7 @@
 # 104 — Fault Recovery & Safe Fallback
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): runtime fault containment + safe fallback.
-> 20 save/streaming, 27 QA, 83 front-end, 84 dev tools, 38
-> security/privacy. Scout gap 2026-12-28: "error recovery" in
-> 0 files, crash handling scattered. [Proposal]. No new feature.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: runtime fault containment + safe fallback incl. Android lifecycle; save-corruption recovery policy (20 owns save format/streaming). Neighbours: 27 QA, 83 front-end, 84 dev tools, 38 privacy. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] A fault must cost the player seconds, never progress:
@@ -48,18 +22,38 @@ playing. Silent corruption is the only unforgivable failure.
   state and logs; story can never soft-lock on bad data.
 - Logs local only (38): ring buffer, no personal data, export
   only by explicit player action; no telemetry by default (23).
-- Every fallback is tested by fault injection (27/84 gyms):
-  corrupt save, missing chunk, bad flag, killed mid-save.
+- **Android lifecycle (mobile-only; owner = 104 policy, 20 format):**
+  *Process kill* (LMK / Don't-keep-activities / swipe-away):
+  relaunch restores last committed save + area/flags; uncommitted
+  encounter state is discarded, never half-applied. Autosave on
+  pause/background (`NOTIFICATION_APPLICATION_PAUSED`) is a
+  commit point, not a promise the process survives.
+  *Suspend/resume* (call, shade, lock, audio-focus loss): pause
+  simulation + timers on focus loss; on resume re-acquire audio
+  focus, restore `gl_compatibility` surface, clamp delta so no
+  catch-up spiral (115) and no telegraph expires while suspended.
+  *Storage-full / write failure:* save writes temp file → fsync →
+  atomic rename over backup rotation; on ENOSPC/IO error keep
+  last-good untouched, show plain message (83) with free-space
+  guidance, retry only on player action — never truncate the
+  only save, never crash-loop on boot.
+  *Save corruption:* checksum mismatch → quarantine slot (rename,
+  keep for support export), load backup slot, tell the player
+  exactly what was recovered/lost; 104 owns this recovery policy
+  and message, 20 owns schema/migration. Corrupt ≠ new game.
+  *Update/permission:* APK update or revoked storage permission
+  must not orphan saves (app-private storage only, 38).
+- Every fallback is tested by fault injection (27/84 gyms) +
+  adb drills: `am kill`/force-stop, fill-storage emulator image,
+  background/foreground cycles, bit-flipped save.
 
 ## 2. Chapter 1 slice
 Checksum+backup saves, chunk fallback, stuck return, fault-
-injection gym scene; plain-language messages (83).
+injection gym + Android lifecycle drills; messages (83).
 
 ## 3. Ticket checklist
-Save checksum/backup · chunk fallback · watchdog · bad-data
-routing · local log ring · fault-injection tests.
+Save checksum/backup/atomic write · chunk fallback · watchdog ·
+bad-data routing · local log · fault + lifecycle drills (adb).
 
 ## 4. Gates (NOT RUN)
-FR1 corrupt save quarantined, good save kept · FR2 missing
-chunk no crash/hole · FR3 stuck return no loss · FR4 bad flag
-no soft-lock · FR5 logs local/private · FR6 kill-mid-save safe.
+FR1 fault-injection suite passes: corrupt save quarantined/last-good kept, missing chunk no crash/hole, bad flag no soft-lock · FR2 Android lifecycle drills pass (§1: process kill, storage-full, suspend/resume, kill-mid-save) with zero progress loss beyond last commit · FR3 logs local-only, no personal data (38 audit). Owner: 104 maker, independent code QC; device drills on Android. NOT RUN.

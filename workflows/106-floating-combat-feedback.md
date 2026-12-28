@@ -1,35 +1,7 @@
 # 106 — Floating Combat Feedback
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch).
-
-> Owner (BOUNDARIES): in-world floating combat text (damage,
-> status, heal, combo readout) and its readability caps.
-> 07 combat numbers, 15 VFX, 16 HUD, 25 feel, 76 status.
-> Scout gap 2026-12-28: "floating text" in 0 files.
-> [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: floating combat text + readability caps. Neighbours: 07 numbers, 15 VFX, 16 HUD, 25 feel, 76 status. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] Floating text confirms what the animation already
@@ -61,6 +33,4 @@ Event→text table · merge/cap pool (15) · telegraph-overlap
 audit · truthfulness test vs applied damage · phone capture.
 
 ## 4. Gates (NOT RUN)
-CF1 shown=applied · CF2 caps/merge hold at 6 enemies · CF3 no
-telegraph cover · CF4 colour-not-only-channel · CF5 ultimate
-self-damage distinct · CF6 phone readability review.
+CF1 shown = applied damage in truthfulness test (immune ≠ 0) · CF2 caps/merge hold at 6 enemies (≤8 concurrent, ≤0.9 s) and never cover a RED telegraph in capture · CF3 colour-not-only-channel + phone-size read in capture. Owner: 106 maker, independent code QC. NOT RUN.

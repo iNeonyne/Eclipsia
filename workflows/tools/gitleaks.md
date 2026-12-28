@@ -1,20 +1,14 @@
 # Playbook: gitleaks — secret audit before any Eclipsia push
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: Eclipsia (Blazium/Godot, mobile-only Android, agents headless).
-> GitHub `iNeonyne/Eclipsia` is a **public milestone mirror only**; local
-> checkout is authoritative. **Every push/PR/merge/release/APK needs
-> explicit Neonyne approval** — gitleaks passing never grants that approval,
-> and approval never skips gitleaks.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gitleaks — secret audit before any Eclipsia push. Status (verified 2026-12-28): INSTALLED. gitleaks 8.30.1. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
 | gitleaks | **8.30.1** (verified `gitleaks version`), MIT |
-| Binary | `tools/bin/gitleaks (machine-local, wiped)` (21 MB; SHA-256 verified at install per APPS.md) |
+| Binary | `~/workspace/tools/gitleaks/gitleaks` (21 MB; SHA-256 verified at install per install record) |
 | Modes | `git` (history), `dir` (working tree), `stdin` (pipe); `detect`/`protect` are deprecated pre-8.19 names — do not use in new scripts |
 | Exit codes | 0 = no leaks; 1 = leaks **or** error; 126 = unknown flag (set `--exit-code 2` to tell leaks from crashes) |
 
@@ -78,7 +72,7 @@ Neonyne. Report redacted: rule id, file, commit — never the secret value.
 
 ```bash
 GL=$HOME/workspace/tools/bin/gitleaks
-REPO=$HOME/workspace/Eclipsia-Godot     # adjust to the actual repo root
+REPO=.     # repo root; run from the checkout root (repo-relative)
 OUT=$HOME/workspace/.qc/gitleaks && mkdir -p $OUT
 
 $GL version                             # expect 8.30.1
@@ -149,13 +143,13 @@ if a ticket adds one; never set env config silently in scripts.
 
 ## Verdict
 
-~~**KEEP — mandatory pre-push gate.** gitleaks 8.30.1 `git`+`dir`, redacted,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — mandatory pre-push gate.** gitleaks 8.30.1 `git`+`dir`, redacted,
 `--exit-code 2`, before every approved mirror push. Clean scan ≠ approval;
 approval ≠ skip scan.
 
 ## Sources
 
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; `gitleaks version`/`git --help` verified 2026-12-27.
+- Local: `~/workspace/tools/ENV.md`; `gitleaks version`/`git --help` verified 2026-12-27.
 - gitleaks: https://github.com/gitleaks/gitleaks
 - Cross-link: `workflows/37-version-control-backup.md` (mirror/backup rules),
   `workflows/tools/git-lfs.md` (public LFS exposure).

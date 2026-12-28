@@ -1,34 +1,7 @@
 # 105 — Screen Transitions & Loading Presentation
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): transition presentation between states
-> (fades, chapter cards, sanctuary travel, death return, loading
-> state/tips). 83 front-end screens, 20 streaming/load mechanics,
-> 55 staging, 92 death loop, 95 sanctuary. Scout gap
-> 2026-12-28: "transition screen" in 0 files. [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: transition presentation (fades/cards/dissolves/loading state). Neighbours: 83 screens, 20 load mechanics, 55 staging, 92 death, 95 sanctuary, 104 failed-load fallback. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] A transition is a promise about state: what ended,
@@ -51,6 +24,13 @@ never a hiding place for a stall or a story beat.
   marketing, never a mechanic not yet taught.
 - Budget: fade ≤0.4 s each way [Proposal]; loading screen shows
   progress only if real; audio ducks under, never hard-cuts (14).
+- **Lifecycle (104 owns policy):** suspend during a transition
+  freezes the fade clock; resume continues from the same frame,
+  delta clamped. Process kill mid-transition relaunches at the
+  last committed state (pre- or post-transition, never between):
+  commit point is recorded before the fade starts, so recovery
+  is deterministic. Storage-full on the transition autosave =
+  104 message + stay in current area, never a stuck fade.
 
 ## 2. Chapter 1 slice
 Wake fade-in, Second Bowl sanctuary dissolve, death return,
@@ -58,10 +38,8 @@ one chapter card. No loading screen expected in Briarford.
 
 ## 3. Ticket checklist
 Transition table (from→to, type, lock, commit point) · input-
-leak test · skip-equivalence test · slow-load drill (104) ·
-card/tip text review (13).
+leak + skip-equivalence tests · slow-load + suspend/kill-mid-
+transition drills (104) · card/tip text review (13).
 
 ## 4. Gates (NOT RUN)
-TN1 no input leak · TN2 commit-before-lift · TN3 skip≡watched ·
-TN4 no fake loading · TN5 colour law on dissolves · TN6
-capture review at phone size.
+TN1 commit-before-lift + no buffered-input leak (200 ms) across every transition type in test · TN2 skip ≡ watched end-state; failed/slow load falls to 104, never black screen/fake loading · TN3 suspend/process-kill mid-transition resumes at a committed state (§1). Owner: 105 maker, independent code QC. NOT RUN.

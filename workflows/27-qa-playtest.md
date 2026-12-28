@@ -1,39 +1,8 @@
 # 27 — QA + Playtest
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project lock:** Eclipsia — story dark-fantasy **3D isometric** action RPG,
-> Blazium **0.9.149** / GDScript, Android mobile-only (no desktop), Chapter 1 first,
-> Elyra's flying crystal shards assemble into weapon forms. Open connected
-> world, ordered main-quest chain, sanctuaries = respawn / save / fast travel.
-> Free tools only. POCO X6 Pro is the current test phone, **not** minimum spec.
->
-> **How to read labels:** `[Sourced]` = supported by a cited source in §16.
-> `[Eclipsia canon/local]` = from Eclipsia canon, master directive, role 11,
-> or sibling workflows — verify against current canon before citing as truth.
-> `[Proposal]` = a starting threshold/protocol invented here to be
-> validated or replaced by coordinator/Neonyne decision; it is **not** a web
-> fact and **not** canon. Never quote a proposal number as a proven budget.
->
-> **Authority:** this workflow does not change canon, gates, or status.
-> Process authority is `game/docs/MASTER_AGENT_INSTRUCTIONS.md`;
-> story/design truth is `gdd-canon.md`; roadmap/acceptance is handoff doc 06.
-> Role definition: `roles/11-test-qc.md`. This file is the *how*; role 11 is
-> the *who*. On conflict, master directive + canon win.
->
-> **Standing rules that shape everything below** `[Eclipsia canon/local]`:
-> makers never self-QC code/proof claims; no independent QC gate for art
-> (maker checks + Neonyne identity/look verdict; QA still tests code that
-> loads/places/animates art); internal real-Blazium-renderer capture is
-> mandatory for visual work, screenshots go to Neonyne only when asked, never
-> mock/PIL/concept substitutes; publish/send/spend, canon/identity,
-> listening/device verdicts and resume-after-stop need explicit Neonyne go;
-> Chapter 1 fully made and good before later chapters are built (Ch.2 in
-> parallel only if waiting on art); tell Neonyne Chapter 1 is truly ready
-> only on gate + playthrough + device proof, never on internal checks alone.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: QA/playtest proof; accessibility checks in scope (§7.5). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -385,7 +354,7 @@ for design, labelled by tier, not silent passes.
 - [ ] Touch: virtual controls reachable, no dead zones, multi-touch
       (move + dash + skill) simultaneous, UI targets large enough,
       safe areas/notch respected, left-handed layout if offered
-- [ ] [Superseded — mobile-only Android, no desktop target] Desktop keyboard/mouse + controller playthrough checklist is historical only `[Sourced]`
+- [ ] Mobile-only Android: no desktop keyboard/mouse/controller checklist (touch is the target)
 - [ ] Hold vs toggle alternatives for sustained inputs; input buffer and
       remaps survive restart `[Sourced]`
 - [ ] Text: scalable, readable at gameplay distance on phone, contrast
@@ -580,7 +549,7 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
 - [ ] Cold/warm start times; first-input responsiveness
 - [ ] Worst-case Chapter 1 scene: frame-time distribution, not avg FPS
 - [ ] ≥30 min soak: thermals, battery drain, memory trend, input feel
-- [ ] Touch full path (mobile-only; controller/keyboard desktop path superseded)
+- [ ] Touch full path (mobile-only)
 - [ ] Suspend/resume, call, lock, low-battery, low-storage behaviour
 - [ ] Aspect ratios/safe areas; text/UI readable at arm's length
 - [ ] Result labelled DEVICE only if physical hardware; else NOT RUN

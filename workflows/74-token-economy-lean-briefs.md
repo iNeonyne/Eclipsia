@@ -1,40 +1,10 @@
 # 74 — Token Economy & Lean Briefs (agent cost without quality loss)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: token/context cost of agent work — brief size, context inheritance, step/tool-output budgets, fan-out cost decision, cost-per-accepted-work measurement. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
-
-> Owner (BOUNDARIES): token/context cost of agent work — brief size,
-> context inheritance, step/tool-output budgets, fan-out cost decision,
-> cost-per-accepted-work measurement. 39 owns parallel method/topology,
-> 44 owns research method/cost-per-claim, 58 owns QC verdicts. This file
-> owns the numbers and caps; others summarise + link.
-> Labels: [Observed] = measured in Eclipsia 2026-12-27 · [Sourced] =
-> external evidence, URL in §11 · [Proposal] = adopt-and-measure, not fact.
-> Excluded topics (localization/accessibility/marketing/monetization) not
-> researched. Canon/master/Neonyne latest direction win on conflict.
+**74 resolution:** Accessibility IN SCOPE — never list it as excluded in briefs; lean briefs still carry lock line + gate owner.
 
 ## 0. Verdict in one page
 

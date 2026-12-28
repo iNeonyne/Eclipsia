@@ -1,33 +1,8 @@
 # 89 — Festivals & Calendar Events
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): in-world festivals, market days, calendar
-> rhythm. 72 weather/day-night clock, 47 NPC schedules, 79 town
-> restoration, 81 factions, 59 cultures. Scout gap 2026-12-27:
-> festival in 9 files, no owner. Labels: [Canon] [Proposal]. NOT RUN.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns festivals/calendar scenes (72 clock, 47 schedules, 79 restoration). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Festivals are authored story-state scenes, not real-time
@@ -53,15 +28,13 @@ No real-world calendar hooks, no limited-time rewards, no FOMO.
   given a role — participation state is the reward (63).
 
 ## 2. Chapter 1 slice
-No full festival. Market morning variant after Second Bowl: stalls
-open, hens/cat ambient (86), Alba's table busy — a promise of the
-full Briarford festival in a later chapter.
+No full festival. Exactly 1 market-morning variant after Second Bowl:
+4 vendor stalls open (82), hens/cat ambient (86), Alba's table busy,
+1 playable verb (carry/help) — promise of a later full festival.
 
 ## 3. Ticket checklist
 Festival table per town · schedule overrides · stock/lighting/music
 variants · crowd perf · repeat-variant dialogue · plaza-ban check.
 
 ## 4. Gates (NOT RUN)
-FS1 state trigger + replay works · FS2 crowd perf on device · FS3
-participation verb playable · FS4 nothing missable · FS5 culture/
-canon review · FS6 playtest: town feels alive.
+FS1 state trigger + replay works · FS2 crowd perf within 47/52 caps on device · FS3 participation verb completable start-to-finish · FS4 0 missable rewards in festival table · FS5 59 culture/canon checklist signed · FS6 schedule/stock/lighting overrides applied to every named NPC/stall in capture.

@@ -1,11 +1,10 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 12 — deep Blender technique for town/props. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
+> Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender).
 
 ## Purpose and scope
 
@@ -23,7 +22,7 @@ This file deliberately does **not** repeat the asset-specific workflows:
 | Pixel palette, texel-density decision test, Closest/Nearest sampling | `04-pixel-textures-3d.md` |
 | Rigify, weights, animation set, deform-bone export | `05-rig-animation.md` |
 | Iso camera, GLB pipeline, GridMap, occlusion in engine | `01-godot-3d-isometric.md` |
-| Mobile renderer, frame budgets, device profiling | `08-mobile-performance-godot.md` |
+| gl_compatibility renderer, frame budgets, device profiling | `08-mobile-performance-godot.md` |
 
 File 12 is the layer underneath all of them: **how modeling itself works** —
 form, silhouette, topology, bevels and normals, modifiers, sculpting,
@@ -281,7 +280,7 @@ and vertices very close to edges. Cleanup rules:
 
 | | Hard surface | Soft/organic surface |
 |---|---|---|
-| Examples | Armour plates, mech gloves/boots, gates, lamps, architecture, crystal shards | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
+| Examples | Armour plates, skin hands/mechanical boots, gates, lamps, architecture, crystal shards | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
 | Forms | Planes, cylinders, crisp intersections, repeated modules | Tapered, asymmetric, flowing masses |
 | Topology | Quads + deliberate tris; n-gons cleaned; loops support edges | Quad flow follows anatomy/form; poles hidden |
 | Edges | Bevelled (1–3 segments) + sharp marking | Smooth; silhouette loops matter more than edge loops |
@@ -337,7 +336,7 @@ Shade Smooth (object) / Shade Auto Smooth
   close (classic after booleans) — if the bevel "won't get wider", that
   is why; fix the nearby geometry instead of forcing width [S7].
 - Flipped normals break everything above: Face Orientation overlay
-  (blue = out, red = in), Recalculate Outside before shading work [S7].
+  (inward-facing tint = out), Recalculate Outside before shading work [S7].
 
 ### Flat vs smooth vs faceted
 
@@ -372,7 +371,7 @@ exporter Apply Modifiers (files 02/03).
 | Solidify | Cloak/scarf/roof shell thickness | Rim faces + UVs; thickness vs collision |
 | Subdivision Surface | Smooth preview, sculpt base, bake high-poly | ×4 faces per level; support loops for hard edges |
 | Multiresolution | Sculpt detail on clean quad base (§Sculpt) | Base topology frozen once subdivided |
-| Decimate | LODs, rock/terrain reduction, bake low-poly draft | Destroys deform flow; never the hero character mesh |
+| Decimate | LODs, rock/terrain reduction, bake low-poly draft | Destroys deform flow; never a cast sprite (cast is 2D, 02) |
 | Remesh (voxel) | Fuse sculpt blockout into one manifold volume | Needs enclosed volume; loses sharp edges/UVs |
 | Shrinkwrap | Retopo onto sculpt; clothing over body | Apply scale first; offset prevents z-fight |
 | Data Transfer | Copy weights/normals/UVs to accessories | Source must be final; check result per-vertex |
@@ -725,7 +724,7 @@ budgets; this is how to hit them.
   base-mesh quads. Statistics overlay or headless audit (§Headless).
 - Sourced calibration: mobile scatter props ~80–350 tris, hero props
   ~400–1,500, rigged characters ~1,500–4,500 in one low-poly guide,
-  with 50k–150k visible tris / <50–100 draw calls as a mobile frame
+  with visible-tris/draw-call budgets per BOUNDARIES.md as a mobile frame
   envelope [S15]. Eclipsia proposals in files 02/03 sit inside/near
   these ranges; device proof (file 08) arbitrates.
 
@@ -793,7 +792,7 @@ section is the proven route; treat deviations as experiments to record.
 ### Environment (verified 2026-12-27)
 
 ```bash
-BLENDER=$HOME/workspace/tools/blender/blender        # Blender 5.2.4 LTS
+BLENDER=$HOME/workspace/tools/blender/blender
 export BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config
 export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 "$BLENDER" -b scene.blend --python-exit-code 1 --python script.py -- --out /path/result
@@ -942,7 +941,7 @@ before silhouette is the classic failure [S21].
 | L2 secondary construction | porch, chimney, dormer, beams, door/window frames | porch posts, chimney | joined, or separate if swapped/animated |
 | L3 trim / edge framing | corner boards, eaves, thresholds, foundation band, ridge caps | corner boards, step | trim-sheet UVs on shared material |
 | L4 surface detail | planks, stone courses, shingles, weave, painted pattern | shingle rows, plaster cracks | pixel texture (04/54), not geometry |
-| L5 marks / state | decals, damage, moss, signage, story marks | crack decal, navy banner | texture variant first; decal node second (see below) |
+| L5 marks / state | decals, damage, moss, signage, story marks | crack decal, charcoal-black banner | texture variant first; decal node second (see below) |
 | L6 dressing | removable clutter: barrels, crates, plants, lanterns, signs | barrel + herb pots | separate reusable props, instanced |
 | L7 emissive / glow | window light, crystal, lantern core | warm window panes | emissive region/mask on shared material first |
 | L8 variants | swaps of L2/L5/L6/L7 over one L1 | slate vs thatch roof, banner on/off | registry variant, never a duplicated shell |
@@ -963,13 +962,7 @@ Rules:
   removal, or different collision `[Proposal]`. Godot decals
   project albedo/normal/ORM/emission in real time but create no
   geometric detail [S22].
-- **Decals are not load-bearing.** Godot Mobile renderer supports
-  at most 8 decals per mesh resource (more can flicker) and
-  Compatibility does not support decals at all [S23]. Eclipsia's
-  renderer is Mobile-primary/Compatibility-fallback, so every
-  decal mark needs a fallback that still reads without it (texture
-  variant or L3 geometry), and identity-critical marks (heraldry,
-  corruption tells) never live only in a decal `[Proposal]`.
+- **Decals are unavailable.** Locked `gl_compatibility` does not support Decals [S23]. Every mark is a texture variant, L3 geometry, or pooled ground quad; identity-critical marks (heraldry, corruption tells) never live only in a projected overlay `[Proposal]`.
 - **Kitbash/modular layering:** plan the fewest reusable parts
   first, merge parts with poor reuse value, share one trim sheet
   across buildings/props, then break repetition with decals and
@@ -1160,6 +1153,8 @@ the learning order; later exercises assume earlier gates.
 
 ## QC checklist with measurable gates
 
+> Gate owner: 12 (deep Blender technique for town/props). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+
 Per asset. **Computed** gates run in the audit script; **judged** gates
 need eyes (independent code/proof QC; art look/final = user's verdict, no independent art-QC gate).
 
@@ -1283,7 +1278,7 @@ Eclipsia proposals above require in-engine/device validation.
 - [S24] Modular environment + trim sheets + decals breakdown: https://80.lv/articles/005cg-001agt-sanxia-street-1940-modular-approach-trim-sheets-decals
 - [S25] Stylized medieval building (modular pieces, one trim sheet, variation): https://80.lv/articles/creating-a-stylized-medieval-building-in-3ds-max-UE5-substance-3D
 - [S26] Godot GPU optimization (materials/draw calls, joining static meshes, atlases): https://trinovantes.github.io/godot-docs/tutorials/performance/gpu_optimization.html
-- [S27] Godot occlusion culling (large occluders, Mobile renderer benefit): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt
+- [S27] Godot occlusion culling (large occluders, gl_compatibility benefit): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt
 - [S28] Optimizing 3D performance (transparency sorting/overdraw, cutout preference): https://docs.godotengine.org/en/3.2/tutorials/optimization/optimizing_3d_performance.html
 - [S29] glTF material schema (OPAQUE/MASK/BLEND alpha modes): https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json
 - [S30] Godot mesh LOD + visibility ranges/HLOD: https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html

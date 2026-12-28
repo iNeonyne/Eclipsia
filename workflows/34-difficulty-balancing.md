@@ -1,28 +1,8 @@
 # 34 — Difficulty & Balancing Playbook (Assists, Tuning, Death Loop)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project:** Eclipsia — story-driven dark-fantasy action RPG, **3D isometric,
-> pixel-texture style, mobile-only Android (no desktop)**, Blazium 0.9.149 /
-> Godot + GDScript. Chapter 1: Briarford.
-> **Authority:** canon / master directive win over this file. Publish, spend,
-> identity, device and listening verdicts are Neonyne gates.
-> **Labels:** **[L]** locked canon/brief · **[S]** sourced (URL §13) ·
-> **[P]** Eclipsia proposal, tune by spreadsheet + playtest.
-> **Distinct from `19-economy-progression.md`:** 19 owns XP/crystal/coin
-> faucets, costs and power growth. This file owns *felt challenge*:
-> difficulty options, assists, enemy/boss tuning, death cost, regional
-> bands as challenge, and the tuning loop. Where numbers meet (player
-> power vs enemy HP), 19 supplies player power; this file supplies the
-> target time-to-kill / hits-to-die and proves it in playtests.
-> **Out of scope:** monetization, localization, accessibility programme,
-> marketing. (Assists below are difficulty design; they do not claim to
-> be an accessibility programme.)
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: difficulty/assists/balancing; accessibility in scope. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -198,7 +178,7 @@ table even if "balanced" by feel.
   only HP/damage is the easiest knob and the easiest to spot **[S4]**.
 - Telegraph language is global: same shape/colour/sound family = same
   meaning in every region. Difficulty never comes from re-learning
-  what red means. (Colour-vision specifics belong to the accessibility
+  what red means. (Colour-vision specifics are in scope here and in 27 §7.5;
   programme, out of scope here; shape+sound redundancy is still
   required by fairness principle §2.3.)
 - Spawn fairness: no off-screen charger telegraphs, no spawn-inside-
@@ -246,7 +226,8 @@ Tuning rules **[P]**:
   elites/bosses reset fully (phase 1) — partial boss HP persistence
   teaches suicide-rushing; opened gates/shortcuts/quest flags persist.
 - **Heal economy:** sanctuary rest fully heals; in-field healing is
-  limited (consumable/cooldown per `19`) so attrition matters between
+  **limited draughts only** (per `19`); **cooking is Ch1 sanctuary-only**
+  so attrition matters between
   sanctuaries. Sanctuary spacing is therefore a difficulty knob:
   Chapter 1 sanctuaries before/after each peak, never two peaks
   without a rest option.

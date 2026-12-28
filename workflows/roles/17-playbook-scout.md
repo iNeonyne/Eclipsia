@@ -1,33 +1,10 @@
 # 17 — PLAYBOOK SCOUT Role — Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 61–120 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: playbook gaps, overlap audit, index hygiene; coverage 61–120 (whole range for gap/overlap audit; esp. Precedence/tool status: BOUNDARIES.
 
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> **pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
+> **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
 > Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
 > Authorities: Neonyne's latest explicit direction and canon/story truth win
 > on any conflict with this file. This role authorises no publish, send,
@@ -111,7 +88,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
 - **Production work** in the topic it researches (no building the town
   because the town playbook was thin — that is Lead A's ticket).
 - **Re-proposing excluded topics.** Neonyne excluded dedicated research on
-  **localization, accessibility, marketing, and monetization**
+  **localization, marketing, and monetization** (accessibility is IN scope — owner role 09)
   (2026-12-27). The scout does not re-propose them, however useful they
   look in the abstract, unless Neonyne reopens them. (Existing basics
   already inside other playbooks, e.g. touch-target sizes in 16/29, stay —
@@ -132,7 +109,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
 | Roadmap / tickets | `studio/03-ROADMAP-P0-P1.md`, `studio/tickets/` | Upcoming work → gaps that will bite soonest |
 | Cycle digests, QC failures | Coordinator, Lead E | Mistakes/improvisation caused by missing or stale guidance |
 | Neonyne direction | Chat / charter | Locked direction, exclusions, gates; latest wins |
-| Canon / master directive | Canon + charter | Conflicts to flag, never override |
+| Canon / studio contract | Canon + charter | Conflicts to flag, never override |
 | External sources | Official docs, GDC/postmortems, reference games, tool docs | Evidence, labelled sourced vs proposal; dates checked |
 
 ## 4. Outputs
@@ -286,7 +263,7 @@ tracks it as in-progress and must not duplicate it.
 
 ### Rejected / excluded — do not re-propose without Neonyne reopening
 
-- **Excluded by Neonyne (2026-12-27):** localization, accessibility
+- **Excluded by Neonyne (2026-12-27):** localization (accessibility is IN scope, owner role 09)
   (dedicated research), marketing, monetization.
 - **Against locked direction/canon:** multiplayer, modding, anti-cheat,
   cloud accounts/saves, gear/character-customization systems (no-gear

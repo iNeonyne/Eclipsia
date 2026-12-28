@@ -1,19 +1,8 @@
 # 38 — Security & Privacy Playbook (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> Status: Proposal playbook. Not legal advice.
-> Scope: secrets/keystore handling, save tampering/cheating stance
-> (single-player), minimal permissions, analytics/privacy/Data safety
-> alignment, third-party SDK/addon supply chain, MCP/network,
-> account security, incident response.
-> Context: Eclipsia, story dark-fantasy action RPG, 3D isometric,
-> pixel-texture, mobile-only Android, Blazium 0.9.149 / Godot.
-> Local-first. GitHub `iNeonyne/Eclipsia` milestone mirror only.
-> Skipped: monetization, localization, accessibility, marketing.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: security/privacy programme owner; analytics = 23, Play declaration = 35. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Hard gates — read first
 
@@ -289,47 +278,15 @@ addons/plugins can add permissions.
 
 ---
 
-## 5. Analytics, telemetry & privacy
+## 5. Analytics — bar here, inventory in 23
 
-### 5.1 Default: no analytics
-
-[Proposal] Chapter 1 / closed test default is **no analytics
-SDK, no ads SDK, no crash SDK, no account, no cloud save**.
-Feedback comes from consented forms/testers (§36). This keeps Data
-safety simple ("no data collected/shared" if true) and avoids SDK
-supply-chain/policy risk. Local-only diagnostics (FPS counter, log
-file tester chooses to send) preferred.
-
-Adding analytics is not a small ticket. It triggers §5.2 + §6 + §7
-+ Neonyne gate + privacy policy update before build reaches testers.
-
-### 5.2 If analytics ever proposed — bar
-
-- Question it answers that forms cannot; metric, retention, owner.
-- Data minimisation: aggregate events, no personal/sensitive data,
-  no persistent device ID linking, no precise location, no chat/text.
-- Consent/opt-out design; offline queue behaviour; deletion path.
-- SDK vetting (§6): permissions, data collection, Data safety guidance,
-  Play SDK Index status, licence, free/paid, data location.
-- [Sourced] Developer is responsible for SDK data collection as if
-  collected directly; know permissions/data/why; include in Data
-  safety [§15]. "SDK did it" is not a defence.
-- Privacy policy + Data safety updated and reviewed before release.
-- Kill switch / removal plan; SDK removal tested.
-
-### 5.3 Privacy by design checklist
-
-- [ ] Data inventory: what, why, where stored, who accesses, retention.
-- [ ] On-device only unless transmission justified + consented.
-- [ ] No personal data in logs, crash reports, screenshots, saves.
-- [ ] Tester data minimised (§36); deletion/opt-out works.
-- [ ] Children/families: target audience decision drives policy;
-      do not collect data from children by accident. Open decision.
-- [ ] Data subject requests: contact route in privacy policy;
-      process to access/delete tester/player data we hold.
-- [ ] Retention executed, not just written: scheduled deletion log.
-
----
+Default: **no analytics / no remote collection**. Event taxonomy,
+funnels and metrics are owned by `23-analytics-telemetry.md`; this
+file owns the bar any proposal must clear before 23 may enable
+collection: stated purpose, minimum data, consent, retention limit,
+deletion path, no sale/sharing, declaration updated in 35 first,
+explicit user approval. FAIL = collection without any one of those;
+NOT RUN = bar claimed without recorded evidence (owner: 38).
 
 ## 6. Third-party SDK / addon supply chain
 
@@ -402,59 +359,14 @@ not mid-release. Agent-installed tools: free, licence-checked, logged.
 
 ---
 
-## 7. Data safety & privacy policy alignment
+## 7. Data safety alignment — declaration in 35
 
-### 7.1 Sourced requirements
-
-[Sourced] All developers publishing on Play must complete Data safety
-form, including closed/open/production tracks; internal-only exempt.
-Even apps collecting no user data must complete form and provide
-privacy policy link. Developer alone responsible for complete/accurate
-declaration, including third-party libraries/SDKs. Play User Data
-policy: be transparent, limit personal/sensitive data to app/service
-function, privacy policy in Play Console and in app, SDK practices
-are developer responsibility [§15].
-
-### 7.2 Single-truth workflow
-
-Build one data inventory table; derive everything from it:
-
-| Data type | Collected? Leaves device? | Shared with | Purpose | Optional? | Encrypted transit | Deletion |
-|---|---|---|---|---|---|---|
-| (example) Crash log tester sends | Only if tester sends | No / named service | Fix bugs | Yes | HTTPS if sent | On request / retention |
-| Save data | No, on-device | No | Gameplay | Required locally | N/A | Uninstall / in-app delete |
-| Device model (form) | Tester provides | Form provider | Coverage | Yes | Provider HTTPS | Retention date |
-
-Then check consistency across:
-
-- [ ] Data safety form answers
-- [ ] Privacy policy (public HTTPS URL, non-editable, labelled,
-      developer identity + contact, data types, sharing, retention/
-      deletion, security practices) [Sourced summaries §15]
-- [ ] In-app privacy link/text + consent prompts
-- [ ] Permission manifest + SDK list/SBOM
-- [ ] Actual network behaviour of release build (tested offline/online)
-- [ ] Store listing claims (no "no data" claim if SDK collects)
-
-Mismatch = FAIL gate; do not submit closed/production build.
-Update inventory before adding feature/SDK, not after Play rejection.
-
-### 7.3 No-data claim discipline
-
-Claim "no data collected/shared" only if: no analytics/crash/ads SDK,
-no account/cloud, no network transmission of user data, form/tester
-data handled outside app is described in tester agreement/privacy
-policy appropriately. Play services / OS collection outside developer
-control: follow current Play guidance wording; do not improvise legal
-claims. Open decision: privacy policy hosting + contact identity.
-
-### 7.4 Account deletion (if accounts ever added)
-
-[Sourced summaries] Apps allowing account creation need in-app +
-web deletion routes. Default Eclipsia has no account, avoiding this.
-Adding account reopens security/privacy review. [Gate]
-
----
+Play Data safety declaration is owned by `35-release-google-play.md`
+§7, built from 23's inventory and this file's programme. Single
+truth rule: if code, 23 inventory, privacy policy and 35 declaration
+disagree, release stops until they agree (owner: 35 for declaration
+PASS/FAIL, 38 for programme PASS/FAIL; evidence: diff of the four).
+No-data claims are made only when literally true in the build.
 
 ## 8. MCP / network editor services
 
@@ -526,22 +438,12 @@ path, who has access (agents/humans), last access review.
 
 ---
 
-## 10. Release build security checklist
+## 10. Release build security — pointer
 
-- [ ] Built from tagged commit; version/hash/patch notes recorded (§37).
-- [ ] Release signing correct; debug flag off; test keys absent.
-- [ ] Permission manifest diff vs budget (§4) PASS.
-- [ ] SDK/SBOM manifest reconciled with APK/AAB contents.
-- [ ] Network behaviour tested: offline play works; no unexpected
-      endpoints; INTERNET absent if no network feature.
-- [ ] Secrets scan repo + build artifacts + logs clean.
-- [ ] Future canon/debug/cheat content stripped (§3.3).
-- [ ] Save migration + backup slot tested from previous tester build.
-- [ ] Data safety/privacy policy match build (§7).
-- [ ] Independent QC PASS/FAIL/NOT RUN/BLOCKED recorded.
-- [ ] [Gate] Neonyne approves distribution route + audience + wording.
-
----
+Release sequence/checklist: `35` (owner). Security inputs 35 must
+verify: signing/keystore (§2), permission budget (§4), no secrets in
+build (gitleaks), declaration alignment (§7). Do not duplicate the
+release checklist here.
 
 ## 11. Incident response
 

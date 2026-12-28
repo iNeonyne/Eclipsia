@@ -1,10 +1,10 @@
 # Inkscape — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Inkscape. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick raster routes + 2D portrait/icon production (roles 05/09). Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
-- **1.4.3**, `tools/apps/Inkscape.AppImage (machine-local, wiped)` (115 MB), **GPL-3.0** (verify in-app licence file if redistributing; game use of exported PNG/SVG is unrestricted). Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
+- Historical record only: **1.4.3** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not cite that path as current. **GPL-3.0** upstream.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. Inkscape serves UI/icon/vector-decal work, not world pixel textures.
 
 ## Eclipsia use
@@ -23,18 +23,20 @@
 - ThorVG support is limited: complex filters/effects may render wrong or drop; **text must be converted to paths** or it disappears. For complex vectors, official Godot guidance is to render PNGs in Inkscape instead — which is exactly the Eclipsia default: **ship PNG, keep SVG as master**.
 - `DPITexture` import can re-rasterise for oversampling at runtime, but it is experimental/version-sensitive; adopt only via a spike ticket proving it in pinned Blazium 0.9.149 on Android. Default = PNG exports at exact sizes (e.g. 48/96/192 for mobile densities) or SVG-as-Texture2D at fixed scale for simple glyphs.
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 1. Author on a square canvas with viewBox, pixel-grid-aware geometry (snap key edges to whole units at the smallest export size), stable object IDs, named layers; keep an editable master (live text OK) + delivery copy (text→paths, plain SVG).
 2. Design at smallest size first (e.g. 48px): if it doesn't read there, simplify — mobile UI is judged small.
 3. Export PNGs via CLI at each required size, transparent background, area = page (consistent padding) unless ticket says drawing/object.
 4. PIL-validate sizes/alpha; check on dark + light backgrounds (Eclipsia UI + white-screen presentation rule).
 5. Import PNGs lossless; mipmaps on if displayed much smaller than file, off/nearest only for pixel-exact glyphs per ticket. Capture in UI scene at phone viewport.
 
-## Exact headless / agent commands
+## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 AppImage recipe (workspace TMPDIR/HOME; `/tmp` 512 MB):
 
 ```bash
-cd tools/apps (machine-local, wiped)
+cd tools/apps
 mkdir -p .tmp .home
 run_ink() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -79,7 +81,7 @@ rm -rf .tmp .home
 ~~**KEEP — icons/vector masters.** Ship PNG (or fixed-scale SVG for simple glyphs); never assume runtime vector.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path, SVG rasterise verdict).
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream docs below are historical reference.
 - https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt
 - https://perfectvector.com/blog/inkscape-cli-export
 - https://perfectvector.com/blog/godot-svg-import

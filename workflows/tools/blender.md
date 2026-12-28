@@ -1,30 +1,7 @@
 # Tool Playbook — Blender 5.2.4 LTS (tool-operation reference)
 
-> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
-
-> **Scope:** how agents *operate* Blender headlessly on this VM —
-> background Python (`bpy`), procedural modelling, cleanup, UV/bake
-> automation, GLB export to Blazium, and its traps.
-> **Not** art direction or modelling design: that lives in
-> [`../02-blender-character.md`](../02-blender-character.md) (Elyra),
-> [`../03-prop-modeling.md`](../03-prop-modeling.md) (props/kit),
-> [`../05-rig-animation.md`](../05-rig-animation.md) (rig/animation),
-> [`../12-blender-3d-modeling-deep.md`](../12-blender-3d-modeling-deep.md)
-> (deep modelling), [`../04-pixel-textures-3d.md`](../04-pixel-textures-3d.md)
-> (pixel textures). Addons: [`blender-addons.md`](blender-addons.md).
-> Canon / master directive win on conflict.
->
-> **Project lock (2026-12-27):** Eclipsia = 3D isometric, pixel-style
-> textures on 3D meshes, mobile-only Android, Blazium/GDScript, agents
-> headless. This supersedes the old APPS.md "Blender = spatial reference
-> only, never production" rule from the pure-2D era: Blender is now the
-> **production modelling/rig/export tool**. What still holds: Blender
-> renders are not the game; visual proof is the real Blazium renderer
-> ([`blazium.md`](blazium.md) §6.5), sent to Neonyne only on ask.
->
-> **Labels:** `[local]` verified on this VM 2026-12-27 · `[docs]`
-> official Blender manual/API · `[verify]` smoke-test in the pinned
-> build before relying on it.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blender 5.2.4 LTS (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS. Precedence/tool status: BOUNDARIES.
 
 ## 1. Version / path / licence
 
@@ -73,13 +50,14 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 - **Not a texture painter of record for pixel art.** Pixel textures are
   authored as pixel art (LibreSprite/Krita concept rules in APPS.md,
   playbook 04); Blender texture paint is for masks/roughness touch-ups
-  at most. Procedural PBR candidate: [`material-maker.md`](material-maker.md).
+  at most. No procedural-PBR generator is installed (Material Maker
+  NOT INSTALLED, BOUNDARIES Tool Status; playbook 04/54 rules govern).
 - **Not for hero sculpting by script.** Agents have no hands: sculpt/
   retopo judgement calls (Elyra face, cloak flow) go through the
   routes in playbook 02 (direct modelling, sculpt→retopo with GUI
   tools under Xvfb where an operator truly needs a viewport), never
-  "generate a blob and ship it". Sculta output is blockout only
-  ([`sculta.md`](sculta.md)).
+  "generate a blob and ship it". Blockouts are Blender greybox only
+  (Sculta NOT INSTALLED, no per-tool file; BOUNDARIES Tool Status).
 - **Not a level editor.** Town layout, placement, collision/nav and
   occlusion live in Blazium scenes (playbooks 01/06/43). Blender makes
   the kit pieces; it does not assemble Briarford.
@@ -187,12 +165,12 @@ on "it was enabled in my GUI session".
 ```bash
 # from empty scene, args after --
 $BLENDER -b --factory-startup --python-exit-code 1 \
-  -P tools/scripts/ (machine-local, wiped) build_cottage.py -- \
-  --out assets_src/ (machine-local, wiped) cottage.blend
+  -P tools/scripts/ build_cottage.py -- \
+  --out assets_src/ cottage.blend
 
 # operate on an existing file (file BEFORE -P: argument order matters)
-$BLENDER -b assets_src/ (machine-local, wiped) cottage.blend \
-  --python-exit-code 1 -P tools/scripts/ (machine-local, wiped) cleanup.py -- \
+$BLENDER -b assets_src/ cottage.blend \
+  --python-exit-code 1 -P tools/scripts/ cleanup.py -- \
   --report /tmp/cottage_report.json
 ```
 
@@ -212,11 +190,11 @@ fresh. Any one missing = FAIL.
 ### 6.3 GLB export (the deliverable)
 
 ```bash
-$BLENDER -b assets_src/ (machine-local, wiped) cottage.blend \
+$BLENDER -b assets_src/ cottage.blend \
   --python-exit-code 1 --python-expr "
 import bpy
 bpy.ops.export_scene.gltf(
-    filepath='/home/hatch/workspace/Eclipsia-Godot/assets/world/west/cottage.glb',
+    filepath='game/assets/world/west/cottage.glb',  # repo-relative; run from repo root
     export_format='GLB',
     export_apply=True,            # evaluated modifiers, not promises
     export_yup=True,              # glTF/Blazium Y-up
@@ -298,7 +276,7 @@ for this game — flag it instead of burning VM hours.
 ### 6.6 GUI under Xvfb (only when an operator truly needs a viewport)
 
 ```bash
-timeout 600 xvfb-run -a $BLENDER assets_src/ (machine-local, wiped) elyra.blend
+timeout 600 xvfb-run -a $BLENDER assets_src/ elyra.blend
 ```
 
 GUI sessions are for judgement work (sculpt, retopo drawing, weight
@@ -421,7 +399,7 @@ in-engine proof.
 
 ## 11. Sources
 
-- Local: `tools/APPS.md` (machine-local record, wiped/not in repo) (5.2.4 provenance, portable
+- Local: `~/workspace/tools/ENV.md` (5.2.4 provenance, portable
   config env vars, bundled/extra addon verification); pinned binary
   `--version`, 2026-12-27.
 - Blender manual — command line arguments, glTF 2.0 import/export,

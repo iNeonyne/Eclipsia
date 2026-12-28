@@ -1,13 +1,7 @@
 # PIL (Pillow) + fontTools — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: **3D isometric, pixel-texture, mobile-only Android,
-> Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (both KEEP).
-> Texture contract: playbook `41-asset-pipeline-import-validation.md`
-> §4.3–4.4. Two independent tools, two sections.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: PIL (Pillow) + fontTools. Status (verified 2026-12-28): INSTALLED. Python 3.12.3 + Pillow 10.2.0 + fontTools 4.46.0 (system python3). Precedence/tool status: BOUNDARIES.
 
 ---
 
@@ -48,8 +42,10 @@
   pngquant-class lossy palette reduction — banned on sprites/
   textures for the same reasons (see oxipng-pngquant.md). Palette
   *counting* yes, palette *imposing* no (hard lock only on approval).
-- Not a normal-map generator (spritefusion-normals is the default)
-  and not a background cutter (pixfix chroma route is default).
+- Not a normal-map generator (no default generator installed —
+  spritefusion-normals/laigter deleted; topic 04 SL rules govern)
+  and not a background cutter of record (pixfix NOT INSTALLED;
+  Pillow/ImageMagick chroma scripts are the installed route).
 - Not a substitute for in-engine capture: PIL proves pixels on disk,
   Blazium capture proves look; device proves perf.
 
@@ -66,10 +62,10 @@
 
 ### Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
+export PATH="$HOME/workspace/tools/bin:$PATH"
 python3 -c "import PIL; print(PIL.__version__)"
 # Validate one texture (size/mode/alpha/colours):
-python3 - <<'PY'
+python3 - tex_briar_stone_wall_256.png <<'PY'
 from PIL import Image; import sys, hashlib
 p=sys.argv[1]; im=Image.open(p); rgba=im.convert('RGBA')
 alpha=sorted(set(a for *_,a in rgba.getdata()))
@@ -77,20 +73,18 @@ print(p, im.size, im.mode, 'alpha=',alpha[:8], '...' if len(alpha)>8 else '',
       'colours=',len(set(rgba.getdata())),
       'sha256=',hashlib.sha256(open(p,'rb').read()).hexdigest()[:12])
 PY
-tex_briar_stone_wall_256.png
 # Tiling edge-wrap diff (left vs right, top vs bottom must match):
-python3 - <<'PY'
+python3 - tex_briar_ground_256.png <<'PY'
 from PIL import Image; import sys
 im=Image.open(sys.argv[1]).convert('RGBA'); w,h=im.size; px=im.load()
 lr=sum(1 for y in range(h) if px[0,y]!=px[w-1,y])
 tb=sum(1 for x in range(w) if px[x,0]!=px[x,h-1])
 print(f"wrap diff left/right={lr} top/bottom={tb} (0 = seamless)")
 PY
-tex_briar_ground_256.png
 # Integer upscale preview, nearest only:
 python3 -c "from PIL import Image;import sys;im=Image.open(sys.argv[1]);im.resize((im.width*4,im.height*4),Image.NEAREST).save(sys.argv[2])" in.png preview-x4.png
 # Atlas pack sketch (explicit rects -> JSON the engine setup consumes):
-python3 - <<'PY'
+python3 - atlas.png well=prop_briar_well.png lamp=prop_briar_lamp.png <<'PY'
 from PIL import Image; import json,sys
 # inputs: list of (name,path); shelf-pack with padding, no rotation, no trim
 pad=4; x=y=shelf_h=0; W=2048; rects={}; items=[]
@@ -104,7 +98,6 @@ for name,im in items:
     x+=im.width+pad; shelf_h=max(shelf_h,im.height)
 atlas.save(sys.argv[1]); print(json.dumps(rects,indent=1))
 PY
-atlas.png well=prop_briar_well.png lamp=prop_briar_lamp.png
 ```
 
 ### Gotchas / failure modes
@@ -135,7 +128,7 @@ atlas.png well=prop_briar_well.png lamp=prop_briar_lamp.png
 | Master untouched, output new file | hash of master unchanged | in-place overwrite | not hashed |
 
 ### Verdict (PIL)
-~~**KEEP — validator/packer.** The agent pipeline's measuring~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — validator/packer.** The agent pipeline's measuring
 instrument and production atlas packer. Demote only authoring/
 quantizing misuse; validation use is mandatory, not optional.
 
@@ -194,10 +187,10 @@ quantizing misuse; validation use is mandatory, not optional.
 
 ### Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
+export PATH="$HOME/workspace/tools/bin:$PATH"
 python3 -c "import fontTools; print(fontTools.version)"
 # Inspect: names + coverage summary
-python3 - <<'PY'
+python3 - font.ttf <<'PY'
 from fontTools.ttLib import TTFont; import sys
 f=TTFont(sys.argv[1])
 name=f['name']
@@ -207,16 +200,14 @@ for nid in (1,2,4,6,13,14):
 cmap=f.getBestCmap(); print('glyphs in cmap:',len(cmap),'upem:',f['head'].unitsPerEm)
 print('tables:',sorted(f.keys()))
 PY
-font.ttf
 # Coverage check vs required inventory file (one char per line or raw text):
-python3 - <<'PY'
+python3 - font.ttf chars.txt <<'PY'
 from fontTools.ttLib import TTFont; import sys
 f=TTFont(sys.argv[1]); cmap=f.getBestCmap()
 need=set(open(sys.argv[2],encoding='utf-8').read())-set('\n\r\t')
 missing=sorted(c for c in need if ord(c) not in cmap)
 print('required:',len(need),'missing:',len(missing),''.join(missing[:50]))
 PY
-font.ttf chars.txt
 # Subset (inventory-driven; keep default layout features + tnum if UI numbers need it):
 python3 -m fontTools.subset font.ttf \
   --text-file=chars.txt \
@@ -260,14 +251,14 @@ at small UI sizes; dropping it is a size/look trade, capture-proof).
 | Inventory file versioned/regenerable | chars file in repo | one-off shell string | not kept |
 
 ### Verdict (fontTools)
-~~**KEEP — inspect/subset only.** Narrow, essential, headless.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — inspect/subset only.** Narrow, essential, headless.
 No FontForge, no font authoring; subset late from a versioned
 inventory with licence + capture proof.
 
 ## Sources
 - https://pillow.readthedocs.io/en/latest/reference/Image.html#PIL.Image.Image.load
 - https://fonttools--3396.org.readthedocs.build/en/3396/subset/index.html
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (PIL 10.2.0 / fontTools 4.46.0
+- Local: `~/workspace/tools/ENV.md` (PIL 10.2.0 / fontTools 4.46.0
   pins, KEEP verdicts, pixfix/normal defaults),
   `python3 -m fontTools.subset --help` (options verified 2026-12-27),
   `workflows/41-asset-pipeline-import-validation.md` §4.3–4.4/§8.

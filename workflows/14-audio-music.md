@@ -1,23 +1,8 @@
 # 14 — Audio & Music: Design and Implementation
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> Researched workflow reference for Eclipsia (2026-12-27): story-driven
-> dark-fantasy action RPG, 3D isometric (workflow-library direction),
-> Godot/Blazium 0.9.149 (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
-> Elyra's flying crystal shards, Briarford Chapter 1, text dialogue only
-> (no voice acting). Canon (`story/gdd-canon.md`)
-> and the master directive win on conflict. This file is *how to make and
-> implement audio*, never new canon. Numbers marked **proposal** are
-> Eclipsia budgets to validate by listening on device, not proven facts.
-> **Listening verdict is a Neonyne gate:** agents measure, mix and report
-> PASS/FAIL/NOT RUN; only Neonyne says the music/SFX *sound right*.
-> Makers never self-QC a listening claim.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 14 — audio/music/SFX. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Principles
 
@@ -357,7 +342,7 @@ rule in `tools/APPS.md`).
   offset becomes flanging by minute two.
 - **Loop hygiene:** zero-crossing or crossfaded loop points, DC offset
   removed, head/tail silence trimmed (except intentional pre-delay
-  documented in manifest). Test loops in-engine, not only in DAW.
+  documented in manifest). Test loops in-engine.
 - **Size budget proposal (Ch1):** music+stingers ≤ 25 MB, ambience
   ≤ 8 MB, SFX ≤ 12 MB in the APK (compressed). At 128 kbps stereo,
   1 minute ≈ 0.96 MB, so 25 MB ≈ 26 minutes of music — generous for
@@ -373,29 +358,21 @@ rule in `tools/APPS.md`).
 
 ## 8. Tools (free route)
 
-Historical claim — NOT INSTALLED locally (local tools: Blazium + Blender + Git LFS only; record: `tools/APPS.md`):
-**LMMS 1.2.2** (compose, headless render, `--allowroot`), **Audacity
-4.0.2** (edit/clean/loop-fix), **SoX 14.4.2** (batch trim/convert/
-level/stat), **ffmpeg 9.1** (encode, loudness measure, capture),
-**jsfxr** (deterministic synth SFX → WAV, clean afterwards).
+Installed locally: Blazium 0.9.149, Blender, Git LFS, JDK 17, Android SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow, ffmpeg, ripgrep, Node, and `tools/bin` (gdtoolkit, spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit). NOT installed: Krita, Inkscape, Audacity, LMMS, Material Maker, LibreSprite, laigter, sox, astcenc — never claim otherwise.
 
-- **LMMS:** pattern/piano-roll composing, built-in synths/SoundFonts.
-  Render stems/loops to WAV masters, then encode Ogg. Caveat: stable
-  LMMS is old (1.2.2) and audio recording is not its strength —
-  compose in LMMS, record/edit elsewhere.
-- **Audacity:** waveform editing, noise cleanup, crossfades, loop
-  repair. **No macros/scripting in Audacity 4.0.2** — batch via SoX/ffmpeg (tools/audacity.md). Not a DAW (no MIDI/virtual instruments) —
-  do not try to compose the score in it.
-- **Ardour** (optional, not currently the pipeline): full DAW,
-  open-source; ready binaries are pay-what-you-want on some
-  platforms, Linux distro builds free. Adopt only via a tools ticket
-  if LMMS blocks a real composition need; spend gate applies to any
-  paid binary.
-- **Synthesis first for crystal/UI:** jsfxr/LMMS synths give original,
-  licence-clean crystal pings; layer + pitch to key. Field-recorded
-  or CC0 foley for wood/cloth/water, reworked, provenance logged.
-- **No generative-music service / paid API** without explicit
-  Neonyne approval (spend + licence + identity risk).
+- **Installed route:** ffmpeg (encode, loudness measure, trim/convert/level,
+  loop repair via crossfade filters), Python (manifest validator, synth
+  scripts), `tools/bin/rfxgen` (deterministic synth SFX → WAV, clean
+  afterwards), Blazium native audio buses/streams (§10–§11).
+- **LMMS, Audacity, sox: NOT INSTALLED locally.** Older wording naming them
+  as the pipeline is historical only; do not write commands for them. If a
+  DAW/waveform editor becomes necessary, that is a tools ticket (free tools
+  are installed automatically per studio policy; paid needs approval).
+- **Synthesis first for crystal/UI:** rfxgen/Python synths give original,
+  licence-clean crystal pings; layer + pitch to key. Field-recorded or CC0
+  foley for wood/cloth/water, reworked with ffmpeg, provenance logged.
+- **No generative-music service / paid API** without explicit Neonyne
+  approval (spend + licence + identity risk).
 
 ## 9. Pipeline: naming, folders, manifest
 
@@ -423,7 +400,7 @@ rule; licence-provenance records kept).
 ```
 audio/
   music/<region>/  stingers/  ambience/  sfx/<family>/  ui/
-  _source/         (DAW projects, WAV masters — not exported to APK)
+  _source/         (WAV masters + synth scripts — not exported to APK)
   audio_manifest.csv
   default_bus_layout.tres (engine-managed location)
 ```
@@ -436,7 +413,7 @@ true_peak_dbtp, variants_of, polyphony_cap, priority, source
 (original/CC0+URL), licence, author/tool, status
 (candidate/usable/final-by-listening-gate), notes`
 
-- Validator script (proposal, SoX/ffprobe + Python): every manifest
+- Validator script (proposal, ffprobe + Python): every manifest
   row exists, every shipped audio file has a row, format/rate/channel
   rules per family, no clipped masters (peak > −0.3 dBFS flagged),
   loop files have loop metadata, music stems in a set share exact
@@ -492,27 +469,27 @@ computed from BPM — more code, same design table.
 
 ### 10.3 GDScript sketches (illustrative, verify API in build)
 
+Bus volume from a 0..1 settings slider; interactive clip switching;
+synchronized-stem layer volumes from smoothed intensity:
+
 ```gdscript
-# Bus volume from a 0..1 settings slider
 func set_bus_linear(bus_name: StringName, value: float) -> void:
     var idx := AudioServer.get_bus_index(bus_name)
     if idx < 0: return
     AudioServer.set_bus_mute(idx, value <= 0.001)
     AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(value, 0.001)))
 
-# Switch interactive music clip by name (state machine calls this)
 func set_music_clip(clip_name: StringName) -> void:
     var playback := music_player.get_stream_playback() \
         as AudioStreamPlaybackInteractive
     if playback:
         playback.switch_to_clip_by_name(clip_name)
 
-# Layer volumes from smoothed intensity (synchronized stems)
-func set_intensity(x: float) -> void:  # x: 0..1, already smoothed
+func set_intensity(x: float) -> void:
     var sync := music_player.stream as AudioStreamSynchronized
     if sync:
-        sync.set_sync_stream_volume(1, linear_to_db(clampf(x * 1.4 - 0.2, 0.001, 1.0)))  # percussion
-        sync.set_sync_stream_volume(2, linear_to_db(clampf(x * 1.6 - 0.6, 0.001, 1.0)))  # lead
+        sync.set_sync_stream_volume(1, linear_to_db(clampf(x * 1.4 - 0.2, 0.001, 1.0)))
+        sync.set_sync_stream_volume(2, linear_to_db(clampf(x * 1.6 - 0.6, 0.001, 1.0)))
 ```
 
 Import settings are part of implementation: loop on/off + loop
@@ -668,6 +645,5 @@ NOT RUN until a human listened; meter items need the measured number.
   https://gamedevguide.top/guides/adaptive-game-audio-middleware-guide/
 - Free tools comparison (LMMS/Audacity/Ardour):
   https://www.gappsy.com/compare/ardour-vs-audacity-vs-lmms/
-- Local: `tools/APPS.md` (LMMS/Audacity/SoX/ffmpeg/jsfxr
-  pipeline rules), workflows 07 (combat telegraphs) and 08 (mobile
+- Local: `tools/APPS.md` (ffmpeg/Python/rfxgen pipeline rules; LMMS/Audacity/sox NOT INSTALLED), workflows 07 (combat telegraphs) and 08 (mobile
   performance), master directive + canon (gates, shard identity).

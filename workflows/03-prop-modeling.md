@@ -1,69 +1,10 @@
 # 03 — Prop Modelling Craft & Reuse Library System (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 03 — prop modelling craft + reuse/parts library. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Boundary header.** **Owns:** prop modelling craft (silhouette, form,
-> bevel/normals at prop scale, detail-by-screen-size), the **parts /
-> kitbash reuse library system and its governance** (find-before-make,
-> naming/folders/manifest for parts, variant production), prop-class
-> LOD/collision/occlusion *modelling* decisions, destructible/state
-> prop *meshes*, production cost tiers, and the Chapter 1 prop bill.
-> **Does not own:** buildings / modular building kit (**69**, new —
-> walls, roofs, house shells, storey/grid contract for architecture);
-> asset pipeline, import validation and per-asset/scene budgets
-> (**41**, with `BOUNDARIES.md` as tie-breaker); deep Blender technique
-> (**12**); texture painting craft, trim/atlas sheet layout (**54**,
-> density numbers **04**); dressing, placement and storytelling (**32**);
-> art direction / colour law (**30**); interiors and roof occlusion
-> systems (**43**); vegetation construction (**45** — the tree in
-> progress is 45's, this file only interfaces with it); terrain, ground,
-> roads, water and the ground half of object contact (**53**);
-> interaction verbs, prompts and state machines (**42**); controller /
-> physics / collision layers law (**60**).
-> Where this file summarises an owner's rule it is a summary + link;
-> the owner's table wins on any conflict `[Canon — BOUNDARIES]`.
-
-**Scope lock.** Eclipsia: 3D isometric dark-fantasy action RPG, **mobile-only Android, no desktop**,
-Blazium/GDScript, Blender-made models with pixel textures, quality-first models, Chapter 1 Briarford first
-`[Canon]`. Well, stairs, tree and house models are in progress; well + stairs are the current scale/texel/edge
-reference pieces (candidate status — final status is independent QC, not the maker's word, and no gate in §12
-has run yet). Neonyne has asked about **reusing parts**; §5 is the answer and is the core of this file: reuse is
-a governed library system, not copy-pasting meshes between .blend files. Excluded topics (localization,
-accessibility, marketing, monetization) are not re-proposed here `[Canon]`.
-
-**Labels:** `[Canon]` Neonyne/canon/master-directive truth · `[Sourced]` stated by a cited source in §16
-(verbatim URL) · `[Proposal]` Eclipsia rule/budget derived from sources — adopt, then validate in-engine/on
-device · `[Verify]` must be checked in the installed Blazium build / on device before it is relied on. A number
-with no label is a defect; fix the label, do not quote the number. Research method follows 44 (decision question
-first, triangulation, take/adapt/reject, honest NOT RUN).
-
-**Canonical numbers this file designs inside** (summary only; owners in brackets): draw calls worst view **design ≤120 / target ≤150 / ship-block >300** (BOUNDARIES single source); visible tris worst view **≤250k
-pre-shadow** `[Canon — BOUNDARIES/41]`; texel density **64 px/m [superseded → 128 px/m town] candidate** (32/128 still in test, lock via
-well/stairs/house capture) `[Proposal — 04/BOUNDARIES]`; GLB optimisation only `gltfpack -noq -kn -km` — no
-Draco, no meshopt compression, no quantization, no KTX2/WebP until Blazium smoke proof `[Canon — 41]`. Per-asset
-tri/material/texture rows live in 41 §5.1 and are **not** re-tabled here; §3 and §11 translate them into craft
-and cost.
-
-**Colour law at prop scale** `[Canon — 30 §4.1]`: white = Elyra / sanctuary / crystal only (never a large
-scenery mass, never ordinary stone/cloth at full brightness); saturated purple = corruption + Elyra's
-scarf/lining only; saturated red = danger / Elyra's eyes and gems / the **small** heraldic cross only; navy
-cloth = Briarford heraldry, **maximum one navy banner element per prop**, always from the single shared heraldry
-atlas cell (54 §12.3 — no agent redraws the cross); **corruption never appears in Briarford plaza**. A prop that
-needs a reserved colour outside these meanings is redesigned, not recoloured by exception. Wear level for
-Briarford props is level 1, maintained village (30 §5.3); level 2 frontier / level 3 ruin-corruption variants
-are separate briefs, not dirtier defaults.
-
----
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns prop modelling craft; prop density/detail and size-vs-Elyra follow 04 EF1/EF2/EF6 (128 px/m town proposal, H-ratio props), not a local texel table.
-
+> Summary: 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems); 10. Production workflow (single prop / assembly); 11. Production cost tiers & Chapter 1 prop bill (counted proposal); 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 13. Anti-patterns (instant review flags).
 
 ## 0. Verdict in one page
 
@@ -261,7 +202,7 @@ Vertical exaggeration (taller roof, longer post) reads; horizontal fine detail c
 
 `[Sourced method, 12]` screen px per metre ≈ viewport height px / visible world height m; minimum readable
 feature ≈ 3–4 px / screen-px-per-metre. Worked example from 12 (proposal numbers until camera pitch/zoom lock —
-pitch is still undecided between −30°/45° dimetric and −35.264°/45° true iso `[Canon — BOUNDARIES]`, phone A/B
+pitch LOCKED −35.264°/45° true iso, ortho ~9 m, 128 px/m `[Canon — BOUNDARIES]`
 owed): ~14 m visible height on a 1080 px render ≈ 77 px/m, so a 3 px feature ≈ 4 cm. `[Verify]` recompute with
 the locked camera and render scale (52: Medium 0.67 preset) before locking any minimum-thickness number; design
 scale is the *rendered* phone frame, not the Blender viewport.
@@ -295,7 +236,7 @@ base course on anything masonry, timber framing rhythm shared with 69's building
 stone's lit face and lighter than Elyra's cloak. Variable: height within class range, cap pitch within the
 locked family angle, dressing attachments, wear marks. Exceptional: the well and shrine may exceed height/accent
 norms as landmarks — named in brief, not by drift. Prohibited: photographic texture, baked sunset,
-red/purple/white scenery masses, navy cloth beyond one banner element, corruption in the plaza `[Canon]`.
+red/purple/white scenery masses, charcoal-black cloth beyond one banner element, corruption in the plaza `[Canon]`.
 
 ---
 
@@ -542,8 +483,8 @@ are one variant with three filenames — fail.
 
 ### 6.2 What may vary / what may never vary `[Proposal]`
 
-May vary: silhouette accent, surface/wear marks, attachments, cloth cell choice (plain navy / navy+cross /
-weathered navy+cross, 54 §12.3), height within class band, dressing cluster. May **never** vary within a family:
+May vary: silhouette accent, surface/wear marks, attachments, cloth cell choice (plain charcoal / charcoal+gold-trim /
+weathered charcoal+gold-trim, 54 §12.3), height within class band, dressing cluster. May **never** vary within a family:
 footprint and collision proxy, pivot, join/connection edges, texel density, material/sheet, palette family,
 heraldry drawing, reserved-colour meaning, wear level (a wear-3 "variant" in Briarford is a different brief),
 interaction language (same look = same verb, 32/42).
@@ -569,11 +510,11 @@ Prop-side duties:
 - Decision order per prop (54 §10): share a trim strip → tiling field → atlas cell → unique texture (justified
   exception only). Unique-by-default is the draw-call and inconsistency failure.
 - Briarford starting sheets (54 §12.1 proposal): one 256² trim sheet + one 256² prop atlas at the 64 px/m [superseded → 128 px/m town]
-  candidate; strip heights snap to texel grid; heraldry lives in **one atlas cell** (navy + one small red cross)
+  candidate; strip heights snap to texel grid; heraldry lives in **one atlas cell** (charcoal-black + gold trim)
   — every banner maps there.
 - One shared material per sheet (`mat_briar_trim`, `mat_briar_props`); per-prop material copies are future
   inconsistency with a delay (30 §5.2). Emissive only for reserved signals: lamp/window warmth, sanctuary white,
-  corruption purple (never plaza), danger telegraph `[Canon]`.
+  corruption purple (never plaza), RED danger telegraph `[Canon]`.
 - No normal/roughness maps by default in the pixel look; exception route with recorded reason + before/after
   capture (41/54 §11.2). No baked directional light/shadow in albedo; subtle contact darkening only, day/night
   is engine light (30 §4.5).
@@ -646,7 +587,7 @@ banned (41).
 
 Shared mesh + shared material for repeats; MultiMesh for many copies, **chunked spatially** — MultiMesh draws
 all instances at one LOD and culls as a whole `[Sourced §16.14]`, so chunk size ≈ LOD0 distance band, per-chunk
-visibility range, tight AABB. Automatic instancing of identical MeshInstance3D is not assumed on Mobile renderer
+visibility range, tight AABB. Automatic instancing of identical MeshInstance3D is not assumed on locked gl_compatibility
 (41 §5.2). Every prop brief states its expected worst-view draw-call contribution; the plaza-combat worst view
 must hold ≤120 design `[Canon — BOUNDARIES]`, counted with shadow, UI and VFX, not props alone.
 
@@ -844,6 +785,8 @@ justification (32) and a cut or budget note. The bill is regenerated from the ma
 
 ## 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED
 
+> Gate owner: 03 (prop modelling craft + reuse/parts library). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+
 Makers never self-QC `[Canon]`; PASS needs evidence attached. Internal PASS is never "Chapter 1 ready" — Neonyne
 look verdict, device and playtest gates remain separate. **All gates below are currently `NOT RUN`** (no line-up
 capture, density lock, library audit or device proof exists yet for this system).
@@ -854,12 +797,12 @@ capture, density lock, library audit or device proof exists yet for this system)
 | G03-2 Find-before-make | Every delivered prop has search record + rung; R4+ justified | Ticket audit sample | `NOT RUN` |
 | G03-3 Library integrity | Manifest complete, used_by current, no orphans/forks/duplicates, statuses honest | Audit report (§5.7) | `NOT RUN` |
 | G03-4 Variant duty | Repeat families ship A/B/C differing in ≥2 levers, read at zoom | Family line-up captures | `NOT RUN` |
-| G03-5 Colour law | Sampled captures: white/purple/red/navy only per canon, ≤1 banner/prop, no corruption in plaza | Sample report + captures | `NOT RUN` |
+| G03-5 Colour law | Sampled captures: white/purple/red/charcoal-black only per canon, ≤1 banner/prop, no corruption in plaza | Sample report + captures | `NOT RUN` |
 | G03-6 Density & sheets | All props at locked density (±10%), shared sheets/materials, no unique-by-default | Density/material report (04/41/54) | `NOT RUN` |
 | G03-7 Collision/LOD/occlusion | Walk tests, stair ramp climb, LOD pop check, tall-prop sight lanes | Test record + captures | `NOT RUN` |
 | G03-8 Ground contact | No floating props in street/plaza captures (skirt/stain/shadow read) | Capture review (with 53) | `NOT RUN` |
 | G03-9 State pairs | Door/chest/breakable swaps keep footprint/collision/prompt; soft-lock cells pass | Test pack with 42 | `NOT RUN` |
-| G03-10 Worst-view budget | Plaza combat view ≤120 draw calls design, ≤250k tris, on device | Profiler capture (08/29/52) | `NOT RUN` |
+| G03-10 Worst-view budget | Plaza combat view draw calls within BOUNDARIES budget, ≤250k tris, on device | Profiler capture (08/29/52) | `NOT RUN` |
 | G03-11 Bill discipline | Manifest counts vs §11 bill; growth explained or cut | Milestone count diff | `NOT RUN` |
 
 ---
@@ -879,7 +822,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 7. **Bevel/cylinder inflation.** Every edge bevelled, 24-sided bucket. Fix: §4.1 class policy, 8/12/16 sides.
 8. **Unique material/texture per prop.** Draw calls explode across a village. Fix: shared sheets (§7), exception
    recorded.
-9. **Reserved-colour leakage.** White fence, purple flowers, red awning, navy dresses, second banner on one
+9. **Reserved-colour leakage.** White fence, purple flowers, red awning, charcoal-black dresses, second banner on one
    prop, corruption creep in plaza. Fix: colour-law sample gate G03-5 `[Canon]`.
 10. **Pivot/scale sloppiness.** Per-instance offsets compensating for a wrong origin. Fix: source fix, §4.4/§5.4
     contracts.
@@ -898,7 +841,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 
 1. **Texel density lock** 04 EF1 128 px/m town proposal, A/B 64/96/128/160-hero (EF9 NOT RUN; blocks sheet freeze and mass UV
    work).
-2. **Camera pitch** −30°/45° vs −35.264°/45° phone A/B (50/01; blocks §3.2 minimum-thickness lock).
+2. **Camera pitch** LOCKED −35.264°/45° (50/01); §3.2 minimum thickness derives from it.
 3. **`part_` prefix + folders** adoption in 41 naming/validator (§5.3) — coordinator/41 owner, same change as
    first P0 part.
 4. **Destructibles in Ch1 at all?** Whitelist, persistence/respawn, drops (§9.2) — design decision before any
@@ -933,7 +876,7 @@ drift.
 - [ ] Silhouette flat-black + greyscale + colour read at gameplay zoom
 - [ ] Bevel/normals per class (§4); clean mesh, applied transforms, count recorded
 - [ ] UV to shared sheet, density locked value, checker passed (54)
-- [ ] Colour law clean; ≤1 navy banner; no plaza corruption `[Canon]`
+- [ ] Colour law clean; ≤1 charcoal-black banner; no plaza corruption `[Canon]`
 - [ ] Collision/LOD/occlusion/ground-contact routes implemented (§8)
 - [ ] Variants/states per §6/§9; naming per 41; GLB + source + manifest entry
 - [ ] Engine captures day/night/phone beside references; independent QC

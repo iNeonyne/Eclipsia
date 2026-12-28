@@ -1,39 +1,8 @@
-# 30 — Art Direction Bible: Pillars, Style Lock, Palette, Reference Governance, Concept Art Production (§8A), Concept Art for 3D Models (§8B)
+# 30 — Art Direction Bible: Pillars, HD-2D Style Lock, Palette
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Purpose — what this bible is for, and what it is not; 2. Pillars; 3. The style lock — what "pixel-texture 3D isometric" means here; 4. Palette; 5. Materials; 6. Light; 7. Shape, scale and camera relationship; 8. Reference board governance; 8A. Concept art production — from brief to buildable sheet; 8B. Concept art for 3D models — the easy-to-model sheet. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> pixel-texture style locked for now, **mobile-only Android (no desktop)**,
-> Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
-> red eyes, gold halo/ear units, purple scarf/lining, black armour
-> dress/cloak, skin hands + human body undamaged / robotic internals
-> revealed when damaged (Neonyne 2026-12-27), white crystal shards separate.
-> Briarford / West is Chapter 1. Canon + master directive win on conflict.
-> Publish / spend / identity / device / listening gates need Neonyne's go.
-> There is **no separate art-QC gate**: the maker runs the checks in this
-> file and Neonyne gives the look verdict.
-> Companion files: `31-character-design.md`, `32-environment-storytelling.md`,
-> plus the existing shader/lighting, pixel-texture, level and performance
-> playbooks in this folder. This file governs *look*; those govern *how*.
-> **Labels used everywhere:** `[Sourced]` = documented or measured in an
-> external source cited in §14. `[Proposal]` = our starting choice,
-> not proven — validate in a real Blazium capture at gameplay zoom on a
-> phone-sized frame. `[Canon]` = locked by Neonyne / canon / master
-> directive as given in the brief. `[gate]` = a PASS / FAIL / NOT RUN /
-> BLOCKED checkpoint. A number with no label is a mistake: fix the label,
-> do not quote the number.
-
----
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns palette law/style lock; the numeric value/saturation/edge bands the town must hold behind Elyra are 04 EF3/EF4/EF5 — this file sets law, 04 sets bands.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose — what this bible is for, and what it is not
 
@@ -41,7 +10,7 @@
 
 Eclipsia is made by many agents in parallel, none of whom can see each other's work while making it.
 Without a written, checkable look, every agent produces a locally-good asset in a slightly different
-game: one cottage is painterly, one is flat low-poly, one banner is navy, the next is royal blue
+game: one cottage is painterly, one is flat low-poly, one banner is dark #14101C, the next is royal blue
 with a different cross, texel density jumps 4× between a crate and the wall behind it. The result
 reads as a collage even when every single asset is fine on its own. That failure mode —
 inconsistency, not ugliness — is the one art-direction guides name first: mismatched rendering
@@ -115,7 +84,7 @@ and one light logic, so a cottage, a banner and Elyra look made by the same stud
 game. Mechanism: the style lock (§3) and consistency system (§9). Test: the family line-up — new
 asset placed beside three accepted assets at gameplay zoom; a viewer who has never seen the game
 should not be able to pick out "the one from a different game." **P3 — Colour means something, and
-reserved colours stay reserved.** White, purple, red and navy are not decoration; they are
+reserved colours stay reserved.** White, purple, red and dark #14101C are not decoration; they are
 vocabulary (§4.1). Mechanism: reserved-colour law + per-region palettes that never steal a reserved
 hue for scenery. Test: sample the capture — any large white mass that is not
 crystal/sanctuary/Elyra's hair, any saturated purple that is not corruption or Elyra's scarf/lining,
@@ -150,7 +119,7 @@ When pillars conflict, in this order:
 
 ---
 
-## 3. The style lock — what "pixel-texture 3D isometric" means here
+## 3. The style lock — HD-2D: detailed 2D cast in pixel-texture 3D isometric town
 
 "Pixel-texture style locked for now" `[Canon]` is a direction, not yet a specification. This section
 turns it into checkable terms. Anything here marked proposal must be proven by a Briarford capture
@@ -236,7 +205,7 @@ Decide once, apply everywhere, and write the decision here when made:
 | **White** (bright, near-pure) | Crystal, sanctuary, Elyra's hair/shards | Only as tiny specular/highlight pixels; never a large scenery mass, never corruption, never ordinary cloth/stone at full brightness |
 | **Purple** (saturated) | Corruption; Elyra's scarf/lining | Desaturated violet-grey may appear in shadow ramps; saturated purple scenery, clothing or magic that is not corruption is prohibited |
 | **Red** (saturated) | Danger, Elyra's eyes/gems, small heraldic cross | Never large cloth/architecture masses; a red roof, red banner field or red enemy body breaks the law (danger telegraphs must own red) |
-| **Navy** | Banners / heraldry field (West/Briarford) | Deep blue-grey in shadow and night is fine; navy as a *cloth/banner* colour belongs to heraldry, so random navy clothing dilutes it — use with intent and record it |
+| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The locked dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. No blue heraldry anywhere |
 
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
@@ -266,7 +235,7 @@ borrow that combination (file 31 §6).
 - **One accent per scene focus** `[Proposal]`: a composition gets one dominant saturated
   accent (the sanctuary crystal, the banner, the corruption source); everything else supports.
   Colour-script practice uses few colours per scene — four to six — with one accent saved for the
-  focus `[Sourced]` (§14.9). Briarford plaza's accent is heraldic navy + small red cross; corruption
+  focus `[Sourced]` (§14.9). Briarford plaza's accent is heraldic dark #14101C + small red cross; corruption
   purple must never appear there at all `[Canon]`.
 
 ### 4.3 Regional palettes
@@ -278,7 +247,7 @@ temperature) built inside §4.1–§4.2. West / Briarford (Chapter 1) `[Proposal
 - Roofs: desaturated slate / weathered thatch — never red, never saturated purple, never white.
 - Ground: muted green-brown, compressed band (§4.2), worn paths lighter and warmer where feet
   actually go (file 32).
-- Heraldry: navy field, small red cross `[Canon]` — the plaza's one saturated statement.
+- Heraldry: dark #14101C field, small red cross `[Canon]` — the plaza's one saturated statement.
 - Vegetation: desaturated greens; saturated green is not reserved, but candy green breaks P4 and
   fights the reserved accents. Other regions (South, East, North, Center) get their own families
   when their chapters approach; each must differ from West in at least two of: dominant material,
@@ -292,7 +261,7 @@ temperature) built inside §4.1–§4.2. West / Briarford (Chapter 1) `[Proposal
 
 Borrow the film colour script: a strip of small colour keys, one per major beat/place, laid out in
 story order, showing dominant hue, value and saturation before production `[Sourced]` (§14.9). For
-Chapter 1 the strip might run: battlefield grey-brown → Briarford warm stone/navy → interior amber
+Chapter 1 the strip might run: battlefield grey-brown → Briarford warm stone/dark #14101C → interior amber
 lamplight → corruption edge desaturated + purple → sanctuary white/gold. Tests: (a) greyscale strip
 still separates the beats by value; (b) no two adjacent beats share the same temperature unless the
 story wants sameness; (c) the reserved accents appear only where the law allows. The strip is a
@@ -373,8 +342,8 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
 - Night **compresses world value range and cools neutrals**; crystal/emissive white and danger
   telegraphs keep their value separation. If night makes the sanctuary crystal merely "a bright
   thing among bright things", night is wrong, not the crystal.
-- **Purple-vs-navy is the named night risk:** saturated corruption purple must never merge with
-  navy heraldry or night shadow. Separate by value + shape + motion (redundant coding), never
+- **Purple-vs-dark #14101C is the named night risk:** saturated corruption purple must never merge with
+  dark #14101C heraldry or night shadow. Separate by value + shape + motion (redundant coding), never
   hue alone. Same for red telegraphs over warm lamplight.
 - **Fog has a gameplay ceiling:** fog desaturates and lifts darks, erasing silhouette contrast
   first at screen edges. Cap density/distance inside gameplay space; fog colour follows phase
@@ -436,8 +405,8 @@ master materials so one parameter change propagates everywhere, instead of fixin
 | Family | Roughness | Metallic | Emissive | Notes |
 |---|---|---|---|---|
 | Stone / plaster / timber / thatch | High (matte) | 0 | None | No glossy scenery; gloss is a signal |
-| Ordinary cloth / leather | High | 0 | None | Heraldic cloth same response, navy/red-cross colours only |
-| Iron / steel (mech gloves/boots, tools) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
+| Ordinary cloth / leather | High | 0 | None | Heraldic cloth same response, dark #14101C field + small red cross only |
+| Iron / steel (mechanical boots, tools; Elyra hands are skin) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
 | Gold (halo, ear units, trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
 | White crystal / sanctuary | Low | 0 | Yes, white | The brightest emissive in frame; nothing else may out-glow it |
 | Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[Canon]` |
@@ -584,7 +553,7 @@ Override the colour law, import another game's identity, justify a placeholder, 
 
 Concept art does two different jobs: **(1) design exploration** —
 generating and evaluating options before committing; **(2) production
-reference** — the approved sheet a modeller builds from. A polished
+reference** — the approved sheet production builds from. A polished
 illustration can be poor concept art if construction is unclear; a rough
 greyscale silhouette sheet can be excellent concept art if it resolves
 the decision `[Sourced]` (§14.24). Three separations are law here:
@@ -609,7 +578,7 @@ the decision `[Sourced]` (§14.24). Three separations are law here:
 | 3 Value study | Greyscale version of finalists | Value separation (§4.2) before colour | Fails greyscale → dies, colour cannot rescue |
 | 4 Variants | Colour/material/costume axes (§8A.4) | Palette family, material, wear | One axis changed per batch |
 | 5 Selection | Scorecard + ruling record (§8A.7) | One direction (+ named borrowings) | Losers stop; no zombie variants |
-| 6 Production sheet | Turnaround/callouts (§8A.5) | Modeller can build without guessing | **Freeze:** silhouette/proportions/major costume locked |
+| 6 Production sheet | Turnaround/callouts (§8A.5) | Production can build without guessing | **Freeze:** silhouette/proportions/major costume locked |
 | 7 Handoff | §8A.8 package | Build ticket with budgets + unknowns | Unknowns listed, not hidden in paint |
 | 8 In-engine check | Line-up capture (§9.3) | Does the built asset match intent at phone zoom? | Mismatch → fix asset or amend sheet, record which |
 
@@ -623,7 +592,7 @@ stated (what built work it invalidates), never as silent drift (§10.4).
 Every concept ticket carries: **decision question** (one sentence) ·
 subject + gameplay/narrative job · family + invariant/variable/
 exceptional/prohibited (§9.1) · palette family + colour-law notes (§4) ·
-scale anchor (vs Elyra, metres) · camera truth (iso −35.264°/45° working
+scale anchor (vs Elyra, metres) · camera truth (ortho yaw 45° pitch −35.264° ~9 m, 128 px/m;
 lock, phone frame — concept must read there, not only in hero pose) ·
 build constraints (tri/texel/material budgets by pointer to owner file,
 rig/animation needs, modular-kit fit) · references with Take/Ignore ·
@@ -719,17 +688,15 @@ directions and why (one line each), freeze scope, date. Rejected bulk
 generations are deleted; the contact sheet + ruling are kept as the
 decision record (delete-non-needed rule, licence/canon history kept).
 
-### 8A.8 Handoff package — what the modeller receives
+### 8A.8 Handoff package — what the sprite artist receives
 
-Selected production sheet (§8A.5) + brief (§8A.3) + ruling (§8A.7) +
-palette roles + dimensions/scale + parts/material list + budget
-pointers (tri/texel/draws from owner files) + rig/animation notes +
-**unknowns list** (anything the sheet does not decide: back detail,
-underside, joint behaviour, interior). The modeller's first job is a
-blockout checked against the sheet silhouette (§8A.2 stage 8 loop);
-questions go back as sheet amendments, not private inventions. If the
-built asset legitimately improves on the sheet, the sheet is updated —
-the sheet must always describe the game we are actually making.
+Per cast member: production sheet (§8A.5) with 8-direction poses
+(16 stretch), 256×384 frame spec, palette ramps, skin-hands /
+damage-robotics overlays where applicable (31 §6A), shard layer
+separate for Elyra (12, white, never merged), portrait spec (2D),
+do/don't, and unknowns list. Per 3D prop/town piece: model sheet
+for Blender. No cast model/rig handoff exists. Unknowns are listed,
+never hidden in paint; user look verdict decides (no art-QC gate).
 
 ### 8A.9 Cost discipline (74 applies)
 
@@ -739,168 +706,41 @@ not image dumps; variants generated in one batch, judged in one sheet.
 Concept work that needs a fourth pass has a brief problem — fix the
 brief/axes, not the render count.
 
-## 8B. Concept art for 3D models — the easy-to-model sheet
+## 8B. Concept art for HD-2D sprites — the buildable sheet
 
-> Ownership: §8B owns the *model-ready sheet spec* (views, alignment,
-> construction, callouts, AI-view audit). Modelling craft stays 02/03/12,
-> rig 05, textures 04/54, kit 69, subject look 31/61/06, verdicts 58
-> §11A, cost 74. Expanded 2026-12-27 at Neonyne's ask ("make the concept
-> art easy to model" / "research how to make concept arts for 3d models").
+Cast sheets are sprite sheets, not model turnarounds. 3D model
+sheets apply to town/props only.
 
-### 8B.1 Verdict — boring beats beautiful `[Sourced]` (§14.26)
+### 8B.1 Verdict — readable beats beautiful `[Proposal]`
+A sheet passes if a second artist/agent can produce the 8-direction
+256×384 sprite set (16 stretch) without inventing identity:
+silhouette, palette ramps, costume masses, skin hands, motif, and
+damage overlays (Elyra) are all pinned.
 
-A concept is easy to model when the modeller never has to guess. That
-means the production sheet is deliberately **boring**: flat colour,
-neutral even light, plain background, no perspective, no dramatic pose,
-no fog/depth-of-field/rim light hiding form. Heavy rendering hides
-shape; strong shadows get misread as surface depth `[Sourced]` (§14.26).
-Keep two artefacts separate: the **appeal image** (3/4 hero view — sells
-identity, Neonyne's look verdict) and the **model sheet** (orthographic
-views + callouts — the build contract). Approving the first never
-approves the second; building from the first alone is anti-pattern 16.
+### 8B.2 Sheet contents by class
+- **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
+  purple scarf, skin hands, 12 shards as separate layer, D0–D3
+  damage overlays, 2D portrait + expression layer interface.
+- **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
+  pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.
+- **Crowd NPC:** 8-dir neutral + palette/shape variants within the
+  family kit; no reserved colours (white/purple/red/dark #14101C
+  heraldry discipline, §4.1).
+- **3D prop/town:** orthographic front/side/top, dimensions vs the
+  ~9 m ortho / 128 px/m lock, material callouts for Blender.
 
-### 8B.2 Which sheet — match cost to asset class `[Sourced]` (§14.26) `[Proposal]`
-
-| Sheet | Contents | Use for |
-|---|---|---|
-| Callout sheet | Front 3/4 + rear 3/4 + detail close-ups | Standard props, family variants inside a locked design |
-| Orthographic turnaround | Front / side / back (+ top for props/buildings), aligned, neutral pose | Anything rigged, hero, named, asymmetric, or reused many times |
-| Construction pack | Turnaround + parts breakdown/exploded view + cross-sections + material callouts | Hero (Elyra), bosses, modular kit masters, buildings |
-
-Rule of thumb `[Sourced]`: if someone builds a 3D model from it, the
-turnaround is the default; callout-only is the exception for simple,
-symmetric, already-familied pieces. Buildings/props get sheets too —
-reuse multiplies both value and error `[Sourced]` (§14.26).
-
-### 8B.3 Orthographic rules — alignment is the whole point `[Sourced]` (§14.26)
-
-1. **True orthographic, no perspective** in turnaround views. Feet/base
-   on one shared ground line; head/top at one shared height line; every
-   view same scale. Height drift between views is the classic defect.
-2. **Landmark guides** drawn across all views: eyes, chin, shoulders,
-   waist/belt, hips, knees, hem, roof eave/ridge — whatever must line
-   up in 3D. A seam/strap/belt that meets a side seam at one height in
-   front view must meet it at that height in back view.
-3. **Neutral pose:** character A-pose (arms ~45° from torso, clear of
-   body) or T-pose if rig owner asks; legs apart, nothing occluding
-   torso/hips. Action poses are a separate panel, never the turnaround.
-4. **Asymmetry is labelled left/right from the subject's side**, and
-   checked in back view (subject's left appears on viewer's right from
-   front, viewer's left from behind). Straps, pouches, single pauldrons,
-   Elyra's scarf fall: state the side in words, not only in paint.
-5. **Flat colour + named palette roles** (§4.7), material callouts
-   (§8B.5). No baked cast shadow, no gradient pretending to be form.
-6. **Real dimensions on the sheet:** height/width/depth in metres +
-   Elyra scale figure; proportion units for characters (heads tall,
-   shoulder width vs head). One believable anchor measurement minimum —
-   AI sheets rarely carry dependable scale `[Sourced]` (§14.26).
-7. **Deliver views as separate aligned crops** as well as the composed
-   sheet, so the modeller can drop front/side in as Blender image
-   planes at matched pixel height. Composed sheet alone forces re-crop
-   guesswork.
-
-### 8B.4 Construction — show how it is built, not only how it looks
-
-- **Primary-form breakdown:** the 3–7 big volumes (box/cylinder/sphere/
-  wedge) the silhouette is made of, sketched beside the sheet. If the
-  design cannot be stated in big forms, it is not ready to model —
-  detail cannot rescue form (§12.5).
-- **Parts list:** every part named, counted, and classed — unique /
-  mirrored / repeated-module / shared-kit (03/69). Part count is a cost
-  decision: repeatable props stay low-part with shared hardware; hero
-  pieces may carry asymmetry and unique parts `[Sourced]` (§14.26).
-- **Layer order + exploded view** where things stack (costume over body,
-  roof over walls, shards around Elyra as separate layer — never fused
-  into a solid weapon, 70). Exploded view answers "what sits over what"
-  that no exterior view can.
-- **Depth decisions:** side view owns depth (how far head/hood/roof
-  juts); cross-section or top view for hollow/open things (well, cart,
-  doorway, hollow tree). Underside/top/back are designed or listed in
-  unknowns (§8A.8) — never silently invented by the modeller.
-- **Joint/bend notes** for anything rigged or animated: where cloth
-  splits, where armour must not intersect at bend, hair/cloak segment
-  breaks (05 owns rig; sheet must not paint an unbendable costume).
-- **Symmetry declared:** "mirror left half except scarf + pouch" is a
-  modelling instruction; undeclared asymmetry doubles sculpt cost.
-
-### 8B.5 Material + geometry-vs-texture callouts
-
-Each material callout: name · palette role · finish (matte/satin/gloss/
-metal/emissive) · wear placement (contact points, edges, ground line —
-wear where hands/ground actually touch `[Sourced]` §14.26). Then the
-split decision, per detail `[Proposal]`:
-
-| Detail kind | Route |
-|---|---|
-| Changes silhouette, occludes, catches light edge, interacted with | **Geometry** |
-| Surface pattern, small seams/stitching, stains, plank grain | **Texture** (04/54) |
-| Smaller than ~2–3 cm at gameplay zoom / invisible at phone size | **Cut it** — do not model or paint noise |
-| Emissive (windows, crystal, core cracks) | Marked zone on sheet + emissive mask note (24) |
-
-The house lesson stands: tiles/stones/ivy as geometry cost 63k tris;
-the sheet must say which details are geometry *before* modelling, with
-the tri budget pointer, not discover it after.
-
-### 8B.6 Easy-to-model design rules `[Proposal]`
-
-Design for the modeller from thumbnail stage: chunky primary shapes
-with clear gaps between limbs/parts (fused forms are unmodellable and
-unriggable) · few, large, repeatable parts over many tiny unique ones ·
-detail clustered at focal points, quiet elsewhere (§6.3) · no floating
-pieces without a stated support/attachment · no paper-thin elements
-that vanish edge-on in iso · straps/belts/cords thick enough to read at
-phone size or removed · back view designed with the same care as front
-(iso camera sees backs constantly). A design needing filigree to read
-is the wrong design for 64 px/m [superseded → 128 px/m town] pixel texture on a phone.
-
-### 8B.7 AI-generated views — expect drift, audit before handoff `[Sourced]` (§14.26)
-
-AI turnarounds routinely redesign the object between views: leg
-thickness changes, seams multiply, rear construction becomes a
-different object, asymmetry mirrors, counts (buttons, shards, fingers)
-wander `[Sourced]` (§14.26). Workflow:
-
-1. Generate/approve the **appeal 3/4** first (§8A.6 stack, reference-
-   anchored). Extract the 3–4 decisions that make it worth modelling;
-   incidental AI construction (floating parts, impossible joins) is not
-   sacred and is fixed in the sheet, not copied into the model.
-2. Derive **boring views one at a time** from the approved image (front,
-   then side, then back/top), flat colour, plain background. Each new
-   view is a proposal, not truth.
-3. **Alignment audit before handoff** (maker, checklist): ground/head
-   lines match · landmark heights match · left/right asymmetry correct
-   in back view · part counts identical across views · strap/seam paths
-   continuous front→side→back · palette roles unchanged · no baked
-   shadow/fused limbs. Fix by local edit (§8A.6.4), never full re-roll.
-4. Contradictions that survive audit go in the **unknowns/contradictions
-   list** with the modeller's resolution recorded — the sheet is then
-   amended to match the built asset (§8A.8 loop).
-5. Single-image-to-3D tools, if ever used, get the audited multi-view
-   set, never one hero image: unseen sides are invented (flattened
-   backs, fused limbs, mirrored asymmetry) `[Sourced]` (§14.26). Output
-   is a base mesh for cleanup, never a production asset; free tools
-   only without Neonyne spend approval `[Canon]`.
-
-### 8B.8 Sheet layout template `[Proposal]`
-
-One landscape sheet per asset: left = appeal 3/4 (small, labelled
-"appeal — not build reference"); centre = orthographic front/side/back
-(+top) on guide lines with dimension bars; right = parts/material
-callouts with leader lines + palette-role swatches; bottom strip =
-detail close-ups (face/hands/fastenings or hinge/seam/edge), state
-variants (Elyra damaged, building intact/broken), unknowns box,
-version/date/ruling pointer. Same layout every asset — a consistent set
-is faster to read than a beautiful one-off `[Sourced]` (§14.26).
-
-### 8B.9 Blockout check — sheet vs first model
-
-Modeller blockouts primary forms only, screenshots front/side/iso at
-sheet scale, overlays/compares silhouette against the turnaround.
-Mismatch is fixed in blockout (cheap) or sheet amended with ruling
-(§8A.2 stage 8) — never detailed over. Only then detail/texture passes.
-This is the concept-to-model equivalent of silhouette-first (§8A.2).
-
----
+### 8B.3 Rules
+- Feet/base line and head height guides identical across directions;
+  no perspective drift between facings; mirrored facings only where
+  asymmetry (damage overlays, motif side) is on separate layers.
+- Colour law on every sheet: white=sanctuary, purple=corruption+
+  Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry.
+- AI-generated views: expect drift; audit direction-to-direction
+  identity (hair mass, scarf, hands, motif) before handoff; a
+  drifted facing is redrawn, never shipped as a variant.
+- Gate CA7 (owner: 30): sheet class correct + guides/dimensions/
+  separate layers present; evidence = sheet + in-engine capture at
+  gameplay zoom; user look verdict decides; NOT RUN until recorded.
 
 ## 9. Consistency across assets
 
@@ -918,7 +758,7 @@ trees, NPC clothing…) the brief states:
   house is taller).
 - **Prohibited:** what no member may do (red roof, saturated purple cloth, photographic texture,
   baked sunset). The banner failure Neonyne called out — every banner/flag looking different — is
-  exactly a missing invariant list. Heraldry is invariant: navy field, small red cross, same
+  exactly a missing invariant list. Heraldry is invariant: dark #14101C field, small red cross, same
   proportions, same pole/finial family; only size and wear may vary `[Canon + Eclipsia proposal]`.
 
 ### 9.2 Texel density tiers
@@ -1037,8 +877,8 @@ additionally needs Neonyne's look verdict and the device/playtest gates owned el
 | CA3 Selection | §8A.7 scorecard + ruling record, freeze scope | Ruling record | `NOT RUN` |
 | CA4 Sheet | §8A.5 production sheet complete for subject | Sheet + scale bar | `NOT RUN` |
 | CA5 AI provenance | §8A.6 manifest (tool/prompt/refs/edits) | Manifest entry | `NOT RUN` |
-| CA6 Handoff | §8A.8 package + unknowns list to modeller | Handoff in ticket | `NOT RUN` |
-| CA7 Model sheet | §8B.2 sheet class correct; §8B.3 ortho alignment/guides/dimensions/separate crops | Sheet + crops | `NOT RUN` |
+| CA6 Handoff | §8A.8 package + unknowns list to production | Handoff in ticket | `NOT RUN` |
+| CA7 Sprite sheet | §8B.2 sheet class correct; §8B.3 guides/dimensions/separate layers | Sheet + gameplay-zoom capture; user look verdict | `NOT RUN` |
 | CA8 Construction | §8B.4 primary forms, parts list, layer/exploded, symmetry, depth decided or unknown-listed | Sheet callouts | `NOT RUN` |
 | CA9 Material split | §8B.5 callouts + geometry/texture/cut per detail vs budget | Callout table | `NOT RUN` |
 | CA10 AI view audit | §8B.7 alignment audit passed or contradictions listed; §8B.9 blockout silhouette vs sheet | Audit + blockout capture | `NOT RUN` |
@@ -1056,7 +896,7 @@ is a claim, not evidence.
    a game. Fix: brief = family + palette + wear + silhouette target + reference captions.
 3. **Mood-board decoration.** Forty uncaptioned images. Fix: §8.1; delete duplicates, caption or
    remove.
-4. **Reserved-colour leakage.** White stone plaza, purple roof, red awning, navy dresses everywhere.
+4. **Reserved-colour leakage.** White stone plaza, purple roof, red awning, dark #14101C dresses everywhere.
    The vocabulary dissolves and danger/ corruption/sanctuary stop meaning anything. Fix: §4.1 sample
    check.
 5. **Detail as rescue.** Noisy texture over a blob silhouette. Fix: silhouette → value → colour →
@@ -1079,7 +919,7 @@ is a claim, not evidence.
 14. **Regenerate roulette.** Re-rolling whole image to fix one detail, losing approved parts. Fix: §8A.6 edit locally, reference-anchor.
 15. **Silent style change.** An agent "improves" the palette in one scene. Fix: §10.4 changelog;
     pillar/palette changes are recorded decisions, not drive-by edits.
-16. **Hero image as blueprint.** Modeller builds from one dramatic 3/4 AI painting; back/depth/
+16. **Hero image as blueprint.** Production builds from one dramatic 3/4 AI painting; back/depth/
     construction invented per-agent. Fix: §8B.1 appeal vs model sheet separation.
 17. **Drifting turnaround.** Views at mismatched scale/height, asymmetry flipped in back view,
     counts changing between views. Fix: §8B.3 guides + §8B.7 audit before handoff.

@@ -1,47 +1,10 @@
 # 20 — Save System + World Streaming (in depth)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 20 — save/streaming/transitions implementation. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Boundary header (BOUNDARIES.md).** **Owns:** save/streaming implementation — save format, slots,
-> autosave/checkpoint semantics, versioning/migration, corruption recovery, world partitioning into cells, residency
-> rings, threaded loading, activation budgets, transition transaction (claim→load→verify→move→release), and the
-> failure/soft-lock matrix for both systems. **Does not own:** map/fast-travel *UX* and marker rules (46), macro
-> world/regions/ routes/gating and sanctuary placement (21), interior cutaway/roof occlusion (43), content data
-> schemas/ID grammar/validation (56), GDScript code craft/architecture (40), engine facts (28), device tiers/FPS
-> target (29), renderer cost (52), per-asset budgets (41), CI pipeline stages (57), QC verdict system (58). Where
-> those files state a number, this file cites it, never re-derives a second table. BOUNDARIES.md wins any conflict;
-> canon + master directive + Neonyne's latest direction win over everything.
->
-> **Project lock:** Eclipsia — open
-> connected world, 3D isometric action RPG, Blazium **0.9.149** (Godot 4 line) / GDScript, Android mobile-only (no
-> desktop), orthographic iso camera, compact dense continent, ordered main-quest chain inside a freely traversable
-> world, diegetic soft gating, Chapter 1 Briarford first. Free tools only. Current test phone (POCO X6 Pro) is **not**
-> the minimum spec. Excluded, never re-propose: localization, accessibility, marketing, monetization, cloud
-> accounts/multiplayer.
->
-> **Canon anchors used here:** sanctuaries are death-respawn + fast-travel points; fast travel
-> is sanctuary→sanctuary, free, discovered-only, **until Neonyne changes it** (46 §8.1's anywhere-safe→sanctuary
-> reading is an open Neonyne decision, D1 in Open decisions — this file builds the pipeline so either origin rule
-> works); death returns Elyra to the last sanctuary; white crystal = Elyra/sanctuary only; no conventional gear; input
-> buffer 200 ms (transition input-lock must not eat buffered intents silently, §12).
->
-> **Labels (44):** `[Canon]`
-> Neonyne/studio-adopted truth · `[Sourced]` stated by a cited source (verbatim URL in §19) · `[Proposal]` Eclipsia
-> rule/budget derived from sources — adopt, then validate on device · `[Verify]` must be checked against the actual
-> Blazium 0.9.149 build/device before code depends on it. Godot docs describe the upstream line Blazium forks;
-> signatures can drift. A proposal quoted later as a fact is a defect.
->
-> **Status 2026-12-27 — honest state:** the 2D
-> slice was deleted 2026-12-27. Reusable from it: versioned JSON save/migration design, dialogue+data, quest logic,
-> and the streaming decision core (cells become XZ metres in 3D). `main.tscn` is an empty Node3D stub.
-> **Autotest/playthrough are NOT RUN in 3D; every QC gate in §18 is NOT RUN.** Nothing in this file is device-proven
-> yet. This file is a workflow proposal: it does not change canon, chapter structure, or sanctuary rules; counts it
-> proposes (slots, cell size, budgets) are coordinator/owner-gate decisions.
+> Summary: Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list); Open decisions; Checklist (per save/streaming ticket); 19. Sources (verbatim URLs).
 
 ## Purpose
 
@@ -74,7 +37,7 @@ deltas** (what the player changed in a cell is saved sparsely and re-applied whe
 |---|---|---|
 | Q1 | JSON envelope vs saved `Resource` vs binary `store_var`? | Any route that can execute code from `user://` is dead on arrival (§2) |
 | Q2 | What does death roll back — position/HP only, or all unsaved deltas (40 §4.8 reading)? | Open decision D2 (Open decisions); pipeline must support either without schema change |
-| Q3 | Cell size 64 m vs 32/128 m? | If p95 cell load+activate at dash speed outruns the collision lead distance (§9), shrink cells or widen ring — measured, not debated |
+| Q3 | Cell size locked 64 m (32/128 rejected unless device proof reopens it)? | If p95 cell load+activate at dash speed outruns the collision lead distance (§9), shrink cells or widen ring — measured, not debated |
 | Q4 | Near ring 3×3 vs 5×5 at low tier? | If low-tier resident memory (§11) exceeds ceiling with 3×3, the answer is smaller cells/cheaper proxies, never a 1×1 ring Elyra can outrun |
 | Q5 | Loading screen vs fade-only for fast travel? | If destination ring is resident in <800 ms `[Proposal, 46 §8.2]`, skip the screen; never pad to show art |
 | Q6 | `use_sub_threads` on or off? | A/B on device with real cells; whichever raises main-thread frame time loses (§10) |
@@ -101,7 +64,7 @@ budgets, or team sizes transfer to a mobile-only Blazium project.
   multiple manual slots encouraged for a long RPG; JSON state with slot metadata.
 - **Adapt:** CrossCode's discrete maps make "autosave on map change" well-defined; Eclipsia is one connected
   continent, so the equivalent boundaries are sanctuary attune/rest, chapter start/end, major quest-stage completion,
-  fast-travel arrival (§6) — cell crossings must **not** autosave (a cell border every ~13 s at 5 m/s `[Inference from
+  fast-travel arrival (§6) — cell crossings must **not** autosave (a cell border every ~14 s at locked 4.5 m/s `[Inference from
   21 §10]` would write constantly and teach players that borders are checkpoints).
 - **Reject:** death losing current-map chest/quest progress as a default — that is Q2/D2, a Neonyne/coordinator call,
   not an import. Also reject encrypted/obfuscated savestrings: §2.
@@ -454,7 +417,7 @@ The continent is authored as **cells** on a uniform XZ grid `[Proposal: 64 m × 
 21]`). Mobile guidance puts practical cell sizes around 64–128 m `[Sourced]`; the iso camera's visible footprint
 (~45–60 m wide `[Inference, 21 §3]`) is modest and predictable, which favours the small end — but validate against
 locked camera view width and Elyra's locked top speed before freezing (21 D-W1: speed lock precedes metre lock; design
-assumption 5.0 m/s sustained `[Proposal, 21 §2.1]`, dash burst `[Verify]`). Cell size is a churn-versus-spike
+locked move speed 4.5 m/s `[Proposal, 21 §2.1]`, dash burst `[Verify]`). Cell size is a churn-versus-spike
 tradeoff: small enough that loading one does not spike memory or frame, large enough that border movement does not
 churn loads `[Sourced]`.
 
@@ -606,7 +569,7 @@ beyond their cell's near ring or the skyline pops. Lights/decals get distance fa
 privilege (shadow lights: 1 directional + ≤2 dynamic, BOUNDARIES).
 
 **Budgets `[Proposal — validate on device; BOUNDARIES stricter wins]`.** BOUNDARIES provisional worst-view caps bind
-every view: draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), visible tris ≤250k pre-shadow, skinned ≤12, 60 FPS
+every view: draw calls per BOUNDARIES.md (pointer only), visible tris per BOUNDARIES, 2D cast count per 61, 60 FPS
 design target. Streaming residency starting points, replaced by Briarford measurements before the continent scales:
 
 | Budget | Low (2–3 GB RAM) | Mid (4–6 GB) | High (8 GB+) |
@@ -807,6 +770,8 @@ Count floors apply (57 §8): a save/streaming test suite that silently shrinks i
   bar, no void frame.
 
 ### 18. QC gates — all NOT RUN
+
+> Gate owner: 20 (save/streaming/transitions implementation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 Report each line PASS / FAIL / NOT RUN with evidence (test output, device, build). No line passes on editor-only
 evidence where device proof is named. Independent QC (58), not the maker, signs.

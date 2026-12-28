@@ -1,26 +1,8 @@
 # 16 — UI/UX Workflow: HUD, Touch, Dialogue, Journal & Menus
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Update 2026-12-27: mobile-only, no desktop (Neonyne). See `29-mobile-only-android.md`, which supersedes desktop scope in this file.**
-
-> **Project:** Eclipsia — dark-fantasy action RPG, isometric presentation,
-> Godot/Blazium, Android touch only (mobile-only; §5.4 desktop parity below is historical/superseded).
-> **Identity:** deep navy surfaces, restrained gold trim, pale parchment-white
-> text, crystal-white accents for Elyra's shards. Text dialogue only.
-> **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
-> **(S)** sourced starting point from a cited guide, **(T)** to-tune
-> placeholder to replace with device/playtest data. Never present (S)/(T)
-> as locked canon.
-> **Process:** Inspect → Research → Design → Prototype → Implement → Test →
-> Capture → Review → Improve. Makers do not self-QC proof claims; visual
-> proof is a real engine-renderer capture, internally inspected, sent to
-> Neonyne only on ask (master directive).
-> **Companion:** `roles/09-ui-ux.md` owns role boundaries; this file owns
-> the repeatable build workflow and the numbers to build against.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 16 — UI/HUD system, touch controls, UI accessibility. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose and one-sentence charter
 
@@ -31,7 +13,7 @@ too small, a gold label that vanishes over bright stone, or a dialogue box
 that trains mashing are gameplay defects, not polish defects.
 
 > **Charter: every decision the player must make is readable in one glance,
-> reachable by the correct thumb (or key), and confirmable or reversible —
+> reachable by the correct thumb, and confirmable or reversible —
 > without covering Elyra, the fight, or the next threat.**
 
 Success, stated as testable outcomes:
@@ -46,7 +28,7 @@ Success, stated as testable outcomes:
    a tall 20:9 phone and a tablet (mobile-only; no desktop window),
    with large-text and reduced-motion options on.
 5. Cropped of the world, a screenshot is still recognisably Eclipsia
-   (navy/gold, shard geometry) and still passes contrast floors (§10).
+   (purple-black/gold, shard geometry) and still passes contrast floors (§10).
 
 Non-goals: store/marketing art, world art, writing dialogue copy (writers
 own words, UI owns presentation), combat numbers (combat owns values, UI
@@ -76,7 +58,7 @@ Decision rules that sit above individual tickets:
 
 - **Latest Neonyne direction wins** over this file; record the change here
   and in the roadmap/docs in the same cycle.
-- **Identity gates** (Elyra look, icon set direction, navy/gold balance if
+- **Identity gates** (Elyra look, icon set direction, purple-black/gold balance if
   it changes identity) need Neonyne's verdict; **final/usable status** of
   routine UI assets follows the master directive, not enthusiasm.
 - **No placeholder UI ships in a playable build** presented as progress.
@@ -88,7 +70,7 @@ Decision rules that sit above individual tickets:
   sound, every session. Moving a HUD element between chapters re-teaches
   the player for no gain.
 
-## 3. Design system: navy/gold tokens
+## 3. Design system: purple-black/gold tokens
 
 Tokens first, screens second. Every colour, spacing step, radius and
 duration used by more than one screen is a named token in the project
@@ -98,20 +80,20 @@ Theme (§11); hard-coded hex values in scenes are review failures.
 
 | Token | Role | Starting value (T) | Notes |
 |---|---|---|---|
-| `surface/navy-900` | Panel base, dialogue box | `#0B1226` | Near-black blue; carries pale text |
-| `surface/navy-800` | Raised panel, button normal | `#131E3A` | One step up from base |
-| `surface/navy-700` | Hover/pressed lift, selected row | `#1D2C52` | Never the only selected cue |
-| `trim/gold-500` | Borders, dividers, focus ring | `#C9A227` | Trim only; not body text on navy at small sizes without a contrast check |
+| `surface/base-900` | Panel base, dialogue box | `#14101C` | Purple-black; carries pale text |
+| `surface/base-800` | Raised panel, button normal | `#1E1829` | One step up from base |
+| `surface/base-700` | Hover/pressed lift, selected row | `#2A2138` | Never the only selected cue |
+| `trim/gold-500` | Borders, dividers, focus ring | `#C9A227` | Trim only; not body text on purple-black at small sizes without a contrast check |
 | `trim/gold-300` | Icons, headings, ready-state glint | `#E8C766` | Brighter gold for small marks |
-| `text/parchment` | Primary text on navy | `#F2EAD8` | Warm white; main reading colour |
-| `text/muted` | Secondary text, captions | `#B9C0D4` | Must still meet 4.5:1 on its surface (S) |
-| `crystal/white` | Elyra/shard accents, ultimate ready | `#FFFFFF` + pale cyan edge | Reserved; do not spend on generic highlights |
+| `text/parchment` | Primary text on purple-black | `#F2EAD8` | Warm white; main reading colour |
+| `text/muted` | Secondary text, captions | `#C9C2D4` | Must still meet 4.5:1 on its surface (S) |
+| `crystal/white` | Elyra/shard accents, ultimate ready | `#FFFFFF` + pale white edge | Reserved; do not spend on generic highlights |
 | `danger` | Incoming damage, destructive confirm | reserved red family | Used for nothing else; see combat telegraph language |
 | `success/heal` | Healing, quest complete | reserved green-teal family | Paired with icon/shape, never colour alone |
-| `disabled` | Unavailable control | desaturated navy + muted text | Plus lock/ slash icon where meaning matters |
+| `disabled` | Unavailable control | desaturated purple-black + muted text | Plus lock/ slash icon where meaning matters |
 
 Rules: gold is a **trim and signal** colour, not a fill for large areas
-(large gold fills glare and cheapen the identity); navy panels over the
+(large gold fills glare and cheapen the identity); purple-black panels over the
 world are 88–96% opaque (T) so text contrast is controlled by the panel,
 not by whatever bright terrain is behind it; translucent HUD chips
 (60–80% opacity, S) are allowed only where no small text sits on them.
@@ -247,7 +229,7 @@ must still not break if the OS rotates them.
 - The stick reports a normalised vector to gameplay; UI never applies
   its own smoothing that gameplay does not know about. Input buffer
   200 ms (L) applies to action buttons; movement responds immediately.
-- Joystick visuals: navy disc, gold rim, crystal nub; opacity 50–70%
+- Joystick visuals: purple-black disc, gold rim, crystal nub; opacity 50–70%
   idle, 85–100% while touched (S/T). It must remain visible over snow,
   sand and bright stone — test over brightest scene, not average scene.
 
@@ -272,30 +254,23 @@ must still not break if the OS rotates them.
   button reposition mode with reset. Repositioning is stored per device,
   clamped inside safe area, and resettable in one tap.
 
-### 5.4 Desktop parity — HISTORICAL, superseded 2026-12-27 (mobile-only, no desktop; do not build this)
+### 5.4 No desktop parity
 
-~~Keyboard/mouse and gamepad are first-class, not ports of touch:~~
-full focus navigation (§11), visible focus ring (gold, 2–3 px, offset),
-hover states distinct from focus states, keybind labels on skill icons
-that swap to gamepad glyphs when a pad was last used, remappable keys,
-mouse click targets may be smaller than touch targets but never below
-32 px at design resolution (T). The last-used-input device decides which
-prompts show; mixed prompts ("Tap E") are a bug.
+Mobile-only Android: no desktop/WASD/keyboard-mouse target. Editor mouse/keyboard is debug only and never ships as a control scheme.
 
 ## 6. Dialogue presentation
 
 Text dialogue carries the story; presentation decides whether it is read.
 
-- **Box:** bottom-anchored navy panel, max ~28% of screen height (T),
+- **Box:** bottom-anchored purple-black panel, max ~28% of screen height (T),
   full safe-area width with margins; world visible above it. Speaker
-  name plate in gold on navy-800, portrait frame left (portrait art
-  optional per scene; layout must work with no portrait).
+  name plate in gold on base-800, 2D portrait frame left (2D portraits only, owner 67; layout must work with no portrait).
 - **Line length:** 45–70 characters per line, max 3 lines per box (T/S
   readability range); writers get the character budget as a tool, not a
   surprise — a line that needs 5 lines is two boxes or a rewrite.
 - **Typewriter:** reveal by character count (`visible_characters` on
   RichTextLabel, §11), default speed ~45 chars/s (T), settings: instant /
-  slow / normal / fast. Tap/click/key once = complete line, again =
+  slow / normal / fast. Tap once = complete line, again =
   advance. Never require waiting for the typewriter to finish.
 - **Choices:** visually distinct from narration — indented rows with
   gold diamond markers, ≥48 dp rows, touch-selected state, no timer
@@ -325,7 +300,7 @@ Pause (world paused)
 ├── Character    (level, crystal progression, forms + skills, status)
 ├── Inventory    (consumables + key items; no conventional gear, L)
 ├── Codex        (lore entries unlocked by play)
-├── Settings     (audio / display / controls / accessibility / language)
+├── Settings     (audio / display / controls / accessibility)
 └── Save / Load / Quit to title   (confirm destructive paths)
 ```
 
@@ -390,7 +365,7 @@ unlocks and next chapter hook in one screen.
 ## 8. Iconography
 
 - **One grid, one stroke language:** icons drawn on a 48-unit grid (T),
-  consistent stroke weight and corner treatment, gold line + navy fill
+  consistent stroke weight and corner treatment, gold line + purple-black fill
   for system icons; skill icons may carry form colour accents but share
   silhouette rules. A set where every icon looks like a different game
   is rejected as a set, however good individuals are.
@@ -557,7 +532,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
   `add_theme_*_override` is for exceptions only. Recurring variants
   (primary button, danger button, tab, slot) are **theme type
   variations** based on Button/Panel, set via `theme_type_variation`.
-- Panels/buttons: `StyleBoxFlat` (navy fill, gold border, radius,
+- Panels/buttons: `StyleBoxFlat` (purple-black fill, gold border, radius,
   content margins, shadow) for most; `StyleBoxTexture` nine-patch only
   where painted ornament must stretch without distorting corners.
   Focus StyleBox is an outline overlay, designed to sit over normal/
@@ -582,13 +557,12 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
   polling every frame where a signal exists; cooldown sweeps update in
   `_process` only while cooling down. No string formatting allocations
   per frame for static labels.
-- Localisation: all strings via translation keys (`tr()`), layout
-  tested with +40% string expansion and a pseudo-locale; numbers/dates
-  formatted per locale; RTL mirroring noted as future work with anchors
-  chosen so it is possible.
+- Strings live in tables/keys (localisation excluded for Eclipsia); layout is tested with longest plausible strings +40% expansion so text never clips.
 
 
 ## 12. Workflow steps and QC checklist
+
+> Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 ### 12.1 Steps per screen/element
 
@@ -612,6 +586,8 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
 
 ### 12.2 QC checklist (all must pass or be explicitly waived with reason)
 
+> Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+
 **Layout & scaling**
 - [ ] Passes every §11.2 case: no overlap, no clipping, centre clear,
       HUD coverage <15% in combat, panel max-widths respected.
@@ -619,7 +595,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
       nothing interactive under camera/gesture bar.
 - [ ] UI scale 0.75 / 1.0 / 1.5 and text size 85% / 100% / 130%:
       no clipped text, no targets below floor.
-- [ ] Longest strings + pseudo-locale (+40%) fit; numbers tabular.
+- [ ] Longest strings (+40% expansion) fit; numbers tabular.
 
 **Touch & input**
 - [ ] All targets ≥48 dp, spacing ≥8 dp; primaries per §5.1; hit area
@@ -666,8 +642,8 @@ locked numbers once two consecutive builds meet them.
 
 | Budget | Proposal (T) | Why |
 |---|---|---|
-| HUD draw calls | ≤40 in combat | Canvas items batch poorly across textures; atlas icons |
-| Menu draw calls | ≤80 per screen | Panels + slots + icons; reuse StyleBoxes |
+| HUD draw calls | within BOUNDARIES budget | Canvas items batch poorly across textures; atlas icons |
+| Menu draw calls | within BOUNDARIES budget | Panels + slots + icons; reuse StyleBoxes |
 | UI texture memory | ≤32 MB total (icons, panels, portraits) | Leaves room for world on low-end devices |
 | Icon atlas | One atlas per icon family, mipmapped | Fewer texture swaps, crisp at UI scale |
 | Fonts | ≤2 families, subsetted, MSDF | Download size + glyph coverage |

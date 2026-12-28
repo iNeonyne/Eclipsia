@@ -1,35 +1,7 @@
 # 111 — Navmesh & Pathfinding Authoring
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): navmesh bake contract — clearance,
-> off-mesh links, stuck recovery, validation. 17 AI steering,
-> 60 controller/collision, 53 ground truth, 06 map layout,
-> 47 NPC routines. Scout gap 2026-12-28: navmesh scattered
-> in 19 files, no owner. [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: navmesh bake contract (clearance/links/stuck/validation). Neighbours: 17 steering, 60 collision, 53 ground truth, 06 layout, 47 NPC routines. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] Navmesh is a third artefact beside visual and
@@ -62,6 +34,4 @@ Bake settings record · clearance/width audit · link registry ·
 stuck-injection test · chunk-border path test · capture overlay.
 
 ## 4. Gates (NOT RUN)
-NV1 clearance audit · NV2 links named/stateful · NV3 stuck
-recovery · NV4 sanctuary/plaza law · NV5 chunk borders ·
-NV6 worst-view path cost budget (08).
+NV1 clearance/width audit passes (≥0.35 m NPC / ≥0.5 m enemy + margin) incl. door/bridge/ford links named+stateful · NV2 stuck-injection recovers (repath→reset) with no sanctuary aggro path · NV3 chunk-border paths valid, worst-view path cost inside 08 budget. Owner: 111 maker, independent code QC. NOT RUN.

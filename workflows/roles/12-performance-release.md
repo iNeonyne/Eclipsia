@@ -1,35 +1,12 @@
 # 12 — PERFORMANCE / RELEASE Role — Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118. Precedence/tool status: BOUNDARIES.
 
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
 > Process authority: `../../studio/OPERATING-CONTRACT.md`
-> (canon §35). Roadmap/acceptance: handoff doc 06. This file defines a
+> (canon §35). Roadmap/acceptance: `studio/03-ROADMAP-P0-P1.md`. This file defines a
 > **role**; it authorises no publish, push, spend, or signup.
 >
 > **Release rule that overrides all generic release advice:**
@@ -152,8 +129,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    is worse than a paced 60).
 2. **Baseline on device, release/profile build** — never editor FPS,
    never debug-build numbers presented as release numbers. Record
-   renderer method/driver actually running; Mobile vs Compatibility
-   count draw calls differently, so a draw-call number without the
+   renderer actually running — **`gl_compatibility` LOCKED**; draw-call counts are renderer-specific, so a draw-call number without the
    renderer named is meaningless.
 3. **Split the frame:** CPU process/physics vs GPU render vs present/
    pacing. Resolution-scale A/B (drop to 0.5: if FPS barely moves, the
@@ -318,9 +294,34 @@ authorises an account, upload, or submission.
   merge/release/APK, never force-push, gitleaks/redaction check before
   any approved mirror push.
 
+
+## Pipeline / Tools ownership (role 12)
+
+Role 12 is accountable for the build/asset pipeline and tool stack
+health; topic 22 owns the tool index/install policy, `../tools/<name>.md`
+owns per-tool commands, topic 57 owns CI/headless automation design,
+topic 41 owns asset import validation. This section owns RACI/handoffs.
+
+- **Owns:** tool install/verify/remove tickets (free tools: choose,
+  install, configure without asking; paid or exceptionally large
+  installs ask first); verified-install truth in `../tools/` headers
+  (status + BOUNDARIES pointer, verified commands only — never document
+  a command that was not run); pipeline scripts and their independent
+  code QC; export/release pipeline to Android AAB/APK (publish/send
+  still Neonyne-gated); Pixel Snapper stays BANNED, Unfaker allowed.
+- **Handoffs:** → 11 independent QC for pipeline code; → 06/05/08
+  asset-pipeline contracts (atlas, import settings, budgets);
+  → 01 capacity/cost of tool changes; → 17 playbook index sync when a
+  tool file is created/merged/deleted (integrator deletes/merges in
+  index — this role files the request, never silently forks counts).
+- **Gate:** a tool is "installed" only with a dated verification
+  (binary path + `--help`/`--version` actually run); otherwise its file
+  says NOT INSTALLED + replacement. NOT RUN is never PASS.
+
+
 ## 11. Sources
 
-Local (authority): `MASTER_AGENT_INSTRUCTIONS.md` §§12–13, 15 + rulings
+Local (authority): `../../studio/OPERATING-CONTRACT.md` §§12–13, 15 + rulings
 2, 5; doc 06 (Q-10–Q-14, Gate 1A); `docs/android-export.md`;
 `docs/KNOWN_ISSUES.md` KI-02, KI-13.
 

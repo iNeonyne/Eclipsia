@@ -1,34 +1,8 @@
 # 92 — Death, Respawn & Failure Recovery
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
-
-> Owner (BOUNDARIES): death/failure loop + recovery. Canon: death
-> returns Elyra to last sanctuary. 34 difficulty/death loop bands,
-> 20 save, 46 fast travel, 62 chapter beats. Scout gap 2026-12-27:
-> respawn in 45 files, no single owner. [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns death/respawn loop only (95 sanctuary services, 96 healing, 98 objective failure, 34 difficulty). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Death is a return, not a punishment screen. Elyra wakes
@@ -36,16 +10,17 @@ at the sanctuary, world keeps what she changed, player keeps what
 they learned. Failure teaches; it never deletes progress or story.
 
 ## 1. Rules
-- Respawn: last sanctuary [Canon], full HP, shards restored;
-  enemies in current pocket reset, cleared story beats never do.
+- Respawn: last sanctuary [Canon] (95 services, 96 healing — pointers);
+  full HP, 12 shards restored; current-pocket enemies reset, cleared
+  story beats never do. This file owns death loop only.
 - No corpse run, no currency loss, no durability — no gear [Canon].
   Optional stakes live in difficulty presets (34), never default.
 - Death causes recorded (23): repeated same-cause deaths trigger
   a hint/rest suggestion, never hidden difficulty change.
 - Boss death: short return path, boss HP reset, phase knowledge
   kept by player; dialogue on retry is one line max (13).
-- Non-combat failure (puzzle/hazard/quest) recovers in place (75/90)
-  — sanctuary return is for death only.
+- Non-combat failure recovers in place: objective failure → 98,
+  event-ignore → 87, hazard → 90. Sanctuary return is death only.
 - Wake staging: quiet beat, sanctuary light, optional NPC reaction
   capped (47); skip after first time (55).
 
@@ -58,5 +33,4 @@ Respawn state matrix · pocket reset rules · cause logging · retry
 dialogue cap · wake staging/skip · save integrity (20).
 
 ## 4. Gates (NOT RUN)
-DR1 no progress loss · DR2 pocket reset correct · DR3 return time
-short · DR4 hint trigger works · DR5 save safe · DR6 playtest kind.
+DR1 0 story/quest progress lost · DR2 pocket reset correct, cleared beats stay cleared · DR3 respawn-to-control ≤5 s [Proposal], boss return path timed · DR4 hint fires after repeated same-cause deaths (log) · DR5 save integrity (20) · DR6 first-death line once, later deaths silent (capture).

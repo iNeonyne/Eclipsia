@@ -1,32 +1,10 @@
 # 13 — Game Writing: Story, Dialogue, Lore, Quests
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Writing vs narrative design; 2. Story architecture; 3. Characters and voice; 4. Quest writing; 5. Lore and worldbuilding; 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit); 7. ID law, save compatibility, automated validation; 8. Production workflow (agent team); 9. QC checklist (maker never self-QCs substantial writing); 10. Common failures. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 13 — writing, dialogue, quests, lore registers. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> Researched workflow reference for Eclipsia (2026-12-27): story-driven
-> dark-fantasy action RPG, 3D isometric, Godot/Blazium, Android mobile-only (no desktop),
-> text dialogue only, Elyra crystal-shard combat, Briarford Chapter 1,
-> 12-chapter outline, Neonyne directs, agents write.
-> Canon (`story/gdd-canon.md`) wins on conflict.
-> This file is *how to write*, never new canon. Numbers marked
-> **proposal** are Eclipsia budgets to validate, not proven facts.
-> Expanded 2026-12-27 (Scout writing/quest sweep, 3 research tracks);
-> dialogue deep dive §3.11 added 2026-12-27 (2 research tracks).
->
-> **Boundary (BOUNDARIES.md):** 13 owns writing, dialogue craft, quest
-> structure/text, lore/codex/journal content, naming, writing QC.
-> It does NOT own: interaction prompts (42), map/marker rendering (46),
-> environment dressing (32), tutorial method (33), cutscene staging
-> (55), content schemas/tooling generally (56), ambient NPC behaviour
-> (47), UI implementation (16), save mechanism (20). Summarise + link
-> those, never re-specify. Excluded (Neonyne): localization,
-> accessibility, marketing, monetization — not researched here.
-
----
+> Summary: 1. Writing vs narrative design; 2. Story architecture; 3. Characters and voice; 4. Quest writing; 5. Lore and worldbuilding; 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit); 7. ID law, save compatibility, automated validation; 8. Production workflow (agent team); 9. QC checklist (maker never self-QCs substantial writing); 10. Common failures; 10A. Foreshadowing & setup/payoff (added 2026-12-27); Sources (researched 2026-12-27, own-wording synthesis).
 
 ## 1. Writing vs narrative design
 
@@ -840,7 +818,7 @@ Lore always optional; never gate comprehension or progress on tier 3.
 ### 5.4 Consistency law
 World bible: rules (corruption = outside entity overwriting, never an
 element; white crystal = Elyra/sanctuary only; purple = corruption +
-Elyra scarf/lining; navy banner + small red cross = guidance),
+Elyra scarf/lining; charcoal-black banner + gold trim = guidance),
 names/spelling, timeline, who-knows-what, region culture/architecture,
 food/language details. Continuity editor checks every batch against
 canon + reveal ledger; writers may revise canon within dark-fantasy
@@ -1019,6 +997,8 @@ journal opens >3/stage = objective line failing; p90 dwell >3× median =
 guidance failure. Quantitative says what, think-aloud says why.
 
 ## 9. QC checklist (maker never self-QCs substantial writing)
+
+> Gate owner: 13 (writing, dialogue, quests, lore registers). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 - [ ] Beat sheet approved before dialogue; turn written first
 - [ ] Four quest questions answered; primary function named
 - [ ] Voice sheets exist; name-cover test passes

@@ -1,50 +1,31 @@
 # 102 — Sky, Horizon & Atmosphere
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): sky/horizon/fog backdrop contract.
-> 24 lighting look, 72 weather/day-night, 52 renderer cost,
-> 21 region identity, 30 palette. Scout gap 2026-12-28:
-> "skybox" in 0 files, fog/backdrop scattered, no owner.
-> [Canon] [Proposal]. Visual only, no new gameplay.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: sky/horizon/fog backdrop rendering only. Neighbours: 108 decides celestial state, 24 lighting look, 72 weather/day-night, 52 renderer cost, 30 palette. Visual only, no gameplay. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
-[Proposal] The horizon sells the region before any prop does:
-one authored sky state per region/phase, layered backdrop
-silhouettes, fog matched to sky — never a default blue void.
+[Proposal] RESOLVED visibility: at ortho yaw 45° pitch −35.264°
+~9 m the camera looks DOWN — ground fills the gameplay frame;
+sky/horizon is normally NOT visible. No skybox spend for normal
+play. Backdrop exists only where authored geometry lets it enter
+frame (cell north/west edge, cliff, vista, menu/cutscene with
+lower pitch). Elsewhere the clear colour/fog colour is the backdrop.
 
 ## 1. Rules
-- Closed sky states per region (21 identity axes): gradient +
-  sun/moon disc + cloud band + 2-3 backdrop silhouette layers
-  (cross-game horizon models reuse, registry-checked).
+- 108 decides celestial state; 102 only renders it (pointer, no
+  duplicate state table). Per region: clear/fog colour + gradient
+  background (visible past ground edge only) + 2–3 backdrop
+  silhouette layers placed at the far (north/west) cell edge,
+  tall enough to enter the top of frame at ~9 m ortho — proven
+  by capture, not assumed. Sun/moon disc/cloud band only in
+  authored vista/menu/cutscene framing where sky is in frame.
+- Cell is 64 m: backdrop sits outside the playable cell, never
+  collides/navmeshes (111), and is culled with its chunk ring.
 - Fog colour = horizon colour, density capped so telegraphs,
   landmarks and the sanctuary crystal stay readable (07/24);
   fog never hides a required tell or objective.
-- Day/night is roadmap-later (72): sky states are authored
-  keyframes now, interpolation later; no dynamic sky sim in Ch1.
+- Day/night roadmap-later (72/108): authored keyframes now;
+  no dynamic sky sim in Ch1.
 - Colour law [Canon]: white crystal/sanctuary only, purple
   corruption skies only where corruption is authored, never
   Briarford plaza; region sky differs in >=2 of hue/value/cloud/
@@ -55,15 +36,12 @@ silhouettes, fog matched to sky — never a default blue void.
   never leftover outdoor sky through a roof gap.
 
 ## 2. Chapter 1 slice
-West morning sky + battlefield haze variant + shrine clear
-state; backdrop hills/treeline layers behind Briarford.
+Briarford clear/fog colour + battlefield haze; hills/treeline
+silhouettes at far cell edge only where capture shows them.
 
 ## 3. Ticket checklist
-Sky-state table per region · fog/telegraph read test ·
-backdrop draw-call count · plaza colour audit · interior swap
-test · phone-size capture review.
+Iso-capture visibility proof per backdrop · fog/RED-telegraph
+read test · draw-call count · interior swap test.
 
 ## 4. Gates (NOT RUN)
-SK1 region read from sky alone · SK2 fog hides no tell ·
-SK3 <=3 backdrop draw calls · SK4 colour law held · SK5
-interior swap clean · SK6 day/night keyframes ready for 72.
+SK1 iso-capture proof: no skybox/horizon spend where ground fills frame; backdrop visible only at authored edges (§1) · SK2 fog never hides RED telegraph/landmark in capture at max density · SK3 backdrop ≤3 draw calls/view in profiler. Owner: 102 maker + 52 checker; evidence: captures + profiler. NOT RUN.

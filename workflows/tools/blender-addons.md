@@ -1,25 +1,14 @@
 # Tool Playbook — Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox)
 
-> ⚠️ **NOT VERIFIED INSTALLED (2026-12-28):** Blender is installed locally (machine-local), but these addons are not confirmed present after the toolchain wipe. Verify each addon in the installed Blender before relying on commands below; treat KEEP verdicts as historical until then.
-
-
-> **Scope:** operating the seven addons agents may use in Blender
-> 5.2.4 LTS for Eclipsia (3D isometric, pixel textures, mobile-only
-> Android, headless agents): what each is for, GUI-only limits, exact
-> headless enable/operator routes, traps. Modelling/rig design lives
-> in [`../02-blender-character.md`](../02-blender-character.md),
-> [`../05-rig-animation.md`](../05-rig-animation.md),
-> [`../12-blender-3d-modeling-deep.md`](../12-blender-3d-modeling-deep.md);
-> Blender operation in [`blender.md`](blender.md). No new addon without
-> licence check + ticket (APPS.md rule); extensions-platform downloads
-> 403 via proxy on this VM, so "just install X" is not a route.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt,…. Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS + addons/config. Precedence/tool status: BOUNDARIES.
 
 ## 1. Version / path / licence
 
 Common environment (see [`blender.md`](blender.md) §1):
 
 ```bash
-export BLENDER=~/workspace/tools/blender/blender (machine-local)
+export BLENDER=~/workspace/tools/blender/blender
 export BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config
 export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 ```
@@ -358,7 +347,7 @@ equal — then remove from prefs + playbook together, reported.
 
 ## 13. Sources
 
-- Local: `tools/APPS.md (machine-local record, not in repo)` (install/enable verification,
+- Local: `~/workspace/tools/ENV.md` (install/enable verification,
   PolyQuilt patch, versions, QRemeshify do-not-use); addon manifests
   in `blender-config/scripts/addons/*/blender_manifest.toml`
   (PolyQuilt 1.46.8, Mio3 2.2.0, Print3D 1.5.0), TexTools `bl_info`

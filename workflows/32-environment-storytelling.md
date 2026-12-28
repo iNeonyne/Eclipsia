@@ -1,35 +1,8 @@
 # 32 — Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Prop system; 4. Ruin and decay language; 5. Lived-in detail; 6. Lore delivery tiers; 7. Briarford / West application; 8. Anti-clutter and mobile readability budget; 9. Step workflow (per location); 10. Checklists and QC gates. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> pixel-texture style locked for now, **mobile-only Android (no desktop)**,
-> Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
-> red eyes, gold halo/ear units, purple scarf/lining, black armour
-> dress/cloak, mechanical gloves/boots, white crystal shards separate.
-> Briarford / West is Chapter 1; **corruption never in Briarford plaza**
-> `[Canon]`. Colour law: white = crystal/sanctuary only, purple =
-> corruption + Elyra's scarf, red = danger/eyes/small heraldic cross,
-> navy = banners (file 30 §4.1). Canon + master directive win on conflict.
-> Publish / spend / identity / device / listening gates need Neonyne's go.
-> There is **no separate art-QC gate**: the maker runs the checks in this
-> file and Neonyne gives the look verdict.
-> Companion files: `30-art-direction-bible.md` (pillars/palette/wear),
-> `31-character-design.md` (cast), plus existing level/town, writing/lore
-> and shader/lighting playbooks in this folder.
-
-> **Labels:** `[Sourced]` = documented/measured externally, cited in §12.
-> `[Proposal]` = our starting choice, prove it in a real Blazium
-> capture at gameplay zoom on a phone-sized frame. `[Canon]` = locked as
-> briefed. `[gate]` = PASS / FAIL / NOT RUN / BLOCKED. Unlabelled numbers
-> are mistakes.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: environment storytelling props/ruin/lived-in detail. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -98,7 +71,7 @@ only "life" reads as a dollhouse with no story pressure.
   drawing) `[Sourced]` (§12.3). Eclipsia: meal interrupted, tools laid
   down mid-repair, prayer candles before a shrine.
 - **Juxtaposition:** two things together say a third (wedding photo face
-  down beside a packed suitcase) `[Sourced]` (§12.3). Eclipsia: navy
+  down beside a packed suitcase) `[Sourced]` (§12.3). Eclipsia: dark #14101C
   banner fresh-painted beside a faded older banner; child's toy beside
   a guard's spear rack.
 - **Cause and effect in space:** show effect first, player follows to
@@ -120,7 +93,7 @@ only "life" reads as a dollhouse with no story pressure.
   tiers (§6) and never carry main-quest-critical information alone.
 - **Signs with a purpose:** markers that do a job in-world and tell story
   (resistance lambda marking caches in *Half-Life 2*) `[Sourced]` (§12.3).
-  Eclipsia: navy banner = West authority/safety; white crystal = sanctuary;
+  Eclipsia: dark #14101C banner = West authority/safety; white crystal = sanctuary;
   purple creep = corruption boundary. These are colour-law signs (§5).
 
 ### 2.4 Let them find it; lead the eye
@@ -191,7 +164,7 @@ to ignore the environment, which destroys this whole system.
    both fail — one reads as copy-paste, the other as collage.
 7. **Reserved colours only with authority.** White prop = crystal/
    sanctuary; purple prop = corruption; red prop = danger/heraldic
-   cross; navy cloth = banner/heraldry. A white-painted fence, purple
+   cross; dark #14101C cloth = banner/heraldry. A white-painted fence, purple
    flowers by the well, red awning: all vocabulary errors (file 30 §4.1).
 
 ### 3.3 Prop brief (per story cluster)
@@ -230,7 +203,7 @@ visible grammar `[Proposal]`:
 | Props | In use, stored | Abandoned mid-use, barricades | Broken, scattered, purple creep |
 | Ground | Worn paths, swept plaza | Mud, debris, scorch | Cracked, creep-covered, dead growth |
 | Light | Lamps lit, windows warm | Fewer lamps, some dark | No human light; purple/white emissive only |
-| Heraldry | Navy banners fresh | Banners faded/torn, still flying | Banners fallen/absent — absence tells it |
+| Heraldry | Dark #14101C banners fresh | Banners faded/torn, still flying | Banners fallen/absent — absence tells it |
 
 ### 4.2 Ruin storytelling rules
 
@@ -252,7 +225,7 @@ visible grammar `[Proposal]`:
   decays by purple creep and wrong growth. Mixing the two grammars
   everywhere makes both meaningless. Which grammar a ruin uses is a
   story decision recorded in its brief.
-- **Safety reads at a glance.** Maintained + lamps + navy banners +
+- **Safety reads at a glance.** Maintained + lamps + dark #14101C banners +
   people = safe. The player should classify a new area safe/unsafe from
   the entry capture. If a "safe" village and a "dangerous" ruin need
   dialogue to distinguish, the environment has failed.
@@ -289,7 +262,7 @@ dusty, if the shrine is tended.
 ### 5.2 Daily-life vocabulary (Briarford kit) `[Proposal]`
 
 - **Food/home:** soup pot, bowls, bread board, herb bundles, firewood,
-  water buckets, laundry line (ordinary cloth colours only — no navy
+  water buckets, laundry line (ordinary cloth colours only — no dark #14101C
   sheets, no purple dress on the line, no white tablecloth mass).
 - **Work:** tools laid down mid-task, half-mended fence with hammer and
   nails, cart with one wheel off and propped, grain sacks, scale.
@@ -371,7 +344,7 @@ Rules:
 
 ### 6.3 Briarford lore map (Chapter 1) `[Proposal]`
 
-- Tier 0: maintained village, navy banners, shrine tended, guard
+- Tier 0: maintained village, dark #14101C banners, shrine tended, guard
   prepared, corruption absent from plaza → "safe home, war remembered,
   threat outside."
 - Tier 1: memorial names, notice board (missing person / market day /
@@ -395,10 +368,10 @@ the same change.
 The plaza must read, in one phone-frame capture: safe, inhabited,
 West-heraldic, worth protecting. Composition `[Proposal]`:
 
-- Landmarks: well or shrine as centre, navy banner poles as verticals,
+- Landmarks: well or shrine as centre, dark #14101C banner poles as verticals,
   market stalls at margins, sanctuary direction signposted by white
   crystal language only where canon places it.
-- Accent: navy + small red cross (file 30 §4.2). No purple. No white
+- Accent: dark #14101C + small red cross (file 30 §4.2). No purple. No white
   masses except crystal/sanctuary. No red awnings/roofs.
 - Layers: life (stalls, buckets, laundry at edges), present (people,
   half-packed stall, lit lamps), history (old shrine base, memorial),
@@ -475,7 +448,7 @@ all equally loud, so things that matter disappear `[Sourced]` (§12.6).
   outlines, worn-path story in large soft shapes (file 30 §4.2). Noisy
   ground is the fastest way to swallow Elyra and enemies.
 - **Accent rationing:** saturated accents per frame counted: banner
-  navy/red cross *or* corruption purple *or* sanctuary white as the
+  dark #14101C/red cross *or* corruption purple *or* sanctuary white as the
   dominant; supporting accents small. Two dominant accents competing =
   split focus, fix by muting one.
 - **Motion rationing:** moving/glowing elements draw the eye; if
@@ -662,7 +635,7 @@ verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
   or cluster it (§3.2 removal/use tests still govern).
 - Tableau logic for story beats: anchor (normal use) → contradiction
   (one wrong thing) → consequence. E.g. set meal + overturned stool +
-  dropped navy banner after an alarm.
+  dropped dark #14101C banner after an alarm.
 - Absence is placement too: empty stall, unused table, stripped
   barracks invite inference and make focal props legible. Negative
   space is authored, never leftover.
@@ -670,7 +643,7 @@ verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
 ### 13.2 Composition at the locked iso camera
 - Landmark hierarchy per area: 1 primary (Briarford: sanctuary white
   crystal — colour law, sanctuary/Elyra only), secondaries (well,
-  shrine, chimney, canopy, gate), tertiaries (navy banners, lamps,
+  shrine, chimney, canopy, gate), tertiaries (dark #14101C banners, lamps,
   signposts). Purple = corruption only, never Briarford decoration;
   plaza ban absolute `[Canon]`.
 - Tall masses back/north, low props foreground — occlusion is a
@@ -721,7 +694,7 @@ verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
   MultiMesh doesn't feed baking); frustum culling per chunk +
   visibility ranges. Lint camera→Elyra rays at POIs, flag occluders
   covering >30% character height.
-- Per-12 m-view [superseded → ortho ~9 m] budget `[Proposal]`: ≤120 draw calls incl. shadow,
+- Per locked ~9 m ortho view: draw calls per BOUNDARIES pointer (no numbers restated).
   ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
   ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
   large scatter. Device profiling decides (52 owns cost proof).
@@ -758,7 +731,7 @@ Ownership: **32 owns story-to-prop translation** (beat → hero/supporting/
 ambient prop, vignette, state reading); 13 owns the beat/dialogue text,
 59 canon truth, 03 prop construction, 42 interact mechanics, 71 items/
 collectibles, 66 flags/state, 41 budgets/import. No duplicate Playbook:
-this is the missing writer→modeller handoff layer. Numbers `[Proposal]`
+this is the missing writer→production handoff layer. Numbers `[Proposal]`
 until Briarford capture + device proof; gates NOT RUN.
 
 ### 14.1 Extract, don't decorate
@@ -769,7 +742,7 @@ until Briarford capture + device proof; gates NOT RUN.
   before detail, and a supporting prop whose removal changes nothing is
   deleted (§3.2 removal test).
 - Writer supplies per beat, before any modelling: **who was here, what
-  changed, what remains, what should the player infer?** Modeller turns
+  changed, what remains, what should the player infer?** Production turns
   it into anchor (normal life) → contradiction (the beat) → consequence
   (§13.1 tableau). No beat, no hero prop; missing canon = clarification
   gate, never invent (39 §18).
@@ -792,14 +765,14 @@ until Briarford capture + device proof; gates NOT RUN.
   decal before any new mesh (21 §19, 12 layers L6–L8).
 - Colour law is narrative law `[Canon]`: white crystal sanctuary/Elyra
   only, purple corruption only (never pretty ambient, never Briarford
-  plaza), red danger, navy church/route. Ambient West props: wood,
+  plaza), red danger, dark #14101C church/route. Ambient West props: wood,
   stone, cloth, food, muted local colours.
 
 ### 14.3 State variants carry before/after
 - Same recognisable prop, large readable change: shuttered→reopened
-  stall, intact→torn→repaired navy banner, dry→filled communal bowl.
+  stall, intact→torn→repaired dark #14101C banner, dry→filled communal bowl.
   Change silhouette, occupancy, light, or colour block — texture
-  scratches alone don't read at 12 m ortho [superseded → ortho ~9 m].
+  scratches alone don't read at ~9 m ortho.
 - One base mesh + swappable sub-mesh/material/decal set per state
   (`intact/damaged/restored`), identical pivot/footprint/collision
   unless gameplay changes; **restored ≠ intact** (repair marks, new
@@ -818,13 +791,13 @@ until Briarford capture + device proof; gates NOT RUN.
 - **Static:** everything else; no prompt/script beyond collision/culling.
   If it looks usable it must respond or be visually de-emphasised.
 
-### 14.5 Brief = registry row (writer→modeller contract)
+### 14.5 Brief = registry row (writer→production contract)
 One-page brief before Blender; registry row is the brief. Fields: `id`
 (immutable, e.g. `prop_briarford_well_01`) · `story_beat/canon_refs` ·
 `chapter/region/faction/era` · `tier: hero|kit|dressing` ·
 `reuse_of/variant_of` + duplicate-search result · `function` ·
 `states[]` + trigger/save flag · `dimensions_m/pivot/footprint` ·
-`silhouette_read_at_12m` · `materials/palette/forbidden_motifs` ·
+`silhouette_read_at_gameplay_zoom` · `materials/palette/forbidden_motifs` ·
 `tri_budget/texture_px/material_count` · `collision/nav_blocking` ·
 `inspect: title_key/body_key/codex_id or none` · `audio/vfx hooks` ·
 `source_blend/glb/tscn paths` · `status: candidate|owner_approved|
@@ -839,7 +812,7 @@ in reusable `.tscn` with collision/interaction.
 - Maker check (scriptable): id/name/hash unique, no near-duplicate
   without `variant_of`, scale/pivot/axis, budgets, UVs, collision if
   blocking, states share pivot, text keys exist, canon fields filled,
-  12 m ortho [superseded → ortho ~9 m] in-scene screenshot for Neonyne look verdict. No art-QC
+  ~9 m ortho in-scene screenshot for Neonyne look verdict. No art-QC
   gate `[Canon ruling]`: maker check + owner verdict; candidate until
   then. Reject per-prop 2K PBR and authored LOD chains at fixed ortho
   unless profiling proves need (41/52).

@@ -1,18 +1,8 @@
 # 01 — 3D Isometric Game in Godot / Blazium
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project lock (2026-12-28):** Eclipsia — story dark-fantasy action RPG, **HD-2D: detailed 2D cast (Elyra/NPC 256×384 sprites, 8 directions guaranteed / 16 stretch) in an isometric 3D town** (ortho ~9 m, 128 px/m; not free-orbit 3D, not a 3D Elyra), Blazium **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop), 12 white crystal shards as separate 2D sprites, Briarford town (Chapter 1). Local tools present: Blazium + Blender + Git LFS only (Sculta etc. NOT INSTALLED locally).
->
-> **How to read numbers in this file:** `[Sourced]` = taken from a cited source below. `[Proposal — start]` = a starting budget/decision for this project that an agent must validate in-engine/on-device, not a fact from the web. Never quote an `[Proposal — start]` number to Neonyne as proven.
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns scene presentation/sorting (§11–§12) and the EF7/EF8 grounding/shared-light mechanics; 04 owns the cohesion numbers (density ratio, value/saturation bands, selout, H-scale).
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -21,7 +11,7 @@ Give any agent one repeatable route from an empty scene to a playable isometric 
 ## When to use
 
 - Building or rebuilding any Eclipsia area (Briarford first), interior, or combat arena.
-- Adding a new 3D asset type (building kit piece, prop, character, shard/weapon form, enemy).
+- Adding a new 3D town asset type (building kit piece, prop) or placing the 2D cast/shards in town.
 - Camera, movement-feel, occlusion (roof/wall hiding Elyra), or "it looks flat / grid-like / repetitive" fixes.
 - Reviewing another agent's scene before it is called done.
 - **Not** for: performance tuning beyond the basics here (use `08-mobile-performance-godot.md`), story/canon decisions, publishing/export approval (owner gate), or 2D sprite authoring craft (04/31/05 §16D–§16E own it; this file owns in-engine HD-2D presentation §11–§12).
@@ -49,15 +39,15 @@ Write these into the area ticket; every asset in the area obeys them.
 - [ ] **1 unit = 1 metre** in Blender and Godot `[Sourced: Blender→Godot guides]`. Characters modelled facing Blender **−Y** become Godot **+Z** (model-front convention); Godot is right-handed, Y-up, camera forward −Z `[Sourced]`.
 - [ ] **Module size `[Proposal — start]`:** Briarford kit on a **2 m** planning grid (walls/floors 2×2 m, houses in 2 m multiples, door clear width ≥ 1.2 m, storey height 3 m). Props may sit off-grid; building shells may not. Change this only by a recorded decision — rescaling a kit after placement breaks collision, navmesh and lightmaps together.
 - [ ] **Elyra reference `[Proposal — start]`:** capsule radius ~0.35 m, height ~1.7 m; every doorway, stair and bridge is tested with her capsule, not by eye.
-- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; characters at feet centre; shards at their spin centre. No pivot = no import.
-- [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra`, `shard_blade`, with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
+- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; each of the 12 shards at its own centre. No pivot = no import.
+- [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra (2D sprite), `shard_01`…`shard_12` (separate layer), with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
 
 ### 2. Build the orthographic camera rig (one rig, reused everywhere)
 
 Classic approach: a `Node3D` pivot at the fixed iso angle, `Camera3D` child pulled back along the pivot axis, projection orthogonal; zoom = camera `size` (world units visible vertically), not camera distance `[Sourced]`.
 
-- [ ] Scene: `CameraRig (Node3D) → Camera3D`. Pivot rotation candidates: **pitch −30°, yaw 45°** = 2:1 dimetric (ground lines at 26.565° on screen) vs **pitch −35.264°, yaw 45°** = true isometric `[Sourced; see 50 §2]`. ⚠️ 26.57° is the screen ground-line slope, **not** a camera pitch — earlier wording here was wrong, corrected 2026-12-27. Pick **one** via the 50 §2 phone A/B, record it, never mix per-area.
-- [ ] Camera: `Projection = Orthogonal`, `Size` = zoom knob (current lock ortho **~9 m** vertical for town; older 10–14 start superseded `[Proposal — start]`; a sourced example rig uses Size 10, camera at local Z 20, Far 100 `[Sourced]`), `Near` as large as clipping allows, `Far` as small as the area allows (depth precision + culling; see workflow 08).
+- [ ] Scene: `CameraRig (Node3D) → Camera3D`. Pivot rotation LOCKED: **pitch −35.264°, yaw 45°** (true isometric), ortho ~9 m, 128 px/m. 26.57° is the screen ground-line slope, not a camera pitch. Never mix per-area; −30° dimetric is rejected.
+- [ ] Camera: `Projection = Orthogonal`, `Size` = zoom knob (current lock ortho **~9 m** vertical for town; older 10–14 start superseded `[Proposal — start]`; camera pulled back along pivot axis, Far as small as area allows), `Near` as large as clipping allows, `Far` as small as the area allows (depth precision + culling; see workflow 08).
 - [ ] Follow: lerp pivot toward Elyra with frame-rate-independent smoothing, e.g. `pos = pos.lerp(target, 1.0 - exp(-speed * delta))` `[Sourced pattern]`; add a small look-ahead in movement/aim direction `[Proposal — start]`, clamped so the town edge never shows void.
 - [ ] **No free rotation** in normal play (locked iso). If a debug orbit is added, it must be debug-only and off in exports.
 - [ ] Camera bounds per area (min/max pivot XZ) + soft push at edges; interiors get their own bounds/zoom.
@@ -68,7 +58,7 @@ Classic approach: a `Node3D` pivot at the fixed iso angle, `Camera3D` child pull
 ### 3. Movement + input must be camera-relative
 
 - [ ] Elyra: `CharacterBody3D` + `CollisionShape3D` (capsule) + visual child. Defaults to know: `floor_max_angle` 45° (0.785 rad), `floor_snap_length` 0.1, `safe_margin` 0.001, `max_slides` 6 `[Sourced]`. No built-in step-up: stairs need ramp colliders or explicit step logic `[Sourced]`.
-- [ ] Convert touch-stick input through camera yaw (editor WASD is debug only, never a target): screen-up = away from camera on the ground plane. With yaw 45°, raw input axes feel diagonal-wrong if this is skipped — this is the #1 iso movement bug.
+- [ ] Convert touch-stick input through camera yaw (touch stick only; mobile-only Android, no desktop/WASD target): screen-up = away from camera on the ground plane. With yaw 45°, raw input axes feel diagonal-wrong if this is skipped — this is the #1 iso movement bug.
 - [ ] Facing/aim: soft auto-aim direction is separate from movement direction; shard forms aim in world space, telegraphs drawn on ground plane.
 - [ ] Dash: fixed distance/time, i-frames per combat design, collision still resolved via `move_and_slide()` each physics tick; never teleport through walls to fake a dash.
 - [ ] Touch: virtual stick direction uses the camera-relative transform; test diagonal movement speed is normalised (no √2 speed bonus).
@@ -145,15 +135,14 @@ Two independent levers — do not confuse them:
 **B. Low-resolution render + nearest upscale (optional, decide by test):**
 - [ ] SubViewport technique: 3D scene inside `SubViewportContainer (stretch=true, stretch_shrink=N)` → `SubViewport` (camera inside), container texture filter Nearest, UI outside at native res; `stretch_shrink=4` on 1920×1080 renders 480×270 `[Sourced]`. Disable MSAA/FXAA/TAA for that viewport or pixel edges blur `[Sourced]`. 3D picking needs `physics_object_picking=true` on the SubViewport `[Sourced]`.
 - [ ] Known costs: sub-texel camera shimmer (needs camera snapping + offset compensation for true pixel-perfect), text/telegraph readability, phone aspect handling. `[Proposal — start]` Only adopt if a Briarford A/B capture clearly beats lever A on phone; otherwise pixel textures + nearest + resolution scaling (workflow 08) is the safer production route.
-- [ ] Outline/toon shader only if it survives Mobile renderer: depth/normal-texture outline techniques that need Forward+ (`hint_normal_roughness_texture`) will not work on Mobile/Compatibility `[Sourced]` — check renderer support before designing around any shader.
+- [ ] Outline/toon shader only if it survives the locked `gl_compatibility` renderer: depth/normal-texture outline techniques that need Forward+ (`hint_normal_roughness_texture`) will not work on gl_compatibility `[Sourced]` — check renderer support before designing around any shader.
 
-### 9. Elyra + crystal shards in 3D — SUPERSEDED for Elyra/shards (2026-12-28: 2D sprite Elyra 256×384, 12 shards as separate 2D sprites; §11–§12 govern. Kept as historical 3D reference)
+### 9. Elyra + crystal shards (current)
 
-- [ ] [SUPERSEDED for Elyra — current: detailed 2D sprite visual child, 256×384, 8 guaranteed / 16 stretch directions] Elyra visual was a skinned mesh (or rigid-part rig) under the CharacterBody3D; animation states: idle, run (8-way blend by camera-relative direction or free facing), dash, attack per form, hit, death/respawn. Facing turns smoothly; feet do not slide at run speed (match anim speed to move speed).
-- [ ] Shards are separate meshes (shared mesh + shared material) orbiting/assembling into Dual Blades / Sword / Scythe forms; forms are shard arrangements, not solid standalone weapon sprites (canon). Pool shard nodes; never instantiate/free per attack.
-- [ ] Shard material: emissive + fresnel-ish rim via cheap shader; fake glow with emissive + a sprite halo before reaching for bloom/glow post (workflow 08). Transparent shard trails are overdraw — cap count/size, prefer alpha-scissor/hash or additive with small quads, test on device.
-- [ ] Hit feedback in 3D: hit-stop, shard flash, ground telegraph decal/quad, damage numbers as UI-space labels projected from world (readable at phone size), enemy flash via material uniform (unique per enemy instance).
-- [ ] Ultimate self-damage + form enhancement readable: Elyra/shard colour state change + HUD, not only a particle burst.
+- [ ] Elyra/NPC/enemy cast = detailed 2D sprites, 256×384, 8 directions guaranteed / 16 stretch, in the 3D iso town (§11–§12). No 3D cast.
+- [ ] 12 white shards = separate 2D sprite layer, one node per shard, never merged into the body sheet; forms are shard arrangements, not solid weapons.
+- [ ] Skin hands at full health; damage reveals robotics (LOCKED). No glove shells.
+- [ ] Hit feedback: hit-stop, shard flash, RED ground telegraph quad, damage numbers as UI-space labels.
 
 ### 10. Area build order (Briarford template)
 
@@ -169,14 +158,7 @@ Two independent levers — do not confuse them:
 
 ### 11. 2D sprite characters in the 3D iso world (HD-2D research, 2026-12-28)
 
-> **Exists already — no new Playbook.** This topic was already owned here
-> (engine presentation) + `04` (HD-2D reference, previously *reject
-> sprite-in-3D*) + `30/31` (look/identity) + `05/25` (animation). Neonyne
-> stopped 3D MC model work 2026-12-28. **Current direction lock
-> (2026-12-28): HD-2D detailed 2D cast is the direction** (header above);
-> the research/proposal framing below is historical. Gates HD1–HD5 below
-> NOT RUN (owner: 01; unblock: run the in-engine A/B and record evidence;
-> art look = user's verdict, no independent art-QC gate).
+> Owner pointer: 01 presentation/sorting, 04 cohesion, 30/31 look, 05/25 animation. Gates HD1–HD5 NOT RUN (owner: 01; unblock: run in-engine proof, record evidence; art look = user verdict, no art-QC gate).
 
 **Verdict (2026-12-28 lock, supersedes the ranking that followed):**
 **HD-2D detailed 2D cast ranked first** — Elyra/NPC gameplay sprites
@@ -240,7 +222,7 @@ animation workload × identity does.
 **Existing assets (audited 2026-12-28):** `ch1-assets/elyra/` 464 frames
 16-dir (band transforms, no limb articulation, 5-shard layer — not canon
 12); `cast_enemies_vfx_ui/` 8 NPC + 9 enemy single-pose sets; new
-`elyra-2d-mc/char_elyra_mc_2d.png` 877×1446 single pose = style candidate,
+the Elyra style-candidate sprite (see 02/31; not a repo path) 877×1446 single pose = style candidate,
 ~6× oversampled for gameplay. None is an animation-ready set.
 
 **Prototype before any pivot:** one Briarford street/plaza scene, Elyra
@@ -402,8 +384,8 @@ blocked by the roof; only x-ray/prompt layers may show through.
 | Roof / wall / front stub | 3D mesh, split groups (43) | opaque; fade = Bayer discard / alpha-hash in opaque pass | building origin; fade per-instance uniform | **Alpha-blend building banned** (43): sorted, no shadow, washes palette. Discarded fragments reveal Elyra; remaining fragments still depth-write |
 | Stairs | 3D steps opaque + ramp collider (§3) | opaque | — | Actor origin Y = floor height on ramp; quad must not intersect step nosings/side wall — capsule clearance decides, test DS-6 |
 | Bridge | deck + underside + rails as separate opaque/scissor groups | opaque deck, scissor rails | — | Over/under decided by real depth (deck thickness modelled); actor under bridge hidden by deck except x-ray; actor on bridge never depth-fights deck (feet origin on deck top) |
-| Telegraph / blob / ring | ground quad or `Decal` | blend −10/−5, or decal | centre origin | Decal: Mobile/Forward+ only, ≤8 per mesh on Mobile, `cull_mask` excludes actors/props, short projection extents, `sorting_offset` is a guideline not strict priority `[Sourced]`; quad: raise 0.02–0.03 m, conform/clip at height edges (50) |
-| Particles / trails | `GPUParticles3D` billboard | blend/additive +5…+20 | emitter origin; `sorting_use_aabb_center = false` for controlled order `[Sourced]` | Depth test on so roofs/walls occlude; cap screen area (overdraw, 50/08) |
+| Telegraph / blob / ring | ground quad (no `Decal` — unsupported on locked `gl_compatibility`) | blend −10/−5 | centre origin | quad: raise 0.02–0.03 m, conform/clip at height edges (50) |
+| Particles / trails | `CPUParticles3D` billboard (gl_compatibility: no GPU particles) | blend/additive +5…+20 | emitter origin; `sorting_use_aabb_center = false` for controlled order `[Sourced]` | Depth test on so roofs/walls occlude; cap screen area (overdraw, 50/08) |
 | Prompt / nameplate | `Label3D` or UI projection | blend +40, `no_depth_test` | head anchor + offset (55: survives depth sorting, clear of thumbs) | Only layer allowed to ignore depth besides x-ray |
 
 ### 12.6 Failure modes to recognise on sight
@@ -448,6 +430,8 @@ through, both directions, with 12 crystals orbiting + assembled.
 
 ### 12.8 Gates — all NOT RUN
 
+> Gate owner: 01 (camera rig + HD-2D presentation/sorting (§11–§12)). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+
 - **DS-G1** DS-1…DS-9 captured in real Blazium renderer at ortho 9,
   reviewed by non-maker. **NOT RUN.**
 - **DS-G2** Elyra `pixel_size` / scale.y A/B (§11 HD1–HD2) with §12.2
@@ -467,7 +451,7 @@ BaseMaterial3D transparency/depth-draw modes: https://docs.godotengine.org/en/4.
 StandardMaterial3D transparency guide (blend no shadow, scissor foliage,
 depth pre-pass): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html ·
 Spatial shader depth render modes: https://docs.godotengine.org/en/4.4/tutorials/shaders/shader_reference/spatial_shader.html ·
-Decals (Mobile limit, cull_mask, sorting guideline): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html ·
+Decals (unsupported on locked gl_compatibility — ground quads instead): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html ·
 GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classes/class_geometryinstance3d.html
 
 ## Checklists
@@ -499,8 +483,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 
 | Setting | Value | Status |
 |---|---|---|
-| Camera pitch/yaw | −30°/45° (2:1 dimetric) vs −35.264°/45° (true iso) | `[Sourced]` options (50 §2) — A/B on phone, pick one, lock it |
-| Camera example rig | Ortho, Size 10, local Z 20, Far 100 | `[Sourced]` example |
+| Camera pitch/yaw | −35.264°/45° LOCKED (true iso), ortho ~9 m, 128 px/m | BOUNDARIES lock |
 | Town zoom Size | ~9 m vertical (10–14 superseded) | `[Proposal — start]` validate by capture |
 | Module grid | 2 m kit, 3 m storey, door ≥1.2 m | `[Proposal — start]` |
 | CharacterBody3D defaults | floor angle 45°, snap 0.1, safe margin 0.001, max slides 6 | `[Sourced]` defaults |
@@ -519,7 +502,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 - **Changing GridMap cell size / lightmap settings after painting/baking** — misalignment and stale UV2; set before, or rebuild.
 - **Trimesh collision everywhere** — snagging, cost, navmesh noise. Simple shapes + ramp stairs.
 - **Shared material mutation for fades/flashes** — whole street/enemy group changes. Unique instance or shader uniform.
-- **Forward+-only shader designed as core look** (normal-roughness outlines, SDFGI, SSAO/SSR) — silently absent on Mobile renderer; design for Mobile renderer only (mobile-only; no desktop enhance path).
+- **Forward+-only shader designed as core look** (normal-roughness outlines, SDFGI, SSAO/SSR) — silently absent on the locked `gl_compatibility` renderer; design for gl_compatibility only (mobile-only Android, no desktop enhance path).
 - **Pixel-perfect SubViewport without camera snapping** — shimmering edges in motion; stills lie, test moving.
 - **All-GridMap town** — repetitive grid look Neonyne rejects. Kit for structure, hand-placed hero pieces for identity.
 - **Template/editor version mismatch on Android** — instant-close builds; 0.9.149 + matching templates + delete stale `android/build` `[Sourced]`.
@@ -527,9 +510,9 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 ## Eclipsia-specific notes
 
 - **Briarford (Ch1)** is the proof area for every system here: camera lock, kit grid, occlusion, nav, shard combat readability, phone performance. Do not build later regions' kits until Briarford passes independent QC.
-- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black armour dress, mechanical gloves/boots, white shards separate) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
-- **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards in 3D; animation/aim/telegraphs designed in world space, not screen space.
-- **Heraldry/consistency:** banners/flags one consistent design family (navy banner, small red cross per asset list); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
+- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black armour dress, skin hands (damage reveals robotics) + mechanical boots, white shards separate) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
+- **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards as a separate 2D sprite layer; aim/telegraphs designed in world space, not screen space.
+- **Heraldry/consistency:** banners/flags one consistent design family (charcoal-black banner, gold trim per asset list); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
 - **Open world later, dense town first:** chunking/streaming decisions (§5) must not paint Chapter 1 into a corner, but streaming is not a reason to delay a playable Briarford.
 - **No placeholders in shipped scenes;** greybox is a build stage, deleted/replaced before QC. Code/proof QC is independent; art-final look = user's verdict (no independent art-QC gate).
 - **Captures:** internal real-renderer capture mandatory for visual work; send to Neonyne only when asked.

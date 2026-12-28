@@ -1,30 +1,7 @@
 # Role 01 — Coordinator / Producer (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence/tool status: BOUNDARIES.
 
 > Workflow reference for the agent who runs delivery. Research synthesis of
 > big-studio production practice, scaled to Eclipsia: story-driven
@@ -33,21 +10,9 @@
 > isometric 3D town, mobile-only Android, Neonyne as director,
 > execution by parallel AI agents.
 >
-> **Authority note — read first.** Canon/story truth
-> (`../../story/gdd-canon.md`) and the master directive
-> (`../../studio/OPERATING-CONTRACT.md`, canon
-> §35) win on conflict with this file. There is a live conflict to
-> reconcile: the master directive (§2) says pure 2D isometric pixel art and
-> "do not convert the game to 3D", while this workflow library
-> (`../README.md`, `eclipsia-roadmap-draft.md`) records
-> a later 2026-12-27 pivot to 3D isometric + Blender. The coordinator's
-> first job is to get that pivot recorded in canon/master/roadmap by
-> Neonyne's explicit decision — or reversed — before production scales on
-> either assumption. Until then, treat 3D workflow files as research
-> reference, not as authorisation to delete 2D work, and report the
-> conflict plainly in the digest. Do not silently pick a side.
+> **Authority:** canon (`../../story/gdd-canon.md`) + studio contract (`../../studio/OPERATING-CONTRACT.md`) win on conflict. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
 >
-> Companion files: `../09-game-design-studio-process.md` (GDD/preproduction),
+> Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
 > `../10-roadmap-studio-process.md` (milestones/gates/estimation),
 > `../eclipsia-roadmap-draft.md` (P0–P6 draft), `02-design-roadmap.md`
 > (the design/roadmap role this role partners with).
@@ -137,40 +102,30 @@ without a denominator, and "done" that means "an agent wrote something".
   specialist owns the "how"; the coordinator owns that it integrates,
   is reviewed, and matches its ticket.
 - Self-QC of own integration claims: makers never self-QC code/proof
-  claims. (Art exception, master ruling 5: no independent QC gate for
+  claims. (Art exception, studio ruling 5: no independent QC gate for
   art — maker quality/consistency/cut checks make candidate art usable;
   Neonyne's look verdict can still reject/reopen any asset. Independent
   review still applies to substantial code/integration/visual claims.)
 
-### 2.3 Decision rights (RACI, condensed)
+### 2.3 Decision rights (RACI) — single truth in role 14
 
-R = does the work, A = accountable (exactly one per row), C = consulted
-before, I = informed after. Two A's on one row is the classic failure:
-each assumes the other had it.
-
-| Decision / deliverable | Neonyne | Coordinator | Design/Roadmap | Specialist leads | Independent reviewer/QC |
-|---|---|---|---|---|---|
-| Canon, identity, publish/spend/send, resume-after-stop | **A** | R (evidence pack) | C | C | I |
-| Roadmap phases, gate criteria, cut order | A at gates* | **A/R** day-to-day | R (draft) | C | C |
-| Sprint/cycle scope & ticket assignment | I (digest) | **A/R** | C | R (estimates) | I |
-| Feature design spec (systems/balance) | I, A if canon | C (cost) | **A/R** | C | C |
-| Implementation approach in a discipline | I | I | C | **A/R** | C |
-| Gate verdict (PASS/FAIL) | A for identity/device/publish gates | R (convenes, records) | C | R (evidence) | **A** for code/proof claims |
-| Scope change mid-phase | A if identity/schedule-level | **A/R** (change control) | C | C | I |
-| Deleting non-needed material | A only for canon/unique source | **A/R** (verified, reported) | I | C | I |
-
-\* Neonyne approves direction at gates; between gates the coordinator
-decides count/roles/tickets/parallelism without asking — that is the
-standing instruction. Asking Neonyne to control agents is itself a
-process failure.
+RACI and capacity have ONE home: [14-team-making.md](14-team-making.md)
+§6 (standing RACI table) and §7 (capacity/scaling). This role applies
+that table; it does not restate or fork it. Summary only: Neonyne is A
+for canon/identity/publish/spend/device/listening; coordinator is A/R
+for cycle scope, tickets, agent count/parallelism and integration;
+independent QC is A for code/proof gate verdicts; art has no art-QC
+gate (maker conformance + Neonyne look verdict). Between gates the
+coordinator decides count/roles/tickets/parallelism without asking —
+asking Neonyne to control agents is itself a process failure.
 
 ## 3. Inputs
 
 | Input | Source | What the coordinator extracts |
 |---|---|---|
 | Director direction (often 1 line) | Neonyne | Intent, constraints, what changed vs last instruction — latest word wins, name the change |
-| Canon + master directive | `gdd-canon.md`, `MASTER_AGENT_INSTRUCTIONS.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
-| Canonical roadmap + acceptance | handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md` (mirror second) | Current queue, Gate 1A state, content caps, cut triggers |
+| Canon + studio contract | `gdd-canon.md`, `../../studio/OPERATING-CONTRACT.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
+| Canonical roadmap + acceptance | `../../studio/03-ROADMAP-P0-P1.md` | Current queue, Gate 1A state, content caps, cut triggers |
 | Design specs / feature proposals | Design/roadmap role (02) | Player promise, systems touched, content counts, open questions |
 | Specialist estimates & spikes | Leads/agents | Cost ranges with assumptions, dependency needs, risk flags |
 | Build/test/capture evidence | QA, integrator, device runs | PASS/FAIL/NOT RUN/BLOCKED per check, with command/build/device named |
@@ -509,17 +464,13 @@ false readiness and is prohibited.
 - **GitHub**: local workspace is source of truth; `iNeonyne/Eclipsia` is
   milestone mirror only; explicit Neonyne approval for every push/PR/
   merge/release/APK/distribution; never force-push; no routine fetch/push.
-- **Docs**: roadmap canonical = handoff doc 06, mirror second, Docs Space
+- **Docs**: roadmap = `studio/03-ROADMAP-P0-P1.md`, Docs Space
   updated after changes; Final Assets Space holds only final/production
   assets. Benchmark ≥3 reference games for substantial work (Children of
   Morta, CrossCode, Hyper Light Drifter, Unsighted, Eastward, Tunic,
   Death's Door, Octopath are the master-directive reference set — study
   techniques, never copy expression).
-- **Capacity**: coordinator decides agent count/roles/parallelism
-  (default ~16, escalating on Neonyne's ask); leads spawn their own
-  subagents on disjoint scopes; one digest, no per-agent spam. Speed is
-  the standing push — but parallel work on the wrong thing is waste, so
-  ticket quality gates speed.
+- **Capacity**: single truth in [14-team-making.md](14-team-making.md) §7 — coordinator decides count/roles/parallelism within it; one digest, no per-agent spam.
 
 ## 13. Key lessons (one line each)
 
@@ -558,6 +509,6 @@ and used for checklists, not facts.
 - Scope triage / cut discipline (synthesis, treat numbers as heuristics):
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
   https://skilldb.dev/skills/game-production-skills/game-production-management
-- Internal canon/process (govern on conflict): master directive and
-  handoff doc 06 paths in the header; sibling workflow files 09/10 and
+- Internal canon/process (govern on conflict): studio contract and
+  sibling workflow files 09/10 and
   `eclipsia-roadmap-draft.md` in `../`.

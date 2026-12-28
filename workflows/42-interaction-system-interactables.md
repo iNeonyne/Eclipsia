@@ -1,27 +1,10 @@
 # 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Charter and the one invariant; 2. Taxonomy — every interactable is one of these; 3. Architecture (Blazium/GDScript, per `40`); 4. Proximity detection; 5. Priority and overlap — choosing the one target; 6. Prompt UI; 7. Input: press, hold, buffer, fall-through; 8. State machines; 9. Per-class playbooks; 10. Interaction during combat. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project:** Eclipsia — 3D isometric, mobile-only Android, Blazium/Godot,
-> Elyra + crystal shards, text dialogue, sanctuaries, touch controls.
-> **Companions:** `13` writing/quests, `16` UI/UX, `29` mobile-only touch,
-> `33` tutorial/prompts, `40` GDScript architecture/testing, `20`
-> save/streaming, `27` QA. This file owns *which thing Elyra can use, how
-> the player is told, and what happens on tap* — not dialogue copy (`13`),
-> HUD layout (`16`/`29`), or quest content.
-> **Labels:** `[Canon]` locked Eclipsia rule · `[Sourced]` external source
-> cited in §18 · `[Proposal]` Eclipsia starting point to tune on device.
-> Never quote a `[Proposal]` number as a standard or as canon.
-> **Accessibility scope:** Neonyne excluded a dedicated accessibility
-> playbook (2026-12-27). §12 therefore keeps only the prompt basics already
-> implied by `16`/`29` (size, contrast, not-colour-alone, hold alternative).
-> Do not expand this into an accessibility programme without a new go.
-
+**Gate ownership:** owner = 42 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter and the one invariant
 
 Interaction is where story, world and thumbs meet. Most interaction bugs
@@ -625,10 +608,10 @@ Design rules behind the matrix:
   unmarked is unreachable from cold start `[Sourced §18.8]`. Run on paper
   before geometry, in harness after.
 
-## 12. Prompt accessibility — minimal floor only
+## 12. Prompt accessibility — IN SCOPE
 
-Scope note in the header applies: this is the floor already implied by
-`16` §10.2 / `29`, not a programme.
+Accessibility is in scope (header lock): these are requirements,
+measured in §15 gates (owner 42), not a minimal floor.
 
 - Target ≥48×48 dp, Interact 56–64 dp, ≥8 dp spacing `[Sourced §18.5]`;
   hit area ≥ visual, never smaller.
@@ -809,7 +792,7 @@ verb (`33`). Instrument before playtest, not after.
    Area detection direction, `monitoring`/`monitorable`, deferred changes
    inside physics callbacks, duplicate-collect guard:
    https://bugnet.io/blog/fix-godot-collision-layer-mask-not-working
-7. Control-spec timing numbers — input buffer 83–133 ms, hold threshold
+7. Control-spec timing numbers — input buffer 200 ms (LOCKED), hold threshold
    350–450 ms, cancel windows, greybox input test level:
    https://gamedesignerx.com/blog/coyote-time-and-the-input-buffer-writing-a-control-spec-instead-of-guessing
 8. Ability-gated map softlock audit — gate graph, reachability pass,

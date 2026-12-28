@@ -1,39 +1,8 @@
-# 31 — Character Design: Silhouette, Shape Language, Cast Family, Mobile Iso Read
+# 31 — Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules `[Canon]`; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> pixel-texture style locked for now, **mobile-only Android (no desktop)**,
-> Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
-> red eyes, gold halo/ear units, purple scarf/lining, black armour
-> dress/cloak, skin hands at full health (robotic parts show when damaged, §6A), white crystal shards separate.
-> Briarford / West is Chapter 1. Canon + master directive win on conflict.
-> Publish / spend / identity / device / listening gates need Neonyne's go.
-> There is **no separate art-QC gate**: the maker runs the checks in this
-> file and Neonyne gives the look verdict. Character *identity* (who a
-> named character is, Elyra's locked look) is Neonyne's gate, not an
-> agent invention.
-> Companion files: `30-art-direction-bible.md` (pillars, colour law),
-> `32-environment-storytelling.md` (props/places), plus existing Blender
-> character, rig/animation and combat playbooks in this folder.
-
-> **Labels:** `[Sourced]` = documented/measured externally, cited in §13.
-> `[Proposal]` = our starting choice, prove it in a real Blazium
-> capture at gameplay zoom on a phone-sized frame. `[Canon]` = locked by
-> Neonyne/canon/master directive as briefed. `[gate]` = PASS / FAIL /
-> NOT RUN / BLOCKED checkpoint. Unlabelled numbers are mistakes.
-
----
-
-> **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
-> fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns cast identity/proportions; cast-vs-town detail, selout and H-scale cohesion are 04 EF2/EF5/EF6, and the 256×384 Elyra cell supersedes the 128×160 [superseded → 256×384] hero proposal.
-
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -55,7 +24,7 @@ that reads at thumbnail size wins `[Sourced]` (§13.3). Detail added
 before silhouette and colour pass is detail that will be deleted.
 
 Out of scope here: rigging/animation technique, combat numbers, dialogue
-writing, monetization, localization, accessibility, marketing. Animation
+writing, monetization, localization, marketing. Accessibility is in scope (colour+shape+motion, never colour alone). Animation
 *readability* (poses, telegraphs) is in scope because it is design;
 animation production is in the rig/animation playbooks.
 
@@ -176,48 +145,35 @@ stance are design deliverables, handed to animation as intent.
 
 ## 3. Step workflow (per character)
 
-Work in this order. Do not start Blender modelling before step 4 passes
-on paper/blockout; modelling is where unmade decisions become expensive.
+Cast is 2D sprites — no Blender modelling/rigging for characters.
+Do not start final sprite production before step 4 passes.
 
 1. **Brief (one paragraph).** Name/role, verb (§2.6), faction/place,
-   story function, where first met, gameplay function (talk / fight /
-   flee / heal / guard), relationship to Elyra. Identity questions for
-   named cast go to Neonyne; small details are delegated within dark
-   fantasy and recorded.
-2. **Assign shape + palette slot.** Dominant/accent shape (§2.2), main/
-   secondary/accent colours inside colour law (§2.4), one motif prop.
-   Check against cast matrix (§7.3): no collision with adjacent cast.
-3. **Silhouette thumbnails.** At least three genuinely different
-   silhouettes `[Proposal]`, black fill, iso-ish angle, neutral
-   + one action pose. Variants that differ only in trim/colour are one
-   variant. Pick by Read 1 test against the cast line-up, not by
-   prettiness.
-4. **Colour block.** Flat main/secondary/accent on the chosen silhouette.
-   Squint/blur test (Read 2), greyscale value-grouping test (§2.4),
-   colour-law sample. Fix value before hue.
-5. **Production sheet.** Complete §9 sheet: front/side/back, iso view,
-   proportions, palette swatches, costume layers, motif, do/don't.
-   Named-cast sheets go to Neonyne for look/identity verdict before
-   modelling investment `[Canon gate]`.
-6. **Blockout model.** Primitives/broad forms in Blender at correct
-   scale vs Elyra; silhouette, proportions and costume masses only.
-   Capture in Blazium at gameplay zoom beside Elyra + cast. Black-fill
-   and greyscale variants. Fix shape here, where it is cheap.
-7. **Model + texture.** Topology for motion (edge loops at bend points),
-   pixel texture within family ramp and texel tier (file 30 §9.2),
-   shared material family. Spend triangles on outline and joints first.
-8. **Pose/animation read.** Idle, walk, signature action, hit/death if
-   enemy. Silhouette test again in motion; telegraph test if enemy (§8).
-9. **Crowd/scene capture.** Character in Briarford (or home scene) with
-   cast, enemies, props, default lighting state, phone frame. Five-second
-   test (file 30 §10.3).
-10. **Record.** Sheet updated to as-built, rulings/exceptions logged,
-    cast matrix updated. Maker checklist (§10) signed with evidence.
-
-Skipping steps 3–4 to "just model it" is the most common cause of the
-same-shaped cast with different hats `[Sourced]` (§13.3).
-
----
+   story function, where first met, gameplay function, relationship
+   to Elyra. Named-cast identity questions go to the user.
+2. **Assign shape + palette slot** inside colour law (§2.4); check
+   cast matrix (§7.3) for collisions.
+3. **Silhouette thumbnails.** ≥3 genuinely different silhouettes,
+   black fill, iso angle, neutral + one action pose. Pick by Read 1
+   against the cast line-up.
+4. **Colour block.** Flat main/secondary/accent; squint, greyscale
+   and colour-law tests. Fix value before hue.
+5. **Production sheet** (§9): 8-direction poses (16 stretch),
+   256×384 frame spec, palette, costume layers, skin hands, motif,
+   do/don't; Elyra adds damage overlays + separate shard layer.
+   Named cast: user look/identity verdict before production.
+6. **Sprite blockout.** Rough 8-dir frames at final size, captured
+   in-engine at gameplay zoom beside Elyra + cast; black-fill and
+   greyscale variants. Fix shape here, where it is cheap.
+7. **Final sprites + portrait.** Clean frames within family ramp;
+   2D portrait where tier requires; atlas/import per 41.
+8. **Pose/animation read.** Idle, walk, signature action, hit/death
+   if enemy; telegraph test if enemy (§8, RED telegraphs).
+9. **Crowd/scene capture** in Briarford/home scene, phone frame,
+   five-second test (30 §10.3).
+10. **Record.** Sheet as-built, rulings logged, cast matrix updated,
+    maker checklist (§10) with evidence. No art-QC gate — user look
+    verdict decides; code/atlas checks get independent QC.
 
 ## 4. Proportions and construction
 
@@ -261,35 +217,25 @@ Practical consequences `[Proposal]`:
 - Faces: at gameplay zoom, face detail is Read 3 only. Eyes are value/
   colour accents (Elyra's red), not modelled features. Do not spend
   triangle/texture budget on noses nobody will see; spend it on hair,
-  shoulders, costume masses, hands/gloves, boots.
-- Hands and feet enlarged within the family band (§4.1): mechanical
-  gloves/boots on Elyra must read as distinct dark masses with gold/
-  steel separation from cloak and ground.
+  shoulders, costume masses, skin hands, boots.
+- Hands and feet enlarged within the family band (§4.1): Elyra's
+  **skin hands** read as skin (damage reveals robotics, §6A);
+  mechanical boots read as distinct dark masses with gold/steel
+  separation from cloak and ground.
 
-### 4.3 Construction rules (Blender)
+### 4.3 Construction rules (2D sprite)
 
-- Block from primitives, silhouette first, broad geometry for equipment
-  that changes the outline (helmet brim, shoulder plates, backpack,
-  oversized weapon) `[Sourced]` (§13.7).
-- Topology for motion: edge loops where the character bends —
-  shoulders, elbows, wrists, hips, knees, ankles — clean quads through
-  deformation zones; triangles/poles in high-bend areas cause pinching
-  and ugly shading `[Sourced]` (§13.7).
-- Model in a consistent pose (A-pose proposal `[Proposal]`,
-  elbows/knees slightly bent so bend direction is unambiguous
-  `[Sourced]` (§13.6)), origin between feet, scale locked to Elyra
-  anchor (file 30 §7).
-- Separate pieces where they help: hair, scarf, cloak, halo, shards,
-  motif prop as distinct meshes/objects with clear ownership, so
-  animation, variants and removal (hood down, scarf physics, shard
-  forms) do not require remodels `[Proposal]`.
-- Triangle/texture budgets: sourced mobile guidance ranges widely —
-  roughly 3,000–10,000 triangles per character with textures up to
-  1024×1024 in one guide `[Sourced]` (§13.7); tiered tables in another
-  put crowd NPCs far lower and heroes higher `[Sourced]` (§13.8).
-  Eclipsia budgets are set in the performance playbook and proven on
-  device; this file's rule is *spend order*: outline → joints → face/
-  detail, and detail proportional to screen size `[Sourced]` (§13.6, §13.8).
+- Frame: **256×384**, 8 directions guaranteed / 16 stretch; feet/base
+  line and head guides identical across facings; origin at feet.
+- Separate layers where they help: hair, scarf, cloak, halo, skin
+  hands, damage-robotics overlays, motif prop, and (Elyra) the 12
+  white shards — never merged into the body sprite.
+- Asymmetry (damage side, motif side) lives on unmirrored overlay
+  layers; base body may mirror only if identity survives (§6A.2).
+- Spend order: silhouette → value groups → signature accent → Read 3
+  detail. Detail proportional to on-screen size at ~9 m ortho.
+- No topology/triangle/rig budgets for cast — those belong to 3D
+  town/props. Cast budget = frames × directions × layers (41 atlas).
 
 ### 4.4 Costume construction
 
@@ -299,7 +245,7 @@ Practical consequences `[Proposal]`:
   therefore does not exist at Read 1.
 - Layers read by value steps: each costume layer differs from the layer
   beneath by a clear value or hue step, so iso top view separates
-  hair / scarf / cloak / dress / gloves as stacked shapes
+  hair / scarf / cloak / dress / skin hands as stacked shapes
   `[Proposal]`.
 - Fasteners, trim, embroidery, patches: Read 3 detail, budgeted (§2.5),
   placed at focal areas (chest, hem, cuff), never uniform noise.
@@ -334,7 +280,7 @@ Run all of these; record PASS/FAIL/NOT RUN per character (§10).
    no two adjacent members share shape + palette; family resemblance
    obvious; Elyra unmistakable `[Sourced form]` (§13.2, §13.3).
 
-A character that passes in Blender close-up and fails tests 1–6 is not
+A character that passes in a large sheet close-up and fails tests 1–6 is not
 "nearly done"; it is designed for the wrong camera.
 
 ---
@@ -350,7 +296,7 @@ Design consequences:
 
 - **Iso signature stack** `[Proposal]`: white bob cap (top) →
   gold halo ring above/around head → purple scarf band at neck/shoulders
-  → black cloak/dress mass → dark mech gloves/boots with steel/gold
+  → black cloak/dress mass → dark skin hands/mechanical boots with steel/gold
   separation → white shards orbiting/assembled. Each layer must separate
   by value from its neighbours in greyscale; the purple scarf is the
   colour bridge between white hair and black cloak and must not darken
@@ -361,8 +307,8 @@ Design consequences:
   gold trim points, white hair/shards, rim/edge treatment if file 30
   §3.3 chooses it, contact shadow grounding. Test 5 (§5) is Elyra's
   gate; failure there blocks scene approval, not just character approval.
-- **Shards are separate:** modelled/animated as their own system, white
-  crystal material (file 30 §5.1), never merged into cloak silhouette,
+- **Shards are separate:** drawn/animated as their own separate sprite system, white
+  crystal (file 30 §5.1), never merged into cloak silhouette,
   never recoloured. In black-fill tests, shards are assessed both
   present (combat read) and absent (Elyra must still read as Elyra
   without them — dialogue/village read).
@@ -383,7 +329,7 @@ Design consequences:
 Scout topic 5, approved 2026-12-28. This section owns *what Elyra's
 damage looks like and how it reads* in the detailed 2D presentation
 (§7.12). It does not re-own neighbours: `02` owns 3D topology/shader-mask
-damage (history if 3D Elyra returns), `05` §16A.6/§16E owns posture,
+damage, `05` §16A.6/§16E owns posture,
 limp/arm-clutch/head-tilt additives and the 2D rig/part-swap technique,
 `30` §8A.5 owns the production-sheet requirement to show both states,
 `67` owns portrait expression sets/crop (coordinator crosslinks 67; this
@@ -398,11 +344,7 @@ health; more robotic parts show when damaged. Identity (§6): short
 white bob, red eyes, thin gold halo + gold ear units, purple
 scarf/lining only, black armour dress/cloak, white crystal shards
 separate. Ultimate enhances the form and damages Elyra herself,
-floored at 1 HP — it can never kill her. *Reconcile note:* the file
-header's "mechanical gloves/boots" predates the skin-hands ruling;
-canon wins — hands are skin at full health, boots may stay mechanical.
-Header correction is a coordinator sync item, not a design choice here.
-
+floored at 1 HP — it can never kill her. 
 ### 6A.1 Research takeaways (general craft, no IP copied)
 
 - **The character is a UI surface, but never the only one.** Showing
@@ -643,14 +585,14 @@ healers soft/round), class colour coding, threat encoded by size
 | Group | Silhouette trait | Palette slot | Shape |
 |---|---|---|---|
 | Briarford villagers | Aprons, hats, tools, soft hems | Earth browns/greens, ordinary cloth | Circle/square mix |
-| West guard / militia | Helmet, spear/shield verticals, navy heraldic cloth | Navy + steel + small red cross only on heraldry | Square |
+| West guard / militia | Helmet, spear/shield verticals, dark #14101C heraldic cloth | Dark #14101C + steel + small red cross only on heraldry | Square |
 | Healers / sanctuary keepers | Soft layers, satchel/bowl motif, uncovered heads | Warm undyed cloth, gold tiny accent (not white masses) | Circle |
-| Church / scouts | Structured cloak, staff/banner motif | Deep grey + navy accents, restrained | Square/triangle |
+| Church / scouts | Structured cloak, staff/banner motif | Deep grey + dark #14101C accents, restrained | Square/triangle |
 | Corrupted enemies | Asymmetry, points, wrong posture, torn layers | Dark masses + saturated purple corruption | Triangle |
 | Beasts/monsters | Non-humanoid massing, clear weak-point accent | Regional hide + red danger accent only where telegraphing | Triangle/circle by role |
 
-Palette slots are proposals inside colour law; heraldic navy/red-cross
-use follows file 30 §4.1 exactly (small cross, navy field, consistent
+Palette slots are proposals inside colour law; heraldic dark #14101C/red-cross
+use follows file 30 §4.1 exactly (small cross, dark #14101C field, consistent
 proportions — every banner/guard tabard the same heraldry).
 
 ### 7.2 NPC tiers
@@ -863,7 +805,7 @@ top + side/back outline per named character, 2–3 large internal
 clusters, value separation from face/shoulders; hats/hoods/ears/halo
 are part of the head silhouette. Costume = one dominant garment, one
 waist break, one chest/shoulder feature, large sleeves/skirt/coat-tails/
-apron/armour masses, boots/gloves as value blocks; pattern only at
+apron/armour masses, boots/skin hands as value blocks; pattern only at
 surviving scale (2–3 large marks), trim rationed to focal areas.
 Detail/contrast concentrate face–chest–weapon–hands `[Sourced]` (§13.18).
 
@@ -950,7 +892,7 @@ no art-QC gate re-imposed.
   enemies by threat from a still capture; if they cannot, redesign
   before balancing numbers.
 - Corruption read: dark mass + saturated purple growth/cracks/emissive,
-  asymmetry, torn former-identity (a guard's navy tabard ripped, helmet
+  asymmetry, torn former-identity (a guard's dark #14101C tabard ripped, helmet
   split) so the story "this was a person" reads in silhouette. Purple
   amount scales with corruption tier `[Proposal]`; a fully
   purple enemy is a late-game statement, not a Chapter 1 default.
@@ -1152,8 +1094,7 @@ internal PASSes are never reported as chapter readiness.
     +5 (§6A.3), damaged-side diagonal and cheek-plate extent (§6A.4).
     Decider: proof-set sort test (G31-14) + Neonyne look verdict;
     numbers retune with `48`/`05` together, never one file alone.
-12. **Header gloves vs skin hands** — canon skin hands win (§6A);
-    coordinator syncs header/§4.2/§6 wording in the shared pass.
+12. **Skin hands are locked** — damage reveals robotics (§6A); any sheet showing covered hands at full health is rejected.
 
 Decided items are written into the relevant section with date/evidence
 and removed here. Assumed-by-repetition is drift; surface it.

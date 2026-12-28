@@ -1,36 +1,7 @@
 # 109 — Audio Spaces: Reverb, Occlusion & Ambience Layers
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): how places sound — reverb zones, audio
-> occlusion, ambience layering, interior/exterior transitions.
-> 14 music/SFX/buses, 43 interiors, 99 surface response,
-> 102/72 atmosphere state. Scout gap 2026-12-28: "occlusion
-> audio" in 0 files. [Canon] [Proposal]. Listening verdict
-> is Neonyne's gate.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] Every space has an acoustic signature Elyra can
@@ -50,18 +21,29 @@ Few zones, authored, crossfaded — no per-wall simulation.
 - Ambience layers follow state: day/night/weather (72, later),
   corruption presence (73), town life (47); sanctuary ambience
   is quiet safety (95), corruption never in plaza [Canon].
-- Budget: pooled emitters, distance culling (08/14); phone
-  speaker first, headphones second.
+- Footstep/surface material sounds = 99 (pointer only); 109
+  only places them in a space (zone reverb/occlusion).
+- **Numeric budgets [Proposal, prove on device]:** voices ≤24
+  concurrent total (music ≤2 streams, ambience ≤4 layers,
+  pooled SFX ≤16, critical telegraph/aggro reserved ≥2 and
+  never stolen); reverb zones ≤8 per 64 m cell, ≤2 active
+  presets crossfading; zone crossfade 0.8–1.5 s with ≥1 m
+  hysteresis; occlusion step = low-pass 800 Hz + −6 dB
+  (critical audio floor: ≥−3 dB, low-pass ≥2 kHz, always
+  audible); emitter cull radius ≤18 m, full detail ≤9 m;
+  audio CPU ≤1.0 ms/frame, resident audio ≤32 MB/cell ring
+  (music/ambience streamed, SFX loaded, 44.1 kHz); duck
+  −6 dB under dialogue/transition (105), restore ≤0.5 s.
+  Phone speaker first, headphones second; ffmpeg is the
+  installed audio conversion tool (no Audacity/LMMS/sox).
 
 ## 2. Chapter 1 slice
 Plaza, street, orchard, ford, shrine interior, sanctuary:
 six signatures, one walk demonstrates all.
 
 ## 3. Ticket checklist
-Zone map + presets · boundary crossfade audit · critical-audio
-occlusion test · state-layer table · Neonyne listening pass.
+Zone map + presets · budget profiler run · boundary crossfade
++ critical-audio test · state-layer table · listening pass.
 
 ## 4. Gates (NOT RUN)
-AS1 zone signatures distinct · AS2 no hard cuts · AS3 critical
-audio audible · AS4 budget pooled/culled · AS5 plaza law ·
-AS6 Neonyne listening verdict.
+AS1 budgets in §1 held in profiler (voices/layers/CPU/memory) worst view · AS2 critical audio (telegraph/aggro) never occluded below audibility floor in zone-boundary test; no hard cuts (crossfade times logged) · AS3 Neonyne listening verdict, plaza corruption-free. Owner: 109 maker; AS1/AS2 independent code QC. NOT RUN.

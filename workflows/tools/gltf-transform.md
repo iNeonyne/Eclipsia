@@ -1,18 +1,12 @@
 # glTF Transform CLI — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Context: **3D isometric, pixel-texture, mobile-only Android,
-> Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Companion contract: `workflows/41-asset-pipeline-import-validation.md`
-> §7.2/§8.2 — that file wins on conflict. Local record:
-> `tools/APPS.md (machine-local record, wiped/not in repo)`.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: glTF Transform CLI. Status (verified 2026-12-28): INSTALLED. glTF-Transform CLI 4.5.1. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
-- **@gltf-transform/cli 4.5.1**, `tools/gltf/node_modules/.bin/gltf-transform (machine-local, wiped)`
+- **@gltf-transform/cli 4.5.1**, `tools/gltf/node_modules/.bin/gltf-transform`
   (npm local install, `--ignore-scripts`, ~66 MB with deps incl. its
-  own gltfpack copy — native `tools/bin/gltfpack` preferred for packing).
+  own gltfpack copy — native `~/workspace/tools/bin/gltfpack` preferred for packing).
   **MIT.** Verified locally: `--version` → `4.5.1`, command list via
   `--help`, per-command help via `help <command>`.
 - Node tool: deterministic, scriptable, headless — fits agent CI.
@@ -80,7 +74,7 @@
 
 ## Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
+export PATH="$HOME/workspace/tools/bin:$PATH"
 GT=tools/gltf/node_modules/.bin/gltf-transform
 $GT --version
 $GT inspect  asset.glb
@@ -107,12 +101,11 @@ $GT optimize in.glb out.glb --compress false --texture-compress false \
 #   verify with inspect that nothing else moved; texture-size still caps!
 
 # Extensions audit (must print []):
-python3 - <<'PY'
+python3 - out.glb <<'PY'
 import json,struct,sys
 d=open(sys.argv[1],'rb').read(); n=struct.unpack('<I',d[12:16])[0]
 g=json.loads(d[20:20+n]); print(g.get('extensionsRequired',[]))
 PY
-out.glb
 ```
 
 ## Gotchas / failure modes
@@ -147,7 +140,7 @@ out.glb
 | Device FPS claim | measured on device | regression | **default: NOT RUN** |
 
 ## Verdict
-~~**KEEP — primary inspector/validator + restricted cleanup.**~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **KEEP — primary inspector/validator + restricted cleanup.**
 `inspect`/`validate`/`dedup`/`prune`/`weld` are the default GLB gate;
 `join`/`simplify`/`resize` are ticket-scoped with proof; `optimize`
 defaults and all compression-extension emitters are demoted/banned
@@ -156,6 +149,6 @@ for engine-bound files until a recorded Blazium smoke test + playbook
 
 ## Sources
 - https://gltf-transform.dev/cli
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (4.5.1 pin, well test, bans),
+- Local: `~/workspace/tools/ENV.md` (4.5.1 pin, well test, bans),
   `workflows/41-asset-pipeline-import-validation.md` §7.2/§8.2/§13,
   `gltf-transform --help` / `help optimize|join|simplify` (verified 2026-12-27).

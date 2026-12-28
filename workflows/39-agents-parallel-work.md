@@ -1,40 +1,8 @@
 # 39 — Agents Working in Parallel: Decomposition, Coordination, Integration
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. The verdict in one page; 1. When parallel helps vs hurts (evidence); 2. Topology: hub-and-spoke, never all-to-all; 3. Decomposition: a DAG, not a ticket pile; 4. Critical path and scheduling; 5. Contracts, stubs, and mocks: decouple before fan-out; 6. Shared state: a ledger, not a conversation; 7. Briefs and handoffs; 8. File ownership, isolation, and conflicts; 9. WIP limits and bottleneck management. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
-
-
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
-
-> Eclipsia Studio Playbook. How the coordinator + 5 leads + subagents work
-> at the same time without colliding, duplicating, or producing volume that
-> never becomes a finished game. Researched 2026-12-27 in four parallel
-> tracks (evidence, decomposition/scheduling, coordination/conflicts,
-> game-dev application) — this file is itself an example of the pattern:
-> parallel readers, one writer, one synthesis.
->
-> **Companions:** `roles/14-team-making.md`, `roles/15-team-leading.md`,
-> `roles/16-agents-game-making.md` (topology, roles, ticket lifecycle),
-> `studio/02-OPERATING-LOOP.md` (the cycle), `10-roadmap-…`
-> (milestones/gates), `27-qa-playtest.md` (proof). This file covers only
-> the parallelism mechanics those files assume.
->
-> **Authority:** workflow reference, not canon. Master directive
-> (`game/docs/MASTER_AGENT_INSTRUCTIONS.md`, canon
-> §35) governs process; `gdd-canon.md` governs story/design. Current
-> direction (Neonyne, 2026-12-27): **3D isometric, pixel-texture style,
-> mobile-only Android, Blazium/Godot, Blender models.** Briefs must state
-> direction explicitly until older docs are reconciled.
->
-> **Evidence labels:** `[S#]` = source in §16. Vendor numbers and
-> preprints are labelled. Thresholds marked *(Eclipsia proposal)* are
-> starting values to calibrate from real cycle data (§13), not researched
-> constants.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: parallel agent work decomposition/coordination/integration. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. The verdict in one page
 

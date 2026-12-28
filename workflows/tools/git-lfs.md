@@ -1,14 +1,7 @@
 # Playbook: Git LFS — honest current state (2026-12-28), adoption rules
 
-> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
-
-> Context: Eclipsia (3D isometric, pixel-texture, mobile-only Android,
-> Blazium/Godot + Blender sources, agents headless). Local-first; GitHub
-> `iNeonyne/Eclipsia` is a public milestone mirror, pushes only with
-> explicit Neonyne approval. **This playbook does not adopt LFS** — it is
-> the decision procedure. Strategy home: playbook
-> `workflows/37-version-control-backup.md` (§6 LFS decision,
-> §6.5 starter patterns, locking §7); this file is the per-tool companion.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Git LFS — honest current state (2026-12-28), adoption rules. Status (verified 2026-12-28): INSTALLED. Git LFS 3.8.1. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 

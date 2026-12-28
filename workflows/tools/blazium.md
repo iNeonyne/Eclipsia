@@ -1,28 +1,7 @@
 # Tool Playbook — Blazium Engine 0.9.149 (tool-operation reference)
 
-> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
-
-> **Scope:** how agents *operate* Blazium headlessly on this VM — import,
-> run, test (Autowork), capture, export Android, and avoid its traps.
-> **Not** game/engine design: that lives in
-> [`../01-godot-3d-isometric.md`](../01-godot-3d-isometric.md) (iso camera,
-> scale/grid, asset pipeline) and
-> [`../28-engine-blazium-godot-deep.md`](../28-engine-blazium-godot-deep.md)
-> (renderer choice, streaming, physics, performance budgets). Read those
-> for *what to build*; read this for *which exact command, in which order,
-> and how to prove it worked*. Canon / master directive win on conflict.
->
-> **Project lock (2026-12-27):** Eclipsia = 3D isometric, pixel-style
-> textures on 3D meshes, **mobile-only Android** target, Blazium/GDScript,
-> agents headless on a no-GPU VM, POCO X6 Pro = current test device.
-> Older playbooks saying desktop are superseded on target:
-> desktop runs here are a *test harness only*, never a shipping target,
-> and never device proof.
->
-> **Labels:** `[local]` = verified on this VM (command run / file read,
-> 2026-12-27). `[docs]` = official Blazium/Godot-line documentation.
-> `[verify]` = must smoke-test in the pinned binary before relying on it.
-> Never quote a `[verify]` or budget number to Neonyne as proven.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blazium Engine 0.9.149 (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blazium 0.9.149 + export templates 0.9.149.release. Precedence/tool status: BOUNDARIES.
 
 ## 1. Version / path / licence
 
@@ -32,12 +11,12 @@
 | Version string `[local]` | `0.9.149.release (4.8.dev.blazium).60a2daaec` |
 | Binary `[local]` | `~/workspace/tools/blazium/blazium` → `BlaziumEditor_v0.9.149_linux.x86_64` (symlink, same dir) |
 | Export templates `[local]` | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (`android_debug.apk`, `android_release.apk`, `version.txt` = `0.9.149.release`) |
-| Project `[local]` | `game (historical name Eclipsia-Godot; machine-local, not a current repo path)/` (legacy dir name; contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
+| Project `[local]` | `game/` (contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
 | Android preset `[local]` | name `Android`, platform Android, package `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
 | Renderer `[local]` | `gl_compatibility` (desktop + mobile keys in `project.godot`) — changing it is a coordinator decision per playbook 28 §3, not an agent whim |
-| JDK / SDK | Temurin JDK **17** at `android-toolchain/jdk/bin/java` (machine-local, wiped/NOT INSTALLED 2026-12-28); SDK likewise not installed — Android export needs an approved toolchain ticket |
+| JDK / SDK | Temurin JDK **17** at `~/workspace/tools/jdk-17`; Android SDK/adb/build-tools 34 at `~/workspace/tools/android-sdk`; export templates 0.9.149.release installed. **SDK licences PENDING (Java TCP block) — APK export NOT proven.** |
 | Licence | MIT (Blazium and Godot upstream). No account, no seat fee, no royalty, no licence gate — that is precisely why headless agent operation is viable |
-| Local record | `tools/APPS.md` (machine-local record, wiped/not in repo) § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
+| Local record | `~/workspace/tools/ENV.md` § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
 
 Pinning rule: editor, export templates and (if ever used) the in-project
 Android build template are **one matched set**. Upgrading any one without
@@ -62,13 +41,14 @@ a ticket with re-earned import/test/export/device proof, never a drive-by.
 
 - **Not a modeller / UV / rig tool.** Meshes are authored in Blender
   ([`blender.md`](blender.md), [`blender-addons.md`](blender-addons.md));
-  blockouts may come from Sculta ([`sculta.md`](sculta.md)). Building
+  blockouts come from Blender greybox (playbook 06). Building
   production geometry out of CSG/`ArrayMesh` code in-engine is a smell:
   un-UV-able, un-reviewable, slow to iterate. Exception: genuinely
   procedural geometry (shard forms, VFX meshes) owned by a ticket.
 - **Not a texture painter.** Pixel textures are authored/baked outside;
-  Material Maker ([`material-maker.md`](material-maker.md)) is a
-  candidate source, Blender baking/Krita the others (playbook 04).
+  Sources are the installed pixel route (Unfaker/Pillow/ImageMagick,
+  playbook 04/54); Material Maker/Krita are NOT INSTALLED
+  (BOUNDARIES Tool Status).
 - **Not proof of mobile performance.** Headless/desktop FPS, editor
   profiler numbers and VM captures say nothing about POCO thermals,
   touch, or Vulkan/GL driver behaviour. Device verdict = NOT RUN until
@@ -145,7 +125,7 @@ All commands assume:
 
 ```bash
 BLAZIUM=~/workspace/tools/blazium/blazium
-PROJ=game (historical name Eclipsia-Godot; machine-local, not a current repo path)
+PROJ=game
 ```
 
 ### 6.1 Version and help (always first on a fresh VM/session)
@@ -417,9 +397,9 @@ decision with playbook 11/28 evidence, not an agent swap.
 
 ## 11. Sources
 
-- Local: `tools/APPS.md` (machine-local record, wiped/not in repo) (Blazium pin, Android trap,
+- Local: `~/workspace/tools/ENV.md` (Blazium pin, Android trap,
   Autowork route, JDK/SDK, modules off); pinned binary `--version` /
-  `--help` output, 2026-12-27; `Eclipsia-Godot/project.godot`,
+  `--help` output, 2026-12-27; `game/project.godot`,
   `export_presets.cfg`.
 - Blazium command line tutorial —
   https://docs.blazium.app/tutorials/editor/command_line_tutorial.html

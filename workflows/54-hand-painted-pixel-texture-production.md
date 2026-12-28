@@ -1,53 +1,10 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Decision question and research method; 2. Reference games — take / adapt / reject; 3. Before painting: inputs, form check, texture plan; 4. UV layout for painting; 5. The making workflow, end to end; 6. Palette discipline while painting; 7. Pixel-cluster craft at candidate density; 8. Bakes: AO and curvature as painting masks (PAWS Bakery); 9. Painting the stack: wear, grime, story. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> **Boundary header — read first.**
-> **Owns:** the practical *making* workflow for hand-painted pixel-style
-> textures on 3D models: UV layout *for painting*, seam/texel-consistency
-> execution at the bench, the Ucupaint layered-paint recipe, the PAWS
-> Bakery AO/curvature bake recipe (incl. its Xvfb trap), Krita touch-up,
-> edge-wear/grime/story-wear painting, palette discipline *while painting*,
-> pixel-cluster craft at the candidate density, tiling-vs-unique decisions
-> in production, trim-sheet/atlas sharing for the town kit, normal/emissive
-> *authoring* for day/night, the kit-wide consistency system + style proof
-> sheet, phone-zoom proof, and the house worked-example plan.
-> **Does not own:** texel-density *numbers*/theory and sampling/compression
-> decisions (**04** — this file links, never re-tables them); art direction,
-> pillars, palette law and material families (**30**); deep Blender
-> technique (**12**); pipeline, budgets, naming contract, import validation
-> (**41** — §16 here is only the interface to it); shader/lighting look and
-> day/night states (**24**); rendering cost (**52**); prop modelling craft
-> (**03**); character modelling craft (**02**) and character design (**31**);
-> icon craft (**51**); vegetation (**45**); environment storytelling (**32**).
-> If this file and an owner disagree, the owner wins (`BOUNDARIES.md`).
-> **Supersedes:** nothing. It is the delta 04/30/41 leave open: *how a maker
-> actually produces the texture, stroke by stroke, repeatably, in a kit
-> where every banner must look like the same banner.*
->
-> **Project lock [Canon]:** Eclipsia — dark-fantasy story action RPG,
-> **3D isometric, mobile-only Android (no desktop)**, Blazium **0.9.149** +
-> GDScript, Blender **5.2.4** models, pixel-style textures (Neonyne's pixel
-> concept choice), quality-first models, unlimited time/agents for 3D
-> models. Chapter 1 / Briarford first. The house model test is currently
-> **texture-less**; texturing it and the town kit is the next job this file
-> serves. Canon + master directive + Neonyne's latest direction win over
-> everything here. Publish/spend/identity/device/listening gates need
-> Neonyne's explicit go.
->
-> **Labels:** `[Sourced]` = external source in §20. `[Canon]` = Neonyne /
-> canon / master-directive lock given in the brief. `[Proposal]` = Eclipsia
-> starting rule, unproven until a real Blazium capture at gameplay zoom on a
-> phone-sized frame (and device proof where stated). `[Verify]` = open
-> check, status `NOT RUN` until run. A number with no label is a defect.
-> Local tool facts from the brief (historical installed-version claims — NOT INSTALLED locally except Blazium/Blender/Git LFS; PASS/NOT RUN states)
-> are marked `[Canon]`-adjacent as **[local]** in prose where needed; they
-> are brief-given, not re-measured by this file.
-
+**Gate ownership:** owner = 54 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
@@ -56,6 +13,18 @@
 
 
 ## 0. Verdict in one page
+
+**Scope embrace (HD-2D lock):** cast are detailed 256×384 **2D
+sprite actors** — this file does not texture them as 3D models and
+never argues against sprites. Texture craft here serves the **3D
+town** (buildings/kit/props/ground at 128 px/m) so it sits
+cohesively behind/beside sprite actors (04 environment-fit owns
+cohesion numbers). Sprite cleanup route: Unfaker allowed;
+Pixel Snapper BANNED (no commands). Town painting tools installed:
+Blender (+addons), Python+Pillow, ImageMagick; Krita is NOT
+installed — every Krita step below is replaced by
+Blender/Pillow/ImageMagick or marked NOT RUN.
+
 1. **Paint flat, light in engine, occlude gently.** Albedo carries local colour, material pattern, wear and story
 marks — never a painted sun. The old 2D rule "no baked light/shadow/ground shadow/base, neutral midday upper-left
 intent" reconciles for 3D as: runtime directional light owns direction and day/night (24); a *weak, directionless* AO
@@ -68,10 +37,8 @@ photographed next to (§12–§13). The historical failure — every banner diff
 textures with per-agent palettes produce by default.
 3. **Layers are the recipe, flattening is the export.** Ucupaint layer stack (base → pattern → AO-grime → edge wear →
 story marks → emissive) is the source of truth inside the `.blend`; the shipped PNG is a baked flatten. Never paint
-the shipped PNG directly and call it source `[Proposal]`. Krita is touch-up/cluster surgery on exported cells, with
-the `.kra` kept, then re-imported — not a parallel source of truth.
-4. **Clusters, not confetti.** At the candidate density (04: **64 px/m [superseded → 128 px/m town]** candidate, 32/128 in test `[Proposal via
-04/BOUNDARIES]`), one texel is ~1.6 cm of world. Detail smaller than a 2–3 texel cluster does not read on a phone; it
+the shipped PNG directly and call it source `[Proposal]`. Touch-up is scripted Pillow/ImageMagick (§9.5) — not a parallel source of truth.
+4. **Clusters, not confetti.** At the candidate density (04: **128 px/m town lock), one texel is ~0.8 cm of world. Detail smaller than a 2–3 texel cluster does not read on a phone; it
 reads as dirt and shimmers. Every mark is designed as a cluster with a shape, or deleted `[Sourced §20.6]`.
 5. **Bakes are masks, not finishes.** PAWS AO/curvature outputs drive *where* grime and edge wear go; a human/agent
 still decides *how much* and paints the story marks. Raw AO multiplied over albedo at full strength is the fastest
@@ -87,7 +54,7 @@ textures that (a) read at phone isometric zoom, (b) stay consistent across dozen
 (c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (Blazium + Blender + Git LFS)?*
 
 Method `[Sourced method: 44]`: primary tool documentation first (Ucupaint wiki, PAWS Bakery extension page/repo,
-TexTools/Mio3 UV docs, Krita manual, Godot material docs), then ≥3 reference games with explicit take/adapt/reject
+TexTools/Mio3 UV docs, Godot material docs), then ≥3 reference games with explicit take/adapt/reject
 (§2), then hand-painted/trim-sheet craft guides as calibration, then Eclipsia proposals labelled as such. Numbers from
 painted/PBR workflows (512–2048 px, 512–1024 px/m) are *contrast*, never targets: Eclipsia's density/atlas numbers
 live in 04/BOUNDARIES and are only linked here. Where a source is a secondary summary (reviews, wiki mirrors), the
@@ -189,7 +156,7 @@ what must *not* repeat (signs, heraldry, damage). A plan that says "unwrap and p
 
 ### 3.3 Scale anchors while painting
 Judge every mark against Elyra-height and door-height references in the scene (30 §7 owns anchors). A crack cluster
-that reads at 8× zoom in Krita but is 2 cm tall in world is noise; delete or grow it to a readable cluster (§7.3).
+that reads at 8× zoom in an image viewer but is 2 cm tall in world is noise; delete or grow it to a readable cluster (§7.3).
 `[Proposal]`
 
 ### 3.4 Volume rule (the orchard-tree gate)
@@ -269,7 +236,7 @@ before any detail.
 6. **Pattern**: courses/planks/shingles/weave as clusters (§7.3). Exit: pattern contrast below plane contrast (§3.4).
 7. **Wear**: AO-masked grime, curvature-masked edge wear, story marks (§9). Exit: wear level matches brief (30 scale).
 8. **Emissive/normal** only if briefed (§11). Exit: night capture.
-9. **Krita touch-up** (§9.5): cluster surgery, tiling seams, palette enforcement on exported cells. Exit: colour count
+9. **Pillow/ImageMagick touch-up (Krita NOT installed)** (§9.5): cluster surgery, tiling seams, palette enforcement on exported cells. Exit: colour count
 = palette only.
 10. **Flatten/export** (§16 interface to 41): bake stack to PNG(s), dilation check, naming/manifest. Exit: 41
 validator layers pass.
@@ -289,7 +256,7 @@ does not drift.
 - **Purple = corruption + Elyra scarf/lining.** Saturated purple nowhere else; shadow ramps may lean desaturated
   violet-grey, never saturated. **Corruption never in Briarford plaza** — no purple accents, creep, or "decorative"
   violet in plaza assets, full stop.
-- **Red = eyes/gems/danger + small heraldic cross.** No red roofs, red banner fields, red doors. **Navy banners, max
+- **Red = eyes/gems/danger + small heraldic cross.** No red roofs, red banner fields, red doors. **Dark `#14101C` banners, max
   one small red cross per prop.** A second cross, a red border, or a crimson variant is a canon fail, not a style
   choice.
 - Reserved accents are in the palette file *before* painting starts (04's documented failure: palette-locking without
@@ -298,7 +265,7 @@ does not drift.
 ### 6.2 Ramp discipline
 - Paint only ramp steps (3–5 per material `[Proposal via 04/30]`), hue-shifted: shadows toward cool/desaturated
   violet-blue, highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
-- Colour picker is locked to the palette file (Krita palette docker / Ucupaint colour picking from palette swatch
+- Colour picker is locked to the palette file (palette file / Ucupaint colour picking from palette swatch
   layer, §6.3). Eyedropping from a reference photo or another asset imports off-palette colours — banned `[Proposal]`.
 - New colour = palette decision (30/04), recorded with version bump (§16.3), never a per-asset improvisation. If the
   ramp cannot express the material, stop and escalate; do not invent a sixth step quietly.
@@ -325,7 +292,7 @@ edge colours.
 after first save; unsaved-image loss is the classic Blender paint pitfall (04).
 7. **GUI-stroke gate [Verify]:** headless PASS proves operators load, not that painting strokes land correctly under
 Xvfb on this machine. First house session must record stroke test (paint, save, reopen, pixels persist, Closest
-preview) before batch painting. Until then Ucupaint GUI painting is `NOT RUN`, and Krita-first painting (§9.5) is the
+preview) before batch painting. Until then Ucupaint GUI painting is `NOT RUN`, and Blender/Pillow-first painting (§9.5) is the
 fallback route, not a failure.
 
 ### 6.4 Value structure (paint values, then hues)
@@ -361,7 +328,7 @@ roughly ≤1 per small object `[Sourced §20.6]`.
 | Plaster | field, no course | calm mid field, large soft-edged value patches (≥6 texels), crack = 2–3 texel dashes, never hairline webs |
 | Timber/planks | plank ~10–14 texels wide | grain = long 2-texel dashes along length, knots = 2×2 dark + light crescent, end grain on cut faces |
 | Roof shingle/thatch | row ~8–12 texels | overlapping row shadow line, vertical breaks staggered per row, moss only in AO/low rows |
-| Cloth/banner | field | navy field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 2-texel darker band, fold shading by plane not stripes |
+| Cloth/banner | field | dark `#14101C` field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 2-texel darker band, fold shading by plane not stripes |
 | Ground/path | tile field | quiet band values (30), busy/quiet variant tiles, clusters ≥2 texels, no unique feature inside repeating tile (§10) |
 | Metal | field | dark value separated from black cloak (30), edge highlight clusters on rims, rust only as story wear, never orange speckle |
 
@@ -372,7 +339,7 @@ update this table via coordinator.
 Per-texel random detail + Nearest + moving camera = crawling/shimmer (04). Rules `[Proposal]`: large fields stay calm
 (≥70% one ramp step is a useful starting budget, after stylised-texture 70/30 practice `[Sourced §20.10]`); breakup
 clusters are placed, not scattered by noise filters; generated/noise layers in Ucupaint must be masked, quantized to
-ramp steps, and cluster-cleaned in Krita before export — raw noise layers never ship.
+ramp steps, and cluster-cleaned in Pillow/ImageMagick before export — raw noise layers never ship.
 
 ### 7.4 Edges and outlines in texture
 30 §3.3 owns the outline decision (open). Texture-side rules either way `[Proposal]`: 1-texel lightest-step highlight
@@ -417,7 +384,7 @@ if the layer plan uses them). Supersampling AA **off** for pixel masks `[Proposa
 values that become off-ramp colours when thresholded; masks are quantized to ramp steps in §9 anyway, so bake crisp
 and quantize deliberately.
 3. Bake at final texture size (not 4× downscale): downscaling smooths clusters into mush (04). If bake resolution must
-exceed paint size for mask quality, threshold/quantize in Krita and cluster-clean — record the exception `[Proposal]`.
+exceed paint size for mask quality, threshold/quantize in Pillow/pngquant (tools/bin) and cluster-clean — record the exception `[Proposal]`.
 4. **LFS pointer trap [local]:** verify every output file is a real PNG (magic bytes/size/dimensions), never a Git-LFS
 pointer text file with a `.png` name. A pointer file imported as texture = silent magenta/black or import failure
 downstream. Check before painting on top of a bake.
@@ -428,8 +395,7 @@ agent (§16).
 
 ### 8.5 Curvature without a curvature bake
 If PAWS curvature is unavailable in a session, edge wear is painted by hand along modelled bevels/edges (§9.2) —
-slower, same result. Do not substitute Material Maker for masks by default: it is demoted, headless `NOT RUN` [local,
-brief]. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
+slower, same result. Do not substitute MaterialMaker for masks: NOT installed. brief]. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
 
 
 ## 9. Painting the stack: wear, grime, story
@@ -469,28 +435,21 @@ blending, then flatten is quantized/colour-counted.
   Story logic is 32's; painting execution is here.
 
 ### 9.4 Story wear (the hand marks)
-Two or three specific marks per hero asset beat uniform weathering: patched banner cloth (same navy, one shade step
+Two or three specific marks per hero asset beat uniform weathering: patched banner cloth (same dark `#14101C`, one shade step
 off, stitch dashes), repaired plank (different timber step), scorch cluster, chalk mark, worn-smooth step centre.
 Marks are unique-layer work — never in tiling/ trim regions where they would repeat (§10) `[Proposal, after §20.10]`.
-Heraldry is story + canon: navy field, **one** small red cross, same cross geometry from the shared atlas cell (§12.3)
+Heraldry is story + canon: dark `#14101C` field, **one** small red cross, same cross geometry from the shared atlas cell (§12.3)
 — hand-redrawing the cross per banner is precisely the historical failure.
 
-### 9.5 Krita touch-up route
-Krita role: cluster surgery, tiling-seam repair, palettize enforcement, atlas-cell painting. Not a second source of
-truth: export cell/layer → touch up → re-import to Ucupaint stack or replace flattened PNG with `.kra` kept beside it
-(§16) `[Proposal]`.
+### 9.5 Touch-up route (Pillow/ImageMagick; Krita NOT installed)
 
-- Canvas at final pixel size; pixel grid on; `u) Pixel Art` brush 1–2 px, anti-aliasing off everywhere
-  (brush/fill/selection/transform Nearest Neighbour) `[Sourced §20.13]`. Soft tools invent off-palette colours.
-- Wrap Around Mode for tiling textures: paint across edges, check joins live `[Sourced §20.13]`; test 2×2/3×3 (04).
-- Palettize filter forces stray colours to nearest palette colour (04); hand-clean any dither it introduces — dither
-  is a deliberate texture choice (dirt transition), never a default `[Proposal]`.
-- Colour count the export: unique colours ⊆ palette (+ emissive set if separate). Count > palette = FAIL, find the
-  soft brush/blend layer.
-- Local Krita traps [local, tools/krita.md]: xcb-only AppImage — Xvfb required, workspace TMPDIR/HOME, absolute paths,
-  one process per `.tmp`/`.home`, sRGB export, `--export` overwrites silently (versioned filenames). Note:
-  tools/krita.md still contains a stale "final pixel work is LibreSprite" line — LibreSprite is **deleted, never
-  route** `[Canon]`; coordinator to fix that file (not this file's edit).
+Cluster surgery, seam repair, palette enforcement, atlas-cell
+fixes — scripted and rerunnable: Python+Pillow (palette snap,
+unique-colour count ⊆ palette, 2×2/3×3 tiling wrap-check),
+ImageMagick (crop/composite), pngquant/oxipng (`tools/bin`) for
+quantize/optimise. Record exact commands in ticket. PNG + script
++ palette file = source; no `.kra` exists. Soft/blend steps that
+invent off-palette colours = FAIL.
 
 ### 9.6 What not to paint
 Photographic grain, per-texel noise, smooth gradients, baked sun/shadow, white/purple/red outside canon, text smaller
@@ -503,14 +462,13 @@ justification is "looks good at 8× zoom" `[Proposal]`.
 
 | Class | Use for | Painting consequence |
 |---|---|---|
-| Tiling texture (own PNG, repeat) | large calm fields: ground, plaster wall field, roof field | seamless in Krita wrap mode; busy+quiet variants; no unique marks inside |
+| Tiling texture (own PNG, repeat) | large calm fields: ground, plaster wall field, roof field | seamless checked by 2×2 tiling in Pillow/ImageMagick; busy+quiet variants; no unique marks inside |
 | Trim strip (shared sheet, tiles along U) | beams, frames, eaves, stone base course, stair nosing, fence rails | paint once, map many meshes; strip heights snap to texel grid (§12) |
 | Atlas cell (shared sheet, clamp) | clutter, signs, heraldry, lamp, crate faces, door furniture | unique painting per cell, padding+dilation, no tiling |
 | Unique texture (own PNG, clamp) | hero prop/character, sanctuary, boss-scale pieces | full layer stack, story marks, 256² hero atlas rule (04) |
 
 Decision order: can it share a trim strip? → trim. Is it a large calm field? → tiling. Is it small/repeated? → atlas
-cell. Is it hero/story? → unique. Unique-by-default is the inconsistency and draw-call failure (41 budgets: ≤120 draw
-calls worst view `[Proposal via BOUNDARIES]`); sharing is the default, uniqueness must be justified in the brief.
+cell. Is it hero/story? → unique. Unique-by-default is the inconsistency and draw-call failure (41/BOUNDARIES budget pointer); sharing is the default, uniqueness must be justified in the brief.
 
 Repetition control `[Proposal]`: 2–3 variants per tiling surface, vertex-colour tint variation where 41 allows,
 rotation/mirroring of pattern-only UVs, dressing/clutter over seams (32). Obvious repetition at phone zoom = add
@@ -541,7 +499,7 @@ This section is *how to author them if briefed*, and the default remains **albed
 - Pixel discipline: normal detail at sub-cluster scale fights the texel grid and shimmers; keep normal features ≥
   cluster size, strength low, and re-check Nearest/minification behaviour in engine `[Proposal]`.
 - Never route normal generation through deleted tools (spritefusion, Laigter — deleted `[Canon]`). Data textures never
-  go through colour-managed paint/export (tools/krita.md [local]).
+  go through colour-managed paint/export [local]).
 
 ### 11.3 Roughness/metallic
 Material-family constants (30 §5) by default; painted roughness variation is a PBR-workflow habit that mostly fights
@@ -569,7 +527,7 @@ TRIM tex_briar_trim_256 (tiles along U)
  16px  step nosing / worn edge  (0.25 m)
  16px  neutral / repair patch   (spare band, late fixes)
 ATLAS tex_briar_props_256 (clamp, cells + padding)
-  heraldry cell (navy + ONE small red cross — the only cross source)
+  heraldry cell (dark `#14101C` + ONE small red cross — the only cross source)
   sign faces, door furniture, lamp, crate/barrel faces, window unit
 ```
 
@@ -589,7 +547,7 @@ trim sheets exist to avoid `[Sourced §20.14]`.
 
 ### 12.3 The banner rule (consistency made physical)
 Every Briarford banner/flag/heraldic cloth maps to the **same atlas heraldry cell** (or a recorded variant cell: plain
-navy, navy+cross, weathered navy+cross). No agent paints a new cross. Variants differ by cell choice + wear layer +
+dark `#14101C`, dark `#14101C`+cross, weathered dark `#14101C`+cross). No agent paints a new cross. Variants differ by cell choice + wear layer +
 cloth geometry, never by redrawn heraldry. QC: line-up capture of all banner props together (§13) — any cross that
 differs in size/position/colour fails the batch `[Proposal, Canon law]`.
 
@@ -628,7 +586,7 @@ Record the ruling where the next agent will find it (ticket + manifest + this fi
   accretion.
 
 ## 14. Phone-zoom proof
-The only zoom that matters is gameplay zoom on a phone-sized frame, mobile-only Android `[Canon]`. Blender/Krita
+The only zoom that matters is gameplay zoom on a phone-sized frame, mobile-only Android `[Canon]`. Blender/Pillow
 close-ups are not proof.
 
 Proof set per asset/batch `[Proposal]`:
@@ -660,7 +618,7 @@ paint trim sheet + heraldry/atlas cells needed by house (window, door furniture)
 4. **UV house to sheet**: walls→plaster/stone strips, beams→timber strip, roof→shingle band + tiling field if needed,
 foundation→stone course. Checker proof beside well/stairs.
 5. **PAWS bake** AO (+curvature if eaves/steps need edge wear) under Xvfb; verify real PNGs (LFS trap, §8.4).
-6. **Ucupaint stack** per §9.1 on house + sheet; GUI-stroke gate (§6.3.7) recorded on first session. Krita touch-up
+6. **Ucupaint stack** per §9.1 on house + sheet; GUI-stroke gate (§6.3.7) recorded on first session. Pillow/ImageMagick touch-up (Krita NOT installed)
 for clusters/seams.
 7. **Wear**: maintained-village level 1 (30): base splash, threshold polish, one story mark (repair/patch), no
 corruption, no purple, roof desaturated slate/thatch (never red/white) `[Canon/30]`.
@@ -699,10 +657,10 @@ follows 04 §E licence log — hand-painted default needs no CC0.
 Palette, trim sheet, atlas, and proof sheet carry versions in manifest (`briarford_palette_v1`, `tex_briar_trim_256`
 rev in manifest). Changing a shared artefact = new version + line-up recapture + digest note; assets mapped to old
 revision are listed, not silently assumed compatible. Export overwrites use versioned filenames first, hash
-before/after when replacing approved work (Krita trap, §9.5) `[Proposal]`.
+before/after when replacing approved work (§9.5 scripted route) `[Proposal]`.
 
 ### 16.4 Budgets interface (link only)
-Draw calls ≤120 worst view, tris ≤250k, hero atlas 256² (512 only on proof), lossless small pixel atlases / ASTC large
+Draw calls within BOUNDARIES budget, tris per 41, hero atlas 256² (512 only on proof), lossless small pixel atlases / ASTC large
 tiling, gltfpack only `-noq -kn -km`, no Draco/meshopt/quant/KTX2 `[Proposal via BOUNDARIES/41]`. Texture makers
 contribute by sharing sheets/materials (§12) and not inventing per-asset textures; budget tables live in 41/52.
 
@@ -717,7 +675,7 @@ Neonyne's gate.
 | G3 Bake masks | PAWS Xvfb bake, real PNGs, masks sane (§8.4) | PASS route [local]; house NOT RUN |
 | G4 Ucupaint GUI | stroke/save/reopen/Closest test (§6.3.7) | NOT RUN [local] |
 | G5 Value/volume | greyscale planes, 25% shrink, pattern<plane (§3.4/§7) | NOT RUN |
-| G6 Palette/canon | colour count ⊆ palette; white/purple/red/navy law; one cross (§6.1) | NOT RUN |
+| G6 Palette/canon | colour count ⊆ palette; white/purple/red + `#14101C` dark-field law; one cross (§6.1) | NOT RUN |
 | G7 Clusters | no orphan confetti, no banding/pillow, noise budget (§7) | NOT RUN |
 | G8 Day/night | emissive + AO strength, rotate test (§8.2/§11) | NOT RUN |
 | G9 Phone proof | §14 full set incl. moving shimmer + line-up | NOT RUN |
@@ -754,23 +712,22 @@ presented as progress is banned `[Canon]`.
   failure).
 - Full-strength AO multiplied into albedo; baked sun/cast shadow/ground blob; sunset albedo.
 - PAWS bake via `blender -b` reported as failure/bug; LFS pointer PNGs painted over; bake at 4× then smooth-downscale.
-- Material Maker as default route (demoted, headless NOT RUN [local]); any deleted tool (LibreSprite, pixfix,
-  spritefusion, Pixelorama, Laigter, Tiled…) proposed as route `[Canon]`.
+- MaterialMaker route (NOT installed — never route); any deleted tool (LibreSprite, pixfix,
+  spritefusion, Pixelorama, Laigter…) proposed as route (Tiled IS installed) `[Canon]`.
 - Normal/roughness maps added by habit without capture proof (41).
 - Flattened PNG edited as source; `.blend` stack discarded; sources only on scratch paths.
 - Claiming final from Blender viewport; maker self-QC; NOT RUN gates reported as PASS.
 
 ### 19.2 Open decisions [Verify]
-1. Density lock 32/64/128 and character tier (04/30/41) — house test band (§15.2) is evidence, not the decision alone.
+1. Town density lock 128 px/m (header); capture proof NOT RUN, owner 54/41.
 2. Nearest vs Nearest-with-mipmaps (04) — shimmer evidence from §14.3.
 3. AO shipped as map vs capped albedo multiply; material contract (24/41) — house day/night/rotate test (§8.2).
 4. Normal maps adoption scope (30/41) — exception captures (§11.2).
 5. Outline option A/B/C (30 §3.3) — texture edge rules adapt (§7.4).
 6. Ucupaint GUI strokes under Xvfb (G4) — first house session.
 7. Trim strip heights vs real house dimensions (§12.1) — measure, then freeze sheet v1.
-8. Camera pitch −30° vs −35.264° (50/01 via BOUNDARIES) — proof captures must state pitch used; texture read may
-differ between them.
-9. tools/krita.md stale LibreSprite line — coordinator fix (flagged §9.5, not edited here).
+8. Camera pitch RECORDED −35.264° (50 §2) — captures state it; not open.
+9. LibreSprite NOT installed — never route (§9.5).
 
 ## 20. Sources (verbatim URLs only)
 URLs copied verbatim from search results during research (2026-12-27). Secondary summaries are labelled; claims taken
@@ -831,10 +788,8 @@ are limited accordingly.
 ### 20.12 Godot material (AO/emission/normal behaviour)
 - https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
 
-### 20.13 Krita pixel / wrap-around
-- https://playermotion.games/lessons/ztgc-11-pixel-art-sprites/08-make-a-seamless-ground-tile
-- https://docs.krita.org/en/reference_manual/brushes/brush_engines/pixel_brush_engine.html
-- https://skillmd.com/skills/kevinzhow/rungic-krita-pixel-art
+### 20.13 Touch-up (installed tools)
+- Python+Pillow + ImageMagick (installed); Krita references removed — NOT installed, do not route.
 
 ### 20.14 Trim sheets / atlases
 - https://3dtexel.com/trim-sheets-texture-atlases-the-game-environment-workflow/
@@ -843,7 +798,7 @@ are limited accordingly.
 
 ### 20.15 Local playbooks (owners linked, not duplicated)
 - `BOUNDARIES.md`, `04-pixel-textures-3d.md`, `30-art-direction-bible.md`, `41-asset-pipeline-import-validation.md`,
-  `44-how-to-research-game-dev.md`, `tools/krita.md`, `tools/blender-addons.md` (same folder).
+  `44-how-to-research-game-dev.md`, (no krita tool file — Krita NOT installed), `tools/blender-addons.md` (same folder).
 
 ## 21. Checklists (copy into tickets)
 ### 21.1 Maker — per texture
@@ -854,9 +809,9 @@ are limited accordingly.
 - [ ] Value block-in greyscale pass before detail; volume rule §3.4
 - [ ] Clusters ≥2–3 texels, no orphans/banding/pillow/noise confetti
 - [ ] Grime AO-led, edge wear touch-led, ≤3 story marks, heraldry from cell
-- [ ] Canon law: white/purple/red/navy, one cross, no plaza corruption
+- [ ] Canon law: white/purple/red + `#14101C` dark, one cross, no plaza corruption
 - [ ] Emissive/normal only if briefed; day + night + rotate checks
-- [ ] Krita touch-up `.kra` kept; colour count ⊆ palette; tiling 2×2/3×3
+- [ ] Touch-up script+palette kept (no .kra); colour count ⊆ palette; tiling 2×2/3×3
 - [ ] Flatten/export per 41 naming/manifest; sources kept; candidate label
 
 ### 21.2 Maker conformance check — per asset/batch (no art-QC gate; 58 §11A)

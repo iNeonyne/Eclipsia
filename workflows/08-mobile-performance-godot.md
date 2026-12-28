@@ -1,19 +1,12 @@
 # 08 — Mobile Performance for Godot / Blazium 3D
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Update 2026-12-27: mobile-only, no desktop (Neonyne). See `29-mobile-only-android.md`, which supersedes desktop scope in this file.**
-
-> **Project lock:** Eclipsia — 3D isometric action RPG, Blazium **0.9.149** (Godot 4.8 line), Android mobile-only (no desktop), orthographic iso camera, pixel-style textures/shader, Elyra crystal-shard combat, Briarford town (Chapter 1). Free tools only. Current test phone is a POCO X6 Pro, but it is **not** the minimum spec — budgets must protect weaker mid-range Android.
->
-> **How to read numbers:** `[Sourced]` = from a cited source below. `[Proposal — budget]` = a project budget to validate on device, not a web fact. Where sources disagree (draw calls, alpha discard), this file says so and gives the test that settles it. Never report editor FPS as phone FPS.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 08 — mobile performance proof/profiling gate. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
-Keep Eclipsia smooth, cool and stable on Android without gutting the look: choose the right renderer once, set project settings correctly, budget draw calls / lights / textures / transparency, profile on real hardware, and fix the actual bottleneck (CPU vs GPU vs bandwidth vs thermals) instead of randomly deleting art. Mobile-only Android — no desktop target (older desktop wording superseded).
+Keep Eclipsia smooth, cool and stable on Android without gutting the look: use the locked gl_compatibility renderer, set project settings correctly, budget draw calls / lights / textures / transparency, profile on real hardware, and fix the actual bottleneck (CPU vs GPU vs bandwidth vs thermals) instead of randomly deleting art. Mobile-only Android — no desktop target (older desktop wording superseded).
 
 ## When to use
 
@@ -37,13 +30,12 @@ Keep Eclipsia smooth, cool and stable on Android without gutting the look: choos
 
 ## Step-by-step workflow
 
-### 1. Pick the renderer once — Mobile for Android
+### 1. Renderer LOCKED — gl_compatibility for Android
 
 Godot 4 has three renderers: `forward_plus`, `mobile`, `gl_compatibility` (`rendering/renderer/rendering_method`) `[Sourced]`.
 
-- [ ] **Android: Mobile renderer** — Vulkan on Android, tuned for tile-based GPUs (Adreno/Mali), supports compute shaders so GPUParticles work, correct for 3D targeting roughly 2018+ devices `[Sourced]`.
-- [ ] **Compatibility** only if minimum-spec testing proves Mobile/Vulkan is not viable: OpenGL ES, widest/oldest hardware, lowest overhead — but **no compute shaders: GPUParticles3D silently do not appear, no error** `[Sourced]`. If Compatibility is ever chosen, particles become CPUParticles3D and shaders/lighting get re-audited.
-- [ ] **Forward+ never for Android exports** — desktop pipeline, deferred/clustered overhead mobile handles poorly `[Sourced]`. Desktop may run Forward+ **only** if every effect degrades gracefully on Mobile (SDFGI, VoxelGI, SSAO/SSIL/SSR, volumetric fog, TAA, FSR are Forward+-only class features `[Sourced]`) and both looks are captured/QC'd. `[Proposal — budget]` Prefer **Mobile renderer everywhere** until Briarford is proven — one look, one QC, no silent missing effects. Revisit desktop Forward+ as a deliberate enhancement ticket, not a default.
+- [ ] **Android: `gl_compatibility` LOCKED** (BOUNDARIES). OpenGL ES, widest hardware. Consequences are design inputs, not fallbacks: **no compute shaders — GPUParticles3D do not appear; use CPUParticles3D**; no Decals (use ground quads); no Forward+/Mobile-only features (SDFGI, SSAO/SSR, volumetric fog, TAA, FSR, particle trails/attractors). Author every effect to work here first.
+- [ ] **Forward+ and Mobile renderers never for Android exports** and never as an editor-only look target (mobile-only Android, no desktop enhance path).
 - [ ] Per-platform override exists: `rendering/renderer/rendering_method.mobile` `[Sourced]` — if used, document exactly what each platform runs; "works in editor" then proves nothing about Android.
 - [ ] Changing renderer requires restart and usually material/lighting rework `[Sourced]` — treat as architecture decision, record it.
 
@@ -54,15 +46,11 @@ Godot 4 has three renderers: `forward_plus`, `mobile`, `gl_compatibility` (`rend
 Starting point — apply, capture, profile; do not cargo-cult further without data:
 
 ```ini
-# Renderer
-rendering/renderer/rendering_method="mobile"
-# Textures: mobile VRAM compression (see §4 — reimport required)
+rendering/renderer/rendering_method="gl_compatibility"
 rendering/textures/vram_compression/import_etc2_astc=true
-rendering/textures/vram_compression/import_s3tc_bptc=false   ; desktop-only formats off for mobile-first project [Sourced example]
-# Shadows: 2048 atlases instead of 4096 default [Sourced example]
+rendering/textures/vram_compression/import_s3tc_bptc=false
 rendering/lights_and_shadows/directional_shadow/size=2048
 rendering/lights_and_shadows/positional_shadow/atlas_size=2048
-# Post: off unless a ticket proves value on device
 rendering/environment/ssao/quality=0
 rendering/environment/ssil/quality=0
 ```
@@ -71,15 +59,15 @@ rendering/environment/ssil/quality=0
 - [ ] AA: test MSAA 2× on device (near-free on some tiled GPUs, restrictions apply `[Sourced]`) vs FXAA vs none-with-pixel-look. Pixel-style route (workflow 01 §8) may want AA off — decide from moving capture, not stills.
 - [ ] Frame cap: `Engine.max_fps = 60` baseline `[Sourced]`; 120 FPS is a high-end option only if frame time + thermals prove it (120 FPS = 8.3 ms budget, 60 = 16.6 ms, 30 = 33.3 ms `[Sourced]`). Uncapped chasing refresh rate burns battery → throttling spikes that look like random lag `[Sourced]`. Expose 30/60/(120 if proven) in settings.
 - [ ] Physics ticks: one guide suggests 30/s `[Sourced]`, but Eclipsia combat (dash, shard hits, input buffer) may need 60. `[Proposal — budget]` Start 60, profile physics time; only drop ticks with a combat-feel test, never as a blind "mobile tweak".
-- [ ] 3D resolution scaling: Bilinear available in all renderers; FSR 1.0/2.2 are Forward+-only `[Sourced]` — on Mobile, scaling = bilinear (or nearest-style integer scaling if the build proves support). Scale is per-axis: 0.5 scale = ¼ the megapixels (1080p 2.07 MPix → 960×540 0.52 MPix) `[Sourced]`. `[Proposal — budget]` Quality presets: High 1.0, Medium 0.85, Low 0.67–0.75, plus dynamic step-down if sustained frame time misses. UI stays native res.
-- [ ] Occlusion culling project setting on + baked occluders for town blocks (§6); greatest benefit is on Mobile renderer because it has no depth prepass `[Sourced]`.
+- [ ] 3D resolution scaling: Bilinear available in all renderers; FSR 1.0/2.2 are Forward+-only `[Sourced]` — on gl_compatibility, scaling = bilinear (or nearest-style integer scaling if the build proves support). Scale is per-axis: 0.5 scale = ¼ the megapixels (1080p 2.07 MPix → 960×540 0.52 MPix) `[Sourced]`. `[Proposal — budget]` Quality presets: High 1.0, Medium 0.85, Low 0.67–0.75, plus dynamic step-down if sustained frame time misses. UI stays native res.
+- [ ] Occlusion culling project setting on + baked occluders for town blocks (§6); benefit on gl_compatibility, which has no depth prepass `[Sourced]`.
 
 ### 3. Budgets (guardrails, then device proof)
 
 | Budget | Value | Status |
 |---|---|---|
 | Frame time | 16.6 ms @60 FPS (8.3 @120, 33.3 @30) | `[Sourced]` maths |
-| Draw calls, mid-range Android | **~100** safe rule-of-thumb in one field guide; another optimisation guide flags **>~500 mobile** as needs batching | `[Sourced, disagree]` → `[Proposal — budget]` design Briarford inside BOUNDARIES single-source tiers: **design ≤120 / target ≤150 / ship-block >300** in worst combat view (older ≤150-design/>500 wording superseded) |
+| Draw calls | BOUNDARIES.md only (pointer; no restated budget in this file) | Measure worst combat view on device |
 | RAM | ~512 MB mid-range budget / <300 MB total target for safe mid-range in one guide | `[Sourced]` guide values → `[Proposal — budget]` track static+VRAM in overlay, investigate growth, not just absolute |
 | Textures | ≤1024² props, ≤2048² hero/large env; power-of-two; mobile GPUs typically ≤4096² | `[Sourced]` |
 | Dynamic lights | 1 directional (shadowed) + 2–3 dynamic omni/spot visible; shadowed omni ~3–5 / spot ~2–4 caps in lighting guides | `[Sourced]` ranges → `[Proposal — budget]` Briarford night: 1 shadowed directional (moon) max, lamps mostly emissive/fake |
@@ -103,7 +91,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 ### 5. Draw calls, instancing, LOD, culling
 
 - [ ] **MultiMeshInstance3D** for repeated identical geometry: trees, rocks, fence posts, grass tufts, debris, crowd shards — thousands of instances, one draw call `[Sourced]`. Partition spatially (per street/block) so one MultiMesh bound does not defeat culling `[Sourced]`.
-- [ ] Automatic instancing of identical MeshInstance3D is **Forward+-only**, not Mobile/Compatibility, and needs opaque/alpha-tested materials `[Sourced]` — on Android, do not assume identical nodes batch; use MultiMesh/shared materials deliberately.
+- [ ] Automatic instancing of identical MeshInstance3D is **Forward+-only**, not gl_compatibility, and needs opaque/alpha-tested materials `[Sourced]` — on Android, do not assume identical nodes batch; use MultiMesh/shared materials deliberately.
 - [ ] Shared mesh + shared material resources everywhere; hundreds of near-identical unique materials = state changes + broken batching `[Sourced]`.
 - [ ] Mesh LOD on import for distance-visible assets; visibility ranges (HLOD) to swap/hide small props at range, with margins so levels do not flicker; fade transitions can force transparent rendering (cost) `[Sourced]`. Iso camera distance is fixed-ish, so LOD value is mostly at view edges / zoom-out / streaming distance — measure before adding LOD complexity to every prop.
 - [ ] Frustum culling is automatic; help it: correct AABBs (skinned/shader-displaced geometry may need custom bounds, but giant bounds disable culling), spatial chunks, no single merged whole-town mesh `[Sourced]`.
@@ -116,7 +104,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 - [ ] **Bake static lighting:** LightmapGI for Briarford static kit, lights' bake mode **Static** (skips realtime cost), not Dynamic default `[Sourced]`. Hiding a light does not exclude it from bake — set bake mode Disabled `[Sourced]`. Denoiser on for bakes (OIDN/JNLM) `[Sourced]`.
 - [ ] Day/night: if time-of-day is dynamic, lightmaps alone cannot follow; use hybrid (baked ambient/AO + one dynamic directional with tight shadow distance) and prove cost, or lock key scenes to baked states. Decide before building the town lighting twice.
 - [ ] One shadowed directional; shadow atlas 2048 start; orthogonal/single-cascade fits fixed iso view better than 4-split PSSM for large worlds `[Sourced example]`; tune bias (acne vs peter-panning) in capture at game zoom.
-- [ ] Omni/Spot: small range, distance fade, shadows off by default; lamp glow = emissive + halo sprite + baked light pool decal. Mobile renderer per-mesh light limits exist (guide cites max 8 omni + 8 spot per mesh) `[Sourced]` — overlapping lights in the plaza add up fast.
+- [ ] Omni/Spot: small range, distance fade, shadows off by default; lamp glow = emissive + halo sprite + baked light pool decal. gl_compatibility per-mesh light limits exist — verify caps in Blazium 0.9.149 on device `[Sourced]` — overlapping lights in the plaza add up fast.
 - [ ] No SDFGI/VoxelGI/SSAO/SSR/volumetric fog in the Android look `[Sourced renderer limits]`; fake bounce with ambient/hemisphere fill + vertex/texture AO.
 - [ ] Characters/enemies: blob/contact shadow or one real shadow from directional; do not give every enemy a shadow-casting light. Shards: emissive, no dynamic light per shard (one fake light for ultimate at most, tested).
 
@@ -124,7 +112,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 - [ ] Transparent objects render back-to-front, cannot sort/batch like opaque, cost overdraw: **as few as possible** `[Sourced]`. Split meshes so only the truly transparent part uses a transparent material `[Sourced]`.
 - [ ] Cutouts (foliage, fences, banners): alpha-scissor/hash instead of alpha blend where edges allow `[Sourced]` — **but** discard can defeat early-Z/hidden-surface removal on some mobile GPUs `[Sourced, conflicting]`. Settlement test: A/B the Briarford tree/fence set on device (blend vs scissor vs opaque low-poly) and keep the measured winner per asset type. Pixel-art hard edges usually favour scissor; large screen-covering cutouts are the risk case.
-- [ ] Particles: GPUParticles3D works on Mobile renderer, silently absent on Compatibility `[Sourced]`. Cap count **and screen size** — a few huge soft particles cost more fill than many small ones `[Sourced, general mobile]`. Shard trails, hit sparks, corruption wisps: pooled, capped, no fullscreen additive layers stacking.
+- [ ] Particles: GPUParticles3D silently absent on locked gl_compatibility — CPUParticles3D only `[Sourced]`. Cap count **and screen size** — a few huge soft particles cost more fill than many small ones `[Sourced, general mobile]`. Shard trails, hit sparks, corruption wisps: pooled, capped, no fullscreen additive layers stacking.
 - [ ] Shaders: minimal custom shader beats StandardMaterial3D ubershader for simple props `[Sourced guide]`; precompute in vertex, pass varyings; avoid dependent texture reads, dynamic branching, screen/depth texture reads (refraction etc. are mobile killers) `[Sourced]`. Few texture samples per fragment; no `discard` without the A/B above.
 - [ ] Pixel-style shader (nearest, palette, dither fade) must be profiled in the plaza at native phone res — "simple looking" ≠ cheap if it samples screen texture every pixel.
 
@@ -158,7 +146,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 ## Checklists
 
 ### Project setup (once)
-- [ ] Renderer = Mobile for Android, documented; Forward+ absent from Android export
+- [ ] Renderer = gl_compatibility for Android, documented; Forward+/Mobile absent from Android export
 - [ ] ETC2/ASTC enabled **and** reimport verified in export resources
 - [ ] Shadow atlases 2048, SSAO/SSIL off, glow justified or off
 - [ ] FPS cap set; physics tick rate decided with combat test
@@ -186,9 +174,9 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 | Item | Start value | Status |
 |---|---|---|
-| Renderer (Android) | `mobile` | `[Sourced]` recommendation |
+| Renderer (Android) | `gl_compatibility` LOCKED | BOUNDARIES lock |
 | Frame budget | 16.6 ms @60 / 8.3 @120 / 33.3 @30 | `[Sourced]` |
-| Draw calls | design ≤120 / target ≤150 / ship-block >300 worst view (BOUNDARIES single source; older tiers superseded) | `[Proposal — budget]` from sourced ~100 / ~500 guides |
+| Draw calls | BOUNDARIES.md only (pointer) | Measure worst view on device |
 | Shadow atlases | 2048 directional + positional (vs 4096 default) | `[Sourced]` example |
 | Directional shadow distance | ~40 example, orthogonal cascade | `[Sourced]` example, tune to iso view |
 | Resolution scale presets | 1.0 / 0.85 / 0.67–0.75 bilinear | `[Proposal — budget]`; scale maths `[Sourced]` |
@@ -199,11 +187,11 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 ## Pitfalls
 
-- **Profiling in editor / Forward+ and shipping Mobile** — different GPU, different renderer, meaningless numbers `[Sourced]`.
+- **Profiling in editor / Forward+ or Mobile and shipping gl_compatibility** — different GPU, different renderer, meaningless numbers `[Sourced]`.
 - **ETC2/ASTC enabled but not reimported** — uncompressed textures ship anyway `[Sourced]`.
 - **GPUParticles on Compatibility** — silently invisible, no error `[Sourced]`.
 - **Assuming identical MeshInstance3D batch on Android** — automatic instancing is Forward+-only `[Sourced]`; use MultiMesh.
-- **FSR/TAA/SDFGI/SSAO in the Android plan** — Forward+-only; bilinear scaling is the Mobile route `[Sourced]`.
+- **FSR/TAA/SDFGI/SSAO in the Android plan** — unavailable on gl_compatibility; bilinear scaling is the route `[Sourced]`.
 - **Uncapped FPS** — heat → throttling → "random" stutter `[Sourced]`.
 - **Alpha blend everywhere / huge soft particles / stacked glow** — overdraw is the mobile boss fight `[Sourced]`.
 - **Discard everywhere without testing** — can kill early-Z on some GPUs; A/B cutouts `[Sourced, conflicting]`.
@@ -224,14 +212,14 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 ## Sources
 
-- Optimizing Godot for Mobile field guide (renderer hierarchy, settings, ~100 draw calls, texture caps, lighting/shader/CPU rules, pre-ship checklist): https://slicker.me/godot/mobile-optimization.html
+- Optimizing Godot for Mobile field guide (renderer hierarchy, settings, texture caps, lighting/shader/CPU rules, pre-ship checklist): https://slicker.me/godot/mobile-optimization.html
 - Godot 4 mobile optimization Android/iOS (Mobile vs Compatibility, GPUParticles silent failure, ETC2/ASTC reimport trap, per-platform override, real-hardware profiling): https://gtstu.com/godot-4-optimize-android-ios/
 - Resolution scaling docs (bilinear all renderers, FSR Forward+ only, per-axis scale maths, CPU-vs-GPU troubleshooting): https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html
 - Optimizing 3D performance (culling, occlusion, transparency, LOD, MultiMesh, baked lighting, Forward+-only auto-instancing): https://github.com/godotengine/godot-docs/blob/4.1/tutorials/performance/optimizing_3d_performance.rst
 - Occlusion culling docs source (Mobile renderer benefit, occluder setup, fully-occluded AABB rule): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt
 - The Profiler docs (frame/physics/idle time, Self vs Total): https://docs.godotengine.org/en/4.4/tutorials/scripting/debug/the_profiler.html
 - Performance class docs (monitors, draw calls, debug-only/delay caveats): https://docs.godotengine.org/en/4.2/classes/class_performance.html
-- Godot optimization skill (frame budgets 8.3/16.6/33.3 ms, monitor thresholds ~500 mobile draw calls): https://github.com/siyangsun/godot-skills/blob/HEAD/skills/godot-optimization/SKILL.md
+- Godot optimization skill (frame budgets 8.3/16.6/33.3 ms, monitor thresholds): https://github.com/siyangsun/godot-skills/blob/HEAD/skills/godot-optimization/SKILL.md
 - Optimize 3D assets for Godot (LOD/HLOD, MultiMesh partitioning, AABB/culling, import options): https://www.messypoly.com/learn/optimize-3d-assets-godot
 - Rendering pipeline skill (renderer feature gaps: SDFGI/VoxelGI/SSAO/SSR/TAA/FSR, scaling modes): https://mcpfield.com/en/skills/rendering-pipeline
 - 3D lights and shadows guide (Mobile per-mesh light limits, directional atlas sharing, bake modes): https://godotlab.org/en/tutorials/3d-lights-and-shadows

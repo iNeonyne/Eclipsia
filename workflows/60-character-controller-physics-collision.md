@@ -1,12 +1,10 @@
 # 60 — Character Controller, Physics & Collision (3D Movement System)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. Core verdict (read this first); 1. Where we actually are (ground truth, 2026-12-27); 2. Decision questions + kill thresholds; 3. Controller architecture; 4. Collision layers/masks LAW; 5. Movement; 6. Dash collision; 7. Hitbox / hurtbox separation; 8. Enemy / NPC bodies: separation, stacking, never-block; 9. Doors, platforms, props, drops, volumes. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 60 — Character Controller, Physics & Collision (3D Movement System). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
+**Gate ownership:** owner = 60 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 **Status:** candidate · **Date:** 2026-12-27 · **Chapter 1 first, not ready, Gate 1A 0/2, device NOT
 RUN.** Nothing in this file is device proof. **Boundary:** 60 **owns** the character controller,
 physics bodies, collision layers/masks, movement collision (slopes/stairs/dash/doors/ platforms),
@@ -35,9 +33,8 @@ claim below carries a Blazium verify spike (§11.4, PHY1).
 left joystick, soft auto-aim, dash, input buffer 200 ms; Elyra never slowed/pushed/blocked by NPCs,
 NPC RVO avoidance only ≤8 walkers (47); combat caps ≤6 enemies, ≤3 major telegraphs, telegraph floor
 0.45 s, boss phases 66/33 (07); 12 flying shards assemble Dual Blades/Sword/Scythe, ultimate damages
-Elyra with HP floor 1; camera pitch open (−30° dimetric vs −35.264° true iso, phone A/B pending),
-fixed rotation (50/01); 60 FPS design target, 90/120 gated opt-in; draw calls ≤120 design / >150
-review / >300 block, tris ≤250k (owned elsewhere, cited not re-derived). Free tools only; no
+Elyra with HP floor 1; camera pitch RECORDED −35.264°/yaw 45° (50 §2),
+fixed rotation (50/01); 60 FPS design target, 90/120 gated opt-in; draw/tris budgets in BOUNDARIES.md (pointer only). Free tools only; no
 signup/spend/publish.
 
 ---
@@ -92,7 +89,7 @@ arena + gates. It does not tune final speeds (25/48 own feel/balance), does not 
 - `scenes/main.tscn` is a bare `Node3D` stub. The 2D slice was deleted 2026-12-27; **there is no 3D
   controller, no 3D collision, no layer names, and no physics-engine selection in the project yet.**
 - `project.godot`: `physics_ticks_per_second=60`, `physics_interpolation=true`,
-  `max_physics_steps_per_frame=8`, `run/max_fps=60`, landscape, `gl_compatibility` renderer (flip [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
+  `max_physics_steps_per_frame=8`, `run/max_fps=60`, landscape, `gl_compatibility` renderer (flip [locked: gl_compatibility in game/project.godot]
   owed, owned by 52/29 — not this file). No `[layer_names]`, no `3d/physics_engine` line → engine
   default applies `[Inference: GodotPhysics3D unless Blazium changed the default — Unknown, PHY1]`.
 - ADAPT logic kept from the 2D slice is real and worth porting as *logic*, not as physics:
@@ -355,8 +352,8 @@ input magnitude to 1, preserve analogue below 1 — unnormalised (1,1) is √2 �
 ### 5.2 Screen-relative input `[Canon-adjacent — 50 §6 owns contract]`
 
 Stick vector rotated by camera yaw (45°) into the ground plane, flattened Y. Same transform for dash
-direction, knockback readability and aim. Camera pitch (−30° vs −35.264°, open) does **not** change
-the input transform — yaw only — so the pitch A/B cannot break movement. Do not compensate
+direction, knockback readability and aim. Camera pitch (RECORDED −35.264°) does **not** change
+the input transform — yaw only — so pitch cannot break movement. Do not compensate
 projection anisotropy (northward screen speed ≈0.50v at 30° pitch) with faster northward world speed
 (50): dash distance, AoE escape and pursuit stay direction-true in world metres.
 
@@ -927,7 +924,7 @@ platform/elevator/pushable prop in Chapter 1 (D7/D8 — recommend none); **OD3**
 (recommend none Ch1); **OD4** named-NPC gentle collision exception (47 — 60 recommends reject,
 §8.2). Engineering spikes (studio-owned): D1 engine, D2 step-up assist existence, D4 enemy blocking,
 D5 capsule radius, D6 hybrid hit resolution confirmation, snap/safe-margin final values. Camera
-pitch A/B (50/01) does not block this file (§5.2).
+pitch is recorded (50 §2); does not block this file (§5.2).
 
 ---
 

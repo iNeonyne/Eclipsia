@@ -1,35 +1,10 @@
 # 47 — Ambient NPC / Town Life + Companion Follower
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Charter: a town that is alive when nobody is watching it perform; 2. Reference games — take / adapt / reject; 3. NPC tiers — spend authoring where the camera looks; 4. Architecture (Blazium/GDScript, per `40`); 5. Schedules and routines — cheap on mobile; 6. Wander and POI points; 7. States: idle, work, bark, talk, react; 8. Crowd density, logic LOD, movement without fighting the player; 9. Companion follower — Nia; 10. Day/night behaviour. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project:** Eclipsia — story dark-fantasy action RPG, 3D isometric,
-> pixel textures, **mobile-only Android touch**, Blazium/Godot GDScript,
-> Blender, free tools only. Chapter 1 Briarford first. Cast in scope:
-> Elyra (hero), Nia (companion; `[Canon]` dies end of Chapter 3), Maren
-> (travelling healer), Alba, named villagers, unnamed ambient villagers.
-> `[Canon]` Text dialogue only, no voice acting.
-> **This file owns:** non-hostile life — schedules, wander/POI behaviour,
-> idle/bark/talk states, crowd density + logic LOD, town vignettes,
-> day/night behaviour, quest-state reactivity of townsfolk, and the
-> companion-follower rules (Nia first, reusable later).
-> **It does not own:** enemy brains/perception/tokens (`17`), which
-> interactable is targeted and prompt/input rules (`42`), dialogue copy,
-> voice, quest writing (`13`), town layout/districts/landmarks (`06`),
-> GDScript architecture/testing craft (`40`), renderer/device budgets
-> (`08`, `29`), save/streaming mechanics (`20`), interiors/roof
-> occlusion (`43`), combat design (`07`). Cross-reference, never copy.
-> **Labels:** `[Canon]` locked Eclipsia truth · `[Sourced]` external
-> source cited in §19 · `[Proposal]` Eclipsia starting point to tune on
-> device · `[Unknown]` not decided/measured. Never quote a `[Proposal]`
-> number as a standard or as canon.
-> **Excluded** (Neonyne, 2026-12-27): localization, accessibility,
-> marketing, monetization. Do not re-propose them here.
-
+**Gate ownership:** owner = 47 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter: a town that is alive when nobody is watching it perform
 
 Ambient life fails in two opposite ways. Dead town: villagers frozen at
@@ -602,30 +577,31 @@ chats through the §5.2 resolver — no per-NPC quest scripting.
 - Flags commit at authored nodes (`42` §11); town state derives from
   committed flags on load/stream-in, never from runtime-only memory.
 
-## 12. Animation reuse
+## 12. Sprite animation reuse (HD-2D)
 
-Rig/animation craft is `05`/`25`; this section is the ambient budget
-and reuse contract `[Proposal]`:
+NPC/companion are **256×384 2D sprite actors (8-dir guaranteed /
+16 stretch)** in the 3D town — no rig, skeleton, clip set or
+skinning. Frame economy/atlas residency: `41` §17.2/§17.8
+(NPC core set); identity/look: `31`; feel timing: `25`.
 
-- **One shared humanoid clip set** for T1–T3 + Nia locomotion/idle:
-  idle, walk, run, talk gesture, sit, pray/kneel, carry, sweep/work
-  loop, flinch, cower, wave/greet, sleep. Character identity comes
-  from model/texture/prop/posture offsets (`31`), not bespoke clips
-  per villager. Named NPCs may get 1–2 signature activities max in
-  Chapter 1 (Maren tending, keeper weighing goods).
-- **Activity = clip + prop + POI anchor.** Author activities once,
-  reuse across towns/chapters; a new activity needs a clip or a
-  convincing recombination, reviewed against the set before adding.
-- No foot-sliding: speed classes (§8.3) matched to clip stride,
-  playback trimmed ±10% per NPC for variety without new clips.
-- LOD: Mid tier freezes or steps animation at low rate; Far tier
-  none (§8.2). Animation is usually the real per-NPC cost (`17`
-  §12) — cut it before cutting logic. Skeleton/bone count and clip
-  compression budgets live in `05`/`08`; ambient NPCs use the
-  cheapest rig that still reads at iso zoom.
-- Nia shares the set plus companion-only clips only where story needs
-  them (point/look, witness idle, rest/eat beat). Her readability
-  comes from positioning (§9.2), not animation excess.
+- **One shared sprite action set** for T1–T3 + Nia: idle, walk,
+  run, talk gesture, sit, pray/kneel, carry, sweep/work loop,
+  flinch, cower, wave/greet, sleep — each × direction tokens
+  (`n ne e se s sw w nw`), mirror map per `41` §17.2. Identity =
+  sprite design/palette/prop layer, not bespoke 3D clips.
+  Named NPCs ≤1–2 signature activities in Ch.1.
+- **Activity = sprite action + prop sprite + POI anchor/facing.**
+  New activity reuses frames first; new frames need frame-economy
+  re-sum (`41` §17.2) before authoring.
+- No foot-sliding: movement speed matched to walk-cycle stride
+  (move lock 4.5 m/s for Elyra; NPC speed classes §8.3),
+  per-frame durations in manifest, playback ±10% for variety.
+- Logic/animation LOD: Mid tier steps sprite frame rate, Far tier
+  holds idle frame (§8.2). Cost = atlas residency + overdraw +
+  draws (BOUNDARIES budget), never bone/clip cost.
+- Nia shares the set + companion-only sprite actions where story
+  needs them (point/look, witness idle, rest/eat). Readability
+  from positioning (§9.2), not animation excess. Portraits 2D.
 
 ## 13. Performance budgets `[Proposal — measure, then freeze]`
 
@@ -636,7 +612,7 @@ Ambient life must be provably cheap because it is always on in towns.
   decisions) <0.5 ms/frame average, no ambient-caused frame >2×
   median, measured in Briarford plaza at density cap on the test
   phone in thermal soak — not editor FPS. Movement physics and
-  animation reported separately so costs are attributable.
+  sprite-frame cost reported separately so costs are attributable.
 - §8.1 caps are hard; director refuses/queues spawns beyond cap, logs it.
 - **Avoidance registrations** ≤8 (§8.3) `[Sourced cost warning
   §19]`; path requests staggered, repath on change only (`17`
@@ -681,7 +657,7 @@ a gate.
 3. Author POIs: slots/facings/tags/capacities; lane audit; navmesh check.
 4. Author schedules (§5): phase entries + default, then variants.
    Validate: default exists, POI ids exist, overrides have exits.
-5. Map activities/animation (§12), reuse first. Barks/chats (§7).
+5. Map activities/sprite actions (§12), reuse first. Barks/chats (§7).
 6. Companion pass (§9) in tightest lane/door/stair first, then plaza.
 7. Quest reactivity (§11) before/during/after. Perf (§13) on device.
 8. Independent QC (§16) — maker never self-QCs substantial work.

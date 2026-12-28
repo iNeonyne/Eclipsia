@@ -1,12 +1,11 @@
 # 57 — CI / Headless Build & Test Automation (local-first)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 57 — CI / Headless Build & Test Automation (local-first). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-Researched/written 2026-12-27. Eclipsia: **3D isometric, mobile-only
+**Gate ownership:** owner = 57 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
+Researched/written 2026-12-27. Eclipsia: **HD-2D iso, mobile-only
 Android**, Blazium **0.9.149** + GDScript, agents-only development,
 Neonyne directs from mobile and does not code. Canon + master directive
 (`game/docs/MASTER_AGENT_INSTRUCTIONS.md`) +
@@ -22,7 +21,7 @@ before being claimed. Every performance/time number below is
 been timed on this VM.
 
 **Boundaries — who owns what.** This playbook owns the *end-to-end
-automation pipeline*: the one-command verify entry point, stage order,
+automation pipeline*: the real entry points (§2), stage order,
 stage budgets/timeouts/caching, exit codes, the machine+human report
 format, when each stage runs (ticket / integration / milestone),
 pre-commit hook scope, flaky-test and golden-file policy *as pipeline
@@ -31,7 +30,7 @@ failure-triage ownership. It does **not** re-own:
 
 | Subject | Owner | This file may only |
 |---|---|---|
-| Coding/GDScript architecture, testing craft, test pyramid layers, `verify.sh` original proposal | **40** (§5–§6) | implement/extend its §6.2 spec; link, never restate its craft rules |
+| Coding/GDScript architecture, testing craft, test pyramid layers, verify.sh proposal (does not exist) | **40** (§5–§6) | implement/extend its §6.2 spec; link, never restate its craft rules |
 | QA/playtest method, proof ladder, severity, playtest protocol | **27** | consume its rungs/verdict words; never redefine PASS |
 | Asset validation layers, per-asset budgets, import contract | **41** | call its validators as one stage; never copy its tables |
 | Version control / backup / milestone mirror mechanics | **37** | state pipeline consequences (local-first, no routine push) |
@@ -39,15 +38,13 @@ failure-triage ownership. It does **not** re-own:
 | Security/secrets policy | **38** | apply it to keystores/logs/artifacts |
 | Renderer choice / bake-off | **52** | record renderer in every report; never flip it |
 | Device performance proof / profiling gate | **08** (+29 tiers) | define the adb interface; verdict stays 08/Neonyne |
-| Per-tool commands/gotchas | `tools/blazium.md`, `tools/android-toolchain.md`, `tools/scrcpy-adb.md`, `tools/gitleaks.md` | cite exact commands from there |
+| Per-tool commands/gotchas | `tools/blazium.md`, `tools/android-toolchain.md`, `tools/scrcpy-adb.md`, `tools/gitleaks.md` | historical records in workflows/tools/ — NOT installed proof; header tool truth wins |
 
-Supersedes: nothing. It is the delta 40 §6.2 asked for — 40 proposed
-`tools/verify.sh` in ~40 lines; this file is the full pipeline spec
-that proposal becomes. If 40 and 57 disagree on *pipeline mechanics*
+Supersedes: nothing. It is the delta 40 §6.2 asked for — 40 proposed a verify.sh; it was never built — real scripts in §2 are the pipeline. If 40 and 57 disagree on *pipeline mechanics*
 (stage order, exit codes, report shape), 57 wins and 40 gets a
 ≤5-line summary + link at next edit (BOUNDARIES rule 3/4). If they
 disagree on *what a good test is*, 40 wins. Excluded, never re-propose:
-localization, accessibility, marketing, monetization (BOUNDARIES 8).
+localization, marketing, monetization (accessibility is IN SCOPE) (BOUNDARIES 8).
 
 ---
 
@@ -69,51 +66,32 @@ out; and who triages which red stage.
 
 ## 2. Verdict in one page
 
-- `[Canon]` **Local-first CI.** GitHub `iNeonyne/Eclipsia` is a
-  milestone mirror only; explicit Neonyne approval for every
-  push/PR/merge/release/APK/distribution; never force-push. Therefore
-  there is **no routine GitHub Actions assumption**: the VM is the
-  build machine, the pipeline is a script in the project, and any
-  future hosted CI is a thin wrapper that calls the identical script
-  at an approved milestone — YAML contains no logic (40 §6.2).
-- `[Proposal]` **One entry point: `tools/verify.sh`** in
-  `game/`, with modes `--fast` (ticket inner
-  loop), default (integration), `--milestone` (adds debug APK +
-  clean-room + visual), `--visual`, `--device` (gated, §11),
-  `--update-goldens` (explicit, reviewed diff). It absorbs — does not
-  sit beside — the two existing scripts (§3): `proof_ladder.sh`
-  becomes its report skeleton, `run_blazium.sh` becomes internal
-  stage functions. Two competing gates is how one of them rots.
-- `[Canon]` **Headless import ≠ rendering ≠ device proof.** Every
-  report prints the highest proof rung actually reached (27/40
-  ladder) and lists NOT RUN rungs by name. A green default run proves
-  parse/import/logic/smoke/export only. Visual = Xvfb real-renderer
-  capture inspected internally (sent to Neonyne only on ask).
-  Device/FPS/touch/listening verdicts = NOT RUN until run on the
-  POCO X6 Pro under Neonyne's gate.
-- `[Sourced]` **Exit code is never proof.** Unknown CLI flags are
-  silently ignored in Godot/Blazium-line engines, and test runners
-  (GUT, GdUnit4 — and by extension Autowork until proven otherwise)
-  can exit 0 having run zero tests (§4.2). Every stage therefore
-  asserts a *positive artefact*: counts ≥ floor, JUnit/JSON exists
-  and is fresh, APK exists with expected package/arch/size, log free
-  of unexpected `ERROR:`/`SCRIPT ERROR:` lines.
-- `[Proposal]` **Fail fast, but report everything cheap.** Static
-  stages run first and all of them report even if one fails (agents
-  fix in one pass); expensive stages (import, tests, export) stop at
-  first FAIL because downstream results would be meaningless noise.
-  Timeouts on every stage; a timeout is a FAIL with log tail, never
-  a hung studio.
-- `[Proposal]` **Hooks are convenience, never the gate.** Lefthook
-  pre-commit runs only sub-10-second staged-file checks
-  (gdlint/gdformat-check/ruff/shellcheck/gitleaks-staged). It is
-  bypassable (`--no-verify`) by design; the gate is `verify.sh`
-  run explicitly by maker + independent QC (makers never self-QC).
-- `[Canon]` **Debug signing only in automation.** Release keystore,
-  `--export-release`, AAB/Gradle route, and any distribution are
-  Neonyne-gated (35 owns the release path). The pipeline must be
-  *incapable* of release-signing by accident: no release env vars
-  read, no release preset invoked, in any default/milestone mode.
+- **Real entry points (only these exist):**
+  `game/tools/run_blazium.sh [import|autowork|autotest|playthrough|run|all]`,
+  `game/tools/proof_ladder.sh [--with-apk <out.apk>] [--json <out.json>]`
+  (STATIC→IMPORTED→AUTOTEST→RUNTIME→BUILT→DEVICE; DEVICE always
+  NOT RUN there), `game/tools/asset_validator.py [--self-test|--dedupe|--hash-check …]`,
+  `game/.autoworkconfig.json` → `game/tests/gdscript/test_*.gd`.
+  **`verify.sh` / `validate_content.py` / `scripts/autotest.gd`
+  do NOT exist** — below they are proposals only, never described
+  as existing/runnable. Do not invent a wrapper name in tickets;
+  cite the real command run.
+- **Validator/finder tests:** `python3 game/tools/asset_validator.py --self-test`
+  (validator self-test) + `--hash-check <file>` pre-creation
+  duplicate finder + `--dedupe` report; finder/validator FAIL =
+  stage FAIL. Autowork tests via `run_blazium.sh autotest`
+  (assert test count >0 from output — exit 0 with zero tests = FAIL).
+- **Local-first:** no routine GitHub Actions; push/PR/release/APK
+  distribution need explicit user approval; never force-push.
+  actionlint/shellcheck/pre-commit/gitleaks are installed
+  (`~/workspace/tools/bin/`, gitleaks) — use them, don't propose
+  lefthook as if installed.
+- **Headless ≠ rendering ≠ device.** Report highest rung reached
+  + NOT RUN rungs by name. Renderer locked gl_compatibility;
+  pipeline records it, never flips. Debug signing only in
+  automation; release/AAB = user-gated (35).
+- **Independent QC:** maker runs pipeline; independent checker
+  reruns proof claims. Hooks are convenience, never the gate.
 
 ## 3. Current state — verified read-only 2026-12-27 — HISTORICAL snapshot, re-verify before use `[Local]`
 
@@ -121,20 +99,20 @@ Inspected, not modified; nothing built, no APK produced, no push.
 
 | Fact | Evidence |
 |---|---|
-| `tools/verify.sh` **does not exist** | listing of `game/tools/`: `asset_validator.py`, `capture_ui.gd`, `proof_ladder.sh`, `residency_audit.py`, `resource_streamer.gd`, `run_blazium.sh`, allowlist |
+| `game/tools/proof_ladder.sh` **does not exist** | listing of `game/tools/`: `asset_validator.py`, `capture_ui.gd`, `proof_ladder.sh`, `residency_audit.py`, `resource_streamer.gd`, `run_blazium.sh`, allowlist |
 | `tools/proof_ladder.sh` exists (Cycle 8) | rungs STATIC→IMPORTED→AUTOTEST→RUNTIME→BUILT→DEVICE; `timeout 600` per rung; logs `/tmp/eclipsia-ladder-<rung>.log`; optional `--with-apk` (debug export + `sha256sum` + `aapt2 dump badging` head); DEVICE always NOT RUN; exit 1 if any run rung FAILs; optional flat JSON |
 | `tools/run_blazium.sh` exists | subcommands `import|autowork|autotest|playthrough|run|all`, `timeout 300` each, `set -euo pipefail` |
 | Autowork config present | `.autoworkconfig.json` = `{"include_subdirectories":true,"test_directories":["res://tests/gdscript"]}`; 19 `test_*.gd` files under `tests/gdscript/` |
-| Playthrough harness present | `scripts/autotest.gd` (+ `.uid`); invoked via `-- --autotest` / `-- --playthrough-check` per `run_blazium.sh` |
+| Playthrough harness present | HISTORICAL claim — re-verify: current run_blazium.sh playthrough = `-s tools/playthrough_ch1_3d.gd`; autotest = `--aw-dir=res://tests/gdscript` |
 | No `lefthook.yml`, no `gdlintrc`/`.gdlintrc` in project | absent from project root listing — lint/format/hook config is unadopted, not merely unwired |
 | Preset `Android` | `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
-| Renderer still `gl_compatibility` | `project.godot` both keys; BOUNDARIES: Mobile (Vulkan) primary, flip + re-capture owed (52 owns) — pipeline records, never flips | [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
+| Renderer LOCKED `gl_compatibility` | `project.godot` both keys (52) — pipeline records, never flips
 | Main scene | `res://scenes/main.tscn`; features `4.8, GL Compatibility` |
 | `.godot/` cache exists | `imported/`, uid/class caches present — warm-cache timings will flatter; clean-room mode must delete/ignore it (§6) |
-| Project dir is **not itself a git repo root** | `git -C game/ status` → not a git repository `[Verify]` where the repo root actually is before wiring lefthook/gitleaks-staged; hooks installed at the wrong root silently never fire |
-| Tools installed, **not on PATH** | gdtoolkit 4.8.0 + ruff 0.17.8 + lefthook 2.3.3 in `tools/uv-tools/bin/ (NOT INSTALLED locally) `; shellcheck 0.12.0, gitleaks, uv/uvx, gltfpack, scrcpy in `tools/bin/ (NOT INSTALLED locally) ` (APPS.md) — `verify.sh` must resolve absolute paths or prepend these dirs, never assume PATH |
+| Project dir is **not itself a git repo root** | `git -C game/ status` → not a git repository `[Verify]` where the repo root actually is before wiring pre-commit (installed, `~/workspace/tools/bin/pre-commit`)/gitleaks-staged — lefthook is NOT INSTALLED; hooks installed at the wrong root silently never fire |
+| Tools installed | `~/workspace/tools/bin/` gdtoolkit/spritepacker/oxipng/pngquant/gltfpack/glTF-Transform/KTX/rfxgen/actionlint/shellcheck/pre-commit + Blazium/Blender/Git LFS/JDK17/adb/ImageMagick/gitleaks/Unfaker/Tiled/Python+Pillow/ffmpeg/ripgrep/Node (header) |
 | Export templates pinned | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (machine-local) |
-| `asset_validator.py` is **2D-era** | docstring: "pure 2D pixel art", FAILs PNGs unless lossless + `mipmaps/generate=false` — that contradicts 3D pixel-texture import policy (tools/blazium.md §6.4: mipmaps on for world textures). Wiring it in unchanged would FAIL correct 3D assets. It needs the reuse audit (keep/adapt/delete) before it can be a gate (§5 stage 5, §13 P0) |
+| `asset_validator.py` current (verified 2026-12-28) | HD-2D-aware: cast PNG lossless/no-mips, town model textures dimension-only (mips allowed), GLB magic/mesh checks, duplicate finder (`--dedupe`/`--hash-check`); `--self-test` mutation check PASS when run by fixer D (rerun for proof) |
 
 Prior proof on record (40): old 2D slice Autowork **215 tests / 6,110
 asserts** PASS + **52** playthrough checks. `[Proposal]` Those numbers
@@ -209,23 +187,26 @@ only, explicit approval per push — a pipeline that needs a push to
 run cannot gate tickets, and putting a release keystore in hosted
 secrets contradicts the debug-only automation rule. Adapt: the
 *shape* — pinned versions, explicit timeouts, env-injected paths,
-artefact assertions — implemented locally in `verify.sh`. If Neonyne
+artefact assertions — implemented locally in proof_ladder.sh/run_blazium.sh. If Neonyne
 ever approves a milestone push with Actions enabled, the workflow
-file is ≤20 lines calling `tools/verify.sh --milestone` and uploading
+file is ≤20 lines calling `game/tools/proof_ladder.sh` and uploading
 its report; any logic that lives only in YAML is a defect (40 §6.2).
 
-### 4.4 Lefthook staged-file hooks — TAKE, scoped hard
+### 4.4 Staged-file hooks — pre-commit INSTALLED; lefthook NOT INSTALLED
 
-`[Sourced]` Lefthook: single binary, declarative YAML jobs,
+`[Sourced]` Lefthook (historical proposal only): single binary, declarative YAML jobs,
 `{staged_files}` filtering by glob, `parallel: true`, `stage_fixed`
-re-staging, `lefthook install` writes `.git/hooks/`. Installed here:
-2.3.3 via uv tool `[Local]`.
+re-staging. **Lefthook is NOT INSTALLED locally — do not run `lefthook install`
+or any lefthook command.** The installed hook route is **pre-commit**
+(`~/workspace/tools/bin/pre-commit`, in `~/workspace/tools/bin/` with
+gdlint/gdformat/shellcheck/gitleaks); adopting lefthook would need an
+install ticket + re-verification first.
 
 Take: pre-commit = staged-only, parallel, check-only (no
 `stage_fixed` auto-rewrites in P0 — agents must see diffs, §7).
 Reject: pre-push running the full suite (push is rare/gated here;
 a slow hook trains `--no-verify`), hooks as evidence in reports
-(a hook that ran is not a gate that passed — report `verify.sh`
+(a hook that ran is not a gate that passed — report proof_ladder.sh
 output only).
 
 ### 4.5 Failure case — the green run that proved nothing
@@ -245,13 +226,14 @@ that cannot produce its artefact is FAIL, never PASS-by-exit-0.
 
 ---
 
-## 5. The one-command pipeline `[Proposal]`
+## 5. Pipeline stages (real scripts §2; extensions `[Proposal]`)
 
-Entry point: `game/tools/verify.sh`. Bash,
+Entry point: `game/tools/proof_ladder.sh` (verify.sh proposal does not exist). Bash,
 `set -uo pipefail` (**not** `-e` globally: the script must collect
 stage verdicts and always print the report; `-e` inside stage
-functions only). Resolves tool paths absolutely (`BLAZIUM`,
-`tools/uv-tools/bin (NOT INSTALLED locally)`, `tools/bin (NOT INSTALLED locally)`), records
+functions only). Resolves tool paths absolutely (`BLAZIUM` =
+`~/workspace/tools/blazium/blazium`, `~/workspace/tools/bin/` — installed:
+gdlint/gdformat/shellcheck/gitleaks/pre-commit; lefthook NOT INSTALLED), records
 every tool version in the report header, stdin `< /dev/null`
 everywhere, `timeout` on every external command.
 
@@ -270,7 +252,7 @@ tickets and triage refer to them.
 | 4 | `parse` | `--check-only --script` for **every** `.gd` in `scripts/`+`tests/` (40: import sees only loaded scripts; check-only sees named files — neither substitutes) | files checked = files found (> 0); no `Parse Error`/`SCRIPT ERROR:` | 300 s |
 | 5 | `assets` | 41's validators as called: glTF-Validator on new/changed GLBs, `gltfpack -noq -kn -km` dry-check only (never rewrites in verify), adapted `asset_validator.py` (§3 caveat), manifest/budget audit | assets checked ≥ manifest floor; GLB errors = 0 (well GLB precedent: 0 errors `[Local]` record) | 300 s |
 | 6 | `unit` | Autowork headless `--aw-dir=res://tests/gdscript --aw-include-subdirs --aw-json=… --aw-junit=…` | JUnit+JSON exist, fresh (mtime ≥ stage start), tests ≥ floor, asserts ≥ floor, failures = 0, orphans = 0 | 600 s |
-| 7 | `playthrough` | `scripts/autotest.gd` route (`-- --playthrough-check`) | checks ≥ floor (52-check heritage, re-floored after reuse audit), exit 0, no `SCRIPT ERROR:` | 600 s |
+| 7 | `playthrough` | `run_blazium.sh playthrough` route | checks ≥ floor (52-check heritage, re-floored after reuse audit), exit 0, no `SCRIPT ERROR:` | 600 s |
 | 8 | `smoke` | main scene `--headless --quit-after 300`; then `--export-pack "Android"` + `--main-pack … --quit-after 300` (catches preset-excluded files, illegal `res://` writes — 40 §6.1) | both exit 0, logs clean vs allowlist, `.pck` exists + size recorded | 300 s |
 | 9 | `visual` | Xvfb real-renderer capture suite (§5.3) — **milestone/visual mode only** | capture PNGs exist, non-blank (file size + pixel-variance floor), diff vs goldens within tolerance or explicitly reported | 600 s |
 | 10 | `apk` | `--export-debug "Android" build/…apk` — **milestone mode only** (§5.4) | APK exists/fresh, `aapt2 dump badging` package+version match preset, arm64-v8a only, size + sha256 recorded, debug-signed | 900 s |
@@ -338,7 +320,7 @@ QC. Contract:
   inspected by independent QC.
 - Captures prove layout/occlusion/material/animation state under
   software GL. They do **not** prove mobile GPU behaviour, Vulkan
-  (Mobile renderer) output while project is `gl_compatibility`, or [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
+  (Mobile renderer) output while project is `gl_compatibility`, or [locked: gl_compatibility in game/project.godot]
   POCO colour. Report line says so verbatim (§6.2).
 
 ### 5.4 Android debug APK stage (stage 10)
@@ -442,12 +424,14 @@ uses the approved update format (Gate/Chapter bars, Done, Proof
 PASS/FAIL/NOT RUN, Visual, Review, Blocked, Next) — this report is
 the *evidence* under Proof, not a replacement digest.
 
-## 7. Lefthook pre-commit — scope discipline
+## 7. Pre-commit hooks — scope discipline (lefthook NOT INSTALLED)
 
-`[Proposal]` `lefthook.yml` at the **actual repo root** (`[Verify]`
+`[Proposal]` Hook config at the **actual repo root** (`[Verify]`
 §3 — resolve before installing; a hook in a non-repo directory is
-decoration). Installed via `tools/uv-tools/bin/ (NOT INSTALLED locally) lefthook
-install`. Jobs, parallel, staged-files only, check-only:
+decoration). **pre-commit is INSTALLED** (`~/workspace/tools/bin/pre-commit`);
+**lefthook is NOT INSTALLED — the `lefthook.yml` sketch below is a
+HISTORICAL / NOT RUNNABLE proposal only** (job paths corrected to the real
+installed `~/workspace/tools/bin/` tools; do not run lefthook). Jobs, parallel, staged-files only, check-only:
 
 ```yaml
 pre-commit:
@@ -455,22 +439,20 @@ pre-commit:
   jobs:
     - name: gdlint
       glob: "*.gd"
-      run: tools/uv-tools/bin/ (NOT INSTALLED locally) gdlint {staged_files}
+      run: ~/workspace/tools/bin/gdlint {staged_files}
     - name: gdformat-check
       glob: "*.gd"
-      run: tools/uv-tools/bin/ (NOT INSTALLED locally) gdformat --check {staged_files}
-    - name: ruff
-      glob: "*.py"
-      run: tools/uv-tools/bin/ (NOT INSTALLED locally) ruff check {staged_files}
+      run: ~/workspace/tools/bin/gdformat --check {staged_files}
+    # ruff job removed: ruff is NOT INSTALLED locally (no runnable path)
     - name: shellcheck
       glob: "*.sh"
-      run: tools/bin/ (NOT INSTALLED locally) shellcheck {staged_files}
+      run: ~/workspace/tools/bin/shellcheck {staged_files}
     - name: gitleaks-staged
-      run: tools/bin/ (NOT INSTALLED locally) gitleaks git --staged --no-banner
+      run: ~/workspace/tools/bin/gitleaks git --staged --no-banner
 ```
 
 Discipline: total hook budget **< 10 s** on a typical commit; no
-engine invocation, no tests, no import in hooks (that is `verify.sh`
+engine invocation, no tests, no import in hooks (that is proof_ladder.sh
 — hooks that take minutes get bypassed, then protect nothing). No
 `stage_fixed` auto-rewrite in P0: gdformat/ruff fixes are applied by
 the agent as a visible diff, because a hook silently rewriting files
@@ -508,7 +490,7 @@ is a defect in the test or the code, never "rerun until green":
    shared `user://` state, physics-frame assumptions, async without
    bounded await. Headless input-simulation tests are misplaced by
    construction (§4.2) — move to visual/device, don't quarantine.
-4. No retry loops in `verify.sh`. Ever. A retry in the gate converts
+4. No retry loops in proof_ladder.sh/run_blazium.sh. Ever. A retry in the gate converts
    signal into noise at exactly the moment it matters.
 
 **Golden files** (visual PNGs §5.3; save/dialogue/quest data goldens
@@ -546,7 +528,7 @@ presents as engine flakiness.
 38 owns policy; pipeline mechanics:
 
 - **Debug only.** Automation uses the debug keystore (editor-settings
-  default, auto-generated class `[Sourced]`). `verify.sh` must not
+  default, auto-generated class `[Sourced]`). pipeline scripts must not
   read `GODOT_ANDROID_KEYSTORE_RELEASE_*`, must not accept a release
   flag, and stage 10 asserts the signing cert is debug (§5.4).
   Release keystore creation/use = Neonyne-gated ticket under 35/38,
@@ -574,7 +556,7 @@ presents as engine flakiness.
 Interface only — 08 owns performance proof, Neonyne owns the verdict.
 
 ```text
-verify.sh --device [--apk <path>]   # refuses (exit 5) without explicit go recorded in ticket
+proof_ladder.sh --with-apk <out.apk>  # BUILT rung; DEVICE always NOT RUN, needs explicit user go
   0  adb devices            → exactly one authorised device, serial recorded
   1  adb install -r <apk>   → success; package/version read back via dumpsys
   2  adb shell am start -n com.eclipsia.game/<activity>  [Verify activity name]
@@ -629,11 +611,11 @@ Each ticket: maker ≠ QC, QC re-runs the relevant mode.
 
 **P0**
 1. Resolve repo root + `.gitignore` (`build/`, `.godot/`) `[Verify §3]`;
-   record in 37. *Blocks lefthook/gitleaks-staged.*
+   record in 37. *Blocks hook wiring (pre-commit installed; lefthook NOT INSTALLED)/gitleaks-staged.*
 2. Reuse audit of test sets + `asset_validator.py` (keep/adapt/delete;
    fix 2D-era import rules to 41's 3D contract or retire it).
    Output: surviving test list, first floors draft.
-3. `tools/verify.sh` skeleton: stages 0,3,4,6,8 + report (§6.1/6.2),
+3. `game/tools/proof_ladder.sh` skeleton: stages 0,3,4,6,8 + report (§6.1/6.2),
    absorbing `proof_ladder.sh`/`run_blazium.sh` (delete originals in
    same change once parity proven — one gate).
 4. Zero-test/floor guard proof: deliberate wrong `--aw-dir` and
@@ -641,7 +623,7 @@ Each ticket: maker ≠ QC, QC re-runs the relevant mode.
 5. `gdlintrc` + gdformat check-first adoption ticket (whole-tree
    format commit separate from logic) → stage 1 live.
 6. Stage 2 secrets + stage 5 assets wiring (41 validators).
-7. Lefthook config + install proof (staged commit actually triggers;
+7. pre-commit config + install proof (installed: `~/workspace/tools/bin/pre-commit`; lefthook NOT INSTALLED — staged commit actually triggers;
    < 10 s measured).
 
 **P1**
@@ -654,7 +636,7 @@ Each ticket: maker ≠ QC, QC re-runs the relevant mode.
 11. Timing pass: replace `[Proposal]` budgets with measured medians;
     parallelise stage 1 / shard parse stage if budgets breach.
 12. Renderer-flip readiness: when 52's bake-off flips
-    `gl_compatibility`→Mobile, re-baseline goldens + floors in that
+    any renderer change (none planned; gl_compatibility locked), re-baseline goldens + floors in that
     ticket; pipeline change is config, not code (report already
     records renderer).
 
@@ -672,7 +654,7 @@ The gate is code; it gets QC like code (maker ≠ QC):
       secret in a temp file) → each stage FAILs with correct exit
       code; restore → green. A stage never seen red is assumed broken.
 - [ ] Zero-test run exits 4; typo'd flag run exits non-zero (§4.5).
-- [ ] `grep -n export-release tools/verify.sh` → comment only;
+- [ ] `grep -n export-release game/tools/proof_ladder.sh game/tools/run_blazium.sh` → comment only;
       release env vars scrubbed/checked (§10).
 - [ ] Report from a FAIL run and a PASS run both inspected by QC;
       NOT RUN + NOT PROVEN lines present; counts present.
@@ -681,7 +663,7 @@ The gate is code; it gets QC like code (maker ≠ QC):
       ticket template.
 - [ ] Floors file reviewed: floors = first-green counts, quarantine
       empty or ticketed with expiry.
-- [ ] ShellCheck clean on `verify.sh` itself; script has no
+- [ ] ShellCheck clean on proof_ladder.sh/run_blazium.sh; script has no
       `/tmp` evidence paths, no PATH assumptions, no prompts.
 
 ## 15. Checklists
@@ -722,7 +704,7 @@ go → nothing pushed/sent before approval `[Canon]`.
 ## 17. Open decisions
 
 1. `[Verify]` Actual git repo root for the project (§3) — blocks
-   lefthook/gitleaks-staged/clean-room clone source. Owner: integrator
+   hook wiring (pre-commit installed; lefthook NOT INSTALLED)/gitleaks-staged/clean-room clone source. Owner: integrator
    + 37. Needed before P0.1 completes.
 2. `[Verify]` Autowork zero-test exit behaviour + exact JUnit/JSON
    schema on 0.9.149 (floors parse it). P0.4 sabotage run decides.
@@ -775,8 +757,8 @@ Local (read-only, 2026-12-27): `game/tools/proof_ladder.sh`,
 `40-…md` §5–§6, `27-qa-playtest.md`, `41-…md` §8,
 `tools/blazium.md`; `tools/APPS.md` (tool versions/paths).
 
-**NOT RUN:** everything in §5–§11 as a built pipeline — `verify.sh`,
-lefthook config, floors, visual rigs, milestone/device modes do not
+**NOT RUN:** §5–§11 items beyond real scripts (§2) — verify.sh does not exist;
+hook config (pre-commit installed, lefthook NOT INSTALLED), floors, visual rigs, milestone/device modes do not
 exist yet; no stage was executed for this playbook, no APK built, no
 device touched, nothing pushed. Budgets/timeouts/tolerances are
 `[Proposal]` until P0/P1 tickets measure them.

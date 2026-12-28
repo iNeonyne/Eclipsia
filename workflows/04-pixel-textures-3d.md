@@ -1,21 +1,20 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
+> Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28).
 
 ## Purpose
 
-A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — 3D isometric dark-fantasy action RPG, Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Material Maker 1.8), hand-painting (Krita / Blender), licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
+A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — 3D isometric dark-fantasy action RPG, Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Blender nodes + Python/Pillow), hand-painting (Blender texture paint); Material Maker/Krita NOT INSTALLED locally, licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
 
 Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, budgets). Texture resolution is meaningless without the model's UVs and texel density — the two files share one locked standard.
 
-**Starting point already in hand:** existing Sculta/Blender well + stairs with procedural **256 px** pixel textures, Closest interpolation; Material Maker 1.8 + Krita available; free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
+**Starting point already in hand:** existing Sculta/Blender well + stairs with procedural **256 px** pixel textures, Closest interpolation; Installed route: Blender + Python/Pillow + ImageMagick + Unfaker (Material Maker/Krita NOT INSTALLED); free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
 
-> **Working locks (updated 2026-12-28):** **128 px/m town + Nearest-with-mipmaps** (64 px/m superseded); lossless atlases/hero/character/UI/alpha, ASTC HQ only large tiling; camera **ortho ~9 m** (ortho 12 m superseded), pitch −35.264°/yaw 45°. Elyra/NPC sprite **256×384** (128×160 superseded), 8 directions guaranteed / 16 stretch. Track B fake-pixel cleanup = **Unfaker only; Pixel Snapper banned — do not use.**
+> **Working locks (updated 2026-12-28):** **128 px/m town + Nearest-with-mipmaps** (64 px/m superseded); lossless atlases/hero/character/UI/alpha, ASTC only large tiling via engine import (astcenc NOT installed); camera **ortho ~9 m** (ortho 12 m superseded), pitch −35.264°/yaw 45°. Elyra/NPC sprite **256×384** (128×160 superseded), 8 directions guaranteed / 16 stretch. Track B fake-pixel cleanup = **Unfaker only; Pixel Snapper banned — do not use.**
 >
 > Numbers are labelled **Sourced** (from guides/docs in *Sources*) or **Eclipsia starting proposal** (validate in-engine at gameplay zoom, on device, then lock).
 
@@ -25,8 +24,8 @@ Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, b
 
 | Tool | Role | Key settings |
 |---|---|---|
-| Material Maker 1.8 | Procedural tileable materials (stone, wood, roof, plaster, ground); node graphs (`.ptex`), exports baked PNG maps | Export at final pixel size (256 px standard); use pixelize/quantize-style steps + palette ramps, not photographic detail. |
-| Krita | Hand-painting/cleaning pixel textures, palette management, palettize, tiling checks | Pixel-art brush preset, anti-aliasing off, hard edges; scale only by integer multiples with Nearest Neighbour. |
+| Blender nodes + Python/Pillow | Procedural tileable materials (stone, wood, roof, plaster, ground), baked/exported PNG maps. Material Maker NOT INSTALLED — historical mention only. | Export at final pixel size (256 px standard); pixelize/quantize + palette ramps, not photographic detail. |
+| Blender texture paint + Pillow scripts | Hand-painting/cleaning, palette management, palettize, tiling checks. Krita NOT INSTALLED — historical mention only. | Anti-aliasing off, hard edges; scale only by integer multiples with Nearest Neighbour. |
 | Blender | Preview on model, texture paint across seams, UV/checker work | Image Texture **Interpolation: Closest** (Blender manual: "No interpolation (nearest neighbor). Useful for rendering pixel art."). |
 | Godot/Blazium | Final sampling, mipmaps, compression, day/night check | Material `texture_filter` = Nearest or Nearest-with-mipmaps (decision below); verify names in installed Blazium build. |
 | CC0 libraries (e.g. Poly Haven, ambientCG) | Optional source textures to recolour/pixelize | Both publish assets as CC0 per their licence pages (commercial use, no credit required) — still record per-asset source/licence and re-check before shipping. |
@@ -49,7 +48,7 @@ Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, b
 ### Sourced calibration
 
 - Pixel-look project example: **32 px/m** texel density, **16-colour** palette, Nearest filtering; textures dropped 2048 → 128 px, base colour palette-locked. Painted counterpart: 256 px/m, linear filtering. Lesson: density + palette + filter together define the style; changing one changes the game look.
-- Low-poly course: PS1-era textures **64–128 texels** across; worked example at **128 texels/m** ("blocky but clear"); palette of **~32 colours** for a whole game; material **ramps of 3–5 steps**, hue-shifted (shadows toward red/purple/blue, highlights toward yellow); 128×128 RGBA8 = 64 KB (85 KB with mipmaps).
+- Low-poly course: PS1-era textures **64–128 texels** across; worked example at **128 texels/m** ("blocky but clear"); palette of **~32 colours** for a whole game; material **ramps of 3–5 steps**, hue-shifted (shadows toward red/purple/plum, highlights toward yellow); 128×128 RGBA8 = 64 KB (85 KB with mipmaps).
 - Mobile/lightweight painted density 64–128 px/m; standard props 256–512 px/m (painted look — not the pixel target, listed so the difference is explicit).
 - UV margins: 1–2 texels can suffice with Nearest and no mipmaps; mip levels blend 2^k × 2^k blocks, so islands closer than that bleed at distance — margin + painting colour beyond island edges (dilation) prevents wrong-colour bleed. 4–8 px padding is a common rule at 2048 px painted textures.
 
@@ -80,7 +79,7 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 
 **Palette (proposal):** ~32 colours total for Briarford, organised as ramps. Each material gets 3–5 steps (shadow → base → light → highlight), hue-shifted, e.g.:
 
-- Stone (cool grey → warm highlight), plaster (warm off-white ramp), timber/wood (dark red-brown → yellow-brown), roof (dark desaturated red/brown or slate), ground/grass (muted green ramp), dirt/path, metal (dark grey → pale edge), cloth/banner (navy + red accent family), crystal/corruption accents (saturated, reserved for story signals), skin/cloth for characters later (same ramp method).
+- Stone (cool grey → warm highlight), plaster (warm off-white ramp), timber/wood (dark red-brown → yellow-brown), roof (dark desaturated red/brown or slate), ground/grass (muted green ramp), dirt/path, metal (dark grey → pale edge), cloth/banner (purple-black + red accent family), crystal/corruption accents (saturated, reserved for story signals), skin/cloth for characters later (same ramp method).
 - Keep 1–2 saturated accents in the palette *before* locking (banner red, crystal glow) or palette-locking will turn them brown/grey — a documented failure mode.
 - Avoid pure black/white in albedo; leave headroom for engine light/shadow. Dark fantasy ≠ crushed blacks: night readability comes from value separation + warm light accents.
 
@@ -90,47 +89,47 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 
 ### A. Set up the style standard (once)
 
-1. Extract palette from approved reference (existing well/stairs + Briarford concept): sample, reduce to ~32 colours, organise into named ramps. Save as Krita palette + a palette PNG swatch sheet; version it (`briarford_palette_v1`).
+1. Extract palette from approved reference (existing well/stairs + Briarford concept): sample, reduce to ~32 colours, organise into named ramps. Save as a palette PNG swatch sheet + palette JSON; version it (`briarford_palette_v1`).
 2. Lock texel density via the decision test above; write it here/in kit README.
 3. Decide sampling: **Nearest** vs **Nearest-with-mipmaps** (see §Sampling decision). Decide compression: lossless vs VRAM-compressed (see §Import). Record both.
 4. Build a test strip scene: well, stairs, wall segment, house corner, ground tile, character-height reference — every new texture is judged there first.
 
-### B. Procedural route — Material Maker 1.8 (tileable materials)
+### B. Procedural route — Blender nodes + Python/Pillow (tileable materials; Material Maker NOT INSTALLED)
 
 Best for: stone wall, plaster, roof shingles, wood planks, ground, path — surfaces that tile or fill trim strips.
 
-1. Start from a shipped example graph (bricks/wood/etc.) rather than blank; Material Maker graphs are resolution-independent node networks, with filter nodes including pixelize, make-tileable, colorize, blend, normal-map generation.
+1. Start from a parameterised Pillow/Blender-node generator (bricks/wood/etc.) rather than blank; keep the generator script + seed as source.
 2. Build the pattern at large scale logic (courses/planks/shingles sized in *world metres*: e.g. stone course height = texels ÷ density — at 64 px/m [superseded → 128 px/m town] a 0.25 m course = 16 texels), then **pixelize/quantize down to final size** so texels are deliberate squares, not downscaled mush.
 3. Colour only from palette ramps: map pattern value bands to ramp steps (colorize/gradient-map style), hue-shifted shadows/highlights. No continuous photographic gradients in final albedo.
 4. Add breakup sparingly: 1-texel cracks, edge chips, moss/dirt patches in crevices — clustered shapes, not per-texel random noise (noise shimmers under Nearest + camera movement).
 5. Make tileable; test 2×2 / 3×3 tiling for seams and obvious repetition. Vary with a second variant + vertex tint in-engine rather than one huge texture.
 6. Export albedo PNG at final size (256). Export normal/roughness/ORM **only** if a recorded decision says this surface needs them — default pixel look is albedo-only (+ emissive where relevant); strip unused maps so they don't embed in GLBs.
-7. Save the `.ptex` graph as source alongside the PNG; name `tex_briarford_stone_wall_256.png` etc.
+7. Save the generator script + seed as source alongside the PNG; name `tex_briarford_stone_wall_256.png` etc.
 
-### C. Hand-painted route — Krita (unique props, atlas cells, cleanup)
+### C. Hand-painted route — Blender texture paint + Pillow (unique props, atlas cells, cleanup; Krita NOT INSTALLED)
 
 Best for: well/shrine details, signs, banners, atlas cells, fixing procedural output.
 
 1. Canvas at final pixel size (e.g. 256×256 atlas, or the cell size). Pixel grid on; zoom with Nearest Neighbour display scaling so pixels stay square.
 2. Brush: pixel-art preset (hard, 1–2 px), anti-aliasing **off** everywhere (brush, fill, selection, shapes); fill threshold tight, feather 0. Soft brushes/AA create off-palette edge colours.
 3. Paint in value order: base ramp mid-tone fill → shadow shapes → light shapes → 1-texel edge highlights → details (nails, cracks, moss). Think in clusters of texels; single stray texels read as noise at distance.
-4. Palette discipline: pick only from the saved palette; use Krita's **Palettize** filter (maps colours to nearest palette colour, optional dithering) to force stray colours back — then hand-clean dither if it looks noisy. Dithering is a deliberate texture (e.g. dirt transition), not a default.
+4. Palette discipline: pick only from the saved palette; use a Pillow palette-quantize script (maps colours to nearest palette colour, optional dithering) to force stray colours back — then hand-clean dither if it looks noisy. Dithering is a deliberate texture (e.g. dirt transition), not a default.
 5. Tiling check: offset/wrap preview (or duplicate 2×2 on a scratch layer) and fix seams by painting across the wrap.
 6. Atlas work: respect cell margins (proposal ≥4 px at 256) and **dilate** edge colours outward into the margin so mip bleeding pulls the right colour.
-7. Export PNG, no scaling; if a preview upscale is needed, integer multiple (2×/4×) with Nearest Neighbour only. Keep `.kra` source with layers.
+7. Export PNG, no scaling; if a preview upscale is needed, integer multiple (2×/4×) with Nearest Neighbour only. Keep layered source + export script.
 
 ### D. Blender texture paint (across seams, on-model fixes)
 
 1. Image Texture node: texture + **Interpolation: Closest** → Base Color. Roughness ~0.8–1.0, metallic 0 (except metal).
 2. Brush radius 1–2 px, strength 1, falloff constant (hard edge). Paint exact texels in the 2D image editor; paint on the 3D model to fix seam continuity.
 3. **Save the image itself** (Image > Save) — saving the `.blend` alone does not write painted images unless packed. Classic lost-evening pitfall.
-4. Alternatively paint in Krita and reload in Blender after each save to preview on-model.
+4. Alternatively edit the PNG with Pillow/ImageMagick and reload in Blender to preview on-model.
 
 ### E. CC0 recolour route (licence-checked)
 
 1. Choose source (Poly Haven / ambientCG publish CC0 assets; commercial use allowed, credit not required per their licence pages). **Verify the individual asset's licence on its page at download time** — "free" sites mix licences, and site logos/renders/text are not necessarily CC0.
 2. Record in the asset log: asset name, source URL, licence, date checked, modifications. No log entry = not shippable.
-3. Transform to Eclipsia style — never ship raw photo texture: crop/resize to tile, reduce to final pixel size, palettize to Briarford ramps (Krita Palettize / Material Maker colorize), repaint details, check tiling. The result must match texel density + palette of procedural/hand-painted pieces.
+3. Transform to Eclipsia style — never ship raw photo texture: crop/resize to tile, reduce to final pixel size, palettize to Briarford ramps (Pillow quantize script), repaint details, check tiling. The result must match texel density + palette of procedural/hand-painted pieces.
 4. If it still looks photographic next to the well/stairs, reject it. Style match beats convenience.
 
 ### F. Apply, import, verify (Blazium)
@@ -191,7 +190,7 @@ Related import decisions:
 ### Style-standard lock checklist (once)
 
 - [ ] Density decision test done (32/64/128) and locked value recorded
-- [ ] Palette v1 saved (Krita palette + swatch PNG), accents included
+- [ ] Palette v1 saved (palette JSON + swatch PNG), accents included
 - [ ] Sampling decision (Nearest vs Nearest+mipmaps) + compression per class recorded
 - [ ] Test strip scene built; well/stairs conform to the locked standard (or updated to it)
 
@@ -199,7 +198,7 @@ Related import decisions:
 
 ## Pitfalls
 
-- **One Linear step ruins crispness.** Blender Closest but engine Linear (or Krita bilinear scale, or JPEG export) = blurry texels. Audit the whole chain.
+- **One Linear step ruins crispness.** Blender Closest but engine Linear (or bilinear scale, or JPEG export) = blurry texels. Audit the whole chain.
 - **Density drift.** Unique 256 on a small prop + 256 stretched over a house = mismatched texels. Density is locked; texture *size* follows surface area.
 - **Downscale mush.** Shrinking a detailed/photo texture with smooth filtering, then calling it pixel art. Pixelize/quantize to palette + hand-clean clusters.
 - **Off-palette colours.** Soft brushes, AA selections, gradient tools, JPEG, and compression artifacts all invent colours. Hard tools + Palettize + colour-count check.
@@ -216,7 +215,7 @@ Related import decisions:
 
 ## Eclipsia notes
 
-- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, navy/red banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
+- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, charcoal-black/gold banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
 - **Well + stairs are the texture reference** (256 px procedural, Closest). Every new material is approved next to them; if the locked density/palette changes, update them too — no legacy exceptions.
 - **Day/night is a texture test, not just lighting:** check albedo value separation under both; emissive windows/lamps carry night readability; avoid albedo so dark that night turns Briarford into silhouettes, or so bright that day washes out.
 - **Mobile:** tiny textures are a performance gift — keep them tiny, share atlases/materials, instance repeats (file 03). Spend budget on variants and dressing, not resolution.
@@ -264,9 +263,9 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
    stronger silhouette/value, not denser texels.
 3. **Limited palette, strong values** (30 owns law): 3–5-step hue-shifted
    ramps, muted ground, saturation reserved for Elyra/crystal/corruption/
-   interactable/danger. Shadows shift hue (blue/plum/teal), never just to black.
+   interactable/danger. Shadows shift hue (plum/plum/teal), never just to black.
    Colour law holds: white crystal/sanctuary only, purple corruption + Elyra
-   scarf/lining, red danger/gems, navy heraldry; no corruption in Briarford plaza.
+   scarf/lining, red danger/gems, charcoal-black heraldry; no corruption in Briarford plaza.
 4. **Modern but simple lighting** (24 owns placement): one shadowed directional,
    coloured ambient/hemisphere, baked/vertex AO + contact shadow under actors,
    few dynamic points. No glossy PBR, fine normal maps, or soft shadow blur
@@ -424,12 +423,12 @@ the oversampled image as the sprite.
 
 | Tier | Cell (px) | Body height | Use |
 |---|---:|---:|---|
-| Elyra / named hero | 128×160 [superseded → 256×384] | 112–126 px | 8-dir, rig + frame accents |
-| Named NPC / enemy | 96×128 | 96–112 px | 8-dir hero-adjacent, 4-dir townsfolk |
-| Background NPC | 64×96 | 72–88 px | 4-dir, baked atlas |
-| Child | 64×96 | 64–80 px | proper child proportions, never shrunk adult |
-| Boss / large enemy | 192×256 | 160–224 px | fewer dirs/frames, silhouette-led |
-| Dialogue bust | separate, larger | — | portrait system (67), not gameplay grid |
+| Elyra / named hero | 256×384 LOCKED | drawn height per 31 | 8-dir guaranteed / 16 stretch, rig + frame accents |
+| Named NPC / enemy | 256×384 LOCKED (same canvas family) | drawn height per 31/61 | 8-dir guaranteed / 16 stretch |
+| Background NPC | 256×384 canvas, drawn smaller inside it | per 31 | 8-dir; fewer states, baked atlas |
+| Child | 256×384 canvas, child proportions drawn inside it | per 31 | proper child proportions, never shrunk adult |
+| Boss / large enemy | 256×384 canvas (exception only via 61) | drawn large inside canvas | silhouette-led |
+| Dialogue bust | separate 2D portrait | — | 2D portrait system (67), not gameplay grid |
 
 - Head share [Proposal]: Elyra ~4–4.5 heads at gameplay size (head
   ~28–32 px) — concept proportions compressed for face/hair read;
@@ -453,9 +452,9 @@ the oversampled image as the sprite.
   earn a palette slot [Sourced].
 - **Palette:** shared cast palette under 30's colour law (white crystal/
   sanctuary, purple scarf/lining + corruption, red eyes/gems/danger,
-  navy heraldry); per-character 24–40 colours incl. outline [Proposal,
+  charcoal-black heraldry); per-character 24–40 colours incl. outline [Proposal,
   scaled from sourced 16@64² guidance]; 3–5-step hue-shifted ramps per
-  material, saturation peaking mid-ramp, shadows toward violet/blue,
+  material, saturation peaking mid-ramp, shadows toward violet/plum,
   highlights toward warm key light; step lightness perceptually, not
   by HSB brightness [Sourced]. Elyra ramps: hair (lavender-grey shadow →
   white highlight, broken band), skin, void-black cloak (lifted blacks,
@@ -497,16 +496,14 @@ the oversampled image as the sprite.
   hair); frame accents for attacks/ultimates where poses must snap.
   Frame economy [Sourced ranges]: idle 4–6, walk 8, run 8, dash 4–6,
   attack 4–8 at 8–15 fps feel; fewer well-timed keys beat many weak
-  in-betweens. Onion-skin + tags in Pixelorama/LibreSprite (NOT INSTALLED locally; historical 2026-12-28 claim), palette-indexed files, atlas via rectpack/Importality (also NOT INSTALLED locally)
+  in-betweens. Onion-skin/tags via Pillow preview scripts (LibreSprite NOT INSTALLED locally), palette-indexed files, atlas via `tools/bin` spritepacker
   pipeline (22) — lossless, Nearest, alpha-scissor in engine.
 - Turn read: sector hysteresis + lean/cloak lag hide direction pops
   (05 §16D); held crossfades ghost — rejected.
 
 ### Gates PX7–PX11 — all NOT RUN
 
-- **PX7** Size A/B: Elyra at ortho 12 / 9.5 / 8.5 m in Briarford plaza
-  + combat pocket, phone-size capture, telegraph/town read — lock
-  screen-height % with Neonyne verdict.
+- **PX7** Size proof at LOCKED ortho ~9 m in Briarford plaza + combat pocket, phone-size capture, RED telegraph/town read — screen-height % recorded, user verdict.
 - **PX8** Line-up: Elyra/Nia/Maren/Alba/enemy/boss cells at true scale
   vs house/well/tree — one grid, value separation, greyscale pass.
 - **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
@@ -860,12 +857,12 @@ SpriteIlluminator is paid — excluded by the free-tools rule.
 
 Pipeline [Proposal]:
 
-1. **Material ID pass** (Krita/Pixelorama/LibreSprite, palette-
+1. **Material ID pass** (Python/Pillow layer scripts — Krita/LibreSprite NOT INSTALLED — palette-
    indexed): flat ID colours per material — hair, skin, cloak,
    scarf, ceramic, gold, gem, crystal, boot. Every mask channel is
    derived from ID + hand paint, so spec/emissive stay consistent
    across directions/frames.
-2. **Height pass** (Krita layers, greyscale): three summed layers —
+2. **Height pass** (scripted layers, greyscale): three summed layers —
    (a) *body volume*: silhouette distance-transform bevel (scripted,
    PIL/numpy) capped so cloak interior stays near-flat, hair mass
    and torso round over; (b) *material relief*: hair strand bands,
@@ -873,7 +870,7 @@ Pipeline [Proposal]:
    broad (≥4 px features at 256 cell), never 1-px detail;
    (c) *edge falloff*: height → 0 at silhouette so normals return
    to neutral at the selout instead of a hard rim cliff.
-3. **Height → normal**: Krita Filter > Edge Detection > Height to
+3. **Height → normal**: Krita Filter > Edge Detection > Height to (NOT INSTALLED locally — historical/research mention only)
    Normal Map, or GIMP Filters > Generic > Normal Map (Scale,
    Flip X/Y controls [Sourced]), or the studio's own Sobel script
    (deterministic, batchable, versioned — preferred for agents).
@@ -932,18 +929,18 @@ Shader sketch (contract, not shipped code):
 
 ```glsl
 shader_type spatial;
-render_mode cull_disabled, depth_draw_opaque; // alpha scissor via ALPHA + threshold uniform/discard
+render_mode cull_disabled, depth_draw_opaque;
 uniform sampler2D albedo_tex : source_color, filter_nearest_mipmap;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
-uniform sampler2D mask_tex : filter_linear_mipmap; // linear data
-uniform float normal_depth = 0.35;      // clamped: 0.25–0.45 hero
-uniform float light_floor = 0.35;       // preset: emissive-to-lit floor
-uniform float light_ceiling = 1.15;     // preset
-uniform float wrap = 0.5;               // wrap diffuse amount
+uniform sampler2D mask_tex : filter_linear_mipmap;
+uniform float normal_depth = 0.35;
+uniform float light_floor = 0.35;
+uniform float light_ceiling = 1.15;
+uniform float wrap = 0.5;
 uniform vec3 shadow_tint : source_color;
 uniform float spec_scale = 1.0;
 uniform float rim_strength = 0.35;
-uniform float emissive_scale = 1.0;     // night factor from 24
+uniform float emissive_scale = 1.0;
 uniform vec3 zone_tint : source_color = vec3(1.0);
 
 void fragment() {
@@ -958,17 +955,17 @@ void fragment() {
     AO = mask.b;
     AO_LIGHT_AFFECT = 0.2;
     EMISSION = alb.rgb * mask.g * emissive_scale
-             + alb.rgb * light_floor; // readability floor, preset-tuned
-    RIM = mask.a * rim_strength;      // verify vs manual rim in light()
+             + alb.rgb * light_floor;
+    RIM = mask.a * rim_strength;
 }
 void light() {
     float ndl = dot(NORMAL, LIGHT);
     float wrapped = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
-    float band = floor(wrapped * 4.0) / 4.0; // 3–5 bands, posterise light only
+    float band = floor(wrapped * 4.0) / 4.0;
     vec3 col = mix(shadow_tint, vec3(1.0), band);
     DIFFUSE_LIGHT += col * LIGHT_COLOR * ATTENUATION / PI;
-    // specular + rim terms added here, scaled by mask via varyings;
-    // final multiplier clamped floor..ceiling per preset in review build
+
+
 }
 ```
 
@@ -1004,13 +1001,13 @@ both files, versioned together.
 
 | Preset | Floor | Ceiling | Normal depth | Wrap | Spec | Rim | Emissive | Shadow tint |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Briarford day | 0.35 | 1.10 | 0.35 | 0.5 | 0.7 | 0.30 warm | 0.4 | Cool blue-plum |
+| Briarford day | 0.35 | 1.10 | 0.35 | 0.5 | 0.7 | 0.30 warm | 0.4 | Cool plum |
 | Briarford dusk | 0.30 | 1.15 | 0.40 | 0.6 | 0.9 | 0.55 amber | 0.8 | Violet |
 | Interior / lamp | 0.22 | 1.20 | 0.45 | 0.4 | 1.0 | 0.40 warm | 0.7 | Warm brown-plum |
-| Cave / dark | 0.18 | 1.10 | 0.45 | 0.35 | 1.0 | 0.35 cool | 1.0 | Blue-black, lifted |
+| Cave / dark | 0.18 | 1.10 | 0.45 | 0.35 | 1.0 | 0.35 cool | 1.0 | purple-black, lifted |
 | Sanctuary | 0.45 | 1.05 | 0.25 | 0.7 | 0.6 | 0.45 white-gold | 0.9 | Pale gold-grey |
 | Corruption arena | 0.25 | 1.15 | 0.40 | 0.45 | 0.9 | 0.50 pale (never purple on Elyra) | 1.0 | Deep plum |
-| Night street | 0.20 | 1.10 | 0.40 | 0.5 | 1.0 | 0.45 moon-cool + lamp warm | 1.0 | Blue-plum |
+| Night street | 0.20 | 1.10 | 0.40 | 0.5 | 1.0 | 0.45 moon-cool + lamp warm | 1.0 | Plum-plum |
 
 Transition rule: presets lerp with zone/time (24 owns clock);
 sprite multipliers never snap at a doorway — doorway A/B capture is
@@ -1070,7 +1067,7 @@ full stack on de-lit albedo / auto-generated (Laigter raw) control.
 - **SL7** Cast tiers: named NPC half-mask + townsfolk no-normal
   beside Elyra — one light language, no tier looks pasted.
 - **SL8** Device: POCO X6 Pro 5G FPS/thermal/memory with map set +
-  town at ortho 9, Mobile + Compatibility; desktop/Xvfb is not
+  town at ortho 9, gl_compatibility; desktop/Xvfb is not
   device proof (52 thresholds).
 
 
@@ -1085,9 +1082,9 @@ Full URLs as returned by web search/open during research (2026-12-27). General g
 - Godot BaseMaterial3D texture filter modes (Nearest vs Nearest-with-mipmaps behaviour): https://docs.godotengine.org/en/4.1/classes/class_basematerial3d.html
 - Godot StandardMaterial3D / ORM material parameters: https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
 - Godot importing 3D scenes (glTF recommended): https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_scenes.html
-- Material Maker 1.8 overview (node graphs, pixelize/make-tileable filters, export maps): https://www.claudepluginhub.com/skills/jasonmello-pixelstrata/material-maker
-- Krita pixel-art settings (hard brush, AA off, palette size, Nearest Neighbour upscale): https://skillmd.com/skills/kevinzhow/rungic-krita-pixel-art
-- Krita Palettize filter (nearest palette colour, optional dithering): https://docs.krita.org/it/_sources/reference_manual/filters/map.rst.txt
+- Material Maker 1.8 overview (node graphs, pixelize/make-tileable filters, export maps): https://www.claudepluginhub.com/skills/jasonmello-pixelstrata/material-maker (NOT INSTALLED locally — historical/research mention only)
+- Krita pixel-art settings (hard brush, AA off, palette size, Nearest Neighbour upscale): https://skillmd.com/skills/kevinzhow/rungic-krita-pixel-art (NOT INSTALLED locally — historical/research mention only)
+- Krita Palettize filter (nearest palette colour, optional dithering): https://docs.krita.org/it/_sources/reference_manual/filters/map.rst.txt (NOT INSTALLED locally — historical/research mention only)
 - CC0 sources for Godot (Poly Haven / ambientCG CC0, commercial use): https://godotlearning.com/blog/free-godot-assets-cc0
 - Stylized/hand-painted texture layers, value ranges, roughness separation: https://docs.mint.gg/guides/stylized-hand-painted-3d-textures-and-pbr-material-workflow-guide
 - Texel-density targets by asset tier (painted/mobile calibration): https://github.com/roble3/cc-blender-skill/blob/HEAD/knowledge/06-uv-texturing/00-overview.md
@@ -1115,4 +1112,4 @@ Full URLs as returned by web search/open during research (2026-12-27). General g
 
 - Environment-fit research 2026-12-28 (HD-2D cohesion): Octopath II bigger world/resolution+proportion together https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style · Triangle Strategy accurate/deformed HD-2D https://nintendoeverything.com/triangle-strategy-devs-on-how-the-game-uses-accurate-hd-2d/ · Octopath pixel textures/world UV/tiers (4Gamer tech talk) https://business.4gamer.net/article/1810/18101801/ · Live A Live pixel-wrapped 3D + emissive ratio/blob https://www.polygon.com/23278977/live-a-live-hd-2d-remake-square-enix-jrpg and https://gamemakers.jp/article/2023_02_21_30973/ · DQIII non-pixel background + miniature garden density https://www.siliconera.com/interview-preparing-a-hd-and-2d-dragon-quest-iii-remake/ and https://www.cnet.com/tech/gaming/dragon-quest-1-2-hd-2d-remake-a-miniature-garden-style-for-a-classic-rpg/ · Star Ocean R sprites standing out/shadow balance https://www.pockettactics.com/star-ocean-the-second-story-r/interview · Eastward layered assets + hand-painted bump https://www.gamedeveloper.com/art/eastward-s-creators-share-insights-on-making-pixel-art-adventures · texel-density ratio guidance https://appliedmanifold.com/learn/texel-density/ · Godot SpriteBase3D shaded/billboard-shadow https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html · Godot renderer fog/DOF/decals https://docs.godotengine.org/en/latest/tutorials/rendering/renderers.html
 
-- Sprite lighting maps 2026-12-28: HD-2D normal/specular on sprites, cast shadows, per-map tuning https://forge.solivan.dev/nightconcept/starways/raw/commit/1aed48ceeb65a51b06a06dcfdd00b1044c07b8bb/docs/research/hd2d-look.md · flat-sheets-of-paper problem https://pcnmobile.com/hd-2d-explained-pixel-sprites-in-cinematic-3d-worlds/ · Eastward hand-painted bump per asset https://www.gamedeveloper.com/art/eastward-s-creators-share-insights-on-making-pixel-art-adventures · Godot 2D normal/specular maps, CanvasTexture, Laigter tip https://docs.godotengine.org/en/4.6/tutorials/2d/2d_lights_and_shadows.html · GDQuest 2D normal-map lighting https://www.gdquest.com/tutorial/godot/2d/lighting-with-normal-maps/ · SpriteBase3D shaded/alpha-cut/billboard-shadow note https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html · spatial shader NORMAL_MAP/NORMAL_MAP_DEPTH/RIM/AO built-ins, diffuse_lambert_wrap https://docs.godotengine.org/en/4.1/tutorials/shaders/shader_reference/spatial_shader.html · import normal RGTC, invert-Y, mipmaps +33%, ASTC/ETC2 https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_images.html and https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html · Laigter GPL-3.0, normal/specular/occlusion, paid builds vs free source https://www.linuxlinks.com/laigter-generate-lighting-maps-2d-game-artwork/ and https://gridwright.dev/blog/best-2d-normal-map-generators/ · brightness-guess generator failure on drawn sprites https://www.sprite-ai.art/blog/normal-map-generators-compared · GIMP height-to-normal filter https://docs.gimp.org/nl/gimp-filter-normal-map.html
+- Sprite lighting maps 2026-12-28: HD-2D normal/specular on sprites, cast shadows, per-map tuning https://forge.solivan.dev/nightconcept/starways/raw/commit/1aed48ceeb65a51b06a06dcfdd00b1044c07b8bb/docs/research/hd2d-look.md · flat-sheets-of-paper problem https://pcnmobile.com/hd-2d-explained-pixel-sprites-in-cinematic-3d-worlds/ · Eastward hand-painted bump per asset https://www.gamedeveloper.com/art/eastward-s-creators-share-insights-on-making-pixel-art-adventures · Godot 2D normal/specular maps, CanvasTexture, Laigter tip https://docs.godotengine.org/en/4.6/tutorials/2d/2d_lights_and_shadows.html · GDQuest 2D normal-map lighting https://www.gdquest.com/tutorial/godot/2d/lighting-with-normal-maps/ · SpriteBase3D shaded/alpha-cut/billboard-shadow note https://docs.godotengine.org/en/stable/classes/class_spritebase3d.html · spatial shader NORMAL_MAP/NORMAL_MAP_DEPTH/RIM/AO built-ins, diffuse_lambert_wrap https://docs.godotengine.org/en/4.1/tutorials/shaders/shader_reference/spatial_shader.html · import normal RGTC, invert-Y, mipmaps +33%, ASTC/ETC2 https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_images.html and https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html · Laigter GPL-3.0, normal/specular/occlusion, paid builds vs free source https://www.linuxlinks.com/laigter-generate-lighting-maps-2d-game-artwork/ and https://gridwright.dev/blog/best-2d-normal-map-generators/ · brightness-guess generator failure on drawn sprites https://www.sprite-ai.art/blog/normal-map-generators-compared · GIMP height-to-normal filter https://docs.gimp.org/nl/gimp-filter-normal-map.html (NOT INSTALLED locally — historical/research mention only)

@@ -1,35 +1,12 @@
-# 14 — Team Making: Structure, Roles, RACI, Scaling
+# Role 14 — Team Making + Leading: Structure, Roles, RACI, Capacity, Scaling (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 62, 66, 68, 74, 84, 88, 98, 104, 112, 114.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence/tool status: BOUNDARIES.
 
 > How to *build* the Eclipsia studio team: which roles exist, who owns what,
 > how a new role/agent is "hired" (defined, briefed, trialled, evaluated),
 > and how the team scales without collapsing into coordination overhead.
-> Companion file: `15-team-leading.md` (how to run the team day to day).
+> Team leading (ex-role 15) is merged into this file (§Leading).
 >
 > Eclipsia context: Neonyne is the director (creative/identity/publish
 > authority, directs from mobile, does not code). The coordinator (main
@@ -102,7 +79,7 @@ Rules:
   note for later. The coordinator's first job each cycle is a coverage check.
 - One agent may hold two functions only if the conflict is named
   (e.g. maker + own QC is a forbidden combination for code/proof claims;
-  see §8). Art is the current exception: per master ruling 5, candidate
+  see §8). Art is the current exception: per studio ruling 5, candidate
   art passing maker quality/consistency/cut/fringe checks is
   production-usable without independent art QC, and Neonyne's look verdict
   can still reject/reopen any asset.
@@ -538,6 +515,105 @@ sender anything. If they must ask, the handoff — not the receiver — failed.
 - **Adding agents to late coupled work** — Brooks' law with tokens [15].
 
 ---
+
+
+## Leading the team (merged from role 15, 2026-12-28)
+
+Role 15 is merged into this role; this section carries its unique
+content. RACI/capacity truth stays §6–§7 above — leading applies it,
+never forks it. Roles 01/16 point here.
+
+### Who leads what
+Neonyne (director): vision, identity, gates, taste verdicts — decides
+the few big things, delegates the rest openly. Coordinator
+(producer/integrator): tickets, sequencing, integration, one digest —
+servant-leader to leads, hard-nosed about proof/scope. Leads: craft
+domain + specialists, player-coach (standard, briefs, review,
+unblock). Independent QC: verdict on work they did not make,
+evidence-only, no diplomacy discount (code/proof; art has no art-QC
+gate — Neonyne look verdict).
+
+### Situational leadership (per task, not per agent)
+Instruct (new/risky/canon-adjacent: exact spec/files/checklist, small
+ticket, tight review) → coach (proven once: goal+constraints+examples)
+→ involve (proven specialist: method free within spec) → delegate
+(standing role+rubric+gate: outcome+definition of done, digest only).
+Delegating unproven work and instructing proven work forever are both
+leadership failures; the same function can be delegated for props and
+instructed for Elyra's identity.
+
+### Five dynamics (Project Aristotle, agent translation)
+1. Psychological safety → honest reporting: FAIL/BLOCKED/NOT RUN/
+   "the brief was wrong" without penalty; thank the messenger, fix
+   the system, never shoot the verdict. 2. Dependability → tickets
+   finish with evidence or escalate with a named blocker/owner.
+3. Structure & clarity → RACI + briefs + definition of done (§5–§6);
+   ambiguity is a leadership defect. 4. Meaning → briefs name the
+   pillar/chapter/player moment served, not just files. 5. Impact →
+   digest leads with the playable difference + proof. Target: high
+   safety + high standards.
+
+### Director–coordinator contract
+Neonyne: direction, ideas, identity/taste verdicts, gate go/no-go.
+Coordinator converts to roadmap/tickets; reports Gate 1A + Chapter 1
+progress, Done, Proof (PASS/FAIL/NOT RUN), Visual, Review, Blocked,
+Next with ETA. Big decisions asked one by one, plain words, options +
+"you decide" route; small details decided by the studio and reported.
+Stop/hold/wrap-up stops work at once; resume needs explicit go; latest
+direction supersedes earlier on the same point — name the change.
+Screenshots only on ask (real renderer only); internal capture still
+mandatory. Never ask Neonyne to do dev steps, control agents, or judge
+internal checks as readiness; chapter-ready = gate + playthrough +
+device proof only.
+
+### Cadence (five session types, as written artefacts)
+Daily coordination (blockers only, ≤15-min equivalent, feature-based)
+→ unblocked owners; planning/refinement (against studio roadmap) →
+ordered tickets + acceptance; review/playtest (non-makers inspect the
+build) → evidence, feedback ≠ commitments; retrospective → 1–3 owned
+experiments; decision session → decision record (options, decider =
+RACI A, rationale, rejected). Every artefact: one purpose, named
+owner, build/board attached, ending artefact — else status theatre.
+Commit to less than capacity; leave slack for review/integration.
+
+### Feedback (SBI) and conflict
+Feedback = Situation–Behaviour–Impact + agreed next action, about the
+artefact, with evidence attached; separate feedback from commitments
+in reviews. Process conflict (how/who/when): resolve with RACI +
+coordinator. Product conflict: RACI A decides; dissent recorded in
+the decision record, then everyone executes the decision. Every
+consequential decision: date, decider (RACI A), decision, rationale,
+rejected options — stored where future agents will read it.
+
+### Motivation, pace, crunch
+Neonyne's motivation is protected by one digest, batched decisions,
+and never making the director manage agents. Agent "motivation" =
+clear briefs, fast honest feedback, visible impact in the digest.
+Pace is set by acceptance + proof capacity, not spawn capacity; if
+review/integration queue grows, freeze spawning and fix briefs.
+Crunch (surge toward 64) only on Neonyne's ask, with QC+integrator
+capacity staffed first (§7); sustained crunch that lowers acceptance
+rate is a scope problem — cut scope, don't add agents.
+
+### Leading one cycle (checklist)
+- [ ] Cycle goal is a player-visible sentence; tickets map to RACI rows
+- [ ] Briefs: outcome, scope/files, interfaces, definition of done, gate
+- [ ] QC/integrator capacity reserved before makers land
+- [ ] Blockers surfaced same cycle; decisions recorded with decider
+- [ ] Review by non-makers; feedback separated from commitments
+- [ ] Digest: playable difference first, PASS/FAIL/NOT RUN honest
+- [ ] Retro: 1–3 owned experiments; role cards/RACI updated if reality moved
+
+Gates: RACI gate (one A, named R, Cs ≤5), scaling gate (acceptance/
+rework stable as count rises), honesty gate (bad news travels fast).
+Anti-patterns: status theatre, RACI theatre, feedback as taste
+without evidence, punishing FAIL reports, delegating unproven work,
+coordinator as bottleneck for every pixel. Sources carried from
+role 15: Hersey/Blanchard situational leadership; Google Project
+Aristotle; cadence/feedback/conflict literature — full list in git
+history of the deleted ex-role-15 file (merged into this role
+2026-12-28).
+
 
 ## 13. Sources
 

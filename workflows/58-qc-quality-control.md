@@ -1,12 +1,10 @@
 # 58 — QC: Quality Control (Independent Inspection + Acceptance Gates)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 58 — QC: Quality Control (Independent Inspection + Acceptance Gates). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
+**Gate ownership:** owner = 58 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (QC theory/inspection science ·
 game-industry QC practice · automated + agent/AI + visual/asset QC),
 synthesised by one writer. Direction: Eclipsia is a **3D isometric,
@@ -15,7 +13,7 @@ locks 2026-12-27), Blazium 0.9.149 (Godot 4.8 line), agent studio — AI
 agents make code/art/models, **makers never self-QC substantial work**,
 verdicts are **PASS / FAIL / NOT RUN / BLOCKED**, Neonyne gates
 publish/identity/device/listening. Canon/master directive win on conflict.
-Excluded, never researched here: localization, accessibility, marketing,
+Accessibility IN SCOPE (2026-12-28 lock); see header.
 monetization.
 
 **Labels:** `[Sourced]` supported by a cited source in §19 ·

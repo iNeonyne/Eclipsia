@@ -1,36 +1,10 @@
 # 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric,
-> pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
-> Blazium 0.9.149 / Godot + GDScript, navy/gold UI, Chapter 1 (Briarford)
-> first. Researched 2026-12-27 in three parallel tracks (design
-> craft/semantics/reference games · production pipeline · mobile
-> sizing/testing/app-icon), synthesised by one writer.
-> **Authority:** Neonyne's latest direction and canon/story truth win over
-> this file. Identity choices (icon-set direction, launcher mark) are
-> Neonyne gates; routine icon final status is maker checks + look verdict,
-> no independent art-QC gate (Neonyne, 2026-12-27).
-> **Labels:** **[L]** locked canon/brief · **[S]** sourced (URL in §13) ·
-> **[P]** Eclipsia proposal to prove in HUD captures + device playtest,
-> never quoted as proven fact · **[Verify]** Godot docs may differ in
-> Blazium 0.9.149 — test in the actual build.
->
-> **Boundaries.** `16-ui-ux.md` §8 owns the short icon rules inside the
-> HUD system (grid, silhouette/meaning tests, states, naming); this file
-> is the deep craft + production layer under it and does not re-decide HUD
-> layout, glance tiers or touch geometry (`16`, `29`). Skill *identity*
-> (what the nine skills + ultimates are) belongs to `49`/`07`; this file
-> owns how they are drawn so they can be told apart. Art-direction colour
-> law is `30`; asset import validation is `41`; release/store process is
-> `35`. Out of scope: localization, accessibility programme, marketing,
-> monetization (Neonyne exclusions, 2026-12-27) — readability/contrast
-> appear only as icon craft.
-
+**Gate ownership:** owner = 51 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 ## 1. Verdict and current state
@@ -42,8 +16,7 @@ colour, glow, particles, runes or scenery, it is a small illustration,
 not an icon, and it will fail at HUD size under a thumb.
 
 **Production verdict [P]: hybrid vector-master → raster-runtime.**
-Inkscape SVG masters for glyphs/frames → controlled PNG export →
-optional Krita facet/pixel detail → oxipng → padded atlas →
+Pillow/ImageMagick PNG masters (Inkscape/Krita NOT installed) → oxipng → padded atlas →
 `AtlasTexture` → one shared slot/frame/state system in Blazium. Not an
 icon font as the main system; not runtime SVG for detailed icons; not
 pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
@@ -54,7 +27,7 @@ pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
   procedural (`make_ui.py`), status candidate/usable, plus emissive
   variants for a subset; atlas `ui_atlas0.png` (spright, padding 2).
 - Import: Lossless, mipmaps **off**, Fix Alpha Border on.
-- Spot check: `icon_dual_blades.png` is thin pale linework — on a navy
+- Spot check: `icon_dual_blades.png` is thin pale linework — on a dark `#14101C`
   disc it may read, on light/bright backgrounds it nearly vanishes.
   That is exactly the failure §5/§11 tests exist to catch; the set
   needs the §11 audit before more icons are mass-produced in this style.
@@ -188,7 +161,7 @@ sharp — if everything is a shard, "shard" identifies nothing. Reserve
 the pure white shard for Elyra/sanctuary/ultimate identity **[L colour
 law, `30`]**.
 
-Colour roles **[L/P]**: navy = field/negative space · gold = interface
+Colour roles **[L/P]**: dark `#14101C` = field/negative space · gold = interface
 structure/order (not simultaneously rarity+currency+quest+buff+ready
 without shape differences) · **white crystal reserved** Elyra/sanctuary/
 ultimate, never generic highlight/heal/rarity · **purple = corruption
@@ -200,9 +173,9 @@ shape-first; Eclipsia's restricted palette means redundancy comes from
 silhouette + slot position + animation + sound + label, not a colour
 per form (contrast CrossCode/Genshin element colour-coding, §12).
 
-**Value structure [P]:** three roles only — navy field/counter, gold
+**Value structure [P]:** three roles only — dark `#14101C` field/counter, gold
 structure, one bright focal fill. Outline-only for system/inactive;
-filled silhouette + one navy counter for combat/status/danger (survives
+filled silhouette + one dark `#14101C` counter for combat/status/danger (survives
 reduction better than detailed outline). Glow is a state cue, never
 identity: cooldown dimming, sunlight or bright background must not
 erase the glyph. Stroke terminals/joins/corner treatment set-wide:
@@ -266,7 +239,7 @@ at 16×16 some lines are removed entirely **[S]**.
 | 72–96dp+ | Unlock/codex detail | Extra facet only if removal leaves same silhouette |
 
 No identity-bearing line or gap thinner than standard stroke at final
-size; ≤3 value groups; ≤1 hue accent beyond navy/gold normally.
+size; ≤3 value groups; ≤1 hue accent beyond dark `#14101C`/gold normally.
 Authoring huge invites false detail — judge at ship size, set together:
 the costly failure is two icons players cannot tell apart **[S
 secondary]**.
@@ -278,8 +251,8 @@ Pixel-textured 3D world does not force low-res pixel icons.
 | Route | Strengths | Risks |
 |---|---|---|
 | Vector/smooth | Legible all densities; consistent large set; recolour/state easy | Too clean/generic; thin strokes vanish; gradients muddy |
-| Pixel | Echoes world texture; strong native-size silhouette; palette unity | Integer-scale only; 24–32px detail starved; rotation/pulse uneven; Krita-only production needs strict templates (LibreSprite deleted) |
-| **Hybrid [P]** | Vector silhouette + flat/faceted colour + carved edge + limited Krita pixel/facet highlight; frame carries fantasy identity | Needs discipline so detail layer never becomes identity |
+| Pixel | Echoes world texture; strong native-size silhouette; palette unity | Integer-scale only; 24–32px detail starved; rotation/pulse uneven; Pillow-scripted production needs strict templates (LibreSprite NOT installed) |
+| **Hybrid [P]** | Vector silhouette + flat/faceted colour + carved edge + limited Pillow pixel/facet highlight; frame carries fantasy identity | Needs discipline so detail layer never becomes identity |
 
 ### 6.1–6.3 Proof before mass production [P]
 
@@ -294,25 +267,20 @@ is a Neonyne identity gate before the full set is produced.
 
 ## 7. Production pipeline
 
-### 7.1 Masters (Inkscape) [S/P]
+### 7.1 Masters (installed tools only)
 
-Inkscape native format is SVG; CLI exports PNG with explicit size/area/
-object-ID, plain SVG, text-to-path **[S]**. One icon per SVG master
-(128-unit skill/item/status, 64-unit HUD/system, 256 only large
-emblems); named layers guide/silhouette/base/detail/highlight/outline/
-effects; shared palette swatches; silhouette approved small before
-detail. Editable master kept; delivery copy converts text (and usually
-strokes) to paths. Avoid live text, complex filters/blur/shadows,
-external images, CSS-dependent styling, untested masks/clips, many-stop
-gradients at small size. Flat shapes + deliberate highlight/shadow
-shapes survive downscale; painterly SVG effects do not.
+Inkscape/Krita are **NOT installed** — no SVG-master/Inkscape-CLI
+route. Masters are PNG authored/scripted with Python+Pillow +
+ImageMagick (installed), palette-snapped to `#14101C` dark field /
+gold / white-purple-red law, exported at exact sizes, optimised
+with oxipng/pngquant (`~/workspace/tools/bin/`), packed with
+spritepacker. Vector-like glyphs are drawn as Pillow polygons/
+paths in a rerunnable script — script + PNG are source of truth.
 
 ### 7.2 Runtime format: PNG atlas, selective SVG, no icon font
 
-Godot rasterises SVG at import via ThorVG; support limited, complex
-vectors may render wrong, text must be paths; Godot's own docs
-recommend Inkscape-rendered PNGs for complex vectors **[S]**. SVG
-Scale sets rasterisation size **[S]**; editor-scale/theme-colour
+SVG import is not the route (no Inkscape); PNG masters only.
+PNG masters via Pillow script (§7.1). SVG route rejected (Inkscape NOT installed).
 options are for editor icons, off for game icons **[S]**. `DPITexture`
 (runtime re-rasterisation) is experimental in Godot docs **[S]** —
 **[Verify]** in Blazium before any pipeline depends on it.
@@ -367,14 +335,12 @@ texture/material switches and trimmed transparent overdraw.
 ### 7.5 Batch automation and optimisation [S/P]
 
 ```text
-art_src/ui/icons/**/*.svg → validate manifest/names → Inkscape CLI PNG
-→ optional Krita detail → oxipng → atlas pack (padding/extrusion)
+icon master script (Pillow) → PNG → validate manifest/names → oxipng → atlas pack (padding/extrusion)
 → generate regions/manifest → contact sheet → Blazium QC scene capture
 ```
 
 ```bash
-inkscape --export-type=png --export-filename=build/ui/icons/skill_dual.png \
-  --export-width=192 --export-height=192 art_src/ui/icons/skill_dual.svg
+python3 tools/make_icons.py  # Pillow master script (proposal name; record real script in ticket)
 oxipng -o 4 --strip safe icon.png
 ```
 
@@ -421,7 +387,7 @@ Material selected toggles need ≥2 properties **[S]**):
 | Ult charging | Segmented ring fills stepwise | Gold intensity follows fill |
 | Ult ready | Closed double rim/notch, filled glyph | Strongest gold in cluster |
 | Selected form | Filled glyph + complete rim + notch/pips | Gold rim |
-| Unselected | Outlined glyph, thinner rim | Navy/desaturated |
+| Unselected | Outlined glyph, thinner rim | Dark `#14101C`/desaturated |
 
 Greyscale test: cooldown = time geometry, locked = seal geometry,
 disabled = hollow geometry, ready = complete rim + fill. Gold encodes
@@ -472,7 +438,7 @@ provenance explicitly approved. Risks: set inconsistency, fake detail
 collapsing at 48px, broken object logic, light/outline drift, halo/
 fringe, palette drift, accidental similarity to existing game icons,
 no editable structure, variant difficulty. Cleanup = redraw silhouette
-in Inkscape, rebuild divisions, apply palette/frame, Krita edge pass,
+in the Pillow master script, rebuild divisions, apply palette/frame, Pillow edge pass,
 test final size/greyscale, record AI involvement + human redraw steps;
 never label minimally-cleaned AI output "original" in provenance.
 (U.S. guidance: prompt alone ≠ human authorship **[S secondary]**;
@@ -501,7 +467,7 @@ must survive listing size; facet detail that only works at 512 fails.
 Notification/status **[S/P]**: monochrome silhouette, system-tinted —
 derive bold mark from approved identity, design/test ~24dp grid in
 real status bar/shade, one silhouette unless categories truly differ,
-never shrink full navy/gold artwork and hope.
+never shrink full dark `#14101C`/gold artwork and hope.
 
 ## 11. Testing and QC gates
 
@@ -580,7 +546,7 @@ in a playable build presented as progress.
 - **Hades:** one hue per Olympian across icons/glow/VFX/numbers,
   rarity separate in frame; hard shapes/flat colour legible in chaos
   **[S secondary]**. Take: family-as-legend (form = legend), frame
-  carries rarity. Adapt: navy negative space + bold silhouette does
+  carries rarity. Adapt: dark `#14101C` negative space + bold silhouette does
   ink's job. Reject: hue-per-family (palette law forbids).
 - **Genshin:** descriptive labels + stable layout + element colour
   **[S study/secondary]**. Take: menus labelled, fixed positions,
@@ -627,8 +593,6 @@ glyph reuse · AI set shipped without redraw/provenance.
 - Godot, TextureButton: https://docs.godotengine.org/en/4.0/classes/class_texturebutton.html
 - Godot, CanvasItem modulate: https://docs.godotengine.org/en/4.1/classes/class_canvasitem.html
 - ThorVG about: https://www.thorvg.org/about
-- Inkscape man page (CLI): https://inkscape.org/doc/inkscape-man.html
-- Krita display settings (pixel grid): https://docs.krita.org/en/_sources/reference_manual/preferences/display_settings.rst.txt
 - Oxipng: https://github.com/oxipng/oxipng
 - Lucide: https://github.com/lucide-icons/lucide
 - Tabler Icons: https://github.com/tabler/tabler-icons

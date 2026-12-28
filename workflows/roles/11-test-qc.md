@@ -1,30 +1,7 @@
 # 11 — TEST / QC Role — Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence/tool status: BOUNDARIES.
 
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
@@ -32,7 +9,7 @@
 > Process authority: `../../studio/OPERATING-CONTRACT.md`
 > (canon §35, adopted by Neonyne 2026-12-27). Story/design truth:
 > `../../story/gdd-canon.md`. Roadmap/acceptance:
-> handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md` (canonical; mirror second).
+> `../../studio/03-ROADMAP-P0-P1.md`.
 > This file defines a **role**, it does not change canon, gates, or status.
 > At writing: Gate 1A **0/2** [historical snapshot — verify in studio/STATUS.md], Chapter 1 **not ready**, device proof
 > **NOT RUN** — TEST/QC must never report otherwise on internal checks alone.
@@ -105,7 +82,7 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
   (that destroys independence; file the bug, hand back — see §9).
 - Canon/story decisions, balance sign-off, listening verdicts, device
   verdicts that are Neonyne gates — TEST/QC prepares evidence; Neonyne
-  decides where the master directive says so.
+  decides where the studio contract says so.
 - Publishing, pushing, APK distribution, spend, signups — explicit Neonyne
   approval every time; TEST/QC never authorises these.
 - Performance budgets themselves (PERFORMANCE/RELEASE owns budgets;
@@ -118,7 +95,7 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
 | Input | Source of truth | What TEST/QC extracts |
 |---|---|---|
 | Ticket + acceptance criteria | Coordinator / planner | Expected behaviour, out-of-scope, evidence required |
-| Canon / design facts | `gdd-canon.md` (incl. §32 shard law), handoff docs 00–04 | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
+| Canon / design facts | `gdd-canon.md` (incl. §32 shard law), canon | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
 | Roadmap gates | Doc 06 (Gate 1A-Greybox → 1A-Production → C1…) | Gate checklist items, Q-10–Q-14 proof items, what counts as exit evidence |
 | Maker handoff | Maker agent | Diff/file list, maker's own test results (treated as *claims*, not proof), known limitations |
 | Frozen tree identity | Local workspace | Commit/hash or file-hash manifest; proof on a moving tree is point-in-time only |
@@ -350,8 +327,8 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 
 ## 11. Sources
 
-Local (authority): `MASTER_AGENT_INSTRUCTIONS.md` §§9, 12, 18–19 + ruling 5
-(no art QC); handoff doc 06 (gates, PASS/FAIL/NOT RUN counting);
+Local (authority): `../../studio/OPERATING-CONTRACT.md` §§9, 12, 18–19 + ruling 5
+(no art QC); studio roadmap/gates docs (PASS/FAIL/NOT RUN counting);
 `docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
 
 Web (accessed 2026-12-27; reference only, Eclipsia rules win on conflict):

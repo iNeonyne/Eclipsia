@@ -1,12 +1,10 @@
 # 44 — How to Research Game Dev (in depth)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. The one-paragraph version; 1. Frame the question before searching; 2. Source hierarchy — by question, not prestige; 3. Certainty grading; 4. Triangulation; 5. Game-dev research methods; 6. Numbers and benchmark validity; 7. Replication and prototyping as research; 8. Licence and legal research; 9. Leaks and rumours. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 44 — How to Research Game Dev (in depth). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
+**Gate ownership:** owner = 44 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Eclipsia Studio Playbook. Researched 2026-12-27 in three parallel tracks
 (methodology/evidence quality · game-dev sources & methods · agent/LLM
 research workflow), synthesised by one writer. Neonyne's brief, verbatim
@@ -14,14 +12,12 @@ in spirit: *"Research how to research XD"* — this is the meta-playbook:
 how every other playbook in this library should be made, checked, and
 kept honest.
 
-**Scope:** Eclipsia — 3D isometric story action RPG, **mobile-only
+**Scope:** Eclipsia — HD-2D iso story action RPG, **mobile-only
 Android, no desktop**, Blazium 0.9.149 (Godot 4.8-line fork) + GDScript,
-Blender models, pixel-texture 3D, Chapter 1 (Briarford) first, agents do
+Blender town models, 2D sprite cast, Chapter 1 (Briarford) first, agents do
 the work, Neonyne directs and holds the gates (publish / send / spend /
 canon-identity / listening / device / resume-after-stop). Canon and the
-master directive win on any conflict with this file. Excluded from
-dedicated research (Neonyne, 2026-12-27): localization, accessibility,
-marketing, monetization — do not re-propose them as research topics.
+master directive win on any conflict with this file. Excluded: localization, marketing, monetization. **Accessibility is IN SCOPE.**
 
 **Labels used in this file and required in all studio research:**
 `[Sourced]` stated by a cited source · `[Observed]` our own measurement
@@ -43,7 +39,18 @@ and this library's hygiene).
 
 ---
 
-## 0. The one-paragraph version
+## 0. Lean format — prescribed, and modelled here
+
+**Default playbook = lean:** ~4-line lock header, trigger/owner,
+numbered rules, decision table where branching, measurable gates
+with owner + NOT RUN default, failure modes, sources. Target
+80–200 lines; deep (>400) only when topic earns it with evidence
+sections (§21A.3 template). Restatements of another owner's rule =
+≤5-line pointer, never a second table. This file was shortened
+2026-12-28 to model it: method detail below is core-only; depth
+lives in cited sources, not re-typed prose.
+
+## 0A. The one-paragraph version
 
 Depth is not more tabs. Depth is: a **sharp decision question** written
 before searching → **primary sources pinned to version/device** →
@@ -286,55 +293,8 @@ fifty shallow ones `[Proposal]`:
 - **2 adjacent references:** share one verb/system — dash combat, touch
   controls, iso exploration, telegraphs at phone size, short mobile
   sessions and interruption/resume.
-- **1 aspirational reference:** best execution, impossible budget
-  acknowledged.
 
-Write **why each game is in the set before playing it**, with a fixed
-play budget. Otherwise every attractive feature looks equally relevant.
-Reference work is real work: play, write a game-analysis doc (strengths,
-weaknesses, applicability), check critical/user reception, and
-reverse-engineer similar mechanics on paper — timings, effect
-durations, animation break-outs (`[Sourced]` practitioner account:
-https://abandonshipgame.com/from-a-proper-job-to-indie-part-3-early-stage-game-dev).
-
-Separate the layers; never mix them into "gameplay is fun":
-
-1. Skeleton/verbs · 2. Moment-to-moment loop · 3. Encounter design
-(enemy count, spacing, attack overlap, recovery) · 4. Level/world
-structure (routes, locks, shortcuts, landmarks) · 5. Camera/readability
-(visible area, occlusion, silhouettes, telegraph size, UI obstruction) ·
-6. Controls (latency, buffering, aim assist, cancel windows, touch
-placement) · 7. Progression (what changes at 10 min / 1 h / 5 h) ·
-8. Failure/recovery (death cost, checkpoint distance, retry time) ·
-9. Art/audio feedback · 10. Technical envelope (frame rate, loading,
-memory, thermals) · 11. Production clues (team size, years, reused
-systems, cut scope).
-
-Then check whether layers agree — a story promising dangerous
-exploration with risk-free checkpoints/healing is a finding.
-
-Record during teardown: platform, version/build, device, controls,
-settings; time to title / first control / **first meaningful choice** /
-first combat / first death / first upgrade / first save; what the
-tutorial teaches, assumes, never explains; first
-boredom/confusion/frustration timestamp and cause; encounter duration
-and simultaneous threats; hits-to-kill and hits-to-die; healing
-availability; distance/time between meaningful decisions;
-camera-visible width/height in world units; UI screen share in combat;
-loading/retry times; screenshot/video timestamps for every claim.
-
-End every teardown with **Adopt / Adapt / Reject / Test / Unknown**.
-Copy design reasoning, never production assumptions: Radical Fish's
-technology (HTML5/WebGL, TypeScript rewrite), team experience, audience,
-and schedule do not transfer to a mobile-only Blazium project
-(`[Sourced]` primary sources:
-https://www.radicalfishgames.com/?p=8062 ·
-https://www.gamedeveloper.com/design/designing-i-crosscode-i-to-stand-out-in-the-retro-rpg-market).
-CrossCode took almost seven years to full release; its own team flags
-early generic sidequests as a mistake and reconsidered puzzle density
-for Alabaster Dawn. That is the useful transfer: constraints and
-regrets, not feature lists.
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.2 Playing with structured notes — three passes
 
 Watching is not playing when the question is feel, controls, difficulty,
@@ -345,34 +305,8 @@ accidental touches, or telegraph legibility on a phone.
    delight/confusion/boredom/frustration, moments of wanting to stop,
    what is remembered afterwards. First impressions before expertise
    contaminates them.
-2. **Instrumented play:** stopwatch and sheet — encounter lengths,
-   deaths and causes, healing use, checkpoint spacing, time split
-   (menus/map/dialogue/combat/exploration), simultaneous attacks,
-   retry time.
-3. **Adversarial/boundary play:** run past enemies, attack at
-   max/min range, dash through attacks, interrupt animations, stand
-   behind scenery, ignore tutorials/objectives, sound off, thumbs
-   only, suspend/resume, kill/relaunch. Rules that normal play hides
-   live here.
 
-Note format: timestamped verbatim observation **before**
-interpretation (time · location · observed event · exact
-words/reaction · interpretation · severity · evidence link). Same
-discipline when observing another player; see
-[27 QA/playtest](27-qa-playtest.md) for session protocol (2–3 questions
-in advance, frozen build, neutral prompts, same-day analysis, rank by
-frequency × severity; think-aloud for usability, never when measuring
-flow).
-
-**Mobile-specific notes, every session:** thumb travel; finger
-occlusion of player/enemies/telegraphs; accidental activations;
-virtual-stick dead zone and max-speed threshold; aim vs movement
-direction; readability at arm's length and in bright light; battery/
-heat at 15/30/60 min; frame pacing in effects-heavy combat;
-resume-after-lock/app-switch; save safety on kill; text/icon
-legibility without zoom. A PC reference teaches encounter structure
-and almost nothing about thumb occlusion or thermal throttling.
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.3 GDC talks, postmortems, dev blogs, patch notes
 
 **GDC/Vault** is strongest for design intent, production process,
@@ -383,41 +317,8 @@ often from a successful team — not controlled evidence. Extract, don't
 summarise: problem → constraint → attempted solutions (including
 rejected) → evidence → final rule → **transfer condition** (what must
 be true for it to work in Eclipsia) → counterexample. "Add juice" is
-not a finding; "layer small synchronised feedback at impact, tuned
-separately from damage numbers" is. Examples:
-https://www.gdcvault.com/play/1016487/Juice-It-or-Lose ·
-https://www.gdcvault.com/play/1024307/Level-Design-Workshop-Designing-Celeste ·
-https://gdcvault.com/play/1024963/-Horizon-Zero-Dawn-A
-(search the exact title in Vault + official GDC YouTube before assuming
-paywall).
 
-**Postmortems:** the classic *Game Developer* format — five things
-right, five wrong — forced specificity. Read critically: author role,
-time since shipping, team/budget/platform/schedule, which claims carry
-numbers, what is missing (crunch, turnover, cancelled features, tech
-debt), whether the same failure recurs across postmortems, whether the
-lesson survives a smaller team and mobile-only target. Add a third
-bucket: **where they got lucky** — otherwise a risky process gets
-copied because one team survived it. Read in clusters (small-team
-action RPGs, long Early Access, iso/top-down, mobile 3D, cut
-open-world scope, engine forks, late art-pipeline changes); after five,
-frequency-table the recurring failures (content underestimated, tools
-late, combat feel found too late, level-production bottleneck,
-optimisation deferred, save/QA/platform pain).
-
-**Dev blogs** are primary but public-facing. Mine them as a timeline:
-date → build/version → announced → changed/cut → reason given → player
-feedback → what shipped → did the promise survive? Compare announcement
-vs patch notes vs playable build vs player reports vs later
-postmortem; disagreement is a finding.
-
-**Patch notes are an underused design source.** Version diffs reveal
-which enemies were too strong, which abilities underused, where players
-stuck, which QoL was missing, how difficulty/rewards/pacing moved,
-which bugs came from streaming/saves/animation/input. For Early Access
-references, record the version for every observation; the current build
-is not the original design.
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.4 Academic research (CHI PLAY and friends)
 
 Strongest for player-experience measurement, onboarding/usability
@@ -428,15 +329,8 @@ engine specifics, current trends, and exact tuning values.
 
 CHI PLAY (PACMHCI GAMES track) is the main venue:
 https://chiplay.acm.org/2026/full-papers. Extract only: question,
-participants (n, age, experience, platform), game/task, method, main
-result, effect size/uncertainty, limitations, design implication,
-resemblance to Eclipsia. Red flags: tiny sample with broad claims,
-students as "mobile players", self-reported fun as behaviour, no
-comparison condition, questionnaire outside its validated context,
-VR/desktop/lab results transferred to Android touch. Example of
-method worth borrowing (ignore its commercial context):
-https://www.envisage-h2020.eu/wp-content/uploads/2017/10/CHI-Play_petersen.pdf
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.5 Video: devlogs, essays, tutorials
 
 Three different genres, three different credibilities:
@@ -447,26 +341,8 @@ Three different genres, three different credibilities:
 - **Design essay** = secondary analysis. Clear concepts, good
   hypotheses; creator may not have shipped anything comparable,
   implementation guessed, examples cherry-picked, neat theory sold as
-  law. Even Game Maker's Toolkit — unusually trusted, interviews devs,
-  later shipped games — warns against treating its lessons as gospel;
-  a survey of 50+ developers found essays rarely give immediate
-  actionable instructions but do give feel/insight distinct from
-  reviews and playtests (`[Sourced]`
-  https://www.gamedeveloper.com/design/what-developers-can-learn-from-this-generation-of-games-criticism ·
-  https://gmtk.substack.com/p/10-game-design-lessons-from-10-years).
-- **Tutorial** = instructions for one tool/version. Fast to a
-  prototype; version drift, poor architecture copied into production,
-  performance/save/input/edge cases omitted, creator may never have
-  shipped with the technique.
 
-Credibility checklist: shipped a relevant game? own build or someone
-else's? cites interviews/docs/data? engine/version/device stated?
-reproducible? failures shown? title stronger than evidence? sponsored
-or selling? comments correcting major errors? official source agrees?
-
-**Rule: video may generate the hypothesis; docs, play, measurement, or
-prototype must confirm it.**
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.6 Demos (itch.io / Steam) as research artefacts
 
 Analyse: how fast the core verb appears; what is fenced off; full loop
@@ -477,14 +353,8 @@ difficulty, controls, performance with device, pacing, bugs) — never
 read 500 comments impressionistically. Separate bug reports, usability
 failures, difficulty complaints, preferences, performance reports,
 out-of-scope requests. One detailed report with video + device can
-outweigh fifty "too hard" comments. itch feedback over-represents
-developers; Steam reviews self-select and fixate on price/content
-quantity. Popularity is not design quality (audience, festival
-placement, streamers, capsule art all confound). For Eclipsia the
-transfer is demo-as-research: a demo should answer one uncertainty,
-e.g. "can a new player understand touch combat and reach the first
-sanctuary unaided?"
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.7 Measuring games: frame data and performance
 
 Record combat timing in **milliseconds as well as frames** — frame
@@ -495,25 +365,8 @@ duration, recovery, total, cancel window, hit-stop, hit-stun,
 invulnerability, input-buffer window, movement distance per phase,
 tracking, cooldown, hits-to-kill. State the startup convention
 (frames-before-active vs including first active frame); mixing
-conventions creates one-frame errors. Animation start ≠ hitbox start.
 
-Measurement protocol: capture at known rate (60/120), controlled
-enemy/training mode, input indicator if available, frame-step, mark
-input/animation/hitbox/contact/hit-stop/recovery/next-input, repeat
-≥5×, report median + range, note refresh/capture rate and dropped
-frames. Touch adds: touch-down→response, stick threshold, button→attack
-start, swipe recognition delay, accidental-input rate, direction
-reversal time.
-
-Performance: average FPS hides stutter. Measure frame-time median,
-p95/p99, worst sustained, pacing consistency, loading/shader/streaming
-hitches, thermal throttling, battery, memory growth. Digital
-Foundry's capture-and-graph method is the model
-(https://www.digitalfoundry.net/articles/digitalfoundry-2015-how-we-measure-console-frame-rate).
-Own builds: Android official tooling (Perfetto, Android GPU Inspector,
-Frame Pacing — https://developer.android.com/games/tools).
-**Desktop editor FPS is not evidence of Android performance.**
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.8 Reverse-engineering numbers and budgets
 
 Legitimately observable: encounter duration, hits-to-kill/die, movement
@@ -524,30 +377,8 @@ engine, update cadence, cut features, platform constraints. Internal
 budgets, salaries, sales, exact triangle counts: estimates with range
 and method, never facts.
 
-Generic mobile polycount tables disagree wildly because "mobile" spans
-very different GPUs and thermal envelopes — the disagreement is the
-lesson. There is no universal triangle budget without device, renderer,
-shader, resolution, overdraw, lighting, and thermal target. Budget the
-whole frame (CPU sim/animation, draw calls, material switches, vertex/
-skinning, fragment/overdraw, transparency, shadow maps,
-post-processing, texture bandwidth, physics/nav, streaming, shader
-compilation, thermals); on mobile, draw calls and bandwidth often bind
-before triangle count. Starting conventions only `[Proposal]`: halve
-triangles per LOD; triangles under ~8–16 screen pixels are usually
-wasted; geometry into silhouette, texture/normal for small detail;
-share materials/atlases; ASTC/ETC2 where supported; profile on target
-hardware. Renderer choice (Mobile vs Compatibility; Forward+ risky on
-Android) is a research question settled by benchmark gate, not default
-— see [28 engine](28-engine-blazium-godot-deep.md) /
-[29 mobile-only](29-mobile-only-android.md).
 
-"Isometric" is used loosely (true iso yaw 45°/pitch ~35.26°; classic
-2:1 dimetric flatter; many "iso" ARPGs are high perspective cameras).
-Measure, don't name: pitch/yaw, ortho vs perspective, visible world
-width/height, player height as % of screen, telegraph size in screen
-pixels, occlusion of combat, northward vs east/west screen speed,
-input-to-camera direction mapping.
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.9 Art reference boards
 
 A board is a visual argument, not a pile of attractive images.
@@ -558,13 +389,8 @@ screenshots at phone aspect ratios), UI, and **negative references**
 what exactly is borrowed, what must not be copied, source game/artist,
 date/version, licence status, mood vs construction vs palette vs
 composition. Phone-size test every important reference: shrink to
-phone width, arm's length, grayscale for value separation, slight blur
-for silhouette, touch controls overlaid, player/enemy/background
-separation, effects vs telegraphs. A beautiful environment that hides
-combat is a failed action-RPG reference. Boards are internal study;
-they grant no right to reuse assets or trace distinctive designs
-(§8).
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 5.10 Community sources
 
 | Source | Best use | Main weakness |
@@ -576,23 +402,7 @@ they grant no right to reuse assets or trace distinctive designs
 | itch.io comments/devlogs | Prototype feedback, small-team process | Developer-heavy audience |
 | Steam forums/reviews | Player confusion, bugs, performance reports | Self-selection, noise |
 
-Method: search before asking; engine-specific community for engine
-questions; queries carry version + renderer + platform/device + exact
-error + minimal repro + already-tried + expected vs actual; prefer
-answers with repro project/code/profiler capture/maintainer response;
-check dates, versions, "fixed in…"/regression links; test in a
-disposable scene; record official vs workaround vs hack; **save the
-conclusion, not only a Discord link**. Traps: confident beginner
-advice, old-version answers, survivorship bias, popularity =
-correctness, small-minority Discord consensus, self-promotion as
-postmortem, scams in DMs, AI answers with invented APIs. One person
-disliking a colour is opinion; ten independent players missing the
-exit is a usability signal. Never paste credentials, private builds,
-or keys into community channels.
-
-
----
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ## 6. Numbers and benchmark validity
 
 `[Sourced]` Android Macrobenchmark measures larger end-user
@@ -1247,7 +1057,7 @@ Stored where + index updated + review_due:
   re-verification; superseded text left looking current; proposals
   re-quoted as facts.
 - Researching around a Neonyne gate, or re-proposing excluded topics
-  (localization, accessibility, marketing, monetization).
+  (localization, marketing, monetization (accessibility is IN SCOPE)).
 
 ## 21. Worked micro-example (how this playbook was made)
 
@@ -1294,11 +1104,8 @@ lines) on activation, resources only as needed; the description must
 state what + when, with trigger keywords
 (https://agentskills.io/specification). Eclipsia form `[Proposal]`:
 router/index line = Tier 1 (trigger, owner, inputs→outputs, ~25
-words; never load all bodies); Playbook body = Tier 2, target
-**80–200 lines** for lean, deep only when the topic earns it;
-canon/benchmarks/tool docs = Tier 3 linked. Gates (publish/spend/
-identity/device/listening) stay in Tier 2, never Tier 3.
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 21A.2 Freedom matches fragility
 
 `[Sourced]` Anthropic: context is a public good — add only
@@ -1331,15 +1138,7 @@ Report format (≤1–2k tokens, Playbook 74):
 Sources (title, exact URL, date) · Changelog (what/why/evidence):
 ```
 
-Runbook anatomy converges on trigger, owner + last-tested,
-prerequisites, one-action steps with expected result and
-if-different branch, verification, rollback, escalation
-`[Sourced]` (https://safeguard.sh/resources/blog/disaster-runbook-anatomy-fields-every-runbook-needs;
-Google SRE playbooks: severity/impact, debugging, mitigation —
-https://sre.google/workbook/on-call/). Checklists verify; they are
-not procedure. Short repetitive task → 6–12-item checklist;
-branching → decision table, never nested prose.
-
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 21A.4 Making workflow
 
 1. **Gap first:** Scout scores it (roles/17 §5); duplicate check by
@@ -1348,8 +1147,7 @@ branching → decision table, never nested prose.
    scored = new file. List proposed topics to Neonyne first when
    batch-adding; tell him if it already exists.
 2. **Brief = contract:** questions, decisions informed, exclusions
-   (localization/accessibility/marketing/monetization never
-   re-proposed), ≥3 reference games for substantial topics, return
+   (localization/marketing/monetization never re-proposed; accessibility IN SCOPE), ≥3 reference games for substantial topics, return
    format, label rules (§§0, 12.3).
 3. **Research tracks disjoint, single writer** synthesises by theme
    (§§12, 16.2); contradictions and gaps stay visible.
@@ -1357,16 +1155,8 @@ branching → decision table, never nested prose.
    numbers labelled [Sourced]/[Canon]/[Proposal]/[Unknown], gates
    NOT RUN until run.
 5. **Independent check:** non-writer verifies sources say what is
-   claimed, no canon/direction conflict unflagged, no duplicate,
-   checklist usable. Makers never self-QC.
-6. **Land + sync same change** (standing rule): README index row,
-   BOUNDARIES ownership row, finder keywords + ROUTER regenerated,
-   studio counts/headers/lead ownership/STATUS, affected
-   roadmap/tickets. Not synced = not done.
-7. **Watch it used:** next dependent ticket names it in the brief;
-   continued improvisation is feedback on the Playbook, not a reason
-   for a second one.
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 21A.5 Test the Playbook, not just the topic
 
 `[Sourced]` Evaluation-driven development: run representative tasks
@@ -1396,22 +1186,8 @@ A Playbook nobody has executed is candidate, however fluent.
 - **Dedup/merge:** periodic lexical sweep of titles/headings/
   objectives; humans decide merge vs distinct scope. Merged file
   becomes a tombstone/redirect excluded from finder results —
-  deprecated text must leave retrieval, not just navigation
-  `[Sourced]` (https://www.agentstack.build/blog/best-practices-for-knowledge-management).
-- **Metrics:** finder queries, zero-result searches (→ aliases or
-  gap candidates), routing misses, fresh-test pass rate, defect/
-  rework attributed to the doc, last-tested age, token length.
-  Article count alone proves nothing. Low use alone does not prove
-  uselessness (gate Playbooks may be rare and vital).
-- **Prune:** ROT — redundant / outdated / trivial → merge, retire,
-  or delete (hash/reference-verified, reported; canon/provenance
-  kept labelled historical). A wrong Playbook is worse than none.
-  Split if >200 lines lean or two triggers; never grow by accretion.
-- **Docs-as-code gates `[Proposal]`:** script hard-fails duplicate
-  ids/titles, orphan files, stale generated ROUTER, broken internal
-  links/anchors, active Playbook without owner. External-link checks
-  scheduled, not blocking (failures may be outside our control).
 
+*(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 21A.7 Gates PM1–PM5 (all NOT RUN)
 
 - **PM1 Routing:** 10 sample task phrases route to the right

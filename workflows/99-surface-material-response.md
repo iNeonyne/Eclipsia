@@ -1,35 +1,8 @@
 # 99 — Surface & Material Response
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): the ground-surface tag contract and what
-> each surface answers with (sound, splash, dust, bend, friction).
-> 53 terrain/ground/water, 14 audio, 15 VFX, 45 grass, 60/85
-> movement. Scout gap 2026-12-27: "surface tag"/"surface
-> response" in 0 files; splash/dust/rustle/friction scattered.
-> [Canon] [Proposal]. Tags reuse existing materials, no new ones.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns surface-tag response contract (53 terrain/water, 14 audio, 15 VFX, 60/85 movement). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] One authored surface tag per ground area drives every
@@ -63,6 +36,4 @@ Tag schema + validator · per-tag response table · boundary-blend
 audit · pool/budget test · NPC rate caps · plaza-corruption check.
 
 ## 4. Gates (NOT RUN)
-SF1 tags validated/no defaults · SF2 responses match visible
-material · SF3 ford splash+slow agree · SF4 budget pooled ·
-SF5 no info-only-by-surface · SF6 walkthrough capture review.
+SF1 tags validated, 0 silent defaults · SF2 responses match visible material per tag · SF3 ford splash + 30% wade slow agree (85) · SF4 pooled within 08/15 budget · SF5 0 info-only-by-surface in audit · SF6 plaza→street→orchard→ford capture demonstrates all 7 Ch1 tags.

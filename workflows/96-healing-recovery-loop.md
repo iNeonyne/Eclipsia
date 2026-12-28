@@ -1,46 +1,20 @@
 # 96 — Healing & Recovery Loop
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
-
-> Owner (BOUNDARIES): healing sources, cadence and anti-softlock
-> recovery between fights. 48 numbers, 71 consumable items, 78
-> rest/meals, 82 healer services, 92 death. Scout gap 2026-12-27:
-> healing in 20 files, "healing source" in 0; consumable model is
-> still an open Neonyne decision — this file does not decide it.
-> [Canon] [Proposal]. No new healing verb = no scope growth.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns healing sources/cadence (95 sanctuary, 82 draught stock, 93 draught crafting, 48 numbers). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
-[Proposal] Healing is a route-planning resource, not a button you
-spam: recover fully at safety, partially and at risk in the field,
-never for free inside a telegraph.
+Healing LOCKED: sanctuary rest (full) + limited draughts (field,
+capped) only. Route-planning resource, not a spam button; never free
+inside a RED telegraph (07).
 
 ## 1. Rules
-- Closed source list: sanctuary rest (95), meal/rest (78), field
-  consumable (71, model undecided), authored healer service (82,
-  Maren). A new source is a scope/balance decision (48).
+- Closed source list (exactly 2): sanctuary rest (95, full heal) and
+  limited draughts [Proposal carry cap 3; 82 stock cap, 93 crafting —
+  same pool]. Meals/inn food = buff only, 0 HP (78/82). Maren authors
+  draughts (93), she is not a third heal source. New source = scope
+  decision (48).
 - Ultimate self-damage [Canon] must not be trivially refunded by
   the next heal; cost/cadence maths stay in 48, this file owns
   which sources may repay it and when.
@@ -56,14 +30,13 @@ never for free inside a telegraph.
   protect-objective NPC recovery is 98.
 
 ## 2. Chapter 1 slice
-Sanctuary + Second Bowl meal teach recovery before any consumable;
-first field heal (if adopted) is taught after first real damage.
+Battlefield sanctuary teaches full heal; first draught taught after
+first real damage (carry cap shown); Second Bowl meal teaches buffs,
+explicitly not healing.
 
 ## 3. Ticket checklist
-Source matrix · ultimate-refund audit (48) · interrupt rule ·
-1-HP route test · cleanse-vs-heal split · open-model decision log.
+Source matrix (2 sources) · ultimate-refund audit (48) · interrupt rule ·
+1-HP route test · cleanse-vs-heal split · draught cap audit (82/93).
 
 ## 4. Gates (NOT RUN)
-HL1 sources closed/authored · HL2 no free telegraph erase ·
-HL3 ultimate cost not refunded · HL4 1-HP route survivable ·
-HL5 consumable model decided or explicitly deferred · HL6 playtest.
+HL1 exactly 2 sources in data audit · HL2 draught cannot erase committed telegraph (07 log) · HL3 ultimate cost not refunded by next heal (48) · HL4 1-HP no-draught route to sanctuary survivable · HL5 carry/stock/craft caps agree across 82/93/96 · HL6 draught interrupt/cost logged in combat test.

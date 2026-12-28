@@ -1,28 +1,14 @@
 # oxipng + pngquant — Playbook (Eclipsia)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> ⚠️ **pngquant DELETED 2026-12-27; oxipng kept.** See BOUNDARIES.md rule 7.
-
-
-> Context: **3D isometric, pixel-texture, mobile-only Android,
-> Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (demote/remove verdicts).
-> Texture import contract: playbook `41-asset-pipeline-import-validation.md` §7.3.
->
-> **Headline rule for both:** Blazium re-encodes PNG → `.ctex` on
-> import; the source PNG is **not in the APK**. Neither tool shrinks
-> the APK or VRAM residency. Real levers: dimensions, atlas packing,
-> import `compress/mode` (pixel = lossless + nearest; VRAM ETC2/ASTC
-> only with quality proof). Both tools are **repo/web only**.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: oxipng + pngquant. Status (verified 2026-12-28): INSTALLED. oxipng 10.2.1 + pngquant 3.0.3. Precedence/tool status: BOUNDARIES.
 
 ---
 
 ## Section 1 — oxipng (lossless)
 
 ### Version / path / licence
-- **oxipng 10.2.1**, `tools/bin/oxipng (machine-local, wiped)` (1.1 MB). **MIT.**
+- **oxipng 10.2.1**, `~/workspace/tools/bin/oxipng` (1.1 MB). **MIT.**
   Verified locally: `--version` → `oxipng 10.2.1`.
 - Multithreaded lossless PNG/APNG optimiser: refilter + recompress +
   bit-depth/colour-type reductions that don't change pixels.
@@ -60,14 +46,14 @@
 
 ### Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
-tools/bin/oxipng --version
+export PATH="$HOME/workspace/tools/bin:$PATH"
+~/workspace/tools/bin/oxipng --version
 # Measure first (writes nothing):
-tools/bin/oxipng -o 4 --strip safe --dry-run image.png
+~/workspace/tools/bin/oxipng -o 4 --strip safe --dry-run image.png
 # Repo/web image, explicit output:
-tools/bin/oxipng -o 4 --strip safe image.png --out image.opt.png
+~/workspace/tools/bin/oxipng -o 4 --strip safe image.png --out image.opt.png
 # Batch a docs folder to an output dir (structure NOT preserved):
-tools/bin/oxipng -o 4 --strip safe --recursive --dir out/ docs-img/
+~/workspace/tools/bin/oxipng -o 4 --strip safe --recursive --dir out/ docs-img/
 # Levels: -o 0 fast .. -o 6 / max slow, diminishing returns; default 2.
 # Pixel-identity proof:
 python3 -c "from PIL import Image;import sys; \
@@ -98,7 +84,7 @@ image.png image.opt.png
 | Metadata/provenance loss accepted | manifest holds provenance | stripped master, no record | not checked |
 
 ### Verdict (oxipng)
-~~**DEMOTE — repo/web only.** Keep for docs/web PNGs with pixel-diff~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **DEMOTE — repo/web only.** Keep for docs/web PNGs with pixel-diff
 proof. Removed from the game pipeline: engine re-encode makes it
 dead weight there.
 
@@ -108,7 +94,7 @@ dead weight there.
 
 ### Version / path / licence
 - **pngquant pkg 2.18.0-1build3** (binary prints libimagequant
-  `4.0.3`), `tools/bin/pngquant (machine-local, wiped)` wrapper →
+  `3.0.3`, verified 2026-12-28), `~/workspace/tools/bin/pngquant` wrapper →
   `tools/pngquant/rootfs/` (Ubuntu noble deb extracted user-local,
   no colour-profile support compiled in). **GPL-3.0.**
   Verified locally: `--version`/`--help`.
@@ -148,16 +134,16 @@ dead weight there.
 
 ### Exact agent commands
 ```bash
-cd <repo-root>  # historical command; tool NOT INSTALLED
-tools/bin/pngquant --version
+export PATH="$HOME/workspace/tools/bin:$PATH"
+~/workspace/tools/bin/pngquant --version
 # Web thumbnail copy with quality floor (never overwrite master):
-tools/bin/pngquant --quality 80-95 --speed 1 --strip \
+~/workspace/tools/bin/pngquant --quality 80-95 --speed 1 --strip \
   --skip-if-larger --output thumb-q.png thumb.png
 echo "exit=$?"   # 99 = below quality floor, nothing saved; 98 = skip-if-larger
 # Flat graphics: disable dithering to avoid noise (watch banding):
-tools/bin/pngquant --quality 85-98 --nofs --output flat-q.png flat.png
+~/workspace/tools/bin/pngquant --quality 85-98 --nofs --output flat-q.png flat.png
 # Then lossless squeeze:
-tools/bin/oxipng -o 4 --strip safe thumb-q.png
+~/workspace/tools/bin/oxipng -o 4 --strip safe thumb-q.png
 # Colour count check:
 python3 -c "from PIL import Image;import sys;im=Image.open(sys.argv[1]).convert('RGBA');print(len(set(im.getdata())))" thumb-q.png
 ```
@@ -185,7 +171,7 @@ python3 -c "from PIL import Image;import sys;im=Image.open(sys.argv[1]).convert(
 | No APK/VRAM claim | bytes = web bytes only | game-size claim | — |
 
 ### Verdict (pngquant)
-~~**DEMOTE to web/docs only; REMOVE from game pipeline.** Binary kept~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+**Verdict (2026-12-28, installed):** **DEMOTE to web/docs only; REMOVE from game pipeline.** Binary kept
 for thumbnails/screenshots with quality floor + visual check.
 Never sprites — no exceptions without Neonyne explicitly reopening
 the APPS.md verdict.
@@ -194,7 +180,7 @@ the APPS.md verdict.
 - https://github.com/oxipng/oxipng
 - https://github.com/oxipng/oxipng/blob/master/MANUAL.txt
 - https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_images.html
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (versions/paths, demote/remove
-  verdicts, engine re-encode rationale), `tools/bin/oxipng --help`,
-  `tools/bin/pngquant --help` (flags/exit behaviour verified 2026-12-27),
+- Local: `~/workspace/tools/ENV.md` (versions/paths, demote/remove
+  verdicts, engine re-encode rationale), `~/workspace/tools/bin/oxipng --help`,
+  `~/workspace/tools/bin/pngquant --help` (flags/exit behaviour verified 2026-12-27),
   `workflows/41-asset-pipeline-import-validation.md` §7.3.

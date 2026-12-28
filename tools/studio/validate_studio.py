@@ -2,11 +2,12 @@
 """Validate Eclipsia studio workflow integrity (text/code only).
 
 Checks: operating-contract links, MIRROR.md, inventory counts vs stated
-counts (120 topics / 18 roles / 32 tool files incl. unfaker.md),
-finder targets + ROUTER.md regen diff (appendix preserved), superseded
-wording, ticket schema (mandatory labels for new/Ready tickets; legacy
-prep tickets are historical/not Ready), markdown link integrity, tool
-NOT INSTALLED banners, and finder golden/negative routing.
+counts (119 topics / 16 roles / 27 tool files), finder targets +
+ROUTER.md regen diff (appendix preserved), superseded wording, navy-as-
+colour in workflows/ (prohibitions allowed), ticket schema (mandatory
+labels for new/Ready tickets; legacy prep tickets are historical/not
+Ready), markdown link integrity, tool install-status banners vs truth,
+and finder golden/negative routing.
 Failures in docs other fixers/integrator still own are reported, not
 hidden: exit 1 with grouped, capped examples.
 """
@@ -20,7 +21,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 W = ROOT / "workflows"
-EXPECTED = {"topics": 120, "roles": 18, "tools": 32}  # 31 + unfaker.md
+EXPECTED = {"topics": 119, "roles": 16, "tools": 27}  # end state 2026-12-28: topics 11+36 cut, 121 added; roles 07->06/15->14 stubs deleted; 10 tool files deleted, 5 added
 errors = []      # (check, message)
 warnings = []
 
@@ -105,12 +106,13 @@ if finder:
     def has(primary_list, prefix):
         return any(p.startswith(prefix) for p in primary_list)
     golden = [
-        ("fix save corruption", ["20-", "104-"]),
-        ("make HD-2D character sprite", ["120-", "31-", "05-", "04-"]),
+        ("fix save corruption", ["104-", "20-"]),
+        ("Elyra sprite", ["121-", "120-", "121-"]),
+        ("git lfs", ["tools/git-lfs.md"]),
+        ("accessibility", ["16-"]),
         ("weather", ["72-"]), ("corruption", ["73-"]),
         ("sanctuary", ["95-"]), ("bosses", ["18-"]),
-        ("libresprite", ["tools/libresprite.md"]),
-        ("laigter", ["tools/laigter.md"]),
+        ("unfaker", ["120-"]),
     ]
     for query, prefixes in golden:
         tops = top_primaries(query, len(prefixes))
@@ -123,8 +125,8 @@ if finder:
         if not any("NOT INSTALLED" in n
                    for n in finder._not_installed_notes(query)):
             err("golden", f"{query!r} lacks NOT INSTALLED note")
-    for query in ("localization", "accessibility", "marketing",
-                  "monetization"):
+    for query in ("localization", "marketing", "monetization",
+                  "desktop WASD controls", "gamepad"):
         fence = finder._fence(query)
         if not fence or fence[0] != "excluded" or "Scout" not in fence[1]:
             err("negative", f"{query!r} does not print excluded fence")
@@ -152,19 +154,51 @@ if finder:
         err("finder-cli", "show() does not print repo-relative paths")
 
 # --- tool banners / honesty ----------------------------------------------
-INSTALLED = {"blazium.md", "blender.md", "git-lfs.md"}
+# Truth 2026-12-28 (BOUNDARIES Tool Status + per-tool verified headers):
+# installed files must banner INSTALLED (never NOT INSTALLED for
+# themselves), not-installed files must banner NOT INSTALLED, and the
+# one partial file must state both halves. The banner is the Status
+# line in the header; body mentions of other tools do not count.
+INSTALLED = {"android-toolchain.md", "blazium.md", "blender.md",
+             "blender-addons.md", "ffmpeg.md", "git-lfs.md",
+             "gitleaks.md", "gltf-transform.md", "gltfpack.md",
+             "imagemagick.md", "oxipng-pngquant.md", "pil-fonttools.md",
+             "ripgrep-node-python.md", "gdtoolkit.md", "spritepacker.md",
+             "ktx-rfxgen-ci-linters.md", "tiled.md", "unfaker.md"}
+NOT_INSTALLED = {"astcenc.md", "inklecate.md", "inkscape.md", "jsfxr.md",
+                 "krita.md", "libresprite.md", "pixfix.md", "uv.md"}
+PARTIAL = {"scrcpy-adb.md"}  # adb installed, scrcpy not
+STATUS = re.compile(r"Status \(verified [^)]*\): ([A-Z][A-Z ]*)\.")
 for p in sorted((W / "tools").glob("*.md")):
     body = p.read_text(encoding="utf-8", errors="ignore")
     if p.name == "README.md":
         if "NOT INSTALLED banner (2026-12-28)" not in body:
             err("tools", "workflows/tools/README.md lacks dated banner")
-    elif p.name == "unfaker.md":
-        if "ALLOWED" not in body or "Track B" not in body \
-                or "BANNED" not in body:
-            err("tools", "unfaker.md must state ALLOWED Track B + Snapper BANNED")
-    elif p.name not in INSTALLED and "NOT INSTALLED (2026-12-28)" not in body \
-            and "NOT VERIFIED INSTALLED (2026-12-28)" not in body:
-        err("tools", f"workflows/tools/{p.name} lacks NOT INSTALLED banner")
+        continue
+    m = STATUS.search("\n".join(body.splitlines()[:8]))
+    status = m.group(1).strip() if m else None
+    if p.name in INSTALLED:
+        if status != "INSTALLED":
+            err("tools", f"workflows/tools/{p.name} is installed but "
+                         f"header status is {status!r}, not INSTALLED")
+    elif p.name in NOT_INSTALLED:
+        if status != "NOT INSTALLED":
+            err("tools", f"workflows/tools/{p.name} is not installed "
+                         f"but header status is {status!r}, lacks "
+                         "NOT INSTALLED banner")
+    elif p.name in PARTIAL:
+        head = "\n".join(body.splitlines()[:8])
+        if status != "PARTIAL" or "adb INSTALLED" not in head \
+                or "scrcpy NOT installed" not in head:
+            err("tools", f"workflows/tools/{p.name} must banner PARTIAL "
+                         "with adb INSTALLED + scrcpy NOT installed")
+    else:
+        err("tools", f"workflows/tools/{p.name} unclassified: add it to "
+                     "INSTALLED/NOT_INSTALLED/PARTIAL with verified truth")
+    if p.name == "unfaker.md" and not (
+            re.search(r"\ballowed\b", body, re.I) and "Track B" in body
+            and "BANNED" in body):
+        err("tools", "unfaker.md must state allowed Track B + Snapper BANNED")
 lfs = read("workflows/tools/git-lfs.md", "tools")
 for needle in (".gitattributes", "~0 LFS", "1.73", "No asset migration",
                "tools/git-lfs", "3.8.1"):
@@ -187,7 +221,7 @@ SUPERSEDED = [
     ("dead-path", re.compile(
         r"~/workspace/(workflows|Eclipsia-Godot|ruinlight|android-toolchain"
         r"|assets_src|builds|tools/APPS)"
-        r"|~/workspace/tools/(?!blazium|blender|git-lfs)")),
+        r"|~/workspace/tools/(?!blazium|blender|git-lfs|bin|ENV|jdk-17|android-sdk|imagemagick|gitleaks|unfaker|tiled|ktx-software|oxipng|pngquant|gltfpack|gltf-transform|rfxgen|actionlint|shellcheck|python-tools|downloads)")),
 ]
 ALLOW = re.compile(r"~~|superseded|historical|banned|no independent art|"
                    r"not installed|wiped|machine-local|do not|never|removed|"
@@ -205,6 +239,24 @@ for p in SCAN_FILES:
         for name, pat in SUPERSEDED:
             if pat.search(line):
                 err(f"superseded:{name}", f"{rel}:{i}: {line.strip()[:140]}")
+
+# --- navy-as-colour (workflows/ only; D4: navy is a violation) ------------
+NAVY_ALLOW = re.compile(
+    r"no navy|never navy|navy is a violation|navy.{0,30}violation|"
+    r"violation.{0,30}navy|navy rejected|navy pixels fail|navy/blue|"
+    r"navy violation|navy-free|without navy|reject|banned|removed|"
+    r"superseded|historical|~~|fail", re.I)
+for p in sorted(W.rglob("*.md")):
+    rel = p.relative_to(ROOT)
+    lines = p.read_text(encoding="utf-8", errors="ignore").splitlines()
+    for i, line in enumerate(lines, 1):
+        if not re.search(r"\bnavy\b", line, re.I):
+            continue
+        context = (lines[i - 2] + " " if i > 1 else "") + line
+        if NAVY_ALLOW.search(context):
+            continue
+        err("navy", f"{rel}:{i}: navy as colour (D4 violation): "
+                    f"{line.strip()[:140]}")
 
 # --- ticket schema ---------------------------------------------------------
 try:
@@ -224,7 +276,8 @@ if tickets and labels:
     sections = re.split(r"(?m)^### ", tickets)[1:]
     ready = legacy = 0
     for sec in sections:
-        if re.search(r"\*\*Status:\*\*\s*Ready\b|Status:\s*Ready\b", sec):
+        if re.search(r"\*\*Status:\*\*\s*Ready\b|Status:\s*Ready\b",
+                     sec, re.IGNORECASE):  # READY/Ready/ready all count
             ready += 1
             for label in labels:
                 if f"**{label}:**" not in sec and f"{label}:" not in sec:

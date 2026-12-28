@@ -1,35 +1,7 @@
 # 117 — Spatial Partitioning & Query Layer
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): spatial lookup contract — grid/hash,
-> broadphase, query API. 08 performance, 60 collision,
-> 77 targeting, 42 interaction, 103 spawning. Scout gap
-> 2026-12-28: "spatial partition/broadphase" in 0 files.
-> [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: spatial lookup contract (grid/hash/broadphase/query API). Neighbours: 08 perf, 60 collision, 77 targeting, 42 interaction, 103 spawning. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] "What's near X?" is answered by one spatial
@@ -65,7 +37,4 @@ Cell-size rationale · kind registry · capped query API ·
 spawn/despawn hooks · staleness rules · tie-break test.
 
 ## 4. Gates (NOT RUN)
-QP1 no scene-tree scans for proximity · QP2 queries capped
-+ allocation-free · QP3 targeting exact, ambient tolerant ·
-QP4 tie-break deterministic · QP5 chunk eviction clean ·
-QP6 worst-view query cost in budget (08).
+QP1 no scene-tree/group scans for proximity (code audit); queries capped + allocation-free · QP2 targeting exact, ambient ≤1-slot stale; tie-break by stable id (119) · QP3 chunk eviction clean, worst-view query cost inside §1/08 budget. Owner: 117 maker, independent code QC. NOT RUN.

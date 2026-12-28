@@ -1,41 +1,10 @@
-# Role 06 — Prop & Environment Art (Eclipsia, Isometric 3D Town / Blender / 128 px/m)
+# Role 06 — Prop/Environment Art + Texture/Material + VFX/Tech-Art (Eclipsia)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town).
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence/tool status: BOUNDARIES.
 
-> **Status / authority warning.** This role brief is written for the
-> **3D-isometric, Blender-modelled, pixel-textured** direction recorded in
-> `../README.md` (2026-12-27). It does **not** override
-> canon or process authority: `gdd-canon.md` governs story/design facts and
-> `../../studio/OPERATING-CONTRACT.md` governs
-> process — and that master directive still says *pure 2D, do not convert to
-> 3D*. That conflict is resolved by the 2026-12-28 HD-2D lock in the header
-> above; body text below that assumes a fully 3D-modelled cast is
-> superseded/historical for Elyra/NPCs (detailed 2D sprites, 256×384).
-> Companion workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
+> **Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (256×384, roles 05/08) — never modelled as 3D cast. Canon + studio contract win on conflict.
+> Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
 > `../04-pixel-textures-3d.md` (palette/texel density),
 > `../06-level-town-design.md` (Briarford layout/greybox),
 > `../01-godot-3d-isometric.md` (camera/occlusion/import),
@@ -98,7 +67,7 @@ its frame budget with Elyra + a full combat encounter on screen.
   materials, LODs, visibility ranges, streaming-friendly chunking of kits.
 - **In-engine proof:** assembled test street/plaza in Blazium at gameplay
   camera, day + night, with Elyra-scale reference; internal capture for
-  visual work (send to Neonyne only on ask, per master ruling).
+  visual work (send to Neonyne only on ask, per studio ruling).
 - **Kit documentation:** grid/pivot/texel-density/palette rules, piece
   catalogue with budgets actually hit, assembly examples, licence provenance
   for any CC0 base.
@@ -310,7 +279,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 | Tree / large vegetation | 500–2,000 (cards + trunk) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
 | Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
 
-- **Texel density:** one locked value everywhere (64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] primary candidate;
+- **Texel density:** one locked value everywhere (128 px/m town lock; owner 04/BOUNDARIES;
   256² then covers 4 m — a house wall). Tested vs 32/128 on well/stairs at
   gameplay zoom (workflow 04). Hero props get stronger silhouette/contrast,
   **not** finer texels.
@@ -337,7 +306,7 @@ Chapter 1 asset list (116 entries with lore look) is the scope source;
 ask writers when asset details are needed.
 
 ### Canon place rules (hard constraints)
-- **Heraldry:** navy banner with small red cross (West/Briarford). Every
+- **Heraldry:** white banner with small red cross (West/Briarford). Every
   banner/flag must match — inconsistent heraldry was a named past mistake.
 - **White crystal = Elyra/sanctuary only.** Sanctuary shrines may share
   Elyra's crystal read; ordinary props/enemy places must not.
@@ -415,6 +384,97 @@ without explicit Neonyne approval.
 - **Self-declared ready:** Blender viewport or internal capture presented as
   device/playtest proof; candidate kit presented as region identity locked.
 
+
+## Texture / Material ownership (merged from role 07, 2026-12-28)
+
+Role 07 is merged into this role; this section carries its unique
+content. Topic 04 owns texel/palette numbers, topic 54 paint craft,
+topic 41 import validation; this role owns RACI/handoffs and material
+production for the 3D town (128 px/m, pitch −35.264°).
+
+- **Owns:** palette/material ramps (3–5 hue-shifted steps per family;
+  adding a colour is a recorded palette decision, not per-texture
+  improvisation); texel-density enforcement at the 128 px/m town lock
+  (checker + side-by-side proof); tileable materials (stone, plaster,
+  timber, roof, ground), trim sheets, prop atlases, emissive masks
+  (windows, lamps, crystal); UV quality sign-off with the modeller
+  (islands, margins/dilation, seams hidden from the iso camera);
+  Blender Principled BSDF inputs that glTF actually exports (procedural
+  nodes do not export — bake them) and matching Blazium
+  `StandardMaterial3D` settings (Nearest filtering, roughness ≈1 /
+  metallic 0 unless truly metal/crystal, alpha scissor vs blend,
+  backface culling, lit vs unshaded per surface — deliberate, never
+  drift); texture budgets/atlas packing/mipmaps/compression per
+  topic 41; the reusable named material library; licence provenance
+  (CC0 only, recoloured/reworked, recorded per asset).
+- **Naming:** `T_<kit>_<material>_<map>` (e.g. `T_briarford_stone_albedo`),
+  materials `M_<kit>_<material>`. No `final_v2`. Source PNGs
+  power-of-two; atlases with documented cell map, padding + dilated
+  edges so mip levels don't bleed.
+- **Workflow:** inspect scale/UVs with checker → palette first (reserve
+  saturated accents: banner red, crystal glow) → block values (25%
+  shrink + phone-size test; forms separate by value first) → author
+  with installed tools only (Blender; Pillow/ImageMagick cleanup;
+  Material Maker/Krita/LibreSprite/Aseprite are NOT installed — Aseprite
+  is paid) → tile/atlas verify → material setup → in-engine day+night
+  review beside approved assets → optimize → manifest + material sheet.
+  Albedo stays mostly flat: no baked sunset/ground shadow; engine
+  lighting owns day/night. Wear/dirt/moss + 1-texel edge highlights.
+- **Checklist:** density matches lock; colours all from ramps; PNG
+  power-of-two, no JPEG, Closest→Nearest end to end; tiling seamless,
+  atlas padded/dilated, no mip bleed; seams hidden, no stretched
+  texels on hero faces; no double-lit albedo, night check done;
+  roughness/metallic deliberate (no plastic default); alpha mode
+  correct; emissive = story signal only; `.import` filter/mipmap/
+  compression verified; licence recorded; day+night captures inspected.
+- **Reserved signals:** white crystal = Elyra/sanctuary only; purple =
+  corruption (+ Elyra scarf); corruption never in Briarford plaza;
+  white banner + small red cross heraldry (West/Briarford) consistent
+  on banners/gate/warden post; regions differ by material culture
+  (West timber/stone vs South/East/North/Center), planned as ramp
+  variants before mass production. Pure black/white albedo banned;
+  dark fantasy ≠ crushed blacks. Photographic noise at 128–256 px,
+  raising resolution instead of fixing value contrast, and one unique
+  material per prop are anti-patterns.
+- **Handoffs:** modelling returns UV/density defects with screenshots;
+  level never stretches a mesh to fit a texture (request a variant);
+  lighting owns exposure, this role owns surfaces surviving day+night;
+  performance/QA get texture memory, atlas count, compression format.
+  Maker checks are the art gate (no art-QC gate); Neonyne look verdict
+  wins. Sources carried from role 07: Godot importing-3D-scenes docs;
+  pixel-texture→GLB pitfalls (nearest/density/padding/roughness);
+  mobile atlas/compression guides — full list in git history of
+  the deleted ex-role-07 file (merged into this role 2026-12-28).
+
+## VFX / Tech-Art ownership (role 06)
+
+Role 06 is accountable for VFX construction and tech-art; topic 15
+owns VFX/glow construction rules, topic 24 lighting look, role 04
+combat timing/telegraph rules, role 08 animation timing surfaces.
+No separate VFX role file.
+
+- **Owns:** particle/shader VFX for shard trails/assembly glow,
+  corruption tells, sanctuary/healing (sanctuary+draughts), cooking
+  Ch1 (steam/fire/food), weather/sky couplings, impact/hit feedback
+  surfaces with 04/106; telegraph marker material family execution
+  (white/purple/red RED — shape+fill+colour, never colour alone;
+  accessibility sign-off role 09); sprite lighting-map consumption
+  and clamped response with topic 04 (no banned/deleted normal
+  generators: Pixel Snapper BANNED, spritefusion/laigter/pixellight
+  NOT installed — hand/facet/authored maps only unless a role-12
+  ticket installs a route); glow/emissive construction within 24's
+  on/off look decision; VFX budgets/pooling with role 12 (topics
+  100/118 caps).
+- **Gate:** VFX never occludes a RED telegraph, shard count, or feet/
+  grounding; every effect has a reduced-motion/flash variant data for
+  role 09; performance claims need device proof (NOT RUN until run);
+  shader/pipeline code gets independent code QC (11), look verdict is
+  Neonyne's (no art-QC gate).
+- **Handoffs:** ← 04 timing/telegraph shapes, ← 08 clip markers,
+  ← 05 shard/corruption sprite surfaces; → 10 audio cue sync,
+  → 12 draw/overdraw budgets, → 09 accessibility variants.
+
+
 ## 12. Sources
 
 - [S1] Game environment art — role definition, modular kits, trim sheets,
@@ -449,7 +509,7 @@ without explicit Neonyne approval.
 - [S15] Low-poly mobile budgets by device tier — prop/environment tri ranges,
   Blender export hygiene: https://triverse.ai/blog/how-to-create-low-poly-models-for-mobile-games
 
-*Internal sources (canon/process, not web): master directive and
+*Internal sources (canon/process, not web): studio contract and
 reconciliation rulings, `gdd-canon.md` place/heraldry rules, workflows
 01/03/04/06/08, README direction note. Web sources calibrate general
 practice; they never override Eclipsia canon.*

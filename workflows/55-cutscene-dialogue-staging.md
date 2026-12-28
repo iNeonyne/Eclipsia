@@ -1,56 +1,25 @@
 # 55 — Cutscene & Dialogue Staging (in-engine cinematics)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 0. Decision question (per `44`, written before the answer); 1. Where Eclipsia actually is [Verify before building]; 2. Scene taxonomy — five tiers, pick the cheapest that lands; 3. When NOT to cutscene [Proposal — review flags]; 4. Reference games — take / adapt / reject; 5. Iso blocking grammar; 6. Camera during scenes (within the `50`/`01` contract); 7. Dialogue presentation timing (staging slice; `16` owns layout); 8. Skip, fast-forward, replay, recap [Proposal — non-negotiable set]; 9. Scene state machine, transitions, interruption. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 55 — Cutscene & Dialogue Staging (in-engine cinematics). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Boundary header.** **Owns:** staging only — scene taxonomy, iso
-> blocking/marks/facing/eyelines, camera behaviour during scenes,
-> letterbox/prompt timing, typewriter/advance timing as staged,
-> skip/fast-forward/replay/recap behaviour, scene state machine,
-> gameplay↔scene transitions, interruption/death/save fail-safes,
-> staging-cue data format, soft-lock matrix for scenes.
-> **Does not own:** words/quests/lore (`13`), interaction selection/
-> prompts (`42`), tutorial (`33`), UI/HUD layout (`16`), iso design/
-> camera contract (`50`), camera rig implementation (`01`), ambient
-> NPC/companion life (`47`), audio/music (`14`), VFX construction
-> (`15`), coding architecture (`40`), interiors/occlusion (`43`),
-> save/streaming implementation (`20`), boss design (`18`).
-> **Supersedes:** nothing. On conflict `BOUNDARIES.md`, canon and
-> Neonyne's latest direction win; the owner file wins its numbers.
-> Coordinator to add the BOUNDARIES/ROUTER row — not done here.
->
-> **Scope [Canon]:** Eclipsia, dark-fantasy story action RPG, story
-> is a pillar; 3D isometric, mobile-only Android landscape touch,
-> Blazium 0.9.149 + GDScript, pixel textures, **text dialogue only,
-> no voice acting**. Chapter 1 dialogue authorised; later chapters
-> not yet — staging for them is pattern only, no new scenes/lines.
-> Cast anchors: Elyra (white bob, red eyes, gold halo, black cloak,
-> purple lining, shards separate), Nia companion (dies end Ch.3 —
-> staging must never foreshadow by accident), Maren Holt healer,
-> Selene, Seraphine. Ch.1: Second Bowl opens, Dawnbrand wakes via
-> sanctuary/relic, church minimal in Ch.1, Tomas quarantined Ch.2+.
-> White crystal = Elyra/sanctuary only; purple = corruption (+Elyra
-> scarf/lining). Input buffer 200 ms [Canon]. Camera pitch undecided
-> −30° vs −35.264°, fixed rotation [Canon/50]. No live minimap Ch.1
-> is a `46` proposal, not re-decided here.
-> **Excluded [Canon]:** localization, accessibility, marketing,
-> monetization — not researched, not re-proposed. Text-only is noted
-> because it changes staging, not as a localization topic.
->
-> **Labels (per `44`):** `[Sourced]` cited external source ·
-> `[Canon]` locked Eclipsia truth · `[Proposal]` Eclipsia rule/budget
-> to adopt then validate on device · `[Verify]` must be checked in
-> Blazium/on device before anyone relies on it. Never quote a
-> `[Proposal]` number as a standard. All gates below are **NOT RUN**
-> unless a dated build/device result is recorded in the ticket.
-
+**Gate ownership:** owner = 55 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
-## 0. Decision question (per `44`, written before the answer)
+## 0. HD-2D staging lock (read first)
+
+Actors are **256×384 2D sprite actors (8-dir guaranteed / 16
+stretch)** in the iso 3D town (ortho yaw 45°, pitch −35.264°,
+~9 m); dialogue faces are **2D portraits**. Staging = sprite
+marks/facings (direction tokens), portrait expression swaps,
+shard-sprite acting (12 separate sprites), camera within 50/01
+contract. No 3D cast models, rigs, facial rigs or mocap exist
+or are planned. Elyra skin hands / robotic damage state are
+sprite+portrait variants. Accessibility in scope: subtitles,
+text size/contrast, skip/recap (§7–§8) are requirements, not extras.
+
+## 0A. Decision question (per `44`, written before the answer)
 
 > In Eclipsia Ch.1 on a landscape phone, which staging system —
 > (A) talk-in-place everywhere, (B) a tiered taxonomy from bark to
@@ -385,8 +354,7 @@ dialogue-data hack.
   has no FOV zoom, `50`), camera collision solving, shake during
   dialogue (shake is combat feedback, `25`), framing that requires
   the widest aspect ratio to see a speaker (balance narrowest,
-  `50`). Pitch −30 vs −35.264 undecided [Canon] — staging must
-  pass at both until the A/B verdict; marks/framing recorded in
+  `50`). Pitch RECORDED −35.264° (50 §2) — staging uses it.
   metres, not screen pixels, so the verdict does not restage Ch.1.
 
 ### 6.3 Letterbox [Proposal — open decision §19]
@@ -556,24 +524,15 @@ Grant-then-flag ordering and idempotency follow `42` §11.
   returns, prompt reappears — control returns *after* prompt is
   honest (`42` invariant), not before.
 
-## 11. Animation/emote budget and reuse
+## 11. Sprite emote budget and reuse
 
-- `[Proposal]` Shared emote set per cast family, built once
-  (`05` craft, `25` feel): idle, talk-loop (subtle), nod, shake,
-  turn-away, sit, eat/drink, kneel, reach, recoil, laugh-shoulders.
-  Elyra adds shard/halo states (§5.4). NPCs share rig emotes;
-  named cast get 1–2 signature emotes max in Ch.1.
-- Cues reference emote ids with blend times; dialogue data never
-  names animation files. Missing emote = idle + log, never crash.
-- Walk-to-mark uses normal locomotion; no sliding, no moonwalk
-  facing. If walk >4 s, fade-cut or start closer — watching
-  people commute is not staging.
-- Portrait expressions (if adopted §19): neutral + 3 per named
-  speaker Ch.1 [Proposal] (e.g. Elyra smile/determined/hurt
-  already claimed); expression changes on line, not mid-typewriter
-  except authored shock beat. Portrait art is `31`/`30` gated;
-  staging must work portrait-less (current code does) so art
-  delay never blocks story.
+Emotes are sprite actions + portrait expressions, reused from
+the `41` §17.2 / `47` §12 sets (idle/talk/gesture/flinch/wave…)
+× direction tokens; a scene-specific pose is a new sprite frame
+charged to frame economy, never a rig clip. Shard acting: the 12
+separate shard sprites re-arrange (halo/forms) — count draws
+batched by shared atlas/material, worst case 12. Portrait
+expressions: trimmed 2D pack per speaker (`41` §17.6, 67 craft).
 
 ## 12. Audio interface (to `14`, not audio design)
 
@@ -684,7 +643,7 @@ continuity decide, staging follows.
 | `ch1_naming` | T2 | Intimate two/three-shot, cheat facing, backdrop plain for halo. Nameplate discipline carries identity. |
 | Early Briarford/Millow/Veywatch solo vs escort | T0/T1 | Variants must stage differently: escort = Nia placed/reacting; solo = barks only. Same lines, different bodies = continuity check. |
 | `ch1_boss_intro/outro` | T4 | §2 rules; retry collapse; outro short, relief first. |
-| `ch1_briarford` / `ch1_close` | T2 | Town framing wider, banner backdrop (navy + small red cross [Canon]), corruption never in plaza [Canon] — staging must not place purple set dressing there. Close ends oriented toward next objective. |
+| `ch1_briarford` / `ch1_close` | T2 | Town framing wider, banner backdrop (dark `#14101C` + small red cross [Canon]), corruption never in plaza [Canon] — staging must not place purple set dressing there. Close ends oriented toward next objective. |
 
 Ch.1 staging deliverables [Proposal]: director FSM + marks for
 table/sanctuary/boss, cue validator, skip/recap for every T2+,

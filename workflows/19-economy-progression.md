@@ -1,18 +1,8 @@
 # 19 — Economy & Progression Workflow (Levels, Crystals, Forms, Sanctuaries)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Project:** Eclipsia — story-driven dark-fantasy action RPG, Blazium 0.9.149 / GDScript,
-> 3D isometric pixel-texture, Android mobile-only, open world with an ordered main-quest chain.
-> **Process authority:** `game/docs/MASTER_AGENT_INSTRUCTIONS.md`;
-> story/design truth: `gdd-canon.md`. On conflict, those win over this file.
-> **Labels used everywhere:** **(L)** locked Eclipsia rule from canon/brief ·
-> **(A)** assumption stated in the brief, not yet a Neonyne gate decision ·
-> **(S)** sourced starting point from a cited guide · **(P)** proposal in this file,
-> to be tuned by spreadsheet + playtest. Never present (A)/(S)/(P) as canon.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 19 — economy, XP/crystal curves, progression. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose and non-goals
 
@@ -292,8 +282,7 @@ the ratios are the design, the totals are arithmetic.
 
 **Coin — sources:** quest rewards, chests, selling gathered herbs/materials
 (gathering is flavour, never required), NPC gratitude. **Coin — sinks:**
-consumables (heal draughts, antidotes, shard-oil buffs), inn/food scenes
-(story + rested bonus), map/lore purchases, sanctuary restoration (visual +
+consumables (limited heal draughts (healing = sanctuary + limited draughts only), antidotes, shard-oil buffs), sanctuary cooking in Chapter 1 (sanctuary-only; story + rested bonus), map/lore purchases, sanctuary restoration (visual +
 attunement unlock), cosmetics, respec if ever priced. Coin income scales with
 region band so prices can scale too; keep a basic heal draught at ~2% of a
 typical hour's coin income at every band (P) so consumables never become
@@ -390,7 +379,7 @@ Mechanisms:
    quest/kill XP × `clamp(1 + 0.10 × (band_min − level), 1, 1.6)` until she
    re-enters the band. Catch-up multipliers apply to grants, never the table,
    and switch themselves off — the player should never need to know the formula.
-5. **Rested bonus, gentle (S + P):** resting/eating at a sanctuary or inn grants
+5. **Rested bonus, gentle (S + P):** resting/cooking at a sanctuary (Ch1 cooking is sanctuary-only) grants
    +25% kill/quest XP for the next 20 minutes of play, bankable to 60 min, no
    real-time accrual. (Real-time rested XP is a retention tool for live games;
    in a premium game it would punish binge-playing the story. Session-based only.)
@@ -564,6 +553,8 @@ form usage share no form >60% of combat time across the cohort.
    a chapter does not sign its balance gate.
 
 ## 12. QC checklist (PASS / FAIL / NOT RUN, per chapter)
+
+> Gate owner: 19 (economy, XP/crystal curves, progression). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 **Curve & faucets**
 - [ ] TTL table regenerated from sheet; no wall >1.6× (levels ≥5); level 2 ≤5 min in a fresh save.

@@ -1,200 +1,164 @@
 # Eclipsia Studio Playbooks
 
-Researched guides stored for agent learning and reuse. **Current direction
-lock (2026-12-28, supersedes the 2026-12-27 creation header): HD-2D
-detailed 2D cast** — Elyra/NPC gameplay sprite **256×384**, **8 directions
-guaranteed / 16 stretch**, isometric **3D town** (ortho **~9 m**,
-**128 px/m**), **mobile-only Android**, **Blazium 0.9.149 + GDScript**,
-**12 white crystal shards as separate 2D sprites**. **Pixel Snapper is
-banned — do not use; Track B fake-pixel cleanup = Unfaker only.** Local
-tools present: **Blazium + Blender + Git LFS only** (other tools named
-below are NOT INSTALLED locally / historical-research mentions).
-
-> Precedence: user's latest direction > canon/story truth >
-> `studio/OPERATING-CONTRACT.md` (**process authority**) >
-> `workflows/BOUNDARIES.md` (**playbook ownership/tie-breaker**, incl.
-> draw-call tiers design ≤120 / target ≤150 / ship-block >300) > topic
-> files. QC: independent code QC; **no independent art-QC gate** — the
-> user's look verdict decides art. Numbers labelled [Sourced] vs
-> [Proposal] must not be quoted as proven facts; validate on device at
-> gameplay zoom. Publish/send/spend and identity gates still need
-> explicit user go.
+> Lock: [BOUNDARIES.md](BOUNDARIES.md) Locked Decisions + Tool Status
+> (2026-12-28, owner: coordinator) — single source; not restated here.
+> Owner: coordinator · Ownership/tie-breaker: BOUNDARIES.md ·
+> Process: `../studio/OPERATING-CONTRACT.md`
 
 ## How to use
 
-0. **Find the right playbook first:** open [ROUTER.md](ROUTER.md)
-   (task → read-first / also / role) or run
-   `python3 workflows/find_playbook.py "<your task>"` (repo-relative).
-   Search inside playbooks with `--grep "<term>"`; `--list` shows all 120 routes.
-1. Before a task, read the matching workflow file (and its checklists).
-2. Name the workflow in the agent brief; turn its checklist into ticket items.
-3. Record PASS / FAIL / NOT RUN / BLOCKED honestly (NOT RUN needs owner +
-   unblock condition). Code QC is independent (maker does not self-QC
-   code); there is **no independent art-QC gate** — the user's look
-   verdict decides art.
-4. Update the file when a step proves wrong in practice; keep sources.
-5. Missing or weak coverage is the **Playbook Scout's** job
-   (`roles/17-playbook-scout.md`): it keeps the scored gap backlog,
-   researches/commissions new playbooks in depth, and guards this index.
-   Excluded from dedicated research (Neonyne, 2026-12-27): localization,
-   accessibility, marketing, monetization — do not re-propose.
-6. **Standing rule (Neonyne, 2026-12-27): always update the studio as we
-   add Playbooks.** Any Playbook added/expanded/merged/retired updates, in
-   the same change: this index (and roles/tools indexes), ROUTER +
-   `find_playbook.py`, BOUNDARIES ownership, `studio/` README
-   counts/newest line, studio `00`/`01`/`02` headers, lead ownership/RACI
-   when it changes, `studio/STATUS.md`, and affected roadmap/tickets.
-   Not synced = not done.
+1. Find first: [ROUTER.md](ROUTER.md) or
+   `python3 workflows/find_playbook.py "<task>"`; search inside with
+   `--grep "<term>"` (banned/excluded/dead-scope terms return a fence).
+2. Read the owner Playbook (BOUNDARIES says who owns what); name it in
+   the ticket/brief; turn its checklist into ticket items.
+3. Record PASS / FAIL / NOT RUN / BLOCKED honestly (NOT RUN needs owner
+   + unblock condition). Independent code QC; no independent art-QC
+   gate — the user's look verdict decides art (BOUNDARIES D14).
+4. Header spec for new/edited files: BOUNDARIES.md "Playbook header
+   spec" (title + ≤3 short blockquote lines; summary card only if
+   >800 lines, as a separate blockquote after the header).
+5. Standing rule: adding/merging/retiring a Playbook syncs, in the same
+   change, this index, ROUTER/finder, BOUNDARIES ownership, and studio
+   counts/headers. Not synced = not done. Playbook Scout
+   (`roles/17-playbook-scout.md`) guards gaps and this index.
+6. Excluded: localization, marketing, monetization. Accessibility is
+   in scope (baseline, role 09). Desktop/WASD/gamepad = dead scope.
 
-## Index — 120 topic playbooks + 18 roles + 32 tool files + 120 finder routes
+## Index
 
-> **Conflict? Read [BOUNDARIES.md](BOUNDARIES.md) first** — one owner
-> per subject, precedence rules, single-source provisional numbers.
-> Audit record: [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md).
+Counts (2026-12-28, reconciled): **119 topics** (01–121 excl. cut
+11/36; 121 added), **16 roles** (07→06, 15→14 merged, stubs deleted),
+**27 tool files** (+ tools/README; 10 deleted, 5 added). Audit record:
+[AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 
-| # | File | Use for |
-|---|------|---------|
-| 01 | [01-godot-3d-isometric.md](01-godot-3d-isometric.md) | Ortho iso camera, GLB pipeline, GridMap kit, occlusion, movement/nav; **§11 HD-2D sprite characters in 3D iso world 2026-12-28** (hybrid verdict, AnimatedSprite3D FIXED_Y/alpha-discard/shadow+blob, 8-dir Elyra, frame maths, gates HD1–HD5 NOT RUN); **§12 HD-2D depth/sorting/occlusion contract 2026-12-28 Scout5 (328→539): alpha scissor vs blend, render-priority bands, feet-origin FIXED_Y, entity rules incl. 12 separate 2D crystals, tests DS-1…9, gates DS-G1…G4 NOT RUN** |
-| 02 | [02-blender-character.md](02-blender-character.md) | Elyra/cast modelling, topology, retopo, UV, budgets; human models deep dive 2026-12-28: proportions/iso readability, anatomy landmarks, face/hands density, joint deformation, base-mesh/cast variants, outfit layering/clipping, skin/hair/eyes, LOD/damage state, Blender workflow, image-to-3D (free only, reference/blockout verdict), prompt making (concept/turnaround/image-to-3D + Elyra template), semi-realistic anime reference study (general craft only, no copied design), VRoid cast templates 2026-12-28 (licence law CC0 named-only, VRM intake, volumetric clothing, plain-GLB route), clothing 3D volume 2026-12-28 (ease/thickness/rims, fold geometry, layer separation, flatness QC), hair deep dive 2026-12-28 (solid-lock construction, lock counts/budgets, fringe/side/back/parting, 3-value colour, cast hair anti-clone matrix, Elyra bob spec, VRoid hair rebuild, spring/LOD/export), gates HM1–HM13 NOT RUN |
-| 03 | [03-prop-modeling.md](03-prop-modeling.md) | **Prop craft & reuse library (expanded 2026-12-27, 228→998):** reuse ladder R0–R5, find-before-make, parts library/join contract, 3-variants rule, Ch1 bill 91 deliverables, gates G03-1…11 NOT RUN |
-| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) | **Pixel-art style for 3D + pixel textures (expanded 2026-12-27, 235→408):** style pillars, reference adopt/adapt/reject (Valheim/Eastward/HD-2D/Alabaster), texel-vs-screen maths (64px/m=1px @768p [superseded → 128 px/m town]), camera snapping vs SubViewport A/B, shimmer/mip-bias, alpha-scissor erosion, toon/quantised lighting, posterize caution, vertex-snapping rejected, gates PX1–PX6 NOT RUN; **pixel design for bigger HD-2D characters 2026-12-28 (408→551):** bigger-on-screen (ortho 8.5–9.5m A/B, Elyra 18–22% screen) vs better canvas (128×160 hero cell, one grid with 64px/m env — superseded for Elyra/town by environment-fit below), silhouette/cluster/selout/palette-ramp craft, 8-dir first + mirror-asymmetry verdict, 2D crystals separate layer, gates PX7–PX11 NOT RUN; **environment fit detailed 2D cast 2026-12-28 (551→763):** why Elyra flat/pasted, deform town toward sprite, 128px/m town vs 256×384 Elyra ratio 1.25–1.75:1, painted-town route, value/saturation/selout/H-scale/grounding/shared-light gates EF1–EF9 NOT RUN; **sprite lighting maps anti-flat 2026-12-28 Scout5 (763→1112): clamped-not-relit, normal+packed mask, facet normals, QuadMesh shader contract, per-area presets, gates SL1–SL8 NOT RUN** |
-| 05 | [05-rig-animation.md](05-rig-animation.md) | **Rig & animation (expanded 2026-12-27, 1422→1491):** §8A jiggle physics (spring tuning/world shader wind/stability, gates JG1–JG4 NOT RUN), two-skeleton contract, bone budgets, shared families/retarget, AnimationTree, code motion, secondary motion, §16A animation deep dive, §16B rig deep dive (control rig IK/FK/space/stretch, twist/roll, LBS-only + correctives/morphs, deformation metrics, creature/prop pivot rigs, free-tool verdicts, runtime IK caps, modular rig semver/migration), Ch1 107-clip floor, gates R1–R17 NOT RUN; **§16C playable character focus 2026-12-28:** control/display decoupling, buffer/cancel/control-return, code motion/foot-skate, rig-for-play cap, deformation extremes, Elyra set priority, gameplay↔dialogue swap contract + measured v4 audit (149 joints/79 meshes = not playable-ready), gates PC1–PC5 NOT RUN; **§16D 2D rigging 2026-12-28:** skeletal cutout + mesh deform hybrid (rigid armour/face, deformed cloak/scarf/hair), native Skeleton2D/Polygon2D default, SubViewport→Sprite3D live hero vs baked atlas crowds, 8 guaranteed / 16 stretch direction facing law (32 superseded), COA Tools spike-only, gates R2D1–R2D6 NOT RUN; **§16E 2D animation HD-2D 2026-12-28:** reference games redraw (no bone rigs), hybrid rig body + redrawn extremes (ultimate/death/contact smears), ms timeline uneven holds (flat fps can't do 60–90ms startup), Elyra lean 224 poses/dir = 1,120 paintings 8-dir mirrored vs ~200 redrawn partials, cell size decides baked memory, gates A2D1–A2D6 NOT RUN |
-| 06 | [06-level-town-design.md](06-level-town-design.md) | **Game maps & map making (expanded 2026-12-27, 472→792 lines):** single-map design+production owner — map-type contracts (town/field/dungeon/arena/sanctuary/secret/vista), topology catalogue T1–T12, Briarford canon-spine correction, production pipeline gates MAP-1…MAP-8, metrics gym, Blender/Blazium authoring split, tool verdicts, automated map validation (endpoint-tolerance nav checks), playtest telemetry, reference adopt/adapt/reject, gates NOT RUN, §15 morphology/frontage/level-integration CT1–CT4 |
-| 07 | [07-combat-design.md](07-combat-design.md) | Telegraphs, dash, shard forms, encounters, boss |
-| 08 | [08-mobile-performance-godot.md](08-mobile-performance-godot.md) | Mobile renderer, budgets, profiling, thermal/device proof |
-| 09 | [09-game-design-studio-process.md](09-game-design-studio-process.md) | Studio GDD, pillars, vertical slice, design reviews, playtests, genre position §13A (JRPG story played as ARPG, gates GEN1–GEN3 NOT RUN), autonomous design workflow §13B (automate production/verification, never direction/taste), vibe-coding B pilot design side §13C (spike vs production, slice focus, decision packets; mechanics 39 §19, gates VB1–VB5 NOT RUN) |
-| 10 | [10-roadmap-studio-process.md](10-roadmap-studio-process.md) | Milestones, gates, estimation, risk register, cut order |
-| 11 | [11-godot-blazium-vs-unity-3d-iso.md](11-godot-blazium-vs-unity-3d-iso.md) | Engine choice: stay Blazium, Unity revisit triggers, agent/dev fit |
-| 12 | [12-blender-3d-modeling-deep.md](12-blender-3d-modeling-deep.md) | Deep Blender modeling: form/silhouette, topology, bevel/normals, sculpt/retopo, UV/bake, scatter, optimization, headless Python, exercises, measurable QC, **layers in 3D models deep dive (2026-12-27): construction stack L0 proxies→L8 variants, geometry/texture/decal/separate-mesh calls, decal Mobile≤8/Compatibility-unsupported fallback, Blender collections/modifier/surface-data vs GLB survival, Godot render vs physics layer namespaces, gates LY1–LY5 NOT RUN; professional workflow + tricks (2026-12-28): 10-stage gated chain brief→blockout→high→retopo→UV→bake→texture→rig→LOD→engine proof, kit-proxy greybox, trim/tiling/decal/vertex-paint variation order, bake-mask painting, lead-style review, gates PW1–PW3 NOT RUN** |
-| 13 | [13-game-writing-story-dialogue-lore-quests.md](13-game-writing-story-dialogue-lore-quests.md) | **Writing & quests (expanded 2026-12-27):** story spine/reveal ledger, voice, choice classes + payoff ledger, hub topics/repeat visits, relationships without meter (trusted-in-danger vs at-rest), world-state reactions/rumour, comedy/exposition, mobile reader requirements, bark arbitration, quest taxonomy/pacing waves/objectives/failure-refusal-out-of-order patterns, side-quest deep dive §4.8 (optional contract, S/M/L tiers, Ch.1 5-quest portfolio proposal, discovery channels/no-! flood, redeeming fetch/kill/escort/collect/deliver, tone portfolio, repeatables ban Ch.1, gates SQ1–SQ8 NOT RUN), consequence tiers T0–T3, rewards without gear, chains/hubs/urgency/diegetic gating, journal vs codex + spoiler control, naming, lore registers, custom-JSON now / Dialogue Manager spike Ch.2+ (Yarn/Ink runtime rejected), ID law + validation, editing passes, word budgets, comprehension/quest metrics, QC, dialogue deep dive §3.11 (learned topics, Press/Present, noticing/learn-return/one-time moments, agency verbs Ask/Press/Present/Give/Refuse/Leave, conversation state walk-away/interrupt/resume, knowledge/belief stores + authored lying, no ordinary timers, NPC initiative, volume/editing/validator/metrics, gates DL1–DL7 NOT RUN), foreshadowing §10A (plant/payoff ledger both ways, surface job, question-not-answer, one Aevon trace/chapter, Nia attachment-not-death, gates FH1–FH5 NOT RUN) |
-| 14 | [14-audio-music.md](14-audio-music.md) | Adaptive music, SFX taxonomy, buses/ducking/loudness, iso spatial, mobile formats, listening QC |
-| 15 | [15-vfx.md](15-vfx.md) | **VFX (expanded 2026-12-27, 475→543):** telegraph/shard/corruption VFX, particles vs shaders, trails, pooling, readability QC, §16 glow deep dive (hybrid fake+post, emissive tiers, gates GL1–GL4 NOT RUN) |
-| 16 | [16-ui-ux.md](16-ui-ux.md) | HUD glance tiers, touch controls, dialogue/journal, icons/type, accessibility, Godot Control implementation |
-| 17 | [17-enemy-ai.md](17-enemy-ai.md) | Perception, FSM/BT decision, nav/steering, attack tokens, archetypes, simulation testing |
-| 18 | [18-boss-design.md](18-boss-design.md) | Boss pillars/moveset, 66/33 phases, arena, fairness, tuning, playtest metrics |
-| 19 | [19-economy-progression.md](19-economy-progression.md) | XP curve, crystal/coin economy, skill tree, regional scaling, anti-grind, balancing sheets |
-| 20 | [20-save-streaming.md](20-save-streaming.md) | **Save/streaming/transitions (expanded 2026-12-27, 310→934):** saved-vs-derived, sanctuary ledger, atomic/migration goldens, 64m cells/rings/hysteresis, threaded loading, failure matrix, gates SAV/STR NOT RUN |
-| 21 | [21-world-design-open-world.md](21-world-design-open-world.md) | **World design / open world (expanded 2026-12-27, 124→995 lines):** continent ≈1.8×1.8 km bounding / 1.2–1.5 km² traversable proposal, travel-minutes contract (5.0 m/s assumption vs 60's 4.5 seed, D-W1), 5 region sheets, route graph + backtracking budget, diegetic gating catalogue, POI tiers/spacing, sanctuary spacing 400–650 m (owns spacing; 46 owns UX), density bands, Briarford/West worked example + no-rebuild locks, §19 variety/natural/verticality, gates WLD1–WLD13 NOT RUN, §20 map size minutes-not-km² SZ1–SZ3 |
-| 22 | [22-tools-needed-3d-iso.md](22-tools-needed-3d-iso.md) | Free tool stack, gaps, optimization tools gltfpack/glTF Transform, install policy |
-| 23 | [23-analytics-telemetry.md](23-analytics-telemetry.md) | Local-first telemetry, event taxonomy, funnels, privacy/consent, vendor gates |
-| 24 | [24-shader-lighting-3d-iso.md](24-shader-lighting-3d-iso.md) | Shader/lighting: Mobile renderer matrix, toon/pixel look, shadows, outlines, day/night, emissive/glow, fog, occlusion dither fade, gates G0–G6 + §16 lighting deep dive (value/focal, practicals, light-as-information, region cards, LT1–LT5) |
-| 25 | [25-animation-combat-feel.md](25-animation-combat-feel.md) | Combat feel: frame data, hitstop, shake, buffer/cancels, dash, telegraphs, iso readability, gates F1–F7 |
-| 26 | [26-procedural-generation.md](26-procedural-generation.md) | PCG: authored spine/generated dressing, seeds/streams, terrain/ecotopes, deterministic scatter, POI solver, encounters/loot no gear, validation V1–V14, anti-repetition, gates G0–G7 |
-| 27 | [27-qa-playtest.md](27-qa-playtest.md) | QA/playtest: proof ladder, test pyramid, canon oracles, playtest protocol, device QA, gates |
-| 28 | [28-engine-blazium-godot-deep.md](28-engine-blazium-godot-deep.md) | Engine deep: Blazium/Godot 3D iso mobile |
-| 29 | [29-mobile-only-android.md](29-mobile-only-android.md) | **Mobile-only lock:** touch layout/joystick/safe areas, 60 FPS design target/thermals/budgets/tiers, Play Store AAB/API 36/12-testers-14-days/pricing/release sequence |
-| 30 | [30-art-direction-bible.md](30-art-direction-bible.md) | Art direction bible: pillars/tie-breaker, style lock, colour law + palette construction/governance/day-night/UI/testing (§4.6–4.10), materials/light, reference governance, **concept art production §8A** (brief→thumbnails→value→variants→selection→production sheet→handoff, AI-generation governance/provenance, Elyra undamaged/damaged states) + **concept art for 3D models §8B** (easy-to-model sheet: callout vs orthographic turnaround vs construction pack, alignment guides/dimensions, primary forms/parts/layer order, material + geometry-vs-texture callouts, AI view-drift audit, blockout check, gates CA1–CA10 NOT RUN), consistency review |
-| 31 | [31-character-design.md](31-character-design.md) | Character design: silhouette/shape language, cast family, NPC identity card/modular kit/diversity/registry/memory/quest signalling (§7.4–7.11), **2D character design for bigger HD-2D cast (§7.12, 2026-12-28: size A/B, head-count bands, 8-dir sheet, anti-clone matrix, mirroring/tiers, design-for-rig; gates G31-9–13 NOT RUN)**, **§6A Elyra damage-state visual system 2026-12-28 Scout5 (964→1237): D0–D4 stages, skin hands→robotic reveal no gore, portrait/crystal/halo sync, 75-asset budget, gates G31-14…18 NOT RUN**, iso-mobile readability battery, enemy/boss differentiation, production sheet |
-| 32 | [32-environment-storytelling.md](32-environment-storytelling.md) | Environment storytelling: removal/use tests, decay grammar, lore tiers, clutter budget, §13 worldbuilding + asset placement, §14 story→game prop |
-| 33 | [33-tutorial-onboarding.md](33-tutorial-onboarding.md) | Tutorial/onboarding: teaching ledger, first 5/15/60 min, touch teaching, prompts, skip/replay, funnel metrics |
-| 34 | [34-difficulty-balancing.md](34-difficulty-balancing.md) | Difficulty: presets + assists, no hidden dynamic difficulty, TTK/telegraph tuning, sanctuary death loop, regional scaling |
-| 35 | [35-release-google-play.md](35-release-google-play.md) | Google Play release: AAB/API 36/signing/tracks/12-testers-14-days/listing/Data safety/staged rollout/hotfix (monetization gate only) |
-| 36 | [36-community-feedback.md](36-community-feedback.md) | Community/feedback: playtester recruitment, triage, Discord structure, patch notes, spoilers/leaks, moderation (no marketing) |
-| 37 | [37-version-control-backup.md](37-version-control-backup.md) | Version control/backup: Git/LFS decision, agent branches, binary locking, 3-2-1 backup, restore drills, milestone mirror gate |
-| 38 | [38-security-privacy.md](38-security-privacy.md) | Security/privacy: secrets/keystore, save stance, minimal permissions, SDK supply chain, MCP-off, incident response |
-| 39 | [39-agents-parallel-work.md](39-agents-parallel-work.md) | Agents in parallel: evidence when fan-out helps/hurts, DAG decomposition, critical path, contracts/stubs, ledger, briefs, file ownership/worktrees, WIP/bottleneck, serial integration, recovery/idempotency, metrics, game-dev parallelism map, autonomous workflow §18 (ticket contract, checkpoint/resume, budget/reserve gates, golden regression, simulated play, gates AU1–AU5 NOT RUN), **vibe-coding B pilot §19** (Neonyne approved 2026-12-28, one cycle: spike/production lanes + promotion gate, slice focus, senses packet, tiered traceability, WIP caps, frozen-tree proof, isolation pilot, fresh context, reuse/hardening, reviewer core tests, accepted metrics, research stop, decision packets; gates VB1–VB5 NOT RUN) |
-| 40 | [40-coding-gdscript-architecture-testing-optimization.md](40-coding-gdscript-architecture-testing-optimization.md) | Coding: typed GDScript craft/pitfalls, architecture (composition, autoload allowlist, signal tiers, FSM, data formats, streaming/save boundaries, canon enforcement map), testing (Autowork+harness, pyramid, determinism, goldens, flakes), local-first verify CI + proof ladder, **code optimization** (frame sub-budgets, zero-alloc hot loops, logic LOD/staggering, query/Area/nav/animation costs, pooling/MultiMesh/threading, profiling workflow) |
-| 41 | [41-asset-pipeline-import-validation.md](41-asset-pipeline-import-validation.md) | Asset pipeline + import validation: one Blender→UV/pixel-texture→LOD/collision→GLB→Blazium route, naming/pivot/grid contract, mobile budgets/texel density/materials, gltfpack/glTF-Transform limits (no Draco/meshopt/quantization for Godot), import presets per class, automated validation Layers A/B/C + manifest/provenance, QA gates G0–G7 PASS/FAIL/NOT RUN/BLOCKED, well/house/Elyra examples, **§16 Model QC deep dive (expanded 2026-12-27): GEO/NRM/XFM/UV/TEX/MAT/COL/RIG/ANM defect catalogues, modular-kit manifold exception, capture matrix/lineup/occlusion/grounding, sampling/regression/seeded-defect calibration, evidence pack — gates NOT RUN**; **§5.3–5.6 tris allocation/screen-size test, honest counting, external/AI wireframe triage (decimate vs retopo), six-sign wireframe review, §5.7 polygon distribution shares/gradients/scene+LOD allocation (2026-12-28), gates TB1–TB3/PD1–PD3 NOT RUN**; **§17 256×384 character atlas/memory/streaming 2026-12-28 Scout5 (1819→2153): frame economy, ASTC/ETC2 maths, pack splitting, residency classes, gates CA1–CA8 NOT RUN** |
-| 42 | [42-interaction-system-interactables.md](42-interaction-system-interactables.md) | Interaction system: one-current-target invariant, taxonomy (talk/doors/pickup/sanctuary/quest objects), sensor proximity + hysteresis, priority bands/scoring anti-flicker, touch prompt UI, press/hold/200 ms buffer/fall-through, interaction + per-class FSMs, soft-lock matrix, QA gates I0–I6 |
-| 43 | [43-interiors-roof-occlusion-transitions.md](43-interiors-roof-occlusion-transitions.md) | Interiors/roof occlusion: enterable decision (facade/in-place cutaway/separate scene/open), behind-house dither fade + X-ray, stub walls, state machine/hysteresis, building data contract, interior lighting, collision/nav/NPC/streaming, kit split rules, mobile perf, gates I0–I6, Ch1 = 3 hero interiors |
-| 44 | [44-how-to-research-game-dev.md](44-how-to-research-game-dev.md) | **How to research (meta):** decision-first PICO framing, source hierarchy by question, SIFT/lateral reading, certainty grading, triangulation, reference teardowns/3-pass play, GDC/postmortem/dev-blog/patch-note mining, academia, video credibility, demo analysis, frame-data/performance measurement, budgets, art boards, community, leaks, licence research, systematic search/snowballing, fallacies, agent research workflow (parallel tracks + single writer + adversarial verifier), citation grounding gates, stopping rules, prompt injection, playbook storage/freshness, ADR decision records, minimum research packet, **playbook making §21A** (how-to not encyclopaedia, progressive disclosure, freedom-vs-fragility, lean template, fresh-executor test, lifecycle/prune, gates PM1–PM5) |
-| 45 | [45-vegetation-nature-foliage-performance.md](45-vegetation-nature-foliage-performance.md) | Vegetation/nature + foliage performance: solid-geometry canopies first, alpha-scissor cards only for thin plants, grass blade tufts, one shared wind vertex shader, chunked MultiMesh 16 m cells, per-screen budgets (~60k veg tris, ≤20 draw calls proposal), readability keep-clears, corruption stages/plaza hard-zero, gates V1–V8 NOT RUN; **§17 grass production deep dive**: geometry tufts vs cards/shell rejects, blade/tuft/patch construction, mask density+height+tint, ground coupling, scatter/bake, chunk drawn-budget collapse fix, bend, states, gates GR1–GR8 NOT RUN; **§17.11–17.16 grass community/ecology**: dominance drifts, ecotones, management/disturbance language, Briarford zone recipe, seed heads, bend-only interaction (cut/burn rejected Ch1), gates GR9–GR12 NOT RUN |
-| 46 | [46-map-navigation-fast-travel-quest-tracking.md](46-map-navigation-fast-travel-quest-tracking.md) | Map/navigation UX: no live minimap Ch1 proposal, 5-layer guidance stack, marker modes Full/Direction/Off + authored precision, touch map screen, fog/discovery, sanctuary fast-travel UX, hybrid rendered+painted map art, colour law, PoiDef data model, gates N1–N10 |
-| 47 | [47-ambient-npc-town-life-companion.md](47-ambient-npc-town-life-companion.md) | Ambient NPC/town life + companion: NPC tiers T0–T3, phase routines/package stack, POI-slot wander + vignettes, bark arbitration, logic LOD, Elyra never blocked, Nia follower pillars/breadcrumb/warp rules, town-state enum, perf budget, gates G1–G12 |
-| 48 | [48-game-balance.md](48-game-balance.md) | **Game balance (whole-game coherence):** viability vs dominance/degenerate/chaff, transitive/intransitive forms, reference games (Alabaster/CrossCode, Hades, Genshin systems, Dead Cells/Hollow Knight) take/adapt/reject, Pareto form profiles, nine-skill/shared-slot cooldowns, limiters, weakness 1.35/0.65 stacking cap, ultimate-at-1HP exploit, encounter/boss budgets, progression/reward cadence + degenerate-loop audit, respec/catch-up, math (effective DPS/TTK/HTK/breakpoints/curves/total cost), canonical table governance + golden tests, Monte Carlo/sensitivity, telemetry/dominance detection traps, tuning/patch process, gates B1–B7. Owner: Balance Designer role 18 |
-| 49 | [49-skills-and-skill-trees.md](49-skills-and-skill-trees.md) | **Skills & skill trees:** active verb vs node vs build vs loadout, one-page skill brief, slot identity (Skill 1/2/3 + ultimate), skill taxonomy/coverage, limiters, reference games (Alabaster/CrossCode, Hades, Last Epoch, Diablo arc, PoE, WoW) take/adapt/reject, counted candidate tree (3 form trunks + shared Elyra trunk, 78 positions/66 ownable, ~60% affordable), mutation forks, node types/conditionals/stacking buckets, trap/dominant audits, builds-first, unlock pacing/trial, free sanctuary respec/presets/patch safety, mobile tree UI, SkillDef/NodeDef data + solver validator, production cost tiers, gates S1–S8 |
-| 50 | [50-isometric-game-design.md](50-isometric-game-design.md) | **Isometric game design:** iso contract (overview vs embodiment), terminology correction (pitch −30°=2:1 dimetric vs −35.264°=true iso, 26.57° is screen slope not camera), history + reference teardown adopt/adapt/reject (Diablo/Hades, Bastion, CrossCode/Alabaster, Morta, Tunic/Death's Door, HLD, CRPG/tactics), camera contract/zoom states/aspect/follow/fixed rotation, screen-relative movement + diagonal anisotropy, aim-on-plane, north-or-up ambiguity + shadow kit, level grammar (occlusion h·cot(p) overlay, far-side mass, loops, 3 height bands, stairs/bridges, feet-truth, landmarks, secrets), arena shapes/encounter space, telegraph/AoE/projectile/feedback/sorting/clutter/nav/interiors, mobile scale (Elyra % screen) + thumb blind zones + value budget + silhouette/outline + texel density + ortho perf, pitfalls catalogue, Briarford application, metrics + gates ISO-1…ISO-10 NOT RUN |
-| 51 | [51-icon-making-game-ui.md](51-icon-making-game-ui.md) | **Icon making:** silhouette+hint rule, semantics/label policy, form/verb/status/item/map/system metaphor grammar, colour law, 48-grid/optical/detail budget, glyph-in-button sizing, vector/pixel/hybrid proof, Inkscape→PNG→atlas pipeline, slot states/cooldown, naming/manifest/licences/AI cleanup, launcher/Play/notification identity, guess/confusion/greyscale/blur testing, gates IC1–IC7 |
-| 52 | [52-rendering-godot-mobile.md](52-rendering-godot-mobile.md) | **Rendering Godot/Blazium mobile:** Mobile Vulkan primary + Compatibility tested fallback (never Forward+), feature matrix + traps (SSAO/FSR/auto-instancing), tile-GPU bandwidth/overdraw, draw calls/MultiMesh/culling/LOD, lights/shadows/GI budget, resolution scale + MSAA + dynamic resolution (bilinear only), transparency/particles coverage budget, ASTC/ETC2 + pixel filtering, shader/pipeline warm-up, presets/settings architecture, fallback flavour + boot marker, frame pacing/refresh, capture regression, renderer bake-off (worst-view + 30-min soak, pre-registered decision), profiling stack (recorder/Visual Profiler/AGI/Perfetto/Arm), thermal/battery, gates G1–G12 + §17 trick stack TRK1–TRK3 NOT RUN |
-| 53 | [53-terrain-ground-roads-water.md](53-terrain-ground-roads-water.md) | **Terrain/ground/roads/water production:** hand-modelled chunked diorama ground (Terrain3D heightmap/GridMap rejected Ch1, spike gate to revisit), macro/medium/micro anti-flat checklist, 3 height bands, visible steps, spline organic roads (camber/ruts/kerbs/desire lines), vertex-colour+slope/height splat shader, transition priority, object-ground contact system, Ch1 one river/ford no depth-texture dependency, **water physics §9.5–9.10 (analytic depth/current/wading, 4-point buoyancy, splash, SPH/FLIP rejected, gates G11–G12)**, visual/collision/navmesh three-artefact truth, Briarford ground build sheet, gates G1–G12 NOT RUN, §18 landform/erosion/slope-aspect TN1–TN3 |
-| 54 | [54-hand-painted-pixel-texture-production.md](54-hand-painted-pixel-texture-production.md) | **Hand-painted pixel-texture production (craft):** paint flat albedo/runtime light (weak directionless AO only, baked sun/shadow banned), consistency by sharing (palette file/trim sheet/prop atlas/named Ucupaint layers/style proof sheet, heraldry one shared cell), Briarford trim-sheet layout, cluster craft at 128px/m town proposal (04 EF1/EF2, A/B NOT RUN), PAWS Bakery Xvfb-only bake recipe, Ucupaint/Krita recipes, house worked example + phone-zoom proof set, gates NOT RUN |
-| 55 | [55-cutscene-dialogue-staging.md](55-cutscene-dialogue-staging.md) | **Cutscene/dialogue staging:** tiered T0 bark→T4 boss, cheapest-tier-first, one scene director, iso blocking (named marks/cheat facing/shard-halo acting), fixed-rotation camera moves, skip≡watched end-state transaction, boss retry collapse, Nia placed-or-authored-absent, interruption/soft-lock matrix, staging-cue JSON + validator, Dialogue Manager deferred to chapter-boundary spike, Ch1 scene tier map, gates G1–G12 NOT RUN |
-| 56 | [56-content-authoring-tools-data-design.md](56-content-authoring-tools-data-design.md) | **Content authoring/data design:** one authored source per field, format matrix (.tres definitions/JSON graphs/CSV post bulk-flip), stable IDs + schema migration, validation L0–L5 + agent-fixable errors, canon locks as machine validators, merge-by-layout, editor-tooling ladder gated on pain, addon verdicts (ProtonScatter adopt editor-only; Dialogue Manager/State Charts defer; Beehave reject Ch1), gates G1–G12 NOT RUN |
-| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) | **CI/headless automation (local-first):** one `tools/verify.sh` (**proposal, not yet built** — real entry points: `game/tools/run_blazium.sh`, `game/tools/proof_ladder.sh`, `game/.autoworkconfig.json`; fast/default/visual/milestone/gated device), 12 stages with timeouts + positive-artefact assertions, exit codes 0–5, phone-readable PASS/FAIL/NOT RUN/BLOCKED + NOT PROVEN report, lefthook staged check-only, flaky quarantine, goldens never auto-update, debug-signing only (release structurally gated), sabotage-suite QC, pipeline NOT RUN as built software |
-| 58 | [58-qc-quality-control.md](58-qc-quality-control.md) | **QC (quality control):** QA vs QC vs testing, FQA/CQA, maker–checker independence + LLM-judge biases (position/verbosity/self-preference), seeded-defect calibration, frozen-subject entry criteria, Fagan inspection/size caps/perspectives/checklists, deterministic validators first, golden-image/capture-matrix visual QC, BVT + last-known-good, severity≠priority/triage/verified fixes, sampling vs 100%, asset/audio/mobile-interruption/compliance gates, fake-slice failure cases, flaky quarantine, invariants/fuzz/mutation, PASS/FAIL/NOT RUN/BLOCKED + pass-with-required-fix/waivers/debt register, QC agent brief template, escape metrics/SPC anti-tampering, gates QC1–QC8; **§11A art QC** (no art-QC gate: maker conformance + proof-claim QC + Neonyne look verdict, decision-rights matrix, gold-standard/calibration batch, set evidence pack, colour/value/density/readability measurement, FLIP/pixel-diff, AI-art provenance, vision-judge limits, feedback format, art defects/owner escapes) |
-| 59 | [59-lore-worldbuilding-canon-continuity.md](59-lore-worldbuilding-canon-continuity.md) | **Lore & worldbuilding:** what is true/when known (13 words it, 32 places it, 21 walks it), inner consistency, connection rule, hard shard/soft god magic, hollow iceberg, rings/iceberg/tiers axes, culture chain + regional matrix, faction cards, religion ritual-first, history/timeline, naming rationale (13 owns conventions/registers), mystery/wonder/secret + narrative debt, truth tiers/who-knows-what, channel costs + Ch1 12–18k-word budget, journal know/claim/unknown, world bible as query system, retcon taxonomy, contradiction pass, gates L1–L8 NOT RUN |
-| 60 | [60-character-controller-physics-collision.md](60-character-controller-physics-collision.md) | **Character controller, physics & collision:** one kinematic family (CharacterBody3D+capsule, grounded, one velocity writer), 16-layer law + mask matrix + validator (extends 40 §4.7), stairs = ramp colliders not step-up, dash swept/no wall tunnelling (maths), hitbox/hurtbox + timed/swept shape queries, Elyra never blocked by mask exclusion, 60 TPS + interpolation, Jolt vs GodotPhysics PHY1 spike, greybox arena, gates PHY1–PHY16 NOT RUN |
-| 61 | [61-enemy-creature-roster-design.md](61-enemy-creature-roster-design.md) | **Enemy & creature roster:** Ch1 = 7 regular types + 1 elite modifier + 1 rare variant + remnant-family boss (canon §17.1), combat-job taxonomy/form answers (never mandatory counter), introduce→isolate→combine→twist, composition recipes in ≤6/≤3 caps, corruption stages 0–4, silhouette/telegraph-shape vocabulary, 3-rig shared skeleton, per-enemy production bill, EnemyDef + audit metrics, gates ROS1–ROS12 NOT RUN |
-| 62 | [62-chapter-arc-structure-pacing.md](62-chapter-arc-structure-pacing.md) | **Chapter & arc structure:** counted/capped chapter load (6–10 units, climax ≤11), satisfying-close-then-tantalise hooks, Ch1 hook fix options (A+C recommended), Ch9 relief 13→10 without canon change, god-proximity dial, Thalor inversion, mobile sitting/chapter length proposals, recap/re-entry, gates ARC1–ARC10 NOT RUN |
-| 63 | [63-character-arcs-antagonist-design.md](63-character-arcs-antagonist-design.md) | **Character arcs & antagonists:** want/need/wound/lie, earning arcs in playable + ordinary scenes, ritual inventory, antagonist presence ladder without confirmation, boss-as-argument, filled arc-sheet proposals (Elyra/Nia/Maren/Selene/Seraphine/entity/gods), food/rest parity, grief + epilogue closure, quotas/ledger, gates CHR1–CHR10 NOT RUN |
-| 64 | [64-scene-writing-craft-dialogue.md](64-scene-writing-craft-dialogue.md) | **Scene-writing craft:** every scene turns a value, subtext/objects, silence as authored line, grief/comedy timing, exposition, phone economy in taps-to-input (≤12 boxes main proposal), voice differentiation, editing passes, agent cold-reader substitutes, worked Alba meal 24→9 boxes, gates SCN1–SCN10 NOT RUN |
-| 65 | [65-branching-consequence-endings.md](65-branching-consequence-endings.md) | **Branching/consequence/endings:** one spine, consequence generously/divergence almost never, zero alternate endings (canon), perceptible/attributable/costly test, payoff-ledger governance + debt cap, single ending + variant epilogue slots, playable-powerlessness epilogue, no NG+ carried power, branch cost accounting, gates BRN1–BRN8 NOT RUN |
-| 66 | [66-narrative-systems-integration.md](66-narrative-systems-integration.md) | **Narrative systems integration:** one registry/writer/truth per fact, flag lifecycle, open-world state matrix + order protection, reachability proved by machine (validator V1–V15), witness rule for journal/objectives, bark selector, headless dialogue-walk, Ch1 integrator ticket NAR-INT-1, gates NAR1–NAR9 NOT RUN |
-| 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) | **Dialogue portraits & expression art (DECISION-BLOCKED):** Ch1 A+E nameplate+staging, parallel Elyra/Nia/Maren proof pixel-bust vs model-render, painted rejected, expression counts/cost, gates NOT RUN |
-| 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) | **Post-launch chapter pipeline:** full AAB per chapter default, PAD escalation only, downloaded PCK rejected, save-forever goldens, size budgets, no rollback fix-forward, gates U1–U8 NOT RUN |
-| 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) | **Modular architecture/building kit:** author modular ship merged, 2m grid/socket contracts, variant/street rules, culture parameter system, sealed sanctuary/corruption sets, Briarford BOM 70 pieces, gates K1–K10 NOT RUN |
-| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | **Elyra shard-forms production:** 12-shard count contract, Orbit→Ready→Strike, Dual 6+6/Sword 10+2/Scythe 9+3 allocations, silhouette/phone readability, ShardDirector/MultiMesh architecture, §10A transformation staging (gates TR1–TR4), gates SH1–SH10 NOT RUN |
-| 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) | **Inventory/items:** no-gear closed taxonomy, Ch1 12–16 definitions, 0 materials/rarity/weight, 1 quick slot, healing model open decision, gates NOT RUN |
-| 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) | **Weather + day/night system (conditional):** options A mood/B +town-life phases recommended/C gameplay-light/D rejected, authored phases, rest→dawn, telegraph veto, gates W-Q1–W-Q13 NOT RUN |
-| 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) | **Corruption system:** stage/activity/reversibility/region axes, unified C0–C5+R ladder, authored spread, sever/cleanse/absorb verbs, plaza zero, Ch1 caps, gates NOT RUN |
-| 74 | [74-token-economy-lean-briefs.md](74-token-economy-lean-briefs.md) | **Token economy & lean briefs:** resent-context cost model (house 7.88M/tree 9.28M observed, 99% input), fresh workers vs fork tax, ≤300-word brief template, slice/card reading, step/render-pass caps, verdict-not-logs tool output, contact-sheet images, capped returns, fan-out decision + effort tiers, model tiering, cost-per-accepted-ticket, gates TOK1–TOK6 NOT RUN, vibe-coding B pilot cost side §10.1 (fresh context, WIP/research-stop, tokens per accepted ticket; mechanics 39 §19) |
-| 75 | [75-puzzle-design-shard-environment.md](75-puzzle-design-shard-environment.md) | **Puzzle design:** verb×noun grammar (form verbs), teach→test→twist, fairness/reset/hint ladder, skippable main path, Ch1 5-puzzle slice, gates PZ1–PZ6 NOT RUN |
-| 76 | [76-status-effects-elements-poise.md](76-status-effects-elements-poise.md) | **Status/elements/poise:** taxonomy, buildup-before-trigger, stacking law, pairwise reactions, reaction-tier vs poise gauge, hyper-armour, readability budget, gates ST1–ST6 NOT RUN |
-| 77 | [77-targeting-soft-lock-aim.md](77-targeting-soft-lock-aim.md) | **Targeting/soft lock/aim:** tap soft-target + drag manual + hard lock, priority scoring, magnetism, switching, haptics, assist settings, gates TG1–TG6 NOT RUN |
-| 78 | [78-cooking-food-rest.md](78-cooking-food-rest.md) | **Cooking/food/rest:** hearth loop, one meal buff (no-meal balance), recipes as story collection, rest matrix, no hunger/grind, gates FD1–FD6 NOT RUN |
-| 79 | [79-town-restoration-rebuilding.md](79-town-restoration-rebuilding.md) | **Town restoration:** authored projects with look/life/service/words/world deltas, town tiers, variant swapping, cost budget, gates RS1–RS6 NOT RUN |
-| 80 | [80-secrets-collectibles-discovery.md](80-secrets-collectibles-discovery.md) | **Secrets/collectibles:** taxonomy, three-distance signalling, thematic finite sets, reward-value law, no missable power, gates SC1–SC6 NOT RUN |
-| 81 | [81-factions-reputation-standing.md](81-factions-reputation-standing.md) | **Factions/standing:** deeds-not-meters, witness rule, internal splits (church), hostility rules, no rep UI, gates FA1–FA6 NOT RUN |
-| 82 | [82-vendors-shops-services.md](82-vendors-shops-services.md) | **Vendors/shops/services:** keeper-as-person, authored stock by state, banned categories, buy/sell flow, exploit guardrails, gates VD1–VD6 NOT RUN |
-| 83 | [83-front-end-game-flow-screens.md](83-front-end-game-flow-screens.md) | **Front-end/game flow:** title/pause/settings/credits/slots state machine, interruption safety, few honest settings, gates FE1–FE6 NOT RUN |
-| 84 | [84-dev-tools-debug-gyms.md](84-dev-tools-debug-gyms.md) | **Dev tools/debug/gyms:** release-locked debug panel, cheat audit/dev-tainted saves, deterministic gyms, headless commands, tester builds, gates DV1–DV6 NOT RUN |
-| 85 | [85-traversal-movement-verbs.md](85-traversal-movement-verbs.md) | **Traversal/movement verbs:** authored verb set, no free climb/swim/mount Ch1, heights/wading/marked shard crossings, gates TV1–TV6 NOT RUN |
-| 86 | [86-wildlife-ambient-animals.md](86-wildlife-ambient-animals.md) | **Wildlife/ambient animals:** life-signals not loot, corruption tells, caps/pooling, no hunting/pets Ch1, gates WL1–WL6 NOT RUN |
-| 87 | [87-dynamic-world-events.md](87-dynamic-world-events.md) | **Dynamic world events/ambushes:** authored variable-timing events, director caps, retreat/ignore paths, gates EV1–EV6 NOT RUN |
-| 88 | [88-minigames-challenge-trials.md](88-minigames-challenge-trials.md) | **Minigames/challenge trials:** none Ch1, core-verb reuse, trials post-story, boss rush deferred, gates MG1–MG6 NOT RUN |
-| 89 | [89-festivals-calendar-events.md](89-festivals-calendar-events.md) | **Festivals/calendar:** story-state authored festivals, no live/FOMO events, participation arc, gates FS1–FS6 NOT RUN |
-| 90 | [90-traps-hazards-environmental-dangers.md](90-traps-hazards-environmental-dangers.md) | **Traps/hazards:** tell-first place-danger, classes, bypass, gates HZ1–HZ6 NOT RUN |
-| 91 | [91-breakables-destruction-physics-props.md](91-breakables-destruction-physics-props.md) | **Breakables/destruction:** pre-fractured tiers, no farm loop, gates BR1–BR6 NOT RUN |
-| 92 | [92-death-respawn-failure-recovery.md](92-death-respawn-failure-recovery.md) | **Death/respawn:** sanctuary return, no progress loss, gates DR1–DR6 NOT RUN |
-| 93 | [93-crafting-alchemy-repair.md](93-crafting-alchemy-repair.md) | **Crafting/alchemy/repair:** care not grind, no gear, gates CR1–CR6 NOT RUN |
-| 94 | [94-replay-new-game-plus-chapter-select.md](94-replay-new-game-plus-chapter-select.md) | **Replay/NG+/chapter select:** story re-read, slot isolation, gates RP1–RP6 NOT RUN |
-| 95 | [95-sanctuary-system-services.md](95-sanctuary-system-services.md) | **Sanctuary system/services:** closed service list, safety promise, cleanse ledger, shrine≠sanctuary, gates SN1–SN6 NOT RUN |
-| 96 | [96-healing-recovery-loop.md](96-healing-recovery-loop.md) | **Healing/recovery loop:** closed sources, ultimate-refund guard, anti-softlock, consumable model still open, gates HL1–HL6 NOT RUN |
-| 97 | [97-locks-keys-doors-shortcuts.md](97-locks-keys-doors-shortcuts.md) | **Locks/keys/doors/shortcuts:** door states, key-before-door law, sealed≠locked≠secret, no lockpicking, gates LK1–LK6 NOT RUN |
-| 98 | [98-quest-objective-types-failure.md](98-quest-objective-types-failure.md) | **Objective types/failure:** closed types, protect/defend readability, retry-in-place, no story soft-lock, gates OB1–OB6 NOT RUN |
-| 99 | [99-surface-material-response.md](99-surface-material-response.md) | **Surface/material response:** one tag drives footstep/splash/dust/bend/friction, validator, gates SF1–SF6 NOT RUN |
-| 100 | [100-projectiles-area-attacks.md](100-projectiles-area-attacks.md) | **Projectiles/area attacks:** 4 closed types, tell/footprint law, pooled, caps, gates PJ1–PJ6 NOT RUN |
-| 101 | [101-drops-pickups-reward-delivery.md](101-drops-pickups-reward-delivery.md) | **Drops/pickups/rewards:** authored tables, no gear/farm, magnet collect, gates DP1–DP6 NOT RUN |
-| 102 | [102-sky-horizon-atmosphere.md](102-sky-horizon-atmosphere.md) | **Sky/horizon/atmosphere:** region sky states, fog readability cap, backdrop budget, gates SK1–SK6 NOT RUN |
-| 103 | [103-encounter-spawning-aggro-reset.md](103-encounter-spawning-aggro-reset.md) | **Encounter lifecycle:** spawn/aggro/leash/reset, sanctuary break, gates EN1–EN6 NOT RUN |
-| 104 | [104-fault-recovery-safe-fallback.md](104-fault-recovery-safe-fallback.md) | **Fault recovery:** corrupt-save quarantine, chunk fallback, stuck return, gates FR1–FR6 NOT RUN |
-| 105 | [105-screen-transitions-loading-presentation.md](105-screen-transitions-loading-presentation.md) | **Screen transitions/loading:** closed transition set, commit-before-lift, no fake loading, gates TN1–TN6 NOT RUN |
-| 106 | [106-floating-combat-feedback.md](106-floating-combat-feedback.md) | **Floating combat feedback:** damage/status/heal text, caps/merge, truthful numbers, gates CF1–CF6 NOT RUN |
-| 107 | [107-map-discovery-fog-of-war.md](107-map-discovery-fog-of-war.md) | **Map discovery/fog:** reveal by presence, sanctuary knowledge, no fog %, gates MF1–MF6 NOT RUN |
-| 108 | [108-celestial-cycle-eclipse-moon-stars.md](108-celestial-cycle-eclipse-moon-stars.md) | **Celestial cycle:** authored eclipse/moon/stars states, beat-reserved eclipse, gates CE1–CE6 NOT RUN |
-| 109 | [109-audio-spaces-reverb-occlusion.md](109-audio-spaces-reverb-occlusion.md) | **Audio spaces:** reverb zones, authored occlusion, ambience layers, gates AS1–AS6 NOT RUN |
-| 110 | [110-enemy-variants-elite-modifiers.md](110-enemy-variants-elite-modifiers.md) | **Enemy variants/elites:** ≥2-change rule, closed elite modifiers, anti-palette-swap, gates XV1–XV6 NOT RUN |
-| 111 | [111-navmesh-pathfinding-authoring.md](111-navmesh-pathfinding-authoring.md) | **Navmesh authoring:** bake/clearance/links/stuck recovery, gates NV1–NV6 NOT RUN |
-| 112 | [112-visual-regression-golden-captures.md](112-visual-regression-golden-captures.md) | **Visual regression/goldens:** real-renderer captures, diff thresholds, checker re-baseline, gates VR1–VR6 NOT RUN |
-| 113 | [113-memory-shader-compile-stutter.md](113-memory-shader-compile-stutter.md) | **Memory/stutter:** shader warm-up, residency budgets, zero-alloc hot loops, gates MS1–MS6 NOT RUN |
-| 114 | [114-content-lint-data-validation.md](114-content-lint-data-validation.md) | **Content lint:** schemas, reference integrity, canon locks as lint, gates CL1–CL6 NOT RUN |
-| 115 | [115-update-staggering-tick-budgets.md](115-update-staggering-tick-budgets.md) | **Tick budgets:** update staggering, distance-ring rates, ms budgets, gates TB1–TB6 NOT RUN |
-| 116 | [116-event-bus-decoupled-messaging.md](116-event-bus-decoupled-messaging.md) | **Event bus:** typed catalogue, ordering, lifecycle, gates EB1–EB6 NOT RUN |
-| 117 | [117-spatial-partitioning-query-layer.md](117-spatial-partitioning-query-layer.md) | **Spatial queries:** grid/hash broadphase, capped query API, gates QP1–QP6 NOT RUN |
-| 118 | [118-pooling-allocation-discipline.md](118-pooling-allocation-discipline.md) | **Pooling:** warm-up, reset contracts, caps, zero-alloc, gates PO1–PO6 NOT RUN |
-| 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) | **Determinism/replay:** fixed tick, seeds, golden replays, gates DT1–DT6 NOT RUN |
-| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | **AI 2D sprite cleanup/consistency (Scout5, 2026-12-28):** Track A detailed 256×384 no grid-snap, Track B fake-pixel **Unfaker only (Pixel Snapper banned — do not use)**, palette/alpha/identity metrics M1–M20, rejection codes, gates C1–C10 NOT RUN |
-| tools/ | [tools/README.md](tools/README.md) | **Per-tool Playbooks (32 files):** **local tools present = Blazium + Blender + Git LFS only**; all other named tools (Sculta, Material Maker, Krita, Inkscape, gltfpack/glTF Transform, oxipng, astcenc, PIL/fontTools, LMMS/Audacity/SoX/jsfxr/ffmpeg, scrcpy/Android toolchain/inklecate/gitleaks/uv, LibreSprite, Laigter, Pixelorama, COA Tools, Importality, rectpack, free-tex-packer-core, colorgram.py) are **NOT INSTALLED locally** / historical-research records. **DELETED, do not run/re-download without user go (complete list):** Tiled, pixfix, spritefusion-normals, SpriteTerrain, spright, pngquant, PixelLight zip (project addon copy only, verify before use), OpenCode, cosprite, sprite-gen, rembg. **Pixel Snapper: BANNED — do not use. Unfaker: allowed, Track B cleanup = Unfaker only** (not installed locally by default) |
-| roles/ | [roles/README.md](roles/README.md) | **18 studio roles** (RACI/handoffs; topics own rules/numbers — BOUNDARIES.md) |
-| — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) | HISTORICAL/SUPERSEDED roadmap draft — working roadmap is `studio/03-ROADMAP-P0-P1.md`, process is 10 |
+| # | Topic Playbook |
+|---|---|
+| 01 | [01-godot-3d-isometric.md](01-godot-3d-isometric.md) |
+| 02 | [02-blender-character.md](02-blender-character.md) |
+| 03 | [03-prop-modeling.md](03-prop-modeling.md) |
+| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) |
+| 05 | [05-rig-animation.md](05-rig-animation.md) |
+| 06 | [06-level-town-design.md](06-level-town-design.md) |
+| 07 | [07-combat-design.md](07-combat-design.md) |
+| 08 | [08-mobile-performance-godot.md](08-mobile-performance-godot.md) |
+| 09 | [09-game-design-studio-process.md](09-game-design-studio-process.md) |
+| 10 | [10-roadmap-studio-process.md](10-roadmap-studio-process.md) |
+| 12 | [12-blender-3d-modeling-deep.md](12-blender-3d-modeling-deep.md) |
+| 13 | [13-game-writing-story-dialogue-lore-quests.md](13-game-writing-story-dialogue-lore-quests.md) |
+| 14 | [14-audio-music.md](14-audio-music.md) |
+| 15 | [15-vfx.md](15-vfx.md) |
+| 16 | [16-ui-ux.md](16-ui-ux.md) |
+| 17 | [17-enemy-ai.md](17-enemy-ai.md) |
+| 18 | [18-boss-design.md](18-boss-design.md) |
+| 19 | [19-economy-progression.md](19-economy-progression.md) |
+| 20 | [20-save-streaming.md](20-save-streaming.md) |
+| 21 | [21-world-design-open-world.md](21-world-design-open-world.md) |
+| 22 | [22-tools-needed-3d-iso.md](22-tools-needed-3d-iso.md) |
+| 23 | [23-analytics-telemetry.md](23-analytics-telemetry.md) |
+| 24 | [24-shader-lighting-3d-iso.md](24-shader-lighting-3d-iso.md) |
+| 25 | [25-animation-combat-feel.md](25-animation-combat-feel.md) |
+| 26 | [26-procedural-generation.md](26-procedural-generation.md) |
+| 27 | [27-qa-playtest.md](27-qa-playtest.md) |
+| 28 | [28-engine-blazium-godot-deep.md](28-engine-blazium-godot-deep.md) |
+| 29 | [29-mobile-only-android.md](29-mobile-only-android.md) |
+| 30 | [30-art-direction-bible.md](30-art-direction-bible.md) |
+| 31 | [31-character-design.md](31-character-design.md) |
+| 32 | [32-environment-storytelling.md](32-environment-storytelling.md) |
+| 33 | [33-tutorial-onboarding.md](33-tutorial-onboarding.md) |
+| 34 | [34-difficulty-balancing.md](34-difficulty-balancing.md) |
+| 35 | [35-release-google-play.md](35-release-google-play.md) |
+| 37 | [37-version-control-backup.md](37-version-control-backup.md) |
+| 38 | [38-security-privacy.md](38-security-privacy.md) |
+| 39 | [39-agents-parallel-work.md](39-agents-parallel-work.md) |
+| 40 | [40-coding-gdscript-architecture-testing-optimization.md](40-coding-gdscript-architecture-testing-optimization.md) |
+| 41 | [41-asset-pipeline-import-validation.md](41-asset-pipeline-import-validation.md) |
+| 42 | [42-interaction-system-interactables.md](42-interaction-system-interactables.md) |
+| 43 | [43-interiors-roof-occlusion-transitions.md](43-interiors-roof-occlusion-transitions.md) |
+| 44 | [44-how-to-research-game-dev.md](44-how-to-research-game-dev.md) |
+| 45 | [45-vegetation-nature-foliage-performance.md](45-vegetation-nature-foliage-performance.md) |
+| 46 | [46-map-navigation-fast-travel-quest-tracking.md](46-map-navigation-fast-travel-quest-tracking.md) |
+| 47 | [47-ambient-npc-town-life-companion.md](47-ambient-npc-town-life-companion.md) |
+| 48 | [48-game-balance.md](48-game-balance.md) |
+| 49 | [49-skills-and-skill-trees.md](49-skills-and-skill-trees.md) |
+| 50 | [50-isometric-game-design.md](50-isometric-game-design.md) |
+| 51 | [51-icon-making-game-ui.md](51-icon-making-game-ui.md) |
+| 52 | [52-rendering-godot-mobile.md](52-rendering-godot-mobile.md) |
+| 53 | [53-terrain-ground-roads-water.md](53-terrain-ground-roads-water.md) |
+| 54 | [54-hand-painted-pixel-texture-production.md](54-hand-painted-pixel-texture-production.md) |
+| 55 | [55-cutscene-dialogue-staging.md](55-cutscene-dialogue-staging.md) |
+| 56 | [56-content-authoring-tools-data-design.md](56-content-authoring-tools-data-design.md) |
+| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) |
+| 58 | [58-qc-quality-control.md](58-qc-quality-control.md) |
+| 59 | [59-lore-worldbuilding-canon-continuity.md](59-lore-worldbuilding-canon-continuity.md) |
+| 60 | [60-character-controller-physics-collision.md](60-character-controller-physics-collision.md) |
+| 61 | [61-enemy-creature-roster-design.md](61-enemy-creature-roster-design.md) |
+| 62 | [62-chapter-arc-structure-pacing.md](62-chapter-arc-structure-pacing.md) |
+| 63 | [63-character-arcs-antagonist-design.md](63-character-arcs-antagonist-design.md) |
+| 64 | [64-scene-writing-craft-dialogue.md](64-scene-writing-craft-dialogue.md) |
+| 65 | [65-branching-consequence-endings.md](65-branching-consequence-endings.md) |
+| 66 | [66-narrative-systems-integration.md](66-narrative-systems-integration.md) |
+| 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) |
+| 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) |
+| 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) |
+| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) |
+| 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) |
+| 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) |
+| 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) |
+| 74 | [74-token-economy-lean-briefs.md](74-token-economy-lean-briefs.md) |
+| 75 | [75-puzzle-design-shard-environment.md](75-puzzle-design-shard-environment.md) |
+| 76 | [76-status-effects-elements-poise.md](76-status-effects-elements-poise.md) |
+| 77 | [77-targeting-soft-lock-aim.md](77-targeting-soft-lock-aim.md) |
+| 78 | [78-cooking-food-rest.md](78-cooking-food-rest.md) |
+| 79 | [79-town-restoration-rebuilding.md](79-town-restoration-rebuilding.md) |
+| 80 | [80-secrets-collectibles-discovery.md](80-secrets-collectibles-discovery.md) |
+| 81 | [81-factions-reputation-standing.md](81-factions-reputation-standing.md) |
+| 82 | [82-vendors-shops-services.md](82-vendors-shops-services.md) |
+| 83 | [83-front-end-game-flow-screens.md](83-front-end-game-flow-screens.md) |
+| 84 | [84-dev-tools-debug-gyms.md](84-dev-tools-debug-gyms.md) |
+| 85 | [85-traversal-movement-verbs.md](85-traversal-movement-verbs.md) |
+| 86 | [86-wildlife-ambient-animals.md](86-wildlife-ambient-animals.md) |
+| 87 | [87-dynamic-world-events.md](87-dynamic-world-events.md) |
+| 88 | [88-minigames-challenge-trials.md](88-minigames-challenge-trials.md) |
+| 89 | [89-festivals-calendar-events.md](89-festivals-calendar-events.md) |
+| 90 | [90-traps-hazards-environmental-dangers.md](90-traps-hazards-environmental-dangers.md) |
+| 91 | [91-breakables-destruction-physics-props.md](91-breakables-destruction-physics-props.md) |
+| 92 | [92-death-respawn-failure-recovery.md](92-death-respawn-failure-recovery.md) |
+| 93 | [93-crafting-alchemy-repair.md](93-crafting-alchemy-repair.md) |
+| 94 | [94-replay-new-game-plus-chapter-select.md](94-replay-new-game-plus-chapter-select.md) |
+| 95 | [95-sanctuary-system-services.md](95-sanctuary-system-services.md) |
+| 96 | [96-healing-recovery-loop.md](96-healing-recovery-loop.md) |
+| 97 | [97-locks-keys-doors-shortcuts.md](97-locks-keys-doors-shortcuts.md) |
+| 98 | [98-quest-objective-types-failure.md](98-quest-objective-types-failure.md) |
+| 99 | [99-surface-material-response.md](99-surface-material-response.md) |
+| 100 | [100-projectiles-area-attacks.md](100-projectiles-area-attacks.md) |
+| 101 | [101-drops-pickups-reward-delivery.md](101-drops-pickups-reward-delivery.md) |
+| 102 | [102-sky-horizon-atmosphere.md](102-sky-horizon-atmosphere.md) |
+| 103 | [103-encounter-spawning-aggro-reset.md](103-encounter-spawning-aggro-reset.md) |
+| 104 | [104-fault-recovery-safe-fallback.md](104-fault-recovery-safe-fallback.md) |
+| 105 | [105-screen-transitions-loading-presentation.md](105-screen-transitions-loading-presentation.md) |
+| 106 | [106-floating-combat-feedback.md](106-floating-combat-feedback.md) |
+| 107 | [107-map-discovery-fog-of-war.md](107-map-discovery-fog-of-war.md) |
+| 108 | [108-celestial-cycle-eclipse-moon-stars.md](108-celestial-cycle-eclipse-moon-stars.md) |
+| 109 | [109-audio-spaces-reverb-occlusion.md](109-audio-spaces-reverb-occlusion.md) |
+| 110 | [110-enemy-variants-elite-modifiers.md](110-enemy-variants-elite-modifiers.md) |
+| 111 | [111-navmesh-pathfinding-authoring.md](111-navmesh-pathfinding-authoring.md) |
+| 112 | [112-visual-regression-golden-captures.md](112-visual-regression-golden-captures.md) |
+| 113 | [113-memory-shader-compile-stutter.md](113-memory-shader-compile-stutter.md) |
+| 114 | [114-content-lint-data-validation.md](114-content-lint-data-validation.md) |
+| 115 | [115-update-staggering-tick-budgets.md](115-update-staggering-tick-budgets.md) |
+| 116 | [116-event-bus-decoupled-messaging.md](116-event-bus-decoupled-messaging.md) |
+| 117 | [117-spatial-partitioning-query-layer.md](117-spatial-partitioning-query-layer.md) |
+| 118 | [118-pooling-allocation-discipline.md](118-pooling-allocation-discipline.md) |
+| 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) |
+| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) |
+| 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) |
+| tools/ | [tools/README.md](tools/README.md) — per-tool files; installed truth in BOUNDARIES Tool Status |
+| roles/ | [roles/README.md](roles/README.md) — RACI/handoffs; topics own rules/numbers |
+| — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) — HISTORICAL; working roadmap `studio/03-ROADMAP-P0-P1.md` |
 
 ## Suggested order for Chapter 1
 
-09 pillars/GDD → 10 roadmap gates → 01 camera/pipeline lock →
-31+04+05 §16D/§16E Elyra 2D sprite/rig prototype (02 = Blender town/props only, superseded for Elyra) → 03+04 town kit → 06 Briarford greybox →
-07 combat prototype → vertical slice verdict → 52/08 device proof early,
-not at the end.
-
-## Open decisions flagged by research
-
-- Camera pitch lock: −30°/45° (2:1 dimetric) vs −35.264°/45° (true isometric) — 26.57° is the screen ground-line slope, not a camera pitch (50 §2, corrected in 01).
-- Elyra sprite 256×384, 8 guaranteed / 16 stretch (31/04/05 §16D–§16E; 3D-Elyra height/finger/eye questions superseded); atlas 256² candidate, 512 only on proof (04/BOUNDARIES).
-- Texel density: 128 px/m town, ortho ~9 m (64 px/m + ortho 12 m superseded) (04).
-- Design pillars candidates need Neonyne approval, not canon (09).
-- Roadmap has no dates: velocity unknown until vertical slice (10/studio 03).
-- Renderer fallback scope: conditional flavour (29) vs equally-tested (52) — interim conditional, BOUNDARIES.md.
-- Fast-travel origin: canon sanctuary→sanctuary; anywhere-safe (46 proposal B) needs Neonyne sign-off.
-
-## Operating contract (2026-12-28)
-
-Before using this specialist library, read [studio/OPERATING-CONTRACT.md](../studio/OPERATING-CONTRACT.md) — **contract = process authority**; [BOUNDARIES.md](BOUNDARIES.md) = **playbook ownership/tie-breaker**. QC: independent code QC, no independent art-QC gate, user's look verdict decides art. Route through [ROUTER.md](ROUTER.md), resolve ownership through BOUNDARIES, then run `python3 tools/studio/validate_studio.py` (verify-current / not-yet-built if absent).
+09 pillars/GDD → 10 roadmap gates → 01 camera/pipeline → 121+120+31
+Elyra sprite cast → 03+04 town kit → 06 Briarford greybox → 07 combat
+prototype → vertical slice verdict → 52/08 device proof early.

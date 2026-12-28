@@ -1,35 +1,8 @@
 # 86 — Wildlife & Ambient Animals
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch); renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
-
-> Owner (BOUNDARIES): non-hostile animals, ambient ecology, animal
-> reactions. 61 owns enemy/creature roster, 17 AI substrate, 47 NPC
-> town life, 45 vegetation, 78 cooking ingredients.
-> Scout gap 2026-12-27: wildlife in 3 files, ecology 3, no owner.
-> Labels: [Canon] [Proposal]. Gates NOT RUN.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns ambient wildlife/reactions (61 enemies, 17 AI, 47 town life). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Animals are life-signals, not loot or combat filler.
@@ -56,15 +29,13 @@ pet system, no animal drops in Chapter 1.
   ingredients come from vendors/gathering authored nodes (71/82).
 
 ## 2. Chapter 1 slice
-Crows over battlefield → silence at corrupted pocket; hens + cat in
-Briarford; fish shadows at ford; doves at shrine. One scripted beat:
-cat follows Elyra to Second Bowl door, then leaves.
+Exactly 5 ambient sets: crows over battlefield (silence at corrupted
+pocket), hens + 1 cat in Briarford, fish shadows at ford, doves at
+shrine. One scripted beat: cat follows Elyra to Second Bowl door, then leaves.
 
 ## 3. Ticket checklist
 Species list per region · rig/anim budget · flee radius tuning ·
 phase/weather table (72) · audio cap · chunk pooling · plaza-ban check.
 
 ## 4. Gates (NOT RUN)
-WL1 phone-size silhouette read · WL2 perf cap on device · WL3 no path/
-telegraph blocking · WL4 corruption-tell comprehension in playtest ·
-WL5 phase behaviour correct day/night · WL6 no plaza corruption leak.
+WL1 each of 5 Ch1 sets identifiable in phone-size capture · WL2 ≤24 visible, perf cap on device · WL3 0 path/telegraph blocks in sweep · WL4 ≥4/5 testers read bird-silence as danger cue · WL5 phase table matches day/night log · WL6 0 corrupted/purple animals in plaza capture.

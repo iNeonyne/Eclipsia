@@ -1,36 +1,10 @@
 # 78 — Cooking, Food & Rest (Elyra learns to enjoy eating)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Cooking/food/rest: sanctuary-only cooking, meal buffs, recipes, rest loop. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> Owner (BOUNDARIES): cooking/food/rest mechanics, meal buffs, recipe
-> collection, inn/home rest loop. 71 owns item definitions, 19 prices/
-> curves, 13/63 story beats, 72 day/night phases, 20 save. Scout gap
-> 2026-12-27: "cooking" in only 3 files. Healing-consumable model is
-> still an OPEN Neonyne decision (71) — this file proposes, not locks.
-> Labels: [Canon] [Proposal]. Gates NOT RUN.
+**78 resolution (71 vs 78):** Cooking + materials **EXIST in Ch1, sanctuary-only** — cook only at sanctuary hearth (Second Bowl table scenes are story/shared-meal beats; mechanical cooking/restock at sanctuary). Healing = **sanctuary + limited draughts** (71 owns draught item/cap); meals never gate main-path healing. No field cooking, no hunger punishment.
 
 ## 0. Verdict
 
@@ -44,14 +18,14 @@ game is fully completable; if they cook often, Elyra visibly changes.
 
 ## 1. The loop
 
-Gather/buy ingredients (71 items, 82 vendors) → cook at a hearth
-(Second Bowl, inn, sanctuary campfire, home) → eat alone or share
+Gather/buy ingredients (71 items, 82 vendors) → cook at sanctuary hearth
+(sanctuary hearth; Second Bowl/inn/home are story/shared-meal scenes) → eat alone or share
 (companion/NPC scene, 13/55) → meal buff + rest benefits → recipe
 journal fills (13 codex rules: witnessed only).
 
 - Cooking is a **place verb**, not a menu anywhere: hearths are
   authored interactables (42), placed where rest makes sense (06).
-  Field cooking only at sanctuary/camp points, never mid-combat.
+  Cooking only at sanctuary hearth, never field/mid-combat.
 - One action, no minigame by default: pick recipe → short animation
   beat → meal. Optional timing flourish only if it never fails the
   dish. Burned-food failure states are comedy for NPCs, not Elyra
@@ -106,7 +80,7 @@ while app backgrounded.
 
 - Rest points: sanctuary [Canon respawn/fast travel], inn bed (82
   service), home/Second Bowl table, campfire where authored.
-- Rest does: heal (amount = open healing-model decision, 71),
+- Rest does: heal (sanctuary full heal; draughts per 71),
   clear statuses (76), advance phase only if 72 option B adopted
   (rest→dawn), respawn regular enemies per 61/20 rules, save point
   behaviour per 20. Rest never respawns bosses/quest actors.
@@ -152,7 +126,7 @@ unskippable after first time · food as monetization-adjacent energy.
 
 ## 9. Open decisions for Neonyne (batched, not blocking greybox)
 
-Healing model (71: consumable vs sanctuary-only vs meal-based) ·
+Healing resolved: sanctuary + limited draughts (71).
 meal buff duration basis · inn rest price (19/82) · field campfires
 anywhere vs authored points only. Defaults above are [Proposal].
 
@@ -161,7 +135,7 @@ anywhere vs authored points only. Defaults above are [Proposal].
 Teach: Alba cooks Second Bowl soup (story), Elyra eats, first meal
 buff, recipe learned. Player cooks at Second Bowl hearth with
 market ingredients; shares with Nia (memory bit + bark). Sanctuary
-campfire unlocks field cooking after first cleanse. Recipes Ch1:
+sanctuary hearth cooking unlocks after first cleanse. Recipes Ch1:
 Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's
 plant broth (teaches his arc), 1 secret recipe (80). Buffs assume
 no-meal balance throughout.

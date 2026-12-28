@@ -1,26 +1,14 @@
 # jsfxr Playbook — Deterministic SFX Synth (Node)
 
-> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
-
-
-> Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
-> Blazium/Godot + GDScript, agents headless. Design authority:
-> [../14-audio-music.md](../14-audio-music.md) (§2 crystal identity,
-> §4 SFX taxonomy). Siblings: [lmms.md](lmms.md) ·
-> [audacity.md](audacity.md) · [sox.md](sox.md) · [ffmpeg.md](ffmpeg.md).
-> **Listening verdict = Neonyne gate.** A synth recipe is a proposal
-> until Neonyne hears it in game; agents report PASS/FAIL/NOT RUN.
-> ⚠️ **Determinism caveat:** presets and noise use unseeded
-> `Math.random` — jsfxr is deterministic **only** with fixed params
-> JSON/b58 **plus** a seeded RNG (below) or a frozen WAV. Never claim
-> "same preset = same sound" without one of those.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: jsfxr Playbook — Deterministic SFX Synth (Node). Status (verified 2026-12-28): NOT INSTALLED. Replacement: rfxgen 5.0 (installed, `~/workspace/tools/bin/rfxgen`) for retro SFX presets; ffmpeg for processing. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
-| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
+| Item | Historical value (NOT INSTALLED now; BOUNDARIES Tool Status) |
 |---|---|
-| Version | **jsfxr 1.4.1** (npm, Node v24 locally); sfxr port by Eric Fredricksen, maintained by Chris McCormick |
-| Path | `tools/jsfxr/ (machine-local, wiped)` (`node_modules/jsfxr/`, CLI `node_modules/jsfxr/sfxr-to-wav`) |
+| Version | Historical: **jsfxr 1.4.1** (npm); sfxr port by Eric Fredricksen, maintained by Chris McCormick — not present locally |
+| Path | Historical only: `tools/jsfxr/` — **not present now**, do not cite as current |
 | Licence | **Unlicense** (public domain) — generated sounds are ours, no attribution; log recipe in manifest anyway |
 | API | `sfxr.generate(preset)`, `sfxr.toWave(sound)` → WAV dataURI, `sfxr.toBuffer`, `b58encode/b58decode`, `Params`/`SoundEffect` classes |
 | Presets | `pickupCoin laserShoot explosion powerUp hitHurt jump blipSelect synth tone click random` |
@@ -53,7 +41,7 @@
   Blazium plays files, not a JS synth. No web/sfxr.me dependency in
   pipeline (offline Node only; sfxr.me is a human recipe finder).
 
-## Step workflow
+## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
 1. **Spec the family** (playbook 14 §4): bus, variant count, polyphony
    cap, priority, target duration (UI <0.3 s proposal), pitch/key.
@@ -74,12 +62,14 @@
    long dissolves/ultimates → OGG via ffmpeg. Manifest row + variants
    grouped (`variants_of`), independent QC, Neonyne listening gate.
 
-## Exact headless / agent commands
+## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 
 Seeded, frozen-recipe render (the deterministic route):
 
 ```bash
-cd tools/jsfxr (machine-local, wiped)
+cd tools/jsfxr
 cat > /tmp/render_sfx.js <<'JS'
 // Seed Math.random (mulberry32) BEFORE requiring/generating
 let s = 1234567 >>> 0;
@@ -110,7 +100,7 @@ sha256sum ui_confirm_raw.wav ui_confirm_raw2.wav   # must match for non-noise
 CLI route (b58 definition from sfxr.me, or JSON on stdin):
 
 ```bash
-cd tools/jsfxr (machine-local, wiped)
+cd tools/jsfxr
 node node_modules/jsfxr/sfxr-to-wav <B58_DEFINITION> out.wav
 cat recipe.json | node node_modules/jsfxr/sfxr-to-wav out.wav
 # NOTE: CLI defaults sample_size=8, sample_rate=44100, sound_vol=0.25
@@ -120,7 +110,7 @@ cat recipe.json | node node_modules/jsfxr/sfxr-to-wav out.wav
 Clean route (SoX) + verify:
 
 ```bash
-SOX=tools/bin/sox (machine-local, wiped)
+SOX=tools/bin/sox
 $SOX ui_confirm_raw.wav ui_confirm.wav highpass 120 \
   silence 1 0.01 0.1% reverse silence 1 0.01 0.1% reverse \
   fade 0.002 -0 0.01 norm -6
@@ -173,8 +163,6 @@ candidate material, never final audio.
 
 ## Sources
 
-- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (1.4.1, Unlicense, clean route),
-  `tools/jsfxr/node_modules/jsfxr/{package.json,sfxr.js,sfxr-to-wav}`
-  (defaults, `Math.random` noise/presets), playbook 14 §§2, 4, 7
+- Local: BOUNDARIES Tool Status (NOT INSTALLED); playbook 14 §§2, 4, 7. Historical jsfxr paths/defaults are not a current local record.
 - jsfxr repo/API/presets: https://github.com/chr15m/jsfxr
 - jsfxr npm package: https://npm.io/package/jsfxr

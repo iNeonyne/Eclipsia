@@ -1,34 +1,7 @@
 # 116 — Event Bus & Decoupled Messaging
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): cross-system message contract — event
-> catalogue, ordering, subscribe/unsubscribe lifecycle.
-> 40 architecture, 66 narrative flags, 07 combat, 16 UI,
-> 14 audio. Scout gap 2026-12-28: "event bus/message queue"
-> in 0 files. [Canon] [Proposal].
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: cross-system event catalogue/ordering/lifecycle. Neighbours: 40 architecture, 66 flags, 07 combat, 16 UI, 14 audio. Precedence/tool status: BOUNDARIES.
 
 ## 0. Verdict
 [Proposal] Systems talk through one typed event catalogue,
@@ -67,7 +40,4 @@ Event catalogue + schemas · ordering classes · lifecycle
 guard · cascade test · trace tool · lint rule (114).
 
 ## 4. Gates (NOT RUN)
-EB1 catalogue complete, no unlisted events · EB2 flush order
-stable · EB3 no freed-node/double delivery · EB4 no cascade
-loops · EB5 replay-identical event stream (119) · EB6
-trace zero-cost when off.
+EB1 catalogue complete: unlisted/stringly event fails lint (114) · EB2 flush order stable, no cascade/re-entrancy, no freed-node/double delivery in drill · EB3 replay-identical event stream (119); trace zero-alloc when off (118). Owner: 116 maker, independent code QC. NOT RUN.

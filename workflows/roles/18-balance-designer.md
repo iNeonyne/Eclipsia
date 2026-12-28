@@ -1,33 +1,10 @@
 # 18 — BALANCE DESIGNER Role — Eclipsia
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
-> QC: independent code QC; no independent art-QC gate — Neonyne's
-> look verdict decides art. Draw tiers are single-source in
-> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
-> role file. Roles own RACI/handoffs; topics own rules/numbers — a
-> number here that differs from its topic is wrong by definition.
-> Older numbers, directions and snapshots below are
-> superseded/historical where they conflict with this header.
-> NOT RUN gates: owner is this role; unblock = named evidence
-> (in-engine capture / device run / Neonyne verdict as stated).
-> **Companion topics (61–120):** 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110.
-> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence/tool status: BOUNDARIES.
 
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> **pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
+> **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
 > Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
 > Authorities: Neonyne's latest explicit direction and canon/story truth win
 > on any conflict with this file. This role authorises no publish, send,
@@ -39,7 +16,7 @@
 > independent QC, golden tests, and telemetry integrity. Coordinator
 > arbitrates cross-lead conflicts. See `../../studio/01-ORG-AND-LEADS.md`.
 > **Topic playbook:** `../48-game-balance.md` (whole-game coherence).
-> Companions: `07` combat, `17` enemy AI, `18` boss, `19` economy/
+> Topic workflows: `07` combat, `17` enemy AI, `18` boss, `19` economy/
 > progression, `23` analytics, `25` combat feel, `27` QA/playtest,
 > `34` difficulty.
 
@@ -139,7 +116,7 @@ CoolGames, Fun Crafters.)
   gear, sanctuary respawn, 200 ms buffer are **inputs**. Changing one is
   a coordinator/Neonyne decision; this role prepares options with
   simulated consequences.
-- **Excluded research:** monetization, localization, accessibility
+- **Excluded research:** monetization, localization (accessibility IN scope — owner role 09; balance supplies numbers it needs)
   programme, marketing (Neonyne, 2026-12-27). Balance work never smuggles
   them back in — no paid power, no difficulty-for-revenue tuning.
 - **Self-QC.** The agent that changed a number never approves its own

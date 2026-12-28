@@ -1,14 +1,10 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
->
-> **Summary card (long file, >800 lines):** covers — 1. Verdict in one page; 2. Renderer feature matrix (what exists where); 3. How a frame is rendered (and where the money goes); 4. Draw calls, instancing, culling, LOD; 5. Lights, shadows, GI; 6. Resolution, AA, dynamic resolution — the first lever; 7. Transparency, particles, overdraw; 8. Textures, shaders, skinning, UI cost; 9. Presets, fallback flavour, capture regression; 10. Renderer bake-off and acceptance gates. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
-
+**Gate ownership:** owner = 52 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
 mobile GPU optimisation · bake-off/profiling/presets), synthesised by one
 writer. Direction: Eclipsia is a **3D isometric, pixel-textured, dark-fantasy
@@ -40,42 +36,27 @@ reconcile in one ticket; do not quote two budgets.
 
 ## 1. Verdict in one page
 
-- `[Proposal]` **Mobile (Vulkan) primary, Compatibility (GLES3) as an
-  equally-tested fallback tier, never Forward+ on Android.** This matches
-  24/28/29, but it is a *proposal to test*, not a decision: it becomes a
-  decision only when the §10 bake-off passes its pre-registered gates on
-  the POCO. The current project setting is `gl_compatibility` [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
-  (`project.godot`: `renderer/rendering_method="gl_compatibility"`, also
-  `.mobile`) — that build is the control arm, not a mistake.
-- `[Sourced]` Godot: Forward+ is desktop; on mobile "supported, but poorly
-  optimized. Use Mobile or Compatibility instead." Mobile = Vulkan (via
-  RenderingDevice), for newer mobile devices wanting advanced features
-  within mobile limits. Compatibility = OpenGL, widest/oldest hardware.
-  Cost shape: Compatibility "low base cost, high scaling cost"; Mobile
-  "medium base, medium scaling."
-  https://docs.godotengine.org/en/stable/tutorials/rendering/renderers.html
-- `[Proposal]` That cost shape is the whole Eclipsia question. A dense iso
-  town/combat view (many meshes, lights, shadows, particles) is a
-  *scaling-cost* workload, so Mobile may win at worst-view density even if
-  Compatibility wins an empty room. Only a worst-view benchmark answers it.
-- `[Proposal]` Author the **base look to survive Compatibility** (baked/
-  ambient light, depth+height fog, tonemap, glow, alpha-scissor foliage)
-  and let Mobile add quality (better shadows, particle trails, SMAA/FXAA,
-  debanding, alpha-to-coverage). No gameplay-readability feature may exist
-  only in Mobile. Never design around SDFGI/VoxelGI/SSR/SSIL/volumetric
-  fog/TAA/FSR — none exist in either mobile renderer (§2).
-- `[Sourced]` **Fallback is not a safety net.** Since Godot 4.4, Mobile
-  falls back to Compatibility when RenderingDevice is unsupported, but the
-  result "may look different," and upstream Android Vulkan→GLES3 fallback
-  was historically broken (surface-type mismatch; fix verified upstream
-  only recently). `[Verify]` Force Vulkan failure on the POCO and prove
-  the fallback boots (§9) before relying on it.
-  https://github.com/godotengine/godot/pull/114922
-- `[Proposal]` The five levers that will actually decide Eclipsia's frame
-  rate, in order: **(1) 3D resolution scale, (2) transparent overdraw,
-  (3) shadow-casting lights/casters, (4) draw calls/material variants,
-  (5) full-screen post passes.** Optimise in that order; triangle count
-  alone is rarely the binding constraint on a tile GPU (§3–§7).
+- **Renderer LOCKED: `gl_compatibility`** (`game/project.godot`
+  both keys). Mobile (Vulkan) and Forward+ are **not routes** —
+  no flip, no bake-off, no fallback tier to maintain. §2 matrix is
+  kept only to explain what gl_compatibility lacks; any feature
+  absent there is designed around (baked/ambient light, fog,
+  alpha-scissor), never waited for.
+- **HD-2D cost shape:** 3D town meshes + 256×384 sprite actors
+  (one layered quad/actor, `41` §17.6) + 12 separate shard sprites
+  sharing atlas/material for batching (worst case 12 draws until
+  device-proven). Transparent sprite overdraw and shadow casters
+  are first-class costs, not afterthoughts.
+- **Levers in order:** (1) 3D resolution scale, (2) transparent
+  overdraw (tight sprite quads to frame bbox), (3) shadow-casting
+  lights/casters, (4) draw calls/material variants (budget:
+  BOUNDARIES.md pointer only), (5) full-screen post. Triangle
+  count alone rarely binds on a tile GPU (§3–§7).
+- Camera lock for every capture/benchmark: ortho yaw 45°,
+  pitch −35.264°, ~9 m, 128 px/m. RED telegraphs must survive
+  every preset (§9) — readability features never preset-gated.
+- Nothing here is device proof until §10 gates run on device
+  (owner 52; NOT RUN ≠ pass).
 
 ## 2. Renderer feature matrix (what exists where)
 
@@ -205,7 +186,7 @@ Consequences `[Proposal]`:
   hand-made levels. Strip unused vertex attributes (extra UVs, tangents
   without normal maps) — attribute bandwidth is paid per vertex per tile.
 - `[Proposal — starting gate, unmeasured]` Worst view budget is the
-  BOUNDARIES authoritative table: **draw calls design ≤120 / target ≤150 / ship-block >300 (BOUNDARIES single source), visible tris ≤250k, primitives ≤750k, p95 ≤16.7 ms @60**
+  BOUNDARIES authoritative table: **draw calls BOUNDARIES budget (BOUNDARIES single source), visible tris ≤250k, primitives ≤750k, p95 ≤16.7 ms @60**
   ("few hundred" superseded 2026-12-28). First POCO capture proves or
   revises it via BOUNDARIES, then enforce as content rule (§10 G10).
   Track `raster/total_draw_calls_in_frame`, objects, primitives in
@@ -363,7 +344,7 @@ renderers (§9.5).
   VFX coverage ≲30–40% of screen at ≤2 layers average. Measure with
   overdraw debug view + device capture, then set real gates.
 
-## 8. Textures, shaders, skinning, UI cost
+## 8. Textures, shaders, sprite actors, UI cost
 
 ### 8.1 Texture compression and filtering
 
@@ -414,16 +395,12 @@ renderers (§9.5).
   around sampling with implicit derivatives. `[Verify]` generated-shader
   precision on Mali vs Adreno.
 
-### 8.3 Skinning/animation
+### 8.3 Sprite actors (no skinning)
 
-`[Proposal]` (no official Godot bone budget found — measure): cap
-influences/vertex (2 common mobile target; 4 hero only if camera ever
-gets close — iso likely doesn't); lean rigs (tens of bones, no finger/
-face bones at iso distance); secondary motion via shader displacement or
-few bones, not simulated chains; animation LOD (distant NPCs reduced/
-frozen, skeleton updates culled off-view); skinned meshes pay again in
-shadow pass — another reason to limit casters. `[Verify]` GPU vs CPU
-skinning and bone limits per renderer in Blazium. (Rig contract: 05.)
+Cast has no skinning/bones. Cost = atlas residency (`41` §17.3),
+transparent overdraw (tight quads), alpha-scissor shadow casters,
+and per-actor draws. Shards: 12 separate sprites, shared
+atlas/material batching, counted ≤12 until proven batched.
 
 ### 8.4 2D/UI canvas
 
@@ -525,13 +502,13 @@ Golden shifts require explicit accept-and-rebaseline in the digest.
 `[Verify]` capture API (`RenderingServer.frame_post_draw` →
 `get_viewport().get_texture().get_image()`) in Blazium export.
 
-## 10. Renderer bake-off and acceptance gates
+## 10. gl_compatibility acceptance gates
 
 ### 10.1 Protocol `[Proposal]`
 
 **Arms** (same content, same commit, same assets): A Compatibility
 (current baseline) · B Mobile (proposed primary) · C Mobile with fallback
-forced (proves §9.3, not benchmarked). Forward+ excluded (§1).
+forced (proves §9.3, not benchmarked). Mobile/Forward+ excluded (§1).
 
 **Two modes, never mixed:** *iso-feature* (identical settings both arms →
 "which is faster for the same picture?") and *iso-quality* (each tuned to
@@ -589,7 +566,7 @@ cast"). The benchmark is a budget-enforcement tool: content that breaks
 the gate doesn't merge until optimised or the budget is consciously
 renegotiated.
 
-### 10.3 Gates `[Proposal — ratify thresholds before bake-off]`
+### 10.3 Gates `[Proposal — ratify thresholds before acceptance]`
 
 Every gate reports PASS / FAIL / NOT RUN / BLOCKED with evidence (CSV,
 trace, screenshots). NOT RUN is honest, never silently upgraded. All
@@ -601,12 +578,12 @@ gates currently **NOT RUN**.
 | G2 | Combat burst | p95 ≤16.7 ms; no frame >100 ms outside loading |
 | G3 | Cold start | First controllable frame ≤ agreed budget; zero >100 ms hitches in first combat |
 | G4 | Dynamic resolution | Holds G1 within preset bounds; >2 direction changes/min = FAIL |
-| G5 | Fallback | Forced Vulkan failure → boots Compatibility, playable, UI correct, screenshots captured |
+| G5 | Renderer lock | project.godot gl_compatibility both keys; no Mobile/Forward+ feature dependency in scene/shaders |
 | G6 | Visual parity | Per-renderer goldens accepted; no identity feature missing either arm |
 | G7 | Thermal | 30-min soak ends below THERMAL_STATUS_SEVERE; last-5-min p95 degradation ≤15% vs first-5-min |
 | G8 | Battery | Drain ≤ agreed %/hour at Medium (set from first soak, then frozen) |
 | G9 | Memory | PSS + VRAM in budget, no growth trend across soak |
-| G10 | Budgets | Draw calls / primitives / overdraw at worst view within BOUNDARIES authoritative table (≤120/>150/>300 draws, ≤750k primitives), revised only by bake-off evidence recorded in BOUNDARIES |
+| G10 | Budgets | Draw calls / primitives / overdraw at worst view within BOUNDARIES authoritative table (BOUNDARIES.md pointer; no numbers restated), revised only by evidence recorded in BOUNDARIES |
 
 ## 11. Profiling stack and diagnostic logic
 
@@ -742,14 +719,14 @@ Verify in Blazium 0.9.149 / on POCO:
 
 1. FSR availability under Mobile; Swappy frame-pacing setting/default;
    ubershader + pipeline precompilation; renderer/driver API names.
-2. Forced Vulkan-init failure → Compatibility actually boots.
+2. Renderer-lock audit: gl_compatibility keys + no absent-feature dependency.
 3. AGI + Arm Performance Advisor capture on POCO X6 Pro / Mali-G615.
 4. Thermal API exposure path and headroom values on HyperOS.
 5. ASTC block size emitted; ETC2/ASTC dual-variant shipping.
 6. Screenshot capture API + deterministic freeze in export.
 7. Refresh-rate requesting behaviour (Frame Rate API).
 8. Depth/reverse-Z behaviour at iso far distances; generated-shader
-   precision Mali vs Adreno; skinning path and bone limits.
+   precision Mali vs Adreno; sprite-actor residency/overdraw (cast has no skinning/bones, §8.3).
 9. Reconcile budgets/presets with 08/24/27/28/29/40 before ratifying
    §9.1/§10.3 — one budget, one owner.
 
@@ -775,7 +752,7 @@ LOD swap on same rig/materials where possible (41 §5.7 shares).
 - **LOD/HLOD:** visibility ranges + margins, fade OFF (transparent
   transition costs); each level ~½–¼ tris; distant clusters merge to one
   proxy mesh, then backdrop/impostor card (102), then fog/hidden.
-  Auto-instancing is Forward+-only — never rely on it (Mobile/Compat).
+  Auto-instancing is Forward+-only — never rely on it under gl_compatibility.
 - **Instancing:** MultiMesh per chunk × per LOD (one whole-level
   MultiMesh = no per-instance LOD/culling); instance colour for variants.
 - **Atlas/trim/vertex colour:** shared atlas + trim sheets (54) so kits

@@ -1,34 +1,8 @@
 # 83 — Front-End & Game-Flow Screens (title/pause/settings)
 
-> **Current direction (2026-12-28 lock — wins over older text below):**
-> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
-> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
-> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
-> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
-> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
-> independent code QC; no independent art-QC gate — Neonyne's look
-> verdict decides art. Draw tiers are single-source in
-> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
-> ship-block >300) — point there, do not restate as new numbers.
-> Renderer: verify-current before quoting (project.godot read
-> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
-> Local tools only: Blazium + Blender + Git LFS (machine-local
-> `~/workspace/tools/blazium|blender`); other tools named below are
-> NOT INSTALLED unless a dated record proves otherwise.
-> **Owner/precedence:** latest Neonyne direction > canon
-> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
-> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
-> directions and snapshots below are superseded/historical where
-> they conflict with this header. NOT RUN gates: owner is this
-> topic's owner (BOUNDARIES) with the companion role; unblock =
-> named evidence (in-engine capture / device run / Neonyne verdict
-> as the gate states), never intention.
-
-> Owner (BOUNDARIES): screen flow/state machine, title/pause/settings/
-> credits/save-slot screens, boot-to-game path. 16 owns UI system/
-> HUD, 20 save implementation, 52 graphics presets, 29 touch/safe
-> areas, 35 store/release. Scout gap 2026-12-27: "title screen" in
-> only 2 files, "front-end" in none. Labels: [Proposal]. Gates NOT RUN.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns front-end screens/flow incl. chapter-select screen (94 NG+/replay rules, 16 UI/HUD, 20 save impl). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -47,7 +21,7 @@ Boot (logo, loading) → Title ─ Continue → Game
                         ├ Load → slot list → Game
                         ├ Settings → (graphics/audio/controls/game)
                         ├ Credits / Licences
-                        └ (Chapter select — post-Ch1 only, 68)
+                        └ Chapter select — screen/flow owned HERE (83), post-Ch1; NG+/replay rules → 94
 Game ⇄ Pause (resume / journal / map / settings / save&title)
 Game → Death → sanctuary respawn (no game-over screen, Canon loop)
 Game → Chapter end → recap/continue (62) → Title or next chapter
@@ -78,7 +52,7 @@ Game → Chapter end → recap/continue (62) → Title or next chapter
 
 - Pause freezes gameplay, timers, status durations (76), meal buff
   (78), enemy AI; audio ducks/stops per 14. Resume has a short
-  input grace so buffered taps don't fire (25/42).
+  input grace = 200 ms buffer flushed on resume so buffered taps don't fire (25/42).
 - Pause from dialogue/shop/map: pause layer stacks above, back
   returns to that layer, never dumps player to title accidentally.
   Save & Title from pause confirms if unsaved progress exists.
@@ -95,14 +69,15 @@ Game → Chapter end → recap/continue (62) → Title or next chapter
 | Graphics | quality preset (Low/Med/High), FPS cap 60/90/120-gated, render scale | 52/29 |
 | Audio | master/music/SFX/voice-bark volumes, mute on background | 14 |
 | Controls | aim assist strength, lock toggle/hold, joystick size/opacity, haptics on/off+strength | 77/29 |
-| Game | marker mode Full/Direction/Off, damage numbers, camera shake, text speed | 46/16/55 |
+| Game/accessibility | marker mode Full/Direction/Off, damage numbers, camera shake (incl. reduced), text speed+size, flash reduction | 46/16/55 |
 
 Rules: every setting applies immediately or says why not; defaults
 are the designed experience; no setting required to finish Ch1;
 settings persist separate from save slots (20); reset-to-defaults
-per group. Excluded topics stay excluded — no localization/
-accessibility/marketing settings invented here; if Neonyne reopens
-them, they get their own Playbook first.
+per group. Accessibility is IN SCOPE: text size, reduced shake/flash,
+telegraph shape+motion (never colour alone, 07), joystick size/opacity,
+haptics off — all in Settings from Ch1. Localization/marketing stay
+excluded unless reopened.
 
 ## 5. Credits, licences, legal
 
@@ -124,7 +99,7 @@ permissions requested in context only (38).
 
 ## 7. Visual identity
 
-Front-end uses art bible (30): navy/white-crystal/red accent law,
+Front-end uses art bible (30): white/purple/red law only (white=Elyra/sanctuary, purple=corruption, red=danger/telegraph),
 pixel-texture panels, Elyra/key-art framing that matches in-game
 look — title is a promise the game keeps. Buttons ≥ touch targets
 (29), text legible at arm's length, greyscale-safe hierarchy (16).
@@ -139,7 +114,7 @@ licences · title art the game doesn't resemble.
 
 ## 9. Gates (all NOT RUN)
 
-- FE1 cold boot → Continue → gameplay timed on device class (29).
+- FE1 cold boot → Continue → gameplay ≤10 s on device class (29), timed capture.
 - FE2 flow state machine tests: every screen/back path, pause stack.
 - FE3 slot overwrite/delete/corrupt/migration flows (20 goldens).
 - FE4 interruption matrix: call/background/kill during game/pause/
@@ -153,7 +128,7 @@ Ship shape for vertical slice: boot → title (Continue/New/Settings/
 Credits) → game; pause with journal/map/settings/save&title; 3+1
 slots with thumbnails; settings groups as §4 with designed
 defaults; credits/licences from 41 manifest; interruption autosave.
-Chapter select and chapter-end recap arrive with Chapter 2 (68),
+Chapter-select screen (owned here; NG+/replay rules 94, trials 88) and chapter-end recap arrive with Chapter 2,
 flow machine already has the states reserved.
 
 ## 11. Ticket checklist

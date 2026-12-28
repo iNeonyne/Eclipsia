@@ -1,17 +1,8 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
-> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
->
-> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
-
-
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
-
-> How big studios do game design documentation and preproduction, scaled down for Eclipsia.
-> Eclipsia context used here: story-driven dark-fantasy action RPG, HD-2D detailed 2D cast in isometric 3D town (ortho ~9 m), Blazium 0.9.149 + GDScript, Android mobile-only (no desktop), Elyra crystal-shard combat (Dual Blades / Sword / Scythe, 3 skills + ultimate each, dash, soft auto-aim), Briarford Chapter 1, 5 regions, 12-chapter outline, solo director Neonyne (does not code) + AI agents.
-> This file does **not** overwrite canon or existing docs. Canon/story truth and the master process directive in the workspace still win on conflict. This is a workflow reference: how to document, decide, prototype, and prove — before building lots of content.
-
----
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 09 — game design process, pillars, GDD, slice content. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -87,7 +78,7 @@ Typical preproduction work, in order:
 ### 2.4 Alpha → Beta → Gold
 
 - **Alpha = feature complete.** Playable start to finish, all systems present and connected, placeholder content allowed, many bugs. New features are discouraged/forbidden after alpha; adding one re-opens estimation.
-- **Beta = content complete.** Every level, character, weapon/form, quest that will ship exists in the build. Work is bug fixing, balancing, performance, polish, localisation, accessibility. Outside players are often invited here (closed beta).
+- **Beta = content complete.** Every level, character, weapon/form, quest that will ship exists in the build. Work is bug fixing, balancing, performance, polish, accessibility (in scope; localisation excluded for Eclipsia). Outside players are often invited here (closed beta).
 - **Code/content freeze → release candidates.** Only essential fixes allowed, to avoid introducing new problems late.
 - **Gold (gold master)** = the build approved as final for distribution/store submission, with QA sign-off, store assets, icons, descriptions, and platform requirements met. The term is a holdover from disc manufacturing; digitally it means "locked."
 
@@ -491,7 +482,7 @@ Big-studio process assumes departments, a publisher, and money burning per month
 - Vertical slice before mass content (Briarford Chapter 1 slice before regions 2–5 / chapters 2–12 content).
 - Binary exit criteria, decision log, cut list, change log with dates.
 - Playtest loop with fresh eyes; behaviour over opinions; PASS/FAIL/NOT RUN honesty.
-- Independent QC: the agent that made a thing never marks it final.
+- Independent code/proof QC: the maker never marks its own proof final; art look is the user's verdict (no art-QC gate).
 
 **Shrink:**
 - GDD core to ~10–20 pages equivalent in markdown; feature specs are the real depth. Markdown in the repo is the wiki — versioned, diffable, agent-readable. No Confluence/Notion needed.
@@ -509,7 +500,7 @@ Big-studio process assumes departments, a publisher, and money burning per month
 
 **Suggested Eclipsia document set (mapping studio tiers to existing docs, without overwriting them):**
 1. One-pager (new, 1 page) — pitch, pillars, loop, non-goals.
-2. Core GDD = existing handoff docs 00–07 + canon, audited against §4 template; gaps marked `[O]`.
+2. Core GDD = existing `studio/` docs (00–07) + canon, audited against §4 template; gaps marked `[O]`.
 3. Feature specs folder — one file per system/skill/enemy/quest type, using §7.
 4. Content inventory table — 5 regions, 12 chapters, quests, enemies, skills, with counts and status.
 5. Decision log + cut list — append-only.

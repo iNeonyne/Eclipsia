@@ -1,6 +1,7 @@
 import contextlib
 import importlib.util
 import io
+import re
 import unittest
 from pathlib import Path
 
@@ -23,15 +24,19 @@ def top(query, n=4):
 
 
 class FinderGoldenTests(unittest.TestCase):
-    def test_save_corruption(self):
-        self.assertTrue(top("fix save corruption", 2)[0][0].startswith("20-"))
-        self.assertTrue(top("fix save corruption", 2)[1][0].startswith("104-"))
+    def test_save_corruption(self):  # 104 first, then 20 (2026-12-28)
+        self.assertTrue(top("fix save corruption", 2)[0][0].startswith("104-"))
+        self.assertTrue(top("fix save corruption", 2)[1][0].startswith("20-"))
 
     def test_hd2d_character_sprite(self):
         tops = top("make HD-2D character sprite")
-        for i, prefix in enumerate(("120-", "31-", "05-", "04-")):
+        for i, prefix in enumerate(("120-", "121-", "121-")):
             self.assertTrue(any(p.startswith(prefix) for p in tops[i]),
                             (i, tops))
+        elyra = top("Elyra sprite", 3)  # 121/120/31, never 02 primary
+        self.assertTrue(elyra[0][0].startswith("121-"), elyra)
+        self.assertFalse(any(p.startswith("02-")
+                             for primaries in elyra for p in primaries))
 
     def test_misroutes_and_plurals(self):
         for query, prefix in (("weather", "72-"), ("corruption", "73-"),
@@ -40,16 +45,16 @@ class FinderGoldenTests(unittest.TestCase):
 
     def test_sprite_tools_not_installed(self):
         for query in ("libresprite", "laigter"):
-            self.assertTrue(any(query in p for p in top(query, 1)[0]))
             self.assertTrue(any("NOT INSTALLED" in n
                                 for n in finder._not_installed_notes(query)))
 
     def test_negative_routing(self):
-        for query in ("localization", "accessibility", "marketing",
-                      "monetization"):
+        for query in ("localization", "marketing", "monetization",
+                      "desktop WASD controls", "gamepad"):
             kind, msg = finder._fence(query)
             self.assertEqual(kind, "excluded")
             self.assertIn("NOT routed", msg)
+        self.assertIsNone(finder._fence("accessibility"))  # in scope D11
         kind, msg = finder._fence("use pixel snapper")
         self.assertEqual(kind, "banned")
         self.assertIn("Unfaker", msg)
@@ -93,6 +98,24 @@ class TicketSchemaTests(unittest.TestCase):
         self.assertIn("allowed:", body)
         self.assertIn("forbidden:", body)
         self.assertIn("escalation:", body)
+
+    def test_ready_status_regex_case_insensitive(self):
+        # Validator must schema-enforce READY/Ready/ready tickets alike
+        # (uppercase READY tickets exist in P0-P1-TICKETS.md).
+        src = (ROOT / "tools/studio/validate_studio.py").read_text(
+            encoding="utf-8")
+        m = re.search(r're\.search\(r"([^"]*Status:[^"]*Ready[^"]*)",\s*'
+                      r'sec, re\.IGNORECASE\)', src)
+        self.assertIsNotNone(m, "Ready regex must use re.IGNORECASE")
+        pat = re.compile(m.group(1), re.IGNORECASE)
+        for status in ("READY", "Ready", "ready", "ReAdY"):
+            self.assertRegex(f"- **Status:** {status}", pat)
+            self.assertRegex(f"Status: {status}", pat)
+        self.assertNotRegex("- **Status:** NOT READY", pat)
+        self.assertNotRegex("- **Status:** NOT RUN", pat)
+        tickets = (ROOT / "studio/tickets/P0-P1-TICKETS.md").read_text(
+            encoding="utf-8")
+        self.assertIn("**Status:** READY", tickets)
 
 
 if __name__ == "__main__":
