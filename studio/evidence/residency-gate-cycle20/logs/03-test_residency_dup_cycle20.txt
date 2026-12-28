@@ -1,0 +1,24 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_residency_dup_cycle20.gd
+Running Script: res://tests/gdscript/test_residency_dup_cycle20.gd
+	- test_walk_frame3_aliases_frame1_texture
+
+[1m=== Script: res://tests/gdscript/test_residency_dup_cycle20.gd ===[0m
+  [1mtest_walk_frame3_aliases_frame1_texture[0m
+	- test_no_tres_references_walk_frame3_files
+
+[1m=== Script: res://tests/gdscript/test_residency_dup_cycle20.gd ===[0m
+  [1mtest_no_tres_references_walk_frame3_files[0m
+	- test_export_excludes_unreferenced_walk_frame3
+
+[1m=== Script: res://tests/gdscript/test_residency_dup_cycle20.gd ===[0m
+  [1mtest_export_excludes_unreferenced_walk_frame3[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 3
+Passing Asserts: 158
+Failing Asserts: None!
+=================================
+

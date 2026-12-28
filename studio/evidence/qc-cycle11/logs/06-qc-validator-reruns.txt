@@ -1,0 +1,32 @@
+$ python3 tools/studio/sprite_validator.py --tier elyra --no-directions elyra_idleB_candidate + body
+WARN studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_candidate_256x384.png
+     WARN feet centre x 155 vs 128 (>16px design target)
+WARN studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_body_256x384.png
+     WARN feet centre x 152 vs 128 (>16px design target)
+VERDICT PASS (2 files, tier=elyra, cell=256x384)
+EXIT=0
+$ python3 game/tools/sprite_validator.py --tier elyra --no-directions elyra_idleB_candidate + body
+WARN studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_candidate_256x384.png
+     WARN feet centre x 155 vs 128 (>24px)
+PASS studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_body_256x384.png
+VERDICT PASS (2 frames, 1 sets, tier=elyra, cell=256x384)
+EXIT=0
+$ python3 tools/studio/sprite_validator.py --tier elyra --no-directions elyra_idleC_candidate + body
+PASS studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_candidate_256x384.png
+PASS studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_body_256x384.png
+VERDICT PASS (2 files, tier=elyra, cell=256x384)
+EXIT=0
+$ python3 game/tools/sprite_validator.py --tier elyra --no-directions elyra_idleC_candidate + body
+PASS studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_candidate_256x384.png
+PASS studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_body_256x384.png
+VERDICT PASS (2 frames, 1 sets, tier=elyra, cell=256x384)
+EXIT=0
+$ cycle10 A both tools
+PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_candidate_256x384.png
+PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_body_256x384.png
+VERDICT PASS (2 files, tier=elyra, cell=256x384)
+EXIT=0
+PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_candidate_256x384.png
+PASS studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_body_256x384.png
+VERDICT PASS (2 frames, 1 sets, tier=elyra, cell=256x384)
+EXIT=0

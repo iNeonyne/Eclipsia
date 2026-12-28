@@ -127,11 +127,22 @@ DONE WHEN <verifiable: command + expected result / capture / counts>
 BUDGET agents ≤N · tool steps ≤N · render passes ≤N · return ≤N words
 STOP <blocked triggers: report NEEDS_CONTEXT/BLOCKED, don't guess>
 RETURN verdict + files + evidence paths + PASS/FAIL/NOT RUN + next step
+HANDOFF studio/handoffs/<task-id>.md (detail there, not in brief/return)
 ```
 
 39 §7 owns the full brief contract; this is its lean form. If a brief
 needs more than ~300 words, the missing piece usually belongs in a
 file the worker can slice-read, not in the brief.
+
+**Handoff-file pointer (mr-mak adoption, 2026-12-28):** the brief's
+only handoff content is the `HANDOFF studio/handoffs/<task-id>.md`
+line above (39 §7.1). Worker writes/updates that file; coordinator/QC
+slice-read it. Never paste the handoff, a prior report, or transcript
+into a brief or return — that re-spends the tokens the file saved.
+Portable-skills extraction likewise points to
+`129-studio-knowledge-handoffs-portable-skills.md`; briefs name the
+pointer, they do not re-teach the method. Gate: NOT RUN until a lean
+brief + `studio/handoffs/` file pair is measured under §10.
 
 ### 3.3 Worked example — house, lean version
 

@@ -278,7 +278,7 @@
   (`d17bde29`, as given) → Q-1 truth gate RED, repair to green →
   ground fix-2 completion + independent
   re-review → telegraph shape truth incl. Signature (Q-3/Q-9) →
-  **West-opening Q-8** (borders/crossings/POI cadence at open scale)
+  **West-opening Q-8** (open soft gating/POI cadence at open scale, D28 no borders)
   → cast/Elyra density + consistency → VFX re-QC → Blazium import
   compression/residency/resource-scene streaming/save-corpus
   (Q-10–Q-12/Q-14) → 1A-Greybox verdict →
@@ -289,8 +289,8 @@
   crossing, 13 zones / **17 POIs** (6 road micro-pulls, 11 meaningful).
   That is a dense **opening subregion**, not yet a completed open
   region at §30 scale. §6.1 adopts completed-region POI/anchor budgets
-  and reconciles the 17 against them; Q-8 proves borders, crossings
-  and cadence honestly at that scale. Calling the current map a
+  and reconciles the 17 against them; Q-8 proves open soft gating
+  and cadence honestly at that scale (D28: no borders). Calling the current map a
   finished region would be a false claim.
 - **Velocity honesty:** chapters closed **0/12**, Gate 1A sub-gates
   passed **0/2**, strictly-final assets **0** (post art-reset), ground fix-2
@@ -329,7 +329,9 @@
 - **Decisions: ALL 15 in §11 are DECIDED (2026-12-27)** — studio-
   delegated: #1 difficulty presets, #3 keystore not yet, #4 splash
   dark landscape, #5 Ashes of the West = Ch1 title only, #8 Elyra
-  human-look rejected, #9 input buffer 200 ms locked, #10
+  human-look rejected (**superseded 2026-12-28 by LEDGER D16
+  android cues, options 1+2; ceramic doll option 3 NOT chosen**),
+  #9 input buffer 200 ms locked, #10
   playable-immediately opening, #12 C2 dialogue NOT authorised, #13
   Banner Road demoted to shrine, #14 lower-tier Helio G99-class
   (claims POCO-class only until it runs), #15 West opening
@@ -423,8 +425,8 @@ Neonyne, 2026-12-27: **"We work chapter per chapter."**
    game's freedom inside built scope. It does not authorise building
    South/East/North/Center content while West/C1 is unfinished; in a
    C1 build, unbuilt scope is simply not present, and West's own
-   borders/locks (e.g. Aldenmere's gate) are diegetic, never
-   invisible walls.
+   locks (e.g. Aldenmere's gate) are diegetic soft story locks,
+   never invisible walls or borders (D28).
 4. **Shared foundations are built just-in-time.** Streaming cells,
    sanctuary network, scaling bands, journal/marker, save/world-state
    are proven at West scale in C1 and extended chapter by chapter as
@@ -551,8 +553,11 @@ everything scales, death-to-sanctuary gameplay-only.
    reasons (guarded passes, sealed gates, church cordons, resonance
    locks, broken bridges, corruption fronts, terrain). Danger teaches
    the route. Never invisible walls, never "come back later" UI.
-   Each region border gets ≥2 crossings (main road + dangerous/secret
-   route) so gating one never soft-locks exploration.
+   **No borders (Neonyne, 2026-12-28, LEDGER D28):** no border/wall
+   ring and no story-flag streaming gate; sealed gates are story
+   locks on the gate interactable only and can be walked around.
+   Route variety (main road + dangerous/secret route) remains design
+   guidance, not a border-crossing gate leg.
 4. **Regional-band scaling.** Everything scales within regional
    min/max bands (Neonyne 2026-12-27) — no fixed-danger pockets that
    stay deadly regardless of progression. Danger gradient rises
@@ -634,7 +639,7 @@ Chapter 1 not done. No current APK published or sent.**
 | Q-5 | VFX | 4 sets V-01..V-04, 7–8 sheets, candidate FAIL-final all 4 | Re-QC per set: element identity (white crystals ≠ corruption ≠ Void), timing/readability in motion, sorting/occlusion, reduced shake/flash/VFX settings, POCO FPS in representative combat |
 | Q-6 | Audio / UI candidates | Audio 123 clips, 116/123 wired, 7 unwired, 0 final; UI 114 PNGs candidate; dialogue Ch.1 candidate (9 triggers, validator 14/14) | Listening pack verdict (Neonyne's ear) + POCO speaker/headphone mix; UI touch/HUD device proof, accessibility text floors + colour-blind simulation; dialogue in-game feel on device |
 | Q-7 | Packaging / device proof | **Historical Unity-era denominators (superseded; re-derive in Blazium):** No fresh packaging proof on current tree; stale proof APK only; texture memory FAIL if all resident — labelled denominators (S4): 1,998 textures / 3,120.8 MiB RGBA (all Assets) and `Production256` 38 sheets recursive / 2,028.4 MiB RGBA / 149.1 MiB effective ASTC, vs Q-4's 481.5 MiB for 19 cast/FX sheets at true 256 PPU and the ledger's 35 top-level PNG sheets (different denominators, not contradictions; the old unlabelled 1,790 MiB figure is retired). Addressables static audit 4/16 WestCells (Q-12); Linux-editor bundle 4,167,799 B (3.97 MiB / 4 cells, S6 — not 592 KB), per-cell cap to re-derive from first PackSeparately Android listing (divide-by-4 ≤1.25/0.75 MiB must not gate, Q-12); Android/POCO streaming NOT RUN; Q-7 whole ticket not_run | §9 device proof on frozen tree, after Neonyne APK go |
-| Q-8 | **West-opening: borders, crossings, POI cadence at open scale** | West as built is enclosed in effect: 128×128 u (~24.6 s crossing), Aldenmere vista sealed pre-boss + city gate closed, corruption front as de-facto wall, no authored region-border crossings, 17 POIs of which 6 are road micro-pulls; encounter pockets outside crater were combat-empty at last level QC. §30 requires an open region, not a wide-linear slice with the walls renamed | See Q-8 detail below the table. Exit: border/crossing register, cadence heatmap with micros excluded, uncoached open-region probe, no invisible walls — all before G1A-G verdict |
+| Q-8 | **West-opening: open soft gating, POI cadence at open scale (D28 no borders)** | **D28 (2026-12-28): border FAIL legs removed by design decision; soft-gating/streaming-scope test PASS headless maker, human/open-scale legs NOT RUN.** Historical status: West as built was described enclosed in effect: 128×128 u (~24.6 s crossing), Aldenmere vista sealed pre-boss + city gate closed, corruption front as de-facto wall, no authored region-border crossings, 17 POIs of which 6 are road micro-pulls; encounter pockets outside crater were combat-empty at last level QC. §30 requires an open region, not a wide-linear slice with the walls renamed | See Q-8 detail below the table. Exit (D28): soft-gating register (story locks/quest refusal/band scaling/streaming scope), cadence heatmap with micros excluded, uncoached open-region probe, no borders/invisible walls — all before G1A-G verdict |
 | Q-9 | **Telegraph Signature attack + sheet** | No Signature attack/sheet exists (Q-3); signature band is spec'd (1.05 s nominal, boss-only, sole band above heavy; floor 0.45 s for every attack) but unbuilt and unmeasured | Signature spec + sheet per boss: drawn shape = strike shape measured, largest telegraph presentation, unique pose/shape/colour/sound cue readable at phone size + grayscale, ≤3 simultaneous telegraphs held, recovery window authored; Remnant Signature passes independent QC before G1A-P, and every later boss inherits the sheet requirement at its chapter brief |
 | Q-10 | **Blazium import compression for pixel pages** (Unity-era title: ASTC trial) | **Historical Unity-era status (superseded, not exit evidence):** Current rule is uncompressed pixel pages + ASTC only for non-pixel art; all-resident texture memory FAILs (Q-4/Q-7) and cast256 at true 256 PPU ≈481.5 MiB ASTC if all 19 sheets resident — compression alone does not fix residency, and ASTC on pixel art risks palette/banding/point-sampling damage. **2026-12-27 in_review CONDITIONAL prep, NOT locked (not exit evidence):** independent QC complete on prep slice; 5/5 telegraph sheets registered incl. `telegraph-boss` (1536×192), gate tool 66/66, 23 rows; headless ASTC trial run; ASTC 4×4 proposed for hero/cast/enemy/boss/UI/telegraph, 6×6 for ground/props/soft-VFX, 8×8 rejected for pixel/alpha; independent QC: trial numbers PASS, ASTC4 CONDITIONAL PASS **NOT LOCKED**, **ASTC 6×6 cast FAIL (alpha leak, max-err 171–239 — D3: 6×6 is not approved for cast)**, zoom-contact evidence FAIL; Unity-encoder re-measure, in-engine captures and POCO delta NOT RUN; adopting ASTC4 overturns the uncompressed-pixel rule = Neonyne/skill-amendment gate | Controlled trial in Blazium on representative sheets (Elyra, cast, ground, UI): Blazium import compression modes/settings per page class vs lossless/uncompressed, measured imported size + VRAM, side-by-side Blazium captures at phone size + enlarged, palette/edge/alpha damage scored by independent QC, POCO frame/residency delta. Decision recorded (adopt per page class / reject) before G1A-P residency lock; Unity-encoder/ASTC numbers in the status cell are history and must be re-measured through Blazium import; a rejected trial is a valid exit, an unrun trial is NOT RUN |
 | Q-11 | **Residency budget (numeric)** | **Unity-era ASTC-conditional figures (superseded; re-derive under Q-10 Blazium import compression):** **2026-12-27 in_review CONDITIONAL prep, NOT READY TO LOCK (not exit evidence):** planned/packed-sim enemies 21.9532≤26 and boss+FX 12.0547≤13 (FX ASTC6 reserve 0.3027 MiB; conditional on ASTC4 adoption + NPOT atlas prototype — POT-forced boss 16.0>13 FAIL; device/PSS NOT RUN); provisional budget derived — textures+RT+transient ≤128 MiB hard / 96 target (textures alone ≤80/64), PSS ≤900/750 provisional; current all-`Production256`-resident (38 sheets recursive) 149.1 MiB effective ASTC = **FAIL** vs 80 and vs 128; validator on current-state manifest FAIL (7 breaches + 4 NOT RUN); independent QC: **NOT READY TO LOCK** (per-class allocations to rebalance, PSS/device NOT RUN). Resident built cells ≤13 enforced; the loader's 25 is the theoretical hysteresis ring, not the enforced resident count | Numeric budget set from device evidence: resident texture MiB, total PSS ceiling, resident cells, atlas pages, per-cell + neighbours + landmark proxies; validator/report enforces it in CI; seam sweep returns memory to baseline ± stated tolerance; worst-case route (settlement + combat + seam crossings) measured on POCO. Budget breach = gate FAIL, fixed by residency-by-need/cuts, never by raising the number silently |
@@ -648,18 +653,19 @@ direction terrain and danger allow, understand where the main quest
 waits without a marker, and never meet an invisible wall or an empty
 field pretending to be a region. Acceptance, all countable:
 
-- **Border register:** every edge of the built West listed with its
-  diegetic treatment — terrain (ridge/stream/marsh), corruption front
-  (lethal-readable, cleansable later), guarded/sealed crossing, or
-  open route. Zero invisible walls, zero "come back later" UI;
-  walk-test hugs every border segment.
-- **Crossings:** each future region border touching West (South,
-  Center-ward, Aldenmere interior) has ≥2 authored crossing sites in
-  the completed-region plan (main road + dangerous/secret route, §4.3);
-  in the C1 build each site is present and diegetically closed with an
-  in-world reason the player can read, or open within built scope.
-  Gating one crossing never soft-locks exploration; one-way drops
-  prove return to sanctuary/exit in the route graph.
+- **Soft-gating register (D28, replaces border register):** every
+  gate/lock listed with its soft treatment — story lock on the gate
+  interactable, quest-machine refusal of early/out-of-order beats,
+  danger/band scaling — plus streaming scope (proximity load/unload
+  hysteresis; every non-dormant region eligible regardless of story
+  flags; PH-01 dormant duplicate sole exclusion). No borders, zero
+  invisible walls, zero "come back later" UI; walk-around of sealed
+  gates is intended and tested headless. Vista fallback collision
+  mismatch is G3 debt, not a Q-8 border leg.
+- **Routes:** main road + dangerous/secret route variety (§4.3) is
+  design guidance, not a crossing-count gate leg. One-way drops
+  prove return to sanctuary/exit in the route graph; no soft-lock
+  of exploration by any single lock.
 - **POI cadence at open scale:** dead-time heatmap over authored routes
   **and** free-roam desire lines, meaningful POIs only (minor+;
   the 6 road micro-pulls excluded — they do not reset the beat clock),
@@ -736,10 +742,10 @@ region. All of:
 - [ ] Placeholder inventory attached (every placeholder/marker/temp
   sound/missing system + its G1A-P replacement); uncoached playtest
   diary filed (first confusing fork, hesitations, deaths, skips).
-- [ ] Q-8 West-opening exit: border register with zero invisible
-  walls, ≥2 crossing sites per future border (diegetically closed in
-  C1 scope), meaningful-POI cadence heatmap (micros excluded) +
-  encounter-content cadence, scale labelled opening subregion.
+- [ ] Q-8 West-opening exit (D28): soft-gating register, no borders
+  / zero invisible walls, meaningful-POI cadence heatmap (micros
+  excluded) + encounter-content cadence, uncoached probe, scale
+  labelled opening subregion.
 - [ ] Q-14 save corpus seeded (C1 schema + world-state fixtures) and
   Q-9 Signature telegraph present in placeholder-readable form.
 
@@ -1182,7 +1188,7 @@ and quoting a Tier C pass as debut-grade proof is a false claim.
 |---|---|
 | Gameplay | Spec reference, reproducible playthrough, input edge cases (buffering, cancel windows, death loop) |
 | Combat | Telegraph shape truth incl. Signature sheet (Q-9) + readability at phone size/grayscale, hit/interruption behaviour, cooldown/resource independence, ability-vs-§27 spec compliance (AB-1/AB-2); **§32.6 freeze-frame acceptance (every form/skill/ultimate): freeze any frame — discrete white shards with visible gaps must be countable in the silhouette (12-shard pool, §32.7) and forming/scattering travel visible in the morph; a form reading as a solid conventional blade/sword/scythe in a still FAILS, however good the swing feels** |
-| Open world | Route-graph reachability/soft-lock/one-way-return, POI tier counts vs §6.1 + meaningful-POI dead-time coverage (micros excluded), guidance unaided (marker off), band-scaling spot checks, border register + crossings ≥2/region border (Q-8), sanctuary network + fast-travel rules, delta persistence through unload/reload/fast travel, Blazium resource/scene streaming seam proof on Android (Q-12) at Tier A |
+| Open world | Route-graph reachability/soft-lock/one-way-return, POI tier counts vs §6.1 + meaningful-POI dead-time coverage (micros excluded), guidance unaided (marker off), band-scaling spot checks, soft-gating register + streaming scope (Q-8, D28 no borders), sanctuary network + fast-travel rules, delta persistence through unload/reload/fast travel, Blazium resource/scene streaming seam proof on Android (Q-12) at Tier A |
 | Narrative | Canon label + source per beat, quest-state re-entry/skip/save-load review, out-of-order arrival tolerance, no early creator/trapped-consciousness confirmation, blame myths never truth, gods/church never unified blocs |
 | Art | In-camera Blazium capture (not just asset file), Blazium import settings (256 PPU density intent, filter/mipmaps/compression per Q-10 decision, foot pivot), per-character + cross-cast consistency, white/light/dark/battlefield presentation, manifest + licence/provenance per asset |
 | Animation/VFX | Timing/readability in motion, sorting/occlusion, reduced shake/flash/VFX reviewed |
@@ -1356,8 +1362,13 @@ record governs. Publish/spend still need Neonyne's explicit go.
    Asset Store items (Editor has no signed-in session; CLI sign-in
    does not carry over). Agents-only rule means this account step is
    Neonyne's; everything after it is agent work.
-8. **Elyra human-look / low-health robot reveal** — concept candidate
-   only, not integrated, not canon; canon/identity decision.
+8. **Elyra android cues** — **DECIDED 2026-12-28 (Neonyne, LEDGER D16):
+   options 1+2 combined** — full health subtle seams, gold ear units,
+   ring irises, sternum port; hurt = left chassis damage reveal
+   (CAST8-03 D1 begins / D2 progressed). Ceramic doll option 3 NOT
+   chosen. Art not integrated/final; look verdict Neonyne's (D3).
+9. **Input buffer confirmation**
+8b. **Elyra halo arc + legs** — **DECIDED 2026-12-28 (Neonyne, LEDGER D17+D18):** FULL halo at start, more damaged/cracked as she becomes more human, breaks completely at the end (H0→H4; story-permanent, never heal/rest-repaired; distinct from D16 HP chassis reveal; chapter mapping proposal, evidence `studio/evidence/elyra-halo-arc-cycle9/`; halo = separate layer like shards). Armoured legs/thigh boots KEPT, soft cloth-leg variant NOT chosen; less arm armour + black cloth gloves gold trim stay. Art not integrated/final; look verdict Neonyne's (D3).
 9. **Input buffer confirmation** — implemented uniformly at 200 ms;
     120 ms in older docs is stale. Recommendation: keep 200 ms;
     confirm so docs/code lock to one number.
@@ -1394,7 +1405,8 @@ debug signing never ships; #4 splash = dark landscape candidate,
 chapter-neutral, integration + launcher-mask check still owed; #5
 "Ashes of the West" is Chapter 1's title only, not the game subtitle;
 #8 human-look/low-health robot reveal rejected as canon — Elyra C
-mechanical identity always visible, low health read via crystals/HUD;
+mechanical identity always visible, low health read via crystals/HUD
+(**superseded 2026-12-28 by Neonyne LEDGER D16 android cues above**);
 #9 input buffer locked at 200 ms; #10 playable-immediately opening,
 portrait+box primary dialogue (in-world barks only), sanctuary rest menu;
 #12 C2 dialogue NOT authorised yet — ask again in the C1 gate-pass digest

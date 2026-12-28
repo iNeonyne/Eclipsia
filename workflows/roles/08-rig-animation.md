@@ -4,7 +4,7 @@
 > Owner: 2D sprite animation (directions, clips, timing); Blender = town only; coverage 61, 67, 70, 86, 100, 106, 110, 120, 121 (accountable for 121 cast contract with role 05) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## 1. Purpose
 
@@ -151,8 +151,8 @@ not asserted.
 
 - **Elyra:** tattered black cloak + purple scarf = secondary-motion
   signature; white bob follow-through without scarf covering hands/
-  telegraphs; gold halo/ear units rigid; **black cloth gloves with gold
-  trim**; small glowing blue chest core (PB-D4; blue/navy allowed);
+  telegraphs; gold halo (no ear units) rigid; **black cloth gloves with gold
+  trim**; blue segmented spine core on the back (no chest core) (PB-D4; blue/navy allowed);
   light armour, less arm armour; boots.
   **Damage robotics LOCKED** — damaged-stage clips are production
   scope, not a variant to rig later.

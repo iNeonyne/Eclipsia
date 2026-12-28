@@ -4,7 +4,7 @@
 > Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 **Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order).
 Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
@@ -433,7 +433,7 @@ production for the 3D town (locked texel density/pitch, PB-D7).
   #14101C field + small red cross heraldry (West/Briarford, PB-D4) consistent
   on banners/gate/warden post; regions differ by material culture
   (West timber/stone vs South/East/North/Center), planned as ramp
-  variants before mass production. Blue/navy allowed (PB-D4); Elyra's small glowing blue chest core is her signal, not a town accent. Pure black/white albedo banned (white-crystal emissive excepted — Elyra/sanctuary only);
+  variants before mass production. Blue/navy allowed (PB-D4); Elyra's blue segmented spine core on the back (no chest core) is her signal, not a town accent. Pure black/white albedo banned (white-crystal emissive excepted — Elyra/sanctuary only);
   dark fantasy ≠ crushed blacks. Photographic noise at 128–256 px,
   raising resolution instead of fixing value contrast, and one unique
   material per prop are anti-patterns.

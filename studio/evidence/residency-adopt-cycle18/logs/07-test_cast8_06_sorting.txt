@@ -1,0 +1,28 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_cast8_06_sorting.gd
+Running Script: res://tests/gdscript/test_cast8_06_sorting.gd
+	- test_telegraph_decal_priority_band
+
+[1m=== Script: res://tests/gdscript/test_cast8_06_sorting.gd ===[0m
+  [1mtest_telegraph_decal_priority_band[0m
+	- test_telegraph_marker_priority_band
+
+[1m=== Script: res://tests/gdscript/test_cast8_06_sorting.gd ===[0m
+  [1mtest_telegraph_marker_priority_band[0m
+	- test_enemy_hp_bar_depth_and_band
+
+[1m=== Script: res://tests/gdscript/test_cast8_06_sorting.gd ===[0m
+  [1mtest_enemy_hp_bar_depth_and_band[0m
+	- test_briarford_roof_fade_trigger_and_restore
+
+[1m=== Script: res://tests/gdscript/test_cast8_06_sorting.gd ===[0m
+  [1mtest_briarford_roof_fade_trigger_and_restore[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 4
+Passing Asserts: 28
+Failing Asserts: None!
+=================================
+

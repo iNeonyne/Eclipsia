@@ -1,0 +1,40 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_hd2d_character_cycle2.gd
+Running Script: res://tests/gdscript/test_hd2d_character_cycle2.gd
+	- test_parse_key_roundtrip_and_rejects
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_parse_key_roundtrip_and_rejects[0m
+	- test_synthetic_table_validates_clean
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_synthetic_table_validates_clean[0m
+	- test_validator_catches_count_and_coverage_breaks
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_validator_catches_count_and_coverage_breaks[0m
+	- test_landed_shard_json_conformance
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_landed_shard_json_conformance[0m
+	- test_frame_specs_feet_relative
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_frame_specs_feet_relative[0m
+	- test_metadata_constants_match_controller
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_metadata_constants_match_controller[0m
+	- test_crystal_field_snapshot_shape
+
+[1m=== Script: res://tests/gdscript/test_hd2d_character_cycle2.gd ===[0m
+  [1mtest_crystal_field_snapshot_shape[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 7
+Passing Asserts: 128
+Failing Asserts: None!
+=================================
+

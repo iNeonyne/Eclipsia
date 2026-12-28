@@ -40,8 +40,23 @@ func test_phase_swap_params_atomic() -> void:
 	assert_almost_eq(float(p["cooldown"]), 1.6, 0.001) # x0.8
 	assert_almost_eq(float(p["damage"]), 22.0, 0.001)
 	boss.take_hit(198.0) # 198/600 = 33% -> P3 bigger slam
-	p = boss.attack_params()
 	assert_eq(boss.phase, 3)
+	# Q-9 (cycle11/13): phase-3 entry first arms the one-shot
+	# Signature ring (token 3, alone under the cap); the normal
+	# P3 slam params below sit underneath it once it is spent.
+	assert_true(boss.signature_pending)
+	p = boss.attack_params()
+	assert_true(bool(p["signature"]))
+	assert_eq(String(p["shape"]), "ring")
+	assert_almost_eq(float(p["radius"]), 3.8, 0.001)
+	assert_almost_eq(float(p["telegraph"]), 1.05, 0.001)
+	assert_almost_eq(float(p["cooldown"]), 2.6, 0.001)
+	assert_almost_eq(float(p["damage"]), 30.0, 0.001)
+	assert_eq(int(p["token_cost"]), 3)
+	assert_almost_eq(float(p["range"]), 5.0, 0.001)
+	boss.signature_pending = false
+	boss.signature_active = false
+	p = boss.attack_params()
 	assert_eq(String(p["shape"]), "circle")
 	assert_almost_eq(float(p["radius"]), 3.0, 0.001)
 	assert_almost_eq(float(p["telegraph"]), 0.6, 0.001)

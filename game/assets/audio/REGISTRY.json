@@ -972,6 +972,20 @@
    "licence": "original synth, project-owned"
   },
   {
+   "id": "sfx_boss_telegraph_signature",
+   "file": "sfx_boss_telegraph_signature.wav",
+   "set": "H-07",
+   "trigger": "boss Signature (Q-9 ring) telegraph, 1.05s windup (candidate, cycle16; listening NOT RUN)",
+   "seed": 1601,
+   "duration_s": 1.05,
+   "channels": 1,
+   "peak_dbfs": -2.0,
+   "rms_dbfs": -9.52,
+   "loop": false,
+   "visual_twin": "Signature annulus telegraph shape",
+   "licence": "original synth, project-owned"
+  },
+  {
    "id": "sfx_boss_slam",
    "file": "sfx_boss_slam.wav",
    "set": "H-07",
@@ -983,6 +997,20 @@
    "rms_dbfs": -16.56,
    "loop": false,
    "visual_twin": "slam shockwave + shake",
+   "licence": "original synth, project-owned"
+  },
+  {
+   "id": "sfx_boss_signature_strike",
+   "file": "sfx_boss_signature_strike.wav",
+   "set": "H-07",
+   "trigger": "boss Signature (Q-9 ring) strike impact (candidate, cycle16; listening NOT RUN)",
+   "seed": 1602,
+   "duration_s": 0.9,
+   "channels": 1,
+   "peak_dbfs": -1.5,
+   "rms_dbfs": -14.04,
+   "loop": false,
+   "visual_twin": "Signature annulus strike + recovery window",
    "licence": "original synth, project-owned"
   },
   {

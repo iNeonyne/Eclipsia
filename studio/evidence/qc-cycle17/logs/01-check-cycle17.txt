@@ -1,0 +1,44 @@
+PASS [manifest] schema/status
+PASS [manifest] 41 anims / 211 frames
+PASS [manifest] anim names unique
+PASS [manifest] exact anim name set
+PASS [manifest] per-action frames/fps/loop exact
+PASS [manifest] idle pose/dir fields exact
+PASS [manifest] frame indices sequential
+PASS [manifest] trail blanks f00/f01/f04/f07/f10, hit frames present
+PASS [manifest] attack timing 11f@12fps=0.917s, hit labels f02/f05/f08/f09
+PASS [files] all fileinfo recomputed (1015 entries, 1000 unique paths)
+PASS [files] cell 256x384 / master 512x768 dims
+PASS [atlas] 211 regions unique (page,col,row)
+PASS [atlas] region_cell_px == col/row*cell
+PASS [atlas] 9 pages dims/anims/VRAM exact + fully packed []
+PASS [atlas] VRAM resident(1 pose) 57.0 / streamed 16.5 / all 105.5 MiB 57.0/16.5
+FAIL [claim] manifest residency: only chosen idle pose resident all 24 idle anims (A+B+C) residency='resident'; 57.0MiB assumes 1 pose -> residency field contradicts VRAM/wiring plan (on-demand poses)
+PASS [claim] README row=dir8 for all pages idle/walk row=dir8 PASS; static/halo rows compact 0/1/2 (s/n/w), attack row0 -- README grid wording omits exception (loader uses manifest row, so harmless)
+PASS [manifest] framing_measured_cell recomputed exact
+PASS [dryrun] 47/47 recount, errors empty, verdict PASS
+PASS [dryrun] composition = 41 fps + names + regions + 4 coverage sums {'anim names unique': 1, 'fps': 41, 'all atlas regions inside proposed pages': 1, 'idle coverage 3 poses x 8 dirs x 4f': 1, 'walk coverage 8 dirs x 8f': 1, 'attack_dual composite+weapon+trail 11f each': 1, 'halo_damage h0-h4 x s/n/w': 1}
+PASS [dryrun] pages/framing identical to manifest
+FAIL [claim] dry-run 'simulates loader logic' (builder comment/README) builder dry-run has no grouping/alias/pose-filter/blank/missing-page/validate logic; region check tautological (pages derived from max col/row, then unconditional True)
+PASS [loader-sim] pose A: body20/weapon1/trail1/halo3, frames 110/11/11/15, no errors []
+PASS [loader-sim] pose B: body20/weapon1/trail1/halo3, frames 110/11/11/15, no errors []
+PASS [loader-sim] pose C: body20/weapon1/trail1/halo3, frames 110/11/11/15, no errors []
+PASS [loader-sim] all pages absent -> errors (not silent), idle/walk still named w/ blanks errors=142 (147 pose-filtered frames - 5 trail blanks)
+PASS [loader] static: schema+pose gate, alias, blank, region bounds, warnings present
+FAIL [claim] loader header: build() returns {} if required page absent missing page -> blank frames + errors + ok=false, groups still returned; caller ignoring ok/errors gets half-built invisible anims (contract mismatch)
+FAIL [claim] loader fail-closed on malformed manifest direct indexing anim[name/fps/loop/dir], frame[atlas], atlas[page/col/row] -> runtime error, not errors[]; also negative col/row unchecked
+FAIL [claim] _validate covers attack/static/halo/frame-counts _validate checks only idle/walk presence; attack named 'attack_dual' (no _<dir8> controller suffix) passes validation silently, warnings only
+FAIL [claim] gdscript-check.txt evidences parse PASS (command/exit/errors) log is banner only (1 lines); no command/exit code recorded
+PASS [loader] no load() of art, no game/ wiring, pages absent in game/
+PASS [controller] ACTION_SPEC idle[4,6,T] walk[4,8,T] attack_dual[4,14,F], CELL/FEET/PAGE_DIR
+FAIL [claim] shard blocker consistent with D24 (crystals ditched/0 idle, weapon OPEN) README/manifest blocker 7: 'direction lock + controller show 12 white shards' -- lock D24 is opposite for idle (0, ditched/paused, weapon OPEN); controller code still defaults 12 ON. Reconciliation = decision+code change, not just pose metadata
+PASS [readme] blockers: look/colour-layers/registration/palette/halo/weapon/derived stated
+
+QC17 checks: 28/35 PASS, 7 FAIL
+  FAIL [claim] manifest residency: only chosen idle pose resident
+  FAIL [claim] dry-run 'simulates loader logic' (builder comment/README)
+  FAIL [claim] loader header: build() returns {} if required page absent
+  FAIL [claim] loader fail-closed on malformed manifest
+  FAIL [claim] _validate covers attack/static/halo/frame-counts
+  FAIL [claim] gdscript-check.txt evidences parse PASS (command/exit/errors)
+  FAIL [claim] shard blocker consistent with D24 (crystals ditched/0 idle, weapon OPEN)

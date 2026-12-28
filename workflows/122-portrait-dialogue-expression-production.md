@@ -4,7 +4,9 @@
 > Owner: portrait/expression production pipeline — making, layering, atlas/sheet, naming/manifest, dialogue runtime states, lip/eye/blink policy. 67 owns portrait decision + expression counts; 31 look/identity, 16 layout/accessibility implementation, 64 scene craft, 121 sprite cast. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 122 maker; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
 
 67 decided *that* portraits exist and *how many* expressions each
 class gets; this file owns *how a set is produced, packed, wired
@@ -24,7 +26,7 @@ model, a live `SubViewport`, or a gameplay sprite upscale.
 | What does the character look like? Elyra identity/protection, DMG stages? | 31 (§6, §6A) | Applies at bust crop; flags drift, never redesigns |
 | Box geometry, type size, touch, text scale, accessibility floor? | 16 (+ role 09, PB-D11) | States portrait-side requirements only (§9) |
 | Which expression a line carries, silence/reaction beats? | 64 authors, 13 owns words/IDs | Defines the tag interface + fallback (§8) |
-| Gameplay sprite cell/directions/damage overlays/shards? | 121 | Portrait is a separate asset family; shares identity, not cell |
+| Gameplay sprite cell/directions/damage overlays/daggers? | 121 | Portrait is a separate asset family; shares identity, not cell (512×768 master → 256×384 gameplay cell) |
 | Cleanup of AI/concept-derived 2D art? | 120 | Portrait sources pass through it (§3.2) |
 | **Making, layering, exporting, packing, naming, manifest, runtime swap, blink policy, production QC evidence** | **122 (this file)** | — |
 
@@ -48,35 +50,38 @@ prettier stranger, not the sprite enlarged.
 
 - **Elyra, every expression, every state:** short white bob mass,
   both red eyes present and uncovered, thin gold halo complete and
-  unbroken, gold ear units, purple scarf/lining band intact, hood
-  off/down and never covering head/face, black light-armour
+  unbroken, **no ear units, no chest core, purple scarf + inside lining (<15%)**,
+  hood off/down and never covering head/face, black light-armour
   fighting outfit (less arm armour). No hood-up variant exists.
-- **Gloves:** if hands/forearms enter the crop, they are **black
-  cloth gloves with gold trim** (PB-D3) — never skin hands, never
+- **Style:** **android-flat portraits with softening** — flat android
+  read, softened (not harsh/mechanical, not painterly drift); **normal
+  palette**, blue/navy allowed; **no borders** — no border/frame/plate
+  baked into or drawn around the portrait. Exact softening look is
+  Neonyne's verdict; gates NOT RUN.
+- **Gloves kept:** if hands/forearms enter the crop, they are **black
+  cloth gloves with gold trim** — never skin hands, never
   bare metal at DMG0. Glove damage progresses only via the DMG
   overlay layer (§5.3): torn cloth, gold joints showing through,
   gold-trim scraps remaining. A crop that excludes hands is legal
   (67 §11 proof decides crop); a crop that includes hands and
   omits gloves is an identity defect.
-- **Blue core:** Elyra's **small glowing blue chest core** (PB-D4)
-  shows wherever the crop includes the sternum, small and steady —
-  never a large glowing weak-point, never recoloured purple/red,
-  never given to another character. Blue/navy elsewhere is allowed
-  colour, not a violation; the *glowing core* is Elyra-only.
-- **Crystals:** the 12 white shards are a separate 2D layer in the
-  world (PB-D2, 121 §5) and are **not baked into the bust**. A
-  portrait crowded with 12 crystals reads as a logo, breaks the
-  expression read, and implies a count the crop cannot honour.
-  At most one shard edge may enter frame as a motif prop if the
-  proof crop adopts it, white only, never purple.
+- **Blue core:** **no chest core** in any portrait. Elyra's **short
+  blue spine core is on the back only**, so a front/three-quarter bust
+  shows no core at the sternum; only a genuine back view (not a dialogue
+  bust) may show it. Blue/navy elsewhere is allowed colour (normal
+  palette), not a violation; the spine core is Elyra-only.
+- **Crystals/daggers:** **no floating crystals** in portraits or idle.
+  The **short dual crystal daggers** are a separate combat layer in the
+  world (121 §5, 123) and are **not baked into the bust**; no crystal/
+  dagger edge as a motif prop crowding the expression read.
 - **Protection rule (31 §6):** no other character combines white
-  bob + purple scarf + red eyes; no NPC/enemy wears Elyra's halo/
-  ear-unit shapes as costume; saturated purple clothing is
-  corruption or Elyra, nobody else. Check at parade (§3.6), not
+  bob + purple inside lining + red eyes; no NPC/enemy wears Elyra's halo
+  shape or spine core as costume; saturated purple outside corruption/
+  Elyra's inside lining is nobody else's. Check at parade (§3.6), not
   per-file.
 - **Damage identity floor:** at every DMG stage ≥80% of Elyra's
   face stays intact, eyes never dim/flicker/close from damage,
-  scarf never tears, halo never breaks (31 §6A). Portrait damage
+  inside lining stays intact, halo never breaks, no ear units/chest core appear at any stage (31 §6A). Portrait damage
   is cheek/neck/shoulder/hair-muss overlay only (§5.3).
 
 ## 2. Template, crop, and frame cell
@@ -87,7 +92,7 @@ are how a cast becomes a collage.
 1. **Crop:** head + shoulders + motif-prop edge, three-quarter
    facing toward screen centre/text, one facing per character.
    Engine-flip for the opposite side only where logged asymmetry
-   (ear units, scarf side, corrupted arm, DMG side) survives the
+   (lining side, corrupted arm, DMG side) survives the
    flip; otherwise author the second facing and count it.
 2. **Anchors, fixed in template pixels:** eye line, chin, shoulder
    line, head-height band per class (hero/major marginally larger
@@ -96,20 +101,21 @@ are how a cast becomes a collage.
    these anchors — skull, hair mass, and costume do not redraw.
 3. **Frame cell [Verify at proof]:** 67 §7.1 proposes 128×128
    source displayed at ~192–300 px (non-integer scale, shimmer
-   risk) or authoring 256×256. Production rule: layered master is
-   authored at **≥256×256** so either export stays possible;
+   risk) or authoring 256×256. Production rule: Elyra layered master
+   is the **512×768 master** (gameplay cell 256×384; portrait export
+   cell still proof-locked below, not assumed to be the gameplay cell);
    shipped cell (128 or 256) is locked once, for all characters,
    by the §11 proof capture at real phone dialogue size — never
    mixed per character, never decided from a monitor zoom.
    Memory consequence is priced in §6.2 before the lock.
-4. **Alpha:** binary edge (Track A detailed 2D, 120); transparent
-   background, no baked scene, sunset wash, vignette, or
-   per-character glow. Frame/plate behind the bust is UI (16/51),
-   identical for all speakers.
+4. **Alpha / no borders:** binary edge (Track A detailed 2D, 120);
+   transparent background, no baked scene, sunset wash, vignette, or
+   per-character glow. **No borders:** no frame/plate/border baked into
+   or drawn around the bust for any speaker.
 5. **Light + ramp:** one key direction matching world logic, one
    shading-ramp step count (3–5 values, hue-shifted shadows),
    colours sampled from the character's 31 cast-matrix slot and
-   30 colour law. Skin/hair ramps are shared across the cast with
+   30 colour law, **normal palette** (blue/navy allowed; purple scarf + inside lining (<15%) for Elyra); android-flat rendering softened per §1. Skin/hair ramps are shared across the cast with
    per-character hue, never invented per portrait.
 
 ## 3. Expression production pipeline
@@ -152,8 +158,8 @@ not rescued (120 §1). Raw generation is never the shipped frame.
 
 1. **Base:** silhouette → colour block → face construction, judged
    at display size, black-fill identifiable (hair/headwear mass +
-   shoulder/scarf/cloak shape) before detail. Base carries hair,
-   costume, shoulders, motif prop, gloves/core where cropped.
+   shoulder/cloak shape) before detail. Base carries hair,
+   costume, shoulders, motif prop, gloves where cropped — never ear units or a chest core.
 2. **Base lock:** maker conformance check (§10), then the base is
    frozen. Every expression is drawn *on* the locked base.
    Redrawing an approved base re-triggers parade + Neonyne look
@@ -225,7 +231,7 @@ their voice (64), not a spare emotion slot.
 
 | Speaker | Class (67) | Frames | `unique` [Proposal] | Production notes |
 |---|---|---|---|---|
-| Elyra | Hero | 8 | `unique`: literal-comedy blank — level gaze, one brow a fraction up, mouth flat (the face that makes others react, 64); `unique-2`: shard-attend wonder — gaze lifts off interlocutor, brows up, mouth soft-parted | Gloves + blue core per crop (§1); DMG overlays §5.3; no corrupted-Elyra expression (67 §5/§14 — canon decision, never a production option) |
+| Elyra | Hero | 8 | `unique`: literal-comedy blank — level gaze, one brow a fraction up, mouth flat (the face that makes others react, 64); `unique-2`: soft wonder — gaze lifts off interlocutor, brows up, mouth soft-parted | Gloves kept per crop, no ear units/chest core, purple scarf + inside lining (<15%) (§1); DMG overlays §5.3; no corrupted-Elyra expression (67 §5/§14 — canon decision, never a production option) |
 | Nia | Companion/major | 7 | Dry side-eye — gaze cut sideways, mouth flat-asymmetric | Set retires at her Ch.3 death; never reused for entity mimicry (voice/shape) — manifest marks set `retired_after: ch3`, validator warns on later-chapter references |
 | Maren Holt | Companion/major | 7 | Healer-assess — gaze down at the injury not the face, brows knit, mouth tight | Man; Ch.9+ corrupted arm/hand is a canon **state layer** over expressions, never a cure-state swap or a second set |
 | Sister Alba | Companion/major | 7 | Sanctuary-stern warmth — warm eyes, unyielding mouth (comfort that does not negotiate) | Church structure trait in silhouette; heraldry colours are chosen tokens (#14101C + red cross), not a blue ban |
@@ -277,11 +283,12 @@ reverse order to intact gloves at DMG0, no scars/remnants.
 
 ### 6.1 Atlas packing
 
-- One portrait atlas per **chapter cast slice**, loaded with the
-  chapter and unloaded after (streaming/residency: 20/41);
-  returning majors' frames live in a small always-resident core
-  atlas only if residency proof allows — default is chapter slice
-  includes them, duplication priced, not assumed free.
+- **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT):** one portrait atlas per **chapter cast
+  slice**, loaded with the chapter and unloaded after (streaming/
+  residency: 20/41); returning majors' frames live in a small
+  always-resident core atlas only if residency proof allows — default
+  is chapter slice includes them, duplication priced, not assumed
+  free. Adoption is decided; measured residency proof is still NOT RUN (PD7).
 - Pack with installed `godot_universal_spritepacker`
   (`--sprite_padding 4 --disable_trimming`, as 121 §7): padding
   ≥4 px per side (more if mipmapped/linear filtering is chosen),
@@ -374,7 +381,7 @@ error caught by validation, never a runtime guess.
 
 Lossless import; mipmaps off or nearest-mipmap per the single
 game-wide choice (30 §3.2) `[Verify in Blazium at proof]`;
-fix-alpha-border on; filter choice (nearest vs linear) locked
+alpha-edge handling recorded (no portrait border is drawn; engine alpha fix is not a visible border); filter choice (nearest vs linear) locked
 with the cell-size decision (§2.3) and recorded in the manifest —
 detailed 2D at non-integer display scale is exactly where the
 wrong filter shimmers, so this is proven on device, not argued.
@@ -399,7 +406,7 @@ production-exact so nobody "helpfully" adds motion later.
   gaze variants per expression (that multiplies every set by the
   gaze count for a read the nameplate/staging already carries).
   The one authored exception is a character's `unique` gaze
-  (e.g. Nia side-eye, Elyra shard-attend) — signature, not system.
+  (e.g. Nia side-eye, Elyra soft wonder) — signature, not system.
 - **Blink: default off; overlay-only if adopted.** 67 §14.6 leaves
   blink as an open decision if proof stills feel dead. If
   Neonyne adopts it, production form is fixed now so the cost is
@@ -414,7 +421,7 @@ production-exact so nobody "helpfully" adds motion later.
   not a substitute for an expression the set lacks.
 - **Idle motion: none on the bust.** No breathing scale, bob,
   sway, or hair physics on portraits; life comes from staging,
-  shards, and the world behind the box (55). DMG4 core-seam pulse
+  daggers/floating crystals (none in portrait), and the world behind the box (55). DMG4 core-seam pulse
   (§5.3) is the single sanctioned portrait animation, and it is
   a state signal, not idle decoration.
 
@@ -518,7 +525,7 @@ production-level evidence that feeds them, not a replacement.
 |---|---|---|---|
 | PD1 Template/cell | One template, anchors, crop; 128 vs 256 cell + filter locked from phone-size proof capture | Template file + in-box captures at display size | NOT RUN |
 | PD2 Base lock + parade | Ch1 bases black-fill/greyscale identifiable; parade neutral+grid current | Parade sheet + maker conformance record | NOT RUN |
-| PD3 Identity | Elyra gloves/blue core/halo/scarf/red eyes per crop; protection rule; DMG overlays 4, DMG4 zero files | Parade + Neonyne look verdict | NOT RUN |
+| PD3 Identity | Elyra gloves kept, no ear units, no chest core, spine core back only, purple scarf + inside lining (<15%), halo/red eyes, android-flat softening, normal palette, no borders per crop; protection rule; DMG overlays 4, DMG4 zero files | Parade + Neonyne look verdict (Elyra direction approved ≠ PD3 pass) | NOT RUN |
 | PD4 Expression read | Each expression named correctly shuffled at display size, greyscale included | Blind-sort record | NOT RUN |
 | PD5 Runtime states | §8 states incl. fallback chain, held/interrupted, tier mapping, legacy-name migration (`smile`→`warm`) | Headless/device dialogue run + independent code QC | NOT RUN |
 | PD6 Lip/eye/blink | No lip flap/gaze variants; blink absent or overlay-only per §7, reduced-motion off | Frame inventory + settings capture | NOT RUN |
@@ -569,7 +576,7 @@ blocking or passing art in Neonyne's place.
 - [ ] Speaker counted; class/set from 67; reveal-safety checked
 - [ ] Template anchors/crop obeyed; black-fill + greyscale ID
 - [ ] Base locked before expressions; expressions as layers
-- [ ] Identity per §1 (gloves, blue core, halo, scarf, red eyes)
+- [ ] Identity per §1 (gloves kept, no ear units, no chest core, spine back only, purple scarf + inside lining (<15%), halo, red eyes, android-flat softening, no borders)
 - [ ] State as overlay; DMG4 zero files; expression ≠ state
 - [ ] Parade updated same change; in-box phone capture taken
 - [ ] Canonical names; manifest generated; validator clean

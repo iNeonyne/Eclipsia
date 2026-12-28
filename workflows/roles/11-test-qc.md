@@ -4,7 +4,7 @@
 > Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); shard oracles below flag only and do not settle which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 **Project shape:** Eclipsia — HD-2D action RPG (detailed 2D cast,
 PB-D1, in a 3D isometric pixel-texture town), mobile-only Android
@@ -310,10 +310,8 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
   Ch8 Eclipse Requiem); telegraph
   floor 0.45 s; ≤6 enemies / ≤3 telegraphs; locked input buffer (PB-D8);
   sanctuary respawn; ordered main-quest chain with diegetic soft gating.
-  (Shard count/layer per PB-D2: 12 white shards, separate 2D layer —
-  but identity conflict D24/D25 vs PB-D2 is unresolved (123-Q1, flag in
-  02): pin combat assembly/count only as the ruling specifies; do not
-  pin an idle-crystal count from this file until integrator/Neonyne rules.)
+  (Weapon layer per PB-D2/D24/D26: idle 0 floating crystals,
+  Dual daggers separate combat-only layer, Sword/Scythe paused.)
 - **Known-issue regression targets (examples):** dialogue call-site
   coverage (15 sequences), meal-flag/west-open + legacy-save soft-lock,
   Dawnbrand locked before resonance, NPC prompt gating context,

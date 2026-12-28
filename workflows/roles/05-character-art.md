@@ -4,7 +4,7 @@
 > Owner: 2D sprite character production (cast, portraits, shard sprites); coverage 61, 63, 67, 70, 73, 86, 110, 120, 121, 122, 123, 126, 127, 128 (accountable for 121 cast contract with role 08) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = role 05; unblock = in-engine capture + Neonyne look verdict (§8, PB-D14).
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## 1. Purpose
 
@@ -89,11 +89,9 @@ trim LOCKED), or a direction count below the
   mandatory; sent to Neonyne only on ask). Status is
   `blockout / candidate / production` only (58 §11A.1): `production`
   (maker conformance + technical validation) ≠ Neonyne-look-approved.
-  Elyra candidate/identity look verdict is **PASS 2026-12-28**
-  (BOUNDARIES approvals record) — that does not claim
-  transparent/shard defects are fixed, does not settle the 123-Q1
-  D24–D26 identity conflict above, and approves no other cast/final
-  art; every other sprite still needs its own Neonyne look verdict
+  Elyra direction approved 2026-12-28 (BOUNDARIES record) —
+  merged candidate validator PASS, look NOT RUN/not final
+  (CURRENT); approves no other cast/final art; every other sprite still needs its own Neonyne look verdict
   (PB-D14, no independent art-QC gate).
 
 ## 5. Workflow
@@ -127,7 +125,7 @@ trim LOCKED), or a direction count below the
 - [ ] Silhouette + faction/threat read at gameplay zoom and 25% shrink
 - [ ] Palette from recorded ramps; white crystal = Elyra/sanctuary only;
       purple = corruption + Elyra scarf/lining only; RED = telegraphs;
-      blue chest core present (blue/navy allowed elsewhere, PB-D4)
+      blue spine core present in back dirs (absent front/side) (blue/navy allowed elsewhere, PB-D4)
 - [ ] Black cloth gloves with gold trim intact (DMG0); torn-glove damage robotics stages present (LOCKED, PB-D3)
 - [ ] Alpha clean (no fringe), no off-palette/JPEG artefacts, nearest
       sampling end to end
@@ -156,7 +154,7 @@ trim LOCKED), or a direction count below the
 
 | Gate | Pass condition | Fail example |
 |---|---|---|
-| Identity | Locked traits present in every direction | Hood up, missing blue chest core, uncovered/mechanical-shell hands, missing gold glove trim |
+| Identity | Locked traits present in every direction | Hood up, chest core present / spine core missing in back dirs, uncovered/mechanical-shell hands, missing gold glove trim |
 | Readability | Role/faction/threat read at gameplay size | Detail mush, value merge with ground |
 | Family | Same proportion/palette system as cast lineup | One-off density/style hero |
 | Canvas/alpha | Locked cell (PB-D1), anchor stable, clean alpha | Anchor drift = foot sliding |
@@ -178,11 +176,11 @@ Never buy detail with a bigger canvas for one character.
 ## 10. Eclipsia specifics
 
 ### Elyra identity lock (do not drift)
-Hood off/down; short white bob; red eyes/gems; thin gold halo; gold
-ear units; tattered black cloak with **purple scarf/lining only**;
+Hood off/down; short white bob; red eyes/gems; thin gold halo; **no ear units**;
+tattered black cloak with **purple scarf + inside lining (<15%)**;
 black light-armour fighting outfit (less arm armour); **black cloth
 gloves with gold trim (LOCKED — KEPT)**; boots; white crystals never purple;
-**small glowing blue chest core** (blue/navy allowed, PB-D4). White hair separates from white crystal/pale stone
+**blue segmented spine core on the back (no chest core)** (blue/navy allowed, PB-D4). White hair separates from white crystal/pale stone
 by shadow ramp toward cool grey/purple, never flat white. Purple is an
 accent (scarf/lining) — a purple-dominant Elyra is an identity FAIL.
 **Damage robotics LOCKED:** staged robotic damage reveal at low
@@ -226,7 +224,7 @@ placeholder shipped as `production`; `blockout` labelled `blockout` (58 §11A.1)
 - Direction sets that are one facing flipped eight ways; identity marks
   mirroring to the wrong side.
 - Uncovered/mechanical-shell hands or missing gold glove trim, hood-up,
-  missing blue chest core, purple takeover (incl. purple crystals), halo-as-crown drift.
+  chest core present / spine core missing in back dirs, purple takeover (incl. purple crystals), halo-as-crown drift.
 - Solid weapon sprite; shard count that cannot be freeze-frame counted.
 - Palette improvisation per character; white crystal reused on props.
 - Bilinear/JPEG step anywhere; alpha fringe halos against dark ground.

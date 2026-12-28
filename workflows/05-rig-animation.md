@@ -4,7 +4,7 @@
 > Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## Purpose
 
@@ -24,7 +24,7 @@ they differ in detail. This front section is the contract they implement.
 - **Cast:** detailed 2D sprites in 3D iso town; camera ortho ~9 m,
   pitch −35.264°/yaw 45°, 128 px/m; renderer `gl_compatibility`;
   mobile-only Android, touch only, no desktop/WASD.
-- **12 white shards = separate sprite layer, LOCKED.** Shards are never
+- **Dual crystal daggers = separate combat-only layer (D26); idle 0 crystals (D24).** Daggers are never
   rigged to the body, never merged into body frames, never weighted/baked
   into a solid weapon. This file owns the body gesture + sync marker;
   70 owns shard assembly/choreography; 15 owns trails/glow presentation.
@@ -202,13 +202,13 @@ cannot separate pixels that overlap in one flat image (arm over chest,
 cloak over leg) without smearing the neighbour `[Sourced S73]`.
 
 Recommended Elyra mode = **hybrid**:
-- **Rigid cutout** for face/head, halo, ear units, the light armour's
+- **Rigid cutout** for face/head, halo (no ear units), the light armour's
   reduced arm armour (less arm armour — minimal guards), gloved hands,
   bone panel, thigh armour, boots — armour bending reads broken.
 - **Mesh-deformed** for cloak panels + lining, scarf wraps/tails, hair
   locks, dress skirt/tassets, detached sleeves — silhouette motion lives
   here, exactly where the 3D candidate read blocky.
-- **Code-driven separate layer** for the 12 white shards (70): never bake
+- **Code-driven separate layer** for the Dual crystal daggers (123; 70 paused forms): never bake
   shards into the body rig; orbit/assembly stays gameplay code.
 
 ### 16D.2 Three modes — pick lightest that survives the poses
@@ -265,7 +265,7 @@ with no shadow floats no matter how good the rig is.
 - Layers (back→front slots): cloak back panels, lining, scarf tails,
   back hair, legs/boots, skirt/tassets, torso/light armour, bone panel,
   arms (less arm armour)/gloved hands, scarf wraps, head/face, front hair
-  locks, halo, ear units, chest gem. Every cut gets **hidden-cap overlap** painted under
+  locks, halo (no ear units), chest gem. Every cut gets **hidden-cap overlap** painted under
   the joint (starting rule 6–10% of limb width at source res) so bends
   never open transparent holes `[Sourced S72][S73]`.
 - Bones 28–38 hero: root/hips/spine/chest/neck/head, shoulder/upper/

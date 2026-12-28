@@ -3,9 +3,12 @@
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 > Companion to `00-CHARTER.md` and `01-ORG-AND-LEADS.md`.
-> Playbooks: `workflows/` (120 topics, 01–120) + `roles/` (18 roles,
-> 01–18) + `tools/` (32 tool files); finder `find_playbook.py` (120 routes) /
-> `ROUTER.md`; overlaps resolved by `BOUNDARIES.md`. Counts 2026-12-28.
+> Playbooks at committed HEAD `123a049`: `workflows/` (119 topics,
+> 01–120) + `roles/` (16 roles, 01–18) + `tools/` (27 tool files);
+> finder `find_playbook.py` (132 routes) / `ROUTER.md`; overlaps
+> resolved by `BOUNDARIES.md`. Parallel `workflows/` fix wave is
+> mid-sync uncommitted (excluded from cycle-2 commit); its counts
+> are not cited as committed.
 > The loop runs itself. Neonyne is needed only at the gates in Charter §4.
 
 ## 1. The cycle

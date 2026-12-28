@@ -1,6 +1,6 @@
 # Playbook Boundaries — who owns what (anti-redundancy / anti-conflict)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 cell (512×768 masters) 8/16, 0 floating idle crystals / Dual crystal daggers separate combat layer, blue spine core (back), blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: coordinator — Locked Decisions (PB-D1–PB-D15) + Tool Status below are the single source (2026-12-28); every other file links here instead of restating them. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: this file.
 
 Created 2026-12-27 audit. **This file is the tie-breaker when two
@@ -16,11 +16,11 @@ PB-D = playbook locks.
 
 | # | Decision (locked; contradicting text anywhere is a defect) |
 |---|---|
-| PB-D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
-| PB-D2 | **12 white crystal shards** on a **separate 2D layer** — LOCKED. |
-| PB-D3 | Elyra wears **black cloth gloves with gold trim** — KEPT (user lock 2026-12-28; supersedes the historical skin-hands lock). Fighting outfit: **light armour, less arm armour**. **Damage-state robotics LOCKED:** gloves tear/crack as HP drops, progressively revealing gold joints/robotic parts; crystals stay white, never purple. |
-| PB-D4 | **BLUE ALLOWED** (user lock change 2026-12-28): blue and navy are allowed colours; Elyra has a **small glowing blue chest core**. This supersedes the earlier navy-violation ruling (superseded, historical only — navy is no longer a violation). UI dark token stays purple-black **#14101C** family (chosen token, not a blue ban); heraldry stays #14101C + red cross (chosen heraldry). |
-| PB-D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; blue = Elyra's glowing chest core (blue/navy allowed elsewhere, PB-D4); clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
+| PB-D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384 runtime cell, masters 512×768 authored in-cell (LEDGER D23; masters never ship resident)**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
+| PB-D2 | **Crystals ditched/paused in idle (LEDGER D24–D26, supersedes 12-shard lock): 0 floating crystals in Elyra idle** (6-faceted variant-B also ditched/paused, not a lock); **Dual only = short pure-crystal daggers with glowing white cracks, separate combat-only layer, idle hidden (D26); Sword/Scythe PAUSED** pending later decision. Existing 12-shard code/candidates stand as non-conforming prototype material, not endorsed final design; combat not redesigned by this lock. 70/123 12-shard machinery = paused/spec-ready only. |
+| PB-D3 | Elyra wears **black cloth gloves with gold trim** — KEPT (user lock 2026-12-28; supersedes the historical skin-hands lock). Fighting outfit: **light armour, less arm armour**. **Damage-state robotics LOCKED:** gloves tear/crack as HP drops, progressively revealing gold joints/robotic parts; dagger crystals stay white/pale-ice, never purple (PB-D2). Hurt reveal = left chassis (LEDGER D16), distinct from halo arc D17. |
+| PB-D4 | **BLUE ALLOWED** (LEDGER D21): blue/navy allowed, navy is no longer a violation (stop navy purges; D14 heraldry stands, not reverted). Elyra identity per **D25 locked refs**: **NO ear units, NO chest/side core; blue segmented spine core on the back, upper-back→waist, gold-framed, 8 orbs as drawn** (supersedes D22 short/3-segment and all chest-core text; cycle-18 merged candidate's detailed 9-orb spine is a candidate, look NOT RUN, not a lock change); **purple scarf wrap + long tail KEPT** (resolves D22 ambiguity; purple = scarf + inside lining, <15%); dress gold minimal, no centre panel, black hems. UI dark token stays purple-black **#14101C** family (chosen token, not a blue ban); heraldry stays #14101C + red cross (chosen heraldry). |
+| PB-D5 | **Colour law:** white = sanctuary/Elyra/Dual dagger crystal; purple = corruption + Elyra scarf/inside lining (<15%); red = danger/hostile telegraphs/eyes/gems; blue = Elyra's back spine core (blue/navy allowed elsewhere, PB-D4); clothing black+gold (dress gold minimal). **Telegraphs are RED** (shape+colour, never purple fill). |
 | PB-D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
 | PB-D7 | **Camera:** orthographic, yaw 45°, pitch **−35.264°** (true iso), ~9 m, **128 px/m**. (−30° dimetric and −26.57° screen-slope-as-pitch are superseded.) |
 | PB-D8 | **Streaming cell 64 m. Elyra move speed 4.5 m/s. Input buffer 200 ms.** |
@@ -38,24 +38,34 @@ Pointer record only — detail lives in `studio/LEDGER.md` (integrator-owned);
 the D<n> below are studio LEDGER entries, not the PB-D locks above.
 **DECIDED / approved by user 2026-12-28, no longer pending-user:**
 D1 flask · D12 S2/S3 · D13 residency · D14 heraldry
-(#14101C + red cross, chosen heraldry).
+(#14101C + red cross, chosen heraldry) · D15–D22 Elyra outfit/
+android cues/halo/legs/pixel direction/idles/blue-allowed/spine-core
+(as amended by D25) · **D24 crystals ditched (0 idle) · D25 locked
+refs · D26 Dual crystal daggers (Sword/Scythe paused) · D27 no hard
+RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first,
+leave headroom) · D28 no borders / open soft gating**. Detail and
+supersessions: LEDGER; state: `studio/CURRENT.md` (cycle 19 sync).
 
 **DECIDED 2026-12-28 (user directive, verbatim):** "Elyra approve,
 residency go, no borders, design Millow/Trader, fix cast art, push go."
-
-- **Elyra approved:** user look verdict **PASS** for the Elyra
-  candidate/identity as presented. This does **not** claim
-  transparent/shard defects are fixed, and does **not** settle the
-  123-Q1 D24–D26 conflict — the identity flag in 31/121 remains until
-  reconciliation is explicitly ruled.
-- **Residency go:** D13 residency implementation is authorised.
-- **"no borders":** recorded verbatim as decided; the directive does
-  not specify scope, so **scope clarification is owed** — do not invent
-  a system or apply it to a guessed surface until clarified.
-- **Design Millow/Trader:** authorised.
-- **Fix cast art:** authorised.
-- **Push go:** push is authorised — still **zero 2D/3D assets** without
-  separate asset approval, **no force-push**, **no APK** publish/send.
+Applied since (maker, QC owed; CURRENT wins on state): Elyra
+colour+layers **merged candidate** validator PASS, look/integration
+**NOT RUN**, not final (direction approval ≠ merged-candidate
+verdict); **residency adoption EXECUTED** cast+Elyra-body, flag on,
+audit **FAIL overall** (14/15 hard, guide 3/5, duplicate 12.54 MiB
+FAIL, static 731.23 MiB WARN vs D27 guide, S2 163.47 within guide),
+**G6 NOT PASS**; **D28 soft gating applied** (open traversal,
+`sealed_by_story`/quest-refusal/band scaling only, streaming
+proximity-only, border FAIL legs removed — G2/G3/G9/G10 still
+NOT PASS); Millow/Ford 8-dir idle+talk **candidates** delivered
+(validator FAIL inherited, look/integration NOT RUN); cast enemy
+fix 0 per-file FAILs/448, batch FAIL death-subset rule only.
+123-Q1 document reconciliation is **done in this file** (PB-D2/D4/D5
+above); remaining 12-shard machinery in 70/123 is paused/spec-ready.
+- **Push go:** zero-assets push authorised, execution integrator-only
+  after tree freeze (push-prep BLOCKED on live tree, cycle 18) —
+  still **zero 2D/3D assets** without separate asset approval,
+  **no force-push**, **no APK** publish/send, no `.github/` scope.
 
 **Explicitly NOT approved:** APK publish, asset deletion, history rewrite
 — each still needs its own explicit user go.
@@ -123,7 +133,7 @@ spright, spritefusion-normals, spriteterrain, sox, laigter, lmms and
 audacity deleted (all NOT INSTALLED; truth = Tool Status above);
 new **121** owns the sprite-cast contract and 5 new tool files
 (gdtoolkit, imagemagick, ktx-rfxgen-ci-linters, ripgrep-node-python,
-spritepacker) were added; gap audit 2026-12-28 added topics 122–128 (portrait production, weapon layer, 12GB size budget proposal, chapter ETA, art review, Pixelorama sheets, HD-2D fit) + tools/pixelorama. Staged addons (Dialogue Manager 4.3.0, Phantom Camera 0.12.1.1, LimboAI 1.9.0) in ~/workspace/tools/godot-addons — NOT integrated. **Counts: 126 topics, 16 roles, 28 tool
+spritepacker) were added; gap audit 2026-12-28 added topics 122–128 (portrait production, weapon layer, 12GB size budget proposal, chapter ETA, art review, Pixelorama sheets, HD-2D fit) + tools/pixelorama; mr-mak adoption 2026-12-28 added topics 129–136 (studio knowledge/handoffs/portable skills, video watch, image-reference ledger, workspace authoring, HD-2D routing, materials bake, motion ledger, freshness/single-source) + studio/handoffs/ + workflows/skills/ candidates + tools/asset_manifest.py + tools/stale_check.py. Staged addons (Dialogue Manager 4.3.0, Phantom Camera 0.12.1.1, LimboAI 1.9.0) in ~/workspace/tools/godot-addons — NOT integrated. **Counts: 134 topics, 16 roles, 28 tool
 files** (+ tools/README).
 
 ## Playbook tie-break rules (subordinate to contract §1)
@@ -148,7 +158,7 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
    controller/physics/collision; 61 beats 17/31 on roster composition;
    21 (expanded) beats 46 on sanctuary spacing metres/minutes, 46 keeps
    fast-travel UX).
-   **Enumeration complete to 128:** 61 roster, 62 chapter/arc, 63 arcs,
+   **Enumeration complete to 136:** 61 roster, 62 chapter/arc, 63 arcs,
    64 scene craft, 65 branching, 66 narrative state, 67 portraits,
    68 post-launch, 69 building kit, 70 shard forms, 71 inventory,
    72 weather/clock, 73 corruption, 74 token economy, 75 puzzle,
@@ -166,9 +176,13 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
    120 AI 2D sprite cleanup, 121 HD-2D sprite cast contract, 122 portrait
    expression production, 123 weapon/shard layer, 124 12GB size budget
    (proposal), 125 chapter estimation/ETA, 126 art agent review,
-   127 Pixelorama sheet making, 128 HD-2D fit proof — each beats older
-   general files on its subject; ownership table below is complete
-   (11/36 cut; 126 topics, 16 roles, 28 tool files).
+   127 Pixelorama sheet making, 128 HD-2D fit proof, 129 studio
+   knowledge/handoffs/portable skills, 130 video watch, 131
+   image-reference ledger, 132 workspace authoring, 133 HD-2D
+   production routing, 134 materials bake, 135 motion take ledger,
+   136 freshness/single-source — each beats older general files on
+   its subject; ownership table below is complete
+   (11/36 cut; 134 topics, 16 roles, 28 tool files).
 3. **Stricter budget wins interim** until device proof replaces the
    provisional table below. Numbers are proposals, not facts.
 4. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
@@ -269,7 +283,7 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 | Security/privacy policy | **38** | 23, 35 |
 | Version control/backup | **37** | 38 |
 | Modular architecture / building-kit system, grid/sockets/recipes, culture kit parameters | **69** | 03 (prop craft), 06, 43, 41, 54 |
-| Elyra shard-forms presentation/production, 12-shard count/allocations/choreography + transformation staging §10A | **70** (expanded 2026-12-27) | 07 (rules), 48 (numbers), 49, 15, 25, 31 |
+| Elyra weapon-form presentation: Dual crystal daggers live (D26); 12-shard allocations/choreography + transformation staging §10A **paused/spec-ready** (D24, Sword/Scythe paused) | **70** (expanded 2026-12-27) | 07 (rules), 48 (numbers), 49, 15, 25, 31 |
 | Inventory, items, consumables, key/quest/lore items (no gear) | **71** | 19 (curves/prices), 48 (healing numbers), 42, 16, 51, 56 |
 | Weather + day/night as system (clock/phases/couplings) | **72** | 24 (look), 15 (construction), 47 (routines), 52 (cost) |
 | Corruption system: stage ladder, spread/cleanse/sever/absorb rules | **73** | 59 (truth/reveal), 45/61 (local execution), 30 (colour law), 07 |
@@ -325,14 +339,22 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 | 2D sprite lighting maps, clamped anti-flat response | **04** | 24, 15, 52, 01 |
 | 256×384 character atlas/memory/streaming packs (§17) | **41** | 52, 113, 20, 04 |
 | Elyra damage stages DMG0–DMG4 (robotics lock PB-D3): **31** §6A = stage definitions/thresholds/read (identity/design authority); **121** §4/§8 = production drawn/overlay/pulse counts (DMG0 base set, DMG1–DMG3 overlays, DMG4 pulse-only) | **31** (design) + **121** (production) | 67, 05, 30, 70, 96 |
-| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, black cloth gloves with gold trim, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
+| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384 cell / 512×768 masters, 8-dir guaranteed/16 stretch, 0 floating idle crystals + Dual daggers separate combat layer, black cloth gloves with gold trim, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
 | Portrait/dialogue expression production (67 decision/counts) | **122** | 67, 16, 64 |
-| Weapon/shard layer production (70 forms, 121 layering; D24–D26 conflict flagged 123-Q1) | **123** | 70, 121, 15 |
+| Weapon layer production: Dual crystal daggers separate combat layer (D26, 0 idle crystals D24); 12-shard route paused/spec-ready | **123** | 70, 121, 15 |
 | Total size budget 12GB ceiling proposal (68 binding interim) | **124** | 68, 41, 29 |
 | Chapter estimation/ETA | **125** | 62, 68, 10 |
 | Art agent review protocol (PB-D14, no art-QC gate) | **126** | 31, 120, 121, 67 |
 | Sprite-sheet making Pixelorama | **127** | tools/pixelorama, 121, 120 |
 | HD-2D fit integration proof | **128** | 121, 04, 06, 43 |
+| Studio knowledge, handoff files, asset SHA manifest, portable skills; context/knowledge/processes index pointer (mr-mak adoption) | **129** | 39 (parallel-agent method), 74 (context/token economy), 41 (asset pipeline), 44 (playbook lifecycle), roles/13, roles/17 |
+| Video watch: frame sampling, motion/playtest video review | **130** | 05, 25, 58, 112, 126 |
+| Image-reference ledger: prompts, model choice, accepted/rejected refs | **131** | 31, 120, 121, 126, 129 |
+| Workspace authoring: roadmap cards, hourly updates, reports | **132** | 10, 74, 125, 129 |
+| HD-2D production routing: 2D cast vs 3D town vs billboard | **133** | 01, 03, 12, 121, 123 |
+| Materials-to-game bake checklist (3D town props) | **134** | 04, 12, 41, 54 |
+| Motion take ledger (walk/attack/hurt reference takes) | **135** | 05, 25, 121, 123, 130 |
+| Freshness & single source of truth; stale check each cycle | **136** | 129, 39, 74, roles/13, roles/17 |
 | Accessibility baseline (PB-D11): text scale, telegraph shape+colour, reduce flash/shake, touch-zone size | **roles/09** (owner) + **16** (implementation) | 29 (touch layout), 07 (telegraph rules), 83 (settings) |
 | Texture/material role duties (role 07 merged 2026-12-28) | **roles/06** | 04/54 (topic rules) |
 | Team-leading role duties (role 15 merged 2026-12-28) | **roles/14** | 39 (method), roles/16 |
@@ -354,7 +376,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 | Draw calls incl. shadow/UI/VFX, worst view | **design ≤120 / target ≤150 / ship-block >300** (single source — other files point here, never restate; 180/200/350/500 mentions superseded, see above) | 52/41/29 via this file |
 | Frame time, worst view @60 | **p95 ≤16.7 ms** sustained (soak last-5-min; device NOT RUN) | 52 |
 | Rendered primitives/frame, worst view | **≤750k design** (=250k visible × ≤3 shadow/prepass redraw), **>750k review, >1.2M ship-block unproven** (41's old ≤1.2M design superseded) | 41/52 via this file |
-| Resident texture VRAM, streamed set | **≤350 MB** | 41/28 |
+| Resident sprites / full game (LEDGER D27) | **No hard RAM cap: ~512 MiB resident-sprite guide, ~1.5–2 GB full-game guide, 12 GB RAM class first, leave headroom** — guides/WARN debt, not hard gates; optimize/stream still required. Streamed-texture design target ≤350 MB (41/28) is a separate provisional authoring target, never conflated with the sprite guide | 113/41 via D27 |
 | Visible tris, worst view | **≤250k pre-shadow** (41; 28/29 higher caps superseded) | 41 |
 | Elyra tris | **Superseded for the 2D cast** (Elyra is a 256×384 sprite, no tris; old 8–12k is historical); enemy tris only if a 3D enemy is approved (41 §5.1 table is the only per-asset table) | 41 |
 | Skinned on screen | ≤12 at 60 FPS design (≤8 in 120 opt-in; NPC crowds need LOD proof to exceed) | 41/28 |
@@ -369,7 +391,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 | Minimap | No live minimap in Ch1 (proposal, 46): objective chip + compass ticks + full map | 46 |
 | Interiors Ch1 | 3 hero in-place interiors, shrine open, other houses honest facades, one-storey enterable | 43 |
 | Audacity/sox | NOT INSTALLED (Tool Status), per-tool files deleted 2026-12-28; batch audio = ffmpeg (installed) | 14 / tools/ffmpeg |
-| Streaming / speed / buffer | **Cell 64 m; Elyra 4.5 m/s; input buffer 200 ms (PB-D8)** | 20/60/25 via PB-D8 |
+| Streaming / speed / buffer | **Cell 64 m; Elyra 4.5 m/s; input buffer 200 ms (PB-D8). No borders/open soft gating (D28): proximity load 155 m / unload 225 m, every non-dormant region eligible regardless of story flags; gating = `sealed_by_story` interactable locks + quest refusal + band scaling only — never a border/wall ring or story-flag load gate** | 20/21/60/25 via PB-D8/D28 |
 
 ## How we keep it clean (the answer to "how make sure")
 

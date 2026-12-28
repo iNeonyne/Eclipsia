@@ -10,12 +10,14 @@ extends Node3D
 signal fired
 
 const MIN_DURATION := 0.45 ## locked telegraph floor (07)
+const EnvFit := preload("res://scripts/hd2d/env_fit.gd")
 
 var radius: float = 1.6
 var duration: float = 0.6
 var progress: float = 0.0 ## 0..1, fill fraction
 var active: bool = false
-var shape: String = "circle" ## circle | lane (exact hit area, 07 \u00a72.2)
+var shape: String = "circle" ## circle | lane | ring (Q-9 Signature; exact hit area)
+var inner_ratio: float = 0.55 ## ring only: safe centre radius/radius
 var _outer: MeshInstance3D
 var _fill: MeshInstance3D
 var _elapsed: float = 0.0
@@ -26,13 +28,19 @@ func _ready() -> void:
 func _build() -> void:
 	if _outer != null:
 		return
-	_outer = _disc(Color(0.9, 0.15, 0.2, 0.28)) # danger colour, reserved
-	_fill = _disc(Color(0.95, 0.2, 0.25, 0.55))
+	# CAST8-06 sorting band (121 §6 / env_fit): telegraph (-5)
+	# draws AFTER blob (-10), under cast bodies (0), so a cast
+	# shadow blob never hides it; inner fill (-4) one step above
+	# outer so progress reads, still under bodies.
+	_outer = _disc(Color(0.9, 0.15, 0.2, 0.28),
+			EnvFit.PRIORITY_TELEGRAPH) # danger colour, reserved
+	_fill = _disc(Color(0.95, 0.2, 0.25, 0.55),
+			EnvFit.PRIORITY_TELEGRAPH + 1)
 	add_child(_outer)
 	add_child(_fill)
 	visible = false
 
-func _disc(color: Color) -> MeshInstance3D:
+func _disc(color: Color, priority: int) -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = 1.0
 	mesh.bottom_radius = 1.0
@@ -42,7 +50,8 @@ func _disc(color: Color) -> MeshInstance3D:
 	mat.albedo_color = color
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.no_depth_test = false
+	mat.no_depth_test = false # depth-test vs terrain (121 §6)
+	mat.render_priority = priority
 	mesh.material = mat
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
@@ -52,7 +61,25 @@ func _disc(color: Color) -> MeshInstance3D:
 ## Swap disc<->box so drawn geometry matches the strike shape.
 func _apply_meshes() -> void:
 	for mi in [_outer, _fill]:
-		if shape == "lane" and not (mi.mesh is BoxMesh):
+		if shape == "ring" and not (mi.mesh is ArrayMesh):
+			mi.mesh = _annulus_mesh(
+					(mi.mesh as PrimitiveMesh).material)
+		elif shape != "ring" and mi.mesh is ArrayMesh:
+			# Leaving ring: rebuild as disc; lane branch below
+			# converts disc->box when needed.
+			var disc2 := CylinderMesh.new()
+			disc2.top_radius = 1.0
+			disc2.bottom_radius = 1.0
+			disc2.height = 0.03
+			disc2.radial_segments = 64
+			disc2.material = mi.mesh.surface_get_material(0)
+			mi.mesh = disc2
+			if shape == "lane":
+				var box2 := BoxMesh.new()
+				box2.size = Vector3(2.0, 0.03, 2.0)
+				box2.material = mi.mesh.material
+				mi.mesh = box2
+		elif shape == "lane" and not (mi.mesh is BoxMesh):
 			var box := BoxMesh.new()
 			box.size = Vector3(2.0, 0.03, 2.0)
 			box.material = mi.mesh.material
@@ -66,12 +93,36 @@ func _apply_meshes() -> void:
 			disc.material = mi.mesh.material
 			mi.mesh = disc
 
+## Unit annulus (outer r=1, inner r=inner_ratio) in XZ, scaled by
+## _apply() to radius: drawn ring == struck ring, safe centre real.
+func _annulus_mesh(mat: Material) -> ArrayMesh:
+	var verts := PackedVector3Array()
+	var seg := 64
+	for i in seg:
+		var a0 := TAU * float(i) / float(seg)
+		var a1 := TAU * float(i + 1) / float(seg)
+		var p := func(r: float, a: float) -> Vector3:
+			return Vector3(cos(a) * r, 0.0, sin(a) * r)
+		verts.append_array([p.call(inner_ratio, a0), p.call(1.0, a1),
+				p.call(1.0, a0), p.call(inner_ratio, a0),
+				p.call(inner_ratio, a1), p.call(1.0, a1)])
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	if mat != null:
+		mesh.surface_set_material(0, mat)
+	return mesh
+
+
 ## Lane: radius = half-length, half-width = radius*0.45, dir = strike
 ## direction (local -Z). Circle ignores dir.
 func start(p_radius: float, p_duration: float, p_shape: String = "circle",
-		dir: Vector3 = Vector3.ZERO) -> void:
+		dir: Vector3 = Vector3.ZERO, p_inner_ratio: float = 0.55) -> void:
 	_build()
-	shape = p_shape if p_shape in ["circle", "lane"] else "circle"
+	shape = p_shape if p_shape in ["circle", "lane", "ring"] else "circle"
+	inner_ratio = clampf(p_inner_ratio, 0.0, 0.95)
 	if shape == "lane" and dir.length() > 0.01:
 		rotation.y = atan2(-dir.x, -dir.z)
 	radius = p_radius
@@ -108,12 +159,16 @@ func tick(delta: float) -> bool:
 ## Area actually drawn, from the live outer mesh + scale.
 func drawn_area() -> float:
 	_build()
+	if shape == "ring":
+		return PI * radius * radius * (1.0 - inner_ratio * inner_ratio)
 	if _outer.mesh is BoxMesh:
 		return 4.0 * _outer.scale.x * _outer.scale.z
 	return PI * _outer.scale.x * _outer.scale.z
 
 ## Area contains() strikes.
 func strike_area() -> float:
+	if shape == "ring":
+		return PI * radius * radius * (1.0 - inner_ratio * inner_ratio)
 	return 1.8 * radius * radius if shape == "lane" \
 			else PI * radius * radius
 
@@ -122,6 +177,9 @@ func strike_area() -> float:
 func drawn_contains(point: Vector3) -> bool:
 	_build()
 	var local := global_transform.affine_inverse() * point
+	if shape == "ring":
+		var d := Vector2(local.x, local.z).length()
+		return d >= radius * inner_ratio and d <= radius
 	if _outer.mesh is BoxMesh:
 		return absf(local.x) <= _outer.scale.x \
 				and absf(local.z) <= _outer.scale.z
@@ -133,10 +191,25 @@ func contains(point: Vector3) -> bool:
 	var local := global_transform.affine_inverse() * point
 	if shape == "lane":
 		return absf(local.x) <= radius * 0.45 and absf(local.z) <= radius
+	if shape == "ring":
+		var d := Vector2(local.x, local.z).length()
+		return d >= radius * inner_ratio and d <= radius
 	return Vector2(local.x, local.z).length() <= radius
 
 func _apply() -> void:
 	if _outer == null:
+		return
+	if shape == "ring":
+		_outer.scale = Vector3(radius, 1.0, radius)
+		_fill.scale = Vector3(radius, 1.0, radius)
+		_fill.position = Vector3(0.0, 0.012, 0.0)
+		var mat := (_fill.mesh.surface_get_material(0)
+				if _fill.mesh is ArrayMesh else null) \
+				as StandardMaterial3D
+		if mat != null:
+			var c := mat.albedo_color
+			c.a = 0.55 * clampf(progress, 0.05, 1.0)
+			mat.albedo_color = c
 		return
 	if shape == "lane":
 		_outer.scale = Vector3(radius * 0.45, 1.0, radius)

@@ -1,0 +1,264 @@
+{
+  "status": "CANDIDATES ONLY - palette/ear/look verdict pending; not hand-authored final, not integrated",
+  "crack_pattern_theta_deg": {
+    "primary_P": -38.0,
+    "secondary_S1": -118.0,
+    "secondary_S2": 32.0,
+    "h3_removed_segment": [
+      -14.0,
+      58.0
+    ],
+    "convention": "-90 top, 0 viewer-right, +90 bottom/front (hair-occluded), +/-180 viewer-left"
+  },
+  "poses": {
+    "A": {
+      "sources": {
+        "body": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_body_256x384.png",
+        "halo_h0": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_halo_256x384.png",
+        "crystals12": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_crystals12_256x384.png",
+        "candidate": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_candidate_256x384.png"
+      },
+      "ellipse_fit": {
+        "cx": 130.5,
+        "cy": 40.0,
+        "rx": 27.0,
+        "ry": 10.0
+      },
+      "stages": {
+        "H0": {
+          "halo_px": 340,
+          "removed_px": 0,
+          "recoloured_px": 0,
+          "halo_bbox": [
+            104,
+            29,
+            157,
+            51
+          ],
+          "composite_opaque_px": 24932,
+          "composite_opaque_colours": 43,
+          "semi_transparent_px": 0
+        },
+        "H1": {
+          "halo_px": 340,
+          "removed_px": 0,
+          "recoloured_px": 5,
+          "halo_bbox": [
+            104,
+            29,
+            157,
+            51
+          ],
+          "composite_opaque_px": 24932,
+          "composite_opaque_colours": 43,
+          "semi_transparent_px": 0
+        },
+        "H2": {
+          "halo_px": 333,
+          "removed_px": 7,
+          "recoloured_px": 27,
+          "halo_bbox": [
+            104,
+            29,
+            157,
+            51
+          ],
+          "composite_opaque_px": 24925,
+          "composite_opaque_colours": 43,
+          "semi_transparent_px": 0
+        },
+        "H3": {
+          "halo_px": 268,
+          "removed_px": 72,
+          "recoloured_px": 35,
+          "halo_bbox": [
+            104,
+            29,
+            153,
+            47
+          ],
+          "composite_opaque_px": 24860,
+          "composite_opaque_colours": 43,
+          "semi_transparent_px": 0
+        },
+        "H4": {
+          "halo_px": 0,
+          "removed_px": 340,
+          "recoloured_px": 0,
+          "halo_bbox": null,
+          "composite_opaque_px": 24592,
+          "composite_opaque_colours": 43,
+          "semi_transparent_px": 0
+        }
+      },
+      "h0_composite_equals_source_candidate": true,
+      "alpha_monotonic_h0_eq_h1_gt_h2_gt_h3_gt_h4_empty": true
+    },
+    "B": {
+      "sources": {
+        "body": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_body_256x384.png",
+        "halo_h0": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_halo_256x384.png",
+        "crystals12": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_crystals12_256x384.png",
+        "candidate": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleB_candidate_256x384.png"
+      },
+      "ellipse_fit": {
+        "cx": 122.0,
+        "cy": 42.5,
+        "rx": 28.0,
+        "ry": 11.0
+      },
+      "stages": {
+        "H0": {
+          "halo_px": 340,
+          "removed_px": 0,
+          "recoloured_px": 0,
+          "halo_bbox": [
+            94,
+            31,
+            150,
+            55
+          ],
+          "composite_opaque_px": 31045,
+          "composite_opaque_colours": 44,
+          "semi_transparent_px": 0
+        },
+        "H1": {
+          "halo_px": 340,
+          "removed_px": 0,
+          "recoloured_px": 5,
+          "halo_bbox": [
+            94,
+            31,
+            150,
+            55
+          ],
+          "composite_opaque_px": 31045,
+          "composite_opaque_colours": 44,
+          "semi_transparent_px": 0
+        },
+        "H2": {
+          "halo_px": 334,
+          "removed_px": 6,
+          "recoloured_px": 25,
+          "halo_bbox": [
+            94,
+            31,
+            150,
+            55
+          ],
+          "composite_opaque_px": 31039,
+          "composite_opaque_colours": 44,
+          "semi_transparent_px": 0
+        },
+        "H3": {
+          "halo_px": 256,
+          "removed_px": 84,
+          "recoloured_px": 28,
+          "halo_bbox": [
+            94,
+            31,
+            144,
+            48
+          ],
+          "composite_opaque_px": 30961,
+          "composite_opaque_colours": 44,
+          "semi_transparent_px": 0
+        },
+        "H4": {
+          "halo_px": 0,
+          "removed_px": 340,
+          "recoloured_px": 0,
+          "halo_bbox": null,
+          "composite_opaque_px": 30705,
+          "composite_opaque_colours": 44,
+          "semi_transparent_px": 0
+        }
+      },
+      "h0_composite_equals_source_candidate": true,
+      "alpha_monotonic_h0_eq_h1_gt_h2_gt_h3_gt_h4_empty": true
+    },
+    "C": {
+      "sources": {
+        "body": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_body_256x384.png",
+        "halo_h0": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_halo_256x384.png",
+        "crystals12": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_crystals12_256x384.png",
+        "candidate": "studio/evidence/elyra-pixel-bc-cycle11/elyra_idleC_candidate_256x384.png"
+      },
+      "ellipse_fit": {
+        "cx": 127.5,
+        "cy": 41.0,
+        "rx": 28.0,
+        "ry": 10.0
+      },
+      "stages": {
+        "H0": {
+          "halo_px": 308,
+          "removed_px": 0,
+          "recoloured_px": 0,
+          "halo_bbox": [
+            100,
+            30,
+            155,
+            52
+          ],
+          "composite_opaque_px": 28221,
+          "composite_opaque_colours": 45,
+          "semi_transparent_px": 0
+        },
+        "H1": {
+          "halo_px": 308,
+          "removed_px": 0,
+          "recoloured_px": 4,
+          "halo_bbox": [
+            100,
+            30,
+            155,
+            52
+          ],
+          "composite_opaque_px": 28221,
+          "composite_opaque_colours": 45,
+          "semi_transparent_px": 0
+        },
+        "H2": {
+          "halo_px": 301,
+          "removed_px": 7,
+          "recoloured_px": 17,
+          "halo_bbox": [
+            100,
+            30,
+            155,
+            52
+          ],
+          "composite_opaque_px": 28214,
+          "composite_opaque_colours": 45,
+          "semi_transparent_px": 0
+        },
+        "H3": {
+          "halo_px": 243,
+          "removed_px": 65,
+          "recoloured_px": 20,
+          "halo_bbox": [
+            100,
+            30,
+            150,
+            49
+          ],
+          "composite_opaque_px": 28156,
+          "composite_opaque_colours": 45,
+          "semi_transparent_px": 0
+        },
+        "H4": {
+          "halo_px": 0,
+          "removed_px": 308,
+          "recoloured_px": 0,
+          "halo_bbox": null,
+          "composite_opaque_px": 27913,
+          "composite_opaque_colours": 45,
+          "semi_transparent_px": 0
+        }
+      },
+      "h0_composite_equals_source_candidate": true,
+      "alpha_monotonic_h0_eq_h1_gt_h2_gt_h3_gt_h4_empty": true
+    }
+  }
+}

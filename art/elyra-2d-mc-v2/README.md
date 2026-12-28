@@ -1,5 +1,7 @@
 # Elyra 2D MC v2 — HD-2D pixel rework (candidate)
 
+> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
+
 Playbooks: 04 pixel design for bigger HD-2D characters, 01 §11 HD-2D presentation, 05 §16D 2D rig, 30/31 identity.
 
 - Concept-led body regenerated (black cloak, purple lining/scarf only, white bob, red eyes, broken gold halo, skin hands, full health), no baked shards.

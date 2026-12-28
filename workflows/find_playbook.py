@@ -79,7 +79,7 @@ ROUTES = [
   ["32-environment-storytelling.md"],
   ["59-lore-worldbuilding-canon-continuity.md", "13-game-writing-story-dialogue-lore-quests.md", "06-level-town-design.md", "30-art-direction-bible.md"],
   ["roles/03-level-town-design.md", "roles/13-docs-continuity.md"]),
- ("Combat: attacks, dash, shard forms, skills, encounters",
+ ("Combat: attacks, dash, Dual daggers, skills, encounters",
   "combat attack dash shard form skill ultimate encounter telegraph dodge hitbox damage fight",
   ["07-combat-design.md", "25-animation-combat-feel.md"],
   ["15-vfx.md", "17-enemy-ai.md", "48-game-balance.md", "34-difficulty-balancing.md"],
@@ -591,7 +591,7 @@ ROUTES = [
   ["69-modular-architecture-building-kit.md"],
   ["03-prop-modeling.md", "43-interiors-roof-occlusion-transitions.md", "41-asset-pipeline-import-validation.md", "06-level-town-design.md"],
   ["roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
- ("Elyra shard forms / 12 shards assemble / dual blades sword scythe presentation",
+ ("Elyra weapon forms / Dual crystal daggers (Sword/Scythe + 12-shard paused)",
   "shard shards form forms assemble assembly orbit dual blades sword scythe ultimate presentation choreography count transformation transform formchange switch staging",
   ["70-elyra-shard-forms-production.md"],
   ["07-combat-design.md", "25-animation-combat-feel.md", "15-vfx.md", "48-game-balance.md"],
@@ -696,7 +696,7 @@ ROUTES = [
   ["122-portrait-dialogue-expression-production.md"],
   ["67-dialogue-portraits-expression-art.md","16-ui-ux.md","64-scene-writing-craft-dialogue.md"],
   ["roles/05-character-art.md","roles/09-ui-ux.md"]),
- ("Weapon shard layer production / crystal assembly layer z-order",
+ ("Weapon layer production / Dual crystal daggers layer z-order",
   "weapon shard shards crystal layer assembly dual sword scythe dawnbrand z-order anchor trail",
   ["123-weapon-shard-layer-production.md"],
   ["70-elyra-shard-forms-production.md","121-hd2d-sprite-cast-contract.md","15-vfx.md"],
@@ -726,8 +726,49 @@ ROUTES = [
   ["128-hd2d-fit-integration-proof.md"],
   ["121-hd2d-sprite-cast-contract.md","04-pixel-textures-3d.md","06-level-town-design.md"],
   ["roles/05-character-art.md","roles/06-prop-environment-art.md"]),
+ ("Studio knowledge / handoff files / asset SHA manifest / portable skills / context knowledge processes index",
+  "studio knowledge handoff handoffs file files asset assets sha sha256 manifest manifests portable skill skills context processes process index mr mak checksum hash continuity successor",
+  ["129-studio-knowledge-handoffs-portable-skills.md"],
+  ["39-agents-parallel-work.md","74-token-economy-lean-briefs.md","41-asset-pipeline-import-validation.md","44-how-to-research-game-dev.md"],
+  ["roles/13-docs-continuity.md","roles/17-playbook-scout.md","roles/01-coordinator-producer.md"]),
+ ("Video watch / frame sampling motion playtest device video review",
+  "video watch frame sampling motion playtest device recording ffmpeg contact sheet timestamp review",
+  ["130-video-watch.md"],
+  ["05-rig-animation.md","25-animation-combat-feel.md","112-visual-regression-golden-captures.md","126-art-agent-review-protocol.md"],
+  ["roles/08-rig-animation.md","roles/11-test-qc.md"]),
+ ("Image reference ledger / prompts model choice accepted rejected references",
+  "image reference ledger prompt prompts model choice seed accepted rejected faithful edit provenance",
+  ["131-image-reference-ledger.md"],
+  ["31-character-design.md","120-ai-2d-sprite-cleanup-consistency.md","129-studio-knowledge-handoffs-portable-skills.md"],
+  ["roles/05-character-art.md","roles/13-docs-continuity.md"]),
+ ("Workspace authoring / roadmap cards hourly update report format",
+  "workspace authoring roadmap card cards hourly update report format stale editable space",
+  ["132-workspace-authoring.md"],
+  ["10-roadmap-studio-process.md","74-token-economy-lean-briefs.md","125-chapter-estimation-eta.md","129-studio-knowledge-handoffs-portable-skills.md"],
+  ["roles/01-coordinator-producer.md","roles/13-docs-continuity.md"]),
+ ("HD-2D production routing / 2D cast vs 3D town billboard decision",
+  "hd-2d production routing route decision 2d cast 3d town props billboard hybrid concept mesh",
+  ["133-hd2d-production-routing.md"],
+  ["01-godot-3d-isometric.md","121-hd2d-sprite-cast-contract.md","123-weapon-shard-layer-production.md"],
+  ["roles/05-character-art.md","roles/06-prop-environment-art.md"]),
+ ("Materials bake checklist / high low bake UV channels glTF town props",
+  "materials bake checklist high low uv channel padding ao normal roughness gltf export props",
+  ["134-materials-bake-checklist.md"],
+  ["04-pixel-textures-3d.md","12-blender-3d-modeling-deep.md","41-asset-pipeline-import-validation.md"],
+  ["roles/06-prop-environment-art.md"]),
+ ("Motion take ledger / walk attack hurt reference takes timing",
+  "motion take ledger walk attack hurt reference takes timing frames animation accept reject",
+  ["135-motion-take-ledger.md"],
+  ["05-rig-animation.md","121-hd2d-sprite-cast-contract.md","123-weapon-shard-layer-production.md","130-video-watch.md"],
+  ["roles/08-rig-animation.md","roles/05-character-art.md"]),
+ ("Freshness single source truth / stale check sync CURRENT STATUS LEDGER BOUNDARIES",
+  "freshness fresh stale check single source truth sync current status ledger boundaries re-read outdated",
+  ["136-freshness-single-source-truth.md"],
+  ["129-studio-knowledge-handoffs-portable-skills.md","39-agents-parallel-work.md","74-token-economy-lean-briefs.md"],
+  ["roles/13-docs-continuity.md","roles/17-playbook-scout.md","roles/01-coordinator-producer.md"]),
 
 ]
+
 
 # --- negative routing fences (2026-12-28 lock) ---------------------------
 EXCLUDED = {  # accessibility is IN SCOPE baseline (2026-12-28, role 09)
@@ -851,7 +892,7 @@ def _warnings(query):
     out = []
     if (" navy " in q or " blue " in q) and _fix_intent(q):
         out.append("⚠️ WARNING — blue/navy is allowed (PB-D4, "
-                   "2026-12-28; Elyra's chest core glows blue), so "
+                   "2026-12-28; Elyra's blue spine core is back-only, no chest core), so "
                    "removal is a palette choice, not lock compliance. "
                    "Routing to colour law (30); dark UI token stays "
                    "purple-black #14101C family by choice.")
@@ -1097,6 +1138,18 @@ INTENT_BOOSTS = [
     (r"\bagent\b.*\b(game making|making game|orchestrat\w*)\b|"
      r"\borchestrat\w*\b.*\bagent\b",
      {"Team / agents": 40}),
+    # Cycle 37 (seed 37, 51 sampled): 51's own title phrasing
+    # ("icon making game ui") landed on research 44 ("game" label)
+    # + map 06 ("making"), icons route only tied 4th at 5. Icon
+    # nouns are 51's subject in any phrasing; UI route second.
+    (r"\bicons?\b|\bglyphs?\b",
+     {"Icons / glyphs": 36, "UI / HUD": 12}),
+    # Cycle 37 (seed 37, role 06 sampled): role 06's title phrasing
+    # ("prop environment art") landed on 32 environment
+    # storytelling (roles 03/13); prop route (role 06) must win.
+    (r"\bprop environment art\b|\benvironment art (role|owner)\b|"
+     r"\brole 06\b",
+     {"Make a house": 36, "Environment fit": 12}),
 ]
 
 def score(route, query):
@@ -1212,7 +1265,7 @@ def render_router(existing=""):
      "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",
      "routed — not even to Playbook Scout. Accessibility is IN SCOPE",
      "baseline (owner role 09). Pixel Snapper is BANNED (mention only as",
-     "banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's chest core glows blue); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
+     "banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's blue spine core is back-only, no chest core); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",

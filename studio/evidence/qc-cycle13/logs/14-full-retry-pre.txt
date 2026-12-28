@@ -1,0 +1,3 @@
+2026-12-28T13:26:46Z
+599
+direct blazium, timeout 1200 (run_blazium.sh autotest caps at 600; QC attempt 1 timed out under parallel load)

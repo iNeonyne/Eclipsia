@@ -28,10 +28,11 @@
 
 ## Index
 
-Counts (2026-12-28, reconciled): **126 topics** (01–128 excl. cut
-11/36; 122–128 added 2026-12-28 gap audit), **16 roles** (07→06, 15→14 merged, stubs deleted),
+Counts (2026-12-28, reconciled): **134 topics** (01–136 excl. cut
+11/36; 122–128 added 2026-12-28 gap audit; 129–136 added 2026-12-28
+mr-mak adoption), **16 roles** (07→06, 15→14 merged, stubs deleted),
 **28 tool files** (+ tools/README; pixelorama added),
-**140 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
+**148 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
 Audit record:
 [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 
@@ -104,7 +105,7 @@ Audit record:
 | 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) | Dialogue Portraits & Expression Art (2D portraits LOCKED) |
 | 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) | Post-Launch Chapter Content Update Pipeline |
 | 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) | Modular Architecture & Building Kit |
-| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | Elyra Shard Forms Production (12-Shard Presentation System) |
+| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | Elyra Weapon Forms (Dual Daggers Live; 12-Shard System Paused) |
 | 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) | Inventory, Items, Consumables & Key Items |
 | 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) | Weather + Day/Night as a Gameplay System (conditional) |
 | 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) | Corruption System: Design, Production, and Chapter 1 Scope |
@@ -157,16 +158,25 @@ Audit record:
 | 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | AI 2D Sprite Cleanup & Consistency |
 | 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) | HD-2D Sprite Cast Contract |
 | 122 | [122-portrait-dialogue-expression-production.md](122-portrait-dialogue-expression-production.md) | Portrait & Dialogue Expression Production |
-| 123 | [123-weapon-shard-layer-production.md](123-weapon-shard-layer-production.md) | Weapon / Shard Layer Production |
-| 124 | [124-total-size-budget-12gb.md](124-total-size-budget-12gb.md) | Total Size Budget: 12 GB Ceiling (Allocation, Play Packs, Growth Gates) |
+| 123 | [123-weapon-shard-layer-production.md](123-weapon-shard-layer-production.md) | Weapon Layer Production (Short Dual Crystal Daggers; 12-Shard Route Paused) |
+| 124 | [124-total-size-budget-12gb.md](124-total-size-budget-12gb.md) | Total Size Budget: 12 GB Optimize Target, No Hard Cap (Allocation, Play Packs, Growth Gates) |
 | 125 | [125-chapter-estimation-eta.md](125-chapter-estimation-eta.md) | Chapter Estimation & ETA |
 | 126 | [126-art-agent-review-protocol.md](126-art-agent-review-protocol.md) | Art Agent Review Protocol |
 | 127 | [127-sprite-sheet-making-pixelorama.md](127-sprite-sheet-making-pixelorama.md) | Sprite-Sheet Making with Pixelorama |
 | 128 | [128-hd2d-fit-integration-proof.md](128-hd2d-fit-integration-proof.md) | HD-2D Fit Integration Proof (Sprite-in-Town) |
+| 129 | [129-studio-knowledge-handoffs-portable-skills.md](129-studio-knowledge-handoffs-portable-skills.md) | Studio Knowledge, Handoffs & Portable Skills |
+| 130 | [130-video-watch.md](130-video-watch.md) | Video Watch: Frame Sampling & Motion Review |
+| 131 | [131-image-reference-ledger.md](131-image-reference-ledger.md) | Image-Reference Ledger |
+| 132 | [132-workspace-authoring.md](132-workspace-authoring.md) | Workspace Authoring (roadmap cards, hourly updates, reports) |
+| 133 | [133-hd2d-production-routing.md](133-hd2d-production-routing.md) | HD-2D Production Routing |
+| 134 | [134-materials-bake-checklist.md](134-materials-bake-checklist.md) | Materials-to-Game Bake Checklist (3D Town Props) |
+| 135 | [135-motion-take-ledger.md](135-motion-take-ledger.md) | Motion Take Ledger (Light) |
+| 136 | [136-freshness-single-source-truth.md](136-freshness-single-source-truth.md) | Freshness & Single Source of Truth |
+| — | [skills/README.md](skills/README.md) | Portable skills (candidate): sprite-cast, art-review, weapon-layer, sprite-sheet, residency |
 | — | [BOUNDARIES.md](BOUNDARIES.md) | Locks PB-D1–PB-D15, tool status, ownership, header spec (single source) |
 | — | [ROUTER.md](ROUTER.md) | Task → playbooks (generated from find_playbook.py ROUTES; edit there) |
 | tools/ | [tools/README.md](tools/README.md) | Per-tool files; installed truth in BOUNDARIES Tool Status |
-| roles/ | [roles/README.md](roles/README.md) | RACI/handoffs + coverage matrix 61–128; topics own rules/numbers |
+| roles/ | [roles/README.md](roles/README.md) | RACI/handoffs + coverage matrix 61–136; topics own rules/numbers |
 | — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) | HISTORICAL; working roadmap `studio/03-ROADMAP-P0-P1.md` |
 
 ## Suggested order for Chapter 1

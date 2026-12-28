@@ -113,8 +113,14 @@ func _initialize() -> void:
 		if String(entry["id"]) == "ch1_ford_frontline":
 			dummy_entry = entry
 	_check("dummy_found", not dummy_entry.is_empty())
+	# QA only: Sword/Scythe are story-gated (Ch.2/Ch.4) and the
+	# proto now refuses locked forms, so without this the form
+	# table silently runs every row as Dual (combat cycle2).
+	_main.player.debug_unlock_all = true
 	for form in 3:
 		_main.player.set_form(form)
+		_check("form_%s_applied" % Combat3DFormKit.FORM_NAMES[form],
+				_main.player.form == form)
 		for arch in ["frontline", "boss"]:
 			_main._dummy.configure(arch)
 			var r := await _fight(dummy_entry)
@@ -131,6 +137,7 @@ func _initialize() -> void:
 						and float(r["ttk"]) <= 90.0)
 	_main._dummy.configure("frontline")
 	_main.player.set_form(0)
+	_main.player.debug_unlock_all = false # authored kills: Dual, gated
 	# Every authored Ch1/Ch2 enemy, real kill, Dual Blades basic.
 	for entry: Dictionary in _main.region_enemies:
 		if int(entry.get("chapter", 0)) >= 3:

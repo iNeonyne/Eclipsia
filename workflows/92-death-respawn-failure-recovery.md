@@ -11,7 +11,7 @@ they learned. Failure teaches; it never deletes progress or story.
 
 ## 1. Rules
 - Respawn: last sanctuary [Canon] (95 services, 96 healing — pointers);
-  full HP, shards restored per PB-D2 (identity conflict D24/D25 vs PB-D2, 123-Q1 — see flag in 02; do not pin idle count from this file); current-pocket enemies reset, cleared
+  full HP, weapon state reset (idle 0 crystals, Dual daggers combat-only, PB-D2/D24/D26; halo stage never heal/respawn-repaired, D17); current-pocket enemies reset, cleared
   story beats never do. This file owns death loop only.
 - No corpse run, no currency loss, no durability — no gear [Canon].
   Optional stakes live in difficulty presets (34), never default.
@@ -51,11 +51,9 @@ DR1 0 story/quest progress lost · DR2 pocket reset correct, cleared beats stay 
   silently, and repeated same-cause deaths surface only the
   §1 hint/rest suggestion — difficulty itself does not move
   unless the player chooses a preset (34).
-- Identity flag only: shard restoration on respawn follows
-  PB-D2, but the D24/D25 vs PB-D2 identity conflict (123-Q1,
-  flag in 02) is unresolved — this file does not pin shard
-  count, idle identity, or which reading wins. Resolve there,
-  then update this section; do not infer it from respawn code.
+- Identity on respawn follows PB-D2/D24/D26 (idle 0 crystals,
+  Dual daggers combat-only) and D17 (halo damage story-permanent,
+  never respawn-repaired); this file pins no other identity.
 
 ### Failure modes [Proposal]
 - Progress rollback: respawn restores an older quest/story

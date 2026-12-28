@@ -6,14 +6,14 @@ purple corruption/scarf protected in despill) → pixfix chroma-key
 (`--chroma-tolerance 0.25 --no-quantize --grid-size 2`) → despill/choke.
 Validation: fringe 0, interior key px 0 (see `manifest.json` / `manifest.csv`).
 
-Palette law: navy/gold/white crystal; red = danger/low-HP/boss only;
+Palette law (D14 2026-12-28): warm ink-black/gold/white crystal, red cross/accents; navy = violation (panel_navy.png recoloured to ink, legacy filename; rest of kit purge owed); red = danger/low-HP/boss + heraldic cross;
 purple = corruption icon/marker + Elyra scarf only. Later forms (Sword Ch.2,
 Scythe Ch.4, ultimates) are locked silhouettes only — no fake element colours,
 per ASSET_LIST_CH1 "Not in Chapter 1".
 
 | Category | Count | Contents |
 |---|---|---|
-| panels | 15 | 9-slice navy/parchment/dark, dialogue, nameplate, tooltip, modal, inventory/map/skilltree/settings/sanctuary/journal, quest tracker, title |
+| panels | 15 | 9-slice ink/parchment/dark, dialogue, nameplate, tooltip, modal, inventory/map/skilltree/settings/sanctuary/journal, quest tracker, title |
 | buttons | 45 | primary/secondary/danger/tab/small/round/round-small/close/arrow × normal/hover/pressed/disabled/locked |
 | bars | 21 | HP/energy/ult/boss/XP frame+fill+ghost+segment (+ult emissive) |
 | hud | 17 | HUD frame, portrait/minimap frames, compass, joystick base/knob, cooldown sweeps, target/interact |

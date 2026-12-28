@@ -2,17 +2,20 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: MS1/MS3 NOT RUN, MS2 FAIL on 2026-12-28 evidence; owner = 113 maker; unblock = body evidence (§4).
+> Gates: MS1/MS3 NOT RUN, MS2 FAIL (cycle-18 audit, D27 guide); owner = 113 maker; unblock = body evidence (§4).
 
-**User decision 2026-12-28 — "residency go":** D13 residency
-implementation is authorised by the user (studio LEDGER D13
-namespace, not PB-D13; §1). This is an implementation go only,
-not a gate verdict: MS1/MS3 remain NOT RUN and MS2 remains FAIL
-on the 2026-12-28 evidence until the decided shipping set is
-applied and re-measured as §4 requires. No PASS is claimed by
-this authorisation.
+**Residency state (cycle 19 sync; CURRENT/LEDGER win):** adoption
+**EXECUTED cycle 18** (cast+Elyra-body split pages, loaders rewired,
+flag on, targeted suites PASS maker, QC owed). Audit **FAIL
+overall**: 14/15 hard, guide 3/5, duplicate waste 12.54 MiB FAIL,
+static worst 731.23 MiB **WARN** vs D27 ~512 MiB guide, S2 163.47
+within guide; **G6 NOT PASS**, MS2 FAIL, MS1/MS3 NOT RUN, device/
+frozen/full-suite NOT RUN. **D27: no hard RAM cap** — 12 GB class
+first, leave headroom, ~512 MiB sprite / ~1.5–2 GB game guides
+(WARN debt, not hard gates); 80/64 and 256 MiB budgets are
+superseded history. Optimize/stream still required.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## 0. Verdict
 [Proposal] A hitch is a bug with a budget: first-use compile,
@@ -25,17 +28,15 @@ warmed, or pooled — never discovered by the player.
   first-telegraph, or first-sanctuary hitch in gameplay.
 - Residency budget per chunk ring (20): textures/meshes for
   current + neighbour chunks only; eviction on ring exit;
-  ASTC/preset law stays 41/52. **Ceilings (two distinct numbers,
-  never conflated):** streamed texture VRAM **≤350 MB**
-  (BOUNDARIES provisional table, 41/28) and cast/Elyra residency
-  **≤80 MiB hard / 64 MiB target** (studio LEDGER evidence
-  2026-12-28: frozen-tree worst resident 2,063.85 MiB
-  post-import vs 80 hard = FAIL, shipping-set decision
-  LEDGER D13 residency DECIDED by user 2026-12-28 (BOUNDARIES
-  user-approvals record; D13 is the studio LEDGER namespace, not
-  PB-D13) — so MS2 is currently FAILing evidence, not a clean
-  NOT RUN, until the decided shipping set is applied and
-  re-measured). Device proof may tighten, never loosen silently.
+  ASTC/preset law stays 41/52 (ASTC gate D8 pending headroom/
+  device/look). **Two distinct numbers, never conflated:**
+  streamed-texture design target **≤350 MB** (BOUNDARIES
+  provisional, 41/28) and resident sprites **~512 MiB guide**
+  (LEDGER D27; over guide = WARN/optimization debt, never a
+  budget FAIL gate alone; full game ~1.5–2 GB guide, 12 GB class
+  first, leave headroom). Hard audit FAILs (oversize pages,
+  duplicate waste, inactive credit) still FAIL MS2. Historical:
+  frozen-tree worst 2,063.85 MiB vs old 80 hard (superseded).
 - Allocation/pooling discipline = 118 (pointer only); 113
   measures the hitch it prevents, does not restate pool rules.
 - Hitch metric: frame-time spike log in dev builds (84);
@@ -58,12 +59,12 @@ low-tier shed order test. (Alloc audit = 118.)
 ## 4. Gates (MS2 FAIL on current evidence; MS1/MS3 NOT RUN)
 MS1 no first-use hitch: warm-up manifest covers 100% of
 incoming-area shaders/materials, spike log 0 frames >2× median
-(and none >33.4 ms) in drill · MS2 residency ceilings held in
-profiler: streamed texture VRAM ≤350 MB **and** cast residency
-≤80 MiB hard (64 target), current+neighbour ring only —
-evidence 2026-12-28 is FAIL (2,063.85 MiB; LEDGER D13 residency
-DECIDED 2026-12-28, re-measure still owed),
-re-measure on frozen tree after shipping-set pick · MS3 low-tier
+(and none >33.4 ms) in drill · MS2 residency held in profiler:
+streamed texture vs ≤350 MB design target **and** resident
+sprites vs ~512 MiB D27 guide (WARN over guide), hard audit
+checks PASS, current+neighbour ring only — cycle-18 audit FAIL
+(duplicate 12.54 MiB, static 731.23 WARN, S2 163.47 in guide;
+adoption executed, flag on), frozen/device re-measure owed · MS3 low-tier
 shed order sheds backdrop/ambience before telegraph/combat
 (shed list exercised in order, readability capture). Owner: 113 maker, independent code QC; device numbers where stated.
 
@@ -93,15 +94,14 @@ The two ceilings are different measurements and are reported on
 separate lines, never averaged or substituted:
 - Streamed texture VRAM vs ≤350 MB (BOUNDARIES provisional
   table, 41/28), for current + neighbour chunk ring only (20).
-- Cast/Elyra residency vs ≤80 MiB hard / 64 MiB target.
+- Resident sprites vs ~512 MiB D27 guide (WARN over guide).
 
-Worked reading of the existing evidence: the 2026-12-28
-frozen-tree worst resident figure of 2,063.85 MiB exceeds the
-80 MiB hard ceiling, so MS2 reads FAIL — not "close", not
-NOT RUN — until the LEDGER D13 decided shipping set is applied
-and the same measurement is re-run on the frozen tree (§1/§4).
-A re-measure on a different tree, a partial cast set, or a
-warm editor session does not supersede that FAIL.
+Worked reading (cycle 18): static worst 731.23 MiB is WARN over
+the ~512 guide and duplicate waste 12.54 MiB is a hard FAIL, so
+MS2 reads FAIL — not "close", not NOT RUN — until duplicate
+waste is fixed and the audit re-runs on a frozen tree (§1/§4).
+S2 163.47 within guide does not cancel the hard FAIL. A partial
+cast set or warm editor session does not supersede it.
 
 ### 5.3 Low-tier shed drill (MS3)
 Force the low tier, then enter the same Briarford view used for
@@ -118,9 +118,9 @@ residency is what gives.
 |---|---|---|---|
 | Manifest covers scene, not first use | Hitch on first cast/telegraph despite warm load | Manifest built from placed objects only; ability/telegraph/sanctuary materials missing (§5.1) | MS1 |
 | Warm-up after the fade | Compile hitch visible in gameplay | Warm-up not behind the 105 transition | MS1 |
-| Ceilings conflated | "Under budget" claim mixing texture VRAM with cast residency | 350 MB and 80/64 MiB treated as one number (§1) | MS2 |
+| Ceilings conflated | "Under budget" claim mixing texture VRAM with sprite residency | 350 MB target and ~512 MiB guide treated as one number (§1) | MS2 |
 | Ring creep | Residency grows the longer the session runs | Eviction on ring exit missing; beyond-neighbour chunks retained (20) | MS2 |
-| Stale FAIL quietly dropped | MS2 reported clean with no re-measure | 2026-12-28 FAIL (2,063.85 MiB) not re-measured on frozen tree after D13 shipping set | MS2 |
+| Stale FAIL quietly dropped | MS2 reported clean with no re-measure | Cycle-18 audit FAIL (duplicate 12.54 MiB) not re-measured on frozen tree | MS2 |
 | Alloc hitch misdiagnosed as compile | Manifest grows, hitch remains | Cause tag ignored; pooling/allocation is 118's contract, 113 only measures | MS1 |
 | Shed order inverted | Low tier loses telegraph/combat readability first | Shed list ordered by size instead of §1 order | MS3 |
 | Spike definition drift | Drill "passes" under a looser local threshold | §1 spike definition (2× median / 33.4 ms) replaced ad hoc; thresholds change in §1/§4 or not at all | MS1 |
@@ -138,7 +138,7 @@ MS1 warm-up manifest: <manifest path/list; coverage of incoming-area
   or >33.4 ms, each cause-tagged compile/load/alloc; alloc → 118>
 MS2 residency (two lines, never merged):
   streamed texture VRAM <measured> vs ≤350 MB (41/28)
-  cast residency <measured> vs ≤80 MiB hard / 64 MiB target
+  resident sprites <measured> vs ~512 MiB D27 guide (WARN over guide); hard audit FAILs listed
   Profiler capture: <path>  Shipping set applied (LEDGER D13): <which>
 MS3 low-tier shed: <shed list exercised in order; readability
   capture path; telegraph/combat intact Y/N>

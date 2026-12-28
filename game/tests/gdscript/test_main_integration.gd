@@ -151,7 +151,7 @@ func test_six_lane_wiring_present() -> void:
 	assert_true(_main.front_end.is_connected(
 			"load_requested", _main._on_front_load))
 	assert_true(_main.player.is_connected("died", _main._on_player_died))
-	assert_eq(String(SysBalance.CONSUMABLE_MODEL), "undecided")
+	assert_eq(String(SysBalance.CONSUMABLE_MODEL), "charges")
 	_free_main()
 
 
@@ -164,11 +164,13 @@ func test_front_end_new_game_and_systems_save_roundtrip() -> void:
 	assert_eq(_main.current_slot, 1)
 	# Systems state rides world_deltas and survives validate().
 	_main.systems["progression"].call("gain_xp", 40.0)
-	_main.systems["inventory"].call("add", "field_poultice", 2)
+	_main.systems["inventory"].call("add", "barley", 2)
+	_main.systems["recovery"].set("field_charges", 1)
 	_main._persist() # persist disabled: sync only, no disk write
 	var state: Dictionary = _main.save.get("state")
 	var sys: Dictionary = (state["world_deltas"] as Dictionary)["systems"]
-	assert_eq(String(sys["consumable_model"]), "undecided")
+	assert_eq(String(sys["consumable_model"]), "charges")
+	assert_eq(int(sys["flask_charges"]), 1)
 	var checked: Dictionary = SaveGame.validate(state)
 	assert_true(bool(checked["ok"]))
 	_main._reset_systems()
@@ -176,7 +178,9 @@ func test_front_end_new_game_and_systems_save_roundtrip() -> void:
 	_main._apply_loaded_state(false)
 	assert_true(float(_main.systems["progression"].get("xp")) > 0.0)
 	assert_eq(int(_main.systems["inventory"].call(
-			"count", "field_poultice")), 2)
+			"count", "barley")), 2)
+	assert_eq(int(_main.systems["recovery"].call(
+			"flask_charges")), 1)
 	_free_main()
 
 
@@ -221,6 +225,10 @@ func test_world_focus_interact_and_enemy_telegraph() -> void:
 			"sanctuary")
 	assert_eq(_main.try_world_interact(), "rest:briarford")
 	assert_true(_main.player.hp > 40.0)
+	# Cycle16: rest opens the sanctuary service menu (input
+	# gated while open); leave it before the combat checks.
+	assert_true(_main.service_screen.is_open())
+	_main.service_screen.close()
 	# Enemy telegraph: windup marker, then strike damages in radius.
 	_main.player.global_position = Vector3(27.5, 0.1, 5.0)
 	_main.player.iframe_left = 0.0

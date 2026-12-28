@@ -7,10 +7,26 @@ extends RefCounted
 ## validate_all() rejects anything outside them. No gear exists in
 ## the item taxonomy at all [Canon: levels + crystal, no gear].
 
-## OPEN DECISION (96 HL5): field-consumable model undecided by
-## Neonyne. Contract below is data-only; SysRecovery refuses field
-## consumable heals while this stays "undecided".
-const CONSUMABLE_MODEL := "undecided" # undecided|charges|items|none
+## D1 DECIDED (Neonyne, 2026-12-28): capped refillable flask.
+## Fixed charges, refilled at sanctuary rest + cooking/meal rest
+## (+ death respawn); no shop, no farming, no inventory stack.
+## The losing inventory-potion model is deleted: no field_poultice
+## item, vendor stock, or craft recipe remains. Canon name/flavour
+## of the flask is still Neonyne's to give; code/UI say only
+## "flask" (generic verb, not invented canon).
+const CONSUMABLE_MODEL := "charges"
+const CONSUMABLE_CHARGES_MAX := 3 ## Ch.1 cap; upgrades = later decision
+## One charge: heal this fraction of max HP over FLASK_HEAL_SECONDS;
+## drinking locks movement/attacks FLASK_DRINK_LOCK_SECONDS and is
+## interrupted by damage with the charge still spent (D1 proposal B
+## starting tuning, playtest-adjustable, not canon).
+const FLASK_HEAL_FRACTION := 0.40
+const FLASK_HEAL_SECONDS := 2.0
+const FLASK_DRINK_LOCK_SECONDS := 1.2
+## Closed refill sources. Shrine examine/resonance NEVER refills
+## (sanctuary/shrine split); healer service does not either.
+const FLASK_REFILL_SOURCES: Array[String] = [
+	"sanctuary_rest", "meal_rest", "death_respawn"]
 
 const ITEM_CATEGORIES: Array[String] = [
 	"ingredient", "consumable", "material", "gift", "key", "quest"]
@@ -56,8 +72,8 @@ const ITEMS := {
 	"spring_water": {"category": "ingredient", "stack": 99, "buy": 1, "sell": 0, "staple": true},
 	"honey": {"category": "ingredient", "stack": 50, "buy": 9, "sell": 3},
 	"smoked_trout": {"category": "ingredient", "stack": 50, "buy": 12, "sell": 4},
-	# Field consumable: data contract only until CONSUMABLE_MODEL decided.
-	"field_poultice": {"category": "consumable", "stack": 5, "buy": 25, "sell": 8, "staple": true},
+	# No purchasable/farmable heal item (D1 flask): cleanse tonic is
+	# status-only data, it never restores HP.
 	"cleanse_tonic": {"category": "consumable", "stack": 5, "buy": 30, "sell": 10},
 	"timber": {"category": "material", "stack": 99, "buy": 6, "sell": 2, "staple": true},
 	"iron_nails": {"category": "material", "stack": 99, "buy": 4, "sell": 1, "staple": true},
@@ -73,8 +89,7 @@ const VENDORS := {
 	"vendor_briarford_market": {"keeper": "npc_market_keeper", "stock": [
 		{"item": "barley", "limit": -1}, {"item": "orchard_apple", "limit": -1},
 		{"item": "river_herb", "limit": -1}, {"item": "spring_water", "limit": -1},
-		{"item": "honey", "limit": 6}, {"item": "smoked_trout", "limit": 4},
-		{"item": "field_poultice", "limit": -1}]},
+		{"item": "honey", "limit": 6}, {"item": "smoked_trout", "limit": 4}]},
 	"vendor_briarford_repairer": {"keeper": "npc_repairer", "stock": [
 		{"item": "timber", "limit": -1}, {"item": "iron_nails", "limit": -1}],
 		"services": {"repair_town_object": 15}},
@@ -92,8 +107,11 @@ const VENDORS := {
 const HEALING := {
 	"sanctuary_rest": {"fraction": 1.0, "repays_ult_debt": true, "clears_statuses": 99},
 	"meal_rest": {"fraction": 0.5, "repays_ult_debt": true, "clears_statuses": 0},
-	"field_consumable": {"fraction": 0.35, "repays_ult_debt": false,
-		"clears_statuses": 0, "cast_seconds": 1.2, "interruptible": true},
+	# Flask charge (D1): fraction/duration/lock mirror the FLASK_*
+	# consts above; validate_all() rejects any drift between them.
+	"field_consumable": {"fraction": 0.40, "repays_ult_debt": false,
+		"clears_statuses": 0, "cast_seconds": 1.2,
+		"heal_seconds": 2.0, "interruptible": true},
 	"healer_service": {"fraction": 1.0, "repays_ult_debt": true, "clears_statuses": 1},
 }
 
@@ -125,9 +143,6 @@ const COOKING_RECIPES := {
 
 # 93 care-not-grind: authored, taught, no quality roll, no gear out.
 const CRAFT_RECIPES := {
-	"craft_field_poultice": {"ingredients": {"river_herb": 2, "spring_water": 1},
-		"output": "field_poultice", "count": 1, "teacher": "npc_maren",
-		"learn_source": "alchemy_lesson", "chapter_min": 2, "kind": "alchemy"},
 	"craft_cleanse_tonic": {"ingredients": {"river_herb": 1, "honey": 1},
 		"output": "cleanse_tonic", "count": 1, "teacher": "npc_maren",
 		"learn_source": "alchemy_lesson", "chapter_min": 2, "kind": "alchemy"},
@@ -172,8 +187,41 @@ static func item(id: String) -> Dictionary:
 
 static func validate_all() -> Array[String]:
 	var e: Array[String] = []
-	if CONSUMABLE_MODEL not in ["undecided", "charges", "items", "none"]:
-		e.append("consumable_model_invalid")
+	if CONSUMABLE_MODEL != "charges":
+		e.append("consumable_model_not_flask_charges")
+	if CONSUMABLE_CHARGES_MAX < 1:
+		e.append("consumable_charges_max_invalid")
+	if FLASK_HEAL_FRACTION <= 0.0 or FLASK_HEAL_FRACTION > 1.0 \
+			or FLASK_HEAL_SECONDS <= 0.0 \
+			or FLASK_DRINK_LOCK_SECONDS < 0.0 \
+			or FLASK_DRINK_LOCK_SECONDS > FLASK_HEAL_SECONDS:
+		e.append("flask_tuning_invalid")
+	var flask: Dictionary = HEALING.get("field_consumable", {})
+	if flask.is_empty() \
+			or not is_equal_approx(float(flask.get("fraction", -1.0)),
+					FLASK_HEAL_FRACTION) \
+			or not is_equal_approx(float(flask.get("heal_seconds", -1.0)),
+					FLASK_HEAL_SECONDS) \
+			or not is_equal_approx(float(flask.get("cast_seconds", -1.0)),
+					FLASK_DRINK_LOCK_SECONDS) \
+			or bool(flask.get("repays_ult_debt", true)) \
+			or not bool(flask.get("interruptible", false)):
+		e.append("flask_healing_row_drift")
+	# D1: no purchasable/farmable heal may creep back in as an item,
+	# vendor line, or craft output under the deleted potion model.
+	if ITEMS.has("field_poultice"):
+		e.append("deleted_potion_item_present")
+	for vid2: String in VENDORS:
+		for s2: Dictionary in VENDORS[vid2].get("stock", []):
+			if String(s2.get("item", "")) == "field_poultice":
+				e.append("deleted_potion_vendor_stock:" + vid2)
+	for rid2: String in CRAFT_RECIPES:
+		if String(CRAFT_RECIPES[rid2].get("output", "")) \
+				== "field_poultice":
+			e.append("deleted_potion_craft_output:" + rid2)
+	for src2: String in FLASK_REFILL_SOURCES:
+		if src2 not in ["sanctuary_rest", "meal_rest", "death_respawn"]:
+			e.append("flask_refill_source_not_closed:" + src2)
 	for id: String in ITEMS:
 		var d: Dictionary = ITEMS[id]
 		if d.get("category", "") not in ITEM_CATEGORIES:

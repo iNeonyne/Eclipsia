@@ -16,6 +16,7 @@ signal dashed
 signal health_changed(hp: float, max_hp: float)
 signal died
 signal counter_triggered(damage: float) ## Dual S3 retaliation; arena/main applies it
+signal unlock_denied(verb: StringName, form: int, slot: int) ## locked verb refused
 signal visual_attached(node: Node3D)
 
 const MAX_HP := 100.0
@@ -26,7 +27,7 @@ const DASH_IFRAMES := 0.28 ## covers dash + small tail (07 forgiveness)
 const DASH_COOLDOWN := 0.9
 const ATTACK_COOLDOWN := 0.32 ## Dual basic (legacy constant)
 const ATTACK_DAMAGE := 12.0
-const ATTACK_REACH := 2.6
+const ATTACK_REACH := 2.9 ## Dual basic reach (form_kit BASICS)
 const MAGNETISM_MAX := 0.5 ## 77 §3 startup slide cap
 const COUNTER_WINDOW := 1.2 ## Dual S3 fan-guard window
 ## Elyra HQ drop-in socket (OPT-IN ONLY, cycle2 gameplay lane):
@@ -79,6 +80,17 @@ var has_lod1: bool = false
 var visual_stats: Dictionary = {} ## from optimize_visual()
 var _form_applied: bool = false
 var _counter_damage: float = 0.0
+## Story unlock gating (cycle2 combat lead; parity with ShardForms/
+## CombatKit interface, combat/ read-only): Dual basic from spawn,
+## Dawnbrand Arc (Dual S1) only at sanctuary resonance, Sword Ch.2,
+## Scythe Ch.4, S2/S3 locked until crystal milestones, ultimates
+## Ch.8. Enforced HERE so arena/direct callers cannot fire locked
+## verbs; main must sync via apply_story_unlocks() (quest
+## story_unlocks shape) on load + every unlock beat.
+var unlocked_forms: Array[int] = [Combat3DFormKit.Form.DUAL]
+var unlocked_skill_count: Array[int] = [0, 1, 1] ## S1 presets gated by form
+var ultimates_unlocked := false ## Ch.8 Eclipse Requiem memory
+var debug_unlock_all := false ## QA only (arena sets it); never normal play
 
 func _ready() -> void:
 	_build()
@@ -196,6 +208,79 @@ static func optimize_visual(root: Node, range_begin: float,
 		stack.append_array(node.get_children())
 	return stats
 
+# --- Story unlock gating (ShardForms parity) ---
+
+func is_form_unlocked(p_form: int) -> bool:
+	if p_form < 0 or p_form > Combat3DFormKit.Form.SCYTHE:
+		return false
+	return debug_unlock_all or p_form in unlocked_forms
+
+func is_skill_unlocked(p_form: int, slot: int) -> bool:
+	if slot < 0 or slot > 2:
+		return false
+	return debug_unlock_all or (is_form_unlocked(p_form)
+			and slot < unlocked_skill_count[p_form])
+
+func is_dawnbrand_unlocked() -> bool:
+	return is_skill_unlocked(Combat3DFormKit.Form.DUAL, 0)
+
+func is_ultimate_unlocked() -> bool:
+	return debug_unlock_all or ultimates_unlocked
+
+## Form unlock grants basic + S1, except Dual: Dawnbrand is
+## resonance-only (unlock_dawnbrand), never a side effect. Idempotent.
+func unlock_form(p_form: int) -> bool:
+	if p_form < 0 or p_form > Combat3DFormKit.Form.SCYTHE:
+		return false
+	if p_form not in unlocked_forms:
+		unlocked_forms.append(p_form)
+	if p_form != Combat3DFormKit.Form.DUAL:
+		unlocked_skill_count[p_form] = maxi(
+				unlocked_skill_count[p_form], 1)
+	return true
+
+## Crystal-milestone S2/S3 unlock. Refuses Dual slot 0 (resonance-only).
+func unlock_skill(p_form: int, slot: int) -> bool:
+	if p_form < 0 or p_form > Combat3DFormKit.Form.SCYTHE \
+			or slot < 0 or slot > 2:
+		return false
+	if p_form == Combat3DFormKit.Form.DUAL and slot == 0:
+		return false
+	unlocked_skill_count[p_form] = maxi(
+			unlocked_skill_count[p_form], slot + 1)
+	return true
+
+func unlock_dawnbrand() -> void: ## sanctuary resonance beat; idempotent
+	unlocked_skill_count[Combat3DFormKit.Form.DUAL] = maxi(
+			unlocked_skill_count[Combat3DFormKit.Form.DUAL], 1)
+
+func unlock_ultimate() -> void: ## Ch.8 memory beat; idempotent
+	ultimates_unlocked = true
+
+## Authoritative sync from quest story_unlocks(state) shape:
+## {forms: [form_id...], skill_slots: {form_id: count},
+## ultimate: bool}. Replaces (never widens beyond) current state;
+## a now-locked current form falls back to Dual. Integrator: call
+## on load/new-game and after every unlock beat in main.
+func apply_story_unlocks(unlocks: Dictionary) -> void:
+	var forms: Array = unlocks.get("forms", ["dual_blades"])
+	var slots: Dictionary = unlocks.get("skill_slots", {})
+	unlocked_forms = []
+	for i in Combat3DFormKit.FORM_NAMES.size():
+		if Combat3DFormKit.FORM_NAMES[i] in forms:
+			unlocked_forms.append(i)
+	if unlocked_forms.is_empty():
+		unlocked_forms = [Combat3DFormKit.Form.DUAL]
+	for i in Combat3DFormKit.FORM_NAMES.size():
+		unlocked_skill_count[i] = clampi(int(slots.get(
+				Combat3DFormKit.FORM_NAMES[i], 0)), 0, 3)
+	ultimates_unlocked = bool(unlocks.get("ultimate", false))
+	if not is_form_unlocked(form):
+		form = Combat3DFormKit.Form.DUAL
+		_form_applied = false
+		set_form(form)
+
+
 func is_invulnerable() -> bool:
 	return iframe_left > 0.0
 
@@ -236,6 +321,9 @@ func try_dash(dir: Vector3) -> bool:
 func set_form(next: int) -> bool:
 	if hp <= 0.0 or next < 0 or next > Combat3DFormKit.Form.SCYTHE:
 		return false
+	if not is_form_unlocked(next):
+		unlock_denied.emit(&"form_switch", next, -1)
+		return false
 	_build()
 	if _form_applied and form == next:
 		return true # re-apply (attack/skill) must not restart assembly
@@ -251,8 +339,15 @@ func set_form(next: int) -> bool:
 	form_changed.emit(form)
 	return true
 
+## Next UNLOCKED form only (Ch.1 Dual-only = refused no-op;
+## Ch.2 Dual<->Sword skips locked Scythe).
 func cycle_form() -> bool:
-	return set_form((form + 1) % 3)
+	for step in range(1, 4):
+		var next := (form + step) % 3
+		if next != form and is_form_unlocked(next):
+			return set_form(next)
+	unlock_denied.emit(&"form_switch", form, -1)
+	return false
 
 func skill_cooldown_left(slot: int) -> float:
 	return skill_cooldowns[form * 3 + slot] if slot in [0, 1, 2] else 0.0
@@ -280,6 +375,9 @@ func _candidate_node(candidates: Array, id: int) -> Dictionary:
 ## with magnetism. Scythe: wide arc AoE around facing (77 ring).
 func try_attack(candidates: Array) -> bool:
 	if attack_cooldown_left > 0.0 or hp <= 0.0:
+		return false
+	if not is_form_unlocked(form): # locked form poked in directly
+		unlock_denied.emit(&"attack", form, -1)
 		return false
 	_build()
 	var data := Combat3DFormKit.basic(form)
@@ -330,6 +428,9 @@ func _in_arc(to: Vector3, arc_deg: float) -> bool:
 func try_skill(slot: int, candidates: Array) -> int:
 	if hp <= 0.0 or slot < 0 or slot > 2 \
 			or skill_cooldown_left(slot) > 0.0:
+		return -1
+	if not is_skill_unlocked(form, slot): # no cooldown consumed
+		unlock_denied.emit(&"skill", form, slot)
 		return -1
 	_build()
 	var data := Combat3DFormKit.skill(form, slot)
@@ -401,6 +502,9 @@ func try_skill(slot: int, candidates: Array) -> int:
 func try_ultimate() -> bool:
 	if hp <= 1.0 or ult_cooldown_left > 0.0 or ult_active():
 		return false
+	if not is_ultimate_unlocked():
+		unlock_denied.emit(&"ultimate", form, -1)
+		return false
 	_build()
 	var u := Combat3DFormKit.ULTIMATE
 	var full_cost := MAX_HP * float(u["cost_frac"])
@@ -447,8 +551,10 @@ func consume_buffered(now_msec: int, move_dir: Vector3) -> void:
 			and buffer.consume(&"dash", now_msec):
 		try_dash(move_dir if move_dir.length() > 0.01 else facing)
 	if buffer.consume(&"form_switch", now_msec):
-		cycle_form()
-	if hp > 1.0 and ult_cooldown_left <= 0.0 and not ult_active() \
+		cycle_form() # gated inside; press consumed either way
+	if not is_ultimate_unlocked():
+		buffer.consume(&"ultimate", now_msec) # drain: never fire late
+	elif hp > 1.0 and ult_cooldown_left <= 0.0 and not ult_active() \
 			and buffer.consume(&"ultimate", now_msec):
 		try_ultimate()
 

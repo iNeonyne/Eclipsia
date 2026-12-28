@@ -1,5 +1,7 @@
 # Elyra VRoid integrated — CANDIDATE (not final, QC FAIL on budgets)
 
+> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
+
 Merged by `integrate_elyra.py` (Blender 5.2.4 headless, deterministic re-run):
 rig (31 bones, idle_loop/walk_loop/dash kept) + clothing + hair + props
 (rotated 180° to front −Z glTF) + lane textures. Base outfit/hairback/skin-feet

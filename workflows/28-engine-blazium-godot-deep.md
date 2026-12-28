@@ -4,7 +4,7 @@
 > Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 > Summary: 0. Verdict in one page; 1. What Blazium is, and the fork risk; 2. Engine architecture agents must internalise; 3. Rendering: the three renderers and the decision; 4. Movement and physics; 5. Navigation; 6. Animation — 2D sprite cast; 7. Instancing, LOD, culling; 8. Streaming and loading; 9. Language: GDScript vs C# vs GDExtension; 10. Android export pipeline; 11. Mobile budgets, profiling, display, thermal; 12. Agent workflow: headless CLI, Autowork, MCP off; 13. glTF asset contract: Blender → Blazium [Sourced] (see 01–05); 14. Pinning, upgrade, fallback; 15. Pitfalls checklist + proof gates; 16. Sources.
 
@@ -396,7 +396,7 @@ motion — do not write tickets for them. Blender animation serves
   animation mirrors it** (state + direction + frame), never a second
   hidden logic layer. Locomotion is code velocity (locked
   4.5 m/s); dash/lunge displacement is code, collision always applies.
-- 12 shards are separate sprites driven by code/shader, never bones
+- Dual daggers are separate combat-layer sprites driven by code/shader, never bones (0 idle crystals)
   and never merged into the body sprite. Black cloth gloves with gold trim
   intact at full health; damage tears gloves, revealing robotics via
   overlay/part-swap sprites (31 §6A).
@@ -439,7 +439,7 @@ motion — do not write tickets for them. Blender animation serves
   rendered primitives are typically **2–3× scene vertex count**.
   Transparent objects sort/batch poorly — minimise, prefer alpha-scissor.
 
-`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's 12 shards — separate 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
+`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's Dual daggers — separate combat-layer 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
 ranges. Instances have no scripts/collision: add simplified StaticBody3D
 only where gameplay needs it. GridMap only where grid is diegetic
 (dungeon/ruin interiors, modular walls/floors, paving kits) — organic

@@ -3,7 +3,8 @@ extends Node
 ## Drop-in landscape mobile HUD assembly (Playbooks 16/29/83):
 ## CompactHud (slim plate + objective chip + pause/journal) +
 ## MobileTouchCluster (floating joystick, 6 combat buttons, smaller
-## form-swap, contextual interact) + PauseSettingsPanel (pause /
+## form-swap + D1 flask with charge pips, contextual interact) +
+## PauseSettingsPanel (pause /
 ## settings skeleton). Instance scenes/ui/mobile_hud.tscn once;
 ## integrator connects the re-emitted signals to combat/quest/main
 ## and reads joystick_vector per physics frame. No main/combat/
@@ -11,10 +12,11 @@ extends Node
 ##
 ## Wiring done here: pause button -> pause panel; settings
 ## joystick_scale -> HUD + cluster scale, left_handed -> cluster
-## mirror, joystick_opacity -> cluster alpha, marker_mode ->
-## screen data (stored here, main also consumes setting_changed);
-## haptics/text_speed are stored + re-emitted for main (dialogue
-## reveal / vibration live there). HUD chip/pause/journal/plate
+## mirror, joystick_opacity -> stick-only cluster alpha,
+## marker_mode -> screen data (stored here, main also consumes
+## setting_changed); text_speed -> bound DialogueBox (bind_dialogue,
+## boot + live) and stored/re-emitted for main; haptics stored +
+## re-emitted for main (vibration lives there). HUD chip/pause/journal/plate
 ## rects -> cluster excluded_rects (refreshed on resize and
 ## objective change); dialogue context disables the cluster.
 
@@ -30,6 +32,7 @@ signal setting_changed(key: StringName, value: Variant)
 signal fast_travel_requested(place_id: String)
 signal objective_track_requested(objective_id: String)
 signal skill_ready(action: StringName)
+signal quest_abandon_requested(quest_id: String) ## objectives tab
 
 var hud: CompactHud
 var touch: MobileTouchCluster
@@ -48,6 +51,7 @@ var marker_mode := "Full" ## Full | Direction | Off
 var haptics_enabled := true
 var text_speed := 1.0
 var joystick_opacity := 0.75
+var _dialogue: Node = null ## bound DialogueBox (text_speed target)
 
 
 func _ready() -> void:
@@ -75,6 +79,8 @@ func _ready() -> void:
 		func(id: String) -> void: fast_travel_requested.emit(id))
 	screens.objective_track_requested.connect(
 		func(id: String) -> void: objective_track_requested.emit(id))
+	screens.quest_abandon_requested.connect(
+		func(id: String) -> void: quest_abandon_requested.emit(id))
 
 	choice_polish = DialogueChoicePolish.new()
 	choice_polish.name = "DialogueChoicePolish"
@@ -143,12 +149,9 @@ func _apply_setting(key: StringName, value: Variant) -> void:
 		&"joystick_opacity":
 			joystick_opacity = clampf(float(value), 0.3, 1.0)
 			if touch != null:
-				# MobileTouchCluster has no joystick-only opacity
-				# property (its file is outside this lane), so the
-				# setting dims the whole cluster via self_modulate.
-				# Hit areas/positions are untouched.
-				touch.self_modulate = Color(1.0, 1.0, 1.0,
-						joystick_opacity)
+				# Stick only: buttons/labels/hit areas never dim.
+				touch.joystick_opacity = joystick_opacity
+				touch.self_modulate = Color.WHITE
 		&"marker_mode":
 			marker_mode = String(value) if String(value) in \
 					["Full", "Direction", "Off"] else "Full"
@@ -156,6 +159,7 @@ func _apply_setting(key: StringName, value: Variant) -> void:
 			haptics_enabled = bool(value)
 		&"text_speed":
 			text_speed = clampf(float(value), 0.5, 2.0)
+			_apply_text_speed()
 
 
 ## Live setting value for the integrator (panel is source of
@@ -217,9 +221,37 @@ func bind_shard_forms(node: Node) -> void:
 	hud.bind(node)
 
 
-## DialogueBox node -> numbered/keyboard choice polish overlay.
+## DialogueBox node -> choice polish overlay + text_speed target.
+## Applies the persisted/live speed at bind time (boot order:
+## settings apply in _ready, dialogue binds after), and every
+## later text_speed change re-applies via _apply_setting.
 func bind_dialogue(node: Node) -> void:
+	_dialogue = node
 	choice_polish.bind(node)
+	_apply_text_speed()
+
+
+func _apply_text_speed() -> void:
+	if _dialogue == null:
+		return
+	if _dialogue.has_method("set_text_speed"):
+		_dialogue.call("set_text_speed", text_speed)
+	else:
+		for prop: Dictionary in _dialogue.get_property_list():
+			if String(prop.get("name", "")) == "text_speed":
+				_dialogue.set("text_speed", text_speed)
+				return
+
+
+## D1 flask charge count -> touch-cluster pips. The locked/empty
+## press state rides set_action_state(&"flask", ...) as usual.
+func set_flask_charges(charges: int, max_charges: int) -> void:
+	if touch != null:
+		touch.set_flask_charges(charges, max_charges)
+
+
+func flask_charges() -> Vector2i:
+	return touch.flask_charges() if touch != null else Vector2i.ZERO
 
 
 func set_shards(lit: int, total: int = CompactHud.SHARD_TOTAL) -> void:

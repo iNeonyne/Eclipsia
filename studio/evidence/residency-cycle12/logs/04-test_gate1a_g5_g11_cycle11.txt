@@ -1,0 +1,85 @@
+$ blazium --headless --path game --aw-file=res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd
+Running Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd
+	- test_g5_interrupted_write_stale_tmp_never_applied
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_interrupted_write_stale_tmp_never_applied[0m
+	- test_g5_interrupted_first_save_tmp_only_is_no_save
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_interrupted_first_save_tmp_only_is_no_save[0m
+	- test_g5_missing_primary_backup_restores_and_tells
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_missing_primary_backup_restores_and_tells[0m
+	- test_g5_overwrite_asks_first_occupied_and_corrupt
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_overwrite_asks_first_occupied_and_corrupt[0m
+	- test_g5_fast_travel_never_in_combat_or_boss_room
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_fast_travel_never_in_combat_or_boss_room[0m
+	- test_g5_d4_banner_road_shrine_live_registry
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g5_d4_banner_road_shrine_live_registry[0m
+	- test_g11_q14_seeded_corpus_manifest
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g11_q14_seeded_corpus_manifest[0m
+Q14_CASE 01_fresh ok=true source=primary
+Q14_CASE 02_early_sanctuary ok=true source=primary
+Q14_CASE 03_mid_world_deltas ok=true source=primary
+Q14_CASE 04_post_boss ok=true source=primary
+Q14_CASE 05_post_chapter1 ok=true source=primary
+Q14_CASE 06_v0_legacy ok=true source=primary
+Q14_CASE 07_unknown_ids ok=true source=primary
+Q14_CASE 08_corrupt_primary_backup ok=true source=backup
+Q14_CASE 09_newer_schema ok=false source=default
+Q14_CASE 10_d4_banner_road_legacy ok=true source=primary
+Q14_CASE 11_millow_shrine_test_only ok=true source=primary
+Q14_CASE 12_dawnbrand_arc_pin ok=true source=primary
+	- test_g11_q9_drawn_equals_strike_all_attacks
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g11_q9_drawn_equals_strike_all_attacks[0m
+Q9_MEASURE frontline phase=1 shape=circle radius=1.7 telegraph_s=0.65 area_m2=9.08 token=1 recovery_s=0.8 grid_samples=1617 mismatches=0
+Q9_MEASURE rusher phase=1 shape=lane radius=1.4 telegraph_s=0.5 area_m2=3.53 token=1 recovery_s=0.8 grid_samples=1599 mismatches=0
+Q9_MEASURE caster phase=1 shape=circle radius=2.0 telegraph_s=0.9 area_m2=12.57 token=1 recovery_s=0.8 grid_samples=1641 mismatches=0
+Q9_MEASURE bruiser phase=1 shape=circle radius=2.4 telegraph_s=0.85 area_m2=18.1 token=2 recovery_s=0.8 grid_samples=1641 mismatches=0
+Q9_MEASURE boss phase=1 shape=circle radius=2.2 telegraph_s=0.8 area_m2=15.21 token=2 recovery_s=0.8 grid_samples=1641 mismatches=0
+Q9_MEASURE boss phase=2 shape=lane radius=2.8 telegraph_s=0.7 area_m2=14.11 token=2 recovery_s=0.8 grid_samples=1599 mismatches=0
+Q9_MEASURE boss phase=3 shape=circle radius=3.0 telegraph_s=0.6 area_m2=28.27 token=2 recovery_s=0.8 grid_samples=1649 mismatches=0
+Q9_MEASURE boss phase=signature shape=ring radius=3.8 telegraph_s=1.05 area_m2=31.64 token=3 recovery_s=1.2 grid_samples=1633 mismatches=0
+	- test_g11_q9_signature_sheet_contract
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g11_q9_signature_sheet_contract[0m
+Q9_SIGNATURE rim_lum=1.0 normal_rim_lum=0.45 rim_m=0.22 diameter_m=7.6
+	- test_g11_q9_signature_arena_integration
+
+[1m=== Script: res://tests/gdscript/test_gate1a_g5_g11_cycle11.gd ===[0m
+  [1mtest_g11_q9_signature_arena_integration[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 10
+Passing Asserts: 323
+Failing Asserts: None!
+Orphaned Objects: 339
+=================================
+
+WARNING: 5 RIDs of type "CanvasItem" were leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2832)
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 5 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 4 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.
+EXIT_CODE=0

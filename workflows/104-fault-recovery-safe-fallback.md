@@ -71,3 +71,54 @@ bad-data routing · local log · fault drills (headless) + lifecycle drills (adb
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
 FR1 fault-injection suite passes: corrupt save quarantined/last-good kept, missing chunk no crash/hole, bad flag no soft-lock · FR2 Android lifecycle drills pass (§1: process kill, storage-full, suspend/resume, kill-mid-save) with zero progress loss beyond last commit · FR3 logs local-only, no personal data (38 audit). Owner: 104 maker, independent code QC; device drills on Android. NOT RUN.
+
+## 5. Worked example, failure modes, evidence [Proposal]
+
+### Worked example [Proposal] — corrupt save, killed process
+- On boot the primary save fails checksum (§1): the slot is
+  quarantined by rename, the backup slot loads, and the
+  message (83) says plainly what was recovered — corrupt is
+  never presented as a new game, and the last good save is
+  never overwritten by the failure path.
+- Mid-session the process is killed in the background: on
+  relaunch only the last committed save plus area/flags
+  restore; the uncommitted encounter is discarded whole,
+  never half-applied (§1 Android lifecycle).
+- A missing chunk on the route falls back to a safe empty
+  chunk with blocked entry and a local log entry — no crash,
+  no hole to fall through (60/43).
+- An unknown quest flag routes to the journal-safe state and
+  logs locally (66/38); story progress is not soft-locked.
+
+### Failure modes [Proposal]
+- Silent defaulting: corruption quietly replaced by a fresh
+  or default state over a real save. Catch: FR1 fault
+  injection with a bit-flipped save proving quarantine +
+  last-good kept.
+- Autosave overwrites the last good save, or a storage-full
+  write truncates the only copy. Catch: temp-write →
+  readback-verify → atomic rename path (§1) under fill-storage
+  drill; retry only on player action.
+- Suspend/resume spiral: delta catch-up or a telegraph
+  expiring while suspended. Catch: focus-loss pause and
+  clamped-delta resume drill (§1, 115).
+- Crash-loop on boot after corruption, update, or revoked
+  permission orphaning saves. Catch: app-private storage
+  rule (38) and boot-after-fault drill.
+- Log leakage: personal data or telemetry leaving the device
+  by default. Catch: FR3 local-only audit (38/23).
+- Half-applied state after process kill. Catch: commit-point
+  rule (§1) proven by kill-mid-save drill — DEFERRED leg:
+  device/emulator drills stay NOT RUN until a device or an
+  installed emulator image exists (§1 tool caveat); headless
+  fault injection is the only leg runnable today.
+
+### Evidence pack (NOT RUN)
+NOT RUN as of 2026-12-28. To unblock FR1–FR3, attach:
+fault-injection suite output (corrupt save, missing chunk,
+bad flag), local-log audit, and — for FR2 — the Android
+lifecycle drill record (process kill, storage-full,
+suspend/resume, kill-mid-save). FR2's device/emulator leg is
+DEFERRED/NOT RUN per the §1 caveat; no recovery figure is
+claimed here. No asset is approved or included by this
+section; PB-D1–PB-D15 locks apply.

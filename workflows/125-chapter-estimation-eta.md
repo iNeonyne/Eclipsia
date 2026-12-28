@@ -4,6 +4,10 @@
 > Owner: chapter estimation method — unit counting, velocity from actuals, ETA ranges, confidence, re-estimate cadence, reporting. 10 owns roadmap/milestones/cut order, 62 chapter shape/load, 68 release gates/cadence. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/01 + roles/02; unblock = body evidence.
 
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
+
 An ETA is a forecast with stated evidence and uncertainty, never a
 date extracted from optimism. This file owns how a chapter estimate
 is built and reported; it does not own what is in the chapter (62),
@@ -117,10 +121,10 @@ one line to make the count look small:
 | Dialogue | Spoken words + lines, main and side separately; barks and journal/codex as their own rows | 13 budgets via 62 §8 |
 | Quests | Main-quest stages individually; each side quest one unit + its objective steps if novel objective types | 13, 98 |
 | Places | New region/hub, each enterable interior, each streaming cell block needing authored content; reworked shipped places counted as rework units | 06, 21, 43 |
-| Sprite cast | Per character × state set (121 tiers): Elyra form/state additions, named NPC, background NPC, enemy, boss. Directions/frames are inside the unit; mirrored directions count only with their manifest/overlay record (121 §2) | 121, 31, 61 |
-| Portraits / expressions | Per character expression set | 67 |
+| Sprite cast | Per character × state set (121 tiers): Elyra form/state additions, named NPC, background NPC, enemy, boss. Directions/frames are inside the unit; mirrored directions count only with their manifest/overlay record (121 §2). **Fix cast art** work is counted as explicit rework units per character/set — authorization is not Done. Elyra units use latest locks (no ear units/chest core, blue segmented spine core (back, 8 orbs as drawn) back only, purple scarf + inside lining (<15%), gloves kept, no floating crystals, short dual crystal daggers, normal palette/blue allowed, 512×768 master → 256×384 cell, no borders); **Elyra direction approved** removes direction-choice uncertainty only, not production/verdict/gate work | 121, 31, 61 |
+| Portraits / expressions | Per character expression set, **android-flat with softening**, normal palette, **no borders** (122) | 67, 122 |
 | Enemies / boss / trial | Per type: behaviour + encounter + balance anchors; boss/trial is its own large unit, never folded into "combat" | 61, 17, 18, 62 |
-| Systems / forms | Per new form, verb, or system: design + code + UI + tutorial beat + balance + save/flag wiring as sub-units | 49, 70, 33 |
+| Systems / forms | Per new form, verb, or system: design + code + UI + tutorial beat + balance + save/flag wiring as sub-units. **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT)** is counted implementation + proof work, not assumed free; 12 GB optimization work (optimize target, **no hard cap**, 124) is counted when forecasts pressure it | 49, 70, 33, 124 |
 | Props / building kit / dressing | Per authored asset or kit piece that needs modelling/texture/import/QC; bulk scatter by area block, not per instance | 03, 69, 32 |
 | Audio | Per music track, ambience bed, SFX set (by event family, not per file) | 14 |
 | VFX / UI / icons | Per effect family, screen, icon set | 15, 16, 51 |
@@ -482,6 +486,10 @@ Language rules:
 - Assumption log rides with every forecast: capacity, scope freeze,
   dependency dates, verdict latency. An assumption that fails is a
   re-estimate trigger (§9), not a footnote.
+- **Identity basis:** D24–D26 reconciled in BOUNDARIES cycle 19.
+  Estimates price Dual daggers + 0 idle crystals; Sword/Scythe and
+  12-shard route are paused (price only on a future decision).
+  Gates remain NOT RUN until evidence.
 
 ## 13. Checklists
 
@@ -571,7 +579,9 @@ decided. None blocks counting units or starting the ledger now.
 4. Capacity assumption for calendar conversion: cycles/month
    actually available to chapter work, and how Neonyne-gate latency
    is represented.
-5. Whether a simple Monte-Carlo over unit ranges replaces the
+5. Sword/Scythe future decision (paused, D26) — estimate impact
+   is re-priced only if Neonyne unpauses them, §12.
+6. Whether a simple Monte-Carlo over unit ranges replaces the
    three-point method once ≥2 chapters of actuals exist (§6.1) —
    only if it stays explainable in the §10 report.
 

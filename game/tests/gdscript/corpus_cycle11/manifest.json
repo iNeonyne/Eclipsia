@@ -1,0 +1,149 @@
+{
+	"corpus": "eclipsia-save-corpus",
+	"corpusVersion": 3,
+	"schema_version": 1,
+	"seeded": "2026-12-28 cycle11 maker lane, from live SaveGame.default_state() shape (schema v1)",
+	"seededFrom": "real-build schema v1; NOT the 44-case Unity-era corpus of record (history/candidate, not in repo)",
+	"d4_basis": "Banner Road demoted to shrine POI (doc06 decision #13 default; live ledger registers banner_road kind=shrine, main SANCTUARY_POS excludes it). Formal D4 ruling still owed by studio/coordinator; seeding does not silently pick the other ID set.",
+	"status": "candidate - independent QC owed; device leg NOT RUN",
+	"cases": [
+		{
+			"id": "01_fresh",
+			"file": "01_fresh.json",
+			"description": "Fresh profile, schema v1 defaults",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"chapter": 1,
+				"sanctuary_id": "western_awakening"
+			},
+			"file_sha256": "82c5ce7d9fcc29375aebb24a00bda15115b2fbf13410e6b5ffa9009972d65058"
+		},
+		{
+			"id": "02_early_sanctuary",
+			"file": "02_early_sanctuary.json",
+			"description": "First sanctuary discovered, Dawnbrand resonance",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"sanctuary_id": "western_shrine"
+			},
+			"file_sha256": "8b9f2786ef95d2bda96d724fa91d755a6746ddf268cddf717deca372c7877664"
+		},
+		{
+			"id": "03_mid_world_deltas",
+			"file": "03_mid_world_deltas.json",
+			"description": "Mid Ch1: quest active, cleared camp/cleansed pool/opened shortcut deltas",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"sanctuary_id": "briarford",
+				"hp": 63.0
+			},
+			"file_sha256": "c8b2f89aa908baa6aa906ea75c3f68337c79f853fa2107473d2357ebe80dc74b"
+		},
+		{
+			"id": "04_post_boss",
+			"file": "04_post_boss.json",
+			"description": "Post-Remnant: Ch1 close flag, Second Bowl complete, death log kept; validate() chapter pin promotes ch1-close save to chapter 2",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"chapter": 2
+			},
+			"file_sha256": "b5bc8add5b313c50c8ee0d2a9631f93c1337aebc02235b7cc3489d4a8f0e8dfa"
+		},
+		{
+			"id": "05_post_chapter1",
+			"file": "05_post_chapter1.json",
+			"description": "Chapter 2 entry state carried from Ch1 close",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"chapter": 2
+			},
+			"file_sha256": "17f58b4bd9b031efc06cab288dc36325ba7dd02c0d83eb7d42091aca564df3be"
+		},
+		{
+			"id": "06_v0_legacy",
+			"file": "06_v0_legacy.json",
+			"description": "Schema v0: flags->quest_flags migration, form defaulted",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"migrated_from": 0
+			},
+			"file_sha256": "6a3eb943397388402e409aae435690f8d647fc64948d5496ca7a96f07afb625c"
+		},
+		{
+			"id": "07_unknown_ids",
+			"file": "07_unknown_ids.json",
+			"description": "Unknown sanctuary/flag/quest/delta IDs preserved or set aside safely",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"sanctuary_id": "briarford"
+			},
+			"file_sha256": "3ddbb82d5ca9dddfd1e810947a8e804661f9bf893a5d16ab143fc50b6070dd0a"
+		},
+		{
+			"id": "08_corrupt_primary_backup",
+			"file": "08_corrupt_primary_backup.json",
+			"description": "Truncated primary JSON; valid .bak must restore",
+			"expect": {
+				"ok": true,
+				"source": "backup",
+				"hp": 42.0
+			},
+			"backup_file": "08_corrupt_primary_backup.json.bak",
+			"file_sha256": "3c9e18648530c38f02f91138aa6a795f10e970a9d1c7b65ea1489c4f88cffc9c",
+			"backup_file_sha256": "734e5e921d63cb9ac0f2048a0c287e2477775eee26e7b3bd2b3a27505e26dcef"
+		},
+		{
+			"id": "09_newer_schema",
+			"file": "09_newer_schema.json",
+			"description": "Schema v2 refused by v1 build, never clobbered",
+			"expect": {
+				"ok": false,
+				"source": "default",
+				"refused": "newer_schema"
+			},
+			"file_sha256": "0abe8cc3158de0c8dd69bb1d2193ea68e366e4e105d7d0420bb93dd1628dd6f0"
+		},
+		{
+			"id": "10_d4_banner_road_legacy",
+			"file": "10_d4_banner_road_legacy.json",
+			"description": "D4 legacy anchor: preserved verbatim on load; respawn falls back to known sanctuary (Banner Road is shrine POI, not a node)",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"sanctuary_id": "sanctuary_banner_road",
+				"respawn_fallback": true
+			},
+			"file_sha256": "06075f46228c938777c57567fbbe3431a0fe88925693c5eef84083c835d7d291"
+		},
+		{
+			"id": "11_millow_shrine_test_only",
+			"file": "11_millow_shrine_test_only.json",
+			"description": "millow_shrine is test-only, never a real node, never aliased; respawn falls back",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"sanctuary_id": "millow_shrine",
+				"respawn_fallback": true
+			},
+			"file_sha256": "6daf375069f79a68933717e9ea0cac9f68814278e90fffb6151373b62b3c21af"
+		},
+		{
+			"id": "12_dawnbrand_arc_pin",
+			"file": "12_dawnbrand_arc_pin.json",
+			"description": "Applied skill ID pin is dawnbrand_arc (SaveGame.PINNED_IDS), not dawnbrand",
+			"expect": {
+				"ok": true,
+				"source": "primary",
+				"pinned_skill": "dawnbrand_arc"
+			},
+			"file_sha256": "3c83721c0d17a72b5a2a8f745b19fa4a792c496a67aec74f5b46754a9c5ae2b6"
+		}
+	]
+}

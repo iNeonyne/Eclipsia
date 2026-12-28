@@ -4,7 +4,9 @@
 > Owner: art agent review protocol — maker conformance, agent visual review, defect list, Neonyne verdict packet. Look/identity = 31, cleanup = 120, cast contract = 121, portraits = 67, verdict system = 58. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = role 05; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
 
 **User decisions recorded (2026-12-28):** Neonyne authorised cast-art fix
 work ("fix cast art") and gave Elyra's user look verdict as approved
@@ -46,7 +48,7 @@ code and technical proof only (§10).
 ### 1.1 Scope
 
 In scope: every art candidate shown for a look verdict — Elyra and
-cast sprites, portraits, NPC/enemy sets, shard art, props,
+cast sprites, android-flat softened portraits (no borders), NPC/enemy sets, dual-dagger art (no floating crystals), props,
 environment dressing, icons/UI art, VFX stills, concept sheets.
 The checklist depth scales with the asset (§4.3); the authority
 rules (§2) never scale down.
@@ -75,7 +77,7 @@ Consequences that follow from PB-D14 and are not optional:
 2. **Checklist-dirty ≠ shown anyway.** Objective lock/spec defects
    (§5.3 class LOCK) go back to the maker before the packet is
    shown, so Neonyne's verdict time is spent on look, not on
-   catching a purple crystal. This is conformance, not an art-QC
+   catching a purple dagger crystal / floating crystal / ear unit / chest core. This is conformance, not an art-QC
    gate: the reviewer cites the lock, not a preference.
 3. **Taste findings never block.** Class TASTE notes (§5.3) travel
    inside the packet as labelled agent opinion. Neonyne may ignore
@@ -137,11 +139,14 @@ conformance to written specs; it contains no taste items by design.
       unless the spec puts it on a separate layer.
 - [ ] Alpha clean: no baked background/checkerboard, no matte
       fringe on black, white, and town-colour backgrounds (`120`).
-- [ ] Colour law (`30`, PB-D5): white = sanctuary/Elyra; purple =
-      corruption + Elyra scarf/lining only; red = danger/telegraphs/
-      eyes/gems; blue = Elyra's chest core (blue/navy allowed
-      elsewhere, PB-D4 — never flag blue alone as a violation);
-      clothing black+gold. Telegraphs RED, shape+colour (PB-D5).
+- [ ] Colour law (`30`, PB-D5), **normal palette**: white =
+      sanctuary/Elyra; purple = corruption + Elyra **inside lining
+      only**; red = danger/telegraphs/eyes/gems; blue identity =
+      Elyra's **blue segmented spine core, back only (8 orbs as drawn)** (blue/navy allowed
+      elsewhere — never flag blue alone as a violation); clothing
+      black+gold. Telegraphs RED, shape+colour (PB-D5). **No borders**
+      baked into/around sprite or portrait; Elyra 512×768 master →
+      256×384 cell.
 - [ ] Reserved identity elements belong to their owner only (§6);
       no NPC/enemy borrows Elyra's reservation (`31` §6).
 - [ ] Set completeness: every direction/state/expression the spec
@@ -168,12 +173,11 @@ conformance to written specs; it contains no taste items by design.
 - [ ] Gloves: black cloth with gold trim, intact at full health /
       DMG0 (PB-D3); damage tears only per damage stage (`31` §6A,
       `121` §4).
-- [ ] Blue core: small glowing blue chest core present where the
-      view/crop shows the chest (PB-D4); absent only where legitimately
-      hidden (back view, crop above chest).
-- [ ] White crystals: exactly 12, white family, never purple,
-      separate 2D layer, never baked into body/cloak/weapon
-      (PB-D2; `121` §5).
+- [ ] Core/ears: **no ear units, no chest core**; **blue segmented spine core (back, 8 orbs as drawn) on the back only** (back views only; front/side/portrait
+      bust shows no core).
+- [ ] Crystals/daggers: **no floating crystals** (idle/portrait = 0);
+      **short dual crystal daggers**, white family, never purple,
+      separate combat layer, never baked into body/cloak (`121` §5).
 - [ ] Heraldry: #14101C field + small red cross, consistent
       proportions on every banner/guard tabard (`31` §7.1, `30`
       §4.1; PB-D4 chosen heraldry).
@@ -182,9 +186,9 @@ conformance to written specs; it contains no taste items by design.
 
 | Asset | Extra conformance beyond §4.1 |
 |---|---|
-| Elyra sprite set | §6 in full; 8 directions guaranteed / 16 stretch uniform per character (`121` §2); DMG0 base + DMG1–DMG3 overlays, DMG4 pulse-only with zero drawings (`121` §4); shard set counted separately |
+| Elyra sprite set | §6 in full; 8 directions guaranteed / 16 stretch uniform per character (`121` §2); DMG0 base + DMG1–DMG3 overlays, DMG4 pulse-only with zero drawings (`121` §4); dual daggers counted separately, idle 0 floating |
 | NPC/enemy set | Cast-matrix slot (`31` §7); anti-clone ≥3 differences (`121` §8); Elyra protection checked; tier cell/state set (`121` §3/§8) |
-| Portrait set | Detailed 2D only (PB-D10); class expression count (`67` §5); base locked before expression layers; parade sheet updated (`67` §13 G1) |
+| Portrait set | Detailed 2D only (PB-D10), **android-flat with softening, normal palette, no borders**; class expression count (`67` §5); base locked before expression layers; parade sheet updated (`67` §13 G1) |
 | Prop/environment | Scale vs cast/door reference in capture; palette family vs town (`30`/`04`); no reserved-colour theft; sorting/occlusion behaviour shown, not asserted |
 | Icon/UI art | Reads at slot size in greyscale (shape+colour, PB-D11); no placeholder ships (`51`) |
 | Concept sheet | Labelled concept, not candidate; variants counted; selection ask stated (`30` §8A) |
@@ -215,8 +219,7 @@ the same pixels.
    both sizes. Back view checked for what it must still say
    (hair/cloak/scarf/posture, `121` §2).
 4. **Detail pass.** Enlarged crops (labelled enlargement, nearest-
-   neighbour for pixel work): hands/gloves, face/eyes, core,
-   crystal tips, heraldry cross, alpha edges on light and dark.
+   neighbour for pixel work): hands/gloves kept (never skin hands), face/eyes, no ear units/chest core, spine core in back views, dagger tips / no floating crystals, heraldry cross, alpha edges on light and dark, no borders.
 5. **Reduction passes.** Greyscale (value read, telegraph shape),
    black-fill silhouette beside cast mates (`31` §2.1), and — for
    portraits — the parade grid (`67`).
@@ -277,13 +280,14 @@ once LOCK defects are cleared or explicitly escalated.
 
 ## 6. Identity locks — the review checklist
 
-Owners: `31` §6/§6A (design), `121` §4/§5 (production), `67` §12
-(portrait crop), BOUNDARIES PB-D2–PB-D5. This section is the
+Owners: `31` §6/§6A (design), `121` §4/§5 (production), `67`/`122`
+(portrait crop, android-flat softening, no borders), latest user locks
+in the header; PB-D2/PB-D4 identity wording is paused/spec-ready. This section is the
 reviewer's pointer list, not a second definition.
 
 ### 6.1 Gloves (PB-D3)
 
-- Black **cloth** gloves with **gold trim**, intact at full health
+- **Gloves kept:** black **cloth** gloves with **gold trim**, intact at full health
   (DMG0). Skin hands, bare robotic hands, or a mechanical shell at
   full health = LOCK defect (`31` §12 item 12).
 - Gloves read as gloves at gameplay size, separated from cloak/
@@ -297,30 +301,32 @@ reviewer's pointer list, not a second definition.
 - Fighting outfit stays light armour with less arm armour; heavy
   plate creeping in via generation = LOCK/READ defect.
 
-### 6.2 Blue core (PB-D4)
+### 6.2 blue segmented spine core, back only (8 orbs as drawn) (no chest core, no ear units)
 
-- **Small glowing blue chest core** present wherever the view or
-  portrait crop shows the chest; missing there = LOCK defect
-  (`67` §12). Back view and chest-excluding crops legitimately
-  hide it — reviewer notes "hidden by view", not a defect.
-- Small: a core, not a glowing weak-point target or a blue torso
-  (`31` §6A). Blue/navy elsewhere is allowed and is never itself a
-  violation; the core is Elyra-only — the same glowing core on an
-  NPC/enemy is an identity-theft LOCK defect (`67` §6).
+- **No chest core** in any view/portrait; **no ear units**. **Short
+  blue spine core on the back only**: present in genuine back views,
+  absent from front/side chest read and dialogue busts. A chest core
+  or ear units present = LOCK defect; spine core missing in a back
+  view = LOCK defect; front view showing no core is correct.
+- Short/small: a spine core, not a glowing weak-point target or a blue
+  torso. Blue/navy elsewhere is allowed (normal palette) and is never
+  itself a violation; the spine core is Elyra-only — the same core on
+  an NPC/enemy is an identity-theft LOCK defect.
 - Damage states: thin blue core-glow seam at exposed areas, pulse
   only at DMG4, slow, no strobe (`121` §4).
 
-### 6.3 White crystals (PB-D2)
+### 6.3 No floating crystals; short dual crystal daggers
 
-- Exactly **12** white crystal shards, **separate 2D layer/sprites**,
-  never baked into body, cloak, or weapon (`121` §5). Count them
-  in the picture; "about a dozen" is not a review.
-- **White family, never purple**, at every damage stage; droop/dim
-  at low HP is posture/brightness, never a hue change, never a
-  missing shard (`31` §6A). Blue belongs to the core, not as shard
-  tint (`121` §9 check 6).
-- No NPC/enemy uses white crystal shards; shard-like enemy spikes
-  must not read as Elyra's reservation (`31` §2.2/§6).
+- **No floating crystals**: idle/portrait pictures show 0. Combat
+  pictures show exactly the **short dual crystal daggers**, separate
+  combat layer, never baked into body/cloak (`121` §5). Count them
+  in the picture. 12-shard presentation is paused/spec-ready
+  (D24), not a conforming candidate.
+- **White family, never purple**, at every damage stage; brightness
+  change at low HP is never a hue change. Blue belongs to the
+  spine core (back only, 8 orbs as drawn), not as dagger tint (`121` §9 check 6).
+- No NPC/enemy uses Elyra's dual crystal daggers; crystal-like enemy
+  spikes must not read as Elyra's reservation (`31` §2.2/§6).
 
 ### 6.4 Heraldry (PB-D4, chosen heraldry)
 
@@ -335,12 +341,13 @@ reviewer's pointer list, not a second definition.
 
 ### 6.5 Rest of Elyra's reservation (pointer)
 
-White bob, red eyes/gems, thin gold halo + gold ear units, purple
-scarf/lining only, black cloak (hood off/down), outfit/boots per
-the current `31` §6 direction — `31` §6 owns the full list and the
-protection rules (no other character combines them). The reviewer
-checks the combination, not only single items: a white-bobbed,
-purple-scarfed NPC with no core still fails protection.
+White bob, red eyes/gems, thin gold halo, **no ear units, no chest
+core, blue segmented spine core (back, 8 orbs as drawn) back only, purple scarf + inside lining (<15%),
+gloves kept**, black cloak (hood off/down), outfit/boots per the
+current direction — `31` §6 owns the full list and protection rules
+(no other character combines them; D24–D26 locks). The reviewer checks the
+combination, not only single items: a white-bobbed NPC borrowing the
+inside-lining purple/halo/spine-core combination still fails protection.
 
 ## 7. Evidence and contact sheets
 
@@ -457,7 +464,9 @@ also be the code checker only if they did not make the art or the
 script. Technical PASS never upgrades look status, and a look
 verdict never waives a technical FAIL — both statements travel in
 the packet when both apply. Known validator false-FAILs (PB-D4
-blue) are labelled, never silently dropped from output.
+blue) are labelled, never silently dropped from output. Residency
+adoption EXECUTED cycle 18 and 12 GB optimize/no-hard-cap (124) are not art-review
+verdicts and a still-image review certifies neither residency nor size.
 
 ## 11. Gates — NOT RUN
 
@@ -469,7 +478,7 @@ art = Neonyne); unblock = named evidence below.
 |---|---|---|---|
 | AR1 Protocol dry-run | One real candidate packet (brief → maker checklist → agent review with defect list → contact sheets) assembled end-to-end | Packet under `studio/evidence/` with §5.4 defect table | NOT RUN |
 | AR2 Verdict loop | One packet shown to Neonyne with pictures-first ask (§8), verdict recorded verbatim, next version produced per §9 | Digest + verdict record + before/after sheet | NOT RUN |
-| AR3 Identity catch | Reviewer finds seeded §6 violations (gloves/core/crystals/heraldry) in a known-bad fixture set, classes them LOCK, cites owners | Defect list vs fixture answer key | NOT RUN |
+| AR3 Identity catch | Reviewer finds seeded §6 violations (skin hands, ear units, chest core, spine core not back-only, purple beyond scarf + inside lining, floating crystals, borders, heraldry) in a known-bad fixture set, classes them LOCK, cites owners | Defect list vs fixture answer key | NOT RUN |
 | AR4 No-gate discipline | Packet language audit: no agent art PASS/FAIL/approved/final claims; TASTE labelled and non-blocking | Grep/review record over sampled packets | NOT RUN |
 | AR5 Evidence honesty | Contact sheets regenerate from candidate files by script; missing states show as gaps; versions/dates present | Script + regenerated sheet diff | NOT RUN |
 

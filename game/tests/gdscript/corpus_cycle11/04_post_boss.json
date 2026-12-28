@@ -1,0 +1,68 @@
+{
+	"schema_version": 1,
+	"chapter": 1,
+	"sanctuary_id": "briarford",
+	"sanctuary_pos": [
+		292.0,
+		416.0
+	],
+	"hp": 100.0,
+	"max_hp": 100.0,
+	"form": "dual_blades",
+	"skill_milestones": {
+		"dual_blades": 0,
+		"sword": 0,
+		"scythe": 0
+	},
+	"quest_flags": {
+		"flag_first_meal_done": true,
+		"flag_region_west_open": true,
+		"flag_ch1_close_done": true
+	},
+	"quests": {
+		"sq_west_second_bowl": {
+			"state": "complete",
+			"objective_index": 2,
+			"delivered_millow": true,
+			"delivered_ford": true,
+			"cart_home": true,
+			"pot": "returned",
+			"reward_granted": true,
+			"npc_trader_at_briarford": false,
+			"npc_repairer_at_briarford": false
+		}
+	},
+	"discovered_sanctuaries": [
+		"western_shrine",
+		"briarford"
+	],
+	"world_deltas": {
+		"camp_west_01": {
+			"cleared": true
+		},
+		"pool_west_01": {
+			"cleansed": true
+		},
+		"shortcut_ford": {
+			"opened": true
+		}
+	},
+	"seen_dialogue": [
+		"ch1_wake",
+		"ch1_briarford"
+	],
+	"journal_unlocked": [
+		"jrnl_sq_west_second_bowl_complete"
+	],
+	"codex_unlocked": [
+		"codex_west_alba_soup"
+	],
+	"death_log": [
+		{
+			"cause": "corrupted_remnant",
+			"sanctuary_id": "briarford"
+		}
+	],
+	"playtime_sec": 9000.0,
+	"saved_at_unix": 1767225600
+}

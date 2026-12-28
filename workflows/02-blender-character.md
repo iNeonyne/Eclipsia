@@ -4,7 +4,7 @@
 > Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## Purpose
 
@@ -26,17 +26,17 @@ executes them repeatably.
 - **Canvas:** Elyra/NPC gameplay sprite **256×384**; **8 directions
   guaranteed, 16 stretch**. Enemies use the same canvas family unless 61
   records a deliberate exception.
-- **12 white shards = separate sprite layer, LOCKED.** One node/sprite per
-  shard, own origin at crystal centre, never merged into the body sheet,
-  never painted into a solid weapon. Forms (Dual Blades/Sword/Scythe) are
-  shard arrangements (70 owns choreography; 05 owns body gesture + sync).
+- **Dual crystal daggers = separate combat-only layer (D26); idle 0
+  floating crystals (D24).** One node/sprite per dagger, own origin,
+  never merged into the body sheet. Sword/Scythe + 12-shard assembly
+  paused/spec-ready (70; 123 production, 05 body gesture + sync).
 - **Black cloth gloves with gold trim, KEPT.** Gloves intact at full health;
   **damage tears/cracks gloves, revealing robotics, LOCKED** — the damaged state is a separate
   layer/variant showing robotic internals, swapped by damage state, not a
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
   scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only;
-  blue = Elyra's small glowing chest core; blue/navy allowed elsewhere too (PB-D4), never as a reserved-meaning substitute.
+  blue = Elyra's blue segmented spine core on back (no chest core); blue/navy allowed elsewhere too (PB-D4), never as a reserved-meaning substitute.
   Dark UI/world cloth is purple-black (`#14101C` family, chosen token).
   Heraldic cloth is #14101C purple-black field + small red cross only (chosen heraldry, single spec, 30 §4.1).
 - **Portraits are 2D** (67 owns portrait art; 16 owns dialogue layout).
@@ -79,7 +79,7 @@ ImageMagick, `~/workspace/tools/bin/godot_universal_spritepacker`, Blazium captu
 
 Direction economy: draw S, SE, E, NE, N as authored directions; mirror
 SE→SW, E→W, NE→NW **only** where asymmetry survives mirroring. Elyra is
-asymmetric (scarf, cloak tear, ear units, hair parting): mirrored Elyra
+asymmetric (scarf, cloak tear, hair parting; no ear units): mirrored Elyra
 directions are candidates, not assumed — each mirrored direction is checked
 against the identity sheet (31) and redrawn if the asymmetry reads wrong.
 NPCs with symmetric kits may mirror freely; named NPCs follow the Elyra rule.
@@ -93,11 +93,11 @@ Do not start 16 until the 8-dir set is in-engine and user-approved.
 Author and keep these layers separate in source; flatten only at export,
 and never flatten shards or damage state into the body:
 
-1. **Body/outfit** — light-armour fighting outfit (less arm armour) with small glowing blue chest core, boots
+1. **Body/outfit** — light-armour fighting outfit (less arm armour) with blue segmented spine core on the back (no chest core), boots
    (mechanical boots are fine), cloak base.
 2. **Cloak/scarf** — tattered black cloak, purple lining/scarf (purple's
    only friendly use). Separate layer so 05 can lag/swap it per direction.
-3. **Head/hair** — short white bob, red eyes/gems, gold ear units.
+3. **Head/hair** — short white bob, red eyes/gems, no ear units.
 4. **Halo** — thin gold halo, own layer/sprite, follows head anchor (01).
 5. **Black cloth gloves with gold trim** — readable gloved fingers at 256×384.
 6. **Damage robotics** — robotic internals revealed when damaged (LOCKED),
@@ -179,8 +179,8 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 
 - [ ] Canvas 256×384, feet origin identical, 8 directions present
       (16 only if stretch approved), naming per contract.
-- [ ] 12 shards separate layer/sheet, countable in capture, own origins.
-- [ ] Black cloth gloves with gold trim + small glowing blue chest core visible; damage robotics layer present and swappable.
+- [ ] Dual daggers separate combat layer, countable in combat capture, 0 crystals in idle capture, own origins.
+- [ ] Black cloth gloves with gold trim + blue segmented spine core on the back (no chest core) visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
 - [ ] Palette JSON + swatch kept with source layers (commit/push of art/source assets only with Neonyne asset approval); atlas padding
       and dilation checked; lossless export.

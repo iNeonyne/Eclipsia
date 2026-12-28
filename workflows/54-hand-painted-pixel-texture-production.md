@@ -4,7 +4,7 @@
 > Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 > Summary: 0. Verdict in one page; 1. Decision question and research method; 2. Reference games — take / adapt / reject; 3. Before painting: inputs, form check, texture plan; 4. UV layout for painting; 5. The making workflow, end to end; 6. Palette discipline while painting; 7. Pixel-cluster craft at locked density; 8. Bakes: AO and curvature as painting masks (PAWS Bakery); 9. Painting the stack: wear, grime, story; 10. Tiling vs trim vs unique — production decision; 11. Normal and emissive authoring for day/night; 12. Trim sheets and atlas sharing for the town kit; 13. Consistency system across the whole kit; 14. Phone-zoom proof; 15. House worked-example plan (next job); 16. File naming, versioning, interface to 41; 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 18. Sprite cast vs town prop differences (summary only); 19. Anti-patterns and open decisions; 20. Sources (verbatim URLs only); 21. Checklists (copy into tickets).
 
@@ -697,7 +697,7 @@ presented as progress is banned `[Canon]`.
 121 owns the sprite-cast contract, 120 cleanup, 31 character design, 30 cast family; this file paints town textures only and never textures cast as 3D models. Deltas `[Proposal]`:
 - Cast sprites are unique detailed 2D (256×384 cell, 121; no trim sharing for body/face, no GLB texture); town density tier is 04/30/41's decision — do not mass-produce town textures before the Elyra line-up capture decides cohesion `[Verify via 41]`.
 - Face/hands may carry documented density exceptions; seams hide at hairline, jaw underside, garment joins; mirrored
-  face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo/ear units, purple scarf/lining,
+  face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo (no ear units), purple scarf/lining,
   black light-armour fighting outfit (less arm armour)/cloak, black cloth
   gloves with gold trim, white bob/white shards (never purple) `[Canon identity]` — shards are a separate 2D sprite layer (PB-D2, identity-flagged at top), never painted
   onto the body texture).

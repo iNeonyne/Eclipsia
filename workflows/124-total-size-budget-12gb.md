@@ -1,34 +1,46 @@
-# 124 — Total Size Budget: 12 GB Ceiling (Allocation, Play Packs, Growth Gates)
+# 124 — Total Size Budget: 12 GB Optimize Target, No Hard Cap (Allocation, Play Packs, Growth Gates)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: total-size ceiling allocation + growth/cut gates. 68 owns chapter-update pipeline + §4 targets, 41 per-asset budgets, 35 Play steps. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: total-size optimization allocation (12 GB optimize target, no hard cap) + growth/optimization gates. 68 owns chapter-update pipeline + §4 targets, 41 per-asset budgets, 35 Play steps. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 124 maker; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); shard-layer size lines below budget the PB-D2 side and do not settle which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
-**Status of the 12 GB figure: `[Proposal]`, not locked.** Neonyne named a
-12 GB budget (2026-12-28); what it binds — installed size, cumulative
-download, or both — and whether it supersedes the much stricter targets
-already in 68 §4.1 is **not confirmed**. This file treats 12 GB as a
-proposed **outer ceiling to allocate against**, never as a quota to fill,
-and keeps every stricter existing budget binding until Neonyne confirms
-otherwise (BOUNDARIES tie-break rule 3: stricter budget wins interim).
-Nothing here authorises growing the game toward 12 GB, publishing, or
-sending an APK/AAB anywhere.
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
+
+**Status of the 12 GB figure (latest user lock, 2026-12-28): 12 GB is
+an optimize target, no hard cap.** Optimize toward 12 GB on installed
+size and cumulative download; crossing/forecasting over 12 GB triggers
+optimization, re-allocation and a Neonyne-visible growth review — it is
+not by itself an automatic hard stop, and it is never a quota to fill.
+Sourced Play delivery limits (§5.1) and stricter owner planning targets
+(68 §4.1) still apply as their own rules. Nothing here authorises
+publishing or sending an APK/AAB anywhere. **Not D27:** this 12 GB is
+installed/download size; LEDGER D27's 12 GB is RAM class (no hard RAM
+cap, ~512 MiB sprite guide) — never conflated. **Residency adoption
+EXECUTED cycle 18** (audit FAIL/G6 NOT PASS, CURRENT). Cast size
+inputs use the latest identity locks (no ear units/chest core, blue
+segmented spine core back only (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, no
+floating crystals, short dual crystal daggers, normal palette,
+android-flat softened portraits, 512×768 master → 256×384 shipped cell,
+no borders; fix cast art authorized, Elyra direction approved — neither
+authorises size growth or passes a size gate).
 
 ## 0. Verdict in one page
 
-1. `[Proposal]` **Ceiling, both axes:** lifetime **installed size ≤12 GB**
-   and **cumulative per-device download ≤12 GB**, whichever binds first,
+1. **Optimize target, both axes, no hard cap:** optimize lifetime
+   **installed size toward ≤12 GB** and **cumulative per-device
+   download toward ≤12 GB**, whichever pressures first,
    measured at Chapter 12 completion including all retained chapter
    content, engine, and packs on device. Saves, cache, and user data are
-   budgeted separately (§2) and never hidden inside the 12 GB.
+   budgeted separately (§2) and never hidden inside the 12 GB target.
 2. `[Proposal]` **68 §4.1 stays the planning target.** Ch1 download
    ≤200 MB, per-chapter added download ≤120 MB, installed ≤900 MB after
-   Ch6 / ≤1.6 GB after Ch12 (68 §4.1) remain binding. The 12 GB envelope
-   is headroom that may only be *spent* through the growth gates in §8
-   with a named reason (e.g. voiced dialogue, larger regions) and a
-   Neonyne decision — it does not repeal 68 by existing.
+   Ch6 / ≤1.6 GB after Ch12 (68 §4.1) remain planning targets. The 12 GB
+   optimize envelope is headroom to optimize within; spending toward/
+   past it goes through the §8 optimization/growth review with a named
+   reason (e.g. voiced dialogue, larger regions) — no hard cap at 12 GB,
+   and it does not repeal 68 by existing.
 3. `[Sourced, via 68 §3.1 / 35]` **12 GB cannot be an initial download.**
    Play compressed-download limits: base module 500 MB, each feature
    module 500 MB, each asset pack 1.5 GB, modules + install-time packs
@@ -37,7 +49,7 @@ sending an APK/AAB anywhere.
    a size dialog. Spending past ~4 GB therefore *requires* Play Asset
    Delivery on-demand/fast-follow packs (§5) — the escalation 68 §3.2
    already defines as triggered, never default.
-4. `[Proposal]` Allocation (§4): engine/shared core 600 MB + chapter
+4. `[Proposal]` Optimization allocation (§4): engine/shared core 600 MB + chapter
    envelopes Ch1 500 MB rising to Ch12 1,100 MB (10,600 MB total) +
    800 MB unallocated reserve = **12,000 MB**. Every chapter envelope
    fits inside one 1.5 GB asset pack with margin, by design.
@@ -51,17 +63,15 @@ sending an APK/AAB anywhere.
    and device (§7, §10). A debug APK size proves nothing about Play
    download size (29).
 
-**Decision question for Neonyne:** confirm (a) 12 GB = installed +
-cumulative-download ceiling as defined here, (b) it is an outer ceiling
-above 68 §4.1 targets rather than a replacement for them, and (c) any
-spend beyond 68 §4.1 ship-blocks still needs your explicit go. Until
-then this file is a proposal with stricter budgets binding.
+**Recorded decision:** 12 GB = optimize target, **no hard cap**
+(above). Remaining decisions are allocation/optimization choices
+(§12), not whether 12 GB is a hard optimize target.
 
 ## 1. Scope and ownership
 
-- **124 owns:** the 12 GB ceiling definition, its allocation by chapter
-  and asset class, envelope burn-rate/growth gates, and the cut order
-  when an envelope is breached.
+- **124 owns:** the 12 GB optimize-target definition (no hard cap), its
+  allocation by chapter and asset class, envelope burn-rate/optimization
+  gates, and the cut/optimize order when an envelope is pressured.
 - **68 owns:** chapter-update packaging route (full AAB default, PAD
   escalation §3.2), §4.1 size targets, delta-friendliness (§4.4),
   save-compat across chapters. 124 allocates *inside* 68's route; it
@@ -94,7 +104,7 @@ exact metrics; a bare "the game is X GB" is a defect.
 | Installed size | Bytes on device after install: base + splits + install-time packs + downloaded on-demand packs, as Android Settings reports app size excluding cache/user data | Yes — installed axis |
 | Update delta | Bytes a returning player downloads for one chapter/hotfix (Play delta patch, 68 §4.4) | Yes — every byte actually downloaded feeds the cumulative axis (incl. re-downloads, §5.4); only the new-content portion charges a chapter envelope |
 | Pack size | Compressed download size of one asset pack | Yes, inside its chapter envelope |
-| Cache | Regenerable runtime cache (shader cache, thumbnails); hard cap + LRU per 29/20 | No — capped separately, ≤200 MB `[Proposal]` |
+| Cache | Regenerable runtime cache (shader cache, thumbnails); budget + LRU per 29/20 | No — capped separately, ≤200 MB `[Proposal]` |
 | Saves/settings | `user://` data; per-slot ≤2 MB target, 8 MB cap (68 §4.1, 20 §3) | No — capped separately |
 | Source/repo size | Art sources, Blender files, evidence, tools on the studio machine | Never — not a player metric |
 
@@ -115,7 +125,7 @@ exact metrics; a bare "the game is X GB" is a defect.
 
 68 §4.1: Ch1 compressed download **≤200 MB target** (under the Play
 mobile-data dialog threshold), >200 MB review, **>350 MB ship-block
-without a Neonyne decision**. The 12 GB ceiling changes none of this:
+without a Neonyne decision**. The 12 GB optimize target (no hard cap) changes none of this:
 Chapter 1 is an acquisition surface, and a small first download is
 worth more than envelope headroom.
 
@@ -124,14 +134,14 @@ existing owner caps:
 
 | Slice | Cap (compressed download) | Owner |
 |---|---|---|
-| Engine + native libs + code + UI + fonts | ≤80 MB | 29 (component ceiling) |
+| Engine + native libs + code + UI + fonts | ≤80 MB | 29 (component optimize target) |
 | Audio: music ≤25 + ambience ≤8 + SFX ≤12 | ≤45 MB | 14 §14 / 29 |
-| Cast sprites + portraits + shard layer | ≤35 MB | 41 §17 / 121 |
+| Cast sprites + portraits + dual-dagger layer | ≤35 MB | 41 §17 / 121 |
 | Town environment (textures, meshes, vegetation) | ≤30 MB | 41 / 45 / 69 |
 | VFX, data, text, navmesh, misc | ≤10 MB | 15 / 56 / 111 |
 | **Total** | **≤200 MB** | 68 §4.1 |
 
-- These are ceilings to measure against, not estimates of current size:
+- These are optimize targets to measure against, not estimates of current size:
   no release AAB has been measured (**NOT RUN**, §10). The engine slice
   is the highest risk — if the Blazium arm64 runtime + code alone
   approaches 80 MB compressed, the cast/town slices shrink or the
@@ -143,17 +153,17 @@ existing owner caps:
 - If Ch1 cannot fit ≤350 MB even after the §9 cut order, that is a
   Neonyne decision packet (accept dialog + larger download, move
   content to a fast-follow pack, or cut scope) — never a silent drift
-  into the 12 GB envelope.
+  into the 12 GB optimize envelope.
 
-## 4. Allocation of the 12 GB ceiling
+## 4. Allocation of the 12 GB optimize target (no hard cap)
 
 ### 4.1 By chapter `[Proposal]`
 
 Lifetime installed-size envelopes. Later chapters get more because
 regions, cast, and audio libraries accumulate — but each envelope is a
-cap on *new retained bytes that chapter adds*, including its share of
-shared-library growth, so envelopes sum to the ceiling without double
-counting.
+optimization budget for *new retained bytes that chapter adds*, including
+its share of shared-library growth, so envelopes sum to the 12 GB target
+without double counting. Envelopes are not hard caps.
 
 | Envelope | MB | Cumulative MB | Delivery shape (§5) |
 |---|---:|---:|---|
@@ -161,7 +171,7 @@ counting.
 | Chapter 1 | 500 | 1,100 | Install-time (download ≤200, §3) |
 | Chapter 2 | 800 | 1,900 | Install-time or pack |
 | Chapter 3 | 800 | 2,700 | Install-time or pack |
-| Chapter 4 | 800 | 3,500 | Install-time ceiling nears (§5) |
+| Chapter 4 | 800 | 3,500 | Install-time limit pressure nears (§5) |
 | Chapter 5 | 900 | 4,400 | On-demand pack |
 | Chapter 6 | 900 | 5,300 | On-demand pack |
 | Chapter 7 | 900 | 6,200 | On-demand pack |
@@ -177,20 +187,20 @@ Rules:
 - **Reserve is not a chapter.** The 800 MB reserve is released only by
   the §8 growth gate with a named cause; unspent reserve at Ch12 is
   success, not waste.
-- **Envelopes are ceilings, not targets.** Planning still aims at
+- **Envelopes are optimization budgets, not hard caps and not fill targets.** Planning still aims at
   68 §4.1 (≤120 MB added download per chapter, ≤1.6 GB installed after
   Ch12). A chapter that lands at 150 MB installed has not "wasted"
   650 MB of envelope; it has banked headroom.
 - **Borrowing between chapters** requires a ledger entry (§7.3):
   source envelope, destination, MB, reason, approver. Borrowing from
   reserve or from a future chapter's envelope is a coordinator decision;
-  borrowing that pushes cumulative forecast over 12 GB is a Neonyne
+  borrowing that pushes cumulative forecast over the 12 GB optimize target triggers optimization + a Neonyne-visible
   decision.
 - Chapter count is the 12-chapter working outline (62); if the count
-  changes, envelopes are re-allocated inside 12,000 MB — the ceiling
+  changes, envelopes are re-allocated around 12,000 MB — the optimize target
   does not grow with chapter count unless Neonyne re-confirms it.
 - Post-Ch12 content (68 §9.2) has **no envelope**. It spends reserve
-  only, or waits for a new ceiling decision.
+  only, or waits for a Neonyne growth/optimization decision (12 GB itself is no hard cap).
 
 ### 4.2 By asset class `[Proposal]`
 
@@ -200,10 +210,10 @@ not per-chapter quotas — a dialogue-heavy chapter may spend more on
 portraits if a combat chapter spends less, provided the lifetime class
 total and chapter envelope both hold.
 
-| Asset class | Share | Lifetime cap (MB) | Primary owners |
+| Asset class | Share | Lifetime optimize budget (MB) | Primary owners |
 |---|---:|---:|---|
 | Environment: town/terrain textures, meshes, vegetation, props | 38% | 4,028 | 41, 53, 45, 69, 03 |
-| Cast: sprite atlases, portraits, shard layer, enemy/NPC variants | 22% | 2,332 | 121, 41 §17, 67, 110 |
+| Cast: sprite atlases (512×768 masters are source, 256×384 cells ship), android-flat softened portraits, dual-dagger layer, enemy/NPC variants | 22% | 2,332 | 121, 41 §17, 67, 110 |
 | Audio: music, ambience, SFX, (voice if ever approved) | 15% | 1,590 | 14, 109 |
 | VFX + animation data | 7% | 742 | 15, 05 |
 | Levels, navmesh, game data, text strings (localisation excluded, BOUNDARIES rule 6) | 5% | 530 | 06, 111, 56, 13 |
@@ -213,12 +223,12 @@ total and chapter envelope both hold.
 
 - Overhead at 10% is a confession, not a plan: if measured overhead
   exceeds it, the cause (duplicated textures across packs, unshared
-  materials, alignment padding) is fixed before any class cap rises.
+  materials, alignment padding) is fixed before any class optimize budget rises.
 - Voice acting is **not approved scope** and has no line here; it would
-  live inside Audio's cap and, at roughly 0.5–1 MB per minute of
+  live inside Audio's optimize budget and, at roughly 0.5–1 MB per minute of
   compressed mono speech `[Proposal arithmetic]`, is the single fastest
   way to spend the envelope. Approving voice re-opens this table.
-- Video is capped hard because in-engine cutscenes (55) reuse shipped
+- Video is budgeted tightly because in-engine cutscenes (55) reuse shipped
   assets; pre-rendered video duplicates them at codec bitrates.
 
 ## 5. Play delivery limits and pack architecture
@@ -231,8 +241,8 @@ total and chapter envelope both hold.
 | Each feature module | 500 MB | Not planned; a feature module is not a chapter pack |
 | Each asset pack | 1.5 GB | Chapter envelopes ≤1.1 GB fit one pack each (§4.1) |
 | Modules + install-time packs, cumulative | 4 GB | Install-time-only delivery dies around Ch4 at full envelope spend |
-| On-demand + fast-follow packs, cumulative | 30 GB | 12 GB ceiling fits with margin |
-| Whole app | 34 GB | Never the binding constraint; 12 GB binds first |
+| On-demand + fast-follow packs, cumulative | 30 GB | 12 GB optimize target fits with margin |
+| Whole app | 34 GB | Sourced Play limit; 12 GB optimize target pressures first (no hard cap) |
 | Max asset packs | 100 | One pack per chapter = 12 packs; no per-region pack explosion |
 | Mobile-data dialog | >200 MB | Ch1 target (§3); later packs download on Wi-Fi-friendly terms |
 
@@ -259,7 +269,7 @@ ship-block breach, or two consecutive review-trigger chapters with no
 asset-side remedy. Building Stage C machinery "because 12 GB" before a
 trigger fires is rejected — it is Gradle + Play Core plugin + runtime
 state machine + failure UI + a second test matrix (68 §3.2), spent
-against a ceiling that may never be approached.
+against an optimize target that may never be approached.
 
 ### 5.3 Pack discipline `[Proposal]`
 
@@ -283,7 +293,7 @@ against a ceiling that may never be approached.
 ### 5.4 Deleting completed-chapter packs `[Proposal — Neonyne decision]`
 
 Offering "remove Chapter N content to free space" (re-downloadable via
-Play) can keep *installed* size far below the ceiling while cumulative
+Play) can keep *installed* size far below the optimize target while cumulative
 download stays honest. Costs: replay/NG+/chapter-select (94) then needs
 re-download, offline replay breaks, and support inherits "where did my
 chapter go" cases. Default: **retain everything**; deletion is opt-in
@@ -331,8 +341,7 @@ ratio books zero MB until a shipped-format asset is measured in the AAB.
   proof — each is a size temptation that currently risks import
   breakage for unmeasured gain.
 - Size levers that are safe now: LOD chains (41 §6), shared materials,
-  merged static geometry per chunk/material, MultiMesh repeats (never
-  the 12 shards — PB-D2), deleting unseen geometry, collision proxies
+  merged static geometry per chunk/material, MultiMesh repeats (never the dual daggers / floating crystals — no floating crystals), deleting unseen geometry, collision proxies
   instead of render-mesh collision.
 - Scene/data files: stable paths and import presets between releases
   (68 §4.4). Renames and re-exports are update-download size; a
@@ -426,20 +435,20 @@ ship until resolved or Neonyne decides with the report in hand.
 | G-SZ1 Ch1 download | >200 MB review; >350 MB ship-block | §3 decision packet; 68 §4.1 |
 | G-SZ2 Per-chapter added download | >180 MB review; >250 MB ship-block | 68 §4.1; cut order §9 before envelope borrowing |
 | G-SZ3 Chapter envelope | Chapter retained bytes > §4.1 envelope | Borrow via ledger or cut (§9); reserve spend = coordinator + reason |
-| G-SZ4 Burn rate | Cumulative installed >50% of 12 GB before Ch6, or >75% before Ch9, or forecast >12 GB at any point | Growth review: re-allocate, cut scope, or Neonyne ceiling decision — before next chapter production |
-| G-SZ5 Install-time ceiling | Cumulative install-time download forecast >3.5 GB | Stage B/C decision packet (68 §3.2 trigger); do not discover the 4 GB wall at upload |
+| G-SZ4 Burn rate | Cumulative installed >50% of 12 GB before Ch6, or >75% before Ch9, or forecast >12 GB at any point | Optimization/growth review: optimize, re-allocate, or cut scope with Neonyne visibility — before next chapter production (crossing 12 GB alone is not a hard stop) |
+| G-SZ5 Install-time limit pressure | Cumulative install-time download forecast >3.5 GB | Stage B/C decision packet (68 §3.2 trigger); do not discover the 4 GB wall at upload |
 | G-SZ6 Base module | >450 MB review; 500 MB hard Play limit | Move content to install-time pack; base = code + Ch1-critical only |
 | G-SZ7 Single pack | >1.2 GB review; 1.5 GB hard Play limit | Split chapter pack or cut; splitting re-opens §5.3 discipline |
-| G-SZ8 Class cap | Any §4.2 class forecast over lifetime cap | Class owner presents lever plan (§6) before new production in that class |
+| G-SZ8 Class budget | Any §4.2 class forecast over lifetime optimize budget | Class owner presents optimization lever plan (§6) before new production in that class |
 | G-SZ9 Hotfix delta | >60 MB review; >100 MB reclassify as release | 68 §4.1/§10.2; minimum-files discipline |
-| G-SZ10 Reserve | Reserve <200 MB remaining before Ch10 | Neonyne decision packet: ceiling, scope, or deletion policy (§5.4) |
+| G-SZ10 Reserve | Reserve <200 MB remaining before Ch10 | Neonyne decision packet: optimization, scope, or deletion policy (§5.4) |
 
 - Passing a gate is evidence-based: the size report (§7) plus the
   decision, recorded in the ledger. A gate with no measurement is
   **NOT RUN**, and dependent "within budget" claims stay blocked
   (BOUNDARIES NOT-RUN aging, rule 7).
 - Gates G-SZ4/G-SZ5/G-SZ10 are deliberately early: by the time the
-  ceiling itself is touched, every cheap remedy is gone.
+  12 GB optimize target itself is pressured, cheap remedies should already be in flight.
 
 ## 9. Cut order — what shrinks first
 
@@ -450,7 +459,7 @@ next.
 1. **Waste:** unused/duplicate assets, duplicated textures across packs,
    debug/test content in release, oversized icons/splash, embedded
    copies of shared textures.
-2. **Packing:** atlas re-pack for utilisation, trim transparent borders,
+2. **Packing:** atlas re-pack for utilisation, trim transparent padding (no borders are authored), residency load/evict (adoption GO),
    mirror where 121 allows, shared materials, ORM packing.
 3. **Recompression within class rules (§6):** PNG optimisation, audio
    trim/mono/stem-baking, ETC2 where lossless was used by habit on
@@ -469,13 +478,12 @@ next.
    *initial/install* axis; they do not reduce cumulative content and
    must not be reported as cuts.
 8. **Scope:** region size, chapter length, chapter count re-allocation
-   inside 12 GB (§4.1). Coordinator + Neonyne decision; roadmap (10)
+   around the 12 GB optimize target (§4.1, no hard cap). Coordinator + Neonyne decision; roadmap (10)
    updated in the same change.
 
 **Never cut for size:** save compatibility/migrations (68 §5),
 accessibility baseline (PB-D11), telegraph readability (PB-D5), Elyra
-identity/palette exactness (121), the 12 separate shard sprites
-(PB-D2), main-quest completability, or the size ledger itself.
+identity/normal-palette exactness (121: no ear units/chest core, spine back only, purple scarf + inside lining (<15%), gloves kept), no floating crystals / short dual crystal daggers, main-quest completability, or the size ledger itself.
 
 ## 10. Gates and NOT RUN register
 
@@ -485,7 +493,7 @@ gate/critical-path items older than one cycle escalate.
 
 | ID | Gate | Pass evidence | Status |
 |---|---|---|---|
-| 124-SZ1 | Ceiling definition confirmed | Neonyne confirms §0 decision question (a)–(c), recorded in studio LEDGER | NOT RUN — awaiting Neonyne |
+| 124-SZ1 | 12 GB optimize/no-hard-cap applied | Allocation, gates and ledger use optimize-target wording (§0/§4/§8); no hard-cap claim in reports | NOT RUN — wording recorded, measurement evidence owed |
 | 124-SZ2 | Ch1 size truth | Signed release AAB measured per §7.1; download vs §3 table; device installed size named | NOT RUN — no release AAB measured |
 | 124-SZ3 | Base-module ladder | Base compressed size vs 400/450/500 MB from same AAB | NOT RUN — with SZ2 |
 | 124-SZ4 | Play limits re-verified | Current Play Console/docs limits checked against §5.1 table, dated | NOT RUN — values sourced via 68/35, not re-verified |
@@ -497,7 +505,7 @@ gate/critical-path items older than one cycle escalate.
 ## 11. Anti-patterns
 
 - **Budget-as-target:** producing content *because* envelope remains.
-  Unspent ceiling is the win condition.
+  Staying comfortably under the optimize target is the win condition; exceeding it triggers optimization, not an automatic hard stop.
 - **Quoting repo/source size** (art sources, evidence, tools) as game
   size, or debug APK size as Play download size.
 - **Booking ASTC/KTX2/Draco savings** before Blazium proof (§6.1–6.2).
@@ -514,10 +522,11 @@ gate/critical-path items older than one cycle escalate.
 
 ## 12. Open decisions
 
-1. **Neonyne:** §0 decision question — ceiling definition, relation to
-   68 §4.1, approval rule for spend beyond ship-blocks. (124-SZ1)
-2. **Neonyne:** voice acting ever? It re-opens §4.2 Audio and possibly
-   the ceiling itself.
+1. **Neonyne/coordinator:** allocation/optimization choices around the
+   recorded 12 GB optimize target (no hard cap), relation to 68 §4.1
+   planning targets, approval rule for spend beyond owner ship-blocks.
+2. **Neonyne:** voice acting ever? It re-opens §4.2 Audio and the
+   optimization allocation.
 3. **Neonyne/coordinator:** opt-in completed-chapter pack deletion
    (§5.4) — offer, never, or decide at G-SZ10?
 4. **Coordinator/Scout:** correct 28 §15.2 item 17 (~600 MB–1 GB Ch1)
@@ -549,7 +558,7 @@ Local owners (read for this file): `68-post-launch-chapter-content-update-pipeli
 §3–§4 (packaging routes, Play limits, size targets, delta discipline);
 `28-engine-blazium-godot-deep.md` §10–§11, §15.2 (AAB/Gradle, ETC2/ASTC
 in Compatibility, superseded Ch1 size figure); `29-mobile-only-android.md`
-(component ceilings, size summary pointer, arm64); `41-asset-pipeline-import-validation.md`
+(component optimize targets, size summary pointer, arm64); `41-asset-pipeline-import-validation.md`
 §5–§7, §16–§17 (per-asset budgets, lossless/ASTC boundary, cast packs);
 `14-audio-music.md` §14 (formats, bitrates, Ch1 audio caps);
 `35-release-google-play.md` (Play limits, AAB pipeline);

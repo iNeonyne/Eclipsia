@@ -28,7 +28,7 @@ zoo, no paid addons without approval, no network debug services
   **State** (flags/quest/stage viewer, set flag with audit log) ·
   **Teleport** (sanctuary/POI/cell list, 46/20) ·
   **Spawn** (enemy/NPC/item by id, 61/71) ·
-  **Combat** (god mode, dev-only shard refill — 12-shard lock unchanged in saves, kill target, status apply
+  **Combat** (god mode, dev-only weapon-state reset — idle-0/Dual lock unchanged in saves, kill target, status apply
   76, poise viewer, targeting score log 77) ·
   **Time** (pause/step/slow-mo, phase set 72) ·
   **Render** (FPS/frame graph, draw calls, tris, overdraw view,

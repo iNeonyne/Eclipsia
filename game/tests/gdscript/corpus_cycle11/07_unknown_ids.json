@@ -1,0 +1,51 @@
+{
+	"schema_version": 1,
+	"chapter": 1,
+	"sanctuary_id": "briarford",
+	"sanctuary_pos": [
+		292.0,
+		416.0
+	],
+	"hp": 100.0,
+	"max_hp": 100.0,
+	"form": "dual_blades",
+	"skill_milestones": {
+		"dual_blades": 0,
+		"sword": 0,
+		"scythe": 0
+	},
+	"quest_flags": {
+		"flag_from_future_chapter": true
+	},
+	"quests": {
+		"sq_west_second_bowl": {
+			"state": "not_offered",
+			"objective_index": 0,
+			"delivered_millow": false,
+			"delivered_ford": false,
+			"cart_home": false,
+			"pot": "kitchen",
+			"reward_granted": false,
+			"npc_trader_at_briarford": false,
+			"npc_repairer_at_briarford": false
+		},
+		"sq_future_unknown": {
+			"state": "active"
+		}
+	},
+	"discovered_sanctuaries": [
+		"briarford",
+		"future_sanctuary_x"
+	],
+	"world_deltas": {
+		"future_poi": {
+			"state": "unknown"
+		}
+	},
+	"seen_dialogue": [],
+	"journal_unlocked": [],
+	"codex_unlocked": [],
+	"death_log": [],
+	"playtime_sec": 0.0,
+	"saved_at_unix": 0
+}

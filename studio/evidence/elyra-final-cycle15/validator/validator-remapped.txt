@@ -1,0 +1,9 @@
+$ studio validator --elyra-final on REMAPPED previews (shared palette, still RGB/no alpha: expect FAIL alpha only)
+FAIL studio/evidence/elyra-final-cycle15/validator/front-shared128.png
+     FAIL no alpha channel (mode RGB)
+FAIL studio/evidence/elyra-final-cycle15/validator/back-shared128.png
+     FAIL no alpha channel (mode RGB)
+FAIL studio/evidence/elyra-final-cycle15/validator/side-shared128.png
+     FAIL no alpha channel (mode RGB)
+VERDICT FAIL (3 files, tier=elyra, cell=512x768 master D23)
+exit=1

@@ -385,8 +385,8 @@ class AuditLaneETests(unittest.TestCase):
         self.assertTrue(tops and tops[0][0].startswith(prefix),
                         (query, tops))
 
-    def test_140_routes_resolve_and_cover_all_topics(self):
-        self.assertEqual(len(finder.ROUTES), 140)
+    def test_148_routes_resolve_and_cover_all_topics(self):
+        self.assertEqual(len(finder.ROUTES), 148)
         labels = [r[0] for r in finder.ROUTES]
         self.assertEqual(len(labels), len(set(labels)))
         for label, _kw, primary, also, roles in finder.ROUTES:
@@ -394,14 +394,14 @@ class AuditLaneETests(unittest.TestCase):
             for f in primary + also + roles:
                 self.assertTrue((ROOT / f).is_file(), (label, f))
         topics = {p.name for p in ROOT.glob("[0-9]*.md")}
-        self.assertEqual(len(topics), 126)
+        self.assertEqual(len(topics), 134)
         primaries = {f for r in finder.ROUTES for f in r[2]}
         self.assertEqual(topics - primaries, set())
 
-    def test_readme_index_matches_126_topics(self):
+    def test_readme_index_matches_134_topics(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("**126 topics**", readme)
-        self.assertIn("**140 finder routes**", readme)
+        self.assertIn("**134 topics**", readme)
+        self.assertIn("**148 finder routes**", readme)
         rows = re.findall(
             r"^\| (\d+|—|tools/|roles/) \| \[([^\]]+)\]\(([^)]+)\) \|"
             r" (.+?) \|$", readme, re.M)
@@ -409,7 +409,7 @@ class AuditLaneETests(unittest.TestCase):
             self.assertEqual(text, link)
             self.assertTrue((ROOT / link).is_file(), link)
         topic_rows = [r for r in rows if r[0].isdigit()]
-        self.assertEqual(len(topic_rows), 126)
+        self.assertEqual(len(topic_rows), 134)
         self.assertEqual({r[2] for r in topic_rows},
                          {p.name for p in ROOT.glob("[0-9]*.md")})
         for num, _text, link, title in topic_rows:
@@ -439,7 +439,7 @@ class AuditLaneETests(unittest.TestCase):
         rows = [line for line in router.splitlines()
                 if line.startswith("| ")
                 and not line.startswith("| If your task")]
-        self.assertEqual(len(rows), 140)
+        self.assertEqual(len(rows), 148)
 
     def test_sanctuary_phrasings(self):
         for query in ("sanctuary", "sanctuary system",
@@ -569,6 +569,39 @@ class AuditLaneETests(unittest.TestCase):
         for query in ("ai agents making games",
                       "agents game making orchestration"):
             self.assert_top(query, "39-")
+
+    def test_cycle37_icon_and_role06_title_phrasings(self):
+        # Cycle 37 (seed 37): 51 sampled — its title phrasing landed
+        # on research 44/map 06; role 06 sampled — its title landed
+        # on 32 (roles 03/13), not a role-06 route.
+        for query in ("icon making game ui", "make game ui icons",
+                      "icon ui"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("51-"), (query, tops))
+            self.assertTrue(tops[1][0].startswith("16-"), (query, tops))
+        for query in ("prop environment art", "environment art role",
+                      "role 06 prop art"):
+            tops = top(query, 1)
+            self.assertTrue(tops[0][0].startswith("03-"), (query, tops))
+        # Gitleaks phrasings re-probed cycle 37 stay on tools/gitleaks.
+        for query in ("gitleaks dir scan workflows",
+                      "scan workflows for secrets",
+                      "pre-push secret gate",
+                      "check for leaked credentials"):
+            self.assert_top(query, "tools/gitleaks.md")
+
+    def test_studio_knowledge_handoffs_129_first(self):
+        # mr-mak adoption (129): handoff files, asset SHA manifest,
+        # portable skills and the context/knowledge/processes index
+        # are 129's subject, not 74 (context economy), 41 (asset
+        # pipeline), 49 (in-game skills) or Scout index hygiene.
+        for query in ("handoff files", "handoff file",
+                      "asset SHA manifest", "SHA manifest for assets",
+                      "portable skills", "portable skill",
+                      "context knowledge processes index",
+                      "context/knowledge/processes index",
+                      "studio knowledge handoffs portable skills"):
+            self.assert_top(query, "129-")
 
     def test_ledger_namespace(self):
         # Bare D<n> = studio LEDGER queue, not a playbook lock.

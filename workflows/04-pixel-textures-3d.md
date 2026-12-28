@@ -4,7 +4,7 @@
 > Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 > Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28); Sources.
 
@@ -475,7 +475,7 @@ the oversampled image as the sprite.
   by HSB brightness [Sourced]. Elyra ramps: hair (lavender-grey shadow →
   white highlight, broken band), skin, void-black cloak (lifted blacks,
   violet shadow bands), deep-violet scarf/lining, bone ceramic, gold,
-  red gem/eyes, white crystal, small glowing blue chest core
+  red gem/eyes, white crystal, blue segmented spine core on the back (no chest core)
   (blue/navy allowed, PB-D4).
 - **Outline:** one rule for the whole cast — [Proposal] **selout**
   (coloured outline, darkest ramp step of the neighbouring material,
@@ -822,7 +822,7 @@ Packing rules:
   cloak hem, halo), not rim itself. Rim is computed from light
   direction (below), so it moves correctly at dusk/interior.
 - Crystals (2D, separate layer): no normal map. Painted facets +
-  emissive G + rim A + one shared material for all 12 shards; spec
+  emissive G + rim A + one shared material for the Dual daggers (paused 12-shard route: 70); spec
   sparkle from mask R only. Per-crystal lights/maps are banned
   (15/24); 12 separate `Sprite3D` sprites sharing one atlas/material (PB-D2/70 — never MultiMesh/merged).
 
@@ -927,9 +927,9 @@ Material response table [Proposal starting values, 0–1 mask paint]:
 | Cloak (void-black) | 0.0–0.05 | 0 | Fold roots, hem | 0.5–0.8 hem/shoulder |
 | Scarf/lining (purple) | 0.05 | 0 | Wrap shadow | 0.3 |
 | Bone ceramic armour | 0.35–0.55 | 0 | Plate seams | 0.4 |
-| Gold (halo/ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
+| Gold (halo; no ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
 | Red gem / eyes | 0.6 | 0.7–1.0 | — | 0 |
-| Blue chest core (PB-D4) | 0.4 | 0.7–1.0 | — | 0 |
+| Blue spine core, back only (PB-D4) | 0.4 | 0.7–1.0 | — | 0 |
 | White crystal shards | 0.8 | 0.5–0.9 facet-dependent | — | 0.8 |
 | Boots/leather | 0.1–0.2 | 0 | Ground contact | 0.2 |
 

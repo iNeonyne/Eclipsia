@@ -1,0 +1,63 @@
+{
+  "results": [
+    {
+      "file": "studio/evidence/elyra-pixel-master-cycle10/elyra_pixel_master_256x384.png",
+      "status": "PASS",
+      "fails": [],
+      "warns": [],
+      "metrics": {
+        "width": 256,
+        "height": 384,
+        "opaque": 32328,
+        "opaque_frac": 0.3289,
+        "semi_frac": 0.0,
+        "bbox": [
+          4,
+          30,
+          251,
+          368
+        ],
+        "body_h": 338,
+        "feet_cx": 112.2,
+        "navy": 0,
+        "blue": 0,
+        "navy_blue_max_component": 0,
+        "white": 2772,
+        "purple": 1781,
+        "red": 1979
+      }
+    },
+    {
+      "file": "studio/evidence/elyra-pixel-master-cycle10/elyra_body_256x384.png",
+      "status": "WARN",
+      "fails": [],
+      "warns": [
+        "feet centre x 109 vs 128 (>16px design target)"
+      ],
+      "metrics": {
+        "width": 256,
+        "height": 384,
+        "opaque": 30793,
+        "opaque_frac": 0.3132,
+        "semi_frac": 0.0,
+        "bbox": [
+          31,
+          31,
+          251,
+          368
+        ],
+        "body_h": 337,
+        "feet_cx": 108.7,
+        "navy": 0,
+        "blue": 0,
+        "navy_blue_max_component": 0,
+        "white": 2269,
+        "purple": 1781,
+        "red": 1864
+      }
+    }
+  ],
+  "batch_fails": [],
+  "batch_warns": [],
+  "verdict": "PASS"
+}

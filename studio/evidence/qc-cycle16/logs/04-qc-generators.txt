@@ -1,0 +1,41 @@
+$ gate generator rerun in /tmp/qc16-gate copy
+poi-cadence.csv: 15 rows
+poi-cadence-heatmap.csv: 10 rows
+poi-cadence-heatmap.md written
+q8-border-register.csv: 19 rows
+g3-prop-matrix.csv: 136 rows
+g3-dressing-matrix.csv: 12 rows
+g3-region-catalog.csv: 5 rows
+placeholder-inventory.csv: 20 rows
+placeholder rows=20 on_main_route=13 strictly_final=0
+exit=0
+identical g3-dressing-matrix.csv
+identical g3-prop-matrix.csv
+identical g3-region-catalog.csv
+identical placeholder-inventory.csv
+identical poi-cadence-heatmap.csv
+identical poi-cadence.csv
+identical q8-border-register.csv
+identical poi-cadence-heatmap.md
+
+$ audio generator rerun in /tmp/qc16-audio copy
+{
+ "sfx_boss_telegraph_signature": {
+  "duration_s": 1.05,
+  "channels": 1,
+  "peak_dbfs": -2.0,
+  "rms_dbfs": -9.52
+ },
+ "sfx_boss_signature_strike": {
+  "duration_s": 0.9,
+  "channels": 1,
+  "peak_dbfs": -1.5,
+  "rms_dbfs": -14.04
+ }
+}
+exit=0
+identical game/assets/audio/REGISTRY.json
+identical game/assets/audio/sfx/sfx_boss_telegraph_signature.wav
+identical game/assets/audio/sfx/sfx_boss_signature_strike.wav
+identical game/assets/audio/sfx/sfx_boss_telegraph_signature.wav.import
+identical game/assets/audio/sfx/sfx_boss_signature_strike.wav.import

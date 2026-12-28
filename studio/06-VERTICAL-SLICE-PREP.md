@@ -2,14 +2,14 @@
 
 > **Status: PREP / PROPOSAL ONLY (2026-12-27).** No integration, no mass
 > production, no publish/spend. Nothing here is final or in-game until its
-> code passes independent QC (maker ≠ QC); art has no art-QC gate (maker checks + Neonyne look verdict). **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`.
+> code passes independent QC (maker ≠ QC); art has no art-QC gate (maker checks + Neonyne look verdict). **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Tool status: see `workflows/BOUNDARIES.md` Tool Status (single source; do not restate installed/not-installed lists here). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`.
 > still needs canon/master reconciliation before mass production.
 > Playbooks: `workflows/` 01,02,03,04,05,06,07,24,25,29 plus
 > 41 (asset pipeline), 42 (interaction), 43 (interiors/occlusion),
 > 45 (vegetation), 50 (iso design), 52 (rendering), 53 (terrain/ground),
 > 54 (texture craft), 55 (staging), 57 (CI), 58 (QC),
 > 60 (controller/physics/collision), 61 (enemy roster), 21 (world scale) + `roles/`.
-> Find via `find_playbook.py "<task>"` / `ROUTER.md` (120 routes).
+> Find via `find_playbook.py "<task>"` / `ROUTER.md` (132 routes).
 > Numbers marked `[proposal]` are starting budgets to validate in-engine /
 > on-device, never proven facts.
 
@@ -33,8 +33,8 @@ one locked day look + one night capture check, Play Store release.
 Planning grid **2 m** (01): walls/floors 2×2 m, houses in 2 m multiples,
 door clear ≥1.2 m, storey 3 m. 1 unit = 1 m, Elyra facing Blender −Y →
 Godot +Z. Slice axis runs SW→NE so the shrine (landmark/"weenie", 06) is
-visible over roofs from spawn; navy banners + small red cross = Briarford
-civic identity; saturated corruption colour reserved for danger only;
+visible over roofs from spawn; Briarford civic identity banners
+(D14 heraldry stands, not reverted: warm ink-black field + gold trim; **blue/navy allowed per D21 — no-blue rule removed, no navy purge**) + small red cross; saturated corruption colour reserved for danger only;
 corruption never in plaza centre (canon asset rule).
 
 | Zone | Bounds `[proposal]` | Contents / verb |
@@ -112,9 +112,13 @@ insets, contextual dimming in town/dialogue (29). Device proof **NOT RUN**.
 ## 5. Elyra — model, rig, animation list (02, 05, 25)
 
 Identity locked (canon): C Battlefield Wanderer, hood off/down — short
-white bob, red eyes/gems, thin gold halo + gold ear units, tattered black
-cloak, purple scarf/lining only, black armour dress, mechanical
-gloves/boots, white shards as **separate layer**, no blue outfit.
+white bob, red eyes/gems, thin gold halo, ear unit PENDING (disc/fin/none, D21), small glowing BLUE chest core (D21), dress gold reduced, tattered black
+cloak, purple scarf/lining only, fighting outfit variant C direction
+(combat gown, high-slit layered skirt, thigh boots, light armour,
+less arm armour), black cloth gloves with gold trim kept (replaces
+skin-hands lock; 2026-12-28, LEDGER D15), white crystals (never
+purple) as **separate layer**; blue allowed (D21 — former no-blue-outfit wording removed). Candidate reference
+only, not integrated/final; earlier pixel sprite candidate rejected. Android cues (Neonyne, 2026-12-28, LEDGER D16 as amended by D21; options 1+2 combined): at full health subtle seams, ring irises, small glowing BLUE chest core; dress gold reduced; ear-unit choice PENDING (disc/fin/none); final palette still PENDING; when hurt, left chassis damage reveal. Ceramic doll option 3 NOT chosen. CAST8-03 mapping: tier 0 / full health = subtle seams, ring irises, small glowing blue chest core, ear unit per pending pick; D1 (≤50% HP) = left chassis reveal begins; D2 (≤25% HP) = left chassis reveal progressed / further exposed. No D1/D2 art exists yet; selection falls back to base honestly.
 Existing `art/ (historical your_files/elyra-blender/` is a **candidate
 prototype**: procedural, not 1:1, no rig/animation, no hand-painted UV
 texture (its own README). It is a measuring reference, not the slice model.
@@ -170,7 +174,7 @@ test before game use. Elyra prototype above. Everything else: to make.
 | Characters | Elyra (model+rig+18 clips), 1 NPC (dialogue), 2 ambient NPC variants, 1 enemy type (+rig/anims: idle/move/windup/strike/hurt/death = 6 clips) | **5 models, 24 clips** |
 | Shards/VFX | shard set (hover/assemble), telegraph marker family (circle/cone/line/ring), hit/dash/ultimate VFX, sanctuary glow | **4 sets** |
 | Buildings (modular kit) | cottage shell, workshop shell, roof variants ×2, door, window (lit/unlit), chimney, shrine/sanctuary, gate/arch | **9 kit pieces** |
-| Props | well (v3 candidate), stairs (v3 candidate), market stall, lamp, fence, banner pole + navy banner, crate, barrel, cart, notice board, orchard tree (1, street dressing), shrine offerings | **12 props** |
+| Props | well (v3 candidate), stairs (v3 candidate), market stall, lamp, fence, banner pole + banner (ink-black/red/gold, D14), crate, barrel, cart, notice board, orchard tree (1, street dressing), shrine offerings | **12 props** |
 | Ground/materials | road, plaza paving, terrace stone, grass/dirt transition, wall plaster, timber, roof slate, stone (shared atlas) | **8 materials** |
 | UI | HUD (HP/cooldowns/form), dialogue box, pause, touch controls set, objective marker | **5 screens/sets** |
 | Audio | street/plaza music loop, shrine sting, combat SFX set, UI SFX, dialogue blip (text only) | **5 sets** |

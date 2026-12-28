@@ -1,0 +1,9 @@
+studio validator, enemy attack8+hurt8+death8 (112 files/set), cycle19 death contract:
+pool_acolyte VERDICT PASS
+standard_remnant VERDICT PASS
+battlefield_brute VERDICT PASS
+corrupted_remnant_boss VERDICT PASS (feet_cx WARNs only, cycle18)
+
+recheck pool_acolyte death8 only:
+PASS studio/evidence/cast-fix-cycle18/candidate/frames/pool_acolyte/death8/pool_acolyte_death_w_4.png
+VERDICT PASS (40 files, tier=enemy, cell=256x384)

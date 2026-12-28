@@ -14,7 +14,7 @@ before it is believed). Untagged numbers in prose are counts of list items, not 
 
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
 > fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns ground production; ground density, quiet play-lane detail and mid-value band follow 04 EF1/EF2/EF3 (128 px/m proposal) — the old 64 px/m candidate is superseded for town surfaces.
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns ground production; ground density, quiet play-lane detail and mid-value band follow 04 EF1/EF2/EF3 (128 px/m town, BOUNDARIES texel row/PB-D7 — locked, not a proposal; EF gates remain NOT RUN) — the old 64 px/m candidate is superseded for town surfaces.
 
 
 ## 0. Verdict in one page
@@ -386,7 +386,7 @@ soil/grass, ford gravel/wet stone, shrine stone, east-edge stained earth, cliff/
   saturated against it — always win (Hades stage-set lesson, adapted [Sourced, §17.7]).
 - No family uses white-crystal white or corruption purple except where canon places them [Canon]. Grey-purple "moody" ground is how purple leaks into
   the plaza; palette-check every family against the colour law before approval.
-- Pixel texture scale is consistent across families at the candidate texel density [Proposal 128 px/m town, 04 EF1; 64/96/128/160-hero A/B NOT RUN, 04 owns the lock]. A
+- Pixel texture scale is consistent across families at the locked texel density [128 px/m town, BOUNDARIES texel row/PB-D7, 04 EF1 owns execution; 64 px/m superseded, no 64/96/128/160 A/B reopens it — EF proof gates NOT RUN]. A
   family whose pixels are visibly larger/smaller than its neighbour reads as a different game glued on — classic mish-mash.
 
 ### 7.3 Transition techniques (irregular, caused, cheap)
@@ -411,7 +411,7 @@ built fiction, and any transition that only reads at a non-recorded pitch.
 ### 7.4 Texture and compression discipline
 
 Ground textures follow 41/04: per-class compression, ASTC for large tiling/environment textures, lossless for small pixel atlases, never blanket VRAM
-compression on pixel atlases [Canon via BOUNDARIES]. Ground-specific additions [Proposal]: tiling ground textures must tile at the candidate texel
+compression on pixel atlases [Canon via BOUNDARIES]. Ground-specific additions [Proposal]: tiling ground textures must tile at the locked texel
 density without visible repeat at gameplay camera (repeat period longer than the visible footprint, or breakup via vertex colour/macro variation); mip
 behaviour checked at the locked pitch −35.264° (BOUNDARIES PB-D7; no second pitch) — pixel ground that shimmers or melts there fails QC (§14) even if it is beautiful in Blender.
 Texture size caps are 41's table; this file only insists ground is measured in the worst view, not in isolation.
@@ -736,7 +736,7 @@ sanctuaries/town entries — ground must look correct from the arrival frame, no
    as sculpt *base* (§3.4), hand-finished; shipped mesh is authored.
 3. **Grey capture in Blazium** at gameplay camera, locked pitch −35.264°: gate G1. Iterate landform, not texture.
 4. **Roadbed + fields:** camber/ruts/kerbs modelled; field boundaries cut into mesh; vertex colour painted (layers §7.1, wear §6.4, contact stain §8).
-5. **UV + pixel textures** (04): authored UVs at candidate texel density [Canon], cliff/face fields separate, tiling breakup checked.
+5. **UV + pixel textures** (04): authored UVs at locked 128 px/m texel density [Canon, BOUNDARIES/PB-D7], cliff/face fields separate, tiling breakup checked.
 6. **Collision mesh** authored simplified (§10.2); **navmesh** baked per chunk (§10.3); checkpoints named.
 7. **Export GLB** under `gltfpack -noq -kn -km` only [Canon]; no Draco/meshopt/quantization/KTX2 [Canon]. Vertex colour must survive export — verify
    in the import check (41), because a silently dropped colour attribute turns splat blending into one flat layer.

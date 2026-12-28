@@ -10,8 +10,9 @@ extends Node3D
 ## or enemy pockets. Every model id folds into MultiMesh groups via
 ## RegionModels.merge_visuals (one draw per mesh node per id), and
 ## ground-variation discs fold per tint, so the whole layer costs
-## ~a dozen culled draws. Visual only: no collision (all pieces sit
-## off-path); gameplay collision stays with models/greybox.
+## ~a dozen culled draws. Solid ids (SOLID_IDS) carry shrunk-box
+## collision per placement (cycle2 G3: lamps/banners/crates were
+## walk-through); vegetation/scatter stays walk-through by design.
 
 # Camera-distance cull (30 m offset, SysPerfBudget truth).
 const VIS_END := SysPerfBudget.PROP_END
@@ -120,8 +121,14 @@ const PATCHES := [
 	[Color(0.39, 0.37, 0.32), Vector3(214, 0.015, -3), 5.0, 3.0, 25.0],
 ]
 
+## Solid dressing: pole ids get a narrow footprint (banner COL
+## precedent 0.24 m), bulk ids 0.8x visual AABB. Bush/reeds/grass/
+## flowers/wheat/herb markers are soft vegetation: no collision.
+const SOLID_IDS := {"lamp": 0.30, "banner": 0.24, "marker": 0.40,
+		"signpost": 0.40, "crates": 0.0, "haystack": 0.0}
 var placed_instances := 0
 var draw_groups := 0
+var solid_bodies := 0
 var missing: Array[String] = []
 var _built := false
 
@@ -184,6 +191,9 @@ func build() -> void:
 		# no primitive saving. Coarser cell, exact AABB still culls
 		# whole off-view clusters (Ch2 route vs Briarford).
 		draw_groups += _merge_dressing(id, sample, transforms)
+		if SOLID_IDS.has(id):
+			solid_bodies += _add_solid_collision(id, sample,
+					transforms)
 		placed_instances += transforms.size()
 		sample.free()
 	_build_ground_detail()
@@ -599,3 +609,58 @@ static func _unify_veg_palette(node: Node) -> void:
 						sm.set_meta("ground01_veg", true)
 	for child in node.get_children():
 		_unify_veg_palette(child)
+
+
+## One StaticBody3D per solid placement (0 draws). Footprint from
+## the sample visual AABB (COL proxies excluded), centred on the
+## placement origin for pole ids (AABB centre is offset by arms/
+## cloth) and on the AABB centre for bulk ids.
+func _add_solid_collision(id: String, sample: Node3D,
+		transforms: Array) -> int:
+	var aabb := _sample_aabb(sample)
+	if aabb.size.y <= 0.0:
+		return 0
+	var pole := float(SOLID_IDS[id])
+	var made := 0
+	for t_v: Variant in transforms:
+		var t := t_v as Transform3D
+		var scale_f := t.basis.get_scale().x
+		var size := Vector3(
+				pole if pole > 0.0 else aabb.size.x * 0.8 * scale_f,
+				minf(aabb.size.y * scale_f, 3.0),
+				pole if pole > 0.0 else aabb.size.z * 0.8 * scale_f)
+		var centre := t.origin if pole > 0.0 else \
+				t * aabb.get_center()
+		var body := StaticBody3D.new()
+		body.name = "DressingSolid_" + id
+		var cs := CollisionShape3D.new()
+		var shape := BoxShape3D.new()
+		shape.size = size
+		cs.shape = shape
+		body.add_child(cs)
+		body.transform = Transform3D(
+				Basis(Vector3.UP, t.basis.get_euler().y),
+				Vector3(centre.x, size.y * 0.5, centre.z))
+		add_child(body)
+		made += 1
+	return made
+
+
+static func _sample_aabb(sample: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	var stack: Array = [[sample, Transform3D.IDENTITY]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var n: Node = item[0]
+		var xf: Transform3D = item[1]
+		if n != sample and n is Node3D:
+			xf = xf * (n as Node3D).transform
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh \
+				and not String(n.name).begins_with("COL"):
+			var g: AABB = xf * (n as MeshInstance3D).get_aabb()
+			out = g if first else out.merge(g)
+			first = false
+		for c in n.get_children():
+			stack.append([c, xf])
+	return out

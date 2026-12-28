@@ -1,12 +1,12 @@
-# 70 — Elyra Shard Forms Production (12-Shard Presentation System)
+# 70 — Elyra Weapon Forms (Dual Daggers Live; 12-Shard System Paused)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: Elyra weapon-form presentation: Dual short pure-crystal daggers (D26, 0 idle crystals D24); 12-shard assembly/Sword/Scythe paused/spec-ready below. 07 rules, 48 numbers, 15 VFX construction, 123 production. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/08; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
-**70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
+**70 resolution (D24–D26):** idle **0 floating crystals**; Dual = short pure-crystal daggers (white, never purple) on a separate combat-only layer (123 owns production, 121 layering); Sword/Scythe and the 12-shard assembly/orbit system below are **paused/spec-ready**, not Ch1 production and not a lock. Black cloth gloves with gold trim kept, damage robotics per D16. Telegraphs **RED**; purple never danger/self-damage.
 
 ## 0. Core verdict (read this first)
 
@@ -270,7 +270,7 @@ Form audio identity `[Sourced, 25 §3/§11]`: Dual bright short ticks, Sword mid
 5. **End**: §10.1 fade; if Elyra is at 1 HP, shards droop-dim briefly (danger read) without implying death.
 ### 10.4 Ultimate cost colour: RED (resolved)
 
-15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Resolved dark-red (70-Q1); owners (15/25/30) stage to that ruling —
+15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's blue segmented spine core on back (no chest core) (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Resolved dark-red (70-Q1); owners (15/25/30) stage to that ruling —
 no open colour decision remains;
 
 ## 10A. Transformation staging (2026-12-27 research)
@@ -444,7 +444,7 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 - Spawning/despawning/duplicating shards; echo crystals; crystal shapes inside waves/projectiles that inflate the count.
 - Per-shard nodes with own materials/lights/particles; per-shard hitboxes; shard collision blocking movement `[Sourced, 60 §7.3]`.
 - Assembly gating input, eating the 200 ms buffer, or dispersing to orbit between swings.
-- Colour-coding forms (elemental tints) or purple/red/blue form identity — reserved palette `[Canon]` (blue is Elyra's chest core, not a form tint); form = silhouette + rhythm + audio.
+- Colour-coding forms (elemental tints) or purple/red/blue form identity — reserved palette `[Canon]` (blue is Elyra's back spine core (no chest core), not a form tint); form = silhouette + rhythm + audio.
 - Filled ground shapes for Elyra's areas; lingering white rings that read as sanctuary/telegraph; trails brighter than shard heads.
 - Sustained E3 emissive, bloom-dependent readability, translucent shards over telegraphs.
 - RNG choreography, mid-flight re-assignment, snap-to-start on interrupt, teleporting orbit slots on facing flip.

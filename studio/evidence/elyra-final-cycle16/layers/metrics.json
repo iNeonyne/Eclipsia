@@ -1,0 +1,1156 @@
+{
+ "status": "CANDIDATE - maker conformance only, user look verdict owed",
+ "inputs": "cycle15 layers (studio/evidence/elyra-final-cycle15/layers)",
+ "registration": {
+  "common_scale": 0.97561,
+  "target_front_height": 720,
+  "feet_y_bbox_bottom": 736,
+  "centre_x": 256.0
+ },
+ "views": {
+  "front": {
+   "halo_native": {
+    "before": 2278,
+    "after": 2099,
+    "reclaimed_from_body": 102,
+    "hair_to_body": 221,
+    "background_deleted": 60
+   },
+   "core_native": {
+    "before": 0,
+    "after": 0,
+    "to_body": 0
+   },
+   "ss_speckle_to_body_px": 388,
+   "purple_cores": [
+    {
+     "px": 1635,
+     "bbox": [
+      212,
+      156,
+      292,
+      204
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 68,
+     "bbox": [
+      198,
+      175,
+      214,
+      187
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 1529,
+     "bbox": [
+      325,
+      263,
+      392,
+      451
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 1299,
+     "bbox": [
+      292,
+      471,
+      325,
+      584
+     ],
+     "seed": "skirt"
+    },
+    {
+     "px": 731,
+     "bbox": [
+      169,
+      485,
+      191,
+      563
+     ],
+     "seed": "skirt"
+    }
+   ],
+   "fragment_cleanup": {
+    "scarf_to_body": 143,
+    "skirt_to_body": 17,
+    "frag_to_scarf": 14
+   },
+   "skirt_panel_top_extension_px": 3362,
+   "stray_head_speckle_deleted_px": 107,
+   "underpaint_px": {
+    "body": 10629,
+    "skirt": 8779
+   },
+   "hair_purple_speckle_recoloured_px": 0,
+   "head_shadow_gold_recoloured_px": 397,
+   "native_px": {
+    "skirt": 25904,
+    "body": 93298,
+    "scarf": 7027,
+    "core": 0,
+    "halo": 2099
+   },
+   "native_alpha_px": 108920,
+   "native_bbox": [
+    132,
+    16,
+    400,
+    754
+   ],
+   "native_feet_cx": 243.02,
+   "integer_shift_dx_dy": [
+    0,
+    0
+   ],
+   "detached_speckle_deleted_px": 15,
+   "layer_speckle_deleted_px": {
+    "body": 7,
+    "scarf": 0,
+    "skirt": 0
+   },
+   "cluster_cleanup_master_layers": {
+    "skirt": {
+     "clusters": 0,
+     "px": 0
+    },
+    "body": {
+     "clusters": 6,
+     "px": 6
+    },
+    "scarf": {
+     "clusters": 2,
+     "px": 2
+    },
+    "core": {
+     "clusters": 0,
+     "px": 0
+    },
+    "halo": {
+     "clusters": 12,
+     "px": 16
+    }
+   },
+   "anchor_src_feet_cx_bottom": [
+    243.02,
+    754.0
+   ],
+   "master": {
+    "alpha_px": 103495,
+    "bbox": [
+     148,
+     16,
+     409,
+     736
+    ],
+    "height": 720,
+    "feet_cx_bottom64": 256.03,
+    "components_4conn": [
+     103495
+    ],
+    "colours": 95,
+    "purple_pct": 7.56
+   },
+   "layers_px": {
+    "skirt": 24684,
+    "body": 88724,
+    "scarf": 6687,
+    "halo_h0": 2004,
+    "halo_h1": 2004,
+    "halo_h2": 1735,
+    "halo_h3": 1349,
+    "halo_h4": 0,
+    "core-glow": 0
+   },
+   "layer_components": {
+    "skirt": [
+     11158,
+     10700,
+     1835,
+     991
+    ],
+    "body": [
+     88724
+    ],
+    "scarf": [
+     3451,
+     3236
+    ],
+    "halo_h0": [
+     1766,
+     40,
+     33,
+     28,
+     26,
+     17
+    ],
+    "halo_h1": [
+     1766,
+     40,
+     33,
+     28,
+     26,
+     17
+    ],
+    "halo_h2": [
+     1139,
+     469,
+     40,
+     33,
+     28,
+     26
+    ],
+    "halo_h3": [
+     1023,
+     199,
+     40,
+     33,
+     28,
+     26
+    ],
+    "halo_h4": [],
+    "core-glow": []
+   },
+   "halo": {
+    "h0": {
+     "halo_px": 2004,
+     "cracked_px": 0,
+     "components": [
+      1766,
+      40,
+      33,
+      28,
+      26,
+      17
+     ],
+     "small_components_lt24": 35
+    },
+    "h1": {
+     "halo_px": 2004,
+     "cracked_px": 18,
+     "components": [
+      1766,
+      40,
+      33,
+      28,
+      26,
+      17
+     ],
+     "small_components_lt24": 35
+    },
+    "h2": {
+     "halo_px": 1735,
+     "cracked_px": 23,
+     "components": [
+      1139,
+      469,
+      40,
+      33,
+      28,
+      26
+     ],
+     "small_components_lt24": 0
+    },
+    "h3": {
+     "halo_px": 1349,
+     "cracked_px": 26,
+     "components": [
+      1023,
+      199,
+      40,
+      33,
+      28,
+      26
+     ],
+     "small_components_lt24": 0
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0,
+     "components": [],
+     "small_components_lt24": 0
+    },
+    "ellipse": [
+     259.5,
+     45.0,
+     50.5,
+     25.0
+    ]
+   },
+   "core_glow_semi_px": 0,
+   "reconstruction_exact": true,
+   "cell": {
+    "alpha_px": 26304,
+    "bbox": [
+     74,
+     8,
+     205,
+     368
+    ],
+    "height": 360,
+    "feet_cx_bottom32": 127.91,
+    "components_4conn": [
+     26304
+    ],
+    "colours": 98,
+    "cleanup": {
+     "alpha_removed_px": 0,
+     "cluster_recoloured": 50,
+     "clusters": 50
+    },
+    "layer_cleanup": {
+     "skirt": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 30,
+      "clusters": 30
+     },
+     "body": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 49,
+      "clusters": 49
+     },
+     "scarf": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 15,
+      "clusters": 15
+     },
+     "halo_h0": {
+      "alpha_removed_px": 25,
+      "cluster_recoloured": 8,
+      "clusters": 8
+     },
+     "halo_h1": {
+      "alpha_removed_px": 25,
+      "cluster_recoloured": 8,
+      "clusters": 8
+     },
+     "halo_h2": {
+      "alpha_removed_px": 4,
+      "cluster_recoloured": 6,
+      "clusters": 6
+     },
+     "halo_h3": {
+      "alpha_removed_px": 4,
+      "cluster_recoloured": 5,
+      "clusters": 5
+     },
+     "halo_h4": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 0,
+      "clusters": 0
+     },
+     "core-glow": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 0,
+      "clusters": 0
+     }
+    }
+   }
+  },
+  "back": {
+   "halo_native": {
+    "before": 2100,
+    "after": 2372,
+    "reclaimed_from_body": 388,
+    "hair_to_body": 33,
+    "background_deleted": 83
+   },
+   "core_native": {
+    "before": 2109,
+    "after": 2109,
+    "to_body": 0
+   },
+   "ss_speckle_to_body_px": 667,
+   "purple_cores": [
+    {
+     "px": 2803,
+     "bbox": [
+      137,
+      159,
+      290,
+      344
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 78,
+     "bbox": [
+      163,
+      221,
+      173,
+      262
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 225,
+     "bbox": [
+      125,
+      357,
+      146,
+      398
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 3700,
+     "bbox": [
+      75,
+      362,
+      126,
+      591
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 302,
+     "bbox": [
+      287,
+      473,
+      317,
+      529
+     ],
+     "seed": "skirt"
+    },
+    {
+     "px": 68,
+     "bbox": [
+      160,
+      553,
+      173,
+      566
+     ],
+     "seed": "skirt"
+    },
+    {
+     "px": 46,
+     "bbox": [
+      326,
+      555,
+      337,
+      576
+     ],
+     "seed": "skirt"
+    },
+    {
+     "px": 282,
+     "bbox": [
+      319,
+      584,
+      336,
+      635
+     ],
+     "seed": "skirt"
+    },
+    {
+     "px": 76,
+     "bbox": [
+      148,
+      615,
+      154,
+      645
+     ],
+     "seed": "skirt"
+    }
+   ],
+   "fragment_cleanup": {
+    "scarf_to_body": 0,
+    "skirt_to_body": 54,
+    "frag_to_scarf": 212
+   },
+   "skirt_panel_top_extension_px": 2721,
+   "stray_head_speckle_deleted_px": 94,
+   "underpaint_px": {
+    "body": 15607,
+    "skirt": 8717
+   },
+   "hair_purple_speckle_recoloured_px": 17,
+   "head_shadow_gold_recoloured_px": 147,
+   "native_px": {
+    "skirt": 22363,
+    "body": 95254,
+    "scarf": 14287,
+    "core": 2109,
+    "halo": 2372
+   },
+   "native_alpha_px": 112061,
+   "native_bbox": [
+    67,
+    17,
+    355,
+    749
+   ],
+   "native_feet_cx": 241.81,
+   "integer_shift_dx_dy": [
+    0,
+    0
+   ],
+   "detached_speckle_deleted_px": 0,
+   "layer_speckle_deleted_px": {
+    "body": 97,
+    "scarf": 0,
+    "skirt": 4
+   },
+   "cluster_cleanup_master_layers": {
+    "skirt": {
+     "clusters": 0,
+     "px": 0
+    },
+    "body": {
+     "clusters": 31,
+     "px": 33
+    },
+    "scarf": {
+     "clusters": 4,
+     "px": 4
+    },
+    "core": {
+     "clusters": 9,
+     "px": 11
+    },
+    "halo": {
+     "clusters": 9,
+     "px": 12
+    }
+   },
+   "anchor_src_feet_cx_bottom": [
+    241.81,
+    749.0
+   ],
+   "master": {
+    "alpha_px": 106594,
+    "bbox": [
+     85,
+     22,
+     366,
+     736
+    ],
+    "height": 714,
+    "feet_cx_bottom64": 255.97,
+    "components_4conn": [
+     106594
+    ],
+    "colours": 127,
+    "purple_pct": 12.69
+   },
+   "layers_px": {
+    "skirt": 21302,
+    "body": 90447,
+    "scarf": 13636,
+    "halo_h0": 2286,
+    "halo_h1": 2286,
+    "halo_h2": 2159,
+    "halo_h3": 1780,
+    "halo_h4": 0,
+    "core-glow": 2036
+   },
+   "layer_components": {
+    "skirt": [
+     10577,
+     9387,
+     1319,
+     19
+    ],
+    "body": [
+     90236,
+     66,
+     42,
+     25,
+     25,
+     18
+    ],
+    "scarf": [
+     12629,
+     969,
+     38
+    ],
+    "halo_h0": [
+     2286
+    ],
+    "halo_h1": [
+     2286
+    ],
+    "halo_h2": [
+     2159
+    ],
+    "halo_h3": [
+     1780
+    ],
+    "halo_h4": [],
+    "core-glow": [
+     1764,
+     62,
+     22,
+     13,
+     12,
+     12
+    ]
+   },
+   "halo": {
+    "h0": {
+     "halo_px": 2286,
+     "cracked_px": 0,
+     "components": [
+      2286
+     ],
+     "small_components_lt24": 0
+    },
+    "h1": {
+     "halo_px": 2286,
+     "cracked_px": 19,
+     "components": [
+      2286
+     ],
+     "small_components_lt24": 0
+    },
+    "h2": {
+     "halo_px": 2159,
+     "cracked_px": 25,
+     "components": [
+      2159
+     ],
+     "small_components_lt24": 0
+    },
+    "h3": {
+     "halo_px": 1780,
+     "cracked_px": 29,
+     "components": [
+      1780
+     ],
+     "small_components_lt24": 0
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0,
+     "components": [],
+     "small_components_lt24": 0
+    },
+    "ellipse": [
+     260.5,
+     50.0,
+     52.5,
+     25.0
+    ]
+   },
+   "core_glow_semi_px": 4243,
+   "reconstruction_exact": true,
+   "cell": {
+    "alpha_px": 27068,
+    "bbox": [
+     42,
+     11,
+     183,
+     368
+    ],
+    "height": 357,
+    "feet_cx_bottom32": 127.93,
+    "components_4conn": [
+     27068
+    ],
+    "colours": 127,
+    "cleanup": {
+     "alpha_removed_px": 1,
+     "cluster_recoloured": 93,
+     "clusters": 93
+    },
+    "layer_cleanup": {
+     "skirt": {
+      "alpha_removed_px": 1,
+      "cluster_recoloured": 25,
+      "clusters": 25
+     },
+     "body": {
+      "alpha_removed_px": 2,
+      "cluster_recoloured": 72,
+      "clusters": 72
+     },
+     "scarf": {
+      "alpha_removed_px": 2,
+      "cluster_recoloured": 28,
+      "clusters": 28
+     },
+     "halo_h0": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 32,
+      "clusters": 32
+     },
+     "halo_h1": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 32,
+      "clusters": 32
+     },
+     "halo_h2": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 31,
+      "clusters": 31
+     },
+     "halo_h3": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 29,
+      "clusters": 29
+     },
+     "halo_h4": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 0,
+      "clusters": 0
+     },
+     "core-glow": {
+      "semi_glow_kept": true
+     }
+    }
+   }
+  },
+  "side": {
+   "halo_native": {
+    "before": 2056,
+    "after": 2045,
+    "reclaimed_from_body": 147,
+    "hair_to_body": 128,
+    "background_deleted": 30
+   },
+   "core_native": {
+    "before": 0,
+    "after": 0,
+    "to_body": 0
+   },
+   "ss_speckle_to_body_px": 157,
+   "purple_cores": [
+    {
+     "px": 1074,
+     "bbox": [
+      198,
+      151,
+      278,
+      200
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 105,
+     "bbox": [
+      260,
+      176,
+      282,
+      193
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 4434,
+     "bbox": [
+      281,
+      224,
+      446,
+      468
+     ],
+     "seed": "scarf"
+    },
+    {
+     "px": 436,
+     "bbox": [
+      265,
+      522,
+      347,
+      630
+     ],
+     "seed": "skirt"
+    }
+   ],
+   "fragment_cleanup": {
+    "scarf_to_body": 0,
+    "skirt_to_body": 75,
+    "frag_to_scarf": 111
+   },
+   "skirt_panel_top_extension_px": 2917,
+   "stray_head_speckle_deleted_px": 31,
+   "underpaint_px": {
+    "body": 13699,
+    "skirt": 7983
+   },
+   "hair_purple_speckle_recoloured_px": 0,
+   "head_shadow_gold_recoloured_px": 217,
+   "native_px": {
+    "skirt": 25555,
+    "body": 73302,
+    "scarf": 10875,
+    "core": 0,
+    "halo": 2045
+   },
+   "native_alpha_px": 90095,
+   "native_bbox": [
+    165,
+    19,
+    463,
+    749
+   ],
+   "native_feet_cx": 236.99,
+   "integer_shift_dx_dy": [
+    0,
+    0
+   ],
+   "detached_speckle_deleted_px": 3,
+   "layer_speckle_deleted_px": {
+    "body": 28,
+    "scarf": 0,
+    "skirt": 3
+   },
+   "cluster_cleanup_master_layers": {
+    "skirt": {
+     "clusters": 1,
+     "px": 1
+    },
+    "body": {
+     "clusters": 16,
+     "px": 17
+    },
+    "scarf": {
+     "clusters": 6,
+     "px": 8
+    },
+    "core": {
+     "clusters": 0,
+     "px": 0
+    },
+    "halo": {
+     "clusters": 14,
+     "px": 17
+    }
+   },
+   "anchor_src_feet_cx_bottom": [
+    236.99,
+    749.0
+   ],
+   "master": {
+    "alpha_px": 85727,
+    "bbox": [
+     186,
+     24,
+     476,
+     736
+    ],
+    "height": 712,
+    "feet_cx_bottom64": 255.92,
+    "components_4conn": [
+     85727
+    ],
+    "colours": 102,
+    "purple_pct": 13.58
+   },
+   "layers_px": {
+    "skirt": 24392,
+    "body": 69798,
+    "scarf": 10381,
+    "halo_h0": 1937,
+    "halo_h1": 1937,
+    "halo_h2": 1851,
+    "halo_h3": 1573,
+    "halo_h4": 0,
+    "core-glow": 0
+   },
+   "layer_components": {
+    "skirt": [
+     17193,
+     5600,
+     1599
+    ],
+    "body": [
+     69622,
+     176
+    ],
+    "scarf": [
+     7717,
+     2664
+    ],
+    "halo_h0": [
+     1894,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "halo_h1": [
+     1894,
+     7,
+     6,
+     5,
+     4,
+     3
+    ],
+    "halo_h2": [
+     1851
+    ],
+    "halo_h3": [
+     1573
+    ],
+    "halo_h4": [],
+    "core-glow": []
+   },
+   "halo": {
+    "h0": {
+     "halo_px": 1937,
+     "cracked_px": 0,
+     "components": [
+      1894,
+      7,
+      6,
+      5,
+      4,
+      3
+     ],
+     "small_components_lt24": 17
+    },
+    "h1": {
+     "halo_px": 1937,
+     "cracked_px": 7,
+     "components": [
+      1894,
+      7,
+      6,
+      5,
+      4,
+      3
+     ],
+     "small_components_lt24": 17
+    },
+    "h2": {
+     "halo_px": 1851,
+     "cracked_px": 6,
+     "components": [
+      1851
+     ],
+     "small_components_lt24": 0
+    },
+    "h3": {
+     "halo_px": 1573,
+     "cracked_px": 12,
+     "components": [
+      1573
+     ],
+     "small_components_lt24": 0
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0,
+     "components": [],
+     "small_components_lt24": 0
+    },
+    "ellipse": [
+     265.0,
+     48.5,
+     51.0,
+     23.5
+    ]
+   },
+   "core_glow_semi_px": 0,
+   "reconstruction_exact": true,
+   "cell": {
+    "alpha_px": 21936,
+    "bbox": [
+     93,
+     12,
+     238,
+     368
+    ],
+    "height": 356,
+    "feet_cx_bottom32": 128.17,
+    "components_4conn": [
+     21936
+    ],
+    "colours": 102,
+    "cleanup": {
+     "alpha_removed_px": 0,
+     "cluster_recoloured": 67,
+     "clusters": 67
+    },
+    "layer_cleanup": {
+     "skirt": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 26,
+      "clusters": 26
+     },
+     "body": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 51,
+      "clusters": 51
+     },
+     "scarf": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 14,
+      "clusters": 14
+     },
+     "halo_h0": {
+      "alpha_removed_px": 5,
+      "cluster_recoloured": 16,
+      "clusters": 16
+     },
+     "halo_h1": {
+      "alpha_removed_px": 5,
+      "cluster_recoloured": 16,
+      "clusters": 16
+     },
+     "halo_h2": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 17,
+      "clusters": 17
+     },
+     "halo_h3": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 16,
+      "clusters": 16
+     },
+     "halo_h4": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 0,
+      "clusters": 0
+     },
+     "core-glow": {
+      "alpha_removed_px": 0,
+      "cluster_recoloured": 0,
+      "clusters": 0
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "front registration height 600-728 + feet736 + centre256",
+   "result": "PASS",
+   "detail": "height 720 bbox [148, 16, 409, 736] feet_cx 256.03"
+  },
+  {
+   "check": "front cell registration height 300-364 + feet368 + centre128",
+   "result": "PASS",
+   "detail": "height 360 bbox [74, 8, 205, 368] feet_cx 127.91"
+  },
+  {
+   "check": "front halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24",
+   "result": "PASS",
+   "detail": "[2004, 2004, 1735, 1349, 0]"
+  },
+  {
+   "check": "front layer reconstruction exact (skirt>body>scarf>core>halo)",
+   "result": "PASS",
+   "detail": "{'skirt': 24684, 'body': 88724, 'scarf': 6687, 'halo_h0': 2004, 'halo_h1': 2004, 'halo_h2': 1735, 'halo_h3': 1349, 'halo_h4': 0, 'core-glow': 0}"
+  },
+  {
+   "check": "front scarf/skirt separate + underpaint present",
+   "result": "PASS",
+   "detail": "scarf 6687 skirt 24684 underpaint {'body': 10629, 'skirt': 8779}"
+  },
+  {
+   "check": "front master detached = halo only, no speckle components",
+   "result": "PASS",
+   "detail": "[103495]"
+  },
+  {
+   "check": "front cell no detached speckle components",
+   "result": "PASS",
+   "detail": "[26304]"
+  },
+  {
+   "check": "front bright purple <15%",
+   "result": "PASS",
+   "detail": "7.56%"
+  },
+  {
+   "check": "back registration height 600-728 + feet736 + centre256",
+   "result": "PASS",
+   "detail": "height 714 bbox [85, 22, 366, 736] feet_cx 255.97"
+  },
+  {
+   "check": "back cell registration height 300-364 + feet368 + centre128",
+   "result": "PASS",
+   "detail": "height 357 bbox [42, 11, 183, 368] feet_cx 127.93"
+  },
+  {
+   "check": "back halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24",
+   "result": "PASS",
+   "detail": "[2286, 2286, 2159, 1780, 0]"
+  },
+  {
+   "check": "back layer reconstruction exact (skirt>body>scarf>core>halo)",
+   "result": "PASS",
+   "detail": "{'skirt': 21302, 'body': 90447, 'scarf': 13636, 'halo_h0': 2286, 'halo_h1': 2286, 'halo_h2': 2159, 'halo_h3': 1780, 'halo_h4': 0, 'core-glow': 2036}"
+  },
+  {
+   "check": "back scarf/skirt separate + underpaint present",
+   "result": "PASS",
+   "detail": "scarf 13636 skirt 21302 underpaint {'body': 15607, 'skirt': 8717}"
+  },
+  {
+   "check": "back master detached = halo only, no speckle components",
+   "result": "PASS",
+   "detail": "[106594]"
+  },
+  {
+   "check": "back cell no detached speckle components",
+   "result": "PASS",
+   "detail": "[27068]"
+  },
+  {
+   "check": "back bright purple <15%",
+   "result": "PASS",
+   "detail": "12.69%"
+  },
+  {
+   "check": "side registration height 600-728 + feet736 + centre256",
+   "result": "PASS",
+   "detail": "height 712 bbox [186, 24, 476, 736] feet_cx 255.92"
+  },
+  {
+   "check": "side cell registration height 300-364 + feet368 + centre128",
+   "result": "PASS",
+   "detail": "height 356 bbox [93, 12, 238, 368] feet_cx 128.17"
+  },
+  {
+   "check": "side halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24",
+   "result": "PASS",
+   "detail": "[1937, 1937, 1851, 1573, 0]"
+  },
+  {
+   "check": "side layer reconstruction exact (skirt>body>scarf>core>halo)",
+   "result": "PASS",
+   "detail": "{'skirt': 24392, 'body': 69798, 'scarf': 10381, 'halo_h0': 1937, 'halo_h1': 1937, 'halo_h2': 1851, 'halo_h3': 1573, 'halo_h4': 0, 'core-glow': 0}"
+  },
+  {
+   "check": "side scarf/skirt separate + underpaint present",
+   "result": "PASS",
+   "detail": "scarf 10381 skirt 24392 underpaint {'body': 13699, 'skirt': 7983}"
+  },
+  {
+   "check": "side master detached = halo only, no speckle components",
+   "result": "PASS",
+   "detail": "[85727]"
+  },
+  {
+   "check": "side cell no detached speckle components",
+   "result": "PASS",
+   "detail": "[21936]"
+  },
+  {
+   "check": "side bright purple <15%",
+   "result": "PASS",
+   "detail": "13.58%"
+  },
+  {
+   "check": "core back only",
+   "result": "PASS",
+   "detail": "{'front': 0, 'back': 2036, 'side': 0}"
+  }
+ ],
+ "sprite_validator": {
+  "masters_elyra_final": {
+   "exit": 0,
+   "output": "PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_front_master_512x768.png\nPASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_back_master_512x768.png\nPASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_side_master_512x768.png\nVERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)\n"
+  },
+  "cells": {
+   "exit": 0,
+   "output": "PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_front_cell_256x384.png\nPASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_back_cell_256x384.png\nPASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_side_cell_256x384.png\nVERDICT PASS (3 files, tier=elyra, cell=256x384)\n"
+  }
+ }
+}

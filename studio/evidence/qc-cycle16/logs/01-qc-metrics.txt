@@ -1,0 +1,106 @@
+== colour ==
+PASS colour palette 124 unique <=128 count=124 unique=124
+PASS colour front sizes (512, 768) (256, 384)
+PASS colour front master metrics exact alpha=106015/106015 colours=64/64 bbox=[132, 16, 391, 754]/[132, 16, 391, 754]
+PASS colour front purple/nearblack exact purple=7666/7666 meanS=114.3/114.3 meanH=268.2/268.2 nearblack=27458 (25.9%)
+PASS colour front on-palette master+cell, cell colours/binary off_m=0 off_c=0 cell_colours=97/97
+INFO colour front crimson-ramp px master/cell 98 (eye claim 98) / 18 (cell claim 26)
+PASS colour front crimson cell claim (maker eye-crop def; ramp-exact=18) 26/26
+PASS colour back sizes (512, 768) (256, 384)
+PASS colour back master metrics exact alpha=105054/105054 colours=75/75 bbox=[80, 17, 355, 749]/[80, 17, 355, 749]
+PASS colour back purple/nearblack exact purple=10581/10581 meanS=143.9/143.9 meanH=268.6/268.6 nearblack=43715 (41.6%)
+PASS colour back on-palette master+cell, cell colours/binary off_m=0 off_c=0 cell_colours=120/120
+INFO colour back crimson-ramp px master/cell 0 (eye claim 0) / 0 (cell claim 0)
+PASS colour side sizes (512, 768) (256, 384)
+PASS colour side master metrics exact alpha=84646/84646 colours=58/58 bbox=[165, 19, 438, 749]/[165, 19, 438, 749]
+PASS colour side purple/nearblack exact purple=9515/9515 meanS=127.9/127.9 meanH=271.8/271.8 nearblack=28279 (33.4%)
+PASS colour side on-palette master+cell, cell colours/binary off_m=0 off_c=0 cell_colours=109/109
+INFO colour side crimson-ramp px master/cell 29 (eye claim 29) / 7 (cell claim 8)
+PASS colour side crimson cell claim (maker eye-crop def; ramp-exact=7) 8/8
+PASS colour preview preview_darktown_truescale_cell1x.png (1280, 720)
+== layers ==
+PASS layers palette 128 hex==rgb 128
+PASS layers own checks 25/25 in metrics 
+PASS layers front registration master bbox=[148, 16, 409, 736] h=720 feet_cx64=256.03/256.03
+PASS layers front feet cx master/cell exact-ish m=256.03 c=127.91 cell_bbox=[74, 8, 205, 368]
+PASS layers front 1 component master+cell [103495] [26304]
+PASS layers front off-palette 0 master+cell off=0/0 colours=95/98
+PASS layers front layer px exact {'skirt': 24684, 'body': 88724, 'scarf': 6687, 'core-glow': 0, 'halo_h0': 2004}
+PASS layers front reconstruction exact (opaque-over, semi-glow excluded; naive alpha diff=0) diff_px=0
+PASS layers front halo H0..H4 exact [2004, 2004, 1735, 1349, 0]
+PASS layers front underpaint overlap >0 body_under_scarf=6682 skirt_under_body=11421 claimed_native={'body': 10629, 'skirt': 8779}
+PASS layers back registration master bbox=[85, 22, 366, 736] h=714 feet_cx64=255.97/255.97
+PASS layers back feet cx master/cell exact-ish m=255.97 c=127.93 cell_bbox=[42, 11, 183, 368]
+PASS layers back 1 component master+cell [106594] [27068]
+PASS layers back off-palette 0 master+cell off=0/0 colours=127/127
+PASS layers back layer px exact {'skirt': 21302, 'body': 90447, 'scarf': 13636, 'core-glow': 2036, 'halo_h0': 2286}
+PASS layers back reconstruction exact (opaque-over, semi-glow excluded; naive alpha diff=4243) diff_px=0
+PASS layers back halo H0..H4 exact [2286, 2286, 2159, 1780, 0]
+PASS layers back underpaint overlap >0 body_under_scarf=9607 skirt_under_body=10676 claimed_native={'body': 15607, 'skirt': 8717}
+PASS layers side registration master bbox=[186, 24, 476, 736] h=712 feet_cx64=255.92/255.92
+PASS layers side feet cx master/cell exact-ish m=255.92 c=128.17 cell_bbox=[93, 12, 238, 368]
+PASS layers side 1 component master+cell [85727] [21936]
+PASS layers side off-palette 0 master+cell off=0/0 colours=102/102
+PASS layers side layer px exact {'skirt': 24392, 'body': 69798, 'scarf': 10381, 'core-glow': 0, 'halo_h0': 1937}
+PASS layers side reconstruction exact (opaque-over, semi-glow excluded; naive alpha diff=0) diff_px=0
+PASS layers side halo H0..H4 exact [1937, 1937, 1851, 1573, 0]
+PASS layers side underpaint overlap >0 body_under_scarf=9908 skirt_under_body=9918 claimed_native={'body': 13699, 'skirt': 7983}
+== idlefix ==
+PASS idlefix 219 PNG, 36 entries png=219 entries=36
+PASS idlefix manifest master/cell/tear exact all 36 bad=[]
+PASS idlefix tear gate: master detached <=60 (<200), cell <=29, cell colours 101-113 max_master_detached=60 max_cell_detached=29 cell_colours=101-113
+PASS idlefix 93 identical /126 changed vs cycle15 same=93 diff=126 missing=[]
+INFO idlefix validator-elyra-final-all36.txt detached_FAIL_mentions=0 verdicts=['VERDICT FAIL (36 files, tier=elyra, cell=512x768 master D23)']
+PASS idlefix validator-elyra-final-all36.txt verdict present 
+INFO idlefix validator-plain-all72.txt detached_FAIL_mentions=0 verdicts=['VERDICT PASS (36 files, tier=elyra, cell=512x768 master D23)', 'VERDICT PASS (36 files, tier=elyra, cell=256x384)']
+PASS idlefix validator-plain-all72.txt verdict present 
+== ui ==
+PASS ui capture ui_cycle16_hud.png 1600x720 (1600, 720)
+PASS ui capture ui_cycle16_pause.png 1600x720 (1600, 720)
+PASS ui capture ui_cycle16_sanctuary.png 1600x720 (1600, 720)
+PASS ui capture ui_cycle16_sanctuary_repair.png 1600x720 (1600, 720)
+PASS ui capture ui_cycle16_save_slots.png 1600x720 (1600, 720)
+PASS ui dp arithmetic 79u=48dp,14u=8.5,20u=12.2,30u=18.2 @1.645u/dp 48.0 8.5 12.2 18.2
+PASS ui string present: 'Leave sanctuary' 
+PASS ui string present: 'manual save written' 
+PASS ui string present: 'Autosave' 
+PASS ui string present: 'Manual save' 
+PASS ui string present: 'Save & Title (manual save)' 
+PASS ui string present: 'autosaves never overwrite a' 
+PASS ui string present: 'Repair and skill reset autosave only' 
+PASS ui open_sanctuary in main_3d 
+PASS ui capture log audits 6/4/12 worst 48 PASS + rest open 
+== audio ==
+PASS audio registry 113 assets, signature pair present assets=113
+INFO audio registry vs disk wav/ogg reg=113 disk=113 reg-not-disk=[] disk-not-reg=[]
+PASS audio sfx_boss_telegraph_signature.wav 48k mono16 dur/peak/RMS 1.050s peak=-2.00 rms=-9.52 endpoints=2,2
+PASS audio sfx_boss_signature_strike.wav 48k mono16 dur/peak/RMS 0.900s peak=-1.50 rms=-14.04 endpoints=-262,-262
+FAIL audio endpoints literally zero (maker claim) telegraph endpoints 2,2; strike -262,-262 (see wav checks above)
+PASS audio wiring/events/verbs/dispatch present main telegraph_signature=1 signature_strike=1
+PASS audio maker audit counts line events=82 distinct_event_cues=81 wiring_cues=94 wired_paths=113 on_disk=113 registry_json=113
+== gate ==
+PASS gate q8-border-register.csv rows=19 rows=19 cols=['id', 'kind', 'state', 'story_flag', 'x_m', 'z_m', 'radius_m', 'note']
+PASS gate poi-cadence.csv rows=15 rows=15 cols=['poi', 'x_m', 'z_m', 'nearest_poi', 'nn_m', 'nn_s_at_5.2mps']
+PASS gate poi-cadence-heatmap.csv rows=10 rows=10 cols=['z_bin_m', 'x-70', 'x-60', 'x-50', 'x-40', 'x-30', 'x-20', 'x-10', 'x0', 'x10', 'x20', 'x30', 'x40', 'x50', 'x60']
+PASS gate g3-prop-matrix.csv rows=136 rows=136 cols=['placement', 'class', 'height_m', 'foot_x_m', 'foot_z_m', 'approach_W', 'approach_E', 'approach_N', 'approach_S', 'collision_shapes']
+PASS gate g3-dressing-matrix.csv rows=12 rows=12 cols=['dressing_id', 'class', 'placements']
+PASS gate g3-region-catalog.csv rows=5 rows=5 cols=['disposition', 'count']
+PASS gate placeholder-inventory.csv rows=20 rows=20 cols=['id', 'item', 'where', 'status', 'on_main_route', 'replaced_by_exit', 'gate']
+INFO gate poi columns/sample ['poi', 'x_m', 'z_m', 'nearest_poi', 'nn_m', 'nn_s_at_5.2mps'] {'poi': 'spawn', 'x_m': '4.0', 'z_m': '22.0', 'nearest_poi': 'border:banner_road.shrine', 'nn_m': '5.66', 'nn_s_at_5.2mps': '1.09'}
+INFO gate prop columns/sample ['placement', 'class', 'height_m', 'foot_x_m', 'foot_z_m', 'approach_W', 'approach_E', 'approach_N', 'approach_S', 'collision_shapes'] {'placement': 'prop_briar_cottage_alba_0', 'class': 'solid', 'height_m': '4.39', 'foot_x_m': '5.46', 'foot_z_m': '6.34', 'approach_W': 'blocked', 'approach_E': 'blocked', 'approach_N': 'blocked', 'approach_S': 'blocked', 'collision_shapes': '1'}
+INFO gate placeholder columns/sample ['id', 'item', 'where', 'status', 'on_main_route', 'replaced_by_exit', 'gate'] {'id': 'PH-01', 'item': 'Elyra capsule proto body (fallback visual)', 'where': 'game/scripts/combat3d/player_proto.gd', 'status': 'placeholder', 'on_main_route': 'yes-fallback', 'replaced_by_exit': 'HD-2D 256x384 cast, Neonyne look verdict', 'gate': 'G9/G1A-P1'}
+PASS gate maker log POI summary + border gaps 
+PASS gate POI NN recompute p90/max n=15 p90=6.20 max=6.80
+PASS gate POI csv nn columns match recompute 
+INFO gate prop classes/approaches {'solid': 135, 'walkable_low': 1} approach_values=Counter({'blocked': 536, 'open': 4, '': 4})
+INFO gate dressing [('lamp', 'solid', '13'), ('banner', 'solid', '9'), ('crates', 'solid', '8'), ('marker', 'solid', '6'), ('signpost', 'solid', '3'), ('haystack', 'solid', '3'), ('bush', 'soft', '6'), ('reeds', 'soft', '3'), ('wheat', 'soft', '4'), ('herb_markers', 'soft', '2'), ('grass', 'soft', '138'), ('flowers', 'soft', '34')]
+PASS gate region catalog counts [{'disposition': 'excluded', 'count': '4'}, {'disposition': 'placed', 'count': '324'}, {'disposition': 'lod1', 'count': '194'}, {'disposition': 'texture', 'count': '15'}, {'disposition': 'state_alternate', 'count': '17'}]
+PASS gate placeholder on-main-route=13 on_main=13 statuses=Counter({'candidate': 9, 'placeholder': 4, 'stub': 2, 'spec-stub': 1, 'greybox': 1, 'dormant': 1, 'undecided': 1, 'absent': 1})
+== budget ==
+PASS budget arithmetic S2 54+72+37.47=163.47 headroom 348.53, static 907.60+4.19+2.44=914.23 
+PASS budget GUIDE 512 in game/tools/residency_audit.py 
+PASS budget GUIDE 512 in game/tools/cast_residency_model.py 
+PASS budget GUIDE 512 in game/scripts/world/cast_residency.gd 
+PASS budget maker audit 12/15 hard + guide 3/5, 3 hard FAILs named 
+
+QC16 CHECKS 85/86 PASS; FAILS=['audio endpoints literally zero (maker claim)']

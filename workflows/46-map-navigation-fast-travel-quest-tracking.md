@@ -446,7 +446,7 @@ Production rules:
 | **Purple** | Corruption, corrupted places/enemies `[Canon]` | Danger (danger is **RED**, PB-D5), quest objective, player pin, "magic" decoration |
 | **Red** | Danger/hostile telegraphs `[Canon PB-D5]` | Corruption, objective, decoration |
 | **Gold** | Tracked objective accent + UI trim only (16) | Currency on map, rarity, sanctuary |
-| **Blue / navy** | Allowed colour (PB-D4): water/terrain and Elyra's small glowing blue chest core where shown | Danger (RED, PB-D5), corruption, objective, sanctuary — blue is never a ban/violation |
+| **Blue / navy** | Allowed colour (PB-D4): water/terrain and Elyra's blue segmented spine core on the back (no chest core) where shown | Danger (RED, PB-D5), corruption, objective, sanctuary — blue is never a ban/violation |
 | Region palettes | Terrain/district identity (21 region sheets) | Marker semantics — a green icon must not mean "safe" by accident |
 
 Every icon also differs by **shape** (16 greyscale rule): sanctuary = filled white diamond in ring; objective = gold diamond outline; go-pin

@@ -1,0 +1,398 @@
+{
+  "status": "CANDIDATE pipeline proof only - look/palette/scarf PENDING Neonyne; not final, not integrated",
+  "locks": {
+    "D22": "blue spine core upper back 3 segments, no chest core, no ear units, purple inside lining only (no purple scarf authored), gold minimal, no centre panel",
+    "D23": "master 512x768 in 256x384 runtime cell",
+    "cycle14_crystals": "SUPERSEDED: crystals ditched for now, 0 floating crystals in idle; weapon-form implication OPEN, combat not redesigned"
+  },
+  "views": {
+    "front": {
+      "notes": {
+        "source": "~/workspace/imagine_media/media-generation-elyra-pixel-sprite-idle-pose-a-0-29f5ac97-812c-49ca-813c-b0ca8a9e6ea2.webp",
+        "source_sha256": "98d0fa30f42cdefd44df1b62f4a6c332077d2bdb116a33c668a0bcb440048f97",
+        "placement_dx_dy": [
+          -16,
+          42
+        ],
+        "scarf_withheld_px": 11270,
+        "scarf_underlay_inpainted_px": 742,
+        "scarf_exterior_removed_px": 10528,
+        "neck_underlay": "skin trapezoid, scarf still withheld/pending",
+        "ear_unit_px_removed": 1484,
+        "chest_disc_px_removed": 1863,
+        "crimson_eye_px": 195,
+        "centre_panel_px_cut": 5551,
+        "centre_gap_polygon": [
+          [
+            234,
+            395
+          ],
+          [
+            280,
+            395
+          ],
+          [
+            276,
+            520
+          ],
+          [
+            262,
+            592
+          ],
+          [
+            244,
+            520
+          ]
+        ],
+        "purple_lining_kept_px": 1081,
+        "purple_recoloured_px": 992,
+        "lining_zone_y_from": 500,
+        "boot_gold_extra_reduced_px": 482,
+        "gold_def_px_before_minimal": 2518,
+        "detached_fragment_px_removed": 358,
+        "body_components_kept": [
+          76651
+        ]
+      },
+      "master_composite": {
+        "label": "front master composite",
+        "size": [
+          512,
+          768
+        ],
+        "bbox": [
+          157,
+          58,
+          362,
+          737
+        ],
+        "feet_baseline_y": 737,
+        "opaque_px": 77971,
+        "semi_transparent_px": 0,
+        "opaque_colours": 39,
+        "purple_px": 770,
+        "purple_pct": 0.988,
+        "blue_px": 0,
+        "blue_components": 0,
+        "gold_px": 685,
+        "gold_pct": 0.879,
+        "white_px": 7789,
+        "red_px": 2888
+      },
+      "master_body": {
+        "label": "front master body",
+        "size": [
+          512,
+          768
+        ],
+        "bbox": [
+          157,
+          80,
+          362,
+          737
+        ],
+        "feet_baseline_y": 737,
+        "opaque_px": 76684,
+        "semi_transparent_px": 0,
+        "opaque_colours": 36,
+        "purple_px": 770,
+        "purple_pct": 1.004,
+        "blue_px": 0,
+        "blue_components": 0,
+        "gold_px": 273,
+        "gold_pct": 0.356,
+        "white_px": 7789,
+        "red_px": 2682
+      },
+      "runtime_composite": {
+        "label": "front runtime composite",
+        "size": [
+          256,
+          384
+        ],
+        "bbox": [
+          78,
+          29,
+          181,
+          368
+        ],
+        "feet_baseline_y": 368,
+        "opaque_px": 19873,
+        "semi_transparent_px": 0,
+        "opaque_colours": 38,
+        "purple_px": 157,
+        "purple_pct": 0.79,
+        "blue_px": 0,
+        "blue_components": 0,
+        "gold_px": 156,
+        "gold_pct": 0.785,
+        "white_px": 1825,
+        "red_px": 562
+      },
+      "runtime_body": {
+        "label": "front runtime body",
+        "size": [
+          256,
+          384
+        ],
+        "bbox": [
+          78,
+          40,
+          181,
+          368
+        ],
+        "feet_baseline_y": 368,
+        "opaque_px": 19521,
+        "semi_transparent_px": 0,
+        "opaque_colours": 35,
+        "purple_px": 157,
+        "purple_pct": 0.804,
+        "blue_px": 0,
+        "blue_components": 0,
+        "gold_px": 62,
+        "gold_pct": 0.318,
+        "white_px": 1826,
+        "red_px": 525
+      },
+      "idle_crystals": 0,
+      "composite_components_master": 1,
+      "composite_components_runtime": 1,
+      "files": {
+        "elyra_d22_front_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_front_body_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_front_halo_h0_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_front_scarf_withheld_mask_NOT_A_SPRITE.png": [
+          512,
+          768
+        ],
+        "elyra_d22_front_runtime_256x384.png": [
+          256,
+          384
+        ],
+        "elyra_d22_front_body_runtime_256x384.png": [
+          256,
+          384
+        ],
+        "elyra_d22_front_halo_h0_runtime_256x384.png": [
+          256,
+          384
+        ]
+      },
+      "conformance_checks": {
+        "master_512x768": true,
+        "runtime_256x384": true,
+        "feet_master_736_737_sole": true,
+        "feet_runtime_368": true,
+        "idle_crystals_zero": true,
+        "purple_under_15pct_master": true,
+        "purple_under_15pct_runtime": true,
+        "binary_alpha_master": true,
+        "binary_alpha_runtime": true,
+        "colours_le_64_master": true,
+        "colours_le_64_runtime": true,
+        "no_chest_core_blue_0_front_master": true,
+        "no_chest_core_blue_0_front_runtime": true
+      }
+    },
+    "back": {
+      "notes": {
+        "source": "~/workspace/imagine_media/media-generation-elyra-back-pixel-sprite-spine-0-d19e686e-9440-4774-a9a4-df5f23d88728.webp",
+        "source_sha256": "74e0d9050cb6ca5310f06917e1f38daa4fc58e6ee30edbddfd1a2fe21c80046e",
+        "placement_dx_dy": [
+          -15,
+          43
+        ],
+        "scarf_withheld_px": 10489,
+        "scarf_underlay_inpainted_px": 1574,
+        "scarf_exterior_removed_px": 8915,
+        "neck_underlay": "skin trapezoid, scarf still withheld/pending",
+        "ear_unit_px_removed": 0,
+        "back_ear_gold_speck_px_kept_as_hair": 58,
+        "source_blue_px_erased": 214,
+        "spine_core": {
+          "centre_x": 270,
+          "segment_centres_y": [
+            238,
+            272,
+            306
+          ],
+          "segment_size_master": [
+            20,
+            30
+          ],
+          "segments": 3,
+          "glow": "none (not in D22)"
+        },
+        "purple_lining_kept_px": 1871,
+        "purple_recoloured_px": 2223,
+        "lining_zone_y_from": 460,
+        "boot_gold_extra_reduced_px": 832,
+        "gold_def_px_before_minimal": 3957,
+        "detached_fragment_px_removed": 55,
+        "body_components_kept": [
+          76405,
+          755
+        ]
+      },
+      "master_composite": {
+        "label": "back master composite",
+        "size": [
+          512,
+          768
+        ],
+        "bbox": [
+          165,
+          60,
+          354,
+          737
+        ],
+        "feet_baseline_y": 737,
+        "opaque_px": 79044,
+        "semi_transparent_px": 0,
+        "opaque_colours": 41,
+        "purple_px": 895,
+        "purple_pct": 1.132,
+        "blue_px": 900,
+        "blue_components": 3,
+        "gold_px": 1492,
+        "gold_pct": 1.888,
+        "white_px": 8178,
+        "red_px": 3130
+      },
+      "master_body": {
+        "label": "back master body",
+        "size": [
+          512,
+          768
+        ],
+        "bbox": [
+          165,
+          82,
+          354,
+          737
+        ],
+        "feet_baseline_y": 737,
+        "opaque_px": 77161,
+        "semi_transparent_px": 0,
+        "opaque_colours": 38,
+        "purple_px": 895,
+        "purple_pct": 1.16,
+        "blue_px": 900,
+        "blue_components": 3,
+        "gold_px": 471,
+        "gold_pct": 0.61,
+        "white_px": 8040,
+        "red_px": 2706
+      },
+      "runtime_composite": {
+        "label": "back runtime composite",
+        "size": [
+          256,
+          384
+        ],
+        "bbox": [
+          82,
+          30,
+          177,
+          368
+        ],
+        "feet_baseline_y": 368,
+        "opaque_px": 20008,
+        "semi_transparent_px": 0,
+        "opaque_colours": 41,
+        "purple_px": 190,
+        "purple_pct": 0.95,
+        "blue_px": 232,
+        "blue_components": 3,
+        "gold_px": 358,
+        "gold_pct": 1.789,
+        "white_px": 1867,
+        "red_px": 699
+      },
+      "runtime_body": {
+        "label": "back runtime body",
+        "size": [
+          256,
+          384
+        ],
+        "bbox": [
+          82,
+          41,
+          177,
+          368
+        ],
+        "feet_baseline_y": 368,
+        "opaque_px": 19533,
+        "semi_transparent_px": 0,
+        "opaque_colours": 38,
+        "purple_px": 190,
+        "purple_pct": 0.973,
+        "blue_px": 232,
+        "blue_components": 3,
+        "gold_px": 104,
+        "gold_pct": 0.532,
+        "white_px": 1876,
+        "red_px": 590
+      },
+      "idle_crystals": 0,
+      "composite_components_master": 1,
+      "composite_components_runtime": 1,
+      "files": {
+        "elyra_d22_back_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_back_body_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_back_halo_h0_master_512x768.png": [
+          512,
+          768
+        ],
+        "elyra_d22_back_scarf_withheld_mask_NOT_A_SPRITE.png": [
+          512,
+          768
+        ],
+        "elyra_d22_back_runtime_256x384.png": [
+          256,
+          384
+        ],
+        "elyra_d22_back_body_runtime_256x384.png": [
+          256,
+          384
+        ],
+        "elyra_d22_back_halo_h0_runtime_256x384.png": [
+          256,
+          384
+        ]
+      },
+      "conformance_checks": {
+        "master_512x768": true,
+        "runtime_256x384": true,
+        "feet_master_736_737_sole": true,
+        "feet_runtime_368": true,
+        "idle_crystals_zero": true,
+        "purple_under_15pct_master": true,
+        "purple_under_15pct_runtime": true,
+        "binary_alpha_master": true,
+        "binary_alpha_runtime": true,
+        "colours_le_64_master": true,
+        "colours_le_64_runtime": true,
+        "spine_core_3_blue_components_master": true,
+        "spine_core_3_blue_components_runtime": true
+      }
+    }
+  },
+  "pixel_snapper": "BANNED - not used",
+  "unfaker": "downscale --scale 2.29 -m dominant --no-elastic; quantize to placeholder palette (palette pending)"
+}

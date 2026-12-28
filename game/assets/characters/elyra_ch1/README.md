@@ -2,7 +2,12 @@
 
 Playbooks used: 05-rig-animation, 25-animation-combat-feel (via find_playbook.py).
 Identity from approved elyra-8dir rig layers: white bob, red eyes, broken gold halo,
-purple scarf/lining, black armour dress, tattered cloak, skin hands, no blue.
+purple scarf/lining, tattered cloak, no blue. Identity target updated
+2026-12-28 (LEDGER D15): fighting outfit variant C direction — combat gown,
+high-slit layered skirt, thigh boots, light armour, less arm armour; black
+cloth gloves with gold trim kept (replaces skin-hands lock); white crystals,
+never purple. This candidate set predates that lock; not final. Earlier pixel
+sprite candidate rejected; new candidate reference only, not integrated.
 No 3D MC. Not integrated into town/quest scenes (disjoint folders only).
 
 ## Contents

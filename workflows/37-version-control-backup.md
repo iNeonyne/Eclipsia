@@ -581,6 +581,32 @@ Each mirror is a publish/send action.
 - [ ] **[Gate] Neonyne explicit approval for this push** (+ tag,
       release, APK upload separately approved if any).
 
+### 12.2.1 Asset SHA-256 manifest — text only, zero assets (mr-mak adoption, 2026-12-28)
+
+- **Zero-assets rule:** no 2D/3D asset file is included in any
+  commit/push without Neonyne's explicit approval for those assets
+  (cf. 74 §0.1 asset-scope conflict). What travels instead is a
+  **text manifest**: one sorted line per local asset,
+  `<sha256>  <repo-relative path>  <size-bytes>`, at
+  `studio/evidence/<milestone-or-push-id>/asset-sha256-manifest.txt`.
+  The manifest proves exactly which asset bytes exist locally without
+  uploading them; it is text and may be committed/pushed with the
+  approved non-asset change.
+- **Verify pre-push (every approved push/mirror, incl. 74 §0.1):**
+  regenerate or re-check the manifest (`sha256sum -c` against the
+  local tree) and audit the staged/push file list for asset files.
+  Missing/changed asset, stale manifest, or any unapproved asset in
+  the push set = FAIL: stop, do not push, report. Independent QC
+  verifies (makers never self-QC, §0.10); result + manifest path go
+  in the mirror log (§12.3 step 5). Handoffs reference assets by this
+  manifest (39 §7.1), never by embedding them.
+- **Portable skills are text, not assets:** extracted skills follow
+  `129-studio-knowledge-handoffs-portable-skills.md` (pointer only
+  here) and version like docs; the zero-assets rule does not block
+  them, and they never carry asset payloads.
+- Gate: NOT RUN until a manifest is generated, `sha256sum -c`
+  verified, and zero-asset push-set audit recorded for a real push.
+
 ### 12.3 Mirror workflow (after approval)
 
 1. Confirm remote is exactly `iNeonyne/Eclipsia`; confirm branch/tag.

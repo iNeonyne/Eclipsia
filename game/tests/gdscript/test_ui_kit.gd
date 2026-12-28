@@ -1,5 +1,5 @@
 extends AutoworkTest
-## Navy/gold UI-kit integration: HUD/journal/dialogue surfaces are
+## Ink/gold UI-kit integration (D14; panel filename legacy): HUD/journal/dialogue surfaces are
 ## kit textures (no plain flat plate), parchment takes ink text,
 ## and top-right controls never overlap the HUD plate.
 ## Kit is CANDIDATE (independent QC pending); device proof NOT RUN.
@@ -15,7 +15,7 @@ func test_kit_panel_styles_are_textures_with_manifest_margins() -> void:
 		assert_true(ResourceLoader.exists(box.texture.resource_path),
 			box.texture.resource_path)
 		assert_eq(box.texture_margin_left, 28.0, String(kind))
-	# Unknown kinds fall back to navy, never an unstyled plate.
+	# Unknown kinds fall back to ink panel (legacy filename), never unstyled.
 	assert_eq(UiKit.panel_style(&"bogus").texture.resource_path,
 		"res://assets/ui/panels/panel_navy.png")
 	assert_eq(UiKit.panel_style(&"journal").texture.resource_path,

@@ -1,5 +1,7 @@
 # Elyra — 16-direction candidate set (NOT final)
 
+> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
+
 Status: **candidate, pending independent QC + playtest/device proof. Not final.**
 Identity C hood-off locked from the approved reference + 16-dir test sheet
 (`33710e3c`): short white bob, red eyes/gems, thin gold halo, round gold ear

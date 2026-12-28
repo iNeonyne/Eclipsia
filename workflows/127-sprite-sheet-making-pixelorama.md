@@ -4,7 +4,9 @@
 > Owner: sprite-sheet making route — Pixelorama authoring (frames/tags/layers), sheet export, slicing, spritepacker atlas handoff. Contract = 121, cleanup = 120, timing/rig = 05, import/budgets = 41; those win on conflict. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = role 05; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
 
 ## 0. Verdict
 
@@ -39,7 +41,7 @@ atlas bleed by construction (120 §12). Always re-pack.
   authored directly in Pixelorama at final cell size. Raw
   generation is never the shipped sprite (120 §1) — importing a
   raw generation into a `.pxo` does not clean it.
-- **Track A (Elyra/NPC/portrait/shard detail):** Pixelorama is
+- **Track A (Elyra/NPC/android-flat softened portrait/dual-dagger detail):** Pixelorama is
   the frame/layer/tag organiser and 1× hand-fix surface. No grid
   snapping, no hard palette lock, no posterising detailed art
   into chunky pixels because the editor is a pixel editor
@@ -58,22 +60,24 @@ atlas bleed by construction (120 §12). Always re-pack.
 
 ## 2. Project setup — canvas is the contract cell
 
-- Canvas = exact 121 tier cell, never "about right":
-  Elyra/NPC/enemy/elite **256×384**, small enemy 192×288, boss
-  384×512 (512×640 huge-boss exception), shard 64×96. Feet
+- Canvas = exact 121 tier cell, never "about right": Elyra
+  **512×768 master → 256×384 cell** (master canvas 512×768, shipped/
+  sliced frames exact 256×384, **no borders** in either), NPC/enemy/
+  elite **256×384**, small enemy 192×288, boss 384×512 (512×640
+  huge-boss exception), dagger 64×96 `[Proposal]`. Feet
   origin (128, 368) on the 256×384 cell — sole line y=368 ±4 px,
   feet centre x=128 ±16 px design (121 §1); other tiers scale
   the pivot rule by cell height (121 §8).
-- Author at 1× final size. Integer-multiple authoring with
-  nearest downscale is a Track B texture habit; for Track A cast
-  it invents/destroys detail — if a source arrives larger, 120
-  registration (landmark grid, not per-frame bbox) decides the
-  scale before Pixelorama assembly.
+- Author Elyra at the **512×768 master**, register/downscale to the
+  **256×384 cell** by the 120 route (landmark grid, not per-frame
+  bbox; no chunky nearest-neighbour posterising of Track A detail).
+  Other tiers author at their final cell unless their ticket records
+  a master. Export/slicing must land exact cell size (§5–§6).
 - Project palette = the batch palette/ramp set from 30/04,
   identical for every frame/direction (120 §7.2 — per-frame
   palettes make colours crawl). Record palette file + hash in
-  the manifest. Blue/navy allowed (PB-D4; Elyra's chest core
-  glows blue); reserved colours per 120 §7.5.
+  the manifest. **Normal palette**, blue/navy allowed (Elyra: no ear
+  units, no chest core, blue segmented spine core (back, 8 orbs as drawn) back only, purple scarf + inside lining (<15%), gloves kept); reserved colours per 120 §7.5.
 - Guides: pivot cross, sole line, head-height line as a guide
   layer while authoring. Guides are **deleted or hidden in the
   export copy** and the exported sheet is pixel-checked for
@@ -97,7 +101,7 @@ parts, 121 §4/§8).
   fallback. Tag names are the slicing key (§5), so a renamed or
   overlapping tag is a defect, not a preference.
 - **Layers** (top → bottom), same stack every frame:
-  1. `overlay_asym` — unmirrored authored asymmetries (scarf
+  1. `overlay_asym` — unmirrored authored asymmetries (lining
      side, parting, weapon hand, damage side) composited over
      mirrored bodies (121 §2 mirror mechanism).
   2. `body` — the cast sprite itself. Mirroring flips this
@@ -106,11 +110,13 @@ parts, 121 §4/§8).
      default is a separate blended layer in-engine (121 §5/§6),
      never baked into `body`.
   4. `guide` — authoring only, excluded from export (§2).
-- **Shards never enter the body `.pxo`:** 12 white shards are
-  separate sprites with their own pivots/anchors (PB-D2,
-  121 §5, forms = 70). A shard-shaped layer in a body file is a
-  FAIL at review, however convenient for preview; preview with
-  a reference image, export without it.
+- **Floating crystals/daggers never enter the body `.pxo`:**
+  **no floating crystals** in idle; **short dual crystal daggers**
+  are separate combat-layer sprites with own pivots/anchors
+  (121 §5, production = 123). A crystal/dagger layer in a body file
+  is a FAIL at review, however convenient for preview; preview with
+  a reference image, export without it. PB 12-shard layers are the
+  paused/spec-ready side, not sheet content.
 - **DMG overlays** (Elyra DMG1–DMG3, 121 §4) are their own
   part files/`.pxo` set grouped by stage/part in the manifest
   (10/28/33 parts), composited unmirrored over DMG0 base frames
@@ -139,7 +145,7 @@ decides art):
   direction identical every direction; back view (`n`) still
   names the character; mirrored pairs checked against the
   asymmetry log (120 §6.2).
-- Identity checklist per direction (120 §6.1 for Elyra; tier
+- Identity checklist per direction (120 §6.1 for Elyra: no ear units/chest core, spine back only, purple scarf + inside lining (<15%), gloves kept, no floating crystals, no borders; tier
   equivalent for NPC/enemy) at 100% **and** phone gameplay size
   — detail that only reads zoomed does not read.
 - Hand-fix budget is a rejection signal (120 §5 step 7/§11):
@@ -175,7 +181,7 @@ $PX --headless --quit -- elyra_walk.pxo --spritesheet --json --output sheet/elyr
   ```text
   <character>_<clip>_<dir>_<frame>.png   elyra_walk_se_03.png
   npc_<name>_<clip>_<dir>_<frame>.png    npc_maren_walk_n_02.png
-  crystal_<form>_<index>.png             crystal_idle_07.png  (01–12)
+  elyra_dagger_<l|r>_<state>_<frame>.png  elyra_dagger_l_attack_01.png
   ```
 
   Directions exactly `s se e ne n nw w sw`; frames zero-padded
@@ -192,15 +198,16 @@ $PX --headless --quit -- elyra_walk.pxo --spritesheet --json --output sheet/elyr
 
 ```sh
 python3 tools/studio/sprite_validator.py --tier elyra --json cleaned/   # repo root; 121 §9
-python3 tools/studio/sprite_validator.py --tier shard --expect-shards 12 cleaned/
+# dagger/idle-0 validator target spec: 121 §9 check 6 (legacy --expect-shards 12 is stale, must not gate)
 ```
 
 - Batch handoff runs **without** `--no-directions` (that flag is
   single-file/partial checks only, 121 §9 check 5). FAIL blocks
   packing; WARN = fix or recorded waiver (58 evidence).
-- Known validator caveats, do not mis-cite: the old navy/blue
-  FAIL is superseded by PB-D4 (blue core will false-FAIL until
-  the studio update lands), and DMG overlay grouping is **not
+- Known validator caveats, do not mis-cite: any navy/blue FAIL is
+  stale (blue/navy allowed, normal palette; blue spine core back only
+  may false-FAIL until the studio update lands), legacy shard-count
+  checks must not require 12, and DMG overlay grouping is **not
   yet implemented** — overlay parts currently FAIL cell/direction
   checks and DMG4 files are not FAILed (121 §9 check 5 status).
   Until then DMG counts (10/28/33, zero DMG4 files) are a
@@ -242,16 +249,18 @@ python3 tools/studio/sprite_validator.py --tier shard --expect-shards 12 cleaned
   settings (lossless, sampling/mipmaps, alpha-scissor body,
   `Fix Alpha Border` state) are 41/01's — sheet-making records
   what it produced, it does not choose import policy.
-- Residency is not atlas count (121 §7): per-state-group
-  load/evict proof against 41/113 ceilings is owed before
-  production counts lock; a packed atlas is not a perf PASS.
+- **Residency adoption EXECUTED cycle 18 (audit FAIL/G6 NOT PASS, CURRENT)**, and residency is not atlas count
+  (121 §7): per-state-group load/evict proof against 41/113 budgets
+  is owed before production counts lock (NOT RUN); a packed atlas is
+  not a perf PASS. 12 GB is an optimize target, no hard cap (124) —
+  sheet-making records bytes, it does not hard-fail on 12 GB.
 
 ## 8. Failure modes
 
 | Failure | Tell | Fix / owner |
 |---|---|---|
 | Direction swap | walk cycles sideways in-engine, validator green | tag/frame order broke §3 convention; re-export, fix tag map; manifest diff |
-| Baked guide/shard | baseline line or crystals in body PNGs | guide excluded + pixel-check (§2/§5); shards separate (121 §5) |
+| Baked guide/border/crystal | baseline line, border/frame, or floating crystals/daggers in body PNGs | guide excluded + pixel-check (§2/§5); no borders; daggers separate combat layer, idle 0 (121 §5) |
 | Posterised heroine | banded skin/hair after "pixel cleanup" | Track A forced through pixel habits; soft lock, reject batch (120 §12) |
 | Copy-not-mirror | identical bytes across direction tokens | mirror body layer only + unmirrored overlay, or author it (121 §2) |
 | Atlas bleed | neighbour colour at cell edge in-engine | shipped the authoring sheet, or padding/dilation skipped (§0/§7) |
@@ -276,7 +285,7 @@ art-QC gate (PB-D14). Chapter 1 / Gate 1A status unchanged.
   verdict. Owner: role 05. NOT RUN.
 - SS3 Scale proof: a full state group (e.g. Elyra idle+walk,
   80 frames → 3 atlases at 121 §7 pitch) packed and residency
-  checked against 41/113 ceilings; slicing/validation scripts
+  checked against 41/113 budgets; slicing/validation scripts
   independently code-QC'd (maker ≠ checker). Owner: role 05
   + 41. NOT RUN.
 

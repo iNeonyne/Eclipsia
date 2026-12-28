@@ -1,0 +1,1927 @@
+{
+ "millow_ford": {
+  "millow_repairer": {
+   "frames": 80,
+   "semi_frac_before": [
+    0.137,
+    0.24
+   ],
+   "semi_frac_after": [
+    0.0,
+    0.0
+   ],
+   "bbox_bottom_after": [
+    368
+   ],
+   "opaque_frac_after": [
+    0.1833,
+    0.3107
+   ],
+   "atlas_px": [
+    2048,
+    3840
+   ],
+   "anims": 16
+  },
+  "ford_trader": {
+   "frames": 80,
+   "semi_frac_before": [
+    0.1022,
+    0.1783
+   ],
+   "semi_frac_after": [
+    0.0,
+    0.0
+   ],
+   "bbox_bottom_after": [
+    368
+   ],
+   "opaque_frac_after": [
+    0.284,
+    0.4848
+   ],
+   "atlas_px": [
+    2048,
+    3840
+   ],
+   "anims": 16
+  }
+ },
+ "enemy_death": {
+  "remnant_soldier": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
+   "contract_ok": true
+  },
+  "husk_runner": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
+   "contract_ok": true
+  },
+  "grave_mite": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
+   "contract_ok": true
+  },
+  "banner_warden": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 1.0,
+     "opaque_frac_min": 0.0,
+     "bbox_bottom": [
+      380
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 1.0,
+    "hurt": 1.0,
+    "death": 1.0
+   },
+   "contract_ok": true
+  },
+  "pool_acolyte": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9711,
+     "opaque_frac_min": 0.1287,
+     "bbox_bottom": [
+      367,
+      368
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9807,
+     "opaque_frac_min": 0.1187,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9877,
+     "opaque_frac_min": 0.0857,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9983,
+     "opaque_frac_min": 0.1096,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9978,
+     "opaque_frac_min": 0.1254,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9983,
+     "opaque_frac_min": 0.1093,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9872,
+     "opaque_frac_min": 0.0856,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9811,
+     "opaque_frac_min": 0.1188,
+     "bbox_bottom": [
+      368
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9984,
+    "hurt": 0.995,
+    "death": 0.9983
+   },
+   "contract_ok": true
+  },
+  "standard_remnant": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9508,
+     "opaque_frac_min": 0.1192,
+     "bbox_bottom": [
+      367,
+      368
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9726,
+     "opaque_frac_min": 0.1094,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9732,
+     "opaque_frac_min": 0.0785,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.995,
+     "opaque_frac_min": 0.1004,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9974,
+     "opaque_frac_min": 0.1155,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.995,
+     "opaque_frac_min": 0.1005,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9733,
+     "opaque_frac_min": 0.0784,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9729,
+     "opaque_frac_min": 0.1093,
+     "bbox_bottom": [
+      368
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9967,
+    "hurt": 0.9899,
+    "death": 0.9974
+   },
+   "contract_ok": true
+  },
+  "battlefield_brute": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9704,
+     "opaque_frac_min": 0.1777,
+     "bbox_bottom": [
+      367,
+      368
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9784,
+     "opaque_frac_min": 0.1641,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.979,
+     "opaque_frac_min": 0.1174,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9978,
+     "opaque_frac_min": 0.151,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9978,
+     "opaque_frac_min": 0.1715,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9978,
+     "opaque_frac_min": 0.1509,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9792,
+     "opaque_frac_min": 0.1177,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9786,
+     "opaque_frac_min": 0.1635,
+     "bbox_bottom": [
+      368
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.9981,
+    "hurt": 0.9929,
+    "death": 0.9978
+   },
+   "contract_ok": true
+  },
+  "corrupted_remnant_boss": {
+   "core_anims": 40,
+   "states_x_dirs": {
+    "idle": 8,
+    "walk": 8,
+    "attack": 8,
+    "hurt": 8,
+    "death": 8
+   },
+   "death": {
+    "s": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9777,
+     "opaque_frac_min": 0.1589,
+     "bbox_bottom": [
+      367,
+      368
+     ]
+    },
+    "se": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9851,
+     "opaque_frac_min": 0.1473,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "e": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9906,
+     "opaque_frac_min": 0.106,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "ne": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9989,
+     "opaque_frac_min": 0.1358,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "n": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9994,
+     "opaque_frac_min": 0.1541,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "nw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9989,
+     "opaque_frac_min": 0.1355,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "w": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9906,
+     "opaque_frac_min": 0.1059,
+     "bbox_bottom": [
+      368
+     ]
+    },
+    "sw": {
+     "frames": 5,
+     "loop": false,
+     "speed": 7.0,
+     "durations": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      2.0
+     ],
+     "semi_frac_max": 0.9851,
+     "opaque_frac_min": 0.1473,
+     "bbox_bottom": [
+      368
+     ]
+    }
+   },
+   "manifest_death": {
+    "frames": 5,
+    "speed_fps": 7.0,
+    "durations": [
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   "split_death_anims": [
+    "death_e",
+    "death_n",
+    "death_ne",
+    "death_nw",
+    "death_s",
+    "death_se",
+    "death_sw",
+    "death_w"
+   ],
+   "atlas_state_semi_max": {
+    "idle": 1.0,
+    "walk": 1.0,
+    "attack": 0.999,
+    "hurt": 0.9965,
+    "death": 0.9994
+   },
+   "contract_ok": true
+  }
+ },
+ "npc_gaps": {
+  "alba": {
+   "path": "res://assets/characters/cast_ch1/alba_cast8dir_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "talk_e",
+    "talk_n",
+    "talk_ne",
+    "talk_nw",
+    "talk_s",
+    "talk_se",
+    "talk_sw",
+    "talk_w"
+   ],
+   "walk_dirs": [],
+   "talk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "nw",
+    "s",
+    "se",
+    "sw",
+    "w"
+   ]
+  },
+  "ford_trader": {
+   "path": "res://assets/characters/cast_ch1/ford_trader_cast8dir_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "talk_e",
+    "talk_n",
+    "talk_ne",
+    "talk_nw",
+    "talk_s",
+    "talk_se",
+    "talk_sw",
+    "talk_w"
+   ],
+   "walk_dirs": [],
+   "talk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "nw",
+    "s",
+    "se",
+    "sw",
+    "w"
+   ]
+  },
+  "guard_captain": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_guard_captain_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "innkeeper": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_innkeeper_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "maren": {
+   "path": "res://assets/characters/cast_ch1/maren_cast8dir_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "talk_e",
+    "talk_n",
+    "talk_ne",
+    "talk_nw",
+    "talk_s",
+    "talk_se",
+    "talk_sw",
+    "talk_w"
+   ],
+   "walk_dirs": [],
+   "talk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "nw",
+    "s",
+    "se",
+    "sw",
+    "w"
+   ]
+  },
+  "messenger_boy": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_messenger_boy_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "millow_repairer": {
+   "path": "res://assets/characters/cast_ch1/millow_repairer_cast8dir_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "talk_e",
+    "talk_n",
+    "talk_ne",
+    "talk_nw",
+    "talk_s",
+    "talk_se",
+    "talk_sw",
+    "talk_w"
+   ],
+   "walk_dirs": [],
+   "talk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "nw",
+    "s",
+    "se",
+    "sw",
+    "w"
+   ]
+  },
+  "nia": {
+   "path": "res://assets/characters/cast_ch1/nia_cast8dir_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "talk_e",
+    "talk_n",
+    "talk_ne",
+    "talk_nw",
+    "talk_s",
+    "talk_se",
+    "talk_sw",
+    "talk_w"
+   ],
+   "walk_dirs": [],
+   "talk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "nw",
+    "s",
+    "se",
+    "sw",
+    "w"
+   ]
+  },
+  "scout_cartographer": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_scout_cartographer_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "shrine_keeper": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_shrine_keeper_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "smith": {
+   "path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_smith_spriteframes.tres",
+   "kit_fallback": false,
+   "tres_exists": true,
+   "anims": [
+    "dir_e",
+    "dir_n",
+    "dir_ne",
+    "dir_nw",
+    "dir_s",
+    "dir_se",
+    "dir_sw",
+    "dir_w",
+    "idle",
+    "idle_e",
+    "idle_n",
+    "idle_ne",
+    "idle_nw",
+    "idle_s",
+    "idle_se",
+    "idle_sw",
+    "idle_w",
+    "portrait",
+    "portrait_talk",
+    "talk",
+    "walk_e",
+    "walk_n",
+    "walk_ne",
+    "walk_s",
+    "walk_se"
+   ],
+   "walk_dirs": [
+    "e",
+    "n",
+    "ne",
+    "s",
+    "se"
+   ],
+   "talk_dirs": []
+  },
+  "villager_child": {
+   "path": "",
+   "kit_fallback": true
+  },
+  "villager_man": {
+   "path": "",
+   "kit_fallback": true
+  },
+  "villager_woman": {
+   "path": "",
+   "kit_fallback": true
+  }
+ },
+ "enemy_gaps": {
+  "boss_phases_anims": [
+   "attack_p2",
+   "attack_p3",
+   "death_p2",
+   "death_p3",
+   "hurt_p2",
+   "hurt_p3",
+   "idle_p2",
+   "idle_p3",
+   "walk_p2",
+   "walk_p3"
+  ],
+  "boss_phases_directional": false,
+  "damage_overlay_files": [],
+  "manifest_kinds": {
+   "nia": "cast",
+   "maren": "cast",
+   "alba": "cast",
+   "remnant_soldier": "enemy",
+   "husk_runner": "enemy",
+   "grave_mite": "enemy",
+   "banner_warden": "enemy",
+   "pool_acolyte": "enemy",
+   "standard_remnant": "enemy",
+   "battlefield_brute": "enemy",
+   "corrupted_remnant_boss": "enemy",
+   "millow_repairer": "cast",
+   "ford_trader": "cast"
+  }
+ }
+}

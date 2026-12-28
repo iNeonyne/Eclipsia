@@ -20,11 +20,10 @@ author's cycle — not in a player's save.
 - Canon locks as lint [Canon]: colour-law tags, plaza
   corruption ban, reveal timing (no creator/entity leak
   before finale), Nia/Maren locked beats — violations fail.
-  Identity-conflict items (LEDGER D24/D25 vs PB-D2/PB-D4,
-  reconciliation 123-Q1) are flagged/routed, never hard-coded
-  as lint locks for either side until reconciliation rules;
-  lint must not settle identity (white crystals / RED
-  telegraphs stand on both sides and still fail violations).
+  Identity locks (LEDGER D24–D26, BOUNDARIES PB-D2/D4/D5,
+  reconciled cycle 19) lint as decided: idle crystal count 0,
+  no ear units, no chest/side core (spine core back-only),
+  purple scarf + inside lining (<15%) only on Elyra.
 - Errors are agent-fixable: file, ID, field, expected, found,
   suggested fix (56); lint runs headless in CI (57) and
   pre-integrator, same command both places.
@@ -82,13 +81,13 @@ is itself a defect. Purple-crystal and RED-telegraph violations
 are rejected (§4); white crystals and RED telegraphs stand on
 both sides of the identity conflict and keep failing violations.
 
-### 5.4 Identity-conflict routing (CL2, not a lint lock)
-Content touching the LEDGER D24/D25 vs PB-D2/PB-D4 conflict
-(crystal count, ear units, chest vs spine core) is flagged and
-routed to reconciliation 123-Q1. Lint must not hard-code either
-side as a lock before that ruling (§1): a lint rule that fails
-content for following one side has silently settled identity,
-which is not 114's call.
+### 5.4 Identity locks (CL2)
+Content touching Elyra identity lints against the decided locks
+(D24–D26 / PB-D2/D4/D5): idle floating crystals = 0, ear units
+absent, chest/side core absent, spine core back-only, Dual
+daggers combat-only, Sword/Scythe paused. Lint encodes the
+owner files (BOUNDARIES/121) by reference — it never invents a
+local identity variant.
 
 ### 5.5 Schema change with a golden save (CL3)
 Add/rename a required field in a schema, then lint the golden
@@ -106,7 +105,7 @@ run is CL3 NOT RUN, however small the schema change looks.
 | Reward/item ID unresolved at runtime | Quest completes, reward missing | 71/101 IDs not part of reference integrity | CL1 |
 | Dead flags accumulate | Flag registry grows, nobody knows what is live | Written-no-reader not reported, or report ignored without record | CL1 |
 | Canon rule over-rejects | Allowed blue/navy (PB-D4) content fails lint | Colour-law rule written broader than the lock | CL2 |
-| Lint settles identity | Content fails for following one side of D24/D25 vs PB-D2/PB-D4 | Identity hard-coded before 123-Q1 reconciliation (§5.4) | CL2 |
+| Lint invents identity | Content fails/passes against a local identity variant | Lint hard-codes identity instead of referencing BOUNDARIES/121 (§5.4) | CL2 |
 | Error not agent-fixable | Author cannot locate/fix from the message | Missing file/ID/field/expected/found/suggested-fix (§1) | CL1 |
 | Local/CI command drift | Passes locally, fails (or worse, passes) in CI | Two lint invocations instead of one command both places (57) | CL3 |
 | Migration skipped | Golden save breaks after schema change | Schema shipped without migration or golden-save run (20) | CL3 |
@@ -123,8 +122,8 @@ CL1 schemas + references: <schemas covered per content type;
   failing output, restored clean output — both attached>
   Dead-flag report: <flags reported and disposition>
 CL2 canon locks: <seeded violations per class and lint result;
-  allowed blue/navy clean check; identity-conflict items routed
-  to 123-Q1, none hard-locked>
+  allowed blue/navy clean check; identity locks D24–D26 checked
+  by reference to BOUNDARIES/121>
 CL3 CI + saves: <CI run reference for the same command;
   golden saves linted <list/source 20>; migration present or N/A
   with reason>

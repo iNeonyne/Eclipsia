@@ -1,0 +1,49 @@
+PASS millow_repairer cast8dir_atlas.png byte-identical to candidate
+PASS millow_repairer cast8dir_spriteframes.tres byte-identical to candidate
+PASS millow_repairer cast8dir 16 anims idle/talk x8
+PASS millow_repairer split idle 8 anims
+PASS millow_repairer split idle cells pixel-identical to candidate frames
+PASS millow_repairer split talk 8 anims
+PASS millow_repairer split talk cells pixel-identical to candidate frames
+PASS ford_trader cast8dir_atlas.png byte-identical to candidate
+PASS ford_trader cast8dir_spriteframes.tres byte-identical to candidate
+PASS ford_trader cast8dir 16 anims idle/talk x8
+PASS ford_trader split idle 8 anims
+PASS ford_trader split idle cells pixel-identical to candidate frames
+PASS ford_trader split talk 8 anims
+PASS ford_trader split talk cells pixel-identical to candidate frames
+PASS pool_acolyte core8dir 40 anims 5-state x8
+PASS pool_acolyte core atlas 4096x4608 (4096, 4608)
+PASS pool_acolyte split attack 8 anims (death x8)
+PASS pool_acolyte split attack cells pixel-identical to fixed frames
+PASS pool_acolyte split hurt 8 anims (death x8)
+PASS pool_acolyte split hurt cells pixel-identical to fixed frames
+PASS pool_acolyte split death 8 anims (death x8)
+PASS pool_acolyte split death cells pixel-identical to fixed frames
+PASS standard_remnant core8dir 40 anims 5-state x8
+PASS standard_remnant core atlas 4096x4608 (4096, 4608)
+PASS standard_remnant split attack 8 anims (death x8)
+PASS standard_remnant split attack cells pixel-identical to fixed frames
+PASS standard_remnant split hurt 8 anims (death x8)
+PASS standard_remnant split hurt cells pixel-identical to fixed frames
+PASS standard_remnant split death 8 anims (death x8)
+PASS standard_remnant split death cells pixel-identical to fixed frames
+PASS battlefield_brute core8dir 40 anims 5-state x8
+PASS battlefield_brute core atlas 4096x4608 (4096, 4608)
+PASS battlefield_brute split attack 8 anims (death x8)
+PASS battlefield_brute split attack cells pixel-identical to fixed frames
+PASS battlefield_brute split hurt 8 anims (death x8)
+PASS battlefield_brute split hurt cells pixel-identical to fixed frames
+PASS battlefield_brute split death 8 anims (death x8)
+PASS battlefield_brute split death cells pixel-identical to fixed frames
+PASS corrupted_remnant_boss core8dir 40 anims 5-state x8
+PASS corrupted_remnant_boss core atlas 4096x4608 (4096, 4608)
+PASS corrupted_remnant_boss split attack 8 anims (death x8)
+PASS corrupted_remnant_boss split attack cells pixel-identical to fixed frames
+PASS corrupted_remnant_boss split hurt 8 anims (death x8)
+PASS corrupted_remnant_boss split hurt cells pixel-identical to fixed frames
+PASS corrupted_remnant_boss split death 8 anims (death x8)
+PASS corrupted_remnant_boss split death cells pixel-identical to fixed frames
+PASS import uids unique (2661 scanned, dup=[])
+PASS manifest cycle19 entries
+VERDICT PASS (0 fails)

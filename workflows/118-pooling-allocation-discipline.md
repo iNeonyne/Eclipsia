@@ -32,7 +32,7 @@ One pool owner per kind; caps are budgets, not suggestions.
 
 ## 2. Chapter 1 slice
 Pools for projectiles/telegraphs/feedback in the Briarford combat
-pocket, warm-up list, exhaustion drill. (Elyra's 12 shards are
+pocket, warm-up list, exhaustion drill. (Elyra's Dual daggers are
 persistent separate sprites, 70/121 — never pooled/spawned.)
 
 ## 3. Ticket checklist

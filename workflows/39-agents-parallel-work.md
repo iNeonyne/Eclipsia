@@ -449,6 +449,26 @@ RETURN        DONE | DONE_WITH_CONCERNS | NEEDS_CONTEXT | BLOCKED
   top-3 multi-agent failure mode [S6]. "Done when X, evidence Y, budget
   Z" — all three, always.
 
+### 7.1 Handoff files + portable skills (mr-mak adoption, 2026-12-28)
+
+- **Canonical handoff location: `studio/handoffs/<task-id>.md`**
+  (repo-root relative; this resolves the generic `handoffs/` entry in
+  the §6 blackboard sketch). One text file per task handoff — status,
+  files changed, evidence paths, PASS/FAIL/NOT RUN per claim, concerns,
+  next step. Briefs and returns carry only that path + verdict; the
+  detail lives in the file, never pasted as a transcript/report dump.
+- **Format and lifecycle are owned by
+  `129-studio-knowledge-handoffs-portable-skills.md`** — read it there;
+  do not duplicate its template/rules here or in briefs (74 §3.2).
+- **Portable skills:** reusable know-how surfaced by a handoff is
+  extracted per 129 (pointer only here), not buried in one task's
+  handoff file where the next worker will not find it.
+- **Zero assets:** handoffs are text only. Reference 2D/3D assets by
+  path + SHA-256 (37 §12.2.1 manifest); never embed/copy asset files
+  into a handoff.
+- Gate: NOT RUN until a first `studio/handoffs/` file is written,
+  slice-read by coordinator/QC, and checked against 129.
+
 ---
 
 ## 8. File ownership, isolation, and conflicts

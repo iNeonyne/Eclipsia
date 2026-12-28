@@ -39,6 +39,8 @@ static func safe_rect(view: Vector2, window_px: Vector2,
 
 ## Live safe rect for a node inside the tree.
 static func current_safe_rect(node: Node) -> Rect2:
+	if not node.is_inside_tree(): # off-tree tests/captures
+		return Rect2(Vector2.ZERO, DESIGN_VIEW)
 	var view := node.get_viewport().get_visible_rect().size
 	if view.x < 10.0 or view.y < 10.0:
 		view = DESIGN_VIEW

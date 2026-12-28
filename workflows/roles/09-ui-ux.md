@@ -4,7 +4,7 @@
 > Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: Ch1 legs NOT RUN; full-kit/release legs DEFERRED (2026-12-28); owner = this role; unblock = §9 evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core) and §11.3 presentation below. Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast PB-D1, isometric 3D town, renderer PB-D6).
 **Identity anchors given in the brief:** ink / gold UI, text dialogue
@@ -536,9 +536,9 @@ and never cover RED telegraph fills (PB-D5).
   shapes stay constant — culture shows in map art/ornament motif,
   not in five different button families.
 - Elyra presentation: portrait/name plate consistent with approved
-  C hood-off identity (short white bob, red eyes/gems, gold halo/ear
-  units, black cloak, purple scarf/lining only, small glowing blue
-  chest core — blue/navy allowed, PB-D4 — and **black cloth gloves
+  C hood-off identity (short white bob, red eyes/gems, gold halo (no ear units),
+  black cloak, purple scarf + inside lining (<15%), blue spine core
+  back-only (no chest core in portrait) — blue/navy allowed, PB-D4 — and **black cloth gloves
   with gold trim kept**, PB-D3; portrait spec owner 67/121, L).
   Purple is Elyra's accent; UI purple is reserved for her-related
   elements so it keeps meaning.

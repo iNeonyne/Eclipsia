@@ -4,7 +4,7 @@
 > Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## Purpose
 
@@ -41,7 +41,7 @@ Write these into the area ticket; every asset in the area obeys them.
 - [ ] **1 unit = 1 metre** in Blender and Godot `[Sourced: Blender→Godot guides]`. Characters modelled facing Blender **−Y** become Godot **+Z** (model-front convention); Godot is right-handed, Y-up, camera forward −Z `[Sourced]`.
 - [ ] **Module size `[Proposal — start]`:** Briarford kit on a **2 m** planning grid (walls/floors 2×2 m, houses in 2 m multiples, door clear width ≥ 1.2 m, storey height 3 m). Props may sit off-grid; building shells may not. Change this only by a recorded decision — rescaling a kit after placement breaks collision, navmesh and lightmaps together.
 - [ ] **Elyra reference `[Proposal — start]`:** capsule radius ~0.35 m, height ~1.7 m; every doorway, stair and bridge is tested with her capsule, not by eye.
-- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; each of the 12 shards at its own centre. No pivot = no import.
+- [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; Dual daggers at their own centres (combat layer; 0 idle crystals). No pivot = no import.
 - [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra` (2D sprite), `shard_01`…`shard_12` (separate layer), with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
 
 ### 2. Build the orthographic camera rig (one rig, reused everywhere)
@@ -142,7 +142,7 @@ Two independent levers — do not confuse them:
 ### 9. Elyra + crystal shards (current)
 
 - [ ] Elyra/NPC/enemy cast = detailed 2D sprites, 256×384, 8 directions guaranteed / 16 stretch, in the 3D iso town (§11–§12). No 3D cast.
-- [ ] 12 white shards = separate 2D sprite layer, one node per shard, never merged into the body sheet; forms are shard arrangements, not solid weapons.
+- [ ] Dual crystal daggers = separate combat-only 2D layer, idle hidden (0 floating crystals, D24/D26), never merged into the body sheet; Sword/Scythe paused.
 - [ ] Black cloth gloves with gold trim at full health; damage tears gloves, revealing robotics (LOCKED).
 - [ ] Hit feedback: hit-stop, shard flash, RED ground telegraph quad, damage numbers as UI-space labels.
 
@@ -164,7 +164,7 @@ Two independent levers — do not confuse them:
 
 **Verdict (2026-12-28 lock, supersedes the ranking that followed):**
 **HD-2D detailed 2D cast ranked first** — Elyra/NPC gameplay sprites
-256×384, 8 directions guaranteed / 16 stretch, 12 shards as separate 2D
+256×384, 8 directions guaranteed / 16 stretch, Dual daggers as separate combat-only 2D layer (0 idle crystals)
 sprites, in the isometric 3D town (ortho ~9 m, 128 px/m). Historical
 ranking kept for reference only: **(A) [superseded]** 3D Elyra/enemies +
 sprite townsfolk; **(B)** sprite Elyra body (now the locked form, full
@@ -209,7 +209,7 @@ animation workload × identity does.
   verdict. Sector hysteresis 5–8°, preserve frame progress on row switch,
   constant feet pivot, walk rate matched to stride or feet slide.
 - Elyra construction: body sprite; halo separate 2D sprite layer (never baked
-  per frame); scarf/cloak layered; **12 shards stay separate nodes**
+  per frame); scarf/cloak layered; **Dual daggers stay a separate combat layer; idle 0 crystals**
   (orbit/assemble/light; §12 supersedes "real 3D" — current working form
   is 12 separate white 2D crystal sprites); damage state = overlay/palette/emissive cracks, never
   second full set. Bloom thresholded on shards/halo/VFX only; gameplay
@@ -513,7 +513,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 ## Eclipsia-specific notes
 
 - **Briarford (Ch1)** is the proof area for every system here: camera lock, kit grid, occlusion, nav, shard combat readability, phone performance. Do not build later regions' kits until Briarford passes independent QC.
-- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, small glowing blue chest core, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim (damage tears gloves, reveals robotics) + mechanical boots, white crystal shards separate (never purple)) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
+- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo (no ear units), tattered black cloak, purple scarf/lining, blue segmented spine core on the back (no chest core), black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim (damage tears gloves, reveals robotics) + mechanical boots, white crystal shards separate (never purple)) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
 - **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards as a separate 2D sprite layer; aim/telegraphs designed in world space, not screen space.
 - **Heraldry/consistency:** banners/flags one consistent design family (#14101C purple-black banner field + small red cross (single heraldry spec, 30 §4.1)); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
 - **Open world later, dense town first:** chunking/streaming decisions (§5) must not paint Chapter 1 into a corner, but streaming is not a reason to delay a playable Briarford.

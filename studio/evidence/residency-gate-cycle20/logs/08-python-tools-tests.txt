@@ -1,0 +1,5 @@
+test_cli_plan_split_verify_and_guard (test_page_split.PlanAll.test_cli_plan_split_verify_and_guard) ... ok
+test_plan_geometry_costs_and_aliases (test_page_split.PlanAll.test_plan_geometry_costs_and_aliases) ... ok
+test_refuses_shipped_assets_out (test_page_split.PlanAll.test_refuses_shipped_assets_out) ... ok
+test_split_is_deterministic (test_page_split.PlanAll.test_split_is_deterministic) ... ok
+test_split_verify_pixel_identity_and_tamper (test_page_split.PlanAll.test_split_verify_pixel_identity_and_tamper) ... 

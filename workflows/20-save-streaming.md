@@ -4,6 +4,13 @@
 > Owner: 20 — save/streaming/transitions implementation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**Streaming lock (LEDGER D28, cycle 18 applied maker, QC owed):** no borders/open
+soft gating — proximity load 155 m / unload 225 m hysteresis; every non-dormant
+region load-eligible regardless of story flags (flags swap variants only; PH-01
+dormant `west_ch1` sole exclusion); gating = `sealed_by_story` interactable locks
++ quest refusal + band scaling only. **D27:** no hard RAM cap, ~512 MiB sprite /
+~1.5–2 GB game guides, 12 GB class first, leave headroom.
+
 > Summary: Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list); Open decisions; Checklist (per save/streaming ticket); 19. Sources (verbatim URLs).
 
 ## Purpose

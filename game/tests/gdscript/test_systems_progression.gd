@@ -60,10 +60,10 @@ func test_inventory_vendor_rules() -> void:
 
 func test_recovery_closed_sources_and_ult_debt() -> void:
 	var rec := SysRecovery.new()
-	# Open consumable model: field heal refused, flagged not faked.
+	# D1 flask: instant heal() bypass refused; use_flask owns it.
 	var r := rec.heal("field_consumable", 40.0, 100.0)
 	assert_false(r["ok"])
-	assert_eq(r["reason"], "consumable_model_undecided")
+	assert_eq(r["reason"], "flask_via_use_flask")
 	assert_false(rec.heal("potion_spam", 40.0, 100.0)["ok"])
 	# No erasing a committed telegraph; sanctuary needs sanctuary.
 	assert_false(rec.heal("sanctuary_rest", 40.0, 100.0,
@@ -79,7 +79,7 @@ func test_recovery_closed_sources_and_ult_debt() -> void:
 		"sanctuary_reachable": true, "route_lethal_at_1hp": false,
 		"death_respawn_works": true})
 	assert_true(audit["ok"], "softlock: %s" % [audit["problems"]])
-	assert_eq(audit["consumable_model"], "undecided")
+	assert_eq(audit["consumable_model"], "charges")
 	assert_false(SysRecovery.anti_softlock_audit({})["ok"])
 
 
@@ -120,12 +120,16 @@ func test_crafting_care_not_grind() -> void:
 	inv.add("spring_water", 2)
 	var craft := SysCrafting.new()
 	assert_true(craft.learn("craft_repair_kit"))
-	assert_true(craft.learn("craft_field_poultice"))
-	# Alchemy is Ch2+ even when learned (93 Ch1 slice).
-	assert_eq(craft.craft("craft_field_poultice", inv, 1)["reason"],
+	# D1: craftable heal deleted with the potion model; alchemy
+	# chapter-lock is proven on the cleanse tonic instead.
+	assert_false(craft.learn("craft_field_poultice"))
+	assert_true(craft.learn("craft_cleanse_tonic"))
+	inv.add("honey", 1)
+	assert_eq(craft.craft("craft_cleanse_tonic", inv, 1)["reason"],
 		"chapter_locked")
-	assert_true(craft.craft("craft_field_poultice", inv, 2, 1)["ok"])
-	assert_eq(inv.count("field_poultice"), 1)
+	assert_true(craft.craft("craft_cleanse_tonic", inv, 2, 1)["ok"])
+	assert_eq(inv.count("cleanse_tonic"), 1)
+	assert_eq(inv.add("field_poultice", 1), 0)
 	var r := craft.craft("craft_repair_kit", inv, 1) # make-max = 2
 	assert_true(r["ok"])
 	assert_eq(r["made"], 2)

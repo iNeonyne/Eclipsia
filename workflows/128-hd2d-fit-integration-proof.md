@@ -4,7 +4,9 @@
 > Owner: sprite-in-town fit proof — integrated capture set, scale/anchor/lighting/sorting/palette conformance, pass-criteria proposal, Neonyne verdict packet. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 128 maker; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
 
 ## 0. Verdict
 
@@ -35,14 +37,14 @@ from locked numbers, checkable by hand.
 
 | Question | Owner | This file may only |
 |---|---|---|
-| Cell 256×384, pivot (128,368), directions, states, shard layer, validator | 121 | Consume validated sprites; cite validator output |
+| 512×768 master → cell 256×384, pivot (128,368), directions, states, dual-dagger layer (no floating crystals), validator | 121 | Consume validated sprites; cite validator output |
 | Density ratio, value/saturation/edge/scale bands (EF1–EF9), sprite lighting maps + clamped response (SL1–SL8) | 04 | Measure captures against EF/SL thresholds |
 | Paint craft, clusters, trim/atlas sharing, flat-albedo discipline | 54 | Reject a capture whose town side breaks 54; route the fix back |
 | Town layout, districts, occlusion-by-design, south-edge rule | 06 | Choose proof locations from real Briarford nodes |
 | Roof/wall occlusion, interiors, reveal state machine (systems A/B/C) | 43 | Capture sprite behaviour across 43's states |
 | HD-2D presentation mechanics, depth/sorting engine contract | 01 (§11/§12) | Verify behaviour in frame; never re-spec the mechanism |
 | Lighting rig, presets, shadow rig | 24 | Capture under named presets; report mismatch |
-| Palette/colour law | 30 + PB-D4/PB-D5 | Check reserved-colour read in frame |
+| Palette/colour law | 30 + latest locks (normal palette, blue allowed) | Check reserved-colour read in frame; PB-D2/PB-D4 identity wording flagged |
 | Renderer cost, draw calls, device budgets | 52 / BOUNDARIES | Record worst-view counts; budgets stay pointers |
 | **Integrated fit proof: capture set, measurement method, pass proposal, verdict packet** | **128** | — |
 
@@ -61,7 +63,7 @@ Two owner statements cannot both be placed literally:
   (300–364 px) ≈ **2.34–2.84 m** at 128 px/m.
 - 04 EF6: lock character height **H = 1.7–1.8 m** first, derive the
   town from H (door 1.15–1.35H, ceiling 1.4–1.8H, step 0.08–0.12H…);
-  EF1 cast:town authored-density ratio **1.25–1.75:1, hard cap 2:1**,
+  EF1 cast:town authored-density ratio **1.25–1.75:1, upper proposal bound 2:1**,
   which only holds if the body is *drawn finer than town density*,
   i.e. body px ÷ H ≈ 167–214 px/m against town 128 px/m.
 
@@ -125,7 +127,7 @@ Rules the proof enforces:
    discussion) must be judged against the foreshortened number or
    met by ortho/lean-back A/B, never by silently stretching the
    quad vertically. Vertical stretch ≠ scale: it breaks head ratio,
-   door clearance read and shard-ring geometry. Lean-back 10–15° is
+   door clearance read and dagger-reach geometry. Lean-back 10–15° is
    an 04 EF8 A/B variant; if used, it is a named variant in every
    capture, with feet-anchor re-verified (§4), because leaning moves
    the head's ground projection.
@@ -207,7 +209,7 @@ diagnosis]. Proof conditions, all under named per-area presets
    no directional key — lamp point light + blob carry her, preset
    lerps across the doorway without a snap (43 §9 lighting blend,
    04 doorway A/B). Dusk/night street: lamp pools model her; emissive
-   accents (red eyes/gems, blue chest core PB-D4, white shards)
+   accents (red eyes/gems, blue segmented spine core (back, 8 orbs as drawn) in back views only — no chest core/ear units — short dual crystal daggers in combat, 0 floating crystals in idle)
    read without blooming over the town or whitening a telegraph.
 4. **Town side holds its half.** Albedo flat, light in engine, weak
    directionless AO only [Owner: 54 §0/§8]; a capture where the town
@@ -226,10 +228,10 @@ occlusion matrix captured with sprites, not greybox capsules:
 | Elyra walks behind house / tree / stall (43 A) | Occluder dither-fades or X-ray net keeps her locatable; never fully lost; fade restores with hysteresis, no strobe on slow roof-edge pan |
 | Elyra walks in front of house | Feet occlude wall base correctly by depth; no halo of background around selout |
 | Elyra enters hero interior (43 B) | Roof + camera-side walls cut to stubs; she renders above floor, below remaining roof edge; neighbours keep roofs; interior NPC + Elyra sort by feet key inside the room |
-| Two cast cross (NPC/NPC, Elyra/enemy) | Sort flips at feet-key crossing, not at sprite-centre/head crossing; no pop through each other; shards front/behind classes flip only where 121 §5 says |
+| Two cast cross (NPC/NPC, Elyra/enemy) | Sort flips at feet-key crossing, not at sprite-centre/head crossing; no pop through each other; dagger front/behind classes flip only where 121 §5 says |
 | Enemy behind house, telegraph live | Telegraph visible or enemy does not attack from full occlusion (43 §5 policy); RED shape+colour [Lock PB-D5] never buried under roof fade, shadow blob or fog |
 | Telegraph under Elyra's feet | Ground-plane telegraph draws after ground+shadow, before cast bodies [Owner: 121 §6]; ellipse must not hide its edge; floating combat text never covers the edge |
-| Shards around body, all 8 directions | 12 white shards countable where 70 requires it, depth classes correct, never baked, never purple [Lock PB-D2] |
+| Weapon around body, all 8 directions | Idle: 0 floating crystals; combat: short dual crystal daggers countable, depth classes correct, never baked, never purple; spine core back only [latest lock; PB-D2 flagged] |
 | Dash through doorway / stand in doorway 10 s | Exactly one reveal state, no flicker, sorting stable mid-fade (43 I2/I3 cases, sprite edition) |
 
 Alpha-scissor bodies are what make depth resolve most of this
@@ -246,16 +248,17 @@ file owns measuring them on the integrated frame:
 
 - **Value:** town ordinary surfaces hold the mid band (5th–95th
   percentile L* ≈25–70, <2% extremes); black cloak separates against
-  local L* ≈38–60, white hair/crystals against ≤65; ≥70% of her
+  local L* ≈38–60, white hair/dagger crystal against ≤65; ≥70% of her
   perimeter ΔL* ≥15 vs adjacent background, median ≥18 (EF3).
   Measured per background in §8, not averaged across the town — she
   must separate at the pale plaza *and* the dark wall, which pull in
   opposite directions.
 - **Saturation:** town median 15–35%, 90th ≤55%; her red/purple/
-  crystal accents 55–85% on <15% of her area; reserved red/vivid
-  purple <1–2% of town frame (EF4). Blue/navy allowed (PB-D4); her
-  small glowing blue chest core is the blue focal point, town blue
-  must not compete with it. Same hue-shift direction cast+town:
+  dagger-crystal accents 55–85% on <15% of her area; reserved red/vivid
+  purple <1–2% of town frame (EF4). **Normal palette, blue/navy
+  allowed**; her blue segmented spine core (back, 8 orbs as drawn) (back views only) is a small
+  blue accent, front views have no chest-core focal point, town blue
+  must not compete with her identity read. Same hue-shift direction cast+town:
   shadows cool/plum, highlights warm.
 - **Edge:** her selout (2–3 authored px, material-darkened, lit side
   lighter) vs town's no-uniform-outline edge language (bevel + AO +
@@ -269,10 +272,11 @@ file owns measuring them on the integrated frame:
   making side; the capture is where uniform-detail façades, flat
   pale discs and saturated flat green (04's diagnosed Briarford
   failures) are caught competing with her.
-- **Colour-law read in frame:** white = Elyra/sanctuary/shards,
-  purple = corruption + her scarf/lining (never in Briarford plaza),
+- **Colour-law read in frame:** white = Elyra/sanctuary/dagger crystal,
+  purple = corruption + her **scarf + inside lining (<15%)** (never in Briarford plaza),
   red = danger/telegraph/eyes/gems + small heraldic cross on
-  #14101C, blue core hers alone as a glow. A town asset borrowing
+  #14101C, blue segmented spine core (back only, 8 orbs as drawn) hers alone as a glow;
+  no ear units, gloves kept, no borders in capture/presentation. A town asset borrowing
   any of these at her saturation is a 30/54 defect surfaced here.
 
 Measurement method [Proposal]: scripted percentile/perimeter
@@ -306,7 +310,7 @@ saturation in opposite directions:
 | # | Capture | Proves |
 |---|---|---|
 | C1 | Line-up: Elyra/NPCs/enemy vs door/stall/well/fence/lamp/tree, plaza | Scale route, H ratios, one scale family (§3) |
-| C2 | Elyra idle+walk, 8 directions, pale plaza, day | Pivot/baseline, mirror highlight, selout vs pale ground, shard count |
+| C2 | Elyra idle+walk, 8 directions, pale plaza, day | Pivot/baseline, mirror highlight, selout vs pale ground, idle 0 floating crystals, spine core back only |
 | C3 | Same pose set against dark wall/roof + shaded street | Cloak separation, shadow reception, floor term (§5/§7) |
 | C4 | Busy market: Elyra + ≥4 NPCs + stalls/banners crossing | Sorting flips, anti-clone read, detail hierarchy, overdraw worst view |
 | C5 | Behind-house / behind-tree / behind-stall walk (video) | 43 system A with sprite; locatable at all times |
@@ -375,13 +379,15 @@ they exist rather than inventing parallel ones.
 - **HF5 Palette/contrast.** §7 metrics measured on C1–C4/C7/C9/C10:
   EF3 perimeter/value, EF4 saturation, EF5 edge asymmetry met per
   background (not averaged); greyscale/thumbnail/silhouette pass
-  (C12); colour-law read clean incl. blue core focal, shards white.
+  (C12); colour-law read clean incl. normal palette/blue allowed, purple scarf + inside lining (<15%), spine core back only, dual daggers white-family, no floating crystals.
 - **HF6 Motion integrity.** C5/C6/C8 video: 8/8 directions, 0 sector
   pops in 360° turn, 0 shimmer/crawl edges in 10 s diagonal pan at
   phone size (04 PX2 bar), mirror asymmetry log signed (121 §2).
 - **HF7 Worst-view cost recorded.** C4/C7 profiler capture: draw
   calls vs BOUNDARIES tiers (pointer, not restated), cast overdraw
-  vs 121 §7 proposal, atlas residency vs 41 ceilings. PASS =
+  vs 121 §7 proposal, atlas residency (**adoption EXECUTED cycle 18**) vs 41
+  budgets; 12 GB optimize target/no hard cap (124) is recorded, not
+  a fit hard-fail. PASS =
   recorded and inside owner budgets, or FAIL routed to 52/41 —
   fit that only works over budget is not fit.
 - **HF8 Device.** Full set re-shot or spot-verified on POCO-class
@@ -394,7 +400,7 @@ they exist rather than inventing parallel ones.
 Dependent claims stay blocked while gates are NOT RUN: no "HD-2D
 fit proven", no cast-production scale lock, no town-kit mass
 production justified by fit, until HF1 + HF3 + HF5 pass and Neonyne
-rules (§11). Aging/escalation per BOUNDARIES tie-break rule 7.
+rules (§11). Elyra direction approved / fix cast art authorized do not pass HF gates. Aging/escalation per BOUNDARIES tie-break rule 7.
 
 ## 11. Neonyne verdict packet
 
@@ -409,8 +415,9 @@ with owners and cheapest-first fix order. Questions put explicitly:
 2. **Belonging:** does she belong in Briarford in every background,
    or only some — and is the failing background a town fix or a
    sprite fix in Neonyne's judgement?
-3. **Identity at gameplay size:** face, scarf, halo, gloves, blue
-   core, 12 white shards — what reads, what is lost to minification,
+3. **Identity at gameplay size:** face, halo, gloves kept, no ear
+   units, no chest core, blue segmented spine core (back only, 8 orbs as drawn), purple scarf + inside lining (<15%), no floating crystals, short dual crystal
+   daggers — what reads, what is lost to minification,
    what must be redrawn bigger rather than tuned?
 4. **Town medium:** painted-town route A confirmed against her, or
    does the packet argue for literal pixel town (04 route B)?

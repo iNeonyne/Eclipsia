@@ -1,0 +1,41 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd
+Running Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd
+	- test_crystal_field_12_countable_sprites_every_form
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_crystal_field_12_countable_sprites_every_form[0m
+	- test_crystal_field_canon_allocations
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_crystal_field_canon_allocations[0m
+	- test_crystal_field_same_12_fly_between_forms_and_orbit
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_crystal_field_same_12_fly_between_forms_and_orbit[0m
+	- test_shard_rig_multimesh_transforms_match_form
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_shard_rig_multimesh_transforms_match_form[0m
+	- test_shard_transform_vfx_lands_exactly_on_slots
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_shard_transform_vfx_lands_exactly_on_slots[0m
+	- test_telegraph_drawn_equals_strike_all_archetypes
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_telegraph_drawn_equals_strike_all_archetypes[0m
+	- test_telegraph_marker_mesh_extent_equals_strike
+
+[1m=== Script: res://tests/gdscript/test_gameplay_cycle4_lane.gd ===[0m
+  [1mtest_telegraph_marker_mesh_extent_equals_strike[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 7
+Passing Asserts: 6850
+Failing Asserts: None!
+Orphaned Objects: 3455
+=================================
+

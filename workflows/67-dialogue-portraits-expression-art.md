@@ -4,9 +4,9 @@
 > Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
-**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple; blue/navy allowed and Elyra's small glowing blue chest core shows where crop includes it (PB-D4). Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
+**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple; blue/navy allowed and Elyra's blue segmented spine core on the back (no chest core) shows where crop includes it (PB-D4). Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
 **User decisions recorded (2026-12-28):** Elyra's portrait is
 Neonyne-approved ("Elyra approve") — Elyra only, as shown for that
@@ -78,7 +78,7 @@ Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's regis
 2. **Expression ≠ outfit/state.** Corrupted arm, chapter costume change, injury bandage: each is a *second set* unless drawn as a layer (§6.3). Elyra's hood is off/down and never covers her head/face `[Canon §26]` — there is no hood-up variant. Default: no outfit variants in Chapter 1; story-state variants need canon + identity approval.
 3. **Writers spend from the set; they do not invent faces per line.** If a scene needs a face outside the set, either the line is rewritten to a covered turn (`13`) or the set grows by decision with cost recorded. Silent per-line face requests are how 8 becomes 20.
 4. **Blink/mouth animation: no** [Proposal]. Still faces, swapped on line change (`55` §11: expression changes on line, not mid-typewriter, except authored shock beat). Animated mouths imply voice timing Eclipsia does not have and multiply frames.
-5. **Facing:** all busts three-quarter toward screen centre/text [Proposal]; Elyra and interlocutor mirror by side if layout ever puts portraits on both sides (`16` decides layout). One facing per character; engine-flip only where asymmetry (ear units, scarf, corrupted arm) survives — otherwise author the second facing.
+5. **Facing:** all busts three-quarter toward screen centre/text [Proposal]; Elyra and interlocutor mirror by side if layout ever puts portraits on both sides (`16` decides layout). One facing per character; engine-flip only where asymmetry (scarf, corrupted arm; no ear units) survives — otherwise author the second facing.
 6. **Chapter growth:** new chapter = new chapter-named sets (5 ea.) + at most 1–2 new expressions for returning majors, by decision. Returning characters do not get a fresh full set per chapter.
 
 ## 6. Consistency system across the cast [Proposal]
@@ -176,7 +176,7 @@ Chapter 1 must not wait for portraits. Minimal scope, in order:
 ## 12. Identity gate note [Canon]
 **Gates (2026-12-28): NOT RUN;** owner = 67 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo + ear units, purple scarf, black cloak/light armour, blue glowing chest core where crop shows it — and any bust that drifts her (missing blue core glow where crop shows chest, hood up by default, missing halo, generic anime face) fails regardless of craft.
+Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo (no ear units), purple scarf, black cloak/light armour, blue spine core on back (no chest core) where crop shows it — and any bust that drifts her (chest core shown in bust (spine core is back-only, absent in front bust), hood up by default, missing halo, generic anime face) fails regardless of craft.
 
 ## 13. QC gates — all NOT RUN
 **Gates (2026-12-28): NOT RUN;** owner = 67 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.

@@ -1,0 +1,45 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd
+Running Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd
+	- test_inventory_art_and_metadata
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_inventory_art_and_metadata[0m
+	- test_twelve_count_every_action_dir
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_twelve_count_every_action_dir[0m
+	- test_pose_positions_rotations_match_metadata
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_pose_positions_rotations_match_metadata[0m
+	- test_form_assembly_poses_differ
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_form_assembly_poses_differ[0m
+	- test_depth_sorting_per_crystal
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_depth_sorting_per_crystal[0m
+	- test_fallback_bad_inputs
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_fallback_bad_inputs[0m
+	- test_controller_per_crystal_default_and_residency
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_controller_per_crystal_default_and_residency[0m
+	- test_controller_baked_fallback_flag_and_toggle
+
+[1m=== Script: res://tests/gdscript/test_cast8_05_per_crystal_shards.gd ===[0m
+  [1mtest_controller_baked_fallback_flag_and_toggle[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 8
+Passing Asserts: 1216
+Failing Asserts: None!
+Orphaned Objects: 115
+=================================
+

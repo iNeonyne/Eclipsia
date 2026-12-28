@@ -161,16 +161,17 @@ func test_sfx_cue_off_tree_and_unknown_cue_fail_honestly() -> void:
 	_free_wiring(wiring)
 
 
-func test_all_111_files_wired_telegraphs_first() -> void:
+func test_all_113_files_wired_telegraphs_first() -> void:
 	## FIX cycle D: audit found 68/111 unwired incl. every telegraph.
 	var wiring := _make_wiring()
 	var result := wiring.validate()
 	assert_true(bool(result["ok"]))
-	assert_eq(int(result["wired_files"]), 111)
+	assert_eq(int(result["wired_files"]), 113)
 	for cue: String in ["enemy_frontline_telegraph",
 			"enemy_rusher_telegraph", "enemy_shield_telegraph",
 			"enemy_swarm_telegraph", "boss_telegraph_slam",
 			"boss_telegraph_sweep", "boss_telegraph_pool",
+			"boss_telegraph_signature", "boss_signature_strike",
 			"death_transition", "music_close", "amb_aldenmere",
 			"amb_interior_hearth", "amb_interior_night",
 			"amb_corruption_pool", "amb_sanctuary_hum",

@@ -2,9 +2,12 @@
 
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> Companion to `00-CHARTER.md`. Role playbooks: `workflows/roles/`
-> (18 roles, 01–18). Topic playbooks: `workflows/` (120 topics,
-> 01–120) + `tools/` (32 tool files). Finder: `find_playbook.py` (120 routes)
+> Companion to `00-CHARTER.md`. At committed HEAD `123a049`: role
+> playbooks `workflows/roles/` (16 roles, 01–18), topic playbooks
+> `workflows/` (119 topics, 01–120) + `tools/` (27 tool files),
+> finder `find_playbook.py` (132 routes). A parallel `workflows/`
+> fix wave is mid-sync uncommitted (excluded from the cycle-2
+> commit); its counts/role changes are not cited as committed.
 > / `ROUTER.md`; overlaps: `BOUNDARIES.md` (one owner per subject).
 > Neonyne is director and does not control agents: the coordinator decides
 > count, roles, tickets, and parallelism, and reports one digest.
@@ -153,7 +156,7 @@ validation, with Coordinator), 57 (CI/headless automation),
 staggering), 117 (spatial partitioning/queries), 118 (pooling,
 with B), 119 (deterministic fixed-tick/replay).
 
-## 3. Mapping the 18 roles
+## 3. Mapping the 16 roles (HEAD; wave role changes uncommitted)
 
 Every role playbook has exactly one accountable lead. "Accountable" means
 that lead answers for the work in the digest, whoever executed it.

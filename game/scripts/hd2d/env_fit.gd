@@ -52,9 +52,12 @@ const TINT_FLOOR_DEFAULT := 0.18
 
 # --- 01 s12.4 sorting bands (transparent only) ------------------------
 ## Scissor/opaque layers keep priority 0: render_priority is ignored
-## there and setting it hides bugs. Blob band is -5, telegraph -10.
-const PRIORITY_TELEGRAPH := -10
-const PRIORITY_BLOB := -5
+## there and setting it hides bugs. Blob band is -10, telegraph -5
+## (fill/rim +1 = -4, still under body 0): 121 s6 telegraph must
+## never be hidden by cast shadow blobs, so it draws AFTER blob.
+## (01 s12.4 table numbers are a labelled proposal and now stale.)
+const PRIORITY_BLOB := -10
+const PRIORITY_TELEGRAPH := -5
 const PRIORITY_BODY := 0 ## scissor body/shard/NPC layers
 const PRIORITY_PROMPT := 40
 ## Same-spot tie-break only, |offset| <= 0.10 m (01 s12.4 rule 2).

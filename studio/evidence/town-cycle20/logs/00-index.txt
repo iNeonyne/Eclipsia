@@ -1,0 +1,7 @@
+test_gate_softgate_cycle18 rc=0
+test_gate1a_cycle18_border_prep rc=0
+test_gate1a_cycle16 rc=0
+test_hd2d_envfit_lane rc=0
+test_town_cycle2_lane rc=0
+test_hd2d_character_cycle2 rc=0
+ef9_report rc=0

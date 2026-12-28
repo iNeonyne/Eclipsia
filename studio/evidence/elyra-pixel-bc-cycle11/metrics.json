@@ -1,0 +1,144 @@
+{
+  "status": "CANDIDATES ONLY - user look verdict required; palette + ear unit pending",
+  "idleA_reference_cycle10": {
+    "bbox": [
+      10,
+      29,
+      244,
+      368
+    ],
+    "opaque_px": 24932,
+    "opaque_colours": 43,
+    "purple_pct": 7.71,
+    "dress_gold_px_after": 209,
+    "blue_core_plus_glow_px": 134
+  },
+  "poses": {
+    "B": {
+      "candidate": "elyra_idleB_candidate_256x384.png",
+      "pose": "Idle B - ready stance (combat)",
+      "status": "CANDIDATE ONLY - generated-source cleanup, not hand-authored final; user look verdict required",
+      "palette": "PLACEHOLDER ramps identical to cycle10 Idle A - palette choice pending, not final",
+      "ear_unit": "PENDING (disc/fin/none) - source gold disc kept as placeholder only, NOT locked",
+      "source": "~/workspace/imagine_media/media-generation-elyra-pixel-sprite-idle-pose-b-0-a53ea4a8-e1a3-4d21-94f5-d3e113798f71.webp",
+      "cell": [
+        256,
+        384
+      ],
+      "bbox": [
+        4,
+        31,
+        250,
+        368
+      ],
+      "feet_baseline": 368,
+      "opaque_px": 31045,
+      "semi_transparent_px": 0,
+      "opaque_colours": 44,
+      "purple_pct_validator_def": 6.65,
+      "white_pct": 9.07,
+      "navy_px": 48,
+      "blue_px": 107,
+      "crimson_eye_px": 40,
+      "blue_core_plus_glow_px": 116,
+      "dress_gold_px_before": 937,
+      "dress_gold_px_after": 349,
+      "layer_px": {
+        "body": 29756,
+        "halo": 340,
+        "crystals12": 949
+      },
+      "layer_reconstruction_equals_composite": true,
+      "crystal_components_ge5px": 12,
+      "crystal_component_sizes": [
+        179,
+        145,
+        91,
+        82,
+        75,
+        67,
+        63,
+        63,
+        58,
+        48,
+        47,
+        31
+      ],
+      "crystal_px_left_of_centre": 537,
+      "crystal_px_right_of_centre": 412,
+      "source_detached_crystals_found": 12,
+      "source_smallest_crystal_dropped_px": 0,
+      "merged_scarf_shard_px_removed": 3782,
+      "dark_fragments_kept_with_body": 6,
+      "unfaker": {
+        "downscale_scale": 4.58,
+        "downscale_method": "dominant",
+        "quantize": "fixed placeholder ramp palette identical to Idle A (44 colours, palette pending)"
+      },
+      "pixel_snapper": "BANNED - not used"
+    },
+    "C": {
+      "candidate": "elyra_idleC_candidate_256x384.png",
+      "pose": "Idle C - gentle human (dialogue)",
+      "status": "CANDIDATE ONLY - generated-source cleanup, not hand-authored final; user look verdict required",
+      "palette": "PLACEHOLDER ramps identical to cycle10 Idle A - palette choice pending, not final",
+      "ear_unit": "PENDING (disc/fin/none) - source gold disc kept as placeholder only, NOT locked",
+      "source": "~/workspace/imagine_media/media-generation-elyra-pixel-sprite-idle-pose-c-0-7d73165d-8f8d-4d8c-ba05-4c36b6b820f6.webp",
+      "cell": [
+        256,
+        384
+      ],
+      "bbox": [
+        11,
+        30,
+        244,
+        368
+      ],
+      "feet_baseline": 368,
+      "opaque_px": 28221,
+      "semi_transparent_px": 0,
+      "opaque_colours": 45,
+      "purple_pct_validator_def": 7.62,
+      "white_pct": 9.82,
+      "navy_px": 48,
+      "blue_px": 115,
+      "crimson_eye_px": 45,
+      "blue_core_plus_glow_px": 124,
+      "dress_gold_px_before": 744,
+      "dress_gold_px_after": 278,
+      "layer_px": {
+        "body": 26768,
+        "halo": 308,
+        "crystals12": 1145
+      },
+      "layer_reconstruction_equals_composite": true,
+      "crystal_components_ge5px": 12,
+      "crystal_component_sizes": [
+        179,
+        141,
+        126,
+        116,
+        100,
+        93,
+        75,
+        70,
+        66,
+        60,
+        60,
+        59
+      ],
+      "crystal_px_left_of_centre": 587,
+      "crystal_px_right_of_centre": 558,
+      "source_detached_crystals_found": 13,
+      "source_smallest_crystal_dropped_px": 1280,
+      "merged_scarf_shard_px_removed": 0,
+      "dark_fragments_kept_with_body": 6,
+      "unfaker": {
+        "downscale_scale": 4.58,
+        "downscale_method": "dominant",
+        "quantize": "fixed placeholder ramp palette identical to Idle A (44 colours, palette pending)"
+      },
+      "pixel_snapper": "BANNED - not used"
+    }
+  }
+}

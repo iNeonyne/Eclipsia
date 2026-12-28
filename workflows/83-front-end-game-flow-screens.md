@@ -144,3 +144,53 @@ flow machine already has the states reserved.
 - [ ] Settings immediate/persist/reset; defaults are the design
 - [ ] Credits/licences/version/diagnostics complete and reachable
 - [ ] Boot-to-play timed on device; gates FE1–FE6 stated
+
+## 12. Worked example, failure modes, evidence [Proposal]
+
+### Worked example [Proposal] — returning player, interrupted
+- Cold boot shows honest loading stages, then title with
+  Continue highlighted and labelled as the most recent save
+  (§2/§6); one tap path reaches gameplay, timed against FE1.
+- In game, pause stacks above the map layer; back returns to
+  the map, not to title, and timers/status/buffs stay frozen
+  while paused (§3). Resume flushes buffered taps per the
+  §3 input grace.
+- A call backgrounds the app mid-dialogue: autosave attempt
+  plus freeze, then resume exactly or title with Continue —
+  never a half-loaded scene (§3, FE4).
+- Settings changed in pause (e.g. reduced shake, text size)
+  apply immediately, persist apart from save slots, and
+  reset per group (§4, FE5).
+- Chapter select does not appear in this Ch1 example: the
+  screen is owned here but arrives post-Ch1 (§1/§10), with
+  NG+/replay rules DEFERRED to 94.
+
+### Failure modes [Proposal]
+- Back button quits from settings, or pause dumps the player
+  to title. Catch: FE2 every-screen/back-path and pause-stack
+  tests against the §1 state machine.
+- Overwrite/delete on an unnamed or same-target tap, or New
+  Game silently replacing a save. Catch: FE3 two-step named
+  confirm flows (§2).
+- Corrupt/old-version slot crashes or silently wipes instead
+  of showing its honest state + recovery path. Catch: FE3
+  against 20 goldens (recovery policy 104).
+- Pause that does not pause: timers, status durations, meal
+  buff or enemy AI advancing under the pause layer. Catch:
+  §3 freeze audit in FE2/FE4.
+- Interruption loses progress beyond the autosave point, or
+  a setting needs a silent restart. Catch: FE4 interruption
+  matrix and FE5 apply/persist/reset audit.
+- Credits/licences incomplete against the 41 manifest, or
+  title art promising a look the game does not keep (§7).
+  Catch: FE6 manifest check; art look verdict = Neonyne.
+
+### Evidence pack (NOT RUN)
+NOT RUN as of 2026-12-28. To unblock FE1–FE6, attach: timed
+boot-to-play capture on the 29 device class, flow/back-path
+and pause-stack test output, slot-flow results vs 20
+goldens, interruption-matrix record, settings
+apply/persist/reset audit, and credits/licences check vs the
+41 manifest. Chapter-select and chapter-end recap legs are
+DEFERRED to the post-Ch1 scope in §10. No asset is approved
+or included by this section; PB-D1–PB-D15 locks apply.

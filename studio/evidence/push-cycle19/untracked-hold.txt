@@ -1,0 +1,1 @@
+tools/studio/tests/test_sprite_validator.py	overlaps-origin-differs-manual-3way-review

@@ -4,7 +4,7 @@
 > Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 > Summary: 1. Purpose — what this bible is for, and what it is not; 2. Pillars; 3. The style lock — HD-2D: detailed 2D cast in pixel-texture 3D…; 4. Palette; 5. Materials; 6. Light; 7. Shape, scale and camera relationship; 8. Reference board governance; 8A. Concept art production — from brief to buildable sheet; 8B. Concept art for HD-2D sprites — the buildable sheet; 9. Consistency across assets; 10. Review process; 11. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 12. Anti-patterns; 13. Open decisions (need Neonyne verdict or a proving capture); 14. Sources.
 
@@ -89,7 +89,7 @@ game. Mechanism: the style lock (§3) and consistency system (§9). Test: the fa
 asset placed beside three accepted assets at gameplay zoom; a viewer who has never seen the game
 should not be able to pick out "the one from a different game." **P3 — Colour means something, and
 reserved colours stay reserved.** White, purple, red and dark #14101C are not decoration; they are
-vocabulary (§4.1). Blue is allowed (PB-D4, 2026-12-28); Elyra's small glowing blue chest core is identity, not scenery dressing. Mechanism: reserved-colour law + per-region palettes that never steal a reserved
+vocabulary (§4.1). Blue is allowed (PB-D4, 2026-12-28); Elyra's blue segmented spine core on the back (no chest core) is identity, not scenery dressing. Mechanism: reserved-colour law + per-region palettes that never steal a reserved
 hue for scenery. Test: sample the capture — any large white mass that is not
 crystal/sanctuary/Elyra's hair, any saturated purple that is not corruption or Elyra's scarf/lining,
 any red mass that is not danger/eyes/heraldic cross, fails. Reserved-colour discipline is how
@@ -210,7 +210,7 @@ Decide once, apply everywhere, and write the decision here when made:
 | **Purple** (saturated) | Corruption; Elyra's scarf/lining | Desaturated violet-grey may appear in shadow ramps; saturated purple scenery, clothing or magic that is not corruption is prohibited |
 | **Red** (saturated) | Danger, Elyra's eyes/gems, small heraldic cross | Never large cloth/architecture masses; a red roof, red banner field or red enemy body breaks the law (danger telegraphs must own red) |
 | **Dark #14101C** | Banners / heraldry field (West/Briarford) | The chosen heraldry dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. Single spec everywhere; no variant heraldry |
-| **Blue** (incl. navy) | Elyra's small glowing chest core | Allowed (PB-D4, 2026-12-28 — navy is not a violation); blue masses must not read as telegraph (RED, PB-D5) or crystal (white, never purple) |
+| **Blue** (incl. navy) | Elyra's blue segmented spine core on back (no chest core) | Allowed (PB-D4, 2026-12-28 — navy is not a violation); blue masses must not read as telegraph (RED, PB-D5) or crystal (white, never purple) |
 
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
@@ -218,7 +218,7 @@ colliding; where a region colour and a signal colour do collide (red boon glow i
 it is the known weak point `[Sourced]` (§14.5). Eclipsia's version: scenery palettes (§4.3) must be
 built *around* the reserved colours, leaving them free to mean something. Elyra is the
 deliberate exception that proves the law: she carries white (hair/shards), purple (scarf/lining),
-red (eyes), a small glowing blue chest core and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
+red (eyes), a blue segmented spine core on the back (no chest core) and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
 borrow that combination (file 31 §6).
 
 ### 4.2 Value structure before hue
@@ -412,7 +412,7 @@ master materials so one parameter change propagates everywhere, instead of fixin
 | Stone / plaster / timber / thatch | High (matte) | 0 | None | No glossy scenery; gloss is a signal |
 | Ordinary cloth / leather | High | 0 | None | Heraldic cloth same response, dark #14101C field + small red cross only |
 | Iron / steel (mechanical boots, tools; Elyra's hands are black cloth gloves with gold trim, not metal) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
-| Gold (halo, ear units, trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
+| Gold (halo (no ear units), trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
 | White crystal / sanctuary | Low | 0 | Yes, white | The brightest emissive in frame; nothing else may out-glow it |
 | Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[Canon]` |
 | Skin / hair | High | 0 | None | Hair ramps per character sheet (file 31) |
@@ -638,7 +638,7 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
   (less arm armour) with black cloth gloves with gold trim intact at full
   health; damaged/low-health state tearing gloves/armour to reveal robotic
   internals (torn glove cloth, cracked armour, gold joints/metal fingers,
-  blue core glow at the chest seam). White crystals, never purple; small glowing blue chest core present in both states. Shards
+  blue spine-core glow on the back). White crystals, never purple; blue segmented spine core on the back (no chest core) present in both states. Shards
   drawn as separate layer, never a solid weapon (70).
 - **Enemy/creature:** silhouette vs Elyra scale bar, threat read at
   gameplay distance, telegraph surfaces, corruption stage if any (61/73).
@@ -727,8 +727,8 @@ damage overlays (Elyra) are all pinned.
 
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
-  purple scarf, small glowing blue chest core, black cloth gloves with gold trim, light armour (less arm
-  armour), 12 white shards (never purple) as separate layer, DMG0–DMG3
+  purple scarf, blue segmented spine core on the back (no chest core), black cloth gloves with gold trim, light armour (less arm
+  armour), Dual crystal daggers (white, never purple) as separate combat layer, 0 idle crystals, DMG0–DMG3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
   pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.
@@ -744,7 +744,7 @@ damage overlays (Elyra) are all pinned.
   asymmetry (damage overlays, motif side) is on separate layers.
 - Colour law on every sheet: white=sanctuary, purple=corruption+
   Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry,
-  blue allowed (Elyra's glowing chest core, PB-D4).
+  blue allowed (Elyra's spine core on back (no chest core), PB-D4).
 - AI-generated views: expect drift; audit direction-to-direction
   identity (hair mass, scarf, hands, motif) before handoff; a
   drifted facing is redrawn, never shipped as a variant.

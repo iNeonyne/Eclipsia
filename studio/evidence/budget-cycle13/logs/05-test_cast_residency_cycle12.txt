@@ -1,0 +1,52 @@
+$ blazium --headless --path game --aw-file=res://tests/gdscript/test_cast_residency_cycle12.gd
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_cast_residency_cycle12.gd
+Running Script: res://tests/gdscript/test_cast_residency_cycle12.gd
+	- test_flag_default_off_and_request_is_noop
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_flag_default_off_and_request_is_noop[0m
+	- test_group_builders_match_loader_pages
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_group_builders_match_loader_pages[0m
+	- test_threaded_prefetch_poll_and_evict
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_threaded_prefetch_poll_and_evict[0m
+	- test_acquire_refcount_shares_one_group
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_acquire_refcount_shares_one_group[0m
+	- test_displayed_group_never_evicted
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_displayed_group_never_evicted[0m
+	- test_failed_threaded_load_releases_planner_group
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_failed_threaded_load_releases_planner_group[0m
+	- test_encounter_rule_pure
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_encounter_rule_pure[0m
+	- test_encounter_gate_defers_excess_unless_pinned
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_encounter_gate_defers_excess_unless_pinned[0m
+	- test_lossless_bound_fits_d23_max_safe
+
+[1m=== Script: res://tests/gdscript/test_cast_residency_cycle12.gd ===[0m
+  [1mtest_lossless_bound_fits_d23_max_safe[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 9
+Passing Asserts: 51
+Failing Asserts: None!
+=================================
+
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+exit=0

@@ -111,6 +111,14 @@ func register_enemy(enemy: Node2D) -> bool:
 	if not _owner_alive(enemy):
 		return false ## Dead enemies never register (cap counts live only).
 	if enemy in _enemies:
+		# Revive recheck: this enemy died (freeing its slot for a
+		# replacement) and came back while still registered. If
+		# the live count now exceeds the cap, the revived enemy —
+		# not an incumbent — loses registration.
+		if live_enemy_count() > MAX_ENEMIES:
+			_enemies.erase(enemy)
+			cancel_telegraph(enemy)
+			return false
 		return true
 	if live_enemy_count() >= MAX_ENEMIES:
 		return false ## Cap is hard: a 7th live enemy never registers.
@@ -138,10 +146,17 @@ func live_enemy_count() -> int:
 
 ## Drop records whose owner died/was freed: their token frees at
 ## once, not only when tick() next runs (cap must never wedge).
+## Pruning the last record must redraw: _process only redraws
+## while _active is non-empty, so without this the dead owner's
+## shape stays painted (drawn shape with no strike behind it).
 func _prune_active() -> void:
+	var pruned := false
 	for id: int in _active.keys():
 		if not _owner_alive(_active[id]["owner"]):
 			_active.erase(id)
+			pruned = true
+	if pruned:
+		queue_redraw()
 
 
 func active_telegraph_count() -> int:
@@ -197,6 +212,7 @@ func cancel_telegraph(owner: Node2D) -> void:
 ## applies damage with shape_contains(record.polygon, player_pos).
 func tick(delta: float) -> Array[Dictionary]:
 	var resolved: Array[Dictionary] = []
+	var pruned_dead := false
 	if not is_finite(delta) or delta <= 0.0:
 		# NaN slips past <=, poisons every "left" to NaN, and wedges the
 		# telegraph in its cap slot forever (never <= 0, never resolves).
@@ -209,6 +225,7 @@ func tick(delta: float) -> Array[Dictionary]:
 			continue
 		if not _owner_alive(_active[id]["owner"]):
 			_active.erase(id)
+			pruned_dead = true
 			continue
 		_active[id]["left"] = float(_active[id]["left"]) - delta
 		if float(_active[id]["left"]) <= 0.0:
@@ -216,8 +233,8 @@ func tick(delta: float) -> Array[Dictionary]:
 			_active.erase(id)
 			resolved.append(record)
 			telegraph_resolved.emit(record["owner"], record["polygon"])
-	if not resolved.is_empty():
-		queue_redraw()
+	if not resolved.is_empty() or pruned_dead:
+		queue_redraw() ## dead owner's shape must not linger painted
 	return resolved
 
 

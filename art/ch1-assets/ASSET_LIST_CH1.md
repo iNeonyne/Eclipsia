@@ -1,5 +1,7 @@
 # Eclipsia — Chapter 1 Asset List (Ashes of the West)
 
+> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
+
 Date: 2026-12-27 · Updated 2026-12-27: **detailed lore look per asset**
 (Neonyne: "Make sure the assets list include very detailed look from the lore").
 Status (updated 2026-12-27): **No QC for art (Neonyne, 2026-12-27, "No need for qc for art"):** art does not wait for an independent art-QC verdict to be used/promoted; candidate art that passes maker quality/consistency/cut/fringe checks is **usable / production-usable**. Neonyne's identity/look verdict still wins and can reject/reopen any asset. This supersedes the independent art-QC / strictly-final art gate for **art only**; code review, playthrough, device and listening proof gates, and publish/send/spend, canon/identity and resume-after-stop gates, remain unchanged. Gate 1A still 0/2, Chapter 1 not ready. Current Chapter 1 art for the

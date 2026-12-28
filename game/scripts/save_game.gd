@@ -83,6 +83,13 @@ const MAX_PLAYTIME_SEC := 1000000000.0
 const MAX_SAVED_AT_UNIX := 4102444800 ## 2100-01-01
 const MAX_SLOTS := 3 ## save slots 0..2, each with own .bak fallback
 const MAX_DEATH_LOG := 32 ## recent death causes kept (92: hint trigger)
+## S2/S3 crystal-milestone tiers per form (gdd §27: Skill 2/3 unlock
+## by crystal upgrade / skill-tree milestones, same arc as the form).
+## skill_milestones[form]: 0 = neither, 1 = S2 (slot 1) unlocked,
+## 2 = S3 (slot 2) unlocked. S1 is NOT stored here — it derives
+## from the resonance flag (Dual) / form-unlock chapter (Sword
+## Ch.2, Scythe Ch.4), so the two sources can never disagree.
+const SKILL_MILESTONE_MAX := 2
 
 var state: Dictionary = default_state()
 var last_load_source := "" ## "primary" | "backup" | "default" after load_now().
@@ -97,6 +104,10 @@ static func default_state() -> Dictionary:
 		"hp": 100.0,
 		"max_hp": 100.0,
 		"form": "dual_blades", ## Chapter 1 form; sword/scythe unlock later
+		"skill_milestones": {"dual_blades": 0, "sword": 0, "scythe": 0},
+			## S2/S3 crystal-milestone tier per form (see
+			## SKILL_MILESTONE_MAX); legacy saves without the key
+			## validate to all-zero (locked, never invented).
 		"quest_flags": {}, ## String -> bool, e.g. flag_first_meal_done
 		"quests": {QUEST_ID_SECOND_BOWL: {
 			"state": "not_offered", "objective_index": 0,
@@ -153,7 +164,14 @@ static func validate(raw: Variant) -> Dictionary:
 	else:
 		errors.append("sanctuary_id empty/oversized; default kept")
 	var pos: Variant = migrated.get("sanctuary_pos", [])
-	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2 \
+	if typeof(pos) == TYPE_ARRAY and (pos as Array).is_empty() \
+			and migrated.has("sanctuary_pos"):
+		# Explicit [] = no stored position (fallback/re-anchor
+		# cleared it): keep [] so the caller uses the sanctuary's
+		# own respawn point. Resurrecting the default coordinates
+		# would pair them with whatever sanctuary_id now holds.
+		out["sanctuary_pos"] = []
+	elif typeof(pos) == TYPE_ARRAY and (pos as Array).size() == 2 \
 			and _is_number((pos as Array)[0]) and _is_number((pos as Array)[1]) \
 			and absf(float((pos as Array)[0])) <= MAX_SANCTUARY_POS \
 			and absf(float((pos as Array)[1])) <= MAX_SANCTUARY_POS:
@@ -168,6 +186,8 @@ static func validate(raw: Variant) -> Dictionary:
 		out["form"] = form
 	else:
 		errors.append("unknown form '%s'; dual_blades kept" % form)
+	out["skill_milestones"] = _sanitise_skill_milestones(
+		migrated.get("skill_milestones", {}), errors)
 
 	var flags: Dictionary = {}
 	var raw_flags: Variant = migrated.get("quest_flags", {})
@@ -378,6 +398,55 @@ static func derived_objective_index(quest: Dictionary) -> int:
 			or bool(quest.get("delivered_ford", false)):
 		return 1
 	return 0
+
+
+## S2/S3 milestone tiers: known forms only, integral tiers clamped
+## 0..SKILL_MILESTONE_MAX. A corrupt tier (string/bool/1.5/NaN)
+## locks that form's S2/S3 rather than truncating into an unlock;
+## unknown form keys are dropped, missing forms default locked.
+static func _sanitise_skill_milestones(raw: Variant,
+		errors: Array[String]) -> Dictionary:
+	var out: Dictionary = {}
+	for form_id: String in FORMS:
+		out[form_id] = 0
+	if typeof(raw) != TYPE_DICTIONARY:
+		errors.append("skill_milestones not an object; all locked")
+		return out
+	for form_id: String in FORMS:
+		if not (raw as Dictionary).has(form_id):
+			continue
+		var tier: Variant = (raw as Dictionary)[form_id]
+		if _is_integral(tier):
+			out[form_id] = clampi(int(tier), 0, SKILL_MILESTONE_MAX)
+		else:
+			errors.append(
+				"skill_milestones.%s not an integer tier; locked"
+				% form_id)
+	return out
+
+
+## Milestone tier (0..2) for a form in any (even unvalidated) state
+## dict; unknown form / corrupt value reads locked (0).
+static func skill_milestone(state: Dictionary, form_id: String) -> int:
+	if form_id not in FORMS:
+		return 0
+	var raw: Variant = state.get("skill_milestones", {})
+	if typeof(raw) != TYPE_DICTIONARY:
+		return 0
+	var tier: Variant = (raw as Dictionary).get(form_id, 0)
+	return clampi(int(tier), 0, SKILL_MILESTONE_MAX) \
+		if _is_integral(tier) else 0
+
+
+## True when the crystal milestone for skill `slot` (1 = S2,
+## 2 = S3) is recorded. Slot 0 (S1) is never a milestone — it
+## derives from resonance/chapter — so this returns false for it;
+## callers OR it with their S1 derivation, never replace it.
+static func has_skill_milestone(state: Dictionary, form_id: String,
+		slot: int) -> bool:
+	if slot < 1 or slot > SKILL_MILESTONE_MAX:
+		return false
+	return skill_milestone(state, form_id) >= slot
 
 
 ## Death log: plain {cause, sanctuary_id} dicts only, newest kept.
@@ -621,6 +690,14 @@ static func load_state(path: String = SAVE_PATH) -> Dictionary:
 static func slot_path(slot: int) -> String:
 	if slot < 0 or slot >= MAX_SLOTS:
 		return ""
+	# Test isolation only: parallel Autowork lanes share one user://
+	# dir, so slot tests in concurrent processes corrupting/clearing
+	# the REAL slots fail each other's asserts (and could eat a
+	# player's save). run_blazium.sh sets a per-run prefix for
+	# autowork/autotest; unset (production) paths are unchanged.
+	var prefix := OS.get_environment("ECLIPSIA_SAVE_SLOT_PREFIX")
+	if prefix.is_valid_identifier():
+		return "user://%s_slot%d.json" % [prefix, slot]
 	return SAVE_PATH if slot == 0 else \
 		"user://eclipsia_save_slot%d.json" % slot
 
@@ -645,6 +722,83 @@ static func load_slot(slot: int) -> Dictionary:
 	return r
 
 
+## S-10 autosave/manual separation (doc05: "Autosave: own slot,
+## safe boundaries, throttled, never clobbering manual saves";
+## doc06 Save row: "autosave never clobbers manual saves"). Each
+## manual slot has a disjoint autosave file; autosave writes land
+## ONLY there, manual/explicit save points write ONLY the slot
+## file. Load picks the newer valid of the two (tie = autosave).
+## Throttle + never-mid-combat gating are NOT implemented yet
+## (gate1a-cycle12 evidence) — separation is.
+static func autosave_path(slot: int) -> String:
+	if slot < 0 or slot >= MAX_SLOTS:
+		return ""
+	var prefix := OS.get_environment("ECLIPSIA_SAVE_SLOT_PREFIX")
+	if prefix.is_valid_identifier():
+		return "user://%s_slot%d_autosave.json" % [prefix, slot]
+	return "user://eclipsia_save_slot%d_autosave.json" % slot
+
+
+static func save_autosave(raw_state: Dictionary, slot: int) -> Dictionary:
+	var path := autosave_path(slot)
+	if path == "":
+		return {"ok": false, "error": "invalid_slot", "path": ""}
+	var r := save_state(raw_state, path)
+	r["slot"] = slot
+	r["save_kind"] = "autosave"
+	return r
+
+
+static func load_autosave(slot: int) -> Dictionary:
+	var path := autosave_path(slot)
+	if path == "":
+		return {"ok": false, "source": "default", "recovered": true,
+			"errors": ["invalid_slot"], "state": default_state(),
+			"slot": slot, "save_kind": "autosave"}
+	var r := load_state(path)
+	r["slot"] = slot
+	r["save_kind"] = "autosave"
+	return r
+
+
+## Remove a slot's autosave (+ .bak/.tmp). New-game claim and slot
+## delete must clear it: a stale autosave from the previous
+## profile in the slot must never resurrect over a fresh manual.
+static func clear_autosave(slot: int) -> void:
+	var path := autosave_path(slot)
+	if path == "":
+		return
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(
+				ProjectSettings.globalize_path(path + suffix))
+
+
+## Manual + autosave merged load for Continue/Load. Newer valid
+## wins (saved_at_unix; tie = autosave, because an autosave is by
+## construction written after the manual it follows in a session
+## and a same-second manual syncs the same live state anyway —
+## new-game claim clears the autosave, so no stale profile can
+## tie-win); a corrupt manual
+## with a valid autosave recovers from the autosave and says so
+## (recovered=true, save_kind="autosave"); both invalid returns
+## the manual result so refusal handling is unchanged.
+static func load_slot_with_autosave(slot: int) -> Dictionary:
+	var manual := load_slot(slot)
+	manual["save_kind"] = "manual"
+	var auto := load_autosave(slot)
+	if not bool(auto.get("ok", false)):
+		return manual
+	if not bool(manual.get("ok", false)):
+		auto["recovered"] = true
+		return auto
+	var manual_at := int((manual["state"] as Dictionary).get(
+		"saved_at_unix", 0))
+	var auto_at := int((auto["state"] as Dictionary).get(
+		"saved_at_unix", 0))
+	return auto if auto_at >= manual_at else manual
+
+
 ## Pure slot classification for load screens. A slot whose files
 ## exist but none validate is "corrupt" — never "empty": presenting
 ## it as empty lets New Game silently overwrite recoverable data.
@@ -659,19 +813,31 @@ static func slot_status(ok: bool, source: String,
 ## status: empty|occupied|recovered|corrupt; errors carries why a
 ## corrupt/recovered slot did not load cleanly (surface, don't hide).
 static func slot_summary(slot: int) -> Dictionary:
-	var r := load_slot(slot)
+	# S-10: summary reflects what Continue would load (newer of
+	# manual/autosave). A slot with only a valid autosave is
+	# "recovered", never "empty" — empty would invite a silent
+	# New Game overwrite of real progress.
+	var r := load_slot_with_autosave(slot)
 	var s: Dictionary = r["state"]
 	var path := slot_path(slot)
+	var status := "invalid" if path == "" else slot_status(
+		bool(r["ok"]), String(r["source"]),
+		FileAccess.file_exists(path),
+		FileAccess.file_exists(path + ".bak"))
+	if status == "empty" and bool(r.get("ok", false)):
+		status = "recovered" # autosave-only slot
+	if status == "occupied" and bool(r.get("recovered", false)):
+		status = "recovered" # manual damaged, autosave carries it
 	return {"slot": slot, "ok": bool(r["ok"]),
 		# An out-of-range slot is "invalid", never "empty": empty
 		# invites a New Game write to a slot that does not exist.
-		"status": "invalid" if path == "" else slot_status(
-			bool(r["ok"]), String(r["source"]),
-			FileAccess.file_exists(path),
-			FileAccess.file_exists(path + ".bak")),
+		"status": status,
 		"errors": (r["errors"] as Array).duplicate(),
 		"source": String(r["source"]),
+		"save_kind": String(r.get("save_kind", "manual")),
 		"chapter": int(s.get("chapter", 1)),
+		"skill_milestones": (s.get("skill_milestones", {})
+			as Dictionary).duplicate(),
 		"sanctuary_id": String(s.get("sanctuary_id", "")),
 		"playtime_sec": float(s.get("playtime_sec", 0.0)),
 		"saved_at_unix": int(s.get("saved_at_unix", 0))}
@@ -726,6 +892,12 @@ static func respawn_at_sanctuary(state: Dictionary,
 				sid = known[0]
 				sanctuary_fallback = true
 				s["sanctuary_id"] = sid
+				# The stored pos belonged to the unknown anchor;
+				# keeping it would wake Elyra at the old place
+				# under the fallback's name. Clear it: [] tells
+				# the caller to use the fallback sanctuary's own
+				# respawn point (integrator SANCTUARY_POS/node).
+				s["sanctuary_pos"] = []
 			discovered = discovered.filter(
 					func(id_v: Variant) -> bool:
 						return String(id_v) in known)
@@ -835,18 +1007,57 @@ func discovered_sanctuaries() -> Array:
 
 ## Set respawn sanctuary (+ optional respawn position) and discover
 ## it, keeping the validate() invariant in live state too.
+## Re-anchoring to a DIFFERENT sanctuary without a valid pos clears
+## sanctuary_pos: the old coordinates belong to the old anchor and
+## must never be paired with the new id ([] = use that sanctuary's
+## own respawn point). Same-id rest without pos keeps the pos.
 func set_respawn_sanctuary(sanctuary_id: String, pos: Variant = null) -> void:
 	if sanctuary_id == "":
 		return
 	if sanctuary_id.length() > MAX_ID_LENGTH:
 		return
+	var reanchored := String(state.get("sanctuary_id", "")) != sanctuary_id
 	state["sanctuary_id"] = sanctuary_id
 	if typeof(pos) == TYPE_VECTOR2 and is_finite((pos as Vector2).x) \
 			and is_finite((pos as Vector2).y) \
 			and absf((pos as Vector2).x) <= MAX_SANCTUARY_POS \
 			and absf((pos as Vector2).y) <= MAX_SANCTUARY_POS:
 		state["sanctuary_pos"] = [(pos as Vector2).x, (pos as Vector2).y]
+	elif reanchored:
+		state["sanctuary_pos"] = []
 	discover_sanctuary(sanctuary_id)
+
+
+## S2/S3 crystal milestone tier for a form (0 locked, 1 = S2,
+## 2 = S3). One-way: recording a milestone never re-locks a higher
+## tier already earned. Returns true only when the tier rose, so
+## the milestone beat can fire its unlock presentation once.
+## Static over a state dict (quest/dialogue beats hold state, not a
+## SaveGame instance). The whole field is rewritten sanitised:
+## corrupt tiers on other forms lock to 0 instead of being carried
+## forward verbatim, unknown form keys drop (validate() parity).
+## Tier ordering (S3 only after S2) is the beat layer's rule
+## (SecondBowlQuest.grant_milestone_beat), not enforced here.
+static func grant_skill_milestone(state: Dictionary, form_id: String,
+		tier: int) -> bool:
+	if form_id not in FORMS:
+		return false
+	var current := skill_milestone(state, form_id)
+	var next := clampi(maxi(current, tier), 0, SKILL_MILESTONE_MAX)
+	var milestones: Dictionary = {}
+	for known_form: String in FORMS:
+		milestones[known_form] = skill_milestone(state, known_form)
+	milestones[form_id] = next
+	state["skill_milestones"] = milestones
+	return next > current
+
+
+func record_skill_milestone(form_id: String, tier: int) -> bool:
+	return grant_skill_milestone(state, form_id, tier)
+
+
+func get_skill_milestone(form_id: String) -> int:
+	return skill_milestone(state, form_id)
 
 
 ## Streaming world-state deltas, keyed by stable ID. Bounded.

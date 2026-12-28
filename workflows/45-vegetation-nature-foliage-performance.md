@@ -43,7 +43,7 @@ In scope: trees, bushes/hedges, grass, flowers, ferns/undergrowth, reeds/wetland
 Out of scope (owned elsewhere): terrain/ground material itself (`21`/ `26` + ground work), rocks/ruins as props (`03`), weather particles and falling leaves as VFX (`15 §10`), sanctuary crystal and corruption VFX (`15 §9`), enemy/actor art (`02`/`31`), lighting rig and day/night (`24`), streaming/save architecture (`20`), scatter determinism and seed scheme (`26 §3`). Where vegetation touches those systems, this file states the interface, not a second design.
 
 ### 1.2 Canon constraints `[Canon]`
-Colour law = BOUNDARIES PB-D4/PB-D5 (blue/navy allowed, Elyra's chest core glows blue; purple corruption; white sanctuary/Elyra; RED telegraphs) — vegetation implications only:
+Colour law = BOUNDARIES PB-D4/PB-D5 (blue/navy allowed, Elyra's spine core (back) is blue; no chest core; purple corruption; white sanctuary/Elyra; RED telegraphs) — vegetation implications only:
 - No decorative purple foliage/flowers/glow-plants in healthy areas; purple only as corruption stages (§12.3). No crystal trees/flowers/undergrowth; sanctuary planting is pale/gold-accented *living* growth around crystal, never crystal (`15 §9.2`).
 - Corruption never in Briarford plaza (tended civic planting); first corrupted plant is a placed story beat outside plaza, never scatter.
 - Dark `#14101C` banners = Briarford heraldry (small red cross): no dark flower drifts massed under banners; banner poles keep vegetation keep-clear.
