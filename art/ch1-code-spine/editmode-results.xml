@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="27" result="Passed" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.8708961">
+  <test-suite type="TestSuite" id="1000" name="Eclipsia" fullname="Eclipsia" runstate="Runnable" testcasecount="27" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.870896" total="27" passed="27" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1029" name="Eclipsia.Tests.dll" fullname="/home/hatch/workspace/Eclipsia/Library/ScriptAssemblies/Eclipsia.Tests.dll" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.856799" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44517" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1030" name="Eclipsia" fullname="Eclipsia" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.856290" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1031" name="Tests" fullname="Eclipsia.Tests" runstate="Runnable" testcasecount="26" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.856011" total="26" passed="26" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="GreyboxMathTests" fullname="Eclipsia.Tests.GreyboxMathTests" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:29Z" duration="0.081053" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1007" name="Camera_DeadzoneHolds_LookaheadLeads_ClampKeepsViewInside" fullname="Eclipsia.Tests.GreyboxMathTests.Camera_DeadzoneHolds_LookaheadLeads_ClampKeepsViewInside" methodname="Camera_DeadzoneHolds_LookaheadLeads_ClampKeepsViewInside" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="306708608" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.043529" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="Camera_FrameRateIndependentTrail" fullname="Eclipsia.Tests.GreyboxMathTests.Camera_FrameRateIndependentTrail" methodname="Camera_FrameRateIndependentTrail" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="1494581301" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.000667" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="Facing16_Cardinals" fullname="Eclipsia.Tests.GreyboxMathTests.Facing16_Cardinals" methodname="Facing16_Cardinals" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="543948874" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.001713" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="FootBox_SlidesAlongWall_AndRespectsBand" fullname="Eclipsia.Tests.GreyboxMathTests.FootBox_SlidesAlongWall_AndRespectsBand" methodname="FootBox_SlidesAlongWall_AndRespectsBand" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="815716781" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.005872" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="Gate1A_GraphValid_NoSoftLock" fullname="Eclipsia.Tests.GreyboxMathTests.Gate1A_GraphValid_NoSoftLock" methodname="Gate1A_GraphValid_NoSoftLock" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="1569866531" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.005330" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="IsoRoundTrip_IncludingNegativeAndHeight" fullname="Eclipsia.Tests.GreyboxMathTests.IsoRoundTrip_IncludingNegativeAndHeight" methodname="IsoRoundTrip_IncludingNegativeAndHeight" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="1315736979" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.000726" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="Sorting_SouthInFrontOfNorth_HeightSortsBack" fullname="Eclipsia.Tests.GreyboxMathTests.Sorting_SouthInFrontOfNorth_HeightSortsBack" methodname="Sorting_SouthInFrontOfNorth_HeightSortsBack" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="738397039" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.001083" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="Stairs_InterpolateHeight_TerraceSetsBand" fullname="Eclipsia.Tests.GreyboxMathTests.Stairs_InterpolateHeight_TerraceSetsBand" methodname="Stairs_InterpolateHeight_TerraceSetsBand" classname="Eclipsia.Tests.GreyboxMathTests" runstate="Runnable" seed="398207275" result="Passed" start-time="2026-12-26 10:51:28Z" end-time="2026-12-26 10:51:28Z" duration="0.002310" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="SelfTestWrappers" fullname="Eclipsia.Tests.SelfTestWrappers" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.773109" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="AddressableCellLoader" fullname="Eclipsia.Tests.SelfTestWrappers.AddressableCellLoader" methodname="AddressableCellLoader" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="505424575" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.048871" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1012" name="AttackChainAndPricing" fullname="Eclipsia.Tests.SelfTestWrappers.AttackChainAndPricing" methodname="AttackChainAndPricing" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="1388205468" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.015280" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="AttackVerb" fullname="Eclipsia.Tests.SelfTestWrappers.AttackVerb" methodname="AttackVerb" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="582005054" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.015473" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="Chapter1Slice" fullname="Eclipsia.Tests.SelfTestWrappers.Chapter1Slice" methodname="Chapter1Slice" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="427980778" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.006514" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="CombatCore" fullname="Eclipsia.Tests.SelfTestWrappers.CombatCore" methodname="CombatCore" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="940659491" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.014412" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="CrystalForms" fullname="Eclipsia.Tests.SelfTestWrappers.CrystalForms" methodname="CrystalForms" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="372677704" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.011097" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="CrystalFormWiring" fullname="Eclipsia.Tests.SelfTestWrappers.CrystalFormWiring" methodname="CrystalFormWiring" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="497141581" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.023080" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="Dialogue" fullname="Eclipsia.Tests.SelfTestWrappers.Dialogue" methodname="Dialogue" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="5915553" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.054341" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="DifficultyChapterWiring" fullname="Eclipsia.Tests.SelfTestWrappers.DifficultyChapterWiring" methodname="DifficultyChapterWiring" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="1817144031" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.035306" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="DifficultyPresets" fullname="Eclipsia.Tests.SelfTestWrappers.DifficultyPresets" methodname="DifficultyPresets" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="944151344" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.007491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="Enemies" fullname="Eclipsia.Tests.SelfTestWrappers.Enemies" methodname="Enemies" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="970808239" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.026591" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="Hud" fullname="Eclipsia.Tests.SelfTestWrappers.Hud" methodname="Hud" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="1423689369" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.017803" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="IntegratorWiring" fullname="Eclipsia.Tests.SelfTestWrappers.IntegratorWiring" methodname="IntegratorWiring" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="1135561971" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.035349" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1028" name="PlaceholderVisuals" fullname="Eclipsia.Tests.SelfTestWrappers.PlaceholderVisuals" methodname="PlaceholderVisuals" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="654489802" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.004830" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="Sanctuary" fullname="Eclipsia.Tests.SelfTestWrappers.Sanctuary" methodname="Sanctuary" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="707590682" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.006136" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="SaveIntegrity" fullname="Eclipsia.Tests.SelfTestWrappers.SaveIntegrity" methodname="SaveIntegrity" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="180572451" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.010778" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="StreamingResidency" fullname="Eclipsia.Tests.SelfTestWrappers.StreamingResidency" methodname="StreamingResidency" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="228310491" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.184174" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="WestMap" fullname="Eclipsia.Tests.SelfTestWrappers.WestMap" methodname="WestMap" classname="Eclipsia.Tests.SelfTestWrappers" runstate="Runnable" seed="1873161971" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.006018" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+    <test-suite type="Assembly" id="1034" name="Unity.Addressables.DocExampleCode.Editor.Tests.dll" fullname="/home/hatch/workspace/Eclipsia/Library/ScriptAssemblies/Unity.Addressables.DocExampleCode.Editor.Tests.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.003345" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="44517" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1035" name="AddressableAssets" fullname="AddressableAssets" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.002155" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1036" name="DocExampleCode" fullname="AddressableAssets.DocExampleCode" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.001898" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1032" name="TestStub" fullname="AddressableAssets.DocExampleCode.TestStub" classname="AddressableAssets.DocExampleCode.TestStub" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.001653" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1033" name="RequiredTest" fullname="AddressableAssets.DocExampleCode.TestStub.RequiredTest" methodname="RequiredTest" classname="AddressableAssets.DocExampleCode.TestStub" runstate="Runnable" seed="1655506204" result="Passed" start-time="2026-12-26 10:51:29Z" end-time="2026-12-26 10:51:29Z" duration="0.000595" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: /home/hatch/.config/unity3d/Eclipsia/Eclipsia/TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,218 @@
+{
+ "geometry_step0.02": {
+  "Swarm circle": {
+   "iou": 0.9992,
+   "false_safe_pct": 0.075,
+   "false_danger_pct": 0.0
+  },
+  "FrontLine cone120": {
+   "iou": 0.9997,
+   "false_safe_pct": 0.028,
+   "false_danger_pct": 0.0
+  },
+  "Rusher line": {
+   "iou": 1.0,
+   "false_safe_pct": 0.0,
+   "false_danger_pct": 0.0
+  },
+  "Bruiser circle": {
+   "iou": 0.9993,
+   "false_safe_pct": 0.067,
+   "false_danger_pct": 0.0
+  },
+  "Caster circle": {
+   "iou": 0.9994,
+   "false_safe_pct": 0.055,
+   "false_danger_pct": 0.0
+  },
+  "Support ring": {
+   "iou": 0.9993,
+   "false_safe_pct": 0.074,
+   "false_danger_pct": 0.001
+  },
+  "Boss sweep cone130": {
+   "iou": 0.9998,
+   "false_safe_pct": 0.02,
+   "false_danger_pct": 0.0
+  },
+  "Boss slam circle": {
+   "iou": 0.9996,
+   "false_safe_pct": 0.045,
+   "false_danger_pct": 0.0
+  },
+  "Boss pool filled": {
+   "iou": 0.9992,
+   "false_safe_pct": 0.075,
+   "false_danger_pct": 0.0
+  },
+  "Signature ring": {
+   "iou": 0.999,
+   "false_safe_pct": 0.088,
+   "false_danger_pct": 0.013
+  }
+ },
+ "geometry_with_view_offset_-0.04renderY": {
+  "Swarm circle": {
+   "iou": 0.9663,
+   "false_safe_pct": 1.751,
+   "false_danger_pct": 1.677
+  },
+  "FrontLine cone120": {
+   "iou": 0.9458,
+   "false_safe_pct": 2.797,
+   "false_danger_pct": 2.77
+  },
+  "Rusher line": {
+   "iou": 0.9375,
+   "false_safe_pct": 3.225,
+   "false_danger_pct": 3.225
+  },
+  "Signature ring": {
+   "iou": 0.9762,
+   "false_safe_pct": 1.244,
+   "false_danger_pct": 1.169
+  }
+ },
+ "sagitta_u": {
+  "2.1": 0.00112,
+  "2.9": 0.00155,
+  "3.7": 0.00198,
+  "4.5": 0.00241,
+  "6.9": 0.00369,
+  "7.4": 0.00396
+ },
+ "cone_vs_literal_minkowski": {
+  "false_safe_pct_of_minkowski": 13.81,
+  "note": "live ArcHitTest is centre-angle, so drawn==live; SPEC s1 'strike expanded by pr' wording is the inaccurate part"
+ },
+ "line_vs_literal_minkowski": {
+  "false_danger_pct_of_drawn": 1.23,
+  "false_safe_pct": 0.0
+ },
+ "cone_rotation16": {
+  "area_min": 7.177216,
+  "area_max": 7.177216,
+  "centroid_axis_err_deg_max": 0.0
+ },
+ "contrast": {
+  "grass": {
+   "fill_lock": 1.18,
+   "fill_early": 1.1,
+   "fill_offtexel": 1.0,
+   "edge_dark": 3.0,
+   "edge_bright": 3.25,
+   "best_edge": 3.25,
+   "best_edge_pulse_dim": 3.26,
+   "gray_best_edge": 3.65,
+   "gray_fill_lock": 1.3,
+   "gray_values": {
+    "ground": 104,
+    "dark": 35,
+    "bright": 209,
+    "fill_lock": 122
+   }
+  },
+  "dirt": {
+   "fill_lock": 1.63,
+   "fill_early": 1.46,
+   "fill_offtexel": 1.1,
+   "edge_dark": 2.04,
+   "edge_bright": 4.77,
+   "best_edge": 4.77,
+   "best_edge_pulse_dim": 3.42,
+   "gray_best_edge": 4.73,
+   "gray_fill_lock": 1.52,
+   "gray_values": {
+    "ground": 87,
+    "dark": 35,
+    "bright": 209,
+    "fill_lock": 115
+   }
+  },
+  "marble": {
+   "fill_lock": 1.68,
+   "fill_early": 1.52,
+   "fill_offtexel": 1.13,
+   "edge_dark": 9.65,
+   "edge_bright": 1.01,
+   "best_edge": 9.65,
+   "best_edge_pulse_dim": 10.5,
+   "gray_best_edge": 10.19,
+   "gray_fill_lock": 1.68,
+   "gray_values": {
+    "ground": 208,
+    "dark": 35,
+    "bright": 209,
+    "fill_lock": 161
+   }
+  },
+  "corruption": {
+   "fill_lock": 2.44,
+   "fill_early": 2.02,
+   "fill_offtexel": 1.18,
+   "edge_dark": 1.1,
+   "edge_bright": 8.84,
+   "best_edge": 8.84,
+   "best_edge_pulse_dim": 6.34,
+   "gray_best_edge": 8.64,
+   "gray_fill_lock": 2.26,
+   "gray_values": {
+    "ground": 48,
+    "dark": 35,
+    "bright": 209,
+    "fill_lock": 101
+   }
+  }
+ },
+ "edge_px_1080p_85px_per_render_unit": {
+  "Light": {
+   "min": 2.7,
+   "max": 5.4,
+   "spec_claim": 5.4,
+   "each_tone_half_min": 1.35
+  },
+  "Standard": {
+   "min": 3.6,
+   "max": 7.2,
+   "spec_claim": 7.2,
+   "each_tone_half_min": 1.8
+  },
+  "Heavy": {
+   "min": 4.8,
+   "max": 9.6,
+   "spec_claim": 9.6,
+   "each_tone_half_min": 2.4
+  },
+  "Signature": {
+   "min": 6.3,
+   "max": 12.6,
+   "spec_claim": 12.6,
+   "each_tone_half_min": 3.16
+  }
+ },
+ "screen_area_pct": {
+  "Caster drawn r6.9": 52.1,
+  "Support ring annulus 0.9..7.4": 59.0,
+  "Signature annulus 1.5..4.5": 19.7,
+  "Boss slam r3.7": 15.0,
+  "Swarm r2.1": 4.8
+ },
+ "grayscale_file_check": {
+  "telegraph-board": {
+   "size": [
+    1600,
+    1100
+   ],
+   "max_abs_pixel_diff": 0,
+   "pct_pixels_diff": 0
+  },
+  "telegraph-3-overlap": {
+   "size": [
+    1400,
+    760
+   ],
+   "max_abs_pixel_diff": 0,
+   "pct_pixels_diff": 0
+  }
+ }
+}

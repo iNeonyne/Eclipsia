@@ -1,0 +1,233 @@
+{
+  "asset": "Elyra VRoid texture set",
+  "status": "candidate",
+  "licence_provenance": "100% procedural self-generated (Python PIL/numpy, generate_textures.py, seed 20261228). No CC0, stock, AI-image or third-party material used; no licence obligation. Palette sampled from Neonyne-supplied concept sheet 1000536271_2_pbko.png hex labels, corrected by colour law (below).",
+  "colour_law": {
+    "white_crystal": "Elyra/sanctuary only \u2014 crystal map is the sole near-pure-white emissive; hair is silver-grey, bone ceramic warm/dimmer",
+    "purple": "scarf/lining only in this set (corruption elsewhere); sheet purple crystals #9B6BFF deliberately NOT used",
+    "red": "eyes/gems/danger only \u2014 red gem map only",
+    "navy": "church only \u2014 not applied to Elyra (cloak blue-violet lift is desaturated, not church navy heraldry)",
+    "black_cloak": "Void Black #121016 lifted to #1B1828-#4A4468 blue/violet; no pure black anywhere",
+    "gold": "trim/halo/ear units #C9A44D"
+  },
+  "maps": {
+    "cloak": {
+      "file": "tex_elyra_cloak_weave_stars_1024.png",
+      "ramp": [
+        "#1B1828",
+        "#262238",
+        "#35304C",
+        "#4A4468"
+      ],
+      "note": "Void Black #121016 lifted blue/violet; gold+pale 4pt stars; weave bump"
+    },
+    "scarf_lining": {
+      "file": "tex_elyra_scarf_lining_purple_1024.png",
+      "ramp": [
+        "#24103C",
+        "#4A1F6E",
+        "#5E2A92",
+        "#7A3FB0"
+      ],
+      "note": "Purple ONLY here (+corruption elsewhere); loose weave, fold bands, diamond lattice"
+    },
+    "armour": {
+      "file": "tex_elyra_armour_gold_filigree_1024.png",
+      "ramp": [
+        "#1E1C2A",
+        "#2C2A40",
+        "#403D5C",
+        "#5A5680",
+        "#C9A44D"
+      ],
+      "note": "Lifted dark plate, 512px panel seams, gold eclipse-ring filigree + scrolls; socket left empty for red gem"
+    },
+    "bone_ceramic": {
+      "file": "tex_elyra_bone_ceramic_1024.png",
+      "ramp": [
+        "#C9BFA6",
+        "#E4DCC6",
+        "#F2F2E6",
+        "#FAF6E8"
+      ],
+      "note": "Warm bone ceramic, hairline crackle; deliberately warmer/dimmer than white crystal"
+    },
+    "hair": {
+      "file": "tex_elyra_hair_silverwhite_strands_1024.png",
+      "ramp": [
+        "#7E86A3",
+        "#A9AEC4",
+        "#D8DBE8",
+        "#EFF1F8"
+      ],
+      "note": "Vertical strands (V = root->tip), cool shadow, one painted highlight band at V~0.30; silver-grey, not glowing crystal white"
+    },
+    "skin": {
+      "file": "tex_elyra_skin_1024.png",
+      "ramp": [
+        "#D9A88F",
+        "#EDC4AC",
+        "#F6DAC8",
+        "#FBE9DC"
+      ],
+      "note": "Human skin, soft pore detail only; no baked face/blush (paint on VRoid face UV)"
+    },
+    "brushed_gold": {
+      "file": "tex_elyra_brushed_gold_runes_1024.png",
+      "ramp": [
+        "#7A5A1E",
+        "#A8823A",
+        "#C9A44D",
+        "#E8C97A",
+        "#F7E3A1"
+      ],
+      "note": "Halo/ear-unit/trim gold, vertical brushing, faint rune engraving rows"
+    },
+    "white_crystal": {
+      "file": "tex_elyra_crystal_white_facets_1024.png",
+      "ramp": [
+        "#9FB2D9",
+        "#C9D6F2",
+        "#EAF0FF",
+        "#FFFFFF"
+      ],
+      "note": "White crystal (sanctuary/Elyra only), cool facets, emissive mask separate; NOT sheet purple crystal"
+    },
+    "red_gem": {
+      "file": "tex_elyra_gem_red_facets_1024.png",
+      "ramp": [
+        "#4A0812",
+        "#8E1220",
+        "#CB1E2E",
+        "#E84455",
+        "#FF8A94"
+      ],
+      "note": "Red gem = eyes/gems/danger only; faceted + low emissive core"
+    }
+  },
+  "map_conventions": {
+    "size": "1024x1024 PNG albedo + grayscale bump (height) per map; emissive masks for crystal/gem",
+    "tiling": "seamless both axes (wrapped noise/motifs); hair tiles in U, V=root->tip with highlight band",
+    "colour_space": "albedo/emissive sRGB; bump Non-Color/linear. Convert bump->normal in Blender/Godot if needed (OpenGL Y+)",
+    "vroid_note": "VRoid Studio: import as custom texture per item (hair/outfit); these are material maps, not VRoid UV-layout paints \u2014 face features/eyes must be painted on VRoid face UV, tatters are geometry/alpha in the outfit item, not this cloth map"
+  },
+  "material_zones_merged_max5": [
+    {
+      "zone": 1,
+      "name": "mat_elyra_cloth",
+      "maps": [
+        "cloak",
+        "scarf_lining"
+      ],
+      "parts": "cloak outer, scarf, cloak lining, skirt cloth",
+      "principled": {
+        "roughness": 0.82,
+        "metallic": 0.0,
+        "sheen_weight": 0.65,
+        "sheen_roughness": 0.55,
+        "sheen_colour": "#6B5A9E"
+      },
+      "mtoon_vroid": {
+        "shading_shift": -0.08,
+        "shading_toony": 0.82,
+        "rim_lighting_mix": 0.35,
+        "rim_colour": "#8A7FC4"
+      },
+      "gloss_note": "matte velvet; faint violet sheen rim so cloak never reads flat black triangle (02 ref study); double-sided only cloak/scarf"
+    },
+    {
+      "zone": 2,
+      "name": "mat_elyra_armour_ceramic",
+      "maps": [
+        "armour",
+        "bone_ceramic"
+      ],
+      "parts": "armour dress, pauldrons, gloves/boots plates, bone-ceramic panels",
+      "principled": {
+        "roughness": 0.38,
+        "metallic": 0.25,
+        "sheen_weight": 0.0,
+        "clearcoat": 0.35,
+        "clearcoat_roughness": 0.3
+      },
+      "mtoon_vroid": {
+        "shading_shift": 0.02,
+        "shading_toony": 0.9,
+        "rim_lighting_mix": 0.5,
+        "rim_colour": "#C9D6F2"
+      },
+      "gloss_note": "glossier than cloth; ceramic clearcoat sheen, gold filigree stays in albedo (metallic kept low so filigree doesn't go black in MToon)"
+    },
+    {
+      "zone": 3,
+      "name": "mat_elyra_body_hair",
+      "maps": [
+        "skin",
+        "hair"
+      ],
+      "parts": "skin (hands/face/body), silver-white bob",
+      "principled": {
+        "roughness": 0.55,
+        "metallic": 0.0,
+        "sheen_weight": 0.25,
+        "sheen_roughness": 0.6,
+        "sheen_colour": "#D8DBE8"
+      },
+      "mtoon_vroid": {
+        "shading_shift": 0.05,
+        "shading_toony": 0.88,
+        "rim_lighting_mix": 0.3,
+        "rim_colour": "#EAF0FF"
+      },
+      "gloss_note": "smooth skin + painted hair highlight band; split hair to own zone only if a 6th zone is ever approved"
+    },
+    {
+      "zone": 4,
+      "name": "mat_elyra_gold",
+      "maps": [
+        "brushed_gold"
+      ],
+      "parts": "halo, ear units, trim, buckles",
+      "principled": {
+        "roughness": 0.32,
+        "metallic": 0.9,
+        "sheen_weight": 0.0
+      },
+      "mtoon_vroid": {
+        "shading_shift": 0.0,
+        "shading_toony": 0.85,
+        "rim_lighting_mix": 0.65,
+        "rim_colour": "#E8C97A",
+        "matcap": "warm gold (optional)"
+      },
+      "gloss_note": "only true-metal zone; in MToon fake metal with rim+matcap, albedo carries the gold"
+    },
+    {
+      "zone": 5,
+      "name": "mat_elyra_crystal_gem",
+      "maps": [
+        "white_crystal",
+        "red_gem"
+      ],
+      "parts": "12 white shards, red gems (eyes use red, emissive low)",
+      "principled": {
+        "roughness": 0.15,
+        "metallic": 0.0,
+        "emission_strength_crystal": 1.6,
+        "emission_strength_gem": 0.7
+      },
+      "mtoon_vroid": {
+        "shading_shift": 0.1,
+        "shading_toony": 0.95,
+        "rim_lighting_mix": 0.8,
+        "rim_colour": "#FFFFFF",
+        "emissive": "crystal white / gem red masks"
+      },
+      "gloss_note": "highest gloss + only emissive zone; nothing out-glows white crystal; shards separate geometry, never painted on body"
+    }
+  ],
+  "qc": {
+    "status": "candidate \u2014 maker checks only, independent QC NOT RUN, in-engine/VRoid proof NOT RUN",
+    "checks_in_generator_report": "no pure-black pixels, seamless edges, file inventory (see README)"
+  }
+}

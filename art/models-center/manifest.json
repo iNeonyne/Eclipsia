@@ -1,0 +1,766 @@
+[
+  {
+    "id": "center_threnos_shell_human",
+    "path": "threnos/center_threnos_shell_human.glb",
+    "tris": 1156,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      6.01,
+      6.18,
+      5.75
+    ],
+    "z_min": -0.17,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "Ch2 marble house kit, ash/gold skin + human dressing",
+    "bytes": 99020,
+    "lod1_path": "threnos/center_threnos_shell_human_LOD1.glb",
+    "lod1_tris": 588,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_threnos_shell_elf",
+    "path": "threnos/center_threnos_shell_elf.glb",
+    "tris": 1484,
+    "status": "candidate",
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      5.03,
+      5.38,
+      9.1
+    ],
+    "z_min": -0.203,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "shared shell, elf tall-arch/spire dressing",
+    "bytes": 124356,
+    "lod1_path": "threnos/center_threnos_shell_elf_LOD1.glb",
+    "lod1_tris": 764,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_threnos_shell_mixed",
+    "path": "threnos/center_threnos_shell_mixed.glb",
+    "tris": 1460,
+    "status": "candidate",
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      6.55,
+      5.33,
+      5.94
+    ],
+    "z_min": -0.1,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "shared shell, beastfolk/dwarf/artificial dressing",
+    "bytes": 117428,
+    "lod1_path": "threnos/center_threnos_shell_mixed_LOD1.glb",
+    "lod1_tris": 780,
+    "lod1_ratio": 0.53
+  },
+  {
+    "id": "center_threnos_grand_plaza",
+    "path": "threnos/center_threnos_grand_plaza.glb",
+    "tris": 2912,
+    "status": "candidate",
+    "cap": 6000,
+    "over_cap": false,
+    "dims_m": [
+      10.65,
+      8.97,
+      4.9
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "plaza + names wall; Ch2 name-wall kit scaled",
+    "bytes": 227592,
+    "lod1_path": "threnos/center_threnos_grand_plaza_LOD1.glb",
+    "lod1_tris": 1460,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_threnos_pantheon_shrine_row",
+    "path": "threnos/center_threnos_pantheon_shrine_row.glb",
+    "tris": 2976,
+    "status": "candidate",
+    "cap": 6000,
+    "over_cap": false,
+    "dims_m": [
+      12.7,
+      7.5,
+      6.58
+    ],
+    "z_min": -0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "8 niches, abstract symbols, no statues",
+    "bytes": 229180,
+    "lod1_path": "threnos/center_threnos_pantheon_shrine_row_LOD1.glb",
+    "lod1_tris": 1512,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_threnos_broken_dome",
+    "path": "threnos/center_threnos_broken_dome.glb",
+    "tris": 1776,
+    "status": "candidate",
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      8.09,
+      8.03,
+      3.82
+    ],
+    "z_min": -0.204,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "Ch2 fallen dome kit, grand scale",
+    "bytes": 150152,
+    "lod1_path": "threnos/center_threnos_broken_dome_LOD1.glb",
+    "lod1_tris": 900,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_threnos_broken_towers",
+    "path": "threnos/center_threnos_broken_towers.glb",
+    "tris": 1492,
+    "status": "candidate",
+    "cap": 6000,
+    "over_cap": false,
+    "dims_m": [
+      10.01,
+      5.75,
+      8.67
+    ],
+    "z_min": -0.79,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "twin towers, snapped bridge",
+    "bytes": 140040,
+    "lod1_path": "threnos/center_threnos_broken_towers_LOD1.glb",
+    "lod1_tris": 752,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_threnos_storm_rift_gate",
+    "path": "threnos/center_threnos_storm_rift_gate.glb",
+    "tris": 4776,
+    "status": "candidate",
+    "cap": 8000,
+    "over_cap": false,
+    "dims_m": [
+      12.6,
+      12.6,
+      9.12
+    ],
+    "z_min": -0.195,
+    "specials": [
+      "RIFT_CORE"
+    ],
+    "col_boxes": 3,
+    "note": "HERO arena; RIFT_CORE special; arena set incl floor/cover",
+    "bytes": 362096,
+    "lod1_path": "threnos/center_threnos_storm_rift_gate_LOD1.glb",
+    "lod1_tris": 2388,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_threnos_crater_rim_street",
+    "path": "threnos/center_threnos_crater_rim_street.glb",
+    "tris": 1896,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      12.2,
+      6.21,
+      3.54
+    ],
+    "z_min": -0.301,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "tilted slabs + crater bite",
+    "bytes": 159696,
+    "lod1_path": "threnos/center_threnos_crater_rim_street_LOD1.glb",
+    "lod1_tris": 972,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_garden_farmhouse",
+    "path": "garden-rows/center_garden_farmhouse.glb",
+    "tris": 1268,
+    "status": "candidate",
+    "cap": 3500,
+    "over_cap": false,
+    "dims_m": [
+      6.21,
+      6.13,
+      5.28
+    ],
+    "z_min": -0.1,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "shell reuse + garden dressing",
+    "bytes": 107616,
+    "lod1_path": "garden-rows/center_garden_farmhouse_LOD1.glb",
+    "lod1_tris": 636,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_garden_ration_rows",
+    "path": "garden-rows/center_garden_ration_rows.glb",
+    "tris": 1636,
+    "status": "candidate",
+    "cap": 2000,
+    "over_cap": false,
+    "dims_m": [
+      7.8,
+      4.95,
+      1.04
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ration-garden rows with gaps",
+    "bytes": 130312,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_garden_communal_pot_irrigation",
+    "path": "garden-rows/center_garden_communal_pot_irrigation.glb",
+    "tris": 1260,
+    "status": "candidate",
+    "cap": 2000,
+    "over_cap": false,
+    "dims_m": [
+      7.26,
+      4.58,
+      1.58
+    ],
+    "z_min": -0.04,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "communal pot + Millow irrigation reuse",
+    "bytes": 110140,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_asha_refuge_shell",
+    "path": "asha/center_asha_refuge_shell.glb",
+    "tris": 1378,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      6.5,
+      6.43,
+      5.5
+    ],
+    "z_min": -0.1,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "sanctuary-keeper refuge",
+    "bytes": 113556,
+    "lod1_path": "asha/center_asha_refuge_shell_LOD1.glb",
+    "lod1_tris": 692,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_asha_defence_wall_gate",
+    "path": "asha/center_asha_defence_wall_gate.glb",
+    "tris": 1068,
+    "status": "candidate",
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      11.95,
+      2.81,
+      6.3
+    ],
+    "z_min": -0.196,
+    "specials": [
+      "GATE_DOORS"
+    ],
+    "col_boxes": 4,
+    "note": "GATE_DOORS special, walk-through",
+    "bytes": 101536,
+    "lod1_path": "asha/center_asha_defence_wall_gate_LOD1.glb",
+    "lod1_tris": 536,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_asha_meal_hall",
+    "path": "asha/center_asha_meal_hall.glb",
+    "tris": 2272,
+    "status": "candidate",
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      8.35,
+      8.9,
+      5.74
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "shared-meal hall dressing, open front",
+    "bytes": 178340,
+    "lod1_path": "asha/center_asha_meal_hall_LOD1.glb",
+    "lod1_tris": 1148,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_asha_sanctuary_grand",
+    "path": "asha/center_asha_sanctuary_grand.glb",
+    "tris": 1892,
+    "status": "candidate",
+    "cap": 4500,
+    "over_cap": false,
+    "dims_m": [
+      7.1,
+      8.33,
+      5.17
+    ],
+    "z_min": 0.0,
+    "specials": [
+      "CRYSTAL"
+    ],
+    "col_boxes": 1,
+    "note": "K-SANCT grand; CRYSTAL special; only white crystal",
+    "bytes": 151832,
+    "lod1_path": "asha/center_asha_sanctuary_grand_LOD1.glb",
+    "lod1_tris": 1004,
+    "lod1_ratio": 0.53
+  },
+  {
+    "id": "center_crater_market_bowl",
+    "path": "crater-market/center_crater_market_bowl.glb",
+    "tris": 1404,
+    "status": "candidate",
+    "cap": 3500,
+    "over_cap": false,
+    "dims_m": [
+      10.78,
+      12.01,
+      4.0
+    ],
+    "z_min": -0.723,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "crater bowl + stall ledges",
+    "bytes": 125720,
+    "lod1_path": "crater-market/center_crater_market_bowl_LOD1.glb",
+    "lod1_tris": 744,
+    "lod1_ratio": 0.53
+  },
+  {
+    "id": "center_crater_market_stalls",
+    "path": "crater-market/center_crater_market_stalls.glb",
+    "tris": 924,
+    "status": "candidate",
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      9.06,
+      2.67,
+      2.8
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "stall frame reuses west_prop_market_stall language",
+    "bytes": 84584,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_crater_market_rift_pocket",
+    "path": "crater-market/center_crater_market_rift_pocket.glb",
+    "tris": 1304,
+    "status": "candidate",
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      7.72,
+      7.1,
+      2.88
+    ],
+    "z_min": -0.312,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "dangerous pocket, red warning flags",
+    "bytes": 116432,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_dead_forest_set",
+    "path": "wilderness/center_dead_forest_set.glb",
+    "tris": 2548,
+    "status": "candidate",
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      9.0,
+      9.0,
+      5.67
+    ],
+    "z_min": -0.137,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "signature dead trees x5",
+    "bytes": 188704,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_crater_small",
+    "path": "wilderness/center_crater_small.glb",
+    "tris": 1040,
+    "status": "candidate",
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.71,
+      5.25,
+      4.15
+    ],
+    "z_min": -0.207,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "crater S",
+    "bytes": 94068,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_crater_medium",
+    "path": "wilderness/center_crater_medium.glb",
+    "tris": 1260,
+    "status": "candidate",
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      9.51,
+      8.43,
+      2.57
+    ],
+    "z_min": -0.555,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "crater M",
+    "bytes": 115748,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_crater_large",
+    "path": "wilderness/center_crater_large.glb",
+    "tris": 2272,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      12.64,
+      12.39,
+      4.89
+    ],
+    "z_min": -0.815,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "crater L, enormous",
+    "bytes": 190460,
+    "lod1_path": "wilderness/center_crater_large_LOD1.glb",
+    "lod1_tris": 1148,
+    "lod1_ratio": 0.51
+  },
+  {
+    "id": "center_rift_shard_clusters",
+    "path": "wilderness/center_rift_shard_clusters.glb",
+    "tris": 1408,
+    "status": "candidate",
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      7.83,
+      4.64,
+      2.8
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "K-CORR grand skin",
+    "bytes": 121076,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_tilted_floating_ruins",
+    "path": "wilderness/center_tilted_floating_ruins.glb",
+    "tris": 1820,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      9.23,
+      5.7,
+      6.23
+    ],
+    "z_min": -0.153,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "reality distortion, authored floats; no COL on floats",
+    "bytes": 151672,
+    "lod1_path": "wilderness/center_tilted_floating_ruins_LOD1.glb",
+    "lod1_tris": 1020,
+    "lod1_ratio": 0.56
+  },
+  {
+    "id": "center_ancient_battlefield_grand",
+    "path": "wilderness/center_ancient_battlefield_grand.glb",
+    "tris": 2068,
+    "status": "candidate",
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      10.85,
+      6.69,
+      3.92
+    ],
+    "z_min": -0.217,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "K-RUIN scale-up, shields/spears/banners, non-graphic",
+    "bytes": 176628,
+    "lod1_path": "wilderness/center_ancient_battlefield_grand_LOD1.glb",
+    "lod1_tris": 1076,
+    "lod1_ratio": 0.52
+  },
+  {
+    "id": "center_finale_vault_architecture",
+    "path": "finale/center_finale_vault_architecture.glb",
+    "tris": 4612,
+    "status": "candidate",
+    "cap": 8000,
+    "over_cap": false,
+    "dims_m": [
+      11.25,
+      15.18,
+      6.53
+    ],
+    "z_min": 0.0,
+    "specials": [
+      "RIFT_CORE"
+    ],
+    "col_boxes": 3,
+    "note": "abstract rib/vault only, NO body; RIFT_CORE portal",
+    "bytes": 360124,
+    "lod1_path": "finale/center_finale_vault_architecture_LOD1.glb",
+    "lod1_tris": 2308,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_state_corruption_receded",
+    "path": "states/center_state_corruption_receded.glb",
+    "tris": 1650,
+    "status": "candidate",
+    "cap": 3500,
+    "over_cap": false,
+    "dims_m": [
+      9.22,
+      6.8,
+      3.81
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "absorption aftermath, faded shards + shoots",
+    "bytes": 132052,
+    "lod1_path": "states/center_state_corruption_receded_LOD1.glb",
+    "lod1_tris": 828,
+    "lod1_ratio": 0.5
+  },
+  {
+    "id": "center_state_epilogue_memorial_garden",
+    "path": "states/center_state_epilogue_memorial_garden.glb",
+    "tris": 3264,
+    "status": "candidate",
+    "cap": 3600,
+    "over_cap": false,
+    "dims_m": [
+      9.4,
+      6.72,
+      3.56
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "memorial garden, tended paths, not restored empire",
+    "bytes": 265696,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_state_epilogue_quiet_meal",
+    "path": "states/center_state_epilogue_quiet_meal.glb",
+    "tris": 1886,
+    "status": "candidate",
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      7.85,
+      6.38,
+      3.72
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "quiet-meal table reuse",
+    "bytes": 155812,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_ash_marble_tile",
+    "path": "ground/center_ground_ash_marble_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: ash-white marble",
+    "bytes": 23648,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_crater_ash_tile",
+    "path": "ground/center_ground_crater_ash_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: crater ash",
+    "bytes": 24460,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_dead_forest_tile",
+    "path": "ground/center_ground_dead_forest_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: dead-forest floor",
+    "bytes": 23940,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_rift_scorched_tile",
+    "path": "ground/center_ground_rift_scorched_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: rift-scorched",
+    "bytes": 24764,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_garden_soil_tile",
+    "path": "ground/center_ground_garden_soil_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: garden soil",
+    "bytes": 22540,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  },
+  {
+    "id": "center_ground_memorial_grass_tile",
+    "path": "ground/center_ground_memorial_grass_tile.glb",
+    "tris": 24,
+    "status": "candidate",
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground: memorial grass/flowers",
+    "bytes": 23432,
+    "lod1_path": null,
+    "lod1_tris": null,
+    "lod1_ratio": null
+  }
+]

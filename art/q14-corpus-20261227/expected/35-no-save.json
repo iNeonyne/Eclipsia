@@ -1,0 +1,17 @@
+{
+  "caseNumber": 35,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "fresh-start",
+    "quarantineCreated": false,
+    "restoredStepId": null,
+    "status": "NoSave",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "no-save",
+  "kind": "derived-corrupt"
+}

@@ -1,0 +1,18 @@
+PASS trigger registry covers every sequence exactly once 22/22
+PASS registry source_trigger matches dialogue source 
+PASS every trigger complete (event/location/actors/repeat/retire) 
+PASS main chain requires satisfied in authored order (§30) ['flag_ch1_close_done', 'flag_ch1_first_fight_done', 'flag_ch1_found_done', 'flag_ch1_wake_done', 'flag_dawnbrand_resonance_done', 'flag_elyra_named', 'flag_first_meal_done', 'flag_remnant_boss_defeated', 'flag_remnant_boss_outro_done']
+PASS early solo forbids found (nameless), escort requires found + forbids meal 
+PASS early sequences set no main-chain flag 
+PASS speakers == voice ledger (2/2, zero ambient) ['alba', 'elyra', 'maren', 'nia', 'repairer', 'stage', 'trader']
+PASS no forbidden reveal terms in Ch.1 player text []
+PASS Alba leak guard: no shard/weapon/origin knowledge in Alba lines []
+PASS voice separation: Maren avg > Nia/Alba > Elyra {'elyra': 5.9, 'nia': 9.1, 'maren': 10.3, 'alba': 9.1}
+PASS all dialogue box lines <=18 words max=15
+PASS quest transitions use declared states only 
+PASS quest complete reachable; abandon->reaccept loop present 
+PASS quest opens_after_flags == dialogue source (§31.1) 
+PASS complete scene staging: both NPCs physically at Briarford (no teleport speakers) 
+PASS either-order deliveries (both delivery transitions from active, no order gate) 
+PASS completion journal == §31.4 witnessed-facts wording 
+17/17 PASS

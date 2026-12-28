@@ -1,0 +1,28 @@
+{
+  "caseNumber": 38,
+  "expected": {
+    "bossCleared": false,
+    "leftoverTempIgnored": true,
+    "midLoad": {
+      "backupPreserved": true,
+      "relaunchLoadsCleanly": true
+    },
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "storageFull": {
+      "previousSaveIntact": true,
+      "retryAtNextBoundary": true
+    },
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "interrupt-after-rename",
+  "kind": "fault-interruption"
+}

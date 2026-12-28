@@ -1,0 +1,365 @@
+{
+ "status": "candidate",
+ "final": 0,
+ "assets": 82,
+ "fails": [],
+ "warns": [],
+ "tessellation": {
+  "water_deep": {
+   "tessellation_holes_interior": 0
+  },
+  "marsh": {
+   "tessellation_holes_interior": 0
+  },
+  "field_crop": {
+   "tessellation_holes_interior": 0
+  },
+  "graves": {
+   "tessellation_holes_interior": 0
+  },
+  "cleansed": {
+   "tessellation_holes_interior": 0
+  },
+  "ford": {
+   "tessellation_holes_interior": 0
+  }
+ },
+ "flow_metrics": {
+  "before_deep_a_longest_bright_row_run_px": 8,
+  "after_deep_a_longest_bright_row_run_px": 5,
+  "before_shallow_a_mean_lum": 128.3,
+  "after_shallow_a_mean_lum": 106.0,
+  "before_silt_a_mean_lum": 136.5,
+  "after_silt_a_mean_lum": 98.6
+ },
+ "per_tile": {
+  "ground_water_deep_a": {
+   "mean_lum": 76.3,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_water_shallow_a": {
+   "mean_lum": 106.0,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_marsh_pool_a": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_silt_a": {
+   "mean_lum": 98.6,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_water_deep_b": {
+   "mean_lum": 76.4,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_water_shallow_b": {
+   "mean_lum": 105.7,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_marsh_pool_b": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_silt_b": {
+   "mean_lum": 96.7,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_water_deep_c": {
+   "mean_lum": 76.5,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_water_shallow_c": {
+   "mean_lum": 105.9,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_marsh_pool_c": {
+   "mean_lum": 81.0,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_silt_c": {
+   "mean_lum": 95.2,
+   "bright_gt150_pct": 0.0
+  },
+  "decal_foam_edge_e_a": {
+   "mean_lum": 152.5,
+   "bright_gt150_pct": 57.93
+  },
+  "decal_foam_edge_e_b": {
+   "mean_lum": 155.9,
+   "bright_gt150_pct": 70.88
+  },
+  "decal_foam_edge_n_a": {
+   "mean_lum": 151.0,
+   "bright_gt150_pct": 52.16
+  },
+  "decal_foam_edge_n_b": {
+   "mean_lum": 150.6,
+   "bright_gt150_pct": 50.76
+  },
+  "decal_foam_edge_s_a": {
+   "mean_lum": 153.4,
+   "bright_gt150_pct": 61.3
+  },
+  "decal_foam_edge_s_b": {
+   "mean_lum": 154.5,
+   "bright_gt150_pct": 65.62
+  },
+  "decal_foam_edge_w_a": {
+   "mean_lum": 154.5,
+   "bright_gt150_pct": 65.38
+  },
+  "decal_foam_edge_w_b": {
+   "mean_lum": 152.6,
+   "bright_gt150_pct": 58.26
+  },
+  "anim_water_deep_a_f0": {
+   "mean_lum": 76.3,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_water_shallow_a_f0": {
+   "mean_lum": 106.0,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_marsh_pool_a_f0": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_millrace_a_f0": {
+   "mean_lum": 82.6,
+   "bright_gt150_pct": 0.0
+  },
+  "decal_foam_edge_e_f0": {
+   "mean_lum": 152.5,
+   "bright_gt150_pct": 57.93
+  },
+  "decal_foam_edge_n_f0": {
+   "mean_lum": 151.0,
+   "bright_gt150_pct": 52.16
+  },
+  "decal_foam_edge_s_f0": {
+   "mean_lum": 153.4,
+   "bright_gt150_pct": 61.3
+  },
+  "decal_foam_edge_w_f0": {
+   "mean_lum": 154.5,
+   "bright_gt150_pct": 65.38
+  },
+  "anim_water_deep_a_f1": {
+   "mean_lum": 76.3,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_water_shallow_a_f1": {
+   "mean_lum": 105.8,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_marsh_pool_a_f1": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_millrace_a_f1": {
+   "mean_lum": 82.8,
+   "bright_gt150_pct": 0.0
+  },
+  "decal_foam_edge_e_f1": {
+   "mean_lum": 152.8,
+   "bright_gt150_pct": 59.19
+  },
+  "decal_foam_edge_n_f1": {
+   "mean_lum": 150.1,
+   "bright_gt150_pct": 48.99
+  },
+  "decal_foam_edge_s_f1": {
+   "mean_lum": 153.2,
+   "bright_gt150_pct": 60.58
+  },
+  "decal_foam_edge_w_f1": {
+   "mean_lum": 154.2,
+   "bright_gt150_pct": 64.45
+  },
+  "anim_water_deep_a_f2": {
+   "mean_lum": 76.3,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_water_shallow_a_f2": {
+   "mean_lum": 105.8,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_marsh_pool_a_f2": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_millrace_a_f2": {
+   "mean_lum": 82.6,
+   "bright_gt150_pct": 0.0
+  },
+  "decal_foam_edge_e_f2": {
+   "mean_lum": 153.1,
+   "bright_gt150_pct": 60.05
+  },
+  "decal_foam_edge_n_f2": {
+   "mean_lum": 150.1,
+   "bright_gt150_pct": 48.87
+  },
+  "decal_foam_edge_s_f2": {
+   "mean_lum": 153.6,
+   "bright_gt150_pct": 62.17
+  },
+  "decal_foam_edge_w_f2": {
+   "mean_lum": 154.0,
+   "bright_gt150_pct": 63.68
+  },
+  "anim_water_deep_a_f3": {
+   "mean_lum": 76.3,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_water_shallow_a_f3": {
+   "mean_lum": 105.7,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_marsh_pool_a_f3": {
+   "mean_lum": 81.1,
+   "bright_gt150_pct": 0.0
+  },
+  "anim_millrace_a_f3": {
+   "mean_lum": 82.9,
+   "bright_gt150_pct": 0.0
+  },
+  "decal_foam_edge_e_f3": {
+   "mean_lum": 151.6,
+   "bright_gt150_pct": 54.68
+  },
+  "decal_foam_edge_n_f3": {
+   "mean_lum": 150.2,
+   "bright_gt150_pct": 49.27
+  },
+  "decal_foam_edge_s_f3": {
+   "mean_lum": 153.5,
+   "bright_gt150_pct": 61.87
+  },
+  "decal_foam_edge_w_f3": {
+   "mean_lum": 154.4,
+   "bright_gt150_pct": 64.98
+  },
+  "ground_field_a": {
+   "mean_lum": 72.6,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_field_b": {
+   "mean_lum": 72.6,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_field_c": {
+   "mean_lum": 76.7,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_field_t_a": {
+   "mean_lum": 72.5,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_field_t_b": {
+   "mean_lum": 72.9,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_field_headland_a": {
+   "mean_lum": 83.7,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_graves_a": {
+   "mean_lum": 72.2,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_ford_gravel_a": {
+   "mean_lum": 86.1,
+   "bright_gt150_pct": 0.29
+  },
+  "ground_cleansed_a": {
+   "mean_lum": 111.1,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_graves_b": {
+   "mean_lum": 68.6,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_ford_gravel_b": {
+   "mean_lum": 86.4,
+   "bright_gt150_pct": 0.25
+  },
+  "ground_cleansed_b": {
+   "mean_lum": 110.6,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_graves_c": {
+   "mean_lum": 71.4,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_ford_gravel_c": {
+   "mean_lum": 87.5,
+   "bright_gt150_pct": 0.28
+  },
+  "ground_cleansed_c": {
+   "mean_lum": 110.1,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_shrine_ground_a": {
+   "mean_lum": 89.2,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_shrine_ground_b": {
+   "mean_lum": 88.5,
+   "bright_gt150_pct": 0.0
+  },
+  "ground_cleansed_scar_a": {
+   "mean_lum": 109.5,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_bridge_approach_se_a": {
+   "mean_lum": 87.1,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_bridge_approach_sw_a": {
+   "mean_lum": 89.4,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_bridge_approach_se_b": {
+   "mean_lum": 90.9,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_ford_approach_se_a": {
+   "mean_lum": 90.4,
+   "bright_gt150_pct": 0.15
+  },
+  "piece_ford_approach_sw_a": {
+   "mean_lum": 90.6,
+   "bright_gt150_pct": 0.16
+  },
+  "piece_millrace_bank_ne_a": {
+   "mean_lum": 84.9,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_millrace_bank_nw_a": {
+   "mean_lum": 86.2,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_millrace_bank_se_a": {
+   "mean_lum": 84.3,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_millrace_bank_sw_a": {
+   "mean_lum": 82.3,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_millrace_race_a": {
+   "mean_lum": 82.6,
+   "bright_gt150_pct": 0.0
+  },
+  "piece_millrace_outflow_a": {
+   "mean_lum": 87.9,
+   "bright_gt150_pct": 0.21
+  },
+  "piece_millrace_intake_a": {
+   "mean_lum": 83.7,
+   "bright_gt150_pct": 0.0
+  }
+ }
+}

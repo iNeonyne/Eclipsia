@@ -1,0 +1,14 @@
+IDLE-CHECK: Blazium already running (lane active):
+37178 timeout 300 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path /home/hatch/workspace/Eclipsia-Godot --aw-dir=res://tests/gdscript
+37179 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path /home/hatch/workspace/Eclipsia-Godot --aw-dir=res://tests/gdscript
+37893 /bin/bash --norc --noprofile -c umask 0007; cd ~/workspace/Eclipsia-Godot && timeout 300 ~/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path . --import 2>&1 | tail -5; ls assets/ui/portraits/portrait_elyra_dialogue_v3.png.import tools/capture_ui_phone.gd.uid tests/gdscript/test_ui_phone_audio.gd.uid 2>&1
+37894 timeout 300 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path . --import
+37896 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path . --import
+FREEZE-MANIFEST: 178 files -> /home/hatch/workspace/your_files/qc-ch1-baseline/cycle2/logs/20261228-044725/freeze-manifest.sha256
+Re-hash after run; any diff = tree moved, all numbers void.
+LOCKS: ortho=9.0 (want 9) viewport=1280x720 (project phone landscape, report-only) hd2d_refs_in_main=11 (want >0)
+DIALOGUE-PORTRAIT-V3: files= assets/ui/ui_portrait_elyra.png assets/ui/portraits/portrait_elyra.png ui_refs=5 (want files present + refs>0; v3 identity judged visually in capture C5)
+  assets/ui/ui_portrait_elyra.png sha256=46b89fbc46bc3ce3 bytes=242792
+  assets/ui/portraits/portrait_elyra.png sha256=eb88ddb705fcf07b bytes=14098
+PREFLIGHT_LOCKS: PASS 
+PLACEHOLDER-SCAN: /home/hatch/workspace/your_files/qc-ch1-baseline/cycle2/logs/20261228-044725/placeholder-scan.txt (judge per CHECKLIST §6; presence of a marker != auto-FAIL if hidden/unwired — capture sweep decides)

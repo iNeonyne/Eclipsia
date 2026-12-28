@@ -1,0 +1,30 @@
+{
+  "owner": "world",
+  "role": "status",
+  "element": "sanctuary",
+  "fps": 12,
+  "loop": true,
+  "pivot_uv": [
+    0.5,
+    0.1602
+  ],
+  "pivot_px_from_top_left": [
+    192,
+    430
+  ],
+  "radius_units": 1.41,
+  "peak_frame": 6,
+  "facing": "ground-centred, pivot = foot centre",
+  "notes": "Rising white crystal motes/shards (dark-edged, read on light) in loose spiral column over gold iso ground ring; soft stepped glow, NO block pillar. Mote travel wraps = loop-safe; ring pulse sine loop-safe. Ring radius 1.41u.",
+  "reduced_flash_variant": "halve glow alpha",
+  "id": "vfx_sanctuary_heal",
+  "cell_px": [
+    384,
+    512
+  ],
+  "frames": 12,
+  "cols": 5,
+  "rows": 3,
+  "ppu": 128,
+  "duration_s": 1.0
+}

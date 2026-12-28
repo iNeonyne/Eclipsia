@@ -1,0 +1,223 @@
+{
+  "set": "Eclipsia settlement + battlefield props 2",
+  "status": "candidate",
+  "final": false,
+  "count": 10,
+  "ppu_target": 256,
+  "style_ref": "your_files/ch1-final-10-v2/02_briarford_house.png",
+  "size_policy": "Genuinely varied world sizes by real prop scale (small cot/campfire/scrap -> medium rack/dummy/target -> large forge/oven/tent/ladder); declared_world_height_units = height_px/256 at 256 PPU; contact sheet uses one common scale and baseline so variation is visible.",
+  "method": "media.image_gen 2 magenta sheets (5+5) with house style ref; PIL component-based extraction (no neighbour bleed), magenta key, 1px fringe erosion, hard alpha, blue/purple neutralised, nearest-neighbour resize to declared heights",
+  "notes": "No Unity edits. Not final: needs independent QC + in-engine sorting/collision/readability playtest. Red only muted rust/terracotta (target centre, oven/forge glow, tiles). No purple/navy/magenta/semi-alpha per QC.",
+  "assets": [
+    {
+      "file": "01_blacksmith_anvil_forge.png",
+      "description": "Blacksmith anvil on stump + stone forge, bellows, hammer/tongs, quench bucket (Briarford/Millow smithy)",
+      "size_class": "large",
+      "size_note": "Forge+anvil station, ~2m tall forge",
+      "width_px": 442,
+      "height_px": 512,
+      "ppu_target": 256,
+      "declared_world_height_units": 2.0,
+      "declared_world_width_units": 1.727,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "37e015abb960dc7422f88ddc8006840101e008f791e37913d97390bdea4e368a"
+    },
+    {
+      "file": "02_bakery_oven_outdoor.png",
+      "description": "Outdoor bakery clay dome oven, peel, flour sacks, loaves table (Briarford market green)",
+      "size_class": "large",
+      "size_note": "Dome oven on stone base, tallest settlement prop",
+      "width_px": 547,
+      "height_px": 544,
+      "ppu_target": 256,
+      "declared_world_height_units": 2.125,
+      "declared_world_width_units": 2.137,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "65ce73a67501c2c1cc3c34d7a66e74c9ba23511e37fcff86c7ed15c34c5c6bb2"
+    },
+    {
+      "file": "03_apothecary_herb_rack.png",
+      "description": "Apothecary herb rack, hanging herb bundles, pots/jars, mortar (settlement healer)",
+      "size_class": "medium",
+      "size_note": "A-frame herb rack, head-height",
+      "width_px": 361,
+      "height_px": 448,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.75,
+      "declared_world_width_units": 1.41,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "7a16a04a00280f9ba484cb4b6e8f43e6789f2027943bb96302d66d01d2c20a7c"
+    },
+    {
+      "file": "04_scout_training_dummy.png",
+      "description": "Scout training dummy, straw/burlap, practice sword, hay bale (Veywatch scout yard)",
+      "size_class": "medium",
+      "size_note": "Human-height training dummy",
+      "width_px": 328,
+      "height_px": 480,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.875,
+      "declared_world_width_units": 1.281,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "04e526cfd65d5a6d1a2cb5ecfb43575684e8cb4cd0efccbca96d3e438ecf00a5"
+    },
+    {
+      "file": "05_archery_target.png",
+      "description": "Archery straw target on easel, muted cream/olive/rust rings, arrows, quiver (Veywatch)",
+      "size_class": "medium",
+      "size_note": "Target on easel, chest/head height",
+      "width_px": 341,
+      "height_px": 416,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.625,
+      "declared_world_width_units": 1.332,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "b12f791dd8fd99f9562fa1634778d4dfe847f9c88a05187f8114d249125bd74e"
+    },
+    {
+      "file": "06_supply_tent.png",
+      "description": "Supply tent, cream canvas, crates/sacks, barrel (pilgrim/scavenger camp)",
+      "size_class": "large",
+      "size_note": "Ridge tent, wide footprint, ~2m ridge",
+      "width_px": 623,
+      "height_px": 512,
+      "ppu_target": 256,
+      "declared_world_height_units": 2.0,
+      "declared_world_width_units": 2.434,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "380a07cfcbd048725493e54b5d739b13466d17ab2bdfdb8547b869be18b2f775"
+    },
+    {
+      "file": "07_pilgrim_campfire.png",
+      "description": "Pilgrim campfire, stone ring, tripod pot, log seats, bedroll/backpack (banner-road pilgrim camp)",
+      "size_class": "small-medium",
+      "size_note": "Campfire + tripod, low ground prop",
+      "width_px": 444,
+      "height_px": 384,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.5,
+      "declared_world_width_units": 1.734,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "69276206f680acea8dd422b4f5d2cacc0d82a75eadd59a6cfd5b220ac49b7f8f"
+    },
+    {
+      "file": "08_scavenger_scrap_pile.png",
+      "description": "Scavenger scrap pile, shield/helmet/blades/cart wheel (Aldenmere scavenger camp, battlefield)",
+      "size_class": "small-medium",
+      "size_note": "Low scrap heap, wide not tall",
+      "width_px": 477,
+      "height_px": 320,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.25,
+      "declared_world_width_units": 1.863,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "27ac4fa653c4c319260d97df3345cf666808d71fbd03d505f091ba2983743c33"
+    },
+    {
+      "file": "09_broken_siege_ladder.png",
+      "description": "Broken siege ladder, snapped splintered halves, iron hooks, rope (battlefield/graves line)",
+      "size_class": "large",
+      "size_note": "Long snapped ladder lying diagonal, largest footprint",
+      "width_px": 549,
+      "height_px": 576,
+      "ppu_target": 256,
+      "declared_world_height_units": 2.25,
+      "declared_world_width_units": 2.145,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "2c9ffd41627178e22d220fa27e72aec86e539d4746ef8265716c66e17f5b1ce2"
+    },
+    {
+      "file": "10_field_medical_cot.png",
+      "description": "Field medical cot, canvas bed, olive blanket, bandages/bottles crate, crutch (Maren/healer camp)",
+      "size_class": "small",
+      "size_note": "Low field cot, smallest height in set",
+      "width_px": 424,
+      "height_px": 288,
+      "ppu_target": 256,
+      "declared_world_height_units": 1.125,
+      "declared_world_width_units": 1.656,
+      "pivot_suggestion": "bottom-centre (foot)",
+      "status": "candidate",
+      "final": false,
+      "qc": {
+        "semi_alpha_pixels": 0,
+        "purple_pixels": 0,
+        "navy_pixels": 0,
+        "magenta_residue_pixels": 0
+      },
+      "sha256": "fd03edf3d64b8f03a015bfa48ba3adfe776fc9955a7a6525d79b4723fd58ead9"
+    }
+  ]
+}

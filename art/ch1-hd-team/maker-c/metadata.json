@@ -1,0 +1,161 @@
+{
+  "set": "Eclipsia Ch1 HD iso ground tiles \u2014 maker C",
+  "style_refs": [
+    "ch1-final-10-v2 tree/shrine",
+    "concepts/ concept sheet (this folder)"
+  ],
+  "diamond_px": [
+    256,
+    128
+  ],
+  "ratio": "2:1 dimetric",
+  "pivot": "diamond centre (128,64) ground; terrace pivot (128,64) top-diamond centre",
+  "ppu_note": "authored HD 256 wide; import integer scale only, nearest; at PPU48 treat as 5.33u tile or downscale x0.5 nearest to 128x64",
+  "seamless": "toroidal iso-UV base + neighbour-wrapped decals; verified in preview_repeat_3x3_dark.png",
+  "light": "above/front-left",
+  "canon": "warm cracked stone, white marble+gold, green grass, purple corruption only (no blue)",
+  "tiles": [
+    {
+      "file": "tiles/tile_grass_a.png",
+      "material": "grass",
+      "role": "common",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_grass_b.png",
+      "material": "grass",
+      "role": "variant",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_stone_road_a.png",
+      "material": "stone_road",
+      "role": "common",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_stone_road_b.png",
+      "material": "stone_road",
+      "role": "variant",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_marble_plaza_a.png",
+      "material": "marble",
+      "role": "common",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_marble_plaza_b.png",
+      "material": "marble",
+      "role": "variant",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_dirt_a.png",
+      "material": "dirt",
+      "role": "common",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_dirt_b.png",
+      "material": "dirt",
+      "role": "variant",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": true,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_corruption_a.png",
+      "material": "corruption",
+      "role": "common",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": false,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_corruption_b.png",
+      "material": "corruption",
+      "role": "variant",
+      "size": [
+        256,
+        128
+      ],
+      "walkable": false,
+      "height_band": "ground"
+    },
+    {
+      "file": "tiles/tile_terrace_cliff.png",
+      "material": "terrace",
+      "role": "cliff_corner_south",
+      "size": [
+        256,
+        240
+      ],
+      "walkable": true,
+      "height_band": "raised"
+    },
+    {
+      "file": "tiles/tile_terrace_stairs.png",
+      "material": "terrace",
+      "role": "stairs_south",
+      "size": [
+        256,
+        240
+      ],
+      "walkable": true,
+      "height_band": "raised"
+    }
+  ],
+  "variant_weights_suggestion": {
+    "common": 0.7,
+    "variant": 0.3,
+    "selection": "deterministic cell hash"
+  },
+  "notes": [
+    "Terrace tiles are south-corner pieces; mirror horizontally for symmetric placement, rotate by re-authoring for other corners.",
+    "Corruption pool/shards are ground layer; damage/telegraph stays separate.",
+    "No characters, no placeholder, no Unity edits."
+  ]
+}

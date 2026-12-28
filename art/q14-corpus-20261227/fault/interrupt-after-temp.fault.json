@@ -1,0 +1,5 @@
+{
+  "fault": "Kill after temp write, before backup rotation.",
+  "setup": "old primary + complete new temp file present",
+  "assertLoads": "old primary"
+}

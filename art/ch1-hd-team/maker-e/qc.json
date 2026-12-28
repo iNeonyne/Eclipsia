@@ -1,0 +1,125 @@
+{
+  "vfx_boss_sweep_sheet.png": {
+    "size": [
+      1920,
+      640
+    ],
+    "opaque_colors": 24,
+    "alpha_steps": [
+      80,
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.91
+  },
+  "vfx_dawnbrand_arc_sheet.png": {
+    "size": [
+      1536,
+      512
+    ],
+    "opaque_colors": 20,
+    "alpha_steps": [
+      80,
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.897
+  },
+  "vfx_dualblade_basic_sheet.png": {
+    "size": [
+      1152,
+      384
+    ],
+    "opaque_colors": 20,
+    "alpha_steps": [
+      80,
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.93
+  },
+  "vfx_enemy_telegraph_circle_sheet.png": {
+    "size": [
+      1728,
+      352
+    ],
+    "opaque_colors": 8,
+    "alpha_steps": [
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.654
+  },
+  "vfx_hit_spark_sheet.png": {
+    "size": [
+      768,
+      128
+    ],
+    "opaque_colors": 14,
+    "alpha_steps": [
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.938
+  },
+  "vfx_sanctuary_heal_sheet.png": {
+    "size": [
+      1152,
+      512
+    ],
+    "opaque_colors": 9,
+    "alpha_steps": [
+      140,
+      200,
+      255
+    ],
+    "transparent_frac": 0.836
+  },
+  "vfx_boss_sweep": {
+    "min_margin_px": 2,
+    "empty_frames": [],
+    "peak_opaque_px": 23344
+  },
+  "vfx_dawnbrand_arc": {
+    "min_margin_px": 2,
+    "empty_frames": [],
+    "peak_opaque_px": 17692
+  },
+  "vfx_dualblade_basic": {
+    "min_margin_px": 2,
+    "empty_frames": [],
+    "peak_opaque_px": 7735
+  },
+  "vfx_enemy_telegraph_circle": {
+    "min_margin_px": 14,
+    "empty_frames": [],
+    "peak_opaque_px": 26343
+  },
+  "vfx_hit_spark": {
+    "min_margin_px": 4,
+    "empty_frames": [],
+    "peak_opaque_px": 1574
+  },
+  "vfx_sanctuary_heal": {
+    "min_margin_px": 5,
+    "empty_frames": [],
+    "peak_opaque_px": 8498
+  },
+  "telegraph_drawn_rx_px": [
+    129,
+    129
+  ],
+  "telegraph_drawn_ry_px": [
+    64,
+    64
+  ],
+  "heal_loop_mean_abs_diff": {
+    "f0_f1": 23.29,
+    "f11_f0": 27.82
+  }
+}

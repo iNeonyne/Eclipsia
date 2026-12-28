@@ -1,0 +1,260 @@
+path,status,ext,bytes
+.qc/capture-master-cycle1.png,unused-in-project,.png,173587
+.qc/cast-audio-ui.png,unused-in-project,.png,410621
+.qc/combat_capture.png,unused-in-project,.png,19793
+.qc/combat_vfx.png,used,.png,99542
+.qc/movie/frame.wav,unused-in-project,.wav,0
+assets/audio/ambience/amb_aldenmere_approach_loop.ogg,used,.ogg,567924
+assets/audio/ambience/amb_battlefield_loop.ogg,used,.ogg,1045469
+assets/audio/ambience/amb_briarford_day_loop.ogg,used,.ogg,772732
+assets/audio/ambience/amb_interior_hearth_loop.ogg,used,.ogg,487006
+assets/audio/ambience/amb_interior_night_loop.ogg,used,.ogg,671040
+assets/audio/ambience/amb_road_ruins_loop.ogg,used,.ogg,690087
+assets/audio/ambience/sfx_corruption_pool_loop.ogg,used,.ogg,265325
+assets/audio/ambience/sfx_sanctuary_hum_loop.ogg,used,.ogg,94042
+assets/audio/music/music_west_boss_stem.ogg,used,.ogg,229357
+assets/audio/music/music_west_close_stem.ogg,used,.ogg,150382
+assets/audio/music/music_west_combat_stem.ogg,used,.ogg,144601
+assets/audio/music/music_west_explore_stem.ogg,used,.ogg,205831
+assets/audio/music/music_west_sanctuary_stem.ogg,used,.ogg,201630
+assets/audio/sfx/sfx_analysis_complete.wav,used,.wav,57644
+assets/audio/sfx/sfx_blade_finisher.wav,used,.wav,96044
+assets/audio/sfx/sfx_blade_hit_1.wav,used,.wav,28844
+assets/audio/sfx/sfx_blade_hit_2.wav,used,.wav,28844
+assets/audio/sfx/sfx_blade_hit_3.wav,used,.wav,28844
+assets/audio/sfx/sfx_blade_hit_4.wav,used,.wav,28844
+assets/audio/sfx/sfx_blade_swing_1.wav,used,.wav,23084
+assets/audio/sfx/sfx_blade_swing_2.wav,used,.wav,23084
+assets/audio/sfx/sfx_blade_swing_3.wav,used,.wav,23084
+assets/audio/sfx/sfx_blade_swing_4.wav,used,.wav,23084
+assets/audio/sfx/sfx_boss_defeat.wav,used,.wav,249644
+assets/audio/sfx/sfx_boss_rise.wav,used,.wav,249644
+assets/audio/sfx/sfx_boss_slam.wav,used,.wav,96044
+assets/audio/sfx/sfx_boss_stagger.wav,used,.wav,67244
+assets/audio/sfx/sfx_boss_sweep.wav,used,.wav,57644
+assets/audio/sfx/sfx_boss_telegraph_pool.wav,used,.wav,67244
+assets/audio/sfx/sfx_boss_telegraph_slam.wav,used,.wav,76844
+assets/audio/sfx/sfx_boss_telegraph_sweep.wav,used,.wav,67244
+assets/audio/sfx/sfx_dash_1.wav,used,.wav,30764
+assets/audio/sfx/sfx_dash_2.wav,used,.wav,30764
+assets/audio/sfx/sfx_dawnbrand_arc.wav,used,.wav,67244
+assets/audio/sfx/sfx_dawnbrand_cast.wav,used,.wav,48044
+assets/audio/sfx/sfx_dawnbrand_impact.wav,used,.wav,96044
+assets/audio/sfx/sfx_dawnbrand_ready.wav,used,.wav,43244
+assets/audio/sfx/sfx_death_transition.wav,used,.wav,172844
+assets/audio/sfx/sfx_dialogue_advance.wav,used,.wav,11564
+assets/audio/sfx/sfx_dual_blades_assembly.wav,used,.wav,288044
+assets/audio/sfx/sfx_enemy_frontline_alert.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_frontline_attack.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_frontline_defeat.wav,used,.wav,76844
+assets/audio/sfx/sfx_enemy_frontline_hit.wav,used,.wav,21164
+assets/audio/sfx/sfx_enemy_frontline_telegraph.wav,used,.wav,52844
+assets/audio/sfx/sfx_enemy_rusher_alert.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_rusher_attack.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_rusher_defeat.wav,used,.wav,76844
+assets/audio/sfx/sfx_enemy_rusher_hit.wav,used,.wav,21164
+assets/audio/sfx/sfx_enemy_rusher_telegraph.wav,used,.wav,52844
+assets/audio/sfx/sfx_enemy_shield_alert.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_shield_attack.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_shield_defeat.wav,used,.wav,76844
+assets/audio/sfx/sfx_enemy_shield_hit.wav,used,.wav,21164
+assets/audio/sfx/sfx_enemy_shield_telegraph.wav,used,.wav,52844
+assets/audio/sfx/sfx_enemy_swarm_alert.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_swarm_attack.wav,used,.wav,28844
+assets/audio/sfx/sfx_enemy_swarm_defeat.wav,used,.wav,76844
+assets/audio/sfx/sfx_enemy_swarm_hit.wav,used,.wav,21164
+assets/audio/sfx/sfx_enemy_swarm_telegraph.wav,used,.wav,52844
+assets/audio/sfx/sfx_gate_resonance_denied.wav,used,.wav,48044
+assets/audio/sfx/sfx_gate_resonance_open.wav,used,.wav,153644
+assets/audio/sfx/sfx_interact_confirm.wav,used,.wav,48044
+assets/audio/sfx/sfx_interact_prompt.wav,used,.wav,24044
+assets/audio/sfx/sfx_landing.wav,used,.wav,26924
+assets/audio/sfx/sfx_level_up.wav,used,.wav,124844
+assets/audio/sfx/sfx_low_hp_warn.wav,used,.wav,86444
+assets/audio/sfx/sfx_pickup_material.wav,used,.wav,38444
+assets/audio/sfx/sfx_player_heavy_hit.wav,used,.wav,52844
+assets/audio/sfx/sfx_player_hit.wav,used,.wav,33644
+assets/audio/sfx/sfx_repair_complete.wav,used,.wav,86444
+assets/audio/sfx/sfx_repair_denied.wav,used,.wav,19244
+assets/audio/sfx/sfx_repair_start.wav,used,.wav,67244
+assets/audio/sfx/sfx_resist_hit.wav,used,.wav,24044
+assets/audio/sfx/sfx_sanctuary_cleanse.wav,used,.wav,105644
+assets/audio/sfx/sfx_sanctuary_heal.wav,used,.wav,134444
+assets/audio/sfx/sfx_sanctuary_menu_close.wav,used,.wav,28844
+assets/audio/sfx/sfx_sanctuary_menu_open.wav,used,.wav,28844
+assets/audio/sfx/sfx_sanctuary_repair_confirm.wav,used,.wav,115244
+assets/audio/sfx/sfx_sanctuary_resonance.wav,used,.wav,211244
+assets/audio/sfx/sfx_sanctuary_secured.wav,used,.wav,192044
+assets/audio/sfx/sfx_save_confirm.wav,used,.wav,86444
+assets/audio/sfx/sfx_shield_block.wav,used,.wav,28844
+assets/audio/sfx/sfx_skid.wav,used,.wav,43244
+assets/audio/sfx/sfx_stagger_break.wav,used,.wav,48044
+assets/audio/sfx/sfx_step_dirt_1.wav,used,.wav,17324
+assets/audio/sfx/sfx_step_dirt_2.wav,used,.wav,17324
+assets/audio/sfx/sfx_step_dirt_3.wav,used,.wav,17324
+assets/audio/sfx/sfx_step_ford_1.wav,used,.wav,26924
+assets/audio/sfx/sfx_step_ford_2.wav,used,.wav,26924
+assets/audio/sfx/sfx_step_ford_3.wav,used,.wav,26924
+assets/audio/sfx/sfx_step_grass_1.wav,used,.wav,19244
+assets/audio/sfx/sfx_step_grass_2.wav,used,.wav,19244
+assets/audio/sfx/sfx_step_grass_3.wav,used,.wav,19244
+assets/audio/sfx/sfx_step_marble_1.wav,used,.wav,13484
+assets/audio/sfx/sfx_step_marble_2.wav,used,.wav,13484
+assets/audio/sfx/sfx_step_marble_3.wav,used,.wav,13484
+assets/audio/sfx/sfx_step_stone_1.wav,used,.wav,15404
+assets/audio/sfx/sfx_step_stone_2.wav,used,.wav,15404
+assets/audio/sfx/sfx_step_stone_3.wav,used,.wav,15404
+assets/audio/sfx/sfx_step_wood_1.wav,used,.wav,14444
+assets/audio/sfx/sfx_step_wood_2.wav,used,.wav,14444
+assets/audio/sfx/sfx_step_wood_3.wav,used,.wav,14444
+assets/audio/sfx/sfx_ui_cancel.wav,used,.wav,43244
+assets/audio/sfx/sfx_ui_choice.wav,used,.wav,43244
+assets/audio/sfx/sfx_ui_confirm.wav,used,.wav,48044
+assets/audio/sfx/sfx_ui_denied.wav,used,.wav,21164
+assets/audio/sfx/sfx_ui_skip.wav,used,.wav,24044
+assets/audio/sfx/sfx_ui_tap.wav,used,.wav,17324
+assets/audio/sfx/sfx_unlock_card.wav,used,.wav,268844
+assets/audio/sfx/sfx_weakness_hit.wav,used,.wav,57644
+assets/candidate256/cast_hd/alba_hd.png,candidate used,.png,49007
+assets/candidate256/cast_hd/alba_hd_idle.png,candidate used,.png,62328
+assets/candidate256/cast_hd/boss_remnant_hd.png,candidate used,.png,171649
+assets/candidate256/cast_hd/boss_remnant_hd_attack.png,candidate unused,.png,221114
+assets/candidate256/cast_hd/boss_remnant_hd_idle.png,candidate unused,.png,205150
+assets/candidate256/cast_hd/cliff_strata_hd.png,candidate unused,.png,5080
+assets/candidate256/cast_hd/corruption_crystal_hd.png,candidate unused,.png,94290
+assets/candidate256/cast_hd/depth_foreground_hd.png,candidate unused,.png,4793
+assets/candidate256/cast_hd/depth_skyline_hd.png,candidate unused,.png,4184
+assets/candidate256/cast_hd/enemy_frontline_hd.png,candidate unused,.png,72271
+assets/candidate256/cast_hd/enemy_frontline_hd_attack.png,candidate unused,.png,89968
+assets/candidate256/cast_hd/enemy_frontline_hd_idle.png,candidate unused,.png,84657
+assets/candidate256/cast_hd/enemy_rusher_hd.png,candidate unused,.png,58160
+assets/candidate256/cast_hd/enemy_rusher_hd_attack.png,candidate unused,.png,74577
+assets/candidate256/cast_hd/enemy_rusher_hd_idle.png,candidate unused,.png,69523
+assets/candidate256/cast_hd/enemy_shield_hd.png,candidate unused,.png,100360
+assets/candidate256/cast_hd/enemy_shield_hd_attack.png,candidate unused,.png,123570
+assets/candidate256/cast_hd/enemy_shield_hd_idle.png,candidate unused,.png,114956
+assets/candidate256/cast_hd/enemy_swarm_hd.png,candidate unused,.png,35468
+assets/candidate256/cast_hd/enemy_swarm_hd_attack.png,candidate unused,.png,44145
+assets/candidate256/cast_hd/enemy_swarm_hd_idle.png,candidate unused,.png,42036
+assets/candidate256/cast_hd/form_dual_blades_hd.png,candidate unused,.png,42622
+assets/candidate256/cast_hd/form_scythe_hd.png,candidate unused,.png,33969
+assets/candidate256/cast_hd/form_sword_hd.png,candidate unused,.png,22149
+assets/candidate256/cast_hd/grave_hd.png,candidate unused,.png,53017
+assets/candidate256/cast_hd/marble_wall_hd.png,candidate unused,.png,96916
+assets/candidate256/cast_hd/marble_wall_hd_ne.png,candidate unused,.png,95969
+assets/candidate256/cast_hd/maren_hd.png,candidate used,.png,61574
+assets/candidate256/cast_hd/maren_hd_idle.png,candidate used,.png,78609
+assets/candidate256/cast_hd/millow_house_hd.png,candidate unused,.png,161419
+assets/candidate256/cast_hd/nia_hd.png,candidate used,.png,44458
+assets/candidate256/cast_hd/nia_hd_idle.png,candidate used,.png,54989
+assets/candidate256/cast_hd/tile_hd_crater.png,candidate unused,.png,35769
+assets/candidate256/cast_hd/tile_hd_graves.png,candidate unused,.png,41732
+assets/candidate256/cast_hd/veywatch_house_hd.png,candidate unused,.png,180709
+assets/candidate256/cast_hd/wood_fence_hd.png,candidate unused,.png,53127
+assets/candidate256/cast_hd/wood_fence_hd_ne.png,candidate unused,.png,54159
+assets/candidate256/elyra_dash/CHAR_ElyraCHoodOff_Dash_Sheet_P0_256.png,candidate used,.png,1662892
+assets/candidate256/elyra_dash/CHAR_ElyraCHoodOff_Dash_Sheet_P1_256.png,candidate used,.png,1630372
+assets/candidate256/ground_props/01_sanctuary_shrine.png,FINAL-10 but unused+export-excluded,.png,9046
+assets/candidate256/ground_props/02_marble_gate.png,FINAL-10 but unused+export-excluded,.png,6485
+assets/candidate256/ground_props/03_navy_banner.png,FINAL-10 but unused+export-excluded,.png,2088
+assets/candidate256/ground_props/04_briarford_house.png,FINAL-10 but unused+export-excluded,.png,4819
+assets/candidate256/ground_props/05_marble_column.png,FINAL-10 but unused+export-excluded,.png,2960
+assets/candidate256/ground_props/06_tree.png,FINAL-10 but unused+export-excluded,.png,3003
+assets/candidate256/ground_props/07_war_wagon.png,FINAL-10 but unused+export-excluded,.png,3142
+assets/candidate256/ground_props/08_corruption_pool_thorns.png,FINAL-10 but unused+export-excluded,.png,2271
+assets/candidate256/ground_props/09_white_crystal_cluster.png,FINAL-10 but unused+export-excluded,.png,1897
+assets/candidate256/ground_props/10_road_sanctuary_tiles.png,FINAL-10 but unused+export-excluded,.png,3187
+assets/candidate256/ground_props/ford_stones_hd.png,FINAL-10 but unused+export-excluded,.png,112067
+assets/candidate256/portraits/portrait_elyra.png,candidate used,.png,81091
+assets/candidate256/portraits/portrait_maren.png,candidate used,.png,43490
+assets/candidate256/portraits/portrait_nia.png,candidate used,.png,58700
+assets/cast/alba_frames.tres,used,.tres,430
+assets/cast/elyra_dash_frames.tres,used,.tres,6566
+assets/cast/elyra_legacy16_frames.tres,used,.tres,20382
+assets/cast/maren_frames.tres,used,.tres,432
+assets/cast/nia_frames.tres,used,.tres,428
+assets/characters/elyra_atlas_16dir.png,used,.png,65755
+assets/characters/elyra_front_idle.png,used,.png,2270
+assets/characters/elyra_parts/elyra_arm_far.png,unused-in-project,.png,460
+assets/characters/elyra_parts/elyra_arm_near.png,unused-in-project,.png,451
+assets/characters/elyra_parts/elyra_cloak.png,unused-in-project,.png,600
+assets/characters/elyra_parts/elyra_halo.png,unused-in-project,.png,401
+assets/characters/elyra_parts/elyra_head.png,unused-in-project,.png,883
+assets/characters/elyra_parts/elyra_legs.png,unused-in-project,.png,416
+assets/characters/elyra_parts/elyra_torso.png,unused-in-project,.png,794
+assets/characters/enemy_remnant_atlas_8dir.png,unused-in-project,.png,22749
+assets/characters/enemy_remnant_front_idle.png,used,.png,2090
+assets/props/backdrop_distant_ruins.png,used,.png,2956
+assets/props/prop_awakening_crater.png,used,.png,1497
+assets/props/prop_banner.png,used,.png,921
+assets/props/prop_banner_broken.png,used,.png,799
+assets/props/prop_boss_remnant_large.png,used,.png,2624
+assets/props/prop_broken_helmet.png,used,.png,450
+assets/props/prop_broken_shield.png,used,.png,446
+assets/props/prop_broken_sword.png,used,.png,402
+assets/props/prop_corruption_pool.png,used,.png,724
+assets/props/prop_corruption_pool_blob.png,used,.png,628
+assets/props/prop_corruption_spike.png,used,.png,792
+assets/props/prop_gate.png,used,.png,2553
+assets/props/prop_grass_tuft.png,used,.png,343
+assets/props/prop_grass_tuft_small.png,used,.png,298
+assets/props/prop_marble_column_fallen.png,used,.png,738
+assets/props/prop_marble_column_ruined.png,used,.png,828
+assets/props/prop_marble_column_tall.png,used,.png,933
+assets/props/prop_rock.png,used,.png,419
+assets/props/prop_route_marker.png,used,.png,923
+assets/props/prop_rubble_large.png,used,.png,639
+assets/props/prop_rubble_small.png,used,.png,462
+assets/props/prop_sanctuary_relic_crystal.png,used,.png,1296
+assets/props/prop_sanctuary_shrine.png,used,.png,1830
+assets/props/prop_spear_cluster.png,used,.png,785
+assets/props/prop_tree_dead.png,used,.png,1470
+assets/props/prop_tree_sage.png,used,.png,1438
+assets/props/prop_wall_broken.png,used,.png,1175
+assets/props/prop_war_remains.png,used,.png,987
+assets/qa/contact_sheet.png,unused-in-project,.png,37317
+assets/source256/ch1_256_sheet_city.webp,source sheet unused+export-excluded,.webp,795740
+assets/source256/ch1_256_sheet_interior.webp,source sheet unused+export-excluded,.webp,739708
+assets/source256/ch1_256_sheet_tiles.webp,source sheet unused+export-excluded,.webp,552754
+assets/source256/ch1_256_sheet_world.webp,source sheet unused+export-excluded,.webp,581876
+assets/tiles/tile_boss_floor.png,unused-in-project,.png,751
+assets/tiles/tile_corruption.png,used,.png,999
+assets/tiles/tile_cracked_stone.png,used,.png,756
+assets/tiles/tile_dirt_a.png,used,.png,685
+assets/tiles/tile_dirt_b.png,used,.png,695
+assets/tiles/tile_dirt_c.png,used,.png,679
+assets/tiles/tile_grass.png,used,.png,985
+assets/tiles/tile_grass_edge.png,used,.png,848
+assets/tiles/tile_sanctuary_floor.png,used,.png,749
+assets/tiles/tile_stone_path.png,used,.png,657
+assets/tiles/tile_warm_cracked_stone.png,used,.png,726
+assets/ui/elyra_portrait_determined.png,used,.png,1023
+assets/ui/elyra_portrait_hurt.png,used,.png,997
+assets/ui/elyra_portrait_neutral.png,used,.png,1022
+assets/ui/elyra_portrait_smile.png,used,.png,1037
+assets/ui/icon/eclipsia_icon_192.png,used,.png,70511
+assets/ui/icon/eclipsia_icon_512.png,used,.png,342631
+assets/ui/icon/eclipsia_icon_adaptive_background_432.png,used,.png,84799
+assets/ui/icon/eclipsia_icon_adaptive_foreground_432.png,used,.png,182325
+assets/ui/icon/eclipsia_icon_monochrome_432.png,used,.png,61615
+assets/ui/portrait_elyra.png,used,.png,81091
+assets/ui/portrait_maren.png,used,.png,43490
+assets/ui/portrait_nia.png,used,.png,58700
+assets/vfx/crystal_shard_gold.png,unused-in-project,.png,301
+assets/vfx/crystal_shard_purple.png,unused-in-project,.png,299
+assets/vfx/crystal_shard_red.png,unused-in-project,.png,297
+assets/vfx/crystal_shards_sheet.png,unused-in-project,.png,595
+assets/vfx/shadow_ellipse.png,unused-in-project,.png,224
+assets/vfx/telegraph_arc.png,unused-in-project,.png,1625
+assets/vfx/telegraph_ring.png,unused-in-project,.png,2120
+assets/world/west_tileset.png,used,.png,31570
+scenes/combat/combat_arena.tscn,used,.tscn,193
+scenes/main.tscn,used,.tscn,191
+scenes/vfx/combat_vfx.tscn,used,.tscn,266
+scenes/world/briarford_small_area.tscn,used,.tscn,237
+scenes/world/west_battlefield_briarford.tscn,used,.tscn,210
+shaders/corruption_pool.gdshader,used,.gdshader,2904
+shaders/danger_telegraph.gdshader,used,.gdshader,2684
+shaders/hit_spark.gdshader,used,.gdshader,1200
+shaders/shard_trail.gdshader,used,.gdshader,1552
+shaders/signature_contrast.gdshader,unused-in-project,.gdshader,811

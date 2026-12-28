@@ -1,0 +1,616 @@
+{
+ "elyra_despill": {
+  "before": {
+   "opaque_px": 1866766,
+   "semi_alpha_px": 0,
+   "magenta_px": 2465,
+   "magenta_pct": 0.132,
+   "vivid_purple_px": 10308,
+   "vivid_purple_pct": 0.5522
+  },
+  "after": {
+   "opaque_px": 1866766,
+   "semi_alpha_px": 0,
+   "magenta_px": 0,
+   "magenta_pct": 0.0,
+   "vivid_purple_px": 0,
+   "vivid_purple_pct": 0.0
+  },
+  "pixels_changed": 10508,
+  "copies": [
+   "/home/hatch/workspace/Eclipsia/Assets/Resources/Production256/CHAR_ElyraCHoodOff_Sheet_256.png",
+   "/home/hatch/workspace/your_files/elyra-c-approved/elyra_C_hood_down_body_8dir_6frame_256ppu_cell512x768.png"
+  ],
+  "md5": [
+   "a8ab9854c87b4c62a13c5438cd555b06",
+   "a8ab9854c87b4c62a13c5438cd555b06"
+  ],
+  "copies_identical": true,
+  "size": [
+   3072,
+   6144
+  ],
+  "alpha_unchanged": true
+ },
+ "tomas": {
+  "name": "Tomas Reed",
+  "identity": "funny cowardly scavenger trader, olive flat cap, green tunic rolled cream sleeves, brown vest, patched brown trousers, map scroll at belt, wooden staff; act = nervously offering scroll",
+  "status": "candidate",
+  "file": "cast256_tomas_8dir_7frame_256ppu_cell512x768.png",
+  "sheet_px": [
+   3584,
+   6144
+  ],
+  "cell_px": [
+   512,
+   768
+  ],
+  "foot_row_exclusive": 640,
+  "cols": [
+   "idle0",
+   "idle1",
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "act"
+  ],
+  "rows": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ],
+  "frames": 56,
+  "target_h": 344,
+  "idle_heights": [
+   344,
+   344,
+   344,
+   344,
+   344,
+   344,
+   344,
+   344
+  ],
+  "measure": {
+   "opaque_px": 2458508,
+   "semi_alpha_px": 0,
+   "magenta_px": 512,
+   "magenta_pct": 0.0208,
+   "vivid_purple_px": 2467,
+   "vivid_purple_pct": 0.1003
+  },
+  "blue_fringe_px_fixed": 1979,
+  "salvage": [
+   "SW idle: salvaged from SE idle mirrored",
+   "SW walkA: salvaged from SE walkA mirrored",
+   "SW walkB: salvaged from SE walkB mirrored"
+  ],
+  "qc": {
+   "S_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "S_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "S_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "S_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "S_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "S_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "S_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SE_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SE_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "SE_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SE_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "SE_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SE_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "SE_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "E_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "E_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "E_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "E_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "E_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "E_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "E_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NE_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NE_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "NE_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NE_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "NE_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NE_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "NE_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "N_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "N_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "N_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "N_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "N_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "N_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "N_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NW_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NW_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "NW_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NW_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "NW_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "NW_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "NW_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "W_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "W_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "W_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "W_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "W_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "W_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "W_act": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SW_idle0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SW_idle1": {
+    "height_px": 339,
+    "foot_row": 640
+   },
+   "SW_walk0": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SW_walk1": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "SW_walk2": {
+    "height_px": 344,
+    "foot_row": 640
+   },
+   "SW_walk3": {
+    "height_px": 344,
+    "foot_row": 633
+   },
+   "SW_act": {
+    "height_px": 344,
+    "foot_row": 640
+   }
+  }
+ },
+ "vey": {
+  "name": "Captain Vey",
+  "identity": "church scout captain (Ch.3, candidate only, not wired into Ch.1 spine), messy dark hair, navy hooded cloak, muted red cross, grey tunic, sheathed short sword; act = calm halt/order hand",
+  "status": "candidate",
+  "file": "cast256_vey_8dir_7frame_256ppu_cell512x768.png",
+  "sheet_px": [
+   3584,
+   6144
+  ],
+  "cell_px": [
+   512,
+   768
+  ],
+  "foot_row_exclusive": 640,
+  "cols": [
+   "idle0",
+   "idle1",
+   "walk0",
+   "walk1",
+   "walk2",
+   "walk3",
+   "act"
+  ],
+  "rows": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ],
+  "frames": 56,
+  "target_h": 368,
+  "idle_heights": [
+   368,
+   368,
+   368,
+   368,
+   368,
+   368,
+   368,
+   368
+  ],
+  "measure": {
+   "opaque_px": 2938496,
+   "semi_alpha_px": 0,
+   "magenta_px": 420,
+   "magenta_pct": 0.0143,
+   "vivid_purple_px": 946,
+   "vivid_purple_pct": 0.0322
+  },
+  "blue_fringe_px_fixed": 2862,
+  "salvage": [
+   "NE walkB: salvaged from NE walkA mirrored",
+   "N walkB: salvaged from N walkA mirrored",
+   "NW walkB: salvaged from NW walkA mirrored",
+   "W idle: salvaged from W walkB"
+  ],
+  "qc": {
+   "S_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "S_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "S_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "S_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "S_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "S_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "S_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SE_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SE_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "SE_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SE_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "SE_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SE_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "SE_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "E_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "E_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "E_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "E_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "E_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "E_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "E_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NE_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NE_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "NE_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NE_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "NE_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NE_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "NE_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "N_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "N_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "N_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "N_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "N_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "N_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "N_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NW_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NW_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "NW_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NW_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "NW_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "NW_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "NW_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "W_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "W_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "W_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "W_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "W_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "W_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "W_act": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SW_idle0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SW_idle1": {
+    "height_px": 362,
+    "foot_row": 640
+   },
+   "SW_walk0": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SW_walk1": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "SW_walk2": {
+    "height_px": 368,
+    "foot_row": 640
+   },
+   "SW_walk3": {
+    "height_px": 368,
+    "foot_row": 633
+   },
+   "SW_act": {
+    "height_px": 368,
+    "foot_row": 640
+   }
+  }
+ },
+ "side_by_side": [
+  "Elyra C",
+  "Nia",
+  "Maren",
+  "Alba",
+  "Tomas Reed",
+  "Captain Vey"
+ ]
+}

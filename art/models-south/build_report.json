@@ -1,0 +1,776 @@
+[
+  {
+    "name": "south_kharum_tent_small",
+    "subdir": "kharum",
+    "tris_lod0": 764,
+    "tris_lod1": 388,
+    "lod1_ratio": 0.51,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      4.86,
+      4.81,
+      3.63
+    ],
+    "z_min": -0.02,
+    "col_boxes": 1,
+    "note": "clan tent S",
+    "glb_bytes": 63544
+  },
+  {
+    "name": "south_kharum_tent_medium",
+    "subdir": "kharum",
+    "tris_lod0": 764,
+    "tris_lod1": 388,
+    "lod1_ratio": 0.51,
+    "cap": 3200,
+    "over_cap": false,
+    "dims_m": [
+      6.26,
+      6.1,
+      4.43
+    ],
+    "z_min": -0.02,
+    "col_boxes": 1,
+    "note": "clan tent M",
+    "glb_bytes": 63540
+  },
+  {
+    "name": "south_kharum_tent_large",
+    "subdir": "kharum",
+    "tris_lod0": 796,
+    "tris_lod1": 408,
+    "lod1_ratio": 0.51,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      9.3,
+      7.4,
+      5.23
+    ],
+    "z_min": -0.02,
+    "col_boxes": 2,
+    "note": "clan tent L + annex",
+    "glb_bytes": 67408
+  },
+  {
+    "name": "south_kharum_communal_pot_circle",
+    "subdir": "kharum",
+    "tris_lod0": 936,
+    "tris_lod1": 472,
+    "lod1_ratio": 0.5,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      5.19,
+      4.82,
+      2.09
+    ],
+    "z_min": -0.04,
+    "col_boxes": 1,
+    "note": "fire circle, walk-around",
+    "glb_bytes": 84256
+  },
+  {
+    "name": "south_kharum_story_fire_ring",
+    "subdir": "kharum",
+    "tris_lod0": 920,
+    "tris_lod1": 476,
+    "lod1_ratio": 0.52,
+    "cap": 2000,
+    "over_cap": false,
+    "dims_m": [
+      6.61,
+      6.61,
+      3.49
+    ],
+    "z_min": -0.034,
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 85680
+  },
+  {
+    "name": "south_kharum_hunt_law_totem_arch",
+    "subdir": "kharum",
+    "tris_lod0": 1460,
+    "tris_lod1": 808,
+    "lod1_ratio": 0.55,
+    "cap": 2000,
+    "over_cap": false,
+    "dims_m": [
+      5.62,
+      2.22,
+      4.53
+    ],
+    "z_min": -0.122,
+    "col_boxes": 2,
+    "note": "bone arch, walk-through",
+    "glb_bytes": 129904
+  },
+  {
+    "name": "south_kharum_clan_banner_rows",
+    "subdir": "kharum",
+    "tris_lod0": 904,
+    "tris_lod1": 456,
+    "lod1_ratio": 0.5,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      7.54,
+      3.08,
+      3.99
+    ],
+    "z_min": -0.02,
+    "col_boxes": 2,
+    "note": "clan colours",
+    "glb_bytes": 86172
+  },
+  {
+    "name": "south_kharum_empty_gathering",
+    "subdir": "kharum",
+    "tris_lod0": 1080,
+    "tris_lod1": 544,
+    "lod1_ratio": 0.5,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      8.78,
+      7.1,
+      2.61
+    ],
+    "z_min": -0.02,
+    "col_boxes": 1,
+    "note": "STATE tents struck",
+    "glb_bytes": 103720
+  },
+  {
+    "name": "south_thornpaw_hunting_shelter",
+    "subdir": "thornpaw",
+    "tris_lod0": 692,
+    "tris_lod1": 364,
+    "lod1_ratio": 0.53,
+    "cap": 1800,
+    "over_cap": false,
+    "dims_m": [
+      4.61,
+      3.69,
+      2.6
+    ],
+    "z_min": -0.018,
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 67628
+  },
+  {
+    "name": "south_thornpaw_hide_racks",
+    "subdir": "thornpaw",
+    "tris_lod0": 412,
+    "tris_lod1": 236,
+    "lod1_ratio": 0.57,
+    "cap": 1200,
+    "over_cap": false,
+    "dims_m": [
+      6.15,
+      1.59,
+      1.94
+    ],
+    "z_min": -0.04,
+    "col_boxes": 1,
+    "note": "ch2 rack kit variant",
+    "glb_bytes": 42112
+  },
+  {
+    "name": "south_thornpaw_tracking_markers",
+    "subdir": "thornpaw",
+    "tris_lod0": 1376,
+    "tris_lod1": 716,
+    "lod1_ratio": 0.52,
+    "cap": 1400,
+    "over_cap": false,
+    "dims_m": [
+      6.09,
+      0.88,
+      1.52
+    ],
+    "z_min": -0.02,
+    "col_boxes": 1,
+    "note": "instance singly",
+    "glb_bytes": 117736
+  },
+  {
+    "name": "south_thornpaw_thorn_palisade",
+    "subdir": "thornpaw",
+    "tris_lod0": 528,
+    "tris_lod1": 328,
+    "lod1_ratio": 0.62,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      7.47,
+      0.6,
+      2.71
+    ],
+    "z_min": -0.007,
+    "col_boxes": 2,
+    "note": "gate gap walk-through",
+    "glb_bytes": 51900
+  },
+  {
+    "name": "south_slowriver_hollow_treehouse",
+    "subdir": "slowriver",
+    "tris_lod0": 2212,
+    "tris_lod1": 1116,
+    "lod1_ratio": 0.5,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      6.72,
+      5.31,
+      9.56
+    ],
+    "z_min": -0.054,
+    "col_boxes": 2,
+    "note": "hollow/tree-house shell",
+    "glb_bytes": 177604
+  },
+  {
+    "name": "south_slowriver_riverbank_pieces",
+    "subdir": "slowriver",
+    "tris_lod0": 624,
+    "tris_lod1": 316,
+    "lod1_ratio": 0.51,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.5,
+      4.17,
+      1.4
+    ],
+    "z_min": 0.0,
+    "col_boxes": 1,
+    "note": "shrinking-river bank",
+    "glb_bytes": 60272
+  },
+  {
+    "name": "south_slowriver_storyteller_circle",
+    "subdir": "slowriver",
+    "tris_lod0": 1016,
+    "tris_lod1": 524,
+    "lod1_ratio": 0.52,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.02,
+      6.11,
+      3.75
+    ],
+    "z_min": -0.021,
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 86272
+  },
+  {
+    "name": "south_slowriver_reed_beds",
+    "subdir": "slowriver",
+    "tris_lod0": 1052,
+    "tris_lod1": 528,
+    "lod1_ratio": 0.5,
+    "cap": 1400,
+    "over_cap": false,
+    "dims_m": [
+      5.6,
+      2.95,
+      1.58
+    ],
+    "z_min": -0.1,
+    "col_boxes": 0,
+    "note": "west_veg_reeds grouping variant, no COL",
+    "glb_bytes": 83440
+  },
+  {
+    "name": "south_slowriver_channel_dry",
+    "subdir": "slowriver",
+    "tris_lod0": 692,
+    "tris_lod1": 348,
+    "lod1_ratio": 0.5,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.95,
+      3.85,
+      1.43
+    ],
+    "z_min": -0.0,
+    "col_boxes": 2,
+    "note": "STATE dry (Ch4)",
+    "glb_bytes": 64124
+  },
+  {
+    "name": "south_slowriver_channel_flowing",
+    "subdir": "slowriver",
+    "tris_lod0": 780,
+    "tris_lod1": 400,
+    "lod1_ratio": 0.51,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.6,
+      3.85,
+      1.47
+    ],
+    "z_min": -0.0,
+    "col_boxes": 2,
+    "note": "STATE flowing (Ch5 springs)",
+    "glb_bytes": 71388
+  },
+  {
+    "name": "south_dustmarket_wagon_covered",
+    "subdir": "dustmarket",
+    "tris_lod0": 1760,
+    "tris_lod1": 984,
+    "lod1_ratio": 0.56,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      5.81,
+      3.31,
+      2.9
+    ],
+    "z_min": -0.07,
+    "col_boxes": 1,
+    "note": "caravan wagon A",
+    "glb_bytes": 135140
+  },
+  {
+    "name": "south_dustmarket_wagon_cargo",
+    "subdir": "dustmarket",
+    "tris_lod0": 1532,
+    "tris_lod1": 776,
+    "lod1_ratio": 0.51,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      5.81,
+      3.31,
+      3.27
+    ],
+    "z_min": -0.07,
+    "col_boxes": 1,
+    "note": "caravan wagon B",
+    "glb_bytes": 118404
+  },
+  {
+    "name": "south_dustmarket_awning_set",
+    "subdir": "dustmarket",
+    "tris_lod0": 816,
+    "tris_lod1": 424,
+    "lod1_ratio": 0.52,
+    "cap": 2000,
+    "over_cap": false,
+    "dims_m": [
+      7.0,
+      2.07,
+      3.01
+    ],
+    "z_min": -0.018,
+    "col_boxes": 2,
+    "note": "stall kit reuse",
+    "glb_bytes": 74820
+  },
+  {
+    "name": "south_dustmarket_toll_arch",
+    "subdir": "dustmarket",
+    "tris_lod0": 488,
+    "tris_lod1": 248,
+    "lod1_ratio": 0.51,
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      7.36,
+      2.67,
+      5.02
+    ],
+    "z_min": -0.023,
+    "col_boxes": 3,
+    "note": "walk-through",
+    "glb_bytes": 50536
+  },
+  {
+    "name": "south_dustmarket_rumour_notice_wall",
+    "subdir": "dustmarket",
+    "tris_lod0": 624,
+    "tris_lod1": 336,
+    "lod1_ratio": 0.54,
+    "cap": 1200,
+    "over_cap": false,
+    "dims_m": [
+      5.53,
+      1.33,
+      3.24
+    ],
+    "z_min": -0.018,
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 60820
+  },
+  {
+    "name": "south_ruin_sandstone_shell",
+    "subdir": "ruins",
+    "tris_lod0": 1324,
+    "tris_lod1": 672,
+    "lod1_ratio": 0.51,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      7.45,
+      4.78,
+      3.93
+    ],
+    "z_min": -0.158,
+    "col_boxes": 3,
+    "note": "K-RUIN sandstone skin",
+    "glb_bytes": 126560
+  },
+  {
+    "name": "south_ruin_aqueduct_span",
+    "subdir": "ruins",
+    "tris_lod0": 452,
+    "tris_lod1": 232,
+    "lod1_ratio": 0.51,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      8.3,
+      1.49,
+      5.46
+    ],
+    "z_min": -0.007,
+    "col_boxes": 2,
+    "note": "walk-under arch",
+    "glb_bytes": 47812
+  },
+  {
+    "name": "south_ruin_aqueduct_broken",
+    "subdir": "ruins",
+    "tris_lod0": 700,
+    "tris_lod1": 416,
+    "lod1_ratio": 0.59,
+    "cap": 3500,
+    "over_cap": false,
+    "dims_m": [
+      8.64,
+      4.02,
+      4.98
+    ],
+    "z_min": -0.186,
+    "col_boxes": 3,
+    "note": "broken span state",
+    "glb_bytes": 76540
+  },
+  {
+    "name": "south_ruin_dry_fountain_plaza",
+    "subdir": "ruins",
+    "tris_lod0": 1024,
+    "tris_lod1": 696,
+    "lod1_ratio": 0.68,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      6.8,
+      6.9,
+      1.88
+    ],
+    "z_min": -0.161,
+    "col_boxes": 1,
+    "note": "dry fountain",
+    "glb_bytes": 86988
+  },
+  {
+    "name": "south_wild_badlands_mesa_set",
+    "subdir": "wilderness",
+    "tris_lod0": 348,
+    "tris_lod1": 188,
+    "lod1_ratio": 0.54,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      8.98,
+      5.42,
+      3.84
+    ],
+    "z_min": -0.1,
+    "col_boxes": 2,
+    "note": "backdrop/POI",
+    "glb_bytes": 47564
+  },
+  {
+    "name": "south_wild_badlands_rock_set",
+    "subdir": "wilderness",
+    "tris_lod0": 360,
+    "tris_lod1": 188,
+    "lod1_ratio": 0.52,
+    "cap": 1200,
+    "over_cap": false,
+    "dims_m": [
+      6.16,
+      3.23,
+      1.69
+    ],
+    "z_min": -0.144,
+    "col_boxes": 2,
+    "note": "3-5 shapes, instance",
+    "glb_bytes": 47864
+  },
+  {
+    "name": "south_wild_thorn_thicket",
+    "subdir": "wilderness",
+    "tris_lod0": 984,
+    "tris_lod1": 504,
+    "lod1_ratio": 0.51,
+    "cap": 1200,
+    "over_cap": false,
+    "dims_m": [
+      2.94,
+      2.63,
+      2.2
+    ],
+    "z_min": -0.04,
+    "col_boxes": 1,
+    "note": "corruption thorn",
+    "glb_bytes": 83732
+  },
+  {
+    "name": "south_wild_drought_crack_strips",
+    "subdir": "wilderness",
+    "tris_lod0": 360,
+    "tris_lod1": 184,
+    "lod1_ratio": 0.51,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      6.42,
+      2.08,
+      1.06
+    ],
+    "z_min": -0.023,
+    "col_boxes": 0,
+    "note": "K-CORR south skin, floor decal geo, no COL",
+    "glb_bytes": 37664
+  },
+  {
+    "name": "south_wild_spring_source",
+    "subdir": "wilderness",
+    "tris_lod0": 844,
+    "tris_lod1": 452,
+    "lod1_ratio": 0.54,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      4.53,
+      5.2,
+      1.82
+    ],
+    "z_min": -0.075,
+    "col_boxes": 1,
+    "note": "Ch5 springs return",
+    "glb_bytes": 77404
+  },
+  {
+    "name": "south_wild_shade_tree",
+    "subdir": "wilderness",
+    "tris_lod0": 1040,
+    "tris_lod1": 556,
+    "lod1_ratio": 0.53,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      5.86,
+      5.17,
+      6.84
+    ],
+    "z_min": -0.08,
+    "col_boxes": 1,
+    "note": "signature tree, trunk COL",
+    "glb_bytes": 90408
+  },
+  {
+    "name": "south_wild_warm_canopy_set",
+    "subdir": "wilderness",
+    "tris_lod0": 1504,
+    "tris_lod1": 792,
+    "lod1_ratio": 0.53,
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      8.49,
+      5.44,
+      5.81
+    ],
+    "z_min": 0.0,
+    "col_boxes": 3,
+    "note": "3 trees, instance singly",
+    "glb_bytes": 129072
+  },
+  {
+    "name": "south_wild_ashkar_hunt_standard",
+    "subdir": "wilderness",
+    "tris_lod0": 692,
+    "tris_lod1": 364,
+    "lod1_ratio": 0.53,
+    "cap": 1200,
+    "over_cap": false,
+    "dims_m": [
+      2.87,
+      2.8,
+      5.0
+    ],
+    "z_min": -0.03,
+    "col_boxes": 1,
+    "note": "Ch5 prop only, no figure",
+    "glb_bytes": 70020
+  },
+  {
+    "name": "south_sanctuary_dressing",
+    "subdir": "sanctuary",
+    "tris_lod0": 1308,
+    "tris_lod1": 660,
+    "lod1_ratio": 0.5,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      4.73,
+      4.8,
+      2.6
+    ],
+    "z_min": 0.0,
+    "col_boxes": 1,
+    "note": "K-SANCT dressing, shrine reused",
+    "glb_bytes": 115636
+  },
+  {
+    "name": "south_ground_badland_earth_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 19392
+  },
+  {
+    "name": "south_ground_cracked_dry_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 22168
+  },
+  {
+    "name": "south_ground_warm_forest_floor_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 20788
+  },
+  {
+    "name": "south_ground_riverbank_sand_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 20096
+  },
+  {
+    "name": "south_ground_caravan_road_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 20396
+  },
+  {
+    "name": "south_ground_spring_wet_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set",
+    "glb_bytes": 20484
+  },
+  {
+    "name": "south_ground_ash_ember_tile",
+    "subdir": "ground",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.04,
+      4.05,
+      0.2
+    ],
+    "z_min": -0.01,
+    "col_boxes": 1,
+    "note": "ground set Ch5",
+    "glb_bytes": 21964
+  }
+]

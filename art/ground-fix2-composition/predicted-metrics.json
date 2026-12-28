@@ -1,0 +1,498 @@
+[
+ {
+  "fixture": "briarford-market",
+  "dom_before": "grass 23.83",
+  "dom_after": "dirt 41.02",
+  "shares_after": {
+   "dirt": 41.02,
+   "grass": 33.2,
+   "marble": 10.94,
+   "cobble": 10.16,
+   "silt": 4.69
+  },
+  "bdens": [
+   0.707,
+   0.562
+  ],
+  "maxrun": [
+   9,
+   8
+  ],
+  "runs10": [
+   0.0,
+   0.0
+  ],
+  "kind": [
+   81.2,
+   73.4
+  ],
+  "transR_est": 15.2,
+  "patch9": [
+   64.84,
+   80.86
+  ]
+ },
+ {
+  "fixture": "briarford-ford-stream",
+  "dom_before": "grass 39.1",
+  "dom_after": "grass 41.18",
+  "shares_after": {
+   "grass": 41.18,
+   "dirt": 25.61,
+   "cobble": 8.65,
+   "water_deep": 7.96,
+   "road_local": 6.23,
+   "marble": 4.5,
+   "silt": 4.5,
+   "road_desire": 1.38
+  },
+  "bdens": [
+   0.626,
+   0.557
+  ],
+  "maxrun": [
+   7,
+   7
+  ],
+  "runs10": [
+   0.0,
+   0.0
+  ],
+  "kind": [
+   74.7,
+   70.6
+  ],
+  "transR_est": 28.8,
+  "patch9": [
+   77.85,
+   84.78
+  ]
+ },
+ {
+  "fixture": "millow-yard",
+  "dom_before": "dirt 19.92",
+  "dom_after": "dirt 48.05",
+  "shares_after": {
+   "dirt": 48.05,
+   "field": 39.84,
+   "grass": 12.11
+  },
+  "bdens": [
+   0.652,
+   0.285
+  ],
+  "maxrun": [
+   16,
+   12
+  ],
+  "runs10": [
+   19.16,
+   16.44
+  ],
+  "kind": [
+   80.5,
+   40.6
+  ],
+  "transR_est": 4.5,
+  "patch9": [
+   75.78,
+   92.58
+  ]
+ },
+ {
+  "fixture": "millow-millrace",
+  "dom_before": "grass 44.49",
+  "dom_after": "grass 46.69",
+  "shares_after": {
+   "grass": 46.69,
+   "dirt": 31.99,
+   "water_deep": 8.82,
+   "cobble": 5.88,
+   "field": 2.94,
+   "silt": 1.47,
+   "road_local": 1.1,
+   "road_regional": 1.1
+  },
+  "bdens": [
+   0.482,
+   0.368
+  ],
+  "maxrun": [
+   14,
+   12
+  ],
+  "runs10": [
+   45.8,
+   36.0
+  ],
+  "kind": [
+   61.0,
+   48.2
+  ],
+  "transR_est": 15.4,
+  "patch9": [
+   83.46,
+   87.13
+  ]
+ },
+ {
+  "fixture": "millow-fields",
+  "dom_before": "field 23.83",
+  "dom_after": "field 49.61",
+  "shares_after": {
+   "field": 49.61,
+   "grass": 21.88,
+   "dirt": 21.09,
+   "road_regional": 4.69,
+   "road_local": 2.73
+  },
+  "bdens": [
+   0.746,
+   0.41
+  ],
+  "maxrun": [
+   11,
+   8
+  ],
+  "runs10": [
+   5.76,
+   0.0
+  ],
+  "kind": [
+   81.6,
+   53.9
+  ],
+  "transR_est": 10.3,
+  "patch9": [
+   69.92,
+   89.84
+  ]
+ },
+ {
+  "fixture": "veywatch-parade",
+  "dom_before": "marble 22.79",
+  "dom_after": "dirt 35.66",
+  "shares_after": {
+   "dirt": 35.66,
+   "cobble": 34.19,
+   "grass": 16.91,
+   "road_regional": 6.62,
+   "marble": 6.62
+  },
+  "bdens": [
+   0.599,
+   0.471
+  ],
+  "maxrun": [
+   9,
+   8
+  ],
+  "runs10": [
+   0.0,
+   0.0
+  ],
+  "kind": [
+   72.8,
+   66.2
+  ],
+  "transR_est": 19.4,
+  "patch9": [
+   81.99,
+   95.96
+  ]
+ },
+ {
+  "fixture": "battlefield-crater-approach",
+  "dom_before": "grass 33.2",
+  "dom_after": "dirt 46.09",
+  "shares_after": {
+   "dirt": 46.09,
+   "grass": 33.2,
+   "ash": 15.62,
+   "cobble": 3.12,
+   "marble": 1.17,
+   "road_local": 0.78
+  },
+  "bdens": [
+   0.469,
+   0.422
+  ],
+  "maxrun": [
+   15,
+   11
+  ],
+  "runs10": [
+   23.33,
+   10.19
+  ],
+  "kind": [
+   62.9,
+   59.4
+  ],
+  "transR_est": 27.7,
+  "patch9": [
+   87.5,
+   91.8
+  ]
+ },
+ {
+  "fixture": "battlefield-clearing",
+  "dom_before": "grass 47.66",
+  "dom_after": "grass 49.22",
+  "shares_after": {
+   "grass": 49.22,
+   "ash": 27.34,
+   "dirt": 18.36,
+   "road_local": 5.08
+  },
+  "bdens": [
+   0.457,
+   0.43
+  ],
+  "maxrun": [
+   7,
+   7
+  ],
+  "runs10": [
+   0.0,
+   0.0
+  ],
+  "kind": [
+   60.9,
+   58.6
+  ],
+  "transR_est": 41.3,
+  "patch9": [
+   86.72,
+   88.28
+  ]
+ },
+ {
+  "fixture": "sanctuary-court",
+  "dom_before": "grass 42.97",
+  "dom_after": "grass 43.75",
+  "shares_after": {
+   "grass": 43.75,
+   "marble": 35.55,
+   "dirt": 12.11,
+   "road_local": 5.47,
+   "road_regional": 3.12
+  },
+  "bdens": [
+   0.555,
+   0.465
+  ],
+  "maxrun": [
+   13,
+   13
+  ],
+  "runs10": [
+   24.65,
+   29.41
+  ],
+  "kind": [
+   71.5,
+   64.8
+  ],
+  "transR_est": 28.7,
+  "patch9": [
+   82.81,
+   83.2
+  ]
+ },
+ {
+  "fixture": "graves-pocket",
+  "dom_before": "grass 33.46",
+  "dom_after": "grass 33.09",
+  "shares_after": {
+   "grass": 33.09,
+   "graves": 32.35,
+   "dirt": 26.1,
+   "road_desire": 8.46
+  },
+  "bdens": [
+   0.54,
+   0.504
+  ],
+  "maxrun": [
+   7,
+   7
+  ],
+  "runs10": [
+   0.0,
+   0.0
+  ],
+  "kind": [
+   69.9,
+   68.8
+  ],
+  "transR_est": 20.3,
+  "patch9": [
+   81.62,
+   87.87
+  ]
+ },
+ {
+  "fixture": "aldenmere-shelf",
+  "dom_before": "marble 46.48",
+  "dom_after": "marble 46.48",
+  "shares_after": {
+   "marble": 46.48,
+   "grass": 24.22,
+   "marble_cracked": 23.83,
+   "dirt": 5.47
+  },
+  "bdens": [
+   0.477,
+   0.469
+  ],
+  "maxrun": [
+   13,
+   10
+  ],
+  "runs10": [
+   18.85,
+   8.33
+  ],
+  "kind": [
+   63.3,
+   62.5
+  ],
+  "transR_est": 33.9,
+  "patch9": [
+   86.72,
+   86.72
+  ]
+ },
+ {
+  "fixture": "banner-road",
+  "dom_before": "grass 60.94",
+  "dom_after": "grass 62.11",
+  "shares_after": {
+   "grass": 62.11,
+   "road_regional": 26.17,
+   "silt": 6.25,
+   "cobble": 5.08,
+   "dirt": 0.39
+  },
+  "bdens": [
+   0.324,
+   0.289
+  ],
+  "maxrun": [
+   16,
+   16
+  ],
+  "runs10": [
+   19.28,
+   21.62
+  ],
+  "kind": [
+   50.8,
+   46.9
+  ],
+  "transR_est": 31.4,
+  "patch9": [
+   92.97,
+   94.14
+  ]
+ },
+ {
+  "fixture": "corruption-front",
+  "dom_before": "corrupted 56.64",
+  "dom_after": "corrupted 57.03",
+  "shares_after": {
+   "corrupted": 57.03,
+   "grass": 19.53,
+   "ash": 12.89,
+   "road_desire": 6.64,
+   "road_regional": 3.91
+  },
+  "bdens": [
+   0.379,
+   0.367
+  ],
+  "maxrun": [
+   10,
+   10
+  ],
+  "runs10": [
+   20.62,
+   21.28
+  ],
+  "kind": [
+   48.0,
+   47.7
+  ],
+  "transR_est": 26.0,
+  "patch9": [
+   93.36,
+   93.75
+  ]
+ },
+ {
+  "fixture": "wilds-spire-rocky",
+  "dom_before": "grass 88.97",
+  "dom_after": "grass 88.97",
+  "shares_after": {
+   "grass": 88.97,
+   "road_desire": 7.35,
+   "dirt": 3.68
+  },
+  "bdens": [
+   0.136,
+   0.136
+  ],
+  "maxrun": [
+   10,
+   10
+  ],
+  "runs10": [
+   54.05,
+   54.05
+  ],
+  "kind": [
+   23.9,
+   23.9
+  ],
+  "transR_est": 18.8,
+  "patch9": [
+   96.32,
+   96.32
+  ]
+ },
+ {
+  "fixture": "briar-marsh",
+  "dom_before": "grass 63.97",
+  "dom_after": "grass 65.07",
+  "shares_after": {
+   "grass": 65.07,
+   "dirt": 13.6,
+   "silt": 10.66,
+   "water_deep": 8.09,
+   "road_desire": 1.47,
+   "cobble": 1.1
+  },
+  "bdens": [
+   0.474,
+   0.445
+  ],
+  "maxrun": [
+   16,
+   16
+  ],
+  "runs10": [
+   44.19,
+   47.11
+  ],
+  "kind": [
+   60.7,
+   58.1
+  ],
+  "transR_est": 41.5,
+  "patch9": [
+   92.65,
+   93.75
+  ]
+ }
+]

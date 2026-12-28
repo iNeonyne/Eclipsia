@@ -1,0 +1,30 @@
+{
+  "id": "vfx_dawnbrand_arc",
+  "owner": "Elyra",
+  "role": "skill",
+  "element": "Radiance",
+  "cell_px": [
+    256,
+    256
+  ],
+  "frames": 10,
+  "cols": 6,
+  "rows": 2,
+  "fps": 16,
+  "duration_s": 0.625,
+  "loop": false,
+  "pivot_uv": [
+    0.3906,
+    0.5
+  ],
+  "pivot_px_from_top_left": [
+    100.0,
+    128.0
+  ],
+  "ppu": 48,
+  "radius_units": 2.458,
+  "facing": "East (+X); telegraph/heal ground-centred",
+  "peak_frame": 4,
+  "notes": "Dawnbrand Arc slash facing East; anticipation 2f, peak f4-5, dissipate 4f. Gold-white, straight rays + halo segment.",
+  "reduced_flash_variant": "hold peak alpha at 170 step + drop rays/ring flash (registry note, not separate sheet)"
+}

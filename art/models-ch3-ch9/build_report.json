@@ -1,0 +1,604 @@
+[
+  {
+    "name": "ch3_sanctuary_pool_corrupted",
+    "chapter": "ch3",
+    "tris_lod0": 1632,
+    "tris_lod1": 976,
+    "lod1_ratio": 0.6,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      5.97,
+      5.37,
+      2.33
+    ],
+    "z_min": -0.146,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "state pair 1/2; Severance pool, not Briarford plaza",
+    "glb_bytes": 133016
+  },
+  {
+    "name": "ch3_sanctuary_pool_cleansed",
+    "chapter": "ch3",
+    "tris_lod0": 1608,
+    "tris_lod1": 828,
+    "lod1_ratio": 0.51,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      5.36,
+      5.3,
+      2.74
+    ],
+    "z_min": -0.01,
+    "specials": [
+      "CRYSTAL"
+    ],
+    "col_boxes": 1,
+    "note": "state pair 2/2; CRYSTAL special, white crystal sanctuary only",
+    "glb_bytes": 132232
+  },
+  {
+    "name": "ch3_veywatch_scout_tents",
+    "chapter": "ch3",
+    "tris_lod0": 608,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      7.22,
+      4.2,
+      3.05
+    ],
+    "z_min": -0.02,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "1 navy banner+red cross",
+    "glb_bytes": 59132
+  },
+  {
+    "name": "ch3_veywatch_register_desk",
+    "chapter": "ch3",
+    "tris_lod0": 666,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      3.15,
+      1.74,
+      2.53
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ledger prop",
+    "glb_bytes": 58612
+  },
+  {
+    "name": "ch3_veywatch_cordon",
+    "chapter": "ch3",
+    "tris_lod0": 546,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      5.99,
+      1.39,
+      1.28
+    ],
+    "z_min": -0.025,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "posts+rope; church gate reuses language Ch9",
+    "glb_bytes": 53436
+  },
+  {
+    "name": "ch3_veywatch_signal_brazier",
+    "chapter": "ch3",
+    "tris_lod0": 802,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      3.05,
+      2.12,
+      2.33
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 69928
+  },
+  {
+    "name": "ch3_briarford_edge_field",
+    "chapter": "ch3",
+    "tris_lod0": 908,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.81,
+      3.6,
+      1.27
+    ],
+    "z_min": -0.108,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "climax edge set, no corruption",
+    "glb_bytes": 80120
+  },
+  {
+    "name": "ch3_briarford_bell_post",
+    "chapter": "ch3",
+    "tris_lod0": 786,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      4.59,
+      2.56,
+      3.74
+    ],
+    "z_min": 0.0,
+    "specials": [
+      "BELL"
+    ],
+    "col_boxes": 2,
+    "note": "BELL special; bell+fire brands",
+    "glb_bytes": 71636
+  },
+  {
+    "name": "ch3_scorched_ground_set",
+    "chapter": "ch3",
+    "tris_lod0": 412,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      5.9,
+      3.57,
+      1.05
+    ],
+    "z_min": -0.116,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "decal geometry, edge only never plaza",
+    "glb_bytes": 53084
+  },
+  {
+    "name": "ch3_nia_grave_fresh",
+    "chapter": "ch3",
+    "tris_lod0": 788,
+    "tris_lod1": 400,
+    "lod1_ratio": 0.51,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      4.63,
+      4.83,
+      1.81
+    ],
+    "z_min": -0.24,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "grave state 1/2, persists to Ch9",
+    "glb_bytes": 78412
+  },
+  {
+    "name": "ch3_poi_broken_plough",
+    "chapter": "ch3",
+    "tris_lod0": 486,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 600,
+    "over_cap": false,
+    "dims_m": [
+      4.21,
+      2.13,
+      1.1
+    ],
+    "z_min": -0.14,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "POI fill new prop 1/3",
+    "glb_bytes": 52856
+  },
+  {
+    "name": "ch3_poi_beehives",
+    "chapter": "ch3",
+    "tris_lod0": 868,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      3.97,
+      3.43,
+      1.68
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "POI fill new prop 2/3",
+    "glb_bytes": 78284
+  },
+  {
+    "name": "ch3_poi_boundary_cairn",
+    "chapter": "ch3",
+    "tris_lod0": 544,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      2.67,
+      3.33,
+      2.23
+    ],
+    "z_min": -0.144,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "POI fill new prop 3/3",
+    "glb_bytes": 66468
+  },
+  {
+    "name": "ch9_nia_grave_revisited",
+    "chapter": "ch9",
+    "tris_lod0": 888,
+    "tris_lod1": 444,
+    "lod1_ratio": 0.5,
+    "cap": 900,
+    "over_cap": false,
+    "dims_m": [
+      4.63,
+      4.83,
+      1.81
+    ],
+    "z_min": -0.24,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "grave state 2/2",
+    "glb_bytes": 88860
+  },
+  {
+    "name": "ch9_briarford_return_dressing",
+    "chapter": "ch9",
+    "tris_lod0": 1090,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      6.76,
+      3.03,
+      1.97
+    ],
+    "z_min": -0.01,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "village change props, West kit reuse",
+    "glb_bytes": 99120
+  },
+  {
+    "name": "ch9_pantheon_church",
+    "chapter": "ch9",
+    "tris_lod0": 4158,
+    "tris_lod1": 2108,
+    "lod1_ratio": 0.51,
+    "cap": 8000,
+    "over_cap": false,
+    "dims_m": [
+      8.45,
+      14.49,
+      11.66
+    ],
+    "z_min": -0.0,
+    "specials": [
+      "BELL"
+    ],
+    "col_boxes": 2,
+    "note": "landmark; 8 empty niches, 1 banner, BELL special",
+    "glb_bytes": 301244
+  },
+  {
+    "name": "ch9_chapter_house",
+    "chapter": "ch9",
+    "tris_lod0": 1980,
+    "tris_lod1": 992,
+    "lod1_ratio": 0.5,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      7.52,
+      6.72,
+      6.1
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "",
+    "glb_bytes": 144768
+  },
+  {
+    "name": "ch9_records_annex_closed",
+    "chapter": "ch9",
+    "tris_lod0": 628,
+    "tris_lod1": 320,
+    "lod1_ratio": 0.51,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      5.2,
+      5.87,
+      5.16
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "records state 1/2",
+    "glb_bytes": 58380
+  },
+  {
+    "name": "ch9_records_annex_opened",
+    "chapter": "ch9",
+    "tris_lod0": 1068,
+    "tris_lod1": 552,
+    "lod1_ratio": 0.52,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      5.2,
+      6.26,
+      5.16
+    ],
+    "z_min": 0.0,
+    "specials": [
+      "DOOR_L",
+      "DOOR_R"
+    ],
+    "col_boxes": 1,
+    "note": "records state 2/2; DOOR_L/R specials",
+    "glb_bytes": 89544
+  },
+  {
+    "name": "ch9_pilgrim_hostel_a",
+    "chapter": "ch9",
+    "tris_lod0": 1704,
+    "tris_lod1": 852,
+    "lod1_ratio": 0.5,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      5.72,
+      6.41,
+      6.1
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "K-CORE re-skin A",
+    "glb_bytes": 138116
+  },
+  {
+    "name": "ch9_pilgrim_hostel_b",
+    "chapter": "ch9",
+    "tris_lod0": 1612,
+    "tris_lod1": 836,
+    "lod1_ratio": 0.52,
+    "cap": 4000,
+    "over_cap": false,
+    "dims_m": [
+      5.72,
+      6.41,
+      6.1
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "K-CORE re-skin B",
+    "glb_bytes": 131996
+  },
+  {
+    "name": "ch9_church_cordon_gate",
+    "chapter": "ch9",
+    "tris_lod0": 1156,
+    "tris_lod1": 588,
+    "lod1_ratio": 0.51,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      11.15,
+      2.61,
+      5.59
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 4,
+    "note": "reuse Veywatch cordon language; 1 banner",
+    "glb_bytes": 99308
+  },
+  {
+    "name": "ch9_register_office_dressing",
+    "chapter": "ch9",
+    "tris_lod0": 2240,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      4.63,
+      2.6,
+      2.6
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 2,
+    "note": "interior dressing set",
+    "glb_bytes": 163152
+  },
+  {
+    "name": "ch9_exodus_waystation",
+    "chapter": "ch9",
+    "tris_lod0": 1320,
+    "tris_lod1": 664,
+    "lod1_ratio": 0.5,
+    "cap": 3000,
+    "over_cap": false,
+    "dims_m": [
+      7.71,
+      7.96,
+      5.21
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "distinct from ch2 toll waystation",
+    "glb_bytes": 103916
+  },
+  {
+    "name": "ch9_shrine_kitchen",
+    "chapter": "ch9",
+    "tris_lod0": 1008,
+    "tris_lod1": 512,
+    "lod1_ratio": 0.51,
+    "cap": 2500,
+    "over_cap": false,
+    "dims_m": [
+      6.19,
+      5.96,
+      4.12
+    ],
+    "z_min": -0.04,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "empty niche over hearth",
+    "glb_bytes": 83884
+  },
+  {
+    "name": "ch9_bridge_camp",
+    "chapter": "ch9",
+    "tris_lod0": 826,
+    "tris_lod1": 0,
+    "lod1_ratio": null,
+    "cap": 1500,
+    "over_cap": false,
+    "dims_m": [
+      7.01,
+      5.0,
+      1.91
+    ],
+    "z_min": -0.096,
+    "specials": [],
+    "col_boxes": 3,
+    "note": "",
+    "glb_bytes": 79676
+  },
+  {
+    "name": "ch9_exodus_bridge",
+    "chapter": "ch9",
+    "tris_lod0": 968,
+    "tris_lod1": 492,
+    "lod1_ratio": 0.51,
+    "cap": 5000,
+    "over_cap": false,
+    "dims_m": [
+      10.6,
+      4.6,
+      3.63
+    ],
+    "z_min": -0.005,
+    "specials": [],
+    "col_boxes": 5,
+    "note": "walkable deck COL stepped",
+    "glb_bytes": 90952
+  },
+  {
+    "name": "ch9_hollow_choir_arena",
+    "chapter": "ch9",
+    "tris_lod0": 3946,
+    "tris_lod1": 1976,
+    "lod1_ratio": 0.5,
+    "cap": 12000,
+    "over_cap": false,
+    "dims_m": [
+      13.64,
+      13.42,
+      4.8
+    ],
+    "z_min": -0.024,
+    "specials": [
+      "BELL_C",
+      "BELL_L",
+      "BELL_R"
+    ],
+    "col_boxes": 2,
+    "note": "arena architecture only, boss excluded; BELL_L/C/R",
+    "glb_bytes": 290308
+  },
+  {
+    "name": "ch9_ground_church_plaza_tile",
+    "chapter": "ch9",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.14,
+      4.14,
+      0.18
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground set 1/3",
+    "glb_bytes": 23188
+  },
+  {
+    "name": "ch9_ground_pilgrim_road_tile",
+    "chapter": "ch9",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.14,
+      4.14,
+      0.18
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground set 2/3",
+    "glb_bytes": 23408
+  },
+  {
+    "name": "ch9_ground_graveyard_tile",
+    "chapter": "ch9",
+    "tris_lod0": 24,
+    "tris_lod1": 12,
+    "lod1_ratio": 0.5,
+    "cap": 300,
+    "over_cap": false,
+    "dims_m": [
+      4.14,
+      4.14,
+      0.18
+    ],
+    "z_min": 0.0,
+    "specials": [],
+    "col_boxes": 1,
+    "note": "ground set 3/3",
+    "glb_bytes": 22308
+  }
+]

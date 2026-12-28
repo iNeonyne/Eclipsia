@@ -1,0 +1,16 @@
+{
+ "summary": {
+  "NOT_RUN": 1
+ },
+ "results": [
+  {
+   "level": "NOT_RUN",
+   "root": "validator-output.json",
+   "check": "exists",
+   "detail": "/home/hatch/validator-output.json not present yet (lane not landed / wrong path)"
+  }
+ ],
+ "files": {
+  "validator-output.json": {}
+ }
+}

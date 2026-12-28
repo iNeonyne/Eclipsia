@@ -1,0 +1,236 @@
+{
+  "S1_cardinal_EW_row0": {
+    "latency_0.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 0.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 31,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 2.5,
+      "popin_seconds_after_3s_warmup": 0.98,
+      "popin_ticks": 150,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "S1_cardinal_NS_col0": {
+    "latency_0.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 0.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 31,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 1.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 91,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "S2_diagonal_NW_SE": {
+    "latency_0.5s": {
+      "end_resident": 8,
+      "evictions": 5,
+      "first_popin_t": 0.0,
+      "loads": 13,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 5,
+      "max_resident_cells": 13,
+      "popin_seconds": 0.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 31,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 8,
+      "evictions": 5,
+      "first_popin_t": 0.0,
+      "loads": 13,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 5,
+      "max_resident_cells": 13,
+      "popin_seconds": 1.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 91,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "S2_diagonal_SW_NE": {
+    "latency_0.5s": {
+      "end_resident": 9,
+      "evictions": 5,
+      "first_popin_t": 0.0,
+      "loads": 14,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 5,
+      "max_resident_cells": 13,
+      "popin_seconds": 2.68,
+      "popin_seconds_after_3s_warmup": 2.17,
+      "popin_ticks": 161,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 9,
+      "evictions": 5,
+      "first_popin_t": 0.0,
+      "loads": 14,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 5,
+      "max_resident_cells": 13,
+      "popin_seconds": 4.68,
+      "popin_seconds_after_3s_warmup": 3.17,
+      "popin_ticks": 281,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "S3_dash_chain_EW": {
+    "latency_0.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 0.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 31,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 9,
+      "evictions": 3,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 6,
+      "max_resident_cells": 12,
+      "popin_seconds": 2.55,
+      "popin_seconds_after_3s_warmup": 1.03,
+      "popin_ticks": 153,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "S4_border_pacing_60s": {
+    "latency_0.5s": {
+      "end_resident": 12,
+      "evictions": 0,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 9,
+      "max_resident_cells": 12,
+      "popin_seconds": 2.05,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 123,
+      "reloads": 0,
+      "view_ready_t": 2.05
+    },
+    "latency_1.5s": {
+      "end_resident": 12,
+      "evictions": 0,
+      "first_popin_t": 0.0,
+      "loads": 12,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 9,
+      "max_resident_cells": 12,
+      "popin_seconds": 6.07,
+      "popin_seconds_after_3s_warmup": 3.05,
+      "popin_ticks": 364,
+      "reloads": 0,
+      "view_ready_t": 6.07
+    }
+  },
+  "S6_fast_travel_cold": {
+    "latency_0.5s": {
+      "end_resident": 9,
+      "evictions": 0,
+      "first_popin_t": 0.0,
+      "loads": 9,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 9,
+      "max_resident_cells": 9,
+      "popin_seconds": 0.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 31,
+      "reloads": 0,
+      "view_ready_t": 0.52
+    },
+    "latency_1.5s": {
+      "end_resident": 9,
+      "evictions": 0,
+      "first_popin_t": 0.0,
+      "loads": 9,
+      "max_desired_clipped": 9,
+      "max_desired_unclipped": 9,
+      "max_load_queue": 9,
+      "max_resident_cells": 9,
+      "popin_seconds": 1.52,
+      "popin_seconds_after_3s_warmup": 0.0,
+      "popin_ticks": 91,
+      "reloads": 0,
+      "view_ready_t": 1.52
+    }
+  },
+  "_analytic": {
+    "cell_crossing_run_s": 6.15,
+    "dash_cycle_avg_speed_u_s": 7.43,
+    "lead_distance_u": 18.98,
+    "lead_time_dash_chain_s": 2.56,
+    "lead_time_run_s": 3.65,
+    "note": "model only; activation toggle, scene deserialization, bundle IO and GPU upload NOT modelled \u2014 device NOT RUN",
+    "predict_reach_capped_u": 16.64,
+    "predict_reach_run_u": 10.4
+  }
+}

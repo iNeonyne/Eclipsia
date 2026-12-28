@@ -1,0 +1,18 @@
+id,name,tier,x,y,nearest_meaningful,euclid_u,euclid_run_s,manhattan_road_proxy_u,manhattan_run_s,counts_for_cadence
+sanctuary_awakening,First Sanctuary,anchor,16,12,Awakening Crater,20.5,3.9,29,5.6,True
+briarford,Briarford,anchor,42,-30,Banner Road Shrine,24.1,4.6,27.7,5.3,True
+remnant_clearing,Remnant Clearing,anchor,0,27,First Sanctuary,21.9,4.2,31,6.0,True
+aldenmere_gate_vista,Aldenmere Gate Vista,anchor,16,53,Remnant Clearing,30.5,5.9,42,8.1,True
+millow,Millow,major,-42,-30,West Wilds Ruin,39.8,7.7,50,9.6,True
+veywatch_post,Veywatch Post,major,44,30,First Sanctuary,33.3,6.4,46,8.8,True
+sanctuary_banner_road,Banner Road Shrine,major,38.15,-6.2,Briarford,24.1,4.6,27.7,5.3,True
+corruption_front_secret,Corruption Front,major,-44,42,West Wilds Ruin,36.8,7.1,48,9.2,True
+awakening_crater,Awakening Crater,minor,2,-3,First Sanctuary,20.5,3.9,29,5.6,True
+graves_secret,Battlefield Graves,minor,6,-38,Awakening Crater,35.2,6.8,39,7.5,True
+west_wilds_spire,West Wilds Ruin,minor,-30,8,Awakening Crater,33.8,6.5,43,8.3,True
+banner_road_east,Banner Road East,micro,34,13,First Sanctuary,18.0,3.5,19,3.7,False
+banner_road_south,Banner Road South,micro,42,-16,Banner Road Shrine,10.5,2.0,13.7,2.6,False
+veywatch_road,Veywatch Road,micro,42,22,Veywatch Post,8.2,1.6,10,1.9,False
+millow_road,Millow Road,micro,-24,-18,Millow,21.6,4.2,30,5.8,False
+south_graves_road,South Graves Road,micro,-18,-38,Battlefield Graves,24.0,4.6,24,4.6,False
+aldenmere_road,Aldenmere Road,micro,0,44,Remnant Clearing,17.0,3.3,17,3.3,False

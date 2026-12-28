@@ -1,0 +1,1326 @@
+{
+ "pack": "ground-fix2-water-families",
+ "status": "candidate",
+ "final": 0,
+ "ppu": 256,
+ "tile_px": [
+  512,
+  256
+ ],
+ "palette_law": "no near-white/purple/red/navy; ground below actors",
+ "count": 82,
+ "assets": [
+  {
+   "path": "tiles/water/ground_water_deep_a.png",
+   "name": "ground_water_deep_a",
+   "role": "base",
+   "note": "deep water, broken short flow marks, value below actors",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.3,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "60fd9f6b936c0460"
+  },
+  {
+   "path": "tiles/water/ground_water_shallow_a.png",
+   "name": "ground_water_shallow_a",
+   "role": "base",
+   "note": "shallow water over silt bed/pebbles, broken flow marks",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 106.0,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "8ce4eb5e96925f8b"
+  },
+  {
+   "path": "tiles/water/ground_marsh_pool_a.png",
+   "name": "ground_marsh_pool_a",
+   "role": "base",
+   "note": "marsh de-checkered: irregular pool/mud, reed habitat",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "4006992ba9466256"
+  },
+  {
+   "path": "tiles/water/ground_silt_a.png",
+   "name": "ground_silt_a",
+   "role": "base",
+   "note": "silt bank variant a (dry->wet), ripple arcs, pebbles",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 98.6,
+   "max_luminance": 132,
+   "colours": 13,
+   "sha256": "2be4156609cc4f9f"
+  },
+  {
+   "path": "tiles/water/ground_water_deep_b.png",
+   "name": "ground_water_deep_b",
+   "role": "base",
+   "note": "deep water, broken short flow marks, value below actors",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.4,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "82a5a4294792cc87"
+  },
+  {
+   "path": "tiles/water/ground_water_shallow_b.png",
+   "name": "ground_water_shallow_b",
+   "role": "base",
+   "note": "shallow water over silt bed/pebbles, broken flow marks",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 105.7,
+   "max_luminance": 138,
+   "colours": 10,
+   "sha256": "0466d1f51fdbbb46"
+  },
+  {
+   "path": "tiles/water/ground_marsh_pool_b.png",
+   "name": "ground_marsh_pool_b",
+   "role": "base",
+   "note": "marsh de-checkered: irregular pool/mud, reed habitat",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "f14deb7c714f8b4e"
+  },
+  {
+   "path": "tiles/water/ground_silt_b.png",
+   "name": "ground_silt_b",
+   "role": "base",
+   "note": "silt bank variant b (dry->wet), ripple arcs, pebbles",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 96.7,
+   "max_luminance": 132,
+   "colours": 13,
+   "sha256": "e7ce43801e62f7b1"
+  },
+  {
+   "path": "tiles/water/ground_water_deep_c.png",
+   "name": "ground_water_deep_c",
+   "role": "base",
+   "note": "deep water, broken short flow marks, value below actors",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.5,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "c11d56891c8eefb3"
+  },
+  {
+   "path": "tiles/water/ground_water_shallow_c.png",
+   "name": "ground_water_shallow_c",
+   "role": "base",
+   "note": "shallow water over silt bed/pebbles, broken flow marks",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 105.9,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "354e704359f5bc28"
+  },
+  {
+   "path": "tiles/water/ground_marsh_pool_c.png",
+   "name": "ground_marsh_pool_c",
+   "role": "base",
+   "note": "marsh de-checkered: irregular pool/mud, reed habitat",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.0,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "2ffb6753353fdd2c"
+  },
+  {
+   "path": "tiles/water/ground_silt_c.png",
+   "name": "ground_silt_c",
+   "role": "base",
+   "note": "silt bank variant c (dry->wet), ripple arcs, pebbles",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 95.2,
+   "max_luminance": 132,
+   "colours": 13,
+   "sha256": "05680eae0f16e2b7"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_e_a.png",
+   "name": "decal_foam_edge_e_a",
+   "role": "decal",
+   "note": "broken foam clusters, e neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 152.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "5a7e44b41190e9be"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_e_b.png",
+   "name": "decal_foam_edge_e_b",
+   "role": "decal",
+   "note": "broken foam clusters, e neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 155.9,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "0518af0f1194ca9a"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_n_a.png",
+   "name": "decal_foam_edge_n_a",
+   "role": "decal",
+   "note": "broken foam clusters, n neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 151.0,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "aca31db79ed4ee93"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_n_b.png",
+   "name": "decal_foam_edge_n_b",
+   "role": "decal",
+   "note": "broken foam clusters, n neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 150.6,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "7bb5fe9e70c83892"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_s_a.png",
+   "name": "decal_foam_edge_s_a",
+   "role": "decal",
+   "note": "broken foam clusters, s neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.4,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "68bf4945845634e2"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_s_b.png",
+   "name": "decal_foam_edge_s_b",
+   "role": "decal",
+   "note": "broken foam clusters, s neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "d8fd1f57a72e3bd1"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_w_a.png",
+   "name": "decal_foam_edge_w_a",
+   "role": "decal",
+   "note": "broken foam clusters, w neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "b5808f2b3de2cfda"
+  },
+  {
+   "path": "tiles/decals/decal_foam_edge_w_b.png",
+   "name": "decal_foam_edge_w_b",
+   "role": "decal",
+   "note": "broken foam clusters, w neighbour edge",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 152.6,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "d5165189d7ac5a8b"
+  },
+  {
+   "path": "tiles/anim/anim_water_deep_a_f0.png",
+   "name": "anim_water_deep_a_f0",
+   "role": "anim",
+   "note": "deep water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.3,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "60fd9f6b936c0460"
+  },
+  {
+   "path": "tiles/anim/anim_water_shallow_a_f0.png",
+   "name": "anim_water_shallow_a_f0",
+   "role": "anim",
+   "note": "shallow water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 106.0,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "8ce4eb5e96925f8b"
+  },
+  {
+   "path": "tiles/anim/anim_marsh_pool_a_f0.png",
+   "name": "anim_marsh_pool_a_f0",
+   "role": "anim",
+   "note": "marsh flipbook frame; ripple arcs expand, reeds static",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "4006992ba9466256"
+  },
+  {
+   "path": "tiles/anim/anim_millrace_a_f0.png",
+   "name": "anim_millrace_a_f0",
+   "role": "anim",
+   "note": "millrace flipbook frame; fast flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.6,
+   "max_luminance": 138,
+   "colours": 7,
+   "sha256": "88b544d33b0bdbc9"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_e_f0.png",
+   "name": "decal_foam_edge_e_f0",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, e edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 152.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "5a7e44b41190e9be"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_n_f0.png",
+   "name": "decal_foam_edge_n_f0",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, n edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 151.0,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "aca31db79ed4ee93"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_s_f0.png",
+   "name": "decal_foam_edge_s_f0",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, s edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.4,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "68bf4945845634e2"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_w_f0.png",
+   "name": "decal_foam_edge_w_f0",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, w edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "b5808f2b3de2cfda"
+  },
+  {
+   "path": "tiles/anim/anim_water_deep_a_f1.png",
+   "name": "anim_water_deep_a_f1",
+   "role": "anim",
+   "note": "deep water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.3,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "bc6ae59857f37a10"
+  },
+  {
+   "path": "tiles/anim/anim_water_shallow_a_f1.png",
+   "name": "anim_water_shallow_a_f1",
+   "role": "anim",
+   "note": "shallow water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 105.8,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "bcc8f9520c99f212"
+  },
+  {
+   "path": "tiles/anim/anim_marsh_pool_a_f1.png",
+   "name": "anim_marsh_pool_a_f1",
+   "role": "anim",
+   "note": "marsh flipbook frame; ripple arcs expand, reeds static",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "bd1e641170dec74c"
+  },
+  {
+   "path": "tiles/anim/anim_millrace_a_f1.png",
+   "name": "anim_millrace_a_f1",
+   "role": "anim",
+   "note": "millrace flipbook frame; fast flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.8,
+   "max_luminance": 138,
+   "colours": 7,
+   "sha256": "0efb9f59a7a2d77d"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_e_f1.png",
+   "name": "decal_foam_edge_e_f1",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, e edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 152.8,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "342232b4f8979d93"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_n_f1.png",
+   "name": "decal_foam_edge_n_f1",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, n edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 150.1,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "ad6e105155ae2ad2"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_s_f1.png",
+   "name": "decal_foam_edge_s_f1",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, s edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.2,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "dbf12ec12a4c61cd"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_w_f1.png",
+   "name": "decal_foam_edge_w_f1",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, w edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.2,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "0ccd31d131053694"
+  },
+  {
+   "path": "tiles/anim/anim_water_deep_a_f2.png",
+   "name": "anim_water_deep_a_f2",
+   "role": "anim",
+   "note": "deep water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.3,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "0a756471c1deec42"
+  },
+  {
+   "path": "tiles/anim/anim_water_shallow_a_f2.png",
+   "name": "anim_water_shallow_a_f2",
+   "role": "anim",
+   "note": "shallow water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 105.8,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "9c726578a07254d3"
+  },
+  {
+   "path": "tiles/anim/anim_marsh_pool_a_f2.png",
+   "name": "anim_marsh_pool_a_f2",
+   "role": "anim",
+   "note": "marsh flipbook frame; ripple arcs expand, reeds static",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "393dfa7422531763"
+  },
+  {
+   "path": "tiles/anim/anim_millrace_a_f2.png",
+   "name": "anim_millrace_a_f2",
+   "role": "anim",
+   "note": "millrace flipbook frame; fast flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.6,
+   "max_luminance": 138,
+   "colours": 7,
+   "sha256": "a219d2454cec2aa5"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_e_f2.png",
+   "name": "decal_foam_edge_e_f2",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, e edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.1,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "bf5e35cc3317d4c8"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_n_f2.png",
+   "name": "decal_foam_edge_n_f2",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, n edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 150.1,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "824b3f1e7dc344d0"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_s_f2.png",
+   "name": "decal_foam_edge_s_f2",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, s edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.6,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "2274b9b0ed4a87fd"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_w_f2.png",
+   "name": "decal_foam_edge_w_f2",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, w edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.0,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "2c8d2c4b88f848a9"
+  },
+  {
+   "path": "tiles/anim/anim_water_deep_a_f3.png",
+   "name": "anim_water_deep_a_f3",
+   "role": "anim",
+   "note": "deep water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.3,
+   "max_luminance": 132,
+   "colours": 7,
+   "sha256": "e8294f007a28588a"
+  },
+  {
+   "path": "tiles/anim/anim_water_shallow_a_f3.png",
+   "name": "anim_water_shallow_a_f3",
+   "role": "anim",
+   "note": "shallow water flipbook frame; flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 105.7,
+   "max_luminance": 138,
+   "colours": 9,
+   "sha256": "b67ab42597207dc6"
+  },
+  {
+   "path": "tiles/anim/anim_marsh_pool_a_f3.png",
+   "name": "anim_marsh_pool_a_f3",
+   "role": "anim",
+   "note": "marsh flipbook frame; ripple arcs expand, reeds static",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 81.1,
+   "max_luminance": 137,
+   "colours": 11,
+   "sha256": "d69a0e174abfdc26"
+  },
+  {
+   "path": "tiles/anim/anim_millrace_a_f3.png",
+   "name": "anim_millrace_a_f3",
+   "role": "anim",
+   "note": "millrace flipbook frame; fast flow marks advance +s",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.9,
+   "max_luminance": 138,
+   "colours": 7,
+   "sha256": "e8857df4e14e488e"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_e_f3.png",
+   "name": "decal_foam_edge_e_f3",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, e edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 151.6,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "5cfc39057c92cfad"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_n_f3.png",
+   "name": "decal_foam_edge_n_f3",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, n edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 150.2,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "dba5283a06a85592"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_s_f3.png",
+   "name": "decal_foam_edge_s_f3",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, s edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 153.5,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "fc710a0879ccdf12"
+  },
+  {
+   "path": "tiles/anim/decal_foam_edge_w_f3.png",
+   "name": "decal_foam_edge_w_f3",
+   "role": "anim-decal",
+   "note": "foam flipbook frame, w edge; clusters drift/pulse",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 154.4,
+   "max_luminance": 163,
+   "colours": 2,
+   "sha256": "ee7e890e52d81f98"
+  },
+  {
+   "path": "tiles/families/ground_field_a.png",
+   "name": "ground_field_a",
+   "role": "base",
+   "note": "crop field: furrows along s, sprout rows on ridges",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 72.6,
+   "max_luminance": 103,
+   "colours": 9,
+   "sha256": "f0b1e6633f63a233"
+  },
+  {
+   "path": "tiles/families/ground_field_b.png",
+   "name": "ground_field_b",
+   "role": "base",
+   "note": "fallow field: bare furrows along s, weed troughs",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 72.6,
+   "max_luminance": 118,
+   "colours": 9,
+   "sha256": "a6b8b8c8abebae13"
+  },
+  {
+   "path": "tiles/families/ground_field_c.png",
+   "name": "ground_field_c",
+   "role": "base",
+   "note": "stubble field: harvested rows along s, weed reclaim",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 76.7,
+   "max_luminance": 131,
+   "colours": 9,
+   "sha256": "5205e032a6e685a5"
+  },
+  {
+   "path": "tiles/families/ground_field_t_a.png",
+   "name": "ground_field_t_a",
+   "role": "base",
+   "note": "crop field, furrows along t (plough-direction variant)",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 72.5,
+   "max_luminance": 103,
+   "colours": 9,
+   "sha256": "10ace8efbab5bf38"
+  },
+  {
+   "path": "tiles/families/ground_field_t_b.png",
+   "name": "ground_field_t_b",
+   "role": "base",
+   "note": "fallow field, furrows along t",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 72.9,
+   "max_luminance": 118,
+   "colours": 9,
+   "sha256": "051779471cf0f495"
+  },
+  {
+   "path": "tiles/families/ground_field_headland_a.png",
+   "name": "ground_field_headland_a",
+   "role": "base",
+   "note": "headland turning strip: furrow mouths, straw, cart wear",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 83.7,
+   "max_luminance": 133,
+   "colours": 6,
+   "sha256": "62afc2ca9d44ae0b"
+  },
+  {
+   "path": "tiles/families/ground_graves_a.png",
+   "name": "ground_graves_a",
+   "role": "base",
+   "note": "graves ground: mound/sunken rows, flush stones, worn paths",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 72.2,
+   "max_luminance": 131,
+   "colours": 15,
+   "sha256": "23410ce0c44e67ae"
+  },
+  {
+   "path": "tiles/families/ground_ford_gravel_a.png",
+   "name": "ground_ford_gravel_a",
+   "role": "base",
+   "note": "ford gravel bar: wet sheen, stepping stones, foam collars",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 86.1,
+   "max_luminance": 157,
+   "colours": 95,
+   "sha256": "8ea67406d718e591"
+  },
+  {
+   "path": "tiles/families/ground_cleansed_a.png",
+   "name": "ground_cleansed_a",
+   "role": "base",
+   "note": "cleansed ground: pale scar soil, young growth, dead roots",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 111.1,
+   "max_luminance": 145,
+   "colours": 11,
+   "sha256": "e62d4ff771b404e5"
+  },
+  {
+   "path": "tiles/families/ground_graves_b.png",
+   "name": "ground_graves_b",
+   "role": "base",
+   "note": "graves ground: mound/sunken rows, flush stones, worn paths",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 68.6,
+   "max_luminance": 131,
+   "colours": 15,
+   "sha256": "02bb1defe64a74db"
+  },
+  {
+   "path": "tiles/families/ground_ford_gravel_b.png",
+   "name": "ground_ford_gravel_b",
+   "role": "base",
+   "note": "ford gravel bar: wet sheen, stepping stones, foam collars",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 86.4,
+   "max_luminance": 157,
+   "colours": 96,
+   "sha256": "9976a243c208141c"
+  },
+  {
+   "path": "tiles/families/ground_cleansed_b.png",
+   "name": "ground_cleansed_b",
+   "role": "base",
+   "note": "cleansed ground: pale scar soil, young growth, dead roots",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 110.6,
+   "max_luminance": 145,
+   "colours": 11,
+   "sha256": "a87375c2fe4b8cdc"
+  },
+  {
+   "path": "tiles/families/ground_graves_c.png",
+   "name": "ground_graves_c",
+   "role": "base",
+   "note": "graves ground: mound/sunken rows, flush stones, worn paths",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 71.4,
+   "max_luminance": 131,
+   "colours": 15,
+   "sha256": "838b36f475bc5230"
+  },
+  {
+   "path": "tiles/families/ground_ford_gravel_c.png",
+   "name": "ground_ford_gravel_c",
+   "role": "base",
+   "note": "ford gravel bar: wet sheen, stepping stones, foam collars",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 87.5,
+   "max_luminance": 157,
+   "colours": 98,
+   "sha256": "be263635db0e8435"
+  },
+  {
+   "path": "tiles/families/ground_cleansed_c.png",
+   "name": "ground_cleansed_c",
+   "role": "base",
+   "note": "cleansed ground: pale scar soil, young growth, dead roots",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 110.1,
+   "max_luminance": 145,
+   "colours": 11,
+   "sha256": "fa6d4c15a31afea6"
+  },
+  {
+   "path": "tiles/families/ground_shrine_ground_a.png",
+   "name": "ground_shrine_ground_a",
+   "role": "base",
+   "note": "shrine ground: slab ring, worn centre, ash/offering stones",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 89.2,
+   "max_luminance": 148,
+   "colours": 13,
+   "sha256": "4ccfe2df27e64db7"
+  },
+  {
+   "path": "tiles/families/ground_shrine_ground_b.png",
+   "name": "ground_shrine_ground_b",
+   "role": "base",
+   "note": "shrine ground, worn/mossy variant",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 88.5,
+   "max_luminance": 148,
+   "colours": 14,
+   "sha256": "0122aee790c79e6c"
+  },
+  {
+   "path": "tiles/families/ground_cleansed_scar_a.png",
+   "name": "ground_cleansed_scar_a",
+   "role": "base",
+   "note": "cleansed scar heart: grey cracked soil, sparse shoots",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 109.5,
+   "max_luminance": 145,
+   "colours": 11,
+   "sha256": "c6cdc2f661ed3dd8"
+  },
+  {
+   "path": "tiles/pieces/piece_bridge_approach_se_a.png",
+   "name": "piece_bridge_approach_se_a",
+   "role": "piece",
+   "note": "bridge approach funnel to SE edge, abutment stones",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 87.1,
+   "max_luminance": 132,
+   "colours": 10,
+   "sha256": "4beed298b6364a2d"
+  },
+  {
+   "path": "tiles/pieces/piece_bridge_approach_sw_a.png",
+   "name": "piece_bridge_approach_sw_a",
+   "role": "piece",
+   "note": "bridge approach funnel to SW edge, abutment stones",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 89.4,
+   "max_luminance": 132,
+   "colours": 11,
+   "sha256": "636a6198cbb75ec2"
+  },
+  {
+   "path": "tiles/pieces/piece_bridge_approach_se_b.png",
+   "name": "piece_bridge_approach_se_b",
+   "role": "piece",
+   "note": "bridge approach SE, alternate wear",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 90.9,
+   "max_luminance": 132,
+   "colours": 11,
+   "sha256": "d7ffbfe32dcfe3d2"
+  },
+  {
+   "path": "tiles/pieces/piece_ford_approach_se_a.png",
+   "name": "piece_ford_approach_se_a",
+   "role": "piece",
+   "note": "ford approach ramp to SE edge, gravel + wet lip",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 90.4,
+   "max_luminance": 153,
+   "colours": 86,
+   "sha256": "9875494178735e6e"
+  },
+  {
+   "path": "tiles/pieces/piece_ford_approach_sw_a.png",
+   "name": "piece_ford_approach_sw_a",
+   "role": "piece",
+   "note": "ford approach ramp to SW edge, gravel + wet lip",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 90.6,
+   "max_luminance": 153,
+   "colours": 87,
+   "sha256": "90bd1bf027cc2f50"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_bank_ne_a.png",
+   "name": "piece_millrace_bank_ne_a",
+   "role": "piece",
+   "note": "millrace bank: stone revetment on ne edge, wet silt, grass top",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 84.9,
+   "max_luminance": 125,
+   "colours": 12,
+   "sha256": "79daf9719bfd9b89"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_bank_nw_a.png",
+   "name": "piece_millrace_bank_nw_a",
+   "role": "piece",
+   "note": "millrace bank: stone revetment on nw edge, wet silt, grass top",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 86.2,
+   "max_luminance": 125,
+   "colours": 13,
+   "sha256": "26ee6a80c75bd146"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_bank_se_a.png",
+   "name": "piece_millrace_bank_se_a",
+   "role": "piece",
+   "note": "millrace bank: stone revetment on se edge, wet silt, grass top",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 84.3,
+   "max_luminance": 125,
+   "colours": 13,
+   "sha256": "67802608d0f22acb"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_bank_sw_a.png",
+   "name": "piece_millrace_bank_sw_a",
+   "role": "piece",
+   "note": "millrace bank: stone revetment on sw edge, wet silt, grass top",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.3,
+   "max_luminance": 125,
+   "colours": 12,
+   "sha256": "14a282f4f8bcdb22"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_race_a.png",
+   "name": "piece_millrace_race_a",
+   "role": "piece",
+   "note": "millrace channel surface, flow +s, broken edge foam",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 82.6,
+   "max_luminance": 138,
+   "colours": 7,
+   "sha256": "88b544d33b0bdbc9"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_outflow_a.png",
+   "name": "piece_millrace_outflow_a",
+   "role": "piece",
+   "note": "millrace outflow below wheel: broken foam fan",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 87.9,
+   "max_luminance": 163,
+   "colours": 8,
+   "sha256": "dc04435694ad1c4c"
+  },
+  {
+   "path": "tiles/pieces/piece_millrace_intake_a.png",
+   "name": "piece_millrace_intake_a",
+   "role": "piece",
+   "note": "millrace intake above wheel: race surface (pair with bank pieces)",
+   "size": [
+    512,
+    256
+   ],
+   "ppu": 256,
+   "status": "candidate",
+   "mean_luminance": 83.7,
+   "max_luminance": 138,
+   "colours": 6,
+   "sha256": "04f7241f4fbd0848"
+  }
+ ]
+}

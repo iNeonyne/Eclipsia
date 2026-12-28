@@ -1,0 +1,345 @@
+{
+ "set": "Eclipsia Ch1 HD iso ground tiles v2 (maker-c-v2)",
+ "supersedes": "maker-c (QC FAIL: flat procedural/neon/checkerboard)",
+ "method": "concept-first: HD concept sheets in concepts/ referenced to approved shrine/house/tree; edge-matched crops; periodic-Poisson seamlessify; UV->diamond warp; terrace extracted from iso concept block",
+ "diamond_px": [
+  256,
+  128
+ ],
+ "ratio": "2:1 dimetric",
+ "pivot": "diamond centre (128,64)",
+ "ppu": 128,
+ "world_size": "diamond = 2.0 x 1.0 u at PPU 128 (HD standard per QC systemic #1)",
+ "import_note": "nearest-neighbour, integer scale only, hard alpha (0 semi-alpha)",
+ "light": "above/front-left",
+ "canon": "muted grass, warm cracked stone, subtle white marble (no gold motif), dirt, purple corruption organic only (no crystal shapes/glyphs)",
+ "variant_weights_suggestion": {
+  "common": 0.7,
+  "variant": 0.3,
+  "selection": "deterministic cell hash"
+ },
+ "tiles": [
+  {
+   "file": "tiles/tile_grass_a.png",
+   "material": "grass",
+   "variant": "a",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    216,
+    376
+   ],
+   "edge_score": 33.17,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_grass_b.png",
+   "material": "grass",
+   "variant": "b",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    280,
+    0
+   ],
+   "edge_score": 33.41,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_dirt_a.png",
+   "material": "dirt",
+   "variant": "a",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    368,
+    160
+   ],
+   "edge_score": 30.44,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_dirt_b.png",
+   "material": "dirt",
+   "variant": "b",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    8,
+    232
+   ],
+   "edge_score": 32.11,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_stone_road_a.png",
+   "material": "stone_road",
+   "variant": "a",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    32,
+    296
+   ],
+   "edge_score": 57.69,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_stone_road_b.png",
+   "material": "stone_road",
+   "variant": "b",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    280,
+    72
+   ],
+   "edge_score": 67.95,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_marble_plaza_a.png",
+   "material": "marble_plaza",
+   "variant": "a",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    192,
+    72
+   ],
+   "edge_score": 35.92,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_marble_plaza_b.png",
+   "material": "marble_plaza",
+   "variant": "b",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    392,
+    360
+   ],
+   "edge_score": 45.56,
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_corruption_a.png",
+   "material": "corruption",
+   "variant": "a",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    296,
+    80
+   ],
+   "edge_score": 26.29,
+   "walkable": false
+  },
+  {
+   "file": "tiles/tile_corruption_b.png",
+   "material": "corruption",
+   "variant": "b",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_crop": [
+    24,
+    208
+   ],
+   "edge_score": 26.67,
+   "walkable": false
+  },
+  {
+   "file": "tiles/tile_transition_grass_stone.png",
+   "material": "transition",
+   "variant": "grass_stone",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_transition_grass_dirt.png",
+   "material": "transition",
+   "variant": "grass_dirt",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_transition_dirt_corruption.png",
+   "material": "transition",
+   "variant": "dirt_corruption",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_transition_marble_grass.png",
+   "material": "transition",
+   "variant": "marble_grass",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_transition_stone_dirt.png",
+   "material": "transition",
+   "variant": "stone_dirt",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_transition_grass_corruption.png",
+   "material": "transition",
+   "variant": "grass_corruption",
+   "size": [
+    256,
+    128
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "orientation": "first material NW side, second SE side; mirror horizontally for NE/SW boundary; flip H+V for reverse material order",
+   "walkable": true
+  },
+  {
+   "file": "tiles/tile_terrace_cliff.png",
+   "material": "terrace",
+   "variant": "terrace_cliff",
+   "size": [
+    256,
+    240
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_box": [
+    44,
+    149,
+    994,
+    1025
+   ],
+   "walkable": true,
+   "note": "south-corner piece; top diamond centre = pivot; cliff drop 112px below top diamond"
+  },
+  {
+   "file": "tiles/tile_terrace_stairs.png",
+   "material": "terrace",
+   "variant": "terrace_stairs",
+   "size": [
+    256,
+    240
+   ],
+   "pivot": [
+    128,
+    64
+   ],
+   "concept_box": [
+    1057,
+    148,
+    2008,
+    1029
+   ],
+   "walkable": true,
+   "note": "south-corner piece; top diamond centre = pivot; cliff drop 112px below top diamond"
+  }
+ ]
+}

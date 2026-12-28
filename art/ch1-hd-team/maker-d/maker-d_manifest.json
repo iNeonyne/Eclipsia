@@ -1,0 +1,320 @@
+{
+  "ppu": 128,
+  "props": [
+    {
+      "name": "01_briarford_signpost",
+      "file": "01_briarford_signpost.png",
+      "label": "1 Signpost",
+      "size_px": [
+        214,
+        448
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        210,
+        444
+      ],
+      "margins_px": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        109.3,
+        412.3
+      ],
+      "pivot_foot": [
+        0.5107,
+        0.0089
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 3.5,
+      "world_width_u_canvas": 1.672,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "unchanged (QC PASS); QC declared height ~2.2u pending scale table",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    },
+    {
+      "name": "02_briarford_market_stall",
+      "file": "02_briarford_market_stall.png",
+      "label": "2 Market Stall",
+      "size_px": [
+        435,
+        512
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        431,
+        508
+      ],
+      "margins_px": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        164.1,
+        467.0
+      ],
+      "pivot_foot": [
+        0.3772,
+        0.0078
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 4.0,
+      "world_width_u_canvas": 3.398,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "unchanged (QC PASS)",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    },
+    {
+      "name": "03_briarford_fence_segment",
+      "file": "03_briarford_fence_segment.png",
+      "label": "3 Fence Segment",
+      "size_px": [
+        368,
+        352
+      ],
+      "alpha_bbox": [
+        16,
+        19,
+        349,
+        333
+      ],
+      "margins_px": {
+        "left": 16,
+        "top": 19,
+        "right": 19,
+        "bottom": 19
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        77.4,
+        309.3
+      ],
+      "pivot_foot": [
+        0.2103,
+        0.054
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 2.75,
+      "world_width_u_canvas": 2.875,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "QC FIX: 16px padding (was 0px left/clipped). Decorative segment with picket tail; for runs use 03b tileable + 03c end post. QC declared height ~1.1u pending scale table",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    },
+    {
+      "name": "03b_briarford_fence_tileable",
+      "file": "03b_briarford_fence_tileable.png",
+      "label": "3b Fence Tileable",
+      "size_px": [
+        332,
+        352
+      ],
+      "alpha_bbox": [
+        16,
+        26,
+        316,
+        333
+      ],
+      "margins_px": {
+        "left": 16,
+        "top": 26,
+        "right": 16,
+        "bottom": 19
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        77.0,
+        309.9
+      ],
+      "pivot_foot": [
+        0.2319,
+        0.054
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 2.75,
+      "world_width_u_canvas": 2.594,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "NEW QC: tileable run segment, joint post cloned at join pitch; tile by translating copies by join_pitch_px, joint posts overlap exactly",
+      "status": "final-candidate pending Neonyne verdict, not integrated",
+      "join_pitch_px": [
+        182,
+        -38
+      ],
+      "join_pitch_u_at_ppu128": [
+        1.422,
+        -0.297
+      ],
+      "join_rule": "place copies offset by join_pitch_px per segment (screen-space, iso run direction down-left to up-right); joint post overlaps exactly, rails continuous. End runs with 03c end post at final joint."
+    },
+    {
+      "name": "03c_briarford_fence_end_post",
+      "file": "03c_briarford_fence_end_post.png",
+      "label": "3c Fence End Post",
+      "size_px": [
+        154,
+        286
+      ],
+      "alpha_bbox": [
+        16,
+        37,
+        138,
+        267
+      ],
+      "margins_px": {
+        "left": 16,
+        "top": 37,
+        "right": 16,
+        "bottom": 19
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        73.7,
+        249.2
+      ],
+      "pivot_foot": [
+        0.4786,
+        0.0664
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 2.234,
+      "world_width_u_canvas": 1.203,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "NEW QC: end-cap post, rails cut flush at post face, rail stubs + base stones/grass",
+      "status": "final-candidate pending Neonyne verdict, not integrated",
+      "join_rule": "place at run ends / gate gaps; post centre aligns with 03b joint post centre"
+    },
+    {
+      "name": "04_briar_bush_grass_tuft",
+      "file": "04_briar_bush_grass_tuft.png",
+      "label": "4 Bush / Grass Tuft",
+      "size_px": [
+        370,
+        384
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        366,
+        380
+      ],
+      "margins_px": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        190.5,
+        351.0
+      ],
+      "pivot_foot": [
+        0.5149,
+        0.0104
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 3.0,
+      "world_width_u_canvas": 2.891,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "unchanged (QC PASS)",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    },
+    {
+      "name": "05_battlefield_rubble_pile",
+      "file": "05_battlefield_rubble_pile.png",
+      "label": "5 Rubble Pile",
+      "size_px": [
+        443,
+        320
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        439,
+        316
+      ],
+      "margins_px": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        216.6,
+        290.5
+      ],
+      "pivot_foot": [
+        0.4889,
+        0.0125
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 2.5,
+      "world_width_u_canvas": 3.461,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "QC FIX: faceted purple crystal painted out to mossy grey stone; no purple crystal, no stain gem",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    },
+    {
+      "name": "06_briarford_well",
+      "file": "06_briarford_well.png",
+      "label": "6 Village Well",
+      "size_px": [
+        377,
+        512
+      ],
+      "alpha_bbox": [
+        4,
+        4,
+        373,
+        508
+      ],
+      "margins_px": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        189.5,
+        468.1
+      ],
+      "pivot_foot": [
+        0.5027,
+        0.0078
+      ],
+      "ppu": 128,
+      "world_height_u_canvas": 4.0,
+      "world_width_u_canvas": 2.945,
+      "filter": "point/nearest",
+      "compression": "none",
+      "style": "HD detailed pixel, isometric dimetric, ch1-final-10-v2 approved family",
+      "notes": "unchanged (QC PASS)",
+      "status": "final-candidate pending Neonyne verdict, not integrated"
+    }
+  ],
+  "qc_fix_2026_12_26": "fence padding + 03b tileable + 03c end post; rubble crystal removed; other maker-d props untouched"
+}

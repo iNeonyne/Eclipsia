@@ -1,0 +1,2082 @@
+{
+ "set": "ch1-interiors-256",
+ "status": "candidate \u2014 NOT final, independent QC/playtest pending",
+ "ppu": 256,
+ "authoring": "pure 2D, half-res pixel grid upscaled NEAREST x2; no 3D/render",
+ "palette_rules": "white crystal n/a (none used); no purple corruption; saturated red avoided (flame orange/amber only); navy church avoided (night = desaturated slate-teal + warm light)",
+ "count": 64,
+ "groups": {
+  "alba_kitchen": 20,
+  "alba_kitchen_night": 6,
+  "alba_bedroom": 13,
+  "alba_bedroom_night": 2,
+  "briarford_general": 7,
+  "briarford_general_night": 1,
+  "briarford_herb": 3,
+  "briarford_bakery": 4,
+  "briarford_bakery_night": 1,
+  "briarford_smith": 5,
+  "briarford_smith_night": 1,
+  "night_overlay": 1
+ },
+ "variants": 27,
+ "night_darker_than_day": {
+  "ENV_AlbaKitchen_StoveLit_256->ENV_AlbaKitchen_StoveLitNight_256": true,
+  "ENV_AlbaKitchen_HearthLit_256->ENV_AlbaKitchen_HearthLitNight_256": true,
+  "ENV_AlbaBedroom_BedMade_256->ENV_AlbaBedroom_BedNight_256": true,
+  "ENV_BriarfordBakery_OvenLit_256->ENV_BriarfordBakery_OvenLitNight_256": true,
+  "ENV_BriarfordSmith_ForgeLit_256->ENV_BriarfordSmith_ForgeLitNight_256": true
+ },
+ "assets": [
+  {
+   "file": "sprites/ENV_AlbaKitchen_StoveUnlit_256.png",
+   "name": "ENV_AlbaKitchen_StoveUnlit_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    40,
+    230,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_StoveLit_256.png",
+   "name": "ENV_AlbaKitchen_StoveLit_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_AlbaKitchen_StoveUnlit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    40,
+    230,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_StoveLitNight_256.png",
+   "name": "ENV_AlbaKitchen_StoveLitNight_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_AlbaKitchen_StoveLit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    40,
+    230,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_HearthUnlit_256.png",
+   "name": "ENV_AlbaKitchen_HearthUnlit_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    20,
+    362,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_HearthLit_256.png",
+   "name": "ENV_AlbaKitchen_HearthLit_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_AlbaKitchen_HearthUnlit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    20,
+    362,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_HearthLitNight_256.png",
+   "name": "ENV_AlbaKitchen_HearthLitNight_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_AlbaKitchen_HearthLit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    20,
+    362,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_TableSet_256.png",
+   "name": "ENV_AlbaKitchen_TableSet_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 256,
+   "world_w": 1.5,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    60,
+    362,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_TableLampNight_256.png",
+   "name": "ENV_AlbaKitchen_TableLampNight_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_AlbaKitchen_TableSet_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 256,
+   "world_w": 1.5,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    4,
+    362,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_ChairA_256.png",
+   "name": "ENV_AlbaKitchen_ChairA_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 160,
+   "height_px": 256,
+   "world_w": 0.625,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    12,
+    28,
+    160,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_ChairCushion_256.png",
+   "name": "ENV_AlbaKitchen_ChairCushion_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_AlbaKitchen_ChairA_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 160,
+   "height_px": 256,
+   "world_w": 0.625,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    12,
+    28,
+    160,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_Bench_256.png",
+   "name": "ENV_AlbaKitchen_Bench_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 192,
+   "world_w": 1.25,
+   "world_h": 0.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    64,
+    314,
+    192
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_CounterSink_256.png",
+   "name": "ENV_AlbaKitchen_CounterSink_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 288,
+   "world_w": 1.5,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    56,
+    358,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_CounterPrep_256.png",
+   "name": "ENV_AlbaKitchen_CounterPrep_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_AlbaKitchen_CounterSink_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 288,
+   "world_w": 1.5,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    74,
+    358,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_PantryShelvesFull_256.png",
+   "name": "ENV_AlbaKitchen_PantryShelvesFull_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_PantryShelvesSparse_256.png",
+   "name": "ENV_AlbaKitchen_PantryShelvesSparse_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_AlbaKitchen_PantryShelvesFull_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_HangingPots_256.png",
+   "name": "ENV_AlbaKitchen_HangingPots_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 256,
+   "world_w": 1.0,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    28,
+    36,
+    230,
+    146
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_HerbBundle_256.png",
+   "name": "ENV_AlbaKitchen_HerbBundle_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 128,
+   "height_px": 192,
+   "world_w": 0.5,
+   "world_h": 0.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    8,
+    110,
+    168
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_Barrel_256.png",
+   "name": "ENV_AlbaKitchen_Barrel_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 192,
+   "height_px": 256,
+   "world_w": 0.75,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    40,
+    178,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_Crates_256.png",
+   "name": "ENV_AlbaKitchen_Crates_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 256,
+   "world_w": 1.25,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    12,
+    28,
+    302,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaKitchen_Rug_256.png",
+   "name": "ENV_AlbaKitchen_Rug_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 192,
+   "world_w": 1.5,
+   "world_h": 0.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    8,
+    16,
+    370,
+    186
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_Alba_WindowDay_256.png",
+   "name": "ENV_Alba_WindowDay_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    36,
+    28,
+    222,
+    314
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_Alba_WindowNightLit_256.png",
+   "name": "ENV_Alba_WindowNightLit_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_Alba_WindowDay_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    12,
+    28,
+    246,
+    314
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_Alba_WindowNightDark_256.png",
+   "name": "ENV_Alba_WindowNightDark_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_Alba_WindowDay_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    36,
+    28,
+    222,
+    314
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_Alba_WallLampOff_256.png",
+   "name": "ENV_Alba_WallLampOff_256",
+   "group": "alba_kitchen",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 160,
+   "height_px": 224,
+   "world_w": 0.625,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    68,
+    20,
+    160,
+    182
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_Alba_WallLampOn_256.png",
+   "name": "ENV_Alba_WallLampOn_256",
+   "group": "alba_kitchen",
+   "variant_of": "ENV_Alba_WallLampOff_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 160,
+   "height_px": 224,
+   "world_w": 0.625,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    68,
+    20,
+    160,
+    182
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_Alba_WallLampOnNight_256.png",
+   "name": "ENV_Alba_WallLampOnNight_256",
+   "group": "alba_kitchen_night",
+   "variant_of": "ENV_Alba_WallLampOn_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 160,
+   "height_px": 224,
+   "world_w": 0.625,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    30,
+    20,
+    160,
+    208
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_BedMade_256.png",
+   "name": "ENV_AlbaBedroom_BedMade_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 448,
+   "height_px": 320,
+   "world_w": 1.75,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    56,
+    426,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_BedUnmade_256.png",
+   "name": "ENV_AlbaBedroom_BedUnmade_256",
+   "group": "alba_bedroom",
+   "variant_of": "ENV_AlbaBedroom_BedMade_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 448,
+   "height_px": 320,
+   "world_w": 1.75,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    56,
+    426,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_BedNight_256.png",
+   "name": "ENV_AlbaBedroom_BedNight_256",
+   "group": "alba_bedroom_night",
+   "variant_of": "ENV_AlbaBedroom_BedMade_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 448,
+   "height_px": 320,
+   "world_w": 1.75,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    48,
+    448,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_NightstandLampOff_256.png",
+   "name": "ENV_AlbaBedroom_NightstandLampOff_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 192,
+   "height_px": 256,
+   "world_w": 0.75,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    56,
+    178,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_NightstandLampOnNight_256.png",
+   "name": "ENV_AlbaBedroom_NightstandLampOnNight_256",
+   "group": "alba_bedroom_night",
+   "variant_of": "ENV_AlbaBedroom_NightstandLampOff_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 192,
+   "height_px": 256,
+   "world_w": 0.75,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    0,
+    30,
+    192,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_WardrobeClosed_256.png",
+   "name": "ENV_AlbaBedroom_WardrobeClosed_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 448,
+   "world_w": 1.25,
+   "world_h": 1.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    24,
+    294,
+    448
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_WardrobeOpen_256.png",
+   "name": "ENV_AlbaBedroom_WardrobeOpen_256",
+   "group": "alba_bedroom",
+   "variant_of": "ENV_AlbaBedroom_WardrobeClosed_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 448,
+   "world_w": 1.25,
+   "world_h": 1.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    24,
+    294,
+    448
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_DresserMirror_256.png",
+   "name": "ENV_AlbaBedroom_DresserMirror_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    24,
+    302,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_TrunkClosed_256.png",
+   "name": "ENV_AlbaBedroom_TrunkClosed_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 224,
+   "world_w": 1.25,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    68,
+    302,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_TrunkOpen_256.png",
+   "name": "ENV_AlbaBedroom_TrunkOpen_256",
+   "group": "alba_bedroom",
+   "variant_of": "ENV_AlbaBedroom_TrunkClosed_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 224,
+   "world_w": 1.25,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    28,
+    302,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_Bookshelf_256.png",
+   "name": "ENV_AlbaBedroom_Bookshelf_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_Washbasin_256.png",
+   "name": "ENV_AlbaBedroom_Washbasin_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 224,
+   "height_px": 288,
+   "world_w": 0.875,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    44,
+    206,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_Rug_256.png",
+   "name": "ENV_AlbaBedroom_Rug_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 192,
+   "world_w": 1.5,
+   "world_h": 0.75,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    8,
+    16,
+    370,
+    186
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_DeskCandleLit_256.png",
+   "name": "ENV_AlbaBedroom_DeskCandleLit_256",
+   "group": "alba_bedroom",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 288,
+   "world_w": 1.5,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    22,
+    362,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_AlbaBedroom_DeskCandleUnlit_256.png",
+   "name": "ENV_AlbaBedroom_DeskCandleUnlit_256",
+   "group": "alba_bedroom",
+   "variant_of": "ENV_AlbaBedroom_DeskCandleLit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 288,
+   "world_w": 1.5,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    72,
+    362,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_CounterScales_256.png",
+   "name": "ENV_BriarfordShop_CounterScales_256",
+   "group": "briarford_general",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 448,
+   "height_px": 288,
+   "world_w": 1.75,
+   "world_h": 1.125,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    52,
+    434,
+    288
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_ShelvesStocked_256.png",
+   "name": "ENV_BriarfordShop_ShelvesStocked_256",
+   "group": "briarford_general",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_ShelvesEmpty_256.png",
+   "name": "ENV_BriarfordShop_ShelvesEmpty_256",
+   "group": "briarford_general",
+   "variant_of": "ENV_BriarfordShop_ShelvesStocked_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_RegisterClosed_256.png",
+   "name": "ENV_BriarfordShop_RegisterClosed_256",
+   "group": "briarford_general",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 224,
+   "height_px": 224,
+   "world_w": 0.875,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    48,
+    202,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_RegisterOpen_256.png",
+   "name": "ENV_BriarfordShop_RegisterOpen_256",
+   "group": "briarford_general",
+   "variant_of": "ENV_BriarfordShop_RegisterClosed_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 224,
+   "height_px": 224,
+   "world_w": 0.875,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    48,
+    202,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_Sacks_256.png",
+   "name": "ENV_BriarfordShop_Sacks_256",
+   "group": "briarford_general",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 224,
+   "world_w": 1.25,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    40,
+    294,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_WindowNightLit_256.png",
+   "name": "ENV_BriarfordShop_WindowNightLit_256",
+   "group": "briarford_general_night",
+   "variant_of": "ENV_Alba_WindowDay_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 320,
+   "world_w": 1.0,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    12,
+    28,
+    246,
+    314
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_BriarfordShop_HangingSign_256.png",
+   "name": "ENV_BriarfordShop_HangingSign_256",
+   "group": "briarford_general",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 256,
+   "world_w": 1.0,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "pivot_note": "centre (wall-hung)",
+   "alpha_bbox": [
+    20,
+    28,
+    238,
+    194
+   ],
+   "sort": "wall layer"
+  },
+  {
+   "file": "sprites/ENV_BriarfordHerb_ShelvesBottles_256.png",
+   "name": "ENV_BriarfordHerb_ShelvesBottles_256",
+   "group": "briarford_herb",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordHerb_MortarTable_256.png",
+   "name": "ENV_BriarfordHerb_MortarTable_256",
+   "group": "briarford_herb",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 256,
+   "world_w": 1.25,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    20,
+    22,
+    320,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordHerb_DryingRack_256.png",
+   "name": "ENV_BriarfordHerb_DryingRack_256",
+   "group": "briarford_herb",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 320,
+   "world_w": 1.25,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    32,
+    36,
+    282,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordBakery_BreadShelfFull_256.png",
+   "name": "ENV_BriarfordBakery_BreadShelfFull_256",
+   "group": "briarford_bakery",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordBakery_BreadShelfSparse_256.png",
+   "name": "ENV_BriarfordBakery_BreadShelfSparse_256",
+   "group": "briarford_bakery",
+   "variant_of": "ENV_BriarfordBakery_BreadShelfFull_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 384,
+   "world_w": 1.25,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    20,
+    290,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordBakery_OvenUnlit_256.png",
+   "name": "ENV_BriarfordBakery_OvenUnlit_256",
+   "group": "briarford_bakery",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    24,
+    376,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordBakery_OvenLit_256.png",
+   "name": "ENV_BriarfordBakery_OvenLit_256",
+   "group": "briarford_bakery",
+   "variant_of": "ENV_BriarfordBakery_OvenUnlit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    24,
+    376,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordBakery_OvenLitNight_256.png",
+   "name": "ENV_BriarfordBakery_OvenLitNight_256",
+   "group": "briarford_bakery_night",
+   "variant_of": "ENV_BriarfordBakery_OvenLit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    24,
+    376,
+    384
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_ForgeUnlit_256.png",
+   "name": "ENV_BriarfordSmith_ForgeUnlit_256",
+   "group": "briarford_smith",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 320,
+   "world_w": 1.5,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    28,
+    370,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_ForgeLit_256.png",
+   "name": "ENV_BriarfordSmith_ForgeLit_256",
+   "group": "briarford_smith",
+   "variant_of": "ENV_BriarfordSmith_ForgeUnlit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 320,
+   "world_w": 1.5,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    28,
+    370,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_ForgeLitNight_256.png",
+   "name": "ENV_BriarfordSmith_ForgeLitNight_256",
+   "group": "briarford_smith_night",
+   "variant_of": "ENV_BriarfordSmith_ForgeLit_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 320,
+   "world_w": 1.5,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    28,
+    370,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_Anvil_256.png",
+   "name": "ENV_BriarfordSmith_Anvil_256",
+   "group": "briarford_smith",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 256,
+   "height_px": 224,
+   "world_w": 1.0,
+   "world_h": 0.875,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    24,
+    88,
+    234,
+    224
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_WeaponRack_256.png",
+   "name": "ENV_BriarfordSmith_WeaponRack_256",
+   "group": "briarford_smith",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 320,
+   "height_px": 320,
+   "world_w": 1.25,
+   "world_h": 1.25,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    28,
+    48,
+    286,
+    320
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_BriarfordSmith_QuenchBarrel_256.png",
+   "name": "ENV_BriarfordSmith_QuenchBarrel_256",
+   "group": "briarford_smith",
+   "variant_of": "ENV_AlbaKitchen_Barrel_256",
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 192,
+   "height_px": 256,
+   "world_w": 0.75,
+   "world_h": 1.0,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    16,
+    40,
+    178,
+    256
+   ],
+   "sort": "foot-Y"
+  },
+  {
+   "file": "sprites/ENV_Interior_GlowWarmOverlay_256.png",
+   "name": "ENV_Interior_GlowWarmOverlay_256",
+   "group": "night_overlay",
+   "variant_of": null,
+   "status": "candidate",
+   "ppu": 256,
+   "width_px": 384,
+   "height_px": 384,
+   "world_w": 1.5,
+   "world_h": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "pivot_note": "foot-centre",
+   "alpha_bbox": [
+    8,
+    58,
+    378,
+    326
+   ],
+   "sort": "foot-Y"
+  }
+ ],
+ "qc": {
+  "ENV_AlbaKitchen_StoveUnlit_256": {
+   "opaque_px": 33168,
+   "mean_lum": 41.5,
+   "unique_colours": 12,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_StoveLit_256": {
+   "opaque_px": 33168,
+   "mean_lum": 49.0,
+   "unique_colours": 30,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_StoveLitNight_256": {
+   "opaque_px": 33168,
+   "mean_lum": 45.0,
+   "unique_colours": 30,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_HearthUnlit_256": {
+   "opaque_px": 106188,
+   "mean_lum": 83.0,
+   "unique_colours": 13,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_HearthLit_256": {
+   "opaque_px": 106188,
+   "mean_lum": 88.9,
+   "unique_colours": 30,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_HearthLitNight_256": {
+   "opaque_px": 106188,
+   "mean_lum": 61.5,
+   "unique_colours": 29,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_TableSet_256": {
+   "opaque_px": 41776,
+   "mean_lum": 54.0,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_TableLampNight_256": {
+   "opaque_px": 50940,
+   "mean_lum": 74.8,
+   "unique_colours": 46,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_ChairA_256": {
+   "opaque_px": 15940,
+   "mean_lum": 55.8,
+   "unique_colours": 5,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_ChairCushion_256": {
+   "opaque_px": 16016,
+   "mean_lum": 60.0,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_Bench_256": {
+   "opaque_px": 25944,
+   "mean_lum": 48.4,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_CounterSink_256": {
+   "opaque_px": 63188,
+   "mean_lum": 71.4,
+   "unique_colours": 12,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_CounterPrep_256": {
+   "opaque_px": 63624,
+   "mean_lum": 75.1,
+   "unique_colours": 13,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_PantryShelvesFull_256": {
+   "opaque_px": 54824,
+   "mean_lum": 86.9,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_PantryShelvesSparse_256": {
+   "opaque_px": 46976,
+   "mean_lum": 78.9,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_HangingPots_256": {
+   "opaque_px": 12184,
+   "mean_lum": 67.3,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_HerbBundle_256": {
+   "opaque_px": 5272,
+   "mean_lum": 99.3,
+   "unique_colours": 5,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_Barrel_256": {
+   "opaque_px": 24256,
+   "mean_lum": 76.1,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_Crates_256": {
+   "opaque_px": 48336,
+   "mean_lum": 75.3,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaKitchen_Rug_256": {
+   "opaque_px": 29284,
+   "mean_lum": 104.4,
+   "unique_colours": 4,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WindowDay_256": {
+   "opaque_px": 44748,
+   "mean_lum": 129.1,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WindowNightLit_256": {
+   "opaque_px": 44748,
+   "mean_lum": 129.9,
+   "unique_colours": 13,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WindowNightDark_256": {
+   "opaque_px": 44748,
+   "mean_lum": 67.0,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WallLampOff_256": {
+   "opaque_px": 9680,
+   "mean_lum": 59.6,
+   "unique_colours": 4,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WallLampOn_256": {
+   "opaque_px": 9680,
+   "mean_lum": 87.3,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Alba_WallLampOnNight_256": {
+   "opaque_px": 13248,
+   "mean_lum": 112.6,
+   "unique_colours": 24,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_BedMade_256": {
+   "opaque_px": 82176,
+   "mean_lum": 99.7,
+   "unique_colours": 8,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_BedUnmade_256": {
+   "opaque_px": 82496,
+   "mean_lum": 83.4,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_BedNight_256": {
+   "opaque_px": 87504,
+   "mean_lum": 71.0,
+   "unique_colours": 35,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_NightstandLampOff_256": {
+   "opaque_px": 20480,
+   "mean_lum": 61.4,
+   "unique_colours": 14,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_NightstandLampOnNight_256": {
+   "opaque_px": 28044,
+   "mean_lum": 91.8,
+   "unique_colours": 38,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_WardrobeClosed_256": {
+   "opaque_px": 102992,
+   "mean_lum": 74.0,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_WardrobeOpen_256": {
+   "opaque_px": 102992,
+   "mean_lum": 70.2,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_DresserMirror_256": {
+   "opaque_px": 68872,
+   "mean_lum": 89.9,
+   "unique_colours": 12,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_TrunkClosed_256": {
+   "opaque_px": 37064,
+   "mean_lum": 67.3,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_TrunkOpen_256": {
+   "opaque_px": 46380,
+   "mean_lum": 73.4,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_Bookshelf_256": {
+   "opaque_px": 67260,
+   "mean_lum": 66.9,
+   "unique_colours": 11,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_Washbasin_256": {
+   "opaque_px": 22484,
+   "mean_lum": 100.8,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_Rug_256": {
+   "opaque_px": 29284,
+   "mean_lum": 111.9,
+   "unique_colours": 4,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_DeskCandleLit_256": {
+   "opaque_px": 44660,
+   "mean_lum": 73.1,
+   "unique_colours": 37,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_AlbaBedroom_DeskCandleUnlit_256": {
+   "opaque_px": 40804,
+   "mean_lum": 61.1,
+   "unique_colours": 11,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_CounterScales_256": {
+   "opaque_px": 76808,
+   "mean_lum": 73.2,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_ShelvesStocked_256": {
+   "opaque_px": 51720,
+   "mean_lum": 79.1,
+   "unique_colours": 12,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_ShelvesEmpty_256": {
+   "opaque_px": 38644,
+   "mean_lum": 69.8,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_RegisterClosed_256": {
+   "opaque_px": 23320,
+   "mean_lum": 92.6,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_RegisterOpen_256": {
+   "opaque_px": 23320,
+   "mean_lum": 95.4,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_Sacks_256": {
+   "opaque_px": 34160,
+   "mean_lum": 113.0,
+   "unique_colours": 5,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_WindowNightLit_256": {
+   "opaque_px": 44748,
+   "mean_lum": 117.9,
+   "unique_colours": 15,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordShop_HangingSign_256": {
+   "opaque_px": 24088,
+   "mean_lum": 88.5,
+   "unique_colours": 6,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordHerb_ShelvesBottles_256": {
+   "opaque_px": 52996,
+   "mean_lum": 71.8,
+   "unique_colours": 9,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordHerb_MortarTable_256": {
+   "opaque_px": 30664,
+   "mean_lum": 55.0,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordHerb_DryingRack_256": {
+   "opaque_px": 37184,
+   "mean_lum": 81.5,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordBakery_BreadShelfFull_256": {
+   "opaque_px": 47300,
+   "mean_lum": 86.7,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordBakery_BreadShelfSparse_256": {
+   "opaque_px": 45700,
+   "mean_lum": 85.4,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordBakery_OvenUnlit_256": {
+   "opaque_px": 105112,
+   "mean_lum": 80.6,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordBakery_OvenLit_256": {
+   "opaque_px": 105112,
+   "mean_lum": 85.1,
+   "unique_colours": 25,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordBakery_OvenLitNight_256": {
+   "opaque_px": 105112,
+   "mean_lum": 59.8,
+   "unique_colours": 25,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_ForgeUnlit_256": {
+   "opaque_px": 64800,
+   "mean_lum": 76.8,
+   "unique_colours": 10,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_ForgeLit_256": {
+   "opaque_px": 67508,
+   "mean_lum": 89.9,
+   "unique_colours": 35,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_ForgeLitNight_256": {
+   "opaque_px": 67508,
+   "mean_lum": 68.4,
+   "unique_colours": 34,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_Anvil_256": {
+   "opaque_px": 19536,
+   "mean_lum": 66.1,
+   "unique_colours": 8,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_WeaponRack_256": {
+   "opaque_px": 38068,
+   "mean_lum": 58.0,
+   "unique_colours": 8,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_BriarfordSmith_QuenchBarrel_256": {
+   "opaque_px": 24256,
+   "mean_lum": 72.8,
+   "unique_colours": 7,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  },
+  "ENV_Interior_GlowWarmOverlay_256": {
+   "opaque_px": 49216,
+   "mean_lum": 195.9,
+   "unique_colours": 4,
+   "purple_px": 0,
+   "saturated_red_px": 0,
+   "navy_px": 0
+  }
+ }
+}

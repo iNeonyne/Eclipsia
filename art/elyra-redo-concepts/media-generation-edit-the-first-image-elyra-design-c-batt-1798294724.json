@@ -1,0 +1,12 @@
+{
+  "tool": "image_gen",
+  "media_type": "image",
+  "width": 512,
+  "height": 768,
+  "attachments": [
+    {
+      "file_name": "media-generation-edit-the-first-image-elyra-des-0-9b6e204f-5a3d-45be-ad6a-f6af29c4d3e3.webp",
+      "media_handle": "hchv1_Q6rlFAE5QLQtkZQv7MtTxiKpOcMABo-4lrN2gI8NOvxiKKwmgumFimddC_jh5spNWxs3tMOFAx1LgrND_Aej-lbS1o2zrPONho_bGABVm31Ym6iQwOVdfQt14r1GR6W22mhbOHDU"
+    }
+  ]
+}

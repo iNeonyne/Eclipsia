@@ -1,0 +1,230 @@
+{
+  "vfx_dawnbrand_arc": {
+    "cell": [
+      512,
+      384
+    ],
+    "frames": 10,
+    "fps": 16,
+    "radius_units": 2.0,
+    "peak_bbox": [
+      41,
+      18,
+      393,
+      347
+    ],
+    "peak_margins_LTRB": [
+      41,
+      18,
+      118,
+      36
+    ],
+    "min_margin_all_frames": 11,
+    "sheet": [
+      2560,
+      768
+    ]
+  },
+  "vfx_dualblade_basic": {
+    "cell": [
+      448,
+      384
+    ],
+    "frames": 8,
+    "fps": 16,
+    "radius_units": 1.45,
+    "peak_bbox": [
+      8,
+      24,
+      354,
+      359
+    ],
+    "peak_margins_LTRB": [
+      8,
+      24,
+      93,
+      24
+    ],
+    "min_margin_all_frames": 8,
+    "sheet": [
+      2240,
+      768
+    ]
+  },
+  "vfx_hit_spark": {
+    "cell": [
+      320,
+      320
+    ],
+    "frames": 6,
+    "fps": 18,
+    "radius_units": 1.17,
+    "peak_bbox": [
+      34,
+      39,
+      284,
+      276
+    ],
+    "peak_margins_LTRB": [
+      34,
+      39,
+      35,
+      43
+    ],
+    "min_margin_all_frames": 9,
+    "sheet": [
+      1600,
+      640
+    ]
+  },
+  "vfx_sanctuary_heal": {
+    "cell": [
+      384,
+      512
+    ],
+    "frames": 12,
+    "fps": 12,
+    "radius_units": 1.41,
+    "peak_bbox": [
+      14,
+      130,
+      370,
+      504
+    ],
+    "peak_margins_LTRB": [
+      14,
+      130,
+      13,
+      7
+    ],
+    "min_margin_all_frames": 4,
+    "sheet": [
+      1920,
+      1536
+    ]
+  },
+  "vfx_boss_sweep": {
+    "cell": [
+      640,
+      448
+    ],
+    "frames": 12,
+    "fps": 14,
+    "radius_units": 3.2,
+    "peak_bbox": [
+      106,
+      54,
+      522,
+      393
+    ],
+    "peak_margins_LTRB": [
+      106,
+      54,
+      117,
+      54
+    ],
+    "min_margin_all_frames": 9,
+    "sheet": [
+      3200,
+      1344
+    ]
+  },
+  "vfx_enemy_telegraph_circle": {
+    "cell": [
+      288,
+      176
+    ],
+    "frames": 8,
+    "fps": 10,
+    "radius_units": 1.02,
+    "peak_bbox": [
+      15,
+      24,
+      273,
+      152
+    ],
+    "peak_margins_LTRB": [
+      15,
+      24,
+      14,
+      23
+    ],
+    "min_margin_all_frames": 14,
+    "sheet": [
+      1728,
+      352
+    ]
+  },
+  "boss_cone_edge_bbox_frames0_8": [
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ],
+    [
+      108,
+      54,
+      522,
+      393
+    ]
+  ],
+  "boss_cone_edge_constant": true,
+  "heal_mean_abs_diff_adjacent": [
+    10.92,
+    11.72,
+    10.98,
+    12.33,
+    12.68,
+    12.26,
+    12.15,
+    12.04,
+    12.31,
+    12.85,
+    14.91
+  ],
+  "heal_mean_abs_diff_loop_wrap_f11_to_f0": 13.41,
+  "telegraph_sheet_identical_to_maker_e": true
+}

@@ -1,0 +1,300 @@
+--- Eclipsia/Assets/Presentation/Dialogue/DialogueBox.cs	2026-12-26 14:57:30.117620463 +0000
++++ your_files/cycle3-cast/src/DialogueBox.cs	2026-12-27 04:40:00.684042108 +0000
+@@ -9,6 +9,9 @@
+ // width min(72% safe, 1240 ref px), speaker plate top-left of the
+ // box (stage lines: no plate, italic), body wraps to <=3 lines at
+ // the 100-char budget, choice buttons >=64dp, Skip always visible.
++// Cycle3 candidate: heights are ref px at HudLayout scale; on the
++// POCO (2712x1220, ~446dpi, scale 1.263) 144 ref = 65.3dp and
++// 112 ref = 50.7dp. Old 64/52 ref were 29.0/23.6dp (FAIL).
+ // Typewriter ~55 chars/s; first tap completes the line, next tap
+ // advances. Keyboard: Space/Enter/E advance, 1-3 choose, Esc skip.
+ using System;
+@@ -272,7 +275,7 @@
+                 safe.x, safe.y, safe.width, safe.height);
+             float s = Scale;
+             float w = Mathf.Min(safeTop.W * 0.72f, 1240f * s);
+-            float h = 232f * s;
++            float h = 320f * s;
+             float x = safeTop.X + (safeTop.W - w) * 0.5f;
+             float y = safeTop.MaxY - h - 36f * s;
+             return new Rect(x, y, w, h);
+@@ -281,29 +284,29 @@
+         private Rect SkipRect(Rect box)
+         {
+             float s = Scale;
+-            return new Rect(box.xMax - 132f * s, box.y + 14f * s,
+-                118f * s, 52f * s);
++            return new Rect(box.xMax - 176f * s, box.y + 14f * s,
++                160f * s, 112f * s);
+         }
+ 
+         private Rect BacklogRect(Rect box)
+         {
+             float s = Scale;
+-            return new Rect(box.xMax - 262f * s, box.y + 14f * s,
+-                118f * s, 52f * s);
++            return new Rect(box.xMax - 352f * s, box.y + 14f * s,
++                160f * s, 112f * s);
+         }
+ 
+         private Rect AutoRect(Rect box)
+         {
+             float s = Scale;
+-            return new Rect(box.xMax - 392f * s, box.y + 14f * s,
+-                118f * s, 52f * s);
++            return new Rect(box.xMax - 528f * s, box.y + 14f * s,
++                160f * s, 112f * s);
+         }
+ 
+         private Rect ChoiceRect(Rect box, int index)
+         {
+             float s = Scale;
+             float w = Mathf.Min(box.width * 0.52f, 560f * s);
+-            float h = 64f * s;
++            float h = 144f * s; // >=64dp on POCO (see header)
+             float x = box.x + (box.width - w) * 0.5f;
+             float y = box.y - (index + 1) * (h + 12f * s) - 8f * s;
+             return new Rect(x, y, w, h);
+@@ -370,8 +373,8 @@
+                 _autoAdvance ? "Auto ON" : "Auto", s);
+             if (_backlogOpen) DrawBacklog(s);
+ 
+-            var body = new Rect(box.x + 36f * s, box.y + 74f * s,
+-                box.width - 72f * s, box.height - 116f * s);
++            var body = new Rect(box.x + 36f * s, box.y + 142f * s,
++                box.width - 72f * s, box.height - 186f * s);
+             GUI.color = WithAlpha(line.IsStage ? Muted : Pale, 1f);
+             GUI.Label(body, VisibleText,
+                 line.IsStage ? _stageStyle : _bodyStyle);
+--- Eclipsia/Assets/Presentation/PauseMenu.cs	2026-12-27 03:06:22.355672411 +0000
++++ your_files/cycle3-cast/src/PauseMenu.cs	2026-12-27 04:40:07.815805551 +0000
+@@ -50,6 +50,7 @@
+         /// bootstrap streaming/teleport sequence owns the screen).</summary>
+         public Func<string, string> FastTravelRequested;
+         private bool _journalOpen;
++        private Vector2 _mainScroll; // Cycle3: 112-ref rows overflow panel; scroll, never shrink targets
+         private bool _audioOpen;
+         private bool _travelOpen;
+         private int _travelPage;
+@@ -119,7 +120,11 @@
+         private void OnGUI()
+         {
+             EnsureGui();
+-            float s = Mathf.Max(0.6f, Screen.height / 1080f);
++            // Cycle3 candidate: one scale policy game-wide
++            // (HudLayout match-0.5), not height/1080. POCO scale
++            // 1.263; 112 ref px = 50.7dp at ~446dpi (>=48dp floor).
++            // Old scale+56 ref rows were 22.7dp (FAIL).
++            float s = HudLayout.ComputeScale(Screen.width, Screen.height);
+             int previousDepth = GUI.depth;
+             Color previous = GUI.color;
+             DrawPauseButton(s);
+@@ -132,8 +137,8 @@
+         {
+             // Below the map button (CandidateIntegrationView owns
+             // the top-right corner slot).
+-            return new Rect(Screen.width - 150f * s, 150f * s,
+-                110f * s, 110f * s);
++            return new Rect(Screen.width - 160f * s, 150f * s,
++                128f * s, 128f * s);
+         }
+ 
+         private void DrawPauseButton(float s)
+@@ -181,8 +186,8 @@
+                 panel.y + 28f * s, panel.width - 220f * s,
+                 72f * s),
+                 atSanctuary ? "Sanctuary" : "Paused", _titleStyle);
+-            var close = new Rect(panel.xMax - 96f * s,
+-                panel.y + 24f * s, 72f * s, 72f * s);
++            var close = new Rect(panel.xMax - 128f * s,
++                panel.y + 16f * s, 112f * s, 112f * s);
+             Texture2D closeIcon = ProductionArt.UiTexture(
+                 "icon_close");
+             GUI.color = Color.white;
+@@ -207,7 +212,15 @@
+                 DrawTravel(panel, x, y, rowW, s);
+                 return;
+             }
+-            float rowH = 56f * s;
++            float rowH = 112f * s; // >=48dp (see OnGUI)
++            // Scroll viewport: content ~1460 ref px tall at the new
++            // target height; panel is 920. Coordinates inside are
++            // content-relative.
++            var view = new Rect(panel.x + 24f * s, y,
++                panel.width - 48f * s, panel.yMax - y - 24f * s);
++            _mainScroll = GUI.BeginScrollView(view, _mainScroll,
++                new Rect(0f, 0f, panel.width - 120f * s, 1460f * s));
++            x = 24f * s; y = 0f; rowW = panel.width - 168f * s;
+ 
+             if (Row(x, y, rowW, rowH, s, "icon_heal",
+                     atSanctuary
+@@ -240,17 +253,17 @@
+                 "Camera shake", shake);
+             if (_feel != null && Mathf.Abs(newShake - shake) > 0.001f)
+                 _feel.ShakeScale = newShake;
+-            y += 76f * s;
++            y += 124f * s;
+             bool reduce = _feel != null && _feel.ReduceFlash;
+             if (Toggle(x, y, rowW, s, "Reduce flash", reduce)
+                 && _feel != null)
+                 _feel.ReduceFlash = !reduce;
+-            y += 76f * s;
++            y += 124f * s;
+             bool mirrored = _hud != null && _hud.Mirrored;
+             if (Toggle(x, y, rowW, s,
+                     "Left-handed HUD", mirrored) && _hud != null)
+                 _hud.Mirrored = !mirrored;
+-            y += 84f * s;
++            y += 132f * s;
+ 
+             if (Row(x, y, rowW, rowH, s, "icon_objective",
+                     "Journal — objective, codex, bestiary", true))
+@@ -275,6 +288,7 @@
+             if (Row(x, y, rowW, rowH, s, "icon_reset",
+                     "Resume", true))
+                 SetOpen(false);
++            GUI.EndScrollView();
+         }
+ 
+         /// <summary>Fast-travel page (OW-3, canon §30): discovered
+@@ -282,7 +296,7 @@
+         /// page never leaks a name. Travel is free and confirmed by
+         /// an armed second tap (UI spec: irreversible choices get a
+         /// confirm); a disabled row tap answers with its reason
+-        /// instead of silence. Rows are 84-unit touch targets.
++        /// instead of silence. Rows are 112 ref-px (>=48dp) touch targets.
+         /// Paged so the whole-game network (cap 15) still fits.</summary>
+         private void DrawTravel(Rect panel, float x, float y,
+             float rowW, float s)
+@@ -302,8 +316,8 @@
+                 GUI.Label(new Rect(x, y, rowW, 64f * s),
+                     "No sanctuary discovered yet.", _smallStyle);
+ 
+-            float rowH = 84f * s;
+-            float listBottom = panel.yMax - 190f * s;
++            float rowH = 112f * s; // >=48dp (see OnGUI)
++            float listBottom = panel.yMax - 280f * s;
+             int perPage = Mathf.Max(1,
+                 Mathf.FloorToInt((listBottom - y) / (rowH + 10f * s)));
+             int pages = Mathf.Max(1,
+@@ -326,16 +340,16 @@
+             if (pages > 1)
+             {
+                 float half = (rowW - 16f * s) * 0.5f;
+-                if (Row(x, panel.yMax - 176f * s, half, 64f * s, s,
++                if (Row(x, panel.yMax - 256f * s, half, 112f * s, s,
+                         null, "Previous", _travelPage > 0))
+                     _travelPage--;
+-                if (Row(x + half + 16f * s, panel.yMax - 176f * s,
+-                        half, 64f * s, s, null,
++                if (Row(x + half + 16f * s, panel.yMax - 256f * s,
++                        half, 112f * s, s, null,
+                         "Next (" + (_travelPage + 1) + "/" + pages + ")",
+                         _travelPage < pages - 1))
+                     _travelPage++;
+             }
+-            if (Row(x, panel.yMax - 96f * s, rowW, 64f * s, s,
++            if (Row(x, panel.yMax - 128f * s, rowW, 112f * s, s,
+                     "icon_close", "Back", true))
+             {
+                 _travelOpen = false;
+@@ -421,30 +435,30 @@
+             GUI.color = new Color(0.92f, 0.90f, 0.96f);
+             GUI.Label(new Rect(x, y, rowW, 56f * s),
+                 "Audio", _rowStyle);
+-            y += 84f * s;
++            y += 124f * s;
+             ProductionAudio.MasterVolume = Slider(x, y, rowW, s,
+                 "Master", ProductionAudio.MasterVolume);
+-            y += 92f * s;
++            y += 124f * s;
+             ProductionAudio.MusicVolume = Slider(x, y, rowW, s,
+                 "Music", ProductionAudio.MusicVolume);
+-            y += 92f * s;
++            y += 124f * s;
+             ProductionAudio.SfxVolume = Slider(x, y, rowW, s,
+                 "SFX", ProductionAudio.SfxVolume);
+-            y += 92f * s;
++            y += 124f * s;
+             ProductionAudio.AmbienceVolume = Slider(x, y, rowW, s,
+                 "Ambience", ProductionAudio.AmbienceVolume);
+-            y += 108f * s;
+-            if (Row(x, y, rowW, 64f * s, s, null,
++            y += 132f * s;
++            if (Row(x, y, rowW, 112f * s, s, null,
+                     "Test sound", true))
+                 ProductionAudio.Play("sfx_ui_tap", 0.6f);
+-            y += 84f * s;
++            y += 124f * s;
+             GUI.Label(new Rect(x, y, rowW, 64f * s),
+                 "Saved on this device. Master at 0% is silence.",
+                 _smallStyle);
+             Event e = Event.current;
+             if (e != null && e.type == EventType.MouseUp)
+                 ProductionAudio.SaveVolumes();
+-            if (Row(x, panel.yMax - 96f * s, rowW, 64f * s, s,
++            if (Row(x, panel.yMax - 128f * s, rowW, 112f * s, s,
+                     "icon_close", "Back", true))
+             {
+                 ProductionAudio.SaveVolumes();
+@@ -466,7 +480,7 @@
+             GUI.Label(new Rect(x, y, rowW, 64f * s),
+                 string.IsNullOrEmpty(JournalObjective)
+                     ? "—" : JournalObjective, _smallStyle);
+-            y += 76f * s;
++            y += 124f * s;
+             var entries = WorldText.UnlockedJournal(JournalFacts);
+             GUI.Label(new Rect(x, y, rowW, 56f * s),
+                 "Codex & bestiary", _rowStyle);
+@@ -481,7 +495,7 @@
+                     entries[i].Text, _smallStyle);
+                 y += 96f * s;
+             }
+-            if (Row(x, panel.yMax - 96f * s, rowW, 64f * s, s,
++            if (Row(x, panel.yMax - 128f * s, rowW, 112f * s, s,
+                     "icon_close", "Back", true))
+                 _journalOpen = false;
+         }
+@@ -513,8 +527,8 @@
+             GUI.color = new Color(0.92f, 0.90f, 0.96f);
+             GUI.Label(new Rect(x, y, 320f * s, 44f * s),
+                 label, _rowStyle);
+-            var track = new Rect(x + 330f * s, y + 8f * s,
+-                w - 430f * s, 32f * s);
++            var track = new Rect(x + 330f * s, y,
++                w - 430f * s, 112f * s); // hit height >=48dp
+             Texture2D trackTex = ProductionArt.UiTexture(
+                 "slider_track");
+             GUI.color = Color.white;
+@@ -523,8 +537,8 @@
+                 * Mathf.Clamp01(value);
+             Texture2D knob = ProductionArt.UiTexture("slider_knob");
+             if (knob != null)
+-                GUI.DrawTexture(new Rect(knobX - 24f * s,
+-                    y, 48f * s, 48f * s), knob);
++                GUI.DrawTexture(new Rect(knobX - 36f * s,
++                    y + 20f * s, 72f * s, 72f * s), knob);
+             GUI.color = new Color(0.92f, 0.90f, 0.96f);
+             GUI.Label(new Rect(track.xMax + 14f * s, y,
+                 90f * s, 44f * s),
+@@ -547,8 +561,8 @@
+             GUI.color = new Color(0.92f, 0.90f, 0.96f);
+             GUI.Label(new Rect(x, y, 420f * s, 56f * s),
+                 label, _rowStyle);
+-            var rect = new Rect(x + 440f * s, y, 128f * s,
+-                70f * s);
++            var rect = new Rect(x + 440f * s, y, 160f * s,
++                112f * s); // hit height >=48dp
+             Texture2D tex = ProductionArt.UiTexture(
+                 on ? "toggle_on" : "toggle_off");
+             GUI.color = Color.white;
+@@ -582,7 +596,7 @@
+                 _white.Apply(false, true);
+                 _white.hideFlags = HideFlags.HideAndDontSave;
+             }
+-            float s = Mathf.Max(0.6f, Screen.height / 1080f);
++            float s = HudLayout.ComputeScale(Screen.width, Screen.height);
+             if (_titleStyle == null)
+             {
+                 _titleStyle = new GUIStyle(GUI.skin.label)

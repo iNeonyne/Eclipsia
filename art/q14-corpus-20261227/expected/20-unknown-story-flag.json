@@ -1,0 +1,21 @@
+{
+  "caseNumber": 20,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "unknownIdsPreserved": [
+      "future_story_flag_x"
+    ],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "unknown-story-flag",
+  "kind": "derived-unknown-id"
+}

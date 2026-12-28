@@ -1,0 +1,19 @@
+{
+  "caseNumber": 4,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "c1-mid",
+  "kind": "progression-synthetic-seed"
+}

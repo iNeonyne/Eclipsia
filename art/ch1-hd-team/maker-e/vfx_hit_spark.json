@@ -1,0 +1,30 @@
+{
+  "id": "vfx_hit_spark",
+  "owner": "Elyra",
+  "role": "contact",
+  "element": "Radiance",
+  "cell_px": [
+    128,
+    128
+  ],
+  "frames": 6,
+  "cols": 6,
+  "rows": 1,
+  "fps": 16,
+  "duration_s": 0.375,
+  "loop": false,
+  "pivot_uv": [
+    0.5,
+    0.5
+  ],
+  "pivot_px_from_top_left": [
+    64.0,
+    64.0
+  ],
+  "ppu": 48,
+  "radius_units": 0.958,
+  "facing": "East (+X); telegraph/heal ground-centred",
+  "peak_frame": 1,
+  "notes": "Hit spark at contact point, burst biased +X (impact normal); rotate to strike direction. 14 sparks, gravity-lite.",
+  "reduced_flash_variant": "hold peak alpha at 170 step + drop rays/ring flash (registry note, not separate sheet)"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "vfx_enemy_telegraph_circle",
+  "owner": "enemy",
+  "role": "telegraph",
+  "element": "none",
+  "cell_px": [
+    288,
+    176
+  ],
+  "frames": 8,
+  "cols": 6,
+  "rows": 2,
+  "fps": 10,
+  "duration_s": 0.8,
+  "loop": false,
+  "pivot_uv": [
+    0.5,
+    0.5
+  ],
+  "pivot_px_from_top_left": [
+    144,
+    88
+  ],
+  "ppu": 128,
+  "radius_units": 1.02,
+  "peak_frame": 7,
+  "facing": "ground-centred",
+  "notes": "QC PASS in maker-e, kept pixel-identical. Re-declared at HD PPU128: drawn iso ellipse semi-axis 130px = 1.02u ground radius (was 2.67u at PPU48). Scale uniformly in engine if a larger AoE is authored; drawn edge = exact hit radius at whatever scale. Shrinking inner ring = time, f7 lock. Stretch to windup, never <0.45s.",
+  "reduced_flash_variant": "hold peak alpha step, drop lock flash"
+}

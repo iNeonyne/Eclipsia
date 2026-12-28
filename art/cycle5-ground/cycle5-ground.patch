@@ -1,0 +1,429 @@
+--- a/Assets/Data/GroundField.cs
++++ b/Assets/Data/GroundField.cs
+@@ -289,6 +289,28 @@
+                         streamDist, streamKind);
+                 return Marble;
+             }
++            // Cycle3 S-1 marsh read: Q-8 border marsh/flood pools
++            // are blocking footprints at height 0.05 with no ground
++            // material of their own (MarshPool was a dead material:
++            // defined, transitioned, animated, never assigned), so
++            // the border read as grass/corruption and blocked like
++            // an invisible wall. Cells whose centre lies inside a
++            // marsh footprint are MarshPool (drawn == blocking);
++            // a wobbling silt apron inside the map is the ecotone
++            // (bank -> silt -> marsh), never a one-tile frame.
++            // Rect table mirrors WestMapLevel Q-8 geometry exactly;
++            // cycle3 validator fails closed on any drift.
++            if (band == 0)
++            {
++                float marshDist = BorderMarshDistance(gx + 0.5f,
++                    gy + 0.5f);
++                if (marshDist <= 0f) return MarshPool;
++                float apron = 0.8f + VisualKeyMap.PatchNoise(
++                    gx, gy, 5f, 107) * 1.2f;
++                if (marshDist <= apron && roadClass < 0)
++                    return ComposeMaterial(Silt, gx, gy, band,
++                        streamDist, streamKind);
++            }
+             // Fix2 ford: road cells inside the authored
+             // Briarford ford channel are ford gravel (stepping
+             // stones + foam collars), approaches flank them
+@@ -316,6 +338,66 @@
+             return ComposeMaterial(
+                 MaterialFor(legacyKey, roadClass), gx, gy, band,
+                 streamDist, streamKind);
++        }
++
++        // Q-8 border marsh/flood footprints (x, y, w, h), mirror
++        // of WestMapLevel after q8-geometry integration. Do not
++        // hand-edit without the map: validator compares rects.
++        private static readonly float[,] BorderMarshRects =
++        {
++            { -64f, -64f, 10f, 1f }, // west_edge_s_0_a
++            { -54f, -64f, 4f, 1f }, // crossing_s2_deep_marsh
++            { -50f, -64f, 10f, 1f }, // west_edge_s_0_b
++            { -40f, -64f, 8f, 1f }, // west_edge_s_0_c
++            { 0f, -64f, 8f, 1f }, // west_edge_s_2_a
++            { 8f, -64f, 8f, 1f }, // west_edge_s_2_b
++            { 16f, -64f, 8f, 1f }, // west_edge_s_2_c
++            { 24f, -64f, 8f, 1f }, // west_edge_s_2_d
++            { 32f, -64f, 8f, 1f }, // west_edge_s_3_a
++            { 40f, -64f, 4f, 1f }, // crossing_s1_flood
++            { 44f, -64f, 12f, 1f }, // west_edge_s_3_b
++            { 56f, -64f, 8f, 1f }, // west_edge_s_3_c
++            { -64f, -63f, 1f, 7.875f }, // west_edge_w_0_a
++            { -64f, -55.125f, 1f, 7.875f }, // west_edge_w_0_b
++            { -64f, -47.25f, 1f, 7.875f }, // west_edge_w_0_c
++            { -64f, -39.375f, 1f, 7.875f }, // west_edge_w_0_d
++            { 63f, -63f, 1f, 7.875f }, // west_edge_e_0_a
++            { 63f, -55.125f, 1f, 7.875f }, // west_edge_e_0_b
++            { 63f, -47.25f, 1f, 3.25f }, // west_edge_e_0_c
++            { 63f, -44f, 1f, 3f }, // crossing_e2_deep_marsh
++            { 63f, -41f, 1f, 9.5f }, // west_edge_e_0_d
++            { 63f, -31.5f, 1f, 7.875f }, // west_edge_e_1_a
++            { 63f, -23.625f, 1f, 7.875f }, // west_edge_e_1_b
++            { 63f, -15.75f, 1f, 7.875f }, // west_edge_e_1_c
++            { 63f, -7.875f, 1f, 7.875f }, // west_edge_e_1_d
++        };
++
++        /// <summary>Signed distance from a point to the nearest
++        /// border-marsh footprint: &lt;=0 inside (blocking marsh),
++        /// else Euclidean distance to the footprint edge.</summary>
++        public static float BorderMarshDistance(float px, float py)
++        {
++            float best = float.MaxValue;
++            for (int i = 0; i < BorderMarshRects.GetLength(0); i++)
++            {
++                float dx = System.Math.Max(
++                    BorderMarshRects[i, 0] - px,
++                    px - (BorderMarshRects[i, 0]
++                        + BorderMarshRects[i, 2]));
++                float dy = System.Math.Max(
++                    BorderMarshRects[i, 1] - py,
++                    py - (BorderMarshRects[i, 1]
++                        + BorderMarshRects[i, 3]));
++                float d = dx <= 0f && dy <= 0f
++                    ? System.Math.Max(dx, dy)
++                    : (float)System.Math.Sqrt(
++                        System.Math.Max(dx, 0f)
++                            * System.Math.Max(dx, 0f)
++                        + System.Math.Max(dy, 0f)
++                            * System.Math.Max(dy, 0f));
++                if (d < best) best = d;
++            }
++            return best;
+         }
+ 
+         private static float Ellipse(float px, float py,
+--- a/Assets/Data/GroundFieldSelfTests.cs
++++ b/Assets/Data/GroundFieldSelfTests.cs
+@@ -411,6 +411,24 @@
+             Expect(failures, "ford paving keeps road",
+                 GroundField.MaterialAtCell("tile_road", 1, 0.4f, 0),
+                 GroundField.RoadLocal);
++            // Cycle3 S-1: border marsh cells are MarshPool
++            // (drawn == blocking), apron is silt ecotone, and
++            // non-marsh border (S1 lane flank / north wall) is not.
++            Expect(failures, "south border marsh is marsh_pool",
++                GroundField.MaterialAtCell("tile_grass", -1, 9f,
++                    -1, -60, -64, 0),
++                GroundField.MarshPool);
++            Expect(failures, "east border marsh is marsh_pool",
++                GroundField.MaterialAtCell("tile_grass", -1, 9f,
++                    -1, 63, -40, 0),
++                GroundField.MarshPool);
++            Expect(failures, "north border is not marsh",
++                GroundField.BorderMarshDistance(0.5f, 63.5f) > 2f,
++                true);
++            Expect(failures, "marsh distance inside is negative",
++                GroundField.BorderMarshDistance(-59.5f, -63.5f)
++                    <= 0f,
++                true);
+             Expect(failures, "shelf top is marble",
+                 GroundField.MaterialAtCell("tile_grass", -1, 9f,
+                     -1, 12, 56, 1),
+--- a/Assets/Data/VisualKeyMap.cs
++++ b/Assets/Data/VisualKeyMap.cs
+@@ -1059,7 +1059,24 @@
+                 case "column": return "prop_column";
+                 case "banner": return "prop_banner";
+                 case "shrine": return "prop_sanctuary_shrine";
+-                case "pool": return "prop_corruption_pool";
++                case "pool":
++                    // Cycle3 S-1: one pool key made clean streams,
++                    // border marsh and corruption indistinguishable
++                    // to every key consumer. Split by authored id,
++                    // same convention as the builder predicates.
++                    if (id.StartsWith("west_edge_",
++                            StringComparison.Ordinal)
++                        || id.IndexOf("_deep_marsh",
++                            StringComparison.Ordinal) >= 0
++                        || id == "crossing_s1_flood"
++                        || id == "pool_briar_marsh")
++                        return "prop_marsh_pool";
++                    if (id.IndexOf("_stream_",
++                            StringComparison.Ordinal) >= 0
++                        || id.IndexOf("millrace",
++                            StringComparison.Ordinal) >= 0)
++                        return "prop_clean_water";
++                    return "prop_corruption_pool";
+                 case "boss": return "boss_remnant";
+                 case "grave": return "prop_grave";
+                 case "signpost": return "prop_signpost";
+--- a/Assets/Gameplay/GreyboxLevelBuilder.cs
++++ b/Assets/Gameplay/GreyboxLevelBuilder.cs
+@@ -260,6 +260,27 @@
+             return id.IndexOf("_stream_", StringComparison.Ordinal) >= 0
+                 || id.IndexOf("millrace", StringComparison.Ordinal) >= 0
+                 || id.IndexOf("_marsh", StringComparison.Ordinal) >= 0;
++        }
++
++        /// <summary>Cycle3 S-1: blocking border marsh/flood pools
++        /// (Q-8 west_edge_* pool segments, deep-marsh crossing
++        /// closures, S1 flood mouth, Briar marsh outflow). These
++        /// ids do NOT match IsCleanWaterPool (no _stream_/
++        /// millrace/_marsh substring in west_edge_*), so they fell
++        /// through to the purple corruption decal; renaming them
++        /// to match would hit the clean-water early return and
++        /// draw nothing over grass = invisible wall at height
++        /// 0.05. Marsh gets its own footprint quad below.</summary>
++        public static bool IsMarshPool(PropDef prop)
++        {
++            if (prop == null || prop.Kind != "pool") return false;
++            string id = prop.Id ?? "";
++            return id.StartsWith("west_edge_",
++                    StringComparison.Ordinal)
++                || id.IndexOf("_deep_marsh",
++                    StringComparison.Ordinal) >= 0
++                || id == "crossing_s1_flood"
++                || id == "pool_briar_marsh";
+         }
+ 
+         /// <summary>
+@@ -1211,6 +1232,71 @@
+             }
+         }
+ 
++        /// <summary>Textured quad over a prop's exact ground
++        /// footprint (drawn == blocking read), UV scaled by
++        /// (uRepeat, vRepeat). Shared by corruption-pool and
++        /// marsh-pool decals so the two edge reads cannot drift
++        /// in geometry, sorting or mesh ownership.</summary>
++        private static void FootprintQuad(Transform parent,
++            PropDef prop, Vec2 centre, int order, Texture2D tex,
++            float uRepeat, float vRepeat, CellVisualBuildJob job)
++        {
++            MeshFilter filter;
++            MeshRenderer renderer = CreateMeshNode(
++                parent, prop.Id + "_decal", job, out filter);
++            Vec2 centreRender = IsoMath.GroundToRender(
++                centre, prop.Band);
++            renderer.transform.position = new Vector3(
++                centreRender.X, centreRender.Y, 0f);
++            Rect2 fp = prop.Footprint;
++            Vec2[] corners =
++            {
++                new Vec2(fp.X, fp.Y),
++                new Vec2(fp.MaxX, fp.Y),
++                new Vec2(fp.MaxX, fp.MaxY),
++                new Vec2(fp.X, fp.MaxY),
++            };
++            var verts = new Vector3[4];
++            for (int i = 0; i < 4; i++)
++            {
++                Vec2 r = IsoMath.GroundToRender(
++                    corners[i], prop.Band);
++                verts[i] = new Vector3(
++                    r.X - centreRender.X,
++                    r.Y - centreRender.Y, 0f);
++            }
++            var mesh = new Mesh
++            {
++                name = prop.Id + "_pool_decal",
++                vertices = verts,
++                uv = new[]
++                {
++                    new Vector2(0f, 0f),
++                    new Vector2(uRepeat, 0f),
++                    new Vector2(uRepeat, vRepeat),
++                    new Vector2(0f, vRepeat),
++                },
++                colors = new[]
++                {
++                    Color.white, Color.white,
++                    Color.white, Color.white,
++                },
++                triangles = new[] { 0, 1, 2, 0, 2, 3 },
++            };
++            mesh.RecalculateBounds();
++            filter.sharedMesh = mesh;
++            if (job != null) job.TrackOwnedMesh(mesh);
++            if (Application.isPlaying)
++                renderer.gameObject
++                    .AddComponent<MergedGroundMeshOwner>()
++                    .Mesh = mesh;
++            renderer.sharedMaterial = GroundMaterial(tex);
++            renderer.sortingOrder = order - 300;
++            renderer.shadowCastingMode =
++                UnityEngine.Rendering.ShadowCastingMode.Off;
++            renderer.receiveShadows = false;
++        }
++
+         private static void BuildProp(PropDef prop, Transform parent,
+                                       IList<ZoneDef> zones,
+                                       CellVisualBuildJob job)
+@@ -1238,6 +1324,36 @@
+                 // sprite node. Corruption pools keep the purple
+                 // diamond + HD pool sprite. Missing final = loud
+                 // error, no candidate pool.
++                if (IsMarshPool(prop))
++                {
++                    // Cycle3 S-1: drawn == blocking footprint.
++                    // Textured marsh quad over the exact rect,
++                    // UV repeats per 2u so a 10u border segment
++                    // is not one stretched tile; GroundField
++                    // paints MarshPool cells + silt apron under
++                    // it (one water system, quad is the edge
++                    // read at the camera-clamped border).
++                    char mv = ((prop.Id.GetHashCode() & 1) == 0)
++                        ? 'a' : 'b';
++                    Texture2D mtex =
++                        ProductionArt.MarshDecalTexture(mv);
++                    if (mtex == null)
++                    {
++                        Diamond(parent, prop.Id, prop.Footprint,
++                            prop.Band,
++                            new Color(0.10f, 0.22f, 0.20f, 0.85f),
++                            order - 300, job);
++                    }
++                    else
++                    {
++                        FootprintQuad(parent, prop, centre, order,
++                            mtex,
++                            Mathf.Max(1f, prop.Footprint.W * 0.5f),
++                            Mathf.Max(1f, prop.Footprint.H * 0.5f),
++                            job);
++                    }
++                    return;
++                }
+                 if (IsCleanWaterPool(prop))
+                 {
+                     // Ground overhaul (2026-12-27): the
+@@ -1269,62 +1385,8 @@
+                 }
+                 else
+                 {
+-                    MeshFilter filter;
+-                    MeshRenderer renderer = CreateMeshNode(
+-                        parent, prop.Id + "_decal", job,
+-                        out filter);
+-                    Vec2 centreRender = IsoMath.GroundToRender(
+-                        centre, prop.Band);
+-                    renderer.transform.position = new Vector3(
+-                        centreRender.X, centreRender.Y, 0f);
+-                    Rect2 fp = prop.Footprint;
+-                    Vec2[] corners =
+-                    {
+-                        new Vec2(fp.X, fp.Y),
+-                        new Vec2(fp.MaxX, fp.Y),
+-                        new Vec2(fp.MaxX, fp.MaxY),
+-                        new Vec2(fp.X, fp.MaxY),
+-                    };
+-                    var verts = new Vector3[4];
+-                    for (int i = 0; i < 4; i++)
+-                    {
+-                        Vec2 r = IsoMath.GroundToRender(
+-                            corners[i], prop.Band);
+-                        verts[i] = new Vector3(
+-                            r.X - centreRender.X,
+-                            r.Y - centreRender.Y, 0f);
+-                    }
+-                    var mesh = new Mesh
+-                    {
+-                        name = prop.Id + "_pool_decal",
+-                        vertices = verts,
+-                        uv = new[]
+-                        {
+-                            new Vector2(0f, 0f),
+-                            new Vector2(1f, 0f),
+-                            new Vector2(1f, 1f),
+-                            new Vector2(0f, 1f),
+-                        },
+-                        colors = new[]
+-                        {
+-                            Color.white, Color.white,
+-                            Color.white, Color.white,
+-                        },
+-                        triangles = new[] { 0, 1, 2, 0, 2, 3 },
+-                    };
+-                    mesh.RecalculateBounds();
+-                    filter.sharedMesh = mesh;
+-                    if (job != null) job.TrackOwnedMesh(mesh);
+-                    if (Application.isPlaying)
+-                        renderer.gameObject
+-                            .AddComponent<MergedGroundMeshOwner>()
+-                            .Mesh = mesh;
+-                    renderer.sharedMaterial =
+-                        GroundMaterial(decal);
+-                    renderer.sortingOrder = order - 300;
+-                    renderer.shadowCastingMode =
+-                        UnityEngine.Rendering.ShadowCastingMode.Off;
+-                    renderer.receiveShadows = false;
++                    FootprintQuad(parent, prop, centre, order,
++                        decal, 1f, 1f, job);
+                 }
+                 if (cleansed) return; // scar only, no HD core
+                 Sprite pool = ProductionArt.HdProp("prop_corruption_pool");
+@@ -1633,6 +1695,22 @@
+                 failures.Add("clean watercourse not recognised");
+             if (clean("pool_corruption_a") || clean("crater_pool_a"))
+                 failures.Add("corruption pool read as clean water");
++            // Cycle3 S-1 marsh split: every Q-8 border marsh id
++            // is marsh (never corruption, never clean-return).
++            Func<string, bool> marsh = id => IsMarshPool(
++                new PropDef(id, new Rect2(), 0, true, true, 0.05f,
++                    "pool"));
++            if (!marsh("west_edge_s_0_a")
++                || !marsh("west_edge_e_1_d")
++                || !marsh("crossing_s2_deep_marsh")
++                || !marsh("crossing_e2_deep_marsh")
++                || !marsh("crossing_s1_flood")
++                || !marsh("pool_briar_marsh"))
++                failures.Add("border marsh not recognised");
++            if (marsh("pool_corruption_a")
++                || marsh("pool_briar_stream_a")
++                || marsh("crater_pool_a"))
++                failures.Add("non-marsh pool read as marsh");
+             // Landmarks never hash-break, whatever the id.
+             for (int i = 0; i < 64; i++)
+             {
+--- a/Assets/Gameplay/ProductionArt.cs
++++ b/Assets/Gameplay/ProductionArt.cs
+@@ -1106,6 +1106,46 @@
+             return tex;
+         }
+ 
++        private static readonly Dictionary<char, Texture2D>
++            _marshDecals = new Dictionary<char, Texture2D>();
++
++        /// <summary>Cycle3 S-1: border-marsh footprint decal
++        /// (Production256/Ground/ground_marsh_pool_{a,b}, 512x256
++        /// candidate). Null + LogError if missing; builder falls
++        /// back to a dark teal footprint diamond, never purple
++        /// corruption and never nothing (invisible wall).</summary>
++        public static Texture2D MarshDecalTexture(char variant)
++        {
++            Texture2D cached;
++            if (_marshDecals.TryGetValue(variant, out cached))
++                return cached;
++            var tex = Resources.Load<Texture2D>(
++                "Production256/Ground/ground_marsh_pool_"
++                + variant);
++            if (tex != null)
++            {
++                tex.filterMode = FilterMode.Point;
++                // Cycle4 QC fix: FootprintQuad UVs repeat per
++                // 2u (uRepeat = W*0.5, vRepeat = H*0.5, so UV
++                // exceeds 1 on any segment over 2u), but the
++                // imported .meta wrapU/wrapV = 1 (Clamp) would
++                // stretch the edge texels across the rest of
++                // the quad (smear) instead of tiling. Force
++                // Repeat on both axes at load, same pattern
++                // as CliffTexture above; do not rely on the
++                // import setting. Sprite use of the same
++                // texture samples UV in [0,1] and is
++                // unaffected by the wrap mode.
++                tex.wrapMode = TextureWrapMode.Repeat;
++                tex.wrapModeU = TextureWrapMode.Repeat;
++                tex.wrapModeV = TextureWrapMode.Repeat;
++            }
++            else Debug.LogError("[CANDIDATE] marsh decal MISSING: "
++                + variant);
++            _marshDecals[variant] = tex;
++            return tex;
++        }
++
+         private static readonly Dictionary<string, Sprite>
+             _piece256 = new Dictionary<string, Sprite>();
+ 

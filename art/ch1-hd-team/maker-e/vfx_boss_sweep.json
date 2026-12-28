@@ -1,0 +1,30 @@
+{
+  "id": "vfx_boss_sweep",
+  "owner": "boss",
+  "role": "skill",
+  "element": "corruption",
+  "cell_px": [
+    320,
+    320
+  ],
+  "frames": 10,
+  "cols": 6,
+  "rows": 2,
+  "fps": 14,
+  "duration_s": 0.714,
+  "loop": false,
+  "pivot_uv": [
+    0.2375,
+    0.5
+  ],
+  "pivot_px_from_top_left": [
+    76.0,
+    160.0
+  ],
+  "ppu": 48,
+  "radius_units": 3.875,
+  "facing": "East (+X); telegraph/heal ground-centred",
+  "peak_frame": 4,
+  "notes": "Corrupted remnant boss sweep facing East; violet-black jagged body, crimson danger rim. Pair with telegraph cone before active frames.",
+  "reduced_flash_variant": "hold peak alpha at 170 step + drop rays/ring flash (registry note, not separate sheet)"
+}

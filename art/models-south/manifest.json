@@ -1,0 +1,533 @@
+{
+  "batch": "south Ch4/Ch5 (MODELS-WHOLE-GAME 6a)",
+  "status": "candidate",
+  "reused_registry_ids": [
+    "west_prop_market_stall",
+    "west_prop_trader_cart",
+    "west_veg_reeds",
+    "prop_briar_shrine",
+    "west_prop_crates_barrels",
+    "west_prop_fence_straight",
+    "ch2_millow_herb_drying_racks (kit)",
+    "ch2_aldenmere_plaza_fountain_dry (kit)",
+    "west_battle_corruption_spike_p9 (K-CORR kit)"
+  ],
+  "models": [
+    {
+      "id": "south_kharum_tent_small",
+      "path": "kharum/south_kharum_tent_small.glb",
+      "tris": 764,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_tent_small_LOD1",
+      "path": "kharum/south_kharum_tent_small_LOD1.glb",
+      "tris": 388,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_tent_medium",
+      "path": "kharum/south_kharum_tent_medium.glb",
+      "tris": 764,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_tent_medium_LOD1",
+      "path": "kharum/south_kharum_tent_medium_LOD1.glb",
+      "tris": 388,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_tent_large",
+      "path": "kharum/south_kharum_tent_large.glb",
+      "tris": 796,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_tent_large_LOD1",
+      "path": "kharum/south_kharum_tent_large_LOD1.glb",
+      "tris": 408,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_communal_pot_circle",
+      "path": "kharum/south_kharum_communal_pot_circle.glb",
+      "tris": 936,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_communal_pot_circle_LOD1",
+      "path": "kharum/south_kharum_communal_pot_circle_LOD1.glb",
+      "tris": 472,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_story_fire_ring",
+      "path": "kharum/south_kharum_story_fire_ring.glb",
+      "tris": 920,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_story_fire_ring_LOD1",
+      "path": "kharum/south_kharum_story_fire_ring_LOD1.glb",
+      "tris": 476,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_hunt_law_totem_arch",
+      "path": "kharum/south_kharum_hunt_law_totem_arch.glb",
+      "tris": 1460,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_hunt_law_totem_arch_LOD1",
+      "path": "kharum/south_kharum_hunt_law_totem_arch_LOD1.glb",
+      "tris": 808,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_clan_banner_rows",
+      "path": "kharum/south_kharum_clan_banner_rows.glb",
+      "tris": 904,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_clan_banner_rows_LOD1",
+      "path": "kharum/south_kharum_clan_banner_rows_LOD1.glb",
+      "tris": 456,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_empty_gathering",
+      "path": "kharum/south_kharum_empty_gathering.glb",
+      "tris": 1080,
+      "status": "candidate"
+    },
+    {
+      "id": "south_kharum_empty_gathering_LOD1",
+      "path": "kharum/south_kharum_empty_gathering_LOD1.glb",
+      "tris": 544,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_hunting_shelter",
+      "path": "thornpaw/south_thornpaw_hunting_shelter.glb",
+      "tris": 692,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_hunting_shelter_LOD1",
+      "path": "thornpaw/south_thornpaw_hunting_shelter_LOD1.glb",
+      "tris": 364,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_hide_racks",
+      "path": "thornpaw/south_thornpaw_hide_racks.glb",
+      "tris": 412,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_hide_racks_LOD1",
+      "path": "thornpaw/south_thornpaw_hide_racks_LOD1.glb",
+      "tris": 236,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_tracking_markers",
+      "path": "thornpaw/south_thornpaw_tracking_markers.glb",
+      "tris": 1376,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_tracking_markers_LOD1",
+      "path": "thornpaw/south_thornpaw_tracking_markers_LOD1.glb",
+      "tris": 716,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_thorn_palisade",
+      "path": "thornpaw/south_thornpaw_thorn_palisade.glb",
+      "tris": 528,
+      "status": "candidate"
+    },
+    {
+      "id": "south_thornpaw_thorn_palisade_LOD1",
+      "path": "thornpaw/south_thornpaw_thorn_palisade_LOD1.glb",
+      "tris": 328,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_hollow_treehouse",
+      "path": "slowriver/south_slowriver_hollow_treehouse.glb",
+      "tris": 2212,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_hollow_treehouse_LOD1",
+      "path": "slowriver/south_slowriver_hollow_treehouse_LOD1.glb",
+      "tris": 1116,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_riverbank_pieces",
+      "path": "slowriver/south_slowriver_riverbank_pieces.glb",
+      "tris": 624,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_riverbank_pieces_LOD1",
+      "path": "slowriver/south_slowriver_riverbank_pieces_LOD1.glb",
+      "tris": 316,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_storyteller_circle",
+      "path": "slowriver/south_slowriver_storyteller_circle.glb",
+      "tris": 1016,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_storyteller_circle_LOD1",
+      "path": "slowriver/south_slowriver_storyteller_circle_LOD1.glb",
+      "tris": 524,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_reed_beds",
+      "path": "slowriver/south_slowriver_reed_beds.glb",
+      "tris": 1052,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_reed_beds_LOD1",
+      "path": "slowriver/south_slowriver_reed_beds_LOD1.glb",
+      "tris": 528,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_channel_dry",
+      "path": "slowriver/south_slowriver_channel_dry.glb",
+      "tris": 692,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_channel_dry_LOD1",
+      "path": "slowriver/south_slowriver_channel_dry_LOD1.glb",
+      "tris": 348,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_channel_flowing",
+      "path": "slowriver/south_slowriver_channel_flowing.glb",
+      "tris": 780,
+      "status": "candidate"
+    },
+    {
+      "id": "south_slowriver_channel_flowing_LOD1",
+      "path": "slowriver/south_slowriver_channel_flowing_LOD1.glb",
+      "tris": 400,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_wagon_covered",
+      "path": "dustmarket/south_dustmarket_wagon_covered.glb",
+      "tris": 1760,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_wagon_covered_LOD1",
+      "path": "dustmarket/south_dustmarket_wagon_covered_LOD1.glb",
+      "tris": 984,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_wagon_cargo",
+      "path": "dustmarket/south_dustmarket_wagon_cargo.glb",
+      "tris": 1532,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_wagon_cargo_LOD1",
+      "path": "dustmarket/south_dustmarket_wagon_cargo_LOD1.glb",
+      "tris": 776,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_awning_set",
+      "path": "dustmarket/south_dustmarket_awning_set.glb",
+      "tris": 816,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_awning_set_LOD1",
+      "path": "dustmarket/south_dustmarket_awning_set_LOD1.glb",
+      "tris": 424,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_toll_arch",
+      "path": "dustmarket/south_dustmarket_toll_arch.glb",
+      "tris": 488,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_toll_arch_LOD1",
+      "path": "dustmarket/south_dustmarket_toll_arch_LOD1.glb",
+      "tris": 248,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_rumour_notice_wall",
+      "path": "dustmarket/south_dustmarket_rumour_notice_wall.glb",
+      "tris": 624,
+      "status": "candidate"
+    },
+    {
+      "id": "south_dustmarket_rumour_notice_wall_LOD1",
+      "path": "dustmarket/south_dustmarket_rumour_notice_wall_LOD1.glb",
+      "tris": 336,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_sandstone_shell",
+      "path": "ruins/south_ruin_sandstone_shell.glb",
+      "tris": 1324,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_sandstone_shell_LOD1",
+      "path": "ruins/south_ruin_sandstone_shell_LOD1.glb",
+      "tris": 672,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_aqueduct_span",
+      "path": "ruins/south_ruin_aqueduct_span.glb",
+      "tris": 452,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_aqueduct_span_LOD1",
+      "path": "ruins/south_ruin_aqueduct_span_LOD1.glb",
+      "tris": 232,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_aqueduct_broken",
+      "path": "ruins/south_ruin_aqueduct_broken.glb",
+      "tris": 700,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_aqueduct_broken_LOD1",
+      "path": "ruins/south_ruin_aqueduct_broken_LOD1.glb",
+      "tris": 416,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_dry_fountain_plaza",
+      "path": "ruins/south_ruin_dry_fountain_plaza.glb",
+      "tris": 1024,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ruin_dry_fountain_plaza_LOD1",
+      "path": "ruins/south_ruin_dry_fountain_plaza_LOD1.glb",
+      "tris": 696,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_badlands_mesa_set",
+      "path": "wilderness/south_wild_badlands_mesa_set.glb",
+      "tris": 348,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_badlands_mesa_set_LOD1",
+      "path": "wilderness/south_wild_badlands_mesa_set_LOD1.glb",
+      "tris": 188,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_badlands_rock_set",
+      "path": "wilderness/south_wild_badlands_rock_set.glb",
+      "tris": 360,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_badlands_rock_set_LOD1",
+      "path": "wilderness/south_wild_badlands_rock_set_LOD1.glb",
+      "tris": 188,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_thorn_thicket",
+      "path": "wilderness/south_wild_thorn_thicket.glb",
+      "tris": 984,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_thorn_thicket_LOD1",
+      "path": "wilderness/south_wild_thorn_thicket_LOD1.glb",
+      "tris": 504,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_drought_crack_strips",
+      "path": "wilderness/south_wild_drought_crack_strips.glb",
+      "tris": 360,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_drought_crack_strips_LOD1",
+      "path": "wilderness/south_wild_drought_crack_strips_LOD1.glb",
+      "tris": 184,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_spring_source",
+      "path": "wilderness/south_wild_spring_source.glb",
+      "tris": 844,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_spring_source_LOD1",
+      "path": "wilderness/south_wild_spring_source_LOD1.glb",
+      "tris": 452,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_shade_tree",
+      "path": "wilderness/south_wild_shade_tree.glb",
+      "tris": 1040,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_shade_tree_LOD1",
+      "path": "wilderness/south_wild_shade_tree_LOD1.glb",
+      "tris": 556,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_warm_canopy_set",
+      "path": "wilderness/south_wild_warm_canopy_set.glb",
+      "tris": 1504,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_warm_canopy_set_LOD1",
+      "path": "wilderness/south_wild_warm_canopy_set_LOD1.glb",
+      "tris": 792,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_ashkar_hunt_standard",
+      "path": "wilderness/south_wild_ashkar_hunt_standard.glb",
+      "tris": 692,
+      "status": "candidate"
+    },
+    {
+      "id": "south_wild_ashkar_hunt_standard_LOD1",
+      "path": "wilderness/south_wild_ashkar_hunt_standard_LOD1.glb",
+      "tris": 364,
+      "status": "candidate"
+    },
+    {
+      "id": "south_sanctuary_dressing",
+      "path": "sanctuary/south_sanctuary_dressing.glb",
+      "tris": 1308,
+      "status": "candidate"
+    },
+    {
+      "id": "south_sanctuary_dressing_LOD1",
+      "path": "sanctuary/south_sanctuary_dressing_LOD1.glb",
+      "tris": 660,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_badland_earth_tile",
+      "path": "ground/south_ground_badland_earth_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_badland_earth_tile_LOD1",
+      "path": "ground/south_ground_badland_earth_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_cracked_dry_tile",
+      "path": "ground/south_ground_cracked_dry_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_cracked_dry_tile_LOD1",
+      "path": "ground/south_ground_cracked_dry_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_warm_forest_floor_tile",
+      "path": "ground/south_ground_warm_forest_floor_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_warm_forest_floor_tile_LOD1",
+      "path": "ground/south_ground_warm_forest_floor_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_riverbank_sand_tile",
+      "path": "ground/south_ground_riverbank_sand_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_riverbank_sand_tile_LOD1",
+      "path": "ground/south_ground_riverbank_sand_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_caravan_road_tile",
+      "path": "ground/south_ground_caravan_road_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_caravan_road_tile_LOD1",
+      "path": "ground/south_ground_caravan_road_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_spring_wet_tile",
+      "path": "ground/south_ground_spring_wet_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_spring_wet_tile_LOD1",
+      "path": "ground/south_ground_spring_wet_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_ash_ember_tile",
+      "path": "ground/south_ground_ash_ember_tile.glb",
+      "tris": 24,
+      "status": "candidate"
+    },
+    {
+      "id": "south_ground_ash_ember_tile_LOD1",
+      "path": "ground/south_ground_ash_ember_tile_LOD1.glb",
+      "tris": 12,
+      "status": "candidate"
+    }
+  ]
+}

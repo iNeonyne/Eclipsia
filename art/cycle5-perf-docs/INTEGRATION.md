@@ -1,0 +1,2 @@
+# Coordinator integration (Cycle5)
+1. Independent QC spawn (maker≠checker) on this pack. 2. Licence re-activation gate (account holder) — only true unblock for compile/EditMode/Q-12 editor/Q-10 encoder. 3. Docs Space apply via full artifact tools per docs-space pack + read-back. 4. No roadmap edit needed (doc06=mirror verified); optionally record licence-blocker in doc06 header then mirror byte-identical. 5. No APK/publish/push. Device NOT RUN.

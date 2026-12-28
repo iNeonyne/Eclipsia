@@ -1,0 +1,490 @@
+{
+  "set": "Eclipsia terrain tiles \u2014 candidate batch (not final)",
+  "contract": {
+    "tile_size_px": [
+      512,
+      256
+    ],
+    "ratio": "2:1",
+    "ppu": 256,
+    "world_units": [
+      2.0,
+      1.0
+    ],
+    "pivot": [
+      0.5,
+      0.5
+    ],
+    "alpha": "binary hard alpha, transparent corners, canonical pixel-centre diamond mask",
+    "filter": "point/nearest, no mipmaps, no compression (Unity import, not set here)"
+  },
+  "method": "media.image_gen texture sheets (2x 2x2 swatches) extracted, tone/palette reworked in PIL, made periodic in 256x256 ground (uv) space (cobble/marble authored as exact periodic grids; road corner / transition / marsh edge composed directionally), warped to exact diamond mask, hue-guarded (no purple/red/navy). No Unity edits.",
+  "status": "candidate \u2014 maker cannot self-final; independent QC + in-engine sorting/readability playtest still owed",
+  "tiles": [
+    {
+      "file": "tile_water_clean.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Clean calm water interior; repeatable on all four edges.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 35,
+      "mean_luminance": 103.2,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "ee8eee6611436297"
+    },
+    {
+      "file": "tile_marsh_reeds_edge.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "edge",
+      "note": "Directional edge piece: reed bank on NE edge, marsh water to SW. Reeds drawn in screen space, baked into tile; sort with ground, blades may overlap NE neighbour.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 45,
+      "mean_luminance": 82.2,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "b2eade235d06e781"
+    },
+    {
+      "file": "tile_cobble_plaza.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Cobblestone city plaza interior; authored periodic stone grid, repeatable on all edges.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 40,
+      "mean_luminance": 96.4,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "1a8eedacecc10247"
+    },
+    {
+      "file": "tile_marble_plaza_cracked.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Cracked marble plaza interior; 2x2 slabs per tile, grout grid continuous across repeats.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 40,
+      "mean_luminance": 138.8,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "d45e1353027377a1"
+    },
+    {
+      "file": "tile_dirt_road_corner.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "corner",
+      "note": "Directional corner piece: dirt road enters NE edge centre, bends at tile centre, exits SE edge centre. Flip in renderer for other corners; do not repeat as interior.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 41,
+      "mean_luminance": 104.6,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "fdaf548ce638e457"
+    },
+    {
+      "file": "tile_grass_cobble_transition.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "transition",
+      "note": "Directional transition: grass on NW side, cobble on SE side, wavy boundary parallel to NE/SW edges. Flip for reverse; repeat only along the boundary direction.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 44,
+      "mean_luminance": 92.9,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "458393e64b749c1d"
+    },
+    {
+      "file": "tile_ash_battlefield.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Cold ash battlefield interior; no embers/glow. Repeatable on all edges.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 37,
+      "mean_luminance": 100.3,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "64468621f06bb774"
+    },
+    {
+      "file": "tile_meadow_cleansed_flowers.png",
+      "status": "candidate",
+      "role": "primary",
+      "variant_of": null,
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Cleansed meadow with white/pale-gold flowers; repeatable on all edges.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 39,
+      "mean_luminance": 82.8,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "374673a12c3d79e5"
+    },
+    {
+      "file": "tile_water_clean_b.png",
+      "status": "candidate",
+      "role": "variant",
+      "variant_of": "tile_water_clean",
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Variant of tile_water_clean: same water base, different ripple placement. Mix freely with primary.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 35,
+      "mean_luminance": 103.3,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "ca44173fe638dac8"
+    },
+    {
+      "file": "tile_cobble_plaza_b.png",
+      "status": "candidate",
+      "role": "variant",
+      "variant_of": "tile_cobble_plaza",
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Variant of tile_cobble_plaza: same stone grid/mortar, different per-stone tint and moss. Mix freely; edge stones may show a tint step where a/b meet.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 39,
+      "mean_luminance": 96.5,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "88e173309f432549"
+    },
+    {
+      "file": "tile_marble_plaza_cracked_b.png",
+      "status": "candidate",
+      "role": "variant",
+      "variant_of": "tile_marble_plaza_cracked",
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Variant of tile_marble_plaza_cracked: same slab grout grid, different slab fills and cracks. Mix freely with primary.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 40,
+      "mean_luminance": 136.7,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "f0d0917d381eae76"
+    },
+    {
+      "file": "tile_ash_battlefield_b.png",
+      "status": "candidate",
+      "role": "variant",
+      "variant_of": "tile_ash_battlefield",
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Variant of tile_ash_battlefield: same ash base, different shards/speckle. Mix freely with primary.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 37,
+      "mean_luminance": 100.1,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "4d6e2031152e98ce"
+    },
+    {
+      "file": "tile_meadow_cleansed_flowers_b.png",
+      "status": "candidate",
+      "role": "variant",
+      "variant_of": "tile_meadow_cleansed_flowers",
+      "size_px": [
+        512,
+        256
+      ],
+      "ppu": 256,
+      "world_units": [
+        2.0,
+        1.0
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "kind": "interior",
+      "note": "Variant of tile_meadow_cleansed_flowers: same meadow base, different tufts/flowers. Mix freely with primary.",
+      "alpha": "binary, transparent corners",
+      "opaque_px": 65536,
+      "semi_transparent_px": 0,
+      "diamond_mask_deviation_px": 0,
+      "lattice_gap_px": 0,
+      "lattice_overlap_px": 0,
+      "unique_colors_opaque": 39,
+      "mean_luminance": 82.7,
+      "forbidden_hues": {
+        "purple_px": 0,
+        "red_px": 0,
+        "navy_px": 0
+      },
+      "sha256": "1a13d616a6a493fd"
+    }
+  ],
+  "sheets": {
+    "contact-sheet.png": [
+      2144,
+      1280
+    ],
+    "repeat-3x3.png": [
+      1568,
+      3080
+    ]
+  }
+}

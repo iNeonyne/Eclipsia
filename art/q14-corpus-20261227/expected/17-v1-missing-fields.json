@@ -1,0 +1,20 @@
+{
+  "caseNumber": 17,
+  "expected": {
+    "bossCleared": false,
+    "difficultyPreset": "standard",
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "v1-missing-fields",
+  "kind": "version-migration"
+}

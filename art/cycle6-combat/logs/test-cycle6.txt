@@ -1,0 +1,98 @@
+PASS parity_decorrelated_formula (x+(y>>1))&1
+PASS view_consumes_core_pattern single-source pattern
+PASS parity_Light dark 16/48
+PASS parity_Standard dark 48/80
+PASS parity_Heavy dark 80/160
+PASS parity_Signature dark 96/192
+PASS signature_hue_in_core magenta in TelegraphPalette
+PASS signature_hue_drawn_by_tier view selects hue by tier
+PASS signature_no_view_literal alias, never literal
+PASS signature_selftest_pin C# self-test pins separation
+PASS fill_area_Light>=1.4 worst=2.400
+PASS fill_area_Light_cvd>=1.4 worst_cvd=1.997
+PASS fill_area_Standard>=1.4 worst=2.400
+PASS fill_area_Standard_cvd>=1.4 worst_cvd=1.997
+PASS fill_area_Heavy>=1.4 worst=2.400
+PASS fill_area_Heavy_cvd>=1.4 worst_cvd=1.997
+PASS fill_area_Signature>=1.4 worst=1.800
+PASS fill_area_Signature_cvd>=1.4 worst_cvd=1.461
+PASS signature_vs_standard_grayscale ratio=1.741
+PASS signature_vs_standard_deutan ratio=2.035
+PASS signature_vs_standard_protan ratio=1.948
+PASS signature_vs_standard_tritan ratio=1.383
+PASS edge_phone_Light 2.31px@42px/u 3.46px@63px/u
+PASS edge_phone_Standard 2.52px@42px/u 3.78px@63px/u
+PASS edge_phone_Heavy 3.36px@42px/u 5.04px@63px/u
+PASS edge_phone_Signature 4.41px@42px/u 6.61px@63px/u
+PASS cap_3_telegraphs <=3 combined
+PASS spec_token_≤3 simultaneous te spec contains '≤3 simultaneous telegraphs'
+PASS spec_token_≤6 spec contains '≤6'
+PASS spec_token_0.45 spec contains '0.45'
+PASS spec_token_1.05 spec contains '1.05'
+PASS spec_token_never below 1 HP spec contains 'never below 1 HP'
+PASS spec_token_12-shard spec contains '12-shard'
+PASS spec_token_Dawnbrand spec contains 'Dawnbrand'
+PASS spec_token_Gate 1A spec contains 'Gate 1A'
+PASS pool_declared 4L/5M/3S=12
+PASS pool_states_cover_kit 18 states
+PASS pool_idle_orbit L/M/S=[4, 5, 3] total=12
+PASS pool_cs_idle_orbit in C# mirror
+PASS pool_morph_orbit L/M/S=[4, 5, 3] total=12
+PASS pool_cs_morph_orbit in C# mirror
+PASS pool_dual_rest L/M/S=[4, 5, 3] total=12
+PASS pool_cs_dual_rest in C# mirror
+PASS pool_dawnbrand_arc L/M/S=[4, 5, 3] total=12
+PASS pool_cs_dawnbrand_arc in C# mirror
+PASS pool_twinfall_cross L/M/S=[4, 5, 3] total=12
+PASS pool_cs_twinfall_cross in C# mirror
+PASS pool_radiant_waltz L/M/S=[4, 5, 3] total=12
+PASS pool_cs_radiant_waltz in C# mirror
+PASS pool_sword_rest L/M/S=[4, 5, 3] total=12
+PASS pool_cs_sword_rest in C# mirror
+PASS pool_cinder_halo L/M/S=[4, 5, 3] total=12
+PASS pool_cs_cinder_halo in C# mirror
+PASS pool_emberfall_cleave L/M/S=[4, 5, 3] total=12
+PASS pool_cs_emberfall_cleave in C# mirror
+PASS pool_forgeheart_aegis L/M/S=[4, 5, 3] total=12
+PASS pool_cs_forgeheart_aegis in C# mirror
+PASS pool_scythe_rest L/M/S=[4, 5, 3] total=12
+PASS pool_cs_scythe_rest in C# mirror
+PASS pool_umbral_lance_flight L/M/S=[4, 5, 3] total=12
+PASS pool_cs_umbral_lance_flight in C# mirror
+PASS pool_reapers_toll L/M/S=[4, 5, 3] total=12
+PASS pool_cs_reapers_toll in C# mirror
+PASS pool_grave_orbit L/M/S=[4, 5, 3] total=12
+PASS pool_cs_grave_orbit in C# mirror
+PASS pool_ult_dual_twin_seraphim L/M/S=[4, 5, 3] total=12
+PASS pool_cs_ult_dual_twin_seraphim in C# mirror
+PASS pool_ult_sword_cinder_sovereign L/M/S=[4, 5, 3] total=12
+PASS pool_cs_ult_sword_cinder_sovereign in C# mirror
+PASS pool_ult_sword_aegis L/M/S=[4, 5, 3] total=12
+PASS pool_cs_ult_sword_aegis in C# mirror
+PASS pool_ult_scythe_pale_harvest L/M/S=[4, 5, 3] total=12
+PASS pool_cs_ult_scythe_pale_harvest in C# mirror
+PASS pool_match_idle_orbit cs=[(4, 5, 3)] json=[(4, 5, 3)]
+PASS pool_match_morph_orbit cs=[(4, 5, 3)] json=[(4, 5, 3)]
+PASS pool_match_dual_rest cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (2, 1, 1)]
+PASS pool_match_dawnbrand_arc cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (2, 1, 1)]
+PASS pool_match_twinfall_cross cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (2, 1, 1)]
+PASS pool_match_radiant_waltz cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (2, 1, 1)]
+PASS pool_match_sword_rest cs=[(0, 0, 2), (1, 2, 0), (3, 3, 1)] json=[(0, 0, 2), (1, 2, 0), (3, 3, 1)]
+PASS pool_match_cinder_halo cs=[(0, 0, 2), (1, 2, 0), (3, 3, 1)] json=[(0, 0, 2), (1, 2, 0), (3, 3, 1)]
+PASS pool_match_emberfall_cleave cs=[(0, 0, 2), (1, 2, 0), (3, 3, 1)] json=[(0, 0, 2), (1, 2, 0), (3, 3, 1)]
+PASS pool_match_forgeheart_aegis cs=[(1, 2, 0), (3, 3, 3)] json=[(1, 2, 0), (3, 3, 3)]
+PASS pool_match_scythe_rest cs=[(0, 1, 1), (1, 2, 1), (3, 2, 1)] json=[(0, 1, 1), (1, 2, 1), (3, 2, 1)]
+PASS pool_match_umbral_lance_flight cs=[(1, 2, 1), (1, 2, 1), (2, 1, 1)] json=[(1, 2, 1), (1, 2, 1), (2, 1, 1)]
+PASS pool_match_reapers_toll cs=[(0, 1, 1), (1, 2, 1), (3, 2, 1)] json=[(0, 1, 1), (1, 2, 1), (3, 2, 1)]
+PASS pool_match_grave_orbit cs=[(0, 1, 1), (1, 2, 1), (3, 2, 1)] json=[(0, 1, 1), (1, 2, 1), (3, 2, 1)]
+PASS pool_match_ult_dual_twin_seraphim cs=[(0, 1, 1), (0, 2, 0), (1, 0, 0), (1, 0, 0), (1, 1, 1), (1, 1, 1)] json=[(0, 1, 1), (0, 2, 0), (1, 0, 0), (1, 0, 0), (1, 1, 1), (1, 1, 1)]
+PASS pool_match_ult_sword_cinder_sovereign cs=[(0, 0, 2), (0, 1, 0), (0, 1, 0), (1, 0, 0), (3, 3, 1)] json=[(0, 0, 2), (0, 1, 0), (0, 1, 0), (1, 0, 0), (3, 3, 1)]
+PASS pool_match_ult_sword_aegis cs=[(0, 1, 0), (0, 1, 0), (1, 0, 0), (3, 3, 3)] json=[(0, 1, 0), (0, 1, 0), (1, 0, 0), (3, 3, 3)]
+PASS pool_match_ult_scythe_pale_harvest cs=[(0, 0, 1), (0, 1, 0), (1, 2, 1), (3, 2, 1)] json=[(0, 0, 1), (0, 1, 0), (1, 2, 1), (3, 2, 1)]
+PASS pool_no_echo no echo shards; ult from pool
+PASS ult_states_present 3 ults + sword-aegis, wings from pool
+PASS drawn_eq_strike_Circle samples=48000 far=0
+PASS drawn_eq_strike_Ring samples=48000 far=0
+PASS drawn_eq_strike_Cone samples=48000 far=0
+PASS drawn_eq_strike_Line samples=48000 far=0
+ALL PASS

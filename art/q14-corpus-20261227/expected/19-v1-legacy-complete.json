@@ -1,0 +1,19 @@
+{
+  "caseNumber": 19,
+  "expected": {
+    "bossCleared": true,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_briarford_meal",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "v1-legacy-complete",
+  "kind": "version-migration"
+}

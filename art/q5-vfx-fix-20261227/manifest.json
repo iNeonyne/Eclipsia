@@ -1,0 +1,232 @@
+{
+ "status": "candidate fix pack \u2014 not integrated, not final",
+ "ppu": 256,
+ "alpha": "hard 0/255 except telegraph fill capped <=158 and shadow blob",
+ "generator": "make_vfx_fix.py seed 20261227; validate_vfx_fix.py; make_contacts.py",
+ "sheets": [
+  {
+   "file": "vfx_dawnbrand_directional_sheet.png",
+   "cell_px": [
+    512,
+    384
+   ],
+   "cell_world_units": [
+    2.0,
+    1.5
+   ],
+   "rows": 1,
+   "cols": 8,
+   "note": "16fps peak f3, pivot [0.16,0.5] Elyra origin"
+  },
+  {
+   "file": "vfx_dual_blade_distinct_sheet.png",
+   "cell_px": [
+    384,
+    320
+   ],
+   "cell_world_units": [
+    1.5,
+    1.25
+   ],
+   "rows": 4,
+   "cols": 8,
+   "note": "20fps peak f3, rows combo1/combo2/combo3-cross/finisher-open-arcs"
+  },
+  {
+   "file": "vfx_hit_feedback_distinct_sheet.png",
+   "cell_px": [
+    256,
+    256
+   ],
+   "cell_world_units": [
+    1.0,
+    1.0
+   ],
+   "rows": 4,
+   "cols": 6,
+   "note": "24fps peak f1, rows hit-fan/crit-broken-arcs/block-plate/hurt-inward"
+  },
+  {
+   "file": "vfx_heal_ring_ground_sheet.png",
+   "cell_px": [
+    512,
+    320
+   ],
+   "cell_world_units": [
+    2.0,
+    1.25
+   ],
+   "rows": 1,
+   "cols": 8,
+   "note": "12fps loop, broken mint rune ring, GROUND renderer"
+  },
+  {
+   "file": "vfx_heal_motes_above_sheet.png",
+   "cell_px": [
+    512,
+    320
+   ],
+   "cell_world_units": [
+    2.0,
+    1.25
+   ],
+   "rows": 1,
+   "cols": 8,
+   "note": "12fps loop, motes+shard, ABOVE-actors renderer"
+  },
+  {
+   "file": "vfx_cleanse_pool_ground_sheet.png",
+   "cell_px": [
+    640,
+    384
+   ],
+   "cell_world_units": [
+    2.5,
+    1.5
+   ],
+   "rows": 1,
+   "cols": 8,
+   "note": "12fps, irregular pool cracking, GROUND renderer"
+  },
+  {
+   "file": "vfx_cleanse_edge_sheet.png",
+   "cell_px": [
+    640,
+    384
+   ],
+   "cell_world_units": [
+    2.5,
+    1.5
+   ],
+   "rows": 1,
+   "cols": 8,
+   "note": "12fps peak f4, thin broken edge, ABOVE-decorative renderer"
+  },
+  {
+   "file": "vfx_boss_telegraph_fill_sheet.png",
+   "cell_px": [
+    640,
+    384
+   ],
+   "cell_world_units": [
+    2.5,
+    1.5
+   ],
+   "rows": 2,
+   "cols": 4,
+   "note": "STATES fill/warn/lock/hold tick-driven, capped alpha<=0.62, rows sweep/slam"
+  },
+  {
+   "file": "vfx_boss_telegraph_edge_sheet.png",
+   "cell_px": [
+    640,
+    384
+   ],
+   "cell_world_units": [
+    2.5,
+    1.5
+   ],
+   "rows": 2,
+   "cols": 4,
+   "note": "STATES, two-tone edge + lock ticks, separate renderer above decorative"
+  },
+  {
+   "file": "vfx_boss_impact_corruption_sheet.png",
+   "cell_px": [
+    640,
+    384
+   ],
+   "cell_world_units": [
+    2.5,
+    1.5
+   ],
+   "rows": 2,
+   "cols": 8,
+   "note": "peak f2, irregular corruption+tendrils+eyes+residue"
+  },
+  {
+   "file": "vfx_dash_streaks_sheet.png",
+   "cell_px": [
+    512,
+    256
+   ],
+   "cell_world_units": [
+    2.0,
+    1.0
+   ],
+   "rows": 1,
+   "cols": 5,
+   "note": "20fps 250ms, ground streaks only"
+  },
+  {
+   "file": "vfx_ambient_sheet.png",
+   "cell_px": [
+    256,
+    256
+   ],
+   "cell_world_units": [
+    1.0,
+    1.0
+   ],
+   "rows": 4,
+   "cols": 6,
+   "note": "rows dust/leaf/ash/pollen"
+  },
+  {
+   "file": "vfx_shadow_blob.png",
+   "cell_px": [
+    256,
+    128
+   ],
+   "cell_world_units": [
+    1.0,
+    0.5
+   ],
+   "rows": 1,
+   "cols": 1,
+   "note": "iso shadow, alpha soft"
+  },
+  {
+   "file": "vfx_dissolve_sheet.png",
+   "cell_px": [
+    256,
+    320
+   ],
+   "cell_world_units": [
+    1.0,
+    1.25
+   ],
+   "rows": 1,
+   "cols": 6,
+   "note": "bottom-up fragment dissolve"
+  },
+  {
+   "file": "element_identity_board.png",
+   "cell_px": [
+    384,
+    320
+   ],
+   "cell_world_units": [
+    1.5,
+    1.25
+   ],
+   "rows": 1,
+   "cols": 4,
+   "note": "Radiance rays/Ember tongues/Void collapse/Corruption growth"
+  },
+  {
+   "file": "vfx_reduced_effects_sheet.png",
+   "cell_px": [
+    384,
+    256
+   ],
+   "cell_world_units": [
+    1.5,
+    1.0
+   ],
+   "rows": 6,
+   "cols": 4,
+   "note": "rows dawnbrand-no-white/crit-no-arcs/hurt-4/heal-static/dash-stamps/boss-halved"
+  }
+ ]
+}

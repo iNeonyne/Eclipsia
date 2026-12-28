@@ -1,0 +1,24 @@
+{
+  "pool": {"total": 12, "L": 4, "M": 5, "S": 3,
+           "note": "ONE pool. Every row must sum to L4/M5/S3 = 12. No echo/conjured shards anywhere, ultimate included."},
+  "states": [
+    {"id":"idle_orbit","form":"none","basics":"assemble-on-input","roles":{"orbit":[4,5,3]}},
+    {"id":"morph_orbit","form":"switching","basics":"denied","roles":{"orbit":[4,5,3]}},
+    {"id":"dual_rest","form":"Dual Blades","basics":"yes","roles":{"blade_near":[1,2,1],"blade_far":[1,2,1],"orbit":[2,1,1]}},
+    {"id":"dawnbrand_arc","form":"Dual Blades S1","basics":"no (skill lock)","roles":{"blade_near":[1,2,1],"blade_far":[1,2,1],"orbit":[2,1,1]}},
+    {"id":"twinfall_cross","form":"Dual Blades S2","basics":"no (skill lock)","roles":{"blade_near":[1,2,1],"blade_far":[1,2,1],"orbit":[2,1,1]}},
+    {"id":"radiant_waltz","form":"Dual Blades S3","basics":"no","roles":{"arc_near":[1,2,1],"arc_far":[1,2,1],"orbit":[2,1,1]}},
+    {"id":"sword_rest","form":"Sword","basics":"yes","roles":{"blade":[3,3,1],"guard":[0,0,2],"orbit":[1,2,0]}},
+    {"id":"cinder_halo","form":"Sword S1","basics":"no until restack","roles":{"halo_ring":[3,3,1],"guard_empty_grip":[0,0,2],"orbit":[1,2,0]}},
+    {"id":"emberfall_cleave","form":"Sword S2","basics":"no (skill lock)","roles":{"blade":[3,3,1],"guard":[0,0,2],"orbit":[1,2,0]}},
+    {"id":"forgeheart_aegis","form":"Sword S3","basics":"no (blade is the dome)","roles":{"dome_plates":[3,3,3],"orbit":[1,2,0]}},
+    {"id":"scythe_rest","form":"Scythe","basics":"yes","roles":{"crescent":[3,2,1],"shaft":[1,2,1],"orbit":[0,1,1]}},
+    {"id":"umbral_lance_flight","form":"Scythe S1","basics":"no until regrow lock, then yes","roles":{"lance_flying":[2,1,1],"interim_crescent":[1,2,1],"shaft":[1,2,1]}},
+    {"id":"reapers_toll","form":"Scythe S2","basics":"no (skill lock)","roles":{"crescent":[3,2,1],"shaft":[1,2,1],"orbit":[0,1,1]}},
+    {"id":"grave_orbit","form":"Scythe S3","basics":"no","roles":{"orbiting_crescent":[3,2,1],"shaft":[1,2,1],"orbit":[0,1,1]}},
+    {"id":"ult_dual_twin_seraphim","form":"Dual ultimate","basics":"yes (+phantom mirror)","roles":{"blade_near":[1,1,1],"blade_far":[1,1,1],"phantom_near":[0,2,0],"phantom_far":[0,1,1],"wing_near":[1,0,0],"wing_far":[1,0,0]}},
+    {"id":"ult_sword_cinder_sovereign","form":"Sword ultimate","basics":"yes","roles":{"greatblade":[3,3,1],"guard":[0,0,2],"wing_near":[0,1,0],"wing_far":[0,1,0],"crown":[1,0,0]}},
+    {"id":"ult_sword_aegis","form":"Sword ultimate + S3","basics":"no (blade is the dome)","roles":{"dome_plates":[3,3,3],"wing_near":[0,1,0],"wing_far":[0,1,0],"crown":[1,0,0]}},
+    {"id":"ult_scythe_pale_harvest","form":"Scythe ultimate","basics":"yes","roles":{"crescent":[3,2,1],"shaft":[1,2,1],"wing_near":[0,1,0],"wing_far":[0,0,1]}}
+  ]
+}

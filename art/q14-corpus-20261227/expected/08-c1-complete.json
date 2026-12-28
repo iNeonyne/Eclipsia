@@ -1,0 +1,19 @@
+{
+  "caseNumber": 8,
+  "expected": {
+    "bossCleared": true,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_slice_complete",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "c1-complete",
+  "kind": "progression-synthetic-seed"
+}

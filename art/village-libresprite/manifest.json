@@ -1,0 +1,42 @@
+{
+  "method": "Hand-authored pixel construction executed inside LibreSprite 1.3 JS API (make_in_libresprite.js); no AI generation, no cutout of generated pics",
+  "libresprite": "1.3 AppImage verified working (--version, script, save .aseprite+PNG, reopen --list-layers)",
+  "assets": [
+    {
+      "name": "west_house_cottage_b_libre",
+      "png": "west_house_cottage_b_libre.png",
+      "aseprite": "west_house_cottage_b_libre.aseprite",
+      "size": [
+        512,
+        640
+      ],
+      "pivot": [
+        256,
+        616
+      ],
+      "project": "Eclipsia-Godot/assets/world/west/buildings/west_house_cottage_b_libre.png",
+      "png_sha256": "482e6f1412370b6152c1bb148efad4f346dbf0301c071a3d1a2e267dabe5a60d",
+      "aseprite_sha256": "fdfb5551a96ac30a849680abb2fab22e4362285806b6746bf2a52ecead05bc4d"
+    },
+    {
+      "name": "west_sanctuary_shrine_libre",
+      "png": "west_sanctuary_shrine_libre.png",
+      "aseprite": "west_sanctuary_shrine_libre.aseprite",
+      "size": [
+        512,
+        640
+      ],
+      "pivot": [
+        256,
+        616
+      ],
+      "project": "Eclipsia-Godot/assets/world/west/buildings/west_sanctuary_shrine_libre.png",
+      "png_sha256": "6f423ed065d35635a3c2e35b5887ec37a07e22aa05b95dd36ff6231c121e0931",
+      "aseprite_sha256": "9c687df8cc84004814532095ae4f1238b28aed05adba65dc24069006661d8350"
+    }
+  ],
+  "previews": [
+    "preview_libre_dark.png",
+    "preview_libre_light.png"
+  ]
+}

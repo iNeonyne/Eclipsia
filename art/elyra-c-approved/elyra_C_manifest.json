@@ -1,0 +1,850 @@
+{
+  "asset": "Elyra design C, hood off/down \u2014 production CANDIDATE (not final)",
+  "status": "candidate",
+  "approved_source": "/home/hatch/workspace/your_files/elyra-redo-concepts/elyra_C_hood_off_256ppu_cell512x768.png",
+  "body_sheet": "elyra_C_hood_down_body_8dir_6frame_256ppu_cell512x768.png",
+  "shard_sheet": "elyra_C_white_shards_layer_8dir_6frame_256ppu_cell512x768.png",
+  "preview": "elyra_C_identity_preview_white_dark.png",
+  "ppu": 256,
+  "cell_px": [
+    512,
+    768
+  ],
+  "sheet_px": [
+    3072,
+    6144
+  ],
+  "sheet_px_note": "6 cols x 512 = 3072 wide, 8 rows x 768 = 6144 tall; brief total 4096x6144 is arithmetically inconsistent with 6 cols (4096 = 8 cols), grid-correct size delivered",
+  "rows_top_to_bottom": [
+    "S",
+    "SE",
+    "E",
+    "NE",
+    "N",
+    "NW",
+    "W",
+    "SW"
+  ],
+  "cols_left_to_right": [
+    "idle0",
+    "idle1",
+    "walk0",
+    "walk1",
+    "walk2",
+    "walk3"
+  ],
+  "frame_timing_suggestion_ms": {
+    "idle": 220,
+    "walk": 120
+  },
+  "pivot_recommendation": {
+    "foot_centre_cell_px_from_top_left": [
+      256,
+      640
+    ],
+    "unity_normalized_from_bottom_left": [
+      0.5,
+      0.16666666666666663
+    ],
+    "note": "Slice grid 512x768 in Unity, custom pivot per sprite (0.5, 0.1667); import Point filter, no compression, 256 PPU. Shard sheet uses identical grid/pivot and overlays the body sheet cell-for-cell."
+  },
+  "character_height_px": 352,
+  "alpha": "hard alpha only (0/255), transparent background",
+  "palette_rules": "no blue; purple scarf/lining only; red eyes/gems only; white crystals on separate shard layer, not baked into body sheet",
+  "known_candidate_limits": [
+    "AI-generated turnaround: minor identity/detail drift between directions (cloak tatter shapes, pouch/strap details vary).",
+    "SE row reads closer to front/SW than a strong SE three-quarter; S walk2 cloak flips side vs other S frames.",
+    "NE/N walk legs partly hidden by cloak; walk motion is real leg/cloak movement but cycle timing/poses need playtest QC.",
+    "Frames normalized by bbox height/centre in packing; foot row and height are exact, horizontal body centre may drift a few px on asymmetric cloak frames.",
+    "Shard layer: 3 shards extracted from approved source, bob offsets only, same orbit for all directions (procedural orbit in engine preferred long-term)."
+  ],
+  "qc_per_frame": {
+    "S_idle0": {
+      "bbox_cell": [
+        169,
+        288,
+        343,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 4,
+      "blue_dominant_px": 0,
+      "purple_px": 621,
+      "red_dominant_px_incl_skin_gold": 1516,
+      "semi_alpha_px": 0,
+      "opaque_px": 38272
+    },
+    "S_idle1": {
+      "bbox_cell": [
+        155,
+        288,
+        358,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 2,
+      "blue_dominant_px": 0,
+      "purple_px": 695,
+      "red_dominant_px_incl_skin_gold": 1546,
+      "semi_alpha_px": 0,
+      "opaque_px": 39226
+    },
+    "S_walk0": {
+      "bbox_cell": [
+        147,
+        288,
+        366,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 2,
+      "blue_dominant_px": 0,
+      "purple_px": 722,
+      "red_dominant_px_incl_skin_gold": 1701,
+      "semi_alpha_px": 0,
+      "opaque_px": 39173
+    },
+    "S_walk1": {
+      "bbox_cell": [
+        166,
+        288,
+        346,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 3,
+      "blue_dominant_px": 0,
+      "purple_px": 682,
+      "red_dominant_px_incl_skin_gold": 1836,
+      "semi_alpha_px": 0,
+      "opaque_px": 36951
+    },
+    "S_walk2": {
+      "bbox_cell": [
+        147,
+        288,
+        366,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 4,
+      "blue_dominant_px": 0,
+      "purple_px": 669,
+      "red_dominant_px_incl_skin_gold": 1538,
+      "semi_alpha_px": 0,
+      "opaque_px": 40131
+    },
+    "S_walk3": {
+      "bbox_cell": [
+        165,
+        288,
+        347,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 5,
+      "blue_dominant_px": 0,
+      "purple_px": 683,
+      "red_dominant_px_incl_skin_gold": 1877,
+      "semi_alpha_px": 0,
+      "opaque_px": 37271
+    },
+    "SE_idle0": {
+      "bbox_cell": [
+        158,
+        288,
+        355,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 12,
+      "blue_dominant_px": 0,
+      "purple_px": 930,
+      "red_dominant_px_incl_skin_gold": 1515,
+      "semi_alpha_px": 0,
+      "opaque_px": 39447
+    },
+    "SE_idle1": {
+      "bbox_cell": [
+        151,
+        288,
+        361,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 23,
+      "blue_dominant_px": 0,
+      "purple_px": 892,
+      "red_dominant_px_incl_skin_gold": 1412,
+      "semi_alpha_px": 0,
+      "opaque_px": 39630
+    },
+    "SE_walk0": {
+      "bbox_cell": [
+        149,
+        288,
+        364,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 5,
+      "blue_dominant_px": 0,
+      "purple_px": 922,
+      "red_dominant_px_incl_skin_gold": 1440,
+      "semi_alpha_px": 0,
+      "opaque_px": 40008
+    },
+    "SE_walk1": {
+      "bbox_cell": [
+        153,
+        288,
+        359,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 3,
+      "blue_dominant_px": 0,
+      "purple_px": 822,
+      "red_dominant_px_incl_skin_gold": 1503,
+      "semi_alpha_px": 0,
+      "opaque_px": 39206
+    },
+    "SE_walk2": {
+      "bbox_cell": [
+        150,
+        288,
+        363,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 747,
+      "red_dominant_px_incl_skin_gold": 1331,
+      "semi_alpha_px": 0,
+      "opaque_px": 39409
+    },
+    "SE_walk3": {
+      "bbox_cell": [
+        154,
+        288,
+        358,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 806,
+      "red_dominant_px_incl_skin_gold": 1578,
+      "semi_alpha_px": 0,
+      "opaque_px": 39177
+    },
+    "E_idle0": {
+      "bbox_cell": [
+        188,
+        288,
+        325,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 77,
+      "blue_dominant_px": 0,
+      "purple_px": 976,
+      "red_dominant_px_incl_skin_gold": 863,
+      "semi_alpha_px": 0,
+      "opaque_px": 32622
+    },
+    "E_idle1": {
+      "bbox_cell": [
+        167,
+        288,
+        346,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 80,
+      "blue_dominant_px": 0,
+      "purple_px": 923,
+      "red_dominant_px_incl_skin_gold": 786,
+      "semi_alpha_px": 0,
+      "opaque_px": 34213
+    },
+    "E_walk0": {
+      "bbox_cell": [
+        139,
+        288,
+        374,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 50,
+      "blue_dominant_px": 0,
+      "purple_px": 1287,
+      "red_dominant_px_incl_skin_gold": 1472,
+      "semi_alpha_px": 0,
+      "opaque_px": 38983
+    },
+    "E_walk1": {
+      "bbox_cell": [
+        150,
+        288,
+        362,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 71,
+      "blue_dominant_px": 0,
+      "purple_px": 1060,
+      "red_dominant_px_incl_skin_gold": 1145,
+      "semi_alpha_px": 0,
+      "opaque_px": 37260
+    },
+    "E_walk2": {
+      "bbox_cell": [
+        147,
+        288,
+        365,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 109,
+      "blue_dominant_px": 0,
+      "purple_px": 1159,
+      "red_dominant_px_incl_skin_gold": 1296,
+      "semi_alpha_px": 0,
+      "opaque_px": 38685
+    },
+    "E_walk3": {
+      "bbox_cell": [
+        155,
+        288,
+        357,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 130,
+      "blue_dominant_px": 0,
+      "purple_px": 1343,
+      "red_dominant_px_incl_skin_gold": 1200,
+      "semi_alpha_px": 0,
+      "opaque_px": 37529
+    },
+    "NE_idle0": {
+      "bbox_cell": [
+        175,
+        288,
+        338,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 36,
+      "blue_dominant_px": 0,
+      "purple_px": 1137,
+      "red_dominant_px_incl_skin_gold": 93,
+      "semi_alpha_px": 0,
+      "opaque_px": 37643
+    },
+    "NE_idle1": {
+      "bbox_cell": [
+        164,
+        288,
+        349,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 31,
+      "blue_dominant_px": 0,
+      "purple_px": 1715,
+      "red_dominant_px_incl_skin_gold": 83,
+      "semi_alpha_px": 0,
+      "opaque_px": 39132
+    },
+    "NE_walk0": {
+      "bbox_cell": [
+        130,
+        288,
+        383,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 19,
+      "blue_dominant_px": 0,
+      "purple_px": 1300,
+      "red_dominant_px_incl_skin_gold": 325,
+      "semi_alpha_px": 0,
+      "opaque_px": 41808
+    },
+    "NE_walk1": {
+      "bbox_cell": [
+        162,
+        288,
+        351,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 23,
+      "blue_dominant_px": 0,
+      "purple_px": 1195,
+      "red_dominant_px_incl_skin_gold": 161,
+      "semi_alpha_px": 0,
+      "opaque_px": 37601
+    },
+    "NE_walk2": {
+      "bbox_cell": [
+        136,
+        288,
+        376,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 22,
+      "blue_dominant_px": 0,
+      "purple_px": 2097,
+      "red_dominant_px_incl_skin_gold": 299,
+      "semi_alpha_px": 0,
+      "opaque_px": 41789
+    },
+    "NE_walk3": {
+      "bbox_cell": [
+        163,
+        288,
+        350,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 6,
+      "blue_dominant_px": 0,
+      "purple_px": 1741,
+      "red_dominant_px_incl_skin_gold": 137,
+      "semi_alpha_px": 0,
+      "opaque_px": 37871
+    },
+    "N_idle0": {
+      "bbox_cell": [
+        165,
+        288,
+        347,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1116,
+      "red_dominant_px_incl_skin_gold": 24,
+      "semi_alpha_px": 0,
+      "opaque_px": 41191
+    },
+    "N_idle1": {
+      "bbox_cell": [
+        160,
+        288,
+        353,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1262,
+      "red_dominant_px_incl_skin_gold": 35,
+      "semi_alpha_px": 0,
+      "opaque_px": 41598
+    },
+    "N_walk0": {
+      "bbox_cell": [
+        151,
+        288,
+        361,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 969,
+      "red_dominant_px_incl_skin_gold": 474,
+      "semi_alpha_px": 0,
+      "opaque_px": 38069
+    },
+    "N_walk1": {
+      "bbox_cell": [
+        151,
+        288,
+        361,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1078,
+      "red_dominant_px_incl_skin_gold": 512,
+      "semi_alpha_px": 0,
+      "opaque_px": 37875
+    },
+    "N_walk2": {
+      "bbox_cell": [
+        115,
+        288,
+        397,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 984,
+      "red_dominant_px_incl_skin_gold": 571,
+      "semi_alpha_px": 0,
+      "opaque_px": 37999
+    },
+    "N_walk3": {
+      "bbox_cell": [
+        160,
+        288,
+        353,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1231,
+      "red_dominant_px_incl_skin_gold": 464,
+      "semi_alpha_px": 0,
+      "opaque_px": 37687
+    },
+    "NW_idle0": {
+      "bbox_cell": [
+        157,
+        288,
+        356,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1277,
+      "red_dominant_px_incl_skin_gold": 343,
+      "semi_alpha_px": 0,
+      "opaque_px": 40402
+    },
+    "NW_idle1": {
+      "bbox_cell": [
+        157,
+        288,
+        355,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1206,
+      "red_dominant_px_incl_skin_gold": 341,
+      "semi_alpha_px": 0,
+      "opaque_px": 40341
+    },
+    "NW_walk0": {
+      "bbox_cell": [
+        149,
+        288,
+        363,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1187,
+      "red_dominant_px_incl_skin_gold": 487,
+      "semi_alpha_px": 0,
+      "opaque_px": 41320
+    },
+    "NW_walk1": {
+      "bbox_cell": [
+        153,
+        288,
+        360,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1075,
+      "red_dominant_px_incl_skin_gold": 446,
+      "semi_alpha_px": 0,
+      "opaque_px": 38502
+    },
+    "NW_walk2": {
+      "bbox_cell": [
+        119,
+        288,
+        394,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1146,
+      "red_dominant_px_incl_skin_gold": 445,
+      "semi_alpha_px": 0,
+      "opaque_px": 38609
+    },
+    "NW_walk3": {
+      "bbox_cell": [
+        154,
+        288,
+        359,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1145,
+      "red_dominant_px_incl_skin_gold": 405,
+      "semi_alpha_px": 0,
+      "opaque_px": 38459
+    },
+    "W_idle0": {
+      "bbox_cell": [
+        187,
+        288,
+        325,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 17,
+      "blue_dominant_px": 0,
+      "purple_px": 1014,
+      "red_dominant_px_incl_skin_gold": 1182,
+      "semi_alpha_px": 0,
+      "opaque_px": 33252
+    },
+    "W_idle1": {
+      "bbox_cell": [
+        165,
+        288,
+        348,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 16,
+      "blue_dominant_px": 0,
+      "purple_px": 1026,
+      "red_dominant_px_incl_skin_gold": 1167,
+      "semi_alpha_px": 0,
+      "opaque_px": 34509
+    },
+    "W_walk0": {
+      "bbox_cell": [
+        131,
+        289,
+        382,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 351,
+      "blue_px_fixed_in_clean": 10,
+      "blue_dominant_px": 0,
+      "purple_px": 1020,
+      "red_dominant_px_incl_skin_gold": 1472,
+      "semi_alpha_px": 0,
+      "opaque_px": 39037
+    },
+    "W_walk1": {
+      "bbox_cell": [
+        143,
+        288,
+        369,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 11,
+      "blue_dominant_px": 0,
+      "purple_px": 1218,
+      "red_dominant_px_incl_skin_gold": 1517,
+      "semi_alpha_px": 0,
+      "opaque_px": 38739
+    },
+    "W_walk2": {
+      "bbox_cell": [
+        144,
+        288,
+        369,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 20,
+      "blue_dominant_px": 0,
+      "purple_px": 1099,
+      "red_dominant_px_incl_skin_gold": 1515,
+      "semi_alpha_px": 0,
+      "opaque_px": 38543
+    },
+    "W_walk3": {
+      "bbox_cell": [
+        146,
+        288,
+        366,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 8,
+      "blue_dominant_px": 0,
+      "purple_px": 996,
+      "red_dominant_px_incl_skin_gold": 1569,
+      "semi_alpha_px": 0,
+      "opaque_px": 38663
+    },
+    "SW_idle0": {
+      "bbox_cell": [
+        164,
+        288,
+        348,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 931,
+      "red_dominant_px_incl_skin_gold": 1437,
+      "semi_alpha_px": 0,
+      "opaque_px": 39504
+    },
+    "SW_idle1": {
+      "bbox_cell": [
+        144,
+        288,
+        368,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 9,
+      "blue_dominant_px": 0,
+      "purple_px": 1299,
+      "red_dominant_px_incl_skin_gold": 1409,
+      "semi_alpha_px": 0,
+      "opaque_px": 41324
+    },
+    "SW_walk0": {
+      "bbox_cell": [
+        137,
+        288,
+        376,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 0,
+      "blue_dominant_px": 0,
+      "purple_px": 1019,
+      "red_dominant_px_incl_skin_gold": 1328,
+      "semi_alpha_px": 0,
+      "opaque_px": 43323
+    },
+    "SW_walk1": {
+      "bbox_cell": [
+        146,
+        288,
+        366,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 1,
+      "blue_dominant_px": 0,
+      "purple_px": 1130,
+      "red_dominant_px_incl_skin_gold": 1099,
+      "semi_alpha_px": 0,
+      "opaque_px": 41176
+    },
+    "SW_walk2": {
+      "bbox_cell": [
+        142,
+        288,
+        371,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 3,
+      "blue_dominant_px": 0,
+      "purple_px": 1577,
+      "red_dominant_px_incl_skin_gold": 1380,
+      "semi_alpha_px": 0,
+      "opaque_px": 42384
+    },
+    "SW_walk3": {
+      "bbox_cell": [
+        149,
+        288,
+        363,
+        640
+      ],
+      "foot_row_exclusive": 640,
+      "height_px": 352,
+      "blue_px_fixed_in_clean": 46,
+      "blue_dominant_px": 0,
+      "purple_px": 1226,
+      "red_dominant_px_incl_skin_gold": 1242,
+      "semi_alpha_px": 0,
+      "opaque_px": 41223
+    }
+  },
+  "qc_shard_cell_S_idle0": {
+    "blue_dominant_px": 0,
+    "purple_px": 0,
+    "red_dominant_px_incl_skin_gold": 0,
+    "semi_alpha_px": 0,
+    "opaque_px": 2147
+  },
+  "qc_totals": {
+    "semi_alpha_px_body_sheet": 0,
+    "blue_dominant_px_after_clean": 0,
+    "blue_px_fixed_in_clean": 858,
+    "foot_rows": [
+      640
+    ],
+    "heights": [
+      351,
+      352
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+IDLE-CHECK: Blazium already running (lane active):
+36093 /bin/bash --norc --noprofile -c umask 0007; mkdir -p ~/workspace/your_files/ui-phone-check && cd ~/workspace/Eclipsia-Godot && timeout 240 xvfb-run -a -s "-screen 0 1920x1080x24" ~/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1600x720 -s tools/capture_ui_phone.gd -- ~/workspace/your_files/ui-phone-check/before 2>&1 | grep -vE '^\s*$' | tail -30; ls -la ~/workspace/your_files/ui-phone-check/
+36095 timeout 240 xvfb-run -a -s -screen 0 1920x1080x24 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1600x720 -s tools/capture_ui_phone.gd -- /home/hatch/workspace/your_files/ui-phone-check/before
+36098 /bin/sh /usr/bin/xvfb-run -a -s -screen 0 1920x1080x24 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1600x720 -s tools/capture_ui_phone.gd -- /home/hatch/workspace/your_files/ui-phone-check/before
+36118 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1600x720 -s tools/capture_ui_phone.gd -- /home/hatch/workspace/your_files/ui-phone-check/before
+36148 /bin/bash --norc --noprofile -c umask 0007; mkdir -p ~/workspace/Eclipsia-Godot/.qc/town-perf && cd ~/workspace/Eclipsia-Godot && timeout 240 xvfb-run -a ~/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1280x720 -s tools/capture_town.gd -- $HOME/workspace/Eclipsia-Godot/.qc/town-perf/before_town 2>&1 | grep -E "CAPTURE|BRIARFORD|ERROR" | head -n 20; ls -lh .qc/town-perf/
+36150 timeout 240 xvfb-run -a /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1280x720 -s tools/capture_town.gd -- /home/hatch/workspace/Eclipsia-Godot/.qc/town-perf/before_town
+36153 /bin/sh /usr/bin/xvfb-run -a /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1280x720 -s tools/capture_town.gd -- /home/hatch/workspace/Eclipsia-Godot/.qc/town-perf/before_town
+36175 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --path . --resolution 1280x720 -s tools/capture_town.gd -- /home/hatch/workspace/Eclipsia-Godot/.qc/town-perf/before_town
+FREEZE-MANIFEST: 176 files -> /home/hatch/workspace/your_files/qc-ch1-baseline/cycle2/logs/20261228-044432/freeze-manifest.sha256
+Re-hash after run; any diff = tree moved, all numbers void.
+LOCKS: ortho=9.0 (want 9) viewport=1280x720 (want portrait H>W) hd2d_refs_in_main=11 (want >0)
+PREFLIGHT_LOCKS: FAIL (B1/B2 not landed; draws/captures at wrong framing/body)
+PLACEHOLDER-SCAN: /home/hatch/workspace/your_files/qc-ch1-baseline/cycle2/logs/20261228-044432/placeholder-scan.txt (judge per CHECKLIST §6; presence of a marker != auto-FAIL if hidden/unwired — capture sweep decides)

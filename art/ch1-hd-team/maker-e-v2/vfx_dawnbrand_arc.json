@@ -1,0 +1,30 @@
+{
+  "owner": "Elyra",
+  "role": "skill",
+  "element": "Radiance",
+  "fps": 16,
+  "loop": false,
+  "pivot_uv": [
+    0.2734,
+    0.4792
+  ],
+  "pivot_px_from_top_left": [
+    140,
+    200
+  ],
+  "radius_units": 2.0,
+  "peak_frame": 6,
+  "facing": "East (+X); rotate to facing",
+  "notes": "White crystal shard arc (concept-extracted), gold-white edge only, dark plum shard outlines read on light floors. Iso-tilted wedge sweep reveal f2-5, peak f6, stepped dissipate. Reach 2.0u vs Elyra 1.5u tall.",
+  "reduced_flash_variant": "cap alpha step 205, drop f6 hold",
+  "id": "vfx_dawnbrand_arc",
+  "cell_px": [
+    512,
+    384
+  ],
+  "frames": 10,
+  "cols": 5,
+  "rows": 2,
+  "ppu": 128,
+  "duration_s": 0.625
+}

@@ -1,0 +1,19 @@
+{
+  "caseNumber": 5,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_remnant_boss",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "c1-pre-boss",
+  "kind": "progression-synthetic-seed"
+}

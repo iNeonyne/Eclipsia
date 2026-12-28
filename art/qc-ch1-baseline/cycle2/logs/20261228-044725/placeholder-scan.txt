@@ -1,0 +1,31 @@
+-- capsule/3D-MC/greybox markers --
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:47:const GREYBOX_PATH := "res://scenes/greybox_briarford.tscn"
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:193:var _dummy: Combat3DRemnantDummy = null
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:318:	var greybox := _instance_scene(GREYBOX_PATH, "GreyboxBriarford")
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:427:	# are placed pockets/route guards. Capsule protos until cast
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:439:	var enemy := Combat3DRemnantDummy.new()
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1026:		var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1140:	var enemy: Combat3DRemnantDummy = entry.get("node")
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1176:		var enemy: Combat3DRemnantDummy = entry.get("node")
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1278:		var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1281:				< float(Combat3DRemnantDummy.ARCHETYPES[
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1931:		var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1950:		var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1965:	var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1975:	var speed := float(Combat3DRemnantDummy.ARCHETYPES[
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1987:	var enemy: Combat3DRemnantDummy = entry["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:1992:		if enemy.state != Combat3DRemnantDummy.State.WINDUP:
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:2026:	var arch: Dictionary = Combat3DRemnantDummy.ARCHETYPES[
+/home/hatch/workspace/Eclipsia-Godot/scripts/main_3d.gd:2063:		var enemy: Combat3DRemnantDummy = region_enemies[i]["node"]
+/home/hatch/workspace/Eclipsia-Godot/scripts/combat3d/player_proto.gd:41:const DEFAULT_VISUAL_PATH := "res://assets/models/elyra/elyra_hq.glb"
+/home/hatch/workspace/Eclipsia-Godot/scripts/combat3d/player_proto.gd:49:@export var visual_scene_path: String = DEFAULT_VISUAL_PATH
+/home/hatch/workspace/Eclipsia-Godot/scripts/combat3d/player_proto.gd:260:func _hit(node: Combat3DRemnantDummy, data: Dictionary) -> bool:
+/home/hatch/workspace/Eclipsia-Godot/scripts/combat3d/player_proto.gd:358:						(c["node"] as Combat3DRemnantDummy) \
+/home/hatch/workspace/Eclipsia-Godot/scripts/combat3d/player_proto.gd:380:				var node := c["node"] as Combat3DRemnantDummy
+/home/hatch/workspace/Eclipsia-Godot/scripts/world/npc_staging.gd:76:			var plate := Label3D.new()
+/home/hatch/workspace/Eclipsia-Godot/scripts/world/npc_staging.gd:81:			# No billboard: Label3D billboard text renders mirrored
+-- 3D shard rig still referenced --
+-- Elyra cell sizes (want 256x384 in the wired set) --
+assets/characters/elyra_lane3_256 {'128x128': 1, '256x384': 64}
+assets/characters/elyra_hd2d_8dir {'128x128': 1, '640x1024': 48}
+assets/characters/elyra_ch1 {'1400x4200': 1}

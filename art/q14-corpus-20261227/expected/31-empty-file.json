@@ -1,0 +1,24 @@
+{
+  "caseNumber": 31,
+  "expected": {
+    "bossCleared": false,
+    "noBackupVariant": {
+      "quarantineCreated": true,
+      "status": "NoValidSave",
+      "writesBlocked": true
+    },
+    "originalUnchangedAfterLoad": false,
+    "playerFacingDetailClass": "backup-restored",
+    "quarantineCreated": true,
+    "restoredStepId": "ch1_causeway",
+    "status": "LoadedFromBackup",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "empty-file",
+  "kind": "derived-corrupt"
+}

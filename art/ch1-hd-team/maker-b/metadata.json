@@ -1,0 +1,151 @@
+{
+  "ppu": 128,
+  "pivot": "measured footprint centre (see per-asset pivot_foot)",
+  "assets": [
+    {
+      "name": "war_wagon",
+      "file": "war_wagon.png",
+      "label": "War Wagon",
+      "size_px": [
+        488,
+        512
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        482,
+        506
+      ],
+      "margins_px": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        267.8,
+        467.6
+      ],
+      "pivot_foot": [
+        0.5488,
+        0.0117
+      ],
+      "ppu": 128,
+      "world_height_units_canvas": 4.0,
+      "world_width_units_canvas": 3.812,
+      "filter": "point/nearest, no compression",
+      "note": "unchanged (QC PASS)",
+      "status": "final-candidate pending Neonyne verdict; not integrated, not Final Assets Space"
+    },
+    {
+      "name": "corruption_pool_thorns",
+      "file": "corruption_pool_thorns.png",
+      "label": "Corruption Pool + Thorns",
+      "size_px": [
+        414,
+        408
+      ],
+      "alpha_bbox": [
+        16,
+        16,
+        399,
+        392
+      ],
+      "margins_px": {
+        "left": 16,
+        "top": 16,
+        "right": 15,
+        "bottom": 16
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        183.3,
+        362.4
+      ],
+      "pivot_foot": [
+        0.4428,
+        0.0392
+      ],
+      "ppu": 128,
+      "world_height_units_canvas": 3.188,
+      "world_width_units_canvas": 3.234,
+      "filter": "point/nearest, no compression",
+      "note": "QC FIX: all faceted purple crystals removed -> cloned cracked dark rock + flat purple pool stains + organic thorn tendrils; no crystal facets. Ground decal: sort below characters, hazard footprint = pool ellipse approx centre (0.50,0.55) radii (0.34,0.20) of sprite",
+      "status": "final-candidate pending Neonyne verdict; not integrated, not Final Assets Space"
+    },
+    {
+      "name": "white_crystal_cluster",
+      "file": "white_crystal_cluster.png",
+      "label": "White Crystal Cluster",
+      "size_px": [
+        395,
+        512
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        389,
+        506
+      ],
+      "margins_px": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        183.8,
+        468.9
+      ],
+      "pivot_foot": [
+        0.4653,
+        0.0117
+      ],
+      "ppu": 128,
+      "world_height_units_canvas": 4.0,
+      "world_width_units_canvas": 3.086,
+      "filter": "point/nearest, no compression",
+      "note": "unchanged (QC PASS); white crystals only",
+      "status": "final-candidate pending Neonyne verdict; not integrated, not Final Assets Space"
+    },
+    {
+      "name": "dead_tree_grave_set",
+      "file": "dead_tree_grave_set.png",
+      "label": "Dead Tree / Grave Set",
+      "size_px": [
+        437,
+        512
+      ],
+      "alpha_bbox": [
+        3,
+        3,
+        433,
+        509
+      ],
+      "margins_px": {
+        "left": 3,
+        "top": 3,
+        "right": 4,
+        "bottom": 3
+      },
+      "semi_alpha_px": 0,
+      "footprint_centre_px": [
+        211.1,
+        471.0
+      ],
+      "pivot_foot": [
+        0.4831,
+        0.0059
+      ],
+      "ppu": 128,
+      "world_height_units_canvas": 4.0,
+      "world_width_units_canvas": 3.414,
+      "filter": "point/nearest, no compression",
+      "note": "unchanged (QC PASS)",
+      "status": "final-candidate pending Neonyne verdict; not integrated, not Final Assets Space"
+    }
+  ],
+  "qc_fix_2026_12_26": "corruption_pool_thorns only; other maker-b assets untouched"
+}

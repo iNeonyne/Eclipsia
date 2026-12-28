@@ -1,0 +1,30 @@
+{
+  "id": "vfx_sanctuary_heal",
+  "owner": "world",
+  "role": "status",
+  "element": "sanctuary",
+  "cell_px": [
+    192,
+    256
+  ],
+  "frames": 12,
+  "cols": 6,
+  "rows": 2,
+  "fps": 12,
+  "duration_s": 1.0,
+  "loop": true,
+  "pivot_uv": [
+    0.5,
+    0.8203
+  ],
+  "pivot_px_from_top_left": [
+    96.0,
+    210.0
+  ],
+  "ppu": 48,
+  "radius_units": 1.5,
+  "facing": "East (+X); telegraph/heal ground-centred",
+  "peak_frame": 3,
+  "notes": "Sanctuary heal loop: white-crystal motes + gold ring/halo, stepped pillar. Loop-safe (mote phases wrap). Pivot = foot centre.",
+  "reduced_flash_variant": "hold peak alpha at 170 step + drop rays/ring flash (registry note, not separate sheet)"
+}

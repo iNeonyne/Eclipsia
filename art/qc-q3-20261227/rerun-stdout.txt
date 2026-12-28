@@ -1,0 +1,73 @@
+{'shape': 'Swarm circle (Light 0.45s)', 'tier': 'Light', 'windup_s': 0.45, 'iou': 1.0, 'false_safe_pct_of_strike': 0.0, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-2.1, -2.1, 2.1, 2.1]}
+{'shape': 'FrontLine cone120 (Std 0.60s)', 'tier': 'Standard', 'windup_s': 0.6, 'iou': 1.0, 'false_safe_pct_of_strike': 0.0, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-0.55, -2.17, 2.5, 2.17]}
+{'shape': 'Rusher line (Std 0.60s)', 'tier': 'Standard', 'windup_s': 0.6, 'iou': 1.0, 'false_safe_pct_of_strike': 0.0, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-0.3, -1.0, 2.9, 1.0]}
+{'shape': 'Bruiser circle (Heavy 0.85s)', 'tier': 'Heavy', 'windup_s': 0.85, 'iou': 0.9991, 'false_safe_pct_of_strike': 0.095, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-2.9, -2.9, 2.9, 2.9]}
+{'shape': 'Support ring (Heavy, roster)', 'tier': 'Heavy', 'windup_s': 0.85, 'iou': 0.9994, 'false_safe_pct_of_strike': 0.056, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-7.4, -7.4, 7.4, 7.4]}
+{'shape': 'Boss sweep cone130 (Heavy .85s)', 'tier': 'Heavy', 'windup_s': 0.85, 'iou': 0.9999, 'false_safe_pct_of_strike': 0.014, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-0.55, -3.53, 3.9, 3.53]}
+{'shape': 'Boss slam circle (Heavy .95s)', 'tier': 'Heavy', 'windup_s': 0.85, 'iou': 0.9987, 'false_safe_pct_of_strike': 0.128, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-3.7, -3.7, 3.7, 3.7]}
+{'shape': 'Boss pool FILLED (Std 1.0s)', 'tier': 'Standard', 'windup_s': 0.6, 'iou': 1.0, 'false_safe_pct_of_strike': 0.0, 'false_danger_pct_of_drawn': 0.0, 'drawn_bbox_ground': [-2.1, -2.1, 2.1, 2.1]}
+{'shape': 'SIGNATURE ring (1.05s, proposed)', 'tier': 'Signature', 'windup_s': 1.05, 'iou': 0.9992, 'false_safe_pct_of_strike': 0.062, 'false_danger_pct_of_drawn': 0.018, 'drawn_bbox_ground': [-4.5, -4.5, 4.5, 4.5]}
+{
+ "grass": {
+  "fill_vs_ground": 1.18,
+  "edge_dark_vs_ground": 3.0,
+  "edge_bright_vs_ground": 3.25,
+  "best_edge_vs_ground": 3.25
+ },
+ "dirt": {
+  "fill_vs_ground": 1.63,
+  "edge_dark_vs_ground": 2.04,
+  "edge_bright_vs_ground": 4.77,
+  "best_edge_vs_ground": 4.77
+ },
+ "marble": {
+  "fill_vs_ground": 1.68,
+  "edge_dark_vs_ground": 9.65,
+  "edge_bright_vs_ground": 1.01,
+  "best_edge_vs_ground": 9.65
+ },
+ "corruption": {
+  "fill_vs_ground": 2.44,
+  "edge_dark_vs_ground": 1.1,
+  "edge_bright_vs_ground": 8.84,
+  "best_edge_vs_ground": 8.84
+ }
+}
+{
+ "Swarm circle (Light 0.45s)": {
+  "drawn_width_px_1080p": 504,
+  "edge_px_1080p": 5.4
+ },
+ "FrontLine cone120 (Std 0.60s)": {
+  "drawn_width_px_1080p": 366,
+  "edge_px_1080p": 7.2
+ },
+ "Rusher line (Std 0.60s)": {
+  "drawn_width_px_1080p": 384,
+  "edge_px_1080p": 7.2
+ },
+ "Bruiser circle (Heavy 0.85s)": {
+  "drawn_width_px_1080p": 697,
+  "edge_px_1080p": 9.6
+ },
+ "Support ring (Heavy, roster)": {
+  "drawn_width_px_1080p": 1778,
+  "edge_px_1080p": 9.6
+ },
+ "Boss sweep cone130 (Heavy .85s)": {
+  "drawn_width_px_1080p": 534,
+  "edge_px_1080p": 9.6
+ },
+ "Boss slam circle (Heavy .95s)": {
+  "drawn_width_px_1080p": 889,
+  "edge_px_1080p": 9.6
+ },
+ "Boss pool FILLED (Std 1.0s)": {
+  "drawn_width_px_1080p": 504,
+  "edge_px_1080p": 7.2
+ },
+ "SIGNATURE ring (1.05s, proposed)": {
+  "drawn_width_px_1080p": 1081,
+  "edge_px_1080p": 12.6
+ }
+}

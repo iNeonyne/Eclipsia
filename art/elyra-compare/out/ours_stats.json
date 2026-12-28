@@ -1,0 +1,29 @@
+{
+ "tag": "ours",
+ "meshes": 132,
+ "tris": 16012,
+ "materials": 12,
+ "images": 0,
+ "armatures": 1,
+ "bones": 21,
+ "actions": [
+  "dash",
+  "idle",
+  "walk"
+ ],
+ "dims": [
+  1.902,
+  2.0,
+  2.921
+ ],
+ "min": [
+  -0.951,
+  -1.0,
+  -1.0
+ ],
+ "max": [
+  0.951,
+  1.0,
+  1.921
+ ]
+}

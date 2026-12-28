@@ -1,0 +1,23 @@
+{
+  "caseNumber": 24,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "respawnFallback": "UNVERIFIED - pin behaviour (design s6.4); expected safe authored fallback, not yet proven in code.",
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "unknownIdsPreserved": [
+      "future_region_x",
+      "future_sanctuary_x"
+    ],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "unknown-region-sanctuary",
+  "kind": "derived-unknown-id"
+}

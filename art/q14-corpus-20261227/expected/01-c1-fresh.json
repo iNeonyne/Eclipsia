@@ -1,0 +1,17 @@
+{
+  "caseNumber": 1,
+  "expected": {
+    "bossCleared": false,
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_awakening",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "c1-fresh",
+  "kind": "progression-synthetic-seed"
+}

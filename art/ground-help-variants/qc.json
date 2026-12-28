@@ -1,0 +1,524 @@
+{
+ "tiles": {
+  "ground_bank_wet_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_cobble_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_cobble_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_cobble_cracked_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_cobble_worn_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_dirt_loose_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_dirt_packed_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_dirt_packed_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_foam_edge_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_foam_edge_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_ford_gravel_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_dry_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_dry_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_flower_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_flower_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_lush_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_lush_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_shade_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_grass_worn_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_gravel_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_gravel_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_marble_worn_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_marsh_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_moss_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_moss_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_mud_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_mud_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_rock_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_rock_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_sand_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_sand_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_silt_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_snow_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_snow_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_stone_broken_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_stone_paving_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_stone_paving_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_water_deep_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_water_shallow_b_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  },
+  "ground_water_shallow_c_512x256.png": {
+   "size": [
+    512,
+    256
+   ],
+   "magenta": 0,
+   "vivid_purple": 0,
+   "bright_red": 0,
+   "vivid_navy": 0,
+   "semi_alpha": 0,
+   "opaque": 65536
+  }
+ },
+ "totals": {
+  "magenta": 0,
+  "vivid_purple": 0,
+  "bright_red": 0,
+  "vivid_navy": 0,
+  "semi_alpha": 0,
+  "opaque": 2621440,
+  "palette_pct_of_opaque": {
+   "magenta": 0.0,
+   "vivid_purple": 0.0,
+   "bright_red": 0.0,
+   "vivid_navy": 0.0
+  }
+ },
+ "lattice_3x3": {
+  "ground_grass_lush_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  },
+  "ground_cobble_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  },
+  "ground_dirt_packed_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  },
+  "ground_water_shallow_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  },
+  "ground_snow_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  },
+  "ground_moss_b_512x256.png": {
+   "overlaps": 0,
+   "interior_holes": 0
+  }
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "nia": {
+  "file": "cast/char_nia.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 495,
+  "bbox_w": 282,
+  "target_h": 495,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 53015
+ },
+ "maren": {
+  "file": "cast/char_maren.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 575,
+  "bbox_w": 423,
+  "target_h": 575,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 74654
+ },
+ "alba": {
+  "file": "cast/char_alba.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 545,
+  "bbox_w": 332,
+  "target_h": 545,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 59107
+ },
+ "millow_repairer": {
+  "file": "cast/char_millow_repairer.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 535,
+  "bbox_w": 281,
+  "target_h": 535,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 56925
+ },
+ "ford_trader": {
+  "file": "cast/char_ford_trader.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 545,
+  "bbox_w": 432,
+  "target_h": 545,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 99864
+ },
+ "villager_woman": {
+  "file": "cast/char_villager_woman.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 540,
+  "bbox_w": 282,
+  "target_h": 540,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 58768
+ },
+ "villager_man": {
+  "file": "cast/char_villager_man.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 555,
+  "bbox_w": 305,
+  "target_h": 555,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 56562
+ },
+ "villager_child": {
+  "file": "cast/char_villager_child.png",
+  "canvas": [
+   512,
+   640
+  ],
+  "bbox_h": 350,
+  "bbox_w": 192,
+  "target_h": 350,
+  "key": "FF00FF",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 27634
+ },
+ "bruiser": {
+  "file": "enemies/enemy_bruiser.png",
+  "canvas": [
+   545,
+   720
+  ],
+  "bbox_h": 544,
+  "bbox_w": 512,
+  "target_h": 544,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 74151
+ },
+ "caster": {
+  "file": "enemies/enemy_caster.png",
+  "canvas": [
+   562,
+   720
+  ],
+  "bbox_h": 540,
+  "bbox_w": 451,
+  "target_h": 540,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 75275
+ },
+ "remnant_soldier": {
+  "file": "enemies/enemy_remnant_soldier.png",
+  "canvas": [
+   667,
+   720
+  ],
+  "bbox_h": 560,
+  "bbox_w": 467,
+  "target_h": 560,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 89361
+ },
+ "rusher": {
+  "file": "enemies/enemy_rusher.png",
+  "canvas": [
+   529,
+   720
+  ],
+  "bbox_h": 420,
+  "bbox_w": 513,
+  "target_h": 470,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 44807
+ },
+ "shield_remnant": {
+  "file": "enemies/enemy_shield_remnant.png",
+  "canvas": [
+   512,
+   720
+  ],
+  "bbox_h": 560,
+  "bbox_w": 399,
+  "target_h": 560,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 91103
+ },
+ "swarm_husk": {
+  "file": "enemies/enemy_swarm_husk.png",
+  "canvas": [
+   512,
+   720
+  ],
+  "bbox_h": 380,
+  "bbox_w": 415,
+  "target_h": 380,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 29129
+ },
+ "boss": {
+  "file": "enemies/boss_corrupted_remnant.png",
+  "canvas": [
+   607,
+   720
+  ],
+  "bbox_h": 640,
+  "bbox_w": 557,
+  "target_h": 640,
+  "key": "00FF00",
+  "fringe_px": 0,
+  "semi_alpha_px": 0,
+  "colors": 97834
+ },
+ "boss_corrupted_remnant_phase33": {
+  "file": "enemies/boss_corrupted_remnant_phase33.png",
+  "graded_existing": true,
+  "fringe_px": 0,
+  "semi_alpha_px": 0
+ },
+ "boss_corrupted_remnant_phase66": {
+  "file": "enemies/boss_corrupted_remnant_phase66.png",
+  "graded_existing": true,
+  "fringe_px": 0,
+  "semi_alpha_px": 0
+ }
+}

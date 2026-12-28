@@ -1,0 +1,31 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_walk_se_0.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_walk_se_1.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_walk_se_2.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_walk_se_3.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_run_se_0.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_run_se_1.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_run_se_2.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_run_se_3.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_dash_se.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_attack_dual_se.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_attack_sword_se.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_attack_scythe_se.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_hurt_se.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_talk_se.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_sanctuary_se.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/characters/elyra_mc_more/sprites/elyra_ultimate_se.png" id="16"]
+
+[resource]
+animations = [{
+"frames":[{"duration":1.0,"texture":ExtResource("1")},{"duration":1.0,"texture":ExtResource("2")},{"duration":1.0,"texture":ExtResource("3")},{"duration":1.0,"texture":ExtResource("4")}],"loop":true,"name":&"walk_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("5")},{"duration":1.0,"texture":ExtResource("6")},{"duration":1.0,"texture":ExtResource("7")},{"duration":1.0,"texture":ExtResource("8")}],"loop":true,"name":&"run_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("9")}],"loop":true,"name":&"dash_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("10")}],"loop":true,"name":&"attack_dual_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("11")}],"loop":true,"name":&"attack_sword_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("12")}],"loop":true,"name":&"attack_scythe_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("13")}],"loop":true,"name":&"hurt_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("14")}],"loop":true,"name":&"talk_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("15")}],"loop":true,"name":&"sanctuary_se","speed":8.0},{
+"frames":[{"duration":1.0,"texture":ExtResource("16")}],"loop":true,"name":&"ultimate_se","speed":8.0}}]

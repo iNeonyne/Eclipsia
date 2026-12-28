@@ -1,0 +1,23 @@
+{
+  "caseNumber": 14,
+  "expected": {
+    "bossCleared": false,
+    "continuePicks": {
+      "a-autosave-newer": "autosave",
+      "b-manual-newer": "manual-slot0"
+    },
+    "originalUnchangedAfterLoad": true,
+    "playerFacingDetailClass": "none",
+    "quarantineCreated": false,
+    "restoredStepId": "ch1_causeway",
+    "status": "Loaded",
+    "unknownIdsPreserved": [],
+    "unlocksApplied": [
+      "dawnbrand_arc"
+    ],
+    "wasMigrated": false,
+    "writesBlocked": false
+  },
+  "id": "c1-manual-vs-autosave",
+  "kind": "progression-synthetic-seed"
+}
