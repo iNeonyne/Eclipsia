@@ -714,7 +714,7 @@ presented as progress is banned `[Canon]`.
 - Full-strength AO multiplied into albedo; baked sun/cast shadow/ground blob; sunset albedo.
 - PAWS bake via `blender -b` reported as failure/bug; LFS pointer PNGs painted over; bake at 4× then smooth-downscale.
 - MaterialMaker route (NOT installed — never route); any deleted tool (LibreSprite, pixfix,
-  spritefusion, Pixelorama, Laigter…) proposed as route (Tiled IS installed) `[Canon]`.
+  spritefusion, Laigter…; Pixelorama installed for sheets 127, not texture route) proposed as route (Tiled IS installed) `[Canon]`.
 - Normal/roughness maps added by habit without capture proof (41).
 - Flattened PNG edited as source; `.blend` stack discarded; sources only on scratch paths.
 - Claiming final from Blender viewport; maker self-QC; NOT RUN gates reported as PASS.

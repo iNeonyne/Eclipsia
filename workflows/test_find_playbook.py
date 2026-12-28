@@ -328,8 +328,8 @@ class AuditLaneETests(unittest.TestCase):
         self.assertTrue(tops and tops[0][0].startswith(prefix),
                         (query, tops))
 
-    def test_132_routes_resolve_and_cover_all_topics(self):
-        self.assertEqual(len(finder.ROUTES), 132)
+    def test_139_routes_resolve_and_cover_all_topics(self):
+        self.assertEqual(len(finder.ROUTES), 139)
         labels = [r[0] for r in finder.ROUTES]
         self.assertEqual(len(labels), len(set(labels)))
         for label, _kw, primary, also, roles in finder.ROUTES:
@@ -337,14 +337,14 @@ class AuditLaneETests(unittest.TestCase):
             for f in primary + also + roles:
                 self.assertTrue((ROOT / f).is_file(), (label, f))
         topics = {p.name for p in ROOT.glob("[0-9]*.md")}
-        self.assertEqual(len(topics), 119)
+        self.assertEqual(len(topics), 126)
         primaries = {f for r in finder.ROUTES for f in r[2]}
         self.assertEqual(topics - primaries, set())
 
-    def test_readme_index_matches_119_topics(self):
+    def test_readme_index_matches_126_topics(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("**119 topics**", readme)
-        self.assertIn("**132 finder routes**", readme)
+        self.assertIn("**126 topics**", readme)
+        self.assertIn("**139 finder routes**", readme)
         rows = re.findall(
             r"^\| (\d+|—|tools/|roles/) \| \[([^\]]+)\]\(([^)]+)\) \|"
             r" (.+?) \|$", readme, re.M)
@@ -352,7 +352,7 @@ class AuditLaneETests(unittest.TestCase):
             self.assertEqual(text, link)
             self.assertTrue((ROOT / link).is_file(), link)
         topic_rows = [r for r in rows if r[0].isdigit()]
-        self.assertEqual(len(topic_rows), 119)
+        self.assertEqual(len(topic_rows), 126)
         self.assertEqual({r[2] for r in topic_rows},
                          {p.name for p in ROOT.glob("[0-9]*.md")})
         for num, _text, link, title in topic_rows:
@@ -372,7 +372,7 @@ class AuditLaneETests(unittest.TestCase):
         rows = [line for line in router.splitlines()
                 if line.startswith("| ")
                 and not line.startswith("| If your task")]
-        self.assertEqual(len(rows), 132)
+        self.assertEqual(len(rows), 139)
 
     def test_sanctuary_phrasings(self):
         for query in ("sanctuary", "sanctuary system",

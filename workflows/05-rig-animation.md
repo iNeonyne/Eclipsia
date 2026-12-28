@@ -315,7 +315,7 @@ drawing. Smooth facing = more authored/baked facings + transition tricks:
 | **Blazium/Godot native Skeleton2D** | **Default.** Free, no runtime licence/plugin, AnimationTree reuse `[S68]` |
 | Krita | **NOT INSTALLED** — historical/research only; layered parts via Pillow/ImageMagick + Blender paint |
 | COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical/research mention only; no local enable proof claimed) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
-| Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0) | **NOT INSTALLED locally** (historical/research mention): bigger-sprite frame/tag/palette authoring + headless sheet export; Krita likewise NOT INSTALLED locally (not primary painting locally) |
+| Pixelorama 1.2.5 (MIT) | **INSTALLED** (127/tools/pixelorama): frame/tag/palette authoring + headless sheet export. LibreSprite/Krita NOT INSTALLED |
 | Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical/research mention only), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
 | DragonBones / LoongBones | Legacy editor, runtimes open but Godot path unproven; successor is paid cloud — **not** the free pipeline `[S77]` | (not in installed set — see tool truth above)
 | Spine | Paid + runtime licence terms — reference craft only, rejected under free-only rule | (not in installed set — see tool truth above)

@@ -837,7 +837,7 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 11. Chunk border mid-plaza/mid-road; seam discovered by player.
 12. Telegraph adjusted to suit floor; arena micro over markers.
 13. Installing a native terrain addon into the Ch1 tree "to try".
-14. NOT-installed tools (LibreSprite/pixfix/Pixelorama etc.) reappearing as a ground route. (Tiled is installed.)
+14. NOT-installed tools (LibreSprite/pixfix etc.; Pixelorama installed for sheets, 127, not a ground route) reappearing as a ground route. (Tiled is installed.)
 15. Reporting ground done on Blender beauty shots without Blazium capture at gameplay camera, locked pitch −35.264°.
 
 ### 15.4 Failure cases (evidenced; detail in §1.3/§2)

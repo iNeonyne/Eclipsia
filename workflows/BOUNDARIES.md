@@ -42,6 +42,16 @@ D1 flask · D12 S2/S3 · D13 residency · D14 heraldry
 **Explicitly NOT approved:** APK publish, asset deletion, history rewrite
 — each still needs its own explicit user go.
 
+## Token hard rule (pointer only — owner 74 §0.1, not a PB-D lock)
+
+**HARD RULE (Neonyne, 2026-12-28): when 10M tokens are left, stop
+everything and upload everything to GitHub then** — check usage
+regularly; at the threshold stop all loops, commit/push all, and
+confirm 2D/3D asset scope with Neonyne first (standing asset-approval
+rule conflicts with a literal "everything"). Full text:
+`74-token-economy-lean-briefs.md` §0.1; this section is a pointer,
+never a second copy.
+
 ## Tool Status (2026-12-28, verified on disk) — single source
 
 Verified against the machine-local tools dir, its `ENV.md` and
@@ -51,7 +61,7 @@ need `export PATH="$HOME/workspace/tools/bin:$PATH"`.
 
 | Status | Tools |
 |---|---|
-| **INSTALLED** | Blazium 0.9.149 · Blender (+addons/config) · Git LFS 3.8.1 · JDK 17 · Android SDK + adb · ImageMagick 7.1.2 · gitleaks 8.30.1 · Unfaker (unfake-cli 1.4.0) · Tiled 1.12.2 · Python + Pillow (+fontTools) · ffmpeg · ripgrep · Node · `~/workspace/tools/bin`: gdtoolkit, godot_universal_spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint, shellcheck, pre-commit |
+| **INSTALLED** | Blazium 0.9.149 · Blender (+addons/config) · Git LFS 3.8.1 · JDK 17 · Android SDK + adb · ImageMagick 7.1.2 · gitleaks 8.30.1 · Unfaker (unfake-cli 1.4.0) · Tiled 1.12.2 · Pixelorama 1.2.5 · Python + Pillow (+fontTools) · ffmpeg · ripgrep · Node · `~/workspace/tools/bin`: gdtoolkit, godot_universal_spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint, shellcheck, pre-commit |
 | **NOT INSTALLED** | Krita · Inkscape · Audacity · LMMS · Material Maker · LibreSprite · **Aseprite** (paid; trial cannot save — separate entry, not LibreSprite) · laigter · sox · astcenc (also: Sculta, pixfix, spright, jsfxr, scrcpy, inklecate, uv — historical records only; do not run their commands) |
 | **BANNED** | Pixel Snapper (PB-D13) — never install/build/run; mention only as banned |
 | **CAVEAT** | Android: build-tools **36.1.0** (+34.0.0) and platform **android-36** (+android-34) installed 2026-12-28 (official archives, SHA1-verified vs Google manifest, per `~/workspace/tools/ENV.md` update + disk check); `android-sdk/licenses/` holds the 6 standard published licence-hash files (offline equivalent of `sdkmanager --licenses`; Java TCP still blocked, so first-party sdkmanager acceptance is **not** proven — rerun it once Java networking works). **Proven:** headless Blazium debug APK export PASS 2026-12-28 (attempt 5, EXIT=0; aapt2 badging + apksigner verify v2/v3 + zipalign read-back PASS; evidence `studio/evidence/apk-cycle3/`). **Not proven / NOT RUN:** device install + on-device run, release AAB + release signing, Play upload. Publish/send still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp and set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`. |
@@ -95,7 +105,7 @@ spright, spritefusion-normals, spriteterrain, sox, laigter, lmms and
 audacity deleted (all NOT INSTALLED; truth = Tool Status above);
 new **121** owns the sprite-cast contract and 5 new tool files
 (gdtoolkit, imagemagick, ktx-rfxgen-ci-linters, ripgrep-node-python,
-spritepacker) were added. **Counts: 119 topics, 16 roles, 27 tool
+spritepacker) were added; gap audit 2026-12-28 added topics 122–128 (portrait production, weapon layer, 12GB size budget proposal, chapter ETA, art review, Pixelorama sheets, HD-2D fit) + tools/pixelorama. Staged addons (Dialogue Manager 4.3.0, Phantom Camera 0.12.1.1, LimboAI 1.9.0) in ~/workspace/tools/godot-addons — NOT integrated. **Counts: 126 topics, 16 roles, 28 tool
 files** (+ tools/README).
 
 ## Playbook tie-break rules (subordinate to contract §1)
@@ -120,7 +130,7 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
    controller/physics/collision; 61 beats 17/31 on roster composition;
    21 (expanded) beats 46 on sanctuary spacing metres/minutes, 46 keeps
    fast-travel UX).
-   **Enumeration complete to 121:** 61 roster, 62 chapter/arc, 63 arcs,
+   **Enumeration complete to 128:** 61 roster, 62 chapter/arc, 63 arcs,
    64 scene craft, 65 branching, 66 narrative state, 67 portraits,
    68 post-launch, 69 building kit, 70 shard forms, 71 inventory,
    72 weather/clock, 73 corruption, 74 token economy, 75 puzzle,
@@ -135,10 +145,12 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
    spaces, 110 enemy variants, 111 navmesh, 112 visual regression,
    113 memory/stutter, 114 content lint, 115 tick budgets, 116 event bus,
    117 spatial queries, 118 pooling, 119 determinism/replay,
-   120 AI 2D sprite cleanup, 121 HD-2D sprite cast contract — each beats
-   older general files on its subject; the ownership table below is the
-   complete list for the end state (11/36 cut; 119 topics, 16 roles,
-   27 tool files).
+   120 AI 2D sprite cleanup, 121 HD-2D sprite cast contract, 122 portrait
+   expression production, 123 weapon/shard layer, 124 12GB size budget
+   (proposal), 125 chapter estimation/ETA, 126 art agent review,
+   127 Pixelorama sheet making, 128 HD-2D fit proof — each beats older
+   general files on its subject; ownership table below is complete
+   (11/36 cut; 126 topics, 16 roles, 28 tool files).
 3. **Stricter budget wins interim** until device proof replaces the
    provisional table below. Numbers are proposals, not facts.
 4. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
@@ -228,7 +240,7 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 | Roadmap/milestones/gates/cut order | **10** + `studio/03-ROADMAP-P0-P1.md` (working roadmap) | 09; `eclipsia-roadmap-draft.md` is HISTORICAL |
 | Behavioural touch/don't-touch map, CHANGELOG + playable-turnaround discipline | **`studio/07-BEHAVIOUR-TOUCH-MAP.md`** | 39 §19, 05 ticket template, 09 (design doc) |
 | Parallel agents method + autonomous workflow loop (ticket contract, checkpoint/resume, budget/reserve gates, golden regression, simulated play) + **vibe-coding B pilot lanes/promotion/WIP/frozen-tree/isolation/senses/metrics (§19, one-cycle pilot)** | **39** (§18–§19) | 09 §13B–§13C (design verdict/slice intent), roles 14–16 (RACI only), 74 §10.1 (cost/fresh-context/research-stop) |
-| Token/context economy: brief size, context inheritance/fork tax, step/tool-output/render-pass budgets, fan-out cost decision, effort tiers, cost per accepted ticket | **74** | 39 (topology/brief contract), 44 (research cost-per-claim), 58 (QC verdicts) |
+| Token/context economy: brief size, context inheritance/fork tax, step/tool-output/render-pass budgets, fan-out cost decision, effort tiers, cost per accepted ticket, **10M-token reserve hard rule (§0.1: stop everything, upload everything to GitHub; confirm asset scope at threshold)** | **74** | 39 (topology/brief contract), 44 (research cost-per-claim), 58 (QC verdicts) |
 | Research method + playbook making/lifecycle (§21A: template, freedom tag, fresh-executor test, prune/retire) | **44** | 39, 74 (token length), roles/17 (gap scoring/backlog) |
 | Coding/GDScript architecture/testing craft | **40** | 27, 28 |
 | Content authoring, data schemas/IDs/validation, addon integration verdicts | **56** | 40, 48, 41, 13 |
@@ -296,6 +308,13 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 | 256×384 character atlas/memory/streaming packs (§17) | **41** | 52, 113, 20, 04 |
 | Elyra damage stages DMG0–DMG4 (robotics lock PB-D3): **31** §6A = stage definitions/thresholds/read (identity/design authority); **121** §4/§8 = production drawn/overlay/pulse counts (DMG0 base set, DMG1–DMG3 overlays, DMG4 pulse-only) | **31** (design) + **121** (production) | 67, 05, 30, 70, 96 |
 | **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, black cloth gloves with gold trim, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
+| Portrait/dialogue expression production (67 decision/counts) | **122** | 67, 16, 64 |
+| Weapon/shard layer production (70 forms, 121 layering; D24–D26 conflict flagged 123-Q1) | **123** | 70, 121, 15 |
+| Total size budget 12GB ceiling proposal (68 binding interim) | **124** | 68, 41, 29 |
+| Chapter estimation/ETA | **125** | 62, 68, 10 |
+| Art agent review protocol (PB-D14, no art-QC gate) | **126** | 31, 120, 121, 67 |
+| Sprite-sheet making Pixelorama | **127** | tools/pixelorama, 121, 120 |
+| HD-2D fit integration proof | **128** | 121, 04, 06, 43 |
 | Accessibility baseline (PB-D11): text scale, telegraph shape+colour, reduce flash/shake, touch-zone size | **roles/09** (owner) + **16** (implementation) | 29 (touch layout), 07 (telegraph rules), 83 (settings) |
 | Texture/material role duties (role 07 merged 2026-12-28) | **roles/06** | 04/54 (topic rules) |
 | Team-leading role duties (role 15 merged 2026-12-28) | **roles/14** | 39 (method), roles/16 |

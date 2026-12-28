@@ -230,7 +230,7 @@ only if asymmetric identity (scarf side, parting, damage side) stays
 on separate unmirrored layers or Neonyne verdict accepts the flip
 (04/31); crystals separate so shard side survives mirroring (70).
 
-### Step 7 — Hand-fix (maker, scripted PIL/ImageMagick; no paint editor installed)
+### Step 7 — Hand-fix (maker, scripted PIL/ImageMagick + Pixelorama 1.2.5 installed, 127)
 
 Cluster-by-cluster: silhouette breaks, face/eyes, hands, costume
 masses, selout continuity (04: 2–3 authored px on detailed Elyra,

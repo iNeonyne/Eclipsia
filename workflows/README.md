@@ -28,10 +28,10 @@
 
 ## Index
 
-Counts (2026-12-28, reconciled): **119 topics** (01–121 excl. cut
-11/36; 121 added), **16 roles** (07→06, 15→14 merged, stubs deleted),
-**27 tool files** (+ tools/README; 10 deleted, 5 added),
-**132 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
+Counts (2026-12-28, reconciled): **126 topics** (01–128 excl. cut
+11/36; 122–128 added 2026-12-28 gap audit), **16 roles** (07→06, 15→14 merged, stubs deleted),
+**28 tool files** (+ tools/README; pixelorama added),
+**139 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
 Audit record:
 [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 
@@ -156,10 +156,17 @@ Audit record:
 | 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) | Deterministic Fixed-Tick Simulation & Input Replay |
 | 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | AI 2D Sprite Cleanup & Consistency |
 | 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) | HD-2D Sprite Cast Contract |
+| 122 | [122-portrait-dialogue-expression-production.md](122-portrait-dialogue-expression-production.md) | Portrait & Dialogue Expression Production |
+| 123 | [123-weapon-shard-layer-production.md](123-weapon-shard-layer-production.md) | Weapon / Shard Layer Production |
+| 124 | [124-total-size-budget-12gb.md](124-total-size-budget-12gb.md) | Total Size Budget: 12 GB Ceiling (Allocation, Play Packs, Growth Gates) |
+| 125 | [125-chapter-estimation-eta.md](125-chapter-estimation-eta.md) | Chapter Estimation & ETA |
+| 126 | [126-art-agent-review-protocol.md](126-art-agent-review-protocol.md) | Art Agent Review Protocol |
+| 127 | [127-sprite-sheet-making-pixelorama.md](127-sprite-sheet-making-pixelorama.md) | Sprite-Sheet Making with Pixelorama |
+| 128 | [128-hd2d-fit-integration-proof.md](128-hd2d-fit-integration-proof.md) | HD-2D Fit Integration Proof (Sprite-in-Town) |
 | — | [BOUNDARIES.md](BOUNDARIES.md) | Locks PB-D1–PB-D15, tool status, ownership, header spec (single source) |
 | — | [ROUTER.md](ROUTER.md) | Task → playbooks (generated from find_playbook.py ROUTES; edit there) |
 | tools/ | [tools/README.md](tools/README.md) | Per-tool files; installed truth in BOUNDARIES Tool Status |
-| roles/ | [roles/README.md](roles/README.md) | RACI/handoffs + coverage matrix 61–121; topics own rules/numbers |
+| roles/ | [roles/README.md](roles/README.md) | RACI/handoffs + coverage matrix 61–128; topics own rules/numbers |
 | — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) | HISTORICAL; working roadmap `studio/03-ROADMAP-P0-P1.md` |
 
 ## Suggested order for Chapter 1

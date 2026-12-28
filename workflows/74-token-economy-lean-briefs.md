@@ -6,6 +6,33 @@
 
 **74 resolution:** Accessibility IN SCOPE — never list it as excluded in briefs; lean briefs still carry lock line + gate owner.
 
+## 0.1 HARD RULE — 10M-token reserve: stop everything, upload everything (Neonyne, 2026-12-28)
+
+**When 10M tokens are left, stop everything and upload everything to
+GitHub then.** This overrides continuous improvement loops, max
+parallelism, and any in-flight ticket plan; it is not a PB-D lock
+(BOUNDARIES carries only a pointer here).
+
+- **Check usage regularly:** coordinator checks remaining tokens at
+  every cycle/digest boundary and before any wide fan-out, and reports
+  the remaining figure in the digest. Never plan work that spends into
+  the 10M reserve — the reserve exists to pay for the stop, the
+  commit/push, and the final handoff itself.
+- **At the threshold (≤10M left):** stop all loops (studio cycles,
+  Playbook review/fix, tool search/install), spawn nothing new, and
+  let in-flight workers finish only what is needed to leave files in a
+  committable state — no new scope, no "one more pass".
+- **Then commit and push all to GitHub** (no force-push; redacted
+  gitleaks before push, per standing mirror rules), and report what
+  was pushed (commit hash, branch) in the final digest.
+- **Asset-scope conflict — confirm at threshold:** the standing rule
+  is *do not include/push 2D or 3D assets without Neonyne's approval*,
+  which conflicts with a literal reading of "upload **everything**".
+  At the threshold, confirm asset scope with Neonyne before including
+  any 2D/3D assets in the upload; the non-asset commit/push proceeds
+  regardless, and unapproved assets are held locally and named in the
+  final digest, never silently pushed or silently dropped.
+
 ## 0. Verdict in one page
 
 **We do not have an output problem, we have a resent-context problem.**
@@ -267,7 +294,7 @@ parallel output is spent tokens, not progress; research only to unblock
 a named ticket, prevent duplication, or on Neonyne's ask, ending in a
 change/no-change/ticket decision; report tokens per **accepted** ticket
 plus rework rounds and review-queue age (39 §19.4), never agent/model/
-page counts. 10M-token reserve unchanged. Gates VB1–VB5 NOT RUN. Lean briefs still
+page counts. 10M-token reserve hard rule (§0.1) unchanged. Gates VB1–VB5 NOT RUN. Lean briefs still
 carry touch map + playable-by (`studio/07-BEHAVIOUR-TOUCH-MAP.md`) —
 cutting them is false economy (rework/escapes, §9).
 
