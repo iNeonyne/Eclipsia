@@ -1,8 +1,8 @@
 # 63 — Character Arcs & Antagonist Design: Earning Change in Playable Scenes
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
 
 **63 resolution — Corvin decision (canon-consistent):** **Corvin LIVES.** Defeated Ch.9, not killed; enhancements burn out, Selene strips office, confined to guarded waystation service, absent from epilogue table (canon §14.2 + §25.5, superseding older killed text). Setup/payoff rows → canon §36.5, governance/epilogue staging → [65](65-branching-consequence-endings.md); this file owns arc sheets/quotas only.
 
@@ -342,7 +342,7 @@ Quotas are floors for *staged* scenes, not line counts; a quota met by dialogue-
 
 ## 15. Reference verdicts — take / adapt / reject
 
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 16. Agent workflow
 
@@ -355,7 +355,7 @@ Quotas are floors for *staged* scenes, not line counts; a quota met by dialogue-
 ---
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** at writing (no chapter content has been through this system). Independent QC only; makers never self-QC. A gate passes on staged/played evidence, never on outline intent.
 
@@ -405,4 +405,4 @@ For Neonyne / continuity / writers through the canon path; none filled silently 
 ## 20. Sources (researched 2026-12-27, own-wording synthesis)
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 20.1 Arc theory; 20.2 Antagonist / boss dramaturgy; 20.3 Reference games; 20.4 Death and grief in games; 20.5 Setup and payoff.
-- Sources: 20 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 20 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

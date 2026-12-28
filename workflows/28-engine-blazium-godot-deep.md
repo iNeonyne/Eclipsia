@@ -1,8 +1,8 @@
 # 28 — Engine Deep Dive: Blazium / Godot for HD-2D Mobile
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Verdict in one page; 1. What Blazium is, and the fork risk; 2. Engine architecture agents must internalise; 3. Rendering: the three renderers and the decision; 4. Movement and physics; 5. Navigation; 6. Animation — 2D sprite cast; 7. Instancing, LOD, culling; 8. Streaming and loading; 9. Language: GDScript vs C# vs GDExtension; 10. Android export pipeline; 11. Mobile budgets, profiling, display, thermal; 12. Agent workflow: headless CLI, Autowork, MCP off; 13. glTF asset contract: Blender → Blazium [Sourced] (see 01–05); 14. Pinning, upgrade, fallback; 15. Pitfalls checklist + proof gates; 16. Sources.
 

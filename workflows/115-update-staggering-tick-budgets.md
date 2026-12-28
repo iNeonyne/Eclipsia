@@ -1,8 +1,8 @@
 # 115 — Update Staggering & Tick Budgets
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = 115 maker; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = 115 maker; unblock = body evidence.
 
 ## 0. Verdict
 [Proposal] Nothing ambient updates every frame by default.

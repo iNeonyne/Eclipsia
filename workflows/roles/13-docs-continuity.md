@@ -1,11 +1,11 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Story/design truth = `../../story/gdd-canon.md`;
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Story/design truth = `../../story/gdd-canon.md`;
 roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
 mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
 This role keeps those authorities *findable, current, and non-contradictory*.

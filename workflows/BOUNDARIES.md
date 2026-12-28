@@ -70,10 +70,15 @@ header, not part of it):
 ```md
 # <NN> — <Title>
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: <owner/owns phrase; tool files also carry Status (verified …) here>. Precedence: `<relative>/studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = <owner>; unblock = named evidence in body. (Line 3 only if the file has gates.)
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: <owner/owns phrase; tool files also carry Status (verified …) here>. Precedence: `<relative>/studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = <owner>; unblock = body evidence. (Line 3 only if the file has gates.)
 ```
+
+Token-economy compression 2026-12-28 (cycle 11): line 1 is a pointer +
+highest-risk discriminators only — full lock text lives above in this
+file; the precedence gloss "exact pointer, variants are defects" is
+stated here once, not repeated per file (pointer itself stays exact).
 
 This is the **single** header spec — other files point here, never
 restate a variant. Owner info must not be lost in the shrink (roles

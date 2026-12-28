@@ -1,8 +1,8 @@
 # 47 — Ambient NPC / Town Life + Companion Follower
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 47 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter: a town that is alive when nobody is watching it perform
@@ -663,7 +663,7 @@ a gate.
 8. Independent code/technical QC (§16) — maker never self-QCs code; art/look = user verdict, no art-QC gate (PB-D14).
 
 ## 16. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = 47 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 47 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Report each gate with exactly one verdict; NOT RUN is honest, never
 implied PASS. Independent QC for code/technical proof only;

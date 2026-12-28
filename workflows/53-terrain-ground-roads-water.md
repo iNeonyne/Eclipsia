@@ -1,8 +1,8 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Verdict in one page; 1. Scope, inputs, canon constraints; 2. Reference games — take / adapt / reject; 3. Terrain technology options — decision with alternatives rejected; 4. Ground design system — macro / medium / micro; 5. Elevation, cliffs, terraces, stairs-as-terrain; 6. Roads and paths — organic, terrain-integrated; 7. Ground materials and transitions (pixel-texture compatible); 8. Object–ground contact; 9. Water — rivers, ford, ponds (Ch1 scope); 10. Collision and navigation on ground; 11. Chunking, streaming interface, mobile cost of ground; 12. Production workflow — Blender → Blazium; 13. Briarford ground plan — application; 14. QC gates — PASS / FAIL / NOT RUN; 15. Checklists and anti-patterns; 16. Open decisions; 17. Sources; 18. Landform grammar, erosion, slope/aspect (2026-12-28).
 
@@ -784,7 +784,7 @@ interior dressing fourth. Never cut: macro relief, road integration, contact tre
 ---
 
 ## 14. QC gates — PASS / FAIL / NOT RUN
-**Gates status (2026-12-28):** owner = 53 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 53 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** at time of writing. A gate passes only on evidence named in its row; internal captures are real Blazium- renderer captures
 [Canon process], never mock/PIL substitutes.

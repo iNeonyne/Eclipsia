@@ -1,8 +1,8 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28).
 

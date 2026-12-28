@@ -1,8 +1,8 @@
 # 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Pointers (duplication trim); 1. What "balanced" means for Eclipsia; 2. The coherence map — ten balance types; 3. Reference games — take / adapt / reject; 4. Principles (the short list every ticket is judged against); 5. Combat/build balance across options; 6. Progression, pacing, and reward balance; 7. Math methods; 8. Data governance — one source of truth for agents; 9. Simulation and sensitivity analysis; 10. Telemetry, playtest metrics, and interpretation traps; 11. Tuning workflow (per change); 12. Balance patches, versioning, and trust; 13. Checklists; 14. QC gates; 15. Anti-patterns and open decisions; 16. Sources (accessed 2026-12-27).
 
@@ -1002,7 +1002,7 @@ invalidates every TTK until re-checked) or `07`/`25` timing change
 
 
 ## 14. QC gates
-**Gates status (2026-12-28):** owner = 48 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 48 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Verdicts only **PASS / FAIL / NOT RUN / BLOCKED**, with build, device,
 preset/assist state, band, and n as evidence. Maker never self-QCs;

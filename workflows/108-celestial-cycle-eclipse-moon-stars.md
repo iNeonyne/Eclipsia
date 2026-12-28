@@ -1,8 +1,8 @@
 # 108 — Celestial Cycle: Eclipse, Moon & Stars
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = 108 maker; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = 108 maker; unblock = body evidence.
 
 ## 0. Verdict
 [Proposal] The sky is Eclipsia's clock and omen, authored by

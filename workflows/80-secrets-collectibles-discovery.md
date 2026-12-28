@@ -1,8 +1,8 @@
 # 80 — Secrets, Collectibles & Discovery Rewards
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this topic's rules/numbers (BOUNDARIES row); siblings summarise + link. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: this topic's rules/numbers (BOUNDARIES row); siblings summarise + link. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **80 resolution:** Secrets readable without colour alone; white/purple/red language only; accessibility IN SCOPE.
 
@@ -133,7 +133,7 @@ Validation:
 - Permanently missable set pieces with a completion reward that players cannot reasonably recover.
 
 ## 9. Gates (all NOT RUN)
-**Gates status (2026-12-28):** owner = 80 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 80 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - **SC1 Taxonomy:** every discovery has one type, purpose and owning system.
 - **SC2 Signal fairness:** representative secrets show far/near/immediate clues and are discoverable at phone gameplay zoom.

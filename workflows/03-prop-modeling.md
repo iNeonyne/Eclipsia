@@ -1,8 +1,8 @@
 # 03 — Prop Modelling Craft & Reuse Library System (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems); 10. Production workflow (single prop / assembly); 11. Production cost tiers & Chapter 1 prop bill (counted proposal); 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 13. Anti-patterns (instant review flags).
 

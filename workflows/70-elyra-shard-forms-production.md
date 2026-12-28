@@ -1,8 +1,8 @@
 # 70 — Elyra Shard Forms Production (12-Shard Presentation System)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/08; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/08; unblock = body evidence.
 
 **70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
 
@@ -42,7 +42,7 @@ Research method `[Sourced, 44]`: owner Playbooks read first (07, 15, 25, 31, 48,
 ## 3. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 3.1 Alabaster Dawn / CrossCode (Radical Fish) — the switch-flow benchmark; 3.2 Hades (Supergiant) — the iso-identity benchmark; 3.3 Devil May Cry 5 (Capcom) — the complexity ceiling (failure reading); 3.4 Final Fantasy XV — Armiger (Square Enix) — the floating-arsenal ultimate; 3.5 NieR: Automata (PlatinumGames) — floating weapons, honest gap; 3.6 Kingdom Hearts III — Formchange (Square Enix) — transformation staging.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 4. The 12-shard accounting system (the count never lies)
 
@@ -288,7 +288,7 @@ Cancel/commit: before the flash, dash cancels the switch (no cooldown penalty im
 The 350–500 ms cost/enhance beat stands — research's longer 900–1,200 ms staging is rejected as cutscene creep; first enhanced strike may begin during the beat.
 
 ### 10A.4 Gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/04 + roles/08; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/08; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Proof |
 |---|---|
@@ -447,7 +447,7 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 - Quoting this file's `[Proposal]` numbers as proven, or owners' numbers from here instead of from 07/15/25/48/49.
 
 ## 17. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/04 + roles/08; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/08; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent QC decides final status; makers never self-QC `[Canon master ruling]`. Internal real-Blazium-renderer capture is mandatory for visual work; screenshots go to Neonyne only on ask. Until a gate runs with evidence in the ticket, its status is **NOT RUN** — not "basically done".
 
@@ -497,4 +497,4 @@ Per release of this system: SH1–SH10 evidence or explicit NOT RUN list in the 
 
 ## 20. Sources (accessed 2026-12-27; URLs verbatim from search results)
 
-- Sources: 6 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 6 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

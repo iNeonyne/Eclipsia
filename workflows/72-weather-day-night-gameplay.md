@@ -1,8 +1,8 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/03 + roles/04; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/03 + roles/04; unblock = body evidence.
 
 **72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
 
@@ -49,7 +49,7 @@ Seasons as a calendar system; temperature/survival meters; farming or crop weath
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Breath of the Wild — weather as traversal + NPC stimulus `[Sourced §19]`; 2.2 Genshin Impact — mobile proof that time/weather can be light `[Sourced §19]`; 2.3 Stardew Valley — forecast + schedule variants, day granularity `[Sourced §19]`; 2.4 Elden Ring — rest-point time control + night content `[Sourced §19]`; 2.5 Cross-cutting lessons `[Proposal synthesis]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Decision options for Neonyne — with costs
 
@@ -362,7 +362,7 @@ Build in this order; stop at the tier Neonyne's §3 decision funds. Tiers 0–1 
 9. Only the couplings Neonyne picks from §8, each with forecast/ legibility, balance note, worst-state capture, plain-words in-game explanation. Rest choices (§9.3) only if a coupling needs night access.
 
 ## 15. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/03 + roles/04; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/04; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent code QC (58): maker never self-QCs code; no independent art-QC gate (Neonyne look verdict decides art); visual evidence uses real Blazium-renderer captures at gameplay zoom, phone aspect (15 §13, 24 G4). Verdicts: PASS / FAIL / BLOCKED / **NOT RUN** (current).
 
@@ -440,4 +440,4 @@ No gate may be marked PASS from editor view, mock, or concept capture `[Canon pr
 ## 19. Sources
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 19.1 Reference games; 19.2 Engine (Godot docs — Blazium 0.9.149 behaviour `[Verify]`); 19.3 Internal cross-references.
-- Sources: 14 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

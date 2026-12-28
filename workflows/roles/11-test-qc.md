@@ -1,12 +1,12 @@
 # 11 — TEST / QC Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
 open-world compact continent, Chapter 1 / western region first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
 (canon §35, adopted by Neonyne 2026-12-27). Story/design truth:
 `../../story/gdd-canon.md`. Roadmap/acceptance:
 `../../studio/03-ROADMAP-P0-P1.md`.

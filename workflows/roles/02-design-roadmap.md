@@ -1,7 +1,7 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 Workflow reference for the agent(s) who design the game and shape its
 roadmap. Research synthesis of big-studio design practice, scaled to
@@ -10,7 +10,7 @@ current workflow-library brief, Blazium/Godot 0.9.149 + GDScript, Blender
 modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
 AI agents.
 
-**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
 
 Related files: `01-coordinator-producer.md` (delivery partner),
 `../09-game-design-studio-process.md` (GDD/preproduction depth),

@@ -1,8 +1,8 @@
 # 50 — Isometric Game Design
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 50 — Isometric Game Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 50 — Isometric Game Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 1. The one-sentence contract; 2. Terminology correction — read before touching any camera; 3. History in one page — why iso keeps returning; 4. Reference teardown — adopt / adapt / reject; 5. Camera contract — lock before asset production; 6. Movement, aim, and the depth ambiguity; 7. Level grammar for a locked iso camera; 8. Arenas and encounter space; 9. Telegraphs, AoE, projectiles, feedback; 10. Mobile iso: scale, thumbs, value, texels; 11. Pitfalls catalogue; 12. Briarford reference application; 13. QC gates and playtest metrics; 14. Decisions (recorded / open); Sources.
 
@@ -858,7 +858,7 @@ readability — pair with captures + tasks.
 | Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
-**Gates status (2026-12-28):** owner = 50 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 50 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 - **ISO-1 Camera contract:** pitch −35.264°/yaw 45°/ortho ~9 m verified in scene; same scene/size/
   encounter on phone, verdict recorded; contract fields (§5) written in
   ticket; reference captures at 16:9 / 19.5:9 / 20:9 / 21:9, cutout both

@@ -1,8 +1,8 @@
 # 66 — Narrative Systems Integration: Flags, Order Protection, Reachability
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/11 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/11 + roles/13; unblock = body evidence.
 
 **66 resolution:** Setup/payoff rows live in canon §36.5, governance in [65](65-branching-consequence-endings.md) §5, epilogue staging in 65 §§8/9; §6.3 sanctuary cleansing ledger is state data only, not the payoff ledger. Corvin lives (canon §14.2/§25.5/§36.1) — flags must encode alive/waystation, never dead. Canon §36.4/§36.6 state law governs where this file's earlier audit wording differs.
 
@@ -332,7 +332,7 @@ The integrator is the only role that wires narrative into the scene (40 composit
 - [ ] Play the abuse paths, not the golden path first: early, skip, abandon, die, travel, reload, retire. [ ] Read surfaces against witness rule with fresh eyes (V15). [ ] Verify gate report claims against artefacts, not summaries.
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = roles/04 + roles/11 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/11 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** as of this Playbook (wiring existence is §2's audit claim; no validator or walk harness proof is evidenced here). NOT RUN is first-class, never omitted (56/58).
 
@@ -380,4 +380,4 @@ Each decided via ticket + recorded in matrix/registry, not filled by drift. Cano
 
 ## 20. Sources (researched 2026-12-27, own-wording synthesis)
 
-- Sources: 19 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 19 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

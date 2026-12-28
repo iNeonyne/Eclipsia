@@ -1,8 +1,8 @@
 # 61 — Enemy & Creature Roster Design
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/05; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/05; unblock = body evidence.
 
 **61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
 
@@ -65,7 +65,7 @@ Summarised once, owned elsewhere; if any line here disagrees with canon or the o
 ## 2. Reference games — adopt / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades (Supergiant) — adopt the regional alphabet, reject the reskin debt; 2.2 CrossCode / Alabaster Dawn (Radical Fish) — adopt job-vs-form, reject mandatory counte…; 2.3 Death's Door (Acid Nerve) — adopt the miniature-exam introduction; 2.4 Children of Morta (Dead Mage) — adopt family/region identity, reject procedural diluti…; 2.5 Hollow Knight (Team Cherry) — adopt reserved colour, reject count envy; 2.6 Diablo (Blizzard) — reject the affix-and-grind model.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Principles
 
@@ -472,7 +472,7 @@ A roster entry fails validation when: job or tier missing; telegraph shape outsi
 Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdicts by [58](58-qc-quality-control.md). Metrics without a recorded build, device, and method are `[Unknown]`, not `[Observed]`.
 
 ## 12. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/04 + roles/05; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/05; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 `[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2, device NOT RUN).
 
@@ -570,4 +570,4 @@ No open decision here blocks starting the Remnant Soldier family sprite template
 
 ## 16. Sources (accessed 2026-12-27; URLs copied verbatim)
 
-- Sources: 23 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 23 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

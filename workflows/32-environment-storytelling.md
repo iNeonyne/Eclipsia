@@ -1,8 +1,8 @@
 # 32 — Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: environment storytelling props/ruin/lived-in detail. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: environment storytelling props/ruin/lived-in detail. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 1. Purpose; 2. Principles; 3. Prop system; 4. Ruin and decay language; 5. Lived-in detail; 6. Lore delivery tiers; 7. Briarford / West application; 8. Anti-clutter and mobile readability budget; 9. Step workflow (per location); 10. Checklists and QC gates; 11. Anti-patterns and open decisions; 12. Sources; 13. Worldbuilding + asset placement deep dive (2026-12-27); 14. Story → game prop (2026-12-28).
 

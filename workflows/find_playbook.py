@@ -1015,7 +1015,7 @@ def render_router(existing=""):
      "skim **ALSO**, name them + role(s) in the ticket/brief, turn checklists",
      "into ticket items. Faster: `python3 workflows/find_playbook.py \"<task>\"`",
      "Search inside playbooks: `python3 workflows/find_playbook.py --grep \"<term>\"`\n",
-     "**Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.**\n",
+     "**Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order).**\n",
      "**Locked decisions + tool status: `BOUNDARIES.md` (single source,",
      "2026-12-28). Fences: excluded topics (localization, marketing,",
      "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",

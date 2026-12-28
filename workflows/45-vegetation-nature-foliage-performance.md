@@ -1,8 +1,8 @@
 # 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 Researched 2026-12-27. Locks = BOUNDARIES PB-D1–PB-D15 (header); Chapter 1 (Briarford/West) first, vertical slice next.
 
@@ -495,7 +495,7 @@ Assert per vegetation asset/chunk: tris ≤ class budget; materials = shared `ma
 - Editor/desktop FPS quoted as vegetation proof; maker self-QC; candidate called final without independent QC + device capture.
 
 ## 15. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = 45 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 45 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/profile/log attached); **FAIL** = checked, does not meet rule, ticket stays open; **NOT RUN** = not yet checked (honest default, never implied pass); **BLOCKED** = cannot check, blocker named (device, build, decision). No independent art-QC gate (PB-D14): maker conformance + proof captures, **user look verdict** decides art; independent checker re-runs code/technical proof only (validator/profile/counts). Makers never self-QC code `[Canon]`.
 

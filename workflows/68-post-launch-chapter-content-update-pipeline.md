@@ -1,8 +1,8 @@
 # 68 — Post-Launch Chapter Content Update Pipeline
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Post-launch chapter/content-update pipeline and save compatibility across chapters. 35 owns Play steps, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/01 + roles/12; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Post-launch chapter/content-update pipeline and save compatibility across chapters. 35 owns Play steps, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/01 + roles/12; unblock = body evidence.
 
 **68 resolution:** Accessibility IN SCOPE for every chapter update (regression includes it); no release/APK/push without explicit Neonyne approval; save-compat gates are measurable (golden saves) and owned below.
 
@@ -36,7 +36,7 @@
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades II major updates (Supergiant) — TAKE the save promise; 2.2 Life is Strange episodic chapters — TAKE carry-over, REJECT entitlement splitting; 2.3 Another Eden chapter updates (mobile RPG) — ADAPT catch-up, REJECT the machinery; 2.4 Sky: Children of the Light seasons — REJECT as a model, keep one warning.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Content packaging options
 
@@ -297,7 +297,7 @@ Rules `[Proposal]`: versionCode strictly increases, never reused, one code per A
 35 owns release wording, 27 support/playtest wording (topic 36 cut); `[Proposal]` obligations: halt/hotfix announced promptly with version numbers, who is affected, save safety statement ("your save is safe / do not delete the app" as applicable — uninstall deletes local saves; never advise reinstall as a first resort for a save bug), and next update timing. Silent replacement of a build destroys repro trust (35/27). ---
 
 ## 11. Release cadence gates
-**Gates status (2026-12-28):** owner = roles/01 + roles/12; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/01 + roles/12; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 10 owns roadmap/milestones; 35 owns Play steps. `[Proposal]` Chapter release = milestone with state + evidence + decision (10 §1), passing these gates in order. No gate is waived by schedule pressure; a failed gate moves the chapter, not the bar.
 
@@ -345,7 +345,7 @@ Cadence rules `[Proposal]`:
 20. **No chapter-skip, no expiry, no entitlement** (§2/§7): promises not made cannot be broken; features not built cannot strand saves. ---
 
 ## 13. QC gates (PASS / FAIL / NOT RUN / BLOCKED)
-**Gates status (2026-12-28):** owner = roles/01 + roles/12; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/01 + roles/12; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 58 verdict rules: frozen subject, pre-written criteria, maker ≠ checker, PASS bounded with NOT RUN listed. `[Proposal]` Chapter release gate table — every row reported, silence is not a verdict:
 
@@ -396,7 +396,7 @@ For Neonyne / coordinator; defaults above are `[Proposal]` until decided. None b
 
 ## 16. Sources (accessed 2026-12-27; verbatim URLs)
 
-- Sources: 16 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 16 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 17. Checklist — per chapter release (copy-ready)
 

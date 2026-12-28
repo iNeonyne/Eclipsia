@@ -1,7 +1,7 @@
 # 10 — Audio Role: Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
 town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
@@ -14,7 +14,7 @@ world — §11.3), **text dialogue, no voice acting** (L).
 **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
 starting point, **(T)** to-tune placeholder. Never present (S)/(T)
 as locked canon.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Core loop:
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Core loop:
 Inspect → Research → Design → Prototype → Implement → Test →
 Capture → Review → Improve. **Listening/device verdicts need
 Neonyne's explicit go (L)** — the role prepares evidence, it does

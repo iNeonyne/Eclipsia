@@ -1,8 +1,8 @@
 # 49 — Skills & Skill Trees (Active Verbs, Builds, Respec)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 49 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. Pointers (duplication trim)
@@ -508,7 +508,7 @@ before authoring 78 positions, without granting them in Ch1. Full tree is
 Chapter 2+ production, sized after slice verdict.
 
 ## 15. Testing and QC gates
-**Gates status (2026-12-28):** owner = 49 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 49 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Record PASS / FAIL / NOT RUN / BLOCKED honestly; makers never self-QC
 substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):

@@ -1,7 +1,7 @@
 # Tool Playbook — Blazium Engine 0.9.149 (tool-operation reference)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blazium Engine 0.9.149 (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blazium 0.9.149 + export templates 0.9.149.release. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Blazium Engine 0.9.149 (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blazium 0.9.149 + export templates 0.9.149.release. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ## 1. Version / path / licence
 

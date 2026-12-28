@@ -1,8 +1,8 @@
 # 30 — Art Direction Bible: Pillars, HD-2D Style Lock, Palette
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 1. Purpose — what this bible is for, and what it is not; 2. Pillars; 3. The style lock — HD-2D: detailed 2D cast in pixel-texture 3D…; 4. Palette; 5. Materials; 6. Light; 7. Shape, scale and camera relationship; 8. Reference board governance; 8A. Concept art production — from brief to buildable sheet; 8B. Concept art for HD-2D sprites — the buildable sheet; 9. Consistency across assets; 10. Review process; 11. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 12. Anti-patterns; 13. Open decisions (need Neonyne verdict or a proving capture); 14. Sources.
 

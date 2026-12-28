@@ -1,12 +1,12 @@
 # 18 — BALANCE DESIGNER Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
 Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
 
 **Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
 add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,

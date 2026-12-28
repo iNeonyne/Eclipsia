@@ -1,7 +1,7 @@
 # LibreSprite — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: LibreSprite. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Unfaker (allowed) + Pillow/ImageMagick + spritepacker (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: LibreSprite. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Unfaker (allowed) + Pillow/ImageMagick + spritepacker (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ~~> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 > Historical only: LibreSprite is NOT installed. Current sprite route: Unfaker + Pillow/ImageMagick + spritepacker (installed); Aseprite NOT installed (paid).
@@ -32,7 +32,7 @@
 
 ## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
+> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
 AppImage recipe (workspace TMPDIR/HOME mandatory; `/tmp` is 512 MB):
 
 ```text

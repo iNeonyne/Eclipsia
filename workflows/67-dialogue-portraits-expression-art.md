@@ -1,8 +1,8 @@
 # 67 — Dialogue Portraits & Expression Art (2D portraits LOCKED)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
@@ -31,7 +31,7 @@ Portraits do **not** fix: weak writing (voice collapse is `13`'s cover-the-names
 ## 3. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 3.1 Hades (Supergiant) — painted busts over a live iso world → option C; 3.2 CrossCode (Radical Fish) — pixel portraits, text-only → option B; 3.3 Stardew Valley — counted pixel expression sets → option B, cost model; 3.4 Death's Door / Octopath — none/nameplate, and its failure mode → options A/E; 3.5 Fire Emblem: Three Houses — 2D portrait beside 3D model → warning for B/C/D.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 4. Route decision (record)
 
@@ -99,7 +99,7 @@ Installed: Python+Pillow, ImageMagick, Unfaker (allowed), Blazium import, ripgre
 3. Base lock, then expression layers (section 6.3); export flattened PNG per frame from layered source (Pillow/ImageMagick scripted export); PNGs generated, never hand-edited after export.
 
 ### 7.2 Parade + gate
-**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 67 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 - Cast parade sheet (neutral + expression grid, greyscale + black-fill) updated in same change as any character.
 - Maker conformance check, then Neonyne look verdict; no independent art-QC gate. Capture in dialogue UI at phone size (section 13) before mass production.
 
@@ -159,12 +159,12 @@ Chapter 1 must not wait for portraits. Minimal scope, in order:
 6. **Never in Chapter 1:** painted busts, outfit/seasonal variants, animated mouths/blinks (unless proof demands), crowd portraits, hero-only portraits, D-live SubViewport, portrait-dependent story beats (a reveal that only works if a face is shown).
 
 ## 12. Identity gate note [Canon]
-**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 67 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo + ear units, purple scarf, black cloak/light armour, blue glowing chest core where crop shows it — and any bust that drifts her (missing blue core glow where crop shows chest, hood up by default, missing halo, generic anime face) fails regardless of craft.
 
 ## 13. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 67 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 PASS requires evidence (capture/parade/device result) attached to the ticket; maker confidence is not evidence (`58` owns verdict system; this table is the portrait slice).
 
@@ -216,4 +216,4 @@ Anti-patterns (review flags):
 
 ## 16. Sources (verbatim URLs; internal files by number)
 
-- Sources: 14 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

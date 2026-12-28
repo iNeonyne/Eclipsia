@@ -1,7 +1,7 @@
 # ripgrep + Node + Python — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: ripgrep + Node + Python. Status (verified 2026-12-28): INSTALLED. ripgrep 14.1.0 (`/usr/bin/rg`), Node v24.22.1 (`/usr/bin/node`), Python 3.12.3 (`/usr/bin/python3`, Pillow 10.2.0). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: ripgrep + Node + Python. Status (verified 2026-12-28): INSTALLED. ripgrep 14.1.0 (`/usr/bin/rg`), Node v24.22.1 (`/usr/bin/node`), Python 3.12.3 (`/usr/bin/python3`, Pillow 10.2.0). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ## Verified commands (2026-12-28)
 

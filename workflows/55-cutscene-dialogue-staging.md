@@ -1,8 +1,8 @@
 # 55 — Cutscene & Dialogue Staging (in-engine cinematics)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 55 — Cutscene & Dialogue Staging (in-engine cinematics). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 55 — Cutscene & Dialogue Staging (in-engine cinematics). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 55 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
@@ -642,10 +642,10 @@ or a demotion candidate. Track actual agent-hours per tier in
 tickets; replace this table with measured costs after Ch.1.
 
 ## 17. QC gates and soft-lock matrix (all NOT RUN until recorded)
-**Gates status (2026-12-28):** owner = 55 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 55 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 ### 17.1 Gates
-**Gates status (2026-12-28):** owner = 55 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 55 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 | Gate | Pass condition | Status |
 |---|---|---|
 | G1 Tier discipline | Every Ch.1 sequence tiered; T3/T4 count within §3 budget | NOT RUN |

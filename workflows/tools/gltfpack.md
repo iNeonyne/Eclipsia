@@ -1,7 +1,7 @@
 # gltfpack — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: gltfpack. Status (verified 2026-12-28): INSTALLED. gltfpack 1.3. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: gltfpack. Status (verified 2026-12-28): INSTALLED. gltfpack 1.3. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 - **gltfpack 1.3** (meshoptimizer, zeux), `~/workspace/tools/bin/gltfpack`

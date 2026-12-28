@@ -1,8 +1,8 @@
 # 85 — Traversal & Movement Verbs
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns movement verb set/gating/readability (60 controller, 06 layout, 21 macro gating). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = 85 maker; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: this file owns movement verb set/gating/readability (60 controller, 06 layout, 21 macro gating). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = 85 maker; unblock = body evidence.
 
 ## 0. Verdict
 [Proposal] Small verb set, authored places: walk/run at 4.5 m/s (200 ms input buffer), dash [Canon],

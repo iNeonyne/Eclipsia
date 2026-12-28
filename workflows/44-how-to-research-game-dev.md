@@ -1,8 +1,8 @@
 # 44 — How to Research Game Dev (in depth)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 44 — How to Research Game Dev (in depth). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 44 — How to Research Game Dev (in depth). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Lean format + one-paragraph version; 1. Frame the question before searching; 2. Source hierarchy — by question, not prestige; 3. Certainty grading; 4. Triangulation; 5. Game-dev research methods; 6. Numbers and benchmark validity; 7. Replication and prototyping as research; 8. Licence and legal research; 9. Leaks and rumours; 10. Systematic search; 11. Fallacies — Eclipsia field guide; 12. Agent research workflow; Track: <letter + name>; 13. Citation grounding and verification; 14. Stopping rules and timeboxing; 15. Prompt injection and untrusted content; 16. Storing research: playbooks that stay true; 17. Decision records; 18. Minimum research packet (major feature / playbook); 19. One-page protocol (copy into every research ticket); 20. Anti-patterns (ban list); 21. Worked micro-example (how this playbook was made); 21A. Playbook making — deep dive (added 2026-12-28); 22. Sources.
 
@@ -1080,7 +1080,7 @@ A Playbook nobody has executed is candidate, however fluent.
   becomes a tombstone/redirect excluded from finder results —
 
 ### 21A.7 Gates PM1–PM5 (all NOT RUN)
-**Gates status (2026-12-28):** owner = 44 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 44 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - **PM1 Routing:** 10 sample task phrases route to the right
   Playbook read-first; zero-result terms logged as aliases/gaps.

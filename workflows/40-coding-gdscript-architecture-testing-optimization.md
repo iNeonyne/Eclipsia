@@ -1,8 +1,8 @@
 # 40 — Coding: GDScript, Godot Architecture, Testing, Code Optimization
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Current state (2026-12-27 snapshot — HISTORICAL, re-verify before…; 1. Executive coding rules; 2. GDScript craft; 3. Language boundaries; 4. Godot architecture; 5. Testing strategy; 6. Headless checks and local-first CI; 7. Code optimization (CPU/script only; art/asset budgets in 04/08/22); 8. Checklists; 9. Open verifications before freeze; 10. Sources.
 

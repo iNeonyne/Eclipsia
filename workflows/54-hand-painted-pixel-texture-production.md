@@ -1,8 +1,8 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Verdict in one page; 1. Decision question and research method; 2. Reference games — take / adapt / reject; 3. Before painting: inputs, form check, texture plan; 4. UV layout for painting; 5. The making workflow, end to end; 6. Palette discipline while painting; 7. Pixel-cluster craft at locked density; 8. Bakes: AO and curvature as painting masks (PAWS Bakery); 9. Painting the stack: wear, grime, story; 10. Tiling vs trim vs unique — production decision; 11. Normal and emissive authoring for day/night; 12. Trim sheets and atlas sharing for the town kit; 13. Consistency system across the whole kit; 14. Phone-zoom proof; 15. House worked-example plan (next job); 16. File naming, versioning, interface to 41; 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 18. Sprite cast vs town prop differences (summary only); 19. Anti-patterns and open decisions; 20. Sources (verbatim URLs only); 21. Checklists (copy into tickets).
 
@@ -666,7 +666,7 @@ tiling, gltfpack only `-noq -kn -km`, no Draco/meshopt/quant/KTX2 `[Proposal via
 contribute by sharing sheets/materials (§12) and not inventing per-asset textures; budget tables live in 41/52.
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = 54 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 54 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 Independent QC for proof claims; makers never self-QC `[Canon process]`. Neonyne look/identity verdict remains
 Neonyne's gate.
 

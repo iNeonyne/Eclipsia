@@ -1,8 +1,8 @@
 # 73 — Corruption System: Design, Production, and Chapter 1 Scope
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/04 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/04 + roles/13; unblock = body evidence.
 
 **73 resolution:** Purple = corruption (+Elyra scarf) only; danger/telegraphs **RED**, white = Elyra/sanctuary; fallen white banners read by damage/absence. Accessibility IN SCOPE (non-colour stage reads mandatory).
 
@@ -21,7 +21,7 @@
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hollow Knight — the Infection `[Sourced]`; 2.2 Terraria — the Corruption `[Sourced]` (the failure/dissenting case); 2.3 Tears of the Kingdom — Gloom (and Breath of the Wild — Malice) `[Sourced]`; 2.4 Genshin Impact — the Withering `[Sourced]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. The unified stage ladder
 
@@ -384,7 +384,7 @@ Detection test in brackets; any one blocks "final" status.
 18. **Ancient/corrupted blur.** Ruin using both grammars without a brief ruling. [32 brief check]
 
 ## 14. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/02 + roles/04 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/04 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent QC decides final status; makers never self-QC (58). Real Blazium-renderer captures, internal unless Neonyne asks. Editor/desktop numbers are not device proof (08/29).
 
@@ -451,4 +451,4 @@ Decisions for studio/Neonyne (proposals above stand until ruled otherwise); unkn
 
 ## 17. Sources
 
-- Sources: 9 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 9 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

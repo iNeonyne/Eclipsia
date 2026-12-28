@@ -1,8 +1,8 @@
 # 121 — HD-2D Sprite Cast Contract
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: sprite cast production contract — anchoring, directions, state sets, damage variants, shard layering, sorting, atlas/overdraw, NPC/enemy spec, validator. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = 121 maker; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: sprite cast production contract — anchoring, directions, state sets, damage variants, shard layering, sorting, atlas/overdraw, NPC/enemy spec, validator. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = 121 maker; unblock = body evidence.
 
 ## 0. Verdict
 One contract every cast sprite is produced and validated against,

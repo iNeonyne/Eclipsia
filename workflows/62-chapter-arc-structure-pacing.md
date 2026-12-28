@@ -1,8 +1,8 @@
 # 62 — Chapter & Arc Structure: Pacing, Hooks, Load Balance
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Chapter/arc structure, hooks, per-chapter load balance, recap/re-entry shape. 13 owns words, 59 owns reveal truth. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Chapter/arc structure, hooks, per-chapter load balance, recap/re-entry shape. 13 owns words, 59 owns reveal truth. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
 
 **62 resolution:** Setup/payoff rows → canon §36.5, governance + epilogue staging → [65](65-branching-consequence-endings.md); this file keeps chapter shape/pacing only and points there. Corvin lives (canon §14.2/§25.5/§36.1) — see 63/65.
 
@@ -193,7 +193,7 @@ A returning player has lost **context, not skill** `[Sourced, re-entry design su
 
 ## 14. Reference verdicts: take / adapt / reject
 
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 15. Eclipsia application: 12-chapter load table (proposal)
 
@@ -312,7 +312,7 @@ Workflow `[Proposal]`: brief → load/hook audit against neighbours (never audit
 - [ ] Ch.9 relief adopted or split decided; Thalor inversion briefed
 
 ## 20. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** until the relevant chapter exists in game and is playtested; no gate passes on documents alone where it says in-game. Makers never self-QC.
 
@@ -354,4 +354,4 @@ Re-score §15 under canon §36 scheduling (owner roles/02+13) · Thalor inversio
 
 ## 23. Sources(researched 2026-12-27, own-wording synthesis)
 
-- Sources: 29 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 29 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

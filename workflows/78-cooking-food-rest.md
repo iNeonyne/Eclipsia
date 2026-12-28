@@ -1,8 +1,8 @@
 # 78 — Cooking, Food & Rest (Elyra learns to enjoy eating)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Cooking/food/rest: Ch1 cooking at Second Bowl + sanctuary hearths, meal buffs only, 7 recipes, sanctuary-only rest heal. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Cooking/food/rest: Ch1 cooking at Second Bowl + sanctuary hearths, meal buffs only, 7 recipes, sanctuary-only rest heal. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **78 resolution (71 vs 78):** **Ch1 cooking single truth (71 = 78): cooking exists in Ch1 at exactly two hearths — the Second Bowl hearth and the sanctuary hearth; 7 recipes (Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's plant broth, 1 secret recipe); meals give buffs only, never heal; rest heals at sanctuary only (plus limited draughts, PB-D9). No field cooking, no inn/home/campfire heal.** Healing = sanctuary rest + limited draughts (71 owns draught item/cap); meals never heal and never gate main-path healing. No hunger punishment.
 
@@ -118,7 +118,7 @@ assumptions · recipe RNG drops · rot timers · eating animation
 unskippable after first time · food as monetization-adjacent energy.
 
 ## 8. Gates (all NOT RUN)
-**Gates status (2026-12-28):** owner = 78 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 78 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - FD1 Ch1 completable with zero cooking; boss math assumes no meal.
 - FD2 one-buff rule, expiry rules, boss-phase extension tested.

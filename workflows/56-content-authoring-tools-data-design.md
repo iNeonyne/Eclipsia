@@ -1,8 +1,8 @@
 # 56 — Content Authoring Tools & Data Design
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 56 — Content Authoring Tools & Data Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 56 — Content Authoring Tools & Data Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Decision question and verdict in one page; 1. Principles; 2. Reference approaches — take / adapt / reject; 3. Data format decision matrix; 4. Stable IDs, rename & migration policy; 5. Schema versioning; 6. Validation layers & error messages; 7. Referential integrity & canon-lock validators; 8. Generated vs authored; merge strategy; diff-ability; 9. Editor tooling scope discipline; 10. Addon integration framework + verdicts; 11. Content pipeline workflow; 12. Chapter 1 content inventory — application; 13. QC gates; 14. Checklists; 15. Anti-patterns; 16. Open decisions; 17. Sources (accessed 2026-12-27; verbatim URLs).
 
@@ -716,7 +716,7 @@ always says over how much.
 ---
 
 ## 13. QC gates
-**Gates status (2026-12-28):** owner = 56 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 56 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Proof | Status |
 |---|---|---|

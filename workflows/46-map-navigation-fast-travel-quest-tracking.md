@@ -1,8 +1,8 @@
 # 46 — Map / Navigation UX, Fast Travel & Quest Tracking
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 46 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. Cross-references — what this file does NOT duplicate
@@ -545,7 +545,7 @@ map/minimap in Ch.1 — if §3.4 ever triggers, its budget comes from VFX, revie
 full-res `UPDATE_ALWAYS` `[Sourced engine guidance §17]`.
 
 ## 13. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = 46 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 46 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Maker ≠ QC (master directive). Visual proof = real Blazium renderer capture on device, inspected internally, sent to Neonyne only on ask.
 Until a gate is run, its status is **NOT RUN** — never implied PASS.

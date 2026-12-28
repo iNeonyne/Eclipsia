@@ -1,8 +1,8 @@
 # 75 — Puzzle Design (shard-form & environmental puzzles)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **75 resolution:** Church/route mechanisms read white/red-cross; purple = corruption to sever/cleanse; danger RED. Shard puzzles use the 12 separate 2D shard sprites.
 
@@ -130,7 +130,7 @@ teaches a rule used once ever · unskippable block puzzle in a story
 game · "stand here" with no visible plate language.
 
 ## 8. Gates (all NOT RUN)
-**Gates status (2026-12-28):** owner = 75 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 75 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - PZ1 grammar table exists; every puzzle maps to a verb×noun cell.
 - PZ2 teach room cannot fail; test adds exactly one friction (review).

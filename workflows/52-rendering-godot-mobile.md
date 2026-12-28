@@ -1,8 +1,8 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 1. Verdict in one page; 2. Renderer feature matrix (what exists where); 3. How a frame is rendered (and where the money goes); 4. Draw calls, instancing, culling, LOD; 5. Lights, shadows, GI; 6. Resolution, AA, dynamic resolution — the first lever; 7. Transparency, particles, overdraw; 8. Textures, shaders, sprite actors, UI cost; 9. Presets, single-renderer settings, capture regression; 10. gl_compatibility acceptance gates; 11. Profiling stack and diagnostic logic; 12. Thermal and battery — design for minute 20; 13. Failure modes (seen in sources / project history); 14. Implementation order (tickets); 15. Open decisions and VERIFY list (all NOT RUN); 16. QC checklist (per rendering change); 17. Trick stack — adoption rules (2026-12-28); Sources.
 
@@ -501,7 +501,7 @@ Golden shifts require explicit accept-and-rebaseline in the digest.
 `get_viewport().get_texture().get_image()`) in Blazium export.
 
 ## 10. gl_compatibility acceptance gates
-**Gates status (2026-12-28):** owner = 52 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 52 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 ### 10.1 Protocol `[Proposal]` — single arm, no bake-off
 
@@ -566,7 +566,7 @@ the gate doesn't merge until optimised or the budget is consciously
 renegotiated.
 
 ### 10.3 Gates `[Proposal — ratify thresholds before acceptance]`
-**Gates status (2026-12-28):** owner = 52 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 52 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Every gate reports PASS / FAIL / NOT RUN / BLOCKED with evidence (CSV,
 trace, screenshots). NOT RUN is honest, never silently upgraded. All

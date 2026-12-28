@@ -1,7 +1,7 @@
 # pixfix — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 - Historical record only: **0.2.0** (lovelaced/pixfix) was once recorded at `tools/bin/pixfix` — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not re-download without Neonyne go. **MIT** upstream.
@@ -33,7 +33,7 @@ Choose key **opposite/absent from subject**, record `key_colour` in the asset ma
 
 ## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
+> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
 ```text
 # HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 # Default cut (per-asset key, e.g. magenta FF00FF — substitute recorded key)

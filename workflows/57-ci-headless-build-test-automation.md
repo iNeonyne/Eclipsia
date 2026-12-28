@@ -1,8 +1,8 @@
 # 57 — CI / Headless Build & Test Automation (local-first)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 57 — CI / Headless Build & Test Automation (local-first). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 57 — CI / Headless Build & Test Automation (local-first). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 57 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched/written 2026-12-27. Eclipsia: **HD-2D iso, mobile-only
@@ -642,7 +642,7 @@ milestone push, §4.3), GUT/GdUnit4 adoption (§4.2), release/AAB
 automation (35, gated), MCP/editor-service integration `[Canon]`.
 
 ## 14. QC gates for the pipeline itself
-**Gates status (2026-12-28):** owner = 57 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = 57 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 The gate is code; it gets QC like code (maker ≠ QC):
 

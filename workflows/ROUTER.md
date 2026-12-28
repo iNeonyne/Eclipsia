@@ -5,7 +5,7 @@ skim **ALSO**, name them + role(s) in the ticket/brief, turn checklists
 into ticket items. Faster: `python3 workflows/find_playbook.py "<task>"`
 Search inside playbooks: `python3 workflows/find_playbook.py --grep "<term>"`
 
-**Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.**
+**Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order).**
 
 **Locked decisions + tool status: `BOUNDARIES.md` (single source,
 2026-12-28). Fences: excluded topics (localization, marketing,

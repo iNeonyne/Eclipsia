@@ -1,8 +1,8 @@
 # 69 — Modular Architecture & Building Kit (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/03 + roles/06; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/03 + roles/06; unblock = body evidence.
 
 **69 resolution:** White/red-cross heraldry only (no former banner colour); pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
 
@@ -36,7 +36,7 @@
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Bethesda kits — Skyrim / Fallout 3–4 (architectural kit system); 2.2 Townscaper (irregular grid, corner pieces, solver); 2.3 Valheim (snap points as authored data); 2.4 Practitioner kit workflow (grid/pivot/texel lock, greybox-from-kit).
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Footprint & grid law
 
@@ -421,7 +421,7 @@ Costs are relative agent-effort units until timed; the house test must return ac
 - Schedule honesty: no date/percent claims from this model. Report pieces production / recipes baked / gates passed with PASS/FAIL/NOT RUN; Chapter 1 readiness is Neonyne's call on playtest + device proof, never internal counts [Canon].
 
 ## 17. QC gates — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/03 + roles/06; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/06; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent QC reruns proof claims; makers never self-QC [Canon]. Each gate: PASS / FAIL / NOT RUN / BLOCKED with evidence link.
 
@@ -472,7 +472,7 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 ## 19. Sources (verbatim URLs only, from search/open results)
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 19.1 Bethesda modular kits / kitbashing / art fatigue; 19.2 Townscaper (irregular grid, dual-grid corners, solver); 19.3 Valheim snap points (authored sockets; missing-snap frustration); 19.4 Practitioner modular-kit workflow (grid/pivot/texel lock, repetition ladder); 19.5 Godot primary docs (GridMap, mesh LOD, visibility ranges); 19.6 Blender primary docs (glTF exporter, GPU instances); 19.7 Local playbooks (owners linked, not duplicated).
-- Sources: 14 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 20. Checklists (copy into tickets)
 

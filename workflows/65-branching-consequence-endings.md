@@ -1,8 +1,8 @@
 # 65 — Branching, Consequence & Endings: Choice Architecture for a Fixed Story
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
 
 **65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file owns payoff-ledger **governance** + epilogue staging for 62–66; the ledger rows' single home is canon `story/gdd-canon.md` §36.5 — siblings point there for rows and here for governance, and never keep a second row list.
 
@@ -344,7 +344,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 
 ## 15. Reference verdicts — take / adapt / reject
 
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 16. Choice telemetry — interpretation
 
@@ -403,7 +403,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 ---
 
 ## 19. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows and Chapter 1 choice work lands in game; no gate passes on documents alone where it says in-game. Maker never self-QCs (58).
 
@@ -453,4 +453,4 @@ All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows an
 
 ## 22. Sources (researched 2026-12-27, own-wording synthesis)
 
-- Sources: 25 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 25 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

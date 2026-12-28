@@ -1,7 +1,7 @@
 # 09 — UI/UX Role: Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
 **Identity anchors given in the brief:** ink / gold UI, text dialogue
@@ -10,7 +10,7 @@
 **(S)** sourced starting point from a cited guide, **(T)** to-tune
 placeholder to be replaced by playtest/device data. Never present
 (S)/(T) as locked canon.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
 Core loop: Inspect → Research → Design → Prototype → Implement → Test →
 Capture → Review → Improve. Makers never self-QC proof claims.
 

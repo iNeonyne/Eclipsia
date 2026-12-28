@@ -1,7 +1,7 @@
 # Role 01 — Coordinator / Producer (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 Workflow reference for the agent who runs delivery. Research synthesis of
 big-studio production practice, scaled to Eclipsia: story-driven
@@ -10,7 +10,7 @@ brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
 isometric 3D town, mobile-only Android, Neonyne as director,
 execution by parallel AI agents.
 
-**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
 
 Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
 `../10-roadmap-studio-process.md` (milestones/gates/estimation),

@@ -1,8 +1,8 @@
 # 71 — Inventory, Items, Consumables & Key Items
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/09 + roles/18; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/09 + roles/18; unblock = body evidence.
 
 **71 resolution (71 vs 78):** **Ch1 cooking single truth (71 = 78): cooking exists in Ch1 at exactly two hearths — the Second Bowl hearth and the sanctuary hearth; 7 recipes (Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's plant broth, 1 secret recipe); meals give buffs only, never heal; rest heals at sanctuary only (plus limited draughts, PB-D9). No field cooking, no inn/home/campfire heal.** Materials are used only at those hearths/workbench — no field crafting/cooking. Draughts: capped carry, restock at sanctuary/table/vendor, timed use, no paused-menu heal. No longer an open decision.
 
@@ -63,7 +63,7 @@ Explicitly **not** jobs: stat stick, build component, currency in disguise, craf
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Sekiro — the refillable vessel, one katana, no armour; 2.2 Hades — no gear, many currencies, gifts that return; 2.3 Hollow Knight — healing that competes with offence; 2.4 Death's Door — healing planted in the world, not carried; 2.5 Hyper Light Drifter — tiny carry cap, full heal, real risk; 2.6 Failure cases — CrossCode, Breath of the Wild, Genshin; 2.7 Synthesis `[Proposal]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Item taxonomy — a closed enum
 
@@ -351,7 +351,7 @@ This file supplies item *shapes*; 19 §5 supplies faucets, sinks, ratios and pri
 An item is content: design line, icon (51 pipeline), name + function + fiction text (13), world prop/pickup presentation if placed (42), use animation/VFX/audio if consumable, balance row if effect-bearing (48), source placement, sink wiring, validator fixture, QC pass. Consumable ≈ 3× lore item cost. Budget the 12–16 accordingly;
 
 ## 17. QC gates and checklists — all NOT RUN
-**Gates status (2026-12-28):** owner = roles/04 + roles/09 + roles/18; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/09 + roles/18; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Makers never self-QC (58). Honest PASS / FAIL / NOT RUN / BLOCKED per gate; no gate below has run.
 
@@ -386,4 +386,4 @@ Equipment kind or stat-bearing keepsake in Ch1 · rarity colours · stack cap >9
 
 ## 20. Sources (accessed 2026-12-27, own-wording synthesis)
 
-- Sources: 12 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 12 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

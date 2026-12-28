@@ -1,7 +1,7 @@
 # Team Roles — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–121 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–121 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 16 role workflow references (researched 2026-12-27; roles 07→06 and
 15→14 merged and stubs deleted 2026-12-28). Each: purpose, responsibilities, inputs/outputs, workflow, checklist, handoffs, QC gates PASS/FAIL/NOT RUN, anti-patterns, Eclipsia specifics, sources.
@@ -23,7 +23,7 @@
 17. [Playbook Scout](17-playbook-scout.md) — researches missing/useful Playbooks, gap backlog, library hygiene (added 2026-12-27)
 18. [Balance Designer](18-balance-designer.md) — whole-game balance coherence: curves/bands, form/skill viability, encounter budgets, degenerate-loop audit, canonical tables/simulation/telemetry, tuning gates B1–B7; Lead B accountable, Lead E QC dotted line (added 2026-12-27)
 
-Rules: Neonyne director gates identity/canon/publish/spend/listening/device. Makers never self-QC code (independent code QC). No independent art-QC gate (maker conformance + Neonyne look verdict decides art). One digest. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. The 2026-12-28 HD-2D lock (header above) supersedes former pure-2D / Android+desktop / fully-3D-cast text. Role files: 16 active roles (07 merged into 06, 15 merged into 14;
+Rules: Neonyne director gates identity/canon/publish/spend/listening/device. Makers never self-QC code (independent code QC). No independent art-QC gate (maker conformance + Neonyne look verdict decides art). One digest. Precedence: `../../studio/OPERATING-CONTRACT.md` §1. The 2026-12-28 HD-2D lock (header above) supersedes former pure-2D / Android+desktop / fully-3D-cast text. Role files: 16 active roles (07 merged into 06, 15 merged into 14;
 stubs deleted 2026-12-28) — narrative, HD-2D cast, VFX, pipeline and accessibility coverage is mapped onto existing roles below; no new role files. Counts reconciled 2026-12-28: 119 topics, 16 roles, 27 tool files.
 
 ## Ownership matrix — roles × coverage topics 61–121

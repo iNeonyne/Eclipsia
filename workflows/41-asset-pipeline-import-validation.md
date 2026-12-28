@@ -1,8 +1,8 @@
 # 41 — Asset Production Pipeline + Import Validation (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 41 — Asset Production Pipeline + Import Validation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 41 — Asset Production Pipeline + Import Validation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: 0. Verdict in one page; 1. Scope, inputs, outputs; 2. Folder layout and file ownership; 3. Naming contract; 4. Blender stage: model → UV → texture → material; 5. Budgets (mobile-only Android); 6. LOD and collision decisions; 7. Export → optimise → import; 8. Automated validation; 9. Worked examples; 10. Manifest, provenance, versioning; 11. QA gates PASS / FAIL / NOT RUN / BLOCKED; 12. Checklists (copy into tickets); 13. Anti-patterns (instant review flags); 14. Sources; 15. Open decisions / verifications (do not assume); 16. Model QC deep dive (expanded 2026-12-27); 17. 256×384 character atlas, memory + streaming production (2026-12-28).
 

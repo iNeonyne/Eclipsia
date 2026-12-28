@@ -1,8 +1,8 @@
 # 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
-> Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: Renderer lock (fact-checked); 1. The look decision in one page; 2. Renderer feature matrix (Compatibility LOCKED; other columns =…; 3. Lighting architecture (the rig); 4. Shadows under an orthographic iso camera; 5. Pixel-style rendering: textures, resolution, AA; 6. Outlines; 7. Day/night system; 8. Emissive, crystals and glow; 9. Fog and atmosphere; 10. Occlusion fade (seeing Elyra behind roofs/walls); 11. Shader family catalogue (what to actually write); 12. Performance rules for shaders/lighting; 13. Implementation order (tickets); 14. QC checklist (per lighting/shader change); 15. Failure modes (seen in sources / project history); 16. Lighting deep dive — light as design (added 2026-12-27); Sources.
 
