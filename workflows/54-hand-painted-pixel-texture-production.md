@@ -242,8 +242,8 @@ before any detail.
 = palette only.
 10. **Flatten/export** (§16 interface to 41): bake stack to PNG(s), dilation check, naming/manifest. Exit: 41
 validator layers pass.
-11. **Proof** (§13–§14): Blazium capture day/night/moving, phone zoom, beside proof sheet; independent QC. Exit:
-PASS/FAIL/NOT RUN recorded; candidate vs final labelled honestly.
+11. **Proof** (§13–§14): Blazium capture day/night/moving, phone zoom, beside proof sheet; maker conformance + technical validation, independent QC re-runs code/proof claims only, Neonyne look verdict separate (PB-D14). Exit:
+PASS/FAIL/NOT RUN recorded for code/proof; `blockout / candidate / production` labelled honestly (58 §11A.1).
 
 Skipping 3 (bake masks) is allowed only for flat pattern-only assets (small clutter on shared atlas); skipping 5
 (value block-in) is never allowed — detail-first painting is the flat/blending failure's cause `[Proposal]`.

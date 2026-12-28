@@ -454,7 +454,7 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 ## 17. QC gates — all NOT RUN
 **Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/08; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-Independent QC decides final status; makers never self-QC `[Canon master ruling]`. Internal real-Blazium-renderer capture is mandatory for visual work; screenshots go to Neonyne only on ask. Until a gate runs with evidence in the ticket, its status is **NOT RUN** — not "basically done".
+Independent QC decides code/proof claims only; makers never self-QC code/proof, art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's — no independent art-QC gate (PB-D14) `[Canon master ruling]`. Internal real-Blazium-renderer capture is mandatory for visual work; screenshots go to Neonyne only on ask. Until a gate runs with evidence in the ticket, its status is **NOT RUN** — not "basically done".
 
 | Gate | Criterion | Status |
 |---|---|---|

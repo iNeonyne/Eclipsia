@@ -18,7 +18,7 @@ Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family)
 - **Dialogue layout already reserves the question** [Sourced from `16` §6]: bottom dark panel, max ~28% screen height, gold name plate, "portrait frame left (portrait art optional per scene; layout must work with no portrait)", 45–70 chars/line, max 3 lines, typewriter with tap-to-complete.
 - **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, gloved hands (black cloth, gold trim)/mechanical boots.
 - **Chapter 1 speakers are canon-counted** `[Canon §31.2]`: Elyra, Nia, Maren and Sister Alba, plus two unnamed role figures (Millow Repairer, ford Trader) who fill the newly-speaking ledger 2/2 — quest-scene only, no repeat-bark arc, no separate art batch. Tomas Reed and Captain Vey do not speak in Ch.1. Verify line counts from data before a production ticket, but do not budget seven named Ch.1 portrait sets.
-- **No portrait art is final.** Strictly-final art status, Elyra readiness, and cast sheets are governed by `31`/`30` and Neonyne look verdict; nothing in this file promotes any existing file.
+- **No portrait art is Neonyne-look-approved.** Portrait art status is `blockout / candidate / production` only (58 §11A.1; `production` = maker conformance + technical validation, not look approval); Elyra readiness and cast sheets are governed by `31`/`30` and Neonyne's look verdict (PB-D14, no independent art-QC gate); nothing in this file promotes any existing file.
 
 ## 2. What portraits actually buy (and what they don't)
 

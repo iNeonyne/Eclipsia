@@ -443,13 +443,30 @@ class AuditLaneETests(unittest.TestCase):
                       "secret committed git history",
                       "pre-commit staged secret check",
                       "password in git history",
-                      "rotate leaked token"):
+                      "rotate leaked token",
+                      # Cycle 30 (seed 30): API/private-key, exposed/
+                      # scanning, token-leak, hardcoded and successor
+                      # phrasings landed on 97/80/74 or unrouted.
+                      "leaked API key",
+                      "api key committed",
+                      "private key committed",
+                      "exposed secret in repo",
+                      "secret in commit",
+                      "secret scanning",
+                      "token leak",
+                      "hardcoded password",
+                      "betterleaks"):
             tops = top(query, 2)
             self.assertEqual(tops[0][0], "tools/gitleaks.md", (query, tops))
             self.assertTrue(tops[1][0].startswith("38-"), (query, tops))
         # In-game secrets still route to 80.
         self.assert_top("hidden secrets collectibles", "80-")
         self.assert_top("secret area hidden chest", "80-")
+        # Cycle 30 negative controls: in-game key / token-economy
+        # phrasings must not be captured by the credential intent.
+        self.assert_top("locked door key", "97-")
+        self.assert_top("secret key door", "97-")
+        self.assert_top("token economy lean briefs", "74-")
 
     def test_agents_game_making_orchestration_routes_39(self):
         # Cycle 27 (seed 27, role 16 sampled): role 16's title phrasing

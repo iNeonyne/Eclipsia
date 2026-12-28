@@ -472,8 +472,8 @@ false readiness and is prohibited.
   milestone mirror only; explicit Neonyne approval for every push/PR/
   merge/release/APK/distribution; never force-push; no routine fetch/push.
 - **Docs**: roadmap = `studio/03-ROADMAP-P0-P1.md`, Docs Space
-  updated after changes; Final Assets Space holds only final/production
-  assets. Benchmark ≥3 reference games for substantial work (Children of
+  updated after changes; Final Assets Space holds only `production` assets (58 §11A.1;
+  `production` ≠ Neonyne-look-approved). Benchmark ≥3 reference games for substantial work (Children of
   Morta, CrossCode, Hyper Light Drifter, Unsighted, Eastward, Tunic,
   Death's Door, Octopath are the master-directive reference set — study
   techniques, never copy expression).

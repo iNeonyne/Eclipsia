@@ -399,7 +399,7 @@ logs, frame-count captures, debug-command reproduction — not "felt good".
 - C3: Tuning log archived; every number in shipped data is (L), (S)-tuned, or
   flagged (T) with an owner — no mystery values.
 - C4: Accessibility options present (owner role 09; combat supplies shape+colour+audio cue redundancy).
-- C5: No placeholder enemy/skill labelled final; candidate vs. final stated.
+- C5: No placeholder enemy/skill labelled `production`; `blockout / candidate / production` art status (58 §11A.1) and Neonyne look verdict stated separately.
 
 ---
 

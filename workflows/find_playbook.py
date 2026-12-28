@@ -1002,15 +1002,26 @@ INTENT_BOOSTS = [
     # Credential-secrets intent is gitleaks/38, never 80's in-game
     # secrets/collectibles ("secret scan" alone used to land on 80;
     # cycle 29: "secret committed git history" and "pre-commit staged
-    # secret check" also landed on 80). Require a credential noun plus
-    # a scan/history/commit context so in-game secret/collectible
-    # queries ("hidden secret area") still route to 80.
-    (r"\bgitleaks?\b|\bsecret scan\b|\bcredential leak\w*\b|"
-     r"\bleaked (secret|credential|token|password)\b|"
-     r"\bscan\b.*\b(secret|credential)\b|"
-     r"\b(secret|credential)\b.*\bscan\b|"
-     r"\b(secret|credential|token|password|keystore)\b.*"
-     r"\b(committed|git history|history|pre commit|staged|rotate|revoke)\b|"
+    # secret check" also landed on 80; cycle 30 seed 30: "leaked API
+    # key"/"private key committed" landed on 97 locks/keys, "exposed
+    # secret in repo"/"secret scanning" on 80, "token leak" on 74
+    # token economy, "hardcoded password"/"betterleaks" unrouted).
+    # Require a credential noun plus a scan/history/commit/leak
+    # context (api/private/access key are credential nouns alone;
+    # bare "key"/"secret key door" stays in-game 97) so in-game
+    # secret/collectible queries ("hidden secret area") still
+    # route to 80 and "token economy" still routes to 74.
+    (r"\bgitleaks?\b|\bbetterleaks?\b|\bsecret scann?\w*\b|"
+     r"\b(secret|credential|token|password) leak\w*\b|"
+     r"\b(leaked|exposed|hardcoded|hard coded)\b.*"
+     r"\b(secret|credential|token|password|api key|private key|access key)\b|"
+     r"\b(secret|credential|token|password|api key|private key|access key)\b.*"
+     r"\b(leaked|exposed)\b|"
+     r"\b(api|private|access) key\b|"
+     r"\bscan\w*\b.*\b(secret|credential)\b|"
+     r"\b(secret|credential)\b.*\bscan\w*\b|"
+     r"\b(secret|credential|token|password|keystore|api key|private key)\b.*"
+     r"\b(committed|commit|git history|history|pre commit|staged|rotate|revoke|repo|repository|git)\b|"
      r"\b(pre commit|staged|committed|git history)\b.*"
      r"\b(secret|credential|token|password)\b|"
      r"\b(rotate|revoke)\b.*\b(secret|credential|token|password)\b",

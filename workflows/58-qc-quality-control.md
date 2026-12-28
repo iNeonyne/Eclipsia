@@ -516,7 +516,7 @@ palette sample (§11A.4); **two-light check** `[Sourced]` (neutral for material/
 for fit; one alone unfinished; albedo stays neutral per 54).
 
 **Bootstrap** `[Proposal]`: no Neonyne-look-approved gold standard yet (not a
-"strictly-final"/`production` count) — first references approved by
+Neonyne-look-approved/`production` count) — first references approved by
 Neonyne on calibration batch, then versioned like goldens (§7 maker never updates own golden; update
 = reviewed before/after/diff, coordinator + Neonyne where look changes). Until a class has a gold
 standard, assets stay `candidate` (not `production`), pack says so.

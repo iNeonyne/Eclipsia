@@ -86,8 +86,11 @@ trim LOCKED), or a direction count below the
   entry (name, canvas, directions, palette version, source/licence).
 - In-engine evidence: real-renderer capture at gameplay zoom, day +
   night, beside approved cast and town reference (internal inspection
-  mandatory; sent to Neonyne only on ask). Candidate ≠ final: strictly
-  final art is 0 until Neonyne's look verdict.
+  mandatory; sent to Neonyne only on ask). Status is
+  `blockout / candidate / production` only (58 §11A.1): `production`
+  (maker conformance + technical validation) ≠ Neonyne-look-approved,
+  and Neonyne-look-approved art is 0 until Neonyne's look verdict
+  (PB-D14, no independent art-QC gate).
 
 ## 5. Workflow
 
@@ -208,7 +211,7 @@ Chapter 1/western region first (Briarford, Millow, Veywatch Post,
 Aldenmere direction): Elyra + Ch1 cast + Briarford NPC family + Ch1
 enemy set before later-chapter cast. Cooking is Ch1 content (props/
 food sprites via 06, character interaction poses via 08). No
-placeholder shipped as final; blockouts labelled blockouts.
+placeholder shipped as `production`; `blockout` labelled `blockout` (58 §11A.1).
 
 ## 11. Anti-patterns
 

@@ -264,8 +264,10 @@ Cite qualified outside this file (`role 06 G0`–`role 06 G5`; bare G-numbers co
   proof reported separately as PASS/FAIL/NOT RUN.
 - **Identity/canon gate:** new regional architecture identity, heraldry,
   sanctuary/corruption placement — writers/Neonyne verdict where gated.
-- **Chapter gate:** Chapter 1 place (Briarford/west) final-quality before
-  later-region kits; placeholders labelled and replaced, never shipped final.
+- **Chapter gate:** Chapter 1 place (Briarford/west) at `production`
+  quality (58 §11A.1) before later-region kits; placeholders labelled
+  `blockout`/`candidate` and replaced, never shipped as `production`;
+  Neonyne look verdict separate (PB-D14).
 
 ## 9. Budgets (starting proposals — validate, then lock)
 

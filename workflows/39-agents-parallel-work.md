@@ -918,7 +918,7 @@ the autonomous loop mechanics. Token caps: 74. Roadmap/gates: 10.
 2. **Planner → executor → independent verifier**, joined by structured
    tickets, acceptance criteria, dependency DAG, state ledger (§§3,6).
    Maker never QCs own work; LLM judge only with binary rubric calibrated
-   against independent labels, never sole gate for visual/final status.
+   against independent labels, never sole gate for `production` art status (58 §11A.1) or Neonyne's look verdict (PB-D14).
 3. **Executable gates, binary PASS/HOLD:** deterministic first (Blazium
    import/run, Autowork, save/quest golden JSON, nav/softlock bots,
    combat TTK/damage sims, perf monitors), then real-renderer screenshot

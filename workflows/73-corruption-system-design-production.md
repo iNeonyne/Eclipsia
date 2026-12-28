@@ -386,7 +386,7 @@ Detection test in brackets; any one blocks "final" status.
 ## 14. QC gates — all NOT RUN
 **Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/04 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-Gate IDs are COR1–COR10 (renamed cycle 20: bare C1–C10 collided with stage codes C0–C5 in this file; stage codes unchanged). Independent QC decides final status; makers never self-QC (58). Real Blazium-renderer captures, internal unless Neonyne asks. Editor/desktop numbers are not device proof (08/29).
+Gate IDs are COR1–COR10 (renamed cycle 20: bare C1–C10 collided with stage codes C0–C5 in this file; stage codes unchanged). Independent QC decides code/proof claims only; makers never self-QC code/proof, art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's — no independent art-QC gate (PB-D14). Real Blazium-renderer captures, internal unless Neonyne asks. Editor/desktop numbers are not device proof (08/29).
 
 | Gate | Pass condition | Status |
 |---|---|---|

@@ -468,7 +468,7 @@ Decisions: fix / adjust / cut / retest — owner + date
 | **No decision trace** | Same idea re-pitched monthly; nobody knows why combat works this way | Decision log + cut list with reasons, append-only |
 | **Skipping preproduction** | Full content production before loop/art/tech are proven; expensive rework | Small prepro team, prototypes, slice, then scale content |
 | **Alpha/beta drift** | New features in beta; content added after "lock" | Publish phase exit criteria; formal change process after alpha |
-| **Placeholder = final confusion** | Greybox/candidate shown or counted as finished | Label every asset/feature: placeholder / candidate / validated / final (independent QC) |
+| **Placeholder = production confusion** | Greybox/`candidate` shown or counted as finished | Label art `blockout / candidate / production` only (58 §11A.1; `production` = maker conformance + technical validation, not Neonyne-look-approved); features carry PASS/FAIL/NOT RUN/BLOCKED from independent code/proof QC (PB-D14) |
 
 ---
 

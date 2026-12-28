@@ -357,9 +357,12 @@ in with the atlas. Minimum shape:
 }
 ```
 
-`verdict` is `candidate` until Neonyne's look verdict promotes the
-set; nothing in production tooling may write `final` on its own
-(strictly-final art is Neonyne's call). Validator (§10, PD8) must
+Art status is `blockout / candidate / production` only (58 §11A.1):
+`production` = maker conformance + technical validation passed,
+placeable, and awaiting Neonyne's look verdict does not by itself hold
+a set at `candidate` (58 §11A.3 bootstrap excepted); nothing in
+production tooling may write Neonyne-look-approved on its own — the
+look verdict is Neonyne's call (PB-D14, no independent art-QC gate). Validator (§10, PD8) must
 fail the build on: unknown speaker ID, expression outside the 67
 vocabulary, missing `neutral` for any portrait class, region
 outside atlas/overlapping, DMG4 file present, retired set
@@ -560,7 +563,7 @@ motion added without the §7 decision; atlas packed per character
 with mixed cells/filters; legacy names (`smile`, `v3`,
 `ui_portrait_*`) extended instead of migrated; portrait shrinking
 the text; face spoiling a withheld reveal; maker declaring art
-`final` without Neonyne's verdict; an invented art-QC gate
+Neonyne-look-approved without Neonyne's verdict; an invented art-QC gate
 blocking or passing art in Neonyne's place.
 
 - [ ] Speaker counted; class/set from 67; reveal-safety checked

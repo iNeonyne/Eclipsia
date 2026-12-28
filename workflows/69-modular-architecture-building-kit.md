@@ -456,7 +456,7 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 - Sanctuary/corruption pieces in ordinary recipes; red/purple "variety" accents; second cross banner.
 - Facade tease (ajar door, glowing handle, interior hint) or hero interior bigger than its footprint (43 honesty).
 - Warehouse copy-paste buildings; hero piece per house; variant that moves sockets; `.001`/final2 forks.
-- Declaring final from Blender viewport; quoting proposal numbers as measured; merging before K3 proof.
+- Declaring `production`/Neonyne-look-approved from Blender viewport (58 §11A.1); quoting proposal numbers as measured; merging before K3 proof.
 ### 18.2 Open decisions [Verify — owner named, not assumed]
 
 1. Roof pitch value + wall thickness lock — house test (03/54 + Neonyne look verdict). Blocks: roof piece production.

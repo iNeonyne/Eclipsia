@@ -388,7 +388,7 @@ proves the GLB is well-formed; only Blazium proves it works in game.
       Blender round-trip clean. PASS/FAIL
 - [ ] Blazium headless import clean; in-engine iso capture inspected
       (silhouette, pixel readability, occlusion). PASS/FAIL
-- [ ] Maker conformance evidence + Neonyne look verdict before "final" art is claimed (PB-D14; independent QC is for code/proof).
+- [ ] Maker conformance evidence for `production` status (58 §11A.1) + Neonyne look verdict before Neonyne-look-approved art is claimed (PB-D14; independent QC is for code/proof).
       PASS/FAIL/NOT RUN
 - [ ] Device look/performance on POCO. **NOT RUN** unless actually run.
 

@@ -15,7 +15,8 @@ It does not outrank them, and it authorises no publish/spend/signup.
 
 **Continuity ≠ art QC.** No QC gate for art (Neonyne, 2026-12-27):
 DOCS/CONTINUITY records art status as makers/Neonyne state it
-(candidate/usable/rejected-by-Neonyne) and must not re-impose an
+(`blockout / candidate / production` per 58 §11A.1, plus Neonyne look
+verdict / rejected-by-Neonyne) and must not re-impose an
 independent art-QC/"strictly-final" gate in documentation wording.
 **Code/proof:** makers never self-QC — docs must never upgrade a maker
 claim into a PASS; verdicts are quoted from TEST/QC (role 11) with
@@ -269,8 +270,9 @@ gate claims; coordinator/TEST/QC cross-check counts).
   local-first milestone mirror. Each is a trap if read as current.
 - **Live status discipline:** Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready, device
   NOT RUN until proof says otherwise; art status words follow the
-  no-QC ruling (usable on maker checks; Neonyne look verdict can
-  reopen); strictly-final art wording is historical.
+  no-QC ruling (`blockout / candidate / production` per 58 §11A.1 —
+  `production` = maker conformance + technical validation, not
+  look-approved; Neonyne look verdict can reopen).
 - **Known continuity debts (examples):** PB-D1/PB-D7/PB-D8/PB-D14 alignment defects;
   KI-06 shard-count circular citation (historical — count LOCKED at 12, PB-D2; close the citation loop, do not re-gate the count); KI-10
   Spaces packs prepared-not-applied; doc 05 Unity technical design =

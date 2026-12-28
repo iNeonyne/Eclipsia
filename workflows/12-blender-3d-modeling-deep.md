@@ -105,7 +105,7 @@ failed gate "to fix later" — later is where it costs 10×.
 | 6 | Texture/bake | Albedo (+ emissive/AO/normal only with a reason) | Palette-locked (file 04); value read at 25% shrink |
 | 7 | Cleanup | Applied transforms, welded verts, outward normals, pivot set | §QC checklist numbers pass |
 | 8 | Export | GLB, one file per asset/kit piece | Re-import check: size/pivot/facing correct, no stray maps |
-| 9 | In-engine QC | Blazium scene, gameplay camera, day + night, phone resolution | Independent review; label blockout/candidate/final honestly |
+| 9 | In-engine proof | Blazium scene, gameplay camera, day + night, phone resolution | Maker conformance + technical validation; independent QC re-runs code/proof claims only, Neonyne look verdict separate (PB-D14); label `blockout / candidate / production` honestly (58 §11A.1) |
 
 Routes through stages 2–3 (choose per asset, record the choice):
 

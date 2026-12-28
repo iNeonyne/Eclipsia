@@ -525,7 +525,8 @@ Iso-specific failure modes and their fixes:
 
 A move/enemy/boss is not "done" on animation existing — it is done when its
 gate rows pass with capture/log evidence. Until then: candidate, honestly
-labelled. (Art final-status rules are governed by master ruling 5; these
+labelled. (Art status is `blockout / candidate / production` per 58
+§11A.1 with Neonyne's look verdict separate, PB-D14; these
 gates govern *combat proof*, which makers still never self-QC.)
 
 ## 17. Pitfalls (each has shipped in a real game; don't repeat)

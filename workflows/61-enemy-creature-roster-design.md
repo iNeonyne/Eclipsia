@@ -30,7 +30,7 @@ Plus, not counted as new types: the **elite modifier** `[Canon: elite as modifie
 
 - Canon §5.7 already names ten roles (swarm, front-line, rusher, kiter, caster, shield, bruiser, support, summoner, sniper) plus elite as a modifier.
 - With ≤6 bodies and ≤3 telegraphs `[Canon]`, variety cannot come from crowd size. It must come from composition: which 2–3 jobs are combined. Seven jobs give 21 pairs and 35 triples before terrain, ingress order, and elite/rare modifiers — more distinct fights than Chapter 1 has encounters `[Inference]`.
-- Each enemy is a full production unit (2D sprite set per 121, animation set, VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to final quality for Chapter 1 without placeholders, given strictly-final art is currently zero and Gate 1A was 0/2…
+- Each enemy is a full production unit (2D sprite set per 121, animation set, VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to `production` quality (58 §11A.1) for Chapter 1 without placeholders, given Neonyne-look-approved art is currently zero and Gate 1A was 0/2…
 ### 0.2 Roster growth across the three arcs
 
 `[Proposal]` Growth is front-loaded with teaching, then slows; later chapters buy **combinations and regional families**, not raw count. Cumulative regular types (bosses excluded, elite/rare are modifiers, regional variants counted only when job or silhouette changes — §9.5):
@@ -468,7 +468,7 @@ A roster entry fails validation when: job or tier missing; telegraph shape outsi
 | Priority read | first-target choice matches design | support/caster ignored or invisible |
 | Death attribution | players name the tell they missed | "unfair / didn't see it" cluster [27] |
 | Telegraph overlap | ≤3 live, shapes nameable in capture | shape confusion pairs (§7.4) |
-| Production honesty | candidate/final counts match QC records | final claimed without capture [58] |
+| Production honesty | `blockout / candidate / production` counts match maker/technical-validation records; Neonyne-look-approved counted separately | `production` claimed without capture/validation, or look approval claimed without Neonyne's verdict [58 §11A.1, PB-D14] |
 | Farming loop | story progression dominates rewards | one pack is the best farm [48] |
 
 Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdicts by [58](58-qc-quality-control.md). Metrics without a recorded build, device, and method are `[Unknown]`, not `[Observed]`.
@@ -514,7 +514,7 @@ Failing ROS1–ROS3 blocks "final" for the type; failing ROS4–ROS7 blocks chap
 | HP sponge instead of a question | fight length grows, decisions don't [48] |
 | Random affix stacks / effect-screen density | elite has >1 behaviour change in Ch.1 (§9.6) |
 | New type without displacing something | Chapter 1 bill (§9.4) has no named trade |
-| Final status without independent QC | ROS9 record missing or maker-signed |
+| `production` status without maker conformance + technical-validation evidence, or look approval claimed without Neonyne's verdict (PB-D14) | ROS9 record missing, or status/verdict fields maker-invented |
 
 ### 13.2 Per-enemy checklist (copy into the ticket)
 

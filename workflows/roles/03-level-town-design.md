@@ -355,8 +355,9 @@ claims; mock/concept substitutes never count.
 - role03 C1: Gates A+B PASS by **independent** QC (maker's own run = NOT RUN).
 - role03 C2: Decision log + playtest log archived with the area; metrics version
   recorded so future movement changes trigger re-walk.
-- role03 C3: No placeholder geometry/assets remain labelled as final; candidate vs.
-  final status stated plainly.
+- role03 C3: No placeholder geometry/assets remain labelled `production`;
+  `blockout / candidate / production` status (58 §11A.1) and Neonyne look
+  verdict stated plainly, separately.
 - role03 C4: Open issues are tickets with owners, not chat memory.
 
 ---

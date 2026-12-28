@@ -229,7 +229,7 @@ Related import decisions:
 - **Day/night is a texture test, not just lighting:** check albedo value separation under both; emissive windows/lamps carry night readability; avoid albedo so dark that night turns Briarford into silhouettes, or so bright that day washes out.
 - **Mobile:** tiny textures are a performance gift — keep them tiny, share atlases/materials, instance repeats (file 03). Spend budget on variants and dressing, not resolution.
 - **Blazium verification:** Godot docs (BaseMaterial3D filter modes, glTF import) are the reference; confirm equivalent names/defaults in the installed Blazium build and record differences in the kit README.
-- **Status honesty:** label textures blockout/candidate/final; production = palette + density + in-engine day/night maker conformance + Neonyne look verdict (58 §11A; art "final" retired).
+- **Status honesty:** label textures `blockout / candidate / production` only (58 §11A.1); `production` = palette + density + in-engine day/night maker conformance + technical validation, placeable — not Neonyne-look-approved; Neonyne's look verdict is separate and can reopen (PB-D14, no independent art-QC gate).
 
 ---
 

@@ -236,12 +236,17 @@ at milestone time. Keep single files well under mirror limits.
   historical licence records kept labelled, not deleted.
 
 ### 5.4 Generated assets
-AI/generated/packed assets: commit final accepted asset + prompt/
-provenance record if licence/policy requires, not every candidate.
-Candidates are non-needed material after QC decision: delete
-hash/reference-verified, reported. Strictly-final status is
-independent QC, not maker claim. Keep manifest: asset, source,
-licence, hash, QC status, supersedes/superseded-by.
+AI/generated/packed assets: commit the `production` asset (58 §11A.1:
+maker conformance + technical validation passed, placeable) + prompt/
+provenance record if licence/policy requires, not every `candidate`.
+Rejected candidates are non-needed material after the maker/Neonyne
+decision: delete hash/reference-verified, reported. Art status is
+`blockout / candidate / production` only; `production` is not
+Neonyne-look-approved, and no independent art-QC gate promotes art
+(PB-D14) — Neonyne's look verdict can reject/reopen any asset, while
+independent QC covers code/proof claims only. Keep manifest: asset,
+source, licence, hash, art status, Neonyne look verdict,
+supersedes/superseded-by.
 
 ---
 

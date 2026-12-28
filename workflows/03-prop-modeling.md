@@ -414,7 +414,7 @@ kits forget `[Sourced §16.12]`-adjacent craft); an assembly that reads as "part
   "class": "P0", "story_class": "lived-in",
   "tags": ["post", "timber", "support", "stall", "fence"],
   "synonyms": ["pole", "upright"],
-  "status": "candidate | final | deprecated",
+  "status": "blockout | candidate | production | deprecated",
   "rung": "R3", "source_blend": "…", "glb": "…",
   "dims_m": [0.18, 2.4, 0.18], "pivot": "ground-centre",
   "join_faces": ["top", "sides"], "mirror_ok": true,
@@ -439,7 +439,7 @@ measurement.
 2. Model to class craft (§3/§4), UV to shared sheet (54), pivot/ join contract (§5.4), naming (41).
 3. Thumbnail in proof scene beside well/stairs + Elyra reference.
 4. Manifest entry complete (§5.5), `status: candidate`.
-5. Independent code/proof QC (§12); art look/final = user's verdict, no independent art-QC gate `[Canon]`. Candidate parts may be kitbashed,
+5. Independent code/proof QC (§12); art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's, no independent art-QC gate (PB-D14) `[Canon]`. Candidate parts may be kitbashed,
    but assemblies inheriting a candidate part are candidate too.
 6. CC0/external bases only with licence + provenance recorded and recolour/rework to family (41 §10); "free
    download" is not a licence `[Sourced method, 44]`. No paid assets/APIs `[Canon]`.
@@ -457,7 +457,7 @@ measurement.
 - **Deprecation:** `status: deprecated` + replacement ID + reason in manifest; deprecated parts fail
   find-before-make for new work but existing placements are migrated, not broken overnight.
 - **Library audit** each milestone (with 44/BOUNDARIES audit): duplicate-silhouette scan, orphan parts (used_by
-  empty), fork detection (same dims/tags, different IDs), status honesty (candidate masquerading as final).
+  empty), fork detection (same dims/tags, different IDs), status honesty (`candidate` masquerading as `production`, or `production` masquerading as Neonyne-look-approved).
   Owner: coordinator assigns; findings are tickets, not chat complaints.
 
 ---
@@ -732,8 +732,10 @@ textures only, Closest in Blender → Nearest family in engine (one standard, 04
 stone/wood/cloth, metallic 0 except true metal, no stray/disconnected maps embedded in GLB. Export GLB (glTF 2.0
 binary, Y-up, apply modifiers, selected/EXPORT only, one file per prop/part/module); optimisation only `gltfpack
 -noq -kn -km` `[Canon — 41]`. In-engine: scale/ pivot/facing, sampling, collision walk test, LOD/visibility, day
-+ night + phone-resolution captures beside references, worst-view draw-call/tri delta recorded. Independent QC
-before "final" (§12).
++ night + phone-resolution captures beside references, worst-view draw-call/tri delta recorded. `production`
+status needs that maker conformance + technical validation (58 §11A.1);
+independent QC re-runs code/proof claims only, look verdict = Neonyne
+(PB-D14, §12).
 
 ---
 
@@ -835,7 +837,7 @@ capture, density lock, library audit or device proof exists yet for this system)
     (§9.2).
 14. **Kit for kit's sake.** Modularising a one-off hero (Hades lesson §1.1) or parts with no second use. Fix:
     promotion rule §5.1, handcraft heroes.
-15. **Declaring final from Blender.** No engine capture, no independent QC, candidate called final. Fix: §12
+15. **Declaring `production`/look-approved from Blender.** No engine capture, no technical validation, `candidate` called `production` (or `production` called Neonyne-look-approved). Fix: §12
     evidence.
 
 ---
@@ -881,13 +883,13 @@ drift.
 - [ ] Colour law clean; ≤1 #14101C+red-cross banner; no plaza corruption `[Canon]`
 - [ ] Collision/LOD/occlusion/ground-contact routes implemented (§8)
 - [ ] Variants/states per §6/§9; naming per 41; GLB + source + manifest entry
-- [ ] Engine captures day/night/phone beside references; independent QC
+- [ ] Engine captures day/night/phone beside references; independent code/proof QC, Neonyne look verdict separate (PB-D14)
 
 ### 15.3 Library admission (per part/prop)
 
 - [ ] Join/pivot/scale-band/mirror contract documented (§5.4)
 - [ ] Thumbnail in proof scene; tags + synonyms; used_by updated
-- [ ] Status candidate until independent QC; provenance/licence recorded
+- [ ] Status `blockout / candidate / production` per 58 §11A.1 (`production` = maker conformance + technical validation, not Neonyne-look-approved; PB-D14); provenance/licence recorded
 
 ### 15.4 Batch / street release
 
