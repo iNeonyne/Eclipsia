@@ -135,7 +135,10 @@ projects · broken state blocking main route with no alternative.
 Briarford projects: Second Bowl reopening (story), well repair
 (quest-help), market stall rebuild (funded, unlocks vendor 82),
 lamp relighting (funded, night routines), orchard fence/bridge
-(corruption-clear outside plaza), shrine path mending (optional).
+(corruption-clear outside plaza). Shrine-path mending is NOT counted
+as a settled Ch1 project: shrine identity is pending LEDGER D4 (95,
+shrine ≠ sanctuary); it may only be added, as an optional project
+with no sanctuary services, if that ruling lands.
 Tier 1→2 at 3 projects: population + trader visits; tier 3 at 5:
 table festival scene. Each project capture pair before/after.
 

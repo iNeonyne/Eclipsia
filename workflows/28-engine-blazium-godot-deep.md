@@ -594,8 +594,8 @@ RGBA = 8 bpp; mipmaps ×1.33. 2048² albedo ≈ 2.5 MB ASTC 6×6 resident vs
 
 `[Eclipsia]` Presets: 3D albedo/normal/ORM VRAM Compressed = **ETC2 in
 gl_compatibility** (ASTC half of the import flag is inert), mipmaps on.
-Caps: props 512–1024, tiling environment 1024
-(2048 hero surfaces only), UI lossless/lossy crisp, icons lossless.
+Per-class texture caps are owned by 41 / BOUNDARIES (pointer only —
+no second cap table here); UI/icons stay lossless/lossy crisp.
 Power-of-two for mipmapped/compressed. Pack ORM into one texture; atlases/
 shared materials across kit. glTF textures: **Extract Textures** on import
 (controllable, shareable) over embedded.
@@ -677,7 +677,7 @@ needs Gradle plugin/GDExtension `[Verify]`; until then frame-time dynamic
 resolution covers most benefit. Touch: track by `index` (joystick thumb
 never steals ability thumb), floating-origin joystick + deadzone, ability
 targets ≥ ~56 dp inside safe area clear of punch-hole corner, 200 ms
-buffer applies to touch as to keys, handle touch cancel/backgrounding
+buffer applies to touch input (mobile-only, PB-D12), handle touch cancel/backgrounding
 (stuck joystick), palm basics. If gameplay reads touch events directly,
 consider Emulate Mouse From Touch OFF to prevent double-handling — then
 verify all Controls still respond in Blazium build. Lifecycle: on pause/
@@ -862,9 +862,10 @@ explicit decision, not agent drift). Fallback rules:
 15. Audio latency varies by device/route; no rhythm-tight audio cues;
     verify audio focus on calls/notifications.
 16. Unknown CLI args silently ignored (§12.1); exit code alone is not proof.
-17. Package-size budget: AAB download target ≤ ~600 MB–1 GB for Chapter 1
-    `[Eclipsia]`; Play Asset Delivery if exceeded = another Gradle/plugin
-    integration, decide early if world size implies it.
+17. Package-size budget is owned by 124 (12 GB ceiling proposal; 68
+    binding interim) — no second size number here. Play Asset Delivery
+    is another Gradle/plugin integration; decide early if world size
+    implies it.
 
 ### 15.2 Proof gates `[Eclipsia]`
 
@@ -882,7 +883,8 @@ explicit decision, not agent drift). Fallback rules:
   gameplay → background/foreground → save persists; logcat clean;
   editor+template versions in build log.
 - **G-Perf:** benchmark scenes within §11.2 budgets; 30-min thermal soak
-  Balanced + Ultra; actual refresh/frame times recorded.
+  at 60 design and 120 gated opt-in (§11.5 modes); actual refresh/frame
+  times recorded.
 - **G-Asset:** per-asset validation gate §13 before level entry.
 
 ### 15.3 Open verifications — do not assume `[Verify]`

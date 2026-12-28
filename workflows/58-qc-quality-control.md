@@ -12,7 +12,7 @@
 Budgets = BOUNDARIES.md pointer. Researched 2026-12-27 (QC theory/inspection science · game-industry
 practice · automated/agent/visual QC). Direction per header locks (HD-2D, BOUNDARIES PB-D1–PB-D15;
 supersedes the pre-lock "3D isometric" wording) — Blazium 0.9.149 (Godot 4.8 line), agent studio,
-**makers never self-QC substantial work**, verdicts **PASS / FAIL / NOT RUN / BLOCKED**, Neonyne
+**makers never self-QC code/proof** (PB-D14; art = maker conformance + Neonyne look verdict, §11A), verdicts **PASS / FAIL / NOT RUN / BLOCKED**, Neonyne
 gates publish/identity/device/listening. Accessibility IN SCOPE (2026-12-28 lock); see header.
 Excluded: localization, marketing, monetization.
 

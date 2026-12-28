@@ -82,3 +82,101 @@ stuck-injection test · chunk-border path test · capture overlay.
 ## 5. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
 NV1 clearance/width audit passes (agent_radius 0.35 m NPC / 0.5 m enemy, margin inside radius) incl. door/bridge/ford links named+stateful · NV2 stuck-injection recovers (repath→reset) with no sanctuary aggro path · NV3 chunk-border paths valid, worst-view path cost inside 08 budget — the numeric threshold must be named from 08 in the ticket before NV3 can PASS (no ms budget is stated in §1/§2 here). Owner: 111 maker, independent code QC. NOT RUN.
+
+## 6. Worked examples (illustrative; §1/§2/§5 win on conflict)
+
+### 6.1 Doorway clearance audit (NV1)
+1. Record the bake profile first: body class, `agent_radius`
+   (NPC 0.35 m / enemy 0.5 m current profile, §1–§2), and the
+   other §2 parameters as baked. No audit is readable without
+   the profile it was baked for.
+2. Measure the authored clear width of the doorway/bridge/ford
+   approach in the placed level (32/06 own placement), not from
+   the visual mesh alone: invisible blockers count, decorative
+   geometry with no collision does not (§2).
+3. Compare against the profile, remembering capsule + margin are
+   already inside the radius — do not add a second margin, and
+   do not substitute the 17 §6.3 avoidance radius for the bake
+   radius. A gap legal for the NPC profile is not thereby legal
+   for the enemy profile; each class is audited on its own mesh
+   or layer.
+4. Record pass/fail per opening in the evidence template (§8).
+   A failing opening is fixed by widening the authored opening,
+   re-profiling the bake, or routing that body class elsewhere —
+   never by shrinking the radius on paper to make the audit pass.
+
+### 6.2 Off-mesh link registry entry (NV1)
+Every stair, ford crossing, door threshold, and sanctuary step
+gets one registry row before it is relied on:
+
+| Field | Entry (fill from owners) |
+|---|---|
+| Link name | `<area>_<crossing>_<from>_<to>` (stable, unique) |
+| Kind | stair / ford / door threshold / sanctuary step |
+| Direction | two-way, or one-way with the allowed direction stated |
+| State source | authored always-open, or locked-door state owned by 97 |
+| Body classes | which bake profiles may use it (NPC / enemy) |
+| Sanctuary check | confirms no aggro path routes through the sanctuary safety radius (95/103) |
+
+An unnamed link, a link with implicit direction, or a locked-door
+link that ignores 97 state is an NV1 failure even if a path
+happens to be found in one test run.
+
+### 6.3 Stuck-injection drill (NV2)
+1. Place an NPC on a routine path (47) and an enemy on a patrol
+   path (17/103); block each route with a placed obstacle after
+   the path is issued, without re-baking.
+2. Observe the §1 sequence in order: progress watchdog fires →
+   repath is attempted → NPC teleports to last-good / enemy
+   resets to post. Elyra is never pushed by recovery (60).
+3. Repeat with the only repath leading through the sanctuary
+   safety radius: the enemy must not take it as an aggro path
+   (95/103); reset-to-post is the acceptable outcome.
+4. Any agent left wedged, oscillating, or recovered by hand
+   during the drill is NV2 FAIL, recorded with the capture
+   overlay (§4), not re-run quietly until it passes.
+
+### 6.4 Chunk-border path (NV3)
+Issue a path whose start and goal sit in neighbouring chunks
+(20 owns the chunk contract). The path may use validated border
+links only and must never route into an unloaded chunk. Record
+the worst-view path cost against the threshold named from 08 in
+the ticket (§5); if no 08 threshold is named, NV3 stays NOT RUN
+regardless of how fast the path looked.
+
+## 7. Failure modes
+
+| Failure | Symptom | Root cause to check first | Gate |
+|---|---|---|---|
+| Stale navmesh | AI paths through a moved wall / avoids open ground | Level changed without re-bake in the 06 checklist (§2) | NV1 |
+| Decorative carving | Mesh has holes where visuals have no collision | Bake sourced from visual geometry, not collision truth (53) | NV1 |
+| Invisible blocker ignored | Path crosses a blocker the player cannot pass | Blocker excluded from bake sources | NV1 |
+| Oversized body on small-class mesh | Enemy wedges in a doorway its path claimed was legal | Body larger than the bake profile class (§2); needs own profile/layer or authored arena | NV1 |
+| Avoidance/bake radius conflated | Doorways audited against preferred spacing, or spacing tuned to fix legality | 17 §6.3 radius used where §2 bake radius belongs (or vice versa) | NV1 |
+| Unregistered / stateless link | Path uses a locked door, or a one-way drop in reverse | Link missing name, direction, or 97 state (§6.2) | NV1 |
+| Sanctuary aggro route | Enemy chases through the safety radius | Aggro path not excluded from sanctuary radius (95/103) | NV2 |
+| Recovery pushes Elyra / no recovery | Agent wedged indefinitely, or Elyra displaced | Watchdog → repath → reset sequence missing or out of order (§1) | NV2 |
+| Path into unloaded chunk | Agent heads for a goal across an unstreamed border | Border links unvalidated against the 20 chunk contract | NV3 |
+| Re-bake during telegraph | Hitch or path swap mid-telegraph | Runtime re-bake not budgeted/threaded, or used where an authored region toggle belongs (§2) | NV3 |
+| Unreachable patrol/spawn | Patrol point never reached in play | Connectivity not tested before art polish (17 §13) | NV1 |
+
+## 8. Evidence template (copy per ticket; gates stay NOT RUN until filled)
+
+```text
+111 evidence — <ticket> — <date> — maker: <name> — independent QC: <name, not maker>
+Tree/commit: <hash>   Area/chunks: <names>   Capture overlay: <path>
+Bake profile(s): body class <NPC|enemy> agent_radius <§1/§2 value>
+  agent_height < > agent_max_climb <measured riser, 17 §7>
+  agent_max_slope <authored ramp basis> cell_size/cell_height < >
+  Bake sources: <collision sets included; decorative excluded; blockers included>
+NV1 clearance/width audit: <per-opening table: opening, measured clear
+  width, profile, PASS/FAIL>  Link registry: <rows per §6.2>
+  Connectivity (spawn/patrol/LKP/Elyra positions): <result>
+NV2 stuck-injection: <scenario, watchdog→repath→reset observed,
+  sanctuary aggro check, capture path>
+NV3 chunk-border: <border links tested, no unloaded-chunk route,
+  worst-view path cost <measured> vs 08 threshold <named from 08> >
+Verdicts: NV1 <PASS|FAIL|NOT RUN> NV2 < > NV3 < >
+  (NV3 cannot PASS with the 08 threshold blank; any FAIL keeps its
+  failing capture/log attached, not replaced by a later pass alone)
+```

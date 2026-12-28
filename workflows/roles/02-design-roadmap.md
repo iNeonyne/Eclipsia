@@ -431,7 +431,7 @@ Owner:             Dependencies in/out:
   South beastfolk, East dwarves/dragons, North elves, Center mixed/
   artificial + ruined divine capital), species concentrations never
   exclusive (dragons excepted), distinct culture-reflecting architecture
-  per region. West/Briarford (plaza/shrine/orchard/ford) is the opening;
+  per region. West/Briarford (plaza/orchard/ford; shrine identity pending LEDGER D4, 95 — shrine ≠ sanctuary) is the opening;
   Aldenmere, Millow, Veywatch Post in wider West.
 - **Chapter discipline**: 12-chapter authored outline exists (arcs 1–4,
   5–8, 9–12); Chapter 1 fully made/good quality before later chapters

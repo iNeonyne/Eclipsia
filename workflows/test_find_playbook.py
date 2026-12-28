@@ -433,6 +433,17 @@ class AuditLaneETests(unittest.TestCase):
         self.assertIsNone(finder._fence("touch joystick"))
         self.assert_top("touch joystick", "16-")
 
+    def test_gitleaks_secret_scan_not_collectibles(self):
+        # Cycle 26: credential-secrets queries must not land on
+        # 80-secrets-collectibles; gitleaks tool route first, 38 second.
+        for query in ("gitleaks secret scan before push", "secret scan",
+                      "scan for leaked credentials"):
+            tops = top(query, 2)
+            self.assertIn("tools/gitleaks.md", tops[0], (query, tops))
+            self.assertTrue(tops[1][0].startswith("38-"), (query, tops))
+        # In-game secrets still route to 80.
+        self.assert_top("hidden secrets collectibles", "80-")
+
     def test_ledger_namespace(self):
         # Bare D<n> = studio LEDGER queue, not a playbook lock.
         self.assert_top("ledger D4", "39-")

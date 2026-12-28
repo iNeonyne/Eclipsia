@@ -994,6 +994,13 @@ INTENT_BOOSTS = [
      {"Art direction": 36, "Texture / material": 12}),
     (r"\bstudio ledger\b|\bledger (decision|queue|entry|d[0-9]+)\b",
      {"Studio operations": 40}),
+    # Credential-secrets intent is gitleaks/38, never 80's in-game
+    # secrets/collectibles ("secret scan" alone used to land on 80).
+    (r"\bgitleaks\b|\bsecret scan\b|\bcredential leak\w*\b|"
+     r"\bleaked (secret|credential|token|password)\b|"
+     r"\bscan\b.*\b(secret|credential)\b|"
+     r"\b(secret|credential)\b.*\bscan\b",
+     {"Tool: engine/device": 60, "Security / privacy": 24}),
 ]
 
 def score(route, query):

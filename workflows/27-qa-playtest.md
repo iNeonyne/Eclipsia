@@ -355,7 +355,7 @@ for design, labelled by tier, not silent passes.
       safe areas/notch respected, left-handed layout if offered
 - [ ] Mobile-only Android: no desktop keyboard/mouse/controller checklist (touch is the target)
 - [ ] Hold vs toggle alternatives for sustained inputs; input buffer and
-      remaps survive restart `[Sourced]`
+      touch-layout choices survive restart (mobile-only, PB-D12) `[Sourced]`
 - [ ] Text: scalable, readable at gameplay distance on phone, contrast
       ≥4.5:1 normal text / 3:1 large UI as a floor `[Sourced]`, dialogue
       + HUD + objective text all scale, not dialogue only

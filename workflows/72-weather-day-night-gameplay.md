@@ -4,7 +4,7 @@
 > Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED on Neonyne A/B/C decision (2026-12-28); owner = roles/03 + roles/04; unblock = §15 evidence.
 
-**72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
+**72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners). Shrine mentions below are conditional: shrine identity pending LEDGER D4 (95, shrine ≠ sanctuary, no sanctuary services) — do not seed a shrine attendant/terrace/forecast surface as settled until it closes.
 
 ## 0. Verdict in one page — and the decision that is NOT made
 
@@ -28,9 +28,9 @@
 - Test for ownership: "what colour is dusk?" → 24. "How many rain particles?" → 15 (cost proof 52). "Can a quest require rain, and what if the player rests through it?" → here, with 13 for content.
 ### 1.2 Canon / locked inputs `[Canon]`
 
-- Blazium 0.9.149 / GDScript, 3D isometric, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford) first.
+- Blazium 0.9.149 / GDScript, HD-2D detailed 2D cast 256×384 (PB-D1) in a 3D isometric town, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford) first.
 - Budgets via BOUNDARIES win over any number here: draw calls = BOUNDARIES PB-D15 (pointer only, never restated); ≤250k visible tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in, never design around 120).
-- Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer 200 ms, ultimate damages Elyra (floor 1 HP), shards assemble (never solid weapons), white crystal = Elyra/sanctuary only, purple = corruption + Elyra scarf, RED = telegraphs/danger, corruption never in Briarford plaza.
+- Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer 200 ms, ultimate damages Elyra (floor 1 HP), shards assemble (never solid weapons), white crystal = Elyra/sanctuary only, purple = corruption + Elyra scarf/lining, blue = Elyra's glowing chest core (blue/navy allowed elsewhere, PB-D4), RED = telegraphs/danger, corruption never in Briarford plaza.
 - Sanctuary: death returns Elyra to last sanctuary; fast travel is sanctuary→sanctuary until Neonyne signs a change. Rest at sanctuary is the established recovery motif; Elyra learning to enjoy food/rest is a story beat — time-advance-by-rest must serve that motif, not turn rest into a spreadsheet button.
 - Base art is neutral midday upper-left light with runtime tint/lights; normal + emissive per asset planned. Consequence: day/night is a *runtime* transformation of one art set — there is no budget for per-phase texture variants, and any state that needs repainted assets is out of scope by construction.
 - Excluded, never re-propose: localization, marketing, monetization (accessibility IN SCOPE) `[Canon via BOUNDARIES]`. (Flash-rate safety for lightning is a construction constraint in 15, not a re-opening of the excluded scope.)

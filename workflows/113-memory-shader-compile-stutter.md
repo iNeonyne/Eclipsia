@@ -58,3 +58,84 @@ DECIDED 2026-12-28, re-measure still owed),
 re-measure on frozen tree after shipping-set pick · MS3 low-tier
 shed order sheds backdrop/ambience before telegraph/combat
 (shed list exercised in order, readability capture). Owner: 113 maker, independent code QC; device numbers where stated.
+
+## 5. Worked examples (illustrative; §1/§4 win on conflict)
+
+### 5.1 Warm-up manifest walk — Briarford entry (MS1)
+1. List every shader/material the incoming area can show before
+   the next transition: Briarford environment set, RED
+   telegraphs, sanctuary presentation, and the Ch1 kit only
+   (Dual + Dawnbrand, 49/70 — later-chapter kit does not belong
+   in the Ch1 manifest, and Ch1 kit must not be missing from it).
+2. Compile/warm the manifest behind the load/transition fade
+   (105), then run the drill in gameplay order: enter area →
+   first cast → first telegraph → first sanctuary entry. The
+   drill deliberately triggers each first-use moment §1 names.
+3. Read the spike log (84) against the §1 definition only: a
+   frame is a spike if it exceeds 2× the rolling median or
+   33.4 ms. Tag each spike's cause (compile / load / alloc);
+   an alloc tag routes the fix to 118, it does not get fixed by
+   enlarging the warm-up manifest.
+4. MS1 needs 0 first-use spikes in the drill (§4). A spike
+   explained away as "only the first cast" is exactly the
+   failure MS1 exists to catch.
+
+### 5.2 Reading a residency measurement (MS2)
+The two ceilings are different measurements and are reported on
+separate lines, never averaged or substituted:
+- Streamed texture VRAM vs ≤350 MB (BOUNDARIES provisional
+  table, 41/28), for current + neighbour chunk ring only (20).
+- Cast/Elyra residency vs ≤80 MiB hard / 64 MiB target.
+
+Worked reading of the existing evidence: the 2026-12-28
+frozen-tree worst resident figure of 2,063.85 MiB exceeds the
+80 MiB hard ceiling, so MS2 reads FAIL — not "close", not
+NOT RUN — until the LEDGER D13 decided shipping set is applied
+and the same measurement is re-run on the frozen tree (§1/§4).
+A re-measure on a different tree, a partial cast set, or a
+warm editor session does not supersede that FAIL.
+
+### 5.3 Low-tier shed drill (MS3)
+Force the low tier, then enter the same Briarford view used for
+the residency table. Confirm the shed order from §1: backdrop
+and ambience layers shed first; telegraph and combat readability
+do not shed at any step. Capture the worst view after shedding;
+if a RED telegraph is harder to read in the capture, MS3 fails
+even if residency improved — readability is the constraint,
+residency is what gives.
+
+## 6. Failure modes
+
+| Failure | Symptom | Root cause to check first | Gate |
+|---|---|---|---|
+| Manifest covers scene, not first use | Hitch on first cast/telegraph despite warm load | Manifest built from placed objects only; ability/telegraph/sanctuary materials missing (§5.1) | MS1 |
+| Warm-up after the fade | Compile hitch visible in gameplay | Warm-up not behind the 105 transition | MS1 |
+| Ceilings conflated | "Under budget" claim mixing texture VRAM with cast residency | 350 MB and 80/64 MiB treated as one number (§1) | MS2 |
+| Ring creep | Residency grows the longer the session runs | Eviction on ring exit missing; beyond-neighbour chunks retained (20) | MS2 |
+| Stale FAIL quietly dropped | MS2 reported clean with no re-measure | 2026-12-28 FAIL (2,063.85 MiB) not re-measured on frozen tree after D13 shipping set | MS2 |
+| Alloc hitch misdiagnosed as compile | Manifest grows, hitch remains | Cause tag ignored; pooling/allocation is 118's contract, 113 only measures | MS1 |
+| Shed order inverted | Low tier loses telegraph/combat readability first | Shed list ordered by size instead of §1 order | MS3 |
+| Spike definition drift | Drill "passes" under a looser local threshold | §1 spike definition (2× median / 33.4 ms) replaced ad hoc; thresholds change in §1/§4 or not at all | MS1 |
+| Thermal soak claimed here | Sustained-load verdict cited from a short drill | Thermal soak is 52's gate, not MS1–MS3 | — |
+
+## 7. Evidence template (copy per ticket; MS2 FAIL stands until re-measured)
+
+```text
+113 evidence — <ticket> — <date> — maker: <name> — independent QC: <name, not maker>
+Tree/commit (frozen?): <hash>   Device/build: <device, dev build id>
+  Area/transition: <from → to>   Chunk ring state: <current + neighbours>
+MS1 warm-up manifest: <manifest path/list; coverage of incoming-area
+  shaders/materials>  Drill order run: <entry/first cast/first
+  telegraph/first sanctuary>  Spike log: <path; spikes >2x median
+  or >33.4 ms, each cause-tagged compile/load/alloc; alloc → 118>
+MS2 residency (two lines, never merged):
+  streamed texture VRAM <measured> vs ≤350 MB (41/28)
+  cast residency <measured> vs ≤80 MiB hard / 64 MiB target
+  Profiler capture: <path>  Shipping set applied (LEDGER D13): <which>
+MS3 low-tier shed: <shed list exercised in order; readability
+  capture path; telegraph/combat intact Y/N>
+Verdicts: MS1 <PASS|FAIL|NOT RUN> MS2 < > MS3 < >
+  (a PASS needs the measurement above it filled on the stated
+  tree/device; editor-only numbers are labelled as such and do
+  not close a device gate)
+```

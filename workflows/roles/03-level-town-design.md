@@ -397,7 +397,7 @@ claims; mock/concept substitutes never count.
 ## 10. Eclipsia specifics — Briarford
 
 **Identity (T, for the brief):** Briarford is a ford-and-orchard market town:
-plaza and market at its heart, shrine terrace above it, orchard rows feeding
+plaza and market at its heart, a shrine terrace above it (identity pending LEDGER D4, 95 — shrine ≠ sanctuary), orchard rows feeding
 its livelihood, a river ford as its reason to exist, corruption pressing the
 east edge — safety and threat readable from one screen.
 
@@ -405,7 +405,7 @@ east edge — safety and threat readable from one screen.
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
 | Plaza | Central node, meeting place, quest crossings | Well + banner poles; #14101C banners, red cross (heraldry, PB-D4) | Market stalls, notice board, NPC crossings, festival state |
-| Shrine terrace | Primary landmark, sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance staging |
+| Shrine terrace | Primary landmark, vista over town (shrine ≠ sanctuary; identity pending LEDGER D4, 95) | Shrine silhouette above roofs, warm light, steps as leading line | Lore, key dialogue only — rest/sanctuary + Dawnbrand resonance are at the battlefield sanctuary (06 §7.2, 95), never here |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows vs. organic streets; press/barrels | Pickers' routines, side quest, hidden-path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion/sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
 | East edge | Threat edge, corruption gradient | Corruption colour/shape language *only* here; dead trees, motes | Warning beats, patrol post, later-state advance |
@@ -420,16 +420,14 @@ danger language is taught by walking toward it. White crystal is
 Elyra/sanctuary only, never generic decoration.
 
 ### Beat sheet sketch (first visit, T)
-1. Arrive at ford, shrine terrace visible over roofs (orient; landmark pull).
-2. Cross ford, ford-warden exchange (town function taught).
-3. Main street: banners/lamps guide to plaza (guidance layering).
-4. Plaza: market life, crossings, first quest hooks (trough, functions).
-5. Shrine steps: vista back over plaza/orchard/east edge (mental map locked).
-6. Shrine beat (story spike; sanctuary taught safely).
-7. Orchard: calm exploration, routine life, secret tell (release + observe).
-8. East edge: corruption first contact, alone, survivable (introduce threat).
-9. Return via orchard-lane shortcut (return trip designed).
-10. Plaza state change / festival-or-threatened variant hook (town develops).
+Canon spine is owned by 06 §7.2 — do not restage it here: wake at the
+battlefield, first fight, battlefield sanctuary (Dawnbrand resonance,
+naming), Remnant boss, then Briarford first meal / Second Bowl. Ford,
+orchard and the Banner Road shrine (pending LEDGER D4, 95) are
+explorable branches, not the arrival route; an earlier ford-arrival +
+Dawnbrand-at-the-shrine draft is superseded (06 §7.2). This role stages
+the Briarford branches once the canon spine lands: plaza crossings,
+orchard calm/secret tell, east-edge corruption gradient, return loop.
 
 ### Combat staging the layout must support (with role 04)
 - **Plaza:** no combat in normal state — readable safety is town design.
@@ -443,14 +441,16 @@ Elyra/sanctuary only, never generic decoration.
 - **East edge:** corruption archetypes introduced one question at a time along
   the gradient; decorative corruption must not borrow the exact damage-marker
   shape/colour.
-- **Shrine terrace:** boss/mini-boss arena candidate — terrace edges as
-  boundary, steps as ingress; verify markers on terrace stone in shrine
-  lighting and that south geometry never hides player or marker. Boss phases
-  66%/33% (L) need arena layers that appear one at a time, visibly.
+- **Shrine terrace:** no boss/sanctuary staging is settled here (identity
+  pending LEDGER D4, 95; Ch1 boss is the battlefield Remnant, 06 §7.2).
+  If a later ruling makes it an arena, verify markers on terrace stone
+  and that south geometry never hides player or marker first.
 
 ### Briarford-specific checks
-- [ ] From ford arrival the shrine is visible; from shrine, plaza + orchard +
-      east edge all identifiable.
+- [ ] From plaza and the ford branch (not an arrival route, 06 §7.2) the
+      shrine is visible; from shrine, plaza + orchard + east edge all
+      identifiable. No sanctuary services/respawn seeded at the shrine
+      (pending LEDGER D4, 95).
 - [ ] #14101C + red-cross heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
 - [ ] Orchard canopy never occludes player/telegraphs (height/fade test).

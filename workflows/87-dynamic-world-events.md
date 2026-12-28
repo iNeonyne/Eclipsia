@@ -14,7 +14,7 @@ plazas [Canon].
 ## 1. Rules
 - Event types: ambush pocket, traveller in trouble, corrupted beast
   sighting, caravan passing, sanctuary light flicker (story trace,
-  capped 62/66; authored sanctuary only — never the pending-D4
+  capped 62/66; authored sanctuary only — never the pending LEDGER D4
   Briarford shrine, 95, and never implies safety is lost). Each: trigger zone, cooldown, once-per-phase cap,
   authored start/end, clean fail/ignore path.
 - Director budget: ≤1 active event per chunk, global cooldown

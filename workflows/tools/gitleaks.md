@@ -8,7 +8,7 @@
 | Item | Value |
 |---|---|
 | gitleaks | **8.30.1** (verified `gitleaks version`), MIT |
-| Binary | `~/workspace/tools/gitleaks/gitleaks` (21 MB; SHA-256 verified at install per install record) |
+| Binary | `~/workspace/tools/gitleaks/gitleaks` (21 MB; SHA-256 verified at install per install record; `~/workspace/tools/bin/gitleaks` symlinks here — commands below use the bin path) |
 | Modes | `git` (history), `dir` (working tree), `stdin` (pipe); `detect`/`protect` are deprecated pre-8.19 names — do not use in new scripts |
 | Exit codes | 0 = no leaks; 1 = leaks **or** error; 126 = unknown flag (set `--exit-code 2` to tell leaks from crashes) |
 

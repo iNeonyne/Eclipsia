@@ -2,9 +2,9 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: WLD1–WLD5/WLD7/WLD8 NOT RUN, WLD6/WLD9/WLD10 future legs DEFERRED (2026-12-28); owner = this file; unblock = §14 evidence.
+> Gates: WLD1–WLD5/WLD7/WLD8 + WLD6-West/WLD9-Ch1 legs NOT RUN, WLD6/WLD9/WLD10 future legs DEFERRED (2026-12-28); owner = this file; unblock = §14 evidence.
 
-> Summary: 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications; 11. Worked example: Briarford and the West; 12. World-state change across chapters; 13. Metrics and playtest (world level); 14. QC gates WLD1–WLD10 (all NOT RUN); 15. Anti-pattern ban list; 16. Open decisions; 17. Sources (link list; URLs preserved, fetched 2026-12-27); 18. Checklist (macro world review); 19. Variety + natural-looking worlds + verticality (2026-12-27); 20. Map size — minutes, not km² (2026-12-28).
+> Summary: 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications; 11. Worked example: Briarford and the West; 12. World-state change across chapters; 13. Metrics and playtest (world level); 14. QC gates WLD1–WLD10 (Ch1 legs NOT RUN, future legs DEFERRED); 15. Anti-pattern ban list; 16. Open decisions; 17. Sources (link list; URLs preserved, fetched 2026-12-27); 18. Checklist (macro world review); 19. Variety + natural-looking worlds + verticality (2026-12-27); 20. Map size — minutes, not km² (2026-12-28).
 
 ## 1. Decision questions (44: decision-first)
 
