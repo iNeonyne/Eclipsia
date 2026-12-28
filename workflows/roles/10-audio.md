@@ -15,7 +15,7 @@ world — §11.3), **text dialogue, no voice acting** (L).
 **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
 starting point, **(T)** to-tune placeholder. Never present (S)/(T)
 as locked canon.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Core loop:
+Core loop:
 Inspect → Research → Design → Prototype → Implement → Test →
 Capture → Review → Improve. **Listening/device verdicts need
 Neonyne's explicit go (L)** — the role prepares evidence, it does
@@ -28,7 +28,8 @@ not declare its own mix final.
 Audio in Eclipsia has three jobs, in priority order:
 
 1. **Gameplay information.** Telegraph charge cues, hit confirmation,
-   form-switch assembly, ultimate self-damage warning, sanctuary
+   form-switch assembly (Ch2+) / ultimate self-damage warning (Ch8)
+   when those legs unlock, sanctuary
    attunement, quest completion — the player must be able to play
    *better* with sound on, and never be *unable* to play with sound
    off (every essential audio cue has a visual partner; §6.5).
@@ -115,10 +116,13 @@ larger team these split, but the deliverables and gates stay the same.
 ## 3. Inputs
 
 1. **Canon/design truth:** studio contract + `gdd-canon.md` facts
-   that shape sound: crystal-shard forms (Dual Blades/Sword/Scythe,
-   3 skills + ultimate, ultimate self-damage), dash, soft auto-aim,
-   sanctuaries (respawn/fast travel), corruption vs radiance,
-   five regions/cultures, text dialogue, ≤6 enemies / ≤3 telegraphs,
+   that shape sound: crystal-shard forms (Ch1 Dual Blades +
+   Dawnbrand S1 only; Sword Ch2, Scythe Ch4, ultimate Ch8, 49/70),
+   dash, soft auto-aim, sanctuaries (exactly 1 in Ch1, battlefield;
+   fast travel Ch2+, 95/46), corruption vs radiance,
+   five regions/cultures, text dialogue, ≤6 enemies, attack-token
+   pool 1 Ch1 / 2 standard / 3 late (≤3 telegraphs = separate
+   ceiling, 07/17),
    0.45 s telegraph floor (all L). A telegraph cue that starts after
    the visual is already late — audio timing is a fairness input.
 2. **The audible-moments list:** walk one minute of gameplay second

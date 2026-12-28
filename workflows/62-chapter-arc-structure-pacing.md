@@ -15,7 +15,7 @@ Eclipsia's story content is unusually complete for its stage: a 12-chapter / 3-a
 3. **Load is budgeted like art or frame time** `[Proposal]`: each chapter carries a counted load — major beats, reveals, new systems/forms, bosses/trials, new speaking cast, new places — against caps (§7–§8). Overload is moved, split across a chapter boundary, or demoted to a trace; it is never solved by writing faster or cutting rests.
 4. **The interest curve is fractal** `[Sourced, Schell]`: hook, rising sawtooth peaks with real rests, climax, short resolution — at encounter, session, chapter, arc and game scale simultaneously. Quiet chapters and quiet scenes are structure, not filler; two peaks of the same *kind* in a row read as one long peak (the Thalor-after-Ashkar risk).
 5. **Chapters are built for interruption and return** `[Proposal from mobile/re-entry sources]`: a chapter is 4–7 sittings of 15–25 minutes, each sitting ending at a beat boundary, and a player returning after days is re-oriented in under two minutes by recap + journal, not by replaying tutorial. Length is a pacing decision, not a content brag (§12–§13).
-**Chapter 1 scope:** Ch.1 is the promise chapter. It must prove combat, sanctuary, naming, ordinary life and corruption in one sitting-sized arc, and end with the canon §36.2 pull into Ch.2 (§16). Everything else in this file is pattern and budget for chapters whose dialogue is not yet authorised — structure only, no new scenes or lines. ---
+**Chapter 1 scope:** Ch.1 is the promise chapter. It must prove combat, sanctuary, naming, ordinary life and corruption in one sitting-sized arc, and end with the canon §36.2 pull into Ch.2 (§16). Everything else in this file is pattern and budget for chapters whose dialogue is not yet authorised — structure only, no new scenes or lines.
 
 ## 2. Canon locks this structure works inside
 
@@ -67,6 +67,9 @@ A chapter is authored from its two ends inward `[Proposal]`: write the close fir
 2. **Promise beat** — the chapter's dominant question stated as a playable goal (reach, protect, learn, refuse), with its progress currency visible: a road, a person, a sealed place, a name in a register.
 3. **Complication seed** — the obstacle's first sign, cheap and deniable (wrong birdsong, a missing page, a cold forge). Seeds are traces, not scenes; they cost no load.
 4. **First verb** — the player does the chapter's signature action early at low stakes (shield, sever, serve, hold), so the climax can demand it at high stakes. New systems are taught here or not at all (§8).
+
+**Chapter-close beat sheet** (last ~10 minutes) `[Proposal]`:
+
 1. **Climax verb** — the boss/trial/choice enacts the chapter's argument in play (protect a person, cut anchors not throats, hold ground, refuse). If the climax could be swapped with another chapter's boss without changing its meaning, the chapter has no argument yet.
 2. **World-change beat** — one visible, permanent change the player can revisit: thaw, colder forges, a statue laid down as grave marker, a register page missing. Regions never stay static after god deaths/cleansing `[Canon]`; the close is where that is *shown*, once, clearly.
 3. **Emotional landing** — the table beat, grave beat, or road beat where cost is felt at human scale. Short. Never two landings competing in one close (Ch.9 risk).
@@ -119,7 +122,7 @@ Load is not length. A short chapter can be overloaded (Ch.9) and a long one ligh
 
 ## 8. Per-chapter budgets
 
-Word execution is owned by 13; summary only: full-chapter main 2,500–4,000 spoken words (300–450 lines), side quest 250–400 each, barks 60–100 lines, journal/codex 1,500–2,500 words; 4,000 words ≈27 min pure reading is the mobile ceiling `[13 §8]`. 62 budgets *counts around* those words:
+Word execution is owned by 13; summary only: full-chapter main 2,500–4,000 spoken words (300–450 lines), side quest 250–400 each, barks 60–100 lines (each bark <8 words, 13), journal/codex 1,500–2,500 words; 4,000 words ≈27 min pure reading is the mobile ceiling `[13 §8]`. 62 budgets *counts around* those words:
 
 | Budget | Standard chapter | Arc climax (3/8/12) | Rest/thin-by-design |
 |---|---|---|---|
@@ -197,11 +200,11 @@ No reference verdicts retained in this section after the 2026-12-27 trim — do 
 
 ## 15. Eclipsia application: 12-chapter load table (proposal)
 
-Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load = counted major load, not quality. Words/scenes budgets per §8; lengths per §12. Scores for Ch.1/2/5/9/10 predate canon §36.2–36.3 scheduling and must be re-scored before use as caps — the table's beat placement, not its numbers, is current.
+Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load = counted major load, not quality. Words/scenes budgets per §8; lengths per §12. Scores for Ch.1/2/5/9/10 predate canon §36.2–36.3 scheduling and must be re-scored before use as caps — the table's beat placement, not its numbers, is current. `*` = such a stale pre-§36 score.
 
 | Ch | Title / place `[Canon]` | Load | Weight-3 | Boss/trial | New system | Pull type (proposed) |
 |---|---|---|---|---|---|---|
-| 1 | Ashes of the West | 8* | — | Remnant (2) | Dual Blades | decision + reversal echo (canon §36.2) |
+| 1 | Ashes of the West | 8* | — | Remnant (2) | Dual Blades + Dawnbrand (S1) | decision + reversal echo (canon §36.2) |
 | 2 | The Marble Ruin | 5 | — | Gate-Widow (2) | Sword/Cinder | decision |
 | 3 | What the Dead Leave | 11 | Nia dies | Ashwing (event) | Severance | reversal (entity notices) |
 | 4 | Kingdom of Dust | 7 | — | Thornmother (2) | Scythe | interruption |
@@ -224,14 +227,14 @@ Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load 
 
 ## 16. Chapter 1 hook: canon ruling and rejected options
 
-Constraint set `[Canon]`: wake → meet Nia/Maren → sanctuary/Dawnbrand/Dual Blades → naming → Remnant boss → Briarford first meal → Second Bowl → close. Corruption never in Briarford plaza; church traces + Veywatch only, no hunt/naming of Elyra; Tomas/Vey do not speak in Ch.1; at most one Seraphine trace per chapter until Ch.5, never combining into confirmation `[Canon §36.1.7, §36.2]`.
+Constraint set `[Canon]`: wake → meet Nia/Maren → sole Ch1 sanctuary (battlefield, 95)/Dawnbrand/Dual Blades → naming → Remnant boss → Briarford first meal → Second Bowl → close. Corruption never in Briarford plaza; church traces + Veywatch only, no hunt/naming of Elyra; Tomas/Vey do not speak in Ch.1; at most one Seraphine trace per chapter until Ch.5, never combining into confirmation `[Canon §36.1.7, §36.2]`.
 
 - **Adopted A — The light that stayed `[Canon §36.2]`.** On Second Bowl's first errand Elyra passes the sanctuary and its light is still lit after she leaves; nobody explains it, journal records only "unknown". The variant where a sanctuary lights *before* she reaches it is Ch.5's clue — using it in Ch.1 would spend it early and breach the trace cap.
 - **Rejected B — The register question.** A damaged facing page / hand Maren recognises would stack a second origin trace on the light and plant Maren's silence as a Ch.1 mystery; canon keeps the register ordinary (Elyra beside ordinary names) and Maren's suspicion unspoken until Ch.3.
 - **Adopted C — Nia's want, witnessed `[Canon §36.2]`.** Nia asks plainly to be trusted with the next Millow herb run / a healer's place; Alba and Maren do not answer, ordinary work resumes, and Ch.2 must repay it inside its first ten minutes.
 - **Option D — The road not taken.** From Briarford's edge, Aldenmere's gate/banners visible, a scavenger sign or relic-seller's mark fresh on the road — the Marble Ruin (Ch.2) named as a place people now avoid. Pull type: countdown/interruption. Cost: vista + trace; no Tomas dialogue (quarantined Ch.2+ `[Canon]`). Risk: travel hook is the weakest kind;
 - **Option E — Recipe with a missing line.** Alba's soup recipe, kept by Elyra `[Canon]`, has one ingredient/instruction Elyra cannot read or Alba will not explain until she has "stayed a while". Pull type: decision. Cost: none. Risk: cute over dread; only if tone audit wants Ch.1 to end warm-with-a-thread rather than uneasy.
-**Ruling `[Canon §36.2]`:** **A + C**, close image Elyra looking back once and Nia calling her to the table — belonging, plus being noticed. Options D/E below were not adopted; do not stage them as additional pulls.
+**Ruling `[Canon §36.2]`:** **A + C**, close image Elyra looking back once and Nia calling her to the table — belonging, plus being noticed. Options D/E above were not adopted; do not stage them as additional pulls.
 
 ## 17. Relief and strengthening: canon §36.3 scheduling
 

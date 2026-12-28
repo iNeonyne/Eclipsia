@@ -15,7 +15,7 @@ first, must learn — by *doing*, inside Briarford's story, not in a classroom:
    Ch2, Scythe Ch4, S2/S3 have no Ch1 grant, ultimate is Ch8 (49/70) — none
    is taught, hinted as owned, or gated on in Ch1. Form-swap/ultimate
    teaching below is DEFERRED to their unlock chapters. **[L]**
-4. Use the one Ch1 sanctuary (95): respawn point, heal/rest beat. **Ch1
+4. Use the one Ch1 sanctuary — the battlefield sanctuary (95): respawn point, heal/rest beat. **Ch1
    cooking = Second Bowl hearth + sanctuary hearth only, buffs never heal
    (PB-D9/78).** Fast travel needs a second sanctuary (Ch2, 46) — DEFERRED,
    not taught with a live trip in Ch1. Healing elsewhere = limited draughts.
@@ -95,7 +95,10 @@ Rules for the ledger:
 
 - Order is dependency order: dash before telegraph-pressure, attack before
   skills, one form understood before swap is demanded, sanctuary attuned
-  before any fight that can realistically kill.
+  before any fight that can realistically kill. Row 10 (sanctuary)
+  executes before row 6 (Dawnbrand S1): Dawnbrand wakes by sanctuary
+  resonance (62 §2/95), so no S1 beat may be staged pre-attunement
+  however the rows are numbered.
 - If canon unlock order differs (e.g. a form arrives later in Chapter 1),
   move the row — do not teach a locked verb "for later".
 - A row with no Combine beat is not taught, only shown. Schedule the
@@ -119,7 +122,7 @@ No account, no settings wall, no difficulty lecture before movement
 | ~1:45 | Debris/corrupted growth blocks path; shards assemble into first form | Taps Attack; soft auto-aim snaps to target; object breaks | Attack button pulses; no text needed | Aim anxiety on touch — auto-aim proves itself |
 | ~2:30 | First enemy, alone, slow, generous HP, telegraphs widely | Attacks, maybe gets clipped for chip damage | None, or "Attack" fading | First fight must be winnable by mashing Attack **[P]** |
 | ~3:15 | Second enemy type or same enemy charges with floor telegraph | Sees shape, moves/dashes out (Dash unlocks here) | Dash button appears + "Dash!" as telegraph starts | Teaching dash *before* need wastes it; here need is visible |
-| ~4:00 | Small group (≤3 **[P]**, well under max 6 **[L]**), Skill 1 available | Uses Skill 1 into the group, feels the difference | Skill icon pulses when off cooldown first time | Skill taught into a crowd, not a dummy-only void |
+| ~4:00 | Small group (≤3 **[P]**, well under max 6 **[L]**; attack-token pool 1, sequential telegraphs) | Attack chain + dash out; Dawnbrand is **not** yet owned — it wakes at the sanctuary (§5), never before attunement | None new | No verb taught before it is owned; crowd read without a skill crutch |
 | ~4:45 | Path opens toward sanctuary light; story beat lands | Walks, breathes, loot/quest update | Objective text updates | Rest beat after first pressure — sawtooth, not ramp |
 
 What must NOT happen in 5 minutes: form swap demanded, ultimate explained,
@@ -131,7 +134,7 @@ the screen where telegraphs live.
 
 Goal: sanctuary loop + Dawnbrand + a fight that needs two verbs together. (No form swap in Ch1.)
 
-1. **Sanctuary attunement (~5–7 min).** Arrive, attune (one tap, clear
+1. **Sanctuary attunement (~5–7 min).** Arrive at the battlefield sanctuary (sole Ch1 sanctuary, 95), attune (one tap, clear
    visual/audio confirmation), heal. Prompt: "Sanctuary — you return here"
    (4 words). Teach respawn *before* death: the fiction says it, the UI
    confirms it. Save point is automatic; say so once.
@@ -356,7 +359,7 @@ themselves.
 ## 11. QC gates
 > Gate status 2026-12-28: NOT RUN until run; owner: 33 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-Verdicts are only **PASS / FAIL / NOT RUN / BLOCKED**, with evidence
+Cite these gates qualified (`33 G1`–`33 G10`, BOUNDARIES rule 8 — bare G-ids collide across topics). Verdicts are only **PASS / FAIL / NOT RUN / BLOCKED**, with evidence
 (build, device, n testers, recording/log reference). No "mostly PASS".
 
 | Gate | PASS requires | FAIL examples |

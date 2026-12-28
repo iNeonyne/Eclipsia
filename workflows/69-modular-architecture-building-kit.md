@@ -8,9 +8,11 @@
 
 ## 0. Verdict in one page
 
-**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside the BOUNDARIES PB-D15 draw budget (pointer only) / ≤250k tris on Android, and (d) the 3 hero interiors and behi…
+**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside the BOUNDARIES PB-D15 draw budget (pointer only) / ≤250k tris on Android, and (d) the 3 hero interiors and honest facades both come from
+the same pieces?*
 
-**Verdict [Proposal]: author modular, ship merged.** Pieces are modelled once on a strict grid with socket contracts (§3–§6), assembled into a building *recipe* (piece + transform list), then baked/merged per building into a small number of fade-group meshes sharing one trim/atlas material family (§11). The recipe is the source of truth for layout;
+**Verdict [Proposal]: author modular, ship merged.** Pieces are modelled once on a strict grid with socket contracts (§3–§6), assembled into a building *recipe* (piece + transform list), then baked/merged per building into a small number of fade-group meshes sharing one trim/atlas material family (§11). The recipe is the source of truth for layout; the merged mesh is a
+build artefact, never hand-edited (§7).
 
 1. **The kit is a contract, not a pile of parts.** Grid, pivot, socket, wall thickness, storey height, and roof pitch are signed before the first production piece; changing one later invalidates every piece already made [Sourced §19.4, practitioner consensus; Proposal for Eclipsia values].
 2. **Openings are pieces, never booleans.** A door/window is a wall variant with the hole modelled in, sharing footprint/pivot/UV layout with the plain wall, so layout never breaks when art improves [Sourced §19.1–19.2; Proposal].
@@ -36,7 +38,7 @@
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Bethesda kits — Skyrim / Fallout 3–4 (architectural kit system); 2.2 Townscaper (irregular grid, corner pieces, solver); 2.3 Valheim (snap points as authored data); 2.4 Practitioner kit workflow (grid/pivot/texel lock, greybox-from-kit).
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Sources: see §19 (14 pre-trim URLs, not retained — re-verify before quoting, 44).
 
 ## 3. Footprint & grid law
 
@@ -392,10 +394,10 @@ Planning envelope until 06 confirms layout: **16 buildings** (3 hero in-place [C
 - Of these, **structural core** (ground+walls+roofs+doors/windows+ stairs/porch+chimney = 48) must exist before street production; trim/mounts/open/sealed sets may trail by one batch [Proposal].
 - Variants inside the count: wear states are texture/ramp variants (§8), not extra geometry, except damaged/ruined geometry variants deferred until story placement demands them — budget +6 pieces contingency, unspent until 32/06 name the buildings [Proposal].
 - Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4 pieces, shared across heroes; furniture is 03 props, not kit [Proposal].
-- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] candidate [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
+- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at **128 px/m town texel density** (64 px/m superseded; owner 04/BOUNDARIES) [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
 ### 15.2 Placement estimate (what the BOM buys)
 
-16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 40–50 draws worst-case if all visible, ~25 in a typical plaza view [Proposal estimate, K9 measures]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
+16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 45–60 draws if *all* visible (3 heroes × 6–8 + 11 facades × 2–3 + shrine/gate, §7.2); a plaza view sees a subset — K9 measures the real worst view, no plaza number is claimed here [Proposal estimate]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
 
 ### 15.3 Later cultures (delta estimate)
 
@@ -459,7 +461,7 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 
 1. Roof pitch value + wall thickness lock — house test (03/54 + Neonyne look verdict). Blocks: roof piece production.
 2. Camera pitch: RESOLVED −35.264° locked.
-3. Texel density lock (04 EF1/EF9): 128 px/m town proposal vs 64/96 A/B NOT RUN — sheet layout assuming 64 is superseded; EF9 verdict = sheet revision (§12.4).
+3. Texel density: **128 px/m town** (04/BOUNDARIES; 64 px/m superseded — no 64/96 A/B reopens it). Sheet layout assuming 64 is superseded; EF9 verdict = sheet revision (§12.4).
 4. Merge bake location (Blender script vs Blazium step) + group/suffix survival (41/K8).
 5. GridMap/MultiMesh/EXT instancing measured behaviour in Blazium 0.9.149 (K8/K9) — merging stays law until beaten.
 6. Briarford building count/footprints/classes + which 3 heroes (06/writing, 43 §15) — §15 envelope updates to match.
@@ -469,7 +471,7 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 10. Culture parameter tables (§9.1) adoption/replacement by writers/continuity (59) before non-West production.
 ---
 
-## 19. Sources (verbatim URLs only, from search/open results)
+## 19. Sources (pre-trim URLs not retained — re-verify, 44)
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 19.1 Bethesda modular kits / kitbashing / art fatigue; 19.2 Townscaper (irregular grid, dual-grid corners, solver); 19.3 Valheim snap points (authored sockets; missing-snap frustration); 19.4 Practitioner modular-kit workflow (grid/pivot/texel lock, repetition ladder); 19.5 Godot primary docs (GridMap, mesh LOD, visibility ranges); 19.6 Blender primary docs (glTF exporter, GPU instances); 19.7 Local playbooks (owners linked, not duplicated).
 - Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

@@ -114,8 +114,9 @@ CoolGames, Fun Crafters.)
   gear, sanctuary respawn, locked buffer (PB-D8) are **inputs**. Changing one is
   a coordinator/Neonyne decision; this role prepares options with
   simulated consequences.
-- **Excluded research:** monetization, localization (accessibility IN scope — owner role 09; balance supplies numbers it needs)
-  programme, marketing (Neonyne, 2026-12-27). Balance work never smuggles
+- **Excluded research:** monetization, localization, marketing
+  (Neonyne, 2026-12-27). Accessibility is IN scope — owner role 09;
+  balance supplies the numbers it needs. Balance work never smuggles
   them back in — no paid power, no difficulty-for-revenue tuning.
 - **Self-QC.** The agent that changed a number never approves its own
   golden-test update or gate verdict. Lead E checks.

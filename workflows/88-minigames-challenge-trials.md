@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: this file owns minigames/challenge trials (94 NG+/replay rules, 83 chapter-select screen, 07/18 combat). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 88 maker; unblock = body evidence.
+> Gates: DEFERRED 2026-12-28 (no Ch1 minigame/trial ships, §2/§4); owner = 88 maker; unblock = body evidence.
 
 ## 0. Verdict
 [Proposal] Chapter 1: no standalone minigame. Ordinary-life play
@@ -31,7 +31,9 @@ deferred until ≥4 bosses exist. Fishing rejected unless a region needs it.
 
 ## 2. Chapter 1 slice
 None shipped. One prototype candidate only if time remains after
-vertical slice: shard-target practice at Veywatch (teaches aim 77),
+vertical slice: shard-target practice at the battlefield edge /
+Briarford outskirts (teaches aim 77; not Veywatch — church spur,
+Ch3 pressure, 21/62),
 reward = dialogue + materials.
 
 ## 3. Ticket checklist
@@ -39,7 +41,7 @@ Reuse audit · reward audit · touch scheme check · retry loop ·
 assist coverage · save of best scores · cut criteria.
 
 ## 4. Gates (DEFERRED — no Ch1 minigame/trial ships, §2; not aging Ch1 NOT RUNs, BOUNDARIES rule 7)
-Owner: 88 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
+Owner: 88 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). DEFERRED (not Ch1 scope); unblock = evidence named below.
 MG1 reuse measured: ≥80% verbs/assets reused, 0 new control
 schemes (ticket reuse table) · MG2 reward audit: 0 required-power,
 0 gear, 0 missable-unique rewards in reward table · MG3 retry

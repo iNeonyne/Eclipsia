@@ -194,7 +194,7 @@ Rules:
   works on that copy, so gameplay continuing during the write cannot produce a half-old/half-new save.
 - **Stable string IDs, never scene paths or node names.** Every quest, flag, item, sanctuary, pickup, door, chest,
   boss, and cell has a registry ID. Grammar is owned by 56 §4.1 (`<kind>_<scope>_<name>` snake_case, e.g.
-  `quest_ch1_second_bowl`, `sanctuary_briarford`, `poi_briarford_plaza`); earlier dotted examples in this file are
+  `quest_ch1_second_bowl`, `<sanctuary_id pending LEDGER D4 — do not seed an ID set, 95>`, `poi_briarford_plaza`); earlier dotted examples in this file are
   superseded by 56, and any already-live ID is grandfathered — stability beats grammar (56 §4.1). Renaming a scene or
   moving a node must not break old saves; IDs are never reused for a different meaning, even after content is cut
   (tombstones, 56 §4.3).
@@ -220,7 +220,7 @@ Envelope (outer file) `[Proposal]`:
   "saved_at_unix": 1798000000,
   "playtime_sec": 12345,
   "chapter_id": "chapter_01",
-  "last_sanctuary_id": "sanctuary_briarford",
+  "last_sanctuary_id": "<pending LEDGER D4>",
   "checksum_sha256": "<hex of payload_json bytes>",
   "payload_json": "{ ...game state as a JSON string... }"
 }
@@ -394,7 +394,7 @@ battery death are normal events, not edge cases.
   `.bak`, so a bad migration is recoverable for one generation.
 - Content IDs referenced by old saves but removed from the game: resolve through 56's alias/tombstone registry, map to
   a successor or drop with a log line; loading must not fail because a side quest was cut. A tombstoned *sanctuary*
-  respawn pointer falls back to the nearest attuned sanctuary by ledger order, or Briarford if none — never to an
+  respawn pointer falls back to the nearest attuned sanctuary by ledger order, or the battlefield sanctuary if none — never to an
   unloaded void.
 
 ### 8. Load flow
@@ -702,9 +702,9 @@ follows content, not ambition:
 
 | System | Ch1 `[Proposal]` | Full continent |
 |---|---|---|
-| Cells | Briarford + neighbours authored as real cells on the final grid (sanctuary near cell centre, 21 §11.2); boundary follows cell edges + readable geography, never an invisible slice wall | ~250–350 land cells, 5 regions, region layer per region |
+| Cells | Briarford + neighbours authored as real cells on the final grid (battlefield sanctuary cell, 95); boundary follows cell edges + readable geography, never an invisible slice wall | ~250–350 land cells, 5 regions, region layer per region |
 | Rings | Near 3×3 + far proxies for landmarks; mid ring may be proxy-only until density demands dormant near scenes | Near/mid/far as §10.1, tier-scaled |
-| Sanctuaries | Exactly 1 Ch1 sanctuary (95): Briarford attune/respawn; fast travel DEFERRED to Ch2 second node (46) — dev test pair only, labelled dev, never shipped as a Ch1 pair | ~14–18, spacing per 21 §9.1 |
+| Sanctuaries | Exactly 1 Ch1 sanctuary (95): battlefield attune/respawn (Briarford shrine status = proposal pending LEDGER D4, 95); fast travel DEFERRED to Ch2 second node (46) — dev test pair only, labelled dev, never shipped as a Ch1 pair | ~14–18, spacing per 21 §9.1 |
 | Save | Schema v1 locked with ID registry; slots/autosave/checkpoint; goldens from v1 onward | Migration chain grows; goldens permanent |
 | Interiors | 3 hero in-place interiors, shrine open, facades honest (43, BOUNDARIES); scene-interior machine only if a Ch1 space needs it | Dungeons/caves as scene interiors |
 | Proof | Traversal soak over Ch1 extent + border oscillation + save drills (§17) on device | Soak route extended per region; worst-view list per 21 §10 |

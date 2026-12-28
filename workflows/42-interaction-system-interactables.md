@@ -114,7 +114,7 @@ PromptPresenter (HUD Control)              button label, marker, highlight
   state (opened, taken, stage) in the owning subsystem's save slice,
   keyed by stable authored `id: StringName`. Never save node paths, never
   mutate the `.tres` at runtime.
-- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house`, `sanctuary_briarford` (dotted forms superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
+- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house` (sanctuary IDs pending LEDGER D4 — do not seed, 95) (dotted forms superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
   validate uniqueness headless over all shipped definitions (`40` §4.5).
 - **Signal tiers (`40` §4.3):** local signals for prompt/execute;
   director signal `current_target_changed(id)` for HUD; `Events` bus only
@@ -274,7 +274,8 @@ between director and presenter.
   moves* (`33`: buttons appear when taught, then never move). Label sits
   above-left of the cluster so the thumb does not cover it (`33`).
 - **Label = verb + object:** `Talk · Maren`, `Open · Well House`,
-  `Rest · Banner Road Sanctuary`. Verb alone (`Interact`) forces guessing
+  `Rest · Battlefield Sanctuary` (sole Ch1 sanctuary, 95;
+  Banner Road shrine status = proposal pending LEDGER D4, 95). Verb alone (`Interact`) forces guessing
   in overlaps; object alone hides the action. ≤4 words where possible
   (`33` prompt tier a); writers own the words, checked against canon
   terms (sanctuary, form names).
@@ -425,7 +426,7 @@ mid-swing (§11).
   work animation, returns to it after (`RETURNING`). If the NPC is
   mid-path and cannot stop (escort), Talk is BLOCKED with reason or the
   NPC stops — authored per NPC, never emergent.
-- **Barks vs dialogue (`13` §3.4):** proximity barks (≥3 variants,
+- **Barks vs dialogue (`13` §3.4):** proximity barks (<8 words each, 13; ≥3 variants,
   priority + cooldown, never overlap prompts) are ambient band 0. Talk
   prompt appears regardless; bark text never sits where the label sits.
 - **Quest state in the label:** `Talk · Maren` vs marker state for
@@ -513,7 +514,10 @@ live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interacti
   Interact here or earlier (`33` first-5-minutes); never teach sanctuary
   and a new combat verb in the same beat.
 - **Rest menu:** `Rest` (heal + save + world reset per design),
-  `Fast travel` (attuned list, confirm destination), `Leave`. Menu rows
+  `Cook` (Ch1 sanctuary hearth only, buffs never heal, PB-D9/78;
+  closed service list 95), `Leave`. `Fast travel` row appears only
+  from the second sanctuary (Ch2) — absent in Ch1 (exactly 1
+  sanctuary, 95/46), never a greyed promise. Menu rows
   ≥56 dp `[29]`, Back closes one level, never instant-exit. Resting is a
   **transaction**: heal, save write (atomic, `20`), enemy/world reset and
   checkpoint move commit together or not at all; app-kill mid-rest loads
@@ -522,8 +526,7 @@ live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interacti
   dragged in, Rest is BLOCKED (`Enemies near`) rather than a free heal
   mid-fight — or design explicitly allows it and balances for it. Pick
   one, write it here when decided (open decision §17).
-- **Shrine ≠ sanctuary:** Banner Road shrine was demoted from sanctuary
-  by studio decision (canon record) — shrines are Examine/lore (§9.5),
+- **Shrine ≠ sanctuary (proposal pending LEDGER D4, 95):** Banner Road shrine status is not settled — proposed shrine grammar is Examine/lore (§9.5),
   with different marker language so players don't expect a save.
 
 ### 9.5 Quest objects, examine, containers, signs

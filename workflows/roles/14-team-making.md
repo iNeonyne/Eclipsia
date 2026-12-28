@@ -80,10 +80,10 @@ Rules:
   note for later. The coordinator's first job each cycle is a coverage check.
 - One agent may hold two functions only if the conflict is named
   (e.g. maker + own QC is a forbidden combination for code/proof claims;
-  see §8). Art is the current exception: per studio ruling 5, candidate
-  art passing maker quality/consistency/cut/fringe checks is
-  production-usable without independent art QC, and Neonyne's look verdict
-  can still reject/reopen any asset.
+  see §8). Art has **no independent art-QC gate** (PB-D14): maker
+  conformance checks make art a *candidate* only — strictly-final
+  art is Neonyne's look/identity verdict, which can reject/reopen
+  any asset. No lead may declare art final/production-usable.
 - Titles vary wildly between studios ("producer", "director", "lead"
   mean different things in different places). In Eclipsia briefs, always
   define the role by its decisions/deliverables, never by title alone.
@@ -300,7 +300,8 @@ Q = Independent QC/reviewer, W = Writer lead.
 | Feature/system spec | I | C | **A** | R | C | C |
 | Implementation (code/content in scope) | I | I | **A** | R | I | I |
 | Code review / merge-to-mainline integration | I | **A** | R | R | C | I |
-| Art asset production-usable (maker checks) | I† | I | **A** | R | — | I |
+| Art candidate conformance (maker checks; no art-QC gate, PB-D14) | I† | I | **A** | R | — | I |
+| Art final / look verdict | **A** | R | C | I | — | I |
 | Audio asset + mix | I | I | **A** | R | C | I |
 | Listening verdict (audio final) | **A** | R | C | I | C | I |
 | Device/FPS/touch verdict | **A** | R | C | I | C | I |

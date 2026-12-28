@@ -468,7 +468,7 @@ Plugs into `20-save-streaming.md`: stable string IDs, definitions in `res://`, s
 
 ```text
 PoiDef
-  id            "poi.west.briarford" / "sanctuary.west_ch1" (interim; final IDs pending LEDGER D4, 95)
+  id            "poi.west.briarford" / "<sanctuary_id pending LEDGER D4 — do not seed, 95>"
   kind          sanctuary|capital|town|village|place|service|dungeon_entrance|danger|landmark
   name_key      single name registry (§9.3), signpost+map+journal
   region_id     "region.west"
