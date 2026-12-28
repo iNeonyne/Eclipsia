@@ -2,6 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = role 02; unblock = body evidence (§8).
 
 Workflow reference for the agent(s) who design the game and shape its
 roadmap. Research synthesis of big-studio design practice, scaled to
@@ -325,7 +326,7 @@ Design rules that apply to every spec:
 | Vertical Slice (design side) | Slice teaches loop, dialogue beat lands, combat readable/fun for fresh players, unit costs measured | Polished corridor proving nothing about loop or cost |
 | Alpha (design side) | All systems present + connected; full playthrough without progression blockers or developer help | Missing system relabelled "polish"; quest state soft-locks |
 | Beta (design side) | Content locked; balance targets met with data; telegraph fairness verified; onboarding unguided | Tuning by vibes; new content still entering |
-| Readability (any combat gate) | Telegraph ≥0.45 s floor in data; ≤6 enemies/≤3 telegraphs; danger readable at gameplay zoom on phone; player can state cause of death in one sentence | Overlapping telegraphs collapse window; VFX/HUD/thumbs mask danger; "unfair" deaths |
+| Readability (any combat gate) | Telegraph floor + encounter caps per 07 (pointer — roles own RACI, topics own numbers); danger readable at gameplay zoom on phone; player can state cause of death in one sentence | Overlapping telegraphs collapse window; VFX/HUD/thumbs mask danger; "unfair" deaths |
 | Onboarding | Fresh player reaches first win + understands core loop in opening minutes without text walls | Tutorial text dump; first session needs developer narration |
 | Roadmap honesty | Counts, capacity fit, cut order, no invented dates | Adjective scope; dates before velocity; Musts = everything |
 
@@ -437,9 +438,10 @@ Owner:             Dependencies in/out:
   Studio choices already made: "Second Bowl" opens Ch1, Tomas quarantined
   to Ch2+. Nia dies end of Ch3; Maren Holt lives to epilogue — design
   pacing must protect these beats, not spend them early.
-- **Current honest state**: Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready; for the 3D
-  direction, late-concept/early-preproduction (Elyra/well/stairs
-  prototypes, no rig yet, pipeline unproven) regardless of 2D-era work.
+- **Current honest state**: verify in studio/STATUS.md before quoting any
+  gate/chapter state (snapshots in this file are historical); Chapter 1
+  first, HD-2D cast in 3D iso town (PB-D1) — no 3D-cast/rig pipeline is
+  current scope.
   Design priority order: Foundation > Core gameplay > World > Chapter 1
   > Polish. First design proofs: shard-form readability + camera +
   touch, in greybox, with fresh testers.

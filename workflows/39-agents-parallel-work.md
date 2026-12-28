@@ -854,7 +854,7 @@ Parallelise breadth; serialise judgement.
 
 ---
 
-## 17. Sources (link list; URLs preserved)
+## 17. Sources (link list; URLs where retained — [S4]/[S6]/[S10]/[S11]/[S14]–[S16] have no URL retained, re-verify before quoting numbers from them, 44)
 
 Evidence quality varies; vendor posts/preprints labelled in text; never quote numbers without caveats.
 - [S1] Anthropic multi-agent research: https://www.anthropic.com/engineering/multi-agent-research-system
@@ -1072,8 +1072,7 @@ ladder, 10M-token reserve, Neonyne gates, no art-QC gate (maker checks
 + Neonyne look verdict), MCP/network services off, no GitHub/APK/
 publish, no swarming the same file/scene/model (parts-only parallelism).
 
-**Gates VB1–VB5 NOT RUN:** VB1 lane labels + promotion gate audited on (2026-12-28; owner: 39)
-one cycle's tickets; VB2 senses packet produced for one gameplay ticket
+**Gates VB1–VB5 NOT RUN:** VB1 lane labels + promotion gate audited on one cycle's tickets (2026-12-28; owner: 39; unblock: pilot cycle run + audit record); VB2 senses packet produced for one gameplay ticket
 (replay + capture + state + perf + log scan); VB3 WIP caps + frozen-tree
 proof held for one integration window (digest names tree/build);
 VB4 isolation pilot merge queue completed without semantic-conflict

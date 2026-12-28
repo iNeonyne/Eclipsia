@@ -22,7 +22,7 @@ growth, battlefield remnant) — no generic spike pits in Briarford.
 - Enemies obey hazards too (17) — luring is a tactic, not an exploit;
   NPCs path around or wait (47).
 - Reset state authored per map (06): story traps stay sprung,
-  ambient hazards reset on sanctuary rest (95 owns rest; pointer).
+  ambient hazards reset on sanctuary rest (95 sanctuary, 78 rest loop; pointers).
 
 ## 2. Chapter 1 slice
 Exactly 3 Ch1 hazards: battlefield collapsing-cover tell, battlefield

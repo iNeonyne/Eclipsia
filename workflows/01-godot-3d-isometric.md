@@ -40,7 +40,7 @@ Write these into the area ticket; every asset in the area obeys them.
 - [ ] **Module size `[Proposal — start]`:** Briarford kit on a **2 m** planning grid (walls/floors 2×2 m, houses in 2 m multiples, door clear width ≥ 1.2 m, storey height 3 m). Props may sit off-grid; building shells may not. Change this only by a recorded decision — rescaling a kit after placement breaks collision, navmesh and lightmaps together.
 - [ ] **Elyra reference `[Proposal — start]`:** capsule radius ~0.35 m, height ~1.7 m; every doorway, stair and bridge is tested with her capsule, not by eye.
 - [ ] **Pivot rule:** buildings/props pivot at ground-contact centre of footprint; 2D cast sprites at feet centre; each of the 12 shards at its own centre. No pivot = no import.
-- [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra (2D sprite), `shard_01`…`shard_12` (separate layer), with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
+- [ ] **Naming:** `kit_briar_wall_2m`, `prop_briar_lamp`, `char_elyra` (2D sprite), `shard_01`…`shard_12` (separate layer), with collision suffixes where used (§4). Names are API — scripts, MeshLibrary items and tickets reference them.
 
 ### 2. Build the orthographic camera rig (one rig, reused everywhere)
 
@@ -194,7 +194,7 @@ animation workload × identity does.
   near-neutral or baked+dynamic double-darkens. Normal maps: hero/boss
   only, generated; mirrored dirs must flip normal X. Existing derived
   normal/emissive sprite sheets (285 MiB resident as-is) are dropped —
-  pack emissive mask small, lossless atlas (ASTC inert under gl_compatibility/ETC2), 256×384 cells, 4–8 px atlas
+  pack emissive mask small, lossless atlas (BOUNDARIES texture row: lossless cast/hero/UI, ASTC only for large tiling town — no ETC2-only claim), 256×384 cells, 4–8 px atlas
   padding/extrude, mipmaps on.
 - Grounding = real cast shadow **+** contact blob (r 0.32–0.42 m) always:
   shadow sells direction, blob sells exact feet for telegraphs/dodging.

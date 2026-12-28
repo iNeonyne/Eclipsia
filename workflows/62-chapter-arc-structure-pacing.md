@@ -193,7 +193,7 @@ A returning player has lost **context, not skill** `[Sourced, re-entry design su
 
 ## 14. Reference verdicts: take / adapt / reject
 
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+No reference verdicts retained in this section after the 2026-12-27 trim — do not cite §14 as evidence for a take/adapt/reject call; re-research under 44 first. Sources for this section: 0 URL(s) retained; file total 29 pre-trim URLs, none retained (§23) — re-verify before quoting (44).
 
 ## 15. Eclipsia application: 12-chapter load table (proposal)
 
@@ -255,7 +255,7 @@ Without moving any death `[Canon §36.3]`: Ch.2 a god's domain misused at mortal
 
 ### Thalor Ch.11 — differentiate by verb, kind, and open
 
-Ashkar Ch.10: public, daylight, defence of people who refuse to leave, heat and drawn corruption, kill costs warmth. Thalor Ch.11 must invert every term `[Proposal]`: private/gate, storm-rift, weaponisation refused before the fight (Vexara's offer first, while help is still needed `[Canon §28.7]`), table open as dark-night rest, fight verb = *hold the gate / refuse the offered…
+Ashkar Ch.10: public, daylight, defence of people who refuse to leave, heat and drawn corruption, kill costs warmth. Thalor Ch.11 must invert every term `[Proposal]`: private/gate, storm-rift, weaponisation refused before the fight (Vexara's offer first, while help is still needed `[Canon §28.7]`), table open as dark-night rest, fight verb = *hold the gate / refuse the offer*.
 
 ## 18. Agent workflow: chapter structure brief
 
@@ -331,7 +331,7 @@ All gates **NOT RUN** until the relevant chapter exists in game and is playteste
 
 ## 21. Anti-patterns / ban list (detection test each)
 
-1. **Closed warm ending.** Chapter completes everything and pulls nothing. *Test: player can summarise next chapter only as "more".* (Ch.1 today.)
+1. **Closed warm ending.** Chapter completes everything and pulls nothing. *Test: player can summarise next chapter only as "more".* (Ch.1 pull is canon §36.2, §16 — a Ch.1 close without it fails ARC4.)
 2. **Stapled cliffhanger.** Hook unrelated to chapter's verb. *Test: delete chapter, hook still works.*
 3. **Mystery-box pile-up.** Questions opened faster than repaid. *Test: open questions >4 at any close.*
 4. **Fake peril / reversed death.** Danger dissolved in next open; death implied reversible. *Test: hook's threat gone in <10 min of next chapter.*
@@ -352,6 +352,6 @@ Banned outright `[Proposal]`: mid-action freeze endings; hooks implying resurrec
 
 Re-score §15 under canon §36 scheduling (owner roles/02+13) · Thalor inversion brief with 18 · chapter length bands confirmation after Ch.1 timed playtest (§12) · total game length target (18–24 h main proposal) · recap surfacing UX with 16/46 and save-screenshot cost. Closed by canon §36: Ch.1 pull, Ch.9 relief, Ch.2/Ch.5 strengthening, god-proximity turns — do not re-open as options.
 
-## 23. Sources(researched 2026-12-27, own-wording synthesis)
+## 23. Sources (researched 2026-12-27, own-wording synthesis)
 
 - Sources: 29 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

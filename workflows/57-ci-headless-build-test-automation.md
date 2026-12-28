@@ -42,9 +42,9 @@ failure-triage ownership. It does **not** re-own:
 
 Supersedes: nothing. It is the delta 40 §6.2 asked for — 40 proposed a verify.sh; it was never built — real scripts in §2 are the pipeline. If 40 and 57 disagree on *pipeline mechanics*
 (stage order, exit codes, report shape), 57 wins and 40 gets a
-≤5-line summary + link at next edit (BOUNDARIES rule 3/4). If they
+≤5-line summary + link at next edit (BOUNDARIES tie-break rules 1–2: owner wins). If they
 disagree on *what a good test is*, 40 wins. Excluded, never re-propose:
-localization, marketing, monetization (accessibility is IN SCOPE) (BOUNDARIES 8).
+localization, marketing, monetization (accessibility is IN SCOPE, PB-D11) (BOUNDARIES tie-break rule 6).
 
 ---
 
@@ -93,7 +93,7 @@ out; and who triages which red stage.
 - **Independent QC:** maker runs pipeline; independent checker
   reruns proof claims. Hooks are convenience, never the gate.
 
-## 3. Snapshot — verified read-only 2026-12-28 at HEAD 6dff073 `[Local]` (re-verify before quoting; dirty worktree will differ)
+## 3. Snapshot — verified read-only 2026-12-28 at HEAD 6dff073 `[Local, historical]` (superseded as a current-state claim by later commits; re-verify before quoting; dirty worktree will differ)
 
 Inspected, not modified; nothing built, no APK produced, no push. Counts below are at HEAD, not the working tree.
 
@@ -110,7 +110,7 @@ Inspected, not modified; nothing built, no APK produced, no push. Counts below a
 | Main scene | `res://scenes/main.tscn`; features `4.8, GL Compatibility` |
 | `.godot/` cache exists | `imported/`, uid/class caches present — warm-cache timings will flatter; clean-room mode must delete/ignore it (§6) |
 | Repo root is the Eclipsia checkout root; `game/` is a subdir | `git -C game status` **works** (git finds the parent repo; verified 2026-12-28) — the old 'not a git repository' claim was false. Wire pre-commit (installed, `~/workspace/tools/bin/pre-commit`) at the checkout root; lefthook is NOT INSTALLED |
-| Tools installed | `~/workspace/tools/bin/` gdtoolkit/spritepacker/oxipng/pngquant/gltfpack/glTF-Transform/KTX/rfxgen/actionlint/shellcheck/pre-commit + Blazium/Blender/Git LFS/JDK17/adb/ImageMagick/gitleaks/Unfaker/Tiled/Python+Pillow/ffmpeg/ripgrep/Node (header) |
+| Tools installed | BOUNDARIES Tool Status (single source — not restated here); per-tool commands in `workflows/tools/` |
 | Export templates pinned | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (machine-local) |
 | `asset_validator.py` current (verified 2026-12-28) | HD-2D-aware: cast PNG lossless/no-mips, town model textures dimension-only (mips allowed), GLB magic/mesh checks, duplicate finder (`--dedupe`/`--hash-check`); `--self-test` mutation check PASS when run by fixer D (rerun for proof) |
 

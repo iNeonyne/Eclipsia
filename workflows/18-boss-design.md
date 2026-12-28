@@ -22,8 +22,8 @@ breaks a pillar is redesigned, not rebalanced.
    away, walk out, interrupt, switch form and punish — each move in the pool
    names its intended answers on the brief. An attack with no answer the
    player owns yet does not ship.
-4. **Phases change the fight, not just the numbers.** 66% and 33% each add
-   exactly one new idea and recombine old ones. A phase that is only "+20%
+4. **Phases change the fight, not just the numbers.** 66% adds exactly
+   one new idea; 33% adds nothing new and recombines old ones at tempo (§5). A phase that is only "+20%
    speed, +20% damage" is a stat bump wearing a phase costume.
 5. **The arena is half the boss.** Shape, hazards, sightlines and the seal
    that closes the fight in are designed with the moveset, not decorated
@@ -73,7 +73,7 @@ from these roles:
 | Chase / gap-closer | Punishes camping at range | Dash-lunge with line telegraph |
 | Heavy punish-bait | Big damage, long recovery — the reward window | Wide arc / slam circle |
 | Signature | The move players remember and describe afterwards | Unique shape + sound |
-| Phase mechanic | The one new idea at 66% / 33% (§5) | Barrier, summons, hazard layer |
+| Phase mechanic | The one new idea at 66%; nothing new at 33% (§5) | Barrier, summons, hazard layer |
 
 Phase 1 uses about three of these (S: teach the vocabulary with ~3 attacks,
 generous tells, long recoveries). Later phases add, never replace wholesale —

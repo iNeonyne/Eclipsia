@@ -64,8 +64,8 @@ Summarised once, owned elsewhere; if any line here disagrees with canon or the o
 
 ## 2. Reference games — adopt / adapt / reject
 
-- Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades (Supergiant) — adopt the regional alphabet, reject the reskin debt; 2.2 CrossCode / Alabaster Dawn (Radical Fish) — adopt job-vs-form, reject mandatory counte…; 2.3 Death's Door (Acid Nerve) — adopt the miniature-exam introduction; 2.4 Children of Morta (Dead Mage) — adopt family/region identity, reject procedural diluti…; 2.5 Hollow Knight (Team Cherry) — adopt reserved colour, reject count envy; 2.6 Diablo (Blizzard) — reject the affix-and-grind model.
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades (Supergiant) — adopt the regional alphabet, reject the reskin debt; 2.2 CrossCode / Alabaster Dawn (Radical Fish) — adopt job-vs-form, reject mandatory counters; 2.3 Death's Door (Acid Nerve) — adopt the miniature-exam introduction; 2.4 Children of Morta (Dead Mage) — adopt family/region identity, reject procedural dilution; 2.5 Hollow Knight (Team Cherry) — adopt reserved colour, reject count envy; 2.6 Diablo (Blizzard) — reject the affix-and-grind model.
+- Sources for this section: 0 URL(s) retained (2026-12-27); file total 23 pre-trim URLs, none retained (§16) — re-verify before quoting (44).
 
 ## 3. Principles
 
@@ -377,7 +377,7 @@ A shared template is an economy only if silhouettes stay distinct; the moment sh
 
 ### 9.4 Cost tiers with agent-time honesty
 
-`[Sourced]` External anchors: a stylised 3D character traditionally runs roughly 35–40 hours concept-to-in-engine for one artist, with savings concentrated in blockout/sculpt/texture and near-zero savings in retopology of deforming areas, rigging, and engine setup;
+`[Sourced, historical anchor — does NOT transfer]` A stylised 3D character traditionally runs roughly 35–40 hours concept-to-in-engine for one artist; Eclipsia enemies are 2D sprites (121), so retopology/rigging/skinning savings in that anchor are irrelevant here and it must never be quoted as an Eclipsia per-enemy cost.
 
 `[Proposal]` Eclipsia tiers, stated as relative production units until the studio measures its own velocity (first finished enemy sets the unit; report actuals, never quote this table as fact):
 

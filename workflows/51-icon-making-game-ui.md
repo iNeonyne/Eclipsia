@@ -15,7 +15,7 @@ frame/overlay says the state, label does the teaching. If identity needs
 colour, glow, particles, runes or scenery, it is a small illustration,
 not an icon, and it will fail at HUD size under a thumb.
 
-**Production verdict [P]: hybrid vector-master → raster-runtime.**
+**Production verdict [P]: PNG-master → raster-runtime** (vector-style shapes drawn by script; no vector editor is installed, so there is no SVG/vector master route).
 Pillow/ImageMagick PNG masters (Inkscape/Krita NOT installed) → oxipng → padded atlas →
 `AtlasTexture` → one shared slot/frame/state system in Blazium. Not an
 icon font as the main system; not runtime SVG for detailed icons; not
@@ -31,7 +31,7 @@ pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
   disc it may read, on light/bright backgrounds it nearly vanishes.
   That is exactly the failure §5/§11 tests exist to catch; the set
   needs the §11 audit before more icons are mass-produced in this style.
-- Known gaps vs this playbook: no SVG masters (procedural source only),
+- Known gaps vs this playbook: procedural source only (no SVG masters — not a gap to close while Inkscape/Krita are NOT installed; PNG masters are the route above),
   atlas padding 2px is below the §7.4 proposal for linear/mipmapped
   use, no confusion-matrix or guess-test record, launcher identity
   (`ui_app_icon.png`, crystal-eclipse) not yet produced as adaptive

@@ -77,8 +77,8 @@ level", it belongs to level growth, not the tree.
 
 - Shared slot cooldowns across forms vs independent cooldowns (`48` §5.2
   prefers shared slots [P]) — decide before skill data is authored.
-- Exact tree size/point income (this file §7 proposes a counted candidate;
-  `19` §4.2 proposes 75–85 nodes / 49 points — reconcile in one ticket).
+- Exact tree size/point income (this file §7 counted candidate is the single
+  tree source; `19` §4.2 owns point income only — reconciled 2026-12-28).
 - Respec cost: free at sanctuary [P, `19`] vs cheap coin — decide by playtest.
 - Which canon crystal/tree nodes grant S2/S3 (studio LEDGER D12 source
   DECIDED 2026-12-28, BOUNDARIES approvals record; nodes/beats unnamed,
@@ -260,14 +260,14 @@ Per form trunk (×3 forms):
 | **Per form** | **22** | **18** | |
 
 Shared Elyra trunk: **12 positions** — pick-one tiers for dash, sanctuary,
-survival, exploration; verb/rule only, no raw +damage (`19` §4.1).
+survival, exploration; verb/rule only, no raw +damage.
 
 **Totals: 78 positions, 66 ownable.** Point income candidate [P, from
 `19`]: 1 point/level → 49 by cap 50, +1 per form unlock. Fork/capstone
 nodes cost 2 points, others 1 → full ownable cost ≈ 78–84 points, so a
 finished build affords **~60%** — inside the sourced 40–70% scarcity band
 [S]. Crystal essence (`19`) gates top tiers/capstones so points alone
-cannot rush a capstone in Chapter 2. **Validate with the solver (§14)
+cannot rush a capstone in Chapter 2. **Validate with the solver (§13)
 before locking**; if typical builds afford >70%, cut points or raise fork
 costs — do not add filler nodes to dilute.
 
@@ -283,7 +283,7 @@ ban [S]).
 - **Capstones:** soft exclusivity — unlock freely, **attune one** per
   loadout at a sanctuary (`19` [P]). Open decision: per-form attunement
   vs one global. Global is the stronger identity choice; per-form is
-  kinder to form-swappers. Prototype both, decide with telemetry (§16).
+  kinder to form-swappers. Prototype both, decide with telemetry (§15).
 - **Keystones (optional, ≤1 per form):** rule flip **with a downside**
   (e.g. "shards never reform: +break, −dash charges") — build-enabling
   for some, build-breaking for others [S]. A keystone picked by >90% of
@@ -426,7 +426,7 @@ handed to the player when they are least equipped to parse it [S]. Rules:
 
 - **One trunk per tab** (Dual Blades / Sword / Scythe / Elyra), shared
   centre visible; never a 78-node wall. Pinch/pan only inside a trunk,
-  with a minimap strip showing where you are [P].
+  with an overview strip showing where you are in the trunk [P] (tree UI only — not a world minimap; 46 owns map UX and Ch1 has no live minimap).
 - **Visual weight = actual weight:** capstones/forks large with distinct
   art; magnitude nodes small, uniform, low-contrast [S]. Regional identity
   per form (colour + icon + shard silhouette) so navigation works before
@@ -515,14 +515,14 @@ substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):
 
 | Gate | Criterion |
 |---|---|
-| **S1 Brief** | Every skill has a one-page brief (§4.1); every node serves a build sentence (§9) |
-| **S2 Solver** | §13 validator green: reachability, exclusivity, scarcity ≤70%, chapter budgets |
-| **S3 Viability** | ≥6 named builds clear anchor encounters inside `48` bands; no form/skill dominant or chaff |
-| **S4 Fork honesty** | Each fork side picked 20–80% in playtests; each side wins somewhere measurable |
-| **S5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
-| **S6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
-| **S7 Respec/save** | Free sanctuary respec, presets, orphan cascade (DEFERRED leg: patch-migration golden saves — no shipped save to migrate) |
-| **S8 Device** | Ch1 rotation + form swap (DEFERRED leg: full 9-skill rotation — later forms, 70 §15) at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
+| **SKL1 Brief** | Every skill has a one-page brief (§4.1); every node serves a build sentence (§9) |
+| **SKL2 Solver** | §13 validator green: reachability, exclusivity, scarcity ≤70%, chapter budgets |
+| **SKL3 Viability** | ≥6 named builds clear anchor encounters inside `48` bands; no form/skill dominant or chaff |
+| **SKL4 Fork honesty** | Each fork side picked 20–80% in playtests; each side wins somewhere measurable |
+| **SKL5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
+| **SKL6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
+| **SKL7 Respec/save** | Free sanctuary respec, presets, orphan cascade (DEFERRED leg: patch-migration golden saves — no shipped save to migrate) |
+| **SKL8 Device** | Ch1 rotation + form swap (DEFERRED leg: full 9-skill rotation — later forms, 70 §15) at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
 
 **Telemetry (local-first, `23`):** node pick rate, fork split, live
 fraction (% nodes in ≥1% of builds), build entropy, respec count, skill
@@ -561,7 +561,7 @@ choice overload tell [S].
 - [ ] Teach moment + trial preview exist (§10)
 - [ ] UI states/path-cost/compare verified on phone size (§12)
 - [ ] Respec/preset/migration tested (§11)
-- [ ] Telemetry events added; gates S1–S8 recorded honestly (§15)
+- [ ] Telemetry events added; gates SKL1–SKL8 recorded honestly (§15)
 
 ## Sources
 

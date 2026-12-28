@@ -2,10 +2,12 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = role 13; unblock = body evidence (§8).
 
-**Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
-Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Story/design truth = `../../story/gdd-canon.md`;
+**Project lock:** Eclipsia — HD-2D action RPG (detailed 2D cast in a 3D
+isometric town, PB-D1), Android mobile-only, Blazium Engine **0.9.149** +
+GDScript, Chapter 1 first.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Story/design truth = `../../story/gdd-canon.md`;
 roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
 mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
 This role keeps those authorities *findable, current, and non-contradictory*.
@@ -235,7 +237,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
 ## 9. Anti-patterns
 
 - **Docs as afterthought:** work lands, docs "later", next agent builds
-  from the stale rule. Docs update is part of done (master §18).
+  from the stale rule. Docs update is part of done.
 - **Silent supersession:** editing old text so history looks unanimous;
   or leaving superseded rules unlabelled to trap the next agent.
 - **Verdict laundering:** maker claim → doc "PASS"; point-in-time counts
@@ -249,17 +251,13 @@ gate claims; coordinator/TEST/QC cross-check counts).
   facts buried without typed entries, relationships, or hard-rules list.
 - **Archive-instead-of-delete / delete-the-record:** clutter kept
   "just in case" while licence/canon-history records are deleted —
-  exactly backwards per studio ruling 3.
+  exactly backwards (precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order)).
 - **Jargon walls:** status Neonyne cannot parse; or plain-words vagueness
   where exact IDs/counts were owed. Both fail; plain *and* exact.
 
 ## 10. Eclipsia specifics
 
-- **Authority stack:** studio contract (process, §35) + rulings >
-  gdd-canon (story/design, §32 shard law wins over master generalities)
-  > doc 06 roadmap (gates/queue) > canon + studio docs > skills/role
-  files > Spaces/digests (surfaces, never sources). Conflicts are filed
-  and resolved at the higher authority, not averaged.
+- **Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, no local variant stack. Spaces/digests are surfaces, never sources. Conflicts are filed and resolved at the higher authority, not averaged.
 - **Pivot history that must stay labelled:** Botobia scrapped;
   Ruinlight→Eclipsia; open-world→linear→open-world (canon §30);
   Unity→Godot→Blazium 0.9.149 (§§33–34); 256 PPU = density intent, not
@@ -270,7 +268,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
   no-QC ruling (usable on maker checks; Neonyne look verdict can
   reopen); strictly-final art wording is historical.
 - **Known continuity debts (examples):** PB-D1/PB-D7/PB-D8/PB-D14 alignment defects;
-  KI-06 shard-count circular citation awaiting Neonyne gate; KI-10
+  KI-06 shard-count circular citation (historical — count LOCKED at 12, PB-D2; close the citation loop, do not re-gate the count); KI-10
   Spaces packs prepared-not-applied; doc 05 Unity technical design =
   historical; Q-14 corpus pin drift. DOCS owns tracking these to closure
   with evidence, not by editing the claim away.

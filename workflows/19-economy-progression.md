@@ -160,47 +160,24 @@ BaseDPS(L) = 18 × 1.05^(L-1)             L1=18,  L10≈28,  L20≈46,  L30≈74
 
 ## 4. Skill tree: forms are the build
 
-### 4.1 Structure (P, on L form skeleton)
+### 4.1 Structure — owned by 49 (pointer only)
 
-Three form trunks (Dual Blades / Sword / Scythe) + one shared Elyra trunk
-(dash, sanctuary, survival, exploration). Each form trunk: its 3 skills (L),
-each skill with 2–3 upgrade nodes, 1 ultimate node chain (L), and 1 capstone.
-Shared trunk: verb/rule nodes only (extra dash charge, longer i-frames,
-sanctuary attunement slots), no raw +damage.
-
-Design rules (S: skill-tree guides):
-
-- **Scarcity creates identity.** A player should afford ~40–70% of the whole
-  tree in one playthrough — enough to specialise, not to complete. A tree you
-  eventually own entirely is a shopping list, not a build.
-- **Capstones are mutually exclusive in effect** (P): e.g. Dual Blades capstone
-  "shards orbit and strike on dash" vs Scythe capstone "harvested enemies extend Scythe reach" — you can unlock both late, but only *attune* one capstone
-  per form loadout at a sanctuary. Exclusivity at the top, freedom at the bottom.
-- **Node mix ≈ 50% stat / 30% verb / 15% rule / 5% capstone by count,** but verb
-  and rule nodes hold most of the power budget (S). Convert flat stats to
-  conditional stats where possible (`+30% vs enemies above 80% HP` = an opener
-  build; `+30% below 30% HP` = an executioner build) — conditionals create
-  builds, flats create arithmetic.
-- **No filler gates:** burying the good node behind 8 tax nodes reads as grind.
-  Depth ≤5 tiers per trunk, one cross-link per tier (S: three-trunk default).
-- **Write the three builds first** (P): "I stay mobile, Dual Blades, never stop
-  dashing" / "I plant with Sword and trade hits behind shard guard" / "I sweep
-  crowds with Scythe and spend HP on ultimates." Every node must serve a build
-  sentence or be cut.
-- **Respec is grace (S):** free at any sanctuary (P), coin cost only if playtests
-  show build-hopping trivialises bosses — and even then, cheap and flat, never
-  scaling with level. A tree players fear to touch is a tree they ignore.
-  Premium story game: experimentation is content.
+Tree topology, counted node structure, node mix, exclusivity/attunement,
+builds-first method and respec rules are owned by
+[49](49-skills-and-skill-trees.md) (BOUNDARIES: 49 beats 19 on tree) —
+not restated here; an earlier node-mix/tree-size table in this section
+was a second source and was removed 2026-12-28. This file owns only the
+economy inputs below: point income and essence gating.
 
 ### 4.2 Points economy (P)
 
 - **1 skill point per level** → 49 points by cap, plus 1 point at each form
   unlock (story beat, L unlocks: Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral
   Lance, Ch8 Eclipse Requiem are story/skill beats — keep them story-gated,
-  never purchasable).
-- Tree size target: ~75–85 purchasable nodes total, so 49 points ≈ 60% —
-  inside the 40–70% scarcity band (S). Crystal essence (§5) gates the top
-  tiers so points alone cannot rush a capstone in Chapter 2.
+  never purchasable). Affordability/scarcity maths against the counted
+  tree lives in 49 §7.2.
+- Crystal essence (§5) gates the top tiers so points alone cannot rush a
+  capstone in Chapter 2.
 - Early game: points arrive faster than meaningful choices (levels 1–5 in
   ~40 min) — front-load shared-trunk verb nodes so first spends feel great.
 
@@ -578,14 +555,13 @@ form usage share no form >60% of combat time across the cohort.
 
 Labelled (P)/(A) — none of these are canon until decided:
 
-1. **(A) Premium, no ads/IAP** — confirm; it shapes every sink in §5.
+1. **Premium, no ads/IAP (assumption, monetization excluded — BOUNDARIES tie-break rule 6):** not an open proposal to re-litigate here; any change is a fresh Neonyne decision + revision of §5/§11 (35 owns release implications).
 2. **(P) Currency names:** "crystal essence" and "coin" are placeholders; writers
    to name within lore (white crystal is Elyra/sanctuary only, canon — essence
    must not read as harvesting Elyra).
 3. **(P) Runtime target:** ~26 h to cap at target pace, finale viable at 44–46.
    If chapters run longer, stretch TTL, not k.
-4. **(P) Death penalty:** position only (ultimate state per 48). Harder option
-   (coin loss %) available as a Hard-mode toggle, never default.
+4. **Death penalty:** position only (ultimate state per 48); no currency loss (92 canon) — a coin-loss Hard toggle would contradict 92/98 and is not proposed here.
 5. **(P) Rested bonus:** session-based +25%/20 min from sanctuary rest/food.
 6. **(P) Post-cap:** cosmetic radiance ranks only, no power paragon.
 
