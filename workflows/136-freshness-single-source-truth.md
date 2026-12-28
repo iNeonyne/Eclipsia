@@ -19,6 +19,10 @@ says what to do when pointers disagree (§8).
 Core rule: **if a fact matters, it lives in exactly one file, and
 every other mention is a pointer to that file — never a copy of the
 value.** A copied value is a stale value waiting for its first edit.
+Second rule: **up-to-date means re-read/recomputed from disk in
+this task, at a named data-as-of — never recalled.** Context,
+compaction summaries, prior turns/reports, and memory are stale
+by default (§4).
 
 ## 2. Single-source-of-truth map
 
@@ -61,7 +65,18 @@ files; topic-count mentions in BOUNDARIES vs actual; mtime age of
 CURRENT / STATUS / LEDGER / BOUNDARIES (age or skew = WARN,
 missing = FAIL; `--max-age-hours`, default 48); `studio/handoffs/`
 index vs handoff files (unindexed = WARN, indexed-but-missing =
-FAIL).
+FAIL). Handoff "indexed" is exact, not substring: an exact filename
+token, backticked path, or link resolving to the file, inside the
+index's Index section when it has one (prose mentions above it and
+fenced-code examples do not count; a longer name containing the
+filename does not count). Index links resolve exactly as written
+relative to `studio/handoffs/` — no basename fallback, so
+`sub/<name>.md` is dead even if `<name>.md` exists — and dead local
+links (including reference-style and non-`.md` targets, and
+backticked paths listed in the Index section whose file is gone)
+FAIL even when no handoff files remain; external/anchor links are
+ignored. Multiple index files, nested `.md` under `handoffs/`, and
+an empty index WARN; dotfiles/non-`.md` files are not handoffs.
 
 Reading the result honestly:
 
@@ -106,14 +121,39 @@ covers what the script cannot.
    file lists) against disk before writing them into CURRENT/
    LEDGER. Maker-reported ≠ verified; independent QC stays
    independent (PB-D14 for code; art verdicts are Neonyne's).
+5. **No stale cached numbers.** Any count, metric, date, commit,
+   status, or % used in work or cited in a report must be freshly
+   read from its owner file or recomputed from disk/evidence in
+   this task (§7) — never carried from context, a summary, an
+   earlier cycle, or a previous agent's figure, however recent.
+   If it cannot be re-derived now, label it quoted-with-source+
+   date, NOT RECORDED, or NOT RUN; never present it as current.
+6. **Re-read again before citing.** Parallel lanes move truth
+   during a task: before a digest/report/integrate, re-check the
+   owner files (and mtimes) behind every load-bearing claim; if
+   one changed since orient, re-read it and update the claim or
+   flag the conflict (§8). Orient-time truth is not report-time
+   truth.
+7. **Every brief names its data-as-of.** A brief/ticket is
+   incomplete without, verbatim in substance:
+   `Data-as-of: <YYYY-MM-DD HH:MM tz, cycle>; re-read: <owner
+   paths>; HEAD/origin: <§7 result or NOT CHECKED>; counts/
+   metrics: <recomputed by <method> | NOT RECORDED>.`
+   The receiver still re-reads (§4.1) — the line tells them what
+   to verify, not what to trust — and the report repeats it,
+   updated if anything changed during the work. A brief with
+   numbers but no data-as-of/files-re-read gets sent back or
+   treated as assumption (§8 step 7).
 
-## 5. Sync duty per cycle — CURRENT / STATUS / LEDGER / BOUNDARIES
+## 5. Sync duty per cycle — CURRENT / STATUS / LEDGER / BOUNDARIES / roadmap / handoffs
 
 Owner: **coordinator/integrator** (the lane that integrates the
 cycle). Makers owe the integrator accurate inputs; only the
 integrator writes the state files, so they cannot fork by lane.
-No cycle is done until all four are synced or explicitly recorded
-as unchanged-with-reason:
+No cycle is done until all six are synced to the same data-as-of
+(same date/cycle/headline) or explicitly recorded as
+unchanged-with-reason, then cross-checked against each other and
+disk (§3, §7) — syncing one and leaving five stale is a fork:
 
 | File | Per-cycle duty | Owner |
 |---|---|---|
@@ -121,6 +161,8 @@ as unchanged-with-reason:
 | `studio/STATUS.md` | Refresh pointer headline to match CURRENT (same date/cycle). Pointer only — no new history, no second summary. | Integrator |
 | `studio/LEDGER.md` | Append one metrics row for the cycle (blank = NOT RECORDED, never back-estimated); record new/changed D<n> decisions with date + decider. Never rewrite old rows. | Integrator |
 | `workflows/BOUNDARIES.md` | Only when locks, tool status, or ownership actually changed: update the lock/tool row + counts, same change as README index/ROUTER/finder. No change = no touch (mtime age WARN then gets a "still true" line in evidence). | Coordinator |
+| `studio/03-ROADMAP-P0-P1.md` (+ `studio/GATE-MAP.md`) | When milestone/gate state, scope, or sequence changed: update status/%/next gate to match CURRENT+LEDGER in the same change; recompute any %/count (§7), never nudge it. No change = unchanged-with-reason; a roadmap still showing last cycle's gate state is stale data, not a plan. | Integrator |
+| `studio/handoffs/` + index | Index every new handoff (date/cycle, receiver, status); mark superseded/expired ones (§6) in the same change that supersedes them. No live handoff may contradict synced CURRENT/LEDGER. | Integrator |
 
 Sync triggers outside the cycle rhythm — same change, not "later":
 adding/merging/retiring a playbook (README counts+index, ROUTER/
@@ -148,27 +190,52 @@ snapshot for a named receiver — it starts expiring immediately.
   BOUNDARIES/canon, however recent it feels.
 - The index (`studio/handoffs/README.md` or `INDEX.md`) lists every
   handoff with date + status (live / superseded / expired). The
-  stale check WARNs on unindexed files and FAILs on dead links;
-  an empty handoffs dir with no index is PASS, not a gap to fill
-  with ceremony.
+  stale check WARNs on unindexed files and FAILs on dead links
+  (§3, exact-token/Index-section semantics); an empty handoffs dir
+  with no index is PASS, not a gap to fill with ceremony.
 
-## 7. Count and date verification
+## 7. Count, metric, date, and commit verification
 
 - **Counts are counted, not remembered.** Topic/role/tool/route
   counts come from listing files/routes on disk at write time
   (`ls workflows/[0-9]*.md | wc -l` or the stale check), and the
   counts line carries its date: `Counts (YYYY-MM-DD, reconciled)`.
   A count without a date is assumed stale.
+- **Metrics are recomputed, not carried forward.** Test pass/fail
+  totals, asset/scene/script counts, sizes, coverage, gate and
+  completion %: re-derive from the raw disk/evidence/log in this
+  task, and cite numerator, denominator, method/command, and
+  data-as-of. Never copy last cycle's LEDGER row, average two
+  reports, or estimate a %; not re-derivable now = NOT RECORDED
+  (blank in LEDGER), not a plausible number. A maker-reported
+  metric the integrator has not re-derived is labelled as such.
+- **Verify HEAD vs origin before citing either.** Before naming
+  a commit, branch state, or "pushed/up to date/synced", check
+  in this task: `git rev-parse --short HEAD`, current branch,
+  `git status --porcelain` (dirty tree ⇒ HEAD ≠ working-tree
+  truth — say so), the local origin ref
+  (`git rev-parse --short origin/<branch>`), and ahead/behind
+  (`git rev-list --left-right --count HEAD...origin/<branch>`).
+  Cite a commit only after confirming it exists with its date/
+  subject (`git log -1 --format='%h %ad %s' --date=short <ref>`).
+  Local-first rule stands: do **not** routine-fetch to freshen
+  origin — the origin ref is only as fresh as the last authorised
+  fetch/milestone mirror, so state it as "origin ref as of last
+  fetch, NOT CHECKED live" unless a fetch was authorised. Missing
+  origin ref = unverified; never claim synced/pushed from memory.
 - When a count changes, every place that mentions it changes in
   the same commit/change: README counts line, BOUNDARIES count
   mentions, index rows, ROUTER/finder. Historical counts stay only
   if explicitly dated/qualified as historical — the stale check
   WARNs on mixed mentions precisely to force that decision.
-- **Dates are verified, not vibes:** header dates, "updated"
-  lines, and decision dates use the actual date of the change;
-  cycle numbers come from CURRENT/LEDGER, not from counting
-  digests in chat. Future-dated mtimes or headers = investigate
-  (clock/checkout skew), never quietly trust.
+- **Dates are verified, not vibes:** check the actual system
+  date/time+timezone at write time (never infer "today" from
+  context); header dates, "updated" lines, data-as-of, and
+  decision dates use that verified date; cycle numbers come from
+  CURRENT/LEDGER, not from counting digests in chat. Cross-check
+  header date vs file mtime vs cited commit date — disagreement
+  is a stale flag, not a rounding error. Future-dated mtimes or
+  headers = investigate (clock/checkout skew), never quietly trust.
 - Numbers with owners (budgets, sizes, speeds, draw calls) are
   cited from their owner file, with the owner named. Two files
   stating the same number independently is a defect even when
@@ -228,6 +295,17 @@ pause only that decision, continue unrelated work, and surface it
 - **Count drift by parallel lanes:** two lanes each add a playbook,
   each updates counts for only its own. Fix: integrator recounts
   from disk at integrate time (§7), never sums lane claims.
+- **Cached-number citation:** a count/metric/%/date/commit quoted
+  from context, summary, or last cycle's report as if current.
+  Fix: §4.5–4.7 — recompute/re-read, name data-as-of + files
+  re-read, or label NOT RECORDED/quoted-with-date.
+- **Phantom sync:** "pushed / up to date with origin" claimed
+  without checking HEAD, dirty state, and the (possibly stale)
+  local origin ref this task. Fix: §7 commit verification; state
+  origin-ref freshness, never routine-fetch to paper over it.
+- **Partial cycle sync:** CURRENT updated, roadmap/handoffs/
+  STATUS left at last cycle's gate state. Fix: §5 six-file sync
+  to one data-as-of, cross-checked before digest.
 
 ## 10. Checklist and gates
 
@@ -236,11 +314,19 @@ Per cycle (integrator unless noted):
 - [ ] Stale check run at orient + pre-digest; output recorded;
       every FAIL fixed or BLOCKED with owner+unblock; every WARN
       synced, qualified, or justified in one line.
-- [ ] Agents re-read owner files from disk before work (§4);
-      briefs cite paths, not remembered values. (All lanes.)
+- [ ] Agents re-read latest owner files/data from disk before
+      work and again before citing; no cached numbers — counts/
+      metrics recomputed with method+denominator, or NOT
+      RECORDED (§4.5–4.6, §7). (All lanes.)
+- [ ] Every brief/report names data-as-of + files re-read +
+      HEAD/origin result (§4.7); dates verified against system
+      date/mtime/commit date; HEAD vs origin checked before any
+      commit/pushed/synced claim, origin-ref freshness stated (§7).
 - [ ] CURRENT overwritten, STATUS headline refreshed, LEDGER row
       + decisions appended, BOUNDARIES touched only on real
-      lock/tool/ownership change — all same date/cycle (§5).
+      lock/tool/ownership change, roadmap/gate-map and handoffs
+      index synced or unchanged-with-reason — all six same
+      data-as-of, cross-checked (§5).
 - [ ] Counts recounted from disk and dated; README/BOUNDARIES/
       ROUTER/finder agree (§7).
 - [ ] Handoffs indexed with live/superseded/expired status;
