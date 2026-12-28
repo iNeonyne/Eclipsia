@@ -50,3 +50,62 @@ enemy/NPC verb matrix · save mid-traversal resume (20).
 ## 4. Gates (NOT RUN)
 Owner: 85 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 TV1 metrics gym pass (heights in §1) · TV2 0 strandings in greybox sweep of every verb · TV3 landing zone visible in phone-size capture before commit · TV4 0 gating skips in sweep (21) · TV5 dash/vault within 200 ms buffer, no combat-input conflict (16/29) · TV6 dash VFX within 52 budget on device.
+
+## 5. Worked example — orchard crossing, ford wade, guarded step [Proposal]
+
+Walk the §2 slice through §1; the authored node, not physics
+improvisation, decides what Elyra may cross:
+
+| Beat | Authored data / input | Player experience / system truth |
+|---|---|---|
+| Approach | walk/run at 4.5 m/s (PB-D8); shard-white accent marks the orchard crossing (§1 colour law, PB-D5) | the route reads as Elyra-only before any prompt; unmarked gaps stay uncrossable, dash included |
+| Commit | one touch input or context prompt (42), 200 ms input buffer (PB-D8); landing zone visible before committing (§1) | readable start/end; no blind drop toward camera; cancel/fail returns Elyra to authored ground, never stranded |
+| Ford wade | shallow water to knee depth, slowed 30% (§1); deeper edge blocked with visible reason | slowing is the tell; the blocked edge explains itself (current, depth colour), never an invisible wall |
+| Guarded step / vault | height tier from §1 (curb, micro-ramp/guarded step-up, vault only where 60 collision support is proven in the gym) | 60 wins on mechanics; vault band stays `[Proposal]` until TV1 proves it — no free mantle/climb appears by accident |
+| Exit / save | traversal state resolves on authored ground; save mid-traversal resume (20, §3) | resume never leaves Elyra mid-crossing, inside collision, or past a story gate (21/66) |
+
+Pass reading: every crossing was taught in safe ground (33),
+tested once, then optional (§2) — and no verb, dash included,
+skipped a designed gap or story gate to get there.
+
+## 6. Failure modes & recovery
+
+- **Stranding:** a verb's cancel/fail state leaves Elyra with no
+  authored exit → TV2 defect; fix the node's fail state (§1),
+  never add a teleport as the recovery (sanctuary return is
+  death-only, 92).
+- **Gating skip:** dash distance or a vault line crosses a
+  designed gap / story gate (21/66) → TV4 defect; crossings stay
+  authored nodes with state, not physics exploits (§1).
+- **Blind commit:** landing zone off-frame or occluded at commit
+  time → TV3 defect; re-author approach/occlusion fade (24/43),
+  never ask the player to trust an unseen landing.
+- **Invisible wall:** deep water or a >3 m drop blocks with no
+  visible reason → §1 defect; show current/depth colour or
+  return Elyra to the ledge; no fall-damage stat is invented
+  to punish the attempt.
+- **Vault beyond proof:** vault authored where 60 collision
+  support is unproven in the gym → TV1 defect; downgrade to
+  micro-ramp/guarded step-up or ladder until TV1 proves the band.
+- **Input conflict:** dash/vault eats or is eaten by a combat
+  input outside the 200 ms buffer (16/29) → TV5 defect; the
+  buffer (PB-D8) is the contract, not per-verb exceptions.
+- **Wrong verb set on others:** an enemy/NPC uses a route its
+  sprite state set (121) or nav (17/47) does not support, or an
+  Elyra-only shard route → §1 defect; verb matrix (§3) decides.
+
+## 7. Evidence bundle (what unblocks TV1–TV6) — NOT RUN
+
+Filed together per claim: metrics-gym record for the §1 height
+tiers (TV1); greybox sweep log covering every verb's
+cancel/fail state with strandings counted (TV2); phone-size
+capture showing the landing zone before commit (TV3); gating
+sweep against 21 with skips counted (TV4); input-timing log
+for dash/vault inside the 200 ms buffer with no combat-input
+conflict (TV5); on-device dash VFX capture against the 52
+budget (TV6). Name the build/commit each log/capture came
+from; captures run under `gl_compatibility` (PB-D6) on Android
+touch input (PB-D12). Independent QC covers code/logs only —
+no independent art-QC gate (PB-D14); look verdict is the
+user's. Until that bundle exists for a gate, its verdict stays
+**NOT RUN** (§4).

@@ -67,7 +67,7 @@ The strongest lesson from reference games is palette discipline: gameplay colour
 |---|---|---|
 | Elyra / her shards / player-caused good | **White core, pale gold edge** | White crystal is Elyra/sanctuary only `[Canon]`. Her trails and impacts read white-gold even inside corruption. |
 | Sanctuary, safety, heal, respawn, fast travel | **White + gold, warm** | Vertical light, slow rising motes, ring on ground. Never purple, never red. Player must feel "safe here" from colour alone. |
-| Corruption, enemy danger, corrupted gods | **Purple** (deep violet body, magenta-violet edge) | Purple is never a friendly colour, never a loot/rarity colour, never town decoration. If it glows purple, it can hurt you or the world. |
+| Corruption, corrupted gods (identity, not the danger cue) | **Purple** (deep violet body, magenta-violet edge) | Purple is never a friendly colour, never a loot/rarity colour, never town decoration. Purple marks corruption identity only (plus Elyra's matte scarf/lining, PB-D5) — enemy danger/telegraphs are **RED** (next row, PB-D5), never a purple fill: if it glows purple it is corrupted; if it is about to hurt you, its telegraph is RED. |
 | Enemy telegraph (about to hurt) | **RED fill + bright edge + shape** (see §3) | Fill shows exact area; edge shows boundary; a second channel (sound/pose/icon) always accompanies colour `[canon/07]`. |
 | Fire / burn (Cinder Halo family) | Orange-amber, small amounts | Only where fire is literally meant. Do not let orange become a second "danger" colour competing with RED telegraphs. |
 | Environment ambience (dust, leaves, mist) | Desaturated, low value, region palette | Ambient particles must stay dimmer and less saturated than any combat effect in the same frame. |
@@ -323,7 +323,7 @@ Weather and time-of-day are *mood systems with a combat veto*: they may never re
 | System | Technique `[Proposal]` | Mobile notes |
 |---|---|---|
 | Rain | One CPUParticles3D box volume following camera/Elyra, streak quads tilted by wind, near layer only; splash = fake ripple rings on ground shader in puddle areas | Count by tier (§11), CPU-capped; no per-drop collision; rain alpha low so RED telegraphs punch through; rain sound carries half the effect |
-| Snow/ash/petals | Slow drifting billboards, sway via CPUParticles curves + scripted sine offset | Ash = corruption-adjacent (grey-purple, dim); petals = sanctuary/town (pale, warm). Never confuse ash with danger purple at full saturation |
+| Snow/ash/petals | Slow drifting billboards, sway via CPUParticles curves + scripted sine offset | Ash = corruption-adjacent (grey-purple, dim); petals = sanctuary/town (pale, warm). Never confuse ash with corruption purple at full saturation |
 | Fog | Environment depth + height fog; fog cards for banks in hollows/streets | Volumetric fog is Forward+-class `[Sourced]` — gl_compatibility look must be complete without it. Fog colour shifts by time of day; fog must not swallow telegraph edges at arena distance |
 | Light shafts | Additive shaft meshes/cards with scrolling noise, aligned to sun/moon direction | Fake it; no volumetric requirement. Shafts off/reduced at Low tier |
 | Day/night | DirectionalLight rotation/energy/colour + Environment ambient/fog/glow animated as one rig; lamps/shrine emissives + fake halos ramp up at night; real lamp lights rationed (08: mostly emissive/fake) | Night is a readability risk: raise telegraph edge brightness and shard emission at night via a global uniform/quality value; capture QC at noon, dusk, night |

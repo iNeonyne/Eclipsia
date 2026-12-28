@@ -4,7 +4,7 @@
 > Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption only, white = Elyra/sanctuary; every status readable without colour alone (accessibility).
+**76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption (plus Elyra's matte scarf/lining, PB-D5 — never a status/danger cue), white = Elyra/sanctuary; every status readable without colour alone (accessibility).
 
 ## 0. Verdict
 

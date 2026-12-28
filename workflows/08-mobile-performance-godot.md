@@ -36,8 +36,8 @@ Godot 4 has three renderers: `forward_plus`, `mobile`, `gl_compatibility` (`rend
 
 - [ ] **Android: `gl_compatibility` LOCKED** (BOUNDARIES). OpenGL ES, widest hardware. Consequences are design inputs, not fallbacks: **no compute shaders; GPUParticles3D runs (transform feedback) minus trails/sub-emitters/SDF colliders/`emit_particle()` (24/28) — CPUParticles3D is the small-count default**; Decals run (≤8/surface) but rationed, ground quads preferred for telegraphs; no Forward+/Mobile-only features (SDFGI, SSAO/SSR, volumetric fog, TAA, FSR). Author every effect to work here first.
 - [ ] **Forward+ and Mobile renderers never for Android exports** and never as an editor-only look target (mobile-only Android, no desktop enhance path).
-- [ ] Per-platform override exists: `rendering/renderer/rendering_method.mobile` `[Sourced]` — if used, document exactly what each platform runs; "works in editor" then proves nothing about Android.
-- [ ] Changing renderer requires restart and usually material/lighting rework `[Sourced]` — treat as architecture decision, record it.
+- [ ] Per-platform override exists: `rendering/renderer/rendering_method.mobile` `[Sourced]` — do not use it to run Forward+/Mobile anywhere or to add a second platform: one APK, one renderer, `gl_compatibility`, mobile-only Android (PB-D6/PB-D12). An override that changes the Android renderer is a defect, not a configuration choice; "works in editor" proves nothing about Android.
+- [ ] Changing renderer requires restart and usually material/lighting rework `[Sourced]` — and a new user lock superseding PB-D6 first; recording it as an architecture decision does not authorise the flip.
 
 **Why mobile is different:** tile-based GPUs shade small screen tiles on-chip; bandwidth and overdraw (shading the same pixel repeatedly) are the scarce resources, MSAA can be near-free on tiled GPUs, render-target switches/post passes flush tile memory, and a ~3–6 W power budget means thermal throttling after minutes `[Sourced, general mobile]`. Optimise for pixels/bandwidth/heat, not just triangles.
 
@@ -122,7 +122,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 - [ ] No `print()` in hot paths in device builds `[Sourced checklist]`.
 - [ ] Physics: simple collision shapes, layer/mask discipline (workflow 01 §6), sleeping/static bodies for town, shard hits via areas/shape queries with masks — not rigid bodies per shard (shards are 2D sprites). Profile `Time > Physics Process` before changing tick rate.
 - [ ] Navigation: repath on interval/target-move threshold, not every physics frame per enemy; avoidance only for agents that need it; cap active combat AI count per arena `[Proposal — budget]` and prove worst case in a real combat pocket (ford/orchard/east edge) with NPCs fleeing — never stage it as plaza gameplay (plaza = no-combat safe node, 07/17; a plaza-fight variant is benchmark fiction only).
-- [ ] Animation: limit simultaneously skinned characters in view; distant NPC animation rate reduction; no per-frame skeleton work for off-screen actors.
+- [ ] Animation: the cast is detailed 2D sprites (PB-D1), never skinned 3D characters — limit sprite-animation updates in view and reduce distant NPC animation rate; the skinned-mesh cap binds only any separately approved 3D enemy/prop, and no per-frame skeleton work runs for off-screen actors.
 - [ ] Loading/streaming: threaded loads, prewarm shaders/materials for combat effects before the fight (first-use hitch), pool enemies/projectiles/particles/damage numbers.
 
 ### 9. Profile properly (the workflow, not a vibe)
