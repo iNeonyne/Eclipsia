@@ -1,7 +1,7 @@
 # 75 — Puzzle Design (shard-form & environmental puzzles)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns interaction/prompts. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **75 resolution:** Church/route mechanisms read white/red-cross; purple = corruption to sever/cleanse; danger RED. Shard puzzles use the 12 separate 2D shard sprites.
@@ -62,8 +62,8 @@ impossible, test it with exactly one added friction, twist rarely
 - Beat-sheet the chapter's puzzles as one-line beats before geometry
   (06 greybox after, not before). Chapter 1 example [Proposal]:
   teach sever tendril (battlefield) → test sever under light combat →
-  teach pressure plate with Nia (Briarford) → optional scythe-ring
-  braziers (secret, 80) → twist: cleanse node feeds the gate it blocks.
+  teach pressure plate with Nia (Briarford) → optional sever-ring
+  braziers (secret, 80; Dual Blades — Scythe is Ch4, §10) → twist: cleanse node feeds the gate it blocks.
 
 ## 3. Fairness laws
 

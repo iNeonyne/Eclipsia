@@ -55,7 +55,7 @@ Notes that matter:
 A slice is a **decision tool, not a small finished game**. It must validate four things at once:
 
 1. **Fun survival** — the fun from the prototype survives full design, real art, real UI/audio.
-2. **Pipeline** — the team can actually produce this quality repeatedly (model → rig → animate → import → light → optimise → capture/QC), not once heroically.
+2. **Pipeline** — the team can actually produce this quality repeatedly (model/sprite → rig/animate → import → light → optimise → capture/QC), not once heroically.
 3. **Architecture/feasibility** — engine, camera, input, save, streaming, performance budget on target device.
 4. **Velocity / unit cost** — how long one representative unit *actually* took, including rework, integration, testing and QC. That number, not hope, sizes the rest of the roadmap.
 
@@ -137,7 +137,7 @@ Gate review checklist (generic):
 - Kill-gate portfolio logic (big studios): many ideas enter conception, few survive each gate. Killing early is the system working, not failing. Sunk cost is not evidence.
 - Stop/pause authority and resume-after-stop rules should be explicit (who can stop, who can authorise resume, what evidence resume requires).
 
-External gates to plan around, not discover: publisher/funding milestone payments (where applicable), platform certification, store review, licence/legal clearance (music, fonts, assets), localisation lock. These waits are not under team control — buffer before them.
+External gates to plan around, not discover: publisher/funding milestone payments (where applicable), platform certification, store review, licence/legal clearance (music, fonts, assets). (Localisation is excluded, BOUNDARIES rule 6 — no localisation lock to plan.) These waits are not under team control — buffer before them.
 
 ## 8. Scope triage — what to cut, in what order
 

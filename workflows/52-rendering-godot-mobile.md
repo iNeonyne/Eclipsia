@@ -24,8 +24,7 @@ number is **NOT RUN** until the §10 device protocol executes.
 and frame cost*: renderer choice, draw calls, culling/LOD, resolution/AA,
 texture/shader cost, presets/dynamic resolution, profiling, thermal proof.
 It does **not** re-own: the look itself (24 shader/lighting, 30 art
-direction), general mobile budgets/device matrix (08, 29), engine choice
-(11, 28), asset import contract (41), vegetation specifics (45), code
+direction), general mobile budgets/device matrix (08, 29), engine facts (28; topic 11 cut), asset import contract (41), vegetation specifics (45), code
 optimisation (40), QA method (27). Where numbers overlap those files,
 reconcile in one ticket; do not quote two budgets.
 
@@ -61,7 +60,7 @@ reconcile in one ticket; do not quote two budgets.
 
 ## 2. Renderer feature matrix (what exists where)
 
-`[Sourced]` Godot renderers overview (URL in §1) unless noted. `[Verify]`
+`[Sourced]` Godot renderers overview (Sources) unless noted. `[Verify]`
 every row in Blazium 0.9.149 — public Blazium docs found are the 0.6 line
 (Godot 4.3), not the pinned 0.9.149 (Godot 4.8 line), and Godot "stable"
 docs may describe post-4.8 changes. https://docs.blazium.app/tutorials/rendering/renderers.html
@@ -109,16 +108,15 @@ https://docs.godotengine.org/en/stable/engine_details/architecture/internal_rend
    (cached; re-rendered when light/occluders change). Every shadow caster
    is drawn again here (§5).
 3. **Opaque pass** — sorted by material/shader to cut state changes.
-   Forward+ has a depth prepass; **Mobile has none** (for performance),
-   so opaque overdraw shades fully — front-to-back discipline and
-   occlusion matter more on Mobile.
+   (Depth-prepass/subpass behaviour quoted for Mobile/Forward+ in sources
+   does not apply to locked `gl_compatibility` — design for GLES3 forward
+   with shadowed-light multi-pass, §2.)
 4. **Sky/background**, then **transparent pass back-to-front** (cannot be
    material-sorted; minimise count and screen coverage).
-5. **Post** — glow (multi-level blur), tonemap, adjustments. Screen/
-   depth-texture reads and glow **break Vulkan subpasses** on Mobile and
-   carry "a notable performance penalty" — data leaves tile memory.
-6. **2D/UI canvas** — separate LDR buffer in Mobile; stays at native
-   resolution even when 3D scales down. HUD crispness is free; keep it.
+5. **Post** — glow (reduced in Compatibility, §2), tonemap, adjustments;
+   every full-screen pass costs tile bandwidth — cost it, don't assume it.
+6. **2D/UI canvas** — stays at native resolution even when 3D scales
+   down. HUD crispness is free; keep it.
 
 **Tile GPUs.** `[Sourced]` Mali (POCO's G615) and Adreno are tile-based
 renderers (geometry binned per tile, fragment work in on-chip tile
@@ -131,9 +129,8 @@ Consequences `[Proposal]`:
 
 - **Bandwidth is the budget**, not raw ALU. Minimise full-screen passes;
   fuse effects into material shaders (rim, emissive pulse, fake fog tint)
-  instead of screen-space passes; keep render targets narrow (Mobile's
-  RGB10A2 already halves bandwidth vs RGBA16F — don't undo it with HDR
-  output/HDR-2D unless measured necessary).
+  instead of screen-space passes; keep render targets narrow (Compatibility is RGBA8 LDR, §2 — don't add
+  HDR output/HDR-2D unless measured necessary).
 - **Opaque-first discipline.** Early-Z / Forward Pixel Kill (Mali) / LRZ
   (Adreno) can kill hidden fragment work only if occluders are truly
   opaque: no blending, no `discard`, no alpha-to-coverage. Iso view over
@@ -403,8 +400,8 @@ goldens (§9.5).
 
 Cast has no skinning/bones. Cost = atlas residency (`41` §17.3),
 transparent overdraw (tight quads), alpha-scissor shadow casters,
-and per-actor draws. Shards: 12 separate sprites, shared
-atlas/material batching, counted ≤12 until proven batched.
+and per-actor draws. Shards: 12 separate sprites = 12 draws (§1;
+shared atlas/material cuts binds, not draws — no batching claim).
 
 ### 8.4 2D/UI canvas
 
@@ -514,7 +511,7 @@ no proposed-primary arm, and no fallback arm to prove (§9.3).
 accepted run → "did this change cost frame time?"). Record both.
 
 **Controls:** same APK content hash; same device/OS build;
-battery ≥80% start; airplane mode; fixed brightness, auto-brightness off;
+battery ≥90% start (matches §12 soak); airplane mode; fixed brightness, auto-brightness off;
 Game Turbo state recorded and held constant; case off; ambient temp
 noted; device cooled to defined start state between runs. Record the
 *actual* renderer/driver at runtime, not the project setting — it must
@@ -553,8 +550,9 @@ proves nothing):
    Elyra + shards, scripted combat burst at fixed timestamp. Camera:
    slow pan + push-in spline, 60 s loop, no input, deterministic seed,
    fixed time-of-day.
-2. **Combat stress:** max enemies + all three shard forms' skills/
-   ultimate in sequence — VFX/particle/transparency worst case.
+2. **Combat stress:** max enemies + Ch1 kit (Dual/Dawnbrand) VFX worst
+   case; all-forms/ultimate sequence is a dev-only stress scene (Sword
+   Ch2, Scythe Ch4, ultimate Ch8 — never a Ch1 content gate).
 3. **Traversal/streaming:** fastest legitimate movement across chunk
    boundaries — hitches, pipeline compiles, texture uploads.
 Plus cold-start capture: install → first controllable frame → first combat.
@@ -681,7 +679,7 @@ one low-end Compatibility device, cold and after 20 min.
 - DRS masking a CPU bottleneck; DRS pumping on pixel edges (§6.4).
 - 120 FPS toggle that does nothing (refresh-rate request missing) or
   cooks the phone (§9.4).
-- Glow/DOF/screen-texture stack breaking subpasses every frame (§3).
+- Glow/DOF/screen-texture stack adding full-screen passes every frame (§3).
 
 ## 14. Implementation order (tickets) `[Proposal]`
 
@@ -745,9 +743,9 @@ Verify in Blazium 0.9.149 / on POCO:
 
 ## 17. Trick stack — adoption rules (2026-12-28) `[Proposal]`
 
-One source, many densities: quality master (≤100k hero) → dialogue
-close-up → gameplay iso → far/HLOD → impostor. Never duplicate identity;
-LOD swap on same rig/materials where possible (41 §5.7 shares).
+One source, many densities: quality master → dialogue close-up →
+gameplay iso → far/HLOD → impostor. Cast is 2D sprites (no hero tris/
+rig — 121); town meshes LOD-swap on shared materials (41). Never duplicate identity.
 - **LOD/HLOD:** visibility ranges + margins, fade OFF (transparent
   transition costs); each level ~½–¼ tris; distant clusters merge to one
   proxy mesh, then backdrop/impostor card (102), then fog/hidden.

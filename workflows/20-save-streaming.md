@@ -37,7 +37,7 @@ deltas** (what the player changed in a cell is saved sparsely and re-applied whe
 |---|---|---|
 | Q1 | JSON envelope vs saved `Resource` vs binary `store_var`? | Any route that can execute code from `user://` is dead on arrival (§2) |
 | Q2 | What does death roll back — position/HP only, or all unsaved deltas (40 §4.8 reading)? | Open decision 20-Q2 (Open decisions); pipeline must support either without schema change |
-| Q3 | Cell size **64 m LOCKED (PB-D8)** (32/128 superseded; only a user decision reopens it)? | If p95 cell load+activate at dash speed outruns the collision lead distance (§9), shrink cells or widen ring — measured, not debated |
+| Q3 | Cell size **64 m LOCKED (PB-D8)** (32/128 superseded; only a user decision reopens it) | If p95 cell load+activate at dash speed outruns collision lead (§9), widen ring / predictive lead / cheaper cells — cell size itself needs a user decision to change |
 | Q4 | Near ring 3×3 vs 5×5 at low tier? | If low-tier resident memory (§11) exceeds ceiling with 3×3, the answer is smaller cells/cheaper proxies, never a 1×1 ring Elyra can outrun |
 | Q5 | Loading screen vs fade-only for fast travel? | If destination ring is resident in <800 ms `[Proposal, 46 §8.2]`, skip the screen; never pad to show art |
 | Q6 | `use_sub_threads` on or off? | A/B on device with real cells; whichever raises main-thread frame time loses (§10) |
@@ -415,9 +415,7 @@ load that fails at any step returns to slot select with the slot untouched — l
 The continent is authored as **cells** on a uniform XZ grid **[LOCKED PB-D8: 64 m × 64 m, 1 unit = 1 m]**, consistent with
 21 §10 (~28×28 bounding grid over the 1.8 km continent, ~250–350 land cells after ocean/void subtraction `[Inference,
 21]`). Mobile guidance puts practical cell sizes around 64–128 m `[Sourced]`; Eclipsia locks 64 m (PB-D8); the iso camera's visible footprint
-(~45–60 m wide `[Inference, 21 §3]`) is modest and predictable, which favours the small end — but validate against
-locked camera view width and Elyra's locked top speed before freezing (21 D-W1: speed lock precedes metre lock; design
-locked move speed 4.5 m/s `[LOCKED PB-D8]`, dash burst `[Verify]`). Cell size is a churn-versus-spike
+(~45–60 m wide `[Inference, 21 §3]`) is modest and predictable, which favours the small end — validate ring/lead maths against locked camera view width and Elyra's locked top speed (4.5 m/s `[LOCKED PB-D8]`, dash burst `[Verify]`) — 64 m itself is locked, not awaiting a freeze. Cell size is a churn-versus-spike
 tradeoff: small enough that loading one does not spike memory or frame, large enough that border movement does not
 churn loads `[Sourced]`.
 
@@ -576,13 +574,13 @@ design target. Streaming residency starting points, replaced by Briarford measur
 |---|---|---|---|
 | Total game memory (PSS) ceiling | ≤ 900 MB | ≤ 1.2 GB | ≤ 1.6 GB |
 | Streaming resident (cells + proxies) | ≤ 300 MB | ≤ 450 MB | ≤ 650 MB |
-| — of which textures | ≤ 180 MB | ≤ 260 MB | ≤ 380 MB |
+| — of which textures | ≤ 180 MB | ≤ 260 MB | ≤ 350 MB (BOUNDARIES cap) |
 | Per near cell, resident | ≤ 25 MB | ≤ 35 MB | ≤ 45 MB |
 | In-flight threaded loads | ≤ 2 cells | ≤ 3 cells | ≤ 4 cells |
 | Activation work per frame | ≤ 1 ms | ≤ 1.5 ms | ≤ 2 ms |
 | Near ring | 3×3 cells | 3×3 cells | 3×3 (+ wider mid) |
 
-Tier RAM bands + PSS outer ceilings are 29's; the PSS/texture rows above are the stricter streaming-design ceilings and bind until device proof (BOUNDARIES stricter-wins) — in particular streamed texture VRAM never exceeds the BOUNDARIES ≤350 MB design cap on any tier (the High ≤380 MB row is an outer tier bound, not authoring permission). Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
+Tier RAM bands + PSS outer ceilings are 29's; the PSS/texture rows above are the stricter streaming-design ceilings and bind until device proof (BOUNDARIES stricter-wins) — streamed texture VRAM never exceeds the BOUNDARIES ≤350 MB design cap on any tier. Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
 never save format or quest logic. A cell exceeding its per-cell budget fails authoring QC (split it, share
 dependencies, shrink textures) rather than silently raising the ceiling. Track resident bytes per cell from manifest
 estimate vs `Performance` monitors on device; estimates drifting >20% from reality get fixed in manifest tooling.
@@ -706,7 +704,7 @@ follows content, not ambition:
 |---|---|---|
 | Cells | Briarford + neighbours authored as real cells on the final grid (sanctuary near cell centre, 21 §11.2); boundary follows cell edges + readable geography, never an invisible slice wall | ~250–350 land cells, 5 regions, region layer per region |
 | Rings | Near 3×3 + far proxies for landmarks; mid ring may be proxy-only until density demands dormant near scenes | Near/mid/far as §10.1, tier-scaled |
-| Sanctuaries | Briarford attune/respawn; fast travel proven with a second attuned node if Ch1 geography includes one, else proven in a dev test pair and labelled as such | ~14–18, spacing per 21 §9.1 |
+| Sanctuaries | Exactly 1 Ch1 sanctuary (95): Briarford attune/respawn; fast travel DEFERRED to Ch2 second node (46) — dev test pair only, labelled dev, never shipped as a Ch1 pair | ~14–18, spacing per 21 §9.1 |
 | Save | Schema v1 locked with ID registry; slots/autosave/checkpoint; goldens from v1 onward | Migration chain grows; goldens permanent |
 | Interiors | 3 hero in-place interiors, shrine open, facades honest (43, BOUNDARIES); scene-interior machine only if a Ch1 space needs it | Dungeons/caves as scene interiors |
 | Proof | Traversal soak over Ch1 extent + border oscillation + save drills (§17) on device | Soak route extended per region; worst-view list per 21 §10 |
@@ -829,7 +827,7 @@ evidence where device proof is named. Independent QC (58), not the maker, signs.
 | 20-Q1 | Fast-travel origin: strict sanctuary→sanctuary `[Canon]` vs anywhere-safe→sanctuary (46 §8.1 proposal). Build supports both via `require_origin_sanctuary`; do not present (B) as canon | **Neonyne** |
 | 20-Q2 | Death/app-kill rollback: checkpoint-rollback (40 §4.8 reading) vs progress-persists (§6.2). Interim build (B), labelled BLOCKED | Coordinator/Neonyne |
 | 20-Q3 | Slot counts (3 manual + autosave + checkpoint) and periodic-autosave interval | Coordinator, playtest |
-| 20-Q4 | Cell size freeze (64 m) after speed/camera lock (21 D-W1); near-ring size per tier | Lead + device proof |
+| 20-Q4 | Near-ring size per tier at locked 64 m cell (PB-D8; cell size reopening = user decision only) | Lead + device proof |
 | 20-Q5 | `use_sub_threads` on/off; save-write on worker vs main thread | Device A/B `[Verify]` |
 | 20-Q6 | Traversal cell-load-failure fallback design (proxy + safe collision vs hard stop) | Lead + QC drill |
 | 20-Q7 | Low-tier floor device + §11 budget confirmation hot | 29/08 owners, device gate |

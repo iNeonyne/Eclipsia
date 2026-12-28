@@ -71,7 +71,7 @@ attack 4–8 keys with uneven holds (§16E.4 — ms timeline, never flat fps).
 
 | Class | Clips |
 |---|---|
-| Elyra | idle, walk, run, dash, hurt, death/respawn, talk, interact; per form (Dual/Sword/Scythe): light combo, skill 1–3 gestures, ultimate gesture — body only, shards separate |
+| Elyra | idle, walk, run, dash, hurt, death/respawn, talk, interact; per form (Dual/Sword/Scythe): light combo, skill 1–3 gestures, ultimate gesture — body only, shards separate. **Production staging set; Ch1 player availability = Dual + Dawnbrand only (49/70)** |
 | Named NPC | idle, walk, talk (2-frame minimum), gesture set per role (47) |
 | Enemy | idle, move, windup (telegraph pose), strike, recover, hurt, death; windup silhouette must differ from idle at town zoom |
 | Boss | enemy set + phase-change, stagger, arena-entry; telegraph floor 0.45 s (07/18) is never eaten by animation |
@@ -322,8 +322,7 @@ drawing. Smooth facing = more authored/baked facings + transition tricks:
 | Rigby2D / OpenBone (new open-source claims) | Watch/spike only: beta, no Android arm64 build — gated on device proof before any production dependence `[S78]` |
 | Live2D / Rive / Synfig / OpenToonz | Rejected: proprietary/free-tier traps, no Linux/Godot runtime, or bake-only |
 
-Installs above were Neonyne-directed 2026-12-28 (research + install
-useful, licence-checked, record tools/APPS.md + Playbook 22).
+Tool truth = BOUNDARIES Tool Status: every non-native tool in this table is NOT INSTALLED unless BOUNDARIES says otherwise — historical/research mentions only, never a prescribed route. Installing any is a 22-policy ticket, not assumed here.
 
 ### 16D.7 Mobile budgets + production order `[Proposal]`
 
@@ -443,8 +442,9 @@ Dual Blades startup 60–90 ms (25 §3) is shorter than one 12 fps hold
 lands late or anticipation vanishes. Combat = key poses on an ms
 timeline: anticipation ≤16.7 ms after press, smear/contact 30–50 ms at
 the exact hitbox timestamp, recovery easing out. Rates: idle ~8,
-walk 12 (8 drawings = 667 ms cycle; ground speed = stride ÷ cycle or
-feet slide), dash 15–24-equivalent, talk 8 + face swaps, death 12 with
+walk 12 (8 drawings = 667 ms cycle; at locked 4.5 m/s that needs a 3.0 m
+stride/cycle or feet slide — so walk cycle rate/stride must be solved
+against 4.5 m/s in the first-direction proof, not assumed at 12), dash 15–24-equivalent, talk 8 + face swaps, death 12 with
 held tail. 24 fps judders at 60 Hz display (2.5 holds/drawing); fine
 for one-shot contact sequences timed in ms, not loops. A rig keys this
 natively; baked frames must preserve per-frame durations
@@ -468,15 +468,15 @@ rigs + keyframed poses retargeted across facings + ~200 redrawn partials
 larger cells; new character on same skeleton ≈15–30% of first. Texture
 area ~140× less (parts atlas vs frame cells) `[S97]`.
 
-Memory (trimmed ~50% after padding, mips ×4/3): baked lean Elyra
-ASTC 6×6 ≈15.6 MiB at 256-tall cells, 35 MiB at 384, 62 MiB at 512 —
-01 §11's "~4 MiB" does not survive bigger cells. At 04's proposed
-256×384 hero cell it falls to ~6 MiB, so **cell size (04) decides
-whether baked Elyra is resident-viable; authoring volume (1,120
-paintings) is the cost either way**. Rigged parts atlas ≤2 MiB even at
-512 lossless — hero can afford lossless/ASTC 4×4 palette-exact; ASTC
-8×8 on character alpha presumed guilty, ETC2 never for characters (41).
-Proposed resident caps: Elyra ≤16 MiB, enemy type ≤4 MiB, NPC ≤2 MiB.
+Memory (trimmed ~50%, mips ×4/3, ASTC 6×6 = 16 B/36 px): the full
+1,120-frame lean set at 256×384 cells ≈ **31 MiB** — not resident-viable
+baked whole. The production contract is smaller: 121's 293 full body
+frames ≈ 8.1 MiB on the same maths (+71 small overlay parts, not full
+cells), which is why 121, not this planning set, governs residency.
+ASTC 4×4 (1 B/px) would put 293 frames at ≈18 MiB, so block size
+decides the cap. Rigged parts atlas ≤2 MiB even at 512 lossless.
+Proposed resident caps: Elyra ≤16 MiB (needs ASTC 6×6-class or rig/bake
+split — prove, don't assume), enemy type ≤4 MiB, NPC ≤2 MiB.
 Verify Blazium 0.9.149 exposes ASTC block-size control before budgeting
 6×6; if absent, baked sets pay 4×4 rates (2.25×) `[Verify]`.
 
@@ -579,6 +579,7 @@ A2D6 POCO device FPS/thermal live Elyra + 6 baked enemies + town.
 - [S65] Responsiveness beats fidelity — cancel windows/control-return, commitment as design dial: http://adventuresincausality.com/principles/GDC-L1-ANIM-0002/
 - [S66] Godot AnimationTree architecture: state machine modes, BlendSpace1D speed, OneShot upper-body, root-motion extraction: https://github.com/jacobelder/jakes-skills/blob/HEAD/game-development/references/animation-trees.md
 - [S67] Character skinning techniques: LBS volume loss/candy-wrap, DQS, corrective/PSD fixes: https://game-ace.com/blog/game-character-skinning/
+- [S68–S78] 2D skeletal/cutout research citations in §16D: URLs not retained in this file — re-verify before quoting (44); §16D claims resting on them are `[Proposal]` until re-sourced.
 - [S79] Octopath II HD-2D interview (2D pixel characters, 3D backgrounds, camera/Sequencer): https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style
 - [S80] Octopath II taller bodies, per-skill animations vs I reuse: https://www.nintendolife.com/news/2022/10/octopath-traveler-ii-devs-aimed-to-make-its-hd-2d-visuals-picture-perfect
 - [S81] Octopath 0 recruitable cap tied to per-character production: https://www.square-enix-games.com/en_EU/news/interview-octopath-traveler-0-developers-talk-town-building-ultimate-techniques-more

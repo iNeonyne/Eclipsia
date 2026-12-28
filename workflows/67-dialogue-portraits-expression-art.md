@@ -4,7 +4,7 @@
 > Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
+**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple; blue/navy allowed and Elyra's small glowing blue chest core shows where crop includes it (PB-D4). Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
 ## 0. Decision — RESOLVED: 2D portraits LOCKED
 
@@ -12,7 +12,7 @@ Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family)
 
 ## 1. Where Eclipsia actually is [Verify before building]
 
-- **Portrait overlay UI code exists and was kept** through the 2D deletion reuse [Canon per brief]: `scripts/ui/ portrait_dialogue_overlay.gd` and a portrait slot in `scripts/dialogue.gd`, shown only if a portrait resolves — no placeholder box; staging/dialogue must work portrait-less, and currently does (`55` §1, §11).
+- **Portrait overlay UI code exists and was kept** through the 2D deletion reuse [Canon per brief]: `scripts/ui/portrait_dialogue_overlay.gd` and a portrait slot in `scripts/dialogue.gd`, shown only if a portrait resolves — no placeholder box; staging/dialogue must work portrait-less, and currently does (`55` §1, §11).
 - **Dialogue layout already reserves the question** [Sourced from `16` §6]: bottom dark panel, max ~28% screen height, gold name plate, "portrait frame left (portrait art optional per scene; layout must work with no portrait)", 45–70 chars/line, max 3 lines, typewriter with tap-to-complete.
 - **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, gloved hands (black cloth, gold trim)/mechanical boots.
 - **Chapter 1 speakers are canon-counted** `[Canon §31.2]`: Elyra, Nia, Maren and Sister Alba, plus two unnamed role figures (Millow Repairer, ford Trader) who fill the newly-speaking ledger 2/2 — quest-scene only, no repeat-bark arc, no separate art batch. Tomas Reed and Captain Vey do not speak in Ch.1. Verify line counts from data before a production ticket, but do not budget seven named Ch.1 portrait sets.
@@ -47,7 +47,7 @@ Portraits do **not** fix: weak writing (voice collapse is `13`'s cover-the-names
 
 Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's register. **Neutral is the default for every line**; writers tag a non-neutral expression only where the turn matters (`13` owns the words; the tag vocabulary below is this file's proposed interface).
 
-**Core vocabulary (closed set — adding a term is a decision, not a ticket):** `neutral` · `warm` (smile/gratitude/relief) · `hurt` (pain/grief, incl.
+**Core vocabulary (closed set — adding a term is a decision, not a ticket):** `neutral` · `warm` · `hurt` · `determined` · `afraid` · `sad` · `angry` · `unique`/`unique-2` (per-class sets below).
 
 | Class | Who | Set | Frames | Rationale |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's regis
 2. **Expression ≠ outfit/state.** Corrupted arm, chapter costume change, injury bandage: each is a *second set* unless drawn as a layer (§6.3). Elyra's hood is off/down and never covers her head/face `[Canon §26]` — there is no hood-up variant. Default: no outfit variants in Chapter 1; story-state variants need canon + identity approval.
 3. **Writers spend from the set; they do not invent faces per line.** If a scene needs a face outside the set, either the line is rewritten to a covered turn (`13`) or the set grows by decision with cost recorded. Silent per-line face requests are how 8 becomes 20.
 4. **Blink/mouth animation: no** [Proposal]. Still faces, swapped on line change (`55` §11: expression changes on line, not mid-typewriter, except authored shock beat). Animated mouths imply voice timing Eclipsia does not have and multiply frames.
-5. **Facing:** all busts three-quarter toward screen centre/text [Proposal]; Elyra and interlocutor mirror by side if layout ever puts portraits on both sides (`16` decides layout). One facing per character, flipped in engine — never redrawn mirrored, or asymmetric identity (ear units, scarf, corrupted arm) flips wrongly.
+5. **Facing:** all busts three-quarter toward screen centre/text [Proposal]; Elyra and interlocutor mirror by side if layout ever puts portraits on both sides (`16` decides layout). One facing per character; engine-flip only where asymmetry (ear units, scarf, corrupted arm) survives — otherwise author the second facing.
 6. **Chapter growth:** new chapter = new chapter-named sets (5 ea.) + at most 1–2 new expressions for returning majors, by decision. Returning characters do not get a fresh full set per chapter.
 
 ## 6. Consistency system across the cast [Proposal]
@@ -74,7 +74,7 @@ The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`3
 
 - **Template geometry:** one canvas, one crop (head + shoulders + motif prop edge), eye line at fixed height, head height within a narrow band per class (hero/major slightly larger), chin/shoulder anchors fixed. Expressions move brows/eyes/mouth/head-tilt only — skull, hair mass and costume do not redraw per expression.
 - **Face construction:** one eye shape family, one nose/mouth shorthand, one line weight (or pixel cluster size), one shading ramp step count (3–5 values, hue-shifted shadows, per `30` §3.2). Age/character varies *within* the construction, never by changing construction — that is the difference between a cast and a collage.
-- **Palette:** colours sampled from the character's `31` cast-matrix slot and `30` colour law; skin/hair ramps shared across cast with per-character hue, not per-character invention. Elyra protection (`31` §6) applies at bust size with extra force: no white bob + purple scarf + red eyes on anyone else;
+- **Palette:** colours sampled from the character's `31` cast-matrix slot and `30` colour law; skin/hair ramps shared across cast with per-character hue, not per-character invention. Elyra protection (`31` §6) applies at bust size with extra force: no white bob + purple scarf + red eyes on anyone else; blue core is Elyra-only.
 - **Light:** one key direction matching world logic (`30` §6), neutral background or transparent over the `16` panel — never baked scene backgrounds, sunset washes, or per-character glow. Background plate/frame is UI (`16`/`51`), identical for all.
 - **Silhouette inside the bust:** hair/headwear mass + shoulder/ scarf/cloak shape must identify the character in black fill at display size (`31` Read 1 applied to the bust). If two busts black-fill to the same shape, redesign hair/shoulders — do not add detail.
 ### 6.2 Variable / exceptional / prohibited
@@ -87,14 +87,14 @@ The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`3
 - **Base + face layers:** each character = one locked base (hair, costume, shoulders) + expression layer(s) (brows/eyes/mouth/tilt marks) + optional state layer (bandage, corruption veins, hood). Expressions are drawn *on* the base, never as fresh portraits. This is the single biggest cost/consistency lever in §10: frame 2–8 cost a fraction of frame 1.
 - **Cast parade sheet:** all busts at display size, neutral row + expression grid, greyscale + black-fill variants, updated in the same change as any new character (mirrors `31` §5.8 parade and `30` §9.3 line-up). No parade, no verdict request.
 - **Reference governance (`30` §8):** portrait reference board = constraints with pictures (template, ramp, do/don't pairs), never "make it like Hades". External faces are never traced/copied; style references inform construction rules only.
-- **Versioning:** base locked after identity verdict; expression additions append, never silently redraw approved frames. A redraw of an approved base re-triggers parade + verdict for that character. File naming in §7.5.
+- **Versioning:** base locked after identity verdict; expression additions append, never silently redraw approved frames. A redraw of an approved base re-triggers parade + verdict for that character. File naming in §7.3.
 
 ## 7. Production pipeline (2D portraits, installed tools only)
 
 Installed: Python+Pillow, ImageMagick, Unfaker (allowed), Blazium import, ripgrep/Node for manifest checks. Krita/Inkscape NOT installed - never prescribe. Pixel Snapper BANNED.
 
 ### 7.1 Template + base
-1. One template: canvas 128×128 source (display ~192-240 px, integer nearest-neighbour scale [Verify] on device), eye line/head band/shoulder/safe-crop guides.
+1. One template: canvas 128×128 source (display ~192–300 px per §8; 1.5–2.34×, **not** integer scale — [Verify] nearest shimmer on device, or author 256×256), eye line/head band/shoulder/safe-crop guides.
 2. Silhouette, colour block, face (`31` order), judged at display size; limited ramp (section 6.1), binary alpha edge, black cloth gloves with gold trim where hands enter crop (torn-glove damage overlays at low HP), damage robotics LOCKED for Elyra damage states.
 3. Base lock, then expression layers (section 6.3); export flattened PNG per frame from layered source (Pillow/ImageMagick scripted export); PNGs generated, never hand-edited after export.
 
@@ -103,11 +103,11 @@ Installed: Python+Pillow, ImageMagick, Unfaker (allowed), Blazium import, ripgre
 - Cast parade sheet (neutral + expression grid, greyscale + black-fill) updated in same change as any character.
 - Maker conformance check, then Neonyne look verdict; no independent art-QC gate. Capture in dialogue UI at phone size (section 13) before mass production.
 
-### 7.5 Naming, manifest, atlas, import [Proposal]
+### 7.3 Naming, manifest, atlas, import [Proposal]
 
 - Naming: `portrait_<charid>_<expression>.png` (e.g. `portrait_elyra_neutral.png`); charid = stable dialogue speaker ID (`13` §7 ID law — never rename/reuse). State variants suffix the state: `portrait_maren_neutral_corruptarm.png` only where canon-approved. No `final_v3` names (`51` §8).
 - Manifest (data, `56` owns schema generally): speaker ID → expression → atlas region, plus fallback chain (expression → neutral → nameplate-only). Dialogue data tags expression per line optionally; untagged = neutral. Validator must fail on unknown speaker/expression (extends `13` §7 checks).
-- Atlas: one portrait atlas per chapter cast slice (load with chapter, unload after — streaming is `20`), padded regions (≥4 px, more if mipmapped/linear — `51` §7.4 lesson), power-of- two pages. Memory maths: 128×128 RGBA frame = 64 KB raw; 160-frame full cast ≈ 10 MB raw before compression/mips; Chapter 1 slice (§11, ~36 frames) ≈ 2.3 MB.
+- Atlas: one portrait atlas per chapter cast slice (load with chapter, unload after — streaming is `20`), padded regions (≥4 px, more if mipmapped/linear — `51` §7.4 lesson), power-of- two pages. Memory maths: 128×128 RGBA frame = 64 KB raw; 160-frame full cast ≈ 10 MB raw before compression/mips; Chapter 1 production slice (§11, 29 frames) ≈ 1.8 MB raw (proof 16 ≈ 1.0 MB).
 - Import: lossless for pixel busts, mipmaps off or nearest-mipmap per `30` §3.2 single game-wide choice `[Verify in Blazium]`, fix-alpha-border on, no VRAM compression on small pixel atlases. No ASTC/astcenc (not installed); lossless PNG atlas.
 - Runtime: `TextureRect`/`AtlasTexture` quads in the dialogue CanvasLayer (`16` §11.4); swap texture on line change; no per-frame allocation; portrait-less layout is the same scene with the slot hidden and text reflowing (§8).
 
@@ -118,7 +118,7 @@ This section states portrait-side requirements only. Box geometry, typography, t
 1. **Size [Proposal]:** bust height = dialogue box height (~28% screen height max, `16` §6), roughly square crop, left slot, nameplate above/overlapping box edge per `16`. On a 1920×1080 design frame that is ≈240–300 px tall before safe-area margins; judge all proof art at that size on a phone, never at source size on a monitor.
 2. **Text never pays for the face:** line length 45–70 chars, max 3 lines, dialogue body size floor (`16` §6/§9) hold *with* portrait shown. If both cannot fit at narrowest aspect, portrait shrinks or hides for that layout — text does not (`55` §7.3). `[Verify]` at tall-phone ratios and UI scale extremes.
 3. **One face at a time** [Proposal]: current speaker only. Two-bust face-off layouts double width cost and split focus (§3.5); previous speaker is remembered via nameplate/log (`16` log is speaker-labelled).
-4. **Tier rule [Proposal]:** T0 bark = no portrait (bubble/chip); T1 talk-in-place = portrait optional, default on for named cast if B/D adopted; T2/T3/T4 = portrait on for named cast. Crowd/ functional service talk stays nameplate-only (§5). Tier definitions are `55` §2; this file only maps faces onto them.
+4. **Tier rule [Proposal]:** T0 bark = no portrait (bubble/chip); T1 talk-in-place = portrait optional, default on for named cast; T2/T3/T4 = portrait on for named cast. Crowd/ functional service talk stays nameplate-only (§5). Tier definitions are `55` §2; this file only maps faces onto them.
 5. **Transitions:** hard swap or ≤120 ms fade on speaker/expression change [Proposal]; no slide-in theatrics per line, no bounce. Expression change lands with the new line, not mid-typewriter (`55` §11), authored shock beat excepted.
 6. **Reuse surfaces:** journal/codex character entries, party/ companion screen, dialogue log thumbnails reuse the neutral bust (Hades one-asset lesson, §3.1). No separate menu faces. Launcher/store identity is `51` §10, not a portrait crop.
 7. **D-live warning:** a live `SubViewport` portrait is an extra render pass with its own camera/scene/lighting; update modes (`UPDATE_ONCE`/`WHEN_VISIBLE`/`ALWAYS`) trade freshness against cost, and container visibility switches behaviour [Sourced, §16]. Offline atlas (D-offline/B) costs one quad.
@@ -134,7 +134,7 @@ Required in **all** options (fallback + T0/T1 + crowd), and the whole system if 
 5. **Voice on the page (`13` §3.2):** voice pillars, sentence length, vocabulary in/out; cover-the-names test passes before staging is blamed. Distinct voices are identification that costs no art.
 6. **Log/recap:** speaker-labelled dialogue log (`16` §6) and journal recap (`13`) repair any momentary confusion after the fact; missing a line never means missing who said it.
 7. **First-meeting discipline:** introduce named speakers on-screen, in T1/T2, with epithet + motif + a line only they could say, before using them in 3–4-speaker scenes. Most "who is talking?" failures are introduction failures, not portrait absence.
-If playtest still shows who-is-who confusion *with* all seven layers working, that is measured evidence for adopting B — record it as such (§13 G5) instead of arguing from taste.
+If playtest still shows who-is-who confusion *with* all seven layers working, that is measured evidence for adopting B — record it as such (§13 G5) — portraits are LOCKED (PB-D10); this measures scope/tier, not existence.
 
 ## 10. Cost per character and per chapter [Proposal estimates]
 
@@ -155,7 +155,7 @@ Chapter 1 must not wait for portraits. Minimal scope, in order:
 2. **Count the actual speakers** from dialogue data `[Verify, §1]` and record lines/speaker. If a named speaker has <3 lines in Chapter 1, they are nameplate-only in Chapter 1 whatever is adopted — faces follow line weight.
 3. **Proof set (the only portrait art authorised by this file's recommendation):** Elyra, Nia, Maren, Alba × neutral/warm/hurt-or-determined/unique = 16 frames as 2D busts. No 3D-render comparison set — that route is banned (§4).
 4. **Verdict ask (one digest, §14 options):** proof scope/timing and expression counts only; portrait existence and the 2D route are resolved. Show proof in real dialogue context (Second Bowl warmth, naming scene, first meal) — internal real-renderer captures; sent to Neonyne because this is an explicit look/identity verdict ask, per master-directive screenshot rules.
-5. **Production set:** Chapter 1 named cast only — Elyra 8 + Nia/Maren/Alba 7 each = 29 frames, T2+ first, T1 named second; the unnamed Repairer/Trader are nameplate/functional class, no separate set `[Canon §31.2]`. Schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10…
+5. **Production set:** Chapter 1 named cast only — Elyra 8 + Nia/Maren/Alba 7 each = 29 frames, T2+ first, T1 named second; the unnamed Repairer/Trader are nameplate/functional class, no separate set `[Canon §31.2]`. Schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10`).
 6. **Never in Chapter 1:** painted busts, outfit/seasonal variants, animated mouths/blinks (unless proof demands), crowd portraits, hero-only portraits, D-live SubViewport, portrait-dependent story beats (a reveal that only works if a face is shown).
 
 ## 12. Identity gate note [Canon]
@@ -202,7 +202,7 @@ Anti-patterns (review flags):
 7. **Expression inflation.** Per-line bespoke faces, outfit sets, seasonal variants — closed vocabulary (§5) or cost explodes.
 8. **Two registers at full depth.** Animated 3D faces *and* drawn sets (§3.5) — one emotion carrier, bodies do posture.
 9. **D-live by default.** SubViewport render pass for still faces (§8.7) — offline atlas unless animation is decided.
-10. **Deciding by production.** Making 160 frames then asking — proof (24 frames) → verdict → production, in that order.
+10. **Deciding by production.** Making 160 frames then asking — proof (16 frames, §11) → verdict → production, in that order.
 - [ ] Speaker counted in dialogue data; class + set size from §5
 - [ ] Cast matrix slot checked (`31` §7.3); Elyra protection checked
 - [ ] Template/crop/eye-line obeyed; black-fill ID at display size
@@ -210,7 +210,7 @@ Anti-patterns (review flags):
 - [ ] Palette sampled from law/matrix; ramp + light direction shared
 - [ ] Parade updated (neutral + grid + greyscale + black-fill)
 - [ ] In-box phone capture: text floor held, nameplate visible
-- [ ] Naming/manifest/atlas/import per §7.5; fallback verified
+- [ ] Naming/manifest/atlas/import per §7.3; fallback verified
 - [ ] Maker checks recorded; independent QC; Neonyne identity verdict
 - [ ] Timings logged; §10 estimates updated with measured cost
 

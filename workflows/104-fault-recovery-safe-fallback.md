@@ -5,6 +5,7 @@
 > Gates: NOT RUN 2026-12-28; owner = 104 maker; unblock = body evidence.
 
 ## 0. Verdict
+Thin-file label: decision-record scope with checklist + gates below; expand only when fault-injection evidence exists.
 [Proposal] A fault must cost the player seconds, never progress:
 detect, contain, fall back to a safe state, log locally, keep
 playing. Silent corruption is the only unforgivable failure.
@@ -33,8 +34,9 @@ playing. Silent corruption is the only unforgivable failure.
   simulation + timers on focus loss; on resume re-acquire audio
   focus, restore `gl_compatibility` surface, clamp delta so no
   catch-up spiral (115) and no telegraph expires while suspended.
-  *Storage-full / write failure:* save writes temp file → fsync →
-  atomic rename over backup rotation; on ENOSPC/IO error keep
+  *Storage-full / write failure:* save writes temp file → flush/close →
+  readback-verify → atomic rename + backup rotation (20 §6.3; Godot has
+  no fsync — backups are the durability story); on ENOSPC/IO error keep
   last-good untouched, show plain message (83) with free-space
   guidance, retry only on player action — never truncate the
   only save, never crash-loop on boot.

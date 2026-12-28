@@ -114,8 +114,7 @@ PromptPresenter (HUD Control)              button label, marker, highlight
   state (opened, taken, stage) in the owning subsystem's save slice,
   keyed by stable authored `id: StringName`. Never save node paths, never
   mutate the `.tres` at runtime.
-- **IDs are forever:** `briarford.door.well_house`, `ch1.sanctuary.banner_road`
-  `[Proposal format]`. Renaming an id after saves exist orphans its delta;
+- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house`, `sanctuary_briarford` (dotted forms superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
   validate uniqueness headless over all shipped definitions (`40` §4.5).
 - **Signal tiers (`40` §4.3):** local signals for prompt/execute;
   director signal `current_target_changed(id)` for HUD; `Events` bus only
@@ -141,7 +140,7 @@ an `Area3D` sensor (mask = `interactable`, radius = max prompt radius,
 `Area3D` is Godot's region node that detects collision objects entering/
 exiting and tracks overlaps; `body_entered`/`area_entered` require
 `monitoring = true` on the detector and `monitorable = true` on the
-detected area `[Sourced §18.1, §17.6]`. Per-object areas that each watch
+detected area `[Sourced §18.1, §18.6]`. Per-object areas that each watch
 for Elyra also work for pickups, but then *every* object needs prompt
 logic — the exact coupling §1 forbids. Pickups that are purely automatic
 may keep their own walk-over area; anything with a prompt goes through
@@ -242,8 +241,9 @@ score = band * 1000
 tie-break: stable id, lexicographic           # deterministic across loads
 ```
 
-- The persistence bonus (~20% of the distance term's range is a sourced
-  starting point `[Sourced §18.3]`) means a challenger must be *clearly*
+- The persistence bonus (60 = 60% of the 100-point distance term; sourced
+  starting point is ~20% `[Sourced §18.3]`, i.e. ~20 here — 60 is a stronger
+  anti-flicker proposal to tune in §15, not the sourced value) means a challenger must be *clearly*
   better to steal the prompt. Tune by walking boundaries in the test
   scene (§15), not by feel in a shipped town.
 - **Deterministic tie-break by id**, never array insertion order, which
@@ -495,16 +495,17 @@ Otherwise examine/lore item ─────────────────�
   without a guard `[Sourced §18.6]`. Grant is idempotent by pickup id.
 - **Persistence:** taken-ids in save delta; respawn rules authored per
   pickup (world pickups once, enemy drops session-only, gathering nodes
-  on sanctuary rest if adopted). Death discards unsaved deltas by design
-  (`40` §4.8 sanctuary save boundary) — state per class whether a pickup
-  taken since last rest survives death, and make the toast/journal agree.
+  on sanctuary rest if adopted). Whether death discards unsaved deltas is **unresolved** (20-Q2: checkpoint-
+  rollback vs progress-persists; interim build = progress-persists, BLOCKED
+  until decided) — state per class what the shipped reading does to a pickup
+  taken since last rest, and make the toast/journal agree.
 
 ### 9.4 Sanctuary
 
 `[Canon]` Sanctuaries are checkpoints: death returns Elyra to the last
 sanctuary; rest = checkpoint + heal + fast-travel unlock; free
-sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
-(`40` §4.8). Interaction spec:
+sanctuary-to-sanctuary fast travel (Ch1 has exactly 1 sanctuary, 95 —
+live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interaction spec:
 
 - **First attune is a beat, not a menu:** press `Attune` → short shard/
   crystal sequence (skippable, state commits even if skipped — `33` skip
@@ -520,7 +521,7 @@ sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
 - **Safe zone:** enemies do not aggro into sanctuary radius; if one is
   dragged in, Rest is BLOCKED (`Enemies near`) rather than a free heal
   mid-fight — or design explicitly allows it and balances for it. Pick
-  one, write it here when decided (open decision §16).
+  one, write it here when decided (open decision §17).
 - **Shrine ≠ sanctuary:** Banner Road shrine was demoted from sanctuary
   by studio decision (canon record) — shrines are Examine/lore (§9.5),
   with different marker language so players don't expect a save.
@@ -546,7 +547,7 @@ sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
   levers pulled) is quest/object data with a debug view, not two bools
   in two scenes.
 - **Carry objects** (if adopted): press to lift (shards carry? Elyra's
-  hands are weapons — design decision §16), movement/dash rules while
+  hands are weapons — design decision §17), movement/dash rules while
   carrying stated on the prompt, drop is same button, death/fast-travel
   returns the object to its authored home (§11).
 
@@ -665,12 +666,12 @@ Interaction must be invisible in the frame budget (`08`/`29`/`40` §7):
 Definition template (copy into ticket/definition comments):
 
 ```text
-id:            briarford.door.well_house
+id:            door_briarford_well_house
 class:         door (transition)
 label:         Open · Well House     blocked: Locked · Well-house key
 band/radius:   2 / 1.8 m (drop 2.3)  combat_ok: yes   activation: press
-conditions:    key item OR quest ch1.stage>=3
-effect:        TRANSITION -> interior.well_house spawn marker A
+conditions:    key item OR quest stage flag (56 IDs)
+effect:        TRANSITION -> interior_briarford_well_house spawn marker A
 persists:      delta door.state by id; commit on transition start
 soft-lock:     key reissued by Maren if lost; interior exit door always OK
 ```

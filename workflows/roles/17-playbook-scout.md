@@ -194,7 +194,7 @@ hard blocker beats a high score.
 - [ ] Independently checked by a non-writer; verdict recorded.
 - [ ] Indexed (`workflows/README.md` or `roles/README.md`) in same change.
 - [ ] Routed: added to `ROUTES` in `workflows/find_playbook.py`, then
-      `python3 ../find_playbook.py --write-router`
+      `python3 workflows/find_playbook.py --write-router` (repo root)
       regenerates `workflows/ROUTER.md`; verified no missing/unrouted files.
 - [ ] Gap backlog updated; digest note ready.
 - [ ] **Studio synced in the same change (standing rule, Neonyne
@@ -231,7 +231,7 @@ hard blocker beats a high score.
 
 > HISTORICAL: library size, "coverage today" and gap states below are
 > as of 2026-12-27 (39 topics); most gaps have since landed as topics
-> up to 121. Current counts: README.md. Re-audit before acting on
+> up to 121. Current counts: `../README.md` + BOUNDARIES (119 topics, 16 roles, 27 tool files). Re-audit before acting on
 > any row.
 
 Library at audit: topic playbooks 01–39 + roadmap draft; roles 01–16
@@ -325,8 +325,8 @@ tracks it as in-progress and must not duplicate it.
 
 - Studio charter, org, and operating loop (`../../studio/00–02`),
   which this role serves and must not contradict.
-- Playbooks 09 (studio process), 10 (roadmap), 16/39 in `roles/` (agents
-  game making / parallel work), 27 (QA proof ladder), 13 in `roles/`
+- Playbooks 09 (studio process), 10 (roadmap), 39 (parallel work),
+  role 16 (agents game making), 27 (QA proof ladder), role 13
   (docs/continuity — the scout's closest neighbour; scout finds and
   commissions knowledge, Docs/Continuity keeps facts findable and current).
 - Founding audit (§8) is from direct inspection of the library index and

@@ -5,6 +5,7 @@
 > Gates: NOT RUN 2026-12-28; owner = 119 maker; unblock = body evidence.
 
 ## 0. Verdict
+Thin-file label: decision-record scope with checklist + gates below; expand only when a recorder prototype exists.
 [Proposal] Combat and quest logic simulate on a fixed tick
 from recorded inputs + seed, so any bug or balance claim
 reproduces exactly — headless, in CI, without a player.
@@ -12,7 +13,9 @@ Presentation may interpolate; simulation never freelances.
 
 ## 1. Rules
 - Fixed simulation tick 60 Hz decoupled from render FPS (29):
-  accumulator, catch-up clamped to ≤4 ticks/frame; render
+  accumulator, catch-up clamped to ≤4 ticks/frame (≤66.7 ms sim/frame;
+  beyond that slow-motion beats spiral; 200 ms input buffer PB-D8 still
+  timestamps in real ms, 42 §7.3); render
   interpolation is visual only and never feeds logic.
 - All gameplay randomness from seeded streams per system
   (combat, drops 101, ambient 47): seed in save + replay

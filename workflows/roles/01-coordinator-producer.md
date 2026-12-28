@@ -14,7 +14,7 @@ execution by parallel AI agents.
 
 Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
 `../10-roadmap-studio-process.md` (milestones/gates/estimation),
-`../eclipsia-roadmap-draft.md (HISTORICAL, superseded)` (P0–P6 draft), `02-design-roadmap.md`
+`../eclipsia-roadmap-draft.md` (HISTORICAL, superseded P0–P6 draft), `02-design-roadmap.md`
 (the design/roadmap role this role partners with).
 
 ---
@@ -165,7 +165,7 @@ findable file, the next agent doesn't have it.
    roadmap queue, relevant workflow file). Name the workflow/skill in
    agent briefs; turn its checklist into ticket items.
 3. Check for instruction changes: Neonyne's latest word supersedes
-   earlier rules on the same point. If direction flipped (e.g. 2D→3D),
+   earlier rules on the same point. If direction flipped (e.g. the 2026-12-28 HD-2D lock),
    record it, flag every doc it invalidates, and schedule reconciliation
    — don't quietly keep building to a superseded rule.
 4. Select the highest-value safe work by priority order (Foundation >
@@ -439,8 +439,10 @@ false readiness and is prohibited.
 - **Combat identity to protect in every plan**: Elyra's flying white
   shards visibly assemble into Dual Blades / Sword / Scythe (never solid
   conventional weapons, no hilt, countable-shards freeze-frame test),
-  3 skills + ultimate per form, ultimate enhances form and self-damages
-  never below 1 HP, dash, soft auto-aim, input buffer (BOUNDARIES PB-D8), telegraph
+  3 skills + ultimate per form **at full kit** (Ch1: Dual + Dawnbrand
+  only; Sword Ch2, Scythe Ch4, ultimate Ch8 — 49/70), ultimate enhances
+  form and self-damages never below 1 HP, dash, soft auto-aim, input
+  buffer (BOUNDARIES PB-D8), telegraph
   floor 0.45 s, ≤6 enemies / ≤3 telegraphs. Canon §32 wins over general
   descriptions.
 - **World**: one compact connected continent, open-world structure with
@@ -458,7 +460,7 @@ false readiness and is prohibited.
   fraction of 2D-era code/dialogue/audio/UI.
 - **Platforms**: Android mobile-only (no desktop) from one build. POCO X6 Pro is the
   current test device, not the minimum spec. 60 FPS design target / 120 gated opt-in
-  simulation from the 2D era must be re-validated for 3D, not inherited.
+  (BOUNDARIES); device proof NOT RUN until run on device.
   Touch input designed (mobile-only; no desktop input).
 - **Evidence discipline**: internal real-renderer captures mandatory for
   visual work, sent to Neonyne only on ask. Device/FPS/touch, playtest
@@ -514,4 +516,4 @@ and used for checklists, not facts.
   https://skilldb.dev/skills/game-production-skills/game-production-management
 - Internal canon/process (govern on conflict): studio contract and
   sibling workflow files 09/10 and
-  `eclipsia-roadmap-draft.md (HISTORICAL, superseded)` in `../`.
+  `../eclipsia-roadmap-draft.md` (HISTORICAL, superseded).

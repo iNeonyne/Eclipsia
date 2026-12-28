@@ -8,7 +8,7 @@
 
 ## 0. Verdict in one page — and the decision that is NOT made
 
-**Decision question (44, decision-first):** *Should weather and day/night in Eclipsia be (a) mood only — light, fog, rain, lamps, sound, no gameplay consequence; (b) mood plus town-life consequence — phases move NPCs and open/close the town's day, but combat/quests never depend on the sky;
+**Decision question (44, decision-first):** *Should weather and day/night in Eclipsia be (a) mood only, (b) mood + town-life phases, (c) light authored gameplay couplings, or (d) full simulation?* (§3 prices A–D.)
 
 ⚠️ **OPEN DECISION — Neonyne has NOT decided gameplay weather vs mood-only.** Nothing in this file canonises either. §3 prices the options; the recommendation below is a studio `[Proposal]` for Neonyne to accept, change, or reject.
 
@@ -49,7 +49,7 @@ Seasons as a calendar system; temperature/survival meters; farming or crop weath
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Breath of the Wild — weather as traversal + NPC stimulus `[Sourced §19]`; 2.2 Genshin Impact — mobile proof that time/weather can be light `[Sourced §19]`; 2.3 Stardew Valley — forecast + schedule variants, day granularity `[Sourced §19]`; 2.4 Elden Ring — rest-point time control + night content `[Sourced §19]`; 2.5 Cross-cutting lessons `[Proposal synthesis]`.
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Sources: 0 pre-trim URL(s) retained (2026-12-27) — §2/§19 reference claims are unverifiable from this file; re-verify before quoting (44).
 
 ## 3. Decision options for Neonyne — with costs
 
@@ -173,7 +173,7 @@ Precedence, highest first: **cutscene/story lock > area lock (interior, shrine, 
 - Debug/cheat state forcing exists from day one (QA cannot test night rain by playing for an hour) and is stripped/gated in release builds per 57 `[Verify]`.
 ### 5.4 Condition vocabulary (reserved hooks) `[Proposal]`
 
-Closed vocabulary, shared with 47 §5.2 — new condition types need director support + a test, no arbitrary expressions in data (56 owns schema/validation):
+Closed vocabulary, shared with 47 §5.2 — new condition types need director support + a test, no arbitrary expressions in data (56 owns schema/validation): `phase == dawn|day|dusk|night`, `weather == clear|overcast|drizzle|rain|fog|storm`, `lock_active(lock_id)`, `day_counter >= n`. Reserved only — required use needs Option C (§3).
 
 Reserving `weather ==` in the vocabulary under Option A/B costs nothing and is what makes Option C a content decision later. Authoring a *required* quest condition on weather before Neonyne adopts C is forbidden by §3 — the hook existing is not permission.
 
@@ -355,10 +355,14 @@ Build in this order; stop at the tier Neonyne's §3 decision funds. Tiers 0–1 
 2. 24 four-phase keyframes + G4 capture set; `night_factor` / emissive / lamp ramp proven in Briarford plaza.
 3. Save fields (§12) + load-restore test; rest → dawn (§9.1) without rest choices.
 4. Audio state inputs stubbed to 14 (phase/weather → ambience).
+**Tier 1 — town-life (Option B)**
+
 5. Weather presets clear/overcast/drizzle/rain/fog (15 construction, §6 caps), story/area locks, boundary-only free-roam change if adopted (§5.5) — or fully authored weather if Neonyne prefers.
 6. 47 phase routines + rain shelter POIs + phase barks (13 lines); lamp-lighting event; night warden/shrine presence.
 7. Wetness parameter → 53 ground + 45 wind strength per weather; interior muffle (14) + interior lock.
 8. Worst-case capture + device frame proof (§15) at Medium/Low.
+**Tier 2 — gameplay couplings (Option C only)**
+
 9. Only the couplings Neonyne picks from §8, each with forecast/ legibility, balance note, worst-state capture, plain-words in-game explanation. Rest choices (§9.3) only if a coupling needs night access.
 
 ## 15. QC gates — all NOT RUN

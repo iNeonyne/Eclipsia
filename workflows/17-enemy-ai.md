@@ -533,8 +533,9 @@ per archetype and state it in the brief). **Token release is
 guaranteed** on: Recovery end (normal), stagger, death, leash-return,
 state exit for any reason, encounter reset. Implement release in one
 cleanup function called from every exit path, and assert in debug
-builds that pool + held = 3 (L) every frame. A leaked token silently
-turns a 3-threat fight into a 2-threat fight; a double-release turns
+builds that free + held = staged pool size (1 Ch1 / 2 standard / 3 late,
+§8.1) every frame. A leaked token silently
+turns a staged fight into a one-threat-shorter fight; a double-release turns
 it into an unfair one. Both are P0 bugs.
 
 ### 8.4 Spawning and ingress
@@ -563,7 +564,7 @@ variants change the question, not only HP.
 
 | Archetype | Question it asks | Behaviour signature | Token / pacing | Counterplay to protect |
 |---|---|---|---|---|
-| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, wide Scythe arcs, stagger interrupts |
+| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, Dawnbrand arc (Scythe arcs from Ch4), stagger interrupts |
 | **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens; long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
 | **Ranged / caster** | "Will you move and switch targets?" | Holds firing band (T: 7–11 m), strafes, repositions when Elyra closes or LOS breaks; projectile/area telegraphs with travel time | Ranged sub-pool; longer per-attack cooldown | Close distance, break LOS, dash the projectile line; must not fire from occlusion or off-screen without audio + edge cue |
 | **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage; long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
@@ -616,7 +617,7 @@ isolation.
   slides sideways out of a committed combo feels like the game
   stealing hits.
 - Recovery windows (T: 0.5–1.0 s, workflow 07) are sized so
-  dash-out → punish is real for every form, including slow Scythe.
+  dash-out → punish is real for every *unlocked* form (Ch1: Dual; slow Scythe from Ch4).
 
 ## 10. Data model: everything tunable, nothing buried
 
@@ -739,8 +740,8 @@ the risk. Budget AI so it never becomes the frame's problem
   thresholds (§6.1) + stagger solve it. Navmesh size is a memory/
   streaming cost: bake per region/chunk aligned with world streaming,
   not one continent-wide mesh.
-- **Animation** is usually the real per-enemy cost (skinning, blend
-  trees). AI states should drive a small shared animation graph;
+- **Animation** is usually the real per-enemy cost (2D sprite layers/
+  SubViewport rigs, 05 — cast has no skinning). AI states drive a small shared state set;
   distant/dormant enemies freeze or LOD animation before AI logic is
   ever cut — a frozen patrol at 40 m is invisible, a stupid engaged
   enemy at 4 m is not.

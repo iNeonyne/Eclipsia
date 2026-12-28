@@ -104,8 +104,7 @@ look copied (30 §8).
   the locked 128 px/m town pixel density `[Canon — BOUNDARIES]`; pivot convention follows 41 §3.2 (ground-contact centre
   for props, hinge for doors/gates, inner corner for corners), not the corner-pivot convention of UE kits — one
   convention per family, recorded, never mixed.
-- **Reject:** UE-specific tooling, Megascans/photogrammetry surfaces, decal-heavy breakup (alpha cost on tile; Decals rationed per 24/28)
-  GPUs, 52), and any kit piece whose only justification is "kits have one".
+- **Reject:** UE-specific tooling, Megascans/photogrammetry surfaces, decal-heavy breakup (alpha cost on tile GPUs, 52; Decals rationed per 24/28), and any kit piece whose only justification is "kits have one".
 
 ### 1.5 Blender Asset Browser — catalog mechanics
 
@@ -201,11 +200,13 @@ Vertical exaggeration (taller roof, longer post) reads; horizontal fine detail c
 ### 3.2 Screen-size detail floor
 
 `[Sourced method, 12]` screen px per metre ≈ viewport height px / visible world height m; minimum readable
-feature ≈ 3–4 px / screen-px-per-metre. Worked example from 12 (proposal numbers until camera pitch/zoom lock —
-pitch LOCKED −35.264°/45° true iso, ortho ~9 m, 128 px/m `[Canon — BOUNDARIES]`
-owed): locked ortho ~9 m on a 1080 px-high render ≈ 120 px/m native, ≈80 px/m at Medium render scale 0.67 (52 §9.1), so a 3 px feature ≈ 2.5 cm native / ≈3.7 cm at Medium. `[Verify]` confirm with
-the locked camera and render scale before locking any minimum-thickness number; design
-scale is the *rendered* phone frame, not the Blender viewport.
+feature ≈ 3–4 px / screen-px-per-metre. Worked example at the locks (pitch
+−35.264°/45°, 128 px/m `[Canon — BOUNDARIES]`; 128 px/m on a 1080 px-high
+render implies ≈8.44 m visible height, i.e. ortho ~9 m is the rounded
+label, not a second number to derive from): 128 px/m native, ≈86 px/m at
+Medium render scale 0.67 (52 §9.1), so a 3 px feature ≈ 2.3 cm native /
+≈3.5 cm at Medium. `[Verify]` in capture before locking minimum thickness;
+design scale is the *rendered* phone frame, not the Blender viewport.
 
 Detail allocation by on-screen size `[Proposal]`:
 
@@ -839,8 +840,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 
 ## 14. Open decisions (studio/Neonyne, not assumed)
 
-1. **Texel density lock** 04 EF1 128 px/m town proposal, A/B 64/96/128/160-hero (EF9 NOT RUN; blocks sheet freeze and mass UV
-   work).
+1. **Texel density** 128 px/m town is the BOUNDARIES value (64 superseded); 04 EF9 A/B (64/96/128/160-hero) is NOT RUN evidence that could *reopen* it via BOUNDARIES, not an open authoring choice — author at 128 until then.
 2. **Camera pitch** LOCKED −35.264°/45° (50/01); §3.2 minimum thickness derives from it.
 3. **`part_` prefix + folders** adoption in 41 naming/validator (§5.3) — coordinator/41 owner, same change as
    first P0 part.
