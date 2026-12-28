@@ -80,10 +80,17 @@ Rules:
   note for later. The coordinator's first job each cycle is a coverage check.
 - One agent may hold two functions only if the conflict is named
   (e.g. maker + own QC is a forbidden combination for code/proof claims;
-  see §8). Art has **no independent art-QC gate** (PB-D14): maker
-  conformance checks make art a *candidate* only — strictly-final
-  art is Neonyne's look/identity verdict, which can reject/reopen
-  any asset. No lead may declare art final/production-usable.
+  see §8). Art has **no independent art-QC gate** (PB-D14); status
+  vocabulary is `../58-qc-quality-control.md` §11A.1
+  (`blockout / candidate / production`). `production` — the only
+  term for production-usable/placeable — is declared by the lead
+  (RACI §6.1) once maker conformance + technical validation pass;
+  it does **not** wait for Neonyne or an independent art-QC verdict,
+  and it is not final/look-approved. Neonyne's look/identity verdict
+  is separate and can reject/reopen any asset, including
+  `production` art; no lead/maker may declare art final or
+  look-approved. Independent QC re-runs deterministic/spec proof and
+  QCs art-loading code only — never the look.
 - Titles vary wildly between studios ("producer", "director", "lead"
   mean different things in different places). In Eclipsia briefs, always
   define the role by its decisions/deliverables, never by title alone.
@@ -300,8 +307,8 @@ Q = Independent QC/reviewer, W = Writer lead.
 | Feature/system spec | I | C | **A** | R | C | C |
 | Implementation (code/content in scope) | I | I | **A** | R | I | I |
 | Code review / merge-to-mainline integration | I | **A** | R | R | C | I |
-| Art candidate conformance (maker checks; no art-QC gate, PB-D14) | I† | I | **A** | R | — | I |
-| Art final / look verdict | **A** | R | C | I | — | I |
+| Art `production` status (production-usable/placeable; maker conformance + technical validation, 58 §11A.1; no art-QC gate, PB-D14) | I† | I | **A** | R | C‡ | I |
+| Art look/identity verdict (separate from `production` status; can reject/reopen) | **A** | R | C | I | — | I |
 | Audio asset + mix | I | I | **A** | R | C | I |
 | Listening verdict (audio final) | **A** | R | C | I | C | I |
 | Device/FPS/touch verdict | **A** | R | C | I | C | I |
@@ -316,9 +323,12 @@ Q = Independent QC/reviewer, W = Writer lead.
 \* Writers may revise canon/story within the vision, recorded in
 canon/docs and reported in the digest (Neonyne, 2026-12-27); identity
 and gate changes still need Neonyne's explicit go.
-† Neonyne's look verdict can reject/reopen any asset at any time;
-screenshots are sent only when Neonyne asks (internal real-renderer
-capture is still mandatory for visual work).
+† `production` use does not wait for Neonyne's verdict; that verdict
+can still reject/reopen any asset at any time. Screenshots are sent
+only when Neonyne asks (internal real-renderer capture is still
+mandatory for visual work).
+‡ Q re-runs deterministic/spec proof and QCs art-loading code
+(58 §11A.1 matrix); Q never gives a look verdict or art gate.
 
 How to use it: before a cycle, coordinator checks every ticket maps to
 a row with one A; any ticket whose A is Neonyne is batched into the
@@ -534,8 +544,9 @@ the few big things, delegates the rest openly. Coordinator
 servant-leader to leads, hard-nosed about proof/scope. Leads: craft
 domain + specialists, player-coach (standard, briefs, review,
 unblock). Independent QC: verdict on work they did not make,
-evidence-only, no diplomacy discount (code/proof; art has no art-QC
-gate — Neonyne look verdict).
+evidence-only, no diplomacy discount (code/proof; art `production`
+status per 58 §11A.1, no art-QC gate — Neonyne look verdict is
+separate and can reject/reopen).
 
 ### Situational leadership (per task, not per agent)
 Instruct (new/risky/canon-adjacent: exact spec/files/checklist, small

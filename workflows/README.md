@@ -31,7 +31,7 @@
 Counts (2026-12-28, reconciled): **126 topics** (01–128 excl. cut
 11/36; 122–128 added 2026-12-28 gap audit), **16 roles** (07→06, 15→14 merged, stubs deleted),
 **28 tool files** (+ tools/README; pixelorama added),
-**139 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
+**140 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
 Audit record:
 [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 

@@ -121,7 +121,7 @@ at preproduction.
 
 | Input | Source | What design extracts |
 |---|---|---|
-| Canon + studio contract | `gdd-canon.md` (incl. §30 open world, §32 shard law), studio contract | Locked fantasy, forms/skills, world structure, non-negotiables |
+| Canon + studio contract | `../../story/gdd-canon.md` (incl. §30 open world, §32 shard law), studio contract | Locked fantasy, forms/skills, world structure, non-negotiables |
 | Director direction & verdicts | Neonyne | Identity, taste, what felt wrong/right; latest word wins |
 | Story outline & cast | Canon/story docs, writers (role 02) | Chapter beats, character arcs, dialogue authorisation scope (Ch1 yes; later chapters ask) |
 | Roadmap/acceptance + caps | `../../studio/03-ROADMAP-P0-P1.md` | Content budgets, POI caps, Gate 1A, cut triggers |
@@ -180,10 +180,14 @@ stale design docs are worse than none, because agents build from them.
    are throwaway spikes — pretending otherwise rots them into the
    shipping codebase.
 2. Greybox everything non-essential. If movement/combat isn't satisfying
-   with plain geometry and no final art, graphics will not save it.
-   (Greybox is a prototype tool, not shipped placeholder art — Neonyne's
-   final-only rule governs production content; prototype stand-ins are
-   labelled, timeboxed and deleted/replaced, never left in the game.)
+   with plain geometry and no production art, graphics will not save it.
+   (Greybox is a prototype tool, not shipped placeholder art.
+   Production content carries `../58-qc-quality-control.md` §11A.1
+   status (`blockout / candidate / production`; `production` =
+   maker conformance + technical validation, placeable, with
+   Neonyne's look verdict separate — no art-QC gate, PB-D14);
+   prototype stand-ins are labelled, timeboxed and
+   deleted/replaced, never left in the game.)
 3. Timebox hard. Exceeding it means scope was wrong — stop, reassess,
    narrow the question; don't silently extend.
 4. Instrument for the question: on-screen timings, telegraph windows,
@@ -406,63 +410,40 @@ Owner:             Dependencies in/out:
 - **Copying references**: reproducing a reference game's distinctive
   expression/assets instead of learning its technique.
 
-## 11. Eclipsia specifics
+## 11. Eclipsia specifics (pointers — canon is not restated here)
 
-- **Fantasy & identity**: Elyra, artificial being created by supreme god
-  Aevon (revealed only in finale), protects a world damaged by divine war
-  against an outside entity; corrupted corpse of the god as final boss
-  concept. Dark fantasy, ancient/lived-in/beautiful-but-damaged world;
-  environmental storytelling over exposition. Text dialogue only.
-- **Combat design contract (canon §32 wins)**: flying white crystal shards
-  visibly assemble into Dual Blades / Sword / Scythe — never solid
-  conventional weapons, no hilt, freeze-frame countable-shards test;
-  3 skills + ultimate per form, skills carry their element, form change
-  is part of skill execution/combination; ultimate enhances form and
-  self-damages Elyra, never below 1 HP; dash; soft auto-aim; input
-  buffer (PB-D8); telegraph/token caps per 07/17 (roles own RACI,
-  topics own numbers); unlocks Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance,
-  Ch8 Eclipse Requiem. No conventional gear — levels + crystal
-  progression. Death returns to last sanctuary (gameplay only, not lore).
-- **World/structure**: one compact connected continent, open world with
-  authored ordered main-quest chain, diegetic soft gating (danger,
-  terrain, story, abilities), regional-band scaling, sanctuary fast
-  travel, optional quest-marker toggle, streaming as a core system
-  (scope to Ch1 needs first). Five regions (West humans/battlefield,
-  South beastfolk, East dwarves/dragons, North elves, Center mixed/
-  artificial + ruined divine capital), species concentrations never
-  exclusive (dragons excepted), distinct culture-reflecting architecture
-  per region. West/Briarford (plaza/orchard/ford; shrine identity pending LEDGER D4, 95 — shrine ≠ sanctuary) is the opening;
-  Aldenmere, Millow, Veywatch Post in wider West.
-- **Chapter discipline**: 12-chapter authored outline exists (arcs 1–4,
-  5–8, 9–12); Chapter 1 fully made/good quality before later chapters
-  are built. Ch1 dialogue authorised; later-chapter dialogue asks again.
-  Studio choices already made: "Second Bowl" opens Ch1, Tomas quarantined
-  to Ch2+. Nia dies end of Ch3; Maren Holt lives to epilogue — design
-  pacing must protect these beats, not spend them early.
-- **Current honest state**: verify in studio/STATUS.md before quoting any
-  gate/chapter state (snapshots in this file are historical); Chapter 1
-  first, HD-2D cast in 3D iso town (PB-D1) — no 3D-cast/rig pipeline is
-  current scope.
-  Design priority order: Foundation > Core gameplay > World > Chapter 1
-  > Polish. First design proofs: shard-form readability + camera +
-  touch, in greybox, with fresh testers.
+- **Canon inputs:** fantasy/identity/cast, world/regions, story and
+  chapter beats, forms/skills and shard law live in
+  `../../story/gdd-canon.md` (esp. §30 open world, §32 shard law;
+  later superseding sections win) — do not copy them into specs;
+  cite the section. Craft/structure depth: `../59-lore-worldbuilding-canon-continuity.md`,
+  `../62-chapter-arc-structure-pacing.md`–`../66-narrative-systems-integration.md`,
+  `../73-corruption-system-design-production.md`; combat numbers/caps:
+  `../07-combat-design.md` (+ 49/70 for forms/skills). Design extracts
+  only pacing, gating and readability implications; a canon conflict
+  is escalated/recorded (§2.3), never silently redesigned around.
+- **Scope & state:** chapter/phase scope, caps and gate state are
+  `../../studio/03-ROADMAP-P0-P1.md` + `../../studio/STATUS.md` —
+  verify there before quoting any gate/chapter state (snapshots in
+  this file are historical). Chapter 1 first, fully made before later
+  chapters are built; Ch1 dialogue authorised, later chapters ask
+  again (Writer section below). Design priority: Foundation > Core
+  gameplay > World > Chapter 1 > Polish. First design proofs:
+  shard-form readability + camera + touch, in greybox, fresh testers.
+- **Presentation:** look rules are `../30-art-direction-bible.md`;
+  art status/verdict split is `../58-qc-quality-control.md` §11A.1
+  (`production` = production-usable on maker + technical validation;
+  Neonyne look verdict separate, can reject/reopen; PB-D14, no
+  art-QC gate). Design owns only the testable readability criteria
+  (§2.2), never the look verdict. Reference set + take/leave:
+  `../../story/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (benchmark ≥3 for
+  substantial work; record take/leave in the spec, not here).
 - **Cut order (pre-agreed shape)**: Coulds → Shoulds with workarounds →
   content quantity at same quality (fewer sub-areas/variants/NPCs) →
   feature variants (skill flourishes, boss phases) → slice subsetting
   (Sword/Scythe full sets P2→P3) → only by Neonyne decision: quality bar,
   a whole form, a whole Ch1 area, boss, platform. Never cut telegraph
   readability, playtest/QC, device proof, save integrity.
-- **Reference set** (studio contract): Children of Morta (iso atmosphere/
-  readability), CrossCode (world/puzzles), Hyper Light Drifter (visual
-  language/combat), Unsighted (structure/encounters), Eastward (detailed
-  settlements), Tunic (connectivity/secrets), Death's Door (pacing/
-  composition), Octopath Traveler (detail/lighting/depth). Benchmark ≥3
-  for substantial work; record take/leave.
-- **Presentation rules design must enforce**: strong contrast, elements
-  must not blend, consistent style/scale across cast and props, volume/
-  depth not flatness, no visible grid/checkerboard, landmark navigation,
-  organic streets/alleys, purposeful plazas. Concept/example before
-  building where practical; genuinely different variants, lore-following.
 
 ## 12. Key lessons (one line each)
 
@@ -527,9 +508,8 @@ craft, 67 portraits); this section owns RACI/handoffs only.
 - **Handoffs:** → 13 continuity check before text locks; → 09 text
   surfaces (2D portraits, text-only dialogue, no voice acting);
   → 04/16 narrative-state flags and reachability proof (topic 66);
-  → 10 audio cues for dialogue/stingers. Cooking Ch1, healing
-  sanctuary+draughts, and shard law are canon inputs, not writer
-  inventions.
+  → 10 audio cues for dialogue/stingers. Canon inputs (cite
+  `../../story/gdd-canon.md` sections, §11) are not writer inventions.
 - **Gate:** text is done when continuity (13) passes, flags are
   reachable in-engine, and strings fit the 09 UI at accessibility text
   scales — prose quality alone is not a PASS. Code/state claims get

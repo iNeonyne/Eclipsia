@@ -12,8 +12,9 @@ inside a RED telegraph (07).
 ## 1. Rules
 - Closed source list (exactly 2): sanctuary rest (95, full heal) and
   limited draughts [48 owns cap numbers (Ch1 2–3 charges there); 71 item;
-  refill at sanctuary/table/vendor (82) or by alchemy (93) — same
-  charges, no stockpile]. Meals/inn food = buff only, 0 HP (78/82).
+  refill at sanctuary/table/vendor (82) or by alchemy (93; Ch1 leg
+  is sanctuary/table/vendor only, alchemy refill DEFERRED — 93 CR6)
+  — same charges, no stockpile]. Meals/inn food = buff only, 0 HP (78/82).
   Maren refills/authorises draughts (93) — not a third heal source. New source = scope
   decision (48).
 - Ultimate self-damage [Canon; ultimate itself DEFERRED to Ch8,

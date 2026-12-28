@@ -328,8 +328,8 @@ class AuditLaneETests(unittest.TestCase):
         self.assertTrue(tops and tops[0][0].startswith(prefix),
                         (query, tops))
 
-    def test_139_routes_resolve_and_cover_all_topics(self):
-        self.assertEqual(len(finder.ROUTES), 139)
+    def test_140_routes_resolve_and_cover_all_topics(self):
+        self.assertEqual(len(finder.ROUTES), 140)
         labels = [r[0] for r in finder.ROUTES]
         self.assertEqual(len(labels), len(set(labels)))
         for label, _kw, primary, also, roles in finder.ROUTES:
@@ -344,7 +344,7 @@ class AuditLaneETests(unittest.TestCase):
     def test_readme_index_matches_126_topics(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("**126 topics**", readme)
-        self.assertIn("**139 finder routes**", readme)
+        self.assertIn("**140 finder routes**", readme)
         rows = re.findall(
             r"^\| (\d+|—|tools/|roles/) \| \[([^\]]+)\]\(([^)]+)\) \|"
             r" (.+?) \|$", readme, re.M)
@@ -372,7 +372,7 @@ class AuditLaneETests(unittest.TestCase):
         rows = [line for line in router.splitlines()
                 if line.startswith("| ")
                 and not line.startswith("| If your task")]
-        self.assertEqual(len(rows), 139)
+        self.assertEqual(len(rows), 140)
 
     def test_sanctuary_phrasings(self):
         for query in ("sanctuary", "sanctuary system",
@@ -436,13 +436,20 @@ class AuditLaneETests(unittest.TestCase):
     def test_gitleaks_secret_scan_not_collectibles(self):
         # Cycle 26: credential-secrets queries must not land on
         # 80-secrets-collectibles; gitleaks tool route first, 38 second.
-        for query in ("gitleaks secret scan before push", "secret scan",
-                      "scan for leaked credentials"):
+        for query in ("gitleaks", "gitleaks secret scan before push",
+                      "secret scan", "scan for leaked credentials"):
             tops = top(query, 2)
-            self.assertIn("tools/gitleaks.md", tops[0], (query, tops))
+            self.assertEqual(tops[0][0], "tools/gitleaks.md", (query, tops))
             self.assertTrue(tops[1][0].startswith("38-"), (query, tops))
         # In-game secrets still route to 80.
         self.assert_top("hidden secrets collectibles", "80-")
+
+    def test_agents_game_making_orchestration_routes_39(self):
+        # Cycle 27 (seed 27, role 16 sampled): role 16's title phrasing
+        # must land on 39 + role 16, not research 44 / map-making 06.
+        for query in ("ai agents making games",
+                      "agents game making orchestration"):
+            self.assert_top(query, "39-")
 
     def test_ledger_namespace(self):
         # Bare D<n> = studio LEDGER queue, not a playbook lock.

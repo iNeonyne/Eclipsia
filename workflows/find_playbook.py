@@ -546,10 +546,15 @@ ROUTES = [
   ["tools/ffmpeg.md", "14-audio-music.md"],
   ["tools/jsfxr.md", "tools/ktx-rfxgen-ci-linters.md"],
   ["roles/10-audio.md"]),
- ("Tool: engine/device/release CLI (Blazium scrcpy adb gitleaks uv inklecate)",
-  "blazium scrcpy adb gitleaks uv inklecate android toolchain keystore aab apk device install",
-  ["tools/blazium.md", "tools/android-toolchain.md", "tools/gitleaks.md"],
-  ["tools/scrcpy-adb.md", "tools/uv.md", "tools/inklecate.md", "35-release-google-play.md"],
+ ("Tool: gitleaks secret scan / credential leak audit before push",
+  "gitleaks secret scan credential leak leaked redacted report pre-push mirror push allowlist baseline",
+  ["tools/gitleaks.md"],
+  ["38-security-privacy.md", "37-version-control-backup.md", "35-release-google-play.md"],
+  ["roles/12-performance-release.md"]),
+ ("Tool: engine/device/release CLI (Blazium scrcpy adb uv inklecate)",
+  "blazium scrcpy adb uv inklecate android toolchain keystore aab apk device install",
+  ["tools/blazium.md", "tools/android-toolchain.md"],
+  ["tools/gitleaks.md", "tools/scrcpy-adb.md", "tools/uv.md", "tools/inklecate.md", "35-release-google-play.md"],
   ["roles/12-performance-release.md"]),
  ("Tool: HD-2D sprite tools + texture/icon/optimize CLI (Unfaker LibreSprite Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools spritepacker imagemagick gdtoolkit)",
   "libresprite laigter unfaker krita inkscape gltfpack gltf-transform oxipng pngquant astcenc pil pillow fonttools svgo shellcheck gdtoolkit gdlint ruff lefthook pixfix tiled spright spritefusion spriteterrain sprite-terrain pixellight pixelorama",
@@ -996,11 +1001,18 @@ INTENT_BOOSTS = [
      {"Studio operations": 40}),
     # Credential-secrets intent is gitleaks/38, never 80's in-game
     # secrets/collectibles ("secret scan" alone used to land on 80).
-    (r"\bgitleaks\b|\bsecret scan\b|\bcredential leak\w*\b|"
+    (r"\bgitleaks?\b|\bsecret scan\b|\bcredential leak\w*\b|"
      r"\bleaked (secret|credential|token|password)\b|"
      r"\bscan\b.*\b(secret|credential)\b|"
      r"\b(secret|credential)\b.*\bscan\b",
-     {"Tool: engine/device": 60, "Security / privacy": 24}),
+     {"Tool: gitleaks": 60, "Security / privacy": 24}),
+    # Role 16's own title phrasing ("AI agents making games",
+    # "agents game making orchestration") is 39/role-16 orchestration,
+    # not research (44, "benchmark games") or map-making (06, "making").
+    # Normalised: agents->agent, games->game.
+    (r"\bagent\b.*\b(game making|making game|orchestrat\w*)\b|"
+     r"\borchestrat\w*\b.*\bagent\b",
+     {"Team / agents": 40}),
 ]
 
 def score(route, query):

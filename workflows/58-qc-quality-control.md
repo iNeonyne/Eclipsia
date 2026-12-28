@@ -358,9 +358,11 @@ sample.**
 Budgets/conventions defined **before** production (LOD/tri/texture/naming/pivot/collision per class;
 collision separate authored artefact, never render mesh), validation scripted/blocking at
 import/check-in, visual QC separate `[Sourced]` (41 budgets; §7 evidence form). Verdicts cite spec
-version; accepted-against-v1 ≠ accepted when spec changes. Candidate vs accepted/final explicit;
-art-final = maker checks + Neonyne look verdict (QC still tests art-loading code + spec
-conformance); full system §11A.
+version; accepted-against-v1 ≠ accepted when spec changes. Art status is §11A.1 only
+(`blockout / candidate / production`): `production` = maker conformance + technical
+validation passed, placeable/production-usable, **not** look-approved and not held at
+`candidate` awaiting Neonyne; "final" is retired for art (or means Neonyne-look-approved
+only). No art-QC gate (PB-D14); QC still tests art-loading code + spec conformance.
 
 Audio `[Sourced]`: defects conditional (missing cue, pop under voice competition, desync) →
 measurable criteria (format/sample-rate/channels, loudness + true-peak, loop boundary, feedback
@@ -457,9 +459,12 @@ into art.
 | Identity / look / "is this Eclipsia?" | **Neonyne only** | Yes — can reject/reopen any asset any time | Look approved; still not device/publish proof |
 
 **Status vocabulary** `[Proposal]`: 41's `blockout / candidate / production` is the single art
-status system; `production` = maker checks + technical validation passed, placeable. Retire
+status system; `production` = maker conformance + technical validation passed, placeable —
+and is the only term for production-usable (not a separate status, and not
+candidate-until-Neonyne-approves: awaiting her verdict does not hold art at `candidate`,
+subject only to the §11A.3 no-gold-standard bootstrap). Retire
 "final/strictly-final" for art, or redefine as Neonyne-look-approved — never
-independent-QC-approved. Former contradictions in 54/51 are reconciled (both now state
+independent-QC-approved, and never a precondition for `production` use. Former contradictions in 54/51 are reconciled (both now state
 no independent art-QC gate, PB-D14; re-verified cycle 14).
 Any studio-side headline wording is the studio coordinator's
 to sync; until then the ruling above wins in `workflows/`. Status **expires** `[Proposal]` on
@@ -510,10 +515,11 @@ min/default/max zoom; hero/character turntable + neutral clay); validator report
 palette sample (§11A.4); **two-light check** `[Sourced]` (neutral for material/value, game lighting
 for fit; one alone unfinished; albedo stays neutral per 54).
 
-**Bootstrap** `[Proposal]`: strictly-final is 0, nothing accepted yet — first references approved by
+**Bootstrap** `[Proposal]`: no Neonyne-look-approved gold standard yet (not a
+"strictly-final"/`production` count) — first references approved by
 Neonyne on calibration batch, then versioned like goldens (§7 maker never updates own golden; update
 = reviewed before/after/diff, coordinator + Neonyne where look changes). Until a class has a gold
-standard, assets stay `candidate`, pack says so.
+standard, assets stay `candidate` (not `production`), pack says so.
 
 ### 11A.4 Measurable conformance: colour, value, density, readability
 
@@ -586,8 +592,9 @@ Deterministic validators first (§6, 41 §16). Beyond that:
   nameable = preference, route as look question. Must-fix separated from optional (optional never
   silently promoted); one consolidated note per round ("most wasted rounds are not caused by weak
   art" `[Sourced]`). Neonyne verdict decomposed into this format by maker without arguing taste.
-- **Outcomes:** accepted (production), accepted with follow-ups, returned for specific revision
-  `[Sourced]`; here "accepted" splits per §11A.1 matrix. Routine props don't each need Neonyne
+- **Outcomes:** `production` (production-usable; not look-approved), `production` with
+  follow-ups, returned for specific revision
+  `[Sourced]`; here "accepted" splits per §11A.1 matrix — never use it unqualified for art. Routine props don't each need Neonyne
   verdict; batches present one consolidated pack in one digest.
 - **Scope change ≠ defect** `[Sourced]`: contradicting approved direction/adding
   asset/state/changing technical target = dated change decision listing affected assets + reopening.
@@ -802,7 +809,9 @@ ceremony for trivial work).
 - Debt-register home/format in ticket system; bug-curve cadence per gate (§13).
 - Golden-capture set: views/regions, thresholds, `gl_compatibility` baselines per preset (with 27/52/57) (§7).
 - Art QC (§11A): studio-side headline sync with no-art-QC-gate ruling (54/51 reconciled, cycle 14);
-  retire/redefine art "final"; first gold standards per class (Neonyne calibration verdict);
+  sync remaining "final/production-usable" wording outside 58/roles-14 to §11A.1
+  (`production` = maker + technical validation; look verdict separate); first gold
+  standards per class (Neonyne calibration verdict);
   colour-law cut-offs + ΔE enforcement; five-second/readability bars + viewer; density
   world-vs-screen-space + lock; vision-judge calibration ownership + κ/false-pass bars; FLIP phone
   parameters.

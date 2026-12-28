@@ -319,9 +319,10 @@ QC. Contract:
   visual change → `--update-goldens` ticket with before/after
   inspected by independent QC.
 - Captures prove layout/occlusion/material/animation state under
-  software GL. They do **not** prove mobile GPU behaviour, Vulkan
-  (Mobile renderer) output while project is `gl_compatibility`, or [locked: gl_compatibility in game/project.godot]
-  POCO colour. Report line says so verbatim (§6.2).
+  software GL. They do **not** prove mobile GPU behaviour or POCO
+  colour; the renderer is locked `gl_compatibility` (PB-D6, in
+  `game/project.godot`), so no Vulkan/Mobile-renderer output is
+  claimed. Report line says so verbatim (§6.2).
 
 ### 5.4 Android debug APK stage (stage 10)
 

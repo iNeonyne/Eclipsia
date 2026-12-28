@@ -204,7 +204,7 @@ total and chapter envelope both hold.
 | Cast: sprite atlases, portraits, shard layer, enemy/NPC variants | 22% | 2,332 | 121, 41 §17, 67, 110 |
 | Audio: music, ambience, SFX, (voice if ever approved) | 15% | 1,590 | 14, 109 |
 | VFX + animation data | 7% | 742 | 15, 05 |
-| Levels, navmesh, game data, text/localisation-ready strings | 5% | 530 | 06, 111, 56, 13 |
+| Levels, navmesh, game data, text strings (localisation excluded, BOUNDARIES rule 6) | 5% | 530 | 06, 111, 56, 13 |
 | Cutscene/video (in-engine preferred, 55) | 3% | 318 | 55 |
 | Overhead: duplication, alignment, pack metadata, slack | 10% | 1,060 | 41, 57 |
 | **Chapter pool** | **100%** | **10,600** | |
