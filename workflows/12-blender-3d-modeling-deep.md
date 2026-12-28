@@ -1,41 +1,29 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 12 — deep Blender technique for town/props. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: deep Blender technique + 3D-model layers (town/props only; no 3D cast). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-> Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender).
+> Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender); Materials for glTF/Godot; Modular kits deep dive; Geometry Nodes scatter; Optimization deep dive; Export checklist (GLB → Godot/Blazium); Agent workflow: headless Blender Python (this machine); Layers in 3D models — deep dive (2026-12-27); Common mistakes (field guide); Practice exercises (learning path); QC checklist with measurable gates; Professional workflow + tricks (2026-12-28); Sources.
 
 ## Purpose and scope
 
-A deep, practical reference for learning and doing 3D modeling in Blender for
-**Eclipsia**: 3D isometric dark-fantasy action RPG, Godot/Blazium,
-mobile-only Android (keyboard = dev input only), stylized low/mid-poly
-models with pixel-style textures.
+Deep Blender modeling reference for Eclipsia town/props (3D iso, Godot/Blazium, stylized low/mid-poly, pixel-style textures; locks: header).
 
 This file deliberately does **not** repeat the asset-specific workflows:
 
 | Already covered elsewhere | File |
 |---|---|
-| Elyra/cast modelling, joint loops, hair, cloak, hero budgets | `02-blender-character.md` |
+| Sprite-cast production (2D, no 3D cast modelling) | `02-blender-character.md` + 121 contract |
 | Well/stairs/house props, Briarford modular kit list, prop budgets | `03-prop-modeling.md` |
 | Pixel palette, texel-density decision test, Closest/Nearest sampling | `04-pixel-textures-3d.md` |
-| Rigify, weights, animation set, deform-bone export | `05-rig-animation.md` |
+| 2D rig/animation (Skeleton2D/cutout) | `05-rig-animation.md` |
 | Iso camera, GLB pipeline, GridMap, occlusion in engine | `01-godot-3d-isometric.md` |
-| gl_compatibility renderer, frame budgets, device profiling | `08-mobile-performance-godot.md` |
+| Renderer/frame cost (52), device-proof gate (08), per-asset budgets (41) | `52-rendering-godot-mobile.md`, `08-mobile-performance-godot.md`, `41-asset-pipeline-import-validation.md` |
 
-File 12 is the layer underneath all of them: **how modeling itself works** —
-form, silhouette, topology, bevels and normals, modifiers, sculpting,
-retopology, UVs, baking, texture paint, modular/scatter systems,
-optimization, export, and the headless-Python route agents actually use on
-this machine. When 02–05 say "clean topology" or "bevel hero edges", this
-file explains what that means, why, and how to measure it.
+File 12 is the layer under 02–05: form, silhouette, topology, bevels/normals, modifiers, sculpting, retopology, UVs, baking, texture paint, modular/scatter, optimization, export, headless Python — what "clean topology"/"bevel hero edges" mean and how to measure them.
 
-> **Number discipline (same as files 02–04):** values are labelled
-> **Sourced** (from the guides/docs in *Sources*) or **Eclipsia proposal**
-> (a starting value to validate at gameplay zoom on device, then lock).
-> A proposal is never a measured result and never canon. Canon/master
-> directive win on conflict.
+**Number discipline:** **Sourced** (Sources) vs **Eclipsia proposal** (starting value to validate at gameplay zoom on device, then lock; never a measured result/canon).
 
 ## The mental model (read this first)
 
@@ -53,25 +41,15 @@ decisions, each cheaper to fix than the next:
 7. **Engine reality** — triangles, split vertices, materials/draw calls,
    LOD, collision. The GPU never sees your quads.
 
-Two consequences that explain most beginner pain:
-
-- **Detail cannot rescue form.** If the black-silhouette shape is wrong,
-  texture and small geometry only decorate the mistake. Stylized guides
-  converge on the same order: shape first, then proportion, then light,
-  then colour; an asset should be recognisable as a flat black shape before
-  detail is added [S1][S2].
-- **Every stage has a "lock point".** Proportions lock before topology,
-  topology locks before UVs, UVs lock before painting/baking. Working past
-  a lock point on an unlocked stage is how evenings get thrown away
-  (painting before retopo, UVs before form is final, rigging before loops
-  exist — see file 02).
+- **Detail cannot rescue form:** recognisable as flat black shape before detail [S1][S2]; shape → proportion → light → colour.
+- **Lock points:** proportions → topology → UVs → painting/baking; working past an unlocked stage wastes the later work.
 
 ### Primary / secondary / tertiary forms
 
 | Level | What it is | Eclipsia examples | Carried by |
 |---|---|---|---|
-| Primary | Dominant mass(es); identity at 30 m | House body + roof mass; Elyra cloak cone + bob; well ring + roof | Geometry, silhouette |
-| Secondary | Supporting masses that explain function | Chimney, porch, posts, crank; scarf tails, armour skirt; stair stringer | Geometry |
+| Primary | Dominant mass(es); identity at 30 m | House body + roof mass; shrine crystal silhouette; well ring + roof | Geometry, silhouette |
+| Secondary | Supporting masses that explain function | Chimney, porch, posts, crank; banner pole + crossbar; stair stringer | Geometry |
 | Tertiary | Surface detail | Stone courses, plank gaps, nails, cracks, moss, trim lines | Texture first, geometry only if it breaks silhouette or catches light |
 
 Rule of thumb (proposal): roughly **1 dominant mass + 1–2 secondary masses +
@@ -89,9 +67,11 @@ screen_px_per_metre ≈ viewport_height_px / visible_world_height_m
 minimum_readable_feature_m ≈ 3–4 px / screen_px_per_metre
 ```
 
-Worked example (proposal numbers, replace with the locked camera from
-file 01): if the gameplay view shows ~14 m of world height on a 1080 px-tall
-phone render, that is ~77 px/m. A 3 px feature is ~4 cm; a 1 cm bevel is
+Worked example (locked camera, file 01/BOUNDARIES PB-D7): ortho ~9 m on a
+1080 px-tall render is ~120 *screen* px/m native (~80 at Medium render
+scale 0.67, 52 §9.1) — screen density, not the 128 px/m town *texel*
+density (04); never conflate the two. A 3 px feature is ~2.5 cm native
+(~3.7 cm at Medium); a 1 cm bevel is
 sub-pixel as geometry but can still flash as a highlight line. A published
 mobile low-poly method derives the same floor from camera FOV/distance and
 treats detail under ~4 px as flicker/disappearing, and front-facing
@@ -125,31 +105,33 @@ failed gate "to fix later" — later is where it costs 10×.
 | 6 | Texture/bake | Albedo (+ emissive/AO/normal only with a reason) | Palette-locked (file 04); value read at 25% shrink |
 | 7 | Cleanup | Applied transforms, welded verts, outward normals, pivot set | §QC checklist numbers pass |
 | 8 | Export | GLB, one file per asset/kit piece | Re-import check: size/pivot/facing correct, no stray maps |
-| 9 | In-engine QC | Blazium scene, gameplay camera, day + night, phone resolution | Independent review; label blockout/candidate/final honestly |
+| 9 | In-engine proof | Blazium scene, gameplay camera, day + night, phone resolution | Maker conformance + technical validation; independent QC re-runs code/proof claims only, Neonyne look verdict separate (PB-D14); label `blockout / candidate / production` honestly (58 §11A.1) |
 
 Routes through stages 2–3 (choose per asset, record the choice):
 
 | Route | Use for | Avoid for |
 |---|---|---|
-| **Direct low-poly modeling** (box/plane modeling, modifiers) | Most props, architecture, armour, stylized characters (file 02 Route A) | Flowing organic forms you keep fighting |
+| **Direct low-poly modeling** (box/plane modeling, modifiers) | Most props, architecture, statues, kit modules (cast is 2D sprites, 02/121) | Flowing organic forms you keep fighting |
 | **Subdivision modeling** (cage + Subsurf preview, apply or bake) | Smooth hard-surface, hero props needing clean curves | Anything that must stay faceted/low-poly in game unless you apply + reduce |
-| **Sculpt → retopology** | Organic characters, creatures, rocks, gnarled trees, statues | Crisp architecture/props (slow, mushy edges) |
+| **Sculpt → retopology** | Rocks, gnarled trees, statues, organic props (never cast — 2D sprites) | Crisp architecture/props (slow, mushy edges) |
 | **Boolean kitbash → cleanup** | Hard-surface props with cutouts, mechanical parts | Final mesh without cleanup: booleans leave n-gons/bad flow (§Boolean) |
 | **Procedural (Geometry Nodes / Array / curves)** | Scatter, fences, stairs, roof tiles, repeated modules | One-off hero shapes (setup cost > modeling cost) |
 
 ## Scale, proportions, pivots
 
-- **1 unit = 1 metre**, Metric, unit scale 1.0. Characters, doors, stairs,
-  and props share one scale reference set: 1×1×1 m cube, character-height
-  capsule, doorway block (file 03 §2). Rigify assumes metres (file 02).
+- **1 unit = 1 metre**, Metric, unit scale 1.0. Doors, stairs and props
+  share one scale reference set: 1×1×1 m cube, Elyra sprite-height
+  reference (H = 1.7–1.8 m world height, 04; the 256×384 cell
+  is authored finer than town 128 px/m — never derive H as
+  384/128 = 3 m), doorway block (file 03 §2).
 - **Proportions are a style decision, made once per asset class.**
-  Stylized characters run ~4–6 heads tall vs 8–9 heroic (file 02);
+  Cast proportions live in the 2D sprite spec (31/121), never a 3D model;
   architecture exaggerates roof mass, post thickness, and overhang [S1].
   Write the exaggeration down ("posts 0.18 m, not real 0.10 m") so the next
   asset matches.
 - **Pivot = placement contract.** Base centre for props, hinge edge for
-  doors/gates, inner corner for corner pieces, ground centre between feet
-  for characters (files 02/03). A wrong pivot is not fixed by engine-side
+  doors/gates, inner corner for corner pieces, ground centre for
+  statues/props (file 03). A wrong pivot is not fixed by engine-side
   offsets; fix it in the source.
 - **Apply transforms before UV/bake/export.** Unapplied non-uniform scale
   distorts unwraps, texel density, bevel width, and bake ray distances;
@@ -220,9 +202,8 @@ surfaces; n-gons nowhere in the deliverable.**
   detail where curvature/deformation/silhouette needs it; flat panels need
   almost none [S6]. Every loop must earn its place: silhouette,
   deformation, hard-edge support, or UV seam — otherwise delete it.
-- **Joint loops** (characters): minimums in file 02 (≥3 at elbow/knee,
-  4 shoulder, 2+1 ankle, 2/knuckle). The principle generalises: anything
-  that bends — cloak grid, scarf ribbon, skirt panel, tree in wind shader —
+- **Bend loops** (props only — cast is 2D, no joint loops): anything
+  that bends — banner cloth grid, awning, tree in wind shader —
   needs loops perpendicular to the bend, spaced so the bend distributes
   instead of collapsing at one edge.
 
@@ -234,11 +215,11 @@ texels. Starting proposal (validate at gameplay size; file 03 agrees):
 | Diameter / role | Sides |
 |---|---|
 | Small clutter, rope, crank, background posts | 6–8 |
-| Standard barrel, well ring, tree trunk, limbs | 8–12 (limbs 8–12, file 02) |
+| Standard barrel, well ring, tree trunk | 8–12 (no 3D limbs — cast is 2D sprites, 02/121) |
 | Large hero curve seen close (shrine arch, big bell) | 16, rarely 24 |
 | Tiny accents (nail, knob) | 6 or a box; often texture instead |
 
-Cap cylinders with an n-gon fan only if the cap is flat and static —
+Cap cylinders with a triangle fan (never a shipped n-gon) only if the cap is flat and static —
 otherwise inset + quad ring. Delete caps/undersides the iso camera can
 never see (but keep them if the asset can topple, be carried, or be seen
 from below in a cutscene — decide in the brief).
@@ -280,7 +261,7 @@ and vertices very close to edges. Cleanup rules:
 
 | | Hard surface | Soft/organic surface |
 |---|---|---|
-| Examples | Armour plates, skin hands/mechanical boots, gates, lamps, architecture, crystal shards | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
+| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/shards — 2D cast) | Rocks, trees, terrain, statue/organic props (never body/face/hair/cloak — 2D cast) |
 | Forms | Planes, cylinders, crisp intersections, repeated modules | Tapered, asymmetric, flowing masses |
 | Topology | Quads + deliberate tris; n-gons cleaned; loops support edges | Quad flow follows anatomy/form; poles hidden |
 | Edges | Bevelled (1–3 segments) + sharp marking | Smooth; silhouette loops matter more than edge loops |
@@ -288,9 +269,9 @@ and vertices very close to edges. Cleanup rules:
 | Detail | Panel lines, rivets: texture or small geometry | Wrinkles/folds: sculpt→bake or painted shading |
 | Failure mode | Dark smears on flat panels, razor edges, boolean slivers | Mushy forms, pinching, melted silhouette |
 
-Elyra is both at once (soft body/cloak/hair + hard armour/mech parts) —
-model them as separate meshes with separate shading rules (file 02 §3),
-never one compromise mesh.
+Elyra is a detailed 2D sprite (02/121) — never model her body/cloak/
+hair/armour as meshes here. Town/props only: hard-surface kit + soft
+organic props get separate shading rules, never one compromise mesh.
 
 ## Bevels and normals (shading craft)
 
@@ -364,29 +345,29 @@ exporter Apply Modifiers (files 02/03).
 
 | Modifier | Job in Eclipsia | Watch out |
 |---|---|---|
-| Mirror | Symmetric halves (characters, props, buildings) | Clipping on; merge threshold; mirrored UVs share texture (file 02) |
+| Mirror | Symmetric halves (props, buildings, statues) | Clipping on; merge threshold; mirrored UVs share texture (file 02) |
 | Array | Fence pickets, stairs steps, roof tiles, palisade | Offset must match kit grid exactly; UVs repeat per copy |
 | Bevel | Edge highlights (§above) | Width vs texel size; clamp overlap |
 | Boolean | Door/window cutouts, mechanical holes | Cleanup mandatory (§Boolean) |
-| Solidify | Cloak/scarf/roof shell thickness | Rim faces + UVs; thickness vs collision |
+| Solidify | Banner/awning/roof shell thickness | Rim faces + UVs; thickness vs collision |
 | Subdivision Surface | Smooth preview, sculpt base, bake high-poly | ×4 faces per level; support loops for hard edges |
 | Multiresolution | Sculpt detail on clean quad base (§Sculpt) | Base topology frozen once subdivided |
 | Decimate | LODs, rock/terrain reduction, bake low-poly draft | Destroys deform flow; never a cast sprite (cast is 2D, 02) |
 | Remesh (voxel) | Fuse sculpt blockout into one manifold volume | Needs enclosed volume; loses sharp edges/UVs |
-| Shrinkwrap | Retopo onto sculpt; clothing over body | Apply scale first; offset prevents z-fight |
+| Shrinkwrap | Retopo onto sculpt; cloth over prop form | Apply scale first; offset prevents z-fight |
 | Data Transfer | Copy weights/normals/UVs to accessories | Source must be final; check result per-vertex |
 | Weighted Normal | Hard-surface shading fix | Last in stack; smooth shading required |
 | Triangulate | Choose quad split direction before export | Keep quad master; triangulate export copy |
 | Weld / Merge by Distance | Kill duplicate verts after mirror/boolean/import | Threshold too big collapses detail |
 | Geometry Nodes | Scatter, procedural modules (§Scatter) | Instances must be realized or exported as data for Godot |
-| Armature | Skinning (file 05) | Never applied; exporter must keep it as skin |
+| Armature | Animated props only (banner/gate); cast rigging is 2D (05) | Never for cast; no skinned characters |
 | Lattice / Simple Deform | Bend/taper a finished prop (bent tree, arched bridge) | Distorts UV density; re-check checker after |
 
 **Canonical stack orders (proposal):**
 
 ```text
 Prop:      Mirror → Boolean → Bevel → Weighted Normal → Triangulate (export)
-Character: Mirror → Solidify (cloth) → Triangulate (export) → Armature
+Banner/cloth prop: Mirror → Solidify → Triangulate (export)
 Scatter:   Geometry Nodes (scatter) → [Realize Instances only if baking to mesh]
 LOD copy:  Decimate (ratio per LOD) → Triangulate
 ```
@@ -404,7 +385,7 @@ sculpt is reduced/baked (rocks, statues).
 |---|---|---|---|
 | Voxel Remesh | Rebuilds mesh as even-density manifold volume at a voxel size; fuses overlapping blockout pieces [S9] | Early blockout fusion, rocks, creatures, statues | Needs enclosed volume (holes break it); softens sharp edges; destroys UVs/flow [S9] |
 | Dyntopo | Adds/removes topology under the brush as you sculpt [S9] | Freeform exploration, gnarled organic detail | Uneven density, triangles; mutually exclusive with voxel remesh workflow [S9] |
-| Multiresolution | Subdivision levels on a clean quad base; sculpt high, adjust proportions low [S9] | Character/creature detail after retopo; bake source | Base must be clean quads, no non-manifold; topology frozen once subdivided; >5 levels gets slow [S9] |
+| Multiresolution | Subdivision levels on a clean quad base; sculpt high, adjust proportions low [S9] | Organic-prop/statue detail after retopo; bake source (never cast) | Base must be clean quads, no non-manifold; topology frozen once subdivided; >5 levels gets slow [S9] |
 
 Eclipsia default: **voxel-remesh blockout → retopo → multires detail →
 bake** for organic hero work; **direct modeling** for everything crisp.
@@ -435,8 +416,8 @@ matter more than brush count.
 
 ### Sculpt → game decisions
 
-- **Deforms (character/creature)?** Manual retopo mandatory; auto-retopo
-  is a draft at best (file 02).
+- **Deforms (animated prop/banner)?** Manual retopo mandatory;
+  auto-retopo is a draft at best. (Cast never deforms here — 2D, 05.)
 - **Static organic (rock, statue, stump)?** Decimate/remesh to budget +
   bake normal/AO from sculpt; flow only needs to shade and unwrap cleanly.
 - **Hard-surface detail (panel lines, rivets)?** Model or texture it;
@@ -448,13 +429,13 @@ matter more than brush count.
 
 Retopology = building the clean low/mid-poly cage over a sculpt (or
 cleaning a boolean/AI/kitbash mesh into one). Setup and joint-loop rules
-are in file 02 §5; this is the deeper craft.
+are in file 02 (Production route); this is the deeper craft.
 
 ### Method choice
 
 | Method | Result quality | Use when |
 |---|---|---|
-| Manual (Poly Build / PolyQuilt, Shrinkwrap + face-project snap) | Full control of flow/poles/density | Anything that deforms; hero props; faces/hands |
+| Manual (Poly Build / PolyQuilt, Shrinkwrap + face-project snap) | Full control of flow/poles/density | Anything that deforms; hero props (never faces/hands — 2D cast) |
 | Quadriflow Remesh (built-in) | Decent quad flow on organic blobs; weak at joints/sharp edges | Draft cage for static organic; starting point to hand-fix |
 | Voxel Remesh + Decimate | Even triangles, no flow | Rocks/terrain/statues that only need silhouette + bake |
 | Decimate alone | Preserves silhouette, messy tris | LODs; background filler |
@@ -489,8 +470,8 @@ palette; this section is the geometry side.
 
 ### Seam strategy
 
-- Seams where nobody looks: undersides, backs, inner limbs, under
-  cloak/armour/roof overhang, inside the well [S10].
+- Seams where nobody looks: undersides, backs, under roof
+  overhang, inside the well [S10]. (No limb/cloak seams — 2D cast.)
 - **Every hard/sharp edge is also a UV seam** (or normal-map shading
   artefacts appear at the edge) — sharp edge = split normals = split UVs
   is one consistent rule [S10] (file 02).
@@ -516,7 +497,7 @@ palette; this section is the geometry side.
 ### Texel density, measured
 
 ```text
-texel_density_px_per_m = texture_size_px × sqrt(uv_area_fraction) / surface_area_m²  (per island, approx)
+texel_density_px_per_m = texture_size_px × sqrt(uv_area_fraction / surface_area_m²)  (per island, approx)
 simpler per-island check: island_px_width / island_world_width_m
 ```
 
@@ -525,12 +506,15 @@ simpler per-island check: island_px_width / island_world_width_m
   grid: squares square, same size everywhere [S11].
 - Density spread within an asset ≤ ~10–30% (sourced guidance ranges from
   ~10% "or it shows" to 1.3× spread; Eclipsia proposal: **±10%** for kit
-  pieces sharing a sheet, documented exceptions for face/hands) [S10].
-- Deliberate exceptions are fine (face +25–50%, soles/undersides −50%)
+  pieces sharing a sheet, documented exceptions only) [S10].
+- Deliberate exceptions are fine (hero focal face of a prop +25–50%,
+  soles/undersides −50%; never cast face/hands — 2D)
   if written in the brief [S10]; accidental drift is the defect.
-- Pixel-look twist: density is *low* (32/64/128 px/m candidates, file 04)
-  and identical across the whole game. Hero assets get contrast, not
-  extra density.
+- Pixel-look twist: town/prop density is *low* (128 px/m town
+  locked, PB-D7/file 04; 32/64 superseded) and identical across
+  town/props. The 2D cast is authored finer (04 EF1 ratio) —
+  that exception is the cast's, never a hero prop's. Hero props
+  get contrast, not extra density.
 
 ### Packing, padding, mirroring
 
@@ -723,7 +707,7 @@ budgets; this is how to hit them.
 - Count **triangulated, modifier-applied** tris (evaluated mesh), not
   base-mesh quads. Statistics overlay or headless audit (§Headless).
 - Sourced calibration: mobile scatter props ~80–350 tris, hero props
-  ~400–1,500, rigged characters ~1,500–4,500 in one low-poly guide,
+  ~400–1,500 in one low-poly guide (cast has no tris — 2D sprites),
   with visible-tris/draw-call budgets per BOUNDARIES.md as a mobile frame
   envelope [S15]. Eclipsia proposals in files 02/03 sit inside/near
   these ranges; device proof (file 08) arbitrates.
@@ -738,7 +722,9 @@ the exported GLB, not the .blend [S4].
 
 ### LOD design
 
-- Ratios (sourced, files 02/03): LOD1 ≈ 40–50%, LOD2 ≈ 15–25% of LOD0.
+- Ratios (sourced, files 02/03): LOD1 ≈ 40–50%, LOD2 ≈ 15–25% of
+  LOD0 — the single statement; QC/practice "≈100/50/25" below is
+  shorthand for the top of these ranges, not a second spec.
 - Godot can auto-generate LODs on import and switch by screen size
   (lod_bias, Threshold Pixels); visibility ranges swap whole nodes at
   exact distances with fade margins [S16][S17].
@@ -761,27 +747,7 @@ the exported GLB, not the .blend [S4].
   something to cull; one giant village mesh always draws.
 
 ## Export checklist (GLB → Godot/Blazium)
-
-Mesh/rig settings tables live in files 02 §10 and 05 §8. The complete
-pre-flight, in order:
-
-- [ ] Brief budgets met: triangulated tris, materials, texture size recorded
-- [ ] Transforms applied (scale 1, rotation 0); pivot per contract; facing -Y in Blender (→ +Z front in Godot) [S12]
-- [ ] Merge by Distance done; no duplicate/loose verts; normals outward; 0 n-gons; non-manifold only where designed (cloth sheets)
-- [ ] Modifier stack in canonical order; export copy triangulated deliberately
-- [ ] UVs in 0–1 (tiling excepted), density = lock, padding + dilation, checker passed
-- [ ] Principled + images only; no stray/disconnected maps; backface culling set per material; Closest interpolation on pixel textures
-- [ ] Collections: only EXPORT content selected; REF/HIGH/sculpt/cutters excluded
-- [ ] glTF Binary (.glb), +Y Up, Apply Modifiers ON, Materials Export, Draco compression OFF (files 02/05)
-- [ ] Characters: deform bones only, leaf bones OFF, bone influences 4, rest pose (file 05)
-- [ ] File named per convention; source .blend + textures + README kept beside GLB
-- [ ] Re-import GLB into Blender or Godot: dimensions within 1 mm of source (proposal gate), pivot/facing correct, no missing textures, tri/material counts as recorded
-- [ ] In-engine: Nearest sampling verified on material, collision tested, LOD/visibility set, day+night gameplay-camera screenshots, independent QC
-
-What does **not** survive glTF (bake/convert first): procedural textures
-and node graphs, Geometry Nodes, curves/text/metaballs as-is, physics,
-drivers/constraints as-is, layered materials [S18].
-
+Pre-flight = §QC checklist (budgets/transforms/pivot/merge/normals/0 n-gons/UV density+padding/Principled+images/culling/Closest/re-import 1 mm/in-engine Nearest+collision+LOD/day+night+independent QC — not restated). Export-only: facing -Y Blender → +Z Godot [S12]; modifier stack canonical, export copy triangulated; only EXPORT collection selected (REF/HIGH/sculpt/cutters excluded); glTF Binary (.glb), +Y Up, Apply Modifiers ON, Materials Export, Draco OFF (02/05; mesh/rig tables in 02/05); no skinned cast (2D sprites 02/121), animated props only if briefed; named per convention, source .blend+textures+README beside GLB. Does **not** survive glTF (bake/convert first): procedural textures/node graphs, Geometry Nodes, curves/text/metaballs as-is, physics, drivers/constraints as-is, layered materials [S18].
 
 ## Agent workflow: headless Blender Python (this machine)
 
@@ -809,10 +775,12 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   factory-startup for pure-bpy build/audit/export scripts; **without** it
   (env vars above) when a script needs PolyQuilt/Mio3 UV/Print3D/TexTools,
   and enable add-ons explicitly in the script with an assertion.
-- Blender add-ons (historical/research list — NOT INSTALLED locally beyond Blender itself; re-verify before use):
-  `PolyQuilt_Fork`, `mio3_uv`, `print3d_toolbox`, `textools`; Rigify is
-  bundled with Blender. Enable-check verified headless 2026-12-27 for the
-  four project add-ons via `addon_utils.enable(...)`. A script that needs
+- Blender add-ons: installed-status/version truth = BOUNDARIES
+  Tool Status + `tools/blender.md` (do not restate versions here);
+  module names `textools`, `PolyQuilt_Fork`, `mio3_uv`,
+  `print3d_toolbox`; Rigify is bundled with Blender.
+  Enable-check verified headless 2026-12-27 via
+  `addon_utils.enable(...)`. A script that needs
   an add-on must fail loudly if enabling fails — never silently continue
   with a different method.
 - Auto-run scripts inside .blend files: leave disabled (`-Y`) for
@@ -824,9 +792,9 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 |---|---|---|
 | PolyQuilt (fork) | Fast manual retopo quad drawing | GUI-oriented; agents use it via saved topology, not simulated clicks |
 | Mio3 UV | UV align/straighten, island tools | Operators need context override headless (below) |
-| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | TexTools NOT INSTALLED locally — verify/re-install before scripting |
+| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | Version: tools/blender.md; enable + assert headless before scripting |
 | Print3D Toolbox | Manifold/volume checks | Useful audit inspiration; agents usually audit via bmesh directly |
-| Rigify (bundled) | Character rig generation (file 05) | Enable explicitly; metarig workflow in file 05 |
+| Rigify (bundled) | NOT a cast route (cast is 2D, 05 Skeleton2D); animated-prop rigs only if briefed | Do not enable for cast work |
 
 ### Headless scripting rules
 
@@ -941,7 +909,7 @@ before silhouette is the classic failure [S21].
 | L2 secondary construction | porch, chimney, dormer, beams, door/window frames | porch posts, chimney | joined, or separate if swapped/animated |
 | L3 trim / edge framing | corner boards, eaves, thresholds, foundation band, ridge caps | corner boards, step | trim-sheet UVs on shared material |
 | L4 surface detail | planks, stone courses, shingles, weave, painted pattern | shingle rows, plaster cracks | pixel texture (04/54), not geometry |
-| L5 marks / state | decals, damage, moss, signage, story marks | crack decal, charcoal-black banner | texture variant first; decal node second (see below) |
+| L5 marks / state | decals, damage, moss, signage, story marks | crack decal, #14101C+red-cross banner | texture variant first; rationed Decal second (see below) |
 | L6 dressing | removable clutter: barrels, crates, plants, lanterns, signs | barrel + herb pots | separate reusable props, instanced |
 | L7 emissive / glow | window light, crystal, lantern core | warm window panes | emissive region/mask on shared material first |
 | L8 variants | swaps of L2/L5/L6/L7 over one L1 | slate vs thatch roof, banner on/off | registry variant, never a duplicated shell |
@@ -962,7 +930,7 @@ Rules:
   removal, or different collision `[Proposal]`. Godot decals
   project albedo/normal/ORM/emission in real time but create no
   geometric detail [S22].
-- **Decals are unavailable.** Locked `gl_compatibility` does not support Decals [S23]. Every mark is a texture variant, L3 geometry, or pooled ground quad; identity-critical marks (heraldry, corruption tells) never live only in a projected overlay `[Proposal]`.
+- **Decals run but are rationed.** Locked `gl_compatibility` supports Decals ≤8/surface (24/28; older 4.2 docs [S23] said otherwise — superseded). Default mark = texture variant, L3 geometry, or pooled ground quad; Decal only where projection earns its cost, ≤4/ground mesh (24); identity-critical marks (heraldry, corruption tells) never live only in a projected overlay `[Proposal]`.
 - **Kitbash/modular layering:** plan the fewest reusable parts
   first, merge parts with poor reuse value, share one trim sheet
   across buildings/props, then break repetition with decals and
@@ -1073,8 +1041,8 @@ mode. A Blender-side pass alone does not prove survival.
   gameplay size; each added layer changes the read or is cut.
 - **LY2 Variant economy:** variant = L2/L5/L6/L7 swap over shared
   L1; zero duplicated shells in registry for colour/dressing.
-- **LY3 Decal fallback:** asset reads correctly with decals off
-  (Compatibility) and ≤8 decals/mesh on Mobile.
+- **LY3 Decal fallback:** asset reads correctly with decals off;
+  ≤8 decals/surface in Compatibility (24/28), design ≤4/ground mesh.
 - **LY4 Export survival:** registry contract (primitives, UV/colour
   sets, alpha modes, masks) matches GLB + Blazium import exactly.
 - **LY5 Layer cost:** per-asset draws/materials/transparent area
@@ -1090,70 +1058,32 @@ organisation that GLB drops.
 
 ## Common mistakes (field guide)
 
-| Mistake | Symptom | Fix |
-|---|---|---|
-| Detail before silhouette | Pretty close-up, unreadable in game | Flat-black gameplay-size test at blockout gate |
-| Realistic thin parts | Posts/rails/blades vanish or flicker | Thicken past readable-feature floor |
-| N-gons shipped | Random triangulation, shading cracks | Triangulate deliberately; zero-n-gon gate |
-| Poles in bend zones | Pinching/star artefacts when posing | Move poles to flat/hidden ground |
-| Bevel everything, 3 segments | Tri count explodes | 1-segment chamfer, hero edges only |
-| Weighted Normal above Bevel / flat shading | "Modifier does nothing", smears remain | Stack order + smooth shading (§Bevel) |
-| Boolean without cleanup | Slivers, n-gons, clamp-overlap bevel cap | Dissolve/merge/check; keep cuts off edges |
-| UVs before form lock | Stretch after every form tweak | Lock form → unwrap → paint |
-| Density drift | One sharp prop among blurry walls | Checker + density audit vs lock |
-| Padding too small | Neighbour colours fringe at distance (mips) | Pad + dilate; test at distance |
-| Normal map as sRGB | Wrong shading everywhere | Non-Color data; test cube first |
-| Procedural material exported | Grey/untextured in Godot | Bake to images; Principled only |
-| Backface culling off | Double-sided everything, perf cost | Set per material in Blender |
-| Unique material per prop | Draw calls explode across village | Shared atlas/trim material |
-| Alpha for hair/tatters/foliage everywhere | Sorting bugs, overdraw | Solid geometry; cutout only where needed |
-| Sculpt detail before retopo | Detail thrown away | Rough → retopo → detail → bake |
-| Auto-retopo hero character | Deformation collapse | Manual retopo for anything that bends |
-| Scatter realized as one mesh | No culling/LOD, huge draw | Chunk; MultiMesh route |
-| Unapplied scale | UV/bevel/bake all subtly wrong | Apply transforms; audit scale = 1 |
-| Judging in Blender only | Fails in engine lighting/camera | Blazium gameplay-camera QC is the verdict |
-| Script exits 0 on exception | Broken asset ships silently | `--python-exit-code 1` + JSON gates |
+Form/read: detail before silhouette (flat-black gameplay-size test at blockout) · realistic thin parts vanish/flicker (thicken past readable floor) · judging in Blender only (Blazium gameplay-camera QC is verdict) · alpha hair/tatters/foliage everywhere → sorting/overdraw (solid geometry; cutout only where needed).
+Topology/shading: shipped n-gons (triangulate deliberately; zero-n-gon gate) · poles in bend zones (move to flat/hidden) · bevel everything 3-segment (1-segment chamfer, hero edges) · Weighted Normal above Bevel/flat shading (stack order + smooth, §Bevel) · boolean without cleanup (dissolve/merge/check; cuts off edges) · auto-retopo bending prop (manual retopo) · sculpt detail before retopo (rough → retopo → detail → bake).
+UV/texture/material: UVs before form lock · density drift (checker + audit vs lock) · padding too small (pad+dilate, test at distance) · normal map as sRGB (Non-Color; test cube) · procedural material exported (bake; Principled only) · backface culling off (per material in Blender) · unique material per prop (shared atlas/trim).
+Scene/script: scatter realized as one mesh (chunk; MultiMesh) · unapplied scale (apply; audit scale=1) · script exits 0 on exception (`--python-exit-code 1` + JSON gates).
 
 ## Practice exercises (learning path)
 
 Each exercise ends with a measurable pass, not "looks done". Order is
 the learning order; later exercises assume earlier gates.
 
-1. **Silhouette crate/barrel/lamp:** blockout from primitives, flat-black
-   render at gameplay size. Pass: identifiable silhouette; dims exact;
-   ≤300 tris (barrel ≤500).
-2. **Bevel + normals box:** hard-surface crate with boolean cutout,
-   bevel stack. Pass: no smears on flat panels under rotating light;
-   0 n-gons after cleanup.
-3. **Cylinder economy:** same barrel at 8/12/16/24 sides, iso renders.
-   Pass: written choice justified by pixel size; density matched.
-4. **UV + checker well:** unwrap a well-like ring+posts+roof; checker
-   texture. Pass: squares square, density ±10% of chosen lock, seams
-   hidden/hard-edge, padding ≥4 px at 256.
-5. **Trim-sheet wall set:** plain/window/door/corner walls on 1 m grid,
-   one trim texture. Pass: test assembly snaps with zero offsets in
-   engine; 1 material for the set.
-6. **Sculpt rock → game rock:** voxel blockout, sculpt planes/detail,
-   decimate/retopo, bake normal+AO. Pass: ≤800 tris, bake seams
-   invisible at gameplay size, silhouette preserved vs sculpt.
-7. **Organic retopo:** sculpt a simple creature head; manual retopo.
-   Pass: quad-dominant, poles placed deliberately, bend/pose test
-   without collapse, unwrap stretch acceptable on checker.
-8. **Scatter a clearing:** Geometry Nodes grass/rocks/trees with slope
-   mask; export via MultiMesh-data route or chunked realize. Pass:
-   recorded seed, density per m² stated, paths clear, draw calls
-   counted in engine.
-9. **LOD house:** house shell LOD0/1/2 (auto + hand-fixed). Pass:
-   ratios ≈100/50/25%, silhouette holds at swap distance, no popping
-   at gameplay zoom.
-10. **Headless kit piece:** parameterised fence/stairs script →
-    GLB + JSON audit + iso render, no GUI. Pass: re-running the script
-    reproduces the asset; all computed gates PASS; re-import dims
-    within 1 mm.
+1. **Silhouette crate/barrel/lamp:** blockout from primitives, flat-black render at gameplay size. Pass: identifiable silhouette; dims exact; ≤300 tris (barrel ≤500).
+2. **Bevel + normals box:** hard-surface crate with boolean cutout, bevel stack. Pass: no smears on flat panels under rotating light; 0 n-gons after cleanup.
+3. **Cylinder economy:** same barrel at 8/12/16/24 sides, iso renders. Pass: written choice justified by pixel size; density matched.
+4. **UV + checker well:** unwrap a well-like ring+posts+roof; checker texture. Pass: squares square, density ±10% of chosen lock, seams hidden/hard-edge, padding ≥4 px at 256.
+5. **Trim-sheet wall set:** plain/window/door/corner walls on 1 m grid, one trim texture. Pass: test assembly snaps with zero offsets in engine; 1 material for the set.
+6. **Sculpt rock → game rock:** voxel blockout, sculpt planes/detail, decimate/retopo, bake normal+AO. Pass: ≤800 tris, bake seams invisible at gameplay size, silhouette preserved vs sculpt.
+7. **Organic retopo:** sculpt a simple organic prop/statue head; manual retopo. Pass: quad-dominant, poles placed deliberately, bend test (animated props only) without collapse, unwrap stretch acceptable on checker. (Never a cast creature — 2D cast.)
+8. **Scatter a clearing:** Geometry Nodes grass/rocks/trees with slope mask; export via MultiMesh-data route or chunked realize. Pass: recorded seed, density per m² stated, paths clear, draw calls counted in engine.
+9. **LOD house:** house shell LOD0/1/2 (auto + hand-fixed). Pass: ratios ≈100/50/25%, silhouette holds at swap distance, no popping at gameplay zoom.
+10. **Headless kit piece:** parameterised fence/stairs script → GLB + JSON audit + iso render, no GUI. Pass: re-running the script reproduces the asset; all computed gates PASS; re-import dims within 1 mm.
 
-## QC checklist with measurable gates
 
-> Gate owner: 12 (deep Blender technique for town/props). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+## QC checklist with measurable gates (NOT RUN 2026-12-28;
+owner: 12; unblock: evidence below; independent code QC;
+art = Neonyne look verdict, PB-D14)
+
 
 Per asset. **Computed** gates run in the audit script; **judged** gates
 need eyes (independent code/proof QC; art look/final = user's verdict, no independent art-QC gate).
@@ -1182,8 +1112,8 @@ need eyes (independent code/proof QC; art look/final = user's verdict, no indepe
 - [ ] No shading smears/pinching; hard edges hard, curves round, facets deliberate
 - [ ] Palette-locked; value read at 25% shrink; accents rare and saturated (file 04)
 - [ ] Collision walked/tested; stairs ramp climbable; no invisible walls
-- [ ] Animation/deformation pose tests pass (characters/cloth, files 02/05)
-- [ ] Status labelled blockout / candidate / final; final only via independent QC
+- [ ] Animation/deformation pose tests pass for animated props/cloth only (cast animation = 05)
+- [ ] Status labelled blockout / candidate / production (58 §11A.1); production = maker checks + technical validation, look verdict = Neonyne (no independent art-QC gate, PB-D14)
 
 ## Professional workflow + tricks (2026-12-28)
 
@@ -1194,103 +1124,46 @@ cannot hold a pose sends work back to retopology, so test early [S40].
 
 ### The chain (gate = do not proceed until true)
 
-| Stage | Output | Gate / common failure |
-|---|---|---|
-| 1 Brief+reference | Concept/turnaround, scale, budgets (tris/materials/texture), naming, where seen (iso/dialogue/far) | No budget/scale = every later stage guesses [S39] |
-| 2 Blockout | Primitives at true scale in greybox beside Elyra/door reference | Silhouette + footprint read flat-black at gameplay size; reviewed only in isolation = wrong size in level |
-| 3 High-poly/sculpt | Form source, polycount free; primary→secondary→tertiary only | Forms approved before retopo; detail finer than bake/texture can carry is wasted |
-| 4 Retopo/low-poly | Game mesh in budget, loops where it bends | Silhouette match, edge flow at joints; polys on flats while outline facets = fail |
-| 5 UV | Seams hidden/hard-edge/material borders, one texel density | Density ±10% of lock; stretch check; padding/dilation for mips |
-| 6 Bake | Normal/AO/curvature high→low with cage, matched scale/names | No skew/waviness; mirrored shells offset; sRGB albedo vs linear data maps |
-| 7 Texture/lookdev | Material zones, palette law, value hierarchy | Reads at 25% shrink + gameplay camera, day/night; paint never fixes flat form |
-| 8 Rig/weights (if moves) | Bones, weights, acceptance poses | Extreme poses tested before animation/detail locks; volume loss fixed by loops/correctives |
-| 9 LOD/collision | LOD1 ~50%, LOD2 ~25%, simple collision, visibility range | Silhouette holds at swap distance; weights rechecked per LOD |
-| 10 Engine proof | GLB in Blazium, gameplay camera, phone res, draw/tris audit | Candidate until Neonyne look verdict; device/FPS separate gate, never claimed from desktop |
-
-Routes differ by asset: crate = blockout→tiling texture; hero character
-= full chain; Elyra = one source, dialogue/gameplay/far densities
-(file 52 trick stack), concept sheet is the goal, shape before textures.
+Same stage gates as §Pipeline stages and gates (brief+reference → blockout → high-poly/sculpt → retopo/low-poly → UV → bake → texture/lookdev → rig/weights if moves → LOD/collision → engine proof); do not duplicate that table here. Additions: high-poly form approved before retopo (detail finer than bake/texture can carry is wasted); bake with cage, matched scale/names, mirrored shells offset; rig extreme poses tested before animation/detail locks; LOD1 ~50%/LOD2 ~25% with weights rechecked per LOD; engine proof = candidate until Neonyne look verdict, device/FPS a separate gate never claimed from editor. Routes: crate = blockout→tiling texture; hero prop = full chain; Elyra/cast = 2D sprite production (02/121), never this 3D chain.
 
 ### Professional tricks worth stealing
 
-- **Greybox from the kit itself:** lock grid module, pivot convention,
-  texel density first; block out with kit proxies so final pieces swap
-  in without rebuilding the level [S41]. Eclipsia: 64 px/m [superseded → 128 px/m town] lock.
-- **Trim sheets + tiling + decals + vertex paint:** one shared sheet
-  mapped by UV bands gives dozens of objects one material/draw call;
-  tiling carries large flats, decals/vertex colour break repetition
-  (dirt, moss, wear) without new textures [S42]. Cheapest variation
-  order: vertex colour → decal → material variant → new geometry.
-- **Sculpt big-to-small, asymmetry last:** mirror while building,
-  break symmetry only in final detail; keep a clean low base
-  (multires) so proportions stay editable and baking stays clean.
-- **Bake masks, paint smart:** curvature/AO/position masks drive edge
-  wear, grime in cavities, dust on up-faces procedurally instead of
-  hand-painting every prop; masks also feed shader damage/corruption.
-- **Reference discipline:** anatomy/garment/material photos + scale
-  figure in scene always; resolve what concept hides (back, fastenings)
-  in blockout, not in texture.
-- **Non-destructive stack:** modifiers/collections per layer (above),
-  high/low named pairs, versioned files (`_v4`, never overwrite the
-  approved pass), deterministic scripts with audit numbers printed.
-- **Review like a lead:** turntable + flat-black + wireframe +
-  gameplay-distance capture, one contact sheet per pass; critique
-  ranked P0 identity/silhouette → P1 form → P2 detail; maker checks +
-  Neonyne look verdict (no art-QC gate), code QC unchanged.
-- **Budget by screen, not ego:** spend tris where outline/deformation/
-  focal time demand (file 41 §5.7 shares); delete covered/hidden
-  geometry; interior detail is texture territory at iso distance.
-- **Early engine test:** import the blockout, not the finished model —
-  scale, pivot, facing, material count and draw calls fail cheap there.
+- **Greybox from the kit itself:** lock grid module, pivot convention, texel density first; block out with kit proxies so final pieces swap in without rebuilding the level [S41]. Eclipsia: locked 128 px/m town density (04/BOUNDARIES).
+- **Trim sheets + tiling + decals + vertex paint:** one shared sheet mapped by UV bands gives dozens of objects one material/draw call; tiling carries large flats, decals/vertex colour break repetition (dirt, moss, wear) without new textures [S42]. Cheapest variation order: vertex colour → decal → material variant → new geometry.
+- **Sculpt big-to-small, asymmetry last:** mirror while building, break symmetry only in final detail; keep a clean low base (multires) so proportions stay editable and baking stays clean.
+- **Bake masks, paint smart:** curvature/AO/position masks drive edge wear, grime in cavities, dust on up-faces procedurally instead of hand-painting every prop; masks also feed shader damage/corruption.
+- **Reference discipline:** anatomy/garment/material photos + scale figure in scene always; resolve what concept hides (back, fastenings) in blockout, not in texture.
+- **Non-destructive stack:** modifiers/collections per layer (above), high/low named pairs, versioned files (`_v4`, never overwrite the approved pass), deterministic scripts with audit numbers printed.
+- **Review like a lead:** turntable + flat-black + wireframe + gameplay-distance capture, one contact sheet per pass; critique ranked P0 identity/silhouette → P1 form → P2 detail; maker checks + Neonyne look verdict (no art-QC gate), code QC unchanged.
+- **Budget by screen, not ego:** spend tris where outline/deformation/ focal time demand (file 41 §5.7 shares); delete covered/hidden geometry; interior detail is texture territory at iso distance.
+- **Early engine test:** import the blockout, not the finished model — scale, pivot, facing, material count and draw calls fail cheap there.
 
-Gates PW1–PW3 NOT RUN: one asset taken brief→engine proof through all
-10 gates with numbers recorded; trim-sheet kit piece sharing one
-material across ≥10 props; Elyra dialogue↔gameplay density swap capture.
+Gates PW1–PW3 NOT RUN (2026-12-28; owner: 12): one asset taken
+brief→engine proof through all 10 pipeline gates with numbers recorded; trim-sheet kit piece sharing one
+material across ≥10 props; prop beside Elyra sprite at gameplay scale capture.
 
 ## Sources
 
-Own wording throughout; sources are calibration and method references.
-Eclipsia proposals above require in-engine/device validation.
+Own wording throughout; calibration/method references only — Eclipsia proposals require in-engine/device validation.
 
-- [S1] Silhouette-first stylized modeling (black-shape test, bevel widths, exaggeration, asymmetry): https://www.quaternionstudios.com/blog/silhouette-first
-- [S2] Stylized low-poly modeling (silhouette, proportion exaggeration, hidden faces, cylinder economy): https://gameassets.cloud/en/blog/stylized-3d-low-poly-modeling-from-creation-to-game-engine
-- [S3] Mobile stylized low-poly readability (px-per-metre, ~4 px feature floor, tri area): https://t1k.the1studio.org/skills/t1k-art-mobile-stylized-lowpoly/
-- [S4] Game-ready model in Blender (transforms, weld, padding, bake, split vertices): https://blender.megistestudio.com/blog/make-a-model-game-ready-in-blender/
-- [S5] Topology best practices (quads, loops, poles/valence, joint loops): https://www.varsitytutors.com/learner/subjects/blender/slides/understand-quads-vs-triangles-and-basic-topology-best-practices-conceptual/deck
-- [S6] Good vs bad topology (flow, pole placement, density, context): https://www.blendertutoring.com/blog/good-vs-bad-topology
-- [S7] Hard-surface bevel + weighted normals (stack order, widths, clamp overlap): https://www.varsitytutors.com/learner/subjects/blender/slides/use-weighted-normal-and-bevel-workflows-for-hard-surface-shading-intro/deck
-- [S8] Hard-surface modeling guide (Smooth by Angle, Weighted Normal, bevel limits; follows Blender 5.2 LTS manual): https://blenderlaunchpad.app/blog/blender-hard-surface-modeling/
-- [S9] Blender Manual — Adaptive Resolution sculpting (voxel remesh, Dyntopo, multiresolution): https://docs.blender.org/manual/it/latest/sculpt_paint/sculpting/introduction/adaptive.html
-- [S10] UV/texturing/baking overview (seams, texel density targets, padding, mirrored-bake offset, cage): https://github.com/roble3/cc-blender-skill/blob/HEAD/knowledge/06-uv-texturing/00-overview.md
-- [S11] UV + texel density + baking workflow (average islands scale, pack, active image node, margin): https://skillmd.com/skills/anthonyhanba-boop/blender-texturing-baking.md
-- [S12] Blender 5.2 LTS Manual — glTF 2.0 exporter (Principled materials, triangulation, influences): https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html
-- [S13] Geometry Nodes scatter (slope mask, Poisson vs Random, density per m²): https://mekaigames.com/devlog/blender-geometry-nodes-scatter-props
-- [S14] Scatter grass/rocks with Geometry Nodes (Distribute/Instance pair, collection variants, seed): https://quickpoly.com/blog/how-to-scatter-grass-and-rocks-in-blender-with-geometry-nodes
-- [S15] Low-poly budgets/shading/export (mobile tri ranges, draw calls, atlas): https://docs.mint.gg/guides/low-poly-3d-modeling-style-budgets-shading-and-game-export-guide
-- [S16] Godot import LODs and visibility ranges (Generate LODs, lod_bias, fade swaps): https://appliedmanifold.com/mesh/lod-godot/
-- [S17] Optimizing 3D assets for Godot (import profile, auto LOD, tangents, verification): https://www.messypoly.com/learn/optimize-3d-assets-godot
-- [S18] Blender→Godot glTF export reference (what does not export, bake-first list): https://github.com/buckster123/hermes-vr-devkit/blob/HEAD/skills/blender-godot-pipeline/references/gltf-export.md
-- [S19] Blender scripting headless (background mode, `--` args, `--python-exit-code`): https://github.com/TerminalSkills/skills/blob/main/skills/blender-scripting/SKILL.md
-- [S20] Headless batch scripting (factory-startup, bpy.data over bpy.ops, context limits): https://github.com/tmhsdigital/blender-developer-tools/blob/HEAD/skills/headless-batch-scripting/SKILL.md
-- [S21] Primary/secondary/tertiary forms (silhouette → construction → surface marks, in order): https://nhance-school.com/tools/glossary/primary-secondary-tertiary-forms
-- [S22] Godot decals (real-time projection, albedo/normal/ORM/emission, no geometric detail): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html
-- [S23] Godot Decal class limits (Mobile ≤8 decals/mesh, Compatibility unsupported): https://docs.godotengine.org/en/4.2/classes/class_decal.html
-- [S24] Modular environment + trim sheets + decals breakdown: https://80.lv/articles/005cg-001agt-sanxia-street-1940-modular-approach-trim-sheets-decals
-- [S25] Stylized medieval building (modular pieces, one trim sheet, variation): https://80.lv/articles/creating-a-stylized-medieval-building-in-3ds-max-UE5-substance-3D
-- [S26] Godot GPU optimization (materials/draw calls, joining static meshes, atlases): https://trinovantes.github.io/godot-docs/tutorials/performance/gpu_optimization.html
-- [S27] Godot occlusion culling (large occluders, gl_compatibility benefit): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt
-- [S28] Optimizing 3D performance (transparency sorting/overdraw, cutout preference): https://docs.godotengine.org/en/3.2/tutorials/optimization/optimizing_3d_performance.html
-- [S29] glTF material schema (OPAQUE/MASK/BLEND alpha modes): https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json
-- [S30] Godot mesh LOD + visibility ranges/HLOD: https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html
-- [S31] Blender Outliner (collections, View Layer exclude/hide semantics): https://docs.blender.org/manual/nb/4.3/editors/outliner/interface.html
-- [S32] Blender glTF exporter (what survives: evaluated geometry, UV/colour sets, morph targets, extras; collections as empties): https://docs.blender.org/manual/de/4.2/addons/import_export/scene_gltf2.html
-- [S33] Blender modifier stack order (top-to-bottom evaluation): https://3dai.in/guides/blender-modifiers-explained
-- [S34] Blender attributes reference (domains, face-corner UV/colour, material_index): https://docs.blender.org/manual/de/4.0/modeling/geometry_nodes/attributes_reference.html
-- [S35] glTF attributes/primitives (one topology+attribute set+material per primitive): https://fileformats.org/3d/scene/gltf/attributes/
-- [S36] Godot VisualInstance3D (20-bit layers mask, cull_mask, light/decal scoping): https://docs.godotengine.org/en/4.1/classes/class_visualinstance3d.html
-- [S37] Godot StandardMaterial3D (alpha pipelines, render_priority, sorting): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
-- [S38] Godot physics layers vs masks (independent namespace): https://docs.godotengine.org/en/4.0/getting_started/first_3d_game/06.jump_and_squash.html
-- [S39] Game asset pipeline stages/gates/failures: https://3dmodelingservice.com/game-asset-creation-pipeline/
-- [S40] Character pipeline chain, retopo/bake/rig/LOD dependencies: https://blog.pixelstudiosinc.com/game-animation-pipeline
-- [S41] Modular kit contract: grid/pivot/texel lock, greybox from kit proxies: https://www.strayspark.studio/blog/modular-kit-workflow-greybox-to-final-ue5
-- [S42] Trim sheets/tiling/decals/vertex blending in environment art: https://tomstrzal.com/game-environment-art/
+- [S1] Silhouette-first stylized modeling: https://www.quaternionstudios.com/blog/silhouette-first · [S2] Stylized low-poly modeling: https://gameassets.cloud/en/blog/stylized-3d-low-poly-modeling-from-creation-to-game-engine
+- [S3] Mobile stylized low-poly readability: https://t1k.the1studio.org/skills/t1k-art-mobile-stylized-lowpoly/ · [S4] Game-ready model in Blender: https://blender.megistestudio.com/blog/make-a-model-game-ready-in-blender/
+- [S5] Topology best practices: https://www.varsitytutors.com/learner/subjects/blender/slides/understand-quads-vs-triangles-and-basic-topology-best-practices-conceptual/deck · [S6] Good vs bad topology: https://www.blendertutoring.com/blog/good-vs-bad-topology
+- [S7] Hard-surface bevel + weighted normals: https://www.varsitytutors.com/learner/subjects/blender/slides/use-weighted-normal-and-bevel-workflows-for-hard-surface-shading-intro/deck · [S8] Hard-surface modeling guide: https://blenderlaunchpad.app/blog/blender-hard-surface-modeling/
+- [S9] Blender Manual — Adaptive Resolution sculpting: https://docs.blender.org/manual/it/latest/sculpt_paint/sculpting/introduction/adaptive.html · [S10] UV/texturing/baking overview: https://github.com/roble3/cc-blender-skill/blob/HEAD/knowledge/06-uv-texturing/00-overview.md
+- [S11] UV + texel density + baking workflow: https://skillmd.com/skills/anthonyhanba-boop/blender-texturing-baking.md · [S12] Blender 5.2 LTS Manual — glTF 2.0 exporter: https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html
+- [S13] Geometry Nodes scatter: https://mekaigames.com/devlog/blender-geometry-nodes-scatter-props · [S14] Scatter grass/rocks with Geometry Nodes: https://quickpoly.com/blog/how-to-scatter-grass-and-rocks-in-blender-with-geometry-nodes
+- [S15] Low-poly budgets/shading/export: https://docs.mint.gg/guides/low-poly-3d-modeling-style-budgets-shading-and-game-export-guide · [S16] Godot import LODs and visibility ranges: https://appliedmanifold.com/mesh/lod-godot/
+- [S17] Optimizing 3D assets for Godot: https://www.messypoly.com/learn/optimize-3d-assets-godot · [S18] Blender→Godot glTF export reference: https://github.com/buckster123/hermes-vr-devkit/blob/HEAD/skills/blender-godot-pipeline/references/gltf-export.md
+- [S19] Blender scripting headless: https://github.com/TerminalSkills/skills/blob/main/skills/blender-scripting/SKILL.md · [S20] Headless batch scripting: https://github.com/tmhsdigital/blender-developer-tools/blob/HEAD/skills/headless-batch-scripting/SKILL.md
+- [S21] Primary/secondary/tertiary forms: https://nhance-school.com/tools/glossary/primary-secondary-tertiary-forms · [S22] Godot decals: https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html
+- [S23] Godot Decal class: https://docs.godotengine.org/en/4.2/classes/class_decal.html · [S24] Modular environment + trim sheets + decals breakdown: https://80.lv/articles/005cg-001agt-sanxia-street-1940-modular-approach-trim-sheets-decals
+- [S25] Stylized medieval building: https://80.lv/articles/creating-a-stylized-medieval-building-in-3ds-max-UE5-substance-3D · [S26] Godot GPU optimization: https://trinovantes.github.io/godot-docs/tutorials/performance/gpu_optimization.html
+- [S27] Godot occlusion culling: https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt · [S28] Optimizing 3D performance: https://docs.godotengine.org/en/3.2/tutorials/optimization/optimizing_3d_performance.html
+- [S29] glTF material schema: https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json · [S30] Godot mesh LOD + visibility ranges/HLOD: https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html
+- [S31] Blender Outliner: https://docs.blender.org/manual/nb/4.3/editors/outliner/interface.html · [S32] Blender glTF exporter: https://docs.blender.org/manual/de/4.2/addons/import_export/scene_gltf2.html
+- [S33] Blender modifier stack order: https://3dai.in/guides/blender-modifiers-explained · [S34] Blender attributes reference: https://docs.blender.org/manual/de/4.0/modeling/geometry_nodes/attributes_reference.html
+- [S35] glTF attributes/primitives: https://fileformats.org/3d/scene/gltf/attributes/ · [S36] Godot VisualInstance3D: https://docs.godotengine.org/en/4.1/classes/class_visualinstance3d.html
+- [S37] Godot StandardMaterial3D: https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html · [S38] Godot physics layers vs masks: https://docs.godotengine.org/en/4.0/getting_started/first_3d_game/06.jump_and_squash.html
+- [S39] Game asset pipeline stages/gates/failures: https://3dmodelingservice.com/game-asset-creation-pipeline/ · [S40] Character pipeline chain, retopo/bake/rig/LOD dependencies: https://blog.pixelstudiosinc.com/game-animation-pipeline
+- [S41] Modular kit contract: grid/pivot/texel lock, greybox from kit proxies: https://www.strayspark.studio/blog/modular-kit-workflow-greybox-to-final-ue5 · [S42] Trim sheets/tiling/decals/vertex blending in environment art: https://tomstrzal.com/game-environment-art/

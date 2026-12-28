@@ -1,0 +1,14 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "anim" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/gdscript/test_residency_dup_cycle20.gd:29)
+ERROR: Failed to load script "res://tests/gdscript/test_residency_dup_cycle20.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 0
+Passing Asserts: 0
+Failing Asserts: None!
+=================================
+

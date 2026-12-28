@@ -1,8 +1,8 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. What mobile-only changes
 
@@ -16,7 +16,7 @@
   process death. Save/pause/resume must survive all of them.
 - Screen variety is the variety: 16:9 → 20:9+, notches/cutouts, rounded
   corners, gesture vs 3-button nav, 60/90/120 Hz, small vs large phones,
-  tablets only if deliberately supported (see §7 decision).
+  tablets only if deliberately supported (tablet support undecided; phone-first, §1).
 
 ## 2. Touch controls — layout to build first
 
@@ -187,8 +187,8 @@ Never design around sustained 120.**
   auto-step-down resolution/effects before FPS target.
 - `[P]` Sustained design ceilings (worst combat, warm): ≤12.5 ms @60,
   ≤8.5 @90, ≤6.5 @120. Split @60: logic/AI/combat ≤3.5, physics ≤2.0,
-  anim/skinning ≤1.5, draw submission ≤2.5, GPU+shadows+post ≤8.0,
-  UI ≤1.0, headroom ≥3 ms. Proposal — rebalance after device capture.
+  sprite anim ≤1.5, draw submission ≤2.5, GPU+shadows+post ≤8.0,
+  UI ≤1.0, headroom ≥3 ms. Split figures are per-system ceilings under CPU/GPU overlap, not simultaneous entitlements — the ≤12.5 ms sustained ceiling binds. Proposal — rebalance after device capture.
 - `[P]` Physics tick 60 Hz even at 90/120 render (interpolation if stable
   in Blazium — verify). 120 Hz sim doubles cost, ~no iso-ARPG benefit.
 - `[P]` Spike rule: no normal-combat frame >2× target except loading.
@@ -230,28 +230,19 @@ Never design around sustained 120.**
 
 ### Draw calls, triangles, overdraw
 
-`[S]` Sources disagree; conservative end wins. Low (Mali-G52/Adreno 610):
-120–250k tris, 50–80 draws. Mid: 350–700k tris, 80–150 draws; other guide
-60–90 draws / 80–150k tris @60. Godot guide: <~100 draws mid; <200 safe,
-200–500 borderline, >500 throttles budget chips. Per-asset: background prop
-200–900 tris, interactive 1.5–4k, hero prop 5–12k, player 12–22k. Tris
-<~8–16 px on screen waste quad shading.
+`[S]` Guide ranges disagree and sit above Eclipsia's caps (e.g. mid
+350–700k tris / 80–150 draws, hero prop 5–12k) — calibration only,
+never budgets. Eclipsia numbers: BOUNDARIES perf table + 41 §5.1
+per-asset table (pointers). Tris <~8–16 px on screen waste quad shading.
 
-`[P]` Eclipsia visible worst-combat budgets (incl. shadow pass):
+`[P]` **Perf budgets: BOUNDARIES pointer only** — draw calls, tris,
+frame time and renderer numbers live in BOUNDARIES (single source);
+29 owns device tiers/touch, 08 owns device-proof method, 52 frame
+cost. No second perf table in this file.
 
-| Metric | Low 30/60 | Mid 60 default | High 90 | High 120 |
-|---|---:|---:|---:|---:|
-| Draw calls | BOUNDARIES pointer only — do not restate numbers here | | | |
-| Visible tris | ≤150k | **≤250k pre-shadow** | ≤250k | ≤250k |
-| Shadow tris | ≤60k | ≤120k | ≤180k | ≤100k |
-| Dynamic lights | 1 dir + ≤2 pt | 1 + ≤4 | 1 + ≤6 | 1 + ≤3 |
-| Transparent layers avg | ≤2 | ≤3 | ≤4 | ≤2–3 |
-| 2D cast sprites on screen | ≤12 | ≤20 | ≤30 | ≤20 |
-| Particles alive | ≤800 | ≤2,000 | ≤3,500 | ≤1,500 |
-
-`[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps: building
-module 1–4k shared; tree 800–2,500 (alpha foliage = overdraw); small
-prop 100–600; shards are separate sprites, not instanced meshes.
+`[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps live in
+41 §5.1 (vegetation shares in 45 §9) — no second per-asset table here.
+Shards are separate sprites, not instanced meshes.
 LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 - `[S]` MultiMesh = thousands of instances, one draw; no per-instance
@@ -281,19 +272,20 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
   ETC2; UI/text and 2D cast/UI/VFX lossless + nearest (compression shifts
   flat pixel colours). Caps: cast atlas 1024–2048; enemy/NPC 512–1024 shared;
   district atlases 1024–2048; no solo 1024 small props; mips everything but UI.
-- `[P]` Texture resident: Low ≤200 MB, Mid ≤350, High ≤600 (anchors `[S]`
-  250 low / 500 mid; proposal tighter for framebuffers/shadows/streaming).
+- `[P]` Texture resident outer tier bounds: Low ≤200 MB, Mid ≤350, High ≤600 (anchors `[S]`
+  250 low / 500 mid) — but the BOUNDARIES streamed-texture design cap ≤350 MB binds authoring on every tier until device proof revises it via BOUNDARIES; High's 600 is never an authoring target (20's stricter streaming ceilings also bind).
 - `[S]` Android lmkd kills on total PSS; >~400 MB PSS risks kills on 4 GB
   budget (typical apps; games exceed — warning not cap). Genshin: 4 GB min,
   6 GB rec. Godot guide anchor ~512 MB mid.
-- `[P]` PSS ceilings steady open world: Low (4 GB) ≤900 MB, Mid (6–8 GB)
-  ≤1.4 GB, High (8–12 GB) ≤2.0 GB. Streaming cache hard cap + LRU; never
+- `[P]` PSS outer ceilings steady open world: Low (4 GB) ≤900 MB, Mid (6–8 GB)
+  ≤1.4 GB, High (8–12 GB) ≤2.0 GB — 20's stricter streaming-design PSS ceilings (900 MB / 1.2 GB / 1.6 GB) bind until device proof (BOUNDARIES stricter-wins). Streaming cache hard cap + LRU; never
   whole Ch.1 resident; music streamed Ogg, short SFX RAM; pools for
   shards/projectiles/VFX/enemies, zero per-frame combat allocation;
   low-memory trim drops caches/mip bias. Measure `dumpsys meminfo` PSS.
-- `[P]` Size: initial download ≤350 MB (ideally ≤250), installed Ch.1
-  ≤1.2 GB, full game ≤4–6 GB via chapter packs. Engine+code+UI+fonts
-  ≤80 MB, audio Ch.1 ≤120, textures ETC2 ≤400 disk, meshes/anim ≤200.
+- `[P]` Size budgets are 68 §4.1's (owner; summary only): Ch1 compressed download
+  ≤200 MB target (>350 ship-block), installed ≤900 MB after Ch6 / ≤1.6 GB after
+  Ch12. Component ceilings here must sum inside those: engine+code+UI+fonts
+  ≤80 MB, audio Ch.1 per 14 §14 (music ≤25 + ambience ≤8 + SFX ≤12 MB).
   AAB arm64-only Play; ETC2 textures; install-time Ch.1, on-demand later;
   delta-friendly packing. Report per milestone: raw AAB, bundletool
   per-device download, installed, .pck breakdown. Test APK ≠ Play size.
@@ -307,14 +299,16 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
   30–60 FPS; pause rendering backgrounded; dialogue ≠ full 3D @120.
 - `[P]` Render scale: POCO native 3.31 MPix; 0.75≈1.86, 0.67≈1.49,
   0.5≈0.83 `[S quadratic]`. Balanced ~1080p-equivalent (0.7–0.8 on 1.5K),
-  UI native. Iso hides bilinear upscale.
+  UI native. Iso hides bilinear upscale. Preset scales are 52 §9.1's
+  (Low 0.50 / Medium 0.67 default / High 0.85 / Ultra 1.00) — tier lines
+  below map onto that ladder, they do not restate a second one.
 
 ### Device tiers and acceptance
 
-`[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, scale 0.5–0.67,
+`[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, 52 Low preset (scale 0.50),
 shadows off/blob, 30 stable. **Mid design target: 6–8 GB, Dimensity
-8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES D6; Mobile Vulkan wording superseded), scale
-0.75–0.9, 1 shadow light, 60 sustained.** High: flagship, scale 0.9–1.0,
+8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES PB-D6; Mobile Vulkan wording superseded), 52 Medium preset (scale 0.67 default; High 0.85 only on device proof),
+1 shadow light, 60 sustained.** High: flagship, 52 High/Ultra presets (0.85/1.00),
 90 sustained, 120 performance mode.
 
 `[P]` Publish minimum only after validation: Android 10+, 64-bit ARM, 4 GB,
@@ -328,7 +322,7 @@ Android GPU Inspector frame profiler; Perfetto/Performance Analyzer;
 overlay: FPS, frame ms avg/p95/p99, CPU/GPU ms, draws, tris, texture MB,
 PSS, thermal, render scale, chunks; CSV per soak.
 
-`[P]` Gates worst route (plaza + 15+ enemies + ultimate + weather):
+`[P]` Gates worst route (plaza + 6 enemies (canon cap) + ultimate + weather):
 Balanced 60 median ≤14 ms min 25–30, p95 ≤16.7, <5% missed, spike <50 ms,
 battery ≤18%/h, PSS ≤1.4 GB, 0–1 thermal step-downs no FPS drop.
 90: median ≤9.5, p95 ≤11.1. 120: median ≤7.2, p95 ≤8.3, <10% missed.

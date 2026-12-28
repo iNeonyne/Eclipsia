@@ -1,10 +1,12 @@
 # 70 — Elyra Shard Forms Production (12-Shard Presentation System)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/04 + roles/08; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/08; unblock = body evidence.
 
-**70 resolution:** 12 shards LOCKED separate 2D sprites, skin hands (hands guide, never grip), damage robotics LOCKED. **Draw solution:** all 12 share ONE atlas page + ONE material, contiguous sort, no per-shard material/uniform → 2D batching target **1 batched draw for shards + 1 trail draw**; verify batching in Blazium capture — fallback budget is 12+1=13 draws inside BOUNDARIES ≤120, never an impossible ≤8 cap. Telegraphs **RED**; purple never danger/self-damage.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
 
 ## 0. Core verdict (read this first)
 
@@ -12,9 +14,9 @@
 2. **Three presentation states, not two.** `[Proposal]` Orbit (explore/ idle) → **Ready** (form assembled, combat idle) → Strike (slots animated through an attack). Without Ready, every basic attack would pay a full assembly inside a 60–260 ms startup `[Sourced, 25 §3]` and either feel laggy or cheat by teleporting shards.
 3. **Assembly is anticipation, never a tax.** `[Sourced, 25 §1]` Elyra is instant: press → visible shard motion next frame, contact on the data timeline. Assembly overlaps startup/active; it never gates the input, never eats the 200 ms buffer, and the player is actionable before the last shard settles.
 4. **Silhouette separates the forms; colour does not.** `[Sourced, 15 §8.2]` All three forms are white-gold. Dual = two separated clusters, Sword = one long line, Scythe = one wide crescent with empty centre. If a greyscale phone-size capture cannot name the form, fix arrangement/arc — never brightness.
-5. **12 separate 2D crystal sprites, never MeshInstance3D.** `[2026-12-28 lock, per 120]` Each white crystal shard is its own 2D sprite so count, assembly and per-shard identity stay readable; do not merge them into one MultiMesh/mesh or bake them into Elyra's body sprite.
+5. **12 separate 2D crystal sprites, never MeshInstance3D.** `[2026-12-28 lock, PB-D2/121]` Each white crystal shard is its own 2D sprite so count, assembly and per-shard identity stay readable; do not merge them into one MultiMesh/mesh or bake them into Elyra's body sprite.
 6. **Shards are visual only.** `[Sourced, 60 §7.3]` No shard bodies, no per-shard Areas, no collision. One hitbox/query per attack; thrown shards strike as one swept group query. Orbiting shards must never block movement or catch on doorframes.
-7. **Nothing here is proven.** No shard prototype, capture, device run or playtest exists yet. Every gate in §17 is **NOT RUN**; this file is a candidate production spec, not a done claim.
+7. **Nothing here is proven (HEAD reality, 2026-12-28, HEAD 6dff073).** Prototype code exists but is **non-conforming**: `game/scripts/combat3d/shard_rig.gd` implements 12 shards as one `MultiMeshInstance3D` of 3D octahedra, and `elyra_hd2d_controller.gd` has a single AnimatedSprite3D shard layer — neither is the chosen route (12 separate `Sprite3D` sprites, 12 draws worst case, shared atlas/material). No conforming capture, device run or playtest is evidenced; every gate in §17 is **NOT RUN** and no PASS is claimed. Replacing the MultiMesh prototype is implementation work, not a reason to restate the route as 1-draw.
 
 ## 1. Decision questions + kill thresholds
 
@@ -22,10 +24,10 @@ Per 44 (decision-first research): this file exists to answer, in order —
 
 | # | Question | Kill / rework threshold |
 |---|---|---|
-| Q1 | Can 12 countable shards read as three distinct forms at phone zoom, both candidate pitches? | Greyscale capture: form not nameable in 1 s → arrangement rework, not VFX |
+| Q1 | Can 12 countable shards read as three distinct forms at phone zoom, locked pitch −35.264°? | Greyscale capture: form not nameable in 1 s → arrangement rework, not VFX |
 | Q2 | Can assembly/switch feel instant inside 25's frame data? | Press→first shard motion >1 frame, or switch delays first hit → staging rework |
 | Q3 | Can shards stay readable without hiding Elyra, enemy wind-ups or telegraphs (≤3)? | Any worst-case capture (§17) where a telegraph edge/wind-up is covered → cut trail/arc/opacity first |
-| Q4 | Does the system fit ≤120 draw calls / 60 FPS design on device? | Shard batching fails in capture (fallback >13 draws) or measurable frame cost in worst fight → atlas/batch rework (§13) |
+| Q4 | Does the system fit the BOUNDARIES PB-D15 draw budget / 60 FPS design on device? | Measured shard cost exceeds the budgeted 12 Sprite3D draws + 1 trail, or measurable frame cost in worst fight → rework (§13) |
 | Q5 | Can Ch1 ship forms in stages without placeholder shards? | A stage that needs a solid weapon mesh or fake extra shards → cut the stage, never fake the count |
 
 Research method `[Sourced, 44]`: owner Playbooks read first (07, 15, 25, 31, 48, 49, 60, 61, BOUNDARIES); ≥3 reference games with take/adapt/reject (§3, incl. failure readings); Godot docs for implementation claims, each marked `[Verify]` for Blazium 0.9.149 because the docs read are Godot 4.0–stable, not the fork.
@@ -42,7 +44,7 @@ Research method `[Sourced, 44]`: owner Playbooks read first (07, 15, 25, 31, 48,
 ## 3. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 3.1 Alabaster Dawn / CrossCode (Radical Fish) — the switch-flow benchmark; 3.2 Hades (Supergiant) — the iso-identity benchmark; 3.3 Devil May Cry 5 (Capcom) — the complexity ceiling (failure reading); 3.4 Final Fantasy XV — Armiger (Square Enix) — the floating-arsenal ultimate; 3.5 NieR: Automata (PlatinumGames) — floating weapons, honest gap; 3.6 Kingdom Hearts III — Formchange (Square Enix) — transformation staging.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 4. The 12-shard accounting system (the count never lies)
 
@@ -136,7 +138,7 @@ Facing rule: orbit is authored relative to Elyra's facing, but slot *world* posi
 | Transition | From → To | Total presentation | Readable silhouette by | Actionable |
 |---|---|---|---|---|
 | Assemble | Orbit → Ready | 300–420 ms | 140–180 ms | Immediately (attack may start; shards finish during startup) |
-| Switch | Ready A → Ready B | 240–320 ms | 110–150 ms | Per 25 cancel matrix; first hit uses new form's startup |
+| Switch | Ready A → Ready B | 180–280 ms (25 §3 owner total; trail settle may follow through to ≤420 ms, §6.3) | 110–150 ms | Per 25 cancel matrix; first hit uses new form's startup |
 | Disperse | Ready → Orbit | 350–500 ms | n/a (identity leaving) | Immediately; never blocks movement/dash |
 | Recall | Flight/Field → Ready/Orbit | 250–400 ms | n/a | Skill data governs (49/07) |
 | Ultimate enhance | Ready → Enhanced Ready | 350–500 ms staged beat (§10.4) | 200 ms | Ultimate data governs; cost beat inside it |
@@ -168,11 +170,13 @@ Facing rule: orbit is authored relative to Elyra's facing, but slot *world* posi
 | Scythe | Crescent diameter ~1.3–1.5, arc opening toward facing | Empty centre ≥0.45 across; crescent tips at clearly different heights; inner counter-arc inside the opening, not closing it |
 
 - Minimum shard screen size: small shards ≥6 px long axis at 1080p-wide render before scaling `[Proposal, Verify on device]`; below that, countability is fiction. Minimum inter-shard gap in Ready ≥2 px so crystals separate instead of fusing into a solid weapon `[Canon]`.
-- Diagonal facings are the collapse case `[Sourced, 25 §12]`: capture 8 facings × 3 forms × 2 pitches; north-facing (away) forms compress, south-facing (toward camera) forms occlude Elyra — arc meshes and slot heights compensate, limb pose alone does not.
+- Diagonal facings are the collapse case `[Sourced, 25 §12]`: capture 8 facings × 3 forms at locked pitch −35.264° only; north-facing (away) forms compress, south-facing (toward camera) forms occlude Elyra — arc meshes and slot heights compensate, limb pose alone does not.
 - Greyscale + desaturate-shrink test `[Sourced, 15 §1.1/31 §5]`: form nameable, Elyra findable (white bob + scarf band + cloak mass), shards separable from hair (hair is a cap mass; shards are discrete points with gaps — never arrange shards as a second hair-like arc directly above the head).
 ### 7.2 Pose coupling (hands guide, never grip)
 
-`[Proposal]` Elyra's arms/hands *conduct* the shards: open skin hands, palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit shards;
+`[Proposal]` Elyra's arms/hands *conduct* the shards: open gloved hands (black cloth gloves with gold trim), palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit
+shards; Scythe = both arms conduct the crescent from inside its
+opening, guiding hand near the inner counter-arc, never on a shaft.
 
 ### 7.3 Ready idle per form
 
@@ -266,7 +270,8 @@ Form audio identity `[Sourced, 25 §3/§11]`: Dual bright short ticks, Sword mid
 5. **End**: §10.1 fade; if Elyra is at 1 HP, shards droop-dim briefly (danger read) without implying death.
 ### 10.4 Ultimate cost colour: RED (resolved)
 
-15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Owners (15/25/30) + integrator to rule;
+15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's blue segmented spine core on back (no chest core) (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Resolved dark-red (70-Q1); owners (15/25/30) stage to that ruling —
+no open colour decision remains;
 
 ## 10A. Transformation staging (2026-12-27 research)
 
@@ -276,18 +281,19 @@ Transformation = form switch + ultimate enhancement. Existing timings govern (§
 
 Anticipation → main peak → dissipation (§15 §1.3 in 15-vfx). Peak brightness/size lands on the swap/contact frame; dissipation never competes with the peak. First visible response <100 ms from press so input feels simultaneous `[Sourced]`.
 
-### 10A.2 Routine switch beats `[Proposal, inside §6.1 240–320 ms]`
+### 10A.2 Routine switch beats `[Proposal, inside §6.1 180–280 ms]`
 
 1. **Anticipation 0–90 ms:** shards detach, pull inward, white edge brightens (15 §16.3 tier); Elyra keeps moving — switch never roots her (speed factor is 07/25 data, staging must not imply a stop).
 2. **Main 90–150 ms:** 1–2-frame white silhouette flash of the *weapon only* (never Elyra's body), shards lock into the new silhouette (readable by 110–150 ms per §6.1), small ring + 24–40 sparks (15 §11 budget).
 3. **Dissipation to ≤320 ms:** halo/trails fade while attack/dash input is already accepted (buffer 200 ms `[Canon]`).
-Cancel/commit: before the flash, dash cancels the switch (no cooldown penalty implied by staging); after the flash the form is committed, dash cancels recovery, attack buffers. Re-switch lockout ~350 ms `[Proposal]` prevents shard-state thrash; movement is never locked. Interruption re-targets from current transforms (§6.2).
+Cancel/commit: before the flash, dash cancels the switch (no cooldown penalty implied by staging); after the flash the form is committed, dash cancels recovery, attack buffers. Re-switch lockout ~350 ms `[Proposal staging seed only — swap lockout/cooldown model is owned by 48 §5.2/49/07, 70-Q4; do not author data from this number]` prevents shard-state thrash; movement is never locked. Interruption re-targets from current transforms (§6.2).
 
 ### 10A.3 Ultimate transformation `[Canon §10.3 governs]`
 
 The 350–500 ms cost/enhance beat stands — research's longer 900–1,200 ms staging is rejected as cutscene creep; first enhanced strike may begin during the beat.
 
 ### 10A.4 Gates — all NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/08; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Proof |
 |---|---|
@@ -345,7 +351,7 @@ Craft owners: coding architecture 40, content data 56, engine facts 28, VFX pool
 
 ```text
 Elyra (CharacterBody3D, 60 owns body/capsule)
-├── Visual (Node3D)                  # detailed HD-2D Elyra sprite 256×384, 8-dir (05/25/120)
+├── Visual (Node3D)                  # detailed HD-2D Elyra sprite 256×384, 8-dir (05/25/121)
 │   └── ElyraSprite                  # 2D sprite in 3D town; facing/pivot anchors read-only (§13.2)
 ├── ShardDirector (Node3D)           # orbit pivot; owns all shard state
 │   ├── ShardSprites ×12             # 12 separate 2D crystal sprites, never MeshInstance3D
@@ -376,12 +382,12 @@ Slot transforms are authored in Elyra-local space (facing = −Z or project conv
 
 `[Proposal]`
 
-- Fixed 12-slot state arrays (preallocated packed arrays: position, velocity, target slot, state, phase). Per frame: compute target transforms from current beat (orbit/ready/strike curve), integrate critically-damped springs / curve blends, write 12 sprite transforms (one atlas/material)
+- Fixed 12-slot state arrays (preallocated packed arrays: position, velocity, target slot, state, phase). Per frame: compute target transforms from current beat (orbit/ready/strike curve), integrate critically-damped springs / curve blends, write 12 `Sprite3D` transforms (shared atlas/material; 12 draws worst case)
 - Presentation update in `_process` (visual), gameplay timers on physics delta with explicit timescale `[Sourced, 25 §13]`; hitstop freezes strike-slot animation + Elyra/enemy actors locally, telegraph timers keep running `[Sourced, 25 §5 proposal — Gate F3 decides]`. Shard springs must not advance during local freeze or contact poses smear.
 - Deterministic assignment (§4.4) + seeded phase offsets only; no RNG in update. Debug overlay: state counts (assert =12), slot gizmos, freeze/step, form/skill id, emissive tier — debug builds only, stripped in release `[Sourced pattern, 60 §13.1]`.
 ### 13.4 Rendering choices
 
-- **Shards:** 12 separate 2D sprites `[2026-12-28 lock]`, one node per crystal, transforms/emissive-tier driven by ShardDirector `[Verify sprite node/API in Blazium 0.9.149]`. Never MeshInstance3D, never MultiMesh, never merged into one mesh/sprite.
+- **Shards:** 12 separate 2D sprites `[2026-12-28 lock]`, one `Sprite3D` node per crystal, transforms/emissive-tier driven by ShardDirector. Never MeshInstance3D, never MultiMesh, never merged into one mesh/sprite. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only).
 - **Trails:** custom ribbon mesh rebuilt per frame from ring-buffered shard positions, all 12 ribbons in one surface/draw. `ImmediateMesh` is designed for simple geometry that changes often and is inefficient for complex geometry `[Sourced, Godot docs]` — 12 ribbons × ≤16 points is the intended scale; preallocate buffers, cap points `[Sourced, 15 §6.1]`.
 - **Arcs/sparks/rings:** pooled via VfxManager `[Sourced, 15 §12]`; prewarm + shader-compile at load/area entry so first assembly/ultimate never hitches. Pool exhaustion logs loud in dev; never steal a telegraph or Elyra's form shards `[Sourced, 15 §12.1]`.
 - **Hit detection:** one hitbox Area or shape query per attack, thrown shards one swept group query `[Sourced, 60 §7.2/§7.3]`. Shard transforms never drive damage; a shard visually touching an enemy outside the active window deals nothing, and the arc/hitbox agreement test (§17) keeps that from feeling like a lie.
@@ -391,11 +397,11 @@ Slot transforms are authored in Elyra-local space (facing = −Z or project conv
 
 | Item | Draw calls | Tris | Notes |
 |---|---|---|---|
-| 12 shard sprites | 1 batched draw (one atlas/material; fallback 12) | n/a — 2D sprites, no tris | Separate from Elyra's 256×384 body sprite; never merged/baked |
+| 12 shard sprites | **12 draws worst case** (one `Sprite3D` per shard; shared atlas/material cuts binds, not draws) | n/a — 2D sprites, no tris | Separate from Elyra's 256×384 body sprite; never merged/baked; no 1-draw claim |
 | Trail ribbons | 1 | ≤1k | Transparent: overdraw-capped by width/lifetime (§11.1) |
 | Swing arc (pooled) | 1 (2 peak) | ≤0.5k | Additive, short-lived |
 | Sparks/flash/ring (pooled, 15) | 1–3 | particle caps 15 §11 | Worst frame = ultimate + 6 enemies + 3 telegraphs |
-| **Shard system typical / peak** | **1 batched + 1 trail (fallback ≤13)** | **≤4k** | Of ≤120 design draw calls; CPU: 12 springs + ribbon rebuild, measure — target <0.2 ms `[Verify]` |
+| **Shard system typical / peak** | **typical 13 (12 shards + 1 trail); peak 18 (12 + 1 trail + 2 arc + 3 sparks/flash/ring)** | **≤4k** | Inside BOUNDARIES PB-D15 budget (pointer only); CPU: 12 springs + ribbon rebuild, measure — target <0.2 ms `[Verify]` |
 
 Quality scaling order `[Sourced, 15 §11]`: spark counts → trail points → arc residue → emissive/glow → render scale (52). Never: shard count, form silhouette, telegraphs, hit-flash. Low tier = same game, plainer.
 
@@ -420,7 +426,7 @@ Quality scaling order `[Sourced, 15 §11]`: spark counts → trail points → ar
 
 ## 15. Chapter 1 / vertical-slice scope
 
-How many forms/skills Ch1 contains is an open 49 decision; canon Ch1 story beats include Dawnbrand waking in Ch1 `[Canon, 49 §2]`. Staging order `[Proposal]` — each stage shippable-looking, no placeholder solid weapon at any stage (Q5):
+Ch1 player availability is **not** an open decision: Dual Blades + Dawnbrand (S1) in Ch1, Sword/Cinder Halo Ch2, Scythe/Umbral Lance Ch4, ultimate/Eclipse Requiem Ch8 `[Canon, 49 §2; 62]`. S2/S3 milestone source is DECIDED (studio LEDGER D12, BOUNDARIES approvals record), but the canon nodes/beats that grant S2/S3 are still unnamed and no Ch1 grant exists — S2/S3 stay locked throughout Ch1 in current data. The table below is therefore **production staging order** (vertical-slice/dev builds) `[Proposal]`, not Ch1 player availability — staging a form/skill never grants it early. Each stage shippable-looking, no placeholder solid weapon at any stage (Q5):
 
 | Stage | Build | Proves |
 |---|---|---|
@@ -428,7 +434,7 @@ How many forms/skills Ch1 contains is an open 49 decision; canon Ch1 story beats
 | VS-B | Dual Blades Ready/basic + Switch Sword↔Dual + dash tuck | Switch staging, assignment, cancel integration (25) |
 | VS-C | Scythe Ready/basic + S1 skills all forms | Third silhouette, gather grammar, telegraph coexistence |
 | VS-D | S2/S3 skills all forms + Sword ultimate (cost beat) | Full beat catalogue, ultimate staging, worst-case frame |
-| Ch1 final | All 3 forms, 3 skills + ultimate each, sanctuary/death/dialogue orbit states | Chapter-complete kit; remaining ultimates reuse §10.1 pattern |
+| Full-kit staging complete | All 3 forms, 3 skills + ultimate each staged, sanctuary/death/dialogue orbit states (player unlocks still follow canon chapters above) | Complete staged kit; remaining ultimates reuse §10.1 pattern |
 
 Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpler allocation, same job), then ultimate variant beats — never cut a form's basic silhouette, switch, or the count discipline. A form that exists only as a menu icon with no Ready staging is not "in" — say so in the digest instead of implying coverage.
 
@@ -438,7 +444,7 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 - Spawning/despawning/duplicating shards; echo crystals; crystal shapes inside waves/projectiles that inflate the count.
 - Per-shard nodes with own materials/lights/particles; per-shard hitboxes; shard collision blocking movement `[Sourced, 60 §7.3]`.
 - Assembly gating input, eating the 200 ms buffer, or dispersing to orbit between swings.
-- Colour-coding forms (elemental tints) or purple/red form identity — reserved palette `[Canon]`; form = silhouette + rhythm + audio.
+- Colour-coding forms (elemental tints) or purple/red/blue form identity — reserved palette `[Canon]` (blue is Elyra's back spine core (no chest core), not a form tint); form = silhouette + rhythm + audio.
 - Filled ground shapes for Elyra's areas; lingering white rings that read as sanctuary/telegraph; trails brighter than shard heads.
 - Sustained E3 emissive, bloom-dependent readability, translucent shards over telegraphs.
 - RNG choreography, mid-flight re-assignment, snap-to-start on interrupt, teleporting orbit slots on facing flip.
@@ -446,35 +452,38 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 - Quoting this file's `[Proposal]` numbers as proven, or owners' numbers from here instead of from 07/15/25/48/49.
 
 ## 17. QC gates — all NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/08; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-Independent QC decides final status; makers never self-QC `[Canon master ruling]`. Internal real-Blazium-renderer capture is mandatory for visual work; screenshots go to Neonyne only on ask. Until a gate runs with evidence in the ticket, its status is **NOT RUN** — not "basically done".
+Independent QC decides code/proof claims only; makers never self-QC code/proof, art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's — no independent art-QC gate (PB-D14) `[Canon master ruling]`. Internal real-Blazium-renderer capture is mandatory for visual work; screenshots go to Neonyne only on ask. Until a gate runs with evidence in the ticket, its status is **NOT RUN** — not "basically done".
 
 | Gate | Criterion | Status |
 |---|---|---|
 | SH1 Count | Freeze-frames (orbit, each Ready, mid-switch, each skill strike, each ultimate): reviewer counts 12 separate crystals; accounting assert =12 in debug run | NOT RUN |
-| SH2 Form identity | Greyscale phone-size captures, 8 facings × 3 forms at locked pitch: form named ≤1 s, Elyra findable, face/torso unoccluded | NOT RUN |
+| SH2 Form identity | Greyscale phone-size captures, 8 facings × Ch1 Dual form + Dawnbrand S1 (DEFERRED legs: Sword form Ch2, Scythe form Ch4 — §15/70-Q3) at locked pitch: form named ≤1 s, Elyra findable, face/torso unoccluded | NOT RUN |
 | SH3 Instant response | Frame-step: press→first shard motion ≤1 frame; contact on data timeline ±1 frame at 60 fps; switch first-hit uses new form startup | NOT RUN |
-| SH4 Telegraph coexistence | Worst frame (ultimate + 6 enemies + 3 telegraphs, night + rain): §12 occlusion/value rules hold; telegraph edge = damage edge (07/15 tests) | NOT RUN |
+| SH4 Telegraph coexistence | Worst frame (ultimate + 6 enemies + 3 telegraphs; DEFERRED leg: night + rain — 72 decision/fixed Ch1 day): §12 occlusion/value rules hold; telegraph edge = damage edge (07/15 tests) | NOT RUN |
 | SH5 Arc/hitbox agreement | Arc edge vs hitbox edge stand-tests per form/skill; whiff/hit presentation differ; no shard-touch damage outside active window | NOT RUN |
 | SH6 Ultimate cost read | Naive tester states cost + enhancement unprompted; cost beat distinct from hurt; 1 HP cast staging matches 48 paid/debt rule | NOT RUN |
 | SH7 Audio identity | Eyes-closed form naming from combo + switch chimes; muted-phone visual twins complete (25 F6) | NOT RUN |
-| SH8 Performance | Device (POCO X6 Pro current target, not min spec): shard system 1 batched draw + 1 trail (fallback ≤13) measured in capture, frame time holds in worst fight, no first-use hitch, 10-min thermal check (08 owns method) | NOT RUN |
+| SH8 Performance | Device (POCO X6 Pro current target, not min spec): shard system measured at budgeted 12 Sprite3D draws + 1 trail in capture, frame time holds in worst fight, no first-use hitch, 10-min thermal check (08 owns method) | NOT RUN |
 | SH9 Interrupt robustness | Scripted dash/hurt/switch/ultimate interrupts at every beat phase: no snap, no lost shard, no stale trail, buffer behaviour per 25 F4 | NOT RUN |
-| SH10 Context states | Village/dialogue/sanctuary/death/respawn/fast-travel orbit states: Elyra reads without shards where required; trail history cleared | NOT RUN |
+| SH10 Context states | Village/dialogue/sanctuary/death/respawn orbit states (DEFERRED leg: fast-travel — no Ch1 network, 95): Elyra reads without shards where required; trail history cleared | NOT RUN |
 
 ## 18. Open decisions
 
+> Namespace: local decisions in this file are **70-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
+
 | # | Decision | Owner / needed by |
 |---|---|---|
-| D1 | Ultimate cost-beat colour: RESOLVED dark-red (RED danger language); purple = corruption/scarf only | 15/25/30 |
-| D2 | Camera pitch: RESOLVED −35.264° locked | 50/01 |
-| D3 | Ch1 form/skill availability vs full kit (§15 stages assume full kit by Ch1 final) | 49/Lead B; before Ch1 scope lock |
-| D4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
-| D5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
-| D6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |
-| D7 | Trail implementation contest: batched ribbon (here) vs GPUParticles trails (15 recipe) | 15 + prototype measure; VS-A |
-| D8 | Skill working beats §9 vs final skill designs/names (07/49/writers) | Lead B; beats re-staged if jobs change |
-| D9 | Local vs global hitstop effect on shard springs | 25 Gate F3; before feel lock |
+| 70-Q1 | Ultimate cost-beat colour: RESOLVED dark-red (RED danger language); purple = corruption/scarf only | 15/25/30 |
+| 70-Q2 | Camera pitch: RESOLVED −35.264° locked | 50/01 |
+| 70-Q3 | RESOLVED: Ch1 = Dual + Dawnbrand only, full kit staged per §15 but unlocked by canon chapter; remaining open = which canon nodes/beats grant S2/S3 (LEDGER D12 source decided, nodes unnamed) | 49/progression; before S2/S3 data authoring |
+| 70-Q4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
+| 70-Q5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
+| 70-Q6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |
+| 70-Q7 | RESOLVED route: batched custom ribbon (here/15 §6.1); GPUParticles trails are unavailable on locked `gl_compatibility` (PB-D6, 15 §4) and are not a contest option — only ribbon cost/points remain to measure | 15 + prototype measure; VS-A |
+| 70-Q8 | Skill working beats §9 vs final skill designs/names (07/49/writers) | Lead B; beats re-staged if jobs change |
+| 70-Q9 | Local vs global hitstop effect on shard springs | 25 Gate F3; before feel lock |
 
 ## 19. Checklist (copy into the ticket)
 
@@ -493,4 +502,4 @@ Per release of this system: SH1–SH10 evidence or explicit NOT RUN list in the 
 
 ## 20. Sources (accessed 2026-12-27; URLs verbatim from search results)
 
-- Sources: 6 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 6 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

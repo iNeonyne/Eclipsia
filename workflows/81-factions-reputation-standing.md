@@ -1,8 +1,8 @@
 # 81 — Factions, Reputation & Standing (memory, not meters)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: FA1/FA5/FA6 NOT RUN, FA2–FA4 DEFERRED (2026-12-28); owner = 81 maker; unblock = §9 evidence.
 
 ## 0. Verdict
 
@@ -81,7 +81,9 @@ journal records the road not taken without punishment (65).
   (checkpoint, camp, authored ambush) and telegraphed (banner,
   warning bark, drawn weapons) before combat (07 fairness).
 - Faction NPCs who turn hostile use enemy roster entries (61) with
-  humanoid rigs; named characters never become generic combat fodder
+  humanoid 2D sprite sets (121 cast contract; cast medium is
+  detailed 2D sprites, not 3D rigs); named characters never
+  become generic combat fodder
   without a story beat (63). Killing faction members is a deed with
   witnesses and consequences, never a farming loop — respawn rules
   (20/61) exclude named/faction-placed actors.
@@ -94,7 +96,7 @@ journal records the road not taken without punishment (65).
 No reputation screen. Feedback channels: NPC barks/greetings change
 (47), journal "people" entries update in words (13), service NPCs
 say why stock/prices changed (82), map icons gain/lose welcome marks
-(46). If a player cannot tell standing changed, the deed scene was
+(46; shape + label, never colour alone — PB-D11, role 09). If a player cannot tell standing changed, the deed scene was
 under-written — fix the scene, don't add a meter.
 
 ## 7. Data & validation
@@ -111,19 +113,19 @@ Reputation bars/hearts · faction grind quests · both-sides farming ·
 attack-on-sight towns · standing-gated endings/power · decay timers ·
 secret deeds instantly known · named NPCs as respawning fodder.
 
-## 9. Gates (all NOT RUN)
+## 9. Gates (FA1/FA5/FA6 NOT RUN; FA2–FA4 DEFERRED)
+Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.
-- FA2 split-faction choice: ≥4/5 testers state who gains/loses standing; witness deed logged (66).
-- FA3 hostile state leaves main path; telegraph before combat.
-- FA4 capture shows all 3 feedback channels changed: bark + journal entry + service line.
+- FA2 (DEFERRED — no faction quests/standing UI in Ch1, §10; runs with first split-faction choice) split-faction choice: ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27) state who gains/loses standing; witness deed logged (66).
+- FA3 (DEFERRED with FA2 — no hostile faction state in Ch1) hostile state leaves main path; telegraph before combat.
+- FA4 (DEFERRED with FA2 — no standing change to capture in Ch.1) capture shows the 3 named feedback channels changed: bark + journal entry + service line (map welcome marks, §6, checked separately where a map surface exists).
 - FA5 Ch1 canon cap: church traces only, no faction management UI.
-- FA6 save/migration + identity-reveal state flip rehearsal (66).
+- FA6 save/migration rehearsal (66); identity-reveal state flip DEFERRED to Ch3 reveal (§10).
 
 ## 10. Worked Chapter 1 slice [Proposal]
 
-Church = traces only, exactly: 1 plain undyed banner (
-white/purple/red reserved by colour law), 1 Veywatch scout rumour,
+Church = traces only, exactly: 1 plain undyed banner (undyed cloth, no white/purple/red field; not town heraldry — that stays #14101C + small red cross, 30 §4.1; white/purple/red reserved by colour law), 1 Veywatch scout rumour,
 1 hardliner bark, 1 Selene letter seed. No standing UI, no faction
 quests. Deeds seeded: helped Briarford (town), witnessed at
 sanctuary (keepers), trader helped (merchants). Ch3 identity reveal

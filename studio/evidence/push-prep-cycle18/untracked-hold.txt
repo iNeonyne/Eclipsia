@@ -1,0 +1,2 @@
+tools/studio/tests/test_sprite_validator.py	overlaps-origin-differs-manual-3way-review
+workflows/126-art-agent-review-protocol.md	overlaps-origin-differs-manual-3way-review

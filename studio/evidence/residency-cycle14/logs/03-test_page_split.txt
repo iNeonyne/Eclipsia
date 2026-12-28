@@ -1,0 +1,19 @@
+$ python3 game/tools/tests/test_page_split.py
+test_cli_plan_split_verify_and_guard (__main__.PlanAll.test_cli_plan_split_verify_and_guard) ... ok
+test_plan_geometry_costs_and_aliases (__main__.PlanAll.test_plan_geometry_costs_and_aliases) ... ok
+test_refuses_shipped_assets_out (__main__.PlanAll.test_refuses_shipped_assets_out) ... ok
+test_split_is_deterministic (__main__.PlanAll.test_split_is_deterministic) ... ok
+test_split_verify_pixel_identity_and_tamper (__main__.PlanAll.test_split_verify_pixel_identity_and_tamper) ... ok
+test_attack_state_geometry (__main__.PlanErrors.test_attack_state_geometry) ... ok
+test_duplicate_source_cell_rejected (__main__.PlanErrors.test_duplicate_source_cell_rejected) ... ok
+test_missing_dir_rejected (__main__.PlanErrors.test_missing_dir_rejected) ... ok
+test_nine_frames_exceeds_dirhalf_width (__main__.PlanErrors.test_nine_frames_exceeds_dirhalf_width) ... ok
+test_nonuniform_frames_rejected (__main__.PlanErrors.test_nonuniform_frames_rejected) ... ok
+test_phase_untileable_rejected (__main__.PlanErrors.test_phase_untileable_rejected) ... ok
+test_unknown_state_rejected (__main__.PlanErrors.test_unknown_state_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 213.793s
+
+OK
+exit=0

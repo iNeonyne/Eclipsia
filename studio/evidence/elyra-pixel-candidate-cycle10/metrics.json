@@ -1,0 +1,62 @@
+{
+  "candidate": "elyra_idleA_candidate_256x384.png",
+  "status": "CANDIDATE ONLY - generated-source cleanup, not hand-authored final; user look verdict required",
+  "palette": "PLACEHOLDER ramps (fixed 44-colour ramp palette, palette-placeholder-ramps.txt) - palette choice pending, not final",
+  "cell": [
+    256,
+    384
+  ],
+  "bbox": [
+    10,
+    29,
+    244,
+    368
+  ],
+  "feet_baseline": 368,
+  "opaque_px": 24932,
+  "semi_transparent_px": 0,
+  "opaque_colours": 43,
+  "purple_pct_validator_def": 7.71,
+  "white_pct": 10.04,
+  "navy_px": 48,
+  "blue_px": 125,
+  "crimson_eye_px": 48,
+  "lock_change_2026_12_28": {
+    "blue": "ALLOWED - no-blue rule removed by user",
+    "chest_core": "small glowing BLUE core approved (supersedes no-chest-core); placeholder blue ramp, palette pending",
+    "blue_core_plus_glow_px": 134,
+    "dress_gold_px_before": 648,
+    "dress_gold_px_after": 209,
+    "ear_unit": "PENDING (disc/fin/none) - candidate shows source disc as placeholder only, NOT locked",
+    "validator_note": "sprite_validator.py still enforces superseded no-blue law; expect FAIL on blue core only until validator updated"
+  },
+  "layer_px": {
+    "body": 23481,
+    "halo": 340,
+    "crystals12": 1111
+  },
+  "crystal_components": 12,
+  "crystal_component_sizes": [
+    183,
+    136,
+    124,
+    102,
+    92,
+    83,
+    74,
+    69,
+    64,
+    63,
+    61,
+    60
+  ],
+  "source_crystals_found": 13,
+  "source_smallest_crystal_dropped_px": 670,
+  "unfaker": {
+    "detect_scale": 4,
+    "downscale_scale": 4.58,
+    "downscale_method": "dominant",
+    "quantize": "fixed placeholder ramp palette (44 colours, palette pending)"
+  },
+  "pixel_snapper": "BANNED - not used"
+}

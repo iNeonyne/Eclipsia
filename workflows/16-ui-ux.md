@@ -1,8 +1,8 @@
 # 16 — UI/UX Workflow: HUD, Touch, Dialogue, Journal & Menus
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 16 — UI/HUD system, touch controls, UI accessibility. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 16 — UI/HUD system, touch controls; accessibility owner role 09, 16 implements (PB-D11). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. Purpose and one-sentence charter
 
@@ -25,7 +25,7 @@ Success, stated as testable outcomes:
 3. Dialogue is read, not mashed: speaker is unmistakable, choices look
    different from narration, missed lines are recoverable in a log.
 4. The same scenes hold on a small notched Android phone in landscape,
-   a tall 20:9 phone and a tablet (mobile-only; no desktop window),
+   a tall 20:9 phone (mobile-only Android; tablet support undecided, 29 — not a Ch1 gate),
    with large-text and reduced-motion options on.
 5. Cropped of the world, a screenshot is still recognisably Eclipsia
    (purple-black/gold, shard geometry) and still passes contrast floors (§10).
@@ -88,8 +88,8 @@ Theme (§11); hard-coded hex values in scenes are review failures.
 | `text/parchment` | Primary text on purple-black | `#F2EAD8` | Warm white; main reading colour |
 | `text/muted` | Secondary text, captions | `#C9C2D4` | Must still meet 4.5:1 on its surface (S) |
 | `crystal/white` | Elyra/shard accents, ultimate ready | `#FFFFFF` + pale white edge | Reserved; do not spend on generic highlights |
-| `danger` | Incoming damage, destructive confirm | reserved red family | Used for nothing else; see combat telegraph language |
-| `success/heal` | Healing, quest complete | reserved green-teal family | Paired with icon/shape, never colour alone |
+| `danger` | Incoming damage, destructive confirm | reserved RED, hue locked (PB-D5/07) | Used for nothing else; accessibility varies shape/pattern/edge/contrast, never hue away from red |
+| `success/heal` | Healing, quest complete | reserved muted-green family (blue/navy allowed, PB-D4; green chosen for heal) | Paired with icon/shape, never colour alone |
 | `disabled` | Unavailable control | desaturated purple-black + muted text | Plus lock/ slash icon where meaning matters |
 
 Rules: gold is a **trim and signal** colour, not a fill for large areas
@@ -135,9 +135,9 @@ whether the element exists at all.
 
 | Tier | Meaning | Examples | Behaviour |
 |---|---|---|---|
-| **0 — survival** | Act in the next second or take damage / miss the window | HP band, dash readiness, ultimate ready, boss HP + phase, active telegraph-adjacent prompts, interact prompt in range | Always visible in combat; largest, highest contrast; fixed homes; redundant cues (shape + position + colour) |
-| **1 — decision** | Needed to choose the next action | Current form, 3 skill cooldowns, resource for skills, status effects on Elyra, enemy HP of current target | Visible in combat, may dim/fade out of combat (T); cooldown shown as sweep + seconds under 3 s |
-| **2 — orientation** | Checked occasionally | Objective tracker (one line), minimap/compass if adopted, currency on change, area name on entry | Small, top edge; appears on change, then settles or hides; tap/click expands |
+| **0 — survival** | Act in the next second or take damage / miss the window | HP band, dash readiness, ultimate ready (Ch8+ only — no Ch1 ultimate slot), boss HP + phase, active telegraph-adjacent prompts, interact prompt in range | Always visible in combat; largest, highest contrast; fixed homes; redundant cues (shape + position + colour) |
+| **1 — decision** | Needed to choose the next action | Current form, skill cooldowns (Ch1: Dawnbrand S1 only — S2/S3, form-switch and ultimate slots do not exist until their unlock chapters, 33/49/70), resource for skills, status effects on Elyra, enemy HP of current target | Visible in combat, may dim/fade out of combat (T); cooldown shown as sweep + seconds under 3 s |
+| **2 — orientation** | Checked occasionally | Objective tracker (one line), compass ticks (no live minimap in Ch1, 46), currency on change, area name on entry | Small, top edge; appears on change, then settles or hides; tap/click expands |
 | **3 — menu-only** | Never needed mid-fight | Full stats, journal text, codex, settings, inventory detail, map | Behind pause/menu; HUD must not duplicate it "just in case" |
 
 Cutting rule (S): list everything the player might want, then halve it.
@@ -171,8 +171,9 @@ to a menu, appears on change (pickup toast), or appears in context
   ultimate is one deliberate tap, with self-damage cost shown on the
   button tooltip/icon ring (canon: ultimate damages Elyra, never below
   1 HP — the HUD must make that cost legible before first use).
-- **Form indicator** sits with the skill cluster (form determines what
-  the skills are): three form glyphs, current one filled gold, others
+- **Form indicator** (from Ch2 form-switch unlock; absent in Ch1,
+  where Dual + Dawnbrand is the whole kit) sits with the skill
+  cluster: owned form glyphs, current one filled gold, others
   muted; switching animates shard geometry, not a generic flash.
 - **Boss bar top-centre**, only during boss encounters: name, segmented
   HP with phase ticks at 66%/33% (L, combat), break/phase callout.
@@ -207,7 +208,7 @@ must still not break if the OS rotates them.
 ### 5.1 Targets and spacing (S floors, T above the floor)
 
 - Minimum touch target **48×48 dp** on Android (S, Material/Google
-  guidance), 44×44 pt Apple equivalent; spacing **≥8 dp** between
+  guidance); spacing **≥8 dp** between
   targets (S). These are floors, not targets: primary combat buttons
   start at **64–80 dp** visual with hit area ≥ visual (T), dash and
   ultimate ≥56 dp (T), menu rows ≥48 dp tall (S/T).
@@ -235,8 +236,10 @@ must still not break if the OS rotates them.
 
 ### 5.3 Action cluster and gestures
 
-- Buttons: attack (largest), skill 1–3, dash, ultimate, interact
-  (contextual, appears in range, same home every time), form switch.
+- Buttons (Ch1): attack (largest), Dawnbrand S1, dash, interact
+  (contextual, appears in range, same home every time). Skill 2/3,
+  form switch (Ch2+) and ultimate (Ch8) buttons appear only at
+  their unlocks — no greyed/locked slots in Ch1 (33 §5/§7).
   That is already a lot: anything else (potion, map, journal) goes to
   top-edge icons or pause, not the cluster.
 - Every button shows state on the button itself: cooldown sweep +
@@ -324,7 +327,7 @@ clear on viewing, not on opening the journal.
 
 ### 7.3 Map and fast travel
 
-Region map with sanctuary nodes (free sanctuary-to-sanctuary travel, L),
+Region map with sanctuary nodes (free sanctuary-to-sanctuary travel from the second sanctuary, Ch2 — Ch1 has exactly 1, the battlefield sanctuary, 95/46, so no live travel pair or travel button in Ch1),
 current position arrow, tracked objective marker, undiscovered areas
 fogged but silhouetted. Fast travel = select sanctuary → confirm card
 (name, region, danger note) → travel. Marker shapes differ by type
@@ -374,7 +377,7 @@ unlocks and next chapter hook in one screen.
   apart, redraw one.
 - **Meaning test:** a new player guesses the verb correctly, or the icon
   ships with a text label until it is learned (tutorial, tooltip on
-  long-press/hover). Abstract icons (settings gear, journal book) follow
+  long-press). Abstract icons (settings gear, journal book) follow
   platform conventions; invented glyphs are reserved for shard forms,
   where the fiction teaches them.
 - **States per icon:** normal, pressed, disabled, locked, ready-glint,
@@ -397,7 +400,7 @@ unlocks and next chapter hook in one screen.
 - **Licence first:** only fonts with a licence permitting commercial
   game embedding, recorded in the credits/licence file before use.
   Subset where legal, keep fallback fonts for missing glyphs (accents,
-  punctuation, later localisation scripts).
+  punctuation). Localisation is excluded (BOUNDARIES rule 6) — do not subset/plan for later scripts.
 - **Scale at 1920×1080 design resolution (T, verify on device):**
 
 | Role | Size (px) | Weight | Notes |
@@ -410,9 +413,8 @@ unlocks and next chapter hook in one screen.
 | Captions, tooltips | 20–22 | sans regular | Floor, not a suggestion |
 | Damage numbers | 24–36 | sans bold, outlined | Crit larger + distinct shape |
 
-  Absolute floor: smallest meaningful text ≥12 px at 1280×800 equivalent
-  (S, Steam Deck guidance: 9 px minimum, 12 px safer) and ≥11 pt
-  equivalent on phone (S, Apple floor). If a label needs to be smaller,
+  Absolute floor: smallest meaningful text ≥12 px at 1280×800
+  equivalent on the smallest supported Android phone. If a label needs to be smaller,
   the label is cut or the layout changes.
 - **Numerals** are tabular (fixed width) wherever they count down or
   stack: cooldowns, HP, currency. Jittering numbers read as bugs.
@@ -448,21 +450,24 @@ differs from success in shape/motion as well as colour/sound.
 | Touch targets | ≥48×48 dp, ≥8 dp spacing (S); combat primaries larger (§5) |
 | Text | Scalable (§9), readable default, no text baked into images, captions for audio cues |
 | Motion/flash | Reduced-motion option; nothing flashes >3 times/second (S); screen shake and hit-flash adjustable/off |
-| Input | Remappable keys/buttons, left-handed mirror, control size/opacity, gesture alternatives, hold-vs-toggle options where holds exist, adjustable hold duration |
+| Input | Remappable touch controls, left-handed mirror, control size/opacity, gesture alternatives, hold-vs-toggle options where holds exist, adjustable hold duration |
 | Cognitive | One objective tracked at a time, journal recap, dialogue log, pause anywhere safe, difficulty/assist options owned with Game Design but surfaced in Settings, not hidden |
 | Hearing | Visual equivalents for audio cues (telegraphs, ready glints, captions); mono/ volume sliders per bus |
 
 Colour-blind modes (deuteranopia/protanopia/tritanopia palettes for
-danger/heal/rarity) are a planned enhancement (T); the floor above —
+heal/rarity — never danger/telegraphs, whose RED hue is locked,
+PB-D5/07; those vary shape/pattern/edge/contrast only) are a
+planned enhancement (T); the floor above —
 never colour alone — is what ships first and makes modes a refinement
 rather than a rescue.
 
 ### 10.3 Onboarding as UX
 
 Teach one verb, let the player use it, then teach the next: move →
-interact → attack → dash → form/skill → ultimate, each prompted in
+interact → attack → dash → Dawnbrand S1 (Ch1 kit complete;
+form-switch Ch2, ultimate Ch8, 33), each prompted in
 context at the moment of first need, dismissible by doing the action.
-Prompts show the current input device's glyph. A controls screen exists
+Prompts show the touch glyph (mobile-only Android, PB-D12; no keyboard/gamepad glyphs). A controls screen exists
 for reference but is never the tutorial. First-session test: a fresh
 player reaches the first sanctuary without external help (§12).
 
@@ -487,9 +492,9 @@ player reaches the first sanctuary without external help (§12).
 |---|---|---|
 | 16:9 phone landscape | 2400×1080 class | Baseline |
 | Tall phones 19.5:9–21:9 | 2400×1080 class | HUD drift to edges, joystick too far from skill cluster |
-| 4:3 / tablet | 2048×1536 class | Panels too wide, line length too long — cap panel width |
-| Ultrawide phone 21:9 | 2520×1080 class | Objective/minimap stranded; cap HUD spread, centre panels |
-| Small window | 1280×800 | Text floor (§9), target floor (§5) |
+| 4:3 / tablet (DEFERRED — support undecided, 29; not a Ch1 gate) | 2048×1536 class | Panels too wide, line length too long — cap panel width |
+| Tall phone 21:9 | 2520×1080 class | Objective/minimap stranded; cap HUD spread, centre panels |
+| Small Android phone | 1280×800 class | Text floor (§9), target floor (§5) |
 | Notched / cutout | punch-hole landscape | Controls under camera — safe area (§11.3) |
 
 Anchor **groups**, not single widgets (S): HP group to bottom-left,
@@ -499,7 +504,7 @@ arrange children; a container child does not keep manual position.
 
 ### 11.3 Safe area
 
-Query `DisplayServer.get_display_safe_area()` (Android/iOS; returns the
+Query `DisplayServer.get_display_safe_area()` (Android; returns the
 unobscured rect where interactive controls should render, S) and
 `get_display_cutouts()` on Android, and inset the HUD root accordingly.
 Re-query on resize/rotation.
@@ -550,19 +555,20 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
   Closing a menu returns focus to the control that opened it.
 - Input: actions in the Input Map (`ui_accept`, `dash`, `skill_1`…),
   prompts read the bound events; touch buttons emit the same actions
-  as keys so gameplay code has one path. `mouse_filter` set deliberately:
+  as the same actions so gameplay code has one path. `mouse_filter` set deliberately:
   decorative controls ignore, panels stop, HUD chips that must not eat
   world taps pass through.
 - Data flow: HUD reads game state via signals/autoload state, never by
   polling every frame where a signal exists; cooldown sweeps update in
   `_process` only while cooling down. No string formatting allocations
   per frame for static labels.
-- Strings live in tables/keys (localisation excluded for Eclipsia); layout is tested with longest plausible strings +40% expansion so text never clips.
+- Strings live in tables/keys (localisation excluded for Eclipsia); layout is tested with the longest plausible shipped strings so text never clips (no localisation-expansion planning — localisation excluded, BOUNDARIES rule 6).
 
 
 ## 12. Workflow steps and QC checklist
+> Gate status 2026-12-28: NOT RUN until run; owner: 16 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-> Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+> Gate owner: 16 (UI/HUD system, touch controls; accessibility owner role 09, PB-D11). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 ### 12.1 Steps per screen/element
 
@@ -585,8 +591,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
    with measured values and the date/device they came from.
 
 ### 12.2 QC checklist (all must pass or be explicitly waived with reason)
-
-> Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+(Gate status/owner: §12 header above — NOT RUN 2026-12-28.)
 
 **Layout & scaling**
 - [ ] Passes every §11.2 case: no overlap, no clipping, centre clear,
@@ -595,7 +600,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
       nothing interactive under camera/gesture bar.
 - [ ] UI scale 0.75 / 1.0 / 1.5 and text size 85% / 100% / 130%:
       no clipped text, no targets below floor.
-- [ ] Longest strings (+40% expansion) fit; numbers tabular.
+- [ ] Longest shipped strings fit; numbers tabular.
 
 **Touch & input**
 - [ ] All targets ≥48 dp, spacing ≥8 dp; primaries per §5.1; hit area
@@ -623,7 +628,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
 - [ ] Empty, locked, error, and first-time states designed and shown.
 - [ ] Pause semantics correct (timers/cooldowns/telegraphs frozen);
       combat starting under an open panel behaves as contracted.
-- [ ] Every string is a translation key; no text baked into images;
+- [ ] Every string is a string-table key; no text baked into images;
       font/icon licences recorded.
 - [ ] Toasts/banners queue correctly, max visible respected, never
       cover the skill cluster or dialogue choices.
@@ -659,10 +664,9 @@ backgrounds) before cutting target size, contrast or text size.
 
 ## 14. Risks and open decisions
 
-- **Minimap vs compass vs neither:** Tier-2 orientation can be served by
-  objective marker + compass strip more cheaply than a live minimap;
-  decide with Level Design before building either. A bad minimap is
-  worse than none.
+- **Minimap:** no live minimap in Ch1 (46: objective chip + compass
+  ticks + full map). Any later minimap is a 46-led decision, not a
+  16 open option. A bad minimap is worse than none.
 - **Tap-to-move as alternative movement:** accessibility win, combat
   risk; prototype behind a setting, measure mis-taps.
 - **Portrait support:** menus must survive rotation; gameplay portrait
@@ -699,7 +703,7 @@ a sourced floor was adopted.
   Guidelines, WCAG 2.2, Apple/Android floors):
   https://satyajiit.dev/writing/accessible-mobile-games/
 - Google Playables design best practices (contrast, 48 dp targets,
-  button states, keyboard support):
+  button states, touch support):
   https://developers.google.com/youtube/gaming/playables/certification/best_practices_design
 - Godot themes, StyleBox, fonts, responsive scaling (theme cascade,
   type variations, MSDF, RichTextLabel BBCode):

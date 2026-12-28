@@ -1,24 +1,20 @@
 # 18 — BALANCE DESIGNER Role — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: Ch1 legs NOT RUN; full-kit/ultimate/post-launch legs DEFERRED (2026-12-28); owner = this role; unblock = §7 evidence.
 
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
-> Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
-> Authorities: Neonyne's latest explicit direction and canon/story truth win
-> on any conflict with this file. This role authorises no publish, send,
-> spend, signup, or MCP/network service — those remain Neonyne gates.
->
-> **Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
-> add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,
-> with a dotted line to **Lead E — Performance / Release / QA / Docs** for
-> independent QC, golden tests, and telemetry integrity. Coordinator
-> arbitrates cross-lead conflicts. See `../../studio/01-ORG-AND-LEADS.md`.
-> **Topic playbook:** `../48-game-balance.md` (whole-game coherence).
-> Topic workflows: `07` combat, `17` enemy AI, `18` boss, `19` economy/
-> progression, `23` analytics, `25` combat feel, `27` QA/playtest,
-> `34` difficulty.
+Publish/spend/signup, or MCP/network service — Neonyne gates (locks/precedence: header + BOUNDARIES).
+
+**Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
+add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,
+with a dotted line to **Lead E — Performance / Release / QA / Docs** for
+independent QC, golden tests, and telemetry integrity. Coordinator
+arbitrates cross-lead conflicts. See `../../studio/01-ORG-AND-LEADS.md`.
+**Topic playbook:** `../48-game-balance.md` (whole-game coherence).
+Topic workflows: `07` combat, `17` enemy AI, `18` boss, `19` economy/
+progression, `23` analytics, `25` combat feel, `27` QA/playtest,
+`34` difficulty.
 
 ---
 
@@ -55,7 +51,7 @@ through patches. Balancers model progression/economy in spreadsheets,
 simulate changes before shipping, hunt dominant exploits, document
 formulas, partner analytics/QA, and work cross-functionally inside
 design — not QA alone, not analytics alone, not monetisation. (Studio
-job specs §11: Larian, CD Projekt RED, Techland, MobilityWare,
+job specs, §11 below: Larian, CD Projekt RED, Techland, MobilityWare,
 CoolGames, Fun Crafters.)
 
 ## 2. Responsibilities
@@ -112,12 +108,15 @@ CoolGames, Fun Crafters.)
   teams: band/budget/reward placement, unlock cadence, numbers UI must
   display truthfully.
 - **Canon, identity, or locked facts.** Telegraph ≥0.45 s, ≤6 enemies,
-  ≤3 telegraphs, boss phases 66/33, ultimate 1 HP floor, cap 50, no
-  gear, sanctuary respawn, 200 ms buffer are **inputs**. Changing one is
+  attack-token pool 1 Ch1 / 2 standard / 3 late (07/17; ≤3
+  telegraphs is the separate ceiling, never the Ch1 pool), boss
+  phases 66/33, ultimate 1 HP floor (Ch8), cap 50, no
+  gear, sanctuary respawn, locked buffer (PB-D8) are **inputs**. Changing one is
   a coordinator/Neonyne decision; this role prepares options with
   simulated consequences.
-- **Excluded research:** monetization, localization (accessibility IN scope — owner role 09; balance supplies numbers it needs)
-  programme, marketing (Neonyne, 2026-12-27). Balance work never smuggles
+- **Excluded research:** monetization, localization, marketing
+  (Neonyne, 2026-12-27). Accessibility is IN scope — owner role 09;
+  balance supplies the numbers it needs. Balance work never smuggles
   them back in — no paid power, no difficulty-for-revenue tuning.
 - **Self-QC.** The agent that changed a number never approves its own
   golden-test update or gate verdict. Lead E checks.
@@ -192,7 +191,7 @@ security review + explicit Neonyne go.
   all completable without mandatory grind, sane boss phase-reach
   distribution, no dominant form/loop, Chapter 1 anchors recorded as
   regression set for later chapters.
-- **Post-launch:** batched balance patches with chapter/content releases,
+- **Post-launch (DEFERRED):** batched balance patches with chapter/content releases,
   telemetry + guardrails; hotfix only for exploits/soft-locks; free
   respec/refund when a patch nerfs a form/skill (48 §12).
 
@@ -219,7 +218,8 @@ security review + explicit Neonyne go.
 ### Standing audits (every cycle, checklist form)
 
 - [ ] Dominance matrix: no form/skill wins DPS + safety + cost +
-      reward/min across archetypes; zero chaff among 12 combat options
+      reward/min across archetypes; zero chaff among *owned* options
+      (Ch1: Dual + Dawnbrand only, 49/70; 12-option full-kit leg DEFERRED)
 - [ ] Degenerate loops: sanctuary farm, ultimate-at-1HP, kite/turtle,
       converter arbitrage, difficulty-switch farming, dead content
 - [ ] Curves: difficulty÷power sawtooth per chapter; reward/min vs
@@ -244,7 +244,7 @@ coordinator with simulated options.
 | Form/skill/ultimate numbers, TTK matrix | R | A | I | C (UI truth) | QC | I |
 | Encounter budget & reward placement | R/C | C | A (placement) | I | QC | I |
 | Crystal/coin sources-sinks audit, respec/catch-up | R | A | C | C | QC | I |
-| Difficulty preset/assist values | R | A | I | R (UI copy) | QC | C (A only via escalation if a lock is affected — then Lead B becomes C) |
+| Difficulty preset/assist values | R | A | I | R (UI copy) | QC | C (escalation to coordinator if a lock is affected; A stays Lead B unless coordinator reassigns in writing) |
 | Telemetry event spec & funnel report | R | C | I | I | A (integrity/privacy) | I |
 | Canonical tables, validation, golden tests | R | C | I | I | A (gate) | I |
 | Balance patch notes / version bump | R | A | I | C | QC | I (publish itself is Neonyne's gate, separate item) |
@@ -253,10 +253,13 @@ coordinator with simulated options.
 R = Responsible (does), A = Accountable (owns verdict), C = Consulted,
 I = Informed. Exactly one A per item.
 
-**QC gates** (detail playbook 48 §14): **B1** option viability ·
+**QC gates** (detail playbook 48 §14; status 2026-12-28: Ch1 legs
+NOT RUN, owner role 18, checker Lead E, unblock = 48 §14 evidence;
+cite qualified `48 B1`): **B1** option viability (Ch1 owned kit) ·
 **B2** encounter coherence · **B3** progression/economy coherence ·
-**B4** ultimate risk/reward · **B5** data governance · **B6** tuning
-change · **B7** chapter acceptance. Verdicts PASS / FAIL / NOT RUN /
+**B4** ultimate risk/reward (**DEFERRED** — ultimate is Ch8; no Ch1
+leg) · **B5** data governance · **B6** tuning change · **B7**
+chapter acceptance (later-chapter legs DEFERRED). Verdicts PASS / FAIL / NOT RUN /
 BLOCKED only, with build/device/preset/band/n evidence.
 
 - **PASS:** bands hold simultaneously in table + sim + device playtest;
@@ -294,14 +297,20 @@ BLOCKED only, with build/device/preset/band/n evidence.
 ## 9. Eclipsia specifics
 
 - Locked inputs **[L]** (never tuned away by this role): 3 shard forms
-  (Dual Blades/Sword/Scythe) visibly assembled from shards, 3 skills +
-  ultimate per form, ultimate self-damage with 1 HP floor, dash, soft
-  auto-aim, telegraph ≥0.45 s, ≤6 enemies / ≤3 telegraphs, boss phases
-  66%/33%, sanctuary respawn + free fast travel, 200 ms input buffer, no
+  (Dual Blades/Sword/Scythe) visibly assembled from shards at full
+  kit — **Ch1 player kit = Dual + Dawnbrand (S1) only** (Sword Ch2,
+  Scythe Ch4, ultimate Ch8; 49/70), 3 skills + ultimate per form at
+  full kit, ultimate self-damage with 1 HP floor, dash, soft
+  auto-aim, telegraph ≥0.45 s, ≤6 enemies, attack-token pool
+  1 Ch1 / 2 / 3 late (≤3 telegraphs = separate ceiling), boss phases
+  66%/33%, sanctuary respawn (exactly 1 Ch1 sanctuary, no Ch1
+  fast-travel network, 95/105; later travel origin rule undecided,
+  46-Q1), locked input buffer (PB-D8), no
   gear, level cap 50, regional bands, ordered main quest in open world,
   no hidden DDA (`34`).
-- Highest-risk coherence points to audit first: ultimate-at-1HP free
-  cost; nine-skill dump if cooldowns are independent; weakness/resistance
+- Highest-risk coherence points to audit first (full-kit legs
+  DEFERRED past Ch1): ultimate-at-1HP free cost; nine-skill dump if
+  cooldowns are independent; weakness/resistance
   1.35/0.65 stacking (2.08× swing); sanctuary farm loops; form dominance
   under soft auto-aim + touch (AoE/homing bias, low-FPS penalty on fast
   forms); main-quest band arrival for rusher vs farmer.

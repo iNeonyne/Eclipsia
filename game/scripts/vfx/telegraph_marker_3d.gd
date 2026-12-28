@@ -2,8 +2,10 @@ class_name TelegraphMarker3D
 extends Node3D
 ## Pooled ground telegraph (Playbook 15 §2): flat MESH marker (chosen over
 ## Decal projector — cheaper/predictable on mobile, exact damage edge).
-## Purple translucent fill = exact area, bright rim = boundary, fill scale
-## = timer (progress 0..1). Player-aim variant is white-gold, never purple
+## Red translucent fill = exact area, bright rim = boundary, fill scale
+## = timer (progress 0..1). D5/15 s2: telegraphs are RED, never purple
+## fill (purple = corruption on the enemy body, never the marker).
+## Player-aim variant is white-gold, never purple
 ## (§2.3). Windup floor 0.45 s / ≤3 simultaneous are gameplay caps owned
 ## by combat; this marker only renders what it is told. No dynamic light.
 
@@ -11,10 +13,13 @@ signal finished(marker: TelegraphMarker3D)
 
 enum Shape { CIRCLE, CONE, LINE, RING }
 
-const COL_FILL := Color(0.45, 0.15, 0.85, 0.38) ## corruption purple
-const COL_EDGE := Color(0.92, 0.85, 1.0, 0.95) ## near-white violet rim
+const COL_FILL := Color(0.85, 0.10, 0.20, 0.38) ## D5 danger red (combat_vfx COL_DANGER_FILL)
+const COL_EDGE := Color(1.0, 0.30, 0.32, 0.95) ## bright danger-red rim (COL_DANGER_RIM)
+const COL_SIGNATURE_FILL := Color(0.62, 0.04, 0.28, 0.45) ## Q-9: deep magenta-red, darker than danger fill
+const COL_SIGNATURE_EDGE := Color(1.0, 1.0, 1.0, 0.98) ## Q-9: white rim; grayscale-distinct from red rim
 const COL_PLAYER_FILL := Color(1.0, 0.88, 0.55, 0.30)
 const COL_PLAYER_EDGE := Color(1.0, 0.95, 0.80, 0.95)
+const EnvFit := preload("res://scripts/hd2d/env_fit.gd")
 const SEGMENTS := 40
 const GROUND_LIFT := 0.03
 
@@ -25,6 +30,7 @@ var angle_deg := 70.0 ## cone arc
 var inner_ratio := 0.55 ## ring safe centre
 var progress := 0.0
 var player_owned := false
+var signature := false ## Q-9 Signature presentation
 
 var _fill: MeshInstance3D
 var _edge: MeshInstance3D
@@ -35,8 +41,11 @@ var _flash_left := 0.0
 
 
 func _init() -> void:
-	_fill_mat = _flat_mat(COL_FILL, 1)
-	_edge_mat = _flat_mat(COL_EDGE, 2)
+	# CAST8-06: same band as Combat3DTelegraphDecal (main path
+	# uses this marker): fill at PRIORITY_TELEGRAPH (-5), rim +1
+	# (-4) — after blob (-10) per 121 s6, under cast bodies (0).
+	_fill_mat = _flat_mat(COL_FILL, EnvFit.PRIORITY_TELEGRAPH)
+	_edge_mat = _flat_mat(COL_EDGE, EnvFit.PRIORITY_TELEGRAPH + 1)
 	_fill = _flat_instance(_fill_mat)
 	_edge = _flat_instance(_edge_mat)
 	add_child(_fill)
@@ -50,6 +59,7 @@ static func _flat_mat(color: Color, priority: int) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.albedo_color = color
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.no_depth_test = false # depth-test vs terrain (121 §6)
 	m.render_priority = priority ## material property in 3D
 	return m
 
@@ -66,15 +76,18 @@ func _flat_instance(mat: Material) -> MeshInstance3D:
 ## node (rotation.y) to aim. Radius is the exact damage radius.
 func configure(p_shape: Shape, p_radius: float, p_width: float = 1.0,
 		p_angle_deg: float = 70.0, p_inner_ratio: float = 0.55,
-		p_player_owned: bool = false) -> void:
+		p_player_owned: bool = false, p_signature: bool = false) -> void:
 	shape = p_shape
 	radius = maxf(p_radius, 0.05)
 	width = maxf(p_width, 0.05)
 	angle_deg = clampf(p_angle_deg, 5.0, 360.0)
 	inner_ratio = clampf(p_inner_ratio, 0.0, 0.95)
 	player_owned = p_player_owned
-	_fill_mat.albedo_color = COL_PLAYER_FILL if player_owned else COL_FILL
-	_edge_mat.albedo_color = COL_PLAYER_EDGE if player_owned else COL_EDGE
+	signature = p_signature
+	_fill_mat.albedo_color = COL_SIGNATURE_FILL if signature \
+			else (COL_PLAYER_FILL if player_owned else COL_FILL)
+	_edge_mat.albedo_color = COL_SIGNATURE_EDGE if signature \
+			else (COL_PLAYER_EDGE if player_owned else COL_EDGE)
 	_edge.mesh = _build_mesh(true)
 	_fill.mesh = _build_mesh(false)
 	_active = true
@@ -135,6 +148,7 @@ func _process(delta: float) -> void:
 
 
 func reset() -> void:
+	signature = false
 	_active = false
 	_flash_left = 0.0
 	progress = 0.0

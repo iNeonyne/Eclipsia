@@ -1,0 +1,27 @@
+REFUSED: --apply would adopt shipped assets; that needs Neonyne's explicit go + loader rewire + import generation. This tool is dry-run only.
+REFUSED: --json-out inside game/assets
+PASS test_apply_refused
+PASS test_dup_waste_and_scope
+PASS test_excludes_cover_intended_never_dest
+PASS manifest_prefix_matches_dest res://assets/characters/split/
+PASS proposed_import_lossless_mips_off {"compress/mode": 0, "mipmaps/generate": false, "note": "lossless, mips off; .import sidecars are an adoption step, not generated here"}
+PASS split_copies_hash_match_manifest 172 files (112 png + 60 tres) bad=[]
+PASS tres_ext_refs_point_at_dest_prefix bad=[]
+PASS dest_no_collision_with_shipped_assets collisions=[] (dest dir exists=False)
+PASS sources_unchanged_since_cycle14_split 36 source pages stale=[]
+PASS import_sidecars_owed_one_per_png 112 sidecars, mode=0 mips=false, uid/ctex engine-generated at import (not fabricated)
+PASS excludes_cover_all_superseded 50 superseded files (36 png + 14 tres) uncovered=[]
+PASS excludes_never_match_split_dest hits=[]
+PASS idle8dir_duplicates_already_excluded 22 idle8dir png/tres already in exclude_filter
+PASS crystal_shard_2d_not_excluded per-crystal live page keeps shipping
+PASS cast_and_elyra_body_registerable_today by_family={('boss-phases', False): 2, ('cast', True): 34, ('elyra-body', True): 12, ('elyra-shards', False): 12}
+PASS boss_phase_and_shards_unregisterable_flagged 14 gids need planner rows or exclusion decision: ['boss-phase:corrupted_remnant_boss:p2', 'boss-phase:corrupted_remnant_boss:p3', 'elyra-shards:attack_dual', 'elyra-shards:attack_scythe']...
+PASS adapter_flag_still_default_off flag flip is a later, gated step -- not done here
+{"checks_passed": 14, "checks_total": 14}
+PASS test_json_out_inside_assets_refused
+PASS test_placement_counts_and_dedupe
+PASS test_planner_gid_mirror
+PASS test_projection_arithmetic_synthetic
+PASS test_registration_classification
+PASS test_superseded_set
+9/9 PASS

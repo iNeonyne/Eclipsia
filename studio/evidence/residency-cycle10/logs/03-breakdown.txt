@@ -1,0 +1,60 @@
+== SHIPPED: 570 tex 934.78 MiB RGBA ==
+   516.00 MiB    12 tex  cast_ch1 (wired cast/enemy/boss)
+   141.01 MiB    13 tex  elyra_ch1/shards (baked)
+   141.00 MiB    12 tex  elyra_ch1/atlas (body)
+    78.75 MiB   204 tex  npc_detailed_ch1
+    22.75 MiB    78 tex  models/registry (streamed)
+    20.83 MiB   214 tex  ui
+    11.88 MiB    28 tex  models/other
+     2.50 MiB     8 tex  other (assets/world)
+     0.06 MiB     1 tex  characters/other
+== ALWAYS (pre family-dedup): 450 tex 907.60 MiB RGBA ==
+   516.00 MiB    12 tex  cast_ch1 (wired cast/enemy/boss)
+   141.01 MiB    13 tex  elyra_ch1/shards (baked)
+   141.00 MiB    12 tex  elyra_ch1/atlas (body)
+    78.75 MiB   204 tex  npc_detailed_ch1
+    18.40 MiB   174 tex  ui
+     9.88 MiB    26 tex  models/other
+     2.50 MiB     8 tex  other (assets/world)
+     0.06 MiB     1 tex  characters/other
+== OVERSIZE >2048 shipped: 36 pages 798.00 MiB ==
+   516.00 MiB    12 pages  cast_ch1 (wired cast/enemy/boss)
+   141.00 MiB    12 pages  elyra_ch1/atlas (body)
+   141.00 MiB    12 pages  elyra_ch1/shards (baked)
+oversize list:
+    72.00 4096x4608 assets/characters/cast_ch1/banner_warden_core8dir_atlas.png
+    72.00 4096x4608 assets/characters/cast_ch1/grave_mite_core8dir_atlas.png
+    72.00 4096x4608 assets/characters/cast_ch1/husk_runner_core8dir_atlas.png
+    72.00 4096x4608 assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/alba_cast8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/battlefield_brute_core8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/corrupted_remnant_boss_core8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/maren_cast8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/nia_cast8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/pool_acolyte_core8dir_atlas.png
+    30.00 2048x3840 assets/characters/cast_ch1/standard_remnant_core8dir_atlas.png
+    18.00 2048x2304 assets/characters/cast_ch1/corrupted_remnant_boss_phases_atlas.png
+    18.00 1536x3072 assets/characters/elyra_ch1/atlas/elyra_ultimate_body.png
+    18.00 1536x3072 assets/characters/elyra_ch1/shards/elyra_ultimate_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_attack_scythe_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_attack_sword_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_death_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_idle_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_run_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_talk_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/atlas/elyra_walk_body.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_attack_dual_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_attack_scythe_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_attack_sword_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_death_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_idle_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_run_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_talk_shards.png
+    12.00 1024x3072 assets/characters/elyra_ch1/shards/elyra_walk_shards.png
+     9.00 768x3072 assets/characters/elyra_ch1/atlas/elyra_dash_body.png
+     9.00 768x3072 assets/characters/elyra_ch1/atlas/elyra_hurt_body.png
+     9.00 768x3072 assets/characters/elyra_ch1/atlas/elyra_kneel_body.png
+     9.00 768x3072 assets/characters/elyra_ch1/shards/elyra_dash_shards.png
+     9.00 768x3072 assets/characters/elyra_ch1/shards/elyra_hurt_shards.png
+     9.00 768x3072 assets/characters/elyra_ch1/shards/elyra_kneel_shards.png

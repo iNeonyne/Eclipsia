@@ -1,0 +1,275 @@
+{
+ "pool_acolyte": {
+  "attack": {
+   "files": 56,
+   "opaque_pct": [
+    20.73,
+    37.92
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 17,
+   "bbox_y0_min": 48,
+   "bbox_x1_max": 249,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    119.3,
+    137.7
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "hurt": {
+   "files": 16,
+   "opaque_pct": [
+    20.38,
+    34.92
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 13,
+   "bbox_y0_min": 67,
+   "bbox_x1_max": 235,
+   "bbox_bottom": [
+    368,
+    368
+   ],
+   "feet_cx": [
+    124.1,
+    131.4
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "death": {
+   "files": 40,
+   "opaque_pct": [
+    8.56,
+    33.56
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 18,
+   "bbox_y0_min": 76,
+   "bbox_x1_max": 238,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    126.4,
+    129.6
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  }
+ },
+ "standard_remnant": {
+  "attack": {
+   "files": 56,
+   "opaque_pct": [
+    18.56,
+    33.63
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 19,
+   "bbox_y0_min": 34,
+   "bbox_x1_max": 246,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    115.8,
+    140.3
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "hurt": {
+   "files": 16,
+   "opaque_pct": [
+    18.0,
+    31.26
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 17,
+   "bbox_y0_min": 46,
+   "bbox_x1_max": 231,
+   "bbox_bottom": [
+    368,
+    368
+   ],
+   "feet_cx": [
+    124.9,
+    131.1
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "death": {
+   "files": 40,
+   "opaque_pct": [
+    7.84,
+    30.05
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 20,
+   "bbox_y0_min": 56,
+   "bbox_x1_max": 235,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    124.4,
+    132.2
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  }
+ },
+ "battlefield_brute": {
+  "attack": {
+   "files": 56,
+   "opaque_pct": [
+    19.86,
+    35.8
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 9,
+   "bbox_y0_min": 61,
+   "bbox_x1_max": 251,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    122.2,
+    134.2
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "hurt": {
+   "files": 16,
+   "opaque_pct": [
+    19.4,
+    33.43
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 7,
+   "bbox_y0_min": 80,
+   "bbox_x1_max": 240,
+   "bbox_bottom": [
+    368,
+    368
+   ],
+   "feet_cx": [
+    122.5,
+    132.9
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  },
+  "death": {
+   "files": 40,
+   "opaque_pct": [
+    11.74,
+    32.11
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 8,
+   "bbox_y0_min": 89,
+   "bbox_x1_max": 247,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    123.2,
+    131.8
+   ],
+   "file_fails": [],
+   "warn_count": 0,
+   "warn_files": 0
+  }
+ },
+ "corrupted_remnant_boss": {
+  "attack": {
+   "files": 56,
+   "opaque_pct": [
+    25.37,
+    45.9
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 9,
+   "bbox_y0_min": 42,
+   "bbox_x1_max": 251,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    99.0,
+    154.1
+   ],
+   "file_fails": [],
+   "warn_count": 50,
+   "warn_files": 50
+  },
+  "hurt": {
+   "files": 16,
+   "opaque_pct": [
+    24.98,
+    42.75
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 7,
+   "bbox_y0_min": 55,
+   "bbox_x1_max": 243,
+   "bbox_bottom": [
+    368,
+    368
+   ],
+   "feet_cx": [
+    94.2,
+    157.9
+   ],
+   "file_fails": [],
+   "warn_count": 16,
+   "warn_files": 16
+  },
+  "death": {
+   "files": 40,
+   "opaque_pct": [
+    10.59,
+    41.3
+   ],
+   "semi_pct_max": 0.0,
+   "bbox_x0_min": 11,
+   "bbox_y0_min": 64,
+   "bbox_x1_max": 245,
+   "bbox_bottom": [
+    367,
+    368
+   ],
+   "feet_cx": [
+    98.9,
+    154.2
+   ],
+   "file_fails": [],
+   "warn_count": 8,
+   "warn_files": 8
+  }
+ },
+ "_duplicate_cross_direction": []
+}

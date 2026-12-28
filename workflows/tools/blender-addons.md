@@ -1,7 +1,7 @@
 # Tool Playbook — Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt,…. Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS + addons/config. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS + addons/config. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## 1. Version / path / licence
 
@@ -18,12 +18,12 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 | Rigify | bundled with 5.2.4 | Blender built-in (`rigify`) | GPL | enable verified |
 | Node Wrangler | bundled with 5.2.4 | Blender built-in (`node_wrangler`) | GPL | enable verified |
 | glTF 2.0 exporter/importer | bundled with 5.2.4 | Blender built-in (`io_scene_gltf2`) | GPL / Apache-2.0 parts upstream | enable verified; export route in blender.md §6.3 |
-| TexTools | 1.6.2 (`bl_info`) | franMarz/TexTools-Blender master `89cb4cf`; `blender-config/scripts/addons/textools/`, zip kept in `tools/blender-addons/` | GPL | enable verified (`TEXTOOLS_OK`); harmless previews `ResourceWarning` on exit |
-| PolyQuilt Fork | 1.46.8, needs Blender ≥4.5 | Dangry98 clone `fe9d9b6`; `blender-config/scripts/addons/PolyQuilt_Fork/` | GPL-3.0-or-later | enable verified **only with local patch** (§6); operators GUI-only |
-| Mio3 UV | 2.2.0, needs Blender ≥5.0 | mio3io/mio3_uv `5a1a212`; `blender-config/scripts/addons/mio3_uv/` | GPL-3.0-or-later | enable verified; `uv.mio3_align` operator present |
-| 3D Print Toolbox | 1.5.0, needs Blender ≥4.2 | clone `ae8093b`, installed from `print3d_toolbox/source/`; `blender-config/scripts/addons/print3d_toolbox/` | GPL-3.0-or-later | enable verified; `mesh.print3d_check_all` on cube = FINISHED |
+| TexTools | 1.6.2 (`bl_info`) | franMarz/TexTools-Blender master `89cb4cf`; `~/workspace/tools/blender-config/scripts/addons/textools/`, zip kept in `~/workspace/tools/blender-addons/` | GPL | enable verified (`TEXTOOLS_OK`); harmless previews `ResourceWarning` on exit |
+| PolyQuilt Fork | 1.46.8, needs Blender ≥4.5 | Dangry98 clone `fe9d9b6`; `~/workspace/tools/blender-config/scripts/addons/PolyQuilt_Fork/` | GPL-3.0-or-later | enable verified **only with local patch** (§6); operators GUI-only |
+| Mio3 UV | 2.2.0, needs Blender ≥5.0 | mio3io/mio3_uv `5a1a212`; `~/workspace/tools/blender-config/scripts/addons/mio3_uv/` | GPL-3.0-or-later | enable verified; `uv.mio3_align` operator present |
+| 3D Print Toolbox | 1.5.0, needs Blender ≥4.2 | clone `ae8093b`, installed from its source clone; `~/workspace/tools/blender-config/scripts/addons/print3d_toolbox/` | GPL-3.0-or-later | enable verified; `mesh.print3d_check_all` on cube = FINISHED |
 
-Saved preferences (`blender-config/userpref.blend`) enable TexTools,
+Saved preferences (`~/workspace/tools/blender-config/userpref.blend`) enable TexTools,
 PolyQuilt Fork, Mio3 UV, 3D Print Toolbox. With `--factory-startup`
 nothing is enabled — scripts enable explicitly (§2). Bundled addons
 are among the few still shipped/documented in Blender 5.2; most
@@ -48,24 +48,21 @@ batch. Never save preferences from an agent script
 (`bpy.ops.wm.save_userpref()`) unless the ticket is about prefs:
 it mutates shared config for every parallel agent.
 
-## 3. Rigify (bundled)
+## 3. Rigify (bundled) — HISTORICAL for cast (2026-12-28 HD-2D lock)
 
-**For in Eclipsia:** generating Elyra/cast/enemy control rigs from a
-meta-rig (IK/FK limbs, spine, fingers, face basics) instead of
-hand-building constraint stacks; the generated rig is then animated
-per playbook 05 and exported as skinned GLB. Only deform bones +
-actions need to survive export; control rig complexity stays in
-Blender.
+**Not for the cast:** Elyra/NPCs/enemies are detailed 2D sprites
+(121 contract, 05 2D rig) — there is no 3D Elyra/cast/enemy mesh,
+control rig, skinning, or skinned-GLB export in Eclipsia. Rigify's
+only possible Eclipsia use is an animated town prop whose anatomy
+genuinely needs a generated rig (banner/gate class, 12); default
+for props/kit is no rig or a simple hand-built bone chain, and
+shard forms are separate 2D sprites (70), never bone chains.
 
-**When NOT:** props/kit (no rig), shard forms (simple bone chains /
-in-engine transforms), creatures whose anatomy fights the humanoid
-meta-rig (hand rig may be cleaner — playbook 05 decides), and never
-as a substitute for weight-painting judgement.
-
-**Workflow:** place meta-rig → fit bones to mesh (GUI judgement,
-Xvfb) → generate rig → parent mesh with automatic weights as a
-*starting point* → fix weights (shoulders/hips/cloak) → pose-test
-extremes → animate → export GLB with skins+actions (blender.md §6.3).
+**Workflow (HISTORICAL cast route, retained as reference only —
+do not execute for Elyra/cast/enemies):** place meta-rig → fit
+bones to mesh → generate rig → parent mesh with automatic weights
+→ fix weights → pose-test extremes → animate → export GLB with
+skins+actions (blender.md §6.3).
 
 **Headless route:** generation is scriptable once the meta-rig exists
 in the .blend:
@@ -127,8 +124,8 @@ no viewer/preview nodes in deliverable materials. PASS/FAIL.
 discipline: [`blender.md`](blender.md) §6.3/§6.7 — this section is
 the addon-specific delta.
 
-**When NOT:** FBX/USD export "just in case"; Draco/meshopt
-compression toggles without Blazium+Android import proof; exporting
+**When NOT:** FBX/USD export "just in case"; Draco/meshopt/
+quantization/KTX2/WebP toggles for engine GLBs (BOUNDARIES GLB rule); exporting
 the whole multi-asset scene as one GLB (one asset per GLB, kit pieces
 separate for placement/culling/LOD in-engine).
 
@@ -140,7 +137,7 @@ bpy.ops.preferences.addon_enable(module='io_scene_gltf2')
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB',
     export_apply=True, export_yup=True,
     export_image_format='AUTO', export_materials='EXPORT',
-    export_animations=True, export_skins=True)
+    export_animations=False, export_skins=False)  # animated-prop ticket only
 # round-trip:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=dst)
@@ -193,8 +190,8 @@ no flipped/overlapping islands where tiling matters. PASS/FAIL.
 ## 7. PolyQuilt Fork 1.46.8
 
 **For in Eclipsia:** manual retopology drawing (quad strips over a
-sculpt/blockout) — the Elyra/organic route in playbook 02 where
-direct modelling fights the form. It is a **viewport tool**: drawing
+sculpt/blockout) — town/organic-prop retopo where direct
+modelling fights the form. Elyra/cast are 2D sprites (121/02); no cast mesh to retopologise. It is a **viewport tool**: drawing
 quads needs a GUI session (Xvfb) and judgement.
 
 **When NOT:** headless/batch retopo (it cannot), auto-retopo
@@ -205,7 +202,7 @@ sculpting, so sculpt only what needs it.
 **Headless patch (important, local):** upstream creates GPU shaders
 at import, which fails in background mode ("GPU functions for drawing
 requires the gpu module to be initialized"). The installed copy only
-(`blender-config/scripts/addons/PolyQuilt_Fork/utils/draw_util.py`)
+(`~/workspace/tools/blender-config/scripts/addons/PolyQuilt_Fork/utils/draw_util.py`)
 is patched to defer shader creation when `bpy.app.background`; GUI
 behaviour unchanged, source clone untouched (APPS.md). Consequences:
 
@@ -218,21 +215,21 @@ behaviour unchanged, source clone untouched (APPS.md). Consequences:
   silently; that changes shared config for other agents.
 
 **Workflow:** sculpt/blockout → GUI retopo session → cleanup script
-(merge/normals/report, blender.md §5) → UV → rig. Save retopo mesh
+(merge/normals/report, blender.md §5) → UV (rig only for a ticketed animated prop). Save retopo mesh
 as its own object/.blend stage so the sculpt remains reference.
 
-**Gotchas:** retopo density must match deformation needs (joints
-denser, flat armour sparse) and mobile tri budget; symmetry must be
-applied/verified before UV/rig; drawing over a non-manifold sculpt
+**Gotchas:** retopo density must match the prop's silhouette needs
+and mobile tri budget; symmetry must be applied/verified before UV;
+drawing over a non-manifold sculpt
 produces non-manifold retopo — clean the source first.
 
-**QC:** quad flow at joints, tri count vs budget, non-manifold = 0,
-deformation pose test after rig. PASS/FAIL/NOT RUN (GUI session not
+**QC:** quad flow at silhouette breaks, tri count vs budget, non-manifold = 0
+(deformation test only if a ticketed animated prop is rigged). PASS/FAIL/NOT RUN (GUI session not
 yet run = NOT RUN, never implied PASS).
 
 ## 8. Mio3 UV 2.2.0
 
-**For in Eclipsia:** UV editing assists, especially character UVs:
+**For in Eclipsia:** UV editing assists, especially town/prop UVs:
 unwrap preserving position/size/angle where possible, island
 align/straighten, seam marking helpers, checker map. Lives in UV
 Image Editor sidebar (GUI), with some operators callable headless —
@@ -246,13 +243,14 @@ discipline (that's TexTools + report); Blender <5.0 (2.x needs 5.0+;
 **Headless route:** enable + call proven operators with explicit
 selection/context; smoke-test each operator on a copy before batch
 use, same rule as TexTools (§6). GUI use under Xvfb for seam/align
-judgement on Elyra-class meshes.
+judgement on town/prop meshes (cast is 2D sprites, 121 — no
+Elyra mesh exists).
 
 **Gotchas:** align/straighten can shear pixel-texture UVs if islands
 were intentionally rotated for grain direction (wood planks);
 checker map scale must match final texture size or density judgement
 is fiction; symmetry UV mirroring halves texture cost but mirrors
-asymmetric detail (Elyra scar/cloak) — decide per mesh, record it.
+asymmetric detail (heraldry/signage) — decide per mesh, record it.
 
 **QC:** islands aligned/padded, density even, checker capture at
 final texture size, seams hidden from iso camera. PASS/FAIL.
@@ -267,7 +265,7 @@ booleans, collision and shadow behaviour, not for printing.
 
 **When NOT:** enforcing print rules on game meshes (overhangs, drain
 holes, minimum wall thickness for FDM) — game kit legitimately has
-open shells, single-sided planes (cloak, foliage cards), and
+open shells, single-sided planes (foliage/banner cards), and
 intersecting kit pieces. A print-check FAIL is a prompt to look,
 not an automatic defect.
 
@@ -306,12 +304,18 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
 3. **Smoke-test operators before batch use.** Enable-verified ≠
    operator-verified. One cube/kit piece first, then the kit.
 4. **Patches are recorded.** PolyQuilt headless patch (§7) is the
-   only local addon patch; any new patch gets APPS.md + playbook
+   only local addon patch; any new patch gets an ENV.md + playbook
    entries and a re-apply note.
 5. **No addon creep.** QRemeshify clone was incomplete/do-not-use;
-   CloudRig/Sculpt Subtools/Open Painter identified, not installed
-   (APPS.md). New addon = licence check + ticket + headless smoke
-   test + this playbook updated.
+   CloudRig/Sculpt Subtools/Open Painter identified, not installed.
+   Other addon dirs present on disk under
+   `~/workspace/tools/blender-config/scripts/addons/` (coa_tools2,
+   paws_bakery, ucupaint — observed 2026-12-28) are **not adopted**:
+   no version/licence/headless verification stands and BOUNDARIES
+   lists only "Blender (+addons/config)"; do not enable them in
+   production scripts until a ticket verifies + records them here.
+   New addon = licence check + ticket + headless smoke test + this
+   playbook updated.
 6. **Addon output still passes game gates.** Rigify rig, TexTools
    density, Print Toolbox clean — none of it counts until GLB →
    Blazium import → in-engine capture (blazium.md §9).
@@ -326,7 +330,7 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
       PASS/FAIL/NOT RUN
 - [ ] Operators smoke-tested before batch; batch report printed.
       PASS/FAIL
-- [ ] Rigify: deform-bone-only export verified in GLB round-trip.
+- [ ] Rigify (only if an animated town-prop rig exists; cast never): deform-bone-only export verified in GLB round-trip.
       PASS/FAIL/NOT RUN
 - [ ] UV addons: density/checker evidence at final texture size.
       PASS/FAIL/NOT RUN
@@ -337,8 +341,8 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
 
 ## 12. Verdict
 
-**KEEP all seven, with roles fenced.** Rigify + glTF exporter are
-production-critical; Mio3 + TexTools earn their place on UV/density;
+**KEEP all seven, with roles fenced.** glTF exporter is
+production-critical; Rigify is historical/animated-prop-only (cast is 2D sprites, default no rig); Mio3 + TexTools earn their place on UV/density;
 3D Print Toolbox as validator-only; PolyQuilt GUI-only with its
 recorded headless patch; Node Wrangler GUI convenience, never a
 pipeline dependency. Demote trigger per addon: breakage on the
@@ -349,7 +353,7 @@ equal — then remove from prefs + playbook together, reported.
 
 - Local: `~/workspace/tools/ENV.md` (install/enable verification,
   PolyQuilt patch, versions, QRemeshify do-not-use); addon manifests
-  in `blender-config/scripts/addons/*/blender_manifest.toml`
+  in `~/workspace/tools/blender-config/scripts/addons/*/blender_manifest.toml`
   (PolyQuilt 1.46.8, Mio3 2.2.0, Print3D 1.5.0), TexTools `bl_info`
   1.6.2 — read 2026-12-27.
 - Blender manual: Rigify, Node Wrangler, glTF 2.0 (docs.blender.org,

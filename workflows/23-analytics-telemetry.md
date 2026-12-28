@@ -1,8 +1,8 @@
 # 23 — Analytics, Telemetry, Privacy & Playtest Metrics
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: analytics events/metrics only; privacy programme = 38, Play declaration = 35. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: analytics events/metrics only; privacy programme = 38, Play declaration = 35. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Telemetry is **not** a substitute for watching a human play. Numbers say *what*
 happened and *where*; observation and interviews say *why* `[Sourced]`.
 A premium story game also must not optimise like a free-to-play retention
 machine: a player who finishes Chapter 1 in two long, satisfied sessions and
-never returns until Chapter 2 is a success, not a D7-retention failure.
+never returns until Chapter 2 is a success, not a day-7-retention failure.
 
 ## When to use
 
@@ -70,7 +70,7 @@ never returns until Chapter 2 is a success, not a D7-retention failure.
 4. **Median and percentiles, not just means.** Session length, load time, and
    boss attempts are skewed; report median + p75/p90.
 5. **Segment before concluding.** Build version, platform, input (touch /
-   gamepad / keyboard-mouse), difficulty, device tier, new vs returning.
+   touch layout variant), difficulty, device tier, new vs returning. (Mobile-only Android, PB-D12: no desktop/gamepad/keyboard schema.)
    A blended rate can hide a broken version or phone model `[Sourced]`.
 6. **Counts before percentages at small n.** Below ~20 testers report "4 of 6",
    not "67%" `[Sourced]`.
@@ -162,12 +162,12 @@ emits one summary event per scene/session — never a stream of frame times.
 - **IP address:** any HTTPS endpoint sees the client IP. Requirement for a
   remote sink: IP not stored, or truncated/hashed with a rotating salt and
   deleted within days; never used for location beyond coarse country, and only
-  if a question needs country (e.g. localisation) `[Proposal]`.
+  if a named question needs country `[Proposal]` (localisation is excluded, BOUNDARIES rule 6 — never the justification).
 - **Session definition:** starts at first interactive frame after launch; ends
   on quit, or after 30 min backgrounded/inactive (next activity starts a new
   session) `[Sourced pattern]`. Record `end_reason`: `quit`, `background_timeout`,
   `crash_suspected` (previous session had no end event), `unknown`.
-- **No cross-device identity.** No account = no merging a phone and a desktop
+- **No cross-device identity.** No account = no merging two phones
   player. Accept it; premium single-player does not need it.
 
 ## 5. Event taxonomy
@@ -186,9 +186,9 @@ emits one summary event per scene/session — never a stream of frame times.
 | `ts_client` | int (unix s) | Client clock can lie; server adds receipt time; analyse durations from monotonic session clock, not wall clock |
 | `session_id`, `install_id` | UUID / null | `install_id` null pre-consent (local playtest logs use `tester_code` instead) |
 | `app_version`, `build_number` | string | Every analysis segments by this first |
-| `platform`, `os_version_major` | enum / int | `android` / `windows` / `linux` / `macos`; no exact device model in gameplay events (device tier bucket instead, §6.4) |
+| `platform`, `os_version_major` | enum / int | `android` only (mobile-only Android, PB-D12 — no desktop/iOS schema); no exact device model in gameplay events (device tier bucket instead, §6.4) |
 | `environment` | enum | `dev` / `playtest` / `beta` / `production` |
-| `input_type` | enum | `touch` / `gamepad` / `keyboard_mouse` (current, can change mid-session) |
+| `input_type` | enum | `touch` only (mobile-only Android, PB-D12; layout variant in a separate field if needed) |
 | `difficulty` | enum | Current difficulty setting |
 | `chapter_id`, `region_id` | string / null | Where relevant; stable registry IDs, never scene paths |
 | `playtime_sec_total` | int | Cumulative across sessions (from save), enables "at hour 3" analysis |
@@ -327,8 +327,9 @@ area visits. Low uptake with high chapter completion may mean poor signposting
 
 **F5 — Return funnel (premium-adjusted).** Base: first-session players.
 `session 2 within 7 d → session 3 / chapter resumed → chapter completed within
-30/60 d`. Do **not** import free-to-play D1/D7/D30 targets (commonly quoted
-mobile ranges like D1 35–50% `[Sourced]`) as goals for a paid story game;
+30/60 d`. Do **not** import free-to-play day-1/day-7/day-30 retention targets (commonly
+quoted mobile ranges like day-1 35–50% `[Sourced]`; retention D<n> here
+is neither a PB-D lock nor a studio LEDGER entry) as goals for a paid story game;
 report return behaviour descriptively and judge it against completion and
 satisfaction, not daily habit.
 
@@ -340,7 +341,7 @@ satisfaction, not daily habit.
 | Stage conversion | players reaching stage n+1 / stage n | Cliff-finder (F2) |
 | Time to first meaningful action | median sec, first launch → `first_meaningful_action` | Opening friction |
 | Tutorial step completion | per `step_id`, completers / players shown the step | Which taught action fails |
-| Deaths per encounter / boss attempts | distributions, split by difficulty + input | Fairness spikes; compare touch vs gamepad before tuning globally |
+| Deaths per encounter / boss attempts | distributions, split by difficulty + touch layout | Fairness spikes; compare layouts before tuning globally |
 | Quit-point concentration | top `last_quest_stage_id` / `area_id` at session end, esp. final session | Where players silently leave |
 | Dialogue skip rate | `lines_skipped / lines_shown` per dialogue | Possible pacing/clarity signal — **not** proof dialogue is bad; replays and fast readers skip too |
 | Optional uptake | side-quest completion / chapter starters | Signposting vs focus (§6.2 F4) |
@@ -371,8 +372,8 @@ push a premium story game toward grind, padding, or trivial difficulty.
   store-visibility lines, not quality goals — Eclipsia's internal goal should
   be far below them `[Eclipsia proposal: <0.2% crash, <0.1% ANR before launch
   gate]`. Vitals data is OS-collected and free in Play Console; it sees
-  crashes an SDK misses (e.g. before SDK init) `[Sourced]`. Desktop has no
-  equivalent — crash reporting there is opt-in SDK or manual logs.
+  crashes an SDK misses (e.g. before SDK init) `[Sourced]`.
+  Crash reporting beyond Vitals is opt-in SDK or manual logs.
 - **Slow sessions:** Play also reports slow-session rates for games at 20/30 FPS
   `[Sourced]`; use as a cross-check on `perf_summary`, segmented by model.
 
@@ -394,7 +395,7 @@ for appeal/viability reads `[Sourced]`.
    ultimate self-damage before first use?"). Each question: positive signal,
    negative signal, observation window, decision it changes.
 2. **Screen on behaviour:** genre familiarity (action RPG / isometric), platform
-   (touch-first vs gamepad), prior exposure to Eclipsia (fresh eyes for FTUE;
+   (touch layout), prior exposure to Eclipsia (fresh eyes for FTUE;
    returning testers only for regression checks). Team members never count as
    playtesters.
 3. **Consent first:** what is logged, that the log file is theirs to inspect,
@@ -443,7 +444,7 @@ collection**; local/playtest metrics only until 38's bar is met and
 the user approves. Any event added here must pass 38 §5 before it
 ships; consent UX copy is reviewed against 38, not re-derived here.
 Gate owner: 38 for privacy PASS/FAIL; 23 for event-schema PASS/FAIL;
-evidence: event registry diff + 38 checklist, NOT RUN until recorded.
+evidence: event registry diff + 38 checklist, NOT RUN until recorded (2026-12-28; owner: 23/38).
 
 ## 9. Vendor & build-vs-buy evaluation (no signup, no spend)
 
@@ -479,8 +480,8 @@ regardless of dashboards.
 - [ ] SDK works in **Blazium 0.9.149** Android mobile-only (no desktop) exports (not just
       upstream Godot), adds acceptable size/startup cost, no required
       permissions beyond INTERNET, no wake locks.
-- [ ] Store-declaration guidance published (Play Data safety / Apple privacy)
-      and consistent with observed behaviour.
+- [ ] Store-declaration guidance published (Play Data safety; Android-only,
+      PB-D12) and consistent with observed behaviour.
 - [ ] Pricing cliff modelled at 10× expected beta volume; no card required to
       start; hard spend cap or drop-on-limit behaviour (never surprise bills).
 - [ ] Company/product longevity signals; open-source or export path if it dies.
@@ -547,8 +548,8 @@ store vitals, achievements, support reports) before tuning design on one chart.
 |---|---|---|
 | **G0 Local telemetry in dev builds** | Facade + local sink + debug overlay + registry (§5) + QA §12 (local parts) | Coordinator |
 | **G1 External playtest round** | Playtest consent text, tester codes, scorecard template, log-export/delete path, build distribution approved | Neonyne (sending builds) |
-| **G2 Remote collection (closed beta/demo)** | Vendor scorecard (§9.2) all PASS *or* own-endpoint ops owner named; privacy notice + consent UX (§8) implemented and packet-tested; retention/deletion proven with synthetic data; Play Data safety drafted; spend/signup explicitly approved | **Neonyne** |
-| **G3 Launch** | G2 + crash/ANR below internal goals (§6.4) on beta data, store declarations final and matching build, rights/deletion contact staffed, incident plan (kill switch tested: remote config or build flag that stops collection within one release) | **Neonyne** |
+| **G2 Remote collection (closed beta/demo) — BLOCKED on Neonyne spend/signup approval** | Vendor scorecard (§9.2) all PASS *or* own-endpoint ops owner named; privacy notice + consent UX (§8) implemented and packet-tested; retention/deletion proven with synthetic data; Play Data safety drafted; spend/signup explicitly approved | **Neonyne** |
+| **G3 Launch — DEFERRED until launch** | G2 + crash/ANR below internal goals (§6.4) on beta data, store declarations final and matching build, rights/deletion contact staffed, incident plan (kill switch tested: remote config or build flag that stops collection within one release) | **Neonyne** |
 | **Any change** to monetisation, accounts, ads, or data categories | This file revised + fresh consent design + declaration updates **before** code | **Neonyne** |
 
 Kill switch `[Proposal]`: a remotely fetched (or store-update-delivered)

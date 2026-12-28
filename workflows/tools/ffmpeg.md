@@ -1,7 +1,7 @@
 # FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF. Status (verified 2026-12-28): INSTALLED. ffmpeg/ffprobe 9.1 at `/usr/bin/ffmpeg`. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF. Status (verified 2026-12-28): INSTALLED. ffmpeg/ffprobe 9.1 at `/usr/bin/ffmpeg`. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 
@@ -14,13 +14,15 @@
 
 ## Eclipsia use
 
-- **Final audio encode**: WAV masters (LMMS/Audacity/SoX/jsfxr) →
+- **Final audio encode**: WAV masters (installed route: rfxgen/ffmpeg;
+  LMMS/Audacity/SoX/jsfxr NOT INSTALLED — historical only) →
   OGG Vorbis music/ambience/long SFX; WAV stays WAV for short SFX.
 - **Loudness**: measure (`ebur128`) and normalise (`loudnorm`, two-pass)
   to playbook 14 §5.1 proposal ≈ −18 LUFS ±2 integrated, ≤ −1 dBTP,
   over representative play — not per-file −18 on every stem/SFX.
 - **Capture/encode**: Blazium `--write-movie` frames/AVI, Xvfb screen
-  capture, scrcpy device recordings → MP4 (H.264/AAC) for Neonyne
+  capture, device recordings (scrcpy NOT INSTALLED — adb route only
+  until a role-12 ticket installs it) → MP4 (H.264/AAC) for Neonyne
   review/trailer, GIF for short loops when asked.
 - **Probe/QC**: `ffprobe` streams/duration/bitrate; `astats`/
   `volumedetect` peak/RMS; frame extraction for visual QC stills.
@@ -29,8 +31,9 @@
 
 ## When NOT to use FFmpeg
 
-- **Composing/editing/synthesis** — LMMS/Audacity/jsfxr create, SoX
-  batches; ffmpeg encodes/measures/captures.
+- **Composing/editing/synthesis** — not ffmpeg; installed synthesis
+  route is rfxgen (LMMS/Audacity/jsfxr/SoX NOT INSTALLED, historical
+  only). ffmpeg encodes/measures/captures.
 - **MP3 loops** — ffmpeg can encode MP3, still forbidden for loops
   (encoder padding, playbook 14 §7). OGG Vorbis is the loop format.
 - **Single-pass `loudnorm` as final master** — dynamic mode pumps/
@@ -50,10 +53,12 @@
    ambience 64–96k, long SFX 80–112k) → re-probe + `ebur128` verify.
    Stems: same gain decision for the set, never loudnorm each stem.
 3. **Loop safety**: encode whole-file loops only (trim/crossfade done
-   in Audacity/SoX first); Blazium import loop on, offset 0, BPM set.
+   in the installed rfxgen/ffmpeg route first — Audacity/SoX NOT
+   INSTALLED); Blazium import loop on, offset 0, BPM set.
    Verify duration unchanged (±1 frame) after encode.
 4. **Capture**: prefer deterministic Blazium `--write-movie`
-   (fixed-fps) for trailers/QC; scrcpy/Xvfb for real-device/perf proof.
+   (fixed-fps) for trailers/QC; Xvfb/adb for device/perf proof
+   (scrcpy NOT INSTALLED).
    Label which — movie frames are not device FPS proof.
 5. **Video encode**: H.264 `libx264`, CRF 18–20 review / 20–23 share,
    `yuv420p`, AAC 128–192k, `+faststart`. Pixel-texture look: integer
@@ -111,7 +116,8 @@ ffmpeg -framerate 60 -i /tmp/movie/frame%08d.png -i /tmp/movie/audio.wav \
 Xvfb / device capture encode, stills, GIF for Neonyne (only when asked):
 
 ```bash
-ffmpeg -i scrcpy_record.mp4 -c:v libx264 -crf 20 -preset medium \
+# adb/other capture; scrcpy NOT INSTALLED
+ffmpeg -i device_capture.mp4 -c:v libx264 -crf 20 -preset medium \
   -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart share.mp4
 ffmpeg -ss 5 -i review.mp4 -frames:v 1 -q:v 2 still_5s.png
 ffmpeg -ss 2 -t 4 -i review.mp4 -filter_complex \
@@ -143,7 +149,7 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
   q4≈128k — pick one convention per project, record in manifest.
 - **`--write-movie` ≠ device proof**: fixed-fps renderer frames prove
   look/content, not POCO FPS/touch/thermal. Device verdicts need
-  scrcpy/device capture + Neonyne gate. Verify flag behaviour and any
+  device capture (adb; scrcpy NOT INSTALLED) + Neonyne gate. Verify flag behaviour and any
   audio sidecar in pinned Blazium 0.9.149 before relying on it.
 - **GIF bloat/banding** without palette pass; pixel art + dither can
   shimmer — check frames. MP4 preferred; GIF only on request.
@@ -164,7 +170,7 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
 - [ ] Capture labelled movie-frames vs device; no FPS claim from movie
 - [ ] Nothing sent/published without Neonyne go
 - [ ] **Listening/viewing verdict — NOT RUN, Neonyne gate**
-- [ ] Independent QC (maker ≠ checker) before "final"
+- [ ] Independent code/proof QC (maker ≠ checker); listening/viewing verdict is Neonyne's (PB-D14)
 
 ## Verdict
 

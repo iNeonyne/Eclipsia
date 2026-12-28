@@ -42,6 +42,7 @@ var budgeted := false ## streaming sets this before add_child
 var state_flags: Dictionary = {} ## quest flags for state-alternate swaps
 var placed_count := 0
 var col_converted := 0
+var fallback_collision := 0 ## tall no-COL placements boxed (cycle2 G3)
 var merged_instances := 0 ## ground tiles folded into MultiMesh
 var merged_groups := 0 ## MultiMesh draw calls replacing them
 var _ground_queue: Array[Dictionary] = []
@@ -769,6 +770,8 @@ func _place(item: Dictionary) -> void:
 		if lod1_node != null:
 			_set_visibility(lod1_node, LOD0_END, LOD1_END)
 			root.add_child(lod1_node)
+	if String(item["kind"]) in ["building", "prop"]:
+		_ensure_collision(root, lod0)
 	placed_count += 1
 	_placed_roots.append({"id": String(item["id"]), "root": root,
 			"lod0": lod0, "lod1": lod1_node,
@@ -941,3 +944,54 @@ static func author_tree_palette(node: Node) -> void:
 	for child in node.get_children():
 		author_tree_palette(child)
 
+
+
+## Walk-through guard (briarford _ensure_collision parity, cycle2
+## G3): a building/prop placement whose GLB shipped no COL /
+## -colonly collision gets a shrunk AABB box. Ground tiles and
+## vegetation stay walkable/soft by design.
+func _ensure_collision(root: Node3D, lod0: Node3D) -> void:
+	var stack: Array[Node] = [lod0]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		if n is CollisionShape3D and (n as CollisionShape3D).shape:
+			return
+		stack.append_array(n.get_children())
+	var aabb := _subtree_aabb(lod0) # local helper: no class cycle
+	# Sample AABB is lod0-local; root scale applies, yaw is the
+	# body's own rotation so the box stays footprint-aligned.
+	var scale_f := root.scale.x
+	if aabb.size.y * scale_f < 0.8:
+		return
+	var body := StaticBody3D.new()
+	body.name = "FallbackCollision"
+	var cs := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(aabb.size.x * 0.8, minf(aabb.size.y, 3.0),
+			aabb.size.z * 0.8)
+	cs.shape = shape
+	body.add_child(cs)
+	root.add_child(body)
+	body.position = Vector3(aabb.get_center().x,
+			shape.size.y * 0.5, aabb.get_center().z)
+	fallback_collision += 1
+
+
+static func _subtree_aabb(sample: Node3D) -> AABB:
+	var out := AABB()
+	var first := true
+	var stack: Array = [[sample, Transform3D.IDENTITY]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var n: Node = item[0]
+		var xf: Transform3D = item[1]
+		if n != sample and n is Node3D:
+			xf = xf * (n as Node3D).transform
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh \
+				and not String(n.name).begins_with("COL"):
+			var g: AABB = xf * (n as MeshInstance3D).get_aabb()
+			out = g if first else out.merge(g)
+			first = false
+		for c in n.get_children():
+			stack.append([c, xf])
+	return out

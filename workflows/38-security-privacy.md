@@ -1,13 +1,15 @@
 # 38 — Security & Privacy Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: security/privacy programme owner; analytics = 23, Play declaration = 35. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: security/privacy programme owner; analytics = 23, Play declaration = 35. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: Ch1 legs NOT RUN; keystore/Play/release legs BLOCKED on §14 decisions or DEFERRED to release (2026-12-28); owner = this file; unblock = §12 evidence.
 
 ## 0. Hard gates — read first
 
-1. **Every push/PR/merge/release/APK/distribution needs explicit
-   Neonyne approval.** Never force-push. No routine fetch/push.
+1. **Release/APK/distribution and any push outside the
+   coordinator's standing workflow need explicit Neonyne
+   approval** (coordinator commits/pushes per studio contract;
+   publish/send an APK never rides along). Never force-push.
 2. **No signup/spend/publish without go.** Accounts, SDKs, analytics,
    crash services, cloud saves, MCP servers: gated.
 3. **Free tools only** unless Neonyne approves exception.
@@ -119,7 +121,7 @@ key creation is a gated, witnessed, backed-up ceremony (§2.4).
 - Keystore outside repo tree, or in repo folder only if `.gitignore`
   verified + secret scan clean — outside is safer.
 - Encrypted vault / password manager for passwords+alias; encrypted
-  offline backup copy separate from VM (§37 3-2-1).
+  offline backup copy separate from VM (37 §10 3-2-1).
 - Never email/DM keystore or passwords; never screenshot them.
 - Build machine/agent access: only release integrator, only for
   approved build; passwords via vault/env injection, not committed
@@ -127,17 +129,19 @@ key creation is a gated, witnessed, backed-up ceremony (§2.4).
 - Debug keystore ≠ release/upload keystore. Tester builds signed
   consistently so updates/saves behave; state signing in build log.
 - [Sourced] Godot 4.1+ stores export credentials in ignored
-  `.godot/export_credentials.cfg`; verify Blazium 0.9.149 (§37).
+  `.godot/export_credentials.cfg`; verify Blazium 0.9.149 (37).
   Ignored ≠ backed up ≠ safe on shared VM.
 
-### 2.4 Keystore creation / rotation workflow [Gate]
+### 2.4 Keystore creation / rotation workflow [Gate — BLOCKED on
+§14.1–14.2 Play/keystore decisions; owner: 38; unblock: those
+decisions + evidence below]
 
 1. Neonyne approves: purpose (upload vs self-managed), alias name,
    validity, vault location, backup locations, who present.
 2. Generate on trusted machine, strong unique passwords, same
    keystore/key password only if tooling requires (document why).
 3. Immediately back up file+alias+passwords+fingerprints to two
-   places (§37); verify restore by listing certificate with keytool
+   places (37); verify restore by listing certificate with keytool
    or equivalent, without exposing passwords in logs.
 4. Record fingerprints + creation date + validity in release log
    (fingerprints are public identifiers, safe to record).
@@ -158,7 +162,7 @@ key creation is a gated, witnessed, backed-up ceremony (§2.4).
   ticket ends. No personal token shared across agents/services.
 - `.env` files ignored, never mirrored; example file with dummy
   values only, clearly labelled.
-- Secret scanning before mirror/release (§37). [Sourced] GitHub push
+- Secret scanning before mirror/release (37). [Sourced] GitHub push
   protection blocks supported secrets on public repos and exposed
   real secrets must be revoked/rotated [§15]. Local scan still needed:
   protection covers supported patterns, not keystores/passwords in
@@ -183,7 +187,7 @@ modifying own save harms no other player, economy, or leaderboard
   support debugging, not to punish. Label edited saves neutrally if
   detected ("modified save") only if it affects support/QC validity.
 - Tester/QC evidence from modified saves is invalid for balance gates;
-  state that in playtest instructions (§36), without moralising.
+  state that in playtest instructions (27), without moralising.
 - If multiplayer, leaderboards, cloud saves, or monetization ever
   added (currently skipped/out of scope), stance must be revisited
   with Neonyne + security review. [Gate]
@@ -420,7 +424,7 @@ path, who has access (agents/humans), last access review.
 - Session/device review at milestone; revoke stale sessions/tokens.
 - Phishing discipline: verify sender/domain, navigate via bookmark/
   official app, never enter codes from DM/email prompt. Mods never
-  ask testers for passwords/codes (§36).
+  ask testers for passwords/codes (27).
 - Email account is master key: strongest protection, recovery tested.
 - Departing helper/moderator/agent access revoked same day; rotate
   shared secrets they could access.
@@ -453,7 +457,7 @@ release checklist here.
 |---|---|---|
 | S0 | Keystore/account compromised, malicious release, personal data breach | Contain, revoke, Neonyne immediately |
 | S1 | Secret committed/mirrored, leaked build/story, SDK collecting undisclosed data | Contain, rotate, assess exposure |
-| S2 | Tester harassment/doxxing, impersonation, phishing | Remove/report, protect target (§36) |
+| S2 | Tester harassment/doxxing, impersonation, phishing | Remove/report, protect target (27) |
 | S3 | Permission creep, privacy mismatch found pre-release | Block release, fix, re-QC |
 
 ### 11.2 Workflow
@@ -477,7 +481,7 @@ release checklist here.
    impact, action, what users/testers should do. No blame, no
    confirming leak details.
 7. **Recover:** new build/tag, re-QC gates, restore from verified
-   backup if integrity doubt (§37 drill evidence).
+   backup if integrity doubt (37 drill evidence).
 8. **Post-incident review:** timeline, root cause, decisions, playbook
    update, open actions with owners. Keep record minimised, private.
 
@@ -501,20 +505,24 @@ release checklist here.
 
 ---
 
-## 12. QC gates (PASS / FAIL / NOT RUN / BLOCKED)
+## 12. QC gates (PASS / FAIL / NOT RUN / BLOCKED / DEFERRED)
+Ch1 legs NOT RUN 2026-12-28; owner: 38; checker: independent code
+QC (PB-D14). Rows needing Play submission/release are DEFERRED to
+that stage or BLOCKED on the named §14 decision — they do not age
+as Ch1 NOT RUNs (BOUNDARIES rule 8). Cite qualified (`38 Secrets`).
 
 | Gate | PASS evidence | FAIL | NOT RUN | BLOCKED |
 |---|---|---|---|---|
 | Secrets | Vault index, scan clean, backup verified | Secret in repo/chat/log | Scan not run | Vault location undecided |
-| Keystore | Ceremony log, fingerprints, restore test | Lost/unbacked-up key | No prod key yet | Play status unknown |
+| Keystore (BLOCKED §14.1–2) | Ceremony log, fingerprints, restore test | Lost/unbacked-up key | — | Play status unknown |
 | Permissions | Manifest = budget, denial tested | Sensitive/unexplained permission | Manifest not audited | Feature decision pending |
-| Privacy/Data safety | Inventory=form=policy=build | Mismatch/undisclosed SDK data | No Play submission | Policy host/contact missing |
+| Privacy/Data safety (DEFERRED to Play submission; BLOCKED §14.4) | Inventory=form=policy=build | Mismatch/undisclosed SDK data | — | Policy host/contact missing |
 | SDK/addons | SBOM pinned, reviewed, removal path | Unknown/native/unpinned/data surprise | No SDKs (state it) | Licence/provenance unclear |
 | Save integrity | Atomic/migration/corruption tests PASS | Save loss/wipe on update | Tests not run | Schema undecided |
 | MCP/network | Off verified, or review+go+scope logged | Network service on without go | Inventory not checked | Review pending |
 | Accounts | 2FA/recovery/access review logged | Shared/no-2FA/stale access | Review not done | Owner unavailable |
 | Incident readiness | Contacts, revoke steps, templates ready | No owner/process | Tabletop not run | Legal/platform advice needed |
-| Release security | §10 checklist + independent QC | Any S0/S1 open | No release candidate | Awaiting Neonyne go |
+| Release security (DEFERRED to release candidate) | §10 checklist + independent QC | Any S0/S1 open | — | Awaiting Neonyne go |
 
 Tabletop exercise [Proposal]: once per milestone, simulate
 leaked key / lost keystore / doxxing in Discord. Record NOT RUN

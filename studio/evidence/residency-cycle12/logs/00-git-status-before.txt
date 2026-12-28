@@ -1,0 +1,6 @@
+6dff073a0a612b55d4e4bc957342e6c9b0c0ee6a
+841
+A  game/scripts/combat3d/enemy_sprite_layer.gd
+MM game/scripts/hd2d/elyra_hd2d_controller.gd
+M  game/scripts/world/npc_sprite_layer.gd
+?? game/scripts/world/cast_residency.gd

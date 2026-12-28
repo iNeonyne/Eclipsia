@@ -38,7 +38,7 @@ func _ready() -> void:
 	_hint.add_theme_font_size_override("font_size", 16)
 	_hint.add_theme_color_override("font_color", UiKit.GOLD)
 	_hint.add_theme_color_override("font_outline_color",
-		Color(0.02, 0.03, 0.08, 0.9))
+		Color(UiKit.SCRIM, 0.9))
 	_hint.add_theme_constant_override("outline_size", 4)
 	_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.visible = false

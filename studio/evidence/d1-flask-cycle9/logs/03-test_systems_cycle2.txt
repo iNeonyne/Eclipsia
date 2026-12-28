@@ -1,0 +1,44 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_systems_cycle2.gd
+Running Script: res://tests/gdscript/test_systems_cycle2.gd
+	- test_claim_already_active_emits_activation
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_claim_already_active_emits_activation[0m
+	- test_failed_claim_preserves_preexisting_pin
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_failed_claim_preserves_preexisting_pin[0m
+	- test_director_prune_of_dead_owner
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_director_prune_of_dead_owner[0m
+	- test_manager_revive_cap_recheck
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_manager_revive_cap_recheck[0m
+	- test_director_revive_cap_recheck
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_director_revive_cap_recheck[0m
+	- test_sanctuary_pos_fallback_clears_stale_pos
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_sanctuary_pos_fallback_clears_stale_pos[0m
+	- test_skill_milestone_save_fields
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_skill_milestone_save_fields[0m
+	- test_consumable_flask_production_model
+
+[1m=== Script: res://tests/gdscript/test_systems_cycle2.gd ===[0m
+  [1mtest_consumable_flask_production_model[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 8
+Passing Asserts: 90
+Failing Asserts: None!
+=================================
+

@@ -140,6 +140,7 @@ func test_form_switch_shard_counts() -> void:
 		assert_eq(Combat3DFormKit.allocation_sum(form), 12)
 		assert_eq(Combat3DFormKit.SKILLS[form].size(), 3)
 	var p := Combat3DPlayerProto.new()
+	p.debug_unlock_all = true # QA: story gating tested separately
 	add_child(p)
 	p._build()
 	# Cycle Dual->Sword->Scythe->Dual: 12 instances throughout,
@@ -176,6 +177,7 @@ func test_form_switch_shard_counts() -> void:
 
 func test_ultimate_self_damage_floor_1hp() -> void:
 	var p := Combat3DPlayerProto.new()
+	p.debug_unlock_all = true # QA: ult is Ch.8-gated in story
 	add_child(p)
 	p._build()
 	p.hp = 5.0 # full cost 15 -> pays only down to floor

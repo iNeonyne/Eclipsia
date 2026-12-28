@@ -1,19 +1,19 @@
 # 17 — PLAYBOOK SCOUT Role — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: playbook gaps, overlap audit, index hygiene; coverage 61–120 (whole range for gap/overlap audit; esp. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: playbook gaps, overlap audit, index hygiene; coverage whole library 01–128 + roles/tools (gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120–128). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
-> Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
-> Authorities: Neonyne's latest explicit direction and canon/story truth win
-> on any conflict with this file. This role authorises no publish, send,
-> spend, signup, or MCP/network service — those remain Neonyne gates.
->
-> **Added:** 2026-12-27 at Neonyne's direction: *"Make a role that research
-> missing and useful playbooks."* Accountable lead: **Coordinator**
-> (Lead E — Docs/Continuity consulted on index and continuity; the owning
-> lead consulted on the topic). See `../../studio/01-ORG-AND-LEADS.md`.
+**Project shape:** Eclipsia — story dark-fantasy action RPG, **HD-2D**
+(detailed 2D cast PB-D1 in an isometric 3D pixel-texture town),
+**mobile-only Android, no desktop** (PB-D12), Blazium 0.9.149 +
+GDScript, Blender for town/props, Chapter 1 (Briarford) first.
+Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
+
+**Added:** 2026-12-27 at Neonyne's direction: *"Make a role that research
+missing and useful playbooks."* Accountable lead: **Coordinator**
+(Lead E — Docs/Continuity consulted on index and continuity; the owning
+lead consulted on the topic). See `../../studio/01-ORG-AND-LEADS.md`.
 
 ---
 
@@ -106,7 +106,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
 | Input | Source | Extract |
 |---|---|---|
 | Playbook library + indexes | `../` + `roles/` | What exists, numbering, duplicates, stale direction |
-| Roadmap / tickets | `studio/03-ROADMAP-P0-P1.md`, `studio/tickets/` | Upcoming work → gaps that will bite soonest |
+| Roadmap / tickets | `../../studio/03-ROADMAP-P0-P1.md`, `../../studio/tickets/` | Upcoming work → gaps that will bite soonest |
 | Cycle digests, QC failures | Coordinator, Lead E | Mistakes/improvisation caused by missing or stale guidance |
 | Neonyne direction | Chat / charter | Locked direction, exclusions, gates; latest wins |
 | Canon / studio contract | Canon + charter | Conflicts to flag, never override |
@@ -118,7 +118,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
    items kept with the reason so they are not re-proposed every cycle.
 2. **Research briefs** for approved gaps (§6 template).
 3. **New or updated playbooks** in `../` (topic) or
-   `roles/` (role), in depth, indexed in the same change.
+   `./` (role, this folder), in depth, indexed in the same change.
 4. **Hygiene fixes:** index corrections, duplicate merges, superseded labels,
    conflict flags routed to the owning lead / coordinator.
 5. **Scout note for the digest:** gaps found, playbooks landed, top next
@@ -178,7 +178,8 @@ hard blocker beats a high score.
 4. **Independent check.** Someone other than the writer checks: sources
    actually say what is claimed, no conflict with canon/locked direction
    left unflagged, no duplicate of an existing playbook, checklist is
-   usable. Makers never self-QC — research claims included.
+   usable. Makers never self-QC code/proof/research claims (PB-D14;
+   art look = Neonyne, no independent art-QC gate).
 5. **Land + index.** File numbered without collision, index row added,
    gap backlog status → done, owning lead informed, digest note written.
 6. **Watch it used.** Next dependent ticket names the playbook in its
@@ -196,7 +197,7 @@ hard blocker beats a high score.
 - [ ] Independently checked by a non-writer; verdict recorded.
 - [ ] Indexed (`workflows/README.md` or `roles/README.md`) in same change.
 - [ ] Routed: added to `ROUTES` in `workflows/find_playbook.py`, then
-      `python3 ../find_playbook.py --write-router`
+      `python3 workflows/find_playbook.py --write-router` (repo root)
       regenerates `workflows/ROUTER.md`; verified no missing/unrouted files.
 - [ ] Gap backlog updated; digest note ready.
 - [ ] **Studio synced in the same change (standing rule, Neonyne
@@ -229,7 +230,12 @@ hard blocker beats a high score.
 - **BLOCKED:** needs a Neonyne gate (spend/signup/identity) or a direction
   decision first — parked with options written up; other gaps proceed.
 
-## 8. Founding gap audit (2026-12-27)
+## 8. Founding gap audit — HISTORICAL snapshot (2026-12-27)
+
+> HISTORICAL: library size, "coverage today" and gap states below are
+> as of 2026-12-27 (39 topics); most gaps have since landed as topics
+> up to 128. Current counts: `../README.md` + BOUNDARIES (126 topics, 16 roles, 28 tool files). Re-audit before acting on
+> any row.
 
 Library at audit: topic playbooks 01–39 + roadmap draft; roles 01–16
 (this role makes 17). Coding/GDScript architecture + code optimization
@@ -256,10 +262,10 @@ tracks it as in-progress and must not duplicate it.
 | Content authoring tools + data design | Encounter/quest/tuning tables agents can edit safely + validation | **Done: 56** (2026-12-27) |
 | Hand-painted texture production (practical) | Pixel-texture look needs a repeatable paint/bake craft, not just theory | **Done: 54** (2026-12-27) |
 | Weather + day/night as gameplay system | Schedules/effects beyond shader + VFX; only if design wants it | Partial: 15, 24 |
-| Dialogue portraits / facial expression art | Only if portraits are adopted — decision first | Partial: 31 |
+| Dialogue portraits / facial expression art | ~~Only if portraits are adopted~~ superseded: detailed 2D portraits locked PB-D10 | **Done: 67** |
 | CI / headless build + test automation | Autowork + Android smoke on every integration, agent-proof | **Done: 57** (2026-12-27) |
 | Achievements / Play Games services decision | Release-adjacent; account/no-account stance interacts | Partial: 35, 38 |
-| Post-launch chapter / content update pipeline | Chapter-by-chapter shipping after Ch1 | Partial: 35, 36 |
+| Post-launch chapter / content update pipeline | Chapter-by-chapter shipping after Ch1 | Partial: 35, 36 (36 since cut; owner now 68) |
 
 ### Rejected / excluded — do not re-propose without Neonyne reopening
 
@@ -304,10 +310,12 @@ tracks it as in-progress and must not duplicate it.
 
 ## 10. Eclipsia specifics
 
-- Always research for the locked shape: **3D isometric, pixel textures,
-  mobile-only Android touch, Blazium/Godot, Blender, free tools only**,
-  Chapter 1 first. A brilliant desktop/2D/console technique that does not
-  transfer is a reject, recorded as such.
+- Always research for the locked shape: **HD-2D (detailed 2D cast
+  PB-D1 in a 3D isometric pixel-texture town), mobile-only Android
+  touch, Blazium 0.9.149, Blender (town/props), free tools only**,
+  Chapter 1 first. A brilliant desktop/pure-2D-world/console technique
+  that does not transfer is a reject, recorded as such (2D cast craft
+  itself is locked scope, never a reject reason).
 - Benchmarks adapt, never copy: ≥3 reference games for substantial topics,
   with take / adapt / reject for Eclipsia (Alabaster Dawn / CrossCode are
   standing references for feel and structure, not pipelines to clone).
@@ -322,8 +330,8 @@ tracks it as in-progress and must not duplicate it.
 
 - Studio charter, org, and operating loop (`../../studio/00–02`),
   which this role serves and must not contradict.
-- Playbooks 09 (studio process), 10 (roadmap), 16/39 in `roles/` (agents
-  game making / parallel work), 27 (QA proof ladder), 13 in `roles/`
+- Playbooks 09 (studio process), 10 (roadmap), 39 (parallel work),
+  role 16 (agents game making), 27 (QA proof ladder), role 13
   (docs/continuity — the scout's closest neighbour; scout finds and
   commissions knowledge, Docs/Continuity keeps facts findable and current).
 - Founding audit (§8) is from direct inspection of the library index and

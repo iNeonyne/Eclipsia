@@ -1,0 +1,467 @@
+== colour validator (claim PASS masters+cells, WARNs) ==
+$ python3 tools/studio/sprite_validator.py --tier elyra --master --no-directions studio/evidence/elyra-final-cycle16/colour/elyra_front_master_512x768.png studio/evidence/elyra-final-cycle16/colour/elyra_back_master_512x768.png studio/evidence/elyra-final-cycle16/colour/elyra_side_master_512x768.png
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_front_master_512x768.png
+     WARN Elyra body height 738px outside 600-728 (121 §1)
+     WARN bbox bottom 754 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_back_master_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_side_master_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+VERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)
+exit=0
+
+$ python3 tools/studio/sprite_validator.py --tier elyra --no-directions studio/evidence/elyra-final-cycle16/colour/elyra_front_cell_256x384.png studio/evidence/elyra-final-cycle16/colour/elyra_back_cell_256x384.png studio/evidence/elyra-final-cycle16/colour/elyra_side_cell_256x384.png
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_front_cell_256x384.png
+     WARN Elyra body height 369px outside 300-364 (121 §1)
+     WARN bbox bottom 377 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_back_cell_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-final-cycle16/colour/elyra_side_cell_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+VERDICT PASS (3 files, tier=elyra, cell=256x384)
+exit=0
+
+== layers validator (claim PASS no WARN) ==
+$ python3 tools/studio/sprite_validator.py --tier elyra --master --no-directions --elyra-final --palette studio/evidence/elyra-final-cycle16/layers/palette_shared_128.json studio/evidence/elyra-final-cycle16/layers/elyra_front_master_512x768.png studio/evidence/elyra-final-cycle16/layers/elyra_back_master_512x768.png studio/evidence/elyra-final-cycle16/layers/elyra_side_master_512x768.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_front_master_512x768.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_back_master_512x768.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_side_master_512x768.png
+VERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)
+exit=0
+
+$ python3 tools/studio/sprite_validator.py --tier elyra --no-directions --palette studio/evidence/elyra-final-cycle16/layers/palette_shared_128.json studio/evidence/elyra-final-cycle16/layers/elyra_front_cell_256x384.png studio/evidence/elyra-final-cycle16/layers/elyra_back_cell_256x384.png studio/evidence/elyra-final-cycle16/layers/elyra_side_cell_256x384.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_front_cell_256x384.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_back_cell_256x384.png
+PASS studio/evidence/elyra-final-cycle16/layers/elyra_side_cell_256x384.png
+VERDICT PASS (3 files, tier=elyra, cell=256x384)
+exit=0
+
+== idlefix plain all72 (claim PASS) + elyra-final all36 (claim FAIL off-palette only) ==
+$ python3 tools/studio/sprite_validator.py --tier elyra --master --no-directions studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f2_512x768.png
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f0_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f2_512x768.png
+     WARN Elyra body height 734px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f2_512x768.png
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f2_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f0_512x768.png
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f2_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f2_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f2_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f0_512x768.png
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f2_512x768.png
+     WARN Elyra body height 735px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f0_512x768.png
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f2_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+VERDICT PASS (36 files, tier=elyra, cell=512x768 master D23)
+exit=0
+
+$ python3 tools/studio/sprite_validator.py --tier elyra --no-directions studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f3_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f0_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f1_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f2_256x384.png studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f3_256x384.png
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f1_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f2_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f3_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f0_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f1_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f2_256x384.png
+     WARN Elyra body height 368px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f3_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f1_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f2_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f3_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f1_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f2_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f3_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f0_256x384.png
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f1_256x384.png
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f2_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f3_256x384.png
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f1_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f2_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f3_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f1_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f2_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f3_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f0_256x384.png
+     WARN Elyra body height 365px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f1_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f2_256x384.png
+     WARN Elyra body height 368px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f3_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 375 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f0_256x384.png
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f1_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f2_256x384.png
+     WARN Elyra body height 367px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f3_256x384.png
+     WARN Elyra body height 366px outside 300-364 (121 §1)
+     WARN bbox bottom 374 vs feet line 368 (>4px)
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/A/n/elyra_idleA_n_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/A/s/elyra_idleA_s_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/A/w/elyra_idleA_w_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/B/n/elyra_idleB_n_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/B/s/elyra_idleB_s_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/B/w/elyra_idleB_w_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/C/n/elyra_idleC_n_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/C/s/elyra_idleC_s_f1_256x384.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f3_256x384.png == studio/evidence/elyra-idlefix-cycle16/cell256/C/w/elyra_idleC_w_f1_256x384.png
+VERDICT PASS (36 files, tier=elyra, cell=256x384)
+exit=0
+
+$ python3 tools/studio/sprite_validator.py --tier elyra --master --no-directions --elyra-final --palette studio/evidence/elyra-final-cycle15/validator/elyra-shared-128.json studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f0_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f2_512x768.png studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f0_512x768.png
+     FAIL off-palette 55407px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+     FAIL off-palette 55343px in 72 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f2_512x768.png
+     FAIL off-palette 55398px in 72 colours (shared 128 palette)
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png
+     FAIL off-palette 55343px in 72 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f0_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f2_512x768.png
+     FAIL off-palette 70230px in 88 colours (shared 128 palette)
+     WARN Elyra body height 734px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f0_512x768.png
+     FAIL off-palette 58928px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+     FAIL off-palette 58990px in 94 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f2_512x768.png
+     FAIL off-palette 59039px in 94 colours (shared 128 palette)
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png
+     FAIL off-palette 58990px in 94 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f0_512x768.png
+     FAIL off-palette 54175px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+     FAIL off-palette 54245px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f2_512x768.png
+     FAIL off-palette 54573px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png
+     FAIL off-palette 54245px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f0_512x768.png
+     FAIL off-palette 69077px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+     FAIL off-palette 69110px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f2_512x768.png
+     FAIL off-palette 69310px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png
+     FAIL off-palette 69110px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f0_512x768.png
+     FAIL off-palette 57787px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+     FAIL off-palette 58149px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f2_512x768.png
+     FAIL off-palette 58609px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png
+     FAIL off-palette 58149px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f0_512x768.png
+     FAIL off-palette 55361px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+     FAIL off-palette 55230px in 72 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f2_512x768.png
+     FAIL off-palette 55372px in 72 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png
+     FAIL off-palette 55230px in 72 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f0_512x768.png
+     FAIL off-palette 70120px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+     FAIL off-palette 70064px in 88 colours (shared 128 palette)
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f2_512x768.png
+     FAIL off-palette 70183px in 88 colours (shared 128 palette)
+     WARN Elyra body height 735px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png
+     FAIL off-palette 70064px in 88 colours (shared 128 palette)
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f0_512x768.png
+     FAIL off-palette 58869px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+     FAIL off-palette 58886px in 94 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f2_512x768.png
+     FAIL off-palette 58903px in 94 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png
+     FAIL off-palette 58886px in 94 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+VERDICT FAIL (36 files, tier=elyra, cell=512x768 master D23)
+exit=1
+
+== budget model + audit (claim model 18/18 exit0; audit 12/15 hard + guide 3/5 exit1) ==
+$ python3 game/tools/cast_residency_model.py
+PASS tres_cells_match_page:alba page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:banner_warden page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:battlefield_brute page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:corrupted_remnant_boss page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:grave_mite page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:husk_runner page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:maren page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:nia page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:pool_acolyte page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:remnant_soldier page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:standard_remnant page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS wired_cast_sets 11 sets (3 named + 8 enemy)
+PASS cast_always_516 wired=498.00 + boss_phases=18.00 = 516.00 MiB
+PASS elyra_body_141 12 actions 141.00 MiB
+PASS elyra_resident_streamed resident=75.00 streamed_distinct=42.00 (per-crystal shards, baked 141.01 not loaded by default)
+PASS planner_const:ELYRA_CAP_RGBA_MIB gd=54.0 model=54.0
+PASS planner_const:CAST_CACHE_CAP_RGBA_MIB gd=72.0 model=72.0
+PASS planner_const:OVERHEAD_RESERVE_RGBA_MIB gd=37.47 model=37.47
+
+shipped=570 tex 934.78 MiB RGBA; oversize>2048 pages=36
+
+scenario | lossless | ASTC4x4/ETC2-RGBA | ASTC6x6 | ASTC8x8(rejected)  (MiB vs D27 guide ~512, not a hard gate; was D23 256)
+S0 audit static always (cycle10-16)        RGBA= 914.23 |  914.23 OVER-GUIDE |  228.56 PASS |  101.58 PASS |   57.14 PASS
+S1 current code, town bound                RGBA= 274.47 |  274.47 PASS |   68.62 PASS |   30.50 PASS |   17.15 PASS
+S1 current code, combat 4 archetypes       RGBA= 358.47 |  358.47 PASS |   89.62 PASS |   39.83 PASS |   22.40 PASS
+S1 current code, boss only                 RGBA= 184.47 |  184.47 PASS |   46.12 PASS |   20.50 PASS |   11.53 PASS
+S2 per-state caps 54+72+37.47              RGBA= 163.47 |  163.47 PASS |   40.87 PASS |   18.16 PASS |   10.22 PASS
+
+S2 mixed ASTC4 (cast+models only, UI lossless): 56.59 MiB PASS vs guide 512
+S2 cast-only ASTC4 (all overhead lossless): 68.97 MiB PASS vs guide 512
+S2 if 512x768 masters resident (not 256 cells): 541.47 MiB OVER-GUIDE vs guide 512 (masters must not ship resident)
+
+per-state tight pack (8 dirs x frames/dir cells):
+  idle    2048x1536 <=2048; dir-half split 1024x1536 <=2048  (12.0 MiB)
+  walk    2048x2304 >2048; dir-half split 1536x1536 <=2048  (18.0 MiB)
+  attack  2048x2688 >2048; dir-half split 1792x1536 <=2048  (21.0 MiB)
+  hurt    2048x768 <=2048; dir-half split 512x1536 <=2048  (6.0 MiB)
+  death   2048x1920 <=2048; dir-half split 1280x1536 <=2048  (15.0 MiB)
+  talk    2048x2304 >2048; dir-half split 1536x1536 <=2048  (18.0 MiB)
+{"wired_cast_mib": 516.0, "elyra_resident_mib": 75.0, "elyra_streamed_mib": 42.0, "s1_town": 274.47, "s1_combat": 358.47, "s1_boss": 184.47, "s2_rgba": 163.47, "s2_astc4": 40.87, "max_safe_mib": 512.0, "guide_mib": 512.0, "s2_lossless_verdict": "PASS", "s1_town_verdict": "PASS", "s1_combat_verdict": "PASS", "s2_master_resident_mib": 541.47, "model_checks": "18/18 PASS"}
+18/18 model checks PASS
+exit=0
+
+$ python3 game/tools/residency_audit.py
+PASS imports_found 1869 textures
+PASS pixel_lossless_mode0 non-lossless=[] astc_allowlist=[]
+PASS pixel_mipmaps_off_2d mipmapped2d_count=0 mipmapped2d=[]
+PASS model_mipmaps_on model_tex=121 unmipmapped=0 []
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+FAIL shipped_page_le_2048 oversize_count=36 oversize=['assets/characters/cast_ch1/alba_cast8dir_atlas.png', 'assets/characters/cast_ch1/banner_warden_core8dir_atlas.png', 'assets/characters/cast_ch1/battlefield_brute_core8dir_atlas.png']
+PASS no_preview_capture_shipped count=0 rgba_mib=0.00 []
+PASS no_missing_import_images count=0 rgba_mib=0.00 top=[]
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+WARN worst_resident_le_hard always=907.60 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 914.23 MiB vs guide 512.0 (D27; was D23 256, 80 hard/64 target before); all_shipped=934.78 (APK, streamed, not resident; atlas families shared once) [guide ~512 MiB, not a hard gate]
+WARN worst_resident_le_target worst=914.23 vs guide 512.0 (target retired; duplicate of hard check, name kept for evidence comparability) [guide ~512 MiB, not a hard gate]
+FAIL duplicate_shipped_waste_le_2mib dup_groups=52 waste=48.54MiB_rgba waste_bytes=8.70MiB classes={'shared_canonical': 14, 'ui_convention': 91}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0 [guide ~512 MiB, not a hard gate]
+PASS runtime_planner_wired_behind_flag elyra_cap=54.0 cast_cap=72.0 overhead=37.47 loaders_wired=True threaded_adapter=True flag_default_off=True
+PASS runtime_bound_lossless_le_hard s2_rgba=163.47 vs guide 512.0 (bound arithmetic only; flag-off, split pages + frozen rerun owed; ASTC not arithmetic-required for S2/S1, D8 still pending for headroom/device/look) [guide ~512 MiB, not a hard gate]
+PASS runtime_bound_astc4_le_target_arithmetic s2_astc4=40.8675 vs guide 512.0 (arithmetic only, Q-10 not adopted) [guide ~512 MiB, not a hard gate]
+FAIL runtime_credit_active flag_default_off=True astc_allowlist=[] -- credit inactive until flag flip + per-state split pages + integrator adoption (ASTC allowlist or lossless-credit update) + frozen rerun
+PASS encounter_archetypes_le_3_authored cap=3 region_pockets=[['boss', 'bruiser', 'caster'], ['caster'], ['frontline'], ['frontline', 'rusher'], ['rusher']] pocket_max_distinct=3 chapter_sets=10 chapter_max_distinct=3
+{"textures": 1869, "shipped": 570, "all_shipped_mib": 934.78, "always_mib": 907.6, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 914.23, "all_assets_mib": 3656.31, "target_mib": 512.0, "hard_mib": 512.0, "max_safe_mib": 512.0, "guide_mib": 512.0, "guide_within": 3, "guide_total": 5, "top_shipped": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "top_always": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "runtime_s2_rgba_mib": 163.47, "runtime_s2_astc4_mib": 40.8675, "runtime_credit_active": false, "encounter_pocket_max_distinct": 3, "missing_import_count": 0, "missing_import_mib": 0}
+12/15 PASS hard checks; guide 3/5 within ~512 MiB (WARN over guide, not a hard gate)
+exit=1
+

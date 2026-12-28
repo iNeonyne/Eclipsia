@@ -1,10 +1,11 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**Gate ownership:** owner = 53 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
+> Summary: 0. Verdict in one page; 1. Scope, inputs, canon constraints; 2. Reference games — take / adapt / reject; 3. Terrain technology options — decision with alternatives rejected; 4. Ground design system — macro / medium / micro; 5. Elevation, cliffs, terraces, stairs-as-terrain; 6. Roads and paths — organic, terrain-integrated; 7. Ground materials and transitions (pixel-texture compatible); 8. Object–ground contact; 9. Water — rivers, ford, ponds (Ch1 scope); 10. Collision and navigation on ground; 11. Chunking, streaming interface, mobile cost of ground; 12. Production workflow — Blender → Blazium; 13. Briarford ground plan — application; 14. QC gates — PASS / FAIL / NOT RUN; 15. Checklists and anti-patterns; 16. Open decisions; 17. Sources; 18. Landform grammar, erosion, slope/aspect (2026-12-28).
+
 **Number labelling (per 44):** every number below is tagged `[Sourced]` (external primary/credible source, §17), `[Canon]`
 (Neonyne/canon/master-directive lock), `[Proposal]` (Eclipsia starting value to test), or `[Verify]` (must be measured in Blazium 0.9.149 / on device
 before it is believed). Untagged numbers in prose are counts of list items, not design values.
@@ -13,7 +14,7 @@ before it is believed). Untagged numbers in prose are counts of list items, not 
 
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
 > fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns ground production; ground density, quiet play-lane detail and mid-value band follow 04 EF1/EF2/EF3 (128 px/m proposal) — the old 64 px/m candidate is superseded for town surfaces.
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns ground production; ground density, quiet play-lane detail and mid-value band follow 04 EF1/EF2/EF3 (128 px/m town, BOUNDARIES texel row/PB-D7 — locked, not a proposal; EF gates remain NOT RUN) — the old 64 px/m candidate is superseded for town surfaces.
 
 
 ## 0. Verdict in one page
@@ -66,31 +67,17 @@ West-region approaches) and, by extension, the repeatable recipe later regions i
 regions/routes/gates go (21), what scatters on the ground (26/45), what the ground *means* storytelling-wise (32), how the camera rig works (01),
 renderer presets (52), streaming implementation (20). This file defines the *interface* to each of those, not their internals.
 
-Accessibility IN SCOPE (2026-12-28 lock); see header.
-LibreSprite, pixfix, Pixelorama and the rest of the BOUNDARIES deletion list do not appear in any workflow here.
+Accessibility IN SCOPE (PB-D11); tool status = BOUNDARIES (NOT INSTALLED tools appear in no workflow here).
 
 ### 1.2 Canon locks that touch ground
-
-- HD-2D iso, mobile-only Android, no desktop; Blazium 0.9.149 + GDScript; Blender models; pixel-style textures; quality-first models [Canon].
-  Ground must therefore be modelled, not sprite-tiled, and must survive a phone screen at arm's length.
-- Camera pitch RECORDED −35.264°/yaw 45° (50 §2). Ground-readability rules pass at that pitch.
-- Combat on ground: telegraph ≥0.45 s [Canon], ≤6 enemies / ≤3 simultaneous telegraphs [Canon], boss phases at 66/33 [Canon], input buffer 200 ms
-  [Canon]. Ground implication: telegraph decals/markers must stay legible on every walkable material, on slopes and at terrace edges; arena ground is
-  a gameplay surface, not a painting (§11.4).
-- Shards assemble into Dual Blades/Sword/Scythe, ultimate damages Elyra with a 1 HP floor, no conventional gear [Canon]. Ground implication: none
-  direct, except that dash/landing/knockback resolve at feet on the ground plane (50, feet-truth) — slopes and lips must never eat a dash or launch
-  Elyra off a terrace unintentionally (§10.4).
-- Colour law on ground: white crystal = Elyra/sanctuary only; purple = corruption + Elyra's scarf; corruption never in Briarford plaza; dark `#14101C` banners
-  [Canon]. Ground implication: no white-crystal ground dressing outside sanctuary, no purple ground tint/stain inside the plaza, corruption ground
-  gradient lives at the east edge only (06 §7.1), and road/plaza palettes must not drift purple-grey by accident.
-- Fast travel sanctuary→sanctuary [Canon]. Ground implication: roads are for walking, reading and fighting on, not for skipping; they must be
-  interesting at walking speed and must not need vehicle-grade width or signage.
-- Budgets provisional [Canon via BOUNDARIES]: 60 FPS design target, draw calls within BOUNDARIES.md budget (pointer only), ≤250k visible tris
-  pre-shadow, texel density 128 px/m town (64 px/m candidate superseded), GLB optimisation only `gltfpack -noq -kn -km`, no
-  Draco/meshopt/quantization/KTX2. Owners: 52/29 (frame), 41 (per-asset), 04 (texel). This file spends *within* those numbers; it does not restate
-  their tables.
-- Chapter 1 first, open-world compact continent, ordered main quest, diegetic gating [Canon]. Ground implication: Ch1 ground is the recipe proof;
-  gating is done with terrain (ford, terrace, palisade, corruption edge, broken bridge) before it is done with invisible walls (§5.5).
+Locks = BOUNDARIES PB-D1–PB-D15 (header pointer; not restated). Ground-specific implications only:
+- Modelled (not sprite-tiled) ground, readable on a phone at arm's length; all readability rules pass at locked pitch (PB-D7).
+- Combat on ground: telegraph ≥0.45 s, ≤6 enemies / ≤3 simultaneous **RED** telegraphs (PB-D5), boss phases 66/33, input buffer 200 ms (PB-D8) `[Canon]`. Markers legible on every walkable material, slope and terrace edge; arena ground is a gameplay surface (§11.4).
+- Dash/landing/knockback resolve at feet on the ground plane (50 feet-truth) — slopes/lips never eat a dash or launch Elyra off a terrace (§10.4).
+- Colour law (PB-D4/PB-D5) on ground: no white-crystal dressing outside sanctuary, no purple tint/stain in plaza, corruption gradient at east edge only (06 §7.1), no purple-grey palette drift; blue/navy allowed (PB-D4).
+- Roads are for walking/reading/fighting (fast travel is sanctuary→sanctuary), interesting at walking speed, no vehicle-grade width/signage.
+- Budgets: BOUNDARIES pointer only (draw tiers PB-D15; ≤250k visible tris, 60 FPS design, 128 px/m town — 64 superseded; GLB only `gltfpack -noq -kn -km`, no Draco/meshopt/quantization/KTX2). Owners 52/29 frame, 41 per-asset, 04 texel; this file spends within, never restates tables.
+- Ch1 first, compact continent, ordered main quest, diegetic gating: terrain (ford/terrace/palisade/corruption edge/broken bridge) gates before invisible walls (§5.5).
 
 ### 1.3 The failure we are designing against
 
@@ -112,81 +99,14 @@ gameplay camera is not done (§14).
 ---
 
 ## 2. Reference games — take / adapt / reject
-
-Method per 44: ≥3 reference games, systems and readability only — no copied assets, layouts or palettes. Six are used because ground sits at the
-intersection of iso readability (Death's Door, Tunic), stage-set ground (Hades, Bastion), pixel height language (CrossCode/Alabaster Dawn) and
-open-world terrain guidance (Genshin, systems only).
-
-### 2.1 Death's Door (Acid Nerve) — handcrafted iso diorama ground
-
-- **Take:** ground as authored diorama — terraces, low walls, hedges, cobbled paths and stairs composed per area so layout feels natural despite
-  serpentine routing; shortcuts loop back over known ground; simple individual objects combine into a rich whole [Sourced, §17.5]. This is the
-  strongest evidence that hand-modelled chunk ground, not a terrain system, is the right scale of tool for Briarford.
-- **Adapt:** its floating-island/platform edges become our terrace retaining walls, bank shelves and palisade lines — edges that explain themselves.
-  Its no-map navigation confidence becomes our ground-led wayfinding: road surface, edge trim and landmark sightlines carry orientation (with 46
-  owning map UX).
-- **Reject:** narrow diagonal walkways that are hard to manoeuvre on [Sourced, §17.5] — a known iso failure we must not import; our minimum clear
-  widths come from 50/06 metrics, tested at the locked pitch −35.264°. Also reject fall-into-pit/water as a routine ground hazard in town; Ch1 water is a ford you
-  walk through (§9).
-
-### 2.2 Tunic (Isometricorp) — chunky solid terrain, height as hierarchy
-
-- **Take:** low-polygon solid geometry + lighting/AO doing the work texture noise does elsewhere; fixed oblique iso camera tuned for depth;
-  warm-dominant/cool-shadow palette discipline keeping foreground legible [Sourced, §17.6]. Ground reads because forms are chunky and value-separated,
-  not because surfaces are busy.
-- **Adapt:** height as access hierarchy — a place visible from below but not yet reachable is a destination [Sourced, §17.6]; our shrine terrace and
-  east-edge rise use exactly this, with the route hinted (06: existence hinted, reward hidden).
-- **Reject:** deliberate occlusion-as-puzzle as a *default* ground language. Tunic hides paths behind walls/stairs by design [Sourced, §17.6];
-  Eclipsia combat + touch movement cannot afford hidden ground truth in fight spaces. Occlusion secrets are a spice (06/50), never the staple. Also
-  reject its geometry-hole failure mode (sliding through floor geometry [Sourced, §17.6]) — our collision mesh is authored and audited separately
-  (§10).
-
-### 2.3 Hades (Supergiant) — stage-set biomes, reserved colour
-
-- **Take:** each biome a strict visual identity of geometry, colour temperature and surface material; fixed camera letting every scene be art-directed
-  like a stage set [Sourced, §17.7]. For ground: each district/region gets a *material family* (§7.2), not a texture swap.
-- **Adapt:** colour ownership → our canon colour law on ground (white crystal, purple corruption, dark `#14101C` civic identity [Canon]) enforced in the ground
-  palette, so a player reads safety/threat from the floor before reading props.
-- **Reject:** painterly 2D layered backgrounds as production method (we are 3D modelled [Canon]) and saturation-without-neutral-rest ground; combat
-  telegraphs need quiet ground to shout over (§11.4). Hades can flood the floor with colour because its telegraph language evolved with it; ours is
-  canon-locked and must win on every material.
-
-### 2.4 Bastion (Supergiant) — organic shapes against the iso grid
-
-- **Take:** Jen Zee's explicit constraint — overcome the "distractingly angular" iso grid with organic shapes and angles that do not conform directly
-  to the grid [Sourced, §17.8]. This is the single most relevant sentence in the reference set for killing "flat and mish-mash": roads bend, plaza
-  edges breathe, banks curve, paving fields break at organic seams.
-- **Adapt:** hand-authored placement of every ground piece (Bastion's world was manually determined, not procedurally assembled [Sourced, §17.8]) →
-  our Blender-authored chunks with generated detail only inside authored masks (26 contract).
-- **Reject:** ground assembling itself underfoot as a mechanic (wrong fiction, wrong streaming model) and single-plane levels [Sourced, §17.8];
-  Eclipsia needs real height bands (50).
-
-### 2.5 CrossCode / Alabaster Dawn (Radical Fish) — pixel height language
-
-- **Take:** elevation that is intuitively readable in pixel art, making puzzles/routes legible; multi-layered terrain with real verticality;
-  readability maintained amid dense effects [Sourced, §17.9]. Proof that pixel-style surfaces and clear height language coexist — our pixel textures
-  on 3D ground must meet the same bar.
-- **Adapt:** consistent riser/edge treatment per height band so the player learns "this edge = climbable, that edge = wall" once and trusts it
-  everywhere (50 elevation language; §5.3 here).
-- **Reject:** 2.5D sprite-layer production and platforming-grade height puzzles as Ch1 staples; Elyra has dash, not a jump kit [Canon combat], so
-  height is about reading, gating and staging, not precision platforming.
-
-### 2.6 Genshin Impact (HoYoverse) — terrain guidance, systems only
-
-- **Take (systems only):** environment-led guidance — a striking POI plus environmental cues pulling the player along a route instead of checklist
-  text [Sourced, §17.10]; region identity carried by terrain/architecture changing gradually along the road (the Stone Gate transition, where
-  landscape and building style shift as you cross [Sourced, §17.10]); roads that bend through elevated paths and platforms with alternative approaches
-  rather than straight corridors [Sourced, §17.10].
-- **Adapt:** at iso diorama scale — shrine silhouette over roofs, ford posts, banner-lined main street (06), ground material gradually changing
-  plaza→lane→orchard→ford so the feet learn the district before the eyes name it.
-- **Reject:** scale, climbing/gliding/swimming traversal, and any assumption of a free camera. Genshin terrain readability is solved for a character
-  camera; ours is solved for a fixed iso camera on a phone. Copying its terrain *density* without its camera would recreate mish-mash.
-
-### 2.7 What no reference gives us
-
-No reference proves Blazium 0.9.149 Android performance, our texel-density candidate, or telegraph legibility on our materials. Those are [Verify] on
-device (§14). References set the *language*; only captures and profiling set the *numbers*.
-
+Method per 44: ≥3 references, systems/readability only, no copied assets/layouts/palettes. Six used: iso readability (Death's Door, Tunic), stage-set ground (Hades, Bastion), pixel height language (CrossCode/Alabaster), open-world guidance (Genshin, systems only).
+- **Death's Door:** **Take** authored diorama ground (terraces/walls/hedges/paths/stairs per area, shortcut loops) — strongest evidence hand-modelled chunks are Briarford's right tool scale `[Sourced, §17.5]`. **Adapt:** floating-island edges → retaining walls/bank shelves/palisades; no-map confidence → ground-led wayfinding (46 owns map UX). **Reject:** narrow diagonal walkways (widths from 50/06, tested at locked pitch); fall-into-pit/water town hazards (Ch1 water = ford, §9).
+- **Tunic:** **Take** chunky solid geometry + lighting/AO over texture noise, value-separated forms `[Sourced, §17.6]`. **Adapt:** height as access hierarchy (visible-not-yet-reachable = destination; shrine terrace/east rise, route hinted per 06). **Reject:** occlusion-as-puzzle default (combat/touch can't afford hidden ground truth; secrets are spice, 06/50) and geometry-hole failure (collision authored/audited separately, §10).
+- **Hades:** **Take** per-biome geometry/temperature/material identity, stage-set art direction `[Sourced, §17.7]` → per-district *material family* (§7.2), not texture swap. **Adapt:** colour ownership → canon colour law on ground, read safety/threat from floor. **Reject:** painterly 2D backgrounds, saturation without neutral rest — RED telegraphs must win on every material (§11.4).
+- **Bastion:** **Take** organic shapes vs "distractingly angular" iso grid `[Sourced, §17.8]` — roads bend, plaza edges breathe, banks curve. **Adapt:** hand-authored placement → Blender chunks, generated detail only inside authored masks (26). **Reject:** self-assembling ground, single-plane levels (real height bands, 50).
+- **CrossCode/Alabaster Dawn:** **Take** readable pixel elevation + dense-effects readability `[Sourced, §17.9]`. **Adapt:** consistent riser/edge per height band, learned once (§5.3). **Reject:** 2.5D sprite-layer production, platforming height puzzles (dash, no jump kit).
+- **Genshin (systems only):** **Take** POI + environmental guidance, gradual region transitions, bending elevated roads `[Sourced, §17.10]`. **Adapt** at diorama scale: shrine over roofs, ford posts, banner street, material shifting plaza→lane→orchard→ford. **Reject:** scale, climb/glide/swim, free-camera assumptions, terrain *density* without its camera.
+- **None** proves Blazium Android performance, texel density, or telegraph legibility — those are [Verify] on device (§14). References set language; captures/profiling set numbers.
 ---
 
 ## 3. Terrain technology options — decision with alternatives rejected
@@ -202,32 +122,16 @@ simplified authored collision mesh; pre-baked navmesh per chunk (§10).
   capture and Android export; seams are authored, therefore testable.
 - **Costs:** authoring time per chunk; chunk-seam discipline required (§11.3); large empty wilderness is wasteful to hand-model (mitigated: compact
   continent [Canon], backdrop ground is cheap low-detail mesh, §5.6); terrain edits are Blender round-trips, not in-editor sculpting.
-- **Fit:** Briarford and every named place in Ch1. This is the Death's Door/Tunic scale of world [Sourced, §17.5–16.6].
+- **Fit:** Briarford and every named place in Ch1. This is the Death's Door/Tunic scale of world [Sourced, §17.5–17.6].
 
 ### 3.2 Option B — Heightmap + Terrain3D GDExtension (REJECTED for Ch1)
-
-Terrain3D is a C++ GDExtension clipmap heightfield terrain for Godot 4: GPU-driven, up to 32 textures [Sourced], terrains from 64 m to 65.5 km
-[Sourced], sculpting/holes/texture painting, foliage instancing [Sourced, §17.1]. It is a competent system for large outdoor worlds. It is the wrong
-Ch1 bet for Eclipsia:
-
-1. **Platform risk on our exact stack.** Its ecosystem describes Android/iOS support as experimental even in recent versions, with mobile-specific
-   caveats (region limits, texture format requirements) [Sourced, §17.1]. We are not on stock Godot; we are on Blazium 0.9.149, a Godot 4.8-line fork
-   [Canon]. A native GDExtension must load, render and collide in *that* fork, in an arm64 Android export, at budget — none of which is proven
-   [Verify]. Betting Chapter 1's ground on an unproven native dependency inverts our risk order (foundation first [Canon]).
-2. **Heightfield topology.** One height per XZ position [Sourced, §17.1]: no overhangs, no clean retaining-wall lip, no bridge deck over a walkable
-   under-route, no shrine terrace edge with a modelled face — each needs mesh patches, at which point we run two ground systems and two material
-   regimes.
-3. **Texture-array regime vs pixel textures.** Terrain3D texture sets are channel-packed albedo+height / normal+roughness pairs at uniform size/format
-   [Sourced, §17.1], designed for tiling photographic PBR. Our ground is pixel-style textures at a 64 px/m [superseded → 128 px/m town] candidate density [Canon] with authored
-   breaks; forcing it through a splat texture-array pipeline fights the art direction and the texel test (04).
-4. **Scale mismatch.** Clipmap LOD over kilometres solves a problem a compact continent viewed from a fixed iso camera does not have. Our visible
-   ground footprint is one screen; LOD is chunk visibility + backdrop simplification (§11), not clipmaps.
-5. **Collision/navmesh special-casing.** Terrain collision follows a target area and navmesh baking needs its own route rather than the stock button
-   [Sourced, §17.1] — more bespoke pipeline to validate on a fork, for ground we can author directly.
-
-**Revisit trigger [Proposal]:** a later region genuinely needs kilometre-scale sculpted wilderness *and* a spike proves Terrain3D in Blazium 0.9.149
-arm64 Android at budget with our textures (§14, gate G9). Even then it would be wilderness-only; named places stay hand-modelled. Do not install it
-"to try" inside the Ch1 project tree; spikes happen in a throwaway project (44).
+Competent C++ clipmap heightfield (GPU-driven, ≤32 textures, 64 m–65.5 km, sculpt/holes/paint/foliage `[Sourced, §17.1]`) — wrong Ch1 bet:
+1. **Platform risk:** Android/iOS described experimental upstream; unproven loading/rendering/colliding in Blazium 0.9.149 fork, arm64 export, at budget [Verify]. Betting Ch1 ground on unproven native dependency inverts foundation-first risk order.
+2. **Heightfield topology:** one height/XZ — no overhang, retaining lip, bridge-over-route, modelled terrace face without mesh patches = two ground + two material systems.
+3. **Texture-array regime** (channel-packed PBR pairs) fights 128 px/m pixel textures with authored breaks and the 04 texel test.
+4. **Scale mismatch:** kilometre clipmap LOD solves a problem a compact continent at fixed iso camera lacks; LOD here = chunk visibility + backdrop (§11).
+5. **Collision/navmesh special-casing** beyond stock routes — more bespoke pipeline on a fork, for ground we can author directly.
+**Revisit trigger [Proposal]:** kilometre-scale wilderness genuinely needed *and* spike proves Terrain3D in Blazium arm64 Android at budget with our textures (gate G9). Even then wilderness-only. Never install "to try" in Ch1 tree; spikes in throwaway project (44).
 
 ### 3.3 Option C — GridMap ground (REJECTED as ground; narrow uses only)
 
@@ -336,13 +240,13 @@ same review as a new enemy telegraph.
 ### 5.2 Cliffs and retaining walls
 
 - Cliff faces are modelled geometry with strata/ledge breakup in texture + vertex colour, never a stretched ground texture smeared down a slope.
-  Slope-based material switching (§7.3) handles the top lip blend; the face itself is its own UV field at candidate texel density [Canon 64 px/m [superseded → 128 px/m town]
+  Slope-based material switching (§7.3) handles the top lip blend; the face itself is its own UV field at 128 px/m town texel density (64 superseded)
   candidate].
 - Retaining walls (terrace, plaza edge, road cut) are built things: stone/timber face, cap stones, drainage stain, slight batter (lean). They are
   where town meets landform, so they carry civic identity (dark `#14101C` banner poles mount here, not on raw cliff).
 - Cliff height is a readability budget: hidden ground behind a rise grows with height and shallower pitch (50, derived h·cot(pitch)). Tall south-side
   rises hide feet/telegraphs; prefer tall landform on the north/far side, low edges on the south/near side (50). Occlusion is judged
-  at the locked pitch −35.264° only (BOUNDARIES D7); −30° is superseded, never a test pitch.
+  at the locked pitch −35.264° only (BOUNDARIES PB-D7); −30° is superseded, never a test pitch.
 - One-way drops: landing visible before committing, riser clearly unclimbable, reconnection known (50) — otherwise it reads as a trap/bug. Drop
   damage, if any, is 34/48's call; ground only guarantees the read.
 
@@ -482,7 +386,7 @@ soil/grass, ford gravel/wet stone, shrine stone, east-edge stained earth, cliff/
   saturated against it — always win (Hades stage-set lesson, adapted [Sourced, §17.7]).
 - No family uses white-crystal white or corruption purple except where canon places them [Canon]. Grey-purple "moody" ground is how purple leaks into
   the plaza; palette-check every family against the colour law before approval.
-- Pixel texture scale is consistent across families at the candidate texel density [Proposal 128 px/m town, 04 EF1; 64/96/128/160-hero A/B NOT RUN, 04 owns the lock]. A
+- Pixel texture scale is consistent across families at the locked texel density [128 px/m town, BOUNDARIES texel row/PB-D7, 04 EF1 owns execution; 64 px/m superseded, no 64/96/128/160 A/B reopens it — EF proof gates NOT RUN]. A
   family whose pixels are visibly larger/smaller than its neighbour reads as a different game glued on — classic mish-mash.
 
 ### 7.3 Transition techniques (irregular, caused, cheap)
@@ -507,9 +411,9 @@ built fiction, and any transition that only reads at a non-recorded pitch.
 ### 7.4 Texture and compression discipline
 
 Ground textures follow 41/04: per-class compression, ASTC for large tiling/environment textures, lossless for small pixel atlases, never blanket VRAM
-compression on pixel atlases [Canon via BOUNDARIES]. Ground-specific additions [Proposal]: tiling ground textures must tile at the candidate texel
+compression on pixel atlases [Canon via BOUNDARIES]. Ground-specific additions [Proposal]: tiling ground textures must tile at the locked texel
 density without visible repeat at gameplay camera (repeat period longer than the visible footprint, or breakup via vertex colour/macro variation); mip
-behaviour checked at the locked pitch −35.264° (BOUNDARIES D7; no second pitch) — pixel ground that shimmers or melts there fails QC (§14) even if it is beautiful in Blender.
+behaviour checked at the locked pitch −35.264° (BOUNDARIES PB-D7; no second pitch) — pixel ground that shimmers or melts there fails QC (§14) even if it is beautiful in Blender.
 Texture size caps are 41's table; this file only insists ground is measured in the worst view, not in isolation.
 
 ---
@@ -832,7 +736,7 @@ sanctuaries/town entries — ground must look correct from the arrival frame, no
    as sculpt *base* (§3.4), hand-finished; shipped mesh is authored.
 3. **Grey capture in Blazium** at gameplay camera, locked pitch −35.264°: gate G1. Iterate landform, not texture.
 4. **Roadbed + fields:** camber/ruts/kerbs modelled; field boundaries cut into mesh; vertex colour painted (layers §7.1, wear §6.4, contact stain §8).
-5. **UV + pixel textures** (04): authored UVs at candidate texel density [Canon], cliff/face fields separate, tiling breakup checked.
+5. **UV + pixel textures** (04): authored UVs at locked 128 px/m texel density [Canon, BOUNDARIES/PB-D7], cliff/face fields separate, tiling breakup checked.
 6. **Collision mesh** authored simplified (§10.2); **navmesh** baked per chunk (§10.3); checkpoints named.
 7. **Export GLB** under `gltfpack -noq -kn -km` only [Canon]; no Draco/meshopt/quantization/KTX2 [Canon]. Vertex colour must survive export — verify
    in the import check (41), because a silently dropped colour attribute turns splat blending into one flat layer.
@@ -880,6 +784,7 @@ interior dressing fourth. Never cut: macro relief, road integration, contact tre
 ---
 
 ## 14. QC gates — PASS / FAIL / NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = 53 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** at time of writing. A gate passes only on evidence named in its row; internal captures are real Blazium- renderer captures
 [Canon process], never mock/PIL substitutes.
@@ -895,9 +800,9 @@ All gates **NOT RUN** at time of writing. A gate passes only on evidence named i
 | G7 Worst-view cost | Profile worst Briarford view on target Android (08/52) | Ground draw calls/tris/fragment inside budgets [Canon]; 60 FPS design held [Canon] | NOT RUN |
 | G8 Water | Ford capture + crossing walk, locked pitch −35.264°, day/night | Stones read walkable, foam/wet band sell level, 1 transparent layer, no sorting artefact | NOT RUN |
 | G9 Terrain3D revisit | Only if §3.2 trigger fires: throwaway-project spike on Blazium arm64 Android | Loads/renders/collides at budget with pixel textures — else stays rejected | NOT RUN (not triggered) |
+| G10 Telegraph | RED telegraph markers (PB-D5) on every arena family, worst lighting | Legible ≥0.45 s [Canon] with ≤3 simultaneous [Canon] | NOT RUN |
 | G11 Water physics | Wade/current/block sweep at ford + floating-prop settle test, locked pitch −35.264° | Depth bands read pre-entry; ×0.70 knee slow; deep contour slides, never strands; current escapable; props settle without endless bob/pop-out | NOT RUN |
 | G12 Water budget | Worst-view profile with max floating props + splashes (08/52) | ≤12 awake floaters, pooled VFX, 1 transparent layer (§9.4) held on device | NOT RUN |
-| G10 Telegraph | Telegraph markers on every arena family, worst lighting | Legible ≥0.45 s [Canon] with ≤3 simultaneous [Canon] | NOT RUN |
 
 Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence informs, never replaces, that verdict.
 
@@ -906,27 +811,16 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 ## 15. Checklists and anti-patterns
 
 ### 15.1 Chunk author checklist [Proposal]
-
-- [ ] Brief + metrics locked (06); bands named; pads flat.
-- [ ] Macro landform reads in grey at locked pitch −35.264° (G1).
-- [ ] Roads: centreline graded, camber/dish modelled, edges built, junctions are places, desire lines authored.
-- [ ] Fields: one dominant family + ≤1 accent; organic breaks.
-- [ ] Vertex colour: layers, wear, contact stain, wet/corruption bands; canon colour law checked [Canon].
-- [ ] UV/texel consistent with neighbours (04); tiling breakup ok.
-- [ ] Collision simplified + primitives; layers correct (§10.2).
-- [ ] Navmesh baked; checkpoints named and queried (G6).
-- [ ] Borders matched; manifest complete (§12.2).
-- [ ] GLB via `gltfpack -noq -kn -km` only [Canon]; vertex colour verified after import (41).
-- [ ] Captures: grey, material day/night, locked pitch −35.264°, telegraph family test; independent QC requested.
-
+- [ ] Brief/metrics locked (06), bands named, pads flat; macro reads in grey at locked pitch (G1).
+- [ ] Roads centreline-graded, camber/dish + edges modelled, junctions are places, desire lines authored.
+- [ ] Fields: one dominant family + ≤1 accent, organic breaks; vertex colour layers/wear/contact/wet/corruption, colour law checked.
+- [ ] UV/texel consistent with neighbours (04), tiling breakup ok; collision simplified + primitives, layers correct (§10.2); navmesh baked, checkpoints queried (G6); borders matched, manifest complete (§12.2).
+- [ ] GLB via `gltfpack -noq -kn -km` only; vertex colour verified after import (41).
+- [ ] Captures grey + material day/night + locked pitch + RED telegraph test; independent QC requested.
 ### 15.2 Reviewer checklist
-
-- [ ] Can I name the district from ground alone, props hidden?
-- [ ] Can I tell walkable / blocked / drop / water at a glance?
-- [ ] Does any prop float (§8)? Any road read as decal (§6)?
-- [ ] Any straight/grid field boundary without built cause?
-- [ ] Any purple/white canon leak [Canon]? Any micro over feet/ telegraphs (50)?
-- [ ] Worst view cost reported, not average view (G7)?
+- [ ] District nameable from ground alone, props hidden? Walkable/blocked/drop/water at a glance?
+- [ ] No floating prop (§8), road-as-decal (§6), straight/grid boundary without built cause, purple/white reserved-colour leak, micro over feet/telegraphs (50)?
+- [ ] Worst-view (not average) cost reported (G7)?
 
 ### 15.3 Anti-patterns (ban list)
 
@@ -943,115 +837,44 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 11. Chunk border mid-plaza/mid-road; seam discovered by player.
 12. Telegraph adjusted to suit floor; arena micro over markers.
 13. Installing a native terrain addon into the Ch1 tree "to try".
-14. NOT-installed tools (LibreSprite/pixfix/Pixelorama etc.) reappearing as a ground route. (Tiled is installed.)
+14. NOT-installed tools (LibreSprite/pixfix etc.; Pixelorama installed for sheets, 127, not a ground route) reappearing as a ground route. (Tiled is installed.)
 15. Reporting ground done on Blender beauty shots without Blazium capture at gameplay camera, locked pitch −35.264°.
 
-### 15.4 Failure cases (what bad looks like, evidenced)
-
-- **Our own:** "flat and mish-mash" [Canon] — §1.3 four defects. Any chunk exhibiting one defect is that failure returning.
-- **Death's Door narrow diagonals:** hard-to-manoeuvre narrow diagonal paths are a recognised iso flaw even in a praised game [Sourced, §17.5] —
-  width/orientation must be tested, not assumed from top-down layout.
-- **Tunic occlusion + geometry holes:** hidden-route framing is deliberate there [Sourced, §17.6]; imported uncritically it hides combat ground truth,
-  and floor-geometry holes destroy trust instantly. Our answer: hinted routes (06), authored collision (§10).
-- **GridMap navmesh collapse:** very large GridMap + default cell settings produced broken/expensive navmesh baking in practice [Sourced, §17.3] —
-  chunking and cell discipline are not optional extras.
-- **Heightmap terracing:** 8-bit heightmaps terrace visibly; 16/32-bit data is required for smooth heightfields [Sourced, §17.1] — relevant if
-  backdrop sculpt bases (§5.6) ever import height data into Blender.
-
+### 15.4 Failure cases (evidenced; detail in §1.3/§2)
+Our own "flat and mish-mash" returning; Death's Door narrow diagonals `[Sourced, §17.5]`; Tunic occlusion/geometry holes `[Sourced, §17.6]`; GridMap navmesh collapse at scale `[Sourced, §17.3]`; 8-bit heightmap terracing (16/32-bit required if backdrop sculpt imports height, §5.6) `[Sourced, §17.1]`.
 ---
 
 ## 16. Open decisions
-
+Closed locks are not open decisions: pitch PB-D7, renderer PB-D6, texel 128 px/m town (BOUNDARIES) — captures state pitch, no depth-texture water (§9.2), UVs kept rescalable only if 04 reopens. Local IDs below are **53-Q<n>**, never PB-D<n> (BOUNDARIES namespace).
 | # | Decision | Owner / gate | Default until decided |
 |---|---|---|---|
-| D1 | Camera pitch RECORDED −35.264° (50 §2) | 50 | Captures state pitch; closed |
-| D2 | Texel density lock (64 px/m [superseded → 128 px/m town] candidate, 32/128 test) [Canon] | 04 well/stairs/house test | Author at candidate, keep UVs rescalable |
-| D3 | Ground shader layer count + normal maps yes/no | This file + 52 cost, G7 | 4 layers, no ground normals [Proposal] |
-| D4 | Chunk size in metres vs camera footprint | 01/50 + G7 [Verify] | District-scale chunks, worst-view rule (§11.1) |
-| D5 | Nav cell size / agent params lock | 17 | Dimensions as clean multiples once locked (§10.3) |
-| D6 | Smooth trimesh collision setting need | G5 spike [Verify] | Seamless authored collision regardless |
-| D7 | Renderer locked `gl_compatibility` — no flip; re-capture on change only | 52/29 (BOUNDARIES) | No depth-texture water (§9.2) | [locked: gl_compatibility in game/project.godot]
-| D8 | Ford form: stepping stones vs low causeway | 06/50 + G8 capture | Stones preferred [Proposal, 50] |
-| D9 | Drop damage / deep-water consequence | 34/48 + canon | Prevent by geometry; no kill plane |
-| D10 | Terrain3D wilderness revisit trigger | §3.2 + G9 spike | Rejected; hand-modelled everywhere |
-
+| 53-Q1 | Ground shader layer count + normal maps yes/no | This file + 52 cost, G7 | 4 layers, no ground normals [Proposal] |
+| 53-Q2 | Chunk size in metres vs camera footprint | 01/50 + G7 [Verify] | District-scale chunks, worst-view rule (§11.1) |
+| 53-Q3 | Nav cell size / agent params lock | 17 | Dimensions as clean multiples once locked (§10.3) |
+| 53-Q4 | Smooth trimesh collision setting need | G5 spike [Verify] | Seamless authored collision regardless |
+| 53-Q5 | Ford form: stepping stones vs low causeway | 06/50 + G8 capture | Stones preferred [Proposal, 50] |
+| 53-Q6 | Drop damage / deep-water consequence | 34/48 + canon | Prevent by geometry; no kill plane |
+| 53-Q7 | Terrain3D wilderness revisit trigger | §3.2 + G9 spike | Rejected; hand-modelled everywhere |
 ---
 
 ## 17. Sources
 
-Verbatim URLs from search results, 2026-12-27. Local playbook references are by filename in the boundary header; canon/budget locks are from
-`BOUNDARIES.md` and the task brief [Canon].
+Verbatim URLs, 2026-12-27; locks/budgets = BOUNDARIES [Canon].
 
-### 17.1 Terrain3D (heightfield GDExtension, Android status)
-- https://terrain3d.readthedocs.io/en/0.9.3/docs/platforms.html
-- https://www.godotengine.org/asset-library/asset/edit/16388
-- https://indietooling.com/posts/terrain3d-1-1-godot
-- https://skillmd.com/skills/jasonmello/terrain3d
-- https://ruleskill.com/skills/jame581/terrain3d
+- **17.1 Terrain3D (heightfield GDExtension, Android status):** https://terrain3d.readthedocs.io/en/0.9.3/docs/platforms.html · https://www.godotengine.org/asset-library/asset/edit/16388 · https://indietooling.com/posts/terrain3d-1-1-godot · https://skillmd.com/skills/jasonmello/terrain3d · https://ruleskill.com/skills/jame581/terrain3d
+- **17.2 NavigationMesh defaults, stair/climb rounding:** https://docs.godotengine.org/en/4.2/classes/class_navigationmesh.html · https://blog.pnscripts.com/godot-4-navigation-mesh-not-baking-doors-stairs-and-stuck-agents · https://vav-labs.com/blog/3d-pathfinding-in-godot/
+- **17.3 GridMap scale, navmesh chunking:** https://forum.godotengine.org/t/navigationregion3d-issues-with-big-gridmap3d/112199 · https://forum.godotengine.org/t/performance-issues-with-lots-of-tilemaplayers-for-large-3d-stacked-worlds/116503
+- **17.4 Vertex-colour / splat blending, slope-height layering:** https://inkforgestudio.itch.io/stylized-toon-terrain-for-godot-4 · https://store.godotengine.org/asset/stefan/godot-mobile-terrain-editor/ · https://godotshaders.com/shader/multi-biome-terrain-shader/
+- **17.5 Death's Door:** https://www.xboxtavern.com/deaths-door-review/ · https://www.windowscentral.com/deaths-door-xbox-pc-review
+- **17.6 Tunic:** https://retrostyle-games1.artstation.com/blog/rD22V/tunic-art-style-isometric-charm-and-readability · https://boukenshin.net/articles/tunic-hides-a-path-in-the-way-its-world-is-framed/ · https://en.wikipedia.org/wiki/Tunic_(video_game)
+- **17.7 Hades:** https://retrostyle-games1.artstation.com/blog/boGL0/hades-game-art-style-a-deep-dive-breakdown
+- **17.8 Bastion:** https://www.gamedeveloper.com/game-platforms/road-to-the-igf-supergiant-games-dynamically-narrated-i-bastion-i- · https://www.engadget.com/2011-04-07-bastion-preview.html
+- **17.9 CrossCode / Alabaster Dawn:** https://www.invenglobal.com/articles/21925/alabaster-dawn-an-evolution-inheriting-the-dna-of-crosscode · https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor
+- **17.10 Genshin Impact (systems only):** https://qiqizhu.me/work/genshin-impact · https://genshin.hoyoverse.com/en/news/detail/103681 · https://genshinimpact.exputer.com/locations/stone-gate
+- **17.11 Water shaders, depth texture, mobile cost:** https://itch.io/devlog/1807382/stylized-water-in-godot-4-shallowdeep-colour-shoreline-foam-from-the-depth-texture.amp · https://docs.mint.gg/guides/godot-4-custom-spatial-shaders-gdshader-water-outline-and-wind-foliage-guide · https://godotlearning.com/shaders/stylized-water
+- **17.12 Collision shapes (trimesh/concave, primitives):** https://docs.godotengine.org/en/4.0/tutorials/physics/collision_shapes_3d.html · https://docs.godotengine.org/en/4.0/classes/class_concavepolygonshape3d.html
+- **17.13 Water physics (Area3D, CharacterBody, buoyancy, determinism):** https://docs.godotengine.org/en/4.0/classes/class_area3d.html · https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html · https://docs.godotengine.org/en/4.4/tutorials/physics/interpolation/physics_interpolation_introduction.html · https://docs.godotengine.org/en/4.4/classes/class_rigidbody3d.html · https://zanderpolk.com/writing/how-buoyancy-works/ · https://benzar.co.uk/devlog/buoyancy-and-swim-controller/ · https://www.pixeldreamerstudio.com/learn/floating-object-bobs-forever-or-flies-out-of-water-buoyancy-rigidbody3d/ · https://www.pixeldreamerstudio.com/learn/water-splash-when-falling-in/ · https://github.com/godot-jolt/godot-jolt · https://genshin-impact.fandom.com/wiki/Water · https://gamedevsuperpowers.com/lessons/real-time-fluids/agent/
 
-### 17.2 NavigationMesh defaults, stair/climb rounding
-- https://docs.godotengine.org/en/4.2/classes/class_navigationmesh.html
-- https://blog.pnscripts.com/godot-4-navigation-mesh-not-baking-doors-stairs-and-stuck-agents
-- https://vav-labs.com/blog/3d-pathfinding-in-godot/
-
-### 17.3 GridMap scale, navmesh chunking
-- https://forum.godotengine.org/t/navigationregion3d-issues-with-big-gridmap3d/112199
-- https://forum.godotengine.org/t/performance-issues-with-lots-of-tilemaplayers-for-large-3d-stacked-worlds/116503
-
-### 17.4 Vertex-colour / splat blending, slope-height layering
-- https://inkforgestudio.itch.io/stylized-toon-terrain-for-godot-4
-- https://store.godotengine.org/asset/stefan/godot-mobile-terrain-editor/
-- https://godotshaders.com/shader/multi-biome-terrain-shader/
-
-### 17.5 Death's Door
-- https://www.xboxtavern.com/deaths-door-review/
-- https://www.windowscentral.com/deaths-door-xbox-pc-review
-
-### 17.6 Tunic
-- https://retrostyle-games1.artstation.com/blog/rD22V/tunic-art-style-isometric-charm-and-readability
-- https://boukenshin.net/articles/tunic-hides-a-path-in-the-way-its-world-is-framed/
-- https://en.wikipedia.org/wiki/Tunic_(video_game)
-
-### 17.7 Hades
-- https://retrostyle-games1.artstation.com/blog/boGL0/hades-game-art-style-a-deep-dive-breakdown
-
-### 17.8 Bastion
-- https://www.gamedeveloper.com/game-platforms/road-to-the-igf-supergiant-games-dynamically-narrated-i-bastion-i-
-- https://www.engadget.com/2011-04-07-bastion-preview.html
-
-### 17.9 CrossCode / Alabaster Dawn
-- https://www.invenglobal.com/articles/21925/alabaster-dawn-an-evolution-inheriting-the-dna-of-crosscode
-- https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor
-
-### 17.10 Genshin Impact (systems only)
-- https://qiqizhu.me/work/genshin-impact
-- https://genshin.hoyoverse.com/en/news/detail/103681
-- https://genshinimpact.exputer.com/locations/stone-gate
-
-### 17.11 Water shaders, depth texture, mobile cost
-- https://itch.io/devlog/1807382/stylized-water-in-godot-4-shallowdeep-colour-shoreline-foam-from-the-depth-texture.amp
-- https://docs.mint.gg/guides/godot-4-custom-spatial-shaders-gdshader-water-outline-and-wind-foliage-guide
-- https://godotlearning.com/shaders/stylized-water
-
-### 17.12 Collision shapes (trimesh/concave, primitives)
-- https://docs.godotengine.org/en/4.0/tutorials/physics/collision_shapes_3d.html
-- https://docs.godotengine.org/en/4.0/classes/class_concavepolygonshape3d.html
-
-### 17.13 Water physics (Area3D, CharacterBody, buoyancy, determinism)
-- https://docs.godotengine.org/en/4.0/classes/class_area3d.html
-- https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html
-- https://docs.godotengine.org/en/4.4/tutorials/physics/interpolation/physics_interpolation_introduction.html
-- https://docs.godotengine.org/en/4.4/classes/class_rigidbody3d.html
-- https://zanderpolk.com/writing/how-buoyancy-works/
-- https://benzar.co.uk/devlog/buoyancy-and-swim-controller/
-- https://www.pixeldreamerstudio.com/learn/floating-object-bobs-forever-or-flies-out-of-water-buoyancy-rigidbody3d/
-- https://www.pixeldreamerstudio.com/learn/water-splash-when-falling-in/
-- https://github.com/godot-jolt/godot-jolt
-- https://genshin-impact.fandom.com/wiki/Water
-- https://gamedevsuperpowers.com/lessons/real-time-fluids/agent/
-
-*End of Playbook 53. Coordinator integration owed: BOUNDARIES ownership row, ROUTER entry, find_playbook.py route — deliberately not edited by this
-file's author.*
 ## 18. Landform grammar, erosion, slope/aspect (2026-12-28)
 
 Ownership: 53 terrain production; 21 verticality/natural contracts,

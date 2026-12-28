@@ -1,8 +1,8 @@
 # 07 — Action Combat Design + Implementation Workflow (Telegraphs, Dash, Combos)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 07 — combat rules + telegraph timing floor. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 07 — combat rules + telegraph timing floor. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. Purpose
 
@@ -44,7 +44,7 @@ Windup → Idle (interrupted / staggered, if the attack is interruptible)
 
 ### 2.2 Telegraph through at least two channels, never colour alone
 
-Five channels (S): **animation pose, ground marker/decal, audio cue,
+Five channels (S): **animation pose, ground marker (flat quad; Decal only per 15/24 limits), audio cue,
 environmental change, UI/haptic.** Best telegraphs stack ≥2. Xbox Accessibility
 Guideline 103: important cues in more than one channel, not colour or sound
 alone; colour-conveyed content also needs shape/pattern/icon/label (S).
@@ -53,12 +53,12 @@ Eclipsia telegraph language (fix up front, never break it, S):
 
 | Meaning | Colour | Shape | Sound | Pose |
 |---|---|---|---|---|
-| Incoming damage area | Danger colour reserved for this only | Filled ground shape = exact hit area, filling as impact nears | Charge/rise cue per enemy class | Enemy rears/coils toward target |
-| Active now | Brighter/flash variant + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
-| Safe / recovery | Desaturated, no danger colour | Marker gone | Falling cue / silence | Off-balance slump |
-| Elyra's own skills | Crystal/white-gold family, never danger colour | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
+| Incoming damage area | **RED, locked (PB-D5)** — reserved for this only; never purple/blue/white fill | Filled ground shape = exact hit area, filling as impact nears | Charge/rise cue per enemy class | Enemy rears/coils toward target |
+| Active now | Brighter RED/flash variant + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
+| Safe / recovery | Desaturated, no red | Marker gone | Falling cue / silence | Off-balance slump |
+| Elyra's own skills | Crystal/white-gold family, never red | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
 
-Rules: one colour per meaning, one shape per threat type, one sound family per
+Rules: **telegraph colour is locked RED (PB-D5)** — accessibility varies shape/pattern/edge/motion/contrast, never hue away from red. One colour per meaning, one shape per threat type, one sound family per
 enemy class, and a defined look for "active" so warning→real is unmistakable
 (S). If harmless things flash the danger colour, the flash stops meaning
 anything (S). Ground marker must match damage **exactly** (S). Test in worst
@@ -153,9 +153,9 @@ T details):
   Sourced defaults: 100–150 ms buffer, per-action overrides (S). Hollow
   Knight reference: attack buffer 100 ms (S). Eclipsia canon lock: **200 ms input buffer** (supersedes the sourced 100–150 ms range above; see BOUNDARIES.md).
 - Hit-stop sells weight but must buffer inputs through the freeze or attacks
-  "randomly" vanish (S). Sourced scale: 2–5 frames light hits, 6–12 kills,
-  hard cap ~20–30 frames; cap cumulative hit-stop so rapid combos (Dual
-  Blades) do not feel laggy (S).
+  "randomly" vanish (S). Durations are 25 §5's ms tiers (owner; the sourced
+  2–5 f light / 6–12 f kill / ~20–30 f cap scale is reference only and must
+  not be authored as Eclipsia numbers — at 60 fps its cap exceeds 25's ~180 ms ceiling).
 - Every outcome reads differently: hit / crit / block / parry / kill / whiff /
   take-damage each get a distinct, non-colliding feedback signature; total
   feedback tuned to a medium–high band, never maximised (combat-design guide,
@@ -259,10 +259,9 @@ in wind-up, what poise threshold, what the player sees when it happens.
 
 ### Step 5 — Encounter director (tokens)
 
-- **Attack tokens:** max 3 concurrent wind-ups (L). Enemies request a token to
+- **Attack tokens (canon §5.7 via 61; enforcement 17):** pool **1 in Chapter 1, 2 standard, 3 late-game** — the ≤3 simultaneous-telegraph cap (L) is a separate ceiling, never the Ch1 pool size. Enemies request a token to
   enter wind-up; priority by archetype/distance/time-since-last-attack;
-  tank/boss attacks may cost 2 tokens (S pattern: tanks take 2 tokens;
-  aggressor-token caps of 2–3 in sourced examples, S).
+  tank/boss attacks may cost 2 tokens only when the pool is ≥2 (in Ch1 a brute/boss simply holds the single token).
 - **Alive cap:** ≤6 (L); further spawns queue behind ingress triggers
   (HP threshold, timer, player position), never dump all at frame 0 (S).
 - Pressure curve authored per encounter: ramp → pocket → peak → resolution
@@ -287,9 +286,9 @@ in wind-up, what poise threshold, what the player sees when it happens.
 - Distinct signatures: hit/crit/block/parry/kill/whiff/take-damage (S).
 - Refusal feedback: impossible action (cooldown/no resource) answers quietly
   within 100 ms — click/icon shake, rate-limited against mashing (S).
-- Accessibility options: telegraph colour choices, high-contrast markers,
+- Accessibility options: RED telegraph high-contrast edge/pattern choices (hue stays locked red, PB-D5),
   shake reduction, buffer/dash leniency sliders where feasible (S principle:
-  no cue by colour alone; player-configurable colours, S).
+  no cue by colour alone; shape/pattern/edge/contrast options, hue locked RED PB-D5, S).
 
 ### Step 8 — Playtest, log, tune
 
@@ -350,11 +349,11 @@ easy telegraph ×1.5 / damage ×0.6, S/T).
 | Shard forms / skills per form / ultimate | **3 / 3 / 1** | **L** |
 | Light-attack wind-up | 0.3–0.6 s → Eclipsia uses ≥0.45 s of this range | S, clipped by L |
 | Heavy-attack wind-up | ~1.0–1.5 s; past ~2 s players count, not react | S |
-| Boss telegraphs: light / moderate / lethal | 0.4–0.6 / 0.8–1.2 / 1.5–2.5 s | S (lethal >2 s needs explicit review vs. counting rule) |
-| Enemy recovery after attack | 0.5–1.0 s punish window | S |
+| Boss telegraphs: light / moderate / lethal | 25 §9 classes govern (light 0.45–0.60 … boss lethal 1.40–2.20 s; >2.2 review) | 25 owner; sourced 0.4–0.6/1.5–2.5 clipped by canon floor + 25 ceiling |
+| Enemy recovery after attack | 34 §6.1: trash ≥0.8 s, elite ≥0.6, boss ≥0.7 after big attacks | 34 owner |
 | Input buffer | **200 ms canon lock** (sourced range 100–150 ms is reference only) | Canon |
 | Coyote/leniency reference | ~40 ms Hollow Knight ledge window vs. 100–150 ms typical platformers | S (only if jumping exists) |
-| Hit-stop | 2–5 frames light, 6–12 kill, cap ~20–30; cap cumulative in fast combos | S |
+| Hit-stop | 25 §5 ms tiers (light 25–40 … ultimate 140–180 rare; cumulative ≤120 ms/500 ms) | 25 owner |
 | Mercy i-frames after hit | 0.5–1.5 s | S |
 | Player hurtbox vs. visual | ~70–85% | S |
 | Soft-lock cone / approach / stop (example) | 70° each way / within 4 m / stop 1.2 m, turn cap ~720°/s | S example, tune (T) |

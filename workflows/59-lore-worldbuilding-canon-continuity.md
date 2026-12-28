@@ -1,14 +1,17 @@
 # 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 **Gate ownership:** owner = 59 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (worldbuilding
 theory/methods · reference-game lore systems · Eclipsia canon grounding),
-synthesised by one writer. Direction: Eclipsia is a **3D isometric,
-pixel-textured, dark-fantasy action RPG, mobile-only Android**
+synthesised by one writer. Direction: Eclipsia is an **HD-2D dark-fantasy action RPG
+(detailed 2D cast, PB-D1, in a 3D isometric pixel-textured town),
+mobile-only Android**
 (Neonyne locks 2026-12-27), Blazium 0.9.149, agent studio, Chapter 1
 (Briarford/West) first. Canon (`story/gdd-canon.md`)
 is story/design truth, the master directive is process authority,
@@ -88,12 +91,20 @@ Five rules carry most of the weight:
    lands if every earlier text was written against this ledger.
 
 **Chapter 1 scope:** rules and questions, not answers. Corruption
-behaves consistently and visibly; sanctuaries are safe and old;
-church and village disagree about Elyra; Aevon/Seraphine are names in
-prayers with opposite emotional charges. No Chapter 1 text states or
-implies Elyra's origin. Lore budget proposal: 12–18k words across
-all channels, ≥60% in channels needing no new art and no UI beyond
-one codex/journal shell (§10) `[Proposal]`.
+behaves consistently and visibly (never in Briarford plaza);
+the sole Ch1 sanctuary (battlefield, 95) is safe and old; church presence is traces + Veywatch
+Post only — no hunt, no naming of Elyra, no church/village argument
+about her, and Alba's rite is pantheon practice at a village shrine
+(shrine status = proposal pending LEDGER D4, 95 — never a
+sanctuary, no sanctuary ID seeded; Seraphine-leaning, no church
+office, no signage naming Elyra)
+`[Canon §36.1.7]`. At most one Seraphine trace in Ch.1 (the sanctuary
+light still lit on Second Bowl's first errand; journal: "unknown"),
+and traces never combine into confirmation `[Canon §36.2]`. No
+Chapter 1 text states or implies Elyra's origin. Lore budget must
+state its denominator and fit inside 13's chapter budgets
+(journal/codex 1,500–2,500 words/chapter); a 12–18k-word Ch.1 lore
+layer would dwarf the ≈1,300 spoken words and is rejected.
 
 ---
 
@@ -124,7 +135,7 @@ Full audit trail: canon §§ cited.
 
 - **Authority tiers** `[Canon]`: Confirmed (Q1–Q200, World Q1–Q50,
   Neonyne decisions) → Working-canon proposal (§22, buildable,
-  revisable) → Unresolved (§19, do not invent; §20 ideas non-canon).
+  revisable) → Unresolved [Canon §19, do not invent; Canon §20 ideas non-canon].
   Writers may revise canon within dark-fantasy vision only by
   recording in canon/docs + digest; identity/publish/spend gates
   need Neonyne go. Fixed authored story, no branching endings;
@@ -163,8 +174,12 @@ Full audit trail: canon §§ cited.
 - **Church** `[Canon]`: pantheon church worshipping all eight gods
   as individuals, never monolithic, split three ways over Elyra
   (protect Selene / hunt scouts+Vey / use Corvin loyalists). Corvin
-  defeated Ch.9 and **lives**. Church minimal in Ch.1 beyond
-  Alba/banners.
+  defeated Ch.9 and **lives** (office/enhancements stripped, guarded
+  waystation service, absent from the epilogue table); Vey refuses
+  the final hunt order Ch.9, resigns, and lives as a road-warden;
+  Selene takes power Ch.9 and remains through the ending, knowing
+  neither creator nor entity. Ch.1: traces + Veywatch Post only
+  `[Canon §36.1.7]`.
 - **Corruption** `[Canon]`: not an element, not Void; overwriting;
   full corruption irreversible; partial only slowed/severed at
   cost (Maren's arm permanent, never cured); Severance cannot
@@ -177,29 +192,46 @@ Full audit trail: canon §§ cited.
   solid weapons/hilts, never looted/forged/equipped; no
   conventional gear anywhere; ultimate damages Elyra, floor 1 HP;
   no god grants power (Ember Sword burns after Ashkar dies).
-  Dawnbrand Ch.1, Cinder Halo Ch.2, Umbral Ch.4, Eclipse Ch.8.
+  Forms/skills unlock in story order and are never god-granted
+  (resonance is a key, the god notices): Dual Blades/Dawnbrand Arc
+  Ch.1 (sanctuary resonance, not protecting Nia), Sword/Cinder Halo
+  Ch.2 (first protection choice for Nia, succeeds), Corruption
+  Severance Ch.3 (slow/anchored corruption only), Scythe/Umbral
+  Lance Ch.4, Aegis Bloom Ch.5, Stoneheart Guard + Stormstep Ch.6,
+  Frostveil Ch.7, Tidebound Recall + Eclipse Requiem (all three
+  forms) Ch.8 `[Canon §22.5–22.6, §27.2]`. Maren leaves Ch.4,
+  returns Ch.9 partially corrupted and **lives** — corrupted
+  arm/hand, healing magic lost, herbal healing relearned Ch.10 to
+  epilogue, never cured. Seraphine's protection is recognised by
+  Elyra alone in a quiet Ch.10 beat (Ch.9: missing register page
+  only) `[Canon §36.3, §36.5]`; form/motive/price remain open.
 - **Death** `[Canon]`: respawn at sanctuary is gameplay only; no
   character/dialogue/codex may reference respawning.
-- **Colour law** `[Canon, owner 30]`: white = crystal/sanctuary/
-  Elyra only; purple = corruption + scarf; red = danger/eyes/gems/
-  small heraldic cross; dark `#14101C` = West banner field. Summarise +
-  link 30, never re-table.
+- **Colour law** `[Canon, owner 30; PB-D4/PB-D5]`: white =
+  crystal/sanctuary/Elyra; purple = corruption + Elyra scarf/lining;
+  red = danger/telegraphs/eyes/gems/small heraldic cross; blue/navy
+  allowed, Elyra's blue segmented spine core on the back (no chest core); heraldry stays
+  `#14101C` + red cross (chosen heraldry, not a blue ban). Summarise
+  + link 30/BOUNDARIES, never re-table.
 
-**Known stale/inconsistent canon wording** (flag, don't copy):
-Ruinlight title remnants; pure-2D/120 FPS production text (use
-BOUNDARIES: 3D iso, mobile-only, 60 FPS design); Corvin "killed"
-§14.2 superseded by lives; 15-chapter remnants; side quests
-3/region superseded by 2/region; artificial-being timing tension
-(pre-war Threnos households vs post-Exodus human-built Q27) needs
-an explicit ruling before new artificial-being lore `[Unknown]`.
+**Known stale wording** (flag, don't copy): Ruinlight as game title
+(Eclipsia is the name; §22.1 is a superseded working-title proposal);
+15-chapter numbering; side quests 3/region (canon: 2/region, ≤1 new
+unlock/chapter). Settled, no longer open: Corvin lives (§14.2/§25.5/
+§36.1); artificial beings were built post-Exodus by ancient humans
+with divine technology — not god-created, not an original Threnos
+race, not Elyra's siblings `[Canon §36.1.4]`; Alba's rite (above);
+epilogue home is Garden Rows/Threnos memorial garden, travelling-
+alone ending deleted `[Canon §36.1.5]`.
 
-**Deliberately open (§19 — keep open or route to decision, never
+**Deliberately open [Canon §19 — keep open or route to decision, never
 silently fill):** continent name, region names beyond compass
 points, inland geography names, exact map/borders/distances,
 political detail, species lifespans/languages/cultural practices,
 dragon government, gods' duties/departure order, Divine War
-chronology, sanctuary count, entity origin/return, Seraphine
-form/motive.
+chronology, exact sanctuary placement (production cap 15, 3/region,
+is a scope budget, not a lore fact), entity origin/return,
+Seraphine form/motive/price.
 
 ---
 
@@ -264,10 +296,14 @@ brief checks the never-list explicitly.
 crystal/shards are and are not; what sanctuaries do (heal/repair/
 save/skill/fast-travel `[Canon]`) and what they cannot; what
 elements are (built in by Aevon, locked); what corruption can/
-cannot do per §3; species biology basics once decided (lifespan,
-family, artificial-being manufacture/repair, dragon life cycle —
-currently `[Unknown]`, yet Jun/Sol family and Maren's healing
-depend on them; decide before writing dependent lore).
+cannot do per §3; sanctuaries cleanse only at authored beats
+(before their chapter they are sealed/anchored in fiction, the
+finale anchor ledger counts authored cleansings only, and the
+closed East pass stays closed to fast travel until Kaizhar's terms
+Ch.10 `[Canon §36.4]`); species biology basics once decided
+(lifespan, family, artificial-being manufacture/repair, dragon life
+cycle — `[Unknown]`; Jun/Sol are settled as a free artificial-being
+family, which needs no manufacture detail to stage).
 
 ---
 
@@ -294,7 +330,7 @@ material/building · food · death rite · god emphasised · taboo ·
 greeting/hospitality rule · view of Elyra/crystals · corruption
 manifestation · enemy ecology · trade goods · **internal
 disagreement** (never one voice per region). Canon region sketches
-(§7.3.1) are strong on look/food/theme/corruption, thin on law,
+[Canon §7.3.1] are strong on look/food/theme/corruption, thin on law,
 economy, clothing, family, ritual, heraldry beyond West — the
 matrix is where those get decided, West/Briarford first:
 battlefield salvage economy, war graves, church presence vs
@@ -315,8 +351,9 @@ Guardrails:
   architecture + customs + food + dress + music shifting gradually
   at borders (21 owns spatial transition, 59 owns the cultural
   content that shifts).
-- **Alien-made-mundane** `[Sourced, Morrowind]`: shard-crystal in
-  lamps, grave markers, children's toys in Briarford; cultures
+- **Alien-made-mundane** `[Sourced, Morrowind]`: sanctuary light,
+  grave markers and road shrines as ordinary furniture in Briarford
+  — never Elyra's shards as a craft material or toy; cultures
   shaped by their gods' actual behaviour, not domain lists.
 
 ---
@@ -355,7 +392,9 @@ what believers *do* (gesture, prayer, meal, grave-tending) before
 god domains. Separate **doctrine** (official teaching) /
 **practice** (what people do on Tuesday) / **who profits from the
 gap**. Divine status decides the politics: Eclipsia's gods are
-real but mostly absent/dead/corrupted `[Canon]` → faith is
+real and individual — Aevon dead/trapped, Morvain and Thalor
+corrupted in their chapters, the rest alive with their own stances
+`[Canon]` → faith is
 interpretation + politics; state what ordinary people *believe*
 happened to Aevon vs what is true, per region — that gap is where
 quests live. Add schism, tolerated folk superstition, a
@@ -364,9 +403,11 @@ non-believer. Wrede's religion questions are the checklist
 
 **Mobile rule** `[Proposal]`: every religion entry names ≥1
 visible, repeatable, phone-readable practice 32/47 can stage
-without text. Open item: Alba (Seraphine priestess) vs pantheon
-practice is unexplained in canon `[Unknown]` — decide before
-writing Briarford rite lore. Gods characterised through how they
+without text. Alba is settled: pantheon practice at a village
+shrine (proposal pending LEDGER D4, 95), Seraphine-leaning, no
+church office `[Canon §36.1.7]` — do
+not write her as a Seraphine priestess or church official. Gods
+characterised through how they
 talk about each other, not theology lectures `[Sourced, Hades]`;
 Seraphine's secret protection is a relationship reveal, staged
 as clues the player notices before Elyra `[Canon]`.
@@ -536,10 +577,9 @@ destroys trust permanently — bible rot is the agent-studio default
 failure.
 
 **Existing corpus — do not duplicate** `[Canon inventory]`:
-`gdd-canon.md` (truth) · handoff `01_LORE_WORLD_BIBLE.md` +
-`02_STORY_BIBLE.md` · `ruinlight-design/content/` (chapter
-outlines, side quests + per-settlement evidence + codex authors,
-voice cards, Ch.1 dialogue/world text, arc1–3 structured data).
+`story/gdd-canon.md` (truth; §36 wins on conflict) ·
+`docs/docs/01_LORE_WORLD_BIBLE.md` + `02_STORY_BIBLE.md` ·
+`story/content/` (chapter outlines, side quests, voice cards).
 **Missing, this Playbook commissions**: naming registry, timeline/
 calendar, culture matrix, faction cards, codex registry (authors
 currently scattered), heraldry beyond West, currency/trade page.
@@ -606,23 +646,27 @@ before-adding pass documented. Briefs name this Playbook + 13/32
 via `find_playbook.py` route; checklists below become ticket items.
 
 **Briarford/West worked example** `[Proposal within Canon]`:
-Ring 1 shown — Alba's Seraphine practice (visible rite, §8),
-notice board (church notice, missing post, salvage rules, torn
-pamphlet = West politics in 6 texts), war graves + salvage
-economy, dark `#14101C` banner/small red cross heraldry, sanctuary old and
-safe, corruption absent from plaza, first sighting outside village
-gradient. Ring 2 implied — Aldenmere ruin, Exodus blame myth
-(West version, believed, false), church disagreement about Elyra.
-Ring 3 submerged — Aevon as prayer-name only, entity unnamed and
-unnoticed, creator truth nowhere. Journal after Ch.1: know
-(sanctuary, corruption behaviour, Dawnbrand resonance) / claim
-(Elyra saint vs demon) / unknown (why sanctuary bell, who built
-sanctuaries). Codex Ch.1 ≈30 entries, biased church chronicler
-voice, staged unlocks, ≤150 words each.
+Ring 1 shown — Alba's pantheon shrine practice (visible rite, §8;
+shrine proposal pending LEDGER D4), battlefield sanctuary (sole
+Ch1 sanctuary, 95; sanctuary IDs pending LEDGER D4 — do not seed)
+register with Elyra entered beside ordinary names, war
+graves + salvage economy, sanctuary old and safe, corruption absent
+from plaza, first meal and Second Bowl's shared table. Ring 2
+implied — Aldenmere ruin, Exodus blame myth (West version, believed,
+false), Veywatch traces. No church notice naming Elyra, no saint-vs-
+demon claim, no church/village disagreement about her in Ch.1
+`[Canon §36.1.7]`. Ring 3 submerged — entity unnamed and unnoticed,
+creator truth nowhere, one Seraphine trace only (light still lit,
+journal "unknown" `[Canon §36.2]`). Journal after Ch.1 records only
+witnessed facts (naming before the meal, Dawnbrand resonance, food
+carried to two doors). Codex entries are few, locally authored
+(register, recipe, road notices), staged by witness, and fit 13's
+journal/codex budget — no church-chronicler voice in Ch.1.
 
 ---
 
 ## 15. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates (2026-12-28): NOT RUN;** owner = 59 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** until Ch.1 lore batch exists in game; no
 gate passes on documents alone where it says in-game.
@@ -680,14 +724,16 @@ ledger updated same change · continuity QC requested (not self).
 ## 17. Open decisions
 
 Calendar/eras + dating conventions · per-region naming systems
-reverse-fitted to existing names · continent/region names (§19,
-Neonyne/delegated) · Alba vs pantheon practice · artificial-being
-timing ruling + biology sheet · species lifespans/languages ·
-codex author identity for Ch.1 (church chronicler proposal) ·
-journal UI scope vs 16/46 · lore-verb (shard resonance reading)
-adopt or not · which Ring-3 facts are wonder vs mystery beyond
-main arc · Ch.1 lore word budget confirmation. Each decided via
-element-card path (§13), recorded, not filled by drift.
+reverse-fitted to existing names · continent/region names [Canon §19,
+Neonyne/delegated] · artificial-being biology sheet · species
+lifespans/languages · journal UI scope vs 16/46 · lore-verb (shard
+resonance reading) adopt or not — any memory line it yields must
+respect reveal caps and the one-trace rule · Seraphine
+form/motive/price (deliberate mystery; canon decision owed before
+the Ch.10 recognition locks) · which Ring-3 facts are wonder vs
+mystery beyond main arc. Resolved and not to re-ask: Alba's rite,
+artificial-being origin/timing, epilogue home. Each open item
+decided via element-card path (§13), recorded, not filled by drift.
 
 ---
 

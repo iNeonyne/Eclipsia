@@ -25,9 +25,9 @@ extends CanvasLayer
 ## exist today; other speakers resolve once their art lands. Panel sits
 ## inside the display safe area and re-lays-out on resize. The
 ## typewriter _process runs only while a line is still revealing.
-## Surfaces are navy/gold UI-kit textures via UiKit (candidate kit,
-## independent QC pending): parchment dialogue panel with dark ink
-## text, navy nameplate, kit buttons; no plain flat plate.
+## Surfaces are ink/gold UI-kit textures via UiKit (D14; candidate
+## kit, independent QC pending): parchment dialogue panel with dark
+## ink text, ink nameplate, kit buttons; no plain flat plate.
 
 signal dialogue_started(sequence_id: String)
 signal line_shown(line_id: String, speaker: String)
@@ -46,7 +46,9 @@ const SIDE_PATH := "res://data/dialogue_sq_west_second_bowl.json"
 const PORTRAITS_PATH := "res://data/portraits.json"
 const VOICE_PATH := "res://data/dialogue/voice_knowledge_ch1.json"
 const END := "__end__"
-const CHARS_PER_SECOND := 55.0
+const BASE_CHARS_PER_SECOND := 55.0 ## reveal rate at text_speed 1.0
+const TEXT_SPEED_MIN := 0.5
+const TEXT_SPEED_MAX := 2.0
 ## Speaking ledger 2/2, full: cast + Millow Repairer + ford Trader
 ## (unnamed, quest-scene only). Any other speaker id fails validation.
 const SPEAKER_NAMES := {
@@ -61,6 +63,23 @@ const CONDITIONAL_SEQUENCES: Array[String] = [
 ]
 
 var pause_game := true ## Freeze gameplay while talking (restores prior state).
+## Player text-speed setting (pause panel 0.5..2.0, persisted in
+## settings.cfg). Variable, not a const, so the setting actually
+## changes the typewriter; main_3d probes set_text_speed() first,
+## then this property -- both land here. Clamped, applies to the
+## line currently revealing (next _process tick), never resets it.
+var text_speed := 1.0:
+	set(value):
+		text_speed = clampf(value, TEXT_SPEED_MIN, TEXT_SPEED_MAX)
+		chars_per_second = BASE_CHARS_PER_SECOND * text_speed
+## Effective reveal rate; derived from text_speed, read by _process
+## and tests. Setting it directly is overridden by text_speed.
+var chars_per_second := BASE_CHARS_PER_SECOND
+
+
+func set_text_speed(value: float) -> void:
+	text_speed = value
+
 var allow_skip := true
 ## Trigger-contract skip policy is allowed_after_first_viewing for
 ## main-chain beats. Opt-in guard: integrator enables it and feeds
@@ -68,6 +87,10 @@ var allow_skip := true
 ## finished in this session are recorded automatically. Default
 ## off preserves capture/autotest skip behaviour.
 var first_viewing_skip_guard := false
+## 0 = live density (cycle20 seam, like the cycle16 screens):
+## headless tests/captures simulate POCO density, which
+## DisplayServer does not report under Xvfb.
+var per_dp_override := 0.0
 var _seen_sequences: Dictionary = {} ## sequence/line id -> true
 
 var _sequences: Dictionary = {} ## id -> {id, trigger, lines:[...]}
@@ -753,7 +776,8 @@ func _show(line: Dictionary) -> void:
 			var btn := Button.new()
 			btn.text = String(opt.get("text", ""))
 			btn.custom_minimum_size = Vector2(0.0, _dp_units(64.0))
-			btn.add_theme_font_size_override("font_size", 24)
+			btn.add_theme_font_size_override("font_size",
+				_font_units(24, 14.0))
 			UiKit.style_button(btn)
 			btn.pressed.connect(_on_choice.bind(line, opt))
 			_choice_box.add_child(btn)
@@ -809,7 +833,7 @@ func _process(delta: float) -> void:
 		return
 	var full := String(_current.get("text", ""))
 	if _revealed < float(full.length()):
-		_revealed = minf(_revealed + CHARS_PER_SECOND * delta, float(full.length()))
+		_revealed = minf(_revealed + chars_per_second * delta, float(full.length()))
 		_text_label.visible_characters = int(_revealed)
 		if _revealed >= float(full.length()):
 			set_process(false)
@@ -938,11 +962,27 @@ func _layout_panel() -> void:
 		_dp_units(64.0), safe.size.y - 72.0)
 	if _skip_button != null:
 		_skip_button.custom_minimum_size = Vector2(_dp_units(120.0), _dp_units(64.0))
+		_skip_button.add_theme_font_size_override("font_size",
+				_font_units(22, 12.0))
+	# Font floors in dp (cycle20): fixed design sizes shrink on
+	# dense phones — hint 18u was ~10.9dp at POCO, under the
+	# 12dp floor; text/speaker/choice floor at 14dp.
+	if _speaker_label != null:
+		_speaker_label.add_theme_font_size_override(
+				"font_size", _font_units(24, 14.0))
+	if _text_label != null:
+		_text_label.add_theme_font_size_override(
+				"font_size", _font_units(27, 14.0))
+	if _hint_label != null:
+		_hint_label.add_theme_font_size_override(
+				"font_size", _font_units(18, 12.0))
 	if _choice_box != null:
 		_choice_box.add_theme_constant_override("separation",
 			int(ceil(_dp_units(10.0)))) # >=8dp between choices (PB29)
 		for child: Node in _choice_box.get_children():
 			(child as Button).custom_minimum_size.y = _dp_units(64.0)
+			(child as Button).add_theme_font_size_override(
+					"font_size", _font_units(24, 14.0))
 
 
 const PANEL_MAX_WIDTH := 1152.0 ## PB16 line-length cap, wide phones
@@ -988,7 +1028,14 @@ static func _safe_rect_units(view: Vector2, window_px: Vector2,
 
 ## Viewport units for a dp length (>=64dp touch targets on any phone).
 ## Keep in sync with TouchControls.dp_units.
+## Design font size floored at min_dp on the real screen.
+func _font_units(design: int, min_dp: float) -> int:
+	return maxi(design, int(ceil(min_dp * _dp_units(1.0))))
+
+
 func _dp_units(dp: float) -> float:
+	if per_dp_override > 0.0:
+		return maxf(dp * per_dp_override, dp)
 	var dpi := float(DisplayServer.screen_get_dpi())
 	if dpi <= 0.0:
 		dpi = 160.0

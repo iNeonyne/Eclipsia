@@ -1,8 +1,8 @@
 # 20 — Save System + World Streaming (in depth)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 20 — save/streaming/transitions implementation. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 20 — save/streaming/transitions implementation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list); Open decisions; Checklist (per save/streaming ticket); 19. Sources (verbatim URLs).
 
@@ -36,8 +36,8 @@ deltas** (what the player changed in a cell is saved sparsely and re-applied whe
 | # | Decision | Kill threshold / what would change it |
 |---|---|---|
 | Q1 | JSON envelope vs saved `Resource` vs binary `store_var`? | Any route that can execute code from `user://` is dead on arrival (§2) |
-| Q2 | What does death roll back — position/HP only, or all unsaved deltas (40 §4.8 reading)? | Open decision D2 (Open decisions); pipeline must support either without schema change |
-| Q3 | Cell size locked 64 m (32/128 rejected unless device proof reopens it)? | If p95 cell load+activate at dash speed outruns the collision lead distance (§9), shrink cells or widen ring — measured, not debated |
+| Q2 | What does death roll back — position/HP only, or all unsaved deltas (40 §4.8 reading)? | Open decision 20-Q2 (Open decisions); pipeline must support either without schema change |
+| Q3 | Cell size **64 m LOCKED (PB-D8)** (32/128 superseded; only a user decision reopens it) | If p95 cell load+activate at dash speed outruns collision lead (§9), widen ring / predictive lead / cheaper cells — cell size itself needs a user decision to change |
 | Q4 | Near ring 3×3 vs 5×5 at low tier? | If low-tier resident memory (§11) exceeds ceiling with 3×3, the answer is smaller cells/cheaper proxies, never a 1×1 ring Elyra can outrun |
 | Q5 | Loading screen vs fade-only for fast travel? | If destination ring is resident in <800 ms `[Proposal, 46 §8.2]`, skip the screen; never pad to show art |
 | Q6 | `use_sub_threads` on or off? | A/B on device with real cells; whichever raises main-thread frame time loses (§10) |
@@ -66,7 +66,7 @@ budgets, or team sizes transfer to a mobile-only Blazium project.
   continent, so the equivalent boundaries are sanctuary attune/rest, chapter start/end, major quest-stage completion,
   fast-travel arrival (§6) — cell crossings must **not** autosave (a cell border every ~14 s at locked 4.5 m/s `[Inference from
   21 §10]` would write constantly and teach players that borders are checkpoints).
-- **Reject:** death losing current-map chest/quest progress as a default — that is Q2/D2, a Neonyne/coordinator call,
+- **Reject:** death losing current-map chest/quest progress as a default — that is Q2/20-Q2, a Neonyne/coordinator call,
   not an import. Also reject encrypted/obfuscated savestrings: §2.
 
 ### 1.2 Elden Ring — sanctuary grammar at open-world scale
@@ -194,7 +194,7 @@ Rules:
   works on that copy, so gameplay continuing during the write cannot produce a half-old/half-new save.
 - **Stable string IDs, never scene paths or node names.** Every quest, flag, item, sanctuary, pickup, door, chest,
   boss, and cell has a registry ID. Grammar is owned by 56 §4.1 (`<kind>_<scope>_<name>` snake_case, e.g.
-  `quest_ch1_second_bowl`, `sanctuary_briarford`, `poi_briarford_plaza`); earlier dotted examples in this file are
+  `quest_ch1_second_bowl`, `<sanctuary_id pending LEDGER D4 — do not seed an ID set, 95>`, `poi_briarford_plaza`); earlier dotted examples in this file are
   superseded by 56, and any already-live ID is grandfathered — stability beats grammar (56 §4.1). Renaming a scene or
   moving a node must not break old saves; IDs are never reused for a different meaning, even after content is cut
   (tombstones, 56 §4.3).
@@ -220,7 +220,7 @@ Envelope (outer file) `[Proposal]`:
   "saved_at_unix": 1798000000,
   "playtime_sec": 12345,
   "chapter_id": "chapter_01",
-  "last_sanctuary_id": "sanctuary_briarford",
+  "last_sanctuary_id": "<pending LEDGER D4>",
   "checksum_sha256": "<hex of payload_json bytes>",
   "payload_json": "{ ...game state as a JSON string... }"
 }
@@ -311,12 +311,12 @@ transition), debounced to at most once per few minutes `[Proposal]`. Never autos
 choice, or during a boss phase change — those are the states that reload into soft-locks (§13).
 
 **Reconciliation with 40 §4.8** ("sanctuary is the save boundary; unsaved deltas discarded by design"): two readings
-exist and D2 (Open decisions) must pick one before Ch1 content depends on it. (A) *Checkpoint-rollback:* death/app-
+exist and 20-Q2 (Open decisions) must pick one before Ch1 content depends on it. (A) *Checkpoint-rollback:* death/app-
 kill discards everything since last sanctuary rest — CrossCode-like, punishing on mobile interruption. (B) *Progress-
 persists:* flags/quests/inventory/ deltas commit to autosave on the triggers above; death rolls back only
 position/HP/encounter state — Elden Ring-like. This file's pipeline supports either (the difference is *when*
 `capture_state` commits and what death resets, not schema), but content must not be authored assuming one while the
-other ships. Interim `[Proposal]`: build (B), label BLOCKED in QC until D2 is decided, because (A) on a phone that
+other ships. Interim `[Proposal]`: build (B), label BLOCKED in QC until 20-Q2 is decided, because (A) on a phone that
 Android can kill mid-route risks exactly the lost-progress trust failure §1.1 warns about.
 
 #### 6.3 Atomic write protocol and corruption recovery
@@ -394,7 +394,7 @@ battery death are normal events, not edge cases.
   `.bak`, so a bad migration is recoverable for one generation.
 - Content IDs referenced by old saves but removed from the game: resolve through 56's alias/tombstone registry, map to
   a successor or drop with a log line; loading must not fail because a side quest was cut. A tombstoned *sanctuary*
-  respawn pointer falls back to the nearest attuned sanctuary by ledger order, or Briarford if none — never to an
+  respawn pointer falls back to the nearest attuned sanctuary by ledger order, or the battlefield sanctuary if none — never to an
   unloaded void.
 
 ### 8. Load flow
@@ -412,12 +412,10 @@ load that fails at any step returns to slot select with the slot untouched — l
 
 ### 9. Partitioning: cells, proxies, persistent layer
 
-The continent is authored as **cells** on a uniform XZ grid `[Proposal: 64 m × 64 m, 1 unit = 1 m]`, consistent with
+The continent is authored as **cells** on a uniform XZ grid **[LOCKED PB-D8: 64 m × 64 m, 1 unit = 1 m]**, consistent with
 21 §10 (~28×28 bounding grid over the 1.8 km continent, ~250–350 land cells after ocean/void subtraction `[Inference,
-21]`). Mobile guidance puts practical cell sizes around 64–128 m `[Sourced]`; the iso camera's visible footprint
-(~45–60 m wide `[Inference, 21 §3]`) is modest and predictable, which favours the small end — but validate against
-locked camera view width and Elyra's locked top speed before freezing (21 D-W1: speed lock precedes metre lock; design
-locked move speed 4.5 m/s `[Proposal, 21 §2.1]`, dash burst `[Verify]`). Cell size is a churn-versus-spike
+21]`). Mobile guidance puts practical cell sizes around 64–128 m `[Sourced]`; Eclipsia locks 64 m (PB-D8); the iso camera's visible footprint
+(~45–60 m wide `[Inference, 21 §3]`) is modest and predictable, which favours the small end — validate ring/lead maths against locked camera view width and Elyra's locked top speed (4.5 m/s `[LOCKED PB-D8]`, dash burst `[Verify]`) — 64 m itself is locked, not awaiting a freeze. Cell size is a churn-versus-spike
 tradeoff: small enough that loading one does not spike memory or frame, large enough that border movement does not
 churn loads `[Sourced]`.
 
@@ -572,17 +570,17 @@ privilege (shadow lights: 1 directional + ≤2 dynamic, BOUNDARIES).
 every view: draw calls per BOUNDARIES.md (pointer only), visible tris per BOUNDARIES, 2D cast count per 61, 60 FPS
 design target. Streaming residency starting points, replaced by Briarford measurements before the continent scales:
 
-| Budget | Low (2–3 GB RAM) | Mid (4–6 GB) | High (8 GB+) |
+| Budget | Low (4 GB RAM) | Mid (6–8 GB) | High (8–12 GB) |
 |---|---|---|---|
 | Total game memory (PSS) ceiling | ≤ 900 MB | ≤ 1.2 GB | ≤ 1.6 GB |
 | Streaming resident (cells + proxies) | ≤ 300 MB | ≤ 450 MB | ≤ 650 MB |
-| — of which textures | ≤ 180 MB | ≤ 260 MB | ≤ 380 MB |
+| — of which textures | ≤ 180 MB | ≤ 260 MB | ≤ 350 MB (BOUNDARIES cap) |
 | Per near cell, resident | ≤ 25 MB | ≤ 35 MB | ≤ 45 MB |
 | In-flight threaded loads | ≤ 2 cells | ≤ 3 cells | ≤ 4 cells |
 | Activation work per frame | ≤ 1 ms | ≤ 1.5 ms | ≤ 2 ms |
 | Near ring | 3×3 cells | 3×3 cells | 3×3 (+ wider mid) |
 
-Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
+Tier RAM bands + PSS outer ceilings are 29's; the PSS/texture rows above are the stricter streaming-design ceilings and bind until device proof (BOUNDARIES stricter-wins) — streamed texture VRAM never exceeds the BOUNDARIES ≤350 MB design cap on any tier. Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
 never save format or quest logic. A cell exceeding its per-cell budget fails authoring QC (split it, share
 dependencies, shrink textures) rather than silently raising the ceiling. Track resident bytes per cell from manifest
 estimate vs `Performance` monitors on device; estimates drifting >20% from reality get fixed in manifest tooling.
@@ -612,7 +610,7 @@ All teleports run the same state machine — **claim → load → verify → mov
 
 | Kind | Differences from the base machine |
 |---|---|
-| Fast travel | Origin rule per canon/D1; UX wrapper owned by 46 §8.2 (card, confirm only if higher danger/story-flagged, cancel during fade before claim, no cancel after claim); no cost/cooldown `[Canon: free]`; blocked in combat/boss/dialogue/cutscene with explained reason (46) |
+| Fast travel | Origin rule per canon/20-Q1; UX wrapper owned by 46 §8.2 (card, confirm only if higher danger/story-flagged, cancel during fade before claim, no cancel after claim); no cost/cooldown `[Canon: free]`; blocked in combat/boss/dialogue/cutscene with explained reason (46) |
 | Death respawn | Destination = respawn sanctuary from ledger; HP/resource restored per 34/07 rules (not decided here); encounter reset per design owners; death during a transition resolves to exactly one respawn, never two |
 | Chapter transition | Fast travel + quest/flag/world-state changes + chapter checkpoint write in one transaction (§5); if any leg fails, stay in the old chapter state — a half-advanced chapter is a soft-lock factory |
 | Interior entry/exit | Small version: 43 owns class (in-place cutaway needs no load; scene interior uses this machine with preload-on-approach, exterior kept resident, door ID + both-side spawns, return spawn outside trigger). Saving inside reloads inside or at its door, never at a sanctuary by accident (43 §3/§10) |
@@ -694,6 +692,7 @@ hand-rolled threading is where agent-written code goes to crash nondeterministic
 ---
 
 ## Part D — Scope, workflow, testing, gates
+> Gate status 2026-12-28: NOT RUN until run; owner: 20 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### 15. Chapter 1 scope vs full continent
 
@@ -703,9 +702,9 @@ follows content, not ambition:
 
 | System | Ch1 `[Proposal]` | Full continent |
 |---|---|---|
-| Cells | Briarford + neighbours authored as real cells on the final grid (sanctuary near cell centre, 21 §11.2); boundary follows cell edges + readable geography, never an invisible slice wall | ~250–350 land cells, 5 regions, region layer per region |
+| Cells | Briarford + neighbours authored as real cells on the final grid (battlefield sanctuary cell, 95); boundary follows cell edges + readable geography, never an invisible slice wall | ~250–350 land cells, 5 regions, region layer per region |
 | Rings | Near 3×3 + far proxies for landmarks; mid ring may be proxy-only until density demands dormant near scenes | Near/mid/far as §10.1, tier-scaled |
-| Sanctuaries | Briarford attune/respawn; fast travel proven with a second attuned node if Ch1 geography includes one, else proven in a dev test pair and labelled as such | ~14–18, spacing per 21 §9.1 |
+| Sanctuaries | Exactly 1 Ch1 sanctuary (95): battlefield attune/respawn (Briarford shrine status = proposal pending LEDGER D4, 95); fast travel DEFERRED to Ch2 second node (46) — dev test pair only, labelled dev, never shipped as a Ch1 pair | ~14–18, spacing per 21 §9.1 |
 | Save | Schema v1 locked with ID registry; slots/autosave/checkpoint; goldens from v1 onward | Migration chain grows; goldens permanent |
 | Interiors | 3 hero in-place interiors, shrine open, facades honest (43, BOUNDARIES); scene-interior machine only if a Ch1 space needs it | Dungeons/caves as scene interiors |
 | Proof | Traversal soak over Ch1 extent + border oscillation + save drills (§17) on device | Soak route extended per region; worst-view list per 21 §10 |
@@ -750,7 +749,7 @@ Count floors apply (57 §8): a save/streaming test suite that silently shrinks i
 - Downgrade: future `schema_version` refused, file byte-identical afterwards.
 - Disk-full / read-only `user://` simulated → error surfaced, game continues, retry succeeds.
 - Quest/flag invariants: reward idempotency across save/load at every stage boundary; chapter gates reachable only in
-  order; ledger seen/attuned/respawn consistency; D2 death-rollback behaviour whichever reading ships.
+  order; ledger seen/attuned/respawn consistency; 20-Q2 death-rollback behaviour whichever reading ships.
 - Slot isolation: autosave/checkpoint writes never touch manual files (hash before/after).
 
 **Streaming (device + capture):**
@@ -770,6 +769,7 @@ Count floors apply (57 §8): a save/streaming test suite that silently shrinks i
   bar, no void frame.
 
 ### 18. QC gates — all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 20 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 20 (save/streaming/transitions implementation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -784,7 +784,7 @@ evidence where device proof is named. Independent QC (58), not the maker, signs.
 | SAV4 | All golden schema fixtures migrate + pass invariants; future-version save refused byte-identical | NOT RUN |
 | SAV5 | Slots isolated; slot list from headers; checkpoint only at chapter start | NOT RUN |
 | SAV6 | Stable IDs (56 grammar) + stage IDs; rewards idempotent across save/load; ledger consistent | NOT RUN |
-| SAV7 | D1/D2 decisions recorded; shipped behaviour matches the decision, labelled until then | NOT RUN (BLOCKED on D1/D2) |
+| SAV7 | 20-Q1/20-Q2 decisions recorded; shipped behaviour matches the decision, labelled until then | NOT RUN (BLOCKED on 20-Q1/20-Q2) |
 | STR1 | Manifest validates: IDs unique, bounds/dependencies correct, per-cell budget within tier, sanctuary not on cell corner | NOT RUN |
 | STR2 | Threaded loading: `get` only on `THREAD_LOAD_LOADED`; duplicates guarded; failures handled, not crashed | NOT RUN |
 | STR3 | Activation frame-budgeted; traversal soak: no over-budget hitch, no near-ring pop-in (device capture) | NOT RUN |
@@ -820,16 +820,18 @@ evidence where device proof is named. Independent QC (58), not the maker, signs.
 
 ## Open decisions
 
+> Namespace: local decisions in this file are **20-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
+
 | # | Decision | Owner / gate |
 |---|---|---|
-| D1 | Fast-travel origin: strict sanctuary→sanctuary `[Canon]` vs anywhere-safe→sanctuary (46 §8.1 proposal). Build supports both via `require_origin_sanctuary`; do not present (B) as canon | **Neonyne** |
-| D2 | Death/app-kill rollback: checkpoint-rollback (40 §4.8 reading) vs progress-persists (§6.2). Interim build (B), labelled BLOCKED | Coordinator/Neonyne |
-| D3 | Slot counts (3 manual + autosave + checkpoint) and periodic-autosave interval | Coordinator, playtest |
-| D4 | Cell size freeze (64 m) after speed/camera lock (21 D-W1); near-ring size per tier | Lead + device proof |
-| D5 | `use_sub_threads` on/off; save-write on worker vs main thread | Device A/B `[Verify]` |
-| D6 | Traversal cell-load-failure fallback design (proxy + safe collision vs hard stop) | Lead + QC drill |
-| D7 | Low-tier floor device + §11 budget confirmation hot | 29/08 owners, device gate |
-| D8 | Rename-over-existing + application-paused notification + low-memory signal semantics in Blazium 0.9.149 Android | `[Verify]` spike |
+| 20-Q1 | Fast-travel origin: strict sanctuary→sanctuary `[Canon]` vs anywhere-safe→sanctuary (46 §8.1 proposal). Build supports both via `require_origin_sanctuary`; do not present (B) as canon | **Neonyne** |
+| 20-Q2 | Death/app-kill rollback: checkpoint-rollback (40 §4.8 reading) vs progress-persists (§6.2). Interim build (B), labelled BLOCKED | Coordinator/Neonyne |
+| 20-Q3 | Slot counts (3 manual + autosave + checkpoint) and periodic-autosave interval | Coordinator, playtest |
+| 20-Q4 | Near-ring size per tier at locked 64 m cell (PB-D8; cell size reopening = user decision only) | Lead + device proof |
+| 20-Q5 | `use_sub_threads` on/off; save-write on worker vs main thread | Device A/B `[Verify]` |
+| 20-Q6 | Traversal cell-load-failure fallback design (proxy + safe collision vs hard stop) | Lead + QC drill |
+| 20-Q7 | Low-tier floor device + §11 budget confirmation hot | 29/08 owners, device gate |
+| 20-Q8 | Rename-over-existing + application-paused notification + low-memory signal semantics in Blazium 0.9.149 Android | `[Verify]` spike |
 
 ## Checklist (per save/streaming ticket)
 
@@ -903,4 +905,4 @@ Reference games (§1):
 
 *All prose above is written for Eclipsia in this project's own wording; sources informed the engine facts, reference-
 game behaviour, and starting budgets. Numbers marked `[Proposal]` are unvalidated until device proof replaces them;
-gates in §18 are NOT RUN as of 2026-12-27 — HISTORICAL snapshot.*
+gates in §18 are NOT RUN as of 2026-12-28 (header gate date).*

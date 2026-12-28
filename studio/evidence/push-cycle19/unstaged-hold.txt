@@ -1,0 +1,9 @@
+tools/studio/README.md	overlaps-origin-differs-manual-3way-review
+tools/studio/sprite_validator.py	overlaps-origin-differs-manual-3way-review
+workflows/08-mobile-performance-godot.md	overlaps-origin-differs-manual-3way-review
+workflows/102-sky-horizon-atmosphere.md	overlaps-origin-differs-manual-3way-review
+workflows/15-vfx.md	overlaps-origin-differs-manual-3way-review
+workflows/76-status-effects-elements-poise.md	overlaps-origin-differs-manual-3way-review
+workflows/85-traversal-movement-verbs.md	overlaps-origin-differs-manual-3way-review
+workflows/86-wildlife-ambient-animals.md	overlaps-origin-differs-manual-3way-review
+workflows/89-festivals-calendar-events.md	overlaps-origin-differs-manual-3way-review

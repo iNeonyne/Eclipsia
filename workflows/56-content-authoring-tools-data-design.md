@@ -1,8 +1,12 @@
 # 56 — Content Authoring Tools & Data Design
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 56 — Content Authoring Tools & Data Design. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: content authoring, data schemas/IDs/validation, addon verdicts. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+> Summary: 0. Decision question and verdict in one page; 1. Principles; 2. Reference approaches — take / adapt / reject; 3. Data format decision matrix; 4. Stable IDs, rename & migration policy; 5. Schema versioning; 6. Validation layers & error messages; 7. Referential integrity & canon-lock validators; 8. Generated vs authored; merge strategy; diff-ability; 9. Editor tooling scope discipline; 10. Addon integration framework + verdicts; 11. Content pipeline workflow; 12. Chapter 1 content inventory — application; 13. QC gates; 14. Checklists; 15. Anti-patterns; 16. Open decisions; 17. Sources (accessed 2026-12-27; verbatim URLs).
 
 **Gate ownership:** owner = 56 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
@@ -40,7 +44,7 @@ four smoke-tested addons, if any, earn integration now?
    17's FSM substrate). Smoke PASS ≠ integration decision; each verdict has a ticket sketch
    and a reversal trigger.
 5. **Canon locks become validators, not memory.** Telegraph ≥0.45 s, ≤6 enemies / ≤3
-   telegraphs, boss 66/33, ult floor 1 HP, 200 ms buffer, shard forms, no gear, colour law
+   telegraphs, boss 66/33, ult floor 1 HP, input buffer (PB-D8), shard forms, no gear, colour law
    [Canon] are each a machine check with a named owner (§7). A lock that lives only in a
    Playbook will be violated by a well-meaning agent at 3 a.m.
 6. **Nothing here is proven yet.** Every gate in §13 is `NOT RUN` until the validator exists
@@ -54,7 +58,7 @@ sequences), `dialogue_sq_west_second_bowl.json`, `quests/sq_west_second_bowl.jso
 `portraits.json` — each already carrying `schema_version: 1`, `kind`, `chapter`,
 `play_window`, `status`. No `addons/` directory is integrated. Reuse audit [Canon/context]:
 keep versioned-JSON save + migration, dialogue/story JSON, Second Bowl quest, audio,
-HUD/touch; adapt combat numbers; delete/rewrite 2D presentation. This Playbook is written so
+HUD/touch; adapt combat numbers; delete/rewrite 2D presentation [historical — superseded for the cast by PB-D1 HD-2D; town stays 3D]. This Playbook is written so
 that kept JSON is an asset, not a migration debt.
 
 ---
@@ -193,7 +197,7 @@ references intact across renames/moves.
 |---|---|---|---|
 | Enemy / attack / encounter definitions | `.tres` (typed Resource), one file per entity | Engine types (Vector3, Color), typed fields, loadable by registry | 07/17/18; numbers 48 |
 | Shard form / skill / ultimate definitions | `.tres`, one per form/skill | Same; canon shape validated (§7) | 49; numbers 48 |
-| Sanctuary / region-cell / POI definitions | `.tres`, one per POI/cell | Spatial fields, scene refs by ID/path | 46/20/21 |
+| Region-cell / POI definitions (sanctuary kind/IDs **held** — LEDGER D4 pending, 95; do not seed) | `.tres`, one per POI/cell | Spatial fields, scene refs by ID/path | 46/20/21; sanctuary identity 95 |
 | NPC definition (identity, home, routine table ref) | `.tres` identity + JSON routine schedule | Identity is engine-shaped; schedule is a table/graph | 47 |
 | NPC routine schedule (time → place → activity) | JSON, one file per NPC | Rows agents diff; validated vs POI IDs | 47 |
 | Quest definition (stages, objectives, gates) | JSON, one file per quest | Graph-shaped; already live format (Second Bowl) | 13 |
@@ -332,7 +336,7 @@ consequences in the diff.
   the same ownership as the data. A schema change without a data migration (or proof none is
   needed) fails review.
 - Migration scripts: idempotent, deterministic, run headless,
-  `tools/migrate_<kind>_v<N>_to_v<N+1>.py` (uv/ruff per studio tools [Canon context]), with
+  `tools/migrate_<kind>_v<N>_to_v<N+1>.py` (system Python 3.12 + Pillow; **uv and ruff are NOT INSTALLED** — BOUNDARIES Tool Status, never run `uv`/`uvx`/`ruff` commands), with
   before/after fixtures in tests. Running a migration twice = no diff. Migrations never run
   at game runtime for content (runtime migrates *saves*, 20 owns that).
 - Validator accepts exactly the current version per kind (plus explicitly listed legacy
@@ -405,7 +409,7 @@ reported as such). Codes are never reused for a different rule.
 
 It cannot tell a boring encounter from a good one, a flat line from a moving one, or a fair
 death from an unfair one (48/13/27 own those judgements). Valid ≠ final; `status: candidate`
-remains until independent QC (makers never self-QC [Canon]).
+remains until independent QC (makers never self-QC code/proof, PB-D14; art = user look verdict).
 
 ---
 
@@ -417,8 +421,9 @@ Every cross-reference is an ID field with a declared target kind in the schema (
 `ref: poi`, …). Validator builds the full graph and checks:
 
 - **Existence:** quest → giver NPC, objective POI, reward item, dialogue sequence; dialogue
-  → speaker NPC, flag reads/writes, quest stage refs; encounter → enemy IDs, arena POI,
-  sanctuary; NPC routine → POI IDs, activity enum; POI → scene path, sanctuary ID; skill →
+  → speaker NPC, flag reads/writes, quest stage refs; encounter → enemy IDs, arena POI;
+  NPC routine → POI IDs, activity enum; POI → scene path (sanctuary
+  references held until LEDGER D4 closes, 95 — no sanctuary IDs seeded); skill →
   form ID; enemy → attack IDs, loot/reward IDs.
 - **Kind correctness:** an ID that exists but is the wrong kind (`poi_` where `npc_`
   expected) fails — existence alone is not integrity.
@@ -445,11 +450,11 @@ Every cross-reference is an ID field with a declared target kind in the schema (
 | ≤6 enemies, ≤3 telegraphs | Encounter wave composition + attack concurrency class | Wave size ≤6; simultaneous-telegraph budget ≤3 by construction (token count field, 17) | 07/17 |
 | Boss phases 66/33 | `boss.phase_thresholds_pct` | Exactly `[66, 33]` descending, present on boss kind, absent elsewhere | 18 |
 | Ultimate damages Elyra, floor 1 HP | Form/ultimate definition fields | Self-damage present, `hp_floor == 1`, no field can set floor 0 / lethal | 48/49 |
-| Shards assemble forms; 3 skills + ultimate per form | Form definition skill list | Exactly 3 skills + 1 ultimate per form; forms = Dual Blades/Sword/Scythe; no solid-weapon item type | 49/07 |
-| Input buffer 200 ms | Single config value, not per-content | Exactly one definition site; content files may not carry their own buffer field (closed schema catches it) | 25/canon |
+| Shards assemble forms; 3 skills + ultimate per form | Form definition skill list | Exactly 3 skills + 1 ultimate per form; forms = Dual Blades/Sword/Scythe; 12 shards on separate 2D layer (PB-D2); Ch1 availability = Dual + Dawnbrand only; no solid-weapon item type | 49/07 |
+| Input buffer (PB-D8) | Single config value, not per-content | Exactly one definition site matching PB-D8; content files may not carry their own buffer field (closed schema catches it) | 25/canon |
 | No conventional gear | Closed item-type enum | No `equipment`/`weapon`/`armour` type exists to author | 19 |
-| Colour law: white crystal = Elyra/sanctuary only; purple = corruption + Elyra scarf; corruption never in Briarford plaza | `palette_role` enum + `zone_id` + `corruption: bool` on POI/encounter/prop-placement data | `palette_role=white_crystal` only on Elyra/sanctuary entities; `purple` only corruption/scarf roles; `corruption=true` forbidden when `zone_id=poi_briarford_plaza` (and plaza-descendant zones) | 30 |
-| Sanctuary = save/fast-travel boundary | POI kind enum | Fast-travel targets ⊆ sanctuary POIs; no content field invents another save point | 20/46 |
+| Colour law (PB-D4/PB-D5): white crystal = Elyra/sanctuary only; purple = corruption + Elyra scarf/lining; RED = telegraphs/danger (never purple telegraph fill); blue/navy allowed, Elyra blue spine core (back; no chest core); heraldry #14101C + red cross; corruption never in Briarford plaza | `palette_role` enum + `zone_id` + `corruption: bool` on POI/encounter/prop-placement data | `palette_role=white_crystal` only on Elyra/sanctuary entities; `purple` only corruption/scarf/lining roles; telegraph role must be RED; blue/navy roles pass (never rejected as violations); heraldry role only #14101C+red-cross; `corruption=true` forbidden when `zone_id=poi_briarford_plaza` (and plaza-descendant zones) | 30 |
+| Sanctuary = save/fast-travel boundary (**IDs/kind held, LEDGER D4**) | POI kind enum (sanctuary value not seeded until D4 closes, 95) | Once ruled: fast-travel targets ⊆ sanctuary POIs; until then validator fails any seeded sanctuary ID/kind; no content field invents another save point | 95/20/46 |
 | Chapter window quarantine | `play_window` on quest/dialogue/flag | Ch1 content references no Ch2+ speakers/flags; retired-window content unreachable from later windows | 13 |
 
 Encoding rule: a lock is validated on the *field that causes the behaviour*, not on a
@@ -694,10 +699,10 @@ Applying §3/§7 to Ch1 as it stands [observed data + Proposal]:
 | Main dialogue (15 sequences) | `dialogue_ch1_main.json`, schema v1 | Closed schema, speaker/flag/sequence reference checks, reachability from triggers | Data exists; validator NOT RUN |
 | Second Bowl quest + dialogue | `quests/sq_west_second_bowl.json` + dialogue pack | Stage/objective graph checks, POI/NPC refs, play_window quarantine check | Data exists; validator NOT RUN |
 | Dialogue triggers / voice ledger | `dialogue/triggers_ch1.json`, `voice_knowledge_ch1.json` | Ledger as validator input (§7.1); trigger→sequence existence | Data exists; wiring NOT RUN |
-| Portraits manifest | `portraits.json` | Cross-check vs 41 manifest; palette_role encoding (§7.2) | Candidate; NOT RUN |
-| Enemy/attack/encounter definitions | Combat numbers to adapt [context]; 2D presentation deleted | New `.tres` definitions, telegraph/cap validators, one file per enemy/encounter | NOT RUN (not yet authored as 3D data) |
+| Portraits manifest | `portraits.json` | Cross-check vs 41 manifest; palette_role encoding (§7.2); detailed 2D only, never 3D-render (PB-D10) | Candidate; NOT RUN |
+| Enemy/attack/encounter definitions | Combat numbers to adapt [context]; 2D presentation deleted | New `.tres` definitions, telegraph/cap validators, one file per enemy/encounter | NOT RUN (not yet authored; enemies are HD-2D sprites, PB-D1) |
 | Shard forms/skills/ultimate | Canon shape locked | `.tres` per form/skill; 3+1 and ult-floor validators | NOT RUN |
-| POIs/sanctuaries/Briarford zones | Level design 06; plaza colour lock | PoiDef `.tres` (46 semantics), zone IDs incl. plaza for corruption check | NOT RUN |
+| POIs/Briarford zones (sanctuary IDs held, LEDGER D4) | Level design 06; plaza colour lock | PoiDef `.tres` (46 semantics), zone IDs incl. plaza for corruption check; no sanctuary ID/kind seeded | NOT RUN |
 | NPC identities + routines | Cast/ledger known; routines 47 | Identity `.tres` + routine JSON per NPC, POI refs | NOT RUN |
 | Flags registry | Implicit in quest/dialogue data | Extract explicit append-only registry; all reads/writes declared | NOT RUN — first extraction ticket |
 | Barks/ambient pools | Second Bowl barks in pack | Eligibility+priority fields (§2.2), speaker ledger check | Partial data; NOT RUN |
@@ -714,19 +719,20 @@ always says over how much.
 ---
 
 ## 13. QC gates
+**Gates (2026-12-28): NOT RUN;** owner = 56 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Proof | Status |
 |---|---|---|
-| G1 Schema closure | Every Ch1 data file validates closed-schema; unknown-field fixture FAILs | NOT RUN |
-| G2 Reference graph | Zero dangling/wrong-kind refs; orphan/unreachable report reviewed by owners | NOT RUN |
-| G3 Canon locks | §7.2 checks pass on real data; one known-bad fixture per lock FAILs with correct code | NOT RUN |
-| G4 ID discipline | Duplicate-ID, filename≠ID, tombstone-reference fixtures FAIL | NOT RUN |
-| G5 Generated drift | Regenerate index/outputs, zero diff; hand-edit generated file FAILs `--check` | NOT RUN |
-| G6 Headless import + load | Blazium headless imports project, loads every registered definition/scene, log clean (40 L0/L1) | NOT RUN |
-| G7 Pack smoke | Packed build loads every registered data file (export filters proven) | NOT RUN |
-| G8 Addon removal rehearsal | ProtonScatter baked scene loads with plugin disabled; no runtime dep | NOT RUN |
-| G9 Content playtest | Second Bowl + main dialogue completable in 3D build on touch; independent QC | NOT RUN |
-| G10 Device | Content-heavy scene on target Android within 29/41 budgets | NOT RUN (Neonyne device gate) |
+| 56 G1 Schema closure | Every Ch1 data file validates closed-schema; unknown-field fixture FAILs | NOT RUN |
+| 56 G2 Reference graph | Zero dangling/wrong-kind refs; orphan/unreachable report reviewed by owners | NOT RUN |
+| 56 G3 Canon locks | §7.2 checks pass on real data; one known-bad fixture per lock FAILs with correct code | NOT RUN |
+| 56 G4 ID discipline | Duplicate-ID, filename≠ID, tombstone-reference fixtures FAIL | NOT RUN |
+| 56 G5 Generated drift | Regenerate index/outputs, zero diff; hand-edit generated file FAILs `--check` | NOT RUN |
+| 56 G6 Headless import + load | Blazium headless imports project, loads every registered definition/scene, log clean (40 L0/L1) | NOT RUN |
+| 56 G7 Pack smoke | Packed build loads every registered data file (export filters proven) | NOT RUN |
+| 56 G8 Addon removal rehearsal | ProtonScatter baked scene loads with plugin disabled; no runtime dep | NOT RUN |
+| 56 G9 Content playtest | Second Bowl + main dialogue completable in HD-2D build on touch; independent QC | NOT RUN |
+| 56 G10 Device | Content-heavy scene on target Android within 29/41 budgets | NOT RUN (Neonyne device gate) |
 
 No gate is claimed PASS by this document. Updating a gate to PASS requires the run evidence
 (command, counts, log path) in the ticket, per 40 proof ladder.

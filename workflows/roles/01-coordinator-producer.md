@@ -1,21 +1,21 @@
 # Role 01 — Coordinator / Producer (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114, 125 (delivery, pipeline, gates). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = role 01; unblock = body evidence (§10).
 
-> Workflow reference for the agent who runs delivery. Research synthesis of
-> big-studio production practice, scaled to Eclipsia: story-driven
-> dark-fantasy action RPG, 3D isometric per the current workflow-library
-> brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
-> isometric 3D town, mobile-only Android, Neonyne as director,
-> execution by parallel AI agents.
->
-> **Authority:** canon (`../../story/gdd-canon.md`) + studio contract (`../../studio/OPERATING-CONTRACT.md`) win on conflict. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
->
-> Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
-> `../10-roadmap-studio-process.md` (milestones/gates/estimation),
-> `../eclipsia-roadmap-draft.md` (P0–P6 draft), `02-design-roadmap.md`
-> (the design/roadmap role this role partners with).
+Workflow reference for the agent who runs delivery. Research synthesis of
+big-studio production practice, scaled to Eclipsia: story-driven
+dark-fantasy action RPG, HD-2D detailed 2D cast in an isometric 3D
+town (PB-D1), Blazium 0.9.149 + GDScript, mobile-only Android,
+Neonyne as director, execution by parallel AI agents.
+
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer per BOUNDARIES. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
+
+Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
+`../10-roadmap-studio-process.md` (milestones/gates/estimation),
+`../eclipsia-roadmap-draft.md` (HISTORICAL, superseded P0–P6 draft), `02-design-roadmap.md`
+(the design/roadmap role this role partners with).
 
 ---
 
@@ -124,7 +124,7 @@ asking Neonyne to control agents is itself a process failure.
 | Input | Source | What the coordinator extracts |
 |---|---|---|
 | Director direction (often 1 line) | Neonyne | Intent, constraints, what changed vs last instruction — latest word wins, name the change |
-| Canon + studio contract | `gdd-canon.md`, `../../studio/OPERATING-CONTRACT.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
+| Canon + studio contract | `../../story/gdd-canon.md`, `../../studio/OPERATING-CONTRACT.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
 | Canonical roadmap + acceptance | `../../studio/03-ROADMAP-P0-P1.md` | Current queue, Gate 1A state, content caps, cut triggers |
 | Design specs / feature proposals | Design/roadmap role (02) | Player promise, systems touched, content counts, open questions |
 | Specialist estimates & spikes | Leads/agents | Cost ranges with assumptions, dependency needs, risk flags |
@@ -165,7 +165,7 @@ findable file, the next agent doesn't have it.
    roadmap queue, relevant workflow file). Name the workflow/skill in
    agent briefs; turn its checklist into ticket items.
 3. Check for instruction changes: Neonyne's latest word supersedes
-   earlier rules on the same point. If direction flipped (e.g. 2D→3D),
+   earlier rules on the same point. If direction flipped (e.g. the 2026-12-28 HD-2D lock),
    record it, flag every doc it invalidates, and schedule reconciliation
    — don't quietly keep building to a superseded rule.
 4. Select the highest-value safe work by priority order (Foundation >
@@ -245,7 +245,7 @@ findable file, the next agent doesn't have it.
 4. Batch Neonyne decisions (identity/look, canon, publish/spend, device/
    listening verdicts) into one evidence-backed ask with clear options
    and a "you decide" route where appropriate.
-5. Update roadmap (doc 06 first, mirror second), Docs Space, backlog,
+5. Update roadmap (studio roadmap first, mirror second), Docs Space, backlog,
    risk register, decision log. Delete superseded material per ruling 3;
    label historical records.
 
@@ -259,9 +259,11 @@ planning or research is not a go-ahead to resume building.
 
 ## 6. Milestone ladder (shared vocabulary)
 
-Definitions vary by studio; these are Eclipsia's working definitions,
-aligned to the P0–P6 draft. Write criteria down; do not move them
-mid-phase.
+Definitions vary by studio; these are Eclipsia's working definitions.
+The P0–P6 draft that first used them is HISTORICAL — the live
+mapping onto Gate 1A / Chapter 1 lives in the studio roadmap
+(`../../studio/03-ROADMAP-P0-P1.md`), never in this file or the
+draft. Write criteria down; do not move them mid-phase.
 
 | Milestone | Question | Exit evidence (summary) |
 |---|---|---|
@@ -429,16 +431,20 @@ false readiness and is prohibited.
   terse; big decisions one by one with options + "you decide" route;
   small details delegated within dark fantasy. Latest instruction wins;
   name superseded rules when they change.
-- **Chapter 1 first**: Briarford/West, cast Nia/Maren/Alba, boss; Gate 1A
-  currently 0/2 not passed; Chapter 1 not ready. Later chapters/regions
+- **Chapter 1 first**: Briarford/West, cast Nia/Maren/Alba, boss; Gate 1A state is
+  volatile — read it from the studio roadmap/ledger at cycle
+  start, never from this file; Chapter 1 not ready until gate +
+  playthrough + device proof. Later chapters/regions
   (12-chapter outline, 5 regions) stay outline/design-exploration until
   Ch1 gate + playthrough + device proof. Ch2 parallel work only if
   waiting on art and it doesn't steal Ch1 critical capacity.
 - **Combat identity to protect in every plan**: Elyra's flying white
   shards visibly assemble into Dual Blades / Sword / Scythe (never solid
   conventional weapons, no hilt, countable-shards freeze-frame test),
-  3 skills + ultimate per form, ultimate enhances form and self-damages
-  never below 1 HP, dash, soft auto-aim, input buffer 200 ms, telegraph
+  3 skills + ultimate per form **at full kit** (Ch1: Dual + Dawnbrand
+  only; Sword Ch2, Scythe Ch4, ultimate Ch8 — 49/70), ultimate enhances
+  form and self-damages never below 1 HP, dash, soft auto-aim, input
+  buffer (BOUNDARIES PB-D8), telegraph
   floor 0.45 s, ≤6 enemies / ≤3 telegraphs. Canon §32 wins over general
   descriptions.
 - **World**: one compact connected continent, open-world structure with
@@ -446,16 +452,17 @@ false readiness and is prohibited.
   optional markers; settlements with spatial identity/circulation/
   districts — never prefabricated assets on a flat grid, decoration never
   counts as fixing ground/layout.
-- **3D pivot critical path** (if/when reconciled as canon): reuse audit →
-  Elyra rig + Blender→Blazium import pipeline repeatable by a second
-  agent → camera/occlusion + telegraph readability in greybox → vertical
-  slice unit costs → Ch1 scope lock → alpha → beta → device proof.
-  Biggest unknowns today: rig/animation repeatability, camera readability
-  on phone, Android perf/thermal at final density, reuse fraction of
-  2D-era code/dialogue/audio/UI.
+- **HD-2D critical path** (2026-12-28 lock; the former 3D-cast pivot
+  path is HISTORICAL): reuse audit → Elyra 2D sprite cast (121
+  contract) + Blender town→Blazium import pipeline repeatable by a
+  second agent → camera/occlusion + telegraph readability in greybox
+  → vertical slice unit costs → Ch1 scope lock → alpha → beta →
+  device proof. Biggest unknowns: sprite-cast repeatability, camera
+  readability on phone, Android perf/thermal at final density, reuse
+  fraction of prior-slice code/dialogue/audio/UI.
 - **Platforms**: Android mobile-only (no desktop) from one build. POCO X6 Pro is the
   current test device, not the minimum spec. 60 FPS design target / 120 gated opt-in
-  simulation from the 2D era must be re-validated for 3D, not inherited.
+  (BOUNDARIES); device proof NOT RUN until run on device.
   Touch input designed (mobile-only; no desktop input).
 - **Evidence discipline**: internal real-renderer captures mandatory for
   visual work, sent to Neonyne only on ask. Device/FPS/touch, playtest
@@ -465,8 +472,8 @@ false readiness and is prohibited.
   milestone mirror only; explicit Neonyne approval for every push/PR/
   merge/release/APK/distribution; never force-push; no routine fetch/push.
 - **Docs**: roadmap = `studio/03-ROADMAP-P0-P1.md`, Docs Space
-  updated after changes; Final Assets Space holds only final/production
-  assets. Benchmark ≥3 reference games for substantial work (Children of
+  updated after changes; Final Assets Space holds only `production` assets (58 §11A.1;
+  `production` ≠ Neonyne-look-approved). Benchmark ≥3 reference games for substantial work (Children of
   Morta, CrossCode, Hyper Light Drifter, Unsighted, Eastward, Tunic,
   Death's Door, Octopath are the master-directive reference set — study
   techniques, never copy expression).
@@ -487,7 +494,8 @@ false readiness and is prohibited.
 
 Studio practice synthesis; definitions vary by studio, so Eclipsia's
 written criteria govern. Lower-authority items (skills/blogs) are labelled
-and used for checklists, not facts.
+and used for checklists, not facts. Accessed dates were not
+recorded — re-verify before quoting.
 
 - Game production phases/milestones, producer role:
   https://neuralprojectinstitute.com/project-management/industries/game-development-project-management/
@@ -511,4 +519,4 @@ and used for checklists, not facts.
   https://skilldb.dev/skills/game-production-skills/game-production-management
 - Internal canon/process (govern on conflict): studio contract and
   sibling workflow files 09/10 and
-  `eclipsia-roadmap-draft.md` in `../`.
+  `../eclipsia-roadmap-draft.md` (HISTORICAL, superseded).

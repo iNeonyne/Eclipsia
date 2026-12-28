@@ -1,26 +1,27 @@
 # Playbook: uv / uvx — agent Python runner for Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: uv / uvx — agent Python runner for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: system Python 3.12.3 + Pillow + `~/workspace/tools/python-tools` venv…. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: uv / uvx — agent Python runner for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: system Python 3.12.3 + Pillow + `~/workspace/tools/python-tools` venv. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
 | uv / uvx | Historical: **0.14.0** once recorded — **NOT INSTALLED now**, no local verification stands; MIT/Apache-2.0 (Astral) upstream |
-| Binaries | Historical only: `tools/bin/uv`, `tools/bin/uvx` — **not present now**, do not cite as current |
+| Binaries | Historical only: former machine-local `~/workspace/tools/bin/uv`, `~/workspace/tools/bin/uvx` — **not present now**, do not cite as current |
 | System Python | python3 with PIL 10.2.0 + fontTools 4.46.0 already present (APPS.md) |
-| Rule | Nothing else preinstalled: tools come on demand via uvx, pinned |
+| Rule | Historical: tools were to come on demand via uvx, pinned — NOT RUNNABLE now; installed route is system Python + `~/workspace/tools/python-tools` venv |
 
 > **HISTORICAL / NOT RUNNABLE:** uv/uvx NOT INSTALLED — do not run:
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 # HISTORICAL ONLY — uv/uvx not present
 export PATH=$HOME/workspace/tools/bin:$PATH
 uv --version; uvx --version; python3 --version
 ```
 
-## Eclipsia use
+## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
 - **On-demand tools (`uvx`):** linters/formatters/QA CLIs (e.g. `ruff`)
   without installing them into the VM or repo.
@@ -41,13 +42,13 @@ uv --version; uvx --version; python3 --version
   anything new (same rule as skills/apps).
 - Not to run unreviewed code: `uvx` executes a downloaded package.
   Pin exact versions, prefer known publishers, and treat a brand-new
-  tool like any new app (check first, record in APPS.md if it stays).
+  tool like any new app (check first, record in `~/workspace/tools/ENV.md` if it stays).
 - Not when system python3+PIL already does it: a plain
   `python3 script.py` with stdlib/PIL is simpler and offline-safe.
 - Not to manage the Android/Gradle/JDK world (see
   `android-toolchain.md`) or GDScript tests (Autowork headless).
 
-## Pinning rules (the whole point)
+## Pinning rules — HISTORICAL (uv NOT INSTALLED; pinning discipline still applies to the venv route)
 
 1. **Tools:** always `uvx name@x.y.z`, never bare `uvx name` in tickets,
    scripts or QC commands (bare = whatever is cached/latest = drift).
@@ -60,7 +61,7 @@ uv --version; uvx --version; python3 --version
    or `.python-version` via `uv python pin`); record `uv run python -VV`
    in evidence when output matters.
 5. Upgrades are tickets: bump pin → re-run the validator suite → record
-   in APPS.md/digest. No `@latest` in anything that gates quality.
+   in `~/workspace/tools/ENV.md`/digest. No `@latest` in anything that gates quality.
 
 ## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
@@ -75,9 +76,10 @@ uv --version; uvx --version; python3 --version
 
 ## Exact agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
+> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 export PATH=$HOME/workspace/tools/bin:$PATH
 
 # --- one-off tools, pinned (uvx = uv tool run, ephemeral env) ---
@@ -104,7 +106,7 @@ uv lock --script /tmp/check_atlas.py                 # optional script lockfile
 uv run --no-project --with pillow==10.2.0 python -c "import PIL; print(PIL.__version__)"
 
 # --- project with lockfile (standing pipeline) ---
-cd tools/eclipsia-pipeline    # example location, ticket decides
+cd <repo-relative-example>/eclipsia-pipeline  # example location, ticket decides
 uv init --python 3.12                    # only when creating; writes pyproject.toml
 uv add "pillow==10.2.0"                  # updates pyproject + uv.lock + .venv
 uv lock                                  # re-resolve after manual edits
@@ -146,21 +148,20 @@ instead of falling back to unpinned system installs.
 - Pixel-output determinism: PIL/numpy version changes can change bytes.
   Pin them in anything producing committed assets, and hash outputs.
 
-## QC checklist
+## QC checklist — NOT RUN (tool NOT INSTALLED; every item below is NOT RUN until a role-12 install ticket re-verifies it)
 
 - [ ] PASS/FAIL/NOT RUN — `uv --version`/`uvx --version` = 0.14.0 recorded
 - [ ] PASS/FAIL/NOT RUN — every uvx tool pinned `name@x.y.z` (no bare/@latest)
 - [ ] PASS/FAIL/NOT RUN — scripts carry PEP 723 header (python + deps pinned)
 - [ ] PASS/FAIL/NOT RUN — projects: `uv.lock` committed, QC ran `--locked`/`--frozen`
-- [ ] PASS/FAIL/NOT RUN — new tool licence-checked + recorded in APPS.md if standing
+- [ ] PASS/FAIL/NOT RUN — new tool licence-checked + recorded in `~/workspace/tools/ENV.md` if standing
 - [ ] PASS/FAIL/NOT RUN — no system-wide installs; game repo/APK untouched by Python deps
 - [ ] PASS/FAIL/NOT RUN — offline/cold-cache behaviour stated honestly if relevant
 
 ## Verdict
 
-~~**KEEP — default agent Python runner.** uv/uvx 0.14.0, pinned tools,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
-PEP 723 scripts, locked projects. System python3+PIL stays for trivial
-offline jobs; everything else goes through uv with pins.
+SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only; no KEEP verdict stands).
+Installed route: system python3 + Pillow + `~/workspace/tools/python-tools` venv.
 
 ## Sources
 

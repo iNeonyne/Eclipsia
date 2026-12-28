@@ -61,8 +61,9 @@ Texture discipline: one shared pixel-texture atlas per region kit +
 one global corruption atlas + one global marble/sanctuary atlas;
 variants are palette/trim swaps on the atlas, not new textures per
 building. Corruption is purple emissive language everywhere; white
-crystal never used as generic decoration; navy banner + small red
-cross ≤1 per prop, West/church only.
+crystal never used as generic decoration; banner + small red
+cross ≤1 per prop, West/church only (D14: warm ink-black field +
+red cross + gold trim; D14 heraldry stands, not reverted; **blue/navy allowed per D21 — no-blue rule removed, no navy purge**).
 
 ## 2. Reuse-kit strategy (the whole-game multiplier)
 
@@ -192,7 +193,7 @@ accents (palette only). Corruption: drought-cracks, thorn growth.
 
 | Group | Models | Count | Tris each |
 |---|---|---|---|
-| Kharum Gathering (seasonal capital) | Clan tent shells ×3 sizes, communal-pot fire circles, story-fire ring, hunt-law totem/bone arch, banner rows (clan colours, not navy heraldry), empty-gathering state (tents struck, bones/banners remain) | 7 groups + state | 300–3k |
+| Kharum Gathering (seasonal capital) | Clan tent shells ×3 sizes, communal-pot fire circles, story-fire ring, hunt-law totem/bone arch, banner rows (clan colours; blue/navy allowed per D21), empty-gathering state (tents struck, bones/banners remain) | 7 groups + state | 300–3k |
 | Thornpaw Camp | Hunting-camp shelters, drying racks, tracking-marker set, thorn palisade | 4 | 200–2k |
 | Slowriver Hollow | Hollow/tree-house shells, shrinking-river bank pieces, storyteller circle, reed beds (reuse), dry-channel set → flowing state (Ch.5 springs return) | 5 + state | 300–3k |
 | Dustmarket | Caravan wagons ×2, market awnings (reuse stall), dust-road toll arch, rumour notice wall | 4 | 300–2.5k |

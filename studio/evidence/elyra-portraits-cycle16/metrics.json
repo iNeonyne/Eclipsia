@@ -1,0 +1,170 @@
+{
+  "source_expression_sheet": "raw/media-generation-create-a-clean-4-columns-x-2-r-0-41fa65f1-4b03-4422-bfef-b42d3e3a9f43.webp",
+  "source_halo_strip": "raw/media-generation-create-a-clean-5-columns-x-1-r-0-c3493f56-0656-4394-911c-0a64710fb2bd.webp",
+  "expression_crop_box_in_cell": [
+    0,
+    194,
+    316,
+    763
+  ],
+  "halo_crop_box_in_cell": [
+    0,
+    155,
+    454,
+    913
+  ],
+  "expressions": [
+    {
+      "file": "portraits/elyra_portrait_01_cold-android.png",
+      "label": "COLD ANDROID",
+      "halo": "H0 full",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.114,
+      "sha256": "28a75637fda4e9b05a920b0b90ceced062be8d1d875bea59ac96c583f7e76c93"
+    },
+    {
+      "file": "portraits/elyra_portrait_02_curious.png",
+      "label": "CURIOUS",
+      "halo": "H1 hairline",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.1135,
+      "sha256": "f377077c19ca03c3ff787bcb29ebc9999deef776cd0e55805cc48f9bf8c5f66f"
+    },
+    {
+      "file": "portraits/elyra_portrait_03_gentle.png",
+      "label": "GENTLE",
+      "halo": "H2 cracked",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.113,
+      "sha256": "b0864ba68227e8ab747889d267645e2d7aa0f31dfdf206e049a1b8777a60666b"
+    },
+    {
+      "file": "portraits/elyra_portrait_04_hurt.png",
+      "label": "HURT",
+      "halo": "H2/H3 chip",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.1124,
+      "sha256": "16861d35f4cb521af05e0aebac1eef8f25545a0032daae36e0ce29a784e8be16"
+    },
+    {
+      "file": "portraits/elyra_portrait_05_determined.png",
+      "label": "DETERMINED",
+      "halo": "H3 segment missing",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.1266,
+      "sha256": "3513b4c5ece9289a0ee0372428120047c0914c393362a360761237ed560916dd"
+    },
+    {
+      "file": "portraits/elyra_portrait_06_wonder.png",
+      "label": "WONDER",
+      "halo": "H3 fractured",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.126,
+      "sha256": "6b29db1160b7fab6bcbfbdd69413bd13279cb0e80d892ace782d48f7ea4660ae"
+    },
+    {
+      "file": "portraits/elyra_portrait_07_grief.png",
+      "label": "GRIEF",
+      "halo": "H3/H4 half halo",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.1265,
+      "sha256": "cab92d182baa2cb7bee4d8e52032d71586e6984aa280f7222e354c29abd9b670"
+    },
+    {
+      "file": "portraits/elyra_portrait_08_human-smile.png",
+      "label": "HUMAN SMILE",
+      "halo": "H4 broken/gone",
+      "size": [
+        512,
+        922
+      ],
+      "purple_share_est": 0.1258,
+      "sha256": "1d300517c2e29e043b64b4a15bf6f07c9fdd2e4234d99f5e90ae078b0c151366"
+    }
+  ],
+  "halo_states": [
+    {
+      "file": "halo/elyra_halo_h0_full.png",
+      "label": "H0 FULL",
+      "halo": "H0 FULL",
+      "size": [
+        512,
+        855
+      ],
+      "purple_share_est": 0.1477,
+      "sha256": "dc7c606b4a57e2954fd6c9c44a331b87f4d3826975f01f2cb947a5166e9d5db9"
+    },
+    {
+      "file": "halo/elyra_halo_h1_hairline.png",
+      "label": "H1 HAIRLINE",
+      "halo": "H1 HAIRLINE",
+      "size": [
+        512,
+        855
+      ],
+      "purple_share_est": 0.1473,
+      "sha256": "40b0f4ee356d0702784ac014e558c2cacc7809ff496a15c3b037f296178753fe"
+    },
+    {
+      "file": "halo/elyra_halo_h2_cracked.png",
+      "label": "H2 CRACKED",
+      "halo": "H2 CRACKED",
+      "size": [
+        512,
+        855
+      ],
+      "purple_share_est": 0.1485,
+      "sha256": "8e7435133c05e52b708e14f59984a716a697e03bde5c7ebd0e4ad11b309bc978"
+    },
+    {
+      "file": "halo/elyra_halo_h3_fractured.png",
+      "label": "H3 FRACTURED",
+      "halo": "H3 FRACTURED",
+      "size": [
+        512,
+        855
+      ],
+      "purple_share_est": 0.1482,
+      "sha256": "c816c128696cf7ebd61b5bcb705f0ff0b4fbcefe20e8b88ae3eac5d3f90a792b"
+    },
+    {
+      "file": "halo/elyra_halo_h4_broken.png",
+      "label": "H4 BROKEN/GONE",
+      "halo": "H4 BROKEN/GONE",
+      "size": [
+        512,
+        855
+      ],
+      "purple_share_est": 0.1484,
+      "sha256": "07f8fa4baec3ff4e8438d514daa169036cedd11cecadac90b5123496c196c1ef"
+    }
+  ],
+  "contact_sheet": {
+    "file": "contact_sheet.png",
+    "size": [
+      1590,
+      2243
+    ]
+  }
+}

@@ -1,10 +1,10 @@
 # 71 — Inventory, Items, Consumables & Key Items
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Cooking/materials EXIST Ch1 sanctuary-only; healing = sanctuary + limited draughts (78 cooking/rest). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/04 + roles/09 + roles/18; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/09 + roles/18; unblock = body evidence.
 
-**71 resolution (71 vs 78):** Cooking + materials **EXIST in Ch1, sanctuary-only** (gather/buy ingredients & materials; cook/use only at sanctuary hearth/workbench — no field crafting/cooking). Healing = **sanctuary full heal + limited draughts** (capped carry, restock at sanctuary/table/vendor, timed use, no paused-menu heal). No longer an open decision.
+**71 resolution (71 vs 78):** **Ch1 cooking single truth (71 = 78): cooking exists in Ch1 at exactly two hearths — the Second Bowl hearth and the sanctuary hearth; 7 recipes (Alba soup, orchard pie, ford fish, banner stew, herb tea, Maren's plant broth, 1 secret recipe); meals give buffs only, never heal; rest heals at sanctuary only (plus limited draughts, PB-D9). No field cooking, no inn/home/campfire heal.** Materials are used only at those hearths/workbench — no field crafting/cooking. Draughts: capped carry, restock at sanctuary/table/vendor, timed use, no paused-menu heal. No longer an open decision.
 
 ## 0. Decision question and core verdict
 
@@ -20,7 +20,7 @@
 | Usable consumable types | **≤4** | Incl. the locked limited draughts (§5) |
 | Key + quest item types | **4–6** | Unsellable, undroppable, auto-used at their lock |
 | Lore/knowledge unlocks shown as items | **3–5** | Letters, recipe, register page — read, not spent |
-| Generic material types | **Exist Ch1, sanctuary-only use** | §8; quest-specific gathered things are quest items |
+| Generic material types | **Exist Ch1; use at Second Bowl/sanctuary hearths only** | §8; quest-specific gathered things are quest items |
 | Quick-use HUD slots | **1** (2 max, open §19) | One thumb, one decision (§11) |
 | Tabs in inventory screen | **3** | Satchel / Key & Quest / Keepsakes & Letters |
 | Rarity tiers | **0** | No rarity, no affixes, no item levels (§3.3) |
@@ -28,7 +28,7 @@
 
 1. **Power never lives in the bag.** `[Canon]` No weapons/armour loot; power = levels + crystal progression + form mastery (19 §1, 49 §2). An item that raises DPS permanently is gear wearing a false moustache — reject it at review.
 2. **Food is story first, system second.** `[Canon]` Elyra learns food/rest; Alba's soup/table/recipe and the Second Bowl quest are the motif (13 §4.0 care/restoration). Field consumables, if any, must not turn that motif into "eat 14 pies mid-boss."
-3. **Healing = sanctuary + limited draughts (LOCKED, BOUNDARIES D9).** §5 states the locked model; there is no model menu to decide. 48 owns the numbers (cap/refill/throughput tuning only).
+3. **Healing = sanctuary + limited draughts (LOCKED, BOUNDARIES PB-D9).** §5 states the locked model; there is no model menu to decide. 48 owns the numbers (cap/refill/throughput tuning only).
 ### 0.2 What "good" looks like, testable
 
 - A returning player opens the satchel and can say what every item is for in one breath each. Any item needing a wiki fails.
@@ -40,12 +40,12 @@
 
 ## 1. Canon frame — the constraints items must obey
 
-- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Shards visibly assemble into Dual Blades / Sword / Scythe; never a solid standalone weapon item, never a hilt in the bag (BOUNDARIES §2).
+- `[Canon]` **No conventional gear.** No swords/armour drops, no rarity loot treadmill, no vendor-trash (19 §1). Shards visibly assemble into Dual Blades / Sword / Scythe (12 white shards on a separate 2D layer, BOUNDARIES PB-D2); never a solid standalone weapon item, never a hilt in the bag (no solid weapon mesh/hilt, 70 §16).
 - `[Canon]` **Three forms, 3 skills + ultimate each; ultimate enhances the form, damages enemies, and damages Elyra, floor 1 HP.** Any healing item is therefore also an ultimate-cost refund mechanism and must be audited as one (48 §5.5).
 - `[Canon]` **Sanctuaries** are checkpoint, heal, save boundary and free sanctuary-to-sanctuary fast travel (42 §9.4, 19 §6.3). Items must not make sanctuaries pointless (infinite field healing) or mandatory after every fight (no field recovery at all on long routes) — 48 owns that dial, this file owns the item shapes that turn it.
 - `[Canon]` **Story beats items must serve, not flatten:** Elyra learns to enjoy food and rest; Alba's soup, table and recipe; Second Bowl as care/restoration with visible town change (13 §4.0); Maren the travelling healer, who in the epilogue — corrupted arm, healing magic gone — learns healing via plants.
 - `[Canon]` **Colour law** (30 via 51 §4): white crystal = Elyra/sanctuary only, never generic heal/rarity/currency; purple = corruption + Elyra's scarf only, never magic/rarity/ Scythe; red = danger/low-HP/lethal cost + heraldic accent, never ordinary damage or a health-potion colour by default. Item icons, pickup glows and toasts obey it (§11.4).
-- `[Canon]` **Corruption never in Briarford plaza;** no item, drop or container may imply otherwise (BOUNDARIES §2).
+- `[Canon]` **Corruption never in Briarford plaza;** no item, drop or container may imply otherwise (73 §5.2, §10.1).
 - `[Canon]` Mobile-only Android, landscape, thumbs. Input buffer 200 ms. The action cluster is already full — Attack, Dash, Skill×3, Ultimate, form swap, contextual Interact (16 §5.3) — so an item button is a real estate decision, not a free addition (§11.2).
 ### 1.1 The four jobs items are allowed to do `[Proposal]`
 
@@ -63,7 +63,7 @@ Explicitly **not** jobs: stat stick, build component, currency in disguise, craf
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Sekiro — the refillable vessel, one katana, no armour; 2.2 Hades — no gear, many currencies, gifts that return; 2.3 Hollow Knight — healing that competes with offence; 2.4 Death's Door — healing planted in the world, not carried; 2.5 Hyper Light Drifter — tiny carry cap, full heal, real risk; 2.6 Failure cases — CrossCode, Breath of the Wild, Genshin; 2.7 Synthesis `[Proposal]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. Item taxonomy — a closed enum
 
@@ -107,7 +107,7 @@ Counts assume the locked sanctuary+limited-draught model (§5).
 | # | Working name | Kind | Source | Sink / fate |
 |---|---|---|---|---|
 | 1 | Alba's flask / field draught | consumable | Alba, Ch1 early | Charges refill at sanctuary/table (§5) |
-| 2 | Traveller's ration (bread, dried fruit) | consumable | Shop, gifts, containers | Eaten; small heal or buff (§6.4) |
+| 2 | Traveller's ration (bread, dried fruit) | consumable | Shop, gifts, containers | Eaten; **buff only, never heal** (§6.1) |
 | 3 | Bitterleaf cleanse | consumable | Maren | Clears corruption status (§12.3) |
 | 4 | Emberroot tonic *(only if buff food adopted)* | consumable | Shop/quest | One timed buff, 48 numbers |
 | 5 | Briarford gate key / seal token | key_item | Quest | Auto-used; kept as receipt or surrendered |
@@ -135,14 +135,14 @@ No bedroll/camp kit (rest is sanctuary/table, §6.2), no rope/ torch/tool belt (
 
 ## 5. Healing model — RESOLVED: sanctuary + limited draughts
 
-**LOCKED (BOUNDARIES D9):** sanctuary full heal + limited draughts (capped, timed, restock sanctuary/table/vendor).
+**LOCKED (BOUNDARIES PB-D9):** sanctuary full heal + limited draughts (capped, timed, restock sanctuary/table/vendor).
 
 ### 5.1 The locked model
 
 Sanctuary rest = full heal + save. Field healing = **limited
 draughts only**: capped carry, restock at sanctuary/table/vendor,
 timed interruptible use in the world, never from a paused menu.
-Cooking buffs are separate from healing (BOUNDARIES D9). No other
+Cooking buffs are separate from healing (BOUNDARIES PB-D9). No other
 healing model is open for adoption; tuning (cap, refill cost,
 throughput vs ultimate cost) is 48's, within this shape.
 
@@ -159,25 +159,28 @@ throughput vs ultimate cost) is 48's, within this shape.
 
 ### 6.1 Two kinds of eating `[Proposal]`
 
-| | Seated meal | Field ration |
+| | Cooked meal (7 Ch1 recipes) | Field ration |
 |---|---|---|
-| Where | Alba's table, inn, sanctuary rest scene | Anywhere, quick slot |
+| Where | Second Bowl hearth or sanctuary hearth only | Anywhere, quick slot |
 | Fiction | Elyra learns food/rest; people, talk, time passes | Survival; brief, unglamorous |
-| Effect | Full heal + rested state (19 §7.5 proposal) + scene | Small heal *or* one buff (48) |
-| Cost | Time/quest state; sometimes coin (19) | One capped consumable |
+| Effect | **One meal buff only — never heal** + scene/memory | **One small buff only — never heal** (48) |
+| Cost | Ingredients/time/quest state; sometimes coin (19) | One capped consumable |
 | Combat | Never | Timed, interruptible (§12) |
 
-Conflating them is the BOTW failure (§2.6): if the field ration is just a portable seated meal, the table means nothing. Keep seated meals strictly better and strictly place-bound; keep rations modest, capped, and honest.
+Meals/rations never heal in any form: healing is sanctuary rest +
+limited draughts only (PB-D9). Conflating meal with heal is the BOTW
+failure (§2.6) and breaks the draught economy. Keep cooked meals
+place-bound to the two hearths; keep rations modest, capped, honest.
 
 ### 6.2 Rest without items
 
-`[Canon]` Sanctuary rest heals and saves (42 §9.4). `[Proposal]` No hunger/thirst/sleep meters, ever — Elyra learning to enjoy rest is an arc, not a survival timer. Rested bonus, if adopted, is 19 §7.5's session-based proposal; inventory's only role is showing the state and its remaining time in the detail pane.
+`[Canon]` **Sanctuary rest is the only rest that heals** (and saves, 42 §9.4); inn/home/Second Bowl table/campfire rest or meals never heal. `[Proposal]` No hunger/thirst/sleep meters, ever — Elyra learning to enjoy rest is an arc, not a survival timer. Rested bonus, if adopted, is 19 §7.5's session-based proposal; inventory's only role is showing the state and its remaining time in the detail pane.
 
 ### 6.3 Recipes are knowledge, not ingredient piles `[Proposal]`
 
-- Alba's recipe: learned once (`knowledge`), thereafter the table meal is available at Alba's table / sanctuary rest. No per-meal ingredient tax in Ch1; Second Bowl gathering is quest items for *that* meal, consumed by the scene (§4.1 #7).
+- Alba's soup is 1 of the **7 Ch1 recipes** (78 single truth), learned once (`knowledge`); cooking happens only at the Second Bowl + sanctuary hearths, meals buff-only. Second Bowl gathering is quest items for *that* meal, consumed by the scene (§4.1 #7); other recipes use their ≤3 buyable/gatherable ingredients (78).
 - Maren's plant notes: knowledge that foreshadows epilogue plant healing. In Ch1 they justify the cleanse consumable's fiction and one examine/gather beat — they do **not** unlock a crafting system. Writers (13) own when plant healing becomes mechanical; inventory must not pre-empt the epilogue.
-- A full cooking/crafting system **beyond the locked Ch1 sanctuary cooking/materials (§6.1/§8, BOUNDARIES D9)** is **rejected for Ch1**: ingredient taxonomy, recipe UI, buff matrix and economy sink all at once, for a chapter whose food beat is one bowl of soup shared at a table. Revisit post-Ch1 only with a named design need (§19).
+- A full cooking/crafting system **beyond the locked Ch1 scope (2 hearths, 7 recipes, buff-only meals, §6.1/§8, BOUNDARIES PB-D9)** is **rejected for Ch1**: ingredient taxonomy, recipe UI, buff matrix and economy sink all at once, for a chapter whose food beat is one bowl of soup shared at a table. Revisit post-Ch1 only with a named design need (§19).
 ### 6.4 Buff food rules `[Proposal, numbers 48]`
 
 One active food buff; eating another replaces (UI warns with both names). Buffs are expedition preparation (eat before the ford), not combat rotation: duration in minutes, effect legible in one line, no stacking with same-bucket skill effects beyond 48 §7.4 buckets. No buff is required to pass a gate; a fight tuned assuming buff food is a tuning defect.
@@ -211,8 +214,8 @@ Reading a lore item opens its text card (42 §9.5 examine) and may unlock a code
 ## 8. Crystals, materials, and crafting — sanctuary-only
 
 - `[Canon/19]` Crystal progression is a resource (essence), spent on forms/tree/attunements. Exploration shard clusters grant essence **directly to wallet** on pickup (42 magnet, toast `+N essence`); they are never inventory stacks the player must "use" to convert. Conversion steps are friction with no decision inside them.
-- **Materials EXIST Ch1, sanctuary-only:** small named ingredient/material set (cooking/restoration), gathered/bought, used only at sanctuary hearth/workbench; no field crafting, no gear crafting, no gathering-node grind, caps prevent hoarding (78/79).
-- If a later chapter adopts materials, entry conditions: a named sink shipping in the same chapter, ≤3 types, caps, a person who wants them (Maren's plants are the obvious fiction), and 19 re-running source/sink. Until then, "material" in a ticket is a review flag.
+- **Materials EXIST Ch1:** small named ingredient/material set (cooking/restoration), gathered/bought, used only at the Second Bowl/sanctuary hearths or sanctuary workbench; no field crafting, no gear crafting, no gathering-node grind, caps prevent hoarding (78/79).
+- Expanding materials beyond the Ch1 set, entry conditions: a named sink shipping in the same chapter, ≤3 types, caps, a person who wants them (Maren's plants are the obvious fiction), and 19 re-running source/sink. Beyond that set, "material" in a ticket is a review flag.
 - Enemy drops: coin, essence (elites/bosses, authored); draught refill only where 48 caps it per encounter (48 §5.6: no infinite sustain). No random loot tables with rarity; drops are authored per encounter family with bounded variance (48 §6.2 reward cadence).
 ---
 
@@ -348,6 +351,7 @@ This file supplies item *shapes*; 19 §5 supplies faucets, sinks, ratios and pri
 An item is content: design line, icon (51 pipeline), name + function + fiction text (13), world prop/pickup presentation if placed (42), use animation/VFX/audio if consumable, balance row if effect-bearing (48), source placement, sink wiring, validator fixture, QC pass. Consumable ≈ 3× lore item cost. Budget the 12–16 accordingly;
 
 ## 17. QC gates and checklists — all NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/09 + roles/18; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Makers never self-QC (58). Honest PASS / FAIL / NOT RUN / BLOCKED per gate; no gate below has run.
 
@@ -371,9 +375,9 @@ Equipment kind or stat-bearing keepsake in Ch1 · rarity colours · stack cap >9
 
 ## 19. Open decisions (studio/Neonyne, not assumed)
 
-1. **Draught numbers only** (cap/refill/throughput, §5 locked model): 48 tunes, G3 proves. Model choice is locked (sanctuary + limited draughts, D9) — not an open decision.
+1. **Draught numbers only** (cap/refill/throughput, §5 locked model): 48 tunes, G3 proves. Model choice is locked (sanctuary + limited draughts, PB-D9) — not an open decision.
 2. **Second quick slot** (cleanse/buff) vs cluster crowding (16 §5.3). Needs device thumb test G4.
-3. **Buff food in Ch1** at all, or seated-meal buff only (§6.4)?
+3. ~~Buff food in Ch1?~~ RESOLVED: meals/rations buff-only, never heal; 7 recipes, Second Bowl + sanctuary hearths (§6.1, 78).
 4. **Selling** kept (surplus consumables) or cut (§10)?
 5. **Keepsake effects** ever, or memory-only forever (§2.2)? If ever: 49/48 own the effect, this file owns the object.
 6. **Materials/crafting** post-Ch1 entry conditions (§8) — Maren plant fiction is the candidate, epilogue timing is 13's.
@@ -382,4 +386,4 @@ Equipment kind or stat-bearing keepsake in Ch1 · rarity colours · stack cap >9
 
 ## 20. Sources (accessed 2026-12-27, own-wording synthesis)
 
-- Sources: 12 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 12 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

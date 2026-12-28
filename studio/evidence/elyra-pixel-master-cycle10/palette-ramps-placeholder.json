@@ -1,0 +1,113 @@
+{
+ "status": "PENDING user choice - do not lock",
+ "options": {
+  "warm": {
+   "black": [
+    "#0a0806",
+    "#171310",
+    "#26201b",
+    "#3a322b"
+   ],
+   "purple_scarf": [
+    "#2a184b",
+    "#48276c",
+    "#69358b",
+    "#8a4fa8"
+   ],
+   "white_crystal_hair": [
+    "#cfc4bb",
+    "#e8ded4",
+    "#f7f0e8",
+    "#fffcf9"
+   ],
+   "gold": [
+    "#5c3a23",
+    "#96633b",
+    "#c39055",
+    "#edc07e"
+   ],
+   "skin": [
+    "#c88875",
+    "#e1a991",
+    "#f8d3b1",
+    "#fee7d1"
+   ],
+   "crimson_eye": [
+    "#6e0f18",
+    "#a41b28"
+   ]
+  },
+  "contrast": {
+   "black": [
+    "#000000",
+    "#0d0d13",
+    "#1e1e24",
+    "#322c36"
+   ],
+   "purple_scarf": [
+    "#1d1034",
+    "#3a1e5d",
+    "#5a307d",
+    "#744092"
+   ],
+   "white_crystal_hair": [
+    "#b1a3a3",
+    "#d7c7c4",
+    "#eee0d9",
+    "#ffffff"
+   ],
+   "gold": [
+    "#452918",
+    "#825634",
+    "#b47e4f",
+    "#daa764"
+   ],
+   "skin": [
+    "#b47a68",
+    "#d49a81",
+    "#efbaa2",
+    "#faece1"
+   ],
+   "crimson_eye": [
+    "#5e0a12",
+    "#c1121f"
+   ]
+  },
+  "muted": {
+   "black": [
+    "#0b0b0e",
+    "#191920",
+    "#282830",
+    "#3d3d47"
+   ],
+   "purple_scarf": [
+    "#241a38",
+    "#3d2c57",
+    "#574175",
+    "#75609a"
+   ],
+   "white_crystal_hair": [
+    "#b8b4b8",
+    "#d3d0d3",
+    "#e9e7e9",
+    "#f7f6f7"
+   ],
+   "gold": [
+    "#4a3a28",
+    "#7a6242",
+    "#a8895c",
+    "#cbb083"
+   ],
+   "skin": [
+    "#b98a7a",
+    "#d3a892",
+    "#eac3ab",
+    "#f5e0cf"
+   ],
+   "crimson_eye": [
+    "#5f1620",
+    "#8e2432"
+   ]
+  }
+ }
+}

@@ -1,0 +1,139 @@
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f0_512x768.png
+     FAIL off-palette 55407px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+     FAIL off-palette 55343px in 72 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f2_512x768.png
+     FAIL off-palette 55398px in 72 colours (shared 128 palette)
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png
+     FAIL off-palette 55343px in 72 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f0_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f2_512x768.png
+     FAIL off-palette 70230px in 88 colours (shared 128 palette)
+     WARN Elyra body height 734px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png
+     FAIL off-palette 70178px in 88 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f0_512x768.png
+     FAIL off-palette 58928px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+     FAIL off-palette 58990px in 94 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f2_512x768.png
+     FAIL off-palette 59039px in 94 colours (shared 128 palette)
+     WARN Elyra body height 731px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png
+     FAIL off-palette 58990px in 94 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f0_512x768.png
+     FAIL off-palette 54175px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+     FAIL off-palette 54245px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f2_512x768.png
+     FAIL off-palette 54573px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png
+     FAIL off-palette 54245px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f0_512x768.png
+     FAIL off-palette 69077px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+     FAIL off-palette 69110px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f2_512x768.png
+     FAIL off-palette 69310px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png
+     FAIL off-palette 69110px in 88 colours (shared 128 palette)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f0_512x768.png
+     FAIL off-palette 57787px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+     FAIL off-palette 58149px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f2_512x768.png
+     FAIL off-palette 58609px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png
+     FAIL off-palette 58149px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f0_512x768.png
+     FAIL off-palette 55361px in 72 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+     FAIL off-palette 55230px in 72 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f2_512x768.png
+     FAIL off-palette 55372px in 72 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png
+     FAIL off-palette 55230px in 72 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f0_512x768.png
+     FAIL off-palette 70120px in 88 colours (shared 128 palette)
+     WARN Elyra body height 729px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+     FAIL off-palette 70064px in 88 colours (shared 128 palette)
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f2_512x768.png
+     FAIL off-palette 70183px in 88 colours (shared 128 palette)
+     WARN Elyra body height 735px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png
+     FAIL off-palette 70064px in 88 colours (shared 128 palette)
+     WARN Elyra body height 733px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f0_512x768.png
+     FAIL off-palette 58869px in 94 colours (shared 128 palette)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+     FAIL off-palette 58886px in 94 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f2_512x768.png
+     FAIL off-palette 58903px in 94 colours (shared 128 palette)
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+FAIL studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png
+     FAIL off-palette 58886px in 94 colours (shared 128 palette)
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 747 vs feet line 736 (>8px)
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/n/elyra_idleA_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/s/elyra_idleA_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/A/w/elyra_idleA_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/n/elyra_idleB_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/s/elyra_idleB_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/B/w/elyra_idleB_w_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/n/elyra_idleC_n_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/s/elyra_idleC_s_f1_512x768.png
+WARN batch: duplicate frame: studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f3_512x768.png == studio/evidence/elyra-idlefix-cycle16/master512/C/w/elyra_idleC_w_f1_512x768.png
+VERDICT FAIL (36 files, tier=elyra, cell=512x768 master D23)

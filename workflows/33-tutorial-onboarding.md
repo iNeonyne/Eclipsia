@@ -1,8 +1,8 @@
 # 33 — Tutorial & Onboarding Playbook (First 5 / 15 / 60 Minutes)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: tutorial/onboarding; accessibility in scope. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: tutorial/onboarding (accessibility owner role 09, topic 16 implements, PB-D11). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. Purpose
 
@@ -11,16 +11,21 @@ first, must learn — by *doing*, inside Briarford's story, not in a classroom:
 
 1. Move with a floating joystick and read an isometric field. **[L]**
 2. Attack with soft auto-aim, dash out of a telegraph. **[L]**
-3. Swap crystal-shard forms (Dual Blades / Sword / Scythe), use 3 skills +
-   ultimate per form, and understand the ultimate also hurts Elyra. **[L]**
-4. Use a sanctuary: respawn point, heal/rest beat, **Ch1 cooking (sanctuary-only)**, fast travel. **[L]** Healing elsewhere = limited draughts only.
+3. Use the Chapter 1 kit only: **Dual Blades + Dawnbrand (S1)**. Sword is
+   Ch2, Scythe Ch4, S2/S3 have no Ch1 grant, ultimate is Ch8 (49/70) — none
+   is taught, hinted as owned, or gated on in Ch1. Form-swap/ultimate
+   teaching below is DEFERRED to their unlock chapters. **[L]**
+4. Use the one Ch1 sanctuary — the battlefield sanctuary (95): respawn point, heal/rest beat. **Ch1
+   cooking = Second Bowl hearth + sanctuary hearth only, buffs never heal
+   (PB-D9/78).** Fast travel needs a second sanctuary (Ch2, 46) — DEFERRED,
+   not taught with a live trip in Ch1. Healing elsewhere = limited draughts.
 5. Talk, accept a quest, follow (or deliberately ignore) a marker, open the
    menu, save/quit/resume safely on mobile.
 
 Success is not "tutorial completed". Success is: at minute 15 the player is
 playing Eclipsia on purpose, can recover from a mistake without a prompt, and
-wants the next story beat. At minute 60 they have met every core verb at
-least once in a real fight and no verb was taught only by text.
+wants the next story beat. At minute 60 they have met every **Ch1-owned**
+verb at least once in a real fight and no verb was taught only by text.
 
 **Non-goals:** a separate tutorial level divorced from Chapter 1; a controls
 slideshow; teaching systems the player does not yet own (late forms, late
@@ -78,19 +83,22 @@ without all four beats scheduled. Template **[S1]**, filled for Eclipsia **[P]**
 | 3 | Attack (soft auto-aim) | Breakable / training target | One slow enemy, alone | Enemy can hit for chip damage | Move (strafe) |
 | 4 | Dash | Open ground, no enemy | One telegraphed charger, no/low damage | Same charger, real damage | Attack after dash |
 | 5 | Read telegraph (0.45 s floor **[L]**) | Slow, wide, obvious floor shape | Must leave the shape | Standing in it hurts, clearly | Dash |
-| 6 | Skill 1 (per form) | Dummy / clustered weak foes | Fight where it visibly helps | Cooldown waste = slower kill | Attack chain |
-| 7 | Form swap | Safe plaza/shrine moment, shards assemble | Enemy/ward favouring second form | Wrong form = slower, not blocked | Skill of new form |
-| 8 | Skills 2–3 | As unlocked, one at a time | Encounter built for each | As above | Swap mid-fight |
-| 9 | Ultimate (hurts Elyra **[L]**) | Scripted low-stakes burst, HP cost shown | Mini-boss/elite where it turns the fight | Self-damage is the lesson; never lethal in teaching **[P]** | Dash out after |
-| 10 | Sanctuary (rest/respawn) | Arrive, attune, heal | Die-or-return beat teaches respawn | Death = wake at sanctuary, quest intact | Fast travel |
-| 11 | Fast travel | Two sanctuaries known | Quest sends player back | Walking still possible (no trap) | Map/marker toggle |
+| 6 | Dawnbrand S1 (only Ch1 skill) | Dummy / clustered weak foes | Fight where it visibly helps | Cooldown waste = slower kill | Attack chain |
+| 7 | Form swap — DEFERRED Ch2 (Sword) | Safe plaza/shrine moment, shards assemble | Enemy/ward favouring second form | Wrong form = slower, not blocked | Skill of new form |
+| 8 | Skills 2–3 — DEFERRED (no Ch1 grant) | As unlocked, one at a time | Encounter built for each | As above | Swap mid-fight |
+| 9 | Ultimate — DEFERRED Ch8 (hurts Elyra **[L]**) | Scripted low-stakes burst, HP cost shown | Mini-boss/elite where it turns the fight | Self-damage is the lesson; never lethal in teaching **[P]** | Dash out after |
+| 10 | Sanctuary (rest/respawn) | Arrive, attune, heal | Die-or-return beat teaches respawn | Death = wake at the one Ch1 sanctuary, quest intact | Cooking/rest beat (78) |
+| 11 | Fast travel — DEFERRED Ch2 (46) | Two sanctuaries known | Quest sends player back | Walking still possible (no trap) | Map/marker toggle |
 | 12 | Menu / save / quit | After first sanctuary | — (never forced mid-combat) | Resume must restore state | — |
 
 Rules for the ledger:
 
 - Order is dependency order: dash before telegraph-pressure, attack before
   skills, one form understood before swap is demanded, sanctuary attuned
-  before any fight that can realistically kill.
+  before any fight that can realistically kill. Row 10 (sanctuary)
+  executes before row 6 (Dawnbrand S1): Dawnbrand wakes by sanctuary
+  resonance (62 §2/95), so no S1 beat may be staged pre-attunement
+  however the rows are numbered.
 - If canon unlock order differs (e.g. a form arrives later in Chapter 1),
   move the row — do not teach a locked verb "for later".
 - A row with no Combine beat is not taught, only shown. Schedule the
@@ -114,7 +122,7 @@ No account, no settings wall, no difficulty lecture before movement
 | ~1:45 | Debris/corrupted growth blocks path; shards assemble into first form | Taps Attack; soft auto-aim snaps to target; object breaks | Attack button pulses; no text needed | Aim anxiety on touch — auto-aim proves itself |
 | ~2:30 | First enemy, alone, slow, generous HP, telegraphs widely | Attacks, maybe gets clipped for chip damage | None, or "Attack" fading | First fight must be winnable by mashing Attack **[P]** |
 | ~3:15 | Second enemy type or same enemy charges with floor telegraph | Sees shape, moves/dashes out (Dash unlocks here) | Dash button appears + "Dash!" as telegraph starts | Teaching dash *before* need wastes it; here need is visible |
-| ~4:00 | Small group (≤3 **[P]**, well under max 6 **[L]**), Skill 1 available | Uses Skill 1 into the group, feels the difference | Skill icon pulses when off cooldown first time | Skill taught into a crowd, not a dummy-only void |
+| ~4:00 | Small group (≤3 **[P]**, well under max 6 **[L]**; attack-token pool 1, sequential telegraphs) | Attack chain + dash out; Dawnbrand is **not** yet owned — it wakes at the sanctuary (§5), never before attunement | None new | No verb taught before it is owned; crowd read without a skill crutch |
 | ~4:45 | Path opens toward sanctuary light; story beat lands | Walks, breathes, loot/quest update | Objective text updates | Rest beat after first pressure — sawtooth, not ramp |
 
 What must NOT happen in 5 minutes: form swap demanded, ultimate explained,
@@ -124,60 +132,60 @@ the screen where telegraphs live.
 
 ## 5. Minutes 5–15 — the real game assembles **[P]**
 
-Goal: sanctuary loop + form swap + a fight that needs two verbs together.
+Goal: sanctuary loop + Dawnbrand + a fight that needs two verbs together. (No form swap in Ch1.)
 
-1. **Sanctuary attunement (~5–7 min).** Arrive, attune (one tap, clear
+1. **Sanctuary attunement (~5–7 min).** Arrive at the battlefield sanctuary (sole Ch1 sanctuary, 95), attune (one tap, clear
    visual/audio confirmation), heal. Prompt: "Sanctuary — you return here"
-   (5 words). Teach respawn *before* death: the fiction says it, the UI
+   (4 words). Teach respawn *before* death: the fiction says it, the UI
    confirms it. Save point is automatic; say so once.
 2. **Briarford as a place (~7–10 min).** One hub loop: talk, one small
    errand inside the village, one optional NPC. Teaches marker on/off by
    giving a reason to look at the village, not the arrow. No new combat
    verb here — social verbs only, one at a time.
-3. **Form swap (~10–12 min).** Story unlock: shards re-assemble into the
-   second form in a safe space; player swaps back and forth freely for
-   ~30 s with no enemy (safe practice **[S1]**). Then a short fight where
-   the new form is visibly better (range/arc/speed) but the old form still
-   works — favour, never hard-gate, in teaching.
-4. **Combine fight (~12–15 min).** 3–4 enemies **[P]**, max 2 simultaneous
-   telegraphs **[P]** (canon cap 3 **[L]** is a ceiling, not a teaching
-   target): dash out of a telegraph → skill into the group → swap → finish.
+3. **Dawnbrand depth (~10–12 min).** Safe practice with S1 timing/arc,
+   then a short fight where it is visibly better than basic attacks but
+   basics still work — favour, never hard-gate, in teaching. Form swap is
+   Ch2 (Sword) and is not previewed as an owned verb.
+4. **Combine fight (~12–15 min).** 3–4 enemies **[P]**, telegraphs
+   **sequential — Ch1 attack-token pool = 1** (07/17; the ≤3
+   simultaneous-telegraph cap is a late-game ceiling, never the
+   Ch1 pool): dash out of a telegraph → Dawnbrand into the group → finish.
    Death here respawns at the sanctuary with quest state intact and a
    short walk back — the death loop is taught by being survivable.
 
 By 15:00 the player has: moved, talked, attacked, dashed, read a telegraph,
-used a skill, swapped form, attuned a sanctuary, and died-or-could-have.
-Anything not yet owned (third form, skills 2–3, ultimate) is *not* hinted
-with locked grey buttons demanding explanation; locked slots show a shard
-silhouette only **[P]**.
+used Dawnbrand, attuned the sanctuary, and died-or-could-have.
+Anything not yet owned (Sword/Scythe, S2/S3, ultimate, fast travel) is
+*not* hinted with locked grey buttons demanding explanation; locked slots
+show a shard silhouette only **[P]**.
 
 ## 6. Minutes 15–60 — depth without a second tutorial **[P]**
 
 Each later unlock repeats the four beats at smaller scale. No new UI tour.
 
-- **Skills 2 and 3:** unlock one per story beat, ≥10 min apart **[P]**;
-  first use against a target that flatters it; cooldown radial is the
-  teacher (tap during cooldown = gentle shake + remaining time, never a
-  text scolding).
-- **Third form:** same pattern as swap teaching; by now the player
-  experiments unaided — give a safe courtyard + one favouring fight.
-- **Ultimate:** unlock at a scripted elite/mini-boss. First activation:
+- **Skills 2 and 3 — DEFERRED (no Ch1 grant, 49/70):** when granted,
+  unlock one per story beat, ≥10 min apart **[P]**; first use against a
+  target that flatters it; cooldown radial is the teacher (tap during
+  cooldown = gentle shake + remaining time, never a text scolding).
+- **Sword (Ch2) / Scythe (Ch4):** swap teaching pattern applies at those
+  unlocks, not in Ch1 hour 1.
+- **Ultimate — DEFERRED Ch8:** unlock at a scripted elite/mini-boss. First activation:
   brief slow-motion **[P]**, form enhances, HP cost visibly deducted but
   floored so teaching cannot kill (canon: ultimate damages Elyra, never
   below 1 HP **[L]**). Prompt ≤6 words: "Ultimate — it costs your health".
   Second use is player's choice in the same or next fight. If playtesters
   never press it again, the cost/benefit is unreadable — fix numbers/
   feedback (see `34`), do not add more text.
-- **Fast travel:** second sanctuary attuned → map opens once, player taps
-  the first sanctuary, travels. Then never forced again; walking remains
-  valid. Teach marker toggle here, where it first matters.
+- **Fast travel — DEFERRED Ch2 (exactly 1 Ch1 sanctuary, 95/46):** second
+  sanctuary attuned → map opens once, player taps the first sanctuary,
+  travels. In Ch1 teach marker toggle on the full map only; no live trip.
 - **First boss/elite with phases (66% / 33% **[L]**):** phase change is
   telegraphed by animation + sound + brief respite **[P]**; no new verb
   is introduced inside a boss fight, ever. Boss teaches *combination and
   patience*, using only already-owned verbs.
 - **End of hour 1:** a story turn + a clear "world is bigger" vista/quest.
   Player should be able to answer, unprompted: where do I respawn, how do
-  I swap, what does my ultimate cost, how do I leave a telegraph.
+  I use Dawnbrand, where do I heal/cook, how do I leave a telegraph.
 
 ## 7. Touch-teaching specifics
 
@@ -186,10 +194,12 @@ Each later unlock repeats the four beats at smaller scale. No new UI tour.
   after 3 successful moves **[P]**. Dead-zone and radius are tuned on
   device (device verdict = Neonyne gate); tutorial must not compensate
   for a bad stick with more prompts.
-- **Buttons appear when taught, then never move.** Attack/Dash/Skills/
-  Ultimate/Form/Interact keep permanent slots (layout per `29`); a slot
-  is dim/silhouette before its verb exists so muscle memory is never
-  retrained. Contextual dimming in town is fine; relocation is not.
+- **Buttons appear when taught, then never move.** Attack/Dash/
+  Dawnbrand/Interact keep permanent slots (layout per `29`) once
+  taught. Form/Ultimate slots do not exist in Ch1 (no dim/grey
+  locked buttons, §5); they appear at their unlock chapter and
+  are permanent from then on. Contextual dimming in town is
+  fine; relocation is not.
 - **Prompt placement:** attached to the button or the world object, never
   centre-screen, never over Elyra, never over a telegraph. Right-thumb
   prompts sit above-left of the cluster so the thumb does not cover them.
@@ -234,8 +244,9 @@ Each later unlock repeats the four beats at smaller scale. No new UI tour.
 - Pause menu → "How to play": one card per verb, picture + one sentence
   **[S6 pattern]**, plus "Replay training" — a small sanctuary courtyard
   with targets that re-runs any verb's safe-practice beat **[P]**.
-- Returning after a break: first sanctuary visit re-pulses Interact/
-  fast-travel once; first combat re-pulses Dash once. No full re-tutorial.
+- Returning after a break: first sanctuary visit re-pulses Interact
+  once (fast-travel re-pulse only after its Ch2 unlock, §6);
+  first combat re-pulses Dash once. No full re-tutorial.
 - Difficulty/assist choice (see `34`) is offered *after* first sanctuary
   or from pause, with descriptive non-mocking names — not as a pre-game
   exam before the player knows what combat feels like **[P]**.
@@ -270,8 +281,8 @@ no analytics SDK is approved by this file):
 
 `first_input_time`, `beat_start/complete/skip` per ledger row,
 `prompt_shown/escalated/retired`, `first_death_time/cause`,
-`dash_success_after_telegraph`, `skill_first_use`, `form_swap_count`,
-`ultimate_first_use + hp_before/after`, `sanctuary_attuned`,
+`dash_success_after_telegraph`, `dawnbrand_first_use`, `sanctuary_attuned`,
+(DEFERRED events `form_swap_count` Ch2 / `ultimate_first_use` Ch8),
 `session_end_beat` (where they quit), `resume_after_interrupt`.
 
 Read them as a funnel: % reaching each beat, median time per beat, deaths
@@ -281,7 +292,7 @@ per beat, prompt escalations per beat. Rules of interpretation **[P]**:
   unclear; fix room. (20% is **[P]** tripwire, not a benchmark.)
 - Median first-input >20 s or first-attack >120 s = opening too slow.
 - Any death in minutes 0–5 in >10% of testers = consequence too early.
-- Ultimate unused 10 min after unlock by >50% = cost unreadable/scary.
+- Dawnbrand unused 10 min after unlock by >50% = cost/benefit unreadable. (Ultimate equivalent is Ch8.)
 - Quit-point clustering on one beat beats any opinion in the room;
   watch the recordings of exactly those sessions.
 - Sample honesty: 5 cold testers find gross breakage; claims like
@@ -289,7 +300,7 @@ per beat, prompt escalations per beat. Rules of interpretation **[P]**:
   a percentage without its denominator.
 
 Qualitative checks, asked after, not during: "What does the sanctuary
-do?" "What happens when you use your ultimate?" "How do you avoid the
+do?" "Where can you cook, and does food heal?" "How do you avoid the
 red shape?" Wrong answers locate the failed beat precisely.
 
 
@@ -305,7 +316,7 @@ is not ready to build.
 | Introduce | Dash button fades into permanent slot as charger winds up; floor telegraph 0.45 s+ **[L floor]**, first charger slower/wider **[P]** |
 | Prompt | Button pulse + "Dash!" (1 word), above-left of cluster |
 | Success | Elyra exits telegraph shape before active frames, by dash *or* walking (walking counts — lesson is "leave the shape", dash is the tool) |
-| Idle escalation | 8 s no success → ghost finger taps Dash; second charger repeats wider |
+| Idle escalation | Across attempts, not inside one 0.45 s telegraph: failed/no-dash first charger → ghost finger taps Dash on the second, wider charger; ~8 s idle before engaging → prompt pulses stronger |
 | Consequence beat | Third charger, normal speed/damage, same shape language |
 | Combine beat | Charger + 2 weak enemies: dash out, Skill 1 into group |
 | Failure handling | Hit = chip damage, knockback out of shape, no stun-lock; death impossible in this beat (damage floor) **[P]** |
@@ -322,10 +333,10 @@ Prompt copy bank (writers own final wording; word counts are the point):
 | Attack | *(button pulse only)* | 0 |
 | Dash | "Dash!" | 1 |
 | Skill | *(icon pulse on first cooldown-ready)* | 0 |
-| Form swap | "Swap form" | 2 |
-| Ultimate | "Ultimate — it costs your health" | 5 |
+| Form swap (DEFERRED Ch2) | "Swap form" | 2 |
+| Ultimate (DEFERRED Ch8) | "Ultimate — it costs your health" | 5 |
 | Sanctuary | "Sanctuary — you return here" | 4 |
-| Fast travel | "Travel" (on sanctuary pin) | 1 |
+| Fast travel (DEFERRED Ch2) | "Travel" (on sanctuary pin) | 1 |
 | Marker | "Marker on/off" (in map, once) | 2 |
 
 If a proposed prompt exceeds the bank's style — a sentence with a comma
@@ -346,8 +357,9 @@ themselves.
 - [ ] Cold-test plan: n, device, who observes (not the maker)
 
 ## 11. QC gates
+> Gate status 2026-12-28: NOT RUN until run; owner: 33 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-Verdicts are only **PASS / FAIL / NOT RUN / BLOCKED**, with evidence
+Cite these gates qualified (`33 G1`–`33 G10`, BOUNDARIES rule 8 — bare G-ids collide across topics). Verdicts are only **PASS / FAIL / NOT RUN / BLOCKED**, with evidence
 (build, device, n testers, recording/log reference). No "mostly PASS".
 
 | Gate | PASS requires | FAIL examples |
@@ -358,7 +370,7 @@ Verdicts are only **PASS / FAIL / NOT RUN / BLOCKED**, with evidence
 | G4 Prompt discipline | All prompts ≤12 words, no modal in combat, none centre-screen | Paragraph popup; prompt over telegraph |
 | G5 Touch | Targets ≥48 dp **[S4]**, safe-area clean on notch + gesture-nav devices, buffered dash (200 ms **[L]**) fires in test | Button under cutout; dash eaten by recovery |
 | G6 Death teaching | First possible death respawns at attuned sanctuary, quest intact, walk-back short | Death before attunement; progress loss |
-| G7 Ultimate lesson | First use shows HP cost, cannot kill in teaching, testers can state the cost after | Testers think ultimate is free / refuse ever again |
+| G7 Ultimate lesson (DEFERRED — ultimate Ch8; not a Ch1 gate) | First use shows HP cost, cannot kill in teaching, testers can state the cost after | Testers think ultimate is free / refuse ever again |
 | G8 Skip/replay | Skip-tutorial state == played state; How-to-play + training replay work | Skip leaves verb locked; replay crashes |
 | G9 Interruption | Call/lock/kill-app mid-beat → resume same beat, prompts intact | Beat restarts, prompt state lost, save corrupt |
 | G10 Funnel | §10 events fire in order on a real device build; quit-beat report produced | Events missing/duplicated; metrics from editor only |
@@ -391,10 +403,10 @@ is honest; a gate not run cannot be called passed in any digest.
 ## 13. Open decisions (for Neonyne / studio, not assumed here)
 
 1. Cold-open length and skip gesture; how much story before first input?
-2. Which form is first, which is taught at swap (~10 min), when does the
-   third arrive — canon unlock order drives the ledger.
+2. RESOLVED by canon (49/70): Dual + Dawnbrand Ch1, Sword Ch2, Scythe
+   Ch4, ultimate Ch8. Remaining: exact Dawnbrand teach beat.
 3. Is "Skip tutorial" on New Game, or only after one completion?
-4. Ultimate teaching: scripted elite vs mini-boss; slow-motion or not?
+4. Ultimate teaching (Ch8, DEFERRED): scripted elite vs mini-boss; slow-motion or not?
 5. Difficulty/assist offer point: after first sanctuary vs pause-only
    (coordinate with `34` decision).
 6. Training courtyard at sanctuary: yes/no, and which verbs replayable?
@@ -425,7 +437,8 @@ is honest; a gate not run cannot be called passed in any digest.
   success/reward timing, numbered tutorial steps, how-to-play cards.
   https://www.tyrbo.ai/game-tutorial-design
 
-*Source quality note:* S4 is official Google guidance; S1–S3, S5–S6 are
+*Source quality note:* S2 is an unpinned HEAD link — treat as a
+summary, re-verify before quoting numbers from it. S4 is official Google guidance; S1–S3, S5–S6 are
 practitioner guides summarising named research/practice — their numbers
 are starting budgets **[S]**, and every Eclipsia application above is
 labelled **[P]** until cold playtests on device prove it.

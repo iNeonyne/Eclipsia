@@ -1,8 +1,8 @@
 # 18 — Boss Design Workflow (Phases, Telegraphs, Arena, Tuning)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 18 — boss design. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 18 — boss design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. Boss pillars
 
@@ -22,8 +22,8 @@ breaks a pillar is redesigned, not rebalanced.
    away, walk out, interrupt, switch form and punish — each move in the pool
    names its intended answers on the brief. An attack with no answer the
    player owns yet does not ship.
-4. **Phases change the fight, not just the numbers.** 66% and 33% each add
-   exactly one new idea and recombine old ones. A phase that is only "+20%
+4. **Phases change the fight, not just the numbers.** 66% adds exactly
+   one new idea; 33% adds nothing new and recombines old ones at tempo (§5). A phase that is only "+20%
    speed, +20% damage" is a stat bump wearing a phase costume.
 5. **The arena is half the boss.** Shape, hazards, sightlines and the seal
    that closes the fight in are designed with the moveset, not decorated
@@ -43,8 +43,8 @@ Before designing attacks, fill in the ledger for the chapter the boss closes:
 |---|---|---|---|
 | Dash through a line/cone | first telegraphed enemy | mixed encounters | phase 1 core answer |
 | Walk out of a ground circle | hazard / AoE enemy | arena-style fights | punish positioning |
-| Form switch mid-combo | form unlock beat | elite fights | punish windows, barrier |
-| Skill / ultimate timing | skill unlock | mini-boss | stagger & phase burst |
+| Form switch mid-combo (DEFERRED Ch2 Sword; not a Ch1 boss verb) | form unlock beat | elite fights | punish windows, barrier |
+| Skill / ultimate timing (Ch1: Dawnbrand S1 only; ultimate DEFERRED Ch8) | skill unlock | mini-boss | stagger & phase burst |
 | Reading two telegraphs at once | token-capped packs | pre-boss gauntlet | phase 2–3 layering |
 
 Rules:
@@ -73,7 +73,7 @@ from these roles:
 | Chase / gap-closer | Punishes camping at range | Dash-lunge with line telegraph |
 | Heavy punish-bait | Big damage, long recovery — the reward window | Wide arc / slam circle |
 | Signature | The move players remember and describe afterwards | Unique shape + sound |
-| Phase mechanic | The one new idea at 66% / 33% (§5) | Barrier, summons, hazard layer |
+| Phase mechanic | The one new idea at 66%; nothing new at 33% (§5) | Barrier, summons, hazard layer |
 
 Phase 1 uses about three of these (S: teach the vocabulary with ~3 attacks,
 generous tells, long recoveries). Later phases add, never replace wholesale —
@@ -122,9 +122,11 @@ so the fight feels authored rather than random (S pattern):
   whiffing at air.
 - **No-repeat + cooldowns:** never the same attack twice in a row; signature
   and phase-mechanic moves carry long personal cooldowns.
-- **Token cost:** boss attacks can cost 2 of the 3 telegraph tokens (workflow
-  07), so a boss heavy plus summoned adds can never stack three unreadable
-  threats at once (L caps).
+- **Token cost:** staged pool = **1 in Ch1, 2 standard, 3 late-game**
+  (07/17; ≤3 simultaneous telegraphs is a separate ceiling). A boss
+  heavy may cost 2 tokens only when the pool is ≥2 — in Ch1 the boss
+  (or an add) simply holds the single token, so boss + adds can never
+  stack simultaneous wind-ups.
 - **Anti-camp / anti-hug valves:** if Elyra stays far, gap-closers gain
   weight; if she hugs the boss's back, a turning space-claim gains weight.
   Weight shifts are gradual and invisible — the boss adapts, it does not
@@ -136,8 +138,13 @@ so the fight feels authored rather than random (S pattern):
 
 ## 4. Crystal forms vs the boss
 
-The boss is where the three forms prove they are three playstyles, not three
-skins. Design each phase so every form has a job, and no form is mandatory.
+**Chapter scope first:** Ch1 kit = Dual Blades + Dawnbrand (S1) only
+(49/70) — a Ch1 boss examines dash, telegraph reading and Dawnbrand
+punish, never form-switch or ultimate. The three-form table below is
+the full-kit (post-Ch4) design; apply it only to forms the player
+owns in that chapter. There, the boss is where the forms prove they
+are three playstyles, not three skins: design each phase so every
+owned form has a job, and no form is mandatory.
 
 | Form | Boss job (P) | Risk it carries |
 |---|---|---|
@@ -197,7 +204,9 @@ fade-to-black (workflow 07). The transition must:
   old phase are removed or made harmless. Dying to a leftover during the
   transition cutscene is the classic unfair death (S).
 - **Give a breath:** a short respite (P: ~1.0–1.5 s, T) where the boss
-  repositions and Elyra can heal, switch form or re-grip. Input pressed
+  repositions and Elyra can use a limited draught (healing =
+  sanctuary + draughts, PB-D9 — no sanctuary heal inside an arena),
+  switch form (if owned) or re-grip. Input pressed
   during the beat is buffered, not eaten.
 - **Teach the new mechanic safely:** the first use of the phase-2 mechanic is
   isolated and generously telegraphed, exactly like a phase-1 teach, before
@@ -238,7 +247,8 @@ fade-to-black (workflow 07). The transition must:
   edge danger, destructible cover, sanctuary-crystal props. Each hazard gets
   its own telegraph language and obeys the token cap.
 - **Adds obey the caps.** Summons are a pressure valve, not a second boss:
-  total alive ≤6 and simultaneous telegraphs ≤3 including the boss (L).
+  total alive ≤6 (L) and wind-ups bounded by the staged token pool
+  (1 Ch1 / 2 standard / 3 late, 07/17) including the boss.
   Adds enter through visible ingress points, never on top of Elyra.
 - **Retry geometry:** sanctuary → arena path is short, enemy-light, and the
   intro beat is skippable after first viewing. Death-to-control target
@@ -461,7 +471,7 @@ data, never present as proven):
 | Deaths by attack | spread across pool, moving later | one attack >40% of deaths after attempt 3 |
 | Hits taken with <0.45 s visible tell | zero — impossible by construction | any occurrence = bug, stop and fix |
 | Fairness rating | ≥4/5 median | "random", "couldn't see it", "unavoidable" in words |
-| Form usage | all three forms appear across testers | one form >80% (others have no job) |
+| Form usage | all forms owned that chapter appear across testers (Ch1: Dual/Dawnbrand only) | one owned form >80% (others have no job) |
 | Fight length, first clear | 2–4 min | >5 min (HP sponge) or <60 s (no phases felt) |
 | Retry friction | death → control <10 s non-gameplay | unskippable intro, long runback |
 
@@ -480,8 +490,8 @@ Fantasy: a war-machine / banner-knight remnant of the old battlefield, held
 together by corruption — it fights like the war it died in: charges, banner
 plants that claim ground, and a crystal-corruption barrier it hides behind
 while it gathers itself. It examines dash-through, ground-shape reading,
-form-switch punishing, and (at 66%) breaking a barrier under time pressure —
-all ledger verbs from Chapter 1.
+Dawnbrand punishing, and (at 66%) breaking a barrier under time pressure —
+all ledger verbs from Chapter 1 (no form-switch/ultimate: Ch2/Ch8).
 
 | Phase | Pool (P) | New idea |
 |---|---|---|
@@ -490,8 +500,8 @@ all ledger verbs from Chapter 1.
 | 3 (33–0%) | Same pool, chained charge→arc, banner zones linger, tempo up, tells clamp at floor | Nothing new — exam |
 
 Barrier rules (P): barrier HP ≈ 6–10 s of focused damage (§9.3); cracks show
-progress; Scythe arcs and Sword skills chew it fastest but every form can
-break it; if the charge completes, the ring-wave is a signature-tier
+progress; Dual Blades + Dawnbrand break it in Ch1 (later forms may
+chew faster once owned, §4); if the charge completes, the ring-wave is a signature-tier
 telegraph (≥1.2 s) with a marked safe pocket — failing the interrupt is a
 lesson, not a wipe. Arena: a battlefield clearing / shrine terrace sealed by
 corruption walls when the remnant wakes; broken banners and rubble at the
@@ -513,6 +523,7 @@ so the reward beat (memory/ability reveal) lands here.
 - **Hidden rubber-banding** — assists are offered and visible, or absent.
 
 ## 15. QC checklist
+> Gate status 2026-12-28: NOT RUN until run; owner: 18 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 18 (boss design). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -530,8 +541,8 @@ Independent QC (maker never self-QCs); record PASS / FAIL / NOT RUN / BLOCKED.
 - [ ] Transitions clear threats, buffer input, give respite, read unprompted
 - [ ] Segmented HP bar at 66/33; start-at-phase debug works
 - [ ] Arena seal readable; no occlusion of Elyra/boss/markers; safe pocket
-      reachable from anywhere; adds inside ≤6 alive / ≤3 telegraphs (L)
-- [ ] All three forms viable; no mandatory form/ultimate; stagger readable
+      reachable from anywhere; adds inside ≤6 alive / ≤3 telegraphs L ceiling (staged pool 1 Ch1/2/3 late, 07/17)
+- [ ] All forms owned that chapter viable (Ch1: Dual + Dawnbrand); no mandatory form/ultimate; stagger readable
 - [ ] HP derived from fight-length math; damage in hits-to-kill bands (P/T)
 - [ ] Music layers at seal/66/33/defeat; intro skippable; retry <10 s (P)
 - [ ] Device proof: frame rate + readability at gameplay zoom on phone
@@ -541,7 +552,8 @@ Independent QC (maker never self-QCs); record PASS / FAIL / NOT RUN / BLOCKED.
 ## Sources
 
 Reference and authoritative sources consulted (own wording throughout;
-numbers labelled (S) are starting points from these, not guarantees):
+numbers labelled (S) are starting points from these, not guarantees;
+accessed dates were not recorded — re-verify before quoting):
 
 - GameDesignerX — Boss Fights That Teach: Phases, Tells and the Numbers
   Behind the Encounter (exam framing, three phase jobs, tell grammar,

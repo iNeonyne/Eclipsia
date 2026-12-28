@@ -1,0 +1,91 @@
+$ python3 studio/evidence/qc-cycle13/check_halo_metrics.py
+PASS A H0 halo size (256, 384)
+PASS A H0 halo pixels == source halo layer
+PASS A H0 sizes halo=(256, 384) comp=(256, 384)
+PASS A H0 metrics {'halo_px': 340, 'removed_px': 0, 'recoloured_px': 0, 'halo_bbox': [104, 29, 157, 51], 'composite_opaque_px': 24932, 'composite_opaque_colours': 43, 'semi_transparent_px': 0} == metrics.json
+PASS A H0 no halo px added vs H0 (0)
+PASS A H0 new halo colours [] subset of placeholders
+PASS A H0 composite == body+crystals12+halo
+PASS A H0 composite == source candidate pixels
+PASS A H1 sizes halo=(256, 384) comp=(256, 384)
+PASS A H1 metrics {'halo_px': 340, 'removed_px': 0, 'recoloured_px': 5, 'halo_bbox': [104, 29, 157, 51], 'composite_opaque_px': 24932, 'composite_opaque_colours': 43, 'semi_transparent_px': 0} == metrics.json
+PASS A H1 no halo px added vs H0 (0)
+PASS A H1 new halo colours [] subset of placeholders
+PASS A H1 composite == body+crystals12+halo
+PASS A H2 sizes halo=(256, 384) comp=(256, 384)
+PASS A H2 metrics {'halo_px': 333, 'removed_px': 7, 'recoloured_px': 27, 'halo_bbox': [104, 29, 157, 51], 'composite_opaque_px': 24925, 'composite_opaque_colours': 43, 'semi_transparent_px': 0} == metrics.json
+PASS A H2 no halo px added vs H0 (0)
+PASS A H2 new halo colours [] subset of placeholders
+PASS A H2 composite == body+crystals12+halo
+PASS A H3 sizes halo=(256, 384) comp=(256, 384)
+PASS A H3 metrics {'halo_px': 268, 'removed_px': 72, 'recoloured_px': 35, 'halo_bbox': [104, 29, 153, 47], 'composite_opaque_px': 24860, 'composite_opaque_colours': 43, 'semi_transparent_px': 0} == metrics.json
+PASS A H3 no halo px added vs H0 (0)
+PASS A H3 new halo colours [] subset of placeholders
+PASS A H3 composite == body+crystals12+halo
+PASS A H4 sizes halo=(256, 384) comp=(256, 384)
+PASS A H4 metrics {'halo_px': 0, 'removed_px': 340, 'recoloured_px': 0, 'halo_bbox': None, 'composite_opaque_px': 24592, 'composite_opaque_colours': 43, 'semi_transparent_px': 0} == metrics.json
+PASS A H4 no halo px added vs H0 (0)
+PASS A H4 new halo colours [] subset of placeholders
+PASS A H4 composite == body+crystals12+halo
+PASS A alpha monotonic H0=H1>H2>H3>H4=empty [340, 340, 333, 268, 0]
+PASS B H0 halo size (256, 384)
+PASS B H0 halo pixels == source halo layer
+PASS B H0 sizes halo=(256, 384) comp=(256, 384)
+PASS B H0 metrics {'halo_px': 340, 'removed_px': 0, 'recoloured_px': 0, 'halo_bbox': [94, 31, 150, 55], 'composite_opaque_px': 31045, 'composite_opaque_colours': 44, 'semi_transparent_px': 0} == metrics.json
+PASS B H0 no halo px added vs H0 (0)
+PASS B H0 new halo colours [] subset of placeholders
+PASS B H0 composite == body+crystals12+halo
+PASS B H0 composite == source candidate pixels
+PASS B H1 sizes halo=(256, 384) comp=(256, 384)
+PASS B H1 metrics {'halo_px': 340, 'removed_px': 0, 'recoloured_px': 5, 'halo_bbox': [94, 31, 150, 55], 'composite_opaque_px': 31045, 'composite_opaque_colours': 44, 'semi_transparent_px': 0} == metrics.json
+PASS B H1 no halo px added vs H0 (0)
+PASS B H1 new halo colours [] subset of placeholders
+PASS B H1 composite == body+crystals12+halo
+PASS B H2 sizes halo=(256, 384) comp=(256, 384)
+PASS B H2 metrics {'halo_px': 334, 'removed_px': 6, 'recoloured_px': 25, 'halo_bbox': [94, 31, 150, 55], 'composite_opaque_px': 31039, 'composite_opaque_colours': 44, 'semi_transparent_px': 0} == metrics.json
+PASS B H2 no halo px added vs H0 (0)
+PASS B H2 new halo colours [] subset of placeholders
+PASS B H2 composite == body+crystals12+halo
+PASS B H3 sizes halo=(256, 384) comp=(256, 384)
+PASS B H3 metrics {'halo_px': 256, 'removed_px': 84, 'recoloured_px': 28, 'halo_bbox': [94, 31, 144, 48], 'composite_opaque_px': 30961, 'composite_opaque_colours': 44, 'semi_transparent_px': 0} == metrics.json
+PASS B H3 no halo px added vs H0 (0)
+PASS B H3 new halo colours [] subset of placeholders
+PASS B H3 composite == body+crystals12+halo
+PASS B H4 sizes halo=(256, 384) comp=(256, 384)
+PASS B H4 metrics {'halo_px': 0, 'removed_px': 340, 'recoloured_px': 0, 'halo_bbox': None, 'composite_opaque_px': 30705, 'composite_opaque_colours': 44, 'semi_transparent_px': 0} == metrics.json
+PASS B H4 no halo px added vs H0 (0)
+PASS B H4 new halo colours [] subset of placeholders
+PASS B H4 composite == body+crystals12+halo
+PASS B alpha monotonic H0=H1>H2>H3>H4=empty [340, 340, 334, 256, 0]
+PASS C H0 halo size (256, 384)
+PASS C H0 halo pixels == source halo layer
+PASS C H0 sizes halo=(256, 384) comp=(256, 384)
+PASS C H0 metrics {'halo_px': 308, 'removed_px': 0, 'recoloured_px': 0, 'halo_bbox': [100, 30, 155, 52], 'composite_opaque_px': 28221, 'composite_opaque_colours': 45, 'semi_transparent_px': 0} == metrics.json
+PASS C H0 no halo px added vs H0 (0)
+PASS C H0 new halo colours [] subset of placeholders
+PASS C H0 composite == body+crystals12+halo
+PASS C H0 composite == source candidate pixels
+PASS C H1 sizes halo=(256, 384) comp=(256, 384)
+PASS C H1 metrics {'halo_px': 308, 'removed_px': 0, 'recoloured_px': 4, 'halo_bbox': [100, 30, 155, 52], 'composite_opaque_px': 28221, 'composite_opaque_colours': 45, 'semi_transparent_px': 0} == metrics.json
+PASS C H1 no halo px added vs H0 (0)
+PASS C H1 new halo colours [] subset of placeholders
+PASS C H1 composite == body+crystals12+halo
+PASS C H2 sizes halo=(256, 384) comp=(256, 384)
+PASS C H2 metrics {'halo_px': 301, 'removed_px': 7, 'recoloured_px': 17, 'halo_bbox': [100, 30, 155, 52], 'composite_opaque_px': 28214, 'composite_opaque_colours': 45, 'semi_transparent_px': 0} == metrics.json
+PASS C H2 no halo px added vs H0 (0)
+PASS C H2 new halo colours [] subset of placeholders
+PASS C H2 composite == body+crystals12+halo
+PASS C H3 sizes halo=(256, 384) comp=(256, 384)
+PASS C H3 metrics {'halo_px': 243, 'removed_px': 65, 'recoloured_px': 20, 'halo_bbox': [100, 30, 150, 49], 'composite_opaque_px': 28156, 'composite_opaque_colours': 45, 'semi_transparent_px': 0} == metrics.json
+PASS C H3 no halo px added vs H0 (0)
+PASS C H3 new halo colours [] subset of placeholders
+PASS C H3 composite == body+crystals12+halo
+PASS C H4 sizes halo=(256, 384) comp=(256, 384)
+PASS C H4 metrics {'halo_px': 0, 'removed_px': 308, 'recoloured_px': 0, 'halo_bbox': None, 'composite_opaque_px': 27913, 'composite_opaque_colours': 45, 'semi_transparent_px': 0} == metrics.json
+PASS C H4 no halo px added vs H0 (0)
+PASS C H4 new halo colours [] subset of placeholders
+PASS C H4 composite == body+crystals12+halo
+PASS C alpha monotonic H0=H1>H2>H3>H4=empty [308, 308, 301, 243, 0]
+
+PASS halo metrics QC (0 failures)
+exit=0

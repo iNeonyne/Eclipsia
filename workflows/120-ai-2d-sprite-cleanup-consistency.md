@@ -1,7 +1,12 @@
 # 120 — AI 2D Sprite Cleanup & Consistency (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = 120 maker; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Latest locks (2026-12-28, LEDGER D24–D28; BOUNDARIES PB-D1–PB-D15):** blue/navy allowed; Elyra — **no ear units, no chest/side core, blue segmented spine core back upper-back→waist (8 orbs as drawn), purple scarf + inside lining (<15%), gloves kept, 0 floating idle crystals, Dual short pure-crystal daggers separate combat layer, Sword/Scythe paused**; **512×768 master → 256×384 cell, masters never resident**; **D27 no hard RAM cap (~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first)**; **residency adoption EXECUTED cycle 18, audit FAIL/G6 NOT PASS** (CURRENT); **D28 no borders/open soft gating**; Elyra merged candidate validator PASS, look NOT RUN/not final. Gates below stay NOT RUN until evidence runs.
 
 ## 1. Purpose — the one gap this file owns
 
@@ -20,25 +25,15 @@ Cleanup never invents identity: if cleanup would have to redraw the
 face, costume, or silhouette to pass, the source is **rejected**, not
 rescued (§11). A clean wrong character is still wrong.
 
-### 1.1 Ownership map — cite, do not duplicate
+### 1.1 Ownership — BOUNDARIES pointer
 
-| Subject | Owner | This file only… |
-|---|---|---|
-| Pixel/HD-2D design execution: canvas/grid, clusters, selout, cast ramps, env↔cast cohesion EF1–EF9, PX7–PX11 | **04** | applies 04 numbers as cleanup targets; reports violations back |
-| Art direction, colour law, reserved colours, palette construction/governance, concept process §8A/§8B + AI governance | **30** | enforces 30's palette/reserved law mechanically; never invents a palette |
-| Character identity, silhouette, cast family, anti-clone, 8-dir model sheet §7.12, NPC identity/kit | **31** | checks a cleaned batch against 31's sheet; never redesigns a character |
-| Asset pipeline, naming contract §3, manifest/provenance §10, import validation, budgets | **41** | feeds 41 a manifest-ready batch + audit numbers; 41 accepts/rejects for production |
-| Tool stack index / install policy | **22** (+ `tools/APPS.md`, `workflows/tools/<name>.md`) | records tool verdicts for 22 to index; installs nothing |
-| HD-2D presentation in 3D scene (billboard, pivot in world, grounding) | **01 §11** | delivers cell/pivot/baseline data 01 consumes |
-| 2D rig / cutout parts technique | **05 §16D** | delivers clean parts/overlaps; rigging stays 05 |
-| Dialogue portraits & expressions | **67** (decision-blocked) | portrait cleanup track §6.3 only; portrait system stays 67 |
-| Elyra 12-shard forms presentation/choreography | **70** | cleans individual crystal sprites; count/forms stay 70 |
-| Icons/UI glyphs | **51** | true-pixel cleanup track may be reused; icon design stays 51 |
-| Hand-painted texture craft | **54** | — |
-| QC verdict system, maker conformance, evidence pack §11A | **58** | supplies PASS/FAIL/NOT RUN evidence in 58's format |
-| Renderer cost, alpha-scissor/blend cost | **52** (41 budgets, 08/29 device) | flags blend vs scissor cost; never budgets alone |
-| Lighting/shadow integration, flatness fix | **24** (+04 EF gates) | cleanup must not bake light that fights 24 |
-
+Ownership is single-sourced in `BOUNDARIES.md` (ownership table:
+120 = AI 2D sprite cleanup/consistency/rejection codes; 121 =
+cast contract cell/pivot/directions/states/atlas/validator spec,
+which wins on any spec conflict; 04 pixel craft, 30 colour law,
+31 identity, 41 pipeline/budgets, 67 portraits, 123 dual-dagger layer (PB shard forms = flagged conflict side)).
+This file does not restate that map; it only owns the cleanup
+route and conformance metrics below.
 
 ## 2. Eclipsia context the pipeline must serve `[Canon/Proposal]`
 
@@ -46,25 +41,27 @@ rescued (§11). A clean wrong character is still wrong.
   isometric HD-2D (2D cast in 3D world), POCO X6 Pro 5G test target.
   60 FPS design target. Device proof is NOT RUN until run on device.
 - **Elyra gameplay:** detailed **256×384 cell** (04, supersedes the
-  128×160 hero proposal for Elyra [superseded — current cell 256×384]), visible body ≈300–368 px, 8 directions guaranteed / 16 stretch, crystals are **12 separate white 2D
-  sprites**, never baked into the body (04/31/70).
-- **Portrait:** detailed v3 portrait is a separate, larger asset
+  128×160 hero proposal for Elyra [superseded — current cell 256×384]), visible body 300–364 px (121 §1), 8 directions guaranteed / 16 stretch, **512×768 master → 256×384 cell**, **no borders** baked into master/cell, **no floating crystals**; weapon = **short dual crystal daggers** on a separate combat layer, never baked into the body, idle = none shown.
+- **Portrait:** **android-flat with softening**, detailed 2D, **locked** (PB-D10, never
+  3D-render), **no border/frame** around the portrait; detailed v3 portrait is a separate, larger asset
   (67 owns the system); never upscale the field head, never downscale
   the portrait into the gameplay cell and call it done (31).
 - **NPCs:** same scale family as Elyra — one landmark grid, one
   baseline/pivot rule, no mixed character scales in one town (31
   §7.12). NPC/enemy cell tiers + state sets = 121 §3/§8 (contract).
 - **Elyra identity (locked base, Neonyne verdict can still reject):**
-  short **white bob**, **red eyes/gems**, thin **gold halo + gold ear
-  units**, **black cloak/armour dress**, **purple scarf/lining only**
-  (no blue outfit, no saturated purple elsewhere), white crystals,
-  hood off/down. More human with skin hands at full health; more
-  robotic parts showing when damaged — full-health version first.
-- **Reserved colours (30 §4):** white = crystal/sanctuary/Elyra hair;
-  saturated purple = corruption + Elyra scarf/lining only; red =
-  danger/eyes/gems/heraldry. **NO navy anywhere** (lock) — navy/blue
-  outfit mass is a FAIL (validator, 121). Reserved colour in the
-  wrong place is a FAIL, however pretty.
+  short **white bob**, **red eyes/gems**, thin **gold halo**, **no ear units**, **black cloak + light-armour fighting outfit (less arm
+  armour)**, **purple scarf + inside lining (<15%)** (no saturated
+  purple beyond scarf + inside lining (<15%)), **no chest core** — **blue segmented spine core on the back only (upper-back→waist, 8 orbs as drawn)**, hood off/down,
+  **black cloth gloves with gold trim** intact at full health; glove
+  tears reveal more robotic parts when damaged — full-health version first.
+- **Normal palette / reserved colours (30 §4):** normal palette is allowed — do not force a restricted palette or posterise Track A; white = sanctuary/Elyra hair/dagger crystal;
+  saturated purple = corruption + Elyra **scarf + inside lining (<15%)**; red =
+  danger/eyes/gems; blue = Elyra's short spine core (back only) where identity is concerned. **Blue/navy
+  allowed** on every tier (§9 M15 / 121 §9); blue alone is never a violation;
+  any validator navy/blue FAIL is superseded/stale (studio-owned
+  update pending — it will false-FAIL blue until then).
+  Reserved colour in the wrong place is a FAIL, however pretty.
 - **Flatness warning (04):** detailed 256×384 Elyra is *painterly
   illustration, not chunky pixel art*. Cleanup must preserve that
   medium. Forcing her through a chunky grid-snapper destroys the
@@ -78,7 +75,7 @@ automatic FAIL; reclassify, do not force.
 
 ### Track A — Detailed illustration cleanup (DEFAULT for Eclipsia cast)
 
-For Elyra 256×384, named NPCs at same scale, portraits, crystals as
+For Elyra (512×768 master → 256×384 cell), named NPCs at same scale, android-flat softened portraits, dual crystal daggers as
 detailed sprites. The source is continuous-tone/detailed art with
 soft internal shading. Cleanup = alpha hygiene, colour discipline
 (soft palette lock, §7), identity/direction conformance, scale/pivot
@@ -109,7 +106,9 @@ reversible error; Track B quantization is destructive.
 
 Installed truth (lock header): **Unfaker `unfake-cli 1.4.0`**
 (`~/workspace/tools/unfaker/unfake`), **Python+Pillow**,
-**ImageMagick**, spritepacker/oxipng in `~/workspace/tools/bin`.
+**ImageMagick**, `godot_universal_spritepacker`/oxipng in
+`~/workspace/tools/bin` (exact binary name; tool file
+`workflows/tools/spritepacker.md`).
 Pixel Snapper is BANNED — no command, cross-check, or gate may
 use it; its former command blocks are deleted, not archived here.
 Krita/LibreSprite/laigter etc. are NOT installed — never command
@@ -139,7 +138,7 @@ fix identity/anatomy/costume. Output is a candidate, never final.
 ## 5. Pipeline — intake to handoff (both tracks)
 
 One batch = one character × one clip/direction set (or one portrait
-set, or the 12-crystal set). Never batch-mix characters: palette,
+set, or the dual-dagger set). Never batch-mix characters: palette,
 identity, and rejection decisions are per character (31 anti-clone).
 
 ### Step 0 — Intake & classification (reject early, cheap)
@@ -147,7 +146,7 @@ identity, and rejection decisions are per character (31 anti-clone).
 Record in the batch manifest stub (41 §10 fields): source file +
 SHA-256, origin (generator/model/version or painter, prompt/reference
 IDs — never paste secrets/keys), date, licence/provenance of any
-reference, intended tier (Elyra/NPC/portrait/crystal/icon), track
+reference, intended tier (Elyra/NPC/portrait/dagger/icon), track
 A/B (§3 test), cell size, direction/clip list. **Intake FAIL =
 stop:** no provenance; copyrighted character used as base (visual
 reference/general study only — standing rule); baked checkerboard
@@ -179,7 +178,7 @@ is rejected/regenerated (§11). Then, both tracks:
   premultiplied, or fringe colours bleed inward).
 - **Contract** alpha by ≤1 px at final cell size only if fringe
   survives despill — record it; contraction eats hair/scarf tips and
-  crystal points, so it is a measured trade, not a default.
+  dagger-crystal points, so it is a measured trade, not a default.
 - **Alpha-bleed / colour dilation:** dilate opaque edge RGB 1–2 px
   outward into `alpha=0` pixels (alpha stays 0) so filtering/mips
   blend character colour with character colour, not transparent
@@ -194,7 +193,7 @@ is rejected/regenerated (§11). Then, both tracks:
 
 Place every direction/frame on the **same cell** (Elyra 256×384)
 with feet-centre pivot and shared baseline (04/31); cloak/scarf/
-halo overhang inside cell padding; crystals separate layer/sprites.
+halo overhang inside cell padding; **no borders**; daggers separate combat layer, no floating crystals in idle.
 Never normalise by per-frame alpha bounding box — that is foot-slide
 and height bob by construction. Scale is set by the landmark grid
 (head top/chin/shoulder/waist/hip/knee/ankle/sole, 31), not by
@@ -204,11 +203,14 @@ grid beside Elyra (line-up, 04 PX8 / 31 G31-10).
 
 ### Step 3 — Track B only: grid snap + native downscale
 
-Detect scale (Unfaker runs+edge only — Pixel Snapper BANNED), sanity-check
+Detect scale with Unfaker's real methods only — `detect
+--method runs|acpeak|tiled|auto` (default `tiled`; cross-check
+`auto`/`runs` when `tiled` disagrees with canvas maths, per
+`workflows/tools/unfaker.md`; Pixel Snapper BANNED) — sanity-check
 against the §3 cell test, override manually when detection disagrees
-with the visible grid. Downscale dominant/median (mode for clean
-sources; mean/content-adaptive only with before/after proof — they
-can invent colours). Slice sheets into frames **before** snapping;
+with the visible grid. Downscale with a real method —
+`downscale --method nearest|median|mode|dominant|qvote`
+(default `dominant`; there is no mean/content-adaptive method). Slice sheets into frames **before** snapping;
 snap per frame; verify every frame returns the same cell width.
 Record detected cell size, method, and output size per frame —
 mixed output sizes in one clip = FAIL (§11).
@@ -228,9 +230,9 @@ audit on black/white/checker/town backgrounds.
 Checklist per direction + turn test. Mirroring audit: Elyra mirrored
 only if asymmetric identity (scarf side, parting, damage side) stays
 on separate unmirrored layers or Neonyne verdict accepts the flip
-(04/31); crystals separate so shard side survives mirroring (70).
+(04/31); daggers separate so dagger side survives mirroring.
 
-### Step 7 — Hand-fix (maker, scripted PIL/ImageMagick; no paint editor installed)
+### Step 7 — Hand-fix (maker, scripted PIL/ImageMagick + Pixelorama 1.2.5 installed, 127)
 
 Cluster-by-cluster: silhouette breaks, face/eyes, hands, costume
 masses, selout continuity (04: 2–3 authored px on detailed Elyra,
@@ -259,7 +261,8 @@ body (52 cost), `Fix Alpha Border` state recorded, premultiplied
 alpha **off** unless a material/blend mode pair is deliberately
 chosen and recorded — mismatched premultiplication is a fringe bug,
 not a style. VRAM/block compression on cast sprites
-only if a ticket proves no quality loss (APPS.md standing rule);
+only if a ticket proves no quality loss (`../tools/APPS.md`
+historical note; tool-status truth = BOUNDARIES, budgets = 41);
 block artefacts on flat colour + hard alpha are a known failure.
 
 ## 6. Identity & direction consistency
@@ -267,21 +270,24 @@ block artefacts on flat colour + hard alpha are a known failure.
 ### 6.1 Elyra checklist (every direction, every clip) `[Canon + 31]`
 
 FAIL if any item is wrong and not hand-fixable within §5 step 7
-budget: white bob shape/length (not blonde/grey/blue-tinted, not
-long hair); red eyes (both, correct spacing/height — Track A detail
+budget: white bob shape/length (not blonde/grey/tinted, not
+long hair); **no ear units; no chest core; blue segmented spine core on the back only (upper-back→waist, 8 orbs as drawn)** (absent from front/side chest read, present only in back views); red eyes (both, correct spacing/height — Track A detail
 must survive at phone size, not just zoomed); gold halo present,
-thin, correct position; gold ear units; black cloak + black armour
-dress masses; purple **only** scarf/lining; no blue outfit elements;
-skin hands at full health (robotic showing = damaged state only,
-separate variant, never mixed by accident); crystal count handled
-by separate sprites (12, white — 70), none baked into body/cloak;
-hood off/down; proportions inside 31 head-count band for the tier;
+thin, correct position; black cloak + black light-armour
+fighting outfit masses (less arm armour); purple **scarf + inside lining (<15%)**; blue/navy allowed, normal palette;
+**gloves kept** — black cloth gloves with gold trim intact at full health, never skin hands (robotic showing
+through glove tears = damaged state only,
+separate variant, never mixed by accident); **no floating crystals** (idle = 0 shown); **short dual crystal daggers** on separate combat layer, none baked into body/cloak;
+hood off/down; no borders; 512×768 master registered to 256×384 cell; proportions inside 31 head-count band for the tier;
 silhouette reads as Elyra in pure black at gameplay size (bob, halo,
 scarf, cloak triangle — 04).
 
 ### 6.2 Direction set rules (contract = 121 §2; identity 31 §7.12)
 
-- Fixed order **S/SE/E/NE/N/NW/W/SW**; cardinals approved before
+- Fixed order **S/SE/E/NE/N/NW/W/SW**; subset states are the
+  121 §3 exception only (death/down `s`, interact/talk
+  `s/se/sw`, work authored dirs) — every other state full set;
+  cardinals approved before
   diagonals; diagonals get hero attention (iso screen time); back
   view must still name the character (hair/cloak/scarf/posture).
 - Identical body height, head size, baseline, pivot, centre of mass
@@ -303,27 +309,27 @@ scarf, cloak triangle — 04).
   order/timing recorded; duplicate-frame and edge-contact checks
   (bbox touching cell edge = clipping risk in atlas/engine).
 
-### 6.3 Portrait track (67 owns system)
+### 6.3 Portrait track (67 owns system; detailed 2D locked PB-D10)
 
-Detailed v3 portrait: Track A, larger canvas, true concept
+Detailed v3 portrait (never 3D-render): Track A, larger canvas, true concept
 proportions (31), expression swaps as layered parts where 67
 decides. Cleanup adds: face identity must match gameplay Elyra
-(same bob/eyes/halo/scarf — portrait is the identity reference, so
+(same bob/eyes/halo, no ear units, no chest core, purple scarf + inside lining (<15%), gloves kept — android-flat with softening, no border; portrait is the identity reference, so
 drift here poisons everything downstream), skin/hair gradient
-banding audit, alpha edge only if portrait is cut out (framed
-portraits skip alpha steps — record which). Portrait PASS never
+banding/softening audit, alpha edge on the borderless cut-out (no framed/bordered portrait variant). Portrait PASS never
 implies gameplay PASS; separate gates.
 
-### 6.4 Crystal set (70 owns forms; anchors/count = 121 §5)
+### 6.4 Dual crystal daggers (anchors/layer = 121 §5; production = 123)
 
-12 white 2D crystals, countable in every form/pose where 70 requires
-countability; consistent facet/value language across the set (one
-light direction, white reserved — no purple/blue crystal tint drift
-unless 70/30 approve a state variant); clean points (alpha
-contraction must not blunt tips — §5 step 1 warning); separate
-sprites with own pivots so forms assemble, never a baked solid
-weapon. Glow/aura on a separate blended layer; crystal body alpha
-follows §8.
+**No floating crystals** — idle shows none. Weapon = **short dual
+crystal daggers** (exactly the pair, combat layer only), consistent
+facet/value language (one light direction, dagger crystal white-family,
+never purple; blue is Elyra's short spine core on the back only, not
+dagger tint); clean points (alpha contraction must not blunt tips —
+§5 step 1 warning); separate sprites/layer, never baked into the body.
+Glow/aura on a separate blended layer; dagger body alpha follows §8.
+The PB-D2 12-shard route is the flagged conflict side (123-Q1), not a
+cleanup target here.
 
 ## 7. Palette locking — hard vs soft (30 owns colour law)
 
@@ -342,8 +348,8 @@ Rules both tracks:
 
 1. Palette/ramps come from 30 (cast ramps in 04: hair lavender-grey→
    white, skin, void-black cloak lifted blacks + violet shadow,
-   deep-violet scarf/lining, bone ceramic, gold, red gem/eyes, white
-   crystal; 3–5-step hue-shifted ramps, shadows toward violet (never navy/blue),
+   deep-violet scarf + inside lining (<15%), bone ceramic, gold, red gem/eyes, white
+   dagger crystal, blue segmented spine-core glow (back only, 8 orbs as drawn); normal palette, 3–5-step hue-shifted ramps, shadows toward violet (blue/navy allowed, PB-D4),
    highlights toward warm key). Cleanup never invents a ramp.
 2. **Batch palette, not per-frame palette.** Quantizing each frame
    independently makes colours crawl between frames/directions.
@@ -361,9 +367,10 @@ Rules both tracks:
    colours** for 256×384 Elyra `[Proposal — measure the approved
    v3/detail reference first, then lock the band around it]`.
 5. Reserved-colour scan is mechanical: saturated purple outside
-   scarf/lining/corruption masks, large near-white masses outside
-   hair/crystal, red masses outside eyes/gems/danger, any saturated
-   blue outfit mass on Elyra = FAIL (§9 thresholds). Masks come from
+   inside-lining/corruption masks, large near-white masses outside
+   hair/dagger-crystal, red masses outside eyes/gems/danger, any saturated
+   blue/navy mass is allowed on any tier (normal palette; Elyra's spine core glows
+   blue, back only — §9 M15). Masks come from
    the batch (hand-tagged regions), not from hue guessing alone.
 6. Value before hue (30 P1): greyscale contact sheet must read —
    Elyra separates from darkest interior and brightest plaza stone
@@ -396,8 +403,14 @@ Rules both tracks:
   FAIL back to 04/01 sampling, not a per-sprite hack.
 
 ## 9. Metrics & thresholds — scripted batch audit `[Proposal until C-gates]`
-
-Run with Pillow/NumPy over the batch; attach JSON to manifest (41).
+Run `tools/studio/sprite_validator.py` (PIL-only; NumPy is
+present on this machine but is **not** a BOUNDARIES-listed
+dependency and no metric may require it) for the metrics it
+enforces (M1, M6, M8, M18, M19, feet/padding
+bands per 121 §9); remaining metrics are batch-audit script /
+contact-sheet checks recorded in the manifest. Attach JSON to
+manifest (41). Validator and this table must not drift: same
+thresholds, same PASS/WARN/FAIL.
 `FAIL` = batch blocked. `WARN` = maker fixes or records waiver with
 reason (58 evidence). Thresholds marked † must be calibrated against
 the approved Elyra detail reference at gate C2 before first
@@ -410,20 +423,20 @@ production batch — proposals, not locks.
 | M3 | Body height spread (same pose class) | ≤2 px / ≤1% | ≤4 px | >4 px |
 | M4 | Head height spread | ≤2 px | ≤3 px | >3 px |
 | M5 | Pivot offset from feet-centre spec | 0 px | — | ≥1 px unrecorded |
-| M6 | Edge contact (alpha bbox touches cell edge) | none, ≥4 px padding† | 2–3 px padding | touching / clipped |
+| M6 | Edge contact / padding left/right/top | ≥4 px padding | 2–3 px padding | <2 px / touching / clipped |
 | M7 | Track B alpha values | only {0,255} | — | any 1–254 |
-| M8 | Track A semi-transparent pixels (1–254) share of opaque+edge | ≤3%†, all within 2 px of silhouette | ≤5%† | >5% or interior soft alpha |
+| M8 | Track A semi-transparent pixels (alpha 1–254 ÷ alpha >0) | ≤3%†, all within 2 px of silhouette | ≤5%† | >5% or interior soft alpha |
 | M9 | Stray alpha islands / interior holes | 0 | — | ≥1 undesigned |
 | M10 | Fringe: edge-band pixels whose hue matches matte / reserved-wrong colour | 0 | ≤0.1% of edge px, hand-fixed | visible rim on black or white audit |
 | M11 | Transparent-ring RGB = dilated edge colour (sampled) | ≥95% of ring px | 85–95% | transparent-black/matte ring |
 | M12 | Track B unique opaque colours | ≤ palette size, 100% on-palette | — | any off-palette px |
 | M13 | Track A unique opaque colours | inside C2-locked band† (start 800–6,000) | within 2× band | outside 2× (noise or posterised) |
 | M14 | Near-duplicate colour clusters (ΔE76 ≤2) share | reported, trending down per batch† | — | speckled flat areas visible at phone size |
-| M15 | Reserved-colour violations (§7.5) | 0 px outside masks | — | any mass ≥20 connected px† |
+| M15 | Reserved-colour violations (§7.5) | 0 px outside masks (blue/navy allowed, normal palette — purple scarf + inside lining (<15%); spine core back only) | — | reserved mass ≥20 connected px† outside masks, **every tier** (121 §9); blue/navy alone never FAILs (any validator navy/blue FAIL is stale, studio update pending) |
 | M16 | Palette/ramp drift vs batch reference (median ΔE76 of matched material samples) | ≤3† | ≤5† | >5 (identity colour drift) |
 | M17 | Silhouette IoU vs approved direction reference (same pose) | ≥0.92† | 0.88–0.92 | <0.88 (shape drift) |
-| M18 | Duplicate frames in a clip (exact hash) | 0 unless held pose by design | — | accidental duplicates |
-| M19 | Crystal count (where 70 requires countable) | exactly 12, all white-family | — | ≠12 or baked into body |
+| M18 | Duplicate frames (exact hash) | 0 unless held pose by design (recorded) | same-direction duplicate (held pose?) | identical bytes across direction tokens (copy, not mirror) or unrecorded accidental duplicates |
+| M19 | Floating crystals / daggers | idle 0 floating; combat exactly short dual crystal daggers, separate layer | — | any idle floating crystal, ≠2 daggers in combat set, or baked into body |
 | M20 | File hygiene | PNG lossless, straight alpha, naming §10, manifest complete | — | JPEG, missing provenance/manifest |
 
 Metrics never override the look verdict: a batch can pass M1–M20 and
@@ -440,7 +453,7 @@ version numbers in asset names (version lives in git/manifest, 41).
 <character>_<clip>_<dir>_<frame>.png        elyra_walk_se_03.png
 <character>_<state>_<dir>.png               elyra_idle_s.png
 <character>_portrait_<expression>.png       elyra_portrait_neutral.png
-crystal_<form>_<index>.png                  crystal_idle_07.png  (01–12)
+elyra_dagger_<l|r>_<state>_<frame>.png      elyra_dagger_l_attack_01.png
 npc_<name>_<clip>_<dir>_<frame>.png         npc_maren_walk_n_02.png
 ```
 
@@ -467,10 +480,10 @@ for handoff purposes (41 §10).
 Reject the **source** (regenerate/repaint; do not clean harder) when:
 identity checklist (§6.1) fails beyond hand-fix budget; anatomy/
 hands/face melted or duplicated; costume design differs from 31
-sheet (extra armour, wrong scarf, blue elements); direction is
+sheet (extra armour, purple beyond scarf + inside lining, ear units present, chest core present, spine core not back-only, skin hands/gloves missing); direction is
 actually a different camera angle than labelled; scale/proportions
 outside 31 band (shrunk-adult child, chibi drift); baked background
-that cannot separate without eating hair/scarf/crystal tips;
+that cannot separate without eating hair/cloak/dagger tips;
 Track B grid so irregular that snap output changes cell size per
 frame; reserved-colour mass baked into design (purple cloak, white
 dress). Reason codes: `R-ID` identity, `R-ANAT` anatomy, `R-DIR`
@@ -483,14 +496,14 @@ route: fix the brief/reference (30 §8A) instead of cleaning harder.
 
 Reject the **batch** (back to maker, sources may survive) when: any
 M-metric FAIL, mixed cell/baseline/palette across frames, mirrored
-asymmetry flip, crystal count wrong, contact sheet missing, or
+asymmetry flip, floating crystals / dagger count wrong, contact sheet missing, or
 in-engine capture shows fringe/flatness/clipping the editor hid.
 
 ## 12. Failure modes catalogue
 
 | Failure | Tell | Root cause | Fix / owner |
 |---|---|---|---|
-| Mixels | mixed cell sizes, shimmer in motion | Track B source snapped at wrong scale, or Track A forced through snapper | reclassify §3; manual Unfaker `--scale` override; 04 |
+| Mixels | mixed cell sizes, shimmer in motion | Track B source snapped at wrong scale, or Track A forced through snapper | reclassify §3; manual Unfaker `--scale` override + `detect --method auto` cross-check; 04 |
 | Posterised heroine | banded skin/hair, lost detail | hard palette lock on Track A | soft lock §7; reject batch |
 | Colour crawl | costume hue shifts frame to frame | per-frame quantization/palette | batch palette §7.2 |
 | Dark/white/green fringe | rim on opposite background | matte baked in edge RGB; transparent-black ring; premultiply mismatch | despill + dilation + import audit §5/§8; 41 |
@@ -500,11 +513,12 @@ in-engine capture shows fringe/flatness/clipping the editor hid.
 | Mirror flip | scarf/parting/damage side swaps | blind mirroring | asymmetry log §6.2; separate layers; 31 |
 | Clone NPCs | line-up reads as recolours | quantization collapsed value patterns; weak 31 matrix | line-up audit §6.2; 31 |
 | Flat pasted look | sprite ignores town light/ground | unshaded sprite, no contact grounding, density mismatch | not a cleanup fix — 04 EF1–EF9, 24, 01 §11 |
-| Crystal mush | count unreadable, tips blunted, tint drift | baked into body; alpha contraction; glow merged | separate sprites §6.4; 70 |
+| Dagger mush / floating crystals | pair unreadable, tips blunted, tint drift, idle crystals appear | baked into body; alpha contraction; glow merged; PB shard route used as target | separate combat layer §6.4; idle 0 |
 | Atlas bleed | neighbour colours at cell edge | no padding/dilation; block compression | 41 padding; lossless import §5 step 9 |
 | Tool-rescued wrong art | clean grid, wrong character | snapper/quantizer treated as art director | §4 honesty rule; reject §11 |
 
 ## 13. Gates — NOT RUN
+NOT RUN as of 2026-12-28; owner = 120 maker (bullets below); unblock = evidence named below.
 
 Maker conformance + Neonyne look verdict; no art-QC gate.
 Evidence: contact sheets + metrics JSON (121 validator) +
@@ -514,8 +528,7 @@ in-engine capture (real Blazium renderer).
   clean on black/white/checker/town at 100% + phone size
   (M7–M11 PASS). Owner: 120 maker. NOT RUN.
 - C2 Palette + identity: Track A colour band locked from approved
-  reference; Elyra 8-dir idle+walk §6.1 all directions, 12 shards
-  separate/white (M15/M19), Neonyne look verdict. Owner: 120
+  reference; Elyra 8-dir idle+walk §6.1 all directions, idle 0 floating crystals + short dual crystal daggers separate in combat (M15/M19), Neonyne look verdict. Elyra direction approved does not pass C2. Owner: 120
   maker + 30 palette. NOT RUN.
 - C3 Batch + engine: §9/121 validator run on a real batch blocks
   handoff on FAIL; cleaned batch in Briarford capture, no
@@ -528,7 +541,7 @@ Chapter 1 / Gate 1A status is unchanged by this file.
 
 - **Generated Elyra SE walk frame, detailed, grey matte:** Track A.
   Intake hash/provenance → chroma key + despill → register 256×384
-  baseline → soft-lock audit (purple only scarf) → controlled alpha
+  baseline → normal-palette/soft-lock audit (purple scarf + inside lining (<15%), blue allowed) → controlled alpha
   → §6.1 checklist → hand-fix selout/eyes → M-audit → contact sheet
   with other 7 directions → handoff 01/41. Track B tools never touch it.
 - **Generated "pixel art" icon, chunky drifting cells:** Track B

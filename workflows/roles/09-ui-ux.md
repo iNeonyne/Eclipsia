@@ -1,19 +1,20 @@
 # 09 — UI/UX Role: Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: Ch1 legs NOT RUN; full-kit/release legs DEFERRED (2026-12-28); owner = this role; unblock = §9 evidence.
 
-> **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
-> **Identity anchors given in the brief:** ink / gold UI, text dialogue
-> (no voice acting).
-> **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
-> **(S)** sourced starting point from a cited guide, **(T)** to-tune
-> placeholder to be replaced by playtest/device data. Never present
-> (S)/(T) as locked canon.
-> **Process authority:** `../../studio/OPERATING-CONTRACT.md`
-> (canon §35) governs process; `gdd-canon.md` governs story/design facts.
-> Core loop: Inspect → Research → Design → Prototype → Implement → Test →
-> Capture → Review → Improve. Makers never self-QC proof claims.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast PB-D1, isometric 3D town, renderer PB-D6).
+**Identity anchors given in the brief:** ink / gold UI, text dialogue
+(no voice acting).
+**Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
+**(S)** sourced starting point from a cited guide, **(T)** to-tune
+placeholder to be replaced by playtest/device data. Never present
+(S)/(T) as locked canon.
+Core loop: Inspect → Research → Design → Prototype → Implement → Test →
+Capture → Review → Improve. Makers never self-QC proof claims.
 
 ---
 
@@ -37,7 +38,8 @@ Success looks like:
 1. A new player finishes Chapter 1's opening without asking "what do I
    tap?" — onboarding is diegetic/contextual, not a manual.
 2. In combat, the player can state HP, form, cooldowns, and objective
-   after a <1 s glance, and never mis-taps dash for ultimate.
+   after a <1 s glance, and never mis-taps dash for a skill
+   (Ch1: Dawnbrand; ultimate leg DEFERRED to Ch8).
 3. Dialogue is *read*, not skipped: short lines, clear speaker, choices
    that look like choices, a log for missed lines.
 4. The same screens work at 60 FPS design-target devices (120 gated opt-in) and on a small,
@@ -59,14 +61,13 @@ how numbers are shown).
 
 | Area | Scope |
 |---|---|
-| Information architecture | Screen inventory, navigation stack, pause behaviour, back/escape/Android-back semantics for every screen |
-| HUD | HP/resource, form + skills + ultimate, dash, objective tracker, minimap/compass decision, boss bar, status effects, damage numbers policy, interact prompt, toasts/banners queue |
+| Information architecture | Screen inventory, navigation stack, pause behaviour, Android-back semantics for every screen (no keyboard/Escape — PB-D12) |
+| HUD | HP/resource, form + skills + ultimate (full kit; Ch1 = Dual + Dawnbrand only, no form-switch/ultimate buttons), dash, objective tracker + compass ticks (no live minimap in Ch1, 46), boss bar, status effects, damage numbers policy, interact prompt, toasts/banners queue |
 | Touch controls layout | Virtual joystick (or tap-to-move decision with Combat/Game Design), skill arc/cluster, dash placement, left-handed mirror, control size/opacity/reposition settings |
-| Menus & panels | Title, pause, settings (incl. accessibility), save/load slots, character/crystal progression, inventory (consumables/key items — see §11.4, no conventional gear), quest journal, map + sanctuary fast-travel, codex/lore, shop/trade if any, death/respawn-to-sanctuary, chapter-complete |
+| Menus & panels | Title, pause, settings (incl. accessibility), save/load slots, character/crystal progression, inventory (consumables/key items — see §11.4, no conventional gear), quest journal, map (sanctuary fast-travel only once a network exists — none in Ch1, 95), codex/lore, shop/trade if any, death/respawn-to-sanctuary, chapter-complete |
 | Dialogue presentation | Text box, name plate, portrait frame, typewriter rules, choices, log/history, skip/auto policy, text-speed + text-size settings |
 | Design system | White/gold tokens, typography scale, spacing scale, panel/button/slot states (normal/pressed/disabled/focused/selected/locked), nine-patch/StyleBox specs, icon grid + naming, motion/feedback timings |
 | Accessibility (UI side) | Contrast, text scaling, touch targets, colour-independent meaning, reduced motion/flash, remappable/scalable controls, subtitle-equivalent for audio cues (with Audio) |
-| Localisation readiness | String keys (no baked text in images), expansion room, RTL/numeral notes, longest-string testing |
 | UI implementation in engine | Blazium/Godot `Control` scenes, one project `Theme`, anchors/containers, safe-area handling, touch focus order (mobile-only) |
 | UX research & playtest of UI | Task-based tests ("equip/switch form", "find objective", "change text size"), mis-tap logging, first-session funnel notes |
 
@@ -74,7 +75,7 @@ how numbers are shown).
 
 - **With Combat:** skill/ultimate/dash affordances, cooldown language,
   telegraph-vs-HUD layering, damage-number and hit-feedback policy,
-  input buffer feel (200 ms, L) as *perceived* responsiveness.
+  input buffer feel (PB-D8, L) as *perceived* responsiveness.
 - **With Audio:** every UI sound trigger list (confirm/cancel/error/
   open/close/quest-complete…), haptics policy, ducking during dialogue.
 - **With Writers:** dialogue line-length budget, choice wording length,
@@ -102,12 +103,15 @@ Do not start a screen from a blank canvas. Required inputs, in order:
 
 1. **Canon/design truth:** `gdd-canon.md` + canon + studio docs
    (gameplay, art, roadmap/acceptance). Locked facts that shape UI:
-   three shard forms (Dual Blades / Sword / Scythe), 3 skills +
-   ultimate per form, ultimate also damages Elyra (never below 1 HP),
-   dash, soft auto-aim, sanctuaries = respawn + fast travel,
-   levels + crystal progression, **no conventional gear**, text-only
-   dialogue, optional quest-marker toggle, ≤6 enemies / ≤3 telegraphs,
-   telegraph floor 0.45 s (all L, studio contract ruling 4).
+   three shard forms (Dual Blades / Sword / Scythe) at full kit,
+   3 skills + ultimate per form — **Ch1 kit = Dual + Dawnbrand
+   (S1) only** (49/70), ultimate also damages Elyra (never below
+   1 HP, Ch8), dash, soft auto-aim, sanctuaries = respawn (exactly
+   1 in Ch1; fast travel only with a later network, 95), levels +
+   crystal progression, **no conventional gear**, text-only
+   dialogue, optional quest-marker toggle, ≤6 enemies, attack-token
+   pool 1 Ch1 / 2 / 3 late (≤3 telegraphs = separate ceiling),
+   telegraph floor 0.45 s (all L).
 2. **A player-task statement** per screen: "The player comes here to
    ___; they leave when ___; the one primary action is ___."
    If nobody can write this, the screen is not ready to design.
@@ -146,7 +150,7 @@ Every UI ticket ships the same bundle; a lone PNG is not a deliverable.
 | # | Output | Format / where |
 |---|---|---|
 | 1 | Screen spec | Markdown in ticket/repo: purpose, entry/exit, primary action, all states (empty/loading/full/locked/error), data fields + extremes, back behaviour |
-| 2 | Wireframe → visual mock | At real device aspect ratios (e.g. 19.5:9, 16:9, 4:3 tablet check), with safe-area overlay and thumb-zone overlay |
+| 2 | Wireframe → visual mock | At real Android phone aspect ratios (e.g. 19.5:9, 16:9; no tablet/desktop scope, PB-D12), with safe-area overlay and thumb-zone overlay |
 | 3 | Design-system delta | New/changed tokens, components, icon list — or "no new components" stated explicitly |
 | 4 | In-engine implementation | Blazium `Control` scene(s) + `Theme` entries; no per-screen one-off colours/fonts |
 | 5 | Assets | Nine-patch panels / StyleBox textures, icons (transparent PNG, no baked text), each with slice margins documented |
@@ -195,8 +199,8 @@ Check platform guidance numbers (§6) rather than remembering them.
 ### 5.4 Prototype
 Greybox in-engine early (internal only; placeholder art is never left
 in the game, L). One main panel at a time on a **screen stack**:
-push/pop, top screen owns input, Android Back / Escape / swipe-down
-all pop (S). Test the stack, not just the screen: pause → settings →
+push/pop, top screen owns input, Android Back / swipe-down
+all pop (S; no Escape/keyboard, PB-D12). Test the stack, not just the screen: pause → settings →
 back → resume must never unpause the world by accident or lose state.
 
 ### 5.5 Implement
@@ -220,9 +224,11 @@ back → resume must never unpause the world by accident or lose state.
   easy thumb zones, no cross-screen reaches during combat, mis-tap
   rate observed in a 5-minute fight.
 - **Extreme-content test:** max values, longest names, +30% string
-  expansion (localisation proxy), large-text setting at maximum (S).
-- **State test:** empty inventory, full inventory, locked form,
-  ultimate on cooldown, HP at 1 (post-ultimate floor), boss + dialogue
+  expansion (long-string stress), large-text setting at maximum (S).
+- **State test:** empty inventory, full inventory, locked form
+  (Ch1: Sword/Scythe/ultimate absent, not greyed temptations),
+  Dawnbrand on cooldown, boss + dialogue (ultimate-cooldown/HP-at-1
+  legs DEFERRED to Ch8),
   interruption, death during panel-open.
 - **Interrupt test:** incoming call/app switch, rotation lock, Android
   Back from every screen, resume after kill.
@@ -249,169 +255,113 @@ its states, strings, sounds, and accessibility pass are in.
 
 ---
 
-## 6. Design standards (the numbers)
+## 6. Design standards — pointer (numbers owner: topic 16)
 
-### 6.1 Touch & thumbs (S)
-- Minimum touch target **48×48 dp** (Android guidance; Apple floor is
-  44×44 pt) — treat as a floor, not a target. Primary combat actions
-  **56–64 dp** (T within sourced range).
-- **≥8 dp** gap between adjacent targets; more between actions with
-  opposite outcomes (dash vs ultimate must never be neighbours at
-  minimum spacing).
-- Landscape two-thumb layout: left thumb = movement, right thumb =
-  actions; never require crossing. Centre of screen stays clear —
-  that is where Elyra, enemies, and telegraphs live.
-- Tappable area may be larger than the visible glyph; size for the
-  fingertip, not the icon.
-- Every press gives instant feedback: visual first (scale/pressed
-  state ~80 ms), then sound, then haptic — never skip visual (S).
-- Destructive/irreversible actions (delete save, spend rare crystal)
-  confirm once, with the safe choice as the easy tap.
-- Left-handed mirror layout + control size (80–120%) + opacity
-  settings are standard expectations, cheap if planned from day one.
+All numeric UI standards — touch sizes/spacing, text floors and
+scale, token values, contrast ratios, HUD homes, typewriter and
+motion timings, toast caps — are owned by `../16-ui-ux.md`.
+This section states only what the **role** owns: judgement,
+accountability, and the checks it signs. It restates no numbers;
+on any conflict 16 wins and a restated copy here is the defect.
+Dark tokens are the purple-black family (PB-D4 chosen token;
+blue/navy allowed elsewhere, RED telegraphs locked PB-D5).
 
-### 6.2 Text & readability (S)
-- Body text floor ~**16 px at design size** (14 absolute minimum for
-  captions); dialogue text independently scalable, target up to
-  **200%** without loss of content/function.
-- Line length for dialogue ~**45–75 characters**; narrow box, not
-  edge-to-edge. Line spacing ≥1.5 for paragraph text.
-- One clear sans/display pairing: a characterful display face for
-  titles/name plates only, a plain readable face for body — and a
-  non-stylised alternative if the display face hurts legibility.
-  Fonts must be licence-clean for commercial shipping (check before
-  use; record provenance).
-- Never bake text into panel/icon art (localisation, scaling).
+| Topic | Owner section in 16 |
+|---|---|
+| Colour/spacing/motion tokens | 16 §3 |
+| HUD glance tiers + fixed homes | 16 §4 |
+| Touch targets, joystick, action cluster | 16 §5 |
+| Dialogue presentation | 16 §6 |
+| Journal, map, menus, progression, settings | 16 §7 |
+| Iconography | 16 §8 |
+| Typography | 16 §9 |
+| States, feedback, accessibility floor | 16 §10 |
+| Scaling, resolutions, implementation | 16 §11 |
+| Per-screen workflow + QC checklist | 16 §12 |
+| Budget proposals | 16 §13 |
 
-### 6.3 White/gold system (brief L; values T — verify contrast)
-Proposed starting tokens, to be confirmed against real captures:
+### 6.1 Touch & thumbs (role judgement)
+Landscape two-thumb play: left thumb moves, right thumb acts,
+thumbs never cross, centre of screen stays clear — that is where
+Elyra, enemies, and telegraphs live. Tappable area is sized for
+the fingertip, not the icon. Every press gives instant visual
+feedback first, then sound, then haptic — never skip visual.
+Destructive/irreversible actions confirm once, with the safe
+choice as the easy tap. Left-handed mirror, control size, and
+opacity are planned from day one, not retrofitted. Sizes and
+spacing themselves: 16 §5.
 
-| Token | Starting value (T) | Use |
-|---|---|---|
-| `ink-900` | `#14161C` | Panel base, dialogue box |
-| `ink-700` | `#1E2129` | Raised panel, button normal |
-| `ink-500` | `#2A2E3A` | Button pressed/selected fill |
-| `gold-500` | `#C9A227` | Borders, ornaments, icons, name plates |
-| `gold-300` | `#E8C96A` | Highlights, focus ring, important numerals |
-| `parchment` | `#F2EAD8` | Body text on ink |
-| `danger` | reserved red, shape+icon paired | Telegraphs, low HP, self-damage warning |
-| `success` | reserved, icon paired | Quest complete, sanctuary attuned |
+### 6.2 Text & readability (role judgement)
+Dialogue is *read*, not skipped: narrow box, short lines, one
+idea per box — the line budget handed to Writers is enforced by
+spec here and by craft there. Display face for titles/name
+plates only, readable face for body, non-stylised alternative if
+legibility suffers. Fonts are licence-clean for commercial
+shipping, provenance recorded before use. Text is never baked
+into panel/icon art (text scaling breaks it). Floors, scale, and
+line measures: 16 §6 + §9.
 
-Rules:
-- **Body text is parchment on ink, never gold on ink** for paragraphs
-  (gold is for accents/headings). Contrast: **≥4.5:1** normal text,
-  **≥3:1** large text and meaningful icons/borders (WCAG AA, S).
-  Measure the actual token pairs with a contrast tool and record the
-  ratios in the design-system doc — do not eyeball.
-- Gold ornament density is a budget: filigree on panel corners and
-  name plates; plain edges where thumbs and text live. Ornament that
-  competes with telegraphs or HP is cut.
-- Meaning never by colour alone: rarity, element, danger, and
-  locked/available all pair colour with icon, shape, pattern, or label
-  (S). Colourblind check (deuteranopia/protanopia/tritanopia) on HP,
-  enemy markers, and form icons.
-- Panels semi-opaque or solid enough that text passes contrast over
-  the brightest and darkest world areas — test over snow-bright and
-  cave-dark captures, not over a neutral backdrop. Body text always
-  gets a solid/adjustable plate behind it (S).
-- Same component, same look everywhere: one button family, one slot
-  family, one tab family. Every banner/flag/icon looking different
-  was already called out as a studio mistake not to repeat (L, art
-  consistency rule applies to UI equally).
+### 6.3 White/gold system (role judgement)
+Parchment-on-ink body text; gold is trim/accent, never paragraph
+text. Ornament density is a budget — filigree on corners and
+name plates, plain edges where thumbs and text live; ornament
+competing with telegraphs or HP is cut. Meaning is never carried
+by colour alone (rarity, danger, locked/available pair colour
+with icon, shape, pattern, or label), colourblind-checked.
+Panels carry their own contrast over the brightest and darkest
+world areas, proven on captures, not a neutral backdrop. One
+component family everywhere — every banner/icon looking
+different is a studio mistake not to repeat. Token values and
+contrast ratios: 16 §3 + §10; role 09 signs the measured
+contrast record (Accessibility ownership, below).
 
-### 6.4 HUD layout (landscape, starting pattern S/T)
-```
-┌──────────────────────────────────────────────────────┐
-│ [HP + form portrait]        [Boss bar, if any]  [⚙ ⏸]│
-│ [Objective tracker]                       [Minimap?] │
-│                                                      │
-│                    WORLD (clear)                     │
-│        [Interact prompt, contextual, near Elyra]     │
-│ [Joystick zone]              [Skills arc] [Attack]   │
-│                              [Dash]   [Ultimate]     │
-└──────────────────────────────────────────────────────┘
-```
-- Top corners: orientation/status. Bottom corners: thumbs. Centre:
-  world. Boss HP top-centre, only during boss encounters (S).
-- HP bottom-left or top-left — pick one, never move it between
-  sessions (muscle memory, S). Colour shift + pulse + icon below 30%
-  (T), not colour alone.
-- Skill cluster bottom-right arc: 3 skills + form-switch + dash +
-  ultimate, sized by frequency/consequence: attack largest, ultimate
-  distinct shape/ring and separated so a panic tap can't fire it —
-  ultimate **self-damage** (L) makes accidental activation a design
-  fault, and its button must show the self-cost affordance
-  (e.g. HP-cost pip) before activation, per Combat's final rule.
-- Cooldowns: radial sweep + numeric seconds under ~3 s (T) + dimmed
-  icon + "ready" flash/sound. A grey icon alone reads as "broken".
-- Toasts/banners: one queue, max ~3 visible, duplicates merged,
-  never over Elyra or the boss bar (S). Quest-complete, level-up,
-  and sanctuary cards are banners; loot spam is not.
-- Damage numbers: policy decision with Combat (on/off, player vs
-  enemy, crit treatment), tabular figures, capped count, toggle in
-  settings. Numbers must never hide telegraph fills.
-- Minimap vs compass vs none: open decision (T) — open-world (L)
-  argues for a map screen + optional objective marker (L toggle);
-  a permanent minimap costs centre-screen clarity and performance.
-  Decide by playtest, record the decision, don't ship both half-done.
+### 6.4 HUD layout (role judgement)
+Top corners orient, bottom corners are thumbs, centre is the
+world. HP never moves between sessions (muscle memory); low HP
+is never colour alone. **Ch1 cluster = attack + Dawnbrand (S1)
++ dash only** — no form-switch, S2/S3, or ultimate buttons
+(49/70); full-kit elements appear only at their unlock chapters,
+and the ultimate, when it exists, is separated so a panic tap
+can't fire it and shows its self-cost before activation.
+Cooldowns read as sweep + time + ready cue; a grey icon alone
+reads as "broken". Toasts never cover Elyra or the boss bar.
+Damage-number policy is joint with Combat and never hides
+telegraph fills. **No live minimap in Ch1** (46 owns this); do
+not design a Ch1 minimap HUD slot. Homes, tiers, and caps:
+16 §4.
 
-### 6.5 Dialogue UI (text-only, L)
-- Bottom-anchored narrow panel, ink plate, gold name plate,
-  portrait frame left (consistent crop across aspect ratios),
-  continue indicator that pulses only when the line is complete.
-- Typewriter reveal ~30–60 chars/s (S), punctuation pauses, driven by
-  elapsed time not per-frame; **first tap completes the line, second
-  tap advances** — one press must never do both (input-buffer the
-  transition). Instant-text option + speed slider + reduced-motion
-  respect (S).
-- Nothing auto-advances on a timer by default; optional auto mode is
-  a setting, off by default (S).
-- Choices: large touch targets, generous vertical spacing, scrollable
-  bounded list if long, focused option kept visible; unavailable
-  choices hidden vs shown-disabled-with-reason is a Writers+UI joint
-  policy, applied consistently (S).
-- Conversation log/history always available; skip (hold-to-skip with
-  progress ring) for repeat scenes, never a single accidental tap.
-- Line budget handed to Writers: ~2–3 short lines per box, one idea
-  per box; walls of text train skipping (S). UI enforces by spec,
-  Writers enforce by craft.
-- Dialogue pauses or safely suspends combat input; skill buttons
-  hidden/disabled during dialogue so taps advance text, not attacks.
+### 6.5 Dialogue UI (role judgement)
+Text-only (L): bottom panel, name plate, consistent portrait
+frame (detailed 2D, PB-D10), continue indicator only when the
+line is complete. First tap completes the line, second tap
+advances — one press never does both. Nothing auto-advances by
+default. Choices look like choices; unavailable-choice policy
+is joint with Writers and applied consistently. Log/history
+always available; skip is deliberate, never a single accidental
+tap. Dialogue suspends combat input so taps advance text, not
+attacks. Measures and timings: 16 §6.
 
-### 6.6 Menus, journal, map, progression
-- One primary action per screen, obvious in 3 seconds; home/title
-  makes "continue / new journey" unmissable.
-- Quest journal: active/finished tabs, objective checklist with
-  progress, track-on-HUD toggle, rewards shown, marker-toggle
-  respected (L). Objective text template: verb + target + place.
-- Map: regions, sanctuary icons (attuned vs discovered vs unknown —
-  shape+label, not colour alone), fast-travel only sanctuary→
-  sanctuary (L), confirm before travel, player position + facing.
-- Progression: level + crystal progression (L) presented as
-  form/skill unlocks and crystal nodes — **not** a gear paper-doll.
-  Locked nodes show requirement; respec/reset policy stated on screen
-  if it exists.
-- Inventory: consumables + key items + materials (T taxonomy with
-  Game Design); stack counts, sort/filter, tap-for-detail bottom
-  sheet (hover tooltips don't exist on touch, S), compare view only
-  if a real comparison exists.
-- Settings: audio sliders (Master/Music/SFX/UI — contract with
-  Audio), text size, dialogue speed, control size/opacity/mirror,
-  damage numbers, marker toggle, reduced motion/flash, quality/FPS
-  options with Performance. Settings apply live where safe; Cancel
-  discards where not — and the screen says which.
-- Save/load: slots with chapter/place/time/level, overwrite confirm,
-  corrupted/empty slot states designed, autosave indicator that
-  never blocks input.
+### 6.6 Menus, journal, map, progression (role judgement)
+One primary action per screen, obvious at a glance; continue /
+new journey unmissable on title. Journal objective template:
+verb + target + place. Map markers differ by shape + label, not
+colour alone; sanctuary fast-travel exists only once a network
+exists — Ch1 has exactly 1 sanctuary, so no Ch1 travel action
+(95/46). Progression reads as form/skill unlocks and crystal
+nodes, never a gear paper-doll; locked nodes show their
+requirement. Inventory is tap-to-select/tap-to-use (hover does
+not exist on touch). Settings apply live where safe and say so
+where they don't. Save slots name chapter/place/time/level;
+overwrite and delete confirm with the slot named. Layouts and
+depth limits: 16 §7.
 
-### 6.7 Motion & feedback
-- UI motion is information: panel slide = hierarchy, banner = event,
-  button scale = press registered. Decorative motion that delays
-  input is cut. Reduced-motion setting disables slides/pulses/bobbing.
-- Nothing flashes >3 times/second (S, photosensitivity floor).
-- Loading screens: progress that reflects real work or an honest
-  indeterminate state + a lore tip; never a fake percentage that
-  stalls at 90%.
+### 6.7 Motion & feedback (role judgement)
+UI motion is information: panel slide = hierarchy, banner =
+event, button scale = press registered. Decorative motion that
+delays input is cut; reduced-motion replaces slides/pulses.
+Loading progress reflects real work or is honestly
+indeterminate with a lore tip — never a fake percentage.
+Durations and flash limits: 16 §3.3 + §10.
 
 ---
 
@@ -425,16 +375,16 @@ Rules:
 - [ ] Benchmarks (≥3) noted; what was borrowed/refused recorded
 
 **Touch & layout**
-- [ ] Targets ≥48 dp (primary 56–64), gaps ≥8 dp, opposite actions separated
+- [ ] Targets/gaps meet 16 §5 numbers (owner — not restated here, §6), opposite actions separated
 - [ ] Thumb zones respected; centre clear; left-hand mirror works
 - [ ] Safe areas padded; notch/gesture-bar/rounded corners checked
-- [ ] Aspect ratios checked: 19.5:9, 16:9, 4:3; anchors/containers only
+- [ ] Aspect ratios checked per 16 §11 (Android phones); anchors/containers only
 
 **Text & accessibility**
-- [ ] Contrast measured and recorded (≥4.5:1 body, ≥3:1 large/icons)
+- [ ] Contrast measured and recorded against 16 §10 ratios (owner)
 - [ ] Body text parchment-on-ink (or measured equivalent), not gold paragraphs
-- [ ] Large-text (200%) pass: no clipping, no overlap, targets still ≥48 dp
-- [ ] Longest strings +30% expansion pass; tabular numerals; no layout jitter
+- [ ] Large-text pass per 16 §10: no clipping, no overlap, targets still meet 16 §5
+- [ ] Longest-string expansion pass per 16 §9/§10; tabular numerals; no layout jitter
 - [ ] Meaning never colour/sound/haptic alone; colourblind simulation checked
 - [ ] Reduced motion/flash respected; touch focus visible
 
@@ -442,7 +392,7 @@ Rules:
 - [ ] Built from project Theme/components; no one-off colours/fonts
 - [ ] Nine-patch margins documented; nearest/integer scaling for pixel UI (if 2D pixel reading)
 - [ ] Event-driven updates; no per-frame panel rebuilds; UI atlas/draw budget noted
-- [ ] Screen-stack behaviour: Back/Escape/pop correct; pause state correct
+- [ ] Screen-stack behaviour: Android Back/pop correct; pause state correct
 - [ ] String keys for all labels; no baked text in art
 
 **Proof**
@@ -459,7 +409,7 @@ Rules:
 | Direction | Partner | What crosses the boundary | Form |
 |---|---|---|---|
 | In | Game Design / Combat | Feature spec, data fields + ranges, cooldown/ultimate rules, telegraph language | Ticket + data contract; UI returns feasibility + screen cost |
-| In | Writers | Dialogue nodes (speaker, line, choices, conditions), journal/objective text, tutorial copy | Structured data with stable IDs + localisation keys, never raw strings pasted into scenes (S) |
+| In | Writers | Dialogue nodes (speaker, line, choices, conditions), journal/objective text, tutorial copy | Structured data with stable IDs, never raw strings pasted into scenes (S) |
 | In | Art | Icons, portraits, panel ornaments, motif (Icon B) | Transparent PNG + slice margins + style-family reference; UI returns grid/size/state requirements *before* production |
 | In | Level/World | Region names, sanctuary list, marker taxonomy, map art | Marker spec table; UI returns map-screen requirements |
 | In | Engineering | Save/settings schema, input actions, performance budget | Schema doc; UI returns event list UI needs to observe |
@@ -482,14 +432,14 @@ gate cannot waive an earlier failure, it can only re-run it.
 
 | Gate | Question | Evidence required | Who signs |
 |---|---|---|---|
-| **G0 Concept** | Is this screen needed, and is the task statement right? | Task statement, tiering, benchmark notes | Coordinator / Game Design |
-| **G1 Wireframe** | Does hierarchy + thumb geometry work in greyscale? | Wireframes at 2+ aspect ratios, thumb/safe-area overlays | Independent reviewer |
-| **G2 In-engine** | Does the real build match spec in all states? | Real-renderer captures (all states), Theme/component audit, string-key audit | Independent QC |
-| **G3 Accessibility** | Contrast, targets, large text, colour-independence, reduced motion | Measured contrast table, target-size audit, 200% text captures, colourblind sim | Independent QC |
-| **G4 Device** | Does it survive a real phone (notch, sunlight, thumbs, interruptions)? | Named device (POCO X6 Pro 5G is current test target, L), mis-tap notes, FPS note with Performance | QA / device holder; NOT RUN if not run — never implied |
-| **G5 Playtest** | Can a cold player complete the task unaided? | Task-test notes, time/errors, verbatim confusion points | Playtest lead (not the maker) |
+| **role09 G0 Concept** | Is this screen needed, and is the task statement right? | Task statement, tiering, benchmark notes | Coordinator / Game Design |
+| **role09 G1 Wireframe** | Does hierarchy + thumb geometry work in greyscale? | Wireframes at 2+ aspect ratios, thumb/safe-area overlays | Independent reviewer |
+| **role09 G2 In-engine** | Does the real build match spec in all states? | Real-renderer captures (all states), Theme/component audit, string-key audit | Independent QC |
+| **role09 G3 Accessibility** | Contrast, targets, large text, colour-independence, reduced motion | Measured contrast table, target-size audit, 200% text captures, colourblind sim | Independent QC |
+| **role09 G4 Device** | Does it survive a real phone (notch, sunlight, thumbs, interruptions)? | Named device (POCO X6 Pro 5G is current test target, L), mis-tap notes, FPS note with Performance | QA / device holder; NOT RUN if not run — never implied |
+| **role09 G5 Playtest** | Can a cold player complete the task unaided? | Task-test notes, time/errors, verbatim confusion points | Playtest lead (not the maker) |
 | **Identity** | Does it look like Eclipsia (white/gold, Elyra, title)? | Capture set | Neonyne verdict wins (L); art-QC exemption does not remove identity gate |
-| **Release** | Strings frozen, settings persist, save slots safe, no placeholder UI left | Checklist §7 complete, placeholder sweep | Coordinator; publish needs explicit Neonyne go (L) |
+| **Release (DEFERRED)** | Strings frozen, settings persist, save slots safe, no placeholder UI left | Checklist §7 complete, placeholder sweep | Coordinator; publish needs explicit Neonyne go (L) |
 
 Fail handling: FAIL returns to the owning step with the evidence
 attached; NOT RUN is reported as NOT RUN in the digest — internal
@@ -517,7 +467,7 @@ checks are never presented as Chapter readiness (L).
    the same tap; confirm that also closes the panel beneath.
 9. **Disabled without reason** — grey button, no explanation, no path
    to enable.
-10. **Baked text in art** — unlocalisable, unscalable, blurry at
+10. **Baked text in art** — unscalable, blurry at
     large-text settings.
 11. **Per-screen one-off styling** — five button families, three golds;
     the "every banner looks different" mistake in UI form (L).
@@ -539,22 +489,18 @@ checks are never presented as Chapter readiness (L).
 
 ## 11. Eclipsia specifics
 
-### 11.1 Engine/renderer note (flagged discrepancy)
-This role brief says "mobile 3D iso action RPG". The canonical master
-directive on disk (adopted 2026-12-27) says Blazium 0.9.149/GDScript,
-**2D** isometric pixel art, Android mobile-only (no desktop). UI/UX work above is
-identical under either; the deltas if/when 3D iso is confirmed:
-- Pixel-UI rules (nearest filter, integer scaling, nine-patch pixel
-  panels) relax to vector/high-res panels with the same tokens.
-- In-world/spatial UI (nameplates, interact prompts projected from 3D)
-  needs depth/occlusion rules; in 2D iso the equivalent is Y-sort/
-  layer rules. Either way: prompts never cover telegraph fills.
-- Coordinator to confirm which reading governs before asset
-  production; do not produce both sets. (Flagged for parent digest.)
+### 11.1 Engine/renderer note (resolved — HD-2D)
+No discrepancy remains: **HD-2D** (PB-D1) — detailed 2D cast
+256×384 in a 3D isometric town, Blazium 0.9.149/GDScript,
+gl_compatibility (PB-D6), Android mobile-only (PB-D12). The old
+pure-2D vs pure-3D readings are superseded; do not re-ask or
+produce both sets. In-world prompts follow 01/43 occlusion rules
+and never cover RED telegraph fills (PB-D5).
 
 ### 11.2 Combat-facing UI (canon L)
 - Three forms — Dual Blades / Sword / Scythe — each 3 skills +
-  ultimate; form-switch affordance must read as *shards re-assembling*,
+  ultimate at full kit (**Ch1 UI: Dual + Dawnbrand only**, §6.4);
+  form-switch affordance must read as *shards re-assembling*,
   not weapon-swap of solid weapons (canon §32 shard law): form icons
   show shard configurations, and the switch animation/UI flash echoes
   assembly. Freeze-frame countable-shards test applies to world art;
@@ -565,16 +511,18 @@ identical under either; the deltas if/when 3D iso is confirmed:
 - Unlock beats Dawnbrand (Ch1) / Cinder Halo (Ch2) / Umbral Lance
   (Ch4) / Eclipse Requiem (Ch8) (L) each get a presentation card —
   same template, escalating ornament, skippable after first view.
-- ≤6 enemies / ≤3 telegraphs / 0.45 s telegraph floor (L) bounds HUD
+- ≤6 enemies / attack-token pool 1 Ch1 / 2 / 3 late (≤3 telegraphs
+  ceiling) / 0.45 s telegraph floor (L) bounds HUD
   load: boss bar + objective + HP is the worst case; design for that,
   not for empty-field screenshots.
-- Input buffer 200 ms (L): button press feedback must be instant even
+- Input buffer (PB-D8, L): button press feedback must be instant even
   when the action queues — perceived responsiveness is UI's half of
   game feel.
 
 ### 11.3 World/story-facing UI (canon L)
 - Open world, ordered main-quest chain, diegetic/soft gating,
-  sanctuary-to-sanctuary fast travel, optional quest-marker toggle:
+  sanctuary-to-sanctuary fast travel (later network; none in Ch1),
+  optional quest-marker toggle:
   journal + map + tracker must all honour the toggle; with markers
   off, objective text must still be sufficient to navigate
   (place names, region, direction hints from Writers/Level).
@@ -588,8 +536,10 @@ identical under either; the deltas if/when 3D iso is confirmed:
   shapes stay constant — culture shows in map art/ornament motif,
   not in five different button families.
 - Elyra presentation: portrait/name plate consistent with approved
-  C hood-off identity (short white bob, red eyes/gems, gold halo/ear
-  units, black cloak, purple scarf/lining only, no blue outfit, L).
+  C hood-off identity (short white bob, red eyes/gems, gold halo (no ear units),
+  black cloak, purple scarf + inside lining (<15%), blue spine core
+  back-only (no chest core in portrait) — blue/navy allowed, PB-D4 — and **black cloth gloves
+  with gold trim kept**, PB-D3; portrait spec owner 67/121, L).
   Purple is Elyra's accent; UI purple is reserved for her-related
   elements so it keeps meaning.
 
@@ -603,19 +553,21 @@ identical under either; the deltas if/when 3D iso is confirmed:
 ### 11.5 Chapter 1 priority order (T, within L priorities)
 Foundation > Core gameplay > World > Chapter 1 > Polish (L). UI order:
 1. Theme/tokens/components + screen stack + settings persistence.
-2. HUD (HP/form/skills/dash/ultimate/objective) + touch cluster.
+2. HUD (HP/Dual + Dawnbrand/dash/objective; no ultimate/form-switch
+   in Ch1) + touch cluster.
 3. Dialogue box + choices + log.
 4. Pause/title/save slots/death-to-sanctuary.
-5. Journal + map/sanctuary travel.
+5. Journal + map (no Ch1 sanctuary-travel action, §6.6).
 6. Progression (crystal) + inventory (consumables/key items).
 7. Codex, chapter cards, polish motion.
 Gate 1A / Chapter 1 readiness claims follow studio contract —
 UI internal pass ≠ chapter ready (L).
 
-### 11.6 Tools (PIL/Pillow INSTALLED; Inkscape/LibreSprite/Pixelorama/Krita NOT INSTALLED, L)
+### 11.6 Tools (status truth: BOUNDARIES Tool Status — not restated here)
 Blazium editor (headless CLI + Autowork is the proven route; MCP/
-network editor services off without security review + explicit go),
-PIL/Pillow is INSTALLED (system python3, PIL 10.2.0 — raster/mock checks); Inkscape/LibreSprite/Pixelorama/Krita are NOT INSTALLED locally — candidate tools only, install via 22 policy (tool status: BOUNDARIES). Free tools/assets only
+network editor services off without security review + explicit go).
+Use only tools BOUNDARIES lists INSTALLED; NOT-INSTALLED tools are
+candidates via 22 install policy only. Free tools/assets only
 unless Neonyne approves an exception (L). No signup/spend for this
 role's research or production without explicit go.
 
@@ -627,13 +579,13 @@ role's research or production without explicit go.
 Accessibility is IN scope for Eclipsia and role 09 is its accountable
 owner (not deferred polish, not another role's afterthought). Role 09
 owns: contrast (measured, white/gold on ink), text scaling, touch
-target sizes, colour-independent meaning (white/purple/red RED
-telegraphs also differ by shape/fill/audio cue — colour alone never
+target sizes, colour-independent meaning (RED telegraphs, never purple fill —
+PB-D5 — also differ by shape/fill/audio cue; colour alone never
 carries danger), reduced motion/flash, remappable/scalable touch
 controls, and subtitle-equivalent cues for audio information (with
 role 10). Roles 04 (telegraphs), 02 (readability criteria), 10 (audio
 cues) and 18 (numbers) supply inputs; 09 signs the accessibility
-checklist per screen and the G3 gate. A screen is not done until its
+checklist per screen and the role09 G3 gate. A screen is not done until its
 accessibility pass is recorded PASS/FAIL/NOT RUN with evidence.
 
 
@@ -671,7 +623,7 @@ locking.
 - Blazium Control node reference:
   https://docs.blazium.app/classes/class_control.html
 - Dialogue system design: data/runner/view split, typewriter, choices,
-  localisation keys, expansion room:
+  string keys, expansion room:
   https://gameportalscript.com/blog/html5-2d-dialogue-system
   and https://devforgeunity.com/unity-dialogue-system-tutorial/
 - Dialogue box readability: narrow box, short lines, 30–60 cps,

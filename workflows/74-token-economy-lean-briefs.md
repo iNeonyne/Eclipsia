@@ -1,10 +1,37 @@
 # 74 — Token Economy & Lean Briefs (agent cost without quality loss)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: token/context cost of agent work — brief size, context inheritance, step/tool-output budgets, fan-out cost decision, cost-per-accepted-work measurement. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: token/context cost of agent work — brief size, context inheritance, step/tool-output budgets, fan-out cost decision, cost-per-accepted-work measurement. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **74 resolution:** Accessibility IN SCOPE — never list it as excluded in briefs; lean briefs still carry lock line + gate owner.
+
+## 0.1 HARD RULE — 10M-token reserve: stop everything, upload everything (Neonyne, 2026-12-28)
+
+**When 10M tokens are left, stop everything and upload everything to
+GitHub then.** This overrides continuous improvement loops, max
+parallelism, and any in-flight ticket plan; it is not a PB-D lock
+(BOUNDARIES carries only a pointer here).
+
+- **Check usage regularly:** coordinator checks remaining tokens at
+  every cycle/digest boundary and before any wide fan-out, and reports
+  the remaining figure in the digest. Never plan work that spends into
+  the 10M reserve — the reserve exists to pay for the stop, the
+  commit/push, and the final handoff itself.
+- **At the threshold (≤10M left):** stop all loops (studio cycles,
+  Playbook review/fix, tool search/install), spawn nothing new, and
+  let in-flight workers finish only what is needed to leave files in a
+  committable state — no new scope, no "one more pass".
+- **Then commit and push all to GitHub** (no force-push; redacted
+  gitleaks before push, per standing mirror rules), and report what
+  was pushed (commit hash, branch) in the final digest.
+- **Asset-scope conflict — confirm at threshold:** the standing rule
+  is *do not include/push 2D or 3D assets without Neonyne's approval*,
+  which conflicts with a literal reading of "upload **everything**".
+  At the threshold, confirm asset scope with Neonyne before including
+  any 2D/3D assets in the upload; the non-asset commit/push proceeds
+  regardless, and unapproved assets are held locally and named in the
+  final digest, never silently pushed or silently dropped.
 
 ## 0. Verdict in one page
 
@@ -100,11 +127,22 @@ DONE WHEN <verifiable: command + expected result / capture / counts>
 BUDGET agents ≤N · tool steps ≤N · render passes ≤N · return ≤N words
 STOP <blocked triggers: report NEEDS_CONTEXT/BLOCKED, don't guess>
 RETURN verdict + files + evidence paths + PASS/FAIL/NOT RUN + next step
+HANDOFF studio/handoffs/<task-id>.md (detail there, not in brief/return)
 ```
 
 39 §7 owns the full brief contract; this is its lean form. If a brief
 needs more than ~300 words, the missing piece usually belongs in a
 file the worker can slice-read, not in the brief.
+
+**Handoff-file pointer (mr-mak adoption, 2026-12-28):** the brief's
+only handoff content is the `HANDOFF studio/handoffs/<task-id>.md`
+line above (39 §7.1). Worker writes/updates that file; coordinator/QC
+slice-read it. Never paste the handoff, a prior report, or transcript
+into a brief or return — that re-spends the tokens the file saved.
+Portable-skills extraction likewise points to
+`129-studio-knowledge-handoffs-portable-skills.md`; briefs name the
+pointer, they do not re-teach the method. Gate: NOT RUN until a lean
+brief + `studio/handoffs/` file pair is measured under §10.
 
 ### 3.3 Worked example — house, lean version
 
@@ -237,6 +275,7 @@ with care).
   full redo — the most expensive outcome. Lean ≠ vague (39 §7).
 
 ## 10. Measurement & gates
+**Gates (2026-12-28): NOT RUN;** owner = 74 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Record per ticket (ledger): agents, steps/tool calls, input/output
 tokens if exposed, wall-clock, verdict, rework. Review per cycle:
@@ -266,7 +305,7 @@ parallel output is spent tokens, not progress; research only to unblock
 a named ticket, prevent duplication, or on Neonyne's ask, ending in a
 change/no-change/ticket decision; report tokens per **accepted** ticket
 plus rework rounds and review-queue age (39 §19.4), never agent/model/
-page counts. 10M-token reserve unchanged. Gates VB1–VB5 NOT RUN. Lean briefs still
+page counts. 10M-token reserve hard rule (§0.1) unchanged. Gates VB1–VB5 NOT RUN. Lean briefs still
 carry touch map + playable-by (`studio/07-BEHAVIOUR-TOUCH-MAP.md`) —
 cutting them is false economy (rework/escapes, §9).
 

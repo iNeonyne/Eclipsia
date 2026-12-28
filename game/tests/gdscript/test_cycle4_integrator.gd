@@ -146,7 +146,7 @@ func test_save_streaming_soak() -> void:
 		assert_true(core.resident_ids().size()
 				<= ResourceStreaming.DEFAULT_MAX_RESIDENT)
 	# Save: 200 round-trips on a temp path, flags/deltas intact.
-	var path := "user://cycle4_soak.json"
+	var path := "user://cycle4_soak_%d.json" % OS.get_process_id()
 	var state := SaveGame.default_state()
 	state["chapter"] = 7
 	(state["quest_flags"] as Dictionary)["flag_ch7_morvain_killed"] = true

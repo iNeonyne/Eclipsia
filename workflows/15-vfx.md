@@ -1,8 +1,10 @@
 # 15 — VFX Workflow (Particles, Shaders, Trails, Telegraphs, Weather)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 15 — VFX construction + telegraph presentation. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 15 — VFX construction + telegraph presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
 
 ## Purpose
 
@@ -24,22 +26,22 @@ The core idea, in plain words: **VFX in Eclipsia is information first, decoratio
 
 | Tool | Role | Notes |
 |---|---|---|
-| Blazium 0.9.149 editor, **`gl_compatibility` renderer LOCKED** | Authoring + real-renderer capture | Android target. No GPU particles/trails/attractors, no Decals, no Forward+/Mobile-only features. Never author an effect that only works on another renderer. |
-| `GPUParticles3D` | **BANNED on locked gl_compatibility** (silently absent) | Do not author; convert any legacy effect to CPUParticles3D + mesh trails. |
-| `CPUParticles3D` | **Default particle system** | CPU-simulated, works on gl_compatibility; keep counts low, overdraw is the real cost. See §4. |
+| Blazium 0.9.149 editor, **`gl_compatibility` renderer LOCKED** | Authoring + real-renderer capture | Android target. GPUParticles3D runs minus trails/sub-emitters/SDF/`emit_particle()`; Decals run ≤8/surface, rationed; no Forward+/Mobile-only features (24/28). Never author an effect that only works on another renderer. |
+| `GPUParticles3D` | **Runs in Compatibility** (transform feedback) minus trails/sub-emitters/SDF colliders/`emit_particle()` (24/28) | Allowed for larger counts after per-effect device proof; never depend on the four missing features; mesh ribbons for trails. |
+| `CPUParticles3D` | **Default particle system** (small deterministic counts) | CPU-simulated; keep counts low, overdraw is the real cost. See §4. |
 | `.gdshader` (spatial / particles / sky / fog types) | Dissolve, fresnel rim, telegraph fill, corruption creep, water/wetness, hit flash | Godot shading language is GLSL-like; `spatial` shaders fill material outputs (`ALBEDO`, `EMISSION`, `ROUGHNESS`…) and the renderer does lighting `[Sourced]`. |
-| `StandardMaterial3D` | First choice before a custom shader | Billboard mode, `use_particle_trails`, emission, alpha scissor, shading mode unshaded/per-vertex. Reach for a shader only when the standard material cannot say it. |
-| Mesh effects (`MeshInstance3D`, `ImmediateMesh`, `RibbonTrailMesh`, `TubeTrailMesh`) | Slash arcs, rings, domes, telegraph shapes, shard trails | Clean large shapes particles cannot make; a slash arc is tens of triangles `[Sourced pattern]`. |
-| Ground quad (flat mesh) | Ground scorch, corruption stains, cracks, sanctuary ring etching, RED telegraphs | `Decal` is unsupported on gl_compatibility; use pooled flat meshes raised 0.02–0.03 m. |
+| `StandardMaterial3D` | First choice before a custom shader | Billboard mode, emission, alpha scissor, shading mode unshaded/per-vertex. Reach for a shader only when the standard material cannot say it. |
+| Mesh effects (`MeshInstance3D`, `ImmediateMesh`, `RibbonTrailMesh`, `TubeTrailMesh`) | Slash arcs, rings, domes, telegraph shapes, trail ribbons (never the shards themselves — shards are separate 2D sprites, PB-D2) | Clean large shapes particles cannot make; a slash arc is tens of triangles `[Sourced pattern]`. |
+| Ground quad (flat mesh) | Ground scorch, corruption stains, cracks, sanctuary ring etching, RED telegraphs | `Decal` runs in Compatibility (≤8/surface, 24/28) but flat quads are preferred here for exact edge/cost; pooled, raised 0.02–0.03 m. |
 | `WorldEnvironment` / `Environment` | Glow (bloom), fog, tonemap, ambient | One environment resource per area/time-of-day state; animate its properties, do not stack environments. |
-| Blender (free) | Effect meshes: arcs, rings, cones, crystal shards, spikes | Low-poly, pivot at effect origin, UV.x along the sweep so shaders can wipe along it. |
+| Blender (free) | Effect meshes: arcs, rings, cones, spikes (not crystal shards — 12 separate 2D sprites, PB-D2) | Low-poly, pivot at effect origin, UV.x along the sweep so shaders can wipe along it. |
 | Debug Draw = Overdraw + Debugger Monitors | Overdraw and frame-time proof | Overdraw view shows stacked transparent pixels getting brighter `[Sourced]`; Monitors show frame time while testing `[Sourced]`. |
 | Real Android device + release build | Final verdict | Editor FPS is not phone FPS (08). POCO X6 Pro is the current test phone, **not** the minimum spec. |
 
 **Renderer traps to memorise `[Sourced]`:**
 
-1. **Locked `gl_compatibility`: particle trails, attractors, SDF/heightfield collision and GPUParticles do not work** — silently. Author CPUParticles3D + mesh/ribbon trails only.
-2. **No Decals** on gl_compatibility: ground residue/telegraphs are pooled flat quads.
+1. **Locked `gl_compatibility`: GPUParticles3D runs (transform feedback) minus particle trails, sub-emitters, SDF colliders and `emit_particle()`** (24/28). CPUParticles3D default for small counts; mesh/ribbon trails; pooled secondary emitters; scripted convergence.
+2. **Decals run** (≤8/surface) but are rationed (≤4/ground mesh, 24): ground residue/telegraphs default to pooled flat quads for exact edge/cost; identity marks never Decal-only.
 3. Assert the live renderer at startup (`RenderingServer.get_current_rendering_method()` == `gl_compatibility`); a different value is a build bug, not a fallback branch.
 
 ---
@@ -65,7 +67,7 @@ The strongest lesson from reference games is palette discipline: gameplay colour
 |---|---|---|
 | Elyra / her shards / player-caused good | **White core, pale gold edge** | White crystal is Elyra/sanctuary only `[Canon]`. Her trails and impacts read white-gold even inside corruption. |
 | Sanctuary, safety, heal, respawn, fast travel | **White + gold, warm** | Vertical light, slow rising motes, ring on ground. Never purple, never red. Player must feel "safe here" from colour alone. |
-| Corruption, enemy danger, corrupted gods | **Purple** (deep violet body, magenta-violet edge) | Purple is never a friendly colour, never a loot/rarity colour, never town decoration. If it glows purple, it can hurt you or the world. |
+| Corruption, corrupted gods (identity, not the danger cue) | **Purple** (deep violet body, magenta-violet edge) | Purple is never a friendly colour, never a loot/rarity colour, never town decoration. Purple marks corruption identity only (plus Elyra's matte scarf/lining, PB-D5) — enemy danger/telegraphs are **RED** (next row, PB-D5), never a purple fill: if it glows purple it is corrupted; if it is about to hurt you, its telegraph is RED. |
 | Enemy telegraph (about to hurt) | **RED fill + bright edge + shape** (see §3) | Fill shows exact area; edge shows boundary; a second channel (sound/pose/icon) always accompanies colour `[canon/07]`. |
 | Fire / burn (Cinder Halo family) | Orange-amber, small amounts | Only where fire is literally meant. Do not let orange become a second "danger" colour competing with RED telegraphs. |
 | Environment ambience (dust, leaves, mist) | Desaturated, low value, region palette | Ambient particles must stay dimmer and less saturated than any combat effect in the same frame. |
@@ -94,7 +96,7 @@ A single hit is roughly a 250 ms budget; layering in time is what makes it read 
 | t = 80–200 ms | Screen response: small decaying shake biased along hit direction; vignette pulse only for heavy hits | Shake amplitude/frequency in §7.3 |
 | t = 150–250 ms | Sound tail + settle: embers fade, ground-quad residue remains, health bar ghost drains | Anything peaking after ~150 ms reads as a separate event `[Sourced pattern]` |
 
-Hit-stop `[Sourced pattern]`: freeze attacker+target briefly — light ~35–50 ms, medium ~60–75 ms, heavy ~90–130 ms, never beyond ~150 ms (reads as a frame drop). Never on damage-over-time ticks or on anything the player must react to *during* the freeze. Implement with a time-scale manager that stacks safely (multiple simultaneous hits must not fight over `Engine.time_scale`) and always restores, even if the attacker dies mid-freeze.
+Hit-stop durations are **25 §5's tiers (owner; summary only)**: light 25–40 ms, medium 45–65, heavy 70–100, kill/stagger 100–140, ultimate/phase 140–180 rare, cumulative ≤120 ms per rolling 500 ms, never >~180 ms. Freeze attacker+target briefly per that table. Never on damage-over-time ticks or on anything the player must react to *during* the freeze. Implement with a time-scale manager that stacks safely (multiple simultaneous hits must not fight over `Engine.time_scale`) and always restores, even if the attacker dies mid-freeze.
 
 ---
 
@@ -130,9 +132,9 @@ Elyra's own area skills get a *different* language so they are never confused wi
 | Slash arc, ring, dome, pillar, cone | **Animated mesh + shader** (scale/UV wipe + fade) | Exact shape, 1 draw call, no simulation. Particles cannot make large clean shapes `[Sourced pattern]`. |
 | Telegraph area | **Flat mesh + telegraph shader** (§2.1) | Exact edge, progress fill, 1 draw call per marker, pooled. |
 | Sparks, embers, dust, debris, rain, motes | **CPUParticles3D** | Many small short-lived things moving independently. |
-| Shard trail behind a moving crystal | **Ribbon trail** (particle trail or custom ribbon, §6) | Continuous streak; a dotted particle line reads as separate objects. |
+| Shard trail behind a moving 2D crystal sprite | **Custom ribbon trail** (§6; particle trails unavailable in Compatibility) | Continuous streak; a dotted particle line reads as separate objects. |
 | Hit flash, dissolve death, corruption creep on a mesh | **Spatial shader** on the mesh itself | No extra geometry; uniform-driven (`flash_amount`, `dissolve_amount`). |
-| Ground stain, scorch, crack, etched ring | **Flat mesh** with radial-fade shader (no Decal on gl_compatibility) | Residue that persists cheaply after the burst. Cap count, fade oldest (§11–12). |
+| Ground stain, scorch, crack, etched ring | **Flat mesh** with radial-fade shader (Decal allowed rationed, quad preferred) | Residue that persists cheaply after the burst. Cap count, fade oldest (§11–12). |
 | Glow around crystal/lamp/shrine | **Emissive material + Environment glow**, plus a fake halo billboard (the default; post glow is optional and device-measured) | Real bloom is a post pass; a small additive halo quad is often enough on mobile and costs one draw. Never a light per shard. |
 | Light pop on explosion/ultimate | **One pooled OmniLight3D**, no shadows, short life | A brief light sells impact more than extra particles `[Sourced pattern]`; shadowed dynamic lights are rationed in 08. |
 | Screen flash / vignette pulse | **CanvasLayer ColorRect + shader**, or Environment adjustment tween | Heavy hits only, brief, photosensitivity-safe. |
@@ -142,25 +144,25 @@ Rule: **layer a few cheap effects instead of one heavy one** `[Sourced pattern]`
 
 ---
 
-## 4. Particle systems: CPUParticles3D only (gl_compatibility lock)
+## 4. Particle systems in Compatibility (GPUParticles3D runs, minus four features)
 
 Godot has two 3D particle nodes: `GPUParticles3D` (simulated on the GPU, can render very large counts on modern hardware, full feature set) and `CPUParticles3D` (simulated on the CPU, less flexible, but works on a wider range of hardware including older/mobile devices, and cannot render as many individual particles) `[Sourced]`.
 
 | | GPUParticles3D | CPUParticles3D |
 |---|---|---|
-| Simulation | GPU compute (Mobile/Forward+ renderers) | CPU, per-particle on main thread |
-| Features | Trails, sub-emitters, attractors, collision nodes, turbulence, custom particle shaders, multiple draw passes | Single draw pass; no trails/attractors/turbulence class features `[Sourced]` |
+| Simulation | GPU transform feedback in Compatibility (compute in Mobile/Forward+) | CPU, per-particle on main thread |
+| Features in Compatibility | **No trails, sub-emitters, SDF colliders, or `emit_particle()`** (24/28); custom particle shaders/draw passes per docs | Single draw pass; no trails/sub-emitters/SDF/`emit_particle()` either `[Sourced]` |
 | Count ceiling | Hundreds–thousands comfortably; fill-rate (overdraw) becomes the limit long before simulation does | A few dozen to a few hundred; thousands stall the frame `[Sourced pattern]` |
-| Compatibility renderer | May silently not appear `[Sourced, 08]` | Works — the safe fallback |
+| Compatibility renderer | **Runs** (transform feedback, 24/28); per-effect device proof owed | Works — small-count default |
 | Reading particle positions from script | Not available (state lives on GPU) | Possible |
-| **Eclipsia default** | **Never — banned on gl_compatibility** | **Yes — all combat/weather/ambient effects** |
+| **Eclipsia default** | Larger counts only, after device proof; never the four missing features | **Yes — default for combat/weather/ambient small counts** |
 
 Decision checklist per effect:
 
-- [ ] Renderer is locked gl_compatibility → CPUParticles3D, always. Scale by quality tier via `amount_ratio`/visible count (§11).
-- [ ] Trails/sub-emitters/attractors are unavailable: use mesh ribbons, pooled secondary emitters, scripted convergence.
+- [ ] Renderer is locked gl_compatibility → CPUParticles3D default; GPUParticles3D allowed for larger counts with device proof. Scale by quality tier via `amount_ratio`/visible count (§11).
+- [ ] Trails/sub-emitters/SDF/`emit_particle()` are unavailable in Compatibility: use mesh ribbons, pooled secondary emitters, scripted convergence, fake ground bounce.
 - [ ] CPU simulation cost is real: keep counts in the dozens–low hundreds per effect; overdraw usually costs more than simulation.
-- [ ] Any legacy GPUParticles effect converted to CPUParticles3D is a new effect and gets re-QC’d, not assumed equal.
+- [ ] Any effect moved between GPU/CPU particle backends is a new effect and gets re-QC’d, not assumed equal.
 
 ### 4.1 Anatomy of a well-built CPUParticles3D effect
 
@@ -170,7 +172,7 @@ VfxHitSparks (Node3D, pooled root, script: play(direction, colour_tier))
 │     amount, lifetime, one_shot, explosiveness, local_coords=false,
 │     visibility_aabb (tight, generated then hand-checked),
 │     emission/direction/gravity/curves set on the CPUParticles3D node (shared curve resources where possible)
-│     draw_pass_1 = QuadMesh (billboard material) or small shard mesh
+│     draw_pass_1 = QuadMesh (billboard material)
 └── Flash (MeshInstance3D, additive star/quad, shader fade)   [optional]
 └── LightPop (OmniLight3D, pooled, shadows off)               [optional, heavy only]
 ```
@@ -185,11 +187,11 @@ Key properties and habits:
 - **Gravity/damping:** sparks arc and fall; magic motes drift up with near-zero gravity; corruption wisps sink and crawl. One gravity value for every effect makes everything feel like the same material.
 - **`fixed_fps`** (e.g. 30) + interpolation can halve simulation updates for slow ambient systems `[Sourced pattern]`; keep combat bursts at full rate so timing stays crisp. Do not use low fixed-fps to fake slow motion — that is `speed_scale` / time-scale territory.
 - **`visibility_aabb`:** set/generate a tight box. Too small and the effect vanishes while particles are still on screen (whole emitter culls when the box leaves view `[Sourced]`); too big and off-screen effects never cull. Test by panning the camera so the effect sits at each screen edge.
-- **Draw pass mesh:** billboard quad for soft round things (glow, smoke, motes); small elongated quad or tiny crystal mesh for sparks/shards so direction reads. Trim transparent margins in textures — empty quad area still costs fill `[Sourced pattern]`.
+- **Draw pass mesh:** billboard quad for soft round things (glow, smoke, motes); small elongated quad for sparks so direction reads (shards themselves are separate 2D sprites, never particle draw-pass meshes). Trim transparent margins in textures — empty quad area still costs fill `[Sourced pattern]`.
 - **Material:** unshaded for fire/sparks/glow (no lighting cost, colour is exact), `cast_shadow = off` on every particle node, depth-write off for additive layers, depth-test on (sparks behind a wall must hide). Particle textures small (64–256 px `[Proposal]`), in a shared atlas where practical, mipmapped.
-- **Chains** (projectile → burst): pooled secondary CPUParticles emitters fired by script; no sub-emitters/attractors on gl_compatibility.
-- **Convergence** (shard assembly sparkle, sanctuary motes): scripted motion toward the target; no attractor nodes on gl_compatibility.
-- **Particle collision:** fake ground bounce with a gravity curve + fade; no SDF/heightfield collision on gl_compatibility.
+- **Chains** (projectile → burst): pooled secondary emitters fired by script; no sub-emitters/`emit_particle()` in Compatibility.
+- **Convergence** (shard assembly sparkle, sanctuary motes): scripted motion toward the target; do not depend on attractor/sub-emitter features in Compatibility.
+- **Particle collision:** fake ground bounce with a gravity curve + fade; no SDF colliders in Compatibility.
 - **Turbulence:** unavailable; fake swirl with scripted sine offsets on pooled sprites, High tier only.
 
 ---
@@ -207,10 +209,10 @@ Write shaders once, parameterise with uniforms, reuse everywhere. A new `.gdshad
 | `vfx_ring_pulse.gdshader` | spatial, additive | Shockwaves, sanctuary ring, dash ring | `radius_progress`, `thickness`, `color`, radial UV fade |
 | `vfx_hit_flash.gdshader` (or material overlay) | spatial | Enemy/Elyra flash on hit | `flash_amount`, `flash_color`; per-instance via instance uniforms / local-to-scene material |
 | `vfx_dissolve.gdshader` | spatial, cull disabled | Corrupted enemy death, summon-in, corruption cleanse | `dissolve_amount` 0→1, noise texture, `edge_color` (purple burn edge / gold cleanse edge) |
-| `vfx_crystal.gdshader` | spatial | Elyra's shards, sanctuary crystal | Fresnel rim emission (white-gold), slight emissive pulse, facet sparkle via normal/UV |
+| `vfx_crystal.gdshader` | canvas_item/sprite | Elyra's 12 separate 2D shard sprites, sanctuary crystal sprite | White-gold rim/glint via sprite UV/mask, slight emissive-look pulse (no 3D fresnel — shards are 2D, PB-D2) |
 | `vfx_corruption_surface.gdshader` | spatial | Corruption creep on ground/props/enemy skin | `corruption_amount`, noise threshold, purple emissive veins, pulsing |
 | `vfx_fresnel_shell.gdshader` | spatial, additive, depth-draw never | Shield bubbles, sanctuary dome, rift shell | Fresnel power, colour, scan/pulse |
-| `vfx_ground_quad_fade.gdshader` | spatial, unshaded | Scorch/stain/crack ground quads (no Decal on gl_compatibility) | Radial fade, `alpha`, noise breakup |
+| `vfx_ground_quad_fade.gdshader` | spatial, unshaded | Scorch/stain/crack ground quads (Decal rationed alternative) | Radial fade, `alpha`, noise breakup |
 | `vfx_water_wet.gdshader` | spatial | Puddles, wet stone in rain | Darkened albedo, low roughness, ripple rings from noise/time |
 | `vfx_fog_card.gdshader` | spatial, alpha, depth-draw never | Fog banks, light shafts, mist layers | Soft edge fade near/far camera, scrolling noise, colour by time of day |
 | `vfx_billboard_glow.gdshader` | spatial, additive, billboard | Lamp/shard/shrine halos | Colour, intensity, soft radial falloff |
@@ -239,7 +241,7 @@ Write shaders once, parameterise with uniforms, reuse everywhere. A new `.gdshad
 | Projectile / thrown shard flight | Ribbon trail + small glow billboard at head | Head must be the brightest point; trail tapers and fades, never brighter than the head. |
 | Corruption tendril / rift stream | Tube mesh with scrolling shader | Keep radial steps low (5–8 `[Proposal]`). |
 
-Custom ribbons are the only trail route on gl_compatibility (exact width/colour control) at per-frame CPU mesh cost — cap points, reuse arrays, no allocations per frame.
+Custom ribbons are the trail route in Compatibility (particle trails unavailable) (exact width/colour control) at per-frame CPU mesh cost — cap points, reuse arrays, no allocations per frame.
 
 ### 6.2 Trail rules
 
@@ -257,18 +259,18 @@ Custom ribbons are the only trail route on gl_compatibility (exact width/colour 
 
 - Burst: 10–18 particles light hit, 20–35 heavy/ultimate hit; lifetime 0.25–0.45 s; cone spread ~50–70° around hit direction; speed fast then damped; gravity light downward arc.
 - Draw: elongated streak quads aligned to velocity (direction reads), white core colour ramp → gold → transparent; size small (a few cm) — screen size matters more than count.
-- Plus: contact flash quad (additive star, 60–90 ms), enemy hit-flash shader, tiny ground dust puff only if hit is near ground, decal scorch only for heavy/fire hits (decals are rationed, §11).
+- Plus: contact flash quad (additive star, 60–90 ms), enemy hit-flash shader, tiny ground dust puff only if hit is near ground, ground-quad scorch only for heavy/fire hits (Decals rationed alternative, §11).
 - Crit / weak-point: same recipe, brighter core + ring pulse + slightly longer hit-stop; do not invent a new colour for crits (white-gold, louder).
 
 ### 7.2 Enemy hitting Elyra / corruption hits
 
-Purple directional spray + Elyra flash + brief screen-edge vignette (purple-dark, not full red wash) + stronger shake than Elyra-dealt hits. The player must instantly know *they* were hit vs *they hit something* — different colour, different screen response, different sound. I-frame/dash-through feedback: shards flare white, soft ring at feet, no damage vignette.
+Red directional spray + Elyra flash + brief red screen-edge vignette (not full red wash) + stronger shake than Elyra-dealt hits; purple spray/tint only where the hit is corruption-caused (§1.2). The player must instantly know *they* were hit vs *they hit something* — different colour, different screen response, different sound. I-frame/dash-through feedback: shards flare white, soft ring at feet, no damage vignette.
 
 ### 7.3 Shake and hit-stop guardrails
 
 - Shake: decaying, direction-biased along hit direction, not per-frame random jitter; medium hits a few pixels amplitude at phone resolution, heavy hits more; total 0.15–0.30 s `[Sourced pattern]`. In ortho iso, shake the camera rig pivot in screen-plane axes, tiny amounts — world-space shake that moves the ground under telegraphs hurts fairness, so keep amplitude small and never shake during a telegraph's final 0.15 s on lethal attacks `[Proposal]`.
 - Hit-stop per §1.4. Settings: shake intensity slider + reduced-flash option `[Proposal]` (accessibility and motion comfort).
-- Deaths: corrupted enemy = purple dissolve with emissive edge + wisp burst + decal stain fading over seconds; normal enemy = fall + dust + fade. Elyra death = shards scatter and dim, white-gold sanctuary pull (respawn), never a purple explosion on the hero.
+- Deaths: corrupted enemy = purple dissolve with emissive edge + wisp burst + ground-quad stain fading over seconds; normal enemy = fall + dust + fade. Elyra death = shards scatter and dim, white-gold sanctuary pull (respawn), never a purple explosion on the hero.
 
 ---
 
@@ -278,11 +280,11 @@ Canon law `[Canon]`: weapons are Elyra's flying white shards visibly assembling 
 
 ### 8.1 Shard system (shared)
 
-- **Shard meshes:** one shared low-poly crystal mesh family (2–3 size variants `[Proposal]`), shared `vfx_crystal` material, pooled instances. No per-shard lights, no per-shard unique materials.
+- **Shards are 12 separate 2D sprites (PB-D2), never meshes:** one sprite node per shard on its own layer, shared sprite material/mask, pooled nodes. No per-shard lights, no per-shard unique materials, no MultiMesh/instancing of shards.
 - **Idle orbit:** shards hover around Elyra with gentle bob/rotation, slight lag behind movement (spring toward orbit slots). Idle sparkle: rare tiny motes, very dim — idle must never compete with a telegraph.
 - **Assembly motion:** on form change/skill, shards fly from orbit slots to form slots along curved paths (ease-out, slight overshoot/settle), each with a short ribbon trail + a soft chime-synced glint flash as it locks. Assembly time ~0.25–0.45 s `[Proposal]` and is *part of skill execution* — input buffer (200 ms, canon/studio) must not be eaten by pretty assembly; if gameplay needs instant response, shards assemble during the wind-up, not before it.
-- **Convergence sparkle:** a small attractor-driven mote burst pulled into the forming weapon sells "gathering" without hiding shards. Cap it hard; shards themselves are the show.
-- **Ultimate state:** form enhances (canon): shards gain gold edge emission, trails lengthen slightly, halo brightens, ground ring pulses once on activation. Self-damage (canon, never below 1 HP) reads as a brief purple-dark crackle *on Elyra herself* + HP bar feedback — the one place purple touches Elyra's own effects, deliberately, so the cost is visible. Telegraph this in UI before activation per 07.
+- **Convergence sparkle:** a small scripted mote burst pulled into the forming weapon (no sub-emitter/`emit_particle()` dependence) sells "gathering" without hiding shards. Cap it hard; shards themselves are the show.
+- **Ultimate state:** form enhances (canon): shards gain gold edge emission, trails lengthen slightly, halo brightens, ground ring pulses once on activation. Self-damage (canon, never below 1 HP) reads as a brief dark-red crackle *on Elyra herself* + HP bar feedback (70-Q1 resolved dark-red; purple = corruption + scarf/lining only, PB-D5), so the cost reads as harm, not corruption. Telegraph this in UI before activation per 07.
 - **Recall/disperse:** shards break formation and stream back to orbit; trails fade, no popping. On dash, shards tuck close (streamlined silhouette = speed read).
 
 ### 8.2 Per-form VFX identity
@@ -291,7 +293,7 @@ Canon law `[Canon]`: weapons are Elyra's flying white shards visibly assembling 
 |---|---|---|---|---|
 | **Dual Blades** | Two short shard clusters, one per hand side, fast alternating | Short twin arcs, quick white streaks, minimal residue | Small frequent spark bursts, light hit-stop | Speed: afterimage ghosts on dash-strikes, many small hits; ultimate = shard flurry ring around Elyra |
 | **Sword** | One long aligned shard blade, clear single edge line | Single broad arc, brightest leading edge, clean wipe | Medium burst + ring pulse on heavy swing | Balance: charged thrust = shards compress to a point, gold flare, line telegraph for player aim |
-| **Scythe** | Curved shard crescent on an implied arc, widest silhouette | Long sweeping crescent arc, longest trail, purple-free (still white-gold; scythe ≠ corruption) | Wide spray, ground dust arc, heavier hit-stop | Reach/control: spin = full ring arc; ultimate = giant crescent sweep + ground crack decal |
+| **Scythe** | Curved shard crescent on an implied arc, widest silhouette | Long sweeping crescent arc, longest trail, purple-free (still white-gold; scythe ≠ corruption) | Wide spray, ground dust arc, heavier hit-stop | Reach/control: spin = full ring arc; ultimate = giant crescent sweep + ground crack quad |
 
 Form identity must read from silhouette + arc shape with colour removed (all three are white-gold; shape is the differentiator). If a screenshot at gameplay zoom cannot tell which form is active, fix shard arrangement/arc, not brightness.
 
@@ -321,7 +323,7 @@ Weather and time-of-day are *mood systems with a combat veto*: they may never re
 | System | Technique `[Proposal]` | Mobile notes |
 |---|---|---|
 | Rain | One CPUParticles3D box volume following camera/Elyra, streak quads tilted by wind, near layer only; splash = fake ripple rings on ground shader in puddle areas | Count by tier (§11), CPU-capped; no per-drop collision; rain alpha low so RED telegraphs punch through; rain sound carries half the effect |
-| Snow/ash/petals | Slow drifting billboards, sway via CPUParticles curves + scripted sine offset | Ash = corruption-adjacent (grey-purple, dim); petals = sanctuary/town (pale, warm). Never confuse ash with danger purple at full saturation |
+| Snow/ash/petals | Slow drifting billboards, sway via CPUParticles curves + scripted sine offset | Ash = corruption-adjacent (grey-purple, dim); petals = sanctuary/town (pale, warm). Never confuse ash with corruption purple at full saturation |
 | Fog | Environment depth + height fog; fog cards for banks in hollows/streets | Volumetric fog is Forward+-class `[Sourced]` — gl_compatibility look must be complete without it. Fog colour shifts by time of day; fog must not swallow telegraph edges at arena distance |
 | Light shafts | Additive shaft meshes/cards with scrolling noise, aligned to sun/moon direction | Fake it; no volumetric requirement. Shafts off/reduced at Low tier |
 | Day/night | DirectionalLight rotation/energy/colour + Environment ambient/fog/glow animated as one rig; lamps/shrine emissives + fake halos ramp up at night; real lamp lights rationed (08: mostly emissive/fake) | Night is a readability risk: raise telegraph edge brightness and shard emission at night via a global uniform/quality value; capture QC at noon, dusk, night |
@@ -335,7 +337,7 @@ Weather state machine: clear / drizzle / rain / storm / fog / ash-fall etc. as d
 
 ## 11. Budgets `[Proposal]` — starting caps, validate on device
 
-These are guardrails to design inside, then prove or revise with profiles (draw-call totals are single-source in BOUNDARIES: design ≤120 / target ≤150 / ship-block >300). Count **screen coverage** as well as particles: a few huge soft quads cost more fill than many small ones `[Sourced pattern]`. Overdraw is the mobile boss fight.
+These are guardrails to design inside, then prove or revise with profiles (draw-call totals are single-source in BOUNDARIES PB-D15 — pointer only, never restated here). Count **screen coverage** as well as particles: a few huge soft quads cost more fill than many small ones `[Sourced pattern]`. Overdraw is the mobile boss fight.
 
 | Budget | Low | Medium (target) | High | Notes |
 |---|---|---|---|---|
@@ -346,8 +348,8 @@ These are guardrails to design inside, then prove or revise with profiles (draw-
 | Rain particles (CPU) | ≤150 | ≤300 | ≤500 | Streaks are thin; alpha low. Far layer only at High |
 | Active pooled VFX instances (all types) | ≤24 | ≤40 | ≤64 | Pool sizes in §12; stealing oldest ambient first |
 | Telegraph markers simultaneous | ≤3 `[Canon]` | ≤3 | ≤3 | Gameplay cap, not a quality setting |
-| Dynamic VFX lights (no shadow) | ≤1 | ≤2 | ≤3 | Pooled light pops; shrine/lamp lights counted in 08 |
-| Ground quads alive (scorch/stain/ring; no Decals on gl_compatibility) | ≤12 | ≤24 | ≤40 | Fade oldest; sanctuary/corruption hero quads exempt but counted |
+| Dynamic VFX lights (no shadow) | ≤1 | ≤2 | ≤3 | Pooled light pops, unshadowed only; counted in the worst-view light total (52/08), any shadow-casting light counts toward the BOUNDARIES cap |
+| Ground quads alive (scorch/stain/ring; Decals rationed ≤8/surface) | ≤12 | ≤24 | ≤40 | Fade oldest; sanctuary/corruption hero quads exempt but counted |
 | Particle texture size | ≤128 px | ≤256 px | ≤256 px (512 hero flipbook only) | Atlas shared; trim transparent margins |
 | Transparent screen coverage, combat peak | Aim: no full-screen additive stack; overdraw view mostly ≤3 layers over characters `[Proposal]` | — | — | Judge in Overdraw debug draw, not by particle count |
 
@@ -370,8 +372,8 @@ VfxManager (autoload or scene node)
 └── prewarm(): instance pools + force shader compile during load/area entry
 ```
 
-- **Pool sizes** `[Proposal]`: hit sparks 16, slash arcs 8, ring pulses 8, telegraph markers 6 (3 gameplay + player aim + spare), decals 24, light pops 3, dash ghosts 10, enemy death dissolves handled on the enemy itself (no pool). Size from worst-case maths (≤6 enemies, ≤3 telegraphs `[Canon]`), then verify with a counter in dev builds: pool exhaustion must log, never silently instance.
-- **Stealing policy:** if a pool empties, steal the oldest *ambient/decal* instance; never steal a telegraph, never steal Elyra's current form shards. If telegraph pool empties, that is a design bug (cap violated) — fail loud in dev.
+- **Pool sizes** `[Proposal]`: hit sparks 16, slash arcs 8, ring pulses 8, telegraph markers 6 (3 gameplay + player aim + spare), ground quads 24, light pops 3, dash ghosts 10, enemy death dissolves handled on the enemy itself (no pool). Size from worst-case maths (≤6 enemies, ≤3 telegraphs `[Canon]`), then verify with a counter in dev builds: pool exhaustion must log, never silently instance.
+- **Stealing policy:** if a pool empties, steal the oldest *ambient/ground-quad* instance; never steal a telegraph, never steal Elyra's current form shards. If telegraph pool empties, that is a design bug (cap violated) — fail loud in dev.
 - **Return path:** lifetime timer (unscaled where hit-stop must not stretch it) or `finished` signal → hide, stop emitting, reset uniforms/transform, return. Reset is part of the effect's contract: colour, scale, `progress`, flash amount all back to defaults, or the next user inherits a purple gold ring.
 - **No per-frame allocation** in VFX code: reuse arrays/vectors, no string building in hot paths, no `load()` in combat. Resources (`.tres` process materials, shaders, meshes) shared and preloaded.
 - **Parameters, not variants:** one hit-spark scene parameterised by direction/colour tier/scale beats twelve near-duplicate scenes. Variants only where silhouette truly differs (form arcs, corruption vs sanctuary).
@@ -381,6 +383,7 @@ VfxManager (autoload or scene node)
 ---
 
 ## 13. QC at gameplay zoom (how an effect earns "done")
+> Gate status 2026-12-28: NOT RUN until run; owner: 15 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 An effect is not done because it looks good alone in the editor. It is done when it reads in a fight, on a phone, at gameplay zoom, in every lighting/weather state it can appear in. Internal capture in the real Blazium renderer is mandatory for visual work; screenshots go to Neonyne only when asked (master directive). Makers do not self-certify proof claims — capture evidence goes in the ticket for review.
 
@@ -399,7 +402,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 1. Can a fresh viewer point to Elyra, the danger area, and what just got hit, within one second?
 2. Is the telegraph edge exactly the damage edge (edge-stand test passed)?
 3. Does the effect ever hide Elyra, an enemy wind-up, or another telegraph?
-4. Is purple only ever danger/corruption, white-gold only ever Elyra/sanctuary?
+4. Is purple only ever corruption (+ Elyra scarf/lining), RED only ever danger/telegraphs, white-gold only ever Elyra/sanctuary (PB-D5)?
 5. Freeze-frame: can you count Elyra's shards in form? Is the form identifiable by silhouette?
 6. On the test phone, release build: frame time holds in worst case; no first-use hitch (prewarmed); pool counters show no exhaustion/instancing.
 7. Low tier: same read, plainer — telegraphs and shard forms unchanged.
@@ -410,7 +413,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 | Symptom | Usual cause | Fix order |
 |---|---|---|
 | "Can't see anything in fights" | Alpha smoke occluding, ambient too bright, everything additive stacking | Cut ambient value/count → convert combat layers to additive cores → shrink quad sizes → check overdraw view |
-| Effect invisible on phone, fine in editor | Compatibility renderer, trails/attractors unsupported, visibility AABB culling | Confirm gl_compatibility + CPUParticles (not GPU) → fix AABB, test at screen edges |
+| Effect invisible on phone, fine in editor | Compatibility renderer, trails/sub-emitters/SDF/`emit_particle()` unsupported, visibility AABB culling | Confirm gl_compatibility + no dependence on the four missing features → fix AABB, test at screen edges |
 | Telegraph feels unfair | Fill/edge mismatch with hitbox, marker hidden by effect/weather, <0.45 s real duration | Edge-stand test → raise edge contrast, duck weather → frame-count the real tell |
 | Phone hot / FPS drops in plaza | Overdraw from big soft particles, too many transparent layers, uncapped FPS | Overdraw audit: count → quad size → layers; `amount_ratio`; see 08 thermals |
 | All enemies flash together | Shared material uniform | Instance uniforms / local-to-scene material; two-enemy test |
@@ -422,7 +425,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 
 ## 14. Step-by-step: building one effect
 
-1. **Write the read in one sentence** on the ticket: "Player sees a purple cone fill for 0.8 s, then shards of corruption erupt inside it; safe outside the edge." If you cannot, the design is not ready to build.
+1. **Write the read in one sentence** on the ticket: "Player sees a RED cone telegraph (shape+colour, PB-D5 — never purple fill) for 0.8 s, then shards of corruption erupt inside it; safe outside the edge." If you cannot, the design is not ready to build.
 2. **Pick technique** from §3 table; list layers (mesh / particles / shader / decal / light) with a count/size budget from §11.
 3. **Check the library first** (§5.1 shaders, pooled scenes): parameterise before creating. New shader/scene needs a reason recorded on the ticket.
 4. **Block out at gameplay zoom** in the real arena scene with Elyra + a dummy enemy: shape, size, timing first, grey/white materials. Judge silhouette before colour.
@@ -441,7 +444,7 @@ An effect is not done because it looks good alone in the editor. It is done when
 - [ ] Shape reads desaturated at gameplay zoom on phone aspect
 - [ ] Timing: anticipation/impact/dissipation; biggest visual ≤~60 ms after contact
 - [ ] Telegraph (if damaging): ≥0.45 s `[Canon]`, ≥2 channels, edge = damage edge, progress fill = timer
-- [ ] CPUParticles3D only (gl_compatibility); no GPU particles/trails/attractors; `local_coords` deliberate; tight `visibility_aabb`
+- [ ] CPUParticles3D default / GPUParticles3D only with device proof; no trails/sub-emitters/SDF/`emit_particle()` dependence; `local_coords` deliberate; tight `visibility_aabb`
 - [ ] Unshaded where appropriate; shadows off on particles; textures trimmed/atlas, ≤ budget size
 - [ ] Pooled, parameterised, reset contract, prewarmed; no instancing/allocation per use
 - [ ] Quality tiers: `amount_ratio`/flags wired; telegraphs + shard forms never scaled down
@@ -508,7 +511,6 @@ inward ticks, HP chunk) so colour is never the sole signal. Form
 identity is silhouette (70), never form colours.
 
 ### 16.5 Gates — all NOT RUN
-
 > Gate owner: 15 (VFX construction + telegraph presentation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
 | Gate | Proof |
@@ -538,4 +540,4 @@ Authoritative engine documentation first; reference-game and craft sources for r
 - Arm — mobile post-processing optimisation (tile-GPU cost): https://developer.arm.com/community/arm-community-blogs/b/mobile-graphics-and-gaming-blog/posts/post-processing-effects-on-mobile-optimization-and-alternatives
 - VFX shape and timing (anticipation/peak/dissipation): https://gdad.wiki/wiki/game-art/vfx-shape-and-timing
 
-*Internal:* master directive `game/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §32 shard law, telegraph floor/caps), workflows `01`, `07`, `08` in this folder.
+*Internal:* master directive `game/docs/MASTER_AGENT_INSTRUCTIONS.md`, canon `story/gdd-canon.md` (shard law, telegraph floor/caps), workflows 01, 07, 08, 24, 28 in this folder.

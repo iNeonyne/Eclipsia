@@ -1,15 +1,19 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+> Summary: 0. Verdict in one page; 1. Decision question and research method; 2. Reference games — take / adapt / reject; 3. Before painting: inputs, form check, texture plan; 4. UV layout for painting; 5. The making workflow, end to end; 6. Palette discipline while painting; 7. Pixel-cluster craft at locked density; 8. Bakes: AO and curvature as painting masks (PAWS Bakery); 9. Painting the stack: wear, grime, story; 10. Tiling vs trim vs unique — production decision; 11. Normal and emissive authoring for day/night; 12. Trim sheets and atlas sharing for the town kit; 13. Consistency system across the whole kit; 14. Phone-zoom proof; 15. House worked-example plan (next job); 16. File naming, versioning, interface to 41; 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 18. Sprite cast vs town prop differences (summary only); 19. Anti-patterns and open decisions; 20. Sources (verbatim URLs only); 21. Checklists (copy into tickets).
 
 **Gate ownership:** owner = 54 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
 > fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns paint craft; cluster/brush scale and painted-town medium follow 04 EF1/EF2/EF5 (128 px/m proposal, larger quieter marks than Elyra's), numbers not re-tabled here.
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns paint craft; cluster/brush scale and painted-town medium follow 04 EF1/EF2/EF5 (128 px/m lock, PB-D7/BOUNDARIES; larger quieter marks than Elyra's), numbers not re-tabled here.
 
 
 ## 0. Verdict in one page
@@ -38,7 +42,7 @@ textures with per-agent palettes produce by default.
 3. **Layers are the recipe, flattening is the export.** Ucupaint layer stack (base → pattern → AO-grime → edge wear →
 story marks → emissive) is the source of truth inside the `.blend`; the shipped PNG is a baked flatten. Never paint
 the shipped PNG directly and call it source `[Proposal]`. Touch-up is scripted Pillow/ImageMagick (§9.5) — not a parallel source of truth.
-4. **Clusters, not confetti.** At the candidate density (04: **128 px/m town lock), one texel is ~0.8 cm of world. Detail smaller than a 2–3 texel cluster does not read on a phone; it
+4. **Clusters, not confetti.** At the locked density (04: **128 px/m town lock**), one texel is ~0.8 cm of world. Detail smaller than a 2–3 texel cluster does not read on a phone; it
 reads as dirt and shimmers. Every mark is designed as a cluster with a shape, or deleted `[Sourced §20.6]`.
 5. **Bakes are masks, not finishes.** PAWS AO/curvature outputs drive *where* grime and edge wear go; a human/agent
 still decides *how much* and paints the story marks. Raw AO multiplied over albedo at full strength is the fastest
@@ -51,7 +55,7 @@ close-ups are work-in-progress evidence only.
 **Decision question (per 44):** *Given a texture-less quality-first house model and a town kit to follow, what
 repeatable hand-painting workflow — UVs, layers, bakes, palette discipline, sharing, proof — produces pixel-style
 textures that (a) read at phone isometric zoom, (b) stay consistent across dozens of assets made by parallel agents,
-(c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (Blazium + Blender + Git LFS)?*
+(c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (tool status: BOUNDARIES)?*
 
 Method `[Sourced method: 44]`: primary tool documentation first (Ucupaint wiki, PAWS Bakery extension page/repo,
 TexTools/Mio3 UV docs, Godot material docs), then ≥3 reference games with explicit take/adapt/reject
@@ -76,8 +80,8 @@ built on CrossCode's foundation, now with WebGL 3D `[Sourced §20.1]`.
 - **Take:** pixel read + real 3D depth can coexist without either apologising; readability in busy combat is a stated
   achievement of strong silhouettes `[Sourced §20.1]`. Eclipsia's version: silhouette and value grouping pass before
   texture detail is allowed (§3.4, §7).
-- **Adapt:** their characters are sprites; Eclipsia's are 3D models with pixel textures. The transferable lesson is
-  *texel-size agreement* between actor and environment, not sprite technique.
+- **Adapt:** their characters are sprites and so are Eclipsia's cast (HD-2D lock, 121) in a 3D pixel-textured town. The transferable lesson is
+  *texel-size agreement* between sprite actor and environment, plus sprite cleanup/consistency craft (120) — embrace both, do not texture cast as 3D models.
 - **Reject:** any assumption that a pixel *filter* over 3D is the route. Eclipsia textures are authored at final texel
   size (04); a post filter would fight Nearest sampling and canon palette control `[Proposal]`.
 
@@ -98,8 +102,7 @@ in 3D backgrounds and used point lights so characters cast shadows into the envi
 - **Take:** contact grounding is what stops pixel art floating over 3D. Eclipsia: contact shadow/AO at ground contact
   + real cast shadows (24/52 own cost), never a painted ground blob under a movable prop (§8.3).
 - **Adapt:** their depth-of-field/tilt-shift diorama grade is a *look* option for 24/30 to judge, not a texture rule.
-- **Reject:** billboard-sprite actors and photographic-feeling 3D backgrounds. Eclipsia is one medium: 3D forms, pixel
-  textures, both sides of the actor/environment line `[Canon lock]`.
+- **Reject:** photographic-feeling 3D backgrounds and any anti-sprite framing. Eclipsia embraces HD-2D: detailed 2D sprite cast (256×384, 121) in a 3D pixel-textured town; this file paints the town so the cast sits in it (04 environment-fit).
 
 ### 2.4 Hyper Light Drifter / Unsighted — value and reserved colour
 Hyper Light Drifter builds flat colour blocks on a dim base where small saturated accents do the eye-guiding work and
@@ -119,8 +122,7 @@ per frame for toon lighting; backgrounds are hand-painted with hand-redrawn norm
   can be hand-authored where automatic data reads wrong (§11.2).
 - **Adapt:** their greyscale-then-gradient-map environment colouring is a *variant* technique: a trim/atlas cell
   painted in value steps can be re-ramped per region without repainting pattern `[Proposal]` (§12.4).
-- **Reject:** 3D-to-sprite as Eclipsia's pipeline. Models stay 3D `[Canon]`; importing Dead Cells' sprite logic would
-  re-open the retired 2D route.
+- **Reject:** 3D-to-sprite pre-rendering as the cast pipeline (cast is authored/cleaned 2D, 120/121; town models stay 3D). Dead Cells' normal-map sprite lighting is a contrast, not the route.
 
 ### 2.6 Valheim (Iron Gate) — low-res texture, modern light, small team
 Iron Gate: "stylised graphical look that blends low-resolution textures and sparse polygonal detail with modern
@@ -143,7 +145,7 @@ Blender) with silhouette readable untextured at gameplay zoom.
 yes/no (§11).
 - [ ] Palette file version named (04/30 own the palette; §6 is how to
 *use* it without drift).
-- [ ] Density class confirmed from 04 (candidate 64 px/m [superseded → 128 px/m town]; hero atlas
+- [ ] Density class confirmed from 04 (locked 128 px/m town; hero atlas
 256², 512 only on proof `[Proposal via BOUNDARIES]`). This file does not re-decide density; it paints correctly at
 whatever 04 locks.
 - [ ] Proof-sheet reference set open (§13.2): well/stairs/house corner/
@@ -240,8 +242,8 @@ before any detail.
 = palette only.
 10. **Flatten/export** (§16 interface to 41): bake stack to PNG(s), dilation check, naming/manifest. Exit: 41
 validator layers pass.
-11. **Proof** (§13–§14): Blazium capture day/night/moving, phone zoom, beside proof sheet; independent QC. Exit:
-PASS/FAIL/NOT RUN recorded; candidate vs final labelled honestly.
+11. **Proof** (§13–§14): Blazium capture day/night/moving, phone zoom, beside proof sheet; maker conformance + technical validation, independent QC re-runs code/proof claims only, Neonyne look verdict separate (PB-D14). Exit:
+PASS/FAIL/NOT RUN recorded for code/proof; `blockout / candidate / production` labelled honestly (58 §11A.1).
 
 Skipping 3 (bake masks) is allowed only for flat pattern-only assets (small clutter on shared atlas); skipping 5
 (value block-in) is never allowed — detail-first painting is the flat/blending failure's cause `[Proposal]`.
@@ -264,7 +266,7 @@ does not drift.
 
 ### 6.2 Ramp discipline
 - Paint only ramp steps (3–5 per material `[Proposal via 04/30]`), hue-shifted: shadows toward cool/desaturated
-  violet-blue, highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
+  purple-black `#14101C` family (blue/navy allowed, PB-D4; shadow family by palette choice), highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
 - Colour picker is locked to the palette file (palette file / Ucupaint colour picking from palette swatch
   layer, §6.3). Eyedropping from a reference photo or another asset imports off-palette colours — banned `[Proposal]`.
 - New colour = palette decision (30/04), recorded with version bump (§16.3), never a per-asset improvisation. If the
@@ -304,16 +306,17 @@ fallback route, not a failure.
 - Albedo value range stays inside headroom: no pure black/white albedo (except canon white crystal), so day light can
   brighten and night can darken without clipping `[Sourced §20.10]`.
 
-## 7. Pixel-cluster craft at candidate density
-Density numbers: 04. At the 64 px/m [superseded → 128 px/m town] candidate `[Proposal via 04]`, a 1 m wall is 64 texels; a door (~1.2 m clear, 41)
-is ~77 texels wide; a stone course of 0.25 m is 16 texels. If 04 locks 32 or 128 instead, every cluster size below
-scales ×0.5 / ×2 — the *rules* do not change.
+## 7. Pixel-cluster craft at locked density
+Density numbers: 04. At locked 128 px/m town, a 1 m wall is 128 texels; a door (~1.2 m clear, 41)
+is ~154 texels wide; a stone course of 0.25 m is 32 texels. Cluster sizes below are
+texel counts at 128 px/m (re-derived 2026-12-28 from the superseded 64 px/m draft, ×2
+to hold world size) — if BOUNDARIES ever reopens density, rescale counts, rules unchanged.
 
 ### 7.1 Design clusters, not pixels
 A cluster is touching texels of one colour; design few, large, clean clusters; orphan single texels read as dirt/noise
 and are deleted, merged, or grown into a 2–3 texel shape; allowed orphans (specular glint, eye, spark) are budgeted,
 roughly ≤1 per small object `[Sourced §20.6]`.
-- Minimum readable mark `[Proposal]`: 2×2 or 3-texel L/bar at 64 px/m [superseded → 128 px/m town]. Nails, rivets, keyholes below that size are
+- Minimum readable mark `[Proposal]`: 4×4 or 6-texel L/bar at 128 px/m (≈3.8 screen px at 1080p/ortho 9). Nails, rivets, keyholes below that size are
   omitted or enlarged into deliberate punctuation — never sprinkled.
 - Diagonal-only contact is weak: clusters joined only at corners break up under minification. Overlap by one texel
   `[Sourced §20.6]`.
@@ -324,12 +327,12 @@ roughly ≤1 per small object `[Sourced §20.6]`.
 ### 7.2 Pattern recipes (starting cluster sizes) [Proposal]
 | Surface | Course/unit | Cluster language |
 |---|---|---|
-| Stone wall | course ~12–16 texels tall | large blocks, 1-texel mortar shadow line, 1-texel top edge light, occasional chip cluster (2–3 texels, darker) |
-| Plaster | field, no course | calm mid field, large soft-edged value patches (≥6 texels), crack = 2–3 texel dashes, never hairline webs |
-| Timber/planks | plank ~10–14 texels wide | grain = long 2-texel dashes along length, knots = 2×2 dark + light crescent, end grain on cut faces |
-| Roof shingle/thatch | row ~8–12 texels | overlapping row shadow line, vertical breaks staggered per row, moss only in AO/low rows |
-| Cloth/banner | field | dark `#14101C` field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 2-texel darker band, fold shading by plane not stripes |
-| Ground/path | tile field | quiet band values (30), busy/quiet variant tiles, clusters ≥2 texels, no unique feature inside repeating tile (§10) |
+| Stone wall | course ~24–32 texels tall (0.19–0.25 m) | large blocks, 2-texel mortar shadow line, 2-texel top edge light, occasional chip cluster (4–6 texels, darker) |
+| Plaster | field, no course | calm mid field, large soft-edged value patches (≥12 texels), crack = 4–6 texel dashes, never hairline webs |
+| Timber/planks | plank ~20–28 texels wide | grain = long 4-texel dashes along length, knots = 4×4 dark + light crescent, end grain on cut faces |
+| Roof shingle/thatch | row ~16–24 texels | overlapping row shadow line, vertical breaks staggered per row, moss only in AO/low rows |
+| Cloth/banner | field | dark `#14101C` field calm, weave invisible at density (do not paint weave noise), one small red cross, edge hem 4-texel darker band, fold shading by plane not stripes |
+| Ground/path | tile field | quiet band values (30), busy/quiet variant tiles, clusters ≥4 texels, no unique feature inside repeating tile (§10) |
 | Metal | field | dark value separated from black cloak (30), edge highlight clusters on rims, rust only as story wear, never orange speckle |
 
 These are starting sizes to prove on the house (§15), not locks. Record what the proof capture actually supports and
@@ -342,8 +345,8 @@ clusters are placed, not scattered by noise filters; generated/noise layers in U
 ramp steps, and cluster-cleaned in Pillow/ImageMagick before export — raw noise layers never ship.
 
 ### 7.4 Edges and outlines in texture
-30 §3.3 owns the outline decision (open). Texture-side rules either way `[Proposal]`: 1-texel lightest-step highlight
-on top/outer edges and 1-texel darkest-step line under overhangs fake bevel light where geometry bevel is sub-texel
+30 §3.3 owns the outline decision (open). Texture-side rules either way `[Proposal]`: 2-texel lightest-step highlight
+on top/outer edges and 2-texel darkest-step line under overhangs fake bevel light where geometry bevel is sub-texel
 (04); do not paint full black outlines around every island (visible-grid/flat look); separation comes from value +
 contact shadow first.
 
@@ -395,7 +398,7 @@ agent (§16).
 
 ### 8.5 Curvature without a curvature bake
 If PAWS curvature is unavailable in a session, edge wear is painted by hand along modelled bevels/edges (§9.2) —
-slower, same result. Do not substitute MaterialMaker for masks: NOT installed. brief]. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
+slower, same result. Do not substitute MaterialMaker for masks: NOT installed. Procedural tiling generation generally is 04's route; this file's default is hand-painted with bake masks.
 
 
 ## 9. Painting the stack: wear, grime, story
@@ -465,7 +468,7 @@ justification is "looks good at 8× zoom" `[Proposal]`.
 | Tiling texture (own PNG, repeat) | large calm fields: ground, plaster wall field, roof field | seamless checked by 2×2 tiling in Pillow/ImageMagick; busy+quiet variants; no unique marks inside |
 | Trim strip (shared sheet, tiles along U) | beams, frames, eaves, stone base course, stair nosing, fence rails | paint once, map many meshes; strip heights snap to texel grid (§12) |
 | Atlas cell (shared sheet, clamp) | clutter, signs, heraldry, lamp, crate faces, door furniture | unique painting per cell, padding+dilation, no tiling |
-| Unique texture (own PNG, clamp) | hero prop/character, sanctuary, boss-scale pieces | full layer stack, story marks, 256² hero atlas rule (04) |
+| Unique texture (own PNG, clamp) | hero prop, sanctuary, boss-scale pieces (cast is 2D sprites, never a town texture class) | full layer stack, story marks, 256² hero atlas rule (04) |
 
 Decision order: can it share a trim strip? → trim. Is it a large calm field? → tiling. Is it small/repeated? → atlas
 cell. Is it hero/story? → unique. Unique-by-default is the inconsistency and draw-call failure (41/BOUNDARIES budget pointer); sharing is the default, uniqueness must be justified in the brief.
@@ -491,7 +494,7 @@ This section is *how to author them if briefed*, and the default remains **albed
 - Canon: nothing out-glows white crystal; corruption purple emissive never in Briarford plaza `[Canon]`.
 
 ### 11.2 Normal maps (exception route)
-- Only with recorded reason + before/after capture (41): e.g. hero stone relief, Elyra armour, crystal facets — where
+- Only with recorded reason + before/after capture (41): e.g. hero stone relief, crystal facets (town-side only; Elyra is a 2D sprite, 121) — where
   form+albedo provably reads flat at phone zoom.
 - Authoring: bake from high-poly/bevel geometry via PAWS Normal `[Sourced §20.11]` or hand-paint facet clusters
   (Eastward/Dead Cells precedent for hand-authored light data `[Sourced §20.2/§20.5]`); OpenGL Y+ convention for
@@ -513,19 +516,21 @@ draw calls; plan strips from the blockout's recurring details before painting; l
 snap strip heights to powers of two; pad between strips.
 
 ### 12.1 Briarford town-kit sheet plan [Proposal — prove on house]
-One **trim sheet** 256² (04 kit size) + one **prop atlas** 256² + tiling fields as needed. Starting strip layout at 64
-px/m candidate (256 px = 4 m; strip height in texels = world height × 64):
+Two **trim sheets** 256² each (04 kit size) + one **prop atlas** 256² + tiling fields as needed. Starting strip layout at the
+locked 128 px/m (PB-D7; 256 px = 2 m; strip height in texels = world height × 128 — re-derived 2026-12-28 from the superseded
+64 px/m draft, ×2 to hold world band heights, split across two sheets so no sheet exceeds 256²):
 
 ```text
-TRIM tex_briar_trim_256 (tiles along U)
- 64px  stone base course        (1.00 m band: plinth/foundation)
- 48px  plaster field w/ timber  (0.75 m: wall band between beams)
- 32px  roof edge / eave shadow  (0.50 m)
- 32px  beam / lintel timber     (0.50 m, grain along U)
- 32px  shingle row band         (0.50 m)
- 16px  trim moulding / sill     (0.25 m)
- 16px  step nosing / worn edge  (0.25 m)
- 16px  neutral / repair patch   (spare band, late fixes)
+TRIM tex_briar_trim_a_256 (tiles along U)
+128px  stone base course        (1.00 m band: plinth/foundation)
+ 96px  plaster field w/ timber  (0.75 m: wall band between beams)
+ 32px  trim moulding / sill     (0.25 m)
+TRIM tex_briar_trim_b_256 (tiles along U)
+ 64px  roof edge / eave shadow  (0.50 m)
+ 64px  beam / lintel timber     (0.50 m, grain along U)
+ 64px  shingle row band         (0.50 m)
+ 32px  step nosing / worn edge  (0.25 m)
+ 32px  neutral / repair patch   (spare band, late fixes)
 ATLAS tex_briar_props_256 (clamp, cells + padding)
   heraldry cell (dark `#14101C` + ONE small red cross — the only cross source)
   sign faces, door furniture, lamp, crate/barrel faces, window unit
@@ -610,8 +615,8 @@ PASS/FAIL/NOT RUN:
 
 1. **Inspect model**: dimensions, material regions, seam/edge state, silhouette at gameplay zoom untextured (§3.4
 volume check). Record wall height/storey vs Elyra anchor.
-2. **Density test contribution**: house wall is a 04 density-test surface (32/64/128 equivalents) — paint *one* wall
-band at candidate 64 first, capture, and only then commit the kit. Do not paint the whole house three times; paint the
+2. **Density proof contribution**: house wall is a 04 density-proof surface at the locked 128 px/m (32/64 are historical
+comparisons only, never authoring candidates) — paint *one* wall band at 128, capture, and only then commit the kit. Do not paint the whole house three times; paint the
 test band, decide with 04, then produce.
 3. **Sheet draft**: derive trim strips from actual house bands (§12.1 starting layout adjusted to measured heights);
 paint trim sheet + heraldry/atlas cells needed by house (window, door furniture).
@@ -630,7 +635,7 @@ via coordinator; freeze sheet v1 for town kit or iterate house before kit mass p
 pass the kit; kit line-up (§13) is its own gate.
 
 Exit criteria: house reads as volume (not cut-out), texels match references, palette colour-count clean, canon law
-clean, night readable, no shimmer in moving pass, sources (`.blend` stack + `.kra` + bakes + palette version) in
+clean, night readable, no shimmer in moving pass, sources (`.blend` stack + Pillow/ImageMagick touch-up scripts + bakes + palette version; no `.kra` — Krita NOT installed) in
 manifest (§16).
 
 ## 16. File naming, versioning, interface to 41
@@ -639,32 +644,35 @@ manifest (§16).
 
 ### 16.1 Names (41 §3.1 form)
 ```text
-tex_briar_trim_256.png        tex_briar_props_256.png
+tex_briar_trim_a_256.png      tex_briar_trim_b_256.png
+tex_briar_props_256.png
 tex_briar_plaster_tile_256.png tex_briar_house_a_256.png (unique only if justified)
-tex_briar_trim_256_emissive.png / _ao.png / _normal.png (only if briefed)
-mat_briar_trim / mat_briar_props (shared materials, Blender name = Godot name)
+tex_briar_trim_{a,b}_256_emissive.png / _ao.png / _normal.png (only if briefed)
+mat_briar_trim_a / mat_briar_trim_b / mat_briar_props (shared materials, Blender name = Godot name)
 ```
 
 Lowercase snake_case, no version numbers in asset names (version in git/manifest), no `.001` suffixes (41). Layer
-names per §9.1; `.kra` source shares the PNG basename.
+names per §9.1; touch-up scripts share the PNG basename (Krita NOT installed — no `.kra` sources).
 
 ### 16.2 Sources kept
-`.blend` with Ucupaint stack, `.kra` touch-up sources, PAWS bake settings + mask PNGs, palette file version, proof
+`.blend` with Ucupaint stack, Pillow/ImageMagick touch-up scripts, PAWS bake settings + mask PNGs, palette file version, proof
 captures. Flattened PNG/GLB are regenerated outputs, never the only copy (41 §0). CC0-derived material (if any)
 follows 04 §E licence log — hand-painted default needs no CC0.
 
 ### 16.3 Versioning
-Palette, trim sheet, atlas, and proof sheet carry versions in manifest (`briarford_palette_v1`, `tex_briar_trim_256`
+Palette, trim sheet, atlas, and proof sheet carry versions in manifest (`briarford_palette_v1`, `tex_briar_trim_a_256`/`tex_briar_trim_b_256`
 rev in manifest). Changing a shared artefact = new version + line-up recapture + digest note; assets mapped to old
 revision are listed, not silently assumed compatible. Export overwrites use versioned filenames first, hash
 before/after when replacing approved work (§9.5 scripted route) `[Proposal]`.
 
 ### 16.4 Budgets interface (link only)
-Draw calls within BOUNDARIES budget, tris per 41, hero atlas 256² (512 only on proof), lossless small pixel atlases / ASTC large
-tiling, gltfpack only `-noq -kn -km`, no Draco/meshopt/quant/KTX2 `[Proposal via BOUNDARIES/41]`. Texture makers
+Draw calls within BOUNDARIES budget, tris per 41, hero atlas 256² (512 only on proof), lossless small pixel atlases; large
+tiling VRAM compression per 41/124 §6.1 (ETC2 assumed under `gl_compatibility`, ASTC savings not bookable until proven), gltfpack only `-noq -kn -km`, no Draco/meshopt/quant/KTX2 `[Proposal via BOUNDARIES/41]`. Texture makers
 contribute by sharing sheets/materials (§12) and not inventing per-asset textures; budget tables live in 41/52.
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+Cite qualified outside this file (`54 G1`–`54 G11`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
+**Gates (2026-12-28): NOT RUN;** owner = 54 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 Independent QC for proof claims; makers never self-QC `[Canon process]`. Neonyne look/identity verdict remains
 Neonyne's gate.
 
@@ -685,14 +693,13 @@ Neonyne's gate.
 A texture is **candidate** until G1–G10 pass; **production** only with maker conformance checks + proof captures + Neonyne look verdict (no independent art-QC gate, Neonyne 2026-12-27; 58 §11A). Deterministic validator/proof re-runs may be independent. Placeholder/greybox
 presented as progress is banned `[Canon]`.
 
-## 18. Character vs prop differences (summary only)
-02 owns character modelling, 31 character design, 30 cast family. Texture deltas `[Proposal]`:
-- Characters are unique textures (no trim sharing for body/face); density tier question (shared world tier vs hero
-  tier) is 04/30/41's open decision — do not mass-produce cast textures before the Elyra line-up capture decides it
-  `[Verify via 41]`.
+## 18. Sprite cast vs town prop differences (summary only)
+121 owns the sprite-cast contract, 120 cleanup, 31 character design, 30 cast family; this file paints town textures only and never textures cast as 3D models. Deltas `[Proposal]`:
+- Cast sprites are unique detailed 2D (256×384 cell, 121; no trim sharing for body/face, no GLB texture); town density tier is 04/30/41's decision — do not mass-produce town textures before the Elyra line-up capture decides cohesion `[Verify via 41]`.
 - Face/hands may carry documented density exceptions; seams hide at hairline, jaw underside, garment joins; mirrored
-  face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo/ear units, purple scarf/lining,
-  black armour dress/cloak, white bob/shards `[Canon identity]` — shards are separate geometry/material, never painted
+  face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo (no ear units), purple scarf/lining,
+  black light-armour fighting outfit (less arm armour)/cloak, black cloth
+  gloves with gold trim, white bob/white shards (never purple) `[Canon identity]` — shards are a separate 2D sprite layer (PB-D2, identity-flagged at top), never painted
   onto the body texture).
 - Wear on characters is story (damage, corruption creep) with canon colour law at maximum strictness; NPCs never
   borrow Elyra's white+purple+red+black/gold combination (30 §4.1).
@@ -713,13 +720,13 @@ presented as progress is banned `[Canon]`.
 - Full-strength AO multiplied into albedo; baked sun/cast shadow/ground blob; sunset albedo.
 - PAWS bake via `blender -b` reported as failure/bug; LFS pointer PNGs painted over; bake at 4× then smooth-downscale.
 - MaterialMaker route (NOT installed — never route); any deleted tool (LibreSprite, pixfix,
-  spritefusion, Pixelorama, Laigter…) proposed as route (Tiled IS installed) `[Canon]`.
+  spritefusion, Laigter…; Pixelorama installed for sheets 127, not texture route) proposed as route (Tiled IS installed) `[Canon]`.
 - Normal/roughness maps added by habit without capture proof (41).
 - Flattened PNG edited as source; `.blend` stack discarded; sources only on scratch paths.
 - Claiming final from Blender viewport; maker self-QC; NOT RUN gates reported as PASS.
 
 ### 19.2 Open decisions [Verify]
-1. Town density lock 128 px/m (header); capture proof NOT RUN, owner 54/41.
+1. Town density is locked 128 px/m (PB-D7, not an open decision); capture proof NOT RUN, owner 54/41.
 2. Nearest vs Nearest-with-mipmaps (04) — shimmer evidence from §14.3.
 3. AO shipped as map vs capped albedo multiply; material contract (24/41) — house day/night/rotate test (§8.2).
 4. Normal maps adoption scope (30/41) — exception captures (§11.2).
@@ -798,7 +805,7 @@ are limited accordingly.
 
 ### 20.15 Local playbooks (owners linked, not duplicated)
 - `BOUNDARIES.md`, `04-pixel-textures-3d.md`, `30-art-direction-bible.md`, `41-asset-pipeline-import-validation.md`,
-  `44-how-to-research-game-dev.md`, (no krita tool file — Krita NOT installed), `tools/blender-addons.md` (same folder).
+  `44-how-to-research-game-dev.md`, (`tools/krita.md` exists as a NOT-INSTALLED record — Krita itself is NOT installed, never route to it), `tools/blender-addons.md` (same folder).
 
 ## 21. Checklists (copy into tickets)
 ### 21.1 Maker — per texture

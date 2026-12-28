@@ -1,10 +1,10 @@
 # 64 — Scene-Writing Craft: Beats, Subtext, Silence, Phone Dialogue
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
 
-**64 resolution:** Ledger/epilogue → [65](65-branching-consequence-endings.md) pointer only; this file owns scene craft. Accessibility IN SCOPE (readable text, pause/skip, remappable/assist options owned with 16/29 — never excluded).
+**64 resolution:** Setup/payoff rows → canon §36.5, governance/epilogue → [65](65-branching-consequence-endings.md) pointer only; this file owns scene craft. Accessibility IN SCOPE (readable text, pause/skip, remappable/assist options owned with 16/29 — never excluded).
 
 ## 1. Verdict in one page
 
@@ -25,12 +25,12 @@ Facts from brief, 13, 55, canon as read 2026-12-27; re-check, do not trust this 
 - **Corpus** `[per brief/55]`: `data/dialogue_ch1_main.json`, 15 sequences (`ch1_wake` … `ch1_close`, + early solo/escort variants); Second Bowl side file, 7 sequences. ~838 spoken main words `[per brief]`;
 - **The defect** `[per brief, review finding]`: scenes up to 24 boxes, no input. Against 13's own proposals (scene ≤12 boxes main / ≤6 side; input every 6–8 boxes) this is already a fail by existing rules — 64's job is the craft to fix it without losing the turn, not a new budget to excuse it.
 - **What already works, keep:** line ≤90 chars met with headroom (max 81 measured, 13 §6); typewriter + tap-complete-then-advance + skip exist (55 §1); choices are flavour-only large buttons — honest, but flavour choices must still be *noticed* (13 §3.5).
-- **Voice anchors** `[Canon]`: Elyra confused by jokes, takes them literally; Selene teases her, warm older-sister, never raises Nia's death unless Elyra does; Alba warm, non-political village priestess of Seraphine, gives the first meal; Nia Briarford girl, Alba's niece, place at Alba's table, dies end Ch.3 shielding Elyra;
-- **Reveal caps bind every line** `[Canon/59]`: no creator truth, no entity explanation, church minimal in Ch.1 beyond Alba/ banners, Tomas quarantined Ch.2+. A beautifully written line that leaks is a defect, not a trade-off. 59 owns the caps; 64 owns not needing the leak to make the scene work. ---
+- **Voice anchors** `[Canon]`: Elyra confused by jokes, takes them literally; Nia Briarford girl, Alba's niece, place at Alba's table, wants the Millow herb run/healer's place, dies end Ch.3 shielding Elyra from Ashwing; Maren Holt, a man, travelling healer who suspects and says nothing (confession Ch.9, lives with a corrupted arm and relearns herbal healing); Alba warm, non-political village shrine-keeper (pantheon practice, Seraphine-leaning, no church office, public-tier knowledge only), gives the first meal after the naming. Selene (teases her, warm older-sister, never raises Nia's death unless Elyra does) is dead-drop only until she appears in person in Ch.9 — she is not a Ch.1 voice;
+- **Reveal caps bind every line** `[Canon/59]`: no creator truth (finale, from Aevon), no entity explanation, Ch.1 church presence traces + Veywatch only with no hunt and no naming of Elyra, Alba never references shards/Dawnbrand/origin, Tomas and Vey do not speak in Ch.1, at most one Seraphine trace in Ch.1 `[Canon §36.1.7, §36.2]`. A beautifully written line that leaks is a defect, not a trade-off. 59 owns the caps; 64 owns not needing the leak to make the scene work. ---
 
 ## 3. Reference verdicts — take / adapt / reject
 
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 4. Scene anatomy — goal, conflict, turn
 
@@ -117,7 +117,7 @@ Canon/13 rule, restated as scene law: **joke before danger, silence after grief;
 59 decides what may be known when; 13 §3.9 gives the toolkit order. 64 owns the scene-level execution: **exposition must be wanted by someone in the scene, resisted by someone, and priced.**
 
 1. **Need-to-act first.** Facts required for the next playable decision may be stated plainly, once, in first ~6 words of the box (13 skim rule). Everything else must earn entry.
-2. **Argument exposition.** Two people disagree; facts and culture split arrive together `[13]`. Church vs village on Elyra, healer vs scout on corruption: each teller biased (healer = wound, guard = breach, church = sin), neither complete. Player assembles; nobody lectures.
+2. **Argument exposition.** Two people disagree; facts and culture split arrive together `[13]`. Later-chapter shapes: church thirds disagreeing over Elyra (never in Ch.1, where there is no hunt and nobody names her), Maren vs Vey's scouts at the Ch.3 accusation. Each teller biased, neither complete; an accusation is a claim Elyra can doubt, never confirmation. Player assembles; nobody lectures.
 3. **Demonstration then naming.** Show sanctuary safety/corruption behaviour/shard form in play, *then* allow a name. Naming before showing creates vocabulary homework; naming after creates recognition.
 4. **Incomplete local knowledge.** Nobody in Ch.1 explains the entity `[Canon/13]`. Alba knows soup, Seraphine practice, her village; she does not know cosmology and must not sound like she does. A character saying "I don't know" in voice is exposition about the world's limits — use it.
 5. **Exposition as tactic.** A fact deployed to win the scene (accusation, warning, price, claim of ownership) is drama; the same fact offered neutrally is a lecture. Rewrite neutral facts as moves: who benefits from saying this now?
@@ -128,7 +128,7 @@ Canon/13 rule, restated as scene law: **joke before danger, silence after grief;
 
 ### 10.1 Numbers (proposals inside 13's budgets)
 
-13 owns: line ≤90 chars, choice 3–8 words, bark ≤9 words, chapter word budgets, input every 6–8 boxes. 64 proposes scene-internal economy to validate on device `[Proposal, not standards]`:
+13 owns: line ≤90 chars, choice 3–8 words, bark <8 words, chapter word budgets, input every 6–8 boxes. 64 proposes scene-internal economy to validate on device `[Proposal, not standards]`:
 
 | Knob | Proposal | Why / test |
 |---|---|---|
@@ -145,7 +145,7 @@ Canon/13 rule, restated as scene law: **joke before danger, silence after grief;
 | New terms | ≤2 (§9) | Each tied to visible thing |
 | Ellipsis/silence boxes | ≤1 each type (§7) | Silence authored, not sprinkled |
 | Reading time | record on beat sheet (13) | Box count passing at 4 min = fail |
-| Bark vs scene | bark <8–9 words, no turn | If it turns, it is a scene; if not, bark/hub |
+| Bark vs scene | bark <8 words, no turn | If it turns, it is a scene; if not, bark/hub |
 
 Reading-speed sanity `[Sourced, low certainty]`: comfortable reading ≈15–20 chars/s, slower while watching a scene; typewriter defaults in the wild ≈30–60 chars/s with tap-complete.
 
@@ -238,7 +238,7 @@ Method owners: 13 §8.1 battery + 27 playtest method; 59 rationing. 64 specifies
 | 1 | Offer-by-task, Watched | Alba, already serving: "Sit. It goes cold standing." | Enter late: no greeting; want + obstacle in 5 words; care as instruction (voice) |
 | 2 | Refuse, Watched | Elyra: "I can eat standing. I am ready if—" | Deflection; vigilance as identity; interrupted by task, not speech |
 | 3 | Reaction, Watched | Nia takes her own seat, slides Elyra's chair out with a foot. No line. | CrossCode economy; Nia–Alba shorthand; place-at-table shown |
-| 4 | Literal, Watched | Alba: "Second bowl's for whoever needs it." Elyra: "Then keep it. I need one." | Literal comedy, sincere; subtext: need = weakness to her; joke lands, stop — no tag |
+| 4 | Literal, Watched | Alba: "Second bowl's for whoever needs it." Elyra: "Then keep it. I need one." | Literal comedy, sincere; subtext: need = weakness to her; joke lands, stop — no tag. Illustrative only: the canon Second Bowl is the later carry-to-two-doors quest, not a line or custom established at this meal |
 | 5 | Silence, Held | Alba looks at the empty place setting. Serves anyway. | Withheld: correction/explanation; carrier = serving; consequence = choice pressure rises |
 | 6 | **Choice, Chosen (turn)** | `[Sit]` / "One bowl. Then I go." / `[Say nothing]` | At turn; costs differ (debt / limit / refusal noticed); exact-line/bracket law (13) |
 | 7a | Reaction (sit) | Nia, pleased, covers it: "Chair works. Good." | Acknowledgement beat; teasing within affection; no emotion named |
@@ -278,6 +278,7 @@ Cold-read cohorts planned:         Comprehension questions (§14):
 **Maker checklist per scene** `[Proposal]`: five questions answered · beats named as tactics · turn located · first/last beat cut-tested · subtext test both directions (§5) · show order honoured · silence 4-part · comedy/grief placement legal · exposition tests (§9) · economy table (§10.1) · choice noticed + ledgered · voice tests (§11) · editing passes (§12) in order · cold-re…
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** until applied to a real Chapter 1 scene batch in-engine/on device where stated; no gate passes on this document. Maker never self-QCs (58); verdicts honest PASS/FAIL/BLOCKED/NOT RUN.
 
@@ -328,8 +329,8 @@ Each decided via ticket + recorded, not filled by drift; canon/ identity/publish
 - TTS flat-read allowed as diagnostic (§13.6) or banned to avoid VO drift? Spend/tooling gate if any.
 - Human comprehension tester pool for §14 (who, how many, device) vs agent-cohort pre-screen only for Ch.1 internal milestone — readiness claim depends on this answer.
 - Elyra avg-words/line arc targets per chapter (voice widening) — proposal from writing lead, continuity check, not canon.
-- BOUNDARIES/ROUTER/finder/studio sync for Playbook 64 (Scout owns, Lead E checks) — not done in this file. ---
+- BOUNDARIES/ROUTER/finder sync for Playbook 64: done (ownership row + route present, verified cycle 5). ---
 
 ## 20. Sources (researched 2026-12-27, own-wording synthesis)
 
-- Sources: 34 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 34 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

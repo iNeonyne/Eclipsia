@@ -1,0 +1,10 @@
+6dff073a0a612b55d4e4bc957342e6c9b0c0ee6a
+877
+AM game/scripts/combat3d/enemy_sprite_layer.gd
+MM game/scripts/hd2d/elyra_hd2d_controller.gd
+MM game/scripts/world/npc_sprite_layer.gd
+ M game/tools/residency_audit.py
+?? game/scripts/world/cast_residency.gd
+?? game/scripts/world/cast_residency_adapter.gd
+?? game/tests/gdscript/test_cast_residency_cycle12.gd
+?? studio/evidence/residency-cycle12/

@@ -1,23 +1,22 @@
 # Role 14 — Team Making + Leading: Structure, Roles, RACI, Capacity, Scaling (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-> How to *build* the Eclipsia studio team: which roles exist, who owns what,
-> how a new role/agent is "hired" (defined, briefed, trialled, evaluated),
-> and how the team scales without collapsing into coordination overhead.
-> Team leading (ex-role 15) is merged into this file (§Leading).
->
-> Eclipsia context: Neonyne is the director (creative/identity/publish
-> authority, directs from mobile, does not code). The coordinator (main
-> agent) is producer + integrator: it decides agent count, roles, tickets
-> and parallelism, and gives Neonyne one status digest, not per-agent spam.
-> Team leads spawn their own specialist subagents on disjoint scopes.
-> Chapter 1 first, fully made before later chapters (Chapter 2 only in
-> parallel if waiting). Capacity default ~16 agents, escalating toward 64
-> only when Neonyne asks for more. Canon (`gdd-canon.md`) and the master
-> directive (`../../studio/OPERATING-CONTRACT.md`)
-> win on any conflict with this file. This is a workflow reference, not canon.
+How to *build* the Eclipsia studio team: which roles exist, who owns what,
+how a new role/agent is "hired" (defined, briefed, trialled, evaluated),
+and how the team scales without collapsing into coordination overhead.
+Team leading (ex-role 15) is merged into this file (§Leading).
+
+Eclipsia context: Neonyne is the director (creative/identity/publish
+authority, directs from mobile, does not code). The coordinator (main
+agent) is producer + integrator: it decides agent count, roles, tickets
+and parallelism, and gives Neonyne one status digest, not per-agent spam.
+Team leads spawn their own specialist subagents on disjoint scopes.
+Chapter 1 first, fully made before later chapters (Chapter 2 only in
+parallel if waiting). Capacity default ~16 agents, escalating toward 64
+only when Neonyne asks for more. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Canon is `../../story/gdd-canon.md`. This is a workflow reference, not canon.
 
 ---
 
@@ -79,10 +78,17 @@ Rules:
   note for later. The coordinator's first job each cycle is a coverage check.
 - One agent may hold two functions only if the conflict is named
   (e.g. maker + own QC is a forbidden combination for code/proof claims;
-  see §8). Art is the current exception: per studio ruling 5, candidate
-  art passing maker quality/consistency/cut/fringe checks is
-  production-usable without independent art QC, and Neonyne's look verdict
-  can still reject/reopen any asset.
+  see §11). Art has **no independent art-QC gate** (PB-D14); status
+  vocabulary is `../58-qc-quality-control.md` §11A.1
+  (`blockout / candidate / production`). `production` — the only
+  term for production-usable/placeable — is declared by the lead
+  (RACI §6.1) once maker conformance + technical validation pass;
+  it does **not** wait for Neonyne or an independent art-QC verdict,
+  and it is not final/look-approved. Neonyne's look/identity verdict
+  is separate and can reject/reopen any asset, including
+  `production` art; no lead/maker may declare art final or
+  look-approved. Independent QC re-runs deterministic/spec proof and
+  QCs art-loading code only — never the look.
 - Titles vary wildly between studios ("producer", "director", "lead"
   mean different things in different places). In Eclipsia briefs, always
   define the role by its decisions/deliverables, never by title alone.
@@ -294,18 +300,19 @@ Q = Independent QC/reviewer, W = Writer lead.
 | Vision, pillars, identity (Elyra/cast look) | **A** | R | C | I | I | C |
 | Canon/story change (within dark-fantasy vision) | I* | C | C | I | I | **A/R** |
 | Canon/identity gate change | **A** | R | C | I | I | C |
-| Roadmap & chapter scope (doc 06) | I | **A/R** | C | I | I | C |
+| Roadmap & chapter scope (topic 10 + `../../studio/03-ROADMAP-P0-P1.md`) | I | **A/R** | C | I | I | C |
 | Cycle tickets, agent count/roles/parallelism | I | **A/R** | C | I | I | I |
 | Feature/system spec | I | C | **A** | R | C | C |
 | Implementation (code/content in scope) | I | I | **A** | R | I | I |
 | Code review / merge-to-mainline integration | I | **A** | R | R | C | I |
-| Art asset production-usable (maker checks) | I† | I | **A** | R | — | I |
+| Art `production` status (production-usable/placeable; maker conformance + technical validation, 58 §11A.1; no art-QC gate, PB-D14) | I† | I | **A** | R | C‡ | I |
+| Art look/identity verdict (separate from `production` status; can reject/reopen) | **A** | R | C | I | — | I |
 | Audio asset + mix | I | I | **A** | R | C | I |
 | Listening verdict (audio final) | **A** | R | C | I | C | I |
 | Device/FPS/touch verdict | **A** | R | C | I | C | I |
 | Playthrough / QA sign-off claim | I | **A** | C | I | R | I |
 | Chapter-ready claim (gate + playthrough + device) | **A** | R | C | I | C | C |
-| Delete non-needed material (hash/ref-verified) | I | **A** | R | R | C | I |
+| Delete asset/material (hash/ref-verified; standing state: NOT approved, BOUNDARIES — needs explicit Neonyne go each time) | **A** | R | R | R | C | I |
 | Delete canon/unique source | **A** | R | C | I | I | C |
 | Publish/send/spend, GitHub push/PR/release/APK | **A** | R | C | I | C | I |
 | Docs Space / roadmap mirror update | I | **A** | R | R | I | C |
@@ -314,9 +321,12 @@ Q = Independent QC/reviewer, W = Writer lead.
 \* Writers may revise canon/story within the vision, recorded in
 canon/docs and reported in the digest (Neonyne, 2026-12-27); identity
 and gate changes still need Neonyne's explicit go.
-† Neonyne's look verdict can reject/reopen any asset at any time;
-screenshots are sent only when Neonyne asks (internal real-renderer
-capture is still mandatory for visual work).
+† `production` use does not wait for Neonyne's verdict; that verdict
+can still reject/reopen any asset at any time. Screenshots are sent
+only when Neonyne asks (internal real-renderer capture is still
+mandatory for visual work).
+‡ Q re-runs deterministic/spec proof and QCs art-loading code
+(58 §11A.1 matrix); Q never gives a look verdict or art gate.
 
 How to use it: before a cycle, coordinator checks every ticket maps to
 a row with one A; any ticket whose A is Neonyne is batched into the
@@ -431,7 +441,7 @@ Scaling rules:
 5. **Staff** — assign leads; leads spawn specialists with full briefs
    (§5.4). New/changed role → trial ticket + rubric first (§5.2–5.3).
 6. **Run** — mid-cycle blocker sweep; conflicts up the ladder
-   (file 15 §5); scope changes queued, not injected.
+   (Leading §Feedback and conflict below; ex-role 15 merged here); scope changes queued, not injected.
 7. **Review + integrate** — non-maker QC, capture/playthrough/device
    evidence as the claim requires; coordinator integrates; honest
    PASS/FAIL/BLOCKED/NOT RUN per ticket.
@@ -476,6 +486,8 @@ sender anything. If they must ask, the handoff — not the receiver — failed.
 ---
 
 ## 11. QC gates (team-making)
+
+**Gates: NOT RUN 2026-12-28; owner = role 14; unblock = a staffed cycle run against the table below (independent code/proof QC, PB-D14).**
 
 | Gate | Pass condition | Fail action |
 |---|---|---|
@@ -530,8 +542,9 @@ the few big things, delegates the rest openly. Coordinator
 servant-leader to leads, hard-nosed about proof/scope. Leads: craft
 domain + specialists, player-coach (standard, briefs, review,
 unblock). Independent QC: verdict on work they did not make,
-evidence-only, no diplomacy discount (code/proof; art has no art-QC
-gate — Neonyne look verdict).
+evidence-only, no diplomacy discount (code/proof; art `production`
+status per 58 §11A.1, no art-QC gate — Neonyne look verdict is
+separate and can reject/reopen).
 
 ### Situational leadership (per task, not per agent)
 Instruct (new/risky/canon-adjacent: exact spec/files/checklist, small
@@ -604,7 +617,7 @@ rate is a scope problem — cut scope, don't add agents.
 - [ ] Digest: playable difference first, PASS/FAIL/NOT RUN honest
 - [ ] Retro: 1–3 owned experiments; role cards/RACI updated if reality moved
 
-Gates: RACI gate (one A, named R, Cs ≤5), scaling gate (acceptance/
+Gates (NOT RUN 2026-12-28; owner = role 14; unblock = §11 evidence): RACI gate (one A, named R, Cs ≤5), scaling gate (acceptance/
 rework stable as count rises), honesty gate (bad news travels fast).
 Anti-patterns: status theatre, RACI theatre, feedback as taste
 without evidence, punishing FAIL reports, delegating unproven work,

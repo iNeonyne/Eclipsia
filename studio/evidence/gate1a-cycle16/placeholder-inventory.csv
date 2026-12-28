@@ -1,0 +1,21 @@
+id,item,where,status,on_main_route,replaced_by_exit,gate
+PH-01,Elyra capsule proto body (fallback visual),game/scripts/combat3d/player_proto.gd,placeholder,yes-fallback,"HD-2D 256x384 cast, Neonyne look verdict",G9/G1A-P1
+PH-02,Enemy capsule protos + crystal dressing,game/scripts/combat3d/remnant_dummy.gd,placeholder,yes-fallback,detailed 2D cast sprites (candidate),G9/G1A-P1
+PH-03,Code-drawn placeholder body fallbacks (2D),game/scripts/elyra.gd,placeholder,fallback,final sprites; keep fallbacks until then,G9
+PH-04,Code-drawn fallback shrine,game/scripts/sanctuary.gd,placeholder,fallback,candidate shrine sprite/model,G9
+PH-05,"Spec-stub skill behaviours (8 of 9 skills candidate-labelled, 1 real; cycle16 pin)",game/scripts/shard_forms.gd,spec-stub,yes,per-skill real behaviour + independent QC,G9/G4
+PH-06,"3D-proto skill working labels, forms exposed from spawn on 3D path",game/scripts/combat3d/form_kit.gd,candidate,yes,canon ids/behaviour + unlock gating on 3D path,G9/G4
+PH-07,Greybox Briarford geometry (replaced/hidden where models land; streets/plaza/ford stay),game/scripts/world/greybox_briarford.gd,greybox,yes-partial,iso 3D town candidate set + EF9 verdict,G9/G1A-P1
+PH-08,Dormant streamed west ring town (PH-01 ruling),game/scripts/world/region_authoring.gd,dormant,no,stays dormant; Briarford is the Ch1 town,G9/G10
+PH-09,Consumable model undecided (data contract only),game/scripts/systems/balance_tables.gd,undecided,no,Neonyne decision (charges/items/none),G9
+PH-10,"Ch2 dialogue absent (sequence_id null, flagged)",game/data/dialogue_index.json,absent,no,authorised Ch2 dialogue,G9
+PH-11,"Cast catalogue candidate_not_final (portraits + static single-frame NPC bodies, animation owed)",game/scripts/ui/cast_catalog.gd,candidate,yes,final cast family + Neonyne look verdict,G9/G1A-P1
+PH-12,Candidate audio wiring (listening NOT RUN),game/scripts/audio/audio_wiring.gd,candidate,yes,production audio listened on POCO,G9/G1A-P2
+PH-13,Candidate combat VFX / telegraph presentation,game/scripts/combat/combat_vfx.gd,candidate,yes,phone-size readability proof,G9/G4
+PH-14,"Authored dressing candidate GLBs (42 solid + 187 soft placements, cycle16 matrix)",game/scripts/world/authored_dressing.gd,candidate,yes,final town set after EF9 ranking,G9/G3
+PH-15,"Briarford model town candidate set (136 placements, cycle16 matrix; GLB door scale EF6 pending)",game/scenes/world/briarford_models.gd,candidate,yes,EF9 A/B + asset rescale approval,G9/G3
+PH-16,"Sanctuary service stub UI (repair/skill-reset, unreachable from live interact, cycle12)",game/scripts/ui/service_screen.gd,stub,no,live UI reachability ruling + playtest,G9/G5
+PH-17,Map/objective/journal data-bound stub screen,game/scripts/ui/map_objective_journal_screen.gd,stub,yes,final UI kit pass + device touch proof,G9/G8
+PH-18,NPC low-poly staging bodies (candidate),game/scripts/world/npc_staging.gd,candidate,yes,"detailed 2D NPC sprites (candidate, look verdict)",G9/G1A-P1
+PH-19,Ch1 dialogue candidate text,game/data/dialogue_ch1_main.json,candidate,yes,writer final pass,G9
+PH-20,Region catalog candidate models (324 placed / 194 lod1 / 17 state_alternate / 15 texture / 4 excluded),game/scripts/world/region_models.gd,candidate,partial,shipped-set final list (residency lane),G9/G1A-P1

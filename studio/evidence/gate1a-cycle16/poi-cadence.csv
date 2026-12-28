@@ -1,0 +1,16 @@
+poi,x_m,z_m,nearest_poi,nn_m,nn_s_at_5.2mps
+spawn,4.0,22.0,border:banner_road.shrine,5.66,1.09
+alba_door,1.8,-6.8,briarford_sanctuary,14.51,2.79
+western_shrine,-15.0,-10.6,briarford_sanctuary,2.8,0.54
+briarford_sanctuary,-12.2,-10.6,western_shrine,2.8,0.54
+story:sq_second_bowl_millow,-14.0,10.0,border:briarford.shortcut.orchard_gate,6.4,1.23
+story:sq_second_bowl_ford,20.5,2.2,story:sq_second_bowl_cart,4.0,0.77
+story:sq_second_bowl_cart,24.5,2.2,story:sq_second_bowl_ford,4.0,0.77
+zone:veywatch,18.0,-14.0,enemy:ch1_veywatch_caster,6.32,1.22
+enemy:ch1_ford_frontline,29.0,5.0,story:sq_second_bowl_cart,5.3,1.02
+enemy:ch1_battlefield_rusher,-30.0,-14.0,western_shrine,15.38,2.96
+enemy:ch1_veywatch_caster,20.0,-20.0,zone:veywatch,6.32,1.22
+border:banner_road.shrine,0.0,18.0,spawn,5.66,1.09
+border:veywatch.gate,48.0,-36.0,enemy:ch1_veywatch_caster,32.25,6.2
+border:aldenmere.gate,64.0,0.0,enemy:ch1_ford_frontline,35.36,6.8
+border:briarford.shortcut.orchard_gate,-9.0,6.0,story:sq_second_bowl_millow,6.4,1.23

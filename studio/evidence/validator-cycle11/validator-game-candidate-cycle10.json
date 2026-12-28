@@ -1,0 +1,92 @@
+{
+  "tier": "elyra",
+  "cell": [
+    256,
+    384
+  ],
+  "directions": null,
+  "sets": [
+    {
+      "set": "2 loose PNGs",
+      "verdict": "PASS",
+      "frames": 2,
+      "fail_frames": 0,
+      "warn_frames": 0,
+      "batch_fails": [],
+      "batch_warns": [],
+      "fail_reasons": {},
+      "semi_max": 0.0,
+      "bbox_bottom_range": [
+        369,
+        369
+      ],
+      "colour_totals": {
+        "navy": 96,
+        "blue": 250,
+        "white": 4418,
+        "purple": 3844,
+        "red": 1494
+      },
+      "info": {}
+    }
+  ],
+  "results": [
+    {
+      "file": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_candidate_256x384.png",
+      "status": "PASS",
+      "fails": [],
+      "warns": [],
+      "metrics": {
+        "state": null,
+        "width": 256,
+        "height": 384,
+        "opaque": 24932,
+        "opaque_frac": 0.2536,
+        "semi_frac": 0.0,
+        "bbox": [
+          10,
+          29,
+          245,
+          369
+        ],
+        "feet_baseline": 368.0,
+        "bbox_bottom": 369,
+        "feet_cx": 130.3,
+        "navy": 48,
+        "blue": 125,
+        "white": 2503,
+        "purple": 1922,
+        "red": 774
+      }
+    },
+    {
+      "file": "studio/evidence/elyra-pixel-candidate-cycle10/elyra_idleA_body_256x384.png",
+      "status": "PASS",
+      "fails": [],
+      "warns": [],
+      "metrics": {
+        "state": null,
+        "width": 256,
+        "height": 384,
+        "opaque": 23481,
+        "opaque_frac": 0.2389,
+        "semi_frac": 0.0,
+        "bbox": [
+          78,
+          40,
+          208,
+          369
+        ],
+        "feet_baseline": 368.0,
+        "bbox_bottom": 369,
+        "feet_cx": 126.2,
+        "navy": 48,
+        "blue": 125,
+        "white": 1915,
+        "purple": 1922,
+        "red": 720
+      }
+    }
+  ],
+  "verdict": "PASS"
+}

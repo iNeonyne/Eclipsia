@@ -1,0 +1,3 @@
+     88 compress/mode=0
+     88 mipmaps/generate=false
+0

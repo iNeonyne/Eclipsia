@@ -1,7 +1,7 @@
 # godot-universal-spritepacker — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: godot-universal-spritepacker. Status (verified 2026-12-28): INSTALLED. godot-universal-spritepacker 1.4.0. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: godot-universal-spritepacker. Status (verified 2026-12-28): INSTALLED. godot-universal-spritepacker 1.4.0. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Verified commands (2026-12-28, from `--help`)
 
@@ -24,9 +24,9 @@
   AtlasTexture/SpriteFrames handoff (roles 05→08). Padding/dilation
   per topic 41; trimming OFF for cast (anchor contract) unless the
   ticket proves anchor offsets are preserved.
-- Order: Unfaker/Pillow conformance → pack → pngquant (only where
-  loss proven invisible, originals kept) → oxipng last. See
-  oxipng-pngquant.md.
+- Order: Unfaker/Pillow conformance → pack. pngquant/oxipng are
+  web/docs-only (removed from the game pipeline — see
+  oxipng-pngquant.md); never quantize/squeeze the cast atlas.
 - Atlas/memory budgets: topic 41/BOUNDARIES; role 12 owns pipeline.
   Maker conformance checks; no art-QC gate.
 

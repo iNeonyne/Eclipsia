@@ -1,8 +1,8 @@
 # 10 — How Big Studios Build Game Roadmaps & Milestones
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 10 — roadmap/milestones/gates/cut order. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 10 — roadmap/milestones/gates/cut order. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. The core idea in plain words
 
@@ -37,8 +37,8 @@ Definitions vary by studio/publisher — **write yours down and do not move them
 | **Vertical Slice** | What will the finished game feel like — and what does one unit of content really cost? | Short section (often ~3–15 min; cut content, not quality) at **near-final quality in every discipline**: gameplay, art, audio, UI, save/load where relevant. Representative systems all present. **Measured cost/velocity per unit** (per room/street/character/enemy). | **The big gate:** expand to full production, rework, run one more constrained milestone, or stop/shelve. Publishers often decide funding here. |
 | **Production** | Build the game at scale. | Feature + content creation through proven pipelines, in sprints/iterations, regular integrated builds + playtests. Usually the longest phase (>half the schedule in many guides). Team grows only after slice approval. | Rolling gate reviews per milestone. |
 | **Alpha** | Is everything *in*, even if rough? | **Feature-complete**: every planned feature/system/mode exists and works in some form; playable start-to-finish; narrative systems in place; world sufficiently built for a lucid draft of the whole. Placeholder content/bugs allowed. **No new features after alpha without explicit approval.** | Feature lock. Remaining work = content completion + fixes. |
-| **Content lock / Content complete** | Is all content final? | All levels, text, assets final; only fixes allowed; localisation can work on final text. | Freeze content. |
-| **Beta** | Is it stable, balanced, polished? | **Content-complete**; focus shifts to bug fixing, balancing, performance/optimisation, localisation testing, external/closed playtests. No known critical/blocker bugs; performance near target. Ubisoft wording: beta delivers the fully polished experience, then playtesting/balancing/debugging. (Studios differ — hence written criteria.) | Enter release-candidate hardening. |
+| **Content lock / Content complete** | Is all content final? | All levels, text, assets final; only fixes allowed. (Localisation excluded, BOUNDARIES rule 6.) | Freeze content. |
+| **Beta** | Is it stable, balanced, polished? | **Content-complete**; focus shifts to bug fixing, balancing, performance/optimisation, external/closed playtests. No known critical/blocker bugs; performance near target; no localisation testing (excluded, BOUNDARIES rule 6). Ubisoft wording: beta delivers the fully polished experience, then playtesting/balancing/debugging. (Studios differ — hence written criteria.) | Enter release-candidate hardening. |
 | **Release Candidate (RC) / Gold / Master** | Can this exact build ship? | Build the team believes can ship; bug thresholds met (zero blocker/crash); platform certification / store review passed; final approval of content + functionality. | Ship / submit. |
 | **Launch + Operations / Live** | Is it ready to sell, and supported after? | Store pages, trailer, review access, crash/support monitoring in first days; post-launch content/updates (Ubisoft Operations/Live phase). | Release, then live roadmap. |
 | **Post-mortem** | What did we learn? | Structured review: what went well/wrong, keep / rework / defer / cut table, lessons for next milestone/game. | Feed next plan; do not repeat. |
@@ -55,7 +55,7 @@ Notes that matter:
 A slice is a **decision tool, not a small finished game**. It must validate four things at once:
 
 1. **Fun survival** — the fun from the prototype survives full design, real art, real UI/audio.
-2. **Pipeline** — the team can actually produce this quality repeatedly (model → rig → animate → import → light → optimise → capture/QC), not once heroically.
+2. **Pipeline** — the team can actually produce this quality repeatedly (model/sprite → rig/animate → import → light → optimise → capture/QC), not once heroically.
 3. **Architecture/feasibility** — engine, camera, input, save, streaming, performance budget on target device.
 4. **Velocity / unit cost** — how long one representative unit *actually* took, including rework, integration, testing and QC. That number, not hope, sizes the rest of the roadmap.
 
@@ -81,7 +81,7 @@ Slice discipline:
 
 ## 5. Dependencies & the critical path
 
-- A **dependency** names: deliverable, owner, and the moment it's needed. "Art depends on design" is useless; "rigged Elyra v2 (owner: character track) needed before combat animation integration can start" is a plan.
+- A **dependency** names: deliverable, owner, and the moment it's needed. "Art depends on design" is useless; "Elyra 8-direction sprite set v2 (owner: character track) needed before combat animation integration can start" is a plan.
 - Most dependencies are **finish-to-start** (B can't start until A finishes); start-to-start and finish-to-finish exist for overlap (e.g. testing sign-off can't finish before development finishes). Record only *real* dependencies (work, materials, approvals, shared people/tools) — imaginary/habitual sequencing serialises work that could run parallel.
 - **Critical path** = longest chain of dependent tasks; it sets the shortest possible duration. Tasks on it have **zero float** (slack): slip a day, finish a day late. Off-path tasks have float they can absorb. Float belongs to the *chain*, not the individual task — if the first task spends it, the next becomes critical.
 - How to find it: list activities → estimate durations (ask the people doing the work) → write dependencies (the step most schedules skip) → forward pass (earliest start/finish) → backward pass (latest start/finish) → float = latest − earliest start; zero-float chain is critical.
@@ -114,6 +114,7 @@ Process:
 - Update the plan when evidence changes and **preserve why** the decision changed (decision log). A plan that never changes is not being inspected.
 
 ## 7. Gates & kill criteria
+> Gate status 2026-12-28: NOT RUN until run; owner: 10 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 A **gate** is a short list of questions written **when the phase is planned**, not when it ends — otherwise the bar moves to fit whatever got built.
 
@@ -136,7 +137,7 @@ Gate review checklist (generic):
 - Kill-gate portfolio logic (big studios): many ideas enter conception, few survive each gate. Killing early is the system working, not failing. Sunk cost is not evidence.
 - Stop/pause authority and resume-after-stop rules should be explicit (who can stop, who can authorise resume, what evidence resume requires).
 
-External gates to plan around, not discover: publisher/funding milestone payments (where applicable), platform certification, store review, licence/legal clearance (music, fonts, assets), localisation lock. These waits are not under team control — buffer before them.
+External gates to plan around, not discover: publisher/funding milestone payments (where applicable), platform certification, store review, licence/legal clearance (music, fonts, assets). (Localisation is excluded, BOUNDARIES rule 6 — no localisation lock to plan.) These waits are not under team control — buffer before them.
 
 ## 8. Scope triage — what to cut, in what order
 
@@ -187,6 +188,7 @@ Big studios run **parallel discipline tracks** (design, gameplay/code, art/anima
 - [ ] Estimate-vs-actual capture planned
 
 ### 10.3 Gate review
+> Gate status 2026-12-28: NOT RUN until run; owner: 10 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 - [ ] §7 checklist completed; PASS/FAIL/NOT RUN per criterion
 - [ ] Decision + rationale logged; roadmap/forecast updated
 - [ ] Next gate criteria written; cut list updated

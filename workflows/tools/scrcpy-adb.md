@@ -1,7 +1,7 @@
 # Playbook: scrcpy + adb — POCO device proof for Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: scrcpy + adb — POCO device proof. Status (verified 2026-12-28): PARTIAL. adb INSTALLED (SDK platform-tools 37.0.4); scrcpy NOT installed (role-12 ticket). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: scrcpy + adb — POCO device proof. Status (verified 2026-12-28): PARTIAL. adb INSTALLED (SDK platform-tools 37.0.4); scrcpy NOT installed (role-12 ticket). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 
@@ -88,9 +88,8 @@ $ADB logcat -v time '*:W' > /tmp/eclipsia-logcat.txt &   # warnings+; kill after
 # 4. Stills (lossless PNG — use these for pixel-texture judgement)
 $ADB exec-out screencap -p > /tmp/poco-shot.png
 
-# 5. Frame grabs from the recording for inspection
-ffmpeg -i poco-session.mp4 -vf fps=1 /tmp/frames/f%04d.png
-ffprobe -v error -show_entries format=duration -of csv=p=0 poco-session.mp4
+# 5. Frame grabs from a recording: NOT RUN (scrcpy NOT INSTALLED —
+# no recording route; use adb screencap stills above)
 ```
 
 ### Wi-Fi / TCP-IP route
@@ -104,9 +103,10 @@ $ADB connect <ip>:<port>
 $ADB disconnect <ip>:<port>      # tidy up after
 ```
 
-Wi-Fi notes: lower `--video-bit-rate` (2–4M) and `--max-size` on weak Wi-Fi;
-drops are normal — reconnect, don't debug the game for a stream drop.
-USB is the proof-grade route (stable, charges phone, no LAN dependency).
+Wi-Fi notes: adb-over-Wi-Fi drops are normal — reconnect, don't
+debug the game for a connection drop. USB is the proof-grade route
+(stable, charges phone, no LAN dependency). (Historical scrcpy
+bitrate/size flags are not a current route: scrcpy NOT INSTALLED.)
 
 ## Gotchas
 
@@ -125,7 +125,7 @@ USB is the proof-grade route (stable, charges phone, no LAN dependency).
   fps/resolution as game performance; use in-game counters + logcat.
 - HyperOS/MIUI (POCO) may need extra toggles: "USB debugging (Security
   settings)" for input injection, and may kill background adb on lock.
-  Keep screen awake (`--stay-awake`) during sessions.
+  Keep the screen awake during sessions (historical scrcpy `--stay-awake` is NOT RUNNABLE).
 - Same package + different signing key already installed → install fails
   with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`; uninstall first (loses save
   data — warn in the ticket).

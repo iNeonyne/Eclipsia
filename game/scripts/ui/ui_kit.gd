@@ -1,21 +1,28 @@
 class_name UiKit
 extends RefCounted
-## Shared navy/gold UI-kit styling for Main HUD, journal and dialogue.
+## Shared ink/gold UI-kit styling for Main HUD, journal and dialogue.
 ##
 ## Kit assets are CANDIDATE (independent QC pending, see
 ## assets/ui/README_UI_KIT.md): 9-slice margins come from
 ## assets/ui/manifest.json (panels 28px, bars 28/8, buttons 24/18).
-## Palette law: navy/gold/white crystal; red = danger/low-HP only;
-## parchment panels (journal/dialogue) take dark ink text, navy
-## panels take white/gold text. No plain StyleBoxFlat plates here:
+## Palette law: navy is a colour-law violation. D14 replacement
+## (2026-12-28): warm ink-black field + red cross/accents + gold
+## trim; panel_navy.png filename kept (legacy name, ink pixels).
+## Rest of kit still carries navy until its asset pass (owed);
+## red = danger/low-HP only; parchment panels (journal/dialogue)
+## take dark ink text. No plain StyleBoxFlat plates here:
 ## every surface is a kit texture so HUD/journal/dialogue match.
 
 const UI := "res://assets/ui/"
-const NAVY := Color(0.063, 0.118, 0.290) ## #101E4A panel centre
 const GOLD := Color(0.949, 0.851, 0.541) ## #F2D98A label gold
 const GOLD_DEEP := Color(0.788, 0.635, 0.153)
 const INK := Color(0.15, 0.125, 0.094) ## parchment text
 const INK_MUTED := Color(0.42, 0.35, 0.22)
+## Dark-neutral scrim/outline/button-disc token: INK scaled 0.4
+## (0.15,0.125,0.094 -> 0.06,0.05,0.038). Replaces the dark-navy
+## scrim/dim/outline/button literals (hue 228-230, navy-cycle3);
+## internal UI token, not heraldry/D14. Use Color(SCRIM, alpha).
+const SCRIM := Color(0.06, 0.05, 0.038)
 const PAPER_TEXT := Color(0.968, 0.98, 1.0)
 
 const PANEL_PATHS := {
@@ -52,14 +59,14 @@ static func texture_style(path: String, margins: Array,
 	return box
 
 
-## Kit panel surface. Unknown kinds fall back to the navy HUD panel
+## Kit panel surface. Unknown kinds fall back to the ink HUD panel
 ## rather than an unstyled (plain) plate.
 static func panel_style(kind: StringName, content: float = 24.0) -> StyleBoxTexture:
 	var path: String = PANEL_PATHS.get(kind, PANEL_PATHS[&"hud"])
 	return texture_style(path, [28.0, 28.0, 28.0, 28.0], content)
 
 
-## Navy/gold button states (primary/secondary/small share geometry).
+## Ink/gold button states (kit textures pending navy purge) (primary/secondary/small share geometry).
 static func style_button(button: Button, kind: String = "primary") -> void:
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, _button_box(
@@ -73,7 +80,7 @@ static func style_button(button: Button, kind: String = "primary") -> void:
 	button.add_theme_color_override("font_disabled_color",
 		Color(0.55, 0.58, 0.66))
 	button.add_theme_color_override("font_outline_color",
-		Color(0.02, 0.03, 0.08, 0.9))
+		Color(SCRIM, 0.9))
 	button.add_theme_constant_override("outline_size", 4)
 
 
@@ -98,13 +105,13 @@ static func style_bar(bar: ProgressBar, kind: StringName,
 	return fill
 
 
-## Settings slider: navy track, gold fill, kit knob. Track/fill are
+## Settings slider: ink track, gold fill, kit knob. Track/fill are
 ## StyleBoxFlat, not the kit textures: capture-proven that HSlider
 ## draws nothing for the kit StyleBoxTexture track/fill in this
 ## build (min size correct, no pixels), leaving knob-only sliders.
 static func style_slider(slider: HSlider) -> void:
 	var track := StyleBoxFlat.new()
-	track.bg_color = Color(0.10, 0.14, 0.30)
+	track.bg_color = INK
 	track.set_corner_radius_all(6)
 	track.set_border_width_all(1)
 	track.border_color = GOLD_DEEP
@@ -125,17 +132,27 @@ static func style_slider(slider: HSlider) -> void:
 			load(UI + "settings/slider_knob_%s.png" % knob) as Texture2D)
 
 
-## Speaker nameplate label: navy kit plate, gold text, centred.
+## Speaker nameplate label: ink kit plate, gold text, centred.
 ## UI sound (PB14 UI bus): guarded lookup of the AudioWiring node
 ## main registers in the "audio_manager" group. No manager (tests,
-## title before audio boots) = silent no-op, never an error. Cues:
+## title before audio boots) = silent no-op, never an error. Routes
+## through AudioWiring.emit_ui_event -> main's registry when wired
+## (cycle20; direct play_cue bypassed registry cooldowns). Cues:
 ## ui_tap / ui_confirm / ui_cancel / ui_denied / ui_skip / ui_choice.
 static func play_ui_cue(from: Node, cue: String) -> bool:
 	if from == null or not from.is_inside_tree():
 		return false
 	var manager := from.get_tree().get_first_node_in_group(
 		"audio_manager")
-	if manager == null or not manager.has_method("play_cue"):
+	if manager == null:
+		return false
+	# Registry route first (cooldown/priority owned there); direct
+	# play_cue only for managers without the event route.
+	if manager.has_method("emit_ui_event"):
+		var result: Dictionary = manager.call(
+			"emit_ui_event", StringName(cue))
+		return bool(result.get("ok", false))
+	if not manager.has_method("play_cue"):
 		return false
 	return bool(manager.call("play_cue", cue))
 

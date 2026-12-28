@@ -22,11 +22,15 @@ const MAX_TELEGRAPHS := 3
 
 ## PH-01 ruling (B7/Q-8, studio decides): the streamed "west_ch1"
 ## algorithmic ring town is NOT a second settlement and must not be
-## reachable in the Ch1 slice — Briarford (origin, always resident)
+## instantiated/presented as one — Briarford (origin, always resident)
 ## is the authored town. Its code/data stay, labelled dormant, no
 ## unique source deleted. This file owns the ruling data; the
 ## instantiation switch lives in ModelStreaming (REGIONS/tick_now/
-## force_load), which must refuse dormant ids — see ph01.md
+## force_load), which must refuse dormant ids — see ph01.md.
+## D28 (no borders/open soft gating) does not change PH-01: the
+## ground there is open plain like everywhere else; only the
+## duplicate town scene is refused. That is content disposition,
+## not a border, wall, or story gate.
 ## escalation for the exact guard. Nothing authored here may sit
 ## inside a dormant region's ground (validate() enforces), so
 ## disabling it can never strand Ch1 content. Note the Ch1 spawn

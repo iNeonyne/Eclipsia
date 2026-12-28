@@ -1,0 +1,34 @@
+Elyra cycle15 lane1 validator report (maker conformance; user look verdict owed)
+shared palette: 128 colours (union 370)
+
+PASS  shared palette <=128  128 colours, union was 370
+PASS  front master 512x768 binary alpha  alpha 109087px bbox [132, 16, 399, 753]
+PASS  front no floating crystals (1 alpha component)  removed shard components >50px: [1125, 897, 781, 638, 624, 607, 592, 585, 477, 471, 464, 387, 280, 255]
+PASS  front layer partition disjoint+complete+reconstruction exact  {'body': 85471, 'scarf-skirt': 21338, 'halo_h0': 2278, 'core': 0, 'core_glow_semi_px': 0}
+PASS  front halo H0>=H1>=H2>=H3>H4=0  [2278, 2278, 2143, 1797, 0]
+PASS  front bright purple (scarf/lining) <15%  7.57% bright, 10.68% incl. dark dress violet shading
+PASS  back master 512x768 binary alpha  alpha 112238px bbox [67, 17, 354, 748]
+PASS  back no floating crystals (1 alpha component)  removed shard components >50px: [1052, 940, 733, 601, 595, 573, 547, 542, 465, 390, 377, 360, 354, 220]
+PASS  back layer partition disjoint+complete+reconstruction exact  {'body': 82096, 'scarf-skirt': 25933, 'halo_h0': 2100, 'core': 2109, 'core_glow_semi_px': 4492}
+PASS  back halo H0>=H1>=H2>=H3>H4=0  [2100, 2100, 1990, 1652, 0]
+PASS  back bright purple (scarf/lining) <15%  12.48% bright, 16.02% incl. dark dress violet shading
+PASS  side master 512x768 binary alpha  alpha 90156px bbox [165, 19, 462, 748]
+PASS  side no floating crystals (1 alpha component)  removed shard components >50px: [979, 792, 734, 563, 548, 498, 485, 356, 355, 335, 328, 248, 206]
+PASS  side layer partition disjoint+complete+reconstruction exact  {'body': 62338, 'scarf-skirt': 25762, 'halo_h0': 2056, 'core': 0, 'core_glow_semi_px': 0}
+PASS  side halo H0>=H1>=H2>=H3>H4=0  [2056, 2056, 2020, 1799, 0]
+PASS  side bright purple (scarf/lining) <15%  13.6% bright, 14.22% incl. dark dress violet shading
+PASS  core back only (front/side core=0)  back core 2109px bbox [224, 151, 293, 332]
+
+--- tools/studio/sprite_validator.py --tier elyra --master --no-directions ---
+exit 0
+WARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_front_master_512x768.png
+     WARN Elyra body height 738px outside 600-728 (121 §1)
+     WARN bbox bottom 754 vs feet line 736 (>8px)
+WARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_back_master_512x768.png
+     WARN Elyra body height 732px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+WARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_side_master_512x768.png
+     WARN Elyra body height 730px outside 600-728 (121 §1)
+     WARN bbox bottom 749 vs feet line 736 (>8px)
+VERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)
+

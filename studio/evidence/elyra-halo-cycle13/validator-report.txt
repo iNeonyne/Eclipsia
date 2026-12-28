@@ -1,0 +1,11 @@
+PASS studio/evidence/elyra-halo-cycle13/elyra_idleA_candidate_h0_256x384.png
+PASS studio/evidence/elyra-halo-cycle13/elyra_idleA_candidate_h4_256x384.png
+WARN studio/evidence/elyra-halo-cycle13/elyra_idleB_candidate_h0_256x384.png
+     WARN feet centre x 155 vs 128 (>16px design target)
+WARN studio/evidence/elyra-halo-cycle13/elyra_idleB_candidate_h3_256x384.png
+     WARN feet centre x 155 vs 128 (>16px design target)
+WARN studio/evidence/elyra-halo-cycle13/elyra_idleB_candidate_h4_256x384.png
+     WARN feet centre x 155 vs 128 (>16px design target)
+PASS studio/evidence/elyra-halo-cycle13/elyra_idleC_candidate_h0_256x384.png
+PASS studio/evidence/elyra-halo-cycle13/elyra_idleC_candidate_h4_256x384.png
+VERDICT PASS (7 files, tier=elyra, cell=256x384)

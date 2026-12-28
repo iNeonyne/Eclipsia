@@ -1,8 +1,12 @@
 # 30 — Art Direction Bible: Pillars, HD-2D Style Lock, Palette
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+> Summary: 1. Purpose — what this bible is for, and what it is not; 2. Pillars; 3. The style lock — HD-2D: detailed 2D cast in pixel-texture 3D…; 4. Palette; 5. Materials; 6. Light; 7. Shape, scale and camera relationship; 8. Reference board governance; 8A. Concept art production — from brief to buildable sheet; 8B. Concept art for HD-2D sprites — the buildable sheet; 9. Consistency across assets; 10. Review process; 11. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 12. Anti-patterns; 13. Open decisions (need Neonyne verdict or a proving capture); 14. Sources.
 
 ## 1. Purpose — what this bible is for, and what it is not
 
@@ -10,7 +14,7 @@
 
 Eclipsia is made by many agents in parallel, none of whom can see each other's work while making it.
 Without a written, checkable look, every agent produces a locally-good asset in a slightly different
-game: one cottage is painterly, one is flat low-poly, one banner is dark #14101C, the next is royal blue
+game: one cottage is painterly, one is flat low-poly, one banner is dark #14101C+red cross, the next is a different field/cross
 with a different cross, texel density jumps 4× between a crate and the wall behind it. The result
 reads as a collage even when every single asset is fine on its own. That failure mode —
 inconsistency, not ugliness — is the one art-direction guides name first: mismatched rendering
@@ -85,7 +89,7 @@ game. Mechanism: the style lock (§3) and consistency system (§9). Test: the fa
 asset placed beside three accepted assets at gameplay zoom; a viewer who has never seen the game
 should not be able to pick out "the one from a different game." **P3 — Colour means something, and
 reserved colours stay reserved.** White, purple, red and dark #14101C are not decoration; they are
-vocabulary (§4.1). Mechanism: reserved-colour law + per-region palettes that never steal a reserved
+vocabulary (§4.1). Blue is allowed (PB-D4, 2026-12-28); Elyra's blue segmented spine core on the back (no chest core) is identity, not scenery dressing. Mechanism: reserved-colour law + per-region palettes that never steal a reserved
 hue for scenery. Test: sample the capture — any large white mass that is not
 crystal/sanctuary/Elyra's hair, any saturated purple that is not corruption or Elyra's scarf/lining,
 any red mass that is not danger/eyes/heraldic cross, fails. Reserved-colour discipline is how
@@ -205,15 +209,16 @@ Decide once, apply everywhere, and write the decision here when made:
 | **White** (bright, near-pure) | Crystal, sanctuary, Elyra's hair/shards | Only as tiny specular/highlight pixels; never a large scenery mass, never corruption, never ordinary cloth/stone at full brightness |
 | **Purple** (saturated) | Corruption; Elyra's scarf/lining | Desaturated violet-grey may appear in shadow ramps; saturated purple scenery, clothing or magic that is not corruption is prohibited |
 | **Red** (saturated) | Danger, Elyra's eyes/gems, small heraldic cross | Never large cloth/architecture masses; a red roof, red banner field or red enemy body breaks the law (danger telegraphs must own red) |
-| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The locked dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. No blue heraldry anywhere |
+| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The chosen heraldry dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. Single spec everywhere; no variant heraldry |
+| **Blue** (incl. navy) | Elyra's blue segmented spine core on back (no chest core) | Allowed (PB-D4, 2026-12-28 — navy is not a violation); blue masses must not read as telegraph (RED, PB-D5) or crystal (white, never purple) |
 
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
 colliding; where a region colour and a signal colour do collide (red boon glow in crimson Asphodel)
 it is the known weak point `[Sourced]` (§14.5). Eclipsia's version: scenery palettes (§4.3) must be
-built *around* the four reserved colours, leaving them free to mean something. Elyra is the
+built *around* the reserved colours, leaving them free to mean something. Elyra is the
 deliberate exception that proves the law: she carries white (hair/shards), purple (scarf/lining),
-red (eyes) and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
+red (eyes), a blue segmented spine core on the back (no chest core) and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
 borrow that combination (file 31 §6).
 
 ### 4.2 Value structure before hue
@@ -273,7 +278,7 @@ capture disagrees with its key.
 - Scenery saturation stays below actor/accent saturation in the same frame `[Proposal]`. If
   a bush is more saturated than Elyra's scarf, the bush is wrong.
 - Warm/cool: lit faces warm, shadow faces cool, consistently across the whole game `[Eclipsia
-  proposal]`. Hue-shifted ramps (lights toward yellow, darks toward purple-blue, tinted darks
+  proposal]`. Hue-shifted ramps (lights toward yellow, darks toward purple-black, tinted darks
   instead of pure black) are the pixel-art form of this rule `[Sourced]` (§14.11) — with the
   Eclipsia caveat that shadow violet must stay desaturated so it never reads as corruption purple
   (§4.1).
@@ -295,14 +300,14 @@ palette transform applied after the texture `[Sourced]` (§14.17). Consequences:
   and texture. Ramp length 4–5 steps (3 minimum, 5 for hero detail); saturation peaks mid-ramp;
   ends are tinted, never pure black/white; chroma tapers at both ends or sRGB gamut clipping
   collapses adjacent steps into one `[Sourced]` (§14.17).
-- **Hue drift is small and directional:** lights toward yellow, darks toward blue-violet
+- **Hue drift is small and directional:** lights toward yellow, darks toward purple-black/violet (blue/navy allowed, PB-D4; shadow family stays purple-black/violet by palette choice)
   (desaturated — §4.1 forbids reading as corruption purple); yellows/oranges darken toward red.
   Neutrals keep a slight temperature; pure grey reads as unfinished next to warm stone.
 - **Skin is several ramps, not one darkened:** undertone families (warm / neutral / olive /
   cool-deep), each 4–5 steps. Light skin travels toward yellow-peach; deep skin travels little in
   hue and needs a long value range; the first shadow (terminator) is redder and more saturated
-  before deeper shadow cools — blue skin shadow reads dead `[Sourced]` (§14.19). Hair is a 3–4
-  step mass with a curved highlight band; even black hair needs blue-black form shading.
+  before deeper shadow cools — cold desaturated-violet skin shadow reads dead `[Sourced]` (§14.19). Hair is a 3–4
+  step mass with a curved highlight band; even black hair needs purple-black form shading.
 - **Clothing variation is not recolouring:** culture/wealth/occupation vary value pattern,
   saturation ceiling and finish (patch, fade, repair) while preserving the value ladder and the
   reserved-colour law. A dye variant that changes the ladder is a new design, not a variant.
@@ -337,7 +342,7 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
 - Choose **curves** for sun colour/intensity, ambient, fog colour/density and exposure across
   phases (file 72 owns the clock/phases; file 24 owns implementation); grade is final trim only.
   A dark overlay alone greys pixel art and dims lamps — per-colour time-of-day rows (shadows go
-  blue, lamps stay warm, blue-hour intermediate) are the 2D form of the same rule, and emissives
+  purple-black, lamps stay warm, violet-hour intermediate) are the 2D form of the same rule, and emissives
   are exempt `[Sourced]` (§14.20).
 - Night **compresses world value range and cools neutrals**; crystal/emissive white and danger
   telegraphs keep their value separation. If night makes the sanctuary crystal merely "a bright
@@ -347,7 +352,7 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
   hue alone. Same for red telegraphs over warm lamplight.
 - **Fog has a gameplay ceiling:** fog desaturates and lifts darks, erasing silhouette contrast
   first at screen edges. Cap density/distance inside gameplay space; fog colour follows phase
-  (cold blue-grey night, amber dusk) but never lifts the ground into the actor value band (§4.2).
+  (purple-black night, amber dusk) but never lifts the ground into the actor value band (§4.2).
 
 ### 4.9 UI palette is a separate system `[Proposal]`
 
@@ -406,8 +411,8 @@ master materials so one parameter change propagates everywhere, instead of fixin
 |---|---|---|---|---|
 | Stone / plaster / timber / thatch | High (matte) | 0 | None | No glossy scenery; gloss is a signal |
 | Ordinary cloth / leather | High | 0 | None | Heraldic cloth same response, dark #14101C field + small red cross only |
-| Iron / steel (mechanical boots, tools; Elyra hands are skin) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
-| Gold (halo, ear units, trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
+| Iron / steel (mechanical boots, tools; Elyra's hands are black cloth gloves with gold trim, not metal) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
+| Gold (halo (no ear units), trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
 | White crystal / sanctuary | Low | 0 | Yes, white | The brightest emissive in frame; nothing else may out-glow it |
 | Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[Canon]` |
 | Skin / hair | High | 0 | None | Hair ramps per character sheet (file 31) |
@@ -629,9 +634,11 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
   over what, where it bends for rig); material + palette-role callouts;
   3–6 action/personality poses; expression range only if portraits/
   dialogue framing need it (67). **Elyra sheet must show both states**
-  `[Canon, Neonyne 2026-12-27]`: human-looking body with skin hands at
-  full health; damaged/low-health state revealing robotic internals
-  (cracked skin/armour, metal joints/fingers, red core cracks). Shards
+  `[Canon; gloves lock Neonyne 2026-12-28]`: light-armour fighting outfit
+  (less arm armour) with black cloth gloves with gold trim intact at full
+  health; damaged/low-health state tearing gloves/armour to reveal robotic
+  internals (torn glove cloth, cracked armour, gold joints/metal fingers,
+  blue spine-core glow on the back). White crystals, never purple; blue segmented spine core on the back (no chest core) present in both states. Shards
   drawn as separate layer, never a solid weapon (70).
 - **Enemy/creature:** silhouette vs Elyra scale bar, threat read at
   gameplay distance, telegraph surfaces, corruption stage if any (61/73).
@@ -691,7 +698,7 @@ decision record (delete-non-needed rule, licence/canon history kept).
 ### 8A.8 Handoff package — what the sprite artist receives
 
 Per cast member: production sheet (§8A.5) with 8-direction poses
-(16 stretch), 256×384 frame spec, palette ramps, skin-hands /
+(16 stretch), 256×384 frame spec, palette ramps, gloved-hands /
 damage-robotics overlays where applicable (31 §6A), shard layer
 separate for Elyra (12, white, never merged), portrait spec (2D),
 do/don't, and unknowns list. Per 3D prop/town piece: model sheet
@@ -714,12 +721,14 @@ sheets apply to town/props only.
 ### 8B.1 Verdict — readable beats beautiful `[Proposal]`
 A sheet passes if a second artist/agent can produce the 8-direction
 256×384 sprite set (16 stretch) without inventing identity:
-silhouette, palette ramps, costume masses, skin hands, motif, and
+silhouette, palette ramps, costume masses, hands (Elyra: black cloth
+gloves with gold trim), motif, and
 damage overlays (Elyra) are all pinned.
 
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
-  purple scarf, skin hands, 12 shards as separate layer, D0–D3
+  purple scarf, blue segmented spine core on the back (no chest core), black cloth gloves with gold trim, light armour (less arm
+  armour), 12 white shards (never purple) as separate layer, DMG0–DMG3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
   pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.
@@ -734,7 +743,8 @@ damage overlays (Elyra) are all pinned.
   no perspective drift between facings; mirrored facings only where
   asymmetry (damage overlays, motif side) is on separate layers.
 - Colour law on every sheet: white=sanctuary, purple=corruption+
-  Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry.
+  Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry,
+  blue allowed (Elyra's spine core on back (no chest core), PB-D4).
 - AI-generated views: expect drift; audit direction-to-direction
   identity (hair mass, scarf, hands, motif) before handoff; a
   drifted facing is redrawn, never shipped as a variant.
@@ -807,6 +817,7 @@ step costs more than the last `[Sourced]` (§14.2):
 ## 10. Review process
 
 ### 10.1 Roles (no art-QC gate)
+> Gate status 2026-12-28: NOT RUN until run; owner: 30 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **Maker** (the agent who made the asset/scene): runs every check in §10.2–§10.3, fixes failures,
   records results honestly including `NOT RUN` and `BLOCKED`.
@@ -854,6 +865,7 @@ because they change what "Eclipsia look" means (identity gate) `[Canon]`.
 ---
 
 ## 11. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+> Gate status 2026-12-28: NOT RUN until run; owner: 30 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Status words are used exactly: **PASS** = checked and holds, with evidence; **FAIL** = checked and
 does not hold; **NOT RUN** = not yet checked (never report as pass); **BLOCKED** = cannot check,
@@ -879,9 +891,9 @@ additionally needs Neonyne's look verdict and the device/playtest gates owned el
 | CA5 AI provenance | §8A.6 manifest (tool/prompt/refs/edits) | Manifest entry | `NOT RUN` |
 | CA6 Handoff | §8A.8 package + unknowns list to production | Handoff in ticket | `NOT RUN` |
 | CA7 Sprite sheet | §8B.2 sheet class correct; §8B.3 guides/dimensions/separate layers | Sheet + gameplay-zoom capture; user look verdict | `NOT RUN` |
-| CA8 Construction | §8B.4 primary forms, parts list, layer/exploded, symmetry, depth decided or unknown-listed | Sheet callouts | `NOT RUN` |
-| CA9 Material split | §8B.5 callouts + geometry/texture/cut per detail vs budget | Callout table | `NOT RUN` |
-| CA10 AI view audit | §8B.7 alignment audit passed or contradictions listed; §8B.9 blockout silhouette vs sheet | Audit + blockout capture | `NOT RUN` |
+| CA8 Construction | §8A.5/§8B.2 primary forms, parts list, layer/exploded, symmetry, depth decided or unknown-listed | Sheet callouts | `NOT RUN` |
+| CA9 Material split | §8A.5 callouts + geometry/texture/cut per detail vs budget | Callout table | `NOT RUN` |
+| CA10 AI view audit | §8B.3 alignment audit passed or contradictions listed; blockout silhouette vs sheet | Audit + blockout capture | `NOT RUN` |
 
 A gate may move to PASS only with its evidence attached or linked. "Looks fine to me" from the maker
 is a claim, not evidence.
@@ -922,9 +934,9 @@ is a claim, not evidence.
 16. **Hero image as blueprint.** Production builds from one dramatic 3/4 AI painting; back/depth/
     construction invented per-agent. Fix: §8B.1 appeal vs model sheet separation.
 17. **Drifting turnaround.** Views at mismatched scale/height, asymmetry flipped in back view,
-    counts changing between views. Fix: §8B.3 guides + §8B.7 audit before handoff.
+    counts changing between views. Fix: §8B.3 guides + alignment audit before handoff.
 18. **Detail-first sheet.** Filigree/stitching specified, primary forms/parts/depth undecided;
-    geometry-vs-texture discovered after modelling (house 63k-tri lesson). Fix: §8B.4–8B.6.
+    geometry-vs-texture discovered after modelling (house 63k-tri lesson). Fix: §8B.2–§8B.3.
 
 ---
 

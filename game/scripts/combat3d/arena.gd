@@ -79,6 +79,9 @@ func build() -> void:
 	add_child(env)
 	# Actors: front-line trio by default; spawn_enemy adds jobs/boss.
 	player = Combat3DPlayerProto.new()
+	# QA arena: exercise the full 3-form/9-skill/ult kit. Normal
+	# play (main) never sets this; story gating lives in the proto.
+	player.debug_unlock_all = true
 	player.position = Vector3(0, 0.1, 3.5)
 	add_child(player)
 	player._build() # shards exist even before _ready (headless tests)
@@ -295,7 +298,9 @@ func consume_buffered(now_msec: int) -> void:
 		player.try_attack(candidates())
 	var skill_actions := [&"skill_dawnbrand", &"skill_2", &"skill_3"]
 	for slot in skill_actions.size():
-		if player.skill_cooldown_left(slot) <= 0.0 \
+		if not player.is_skill_unlocked(player.form, slot):
+			player.buffer.consume(skill_actions[slot], now_msec)
+		elif player.skill_cooldown_left(slot) <= 0.0 \
 				and player.buffer.consume(skill_actions[slot], now_msec):
 			player.try_skill(slot, candidates())
 

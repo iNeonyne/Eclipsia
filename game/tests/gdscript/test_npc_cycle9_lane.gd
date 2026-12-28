@@ -16,8 +16,12 @@ func _npcs() -> NpcStaging:
 
 func test_routes_start_home_and_loop() -> void:
 	for id: String in NpcStaging.ROUTES:
+		# Kit villagers home in STAGED, detailed sprites in
+		# DETAILED_STAGED (cycle6 routes); first POI is home.
+		var home: Vector3 = NpcStaging.STAGED.get(id,
+				NpcStaging.DETAILED_STAGED.get(id, Vector3.ZERO))
 		assert_eq(NpcStaging.ROUTES[id][0][0],
-				NpcStaging.STAGED[id], id + " route starts home")
+				home, id + " route starts home")
 		var period := NpcStaging.route_period(id)
 		assert_true(period > 20.0 and period < 90.0,
 				"%s period %.1fs" % [id, period])

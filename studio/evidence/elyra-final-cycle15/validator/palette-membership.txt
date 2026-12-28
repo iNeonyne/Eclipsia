@@ -1,0 +1,11 @@
+shared palette colours: 128
+source front: colours=128 off_palette=88
+source back: colours=128 off_palette=72
+source side: colours=128 off_palette=94
+remapped front: colours=59 off_palette=0
+remapped back: colours=68 off_palette=0
+remapped side: colours=51 off_palette=0
+elyra-shared-128.json: 128 colours, identical=True
+elyra-shared-128.gpl: 128 colours, identical=True
+elyra-shared-128.hex: 128 colours, identical=True
+swatch png: 128 colours, identical=True

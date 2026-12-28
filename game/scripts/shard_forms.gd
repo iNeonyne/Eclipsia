@@ -12,6 +12,13 @@ extends Node2D
 ## morph is that travel, with a per-shard stagger through an orbit detour),
 ## then scatter back. A still frame must show separated shards or it fails.
 ##
+## D24 FLAG (Neonyne, 2026-12-28, cycle 14): crystal companion/
+## shards ditched/paused for idle design (0 floating idle
+## crystals; 6 faceted white variant-B ditched/paused). Weapon-
+## form implications (Dual/Sword/Scythe shard assembly) are an
+## OPEN user decision — this combat code is NOT redesigned and
+## stands as-is pending that decision, not endorsed final design.
+##
 ## SHARD POOL (implementation counts, KI-06): this code uses exactly 12
 ## shards with stable identities. The count/allocations below are an
 ## implementation choice, NOT a Neonyne canon decision: §32's binding law
@@ -504,6 +511,45 @@ func is_dawnbrand_unlocked() -> bool:
 ## re-locks S2/S3 progress if milestones somehow landed first.
 func unlock_dawnbrand() -> void:
 	unlocked_skill_count[Form.DUAL] = maxi(unlocked_skill_count[Form.DUAL], 1)
+
+
+## Save form ids by Form index (SecondBowlQuest.FORM_IDS order).
+const FORM_IDS: Array[String] = ["dual_blades", "sword", "scythe"]
+
+
+## Authoritative sync from SecondBowlQuest.story_unlocks(state):
+## {forms: [form_id...], skill_slots: {form_id: count},
+## ultimate: bool}. This is the ShardForms read of the save's
+## skill_milestones tiers (D12): S2/S3 arrive here as slot counts,
+## never from in-memory unlock_skill calls alone. Replaces (never
+## widens beyond) current state — a fresh/corrupt save re-locks;
+## corrupt slot values lock that form instead of coercing into an
+## unlock; a now-locked current form falls back to Dual.
+## Integrator: call on load/new-game and after every unlock beat,
+## mirroring the 3D proto's apply_story_unlocks.
+func apply_story_unlocks(unlocks: Dictionary) -> void:
+	var forms: Variant = unlocks.get("forms", ["dual_blades"])
+	var slots: Variant = unlocks.get("skill_slots", {})
+	unlocked_forms = []
+	if typeof(forms) == TYPE_ARRAY:
+		for i in FORM_IDS.size():
+			if FORM_IDS[i] in (forms as Array):
+				unlocked_forms.append(i)
+	if unlocked_forms.is_empty():
+		unlocked_forms = [Form.DUAL]
+	for i in FORM_IDS.size():
+		var count: Variant = (slots as Dictionary).get(FORM_IDS[i], 0) \
+			if typeof(slots) == TYPE_DICTIONARY else 0
+		var integral := (typeof(count) == TYPE_INT \
+				or typeof(count) == TYPE_FLOAT) \
+			and is_finite(float(count)) \
+			and float(count) == floorf(float(count))
+		unlocked_skill_count[i] = clampi(int(count), 0, 3) \
+			if integral else 0
+	ultimates_unlocked = bool(unlocks.get("ultimate", false)) \
+		if typeof(unlocks.get("ultimate", false)) == TYPE_BOOL else false
+	if not is_form_unlocked(current_form):
+		current_form = Form.DUAL
 
 
 func is_morphing() -> bool:

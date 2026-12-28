@@ -1,0 +1,359 @@
+{
+ "status": "CANDIDATE - maker conformance only, user look verdict owed",
+ "spec": {
+  "master": "512x768",
+  "cell": "256x384",
+  "shared_palette_max": 128
+ },
+ "union_source_colours": 370,
+ "shared_palette_colours": 128,
+ "views": {
+  "front": {
+   "source": "front-fixed-512x768-128c.png",
+   "source_sha256": "f86bb4dff2d21b6b2ba0e9813b981f102ec4671cf0f706d59c3562ecc740d594",
+   "removed_nonmain_px": 11272,
+   "removed_components_gt50px": [
+    1125,
+    897,
+    781,
+    638,
+    624,
+    607,
+    592,
+    585,
+    477,
+    471,
+    464,
+    387,
+    280,
+    255
+   ],
+   "filled_holes_le24px": 1380,
+   "alpha_px": 109087,
+   "bbox": [
+    132,
+    16,
+    399,
+    753
+   ],
+   "padding_lrtb": [
+    132,
+    112,
+    16,
+    14
+   ],
+   "feet_centroid_x_bottom64": 242.5,
+   "alpha_components": [
+    109087
+   ],
+   "source_colours_in_alpha": 128,
+   "master_colours": 59,
+   "quantize_mean_abs_err": 1.115,
+   "quantize_max_abs_err": 6,
+   "purple_px": 8260,
+   "purple_pct": 7.57,
+   "purple_expanded_px": 11654,
+   "purple_expanded_pct": 10.68,
+   "layers_px": {
+    "body": 85471,
+    "scarf-skirt": 21338,
+    "halo_h0": 2278,
+    "core": 0,
+    "core_glow_semi_px": 0
+   },
+   "halo_ellipse_cx_cy_rx_ry": [
+    247.0,
+    39.5,
+    52.0,
+    19.5
+   ],
+   "halo_states": {
+    "h0": {
+     "halo_px": 2278,
+     "cracked_px": 0
+    },
+    "h1": {
+     "halo_px": 2278,
+     "cracked_px": 73
+    },
+    "h2": {
+     "halo_px": 2143,
+     "cracked_px": 71
+    },
+    "h3": {
+     "halo_px": 1797,
+     "cracked_px": 94
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0
+    }
+   },
+   "core_bbox": null,
+   "cell_alpha_px": 27751,
+   "cell_colours": 91
+  },
+  "back": {
+   "source": "back-fixed-512x768-128c.png",
+   "source_sha256": "21fc402510341cee65c85c6be9ae80d1c4982f10f005413fbdd7b0508802ce54",
+   "removed_nonmain_px": 9205,
+   "removed_components_gt50px": [
+    1052,
+    940,
+    733,
+    601,
+    595,
+    573,
+    547,
+    542,
+    465,
+    390,
+    377,
+    360,
+    354,
+    220
+   ],
+   "filled_holes_le24px": 1358,
+   "alpha_px": 112238,
+   "bbox": [
+    67,
+    17,
+    354,
+    748
+   ],
+   "padding_lrtb": [
+    67,
+    157,
+    17,
+    19
+   ],
+   "feet_centroid_x_bottom64": 241.3,
+   "alpha_components": [
+    112238
+   ],
+   "source_colours_in_alpha": 128,
+   "master_colours": 66,
+   "quantize_mean_abs_err": 1.247,
+   "quantize_max_abs_err": 7,
+   "purple_px": 14008,
+   "purple_pct": 12.48,
+   "purple_expanded_px": 17981,
+   "purple_expanded_pct": 16.02,
+   "layers_px": {
+    "body": 82096,
+    "scarf-skirt": 25933,
+    "halo_h0": 2100,
+    "core": 2109,
+    "core_glow_semi_px": 4492
+   },
+   "halo_ellipse_cx_cy_rx_ry": [
+    246.5,
+    39.5,
+    53.5,
+    19.5
+   ],
+   "halo_states": {
+    "h0": {
+     "halo_px": 2100,
+     "cracked_px": 0
+    },
+    "h1": {
+     "halo_px": 2100,
+     "cracked_px": 69
+    },
+    "h2": {
+     "halo_px": 1990,
+     "cracked_px": 66
+    },
+    "h3": {
+     "halo_px": 1652,
+     "cracked_px": 106
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0
+    }
+   },
+   "core_bbox": [
+    224,
+    151,
+    293,
+    332
+   ],
+   "cell_alpha_px": 28517,
+   "cell_colours": 126
+  },
+  "side": {
+   "source": "side-nocore-512x768-128c.png",
+   "source_sha256": "f0f44abbbd1236cdeffb288a712253d45a8a412a9b8640890380af28cab8a0c2",
+   "removed_nonmain_px": 7134,
+   "removed_components_gt50px": [
+    979,
+    792,
+    734,
+    563,
+    548,
+    498,
+    485,
+    356,
+    355,
+    335,
+    328,
+    248,
+    206
+   ],
+   "filled_holes_le24px": 1352,
+   "alpha_px": 90156,
+   "bbox": [
+    165,
+    19,
+    462,
+    748
+   ],
+   "padding_lrtb": [
+    165,
+    49,
+    19,
+    19
+   ],
+   "feet_centroid_x_bottom64": 236.5,
+   "alpha_components": [
+    90156
+   ],
+   "source_colours_in_alpha": 128,
+   "master_colours": 52,
+   "quantize_mean_abs_err": 1.363,
+   "quantize_max_abs_err": 6,
+   "purple_px": 12257,
+   "purple_pct": 13.6,
+   "purple_expanded_px": 12822,
+   "purple_expanded_pct": 14.22,
+   "layers_px": {
+    "body": 62338,
+    "scarf-skirt": 25762,
+    "halo_h0": 2056,
+    "core": 0,
+    "core_glow_semi_px": 0
+   },
+   "halo_ellipse_cx_cy_rx_ry": [
+    246.0,
+    40.0,
+    52.0,
+    19.0
+   ],
+   "halo_states": {
+    "h0": {
+     "halo_px": 2056,
+     "cracked_px": 0
+    },
+    "h1": {
+     "halo_px": 2056,
+     "cracked_px": 24
+    },
+    "h2": {
+     "halo_px": 2020,
+     "cracked_px": 22
+    },
+    "h3": {
+     "halo_px": 1799,
+     "cracked_px": 84
+    },
+    "h4": {
+     "halo_px": 0,
+     "cracked_px": 0
+    }
+   },
+   "core_bbox": null,
+   "cell_alpha_px": 23077,
+   "cell_colours": 100
+  }
+ },
+ "checks": [
+  {
+   "check": "shared palette <=128",
+   "result": "PASS",
+   "detail": "128 colours, union was 370"
+  },
+  {
+   "check": "front master 512x768 binary alpha",
+   "result": "PASS",
+   "detail": "alpha 109087px bbox [132, 16, 399, 753]"
+  },
+  {
+   "check": "front no floating crystals (1 alpha component)",
+   "result": "PASS",
+   "detail": "removed shard components >50px: [1125, 897, 781, 638, 624, 607, 592, 585, 477, 471, 464, 387, 280, 255]"
+  },
+  {
+   "check": "front layer partition disjoint+complete+reconstruction exact",
+   "result": "PASS",
+   "detail": "{'body': 85471, 'scarf-skirt': 21338, 'halo_h0': 2278, 'core': 0, 'core_glow_semi_px': 0}"
+  },
+  {
+   "check": "front halo H0>=H1>=H2>=H3>H4=0",
+   "result": "PASS",
+   "detail": "[2278, 2278, 2143, 1797, 0]"
+  },
+  {
+   "check": "front bright purple (scarf/lining) <15%",
+   "result": "PASS",
+   "detail": "7.57% bright, 10.68% incl. dark dress violet shading"
+  },
+  {
+   "check": "back master 512x768 binary alpha",
+   "result": "PASS",
+   "detail": "alpha 112238px bbox [67, 17, 354, 748]"
+  },
+  {
+   "check": "back no floating crystals (1 alpha component)",
+   "result": "PASS",
+   "detail": "removed shard components >50px: [1052, 940, 733, 601, 595, 573, 547, 542, 465, 390, 377, 360, 354, 220]"
+  },
+  {
+   "check": "back layer partition disjoint+complete+reconstruction exact",
+   "result": "PASS",
+   "detail": "{'body': 82096, 'scarf-skirt': 25933, 'halo_h0': 2100, 'core': 2109, 'core_glow_semi_px': 4492}"
+  },
+  {
+   "check": "back halo H0>=H1>=H2>=H3>H4=0",
+   "result": "PASS",
+   "detail": "[2100, 2100, 1990, 1652, 0]"
+  },
+  {
+   "check": "back bright purple (scarf/lining) <15%",
+   "result": "PASS",
+   "detail": "12.48% bright, 16.02% incl. dark dress violet shading"
+  },
+  {
+   "check": "side master 512x768 binary alpha",
+   "result": "PASS",
+   "detail": "alpha 90156px bbox [165, 19, 462, 748]"
+  },
+  {
+   "check": "side no floating crystals (1 alpha component)",
+   "result": "PASS",
+   "detail": "removed shard components >50px: [979, 792, 734, 563, 548, 498, 485, 356, 355, 335, 328, 248, 206]"
+  },
+  {
+   "check": "side layer partition disjoint+complete+reconstruction exact",
+   "result": "PASS",
+   "detail": "{'body': 62338, 'scarf-skirt': 25762, 'halo_h0': 2056, 'core': 0, 'core_glow_semi_px': 0}"
+  },
+  {
+   "check": "side halo H0>=H1>=H2>=H3>H4=0",
+   "result": "PASS",
+   "detail": "[2056, 2056, 2020, 1799, 0]"
+  },
+  {
+   "check": "side bright purple (scarf/lining) <15%",
+   "result": "PASS",
+   "detail": "13.6% bright, 14.22% incl. dark dress violet shading"
+  },
+  {
+   "check": "core back only (front/side core=0)",
+   "result": "PASS",
+   "detail": "back core 2109px bbox [224, 151, 293, 332]"
+  }
+ ],
+ "sprite_validator": "exit 0\nWARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_front_master_512x768.png\n     WARN Elyra body height 738px outside 600-728 (121 \u00a71)\n     WARN bbox bottom 754 vs feet line 736 (>8px)\nWARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_back_master_512x768.png\n     WARN Elyra body height 732px outside 600-728 (121 \u00a71)\n     WARN bbox bottom 749 vs feet line 736 (>8px)\nWARN /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle15/layers/elyra_side_master_512x768.png\n     WARN Elyra body height 730px outside 600-728 (121 \u00a71)\n     WARN bbox bottom 749 vs feet line 736 (>8px)\nVERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)\n"
+}

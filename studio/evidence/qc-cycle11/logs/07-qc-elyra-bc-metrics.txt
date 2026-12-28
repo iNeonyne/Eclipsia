@@ -1,0 +1,121 @@
+B crystal components conn4: n=13 sizes=[179, 145, 91, 81, 75, 67, 63, 63, 58, 48, 47, 31, 1]
+B crystal components conn8: n=12 sizes=[179, 145, 91, 82, 75, 67, 63, 63, 58, 48, 47, 31]
+== B measured ==
+{
+ "cell": [
+  256,
+  384
+ ],
+ "bbox": [
+  4,
+  31,
+  250,
+  368
+ ],
+ "feet_baseline": 368,
+ "opaque_px": 31045,
+ "semi_transparent_px": 0,
+ "opaque_colours": 44,
+ "purple_pct": 6.65,
+ "white_pct": 9.07,
+ "navy_px": 48,
+ "blue_px": 107,
+ "blue_components_8conn": [
+  107
+ ],
+ "blue_core_plus_glow_px": 116,
+ "core_bbox_incl": [
+  103,
+  122,
+  116,
+  134
+ ],
+ "dress_gold_px_after": 349,
+ "layer_px": {
+  "body": 29756,
+  "halo": 340,
+  "crystals12": 949
+ },
+ "layer_overlaps_px": 0,
+ "layer_union_eq_composite_alpha": true,
+ "layer_rgba_reconstruction_diff_px": 0,
+ "crystal_left_px": 537,
+ "crystal_right_px": 412
+}
+  OK  cell: measured=[256, 384] claim=[256, 384]
+  OK  bbox: measured=[4, 31, 250, 368] claim=[4, 31, 250, 368]
+  OK  feet: measured=368 claim=368
+  OK  opaque_px: measured=31045 claim=31045
+  OK  semi: measured=0 claim=0
+  OK  colours: measured=44 claim=44
+  OK  purple_pct: measured=6.65 claim=6.65
+  OK  white_pct: measured=9.07 claim=9.07
+  OK  navy: measured=48 claim=48
+  OK  blue: measured=107 claim=107
+  OK  core+glow: measured=116 claim=116
+  OK  dress_gold_after: measured=349 claim=349
+  OK  layer_px: measured={'body': 29756, 'halo': 340, 'crystals12': 949} claim={'body': 29756, 'halo': 340, 'crystals12': 949}
+  OK  crystal_sizes: measured=[179, 145, 91, 82, 75, 67, 63, 63, 58, 48, 47, 31] claim=[179, 145, 91, 82, 75, 67, 63, 63, 58, 48, 47, 31]
+  OK  crystal_left: measured=537 claim=537
+  OK  crystal_right: measured=412 claim=412
+C crystal components conn4: n=14 sizes=[178, 141, 126, 116, 100, 93, 75, 70, 66, 60, 60, 58, 1, 1]
+C crystal components conn8: n=12 sizes=[179, 141, 126, 116, 100, 93, 75, 70, 66, 60, 60, 59]
+== C measured ==
+{
+ "cell": [
+  256,
+  384
+ ],
+ "bbox": [
+  11,
+  30,
+  244,
+  368
+ ],
+ "feet_baseline": 368,
+ "opaque_px": 28221,
+ "semi_transparent_px": 0,
+ "opaque_colours": 45,
+ "purple_pct": 7.62,
+ "white_pct": 9.82,
+ "navy_px": 48,
+ "blue_px": 115,
+ "blue_components_8conn": [
+  115
+ ],
+ "blue_core_plus_glow_px": 124,
+ "core_bbox_incl": [
+  112,
+  118,
+  126,
+  130
+ ],
+ "dress_gold_px_after": 279,
+ "layer_px": {
+  "body": 26768,
+  "halo": 308,
+  "crystals12": 1145
+ },
+ "layer_overlaps_px": 0,
+ "layer_union_eq_composite_alpha": true,
+ "layer_rgba_reconstruction_diff_px": 0,
+ "crystal_left_px": 587,
+ "crystal_right_px": 558
+}
+  OK  cell: measured=[256, 384] claim=[256, 384]
+  OK  bbox: measured=[11, 30, 244, 368] claim=[11, 30, 244, 368]
+  OK  feet: measured=368 claim=368
+  OK  opaque_px: measured=28221 claim=28221
+  OK  semi: measured=0 claim=0
+  OK  colours: measured=45 claim=45
+  OK  purple_pct: measured=7.62 claim=7.62
+  OK  white_pct: measured=9.82 claim=9.82
+  OK  navy: measured=48 claim=48
+  OK  blue: measured=115 claim=115
+  OK  core+glow: measured=124 claim=124
+  MISMATCH dress_gold_after: measured=279 claim=278
+  OK  layer_px: measured={'body': 26768, 'halo': 308, 'crystals12': 1145} claim={'body': 26768, 'halo': 308, 'crystals12': 1145}
+  OK  crystal_sizes: measured=[179, 141, 126, 116, 100, 93, 75, 70, 66, 60, 60, 59] claim=[179, 141, 126, 116, 100, 93, 75, 70, 66, 60, 60, 59]
+  OK  crystal_left: measured=587 claim=587
+  OK  crystal_right: measured=558 claim=558
+MISMATCHES_FOUND

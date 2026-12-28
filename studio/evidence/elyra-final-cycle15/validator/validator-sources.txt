@@ -1,0 +1,9 @@
+$ studio validator --elyra-final on SOURCE masters (RGB, own 128 each: expect FAIL alpha/off-palette)
+FAIL /home/hatch/workspace/elyra-res/front-fixed-512x768-128c.png
+     FAIL no alpha channel (mode RGB)
+FAIL /home/hatch/workspace/elyra-res/back-fixed-512x768-128c.png
+     FAIL no alpha channel (mode RGB)
+FAIL /home/hatch/workspace/elyra-res/side-nocore-512x768-128c.png
+     FAIL no alpha channel (mode RGB)
+VERDICT FAIL (3 files, tier=elyra, cell=512x768 master D23)
+exit=1

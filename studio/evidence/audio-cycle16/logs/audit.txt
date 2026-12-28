@@ -1,0 +1,16 @@
+events=82 distinct_event_cues=81 wiring_cues=94 wired_paths=113 on_disk=113 registry_json=113
+missing_on_disk []
+unwired_on_disk []
+registry_not_on_disk []
+on_disk_not_registry []
+shared_cues {'enemy_frontline_telegraph': ['telegraph_enemy', 'telegraph_frontline']}
+signature_dispatch_sites 1 1
+emitter_refs analysis_complete ['game/scripts/audio/audio_wiring.gd']
+emitter_refs repair_start ['game/scripts/audio/audio_wiring.gd']
+emitter_refs repair_complete ['game/scripts/audio/audio_wiring.gd']
+emitter_refs sanctuary_menu_open ['game/scripts/audio/audio_wiring.gd']
+emitter_refs sanctuary_menu_close ['game/scripts/audio/audio_wiring.gd']
+emitter_refs shield_block ['game/scripts/audio/audio_wiring.gd']
+emitter_refs step_wood ['game/scripts/main_3d.gd', 'game/scripts/audio/audio_wiring.gd']
+emitter_refs telegraph_boss_pool []
+emitter_refs telegraph_enemy []

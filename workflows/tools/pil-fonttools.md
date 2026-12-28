@@ -1,7 +1,7 @@
 # PIL (Pillow) + fontTools — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: PIL (Pillow) + fontTools. Status (verified 2026-12-28): INSTALLED. Python 3.12.3 + Pillow 10.2.0 + fontTools 4.46.0 (system python3). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: PIL (Pillow) + fontTools. Status (verified 2026-12-28): INSTALLED. Python 3.12.3 + Pillow 10.2.0 + fontTools 4.46.0 (system python3). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ---
 
@@ -11,16 +11,16 @@
 - **Pillow 10.2.0** (`PIL`), system python3 — no venv needed.
   **HPND licence** (permissive). Verified locally:
   `python3 -c "import PIL; print(PIL.__version__)"` → `10.2.0`.
-- Note: sprite-gen's venv carries Pillow 13 — do not confuse
-  interpreters; Eclipsia pipeline scripts use system python3 + 10.2.0
-  unless a ticket says otherwise. API used here is stable across both.
+- Interpreter pin: Eclipsia pipeline scripts use system python3 +
+  Pillow 10.2.0 unless a ticket says otherwise (venv tools live in
+  `~/workspace/tools/python-tools`; do not confuse interpreters).
 
 ### Eclipsia use
 - **Validator** (primary): size/POT, mode, alpha values (binary vs
   blended), palette colour count, fringe/interior key-colour counts
-  after pixfix cuts, tiling edge-wrap diff, diffuse/`_n`/`_e`
-  size+alpha match, atlas rect overlap/padding checks, pixel-diff
-  proof for oxipng/astcenc QA.
+  after installed chroma cuts (pixfix NOT INSTALLED), tiling
+  edge-wrap diff, diffuse/`_n`/`_e` size+alpha match, atlas rect
+  overlap/padding checks, pixel-diff proof for oxipng (web/docs).
 - **Packer**: production atlas packing with explicit rects consumed
   by Blazium `AtlasTexture`/`SpriteFrames`/material setup; contact
   sheets and integer-upscale previews for review; channel
@@ -32,7 +32,7 @@
 
 ### When NOT to use
 - **Not an art authoring tool**: no painting, no "fix it in PIL"
-  colour work that bypasses LibreSprite/Krita masters. PIL transforms
+  colour work that bypasses the recorded master/route (LibreSprite/Krita NOT INSTALLED). PIL transforms
   must be scripted, recorded and reproducible from the master.
 - **Never default-resize pixel art**: `resize()` default resample is
   BICUBIC (blurs/invents colours). Pixel work = `Image.NEAREST` /
@@ -140,7 +140,7 @@ quantizing misuse; validation use is mandatory, not optional.
 - **fontTools 4.46.0**, system python3 (`python3 -m fontTools.subset`
   = pyftsubset; `ttx` for table dumps). **MIT.**
   Verified locally: version print + subset `--help`.
-- No FontForge needed (APPS.md): inspect + subset is the whole job.
+- No FontForge needed (not installed): inspect + subset is the whole job.
 
 ### Eclipsia use
 - **Inspect** candidate UI/dialogue fonts before adoption: family/
@@ -168,8 +168,8 @@ quantizing misuse; validation use is mandatory, not optional.
 - No WOFF/WOFF2 flavour for the game (web format); ship TTF/OTF
   Blazium imports. WOFF2 only for Docs/web use of the same font.
 - Don't strip layout features blindly: default preserved set
-  (kern, liga, calt, mark/mkmk, locl…) exists for a reason; Arabic/
-  complex-script shaping features are required if such text ships.
+  (kern, liga, calt, mark/mkmk, locl…) exists for a reason
+  (localization is excluded scope, BOUNDARIES rule 6).
 
 ### Step workflow
 1. Licence + provenance recorded; font file + version hashed.
@@ -236,7 +236,7 @@ at small UI sizes; dropping it is a size/look trade, capture-proof).
   for variation axes must be proven before adopting a variable font,
   else instance first (separate ticket) or pick static weights.
 - Pixel-style fonts + hinting: engine hinting settings interact;
-  capture at real UI sizes on device aspect, not desktop preview.
+  capture at real UI sizes on device aspect (mobile-only, PB-D12).
 - Subset ≠ adopted: identity/look of UI type is a Neonyne verdict;
   fontTools numbers don't approve a font.
 
@@ -259,6 +259,6 @@ inventory with licence + capture proof.
 - https://pillow.readthedocs.io/en/latest/reference/Image.html#PIL.Image.Image.load
 - https://fonttools--3396.org.readthedocs.build/en/3396/subset/index.html
 - Local: `~/workspace/tools/ENV.md` (PIL 10.2.0 / fontTools 4.46.0
-  pins, KEEP verdicts, pixfix/normal defaults),
+  pins, KEEP verdicts),
   `python3 -m fontTools.subset --help` (options verified 2026-12-27),
   `workflows/41-asset-pipeline-import-validation.md` §4.3–4.4/§8.

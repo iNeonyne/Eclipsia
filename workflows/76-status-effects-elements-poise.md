@@ -1,10 +1,10 @@
 # 76 — Status Effects, Elements & Poise/Stagger
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption only, white = Elyra/sanctuary; every status readable without colour alone (accessibility).
+**76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption (plus Elyra's matte scarf/lining, PB-D5 — never a status/danger cue), white = Elyra/sanctuary; every status readable without colour alone (accessibility).
 
 ## 0. Verdict
 
@@ -61,8 +61,7 @@ recorded for telemetry (23), not for special cases.
 
 ## 4. Elements & reactions
 
-- Weakness/resistance multipliers are 48's numbers (1.35/0.65
-  proposal, stacking cap there). This file owns application logic:
+- Weakness/resistance multipliers are 48 §5.4's numbers (ordinary preference 1.15–1.25× / 0.80–0.90×; 1.35/0.65 major counter only, stacking cap there). This file owns application logic:
   which hits carry an element, buildup rates, reaction table.
 - [Proposal] Reactions are **pairwise and few**: at most one reaction
   per element pair, with a per-enemy reaction cooldown (~1 s
@@ -127,11 +126,12 @@ colour-only element coding · DoT that out-damages active play ·
 cleanse with no source · poise bar on every fodder enemy (clutter).
 
 ## 9. Gates (all NOT RUN)
+**Gates (2026-12-28): NOT RUN;** owner = 76 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - ST1 taxonomy closed; Ch1 ≤4 player statuses + corruption + stagger.
 - ST2 buildup visible/decay shown; trigger predictable in playtest.
 - ST3 stacking caps enforced by validator; UI pips match data.
-- ST4 reaction table pairwise, cooldown enforced, tooltip-accurate.
+- ST4 reaction table pairwise, cooldown enforced, tooltip-accurate (DEFERRED leg: reactions involving later-form statuses — burn/exposed/slow, §11; Ch1 leg = sever-bleed/corruption/stagger pairs only).
 - ST5 poise: break cadence measured per class; no stun-lock in
   simulation or playtest; hyper-armour tells readable greyscale.
 - ST6 phone capture: ≤3 icons/enemy readable at gameplay zoom.
@@ -148,12 +148,13 @@ Eclipsia counts/timings are [Proposal] until ST gates run.
 
 ## 11. Worked Chapter 1 slice [Proposal]
 
-Player statuses: burn (Cinder skills), sever-bleed (Dual Blades),
-exposed (Sword lane skill), slow (Scythe ring edge) + corruption
-(73) + stagger. Enemy-applied: corruption buildup, slow root from
+Player statuses in Ch1: sever-bleed (Dual Blades, Ch1-available
+per 70 §15) + corruption (73) + stagger. Burn (Cinder, Ch2),
+exposed (Sword, Ch2) and slow (Scythe, Ch4) are taxonomy rows
+for later forms — not Ch1 slice content, not Ch1 icons. Enemy-applied: corruption buildup, slow root from
 one elite, nothing else in Ch1. Boss: poise break window is the
-exam reward; control durations halved, never immune. Icons: 4 +
-corruption + stagger, all shape-distinct at phone size.
+exam reward; control durations halved, never immune. Ch1 icons: sever-bleed + corruption + stagger,
+all shape-distinct at phone size (later-form icons with their forms).
 
 ## 12. Ticket checklist
 

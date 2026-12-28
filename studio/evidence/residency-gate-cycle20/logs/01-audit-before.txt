@@ -1,0 +1,22 @@
+PASS imports_found 1991 textures
+PASS pixel_lossless_mode0 non-lossless=[] astc_allowlist=[]
+PASS pixel_mipmaps_off_2d mipmapped2d_count=0 mipmapped2d=[]
+PASS model_mipmaps_on model_tex=121 unmipmapped=0 []
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+PASS shipped_page_le_2048 oversize_count=0 oversize=[]
+PASS no_preview_capture_shipped count=0 rgba_mib=0.00 []
+PASS no_missing_import_images count=0 rgba_mib=0.00 top=[]
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+WARN worst_resident_le_hard always=952.60 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 959.23 MiB vs guide 512.0 (D27; was D23 256, 80 hard/64 target before); all_shipped=979.78 (APK, streamed, not resident; atlas families shared once) [guide ~512 MiB, not a hard gate]
+WARN worst_resident_le_target worst=959.23 vs guide 512.0 (target retired; duplicate of hard check, name kept for evidence comparability) [guide ~512 MiB, not a hard gate]
+FAIL duplicate_shipped_waste_le_2mib dup_groups=50 waste=12.54MiB_rgba waste_bytes=3.36MiB classes={'shared_canonical': 14, 'ui_convention': 86}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0 [guide ~512 MiB, not a hard gate]
+PASS runtime_planner_wired_behind_flag elyra_cap=54.0 cast_cap=72.0 overhead=37.47 loaders_wired=True threaded_adapter=True flag_default_off=False split_shipped=120 loaders_split=True
+PASS runtime_bound_lossless_le_hard s2_rgba=163.47 vs guide 512.0 (bound arithmetic; cycle18 split adopted + flag on; device proof owed; ASTC not arithmetic-required for S2/S1, D8 still pending for headroom/device/look) [guide ~512 MiB, not a hard gate]
+PASS runtime_bound_astc4_le_target_arithmetic s2_astc4=40.8675 vs guide 512.0 (arithmetic only, Q-10 not adopted) [guide ~512 MiB, not a hard gate]
+PASS runtime_credit_active flag_default_off=False split_adopted=True split_shipped=120 s2_lossless=163.47 vs guide 512.0 astc_allowlist=[] lossless_credit=True astc_credit=False -- device VRAM/FPS/look NOT RUN, credit is bound+adoption arithmetic
+PASS encounter_archetypes_le_3_authored cap=3 region_pockets=[['boss', 'bruiser', 'caster'], ['caster'], ['frontline'], ['frontline', 'rusher'], ['rusher']] pocket_max_distinct=3 chapter_sets=10 chapter_max_distinct=3
+{"textures": 1991, "shipped": 654, "all_shipped_mib": 979.78, "always_mib": 952.6, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 959.23, "all_assets_mib": 4727.31, "target_mib": 512.0, "hard_mib": 512.0, "max_safe_mib": 512.0, "guide_mib": 512.0, "guide_within": 3, "guide_total": 5, "top_shipped": [["assets/characters/split/banner_warden_attack_dirhalf0.png", 10.5], ["assets/characters/split/banner_warden_attack_dirhalf1.png", 10.5], ["assets/characters/split/battlefield_brute_attack_dirhalf0.png", 10.5], ["assets/characters/split/battlefield_brute_attack_dirhalf1.png", 10.5], ["assets/characters/split/corrupted_remnant_boss_attack_dirhalf0.png", 10.5]], "top_always": [["assets/characters/split/banner_warden_attack_dirhalf0.png", 10.5], ["assets/characters/split/banner_warden_attack_dirhalf1.png", 10.5], ["assets/characters/split/battlefield_brute_attack_dirhalf0.png", 10.5], ["assets/characters/split/battlefield_brute_attack_dirhalf1.png", 10.5], ["assets/characters/split/corrupted_remnant_boss_attack_dirhalf0.png", 10.5]], "runtime_s2_rgba_mib": 163.47, "runtime_s2_astc4_mib": 40.8675, "runtime_credit_active": true, "split_shipped_pages": 120, "encounter_pocket_max_distinct": 3, "missing_import_count": 0, "missing_import_mib": 0}
+14/15 PASS hard checks; guide 3/5 within ~512 MiB (WARN over guide, not a hard gate)

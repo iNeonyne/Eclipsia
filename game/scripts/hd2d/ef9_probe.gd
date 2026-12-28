@@ -26,13 +26,17 @@ const BASELINE := {
 	"palette": "ef3_ef4_compressed", "display_height_m": 2.07,
 	"figure_px": 349.0,
 }
-## Measured greybox Briarford prop sizes, m (greybox_briarford.gd:
-## door 0.9x1.7, fence rail top 0.72/post 0.9, stall counter 1.0,
-## awning 2.0, well wall 0.9). Town-rescaled arms scale these by
-## H_arm/H_baseline; the wrong control deliberately does not.
+## Measured greybox Briarford prop sizes, m (greybox_briarford.gd
+## EF6 constants, cycle2/cycle20: door 0.9x2.35, fence post 0.9,
+## stall counter 0.8, awning clearance 2.45, well wall 0.9).
+## Greybox only: model-town GLB doors/awnings/counters are baked
+## in assets and still need rescale approval (town-cycle2), so
+## door_h_in_ef6 here never claims the model town passes EF6.
+## Town-rescaled arms scale these by H_arm/H_baseline; the wrong
+## control deliberately does not.
 const TOWN_PROPS_M := {
-	"door_h": 1.7, "door_w": 0.9, "fence_h": 0.9,
-	"counter_h": 1.0, "awning_h": 2.0, "well_h": 0.9,
+	"door_h": 2.35, "door_w": 0.9, "fence_h": 0.9,
+	"counter_h": 0.8, "awning_h": 2.45, "well_h": 0.9,
 }
 const CAPTURE_BACKGROUNDS: Array[String] = [
 	"pale_plaza", "dark_wall_roof", "busy_market",

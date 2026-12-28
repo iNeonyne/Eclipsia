@@ -1,8 +1,8 @@
 # 47 — Ambient NPC / Town Life + Companion Follower
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 47 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter: a town that is alive when nobody is watching it perform
@@ -160,7 +160,7 @@ before building, per `40` §0 current-state check:
   talk/bark set ids (`13` owns copy), animation set id, speed class,
   essential flag (unkillable/absent-proof, `42` §9.1).
 - `ScheduleEntry` (Resource): priority, conditions (phase, quest flag,
-  weather, town state), POI id or POI group, activity id, duration
+  weather, town_situation), POI id or POI group, activity id, duration
   range, facing/anchor. A schedule is an ordered array of entries —
   the §2.2 stack, flattened into data.
 - `PoiPoint` (Node3D marker in level, `06` owns placement): id,
@@ -229,7 +229,8 @@ whose conditions all pass wins `[Sourced pattern §19]`:
    exists. An NPC with no winning entry is a data bug (§4 validation).
 
 Conditions are a closed vocabulary `[Proposal]`: `phase ==`,
-`quest_flag`, `town_state`, `weather ==`, `companion_present`,
+`quest_flag`, `town_situation` (§11; not 79's restoration
+`town_state`), `weather ==`, `companion_present`,
 `talked_today`. New condition types need director support + a test;
 no arbitrary expressions in data.
 
@@ -332,7 +333,7 @@ Chime-in prompts only via `42` target system, never a second prompt.
   no cheering, no wandering through telegraphs. They are never
   combat targets in Chapter 1 `[Proposal]`; enemy perception ignores
   them (`17` owns enemy senses — confirm the ignore list there).
-- Alarm is a town_state (§11), not per-NPC panic simulation: one
+- Alarm is a town_situation (§11), not per-NPC panic simulation: one
   broadcast, staggered departures, doors close. All-clear returns
   people via resolver, with "aftermath" bark variants.
 ## 8. Crowd density, logic LOD, movement without fighting the player
@@ -363,7 +364,7 @@ round-robin (a few NPCs re-tiered per frame, never all at once):
 
 | Tier | Who | Brain/schedule | Movement | Animation |
 |---|---|---|---|---|
-| Near | On/near screen | Event-driven + bark checks staggered 0.25 s | Physics frame while walking | Full |
+| Near | On/near screen | Event-driven + staggered checks at 115's ambient rate (10 Hz near / 4 Hz neighbour ring) | Physics frame while walking | Full |
 | Mid | In town, off screen | Resolver on events only | Simplified: move at reduced tick or lerp along path; no avoidance | Frozen/low-rate; resume on approach |
 | Far/absent | Streamed out / interior / night | State only (package id + POI id in save delta) | None; placed on stream-in per resolver | None |
 
@@ -479,7 +480,7 @@ Warping is a feature `[Sourced §19]`; visible popping is the bug.
 Warp when **any** holds `[Proposal]`:
 - Distance > hard leash, or Nia in a streamed-out cell Elyra left.
 - Stuck ladder exhausted (§8.4) while off-screen.
-- Elyra fast-travels, dies → sanctuary `[Canon]`, phase/scene change,
+- Elyra fast-travels (DEFERRED Ch2 — exactly 1 Ch1 sanctuary, 95), dies → sanctuary `[Canon]`, phase/scene change,
   or a dialogue/scene needs Nia at a witness slot *now*.
 - Elyra crosses a one-way drop/gate Nia cannot path (then Nia arrives
   by an authored route or warp — never left behind a gate with a
@@ -556,10 +557,14 @@ Rules:
 
 ## 11. Quest-state reactivity
 
-Town state is a small authored enum per settlement `[Proposal]`:
-e.g. Briarford `normal / threatened / festival / aftermath /
-corruption_pressed` (`06` §7.3 already requires festival/threatened/
-after variants toggling without breaking nav/routines). Each state
+Town **situation** is a small authored enum per settlement
+`[Proposal]`: e.g. Briarford `normal / threatened / festival /
+aftermath / corruption_pressed` (`06` §7.3 already requires
+festival/threatened/after variants toggling without breaking
+nav/routines). Named `town_situation` to avoid colliding with
+79's `town_state` (completed restoration projects + derived
+tier) — routines may read both, they are different variables.
+Each situation
 swaps schedule variants, POI availability, bark sets, and paired
 chats through the §5.2 resolver — no per-NPC quest scripting.
 
@@ -574,7 +579,7 @@ chats through the §5.2 resolver — no per-NPC quest scripting.
 - **Reactivity is visible within one screen of the quest giver:**
   aftermath barks, changed stall stock props, shrine offerings,
   repaired fence. Big world change, small local proof.
-- Flags commit at authored nodes (`42` §11); town state derives from
+- Flags commit at authored nodes (`42` §11); town_situation derives from
   committed flags on load/stream-in, never from runtime-only memory.
 
 ## 12. Sprite animation reuse (HD-2D)
@@ -601,7 +606,7 @@ skinning. Frame economy/atlas residency: `41` §17.2/§17.8
   draws (BOUNDARIES budget), never bone/clip cost.
 - Nia shares the set + companion-only sprite actions where story
   needs them (point/look, witness idle, rest/eat). Readability
-  from positioning (§9.2), not animation excess. Portraits 2D.
+  from positioning (§9.2), not animation excess. Portraits detailed 2D (PB-D10; 67/122).
 
 ## 13. Performance budgets `[Proposal — measure, then freeze]`
 
@@ -609,7 +614,7 @@ Renderer/device truth is `08`/`29`; AI-cost method mirrors `17` §12.
 Ambient life must be provably cheap because it is always on in towns.
 
 - **Frame slice:** ambient logic (resolver, barks, LOD, steering
-  decisions) <0.5 ms/frame average, no ambient-caused frame >2×
+  decisions) ≤0.3 ms/frame (115 owns the ambient tick budget; this file consumes it), no ambient-caused frame >2×
   median, measured in Briarford plaza at density cap on the test
   phone in thermal soak — not editor FPS. Movement physics and
   sprite-frame cost reported separately so costs are attributable.
@@ -634,8 +639,8 @@ Extends `42` §11 matrix; every rule here is a test in §16.
 |---|---|
 | Quest NPC on routine far from quest POI | Override entry wins; if stage needs her *now*, she walks (visible) or is placed off-screen — marker/prompt never points at empty air |
 | Elyra talks mid-walk / mid-paired-chat | NPC stops, faces Elyra, dialogue runs (`42`); partner/chat ends cleanly; routine resumes after |
-| Elyra leaves / dies → sanctuary / fast-travels mid-routine or mid-escort | State re-derives from committed flags on arrival; escort NPC waits at authored hold POI or returns home per quest doc — never stranded mid-lane forever |
-| Save/reload/app-kill at any phase | Phase + town state + package ids reload; NPCs placed per resolver; no duplicate/missing named NPCs; Nia at comfort offset |
+| Elyra leaves / dies → sanctuary mid-routine or mid-escort (fast-travel leg DEFERRED Ch2 — 1 Ch1 sanctuary, 95/46) | State re-derives from committed flags on arrival; escort NPC waits at authored hold POI or returns home per quest doc — never stranded mid-lane forever |
+| Save/reload/app-kill at any phase | Phase + town_situation + package ids reload; NPCs placed per resolver; no duplicate/missing named NPCs; Nia at comfort offset |
 | Phase changes during dialogue | Dialogue finishes on old lines; resolver applies after talk ends; nobody walks off mid-sentence |
 | Alarm/combat during paired chat/vignette | Chat aborts, participants shelter (§7.4); vignette re-arms after all-clear if not retired |
 | Nia blocked by door/gate/one-way drop | Breadcrumb trail → warp rules (§9.4); quest expecting Nia never waits on pathing |
@@ -660,25 +665,28 @@ a gate.
 5. Map activities/sprite actions (§12), reuse first. Barks/chats (§7).
 6. Companion pass (§9) in tightest lane/door/stair first, then plaza.
 7. Quest reactivity (§11) before/during/after. Perf (§13) on device.
-8. Independent QC (§16) — maker never self-QCs substantial work.
+8. Independent code/technical QC (§16) — maker never self-QCs code; art/look = user verdict, no art-QC gate (PB-D14).
 
 ## 16. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+Cite qualified outside this file (`47 G1`–`47 G12`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
+**Gates (2026-12-28): NOT RUN;** owner = 47 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Report each gate with exactly one verdict; NOT RUN is honest, never
-implied PASS. Independent reviewer, not the maker.
+implied PASS. Independent QC for code/technical proof only;
+look/legibility art verdicts are the user's (no art-QC gate, PB-D14).
 
 | # | Gate | PASS evidence |
 |---|---|---|
 | G1 | Plaza legibility (§1.1) | Fresh-observer test or recorded capture: 3 activities named correctly |
-| G2 | Phase change | Dawn→day→dusk→night walkthrough capture; no in-view despawn/pop; night posts manned |
+| G2 | Phase change (BLOCKED on 72 clock/phase decision) | Dawn→day→dusk→night walkthrough capture; no in-view despawn/pop; night posts manned |
 | G3 | Never-block | Dash/door/stair/sanctuary/ford routes at density cap: Elyra never slowed/stopped by a body |
 | G4 | Bark arbitration | 5 min plaza linger: no overlapping lines, no repeats inside cooldown, none over dialogue/combat |
 | G5 | Paired vignettes | Market/well/shrine chats fire, end cleanly on talk-away/alarm, retire after quest beat |
 | G6 | Alarm/shelter | Combat near plaza: townsfolk clear arena, return after; no NPC in telegraphs |
 | G7 | Nia follow | Tight-lane/door/stair/ford loop: no doorway standoff, no dash block, warps only off-screen/masked (log attached) |
-| G8 | Nia absence | Story-absent + post-Ch3 configuration: no dangling barks/UI/markers |
-| G9 | Quest reactivity | Before/during/after per main quest: overrides enter/exit, lines retire, town state correct after reload |
-| G10 | Soft-lock matrix | §14 rows exercised in harness/manual script, incl. death/fast-travel/app-kill |
+| G8 | Nia absence | Story-absent configuration: no dangling barks/UI/markers (DEFERRED leg: post-Ch3 configuration) |
+| G9 | Quest reactivity | Before/during/after per main quest: overrides enter/exit, lines retire, town_situation correct after reload |
+| G10 | Soft-lock matrix | §14 rows exercised in harness/manual script, incl. death/app-kill (fast-travel leg DEFERRED Ch2) |
 | G11 | Perf | Device capture plaza-peak: §13 slice met, p95/worst frame reported, density-0 A/B delta |
 | G12 | Stuck/stall audit | Soak run (≥10 min town idle + phase cycles): zero on-screen wedged/vibrating NPCs; stall log reviewed |
 
@@ -723,8 +731,8 @@ the rule broken; fix and re-run, do not relabel.
    §8.3) vs soft push-out. Needs a feel test in plaza crowd.
 4. **Weather scope:** rain stimulus (BotW pattern) in Chapter 1 or
    deferred? Needs weather system existence first.
-5. **Interiors:** which homes/lodging are enterable (`43`) decides
-   night/absent presentation and door-line count.
+5. **Interiors:** count is locked at 3 hero interiors (43); *which* three
+   decides night/absent presentation and door-line count.
 6. **Density caps** (§8.1) and perf slice (§13): freeze only after
    device measurement in Briarford plaza at cap.
 7. **Alba's town function/routine** and Maren's exact phase beats:
@@ -772,9 +780,9 @@ the rule broken; fix and re-run, do not relabel.
 ### 19.3 Internal cross-references
 
 `06` level/town (districts, Briarford nodes, variants) · `13` writing
-(voice, barks §3.4, quest anatomy) · `17` enemy AI (nav contract §6,
-tick tiers/perf §12 — enemy-focused, not duplicated here) · `42`
+(voice, barks 13 §3.4, quest anatomy) · `17` enemy AI (nav contract 17 §6,
+tick tiers/perf 17 §12 — enemy-focused, not duplicated here) · `42`
 interaction (one-target invariant, talk contract, soft-lock matrix
-§11) · `40` coding (architecture, Resources, testing) · `08`/`29`
+42 §11) · `40` coding (architecture, Resources, testing) · `08`/`29`
 mobile perf/touch · `20` save/streaming · `43` interiors/occlusion ·
-`05`/`25` rig/animation · `24` lighting/day-night look.
+`05` 2D sprite animation (§16D/§16E) / `25` feel timing · `24` lighting/day-night look.

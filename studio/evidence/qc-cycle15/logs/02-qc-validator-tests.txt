@@ -1,0 +1,66 @@
+$ studio validator tests
+test_alpha_handling (test_sprite_validator.ColourLawTest.test_alpha_handling) ... ok
+test_blue_chest_core_allowed_elyra_d21 (test_sprite_validator.ColourLawTest.test_blue_chest_core_allowed_elyra_d21) ... ok
+test_blue_mass_allowed_non_elyra_d21 (test_sprite_validator.ColourLawTest.test_blue_mass_allowed_non_elyra_d21) ... ok
+test_clean_sprite_passes (test_sprite_validator.ColourLawTest.test_clean_sprite_passes) ... ok
+test_navy_allowed_every_tier_d21 (test_sprite_validator.ColourLawTest.test_navy_allowed_every_tier_d21) ... ok
+test_padding_warn_and_fail (test_sprite_validator.ColourLawTest.test_padding_warn_and_fail) ... ok
+test_purple_scarf_mass_is_not_navy (test_sprite_validator.ColourLawTest.test_purple_scarf_mass_is_not_navy) ... ok
+test_death_subset_s_only_passes (test_sprite_validator.DirectionGroupingTest.test_death_subset_s_only_passes) ... ok
+test_duplicate_across_directions_fails (test_sprite_validator.DirectionGroupingTest.test_duplicate_across_directions_fails) ... ok
+test_interact_talk_subset_passes (test_sprite_validator.DirectionGroupingTest.test_interact_talk_subset_passes) ... ok
+test_no_direction_tokens_fails_without_flag (test_sprite_validator.DirectionGroupingTest.test_no_direction_tokens_fails_without_flag) ... ok
+test_walk_missing_directions_fails (test_sprite_validator.DirectionGroupingTest.test_walk_missing_directions_fails) ... ok
+test_work_authored_subset_passes (test_sprite_validator.DirectionGroupingTest.test_work_authored_subset_passes) ... ok
+test_cli_final_palette_size_ear_and_runtime_cell (test_sprite_validator.ElyraFinalCycle15Test.test_cli_final_palette_size_ear_and_runtime_cell) ... ok
+test_final_front_master_passes (test_sprite_validator.ElyraFinalCycle15Test.test_final_front_master_passes) ... ok
+test_idle_detached_crystal_fails_halo_exempt (test_sprite_validator.ElyraFinalCycle15Test.test_idle_detached_crystal_fails_halo_exempt) ... ok
+test_lock_constants (test_sprite_validator.ElyraFinalCycle15Test.test_lock_constants) ... ok
+test_off_palette_and_colour_cap_fail (test_sprite_validator.ElyraFinalCycle15Test.test_off_palette_and_colour_cap_fail) ... ok
+test_palette_formats_and_ear_direction_tokens (test_sprite_validator.ElyraFinalCycle15Test.test_palette_formats_and_ear_direction_tokens) ... ok
+test_purple_scarf_lining_required (test_sprite_validator.ElyraFinalCycle15Test.test_purple_scarf_lining_required) ... ok
+test_spine_core_back_only (test_sprite_validator.ElyraFinalCycle15Test.test_spine_core_back_only) ... ok
+test_expected_idle_crystals_is_zero_d24 (test_sprite_validator.IdleCrystalD24Test.test_expected_idle_crystals_is_zero_d24) ... ok
+test_idle_crystal_layer_fails_d24 (test_sprite_validator.IdleCrystalD24Test.test_idle_crystal_layer_fails_d24) ... ok
+test_non_idle_crystal_not_failed_by_d24 (test_sprite_validator.IdleCrystalD24Test.test_non_idle_crystal_not_failed_by_d24) ... ok
+test_master_accepted_only_in_master_mode (test_sprite_validator.MasterSizeTest.test_master_accepted_only_in_master_mode) ... ok
+test_master_cli_and_no_master_tier (test_sprite_validator.MasterSizeTest.test_master_cli_and_no_master_tier) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 189.102s
+
+OK
+exit=0
+$ game validator tests
+test_cli_final_ear_palette_size_and_tres_rejected (test_sprite_validator.ElyraFinalCycle15Test.test_cli_final_ear_palette_size_and_tres_rejected) ... ok
+test_final_front_master_passes (test_sprite_validator.ElyraFinalCycle15Test.test_final_front_master_passes) ... ok
+test_idle_detached_crystal_fails_halo_exempt (test_sprite_validator.ElyraFinalCycle15Test.test_idle_detached_crystal_fails_halo_exempt) ... ok
+test_lock_constants_and_tokens (test_sprite_validator.ElyraFinalCycle15Test.test_lock_constants_and_tokens) ... ok
+test_purple_and_off_palette_and_cap (test_sprite_validator.ElyraFinalCycle15Test.test_purple_and_off_palette_and_cap) ... ok
+test_spine_core_back_only (test_sprite_validator.ElyraFinalCycle15Test.test_spine_core_back_only) ... ok
+test_alpha_254_body_is_not_semi (test_sprite_validator.PerFrameChecks.test_alpha_254_body_is_not_semi) ... ok
+test_death_fade_endpoint_warns_not_fails (test_sprite_validator.PerFrameChecks.test_death_fade_endpoint_warns_not_fails) ... ok
+test_edge_contact_fails (test_sprite_validator.PerFrameChecks.test_edge_contact_fails) ... ok
+test_feet_baseline_off_fails_and_shadow_ignored (test_sprite_validator.PerFrameChecks.test_feet_baseline_off_fails_and_shadow_ignored) ... ok
+test_good_elyra_cell_passes (test_sprite_validator.PerFrameChecks.test_good_elyra_cell_passes) ... ok
+test_master_512x768_accepted_only_in_master_mode_d23 (test_sprite_validator.PerFrameChecks.test_master_512x768_accepted_only_in_master_mode_d23) ... ok
+test_master_geometry_thresholds_scale_x2_d23 (test_sprite_validator.PerFrameChecks.test_master_geometry_thresholds_scale_x2_d23) ... ok
+test_navy_blue_allowed_every_tier_d21_purple_not_navy (test_sprite_validator.PerFrameChecks.test_navy_blue_allowed_every_tier_d21_purple_not_navy) ... ok
+test_no_alpha_fails (test_sprite_validator.PerFrameChecks.test_no_alpha_fails) ... ok
+test_palette_trns_counts_as_alpha (test_sprite_validator.PerFrameChecks.test_palette_trns_counts_as_alpha) ... ok
+test_semi_transparent_share_fails (test_sprite_validator.PerFrameChecks.test_semi_transparent_share_fails) ... ok
+test_shard_must_be_white_dominant (test_sprite_validator.PerFrameChecks.test_shard_must_be_white_dominant) ... ok
+test_wrong_cell_fails (test_sprite_validator.PerFrameChecks.test_wrong_cell_fails) ... ok
+test_cli_exit_codes_and_summary (test_sprite_validator.TresAndBatchChecks.test_cli_exit_codes_and_summary) ... ok
+test_cli_master_mode_and_tres_rejected_d23 (test_sprite_validator.TresAndBatchChecks.test_cli_master_mode_and_tres_rejected_d23) ... ok
+test_complete_enemy_set_passes (test_sprite_validator.TresAndBatchChecks.test_complete_enemy_set_passes) ... ok
+test_missing_direction_and_state_fail (test_sprite_validator.TresAndBatchChecks.test_missing_direction_and_state_fail) ... ok
+test_named_talk_front_arc_exception (test_sprite_validator.TresAndBatchChecks.test_named_talk_front_arc_exception) ... ok
+test_partial_mode_skips_completeness (test_sprite_validator.TresAndBatchChecks.test_partial_mode_skips_completeness) ... ok
+test_shard_manifest_count (test_sprite_validator.TresAndBatchChecks.test_shard_manifest_count) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 178.991s
+
+OK
+exit=0

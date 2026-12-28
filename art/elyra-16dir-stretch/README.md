@@ -1,5 +1,7 @@
 # Elyra 16-dir stretch — intermediate 8 idle directions (candidate only)
 
+> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
+
 Stretch lane, disjoint from core: nothing in main/gameplay/town/UI, the 8-dir
 core folder, or project `elyra_lane3_256` was touched. Existing 8 were read
 only to build the combined preview/atlas copies here. QC-gated integration

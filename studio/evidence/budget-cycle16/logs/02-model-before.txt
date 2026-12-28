@@ -1,0 +1,41 @@
+PASS tres_cells_match_page:alba page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:banner_warden page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:battlefield_brute page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:corrupted_remnant_boss page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:grave_mite page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:husk_runner page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:maren page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:nia page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'talk': 18.0}
+PASS tres_cells_match_page:pool_acolyte page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:remnant_soldier page=4096x4608 72.0MiB anims=40 states={'attack': 21.0, 'death': 15.0, 'hurt': 6.0, 'idle': 12.0, 'walk': 18.0}
+PASS tres_cells_match_page:standard_remnant page=2048x3840 30.0MiB anims=16 states={'idle': 12.0, 'walk': 18.0}
+PASS wired_cast_sets 11 sets (3 named + 8 enemy)
+PASS cast_always_516 wired=498.00 + boss_phases=18.00 = 516.00 MiB
+PASS elyra_body_141 12 actions 141.00 MiB
+PASS elyra_resident_streamed resident=75.00 streamed_distinct=42.00 (per-crystal shards, baked 141.01 not loaded by default)
+PASS planner_const:ELYRA_CAP_RGBA_MIB gd=54.0 model=54.0
+PASS planner_const:CAST_CACHE_CAP_RGBA_MIB gd=72.0 model=72.0
+PASS planner_const:OVERHEAD_RESERVE_RGBA_MIB gd=37.47 model=37.47
+
+shipped=570 tex 934.78 MiB RGBA; oversize>2048 pages=36
+
+scenario | lossless | ASTC4x4/ETC2-RGBA | ASTC6x6 | ASTC8x8(rejected)  (MiB vs D23 max-safe 256; was 80 hard/64 target)
+S0 audit static always (cycle10-13)        RGBA= 914.23 |  914.23 FAIL |  228.56 PASS |  101.58 PASS |   57.14 PASS
+S1 current code, town bound                RGBA= 274.47 |  274.47 FAIL |   68.62 PASS |   30.50 PASS |   17.15 PASS
+S1 current code, combat 4 archetypes       RGBA= 358.47 |  358.47 FAIL |   89.62 PASS |   39.83 PASS |   22.40 PASS
+S1 current code, boss only                 RGBA= 184.47 |  184.47 PASS |   46.12 PASS |   20.50 PASS |   11.53 PASS
+S2 per-state caps 54+72+37.47              RGBA= 163.47 |  163.47 PASS |   40.87 PASS |   18.16 PASS |   10.22 PASS
+
+S2 mixed ASTC4 (cast+models only, UI lossless): 56.59 MiB PASS vs 256
+S2 cast-only ASTC4 (all overhead lossless): 68.97 MiB PASS vs 256
+S2 if 512x768 masters resident (not 256 cells): 541.47 MiB FAIL vs 256 (masters must not ship resident)
+
+per-state tight pack (8 dirs x frames/dir cells):
+  idle    2048x1536 <=2048; dir-half split 1024x1536 <=2048  (12.0 MiB)
+  walk    2048x2304 >2048; dir-half split 1536x1536 <=2048  (18.0 MiB)
+  attack  2048x2688 >2048; dir-half split 1792x1536 <=2048  (21.0 MiB)
+  hurt    2048x768 <=2048; dir-half split 512x1536 <=2048  (6.0 MiB)
+  death   2048x1920 <=2048; dir-half split 1280x1536 <=2048  (15.0 MiB)
+  talk    2048x2304 >2048; dir-half split 1536x1536 <=2048  (18.0 MiB)
+{"wired_cast_mib": 516.0, "elyra_resident_mib": 75.0, "elyra_streamed_mib": 42.0, "s1_town": 274.47, "s1_combat": 358.47, "s1_boss": 184.47, "s2_rgba": 163.47, "s2_astc4": 40.87, "max_safe_mib": 256.0, "s2_lossless_verdict": "PASS", "s1_town_verdict": "FAIL", "s1_combat_verdict": "FAIL", "s2_master_resident_mib": 541.47, "model_checks": "18/18 PASS"}
+18/18 model checks PASS

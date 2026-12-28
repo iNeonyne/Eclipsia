@@ -3,9 +3,12 @@
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 > Status: local studio operating document, written 2026-12-27.
-> Playbooks: `workflows/` (120 topics, 01–120) + `roles/` (18 roles,
-> 01–18) + `tools/` (32 tool files); finder `find_playbook.py` (120 routes),
-> `ROUTER.md`, conflict rules in `BOUNDARIES.md`. Counts 2026-12-27.
+> Playbooks at committed HEAD `123a049`: `workflows/` (119 topics,
+> 01–120) + `roles/` (16 roles, 01–18) + `tools/` (27 tool files);
+> finder `find_playbook.py` (132 routes), `ROUTER.md`, conflict rules
+> in `BOUNDARIES.md`. A parallel `workflows/` fix wave is mid-sync
+> uncommitted (excluded from the cycle-2 commit); its counts are not
+> cited as committed — re-sync when it lands.
 > Canon/story truth and Neonyne's latest explicit direction win on any conflict
 > with this file. If this charter and a playbook disagree, stop, record the
 > conflict, and escalate it in the digest — never silently pick a side.
@@ -177,9 +180,9 @@ big story/identity calls, always with a "you decide" route.
   capacity and spawn rules.
 - `02-OPERATING-LOOP.md` — the cycle, tickets, benchmarks, QC, integration,
   digest, and stop/ready conditions.
-- `workflows/` — 120 topic playbooks (01–120); `roles/` — 18 role
-  playbooks (01–18); `tools/` — 32 tool files. Find the right one first via
-  `ROUTER.md` / `find_playbook.py "<task>"` (120 routes), read it before
+- `workflows/` — 119 topic playbooks (01–121 excl. 11/36); `roles/` — 16 role
+  playbooks; `tools/` — 27 tool files, 132 finder routes. Find the right one first via
+  `ROUTER.md` / `find_playbook.py "<task>"` (132 routes at HEAD), read it before
   starting a task, name it in the ticket, and check `BOUNDARIES.md` on any
   overlap/conflict (one owner per subject/number).
 

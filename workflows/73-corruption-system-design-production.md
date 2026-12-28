@@ -1,10 +1,10 @@
 # 73 — Corruption System: Design, Production, and Chapter 1 Scope
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/02 + roles/04 + roles/13; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/04 + roles/13; unblock = body evidence.
 
-**73 resolution:** Purple = corruption (+Elyra scarf) only; danger/telegraphs **RED**, white = Elyra/sanctuary; fallen white banners read by damage/absence. Accessibility IN SCOPE (non-colour stage reads mandatory).
+**73 resolution:** Purple = corruption (+Elyra scarf) only; danger/telegraphs **RED**, white = Elyra/sanctuary; fallen #14101C heraldry banners (small red cross, 30 §4.1) read by damage/absence — never white banner fields. Accessibility IN SCOPE (non-colour stage reads mandatory).
 
 ## 1. Verdict in one page
 
@@ -21,7 +21,7 @@
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hollow Knight — the Infection `[Sourced]`; 2.2 Terraria — the Corruption `[Sourced]` (the failure/dissenting case); 2.3 Tears of the Kingdom — Gloom (and Breath of the Wild — Malice) `[Sourced]`; 2.4 Genshin Impact — the Withering `[Sourced]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
 
 ## 3. The unified stage ladder
 
@@ -211,24 +211,24 @@ Restored must read as *healed*, not *reset*: dead trees left standing among new 
 - **East crystal veins vs white crystal** (§3.4): corruption crystal is dark-mass + purple emissive, angular- wrong, growing *through* stone; sanctuary crystal is white, brightest in frame, ordered. Never the same silhouette family, never white corruption crystal, never purple sanctuary crystal. Any capture where a tester hesitates is a fail.
 - **Elyra's scarf vs corruption purple:** scarf is cloth, worn, moving with her; corruption purple is vein/crack/pool, attached to hosts. No purple cloth on enemies/NPCs, no purple banners, no purple roofs (30 §4.1).
 - **Danger red vs corruption:** telegraphs own red (07/30). Corruption effects never flash red; pool active states use shape/edge/motion change, not a red fill.
-- **White/red-cross heraldry vs corruption dark:** fallen White banners in C3+ places read by absence and damage (32 §4.1), not by turning purple.
-- **Regional expressions vs stage meaning:** South drought-cracks and North black ice must still sort as C1–C4 by shape/value/motion with purple confirmation, or the region has invented a second system. Each region's first zone passes the same blind sort (§14 C2) before its kit multiplies.
+- **#14101C + red-cross heraldry vs corruption dark:** fallen heraldry banners in C3+ places read by absence and damage (32 §4.1 heraldry row), not by turning purple and never as white fields (white = Elyra/sanctuary only, PB-D5).
+- **Regional expressions vs stage meaning:** South drought-cracks and North black ice must still sort as C1–C4 by shape/value/motion with purple confirmation, or the region has invented a second system. Each region's first zone passes the same blind sort (§14 COR2) before its kit multiplies.
 ---
 
 ## 8. Sanctuary interaction
 
-Sanctuary facts `[Canon via 59/BOUNDARIES]`: heal/repair/save/skill/fast-travel; white crystal = sanctuary/Elyra only; cleansed sanctuaries permanent, scars remain; fast travel sanctuary→sanctuary; death returns Elyra to last sanctuary as gameplay only, never referenced in-world. Sanctuary count and spacing are `[Unknown]`/21-owned;
+Sanctuary facts `[Canon via 59; service list owned by 95]`: closed list = activate/discover, rest+heal (96), Ch1 cooking station (78), save (20), respawn anchor (92), sanctuary→sanctuary travel (46; no fast-travel network in Ch1 — exactly 1 Ch1 sanctuary, the battlefield wake, 95), authored cleanse/resonance beats. No repair or skill service at a sanctuary (adding one is a scope decision, 95). White crystal = sanctuary/Elyra only; cleansed sanctuaries permanent, scars remain; death returns Elyra to last sanctuary as gameplay only, never referenced in-world. Sanctuary count and spacing are `[Unknown]`/21-owned;
 
 ### 8.1 Reach and boundary `[Proposal]`
 
 - Each sanctuary has an authored **reach**: ground that is C0 or R, ordered planting (45 sanctuary grass state: soft, ordered, never white blades), maintained paths, no corruption hazard, no hostile habitat. Reach radius is level design (06/21), recorded in zone data (§11) so validators can assert no corruption zone overlaps it.
 - The boundary reads as *held*: a tended edge, a gate, a shrine line, planting change — the player learns "inside this, I am safe" from geography, then the UI may confirm. Enemies do not cross it; if a story beat besieges a sanctuary, that is a scripted exception with writers' names on it, and the plaza rule still holds for Briarford.
-- A corrupted/uncleansed sanctuary (if writers place one) is a zone with an anchor (§5.3): sever → cleanse → R-state sanctuary, permanent thereafter. Whether Chapter 1 contains one is `[Unknown]`; the data model supports it either way.
+- A corrupted/uncleansed sanctuary (if writers place one) is a zone with an anchor (§5.3): sever → cleanse → R-state sanctuary, permanent thereafter. Chapter 1 does not contain one: its sole sanctuary is the battlefield wake (95), which is not a corrupted/uncleansed sanctuary; a corrupted sanctuary is a later-chapter/writers' possibility and the data model supports it either way.
 ### 8.2 What sanctuary does to corruption states
 
 | Target | Sanctuary effect |
 |---|---|
-| Elyra | Heal/repair/save/skill/travel `[Canon]`; no exposure to clear (§6.4); no corruption status removed because none is tracked |
+| Elyra | Rest+heal/save/cooking/respawn/travel per 95 closed list `[Canon]`; no exposure to clear (§6.4); no corruption status removed because none is tracked |
 | Zone inside reach | Held at C0/R; cannot advance while sanctuary stands `[Proposal]` |
 | Zone outside reach | Unaffected; sanctuary use is not remote cleansing |
 | Corrupted person brought there | Safety, care, slowing at most — never cure (§4.3). Maren rule is absolute |
@@ -384,21 +384,22 @@ Detection test in brackets; any one blocks "final" status.
 18. **Ancient/corrupted blur.** Ruin using both grammars without a brief ruling. [32 brief check]
 
 ## 14. QC gates — all NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/04 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-Independent QC decides final status; makers never self-QC (58). Real Blazium-renderer captures, internal unless Neonyne asks. Editor/desktop numbers are not device proof (08/29).
+Gate IDs are COR1–COR10 (renamed cycle 20: bare C1–C10 collided with stage codes C0–C5 in this file; stage codes unchanged). Independent QC decides code/proof claims only; makers never self-QC code/proof, art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's — no independent art-QC gate (PB-D14). Real Blazium-renderer captures, internal unless Neonyne asks. Editor/desktop numbers are not device proof (08/29).
 
 | Gate | Pass condition | Status |
 |---|---|---|
-| C1 Canon legality | Validators §11.3 pass on Chapter 1 content; plaza zero in all states; no person-stage data; chapter gates respected | NOT RUN |
-| C2 Blind stage sort | Independent viewers sort C1–C4 captures (vegetation, enemy, place) by stage in greyscale, then colour; mis-sorts diagnosed by channel (§7.1) | NOT RUN |
-| C3 Purple discipline | Reserved-colour sample passes Briarford (scarf only) and zone captures (purple only where briefed); night captures included; sanctuary white out-glows corruption | NOT RUN |
-| C4 Route/teaching audit | Briarford→gate→road→pool route meets §10.3 order; first purple precedes first corruption enemy; traces cap respected | NOT RUN |
-| C5 Hazard honesty | Pool edge = danger edge; fringe safe; grace/tick/dash answers as designed; readable with 6 enemies + 3 telegraphs at phone size (07/61 worst case) | NOT RUN |
-| C6 Sanctuary boundary | Reach reads held without UI; no hostile habitat inside; boundary legible day/night | NOT RUN |
-| C7 State-swap integrity | Sever/cleanse/R swaps deterministic, scar present, ground+planting change in step, re-entry identical, save/load preserves | NOT RUN |
-| C8 Performance | Worst corruption screen within draw/tris budgets (BOUNDARIES), hazard areas idle-cheap, device profile on named floor device | NOT RUN |
-| C9 Story-gate review | 59/13 confirm no entity attention, no cure/absorb implication, Maren + finale tests (§8.3) pass | NOT RUN |
-| C10 Regional expression (later) | First non-West zone passes C2 sort with its own material family before kit multiplies | NOT RUN |
+| COR1 Canon legality | Validators §11.3 pass on Chapter 1 content; plaza zero in all states; no person-stage data; chapter gates respected | NOT RUN |
+| COR2 Blind stage sort | Independent viewers sort C1–C4 captures (vegetation, enemy, place) by stage in greyscale, then colour; mis-sorts diagnosed by channel (§7.1) | NOT RUN |
+| COR3 Purple discipline | Reserved-colour sample passes Briarford (scarf only) and zone captures (purple only where briefed); night captures included; sanctuary white out-glows corruption | NOT RUN |
+| COR4 Route/teaching audit | Briarford→gate→road→pool route meets §10.3 order; first purple precedes first corruption enemy; traces cap respected | NOT RUN |
+| COR5 Hazard honesty | Pool edge = danger edge; fringe safe; grace/tick/dash answers as designed; readable at phone size in the Ch1 worst case (≤6 enemies, attack-token pool 1 in Ch1 — 3-telegraph leg DEFERRED to the late-game pool of 3, 07/17) | NOT RUN |
+| COR6 Sanctuary boundary | Reach reads held without UI; no hostile habitat inside; boundary legible day/night | NOT RUN |
+| COR7 State-swap integrity | Sever/cleanse/R swaps deterministic, scar present, ground+planting change in step, re-entry identical, save/load preserves | NOT RUN |
+| COR8 Performance | Worst corruption screen within draw/tris budgets (BOUNDARIES), hazard areas idle-cheap, device profile on named floor device | NOT RUN |
+| COR9 Story-gate review | 59/13 confirm no entity attention, no cure/absorb implication, Maren + finale tests (§8.3) pass | NOT RUN |
+| COR10 Regional expression | First non-West zone passes COR2 sort with its own material family before kit multiplies | DEFERRED (later region) |
 
 ## 15. Open decisions and unknowns
 
@@ -446,8 +447,8 @@ Decisions for studio/Neonyne (proposals above stand until ruled otherwise); unkn
 - [ ] Mark remains after severance; life rebuilt, not reset
 - [ ] Stage ceiling and entity-attention cap for the chapter (§4.2)
 - [ ] First-sighting/teaching order audited on the real route (§10.3)
-- [ ] C1–C9 gates scheduled with independent QC; NOT RUN until run
+- [ ] COR1–COR9 gates scheduled with independent QC; NOT RUN until run
 
 ## 17. Sources
 
-- Sources: 9 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 9 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

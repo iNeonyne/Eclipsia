@@ -1,7 +1,7 @@
 # Unfaker (unfake-cli) — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Unfaker (unfake-cli). Status (verified 2026-12-28): INSTALLED. Unfaker 1.4.0 allowed, Track B fake-pixel cleanup only (120); Pixel Snapper BANNED. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Unfaker (unfake-cli). Status (verified 2026-12-28): INSTALLED. Unfaker 1.4.0 allowed, Track B fake-pixel cleanup only (120); Pixel Snapper BANNED. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
 
@@ -34,7 +34,7 @@
 #   where hand-drawn cells jitter around the scale
 
 # Quantize palette (RGB only; alpha copied through untouched)
-~/workspace/tools/unfaker/unfake quantize <input.png> [-o out.png] [-c <COLORS>] [--palette "#112233,#445566"|palette.txt] [--reserve-color "#RRGGBB"] [--reserve-tolerance 0] [--manifest m.json]
+~/workspace/tools/unfaker/unfake quantize <input.png> [-o out.png] [-c <COLORS>] [--palette "#14101C,#3A2A4A"|palette.txt]  # purple-black family example (PB-D4: blue/navy allowed; token by choice) [--reserve-color "#RRGGBB"] [--reserve-tolerance 0] [--manifest m.json]
 #   -c/--colors default: 16 (incl. reserved colour when set)
 ```
 

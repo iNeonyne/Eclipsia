@@ -1,10 +1,10 @@
 # 79 — Town Restoration & Rebuilding Progression
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/ routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20/66…. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: restoration projects, town-state progression, before/after world dressing, project costs/verbs (repair rules/outputs = 93). 47 owns town life/routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20 save/streaming, 66 flags. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**79 resolution:** Restoration materials exist Ch1 sanctuary-only economy (71/78); town dressing white/red-cross heraldry, no former banner colour.
+**79 resolution:** Restoration materials exist Ch1, used at the sanctuary workbench/hearths only (71 §8/78); town heraldry is the chosen #14101C + red cross (PB-D4 — blue/navy allowed elsewhere, not a ban).
 
 ## 0. Verdict
 
@@ -25,7 +25,7 @@ Every project is one authored unit with five visible deltas:
 |---|---|
 | Look | broken well mesh → repaired variant (69 kit swap), rubble gone |
 | Life | NPC routine gains well stop; queue vignette (47) |
-| Service | water/healing-adjacent interactable or vendor unlock (82) |
+| Service | water interactable (never a heal source — 96 closed list) or vendor unlock (82) |
 | Words | barks + one short scene; journal entry (13) |
 | World | route/shortcut opens, corruption cleared, sanctuary link |
 
@@ -54,12 +54,13 @@ time-skip at rest, 78/72) → **celebrate** (table scene, barks).
 ## 3. Town state model
 
 - One `town_state` per settlement = set of completed project ids +
-  derived tier (e.g. Briarford 0–3) computed, never hand-set (66
+  derived tier (Briarford 1–3, tier 1 = starting town; §10)
+  computed, never hand-set (66
   one-writer law). Tier gates: ambient population density (47),
   vendor stock depth (82), festival/table scenes, map icon state (46).
 - Before/after is **variant swapping**, not destruction sim: kit
   pieces have broken/repaired variants (69), collision/nav rebuilt
-  per state and validated both ways (06/60). Streaming chunk carries
+  per state and validated both ways (06/60). Streaming cell (64 m, PB-D8) carries
   state variants; only the active variant loads (20).
 - Save: project ids in save (20); old saves migrate with projects
   defaulting broken; a done project never un-dones (except authored
@@ -72,8 +73,9 @@ time-skip at rest, 78/72) → **celebrate** (table scene, barks).
 
 - Costs are sinks with a face: coins to named carpenter, timber from
   orchard quest, stone from quarry POI — never abstract "wood x50"
-  grind (19 anti-grind, 71 no-materials stance: project materials
-  are quest/key items, not a crafting inventory).
+  grind (19 anti-grind; 71 §8: materials exist Ch1 for
+  cooking/restoration, sanctuary workbench/hearth use only —
+  named project materials, never a field crafting inventory).
 - Total optional restoration cost per chapter is budgeted against
   chapter coin income (19/48) so a normal player can afford most
   projects without farming; completionists are not taxed.
@@ -119,6 +121,7 @@ town decay punishment · restoration stat power · 30 identical
 projects · broken state blocking main route with no alternative.
 
 ## 9. Gates (all NOT RUN)
+**Gates (2026-12-28): NOT RUN;** owner = 79 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - RS1 Ch1 project list authored with ≥3 deltas each, verb mix met.
 - RS2 before/after capture pair per project at phone zoom (58).
@@ -132,7 +135,10 @@ projects · broken state blocking main route with no alternative.
 Briarford projects: Second Bowl reopening (story), well repair
 (quest-help), market stall rebuild (funded, unlocks vendor 82),
 lamp relighting (funded, night routines), orchard fence/bridge
-(corruption-clear outside plaza), shrine path mending (optional).
+(corruption-clear outside plaza). Shrine-path mending is NOT counted
+as a settled Ch1 project: shrine identity is pending LEDGER D4 (95,
+shrine ≠ sanctuary); it may only be added, as an optional project
+with no sanctuary services, if that ruling lands.
 Tier 1→2 at 3 projects: population + trader visits; tier 3 at 5:
 table festival scene. Each project capture pair before/after.
 
@@ -148,3 +154,54 @@ table festival scene. Each project capture pair before/after.
 - [ ] Before/after phone captures; gates RS1–RS6 stated
 - [ ] Scaffolding/workers appear in building state, gone when done
 - [ ] Decline path: project stays known, no decay, no guilt loop
+
+## 12. Worked example — well repair, end to end [Proposal]
+
+Walk the §10 well project through §2 states; each row must be
+observable in-world, not only in a journal or popup:
+
+| State | Player sees / does | System truth |
+|---|---|---|
+| `broken` | rubble, dry well, owner NPC want stated in dialogue | project id absent from `town_state`; broken variant + its nav active |
+| `known` | ledger/journal summarises the ask; declining leaves it known | no cost taken, no decay, no reputation loss (§5) |
+| `funded/materials` | help verb completed or authored materials handed to the named owner | cost recorded against the §4 chapter budget; materials leave as key items, never as a field-crafting stock |
+| `building` | scaffolding + workers on routine, hammering audio; route still passable or honestly diverted | building variant + nav valid; advance tied to rest/phase, never a real waiting timer |
+| `done` | repaired variant, rubble and scaffolding gone, queue vignette at the well, barks change | project id in `town_state`; tier re-derived, never hand-set; done never un-dones on save/load |
+
+Pass reading: a reviewer who never opened the journal can still
+tell the town changed (Look + Life), and the water interactable
+grants no healing (§1 Service row; 96 closed list).
+
+## 13. Failure modes & recovery
+
+- **Look-only completion:** variant swaps but routines, barks and
+  service stay broken-state → not restoration (§1); ticket reopens,
+  deltas completed before the project counts toward tier.
+- **Nav trap in one state:** broken/building/done collision or nav
+  blocks the main route with no alternative → defect against RS3;
+  fix the variant pair, never teleport the player around it.
+- **Tier drift:** tier edited directly, or a done project lost on
+  migration/streaming swap → restore derivation from the project
+  set (§3); old-save default stays broken, done stays done.
+- **Eternal construction:** scaffolding/workers persist after
+  `done`, or vanish during `building` → state-variant mismatch;
+  capture both states and repair the swap, not the dressing.
+- **Guilt/decay pressure:** declining or ignoring a project
+  punishes the player → remove the penalty; project stays `known`
+  and the owner asks again later (§5).
+- **Corruption shortcut:** a corrupted project repaired without
+  cleansing, or corruption placed in the Briarford plaza → blocked
+  by §3; cleanse-first order and plaza ban are not tuning knobs.
+
+## 14. Evidence bundle (what unblocks RS1–RS6)
+
+Per project, filed together so an independent checker can re-walk
+it without trusting the maker: ProjectDef export (§7 fields),
+before/building/after capture set at phone zoom from a matched
+camera, nav/collision validation output for every state,
+save → load → migrate round-trip record showing the project set
+and derived tier, cost line traced to the signed chapter budget
+(19/48), and a populated capture or routine log showing the Life
+or Service delta. Name the build/commit the captures came from.
+Until that bundle exists for a gate, its verdict stays **NOT RUN**
+(§9) — a written project list alone passes nothing.

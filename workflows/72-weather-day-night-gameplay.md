@@ -1,14 +1,14 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/03 + roles/04; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED on Neonyne A/B/C decision (2026-12-28); owner = roles/03 + roles/04; unblock = §15 evidence.
 
-**72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
+**72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners). Shrine mentions below are conditional: shrine identity pending LEDGER D4 (95, shrine ≠ sanctuary, no sanctuary services) — do not seed a shrine attendant/terrace/forecast surface as settled until it closes.
 
 ## 0. Verdict in one page — and the decision that is NOT made
 
-**Decision question (44, decision-first):** *Should weather and day/night in Eclipsia be (a) mood only — light, fog, rain, lamps, sound, no gameplay consequence; (b) mood plus town-life consequence — phases move NPCs and open/close the town's day, but combat/quests never depend on the sky;
+**Decision question (44, decision-first):** *Should weather and day/night in Eclipsia be (a) mood only, (b) mood + town-life phases, (c) light authored gameplay couplings, or (d) full simulation?* (§3 prices A–D.)
 
 ⚠️ **OPEN DECISION — Neonyne has NOT decided gameplay weather vs mood-only.** Nothing in this file canonises either. §3 prices the options; the recommendation below is a studio `[Proposal]` for Neonyne to accept, change, or reject.
 
@@ -28,15 +28,15 @@
 - Test for ownership: "what colour is dusk?" → 24. "How many rain particles?" → 15 (cost proof 52). "Can a quest require rain, and what if the player rests through it?" → here, with 13 for content.
 ### 1.2 Canon / locked inputs `[Canon]`
 
-- Blazium 0.9.149 / GDScript, 3D isometric, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford) first.
-- Budgets via BOUNDARIES win over any number here: draw calls ≤120 design / target ≤150 (BOUNDARIES tiers) / >300 block; ≤250k visible tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in, never design around 120).
-- Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer 200 ms, ultimate damages Elyra (floor 1 HP), shards assemble (never solid weapons), white crystal = Elyra/sanctuary only, purple = corruption + Elyra scarf, RED = telegraphs/danger, corruption never in Briarford plaza.
+- Blazium 0.9.149 / GDScript, HD-2D detailed 2D cast 256×384 (PB-D1) in a 3D isometric town, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford) first.
+- Budgets via BOUNDARIES win over any number here: draw calls = BOUNDARIES PB-D15 (pointer only, never restated); ≤250k visible tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in, never design around 120).
+- Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer 200 ms, ultimate damages Elyra (floor 1 HP), shards assemble (never solid weapons), white crystal = Elyra/sanctuary only, purple = corruption + Elyra scarf/lining, blue = Elyra's spine core on back (no chest core) (blue/navy allowed elsewhere, PB-D4), RED = telegraphs/danger, corruption never in Briarford plaza.
 - Sanctuary: death returns Elyra to last sanctuary; fast travel is sanctuary→sanctuary until Neonyne signs a change. Rest at sanctuary is the established recovery motif; Elyra learning to enjoy food/rest is a story beat — time-advance-by-rest must serve that motif, not turn rest into a spreadsheet button.
 - Base art is neutral midday upper-left light with runtime tint/lights; normal + emissive per asset planned. Consequence: day/night is a *runtime* transformation of one art set — there is no budget for per-phase texture variants, and any state that needs repainted assets is out of scope by construction.
 - Excluded, never re-propose: localization, marketing, monetization (accessibility IN SCOPE) `[Canon via BOUNDARIES]`. (Flash-rate safety for lightning is a construction constraint in 15, not a re-opening of the excluded scope.)
 ### 1.3 Existing owner positions this file must not contradict
 
-- `24 §7`: one clock, keyframed Dawn/Day/Dusk/Night + scripted states; sun stays in a readable arc (no 360° sweep, no under-ground light, no blue midnight sky); gameplay areas may lock a state; clock state is saved state; four-state capture gate G4.
+- `24 §7`: one clock, keyframed Dawn/Day/Dusk/Night + scripted states; sun stays in a readable arc (no 360° sweep, no under-ground light; blue/navy allowed PB-D4, night palette by choice in 24); gameplay areas may lock a state; clock state is saved state; four-state capture gate G4.
 - `15 §10`: weather/time are "mood systems with a combat veto"; preset state machine blended over 5–15 s `[Proposal there]`; story may force weather; storm ducks during a boss fight if QC fails; rain ≤400/900/1,800 particles Low/Med/High `[Proposal there, cost proof 52]`.
 - `47 §5.1/§10/§18`: Ch1 routines are phase-based (2–4 entries per T1/T2 NPC, not 24 hourly); resolver stack quest override > stimulus (incl. rain-shelter) > phase routine > default; phase ≥6–10 min real time *if* timer-driven; rest → dawn; clock model and weather scope explicitly open decisions there too.
 - `45 §7`: one wind system, global uniforms, weather/story scale strength (storm ×2–3 `[Proposal there]`); trees/grass/banners/ reeds must agree on direction; wind is never gameplay information, so quality-scaling it is always safe.
@@ -49,7 +49,7 @@ Seasons as a calendar system; temperature/survival meters; farming or crop weath
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Breath of the Wild — weather as traversal + NPC stimulus `[Sourced §19]`; 2.2 Genshin Impact — mobile proof that time/weather can be light `[Sourced §19]`; 2.3 Stardew Valley — forecast + schedule variants, day granularity `[Sourced §19]`; 2.4 Elden Ring — rest-point time control + night content `[Sourced §19]`; 2.5 Cross-cutting lessons `[Proposal synthesis]`.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: pre-trim URLs not retained (2026-12-27; count in §19) — §2/§19 reference claims are unverifiable from this file; re-verify before quoting (44).
 
 ## 3. Decision options for Neonyne — with costs
 
@@ -173,7 +173,7 @@ Precedence, highest first: **cutscene/story lock > area lock (interior, shrine, 
 - Debug/cheat state forcing exists from day one (QA cannot test night rain by playing for an hour) and is stripped/gated in release builds per 57 `[Verify]`.
 ### 5.4 Condition vocabulary (reserved hooks) `[Proposal]`
 
-Closed vocabulary, shared with 47 §5.2 — new condition types need director support + a test, no arbitrary expressions in data (56 owns schema/validation):
+Closed vocabulary, shared with 47 §5.2 — new condition types need director support + a test, no arbitrary expressions in data (56 owns schema/validation): `phase == dawn|day|dusk|night`, `weather == clear|overcast|drizzle|rain|fog|storm`, `lock_active(lock_id)`, `day_counter >= n`. Reserved only — required use needs Option C (§3).
 
 Reserving `weather ==` in the vocabulary under Option A/B costs nothing and is what makes Option C a content decision later. Authoring a *required* quest condition on weather before Neonyne adopts C is forbidden by §3 — the hook existing is not permission.
 
@@ -234,7 +234,7 @@ Nothing in this section is adopted. Each item is a separately priced coupling Ne
 | Coupling `[Proposal]` | Player read | Cost / risk |
 |---|---|---|
 | Night patrol/spawn variant (one authored encounter) | "This road is different at night" | enemy authoring + night telegraph capture; discoverability — must be hinted, never required |
-| Rain/fog reduces enemy aggro *range* slightly (17 perception) | approach in weather feels safer | perception tuning × states; invisible numbers risk (§2.5.2) — only if visibly taught |
+| Rain/fog reduces enemy aggro *range* slightly (17 perception) | approach in weather feels safer | perception tuning × states; invisible numbers risk (§2.5) — only if visibly taught |
 | Corrupted enemies stronger/more present at night or in ash-fall | corruption owns the dark | balance (48) + colour-law care; never in Briarford plaza `[Canon]` |
 | Weather-reactive enemy behaviour (shelter, dormant in day) | world logic, BotW-like | AI states (17) + animation; expensive per enemy type |
 
@@ -282,7 +282,7 @@ Weather/time are mood systems with a combat veto (15 §10). In iso, the veto is 
 Hard rules `[Proposal, enforcing Canon combat locks]`:
 
 1. **Telegraphs never obscured.** Edge + fill + progress read at gameplay zoom in every state the fight can occur in, including worst case together: ultimate + 3 telegraphs + rain + night (15 §13 capture). If a state fails, the state ducks in combat (particle `amount_ratio` ↓, fog density ↓, flash suppressed) — the telegraph never "tries harder" to compete.
-2. **Value before colour** (15 §1.1): night/fog compress value range, so Elyra, enemies, and danger must separate by value + silhouette + motion, verified desaturated + shrunk. Purple = corruption/danger, white/gold = Elyra/sanctuary `[Canon]` in every state; fog/ash colour families stay clear of both.
+2. **Value before colour** (15 §1.1): night/fog compress value range, so Elyra, enemies, and danger must separate by value + silhouette + motion, verified desaturated + shrunk. Purple = corruption (+ Elyra scarf), RED = danger/telegraphs, white/gold = Elyra/sanctuary `[Canon]` in every state; fog/ash colour families stay clear of both.
 3. **Ground truth wet or dry:** wetness darkening (53/15) must not move the apparent telegraph edge; puddle reflections/ripples never mimic telegraph rings; rain splash rings are smaller, dimmer, and shorter-lived than any gameplay ring.
 4. **Shadow direction stays readable** at every phase (24 §7.1): dusk/night shadows ground objects and reveal streets; a phase whose shadows hide lane/telegraph reads is re-keyframed (24), not excused as atmosphere.
 5. **Occlusion compounds:** rain + roof fade (43/24 §10) + night is a named capture case; Elyra behind a building in night rain is the readability boss fight.
@@ -329,7 +329,7 @@ BOUNDARIES budgets win; 52 owns frame-cost proof, 15 owns effect construction co
 
 | Spend | W0 | W1 (Ch1 target) | W2 | Proof |
 |---|---|---|---|---|
-| Draw calls (weather/time share) | ~0 (uniforms) | rain 1–2 systems + fog cards few `[Verify]` | + flash quad | worst-view count ≤120 target `[Canon]` |
+| Draw calls (weather/time share) | ~0 (uniforms) | rain 1–2 systems + fog cards few `[Verify]` | + flash quad | worst-view count inside BOUNDARIES PB-D15 (pointer only) |
 | Tris | 0 | particle quads negligible vs 250k `[Canon]` | same | 52 capture |
 | Dynamic lights | lamps pooled ≤2 total `[Canon]` | same — rain adds **no** lights | lightning = directional/ambient flash, no new shadow light | light count audit |
 | Particles | ambient ≤80/180/350 L/M/H `[15]` | rain ≤400/900/1,800 `[15]` | storm = rain cap, not rain+extra | overdraw view (15 §13) |
@@ -355,19 +355,24 @@ Build in this order; stop at the tier Neonyne's §3 decision funds. Tiers 0–1 
 2. 24 four-phase keyframes + G4 capture set; `night_factor` / emissive / lamp ramp proven in Briarford plaza.
 3. Save fields (§12) + load-restore test; rest → dawn (§9.1) without rest choices.
 4. Audio state inputs stubbed to 14 (phase/weather → ambience).
+**Tier 1 — town-life (Option B)**
+
 5. Weather presets clear/overcast/drizzle/rain/fog (15 construction, §6 caps), story/area locks, boundary-only free-roam change if adopted (§5.5) — or fully authored weather if Neonyne prefers.
 6. 47 phase routines + rain shelter POIs + phase barks (13 lines); lamp-lighting event; night warden/shrine presence.
 7. Wetness parameter → 53 ground + 45 wind strength per weather; interior muffle (14) + interior lock.
 8. Worst-case capture + device frame proof (§15) at Medium/Low.
+**Tier 2 — gameplay couplings (Option C only)**
+
 9. Only the couplings Neonyne picks from §8, each with forecast/ legibility, balance note, worst-state capture, plain-words in-game explanation. Rest choices (§9.3) only if a coupling needs night access.
 
-## 15. QC gates — all NOT RUN
+## 15. QC gates — W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED
+**Gates (2026-12-28): W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED on the §0/§3 Neonyne decision;** owner = roles/03 + roles/04; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent code QC (58): maker never self-QCs code; no independent art-QC gate (Neonyne look verdict decides art); visual evidence uses real Blazium-renderer captures at gameplay zoom, phone aspect (15 §13, 24 G4). Verdicts: PASS / FAIL / BLOCKED / **NOT RUN** (current).
 
 | # | Gate | Pass condition |
 |---|---|---|
-| W-Q1 | Four-phase capture (24 G4) | Dawn/Day/Dusk/Night same plaza camera; Elyra/NPC/telegraph readable all four; no under-ground light, no blue midnight |
+| W-Q1 | Four-phase capture (24 G4) | Dawn/Day/Dusk/Night same plaza camera; Elyra/NPC/telegraph readable all four; no under-ground light, midnight readable (blue allowed, PB-D4) |
 | W-Q2 | Worst-case combat | Ultimate + 3 telegraphs + rain + night (15 §13): fresh viewer finds Elyra, danger, hit result <1 s; desaturated+shrunk read holds |
 | W-Q3 | Fog cap | Arena-distance telegraph edge exact in max fog; edge-stand test wet and dry |
 | W-Q4 | Occlusion compound | Elyra behind roof/wall in night rain: silhouette/indicator read holds (43/24) |
@@ -379,7 +384,7 @@ Independent code QC (58): maker never self-QCs code; no independent art-QC gate 
 | W-Q10 | Frame/thermal | Worst view (rain+night+combat) holds 60 FPS design target at Medium on test device; 20-min soak no thermal collapse (52/08) `[Verify]` |
 | W-Q11 | Low tier fairness | Low = same reads, plainer: telegraphs, shelter read, wet-ground read unchanged (15) |
 | W-Q12 | Audio state | Phase/weather crossfades sync with visuals; combat tells never masked; interior muffle; Neonyne listening gate separate |
-| W-Q13 | Option-C only | Each adopted coupling: forecast/legibility, rest-skip reachability, fail-soft on state change, balance note (48) |
+| W-Q13 | Option-C only (BLOCKED on Neonyne Option A/B/C decision, §0/§3) | Each adopted coupling: forecast/legibility, rest-skip reachability, fail-soft on state change, balance note (48) |
 
 No gate may be marked PASS from editor view, mock, or concept capture `[Canon process]`. Until W-Q1/W-Q2/W-Q10 pass on device, weather/time scope may not grow beyond Tier 1.
 
@@ -439,4 +444,4 @@ No gate may be marked PASS from editor view, mock, or concept capture `[Canon pr
 ## 19. Sources
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 19.1 Reference games; 19.2 Engine (Godot docs — Blazium 0.9.149 behaviour `[Verify]`); 19.3 Internal cross-references.
-- Sources: 14 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

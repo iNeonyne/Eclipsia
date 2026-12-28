@@ -1,0 +1,20 @@
+extractor exit 0
+PASS extractor deterministic byte-identical elyra-shared-128.json
+PASS extractor deterministic byte-identical elyra-shared-128.gpl
+PASS extractor deterministic byte-identical elyra-shared-128.hex
+PASS extractor deterministic byte-identical elyra-shared-128-swatch.png
+PASS extractor deterministic byte-identical front-shared128.png
+PASS extractor deterministic byte-identical back-shared128.png
+PASS extractor deterministic byte-identical side-shared128.png
+PASS extractor deterministic byte-identical metrics.json
+probe colour (105, 100, 160): studio_blue=True game_blue=False
+palette blue studio [(44, 59, 105), (83, 99, 140), (122, 153, 193)] game [(44, 59, 105), (83, 99, 140), (122, 153, 193)]
+front-fixed-512x768-128c.png blue_px studio 0 game 0
+back-fixed-512x768-128c.png blue_px studio 2108 game 2108
+side-nocore-512x768-128c.png blue_px studio 0 game 0
+direction_of elyra_idle_side_00.png -> e
+direction_of side-nocore-512x768-128c.png -> e
+direction_of elyra_idleA_w_f0_512x768.png -> w
+direction_of elyra_walk_W_f0_512x768.png -> w
+direction_of elyra_dual_f00_ready_512x768.png -> None
+ear tokens {'elyra_ear_disc_s.png': True, 'elyra_heart_s.png': False, 'elyra_earring_s.png': False}

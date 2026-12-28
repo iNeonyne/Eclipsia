@@ -1,8 +1,8 @@
 # 77 — Targeting, Soft Lock & Aim Assist (touch iso)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: target selection/priority, soft-lock cone, magnetism, manual-aim drag, target switching, aim feedback/haptics. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: target selection/priority, soft-lock cone, magnetism, manual-aim drag, target switching, aim feedback/haptics. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **77 resolution:** Move 4.5, buffer 200 ms, RED telegraphs; targeting assist/accessibility options IN SCOPE.
 
@@ -43,10 +43,10 @@ weights, tuned by playtest, order of importance:
 3. Facing-cone centrality (angle from Elyra facing / stick direction).
 4. Distance (nearer wins; reach per form: Dual short, Sword lane,
    Scythe ring — 70 allocations, 07 ranges).
-5. Lowest HP% only as tiebreak [Sourced pattern], never primary —
-   finishing fodder while a caster lives feels like a bug.
-6. Last-attacked stickiness: small bonus so combos don't hop targets
+5. Last-attacked stickiness: small bonus so combos don't hop targets
    between hits unless a higher rule fires.
+6. Lowest HP% only as final tiebreak [Sourced pattern], never primary —
+   finishing fodder while a caster lives feels like a bug.
 
 Exclusions: dead/dying, untargetable phases (18), behind full cover
 for ranged skills (line-of-sight check 60), NPCs/companions (47),
@@ -101,6 +101,8 @@ Aim assist strength (Off / Standard / Strong — scales cone +
 magnetism, never damage), lock toggle vs hold, auto-face on/off.
 Defaults = Standard; changing assist never changes balance numbers
 (48) or telegraph fairness. No setting required to finish Chapter 1.
+Accessibility baseline owner is role 09 / topic 16 (PB-D11); this file
+supplies the targeting options those surfaces expose.
 
 ## 7. Implementation shape
 
@@ -119,6 +121,7 @@ preview shape ≠ hit shape · homing that negates telegraphs ·
 aim assist secretly changing damage · reticles on everything.
 
 ## 9. Gates (all NOT RUN)
+**Gates (2026-12-28): NOT RUN;** owner = 77 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - TG1 priority fixtures: caster vs fodder, boss vs adds, tiebreaks —
   unit tests pass, choices explainable from score log.
@@ -142,7 +145,7 @@ Eclipsia numbers are [Proposal] until TG gates run on device.
 ## 11. Worked Chapter 1 slice [Proposal]
 
 Vertical-slice arena: 3 regulars + 1 caster. Tap attack soft-targets
-nearest in cone; caster begins interruptible cast → priority rule 2
+the best §2 candidate in cone (not simply the nearest); caster begins interruptible cast → priority rule 2
 makes next tap face caster; player drags Sword skill lane manually
 to hit both; tap boss portrait in boss fight hard-locks; dash away
 keeps lock dimmed 1.5 s. Score log (84) reviewed after playtest for
@@ -158,3 +161,56 @@ every wrong-target complaint.
 - [ ] Reticle soft vs hard distinct, shape not colour alone
 - [ ] Haptics 3 strengths + settings; assist settings feel-only
 - [ ] Wrong-target playtest rate recorded; gates TG1–TG6 stated
+
+## 13. Worked example — caster priority, tap by tap [Proposal]
+
+Expand the §11 arena (regulars + caster) into a diagnosable
+sequence; every choice must be explainable from the §2 order and
+the §5 score log:
+
+| Beat | Input | Expected targeting truth |
+|---|---|---|
+| Opening | tap attack with regulars in the facing cone | soft target = best §2 candidate; facing snaps at startup, magnetism slides only within swept collision (§3) |
+| Cast begins | caster starts an interruptible cast (76 tell) | no mid-swing retarget; the *next* tap re-evaluates and rule 2 (telegraphing/casting) outranks nearer fodder |
+| Manual override | drag the Sword skill lane across caster + regular | drag beats lock and soft (§1 intent order); preview shape equals the real lane hit area; drag to cancel mark aborts with no cast |
+| Buffered input | skill pressed during recovery | target re-evaluated at execution, not at press (§1); the buffered skill follows the caster if still casting |
+| Target dies | locked/soft target dies mid-combo | lock clears, combo continues toward facing if no candidate; Elyra never spins uncommanded (§4) |
+| Dash away | dash out of range, then return | dash aims by stick, never by target; lock dims, holds per §4, then clears or re-acquires honestly |
+
+Pass reading: for each beat the player can say *why* the attack
+went where it did, and the score log agrees with that reason.
+
+## 14. Failure modes & recovery
+
+- **Fodder-steal:** lowest-HP or nearest enemy repeatedly wins
+  over a casting threat → priority order broken (§2); fix scoring,
+  never teach the player to work around it.
+- **Combo hop:** target changes between hits with no higher rule
+  firing → stickiness missing or tiebreak non-deterministic;
+  fixture it (TG1) before tuning feel.
+- **Magnetism through geometry:** startup slide crosses collision
+  or a wall → swept-movement defect (60, TG5); shorten via data,
+  never allow the slide to ignore collision.
+- **Lying preview:** manual-aim shape differs from the hit area,
+  or cancel mark fails one-thumb → defect per §5/TG3, not a
+  player-skill issue.
+- **Zombie lock:** lock survives death, streaming unload, boss
+  untargetable phase, or long LOS loss → lifecycle defect (§4,
+  TG4); clear and re-pick on next input.
+- **Assist as balance:** changing assist strength alters damage,
+  telegraph fairness, or Chapter 1 completability → settings have
+  leaked into balance (§6, TG6); assist scales cone/magnetism only.
+
+## 15. Evidence bundle (what unblocks TG1–TG6)
+
+Filed together per claim: priority fixture results with score
+logs for caster-vs-fodder, boss-vs-adds and tiebreak cases;
+phone capture or recording of manual aim + cancel showing
+preview = hit area; lock-lifecycle record across death, range,
+LOS, streaming and boss phase; collision-sweep test output for
+magnetism and dash; assist-setting comparison showing feel-only
+change; and the playtest wrong-target log with each complaint
+traced to a score-log reason. Name the build/commit and device
+class the captures came from. Until that bundle exists for a
+gate, its verdict stays **NOT RUN** (§9) — unit fixtures alone
+do not pass the phone-playtest gates.

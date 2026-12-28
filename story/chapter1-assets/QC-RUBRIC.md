@@ -1,5 +1,7 @@
 # Eclipsia Chapter 1 — Asset QC Rubric
 
+> **Elyra look update (Neonyne, 2026-12-28; LEDGER D15) — supersedes Elyra appearance wording below:** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only: `~/workspace/imagine_media/media-generation-edit-the-first-image-keep-elyr-0-b92ef05b-18de-4000-846a-a60d31ce266f.webp` — not integrated, not approved as final sprite. Earlier pixel sprite candidate rejected. Android cues (Neonyne, 2026-12-28, LEDGER D16; options 1+2 combined): at full health subtle seams, gold ear units, ring irises, sternum port; when hurt, left chassis damage reveal. Ceramic doll option 3 NOT chosen. CAST8-03 mapping: tier 0 / full health = subtle seams, gold ear units, ring irises, sternum port; D1 (≤50% HP) = left chassis reveal begins; D2 (≤25% HP) = left chassis reveal progressed / further exposed. No D1/D2 art exists yet; selection falls back to base honestly. Appearance text below is historical spec wording; do not use it for new Elyra work.
+
 Status: QC criteria for Chapter 1 (Western Awakening Battlefield / Gate 1A).
 Sources: `eclipsia_game_dev` skill + `custom-skills/INDEX.md` routing
 (character-design / pixel-design / model-pixel / vfx merges), gdd-canon
@@ -145,10 +147,10 @@ must not blend together.
 |---|---|---|
 | **White** (with pale lavender/grey shade steps) | **All crystals**: Elyra's core, floating shards, crystal weapons/effects, sanctuary crystal, crystal clusters. White is the *only* crystal colour. | Red/coral/purple crystals anywhere, including enemy chest diamonds that read as crystals. |
 | **Purple** | (a) **Corruption**: violet-magenta with near-black core, cracks, pools, glow — visibly *wrong*, never cloth-flat. (b) **Elyra's dress lining only**: flat, deep, matte cloth inside the skirt/dress, no glow, no cracks. | Purple crystals, purple telegraphs, purple as a general accent/curtain/cape colour (reads as corruption), lining so large it becomes the garment's main colour or a back emblem. |
-| **Red** | Elyra's **eyes and gems** (forehead, chest); **enemy telegraphs** (fill + edge, §8); the approved heraldic red cross on navy banners. Muted brick/terracotta **roof material only**, within the §3.1 limits. | Red crystals/cores (superseded design), red lining on Elyra, red capes/cloth/walls as decoration (dilutes telegraph meaning), saturated/coral red masses, red UI danger signals that clash with telegraph red without shape difference. |
+| **Red** | Elyra's **eyes and gems** (forehead, chest); **enemy telegraphs** (fill + edge, §8); the approved heraldic red cross on ink-black banners. Muted brick/terracotta **roof material only**, within the §3.1 limits. | Red crystals/cores (superseded design), red lining on Elyra, red capes/cloth/walls as decoration (dilutes telegraph meaning), saturated/coral red masses, red UI danger signals that clash with telegraph red without shape difference. |
 | **Gold** | Elyra's halo circlet, ear units, trim; sanctuary/shrine fittings. Trim and fittings, not a substitute outline. | Gold outline replacing the dark-plum outline (§6); gold crystal shards (shards are white; a thin gold *edge* on a shard is tolerable only if the shard still reads white on both backgrounds). |
 | **Black / dark plum** | Elyra's segmented armour dress, outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies must keep a rim/value step, §5). |
-| **Navy** | Banners with red cross (approved style reference) and route/church signage, within the §3.1 area limits. | Blue/teal on Elyra herself; navy roofs, awnings, walls or other decorative masses that spend the guidance signal. |
+| **Warm ink-black (D14)** | Heraldic banner field (red cross, gold trim) and route/church signage, within the §3.1 area limits. | **Navy anywhere (violation)**; blue/teal on Elyra herself; ink roofs, awnings, walls or other decorative masses that spend the guidance signal. |
 
 Corruption is not an element and must stay visually distinct from both
 white crystals and Void. Enemy "cores" are corruption, not crystals:
@@ -160,7 +162,7 @@ so the white-crystal rule is never ambiguous.
 Percentages are of the sprite's **opaque** pixels; hue/saturation/value
 are HSV. Thresholds are calibrated to *signal* colours (2026-12-26
 re-QC measurement): brown wood, terracotta and blue-grey stone shading
-must not count as red/navy signal, so each definition requires the
+must not count as red/ink signal, so each definition requires the
 saturation/value a player would actually read as that signal. QC
 reports the measured percentages; visual read (§4/§5) still applies —
 passing a percentage does not pass a confusing shape.
@@ -179,19 +181,21 @@ passing a percentage does not pass a confusing shape.
 - **Red — eyes/gems/telegraph/heraldic only, plus muted roofs:**
   bright saturated red (hue 345–12°, saturation >55%, value >40% —
   telegraph/heraldic read; brown wood excluded by value/hue) on an
-  HD prop is allowed only as the heraldic cross on a navy banner
+  HD prop is allowed only as the heraldic cross on a ink-black banner
   (small food/produce accents count against the same budget),
   ≤2% of opaque pixels; any other bright-red mass fails. Muted
   brick/terracotta roof material (hue 8–28°, saturation ≤50%, never
   coral/telegraph red) is allowed on the roof plane only, ≤35% of
   opaque pixels; red walls, doors, awnings or cloth fail.
-- **Navy — banners/signage only:** vivid navy (hue 210–255°,
-  saturation ≥45%, value ≤55%; blue-grey stone shading excluded by
-  saturation) ≤10% of opaque pixels per HD prop, only as a
-  banner (with red cross) or route/church sign; ≤1 navy banner per
-  village prop (scene rule: one navy banner max in Briarford,
-  SPEC E-09/E-10). A navy roof/awning/wall mass, or any single
-  contiguous navy region >5% that is not a banner/sign, fails.
+- **Ink-black heraldry — banners/signage only (D14); navy = 0:**
+  any navy/blue mass (sprite_validator navy/blue definition) fails,
+  no percentage allowance. Warm ink-black field (`#262018` base,
+  cloth ramp `#211C15`–`#31291E`, red cross, gold trim) ≤10% of
+  opaque pixels per HD prop, only as a banner or route/church sign;
+  ≤1 ink-black banner per village prop (scene rule: one ink-black
+  banner max in Briarford, SPEC E-09/E-10). An ink roof/awning/wall
+  mass, or any single contiguous ink region >5% that is not a
+  banner/sign, fails.
 - Gold, black/dark-plum and background-value rules in the table above
   are unchanged for HD props.
 
@@ -405,7 +409,7 @@ Files: `your_files/sanctuary-shrine-production/` — sprite 384×512,
 Passes:
 
 - Composition and landmark read are strong on both white and dark:
-  black/gold arch, white crystal on pedestal, navy banners with red
+  black/gold arch, white crystal on pedestal, ink-black banners with red
   cross, stone steps with a clear isometric footprint diamond.
 - Crystal is white; red confined to banner crosses; pivot agrees with
   the alpha bbox bottom; footprint/pivot metadata present.
@@ -428,7 +432,7 @@ Fails:
   they shimmer rather than read.
 - **Large purple curtains** [2]: flat purple cloth at this scale reads
   as corruption (or as Elyra's lining colour used as decoration).
-  Sanctuary cloth should move to navy/black/gold, reserving purple
+  Sanctuary cloth should move to ink-black/gold (D14), reserving purple
   for corruption and Elyra's lining.
 
 Rework path: re-author as a true sprite at 192×256 @ PPU 48 (or the
@@ -466,7 +470,7 @@ nearly vanish on the dark row (floating purple eyes) [4].
 
 ### 10.5 Placeholder environment sheet — **PASS (placeholder)**, style debt
 
-Tiles use correct 2:1 diamonds; banner (navy/red cross), corruption
+Tiles use correct 2:1 diamonds; banner (ink-black/red cross), corruption
 pool (purple, black core) and sanctuary floor match palette semantics.
 Debt: grass/tree/bush saturation far above character values (background
 must be narrower, §2); baked grey ground ellipses under props [7];
@@ -527,7 +531,7 @@ Fix / re-QC list — every item owed before any of the 10 is final:
    saturated-red or over-limit red roof/wall mass on
    `briarford_house`/`briarford_market_stall` (muted roof ≤35%,
    saturated red heraldic-only ≤2%), any navy awning/roof/wall mass
-   on `briarford_market_stall`/`briarford_house` (navy banner/sign
+   on `briarford_market_stall`/`briarford_house` (ink-black banner/sign
    only, ≤10%, contiguous non-banner navy ≤5%), and confirm
    `white_crystal_cluster` crystals are white only. Do not assume a
    breach or a pass without the measured percentages.
@@ -586,7 +590,7 @@ Checker ≠ maker throughout: HD-10 integrator re-QC of maker fixes
 | Audio (music + SFX sets) | Device-applicable: speaker/headphone mix + in-game ducking playtest owed |
 | VFX V-01..V-04 | FAIL final grading (re-QC #2) + telegraph measurement + POCO FPS/thermal owed |
 | PPU-48 environment set | Rejected-but-retained replaced set; never final |
-| Human-look Elyra | Concept only, not integrated/canon; Neonyne identity decision, not QC |
+| Elyra android cues (LEDGER D16, options 1+2) | Decided direction 2026-12-28 (full-health subtle seams/gold ear units/ring irises/sternum port; hurt left chassis reveal; ceramic doll option 3 NOT chosen), art not integrated/final; Neonyne look verdict (D3), not QC |
 | Environment families E-01..E-14 as sets | Variant/completeness tails open (QC-ENVIRONMENT/CH1-ART-SWEEP); individual HD-10 kinds above are final, families are not |
 
 **Strictly-final = 10. Gate 1A not passed. No publish/APK.**

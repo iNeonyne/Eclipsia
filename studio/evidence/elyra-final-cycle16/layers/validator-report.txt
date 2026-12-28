@@ -1,0 +1,42 @@
+Elyra cycle16 lane B validator report (maker conformance; user look verdict owed)
+common scale 0.975610 (front 738 -> 720px), feet bbox bottom 736, centre x 256
+
+PASS  front registration height 600-728 + feet736 + centre256  height 720 bbox [148, 16, 409, 736] feet_cx 256.03
+PASS  front cell registration height 300-364 + feet368 + centre128  height 360 bbox [74, 8, 205, 368] feet_cx 127.91
+PASS  front halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24  [2004, 2004, 1735, 1349, 0]
+PASS  front layer reconstruction exact (skirt>body>scarf>core>halo)  {'skirt': 24684, 'body': 88724, 'scarf': 6687, 'halo_h0': 2004, 'halo_h1': 2004, 'halo_h2': 1735, 'halo_h3': 1349, 'halo_h4': 0, 'core-glow': 0}
+PASS  front scarf/skirt separate + underpaint present  scarf 6687 skirt 24684 underpaint {'body': 10629, 'skirt': 8779}
+PASS  front master detached = halo only, no speckle components  [103495]
+PASS  front cell no detached speckle components  [26304]
+PASS  front bright purple <15%  7.56%
+PASS  back registration height 600-728 + feet736 + centre256  height 714 bbox [85, 22, 366, 736] feet_cx 255.97
+PASS  back cell registration height 300-364 + feet368 + centre128  height 357 bbox [42, 11, 183, 368] feet_cx 127.93
+PASS  back halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24  [2286, 2286, 2159, 1780, 0]
+PASS  back layer reconstruction exact (skirt>body>scarf>core>halo)  {'skirt': 21302, 'body': 90447, 'scarf': 13636, 'halo_h0': 2286, 'halo_h1': 2286, 'halo_h2': 2159, 'halo_h3': 1780, 'halo_h4': 0, 'core-glow': 2036}
+PASS  back scarf/skirt separate + underpaint present  scarf 13636 skirt 21302 underpaint {'body': 15607, 'skirt': 8717}
+PASS  back master detached = halo only, no speckle components  [106594]
+PASS  back cell no detached speckle components  [27068]
+PASS  back bright purple <15%  12.69%
+PASS  side registration height 600-728 + feet736 + centre256  height 712 bbox [186, 24, 476, 736] feet_cx 255.92
+PASS  side cell registration height 300-364 + feet368 + centre128  height 356 bbox [93, 12, 238, 368] feet_cx 128.17
+PASS  side halo H0>=H1>=H2>=H3>H4=0, H2/H3 no fragments<24  [1937, 1937, 1851, 1573, 0]
+PASS  side layer reconstruction exact (skirt>body>scarf>core>halo)  {'skirt': 24392, 'body': 69798, 'scarf': 10381, 'halo_h0': 1937, 'halo_h1': 1937, 'halo_h2': 1851, 'halo_h3': 1573, 'halo_h4': 0, 'core-glow': 0}
+PASS  side scarf/skirt separate + underpaint present  scarf 10381 skirt 24392 underpaint {'body': 13699, 'skirt': 7983}
+PASS  side master detached = halo only, no speckle components  [85727]
+PASS  side cell no detached speckle components  [21936]
+PASS  side bright purple <15%  13.58%
+PASS  core back only  {'front': 0, 'back': 2036, 'side': 0}
+
+--- sprite_validator masters_elyra_final (exit 0) ---
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_front_master_512x768.png
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_back_master_512x768.png
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_side_master_512x768.png
+VERDICT PASS (3 files, tier=elyra, cell=512x768 master D23)
+
+
+--- sprite_validator cells (exit 0) ---
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_front_cell_256x384.png
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_back_cell_256x384.png
+PASS /home/hatch/workspace/Eclipsia/studio/evidence/elyra-final-cycle16/layers/elyra_side_cell_256x384.png
+VERDICT PASS (3 files, tier=elyra, cell=256x384)
+

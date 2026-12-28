@@ -1,24 +1,22 @@
 # pixfix — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: pixfix. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick chroma-key/despill scripts (independent code QC) + Unfaker cleanup. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 
 ## Version / path / licence
-- Historical record only: **0.2.0** (lovelaced/pixfix) was once recorded at `tools/bin/pixfix` — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not re-download without Neonyne go. **MIT** upstream.
-~~- Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. pixfix is the **default cut route** for generated/painted assets needing transparency.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
-
-## Eclipsia use
-- **Default asset cut: pixfix chroma-key (per-asset key colour) + despill/choke.** Generate/paint the subject on a flat key colour opposite/absent from the subject, cut to transparent PNG, clean the edge, trim, binary alpha.
+- Historical record only: **0.2.0** (lovelaced/pixfix) was once recorded at a former machine-local `~/workspace/tools/bin/pixfix` — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not re-download without Neonyne go. **MIT** upstream.
+## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+- **Historical default asset cut: pixfix chroma-key (per-asset key colour) + despill/choke.** Generate/paint the subject on a flat key colour opposite/absent from the subject, cut to transparent PNG, clean the edge, trim, binary alpha.
 - Applies to: alpha-card textures (foliage, banners, fences), decal sprites, billboard/VFX elements, icon/prop cutouts, any generated asset whose model cannot emit true transparency.
 - Secondary pixfix features (grid snap, palette, sheet split, analyze) only when ticketed — the cut route deliberately disables quantise/grid damage (below).
 
 ## When NOT to use
 - Opaque tiling 3D textures (ground/wall albedo): no cut needed; chroma work only adds edge damage.
-- Subjects whose colours unavoidably include every candidate key (then: paint/generate with real alpha, or manual mask in LibreSprite/Krita — do not force a bad key).
+- Subjects whose colours unavoidably include every candidate key (then: paint/generate with real alpha, or a ticketed manual-mask route (LibreSprite/Krita NOT INSTALLED) — do not force a bad key).
 - Soft/alpha-gradient art (smoke, glow) where binary alpha destroys the effect — ticket must specify blended-alpha route instead.
 - rembg/BiRefNet: **deleted 2026-12-27, not the route** (OOM on this VM). Do not reinstall as a shortcut.
 
-## Per-asset key colour rule (hard rule)
+## Per-asset key colour rule (hard rule; applies to the installed Pillow/ImageMagick chroma route too)
 Choose key **opposite/absent from subject**, record `key_colour` in the asset manifest:
 - White bad for crystal/marble/white hair/highlights (white-key shrine roof got holes where highlights connected to bg).
 - Magenta bad for purple/corruption subjects. Green bad for foliage. Black bad for dark cloak/outline art.
@@ -29,20 +27,21 @@ Choose key **opposite/absent from subject**, record `key_colour` in the asset ma
 2. Cut with pixfix chroma (command below; tolerance tuned: 0.25 starting point for noisy generated keys, upstream default 0.05 is too tight and leaves fringe).
 3. **Despill/choke (mandatory second half):** choke key-tinted edge pixels ~1px (≤2 passes — more eats thin tips), despill/unmix key colour in ~2px edge band, trim to content, force binary alpha 0/255. (Studio PIL step; pixfix alone left 400–701 magenta edge px on shrine test, combined route = 0 fringe / 0 interior, ~1.4 s/asset.)
 4. Validate: fringe count = 0, interior key-colour count = 0, previews on dark + light + saturated backgrounds, silhouette intact (thin tips, holes where intended only).
-5. Record in manifest: `key_colour`, `cut_route: pixfix-chroma+despill/choke`, tolerance, choke passes. Import to Blazium as cutout (alpha scissor) unless ticket says blended.
+5. Record in manifest: `key_colour`, `cut_route: <tool>-chroma+despill/choke` (installed route: Pillow/ImageMagick), tolerance, choke passes. Import to Blazium as cutout (alpha scissor) unless ticket says blended.
 
 ## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
-```bash
+> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 # Default cut (per-asset key, e.g. magenta FF00FF — substitute recorded key)
-tools/bin/pixfix --no-config process in.png out.png \
+<former-pixfix-binary> --no-config process in.png out.png \
   --chroma-key FF00FF --chroma-tolerance 0.25 \
   --no-quantize --grid-size 2 --overwrite
 # Inspect first if unsure (no writes)
-tools/bin/pixfix --no-config analyze in.png
-tools/bin/pixfix --version
-tools/bin/pixfix process --help   # full flag list for pinned build
+<former-pixfix-binary> --no-config analyze in.png
+<former-pixfix-binary> --version
+<former-pixfix-binary> process --help   # full flag list for pinned build
 ```
 
 - `--no-config`: ignore any `.pixfix.toml` in cwd — pipeline must be reproducible from the command alone.
@@ -59,7 +58,7 @@ tools/bin/pixfix process --help   # full flag list for pinned build
 - Semi-transparent edge pixels from generation become binary alpha: check edge stair-stepping at in-game size on mobile viewport.
 - Interior key-coloured details (magenta gem on magenta key) will be cut out — key choice prevents this; QC interior count catches it.
 
-## QC checklist
+## QC checklist — NOT RUN (tool NOT INSTALLED; every item below is NOT RUN until a role-12 install ticket re-verifies it)
 - [ ] PASS/FAIL: key colour recorded, absent from subject, flat in source.
 - [ ] PASS/FAIL: fringe = 0, interior key px = 0, alpha binary, trimmed (PIL counts in ticket).
 - [ ] PASS/FAIL: dark/light/saturated previews clean; silhouette/tips intact vs source.
@@ -67,7 +66,7 @@ tools/bin/pixfix process --help   # full flag list for pinned build
 - [ ] NOT RUN (state it): in-engine cutout sorting/alpha-test look until Blazium capture; device until built.
 
 ## Verdict
-~~**KEEP — default cut route** (pixfix chroma + despill/choke). Alternatives need ticketed evidence beating 0-fringe/0-interior at ~1.4 s.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
 - Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream repo below is historical reference.

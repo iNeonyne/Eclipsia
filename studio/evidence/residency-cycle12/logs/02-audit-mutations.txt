@@ -1,0 +1,72 @@
+$ python3 game/tools/residency_audit.py --mutations
+-- mutation lossy (must FAIL) --
+PASS imports_found 1869 textures
+FAIL pixel_lossless_mode0 non-lossless=['assets/characters/cast_ch1/alba_atlas.png'] astc_allowlist=[]
+PASS pixel_mipmaps_off_2d mipmapped2d_count=0 mipmapped2d=[]
+PASS model_mipmaps_on model_tex=121 unmipmapped=0 []
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+FAIL shipped_page_le_2048 oversize_count=36 oversize=['assets/characters/cast_ch1/alba_cast8dir_atlas.png', 'assets/characters/cast_ch1/banner_warden_core8dir_atlas.png', 'assets/characters/cast_ch1/battlefield_brute_core8dir_atlas.png']
+PASS no_preview_capture_shipped count=0 rgba_mib=0.00 []
+PASS no_missing_import_images count=0 rgba_mib=0.00 top=[]
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+FAIL worst_resident_le_hard always=907.60 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 914.23 MiB vs hard 80.0 (target 64.0); all_shipped=934.78 (APK, streamed, not resident; atlas families shared once)
+FAIL worst_resident_le_target worst=914.23 vs target 64.0
+FAIL duplicate_shipped_waste_le_2mib dup_groups=52 waste=48.54MiB_rgba waste_bytes=8.70MiB classes={'shared_canonical': 14, 'ui_convention': 91}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0
+PASS runtime_planner_wired_behind_flag elyra_cap=54.0 cast_cap=72.0 overhead=37.47 loaders_wired=True threaded_adapter=True flag_default_off=True
+FAIL runtime_bound_lossless_le_hard s2_rgba=163.47 vs hard 80.0 (streaming alone insufficient; ASTC gate owed)
+PASS runtime_bound_astc4_le_target_arithmetic s2_astc4=40.8675 vs target 64.0 (arithmetic only, Q-10 not adopted)
+FAIL runtime_credit_active flag_default_off=True astc_allowlist=[] -- credit inactive until ASTC gate + flag flip
+PASS encounter_archetypes_le_3_authored cap=3 region_pockets=[['boss', 'bruiser', 'caster'], ['caster'], ['frontline'], ['frontline', 'rusher'], ['rusher']] pocket_max_distinct=3 chapter_sets=10 chapter_max_distinct=3
+{"textures": 1869, "shipped": 570, "all_shipped_mib": 934.78, "always_mib": 907.6, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 914.23, "all_assets_mib": 3656.31, "target_mib": 64.0, "hard_mib": 80.0, "top_shipped": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "top_always": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "runtime_s2_rgba_mib": 163.47, "runtime_s2_astc4_mib": 40.8675, "runtime_credit_active": false, "encounter_pocket_max_distinct": 3, "missing_import_count": 0, "missing_import_mib": 0}
+13/20 PASS
+-- mutation mips (must FAIL) --
+PASS imports_found 1869 textures
+PASS pixel_lossless_mode0 non-lossless=[] astc_allowlist=[]
+FAIL pixel_mipmaps_off_2d mipmapped2d_count=1 mipmapped2d=['assets/characters/cast_ch1/alba_atlas.png']
+PASS model_mipmaps_on model_tex=121 unmipmapped=0 []
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+FAIL shipped_page_le_2048 oversize_count=36 oversize=['assets/characters/cast_ch1/alba_cast8dir_atlas.png', 'assets/characters/cast_ch1/banner_warden_core8dir_atlas.png', 'assets/characters/cast_ch1/battlefield_brute_core8dir_atlas.png']
+PASS no_preview_capture_shipped count=0 rgba_mib=0.00 []
+PASS no_missing_import_images count=0 rgba_mib=0.00 top=[]
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+FAIL worst_resident_le_hard always=907.60 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 914.23 MiB vs hard 80.0 (target 64.0); all_shipped=934.78 (APK, streamed, not resident; atlas families shared once)
+FAIL worst_resident_le_target worst=914.23 vs target 64.0
+FAIL duplicate_shipped_waste_le_2mib dup_groups=52 waste=48.54MiB_rgba waste_bytes=8.70MiB classes={'shared_canonical': 14, 'ui_convention': 91}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0
+PASS runtime_planner_wired_behind_flag elyra_cap=54.0 cast_cap=72.0 overhead=37.47 loaders_wired=True threaded_adapter=True flag_default_off=True
+FAIL runtime_bound_lossless_le_hard s2_rgba=163.47 vs hard 80.0 (streaming alone insufficient; ASTC gate owed)
+PASS runtime_bound_astc4_le_target_arithmetic s2_astc4=40.8675 vs target 64.0 (arithmetic only, Q-10 not adopted)
+FAIL runtime_credit_active flag_default_off=True astc_allowlist=[] -- credit inactive until ASTC gate + flag flip
+PASS encounter_archetypes_le_3_authored cap=3 region_pockets=[['boss', 'bruiser', 'caster'], ['caster'], ['frontline'], ['frontline', 'rusher'], ['rusher']] pocket_max_distinct=3 chapter_sets=10 chapter_max_distinct=3
+{"textures": 1869, "shipped": 570, "all_shipped_mib": 934.78, "always_mib": 907.6, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 914.23, "all_assets_mib": 3656.31, "target_mib": 64.0, "hard_mib": 80.0, "top_shipped": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "top_always": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "runtime_s2_rgba_mib": 163.47, "runtime_s2_astc4_mib": 40.8675, "runtime_credit_active": false, "encounter_pocket_max_distinct": 3, "missing_import_count": 0, "missing_import_mib": 0}
+13/20 PASS
+-- mutation budget (must FAIL) --
+PASS imports_found 1869 textures
+PASS pixel_lossless_mode0 non-lossless=[] astc_allowlist=[]
+PASS pixel_mipmaps_off_2d mipmapped2d_count=0 mipmapped2d=[]
+PASS model_mipmaps_on model_tex=121 unmipmapped=0 []
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+FAIL shipped_page_le_2048 oversize_count=36 oversize=['assets/characters/cast_ch1/alba_cast8dir_atlas.png', 'assets/characters/cast_ch1/banner_warden_core8dir_atlas.png', 'assets/characters/cast_ch1/battlefield_brute_core8dir_atlas.png']
+PASS no_preview_capture_shipped count=0 rgba_mib=0.00 []
+PASS no_missing_import_images count=0 rgba_mib=0.00 top=[]
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+FAIL worst_resident_le_hard always=907.60 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 914.23 MiB vs hard 1.0 (target 64.0); all_shipped=934.78 (APK, streamed, not resident; atlas families shared once)
+FAIL worst_resident_le_target worst=914.23 vs target 64.0
+FAIL duplicate_shipped_waste_le_2mib dup_groups=52 waste=48.54MiB_rgba waste_bytes=8.70MiB classes={'shared_canonical': 14, 'ui_convention': 91}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0
+PASS runtime_planner_wired_behind_flag elyra_cap=54.0 cast_cap=72.0 overhead=37.47 loaders_wired=True threaded_adapter=True flag_default_off=True
+FAIL runtime_bound_lossless_le_hard s2_rgba=163.47 vs hard 1.0 (streaming alone insufficient; ASTC gate owed)
+PASS runtime_bound_astc4_le_target_arithmetic s2_astc4=40.8675 vs target 64.0 (arithmetic only, Q-10 not adopted)
+FAIL runtime_credit_active flag_default_off=True astc_allowlist=[] -- credit inactive until ASTC gate + flag flip
+PASS encounter_archetypes_le_3_authored cap=3 region_pockets=[['boss', 'bruiser', 'caster'], ['caster'], ['frontline'], ['frontline', 'rusher'], ['rusher']] pocket_max_distinct=3 chapter_sets=10 chapter_max_distinct=3
+{"textures": 1869, "shipped": 570, "all_shipped_mib": 934.78, "always_mib": 907.6, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 914.23, "all_assets_mib": 3656.31, "target_mib": 64.0, "hard_mib": 80.0, "top_shipped": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "top_always": [["assets/characters/cast_ch1/banner_warden_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/grave_mite_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/husk_runner_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/remnant_soldier_core8dir_atlas.png", 72.0], ["assets/characters/cast_ch1/alba_cast8dir_atlas.png", 30.0]], "runtime_s2_rgba_mib": 163.47, "runtime_s2_astc4_mib": 40.8675, "runtime_credit_active": false, "encounter_pocket_max_distinct": 3, "missing_import_count": 0, "missing_import_mib": 0}
+14/20 PASS
+MUTATIONS PASS
+EXIT_CODE=0

@@ -1,15 +1,16 @@
 # 37 — Version Control & Backup Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: version control/backup. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: version control/backup. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 0. Hard gates — read first
+> Gate status 2026-12-28: NOT RUN until run; owner: 37 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 1. **Local checkout is authoritative.** GitHub is not the daily remote.
 2. **Every push / PR / merge / release / APK / distribution needs
    explicit Neonyne approval.** No standing pre-approval.
 3. **Never force-push.** No history rewrite on shared/mirrored history
-   without explicit Neonyne decision + incident process (§38).
+   without explicit Neonyne decision + incident process (38-security-privacy).
 4. **No routine fetch/push.** Do not fetch/push to "stay in sync",
    check for updates, or back up daily to GitHub.
 5. **Free tools only** unless Neonyne approves exception. LFS/storage
@@ -235,12 +236,17 @@ at milestone time. Keep single files well under mirror limits.
   historical licence records kept labelled, not deleted.
 
 ### 5.4 Generated assets
-AI/generated/packed assets: commit final accepted asset + prompt/
-provenance record if licence/policy requires, not every candidate.
-Candidates are non-needed material after QC decision: delete
-hash/reference-verified, reported. Strictly-final status is
-independent QC, not maker claim. Keep manifest: asset, source,
-licence, hash, QC status, supersedes/superseded-by.
+AI/generated/packed assets: commit the `production` asset (58 §11A.1:
+maker conformance + technical validation passed, placeable) + prompt/
+provenance record if licence/policy requires, not every `candidate`.
+Rejected candidates are non-needed material after the maker/Neonyne
+decision: delete hash/reference-verified, reported. Art status is
+`blockout / candidate / production` only; `production` is not
+Neonyne-look-approved, and no independent art-QC gate promotes art
+(PB-D14) — Neonyne's look verdict can reject/reopen any asset, while
+independent QC covers code/proof claims only. Keep manifest: asset,
+source, licence, hash, art status, Neonyne look verdict,
+supersedes/superseded-by.
 
 ---
 
@@ -287,7 +293,8 @@ Sources: Godot VCS docs; GitHub About Git LFS (§15).
 
 ### 6.4 Decision framework
 
-Adopt LFS only if all true:
+Git LFS 3.8.1 is **INSTALLED** locally (BOUNDARIES Tool Status) —
+installed ≠ adopted for this repo. Adopt LFS only if all true:
 
 - [ ] Measured size/clone pain, not anticipated fear.
 - [ ] Mirror plan includes LFS quota, cost (free), and approval.
@@ -363,7 +370,7 @@ disjoint scope, integrated deliberately.
 - [ ] Visual change: real Blazium-renderer capture inspected internally.
 - [ ] Asset manifest/hashes/licences updated.
 - [ ] Canon/docs updated if decision changed; conflicts resolved by
-      authority (canon §32 etc.), not by merge order.
+      authority (canon `story/gdd-canon.md` etc.), not by merge order.
 - [ ] Commit messages follow §8; no force-push, no history rewrite.
 
 ---
@@ -406,8 +413,8 @@ Examples:
 ### 8.3 Pre-commit checks (local, free)
 
 - `git status` + `git diff --stat` reviewed by maker.
-- Secret scan local (e.g. gitleaks if already approved/installed;
-  free tool, licence-check) — especially before mirror.
+- Secret scan local with **gitleaks 8.30.1 (INSTALLED, BOUNDARIES)**
+  redacted — especially before mirror.
 - Large-file check: any new file >10 MB explained; >50 MB blocked
   pending LFS/store decision.
 - `.gitignore` respected: no `.godot/`, builds, keystores staged.
@@ -457,7 +464,7 @@ eclipsia-0.3.0-ch1-20261227-a1b2c3d.apk  (+ .sha256 sidecar)
 
 Version scheme open decision (§14): semver-like `0.x` pre-release
 recommended. Every tester/milestone build maps to commit + tag +
-patch notes (§36) + hash. Unknown-build feedback is weak evidence.
+patch notes (35 release) + hash. Unknown-build feedback is weak evidence.
 
 ---
 
@@ -478,7 +485,7 @@ and regular integrity testing [§15].
 | Game repo (full history) | `.git` + working tree + LFS objects if any | Project loss |
 | Source art | `.blend`, layered, DAW, prompts/provenance | Cannot revise assets |
 | Canon/docs/playbooks | gdd-canon, handoff docs, workflows | Story/decision loss |
-| Signing/secrets vault | Keystore + alias/passwords (encrypted, §38) | Cannot update app |
+| Signing/secrets vault | Keystore + alias/passwords (encrypted; 38 owns policy) | Cannot update app |
 | Milestone builds | APK/AAB + hash + patch notes + tag | Cannot reproduce test |
 | Tester/community records | Triage decisions, mod log (minimised) | Decision/trust loss |
 | Toolchain record | Blazium version, export templates, SDK versions | Cannot rebuild same |
@@ -492,7 +499,7 @@ export credentials only inside encrypted secrets vault, never plain.
 - **Copy 1 (live):** local VM/project checkout (authoritative).
 - **Copy 2 (different medium, local/offline):** encrypted snapshot
   archive on separate storage, rotated, at least one offline/
-  disconnected copy. Free tools only; encryption key in vault (§38).
+  disconnected copy. Free tools only; encryption key in vault (38-security-privacy).
 - **Copy 3 (off-site):** milestone GitHub mirror (approved, §11)
   **plus/or** encrypted off-site snapshot approved by Neonyne.
   GitHub mirror alone is not full backup: it excludes source store,
@@ -562,7 +569,7 @@ Each mirror is a publish/send action.
 
 - [ ] Milestone definition met; independent QC evidence recorded.
 - [ ] Main buildable; tests PASS or FAIL/NOT RUN honestly listed.
-- [ ] Secret scan (redacted gitleaks or equivalent approved free tool)
+- [ ] Secret scan (redacted gitleaks 8.30.1, installed)
       clean; keystore/credentials absent from history to be pushed.
 - [ ] Large-file audit: no file >100 MiB normal Git; LFS plan/quota
       confirmed if LFS used; repo size recorded.
@@ -573,6 +580,32 @@ Each mirror is a publish/send action.
 - [ ] Backup snapshot taken + hash verified before mirror.
 - [ ] **[Gate] Neonyne explicit approval for this push** (+ tag,
       release, APK upload separately approved if any).
+
+### 12.2.1 Asset SHA-256 manifest — text only, zero assets (mr-mak adoption, 2026-12-28)
+
+- **Zero-assets rule:** no 2D/3D asset file is included in any
+  commit/push without Neonyne's explicit approval for those assets
+  (cf. 74 §0.1 asset-scope conflict). What travels instead is a
+  **text manifest**: one sorted line per local asset,
+  `<sha256>  <repo-relative path>  <size-bytes>`, at
+  `studio/evidence/<milestone-or-push-id>/asset-sha256-manifest.txt`.
+  The manifest proves exactly which asset bytes exist locally without
+  uploading them; it is text and may be committed/pushed with the
+  approved non-asset change.
+- **Verify pre-push (every approved push/mirror, incl. 74 §0.1):**
+  regenerate or re-check the manifest (`sha256sum -c` against the
+  local tree) and audit the staged/push file list for asset files.
+  Missing/changed asset, stale manifest, or any unapproved asset in
+  the push set = FAIL: stop, do not push, report. Independent QC
+  verifies (makers never self-QC, §0.10); result + manifest path go
+  in the mirror log (§12.3 step 5). Handoffs reference assets by this
+  manifest (39 §7.1), never by embedding them.
+- **Portable skills are text, not assets:** extracted skills follow
+  `129-studio-knowledge-handoffs-portable-skills.md` (pointer only
+  here) and version like docs; the zero-assets rule does not block
+  them, and they never carry asset payloads.
+- Gate: NOT RUN until a manifest is generated, `sha256sum -c`
+  verified, and zero-asset push-set audit recorded for a real push.
 
 ### 12.3 Mirror workflow (after approval)
 
@@ -592,7 +625,7 @@ Each mirror is a publish/send action.
 [Sourced] GitHub push protection blocks supported secrets in public
 repos; real exposed secrets must be revoked/rotated and removed from
 history [§15] — but history removal on mirrored repo conflicts with
-never-force-push and needs Neonyne incident decision (§38).
+never-force-push and needs Neonyne incident decision (38-security-privacy).
 
 ### 12.4 What mirror is not
 
@@ -603,6 +636,7 @@ No PR workflow assumed; external PRs, if ever, need policy decision.
 ---
 
 ## 13. QC gates (PASS / FAIL / NOT RUN / BLOCKED)
+> Gate status 2026-12-28: NOT RUN until run; owner: 37 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Gate | PASS evidence | FAIL | NOT RUN | BLOCKED |
 |---|---|---|---|---|
@@ -657,10 +691,10 @@ verify remote content.
 6. Mirror contents: source art/canon included or excluded? Public risk.
 7. Branch naming/ticket ID system; integrator authority.
 8. Large-file threshold for blocking commits (10/25/50 MB).
-9. Secret-scan tool approval (gitleaks or other) and cadence.
+9. Secret-scan cadence (gitleaks 8.30.1 installed; cadence/owner only).
 10. Drill cadence owner; isolated restore environment.
 11. Whether GitHub issues/PRs ever used, or mirror-only forever.
-12. Keystore/secrets vault location (with §38).
+12. Keystore/secrets vault location (with 38-security-privacy).
 
 Defaults above are proposals; gated actions wait for decisions.
 

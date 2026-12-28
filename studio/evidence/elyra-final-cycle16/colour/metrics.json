@@ -1,0 +1,223 @@
+{
+ "status": "CANDIDATE - user look verdict owed (NOT RUN)",
+ "source": "elyra-final-cycle15/layers masters",
+ "views": {
+  "front": {
+   "before": {
+    "alpha_px": 109087,
+    "alpha_before": 109087,
+    "colours": 59,
+    "purple_px_hue255-335_S>70": 12500,
+    "purple_pct": 11.46,
+    "purple_mean_S": 170.4,
+    "purple_mean_H": 284.0,
+    "near_black_px_max<45": 50111,
+    "near_black_pct": 45.94,
+    "bbox": [
+     132,
+     16,
+     400,
+     754
+    ]
+   },
+   "after": {
+    "alpha_px": 106015,
+    "alpha_before": 109087,
+    "colours": 70,
+    "purple_px_hue255-335_S>70": 7636,
+    "purple_pct": 7.2,
+    "purple_mean_S": 114.6,
+    "purple_mean_H": 267.9,
+    "near_black_px_max<45": 27458,
+    "near_black_pct": 25.9,
+    "bbox": [
+     132,
+     16,
+     391,
+     754
+    ]
+   },
+   "edits": {
+    "purple_px": 12500,
+    "purple_mean_S_before": 170.4,
+    "black_lifted_px": 69395,
+    "leg_gold_before": 1514,
+    "leg_gold_thinned_px": 177,
+    "leg_gold_after": 1104,
+    "eye_crimson_px": 98,
+    "scarf_removed_px": 2697,
+    "scarf_hole_filled_px": 24,
+    "detached_dropped_px": 375,
+    "rim_outer_px": 3186,
+    "rim_inner_px": 0
+   },
+   "source_sha256": "cba46e1e3e75f5918c5ad036cc499daeefb1d31bf66bfa769802988092493efe",
+   "after_palette_snap": {
+    "alpha_px": 106015,
+    "alpha_before": 106015,
+    "colours": 64,
+    "purple_px_hue255-335_S>70": 7666,
+    "purple_pct": 7.23,
+    "purple_mean_S": 114.3,
+    "purple_mean_H": 268.2,
+    "near_black_px_max<45": 27458,
+    "near_black_pct": 25.9,
+    "bbox": [
+     132,
+     16,
+     391,
+     754
+    ]
+   },
+   "cell_crimson_px": 26,
+   "cell_colours": 97
+  },
+  "back": {
+   "before": {
+    "alpha_px": 112238,
+    "alpha_before": 112238,
+    "colours": 66,
+    "purple_px_hue255-335_S>70": 20814,
+    "purple_pct": 18.54,
+    "purple_mean_S": 194.0,
+    "purple_mean_H": 277.9,
+    "near_black_px_max<45": 56315,
+    "near_black_pct": 50.17,
+    "bbox": [
+     67,
+     17,
+     355,
+     749
+    ]
+   },
+   "after": {
+    "alpha_px": 105054,
+    "alpha_before": 112238,
+    "colours": 82,
+    "purple_px_hue255-335_S>70": 10538,
+    "purple_pct": 10.03,
+    "purple_mean_S": 143.0,
+    "purple_mean_H": 268.5,
+    "near_black_px_max<45": 43715,
+    "near_black_pct": 41.61,
+    "bbox": [
+     80,
+     17,
+     355,
+     749
+    ]
+   },
+   "edits": {
+    "purple_px": 20814,
+    "purple_mean_S_before": 194.0,
+    "black_lifted_px": 64783,
+    "leg_gold_before": 2407,
+    "leg_gold_thinned_px": 404,
+    "leg_gold_after": 1984,
+    "scarf_removed_px": 6234,
+    "scarf_hole_filled_px": 159,
+    "detached_dropped_px": 950,
+    "spine_old_frame_erased_px": 4113,
+    "spine_channel_px": 2210,
+    "spine_segments": 9,
+    "rim_outer_px": 2475,
+    "rim_inner_px": 0
+   },
+   "source_sha256": "56c775a49f6be5abea7b16deec9b1b5478b950cb84560c2079816a862c3db21f",
+   "after_palette_snap": {
+    "alpha_px": 105054,
+    "alpha_before": 105054,
+    "colours": 75,
+    "purple_px_hue255-335_S>70": 10581,
+    "purple_pct": 10.07,
+    "purple_mean_S": 143.9,
+    "purple_mean_H": 268.6,
+    "near_black_px_max<45": 43715,
+    "near_black_pct": 41.61,
+    "bbox": [
+     80,
+     17,
+     355,
+     749
+    ]
+   },
+   "cell_crimson_px": 0,
+   "cell_colours": 120
+  },
+  "side": {
+   "before": {
+    "alpha_px": 90156,
+    "alpha_before": 90156,
+    "colours": 52,
+    "purple_px_hue255-335_S>70": 12822,
+    "purple_pct": 14.22,
+    "purple_mean_S": 180.3,
+    "purple_mean_H": 289.3,
+    "near_black_px_max<45": 47194,
+    "near_black_pct": 52.35,
+    "bbox": [
+     165,
+     19,
+     463,
+     749
+    ]
+   },
+   "after": {
+    "alpha_px": 84646,
+    "alpha_before": 90156,
+    "colours": 63,
+    "purple_px_hue255-335_S>70": 9515,
+    "purple_pct": 11.24,
+    "purple_mean_S": 126.2,
+    "purple_mean_H": 272.2,
+    "near_black_px_max<45": 28279,
+    "near_black_pct": 33.41,
+    "bbox": [
+     165,
+     19,
+     438,
+     749
+    ]
+   },
+   "edits": {
+    "purple_px": 12822,
+    "purple_mean_S_before": 180.3,
+    "black_lifted_px": 55041,
+    "leg_gold_before": 1845,
+    "leg_gold_thinned_px": 385,
+    "leg_gold_after": 1460,
+    "eye_crimson_px": 29,
+    "scarf_removed_px": 3890,
+    "scarf_hole_filled_px": 32,
+    "detached_dropped_px": 1620,
+    "rim_outer_px": 2796,
+    "rim_inner_px": 0
+   },
+   "source_sha256": "d9b81691c29e1141eff2ecbf6364fb9942d3a5b99a4a2e404a75b3ef8ece2f2a",
+   "after_palette_snap": {
+    "alpha_px": 84646,
+    "alpha_before": 84646,
+    "colours": 58,
+    "purple_px_hue255-335_S>70": 9515,
+    "purple_pct": 11.24,
+    "purple_mean_S": 127.9,
+    "purple_mean_H": 271.8,
+    "near_black_px_max<45": 28279,
+    "near_black_pct": 33.41,
+    "bbox": [
+     165,
+     19,
+     438,
+     749
+    ]
+   },
+   "cell_crimson_px": 8,
+   "cell_colours": 109
+  }
+ },
+ "union_colours": 124,
+ "preview": {
+  "true_scale": "256x384 runtime cell at 1x on 1280x720 dark-graded town, feet_y=660, contact shadow preview-only",
+  "town_grade": "daylight capture x(0.30,0.34,0.48)+vignette; not in-game night capture"
+ }
+}

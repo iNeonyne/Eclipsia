@@ -1,0 +1,43 @@
+{
+	"schema_version": 1,
+	"chapter": 1,
+	"sanctuary_id": "western_shrine",
+	"sanctuary_pos": [
+		292.0,
+		416.0
+	],
+	"hp": 100.0,
+	"max_hp": 100.0,
+	"form": "dual_blades",
+	"skill_milestones": {
+		"dual_blades": 0,
+		"sword": 0,
+		"scythe": 0
+	},
+	"quest_flags": {
+		"flag_dawnbrand_resonance_done": true
+	},
+	"quests": {
+		"sq_west_second_bowl": {
+			"state": "not_offered",
+			"objective_index": 0,
+			"delivered_millow": false,
+			"delivered_ford": false,
+			"cart_home": false,
+			"pot": "kitchen",
+			"reward_granted": false,
+			"npc_trader_at_briarford": false,
+			"npc_repairer_at_briarford": false
+		}
+	},
+	"discovered_sanctuaries": [
+		"western_shrine"
+	],
+	"world_deltas": {},
+	"seen_dialogue": [],
+	"journal_unlocked": [],
+	"codex_unlocked": [],
+	"death_log": [],
+	"playtime_sec": 900.0,
+	"saved_at_unix": 1767225600
+}

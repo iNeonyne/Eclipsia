@@ -1,8 +1,10 @@
 # 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+
+> Summary: 1. Charter and the one invariant; 2. Taxonomy — every interactable is one of these; 3. Architecture (Blazium/GDScript, per 40); 4. Proximity detection; 5. Priority and overlap — choosing the one target; 6. Prompt UI; 7. Input: press, hold, buffer, fall-through; 8. State machines; 9. Per-class playbooks; 10. Interaction during combat; 11. Soft-lock checks — the matrix; 12. Prompt accessibility — IN SCOPE; 13. Performance budget; 14. Authoring workflow (per interactable); 15. QA gates and checklists; 16. Anti-patterns (instant review flags); 17. Open decisions (studio/Neonyne, not assumed); 18. Sources (accessed 2026-12-27, own-wording synthesis).
 
 **Gate ownership:** owner = 42 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter and the one invariant
@@ -84,8 +86,8 @@ Rules that fall out of the table:
 
 ## 3. Architecture (Blazium/GDScript, per `40`)
 
-Composition, scene-local director, no new autoload (`40` §4.2 allowlist,
-§4.3 signal tiers, §4.7 groups/layers). Four pieces, each replaceable:
+Composition, scene-local director, no new autoload (40 §4.2 allowlist,
+40 §4.3 signal tiers, 40 §4.7 groups/layers). Four pieces, each replaceable:
 
 ```text
 InteractableComponent (Area3D, layer 9 `interactable`)   on the object/NPC
@@ -112,8 +114,7 @@ PromptPresenter (HUD Control)              button label, marker, highlight
   state (opened, taken, stage) in the owning subsystem's save slice,
   keyed by stable authored `id: StringName`. Never save node paths, never
   mutate the `.tres` at runtime.
-- **IDs are forever:** `briarford.door.well_house`, `ch1.sanctuary.banner_road`
-  `[Proposal format]`. Renaming an id after saves exist orphans its delta;
+- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house` (sanctuary IDs pending LEDGER D4 — do not seed, 95) (dotted forms superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
   validate uniqueness headless over all shipped definitions (`40` §4.5).
 - **Signal tiers (`40` §4.3):** local signals for prompt/execute;
   director signal `current_target_changed(id)` for HUD; `Events` bus only
@@ -139,7 +140,7 @@ an `Area3D` sensor (mask = `interactable`, radius = max prompt radius,
 `Area3D` is Godot's region node that detects collision objects entering/
 exiting and tracks overlaps; `body_entered`/`area_entered` require
 `monitoring = true` on the detector and `monitorable = true` on the
-detected area `[Sourced §18.1, §17.6]`. Per-object areas that each watch
+detected area `[Sourced §18.1, §18.6]`. Per-object areas that each watch
 for Elyra also work for pickups, but then *every* object needs prompt
 logic — the exact coupling §1 forbids. Pickups that are purely automatic
 may keep their own walk-over area; anything with a prompt goes through
@@ -240,8 +241,9 @@ score = band * 1000
 tie-break: stable id, lexicographic           # deterministic across loads
 ```
 
-- The persistence bonus (~20% of the distance term's range is a sourced
-  starting point `[Sourced §18.3]`) means a challenger must be *clearly*
+- The persistence bonus (60 = 60% of the 100-point distance term; sourced
+  starting point is ~20% `[Sourced §18.3]`, i.e. ~20 here — 60 is a stronger
+  anti-flicker proposal to tune in §15, not the sourced value) means a challenger must be *clearly*
   better to steal the prompt. Tune by walking boundaries in the test
   scene (§15), not by feel in a shipped town.
 - **Deterministic tie-break by id**, never array insertion order, which
@@ -272,7 +274,8 @@ between director and presenter.
   moves* (`33`: buttons appear when taught, then never move). Label sits
   above-left of the cluster so the thumb does not cover it (`33`).
 - **Label = verb + object:** `Talk · Maren`, `Open · Well House`,
-  `Rest · Banner Road Sanctuary`. Verb alone (`Interact`) forces guessing
+  `Rest · Battlefield Sanctuary` (sole Ch1 sanctuary, 95;
+  Banner Road shrine status = proposal pending LEDGER D4, 95). Verb alone (`Interact`) forces guessing
   in overlaps; object alone hides the action. ≤4 words where possible
   (`33` prompt tier a); writers own the words, checked against canon
   terms (sanctuary, form names).
@@ -423,7 +426,7 @@ mid-swing (§11).
   work animation, returns to it after (`RETURNING`). If the NPC is
   mid-path and cannot stop (escort), Talk is BLOCKED with reason or the
   NPC stops — authored per NPC, never emergent.
-- **Barks vs dialogue (`13` §3.4):** proximity barks (≥3 variants,
+- **Barks vs dialogue (`13` §3.4):** proximity barks (<8 words each, 13; ≥3 variants,
   priority + cooldown, never overlap prompts) are ambient band 0. Talk
   prompt appears regardless; bark text never sits where the label sits.
 - **Quest state in the label:** `Talk · Maren` vs marker state for
@@ -493,16 +496,17 @@ Otherwise examine/lore item ─────────────────�
   without a guard `[Sourced §18.6]`. Grant is idempotent by pickup id.
 - **Persistence:** taken-ids in save delta; respawn rules authored per
   pickup (world pickups once, enemy drops session-only, gathering nodes
-  on sanctuary rest if adopted). Death discards unsaved deltas by design
-  (`40` §4.8 sanctuary save boundary) — state per class whether a pickup
-  taken since last rest survives death, and make the toast/journal agree.
+  on sanctuary rest if adopted). Whether death discards unsaved deltas is **unresolved** (20-Q2: checkpoint-
+  rollback vs progress-persists; interim build = progress-persists, BLOCKED
+  until decided) — state per class what the shipped reading does to a pickup
+  taken since last rest, and make the toast/journal agree.
 
 ### 9.4 Sanctuary
 
 `[Canon]` Sanctuaries are checkpoints: death returns Elyra to the last
 sanctuary; rest = checkpoint + heal + fast-travel unlock; free
-sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
-(`40` §4.8). Interaction spec:
+sanctuary-to-sanctuary fast travel (Ch1 has exactly 1 sanctuary, 95 —
+live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interaction spec:
 
 - **First attune is a beat, not a menu:** press `Attune` → short shard/
   crystal sequence (skippable, state commits even if skipped — `33` skip
@@ -510,7 +514,10 @@ sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
   Interact here or earlier (`33` first-5-minutes); never teach sanctuary
   and a new combat verb in the same beat.
 - **Rest menu:** `Rest` (heal + save + world reset per design),
-  `Fast travel` (attuned list, confirm destination), `Leave`. Menu rows
+  `Cook` (Ch1 sanctuary hearth only, buffs never heal, PB-D9/78;
+  closed service list 95), `Leave`. `Fast travel` row appears only
+  from the second sanctuary (Ch2) — absent in Ch1 (exactly 1
+  sanctuary, 95/46), never a greyed promise. Menu rows
   ≥56 dp `[29]`, Back closes one level, never instant-exit. Resting is a
   **transaction**: heal, save write (atomic, `20`), enemy/world reset and
   checkpoint move commit together or not at all; app-kill mid-rest loads
@@ -518,9 +525,8 @@ sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
 - **Safe zone:** enemies do not aggro into sanctuary radius; if one is
   dragged in, Rest is BLOCKED (`Enemies near`) rather than a free heal
   mid-fight — or design explicitly allows it and balances for it. Pick
-  one, write it here when decided (open decision §16).
-- **Shrine ≠ sanctuary:** Banner Road shrine was demoted from sanctuary
-  by studio decision (canon record) — shrines are Examine/lore (§9.5),
+  one, write it here when decided (open decision §17).
+- **Shrine ≠ sanctuary (proposal pending LEDGER D4, 95):** Banner Road shrine status is not settled — proposed shrine grammar is Examine/lore (§9.5),
   with different marker language so players don't expect a save.
 
 ### 9.5 Quest objects, examine, containers, signs
@@ -544,7 +550,7 @@ sanctuary-to-sanctuary fast travel; sanctuary is the save boundary
   levers pulled) is quest/object data with a debug view, not two bools
   in two scenes.
 - **Carry objects** (if adopted): press to lift (shards carry? Elyra's
-  hands are weapons — design decision §16), movement/dash rules while
+  hands are weapons — design decision §17), movement/dash rules while
   carrying stated on the prompt, drop is same button, death/fast-travel
   returns the object to its authored home (§11).
 
@@ -663,17 +669,18 @@ Interaction must be invisible in the frame budget (`08`/`29`/`40` §7):
 Definition template (copy into ticket/definition comments):
 
 ```text
-id:            briarford.door.well_house
+id:            door_briarford_well_house
 class:         door (transition)
 label:         Open · Well House     blocked: Locked · Well-house key
 band/radius:   2 / 1.8 m (drop 2.3)  combat_ok: yes   activation: press
-conditions:    key item OR quest ch1.stage>=3
-effect:        TRANSITION -> interior.well_house spawn marker A
+conditions:    key item OR quest stage flag (56 IDs)
+effect:        TRANSITION -> interior_briarford_well_house spawn marker A
 persists:      delta door.state by id; commit on transition start
 soft-lock:     key reissued by Maren if lost; interior exit door always OK
 ```
 
 ## 15. QA gates and checklists
+**Gates (2026-12-28): NOT RUN;** owner = 42 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Proof ladder per `27`/`40` §6.3: headless logic → harness scene → device
 thumbs → cold playtest. Report the highest rung reached; a headless pass
@@ -702,6 +709,7 @@ through-wall candidate, height-difference candidate.
   field non-empty for main quest.
 
 ### 15.2 Gates
+**Gates (2026-12-28): NOT RUN;** owner = 42 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Pass condition |
 |---|---|

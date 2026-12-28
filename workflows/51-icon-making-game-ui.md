@@ -1,8 +1,8 @@
 # 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **Gate ownership:** owner = 51 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
@@ -15,7 +15,7 @@ frame/overlay says the state, label does the teaching. If identity needs
 colour, glow, particles, runes or scenery, it is a small illustration,
 not an icon, and it will fail at HUD size under a thumb.
 
-**Production verdict [P]: hybrid vector-master → raster-runtime.**
+**Production verdict [P]: PNG-master → raster-runtime** (vector-style shapes drawn by script; no vector editor is installed, so there is no SVG/vector master route).
 Pillow/ImageMagick PNG masters (Inkscape/Krita NOT installed) → oxipng → padded atlas →
 `AtlasTexture` → one shared slot/frame/state system in Blazium. Not an
 icon font as the main system; not runtime SVG for detailed icons; not
@@ -25,13 +25,13 @@ pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
 
 - 63 icons in `game/assets/ui/icons/`, all 128×128 PNG,
   procedural (`make_ui.py`), status candidate/usable, plus emissive
-  variants for a subset; atlas `ui_atlas0.png` (spright, padding 2).
+  variants for a subset; atlas `ui_atlas0.png` (padding 2; spright tool file deleted/NOT INSTALLED — historical origin only, never a route; pack with spritepacker/Pillow per BOUNDARIES).
 - Import: Lossless, mipmaps **off**, Fix Alpha Border on.
 - Spot check: `icon_dual_blades.png` is thin pale linework — on a dark `#14101C`
   disc it may read, on light/bright backgrounds it nearly vanishes.
   That is exactly the failure §5/§11 tests exist to catch; the set
   needs the §11 audit before more icons are mass-produced in this style.
-- Known gaps vs this playbook: no SVG masters (procedural source only),
+- Known gaps vs this playbook: procedural source only (no SVG masters — not a gap to close while Inkscape/Krita are NOT installed; PNG masters are the route above),
   atlas padding 2px is below the §7.4 proposal for linear/mipmapped
   use, no confusion-matrix or guess-test record, launcher identity
   (`ui_app_icon.png`, crystal-eclipse) not yet produced as adaptive
@@ -340,8 +340,10 @@ icon master script (Pillow) → PNG → validate manifest/names → oxipng → a
 ```
 
 ```bash
-python3 tools/make_icons.py  # Pillow master script (proposal name; record real script in ticket)
-oxipng -o 4 --strip safe icon.png
+# [Proposal — does NOT exist yet] tools/make_icons.py is a proposed
+# Pillow master script name only; do not run it until a ticket creates
+# it and records the real path. Installed optimiser today:
+~/workspace/tools/bin/oxipng -o 4 --strip safe icon.png
 ```
 
 Oxipng is lossless PNG optimisation **[S]**; test `--alpha` separately
@@ -470,6 +472,7 @@ real status bar/shade, one silhouette unless categories truly differ,
 never shrink full dark `#14101C`/gold artwork and hope.
 
 ## 11. Testing and QC gates
+**Gates (2026-12-28): NOT RUN;** owner = 51 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 NN/g separates findability, recognition, information scent,
 attractiveness; recognition tested out of context, findability in full
@@ -526,6 +529,7 @@ skills/ult/swap ≥80% after normal introduction · ready vs not-ready
 = different combat action ⇒ redesign or label, regardless of beauty.
 
 ### 11.3 Gates (PASS / FAIL / NOT RUN / BLOCKED, honest)
+**Gates (2026-12-28): NOT RUN;** owner = 51 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 | Gate | Criterion |
 |---|---|
@@ -537,8 +541,7 @@ skills/ult/swap ≥80% after normal introduction · ready vs not-ready
 | IC6 Technical | Manifest/licence complete, atlas padding/no bleed smallest size, Lossless, filter/mipmap intentional, nine-patch margins, POCO profile (draw calls/frame time in combat) |
 | IC7 Identity | Launcher/Play/notification per §10 + Neonyne verdict (identity assets only) |
 
-Makers never self-QC substantial sets; independent reviewer runs
-IC1–IC6 on captures, not source files alone. No placeholder icon ships
+No independent art-QC gate (PB-D14): maker conformance checks IC1–IC6 on captures (not source files alone), independent QC covers code/technical proof only (manifest/atlas/validator scripts), and the **user look verdict** decides art/identity. Makers never self-QC code. No placeholder icon ships
 in a playable build presented as progress.
 
 ## 12. Reference lessons (take / adapt / reject)

@@ -1,10 +1,10 @@
 # 03 — Prop Modelling Craft & Reuse Library System (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 03 — prop modelling craft + reuse/parts library. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-> Summary: 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems); 10. Production workflow (single prop / assembly); 11. Production cost tiers & Chapter 1 prop bill (counted proposal); 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 13. Anti-patterns (instant review flags).
+> Summary: 0. Verdict in one page; 1. Reference games & pipelines — take / adapt / reject; 2. Prop classes / taxonomy; 3. Silhouette-first craft & detail budget by screen size; 4. Form craft: bevels, weighted normals, topology (prop scale); 5. The reuse library system (core); 6. Variant production — the 3-variants rule; 7. Shared materials, trim & atlas (interface to 54); 8. LOD, collision, occlusion & ground contact per prop class; 9. Interactable & destructible props (meshes for 42's systems); 10. Production workflow (single prop / assembly); 11. Production cost tiers & Chapter 1 prop bill (counted proposal); 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED; 13. Anti-patterns (instant review flags); 14. Open decisions (studio/Neonyne, not assumed); 15. Checklists; 16. Sources.
 
 ## 0. Verdict in one page
 
@@ -20,7 +20,7 @@
    surface/wear, attachment/dressing. Identical clones in a row and every-instance-unique both fail (32 §3.2).
 4. **One material family, shared sheets** `[Proposal — 54 §10/§12]`. Props map to the shared trim sheet / prop
    atlas; a unique texture or unique material is a justified exception recorded in the brief, because draw calls
-   (≤120 design) bind before triangles do.
+   (BOUNDARIES PB-D15 budget, pointer only) bind before triangles do.
 5. **Collision, LOD, occlusion and ground contact are modelled, not patched** `[Proposal, §8]`. Every prop class
    has a decided route before modelling; "add collision later" means the prop is not done.
 6. **State props are pairs, not singles** `[Proposal, §9]`. Interactable/destructible props ship intact +
@@ -55,8 +55,9 @@ look copied (30 §8).
   character/room. Hero props (well, shrine, gate) stay handcrafted uniques like Hades rooms; repeat families
   (fence, crate, barrel, stall dressing) are where modularity pays. Hades' lesson cuts both ways: modularise
   only where repetition is real, or the kit costs more than the props.
-- **Reject:** 2D-painted environment textures and portrait-first character pipeline — Eclipsia is real 3D
-  geometry with pixel textures at a fixed iso camera; copying the surface would break occlusion, collision
+- **Reject:** 2D-painted environment textures and portrait-first character pipeline — the town is real 3D
+  geometry with pixel textures at a fixed iso camera and the cast is detailed 2D sprites (PB-D1; portraits
+  detailed 2D, PB-D10 — not rejected); copying the surface would break occlusion, collision
   honesty and day/night lighting.
 
 ### 1.2 TUNIC (Andrew Shouldice) — chunky iso readability
@@ -101,11 +102,10 @@ look copied (30 §8).
 - **Take:** contract-first (grid/pivot/density locked before volume production), proxy greybox = library
   blockouts at final dimensions, trim/atlas sharing, variant counts, functional naming.
 - **Adapt:** densities in those guides (512–1024 px/m) are painted- style numbers and are **superseded** here by
-  the 64 px/m [superseded → 128 px/m town] pixel candidate `[Canon — BOUNDARIES]`; pivot convention follows 41 §3.2 (ground-contact centre
+  the locked 128 px/m town pixel density `[Canon — BOUNDARIES]`; pivot convention follows 41 §3.2 (ground-contact centre
   for props, hinge for doors/gates, inner corner for corners), not the corner-pivot convention of UE kits — one
   convention per family, recorded, never mixed.
-- **Reject:** UE-specific tooling, Megascans/photogrammetry surfaces, decal-heavy breakup (alpha cost on tile
-  GPUs, 52), and any kit piece whose only justification is "kits have one".
+- **Reject:** UE-specific tooling, Megascans/photogrammetry surfaces, decal-heavy breakup (alpha cost on tile GPUs, 52; Decals rationed per 24/28), and any kit piece whose only justification is "kits have one".
 
 ### 1.5 Blender Asset Browser — catalog mechanics
 
@@ -158,6 +158,9 @@ Boundary rules:
   standalone weapons `[Canon]`; no prop may borrow white-crystal language to look important.
 - If a prop fits two classes, the **stricter** class governs (interactable fence gate = P2+P5: state pair *and*
   snap contract).
+- **Shrine mentions are conditional:** sanctuary/shrine identity and IDs are pending studio LEDGER D4
+  (95) — do not seed, build or count a Briarford shrine as settled until it closes; the §11 bill's shrine
+  line is conditional (bill −1 if ruled out / reclassed).
 
 ### 2.2 Gameplay/story overlay (summary + link)
 
@@ -201,11 +204,13 @@ Vertical exaggeration (taller roof, longer post) reads; horizontal fine detail c
 ### 3.2 Screen-size detail floor
 
 `[Sourced method, 12]` screen px per metre ≈ viewport height px / visible world height m; minimum readable
-feature ≈ 3–4 px / screen-px-per-metre. Worked example from 12 (proposal numbers until camera pitch/zoom lock —
-pitch LOCKED −35.264°/45° true iso, ortho ~9 m, 128 px/m `[Canon — BOUNDARIES]`
-owed): ~14 m visible height on a 1080 px render ≈ 77 px/m, so a 3 px feature ≈ 4 cm. `[Verify]` recompute with
-the locked camera and render scale (52: Medium 0.67 preset) before locking any minimum-thickness number; design
-scale is the *rendered* phone frame, not the Blender viewport.
+feature ≈ 3–4 px / screen-px-per-metre. Worked example at the locks (pitch
+−35.264°/45°, 128 px/m `[Canon — BOUNDARIES]`; 128 px/m on a 1080 px-high
+render implies ≈8.44 m visible height, i.e. ortho ~9 m is the rounded
+label, not a second number to derive from): 128 px/m native, ≈86 px/m at
+Medium render scale 0.67 (52 §9.1), so a 3 px feature ≈ 2.3 cm native /
+≈3.5 cm at Medium. `[Verify]` in capture before locking minimum thickness;
+design scale is the *rendered* phone frame, not the Blender viewport.
 
 Detail allocation by on-screen size `[Proposal]`:
 
@@ -236,7 +241,7 @@ base course on anything masonry, timber framing rhythm shared with 69's building
 stone's lit face and lighter than Elyra's cloak. Variable: height within class range, cap pitch within the
 locked family angle, dressing attachments, wear marks. Exceptional: the well and shrine may exceed height/accent
 norms as landmarks — named in brief, not by drift. Prohibited: photographic texture, baked sunset,
-red/purple/white scenery masses, charcoal-black cloth beyond one banner element, corruption in the plaza `[Canon]`.
+red/purple/white scenery masses, #14101C heraldry cloth beyond one banner element, corruption in the plaza `[Canon]`. Blue/navy are allowed colours (PB-D4), not reserved scenery language.
 
 ---
 
@@ -248,8 +253,8 @@ without re-deriving them.
 ### 4.1 Bevel policy `[Proposal, after 12 §Bevels]`
 
 A mathematically sharp 90° edge catches no highlight and reads card-like; a small chamfer draws the highlight
-line that sells solidity `[Sourced via 12]`. But bevels multiply faces, and at 64 px/m [superseded → 128 px/m town] candidate density one
-texel ≈ 1.6 cm — a bevel narrower than ~1 texel may shimmer.
+line that sells solidity `[Sourced via 12]`. But bevels multiply faces, and at locked 128 px/m town density one
+texel ≈ 0.78 cm — a bevel narrower than ~2 texels (≈1.6 cm) may shimmer.
 
 | Class | Bevel | Width proposal |
 |---|---|---|
@@ -280,9 +285,7 @@ applied/exported does not exist.
 - Direct low-poly modelling is the default for props. Boolean kitbash is allowed for cutouts/holes **with
   mandatory cleanup** (n-gons/bad flow never ship). Subdivision is a preview/bake tool, not a shipping density.
   Sculpt→retopo only for organic hero pieces (memorial stone, gnarled stump) — never crisp architecture.
-- **Sculta is blockout/reference only** `[Canon — task lock]`: anything originating there ends as a clean
-  low-poly mesh + UVs in Blender before GLB; sculpt-density meshes never ship. Blender + its addons are the
-  production route; addon-specific craft (paint, bake) is 54's, deep modelling 12's.
+- **Sculta is NOT INSTALLED** (BOUNDARIES Tool Status) — historical/research mention only, never a route. Any historical candidate ends as a clean low-poly mesh + UVs in Blender before GLB; sculpt-density meshes never ship. Blender (installed) is the production route; paint/bake craft is 54's, deep modelling 12's.
 - Asymmetry is cheap charm (2–5° lean, slight sag) on placed props `[Sourced via 12]` — **never** on P0 join
   faces, P5 connection edges, pivots, or anything that must snap/tile.
 - Mirror/array for symmetric/repeated structure; array offset must match the grid exactly or the run drifts
@@ -411,7 +414,7 @@ kits forget `[Sourced §16.12]`-adjacent craft); an assembly that reads as "part
   "class": "P0", "story_class": "lived-in",
   "tags": ["post", "timber", "support", "stall", "fence"],
   "synonyms": ["pole", "upright"],
-  "status": "candidate | final | deprecated",
+  "status": "blockout | candidate | production | deprecated",
   "rung": "R3", "source_blend": "…", "glb": "…",
   "dims_m": [0.18, 2.4, 0.18], "pivot": "ground-centre",
   "join_faces": ["top", "sides"], "mirror_ok": true,
@@ -436,7 +439,7 @@ measurement.
 2. Model to class craft (§3/§4), UV to shared sheet (54), pivot/ join contract (§5.4), naming (41).
 3. Thumbnail in proof scene beside well/stairs + Elyra reference.
 4. Manifest entry complete (§5.5), `status: candidate`.
-5. Independent code/proof QC (§12); art look/final = user's verdict, no independent art-QC gate `[Canon]`. Candidate parts may be kitbashed,
+5. Independent code/proof QC (§12); art status is `blockout / candidate / production` (58 §11A.1) and the look verdict is Neonyne's, no independent art-QC gate (PB-D14) `[Canon]`. Candidate parts may be kitbashed,
    but assemblies inheriting a candidate part are candidate too.
 6. CC0/external bases only with licence + provenance recorded and recolour/rework to family (41 §10); "free
    download" is not a licence `[Sourced method, 44]`. No paid assets/APIs `[Canon]`.
@@ -454,7 +457,7 @@ measurement.
 - **Deprecation:** `status: deprecated` + replacement ID + reason in manifest; deprecated parts fail
   find-before-make for new work but existing placements are migrated, not broken overnight.
 - **Library audit** each milestone (with 44/BOUNDARIES audit): duplicate-silhouette scan, orphan parts (used_by
-  empty), fork detection (same dims/tags, different IDs), status honesty (candidate masquerading as final).
+  empty), fork detection (same dims/tags, different IDs), status honesty (`candidate` masquerading as `production`, or `production` masquerading as Neonyne-look-approved).
   Owner: coordinator assigns; findings are tickets, not chat complaints.
 
 ---
@@ -483,8 +486,8 @@ are one variant with three filenames — fail.
 
 ### 6.2 What may vary / what may never vary `[Proposal]`
 
-May vary: silhouette accent, surface/wear marks, attachments, cloth cell choice (plain charcoal / charcoal+gold-trim /
-weathered charcoal+gold-trim, 54 §12.3), height within class band, dressing cluster. May **never** vary within a family:
+May vary: silhouette accent, surface/wear marks, attachments, cloth cell choice (plain cloth / #14101C+red-cross heraldry /
+weathered #14101C+red-cross heraldry, 54 §12.3), height within class band, dressing cluster. May **never** vary within a family:
 footprint and collision proxy, pivot, join/connection edges, texel density, material/sheet, palette family,
 heraldry drawing, reserved-colour meaning, wear level (a wear-3 "variant" in Briarford is a different brief),
 interaction language (same look = same verb, 32/42).
@@ -509,8 +512,8 @@ Prop-side duties:
 
 - Decision order per prop (54 §10): share a trim strip → tiling field → atlas cell → unique texture (justified
   exception only). Unique-by-default is the draw-call and inconsistency failure.
-- Briarford starting sheets (54 §12.1 proposal): one 256² trim sheet + one 256² prop atlas at the 64 px/m [superseded → 128 px/m town]
-  candidate; strip heights snap to texel grid; heraldry lives in **one atlas cell** (charcoal-black + gold trim)
+- Briarford starting sheets (54 §12.1 proposal): one 256² trim sheet + one 256² prop atlas at locked 128 px/m town
+  (256 px = 2 m of surface); strip heights snap to texel grid; heraldry lives in **one atlas cell** (#14101C field + small red cross)
   — every banner maps there.
 - One shared material per sheet (`mat_briar_trim`, `mat_briar_props`); per-prop material copies are future
   inconsistency with a delay (30 §5.2). Emissive only for reserved signals: lamp/window warmth, sanctuary white,
@@ -588,8 +591,8 @@ banned (41).
 Shared mesh + shared material for repeats; MultiMesh for many copies, **chunked spatially** — MultiMesh draws
 all instances at one LOD and culls as a whole `[Sourced §16.14]`, so chunk size ≈ LOD0 distance band, per-chunk
 visibility range, tight AABB. Automatic instancing of identical MeshInstance3D is not assumed on locked gl_compatibility
-(41 §5.2). Every prop brief states its expected worst-view draw-call contribution; the plaza-combat worst view
-must hold ≤120 design `[Canon — BOUNDARIES]`, counted with shadow, UI and VFX, not props alone.
+(41 §5.2). Every prop brief states its expected worst-view draw-call contribution; the plaza worst view (plaza = no-combat safe node; "plaza combat" = benchmark-capture fiction only, 41 §5.2)
+must hold the PB-D15 design budget (BOUNDARIES, pointer only), counted with shadow, UI and VFX, not props alone.
 
 ### 8.5 Ground contact (prop half; ground half is 53 §8)
 
@@ -601,7 +604,7 @@ Floating props are a named past failure; contact is a system `[Proposal — 53 �
 2. **Pivot honesty:** ground-contact centre at the skirt's bearing plane; placement at y=0 on flat ground needs
    no offset. Slope placements use recorded tilt/sink allowances, not per-instance floating fixes.
 3. **Contact stain request:** brief states the stain cause (drip line, traffic scuff, damp base) for 53's baked
-   ground stain; transparent blob decals per prop are banned (overdraw/sorting).
+   ground stain; transparent blob decals per prop are banned as design ration (overdraw/sorting; Decals do run in Compatibility ≤8/surface, 24/28 — rationed, not renderer-banned).
 4. **Shadow/AO:** real directional shadow + subtle baked contact darkening at bases; blob shadows are for
    actors, not static props (53 §8).
 5. QC: pick any placed prop in capture — if you cannot see *why* it stays there (skirt, stain, shadow,
@@ -720,6 +723,7 @@ Prop-side: planter, fence ring, bench-under-tree and orchard props must not figh
 sight-lane rules) and share ground-contact treatment (root flare is 45/53's joint, §8.5).
 
 ### 10.4 UV, material, export, engine QC (summary + link)
+> Gate status 2026-12-28: NOT RUN until run; owner: 03 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Seams on hard edges/hidden sides/real joins; checker test (squares square, same size); islands scaled together
 to locked density (±10% validator tolerance proposal, 41); padding + dilation; stack/mirror identical parts
@@ -728,8 +732,10 @@ textures only, Closest in Blender → Nearest family in engine (one standard, 04
 stone/wood/cloth, metallic 0 except true metal, no stray/disconnected maps embedded in GLB. Export GLB (glTF 2.0
 binary, Y-up, apply modifiers, selected/EXPORT only, one file per prop/part/module); optimisation only `gltfpack
 -noq -kn -km` `[Canon — 41]`. In-engine: scale/ pivot/facing, sampling, collision walk test, LOD/visibility, day
-+ night + phone-resolution captures beside references, worst-view draw-call/tri delta recorded. Independent QC
-before "final" (§12).
++ night + phone-resolution captures beside references, worst-view draw-call/tri delta recorded. `production`
+status needs that maker conformance + technical validation (58 §11A.1);
+independent QC re-runs code/proof claims only, look verdict = Neonyne
+(PB-D14, §12).
 
 ---
 
@@ -784,26 +790,25 @@ justification (32) and a cut or budget note. The bill is regenerated from the ma
 ---
 
 ## 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-
 > Gate owner: 03 (prop modelling craft + reuse/parts library). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
-Makers never self-QC `[Canon]`; PASS needs evidence attached. Internal PASS is never "Chapter 1 ready" — Neonyne
+Makers never self-QC code/proof (PB-D14; art look = Neonyne, no art-QC gate); PASS needs evidence attached. Internal PASS is never "Chapter 1 ready" — Neonyne
 look verdict, device and playtest gates remain separate. **All gates below are currently `NOT RUN`** (no line-up
 capture, density lock, library audit or device proof exists yet for this system).
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
-| G03-1 Reference standard | Well/stairs line-up: silhouette, texel, palette, value vs Elyra capsule, day+night, phone frame | Capture set + independent review | `NOT RUN` |
-| G03-2 Find-before-make | Every delivered prop has search record + rung; R4+ justified | Ticket audit sample | `NOT RUN` |
-| G03-3 Library integrity | Manifest complete, used_by current, no orphans/forks/duplicates, statuses honest | Audit report (§5.7) | `NOT RUN` |
-| G03-4 Variant duty | Repeat families ship A/B/C differing in ≥2 levers, read at zoom | Family line-up captures | `NOT RUN` |
-| G03-5 Colour law | Sampled captures: white/purple/red/charcoal-black only per canon, ≤1 banner/prop, no corruption in plaza | Sample report + captures | `NOT RUN` |
+| G03-1 Reference standard | Well/stairs line-up: silhouette, texel, palette, value vs Elyra sprite, day+night, phone frame; PASS: 128 px/m ±10%, value Δ ≥0.15 greyscale | Capture set + independent review | `NOT RUN` |
+| G03-2 Find-before-make | 100% delivered props have search record + rung; R4+ justified in writing | Ticket audit sample | `NOT RUN` |
+| G03-3 Library integrity | Manifest 100% complete, used_by current, 0 orphans/forks/duplicates | Audit report (§5.7) | `NOT RUN` |
+| G03-4 Variant duty | Repeat families (>6/screen) ship A/B/C differing in ≥2 levers, read at zoom | Family line-up captures | `NOT RUN` |
+| G03-5 Colour law | Sampled captures: blue/navy allowed (PB-D4), heraldry = #14101C+red cross only (chosen heraldry), ≤1 banner/prop, 0 corruption in plaza | Sample report + captures | `NOT RUN` |
 | G03-6 Density & sheets | All props at locked density (±10%), shared sheets/materials, no unique-by-default | Density/material report (04/41/54) | `NOT RUN` |
-| G03-7 Collision/LOD/occlusion | Walk tests, stair ramp climb, LOD pop check, tall-prop sight lanes | Test record + captures | `NOT RUN` |
-| G03-8 Ground contact | No floating props in street/plaza captures (skirt/stain/shadow read) | Capture review (with 53) | `NOT RUN` |
+| G03-7 Collision/LOD/occlusion | Walk tests 0 stuck, stair ramp climb pass, 0 visible LOD pops at swap, sight lanes clear | Test record + captures | `NOT RUN` |
+| G03-8 Ground contact | 0 floating props in street/plaza captures (contact gap ≤0.02 m) | Capture review (with 53) | `NOT RUN` |
 | G03-9 State pairs | Door/chest/breakable swaps keep footprint/collision/prompt; soft-lock cells pass | Test pack with 42 | `NOT RUN` |
-| G03-10 Worst-view budget | Plaza combat view draw calls within BOUNDARIES budget, ≤250k tris, on device | Profiler capture (08/29/52) | `NOT RUN` |
-| G03-11 Bill discipline | Manifest counts vs §11 bill; growth explained or cut | Milestone count diff | `NOT RUN` |
+| G03-10 Worst-view budget | Plaza benchmark capture (fiction load, plaza has no gameplay combat): draw calls within PB-D15 design budget (BOUNDARIES), ≤250k visible tris, p95 ≤16.7 ms on device | Profiler capture (08/29/52) | `NOT RUN` |
+| G03-11 Bill discipline | Manifest counts vs §11 bill within ±10%; growth explained or cut | Milestone count diff | `NOT RUN` |
 
 ---
 
@@ -822,7 +827,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 7. **Bevel/cylinder inflation.** Every edge bevelled, 24-sided bucket. Fix: §4.1 class policy, 8/12/16 sides.
 8. **Unique material/texture per prop.** Draw calls explode across a village. Fix: shared sheets (§7), exception
    recorded.
-9. **Reserved-colour leakage.** White fence, purple flowers, red awning, charcoal-black dresses, second banner on one
+9. **Reserved-colour leakage.** White fence, purple flowers, red awning, #14101C dresses, second banner on one
    prop, corruption creep in plaza. Fix: colour-law sample gate G03-5 `[Canon]`.
 10. **Pivot/scale sloppiness.** Per-instance offsets compensating for a wrong origin. Fix: source fix, §4.4/§5.4
     contracts.
@@ -832,15 +837,14 @@ capture, density lock, library audit or device proof exists yet for this system)
     (§9.2).
 14. **Kit for kit's sake.** Modularising a one-off hero (Hades lesson §1.1) or parts with no second use. Fix:
     promotion rule §5.1, handcraft heroes.
-15. **Declaring final from Blender.** No engine capture, no independent QC, candidate called final. Fix: §12
+15. **Declaring `production`/look-approved from Blender.** No engine capture, no technical validation, `candidate` called `production` (or `production` called Neonyne-look-approved). Fix: §12
     evidence.
 
 ---
 
 ## 14. Open decisions (studio/Neonyne, not assumed)
 
-1. **Texel density lock** 04 EF1 128 px/m town proposal, A/B 64/96/128/160-hero (EF9 NOT RUN; blocks sheet freeze and mass UV
-   work).
+1. **Texel density** 128 px/m town is the BOUNDARIES value (64 superseded); 04 EF9 A/B (64/96/128/160-hero) is NOT RUN evidence that could *reopen* it via BOUNDARIES, not an open authoring choice — author at 128 until then.
 2. **Camera pitch** LOCKED −35.264°/45° (50/01); §3.2 minimum thickness derives from it.
 3. **`part_` prefix + folders** adoption in 41 naming/validator (§5.3) — coordinator/41 owner, same change as
    first P0 part.
@@ -876,16 +880,16 @@ drift.
 - [ ] Silhouette flat-black + greyscale + colour read at gameplay zoom
 - [ ] Bevel/normals per class (§4); clean mesh, applied transforms, count recorded
 - [ ] UV to shared sheet, density locked value, checker passed (54)
-- [ ] Colour law clean; ≤1 charcoal-black banner; no plaza corruption `[Canon]`
+- [ ] Colour law clean; ≤1 #14101C+red-cross banner; no plaza corruption `[Canon]`
 - [ ] Collision/LOD/occlusion/ground-contact routes implemented (§8)
 - [ ] Variants/states per §6/§9; naming per 41; GLB + source + manifest entry
-- [ ] Engine captures day/night/phone beside references; independent QC
+- [ ] Engine captures day/night/phone beside references; independent code/proof QC, Neonyne look verdict separate (PB-D14)
 
 ### 15.3 Library admission (per part/prop)
 
 - [ ] Join/pivot/scale-band/mirror contract documented (§5.4)
 - [ ] Thumbnail in proof scene; tags + synonyms; used_by updated
-- [ ] Status candidate until independent QC; provenance/licence recorded
+- [ ] Status `blockout / candidate / production` per 58 §11A.1 (`production` = maker conformance + technical validation, not Neonyne-look-approved; PB-D14); provenance/licence recorded
 
 ### 15.4 Batch / street release
 

@@ -104,7 +104,9 @@ func test_pause_duck_and_volume_sliders() -> void:
 	duck.name = "AudioDuckController"
 	add_child(duck)
 	var panel := PauseSettingsPanel.new()
-	panel.settings_path = "user://test_audio02_settings.cfg"
+	var cfg_path := "user://test_audio02_settings_%d.cfg" \
+			% OS.get_process_id() # parallel-suite isolation
+	panel.settings_path = cfg_path
 	# Autowork is off-tree: inject the same seams main injects.
 	panel.audio_manager = wiring
 	panel.duck_controller = duck
@@ -144,7 +146,7 @@ func test_pause_duck_and_volume_sliders() -> void:
 	remove_child(wiring)
 	wiring.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(
-		"user://test_audio02_settings.cfg"))
+		cfg_path))
 
 
 func test_hud_fallback_preserves_ambience_gain() -> void:

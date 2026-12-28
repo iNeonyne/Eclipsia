@@ -159,9 +159,17 @@ func test_sanctuary_pos_finite_and_bounded() -> void:
 	assert_eq(ok["state"]["sanctuary_pos"],
 		[SaveGame.MAX_SANCTUARY_POS, -SaveGame.MAX_SANCTUARY_POS])
 	# Live API refuses out-of-bounds respawn positions too.
+	# Cycle2 QC-B: re-anchoring to a different sanctuary with no
+	# valid pos clears sanctuary_pos instead of pairing the old
+	# anchor's coordinates (the fallback) with the new id.
 	var save := SaveGame.new()
 	save.set_respawn_sanctuary("briarford", Vector2(1e20, 0.0))
-	assert_eq(save.state["sanctuary_pos"], fallback)
+	assert_eq(save.state["sanctuary_pos"], [],
+		"old anchor pos must not follow the new sanctuary_id")
+	# Explicit [] survives validate (no default resurrection).
+	assert_eq(SaveGame.validate({"schema_version": 1,
+		"sanctuary_id": "briarford",
+		"sanctuary_pos": []})["state"]["sanctuary_pos"], [])
 	save.set_respawn_sanctuary("briarford", Vector2(10.0, 20.0))
 	assert_eq(save.state["sanctuary_pos"], [10.0, 20.0])
 	save.free()

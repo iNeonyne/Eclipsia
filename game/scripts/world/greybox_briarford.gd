@@ -20,7 +20,17 @@ const C_ROOF_ALT := Color(0.45, 0.32, 0.28)
 const C_WOOD := Color(0.45, 0.36, 0.28)
 const C_LEAF := Color(0.32, 0.48, 0.30)
 const C_LEAF_ALT := Color(0.40, 0.54, 0.32)
-const C_NAVY := Color(0.12, 0.16, 0.38) # Briarford heraldry accent (greybox only)
+const C_INK := Color(0.19, 0.16, 0.12) # D14 heraldry ONLY: warm ink-black banner field (navy = violation); red cross + gold trim
+const C_AWNING := Color(0.38, 0.46, 0.40) # ordinary cloth: muted sage, never heraldic ink
+## EF6 scale constants (04 EF6, H=1.88 provisional): door
+## 1.15-1.35H = 2.16-2.54 m, awning clearance >1.15H, counter
+## 0.40-0.45H. Code-side only; model-town GLB doors still need
+## asset rescale (pending approval, town-cycle2 evidence).
+const FIGURE_H := 1.88
+const DOOR_H := 2.35 # 1.25H
+const DOOR_W := 0.9 # 0.48H
+const AWNING_Y := 2.45 # 1.30H clearance
+const COUNTER_H := 0.8 # 0.43H
 const C_RED := Color(0.62, 0.16, 0.16)
 const C_SHRINE := Color(0.85, 0.88, 0.90)
 const C_CRYSTAL := Color(0.75, 0.95, 1.0)
@@ -172,8 +182,8 @@ func _house(node_name: String, pos: Vector3, size: Vector3, rot_y: float,
 				side * (size.z * 0.25 + 0.08)),
 				Vector3(size.x + 0.6, 0.14, slab_len), roof)
 		slab.rotation.x = -side * ang
-	_box(h, "Door", Vector3(0, 0.85, size.z * 0.5 + 0.03),
-			Vector3(0.9, 1.7, 0.08), C_WOOD)
+	_box(h, "Door", Vector3(0, DOOR_H * 0.5, size.z * 0.5 + 0.03),
+			Vector3(DOOR_W, DOOR_H, 0.08), C_WOOD)
 	_box(h, "Chimney", Vector3(size.x * 0.28, size.y + roof_h * 0.75, 0),
 			Vector3(0.45, 1.1, 0.45), C_WALLS[3])
 
@@ -374,14 +384,14 @@ func _build() -> void:
 	_street(Vector3(4.5, 0, 1.5), Vector3(12, 0, 3), Vector3(21, 0, 5), 3.0)
 	_street(Vector3(-4.5, 0, 2), Vector3(-10, 0, 6), Vector3(-15, 0, 9), 2.4) # orchard lane
 
-	# Plaza disc + banner poles (navy, small red cross panel) around the well.
+	# Plaza disc + banner poles (heraldic ink-black field, small red cross) at well.
 	_cyl(_root, "PROTO_Plaza", Vector3(0, 0.04, 0), 5.2, 0.08, C_PLAZA)
 	for i in 4:
 		var a := deg_to_rad(45.0 + 90.0 * i)
 		var p := Vector3(cos(a), 0, sin(a)) * 4.4
 		_cyl(_root, "PROTO_BannerPole", p + Vector3(0, 1.7, 0), 0.07, 3.4, C_WOOD, true)
 		_box(_root, "PROTO_Banner", p + Vector3(0, 2.7, 0),
-				Vector3(0.7, 1.1, 0.06), C_NAVY, -a)
+				Vector3(0.7, 1.1, 0.06), C_INK, -a)
 		_box(_root, "PROTO_BannerCross", p + Vector3(0, 2.85, 0),
 				Vector3(0.34, 0.12, 0.09), C_RED, -a)
 
@@ -401,8 +411,10 @@ func _build() -> void:
 		st.position = Vector3(spec[0], 0, spec[1])
 		st.rotation.y = spec[2]
 		_root.add_child(st, true)
-		_box(st, "Counter", Vector3(0, 0.5, 0), Vector3(2.2, 1.0, 1.1), C_WOOD, 0, true)
-		var awn := _box(st, "Awning", Vector3(0, 2.0, 0), Vector3(2.6, 0.08, 1.7), C_NAVY)
+		_box(st, "Counter", Vector3(0, COUNTER_H * 0.5, 0),
+				Vector3(2.2, COUNTER_H, 1.1), C_WOOD, 0, true)
+		var awn := _box(st, "Awning", Vector3(0, AWNING_Y, 0),
+				Vector3(2.6, 0.08, 1.7), C_AWNING)
 		awn.rotation.x = deg_to_rad(-14.0)
 
 	# House block volumes: varied masses ringing plaza/street, doors to lanes.

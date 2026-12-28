@@ -31,8 +31,19 @@ const SPRITE_CANDIDATES: Array[String] = [
 ## storage) is a scope decision, never a sanctuary ticket. A shrine
 ## (Banner Road) is a landmark only: examine/resonance, NEVER a
 ## respawn or fast-travel node (95 §1, 21 §9.2).
+## "repair" + "skill_reset" added cycle12 (S-12): canon sanctuaries
+## provide healing/repair/saving/skill management/skill-tree resets
+## (doc00 §13, doc01, doc02; doc03: sanctuary rest = full
+## heal/repair, free respec at sanctuaries, crystal ranks
+## permanent, resets only here). Execution lives in
+## Main3D.try_sanctuary_service; see gate1a-cycle12 evidence for
+## what is still NOT PASS (no allocatable skill state, no crystal
+## integrity pool in the 3D main path). Cycle16: the service UI
+## IS reachable from the live sanctuary interact (rest, then
+## menu; resonance dialogue takes precedence on that one visit).
 const SERVICES: Array[String] = ["activate", "rest_heal", "save_point",
-	"respawn_anchor", "fast_travel", "cleanse_beat"]
+	"respawn_anchor", "fast_travel", "cleanse_beat", "repair",
+	"skill_reset"]
 const SHRINE_SERVICES: Array[String] = ["examine", "resonance"]
 const KIND_SANCTUARY := &"sanctuary"
 const KIND_SHRINE := &"shrine"
@@ -146,8 +157,10 @@ func services() -> Array[String]:
 func can_use_service(service: String) -> bool:
 	if not is_service_allowed(node_kind, service):
 		return false
-	# Travel/respawn need discovery; activate is how discovery happens.
-	if service in ["fast_travel", "respawn_anchor"] and not is_discovered:
+	# Travel/respawn/repair/reset need discovery; activate is how
+	# discovery happens. Resets are sanctuary-only (doc01/doc02).
+	if service in ["fast_travel", "respawn_anchor", "repair",
+			"skill_reset"] and not is_discovered:
 		return false
 	return true
 

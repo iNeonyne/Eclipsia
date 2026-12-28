@@ -1,5 +1,7 @@
 # Elyra HD-2D 8-direction rig — Briarford proof
 
+> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
+
 Candidate, not final, not integrated into gameplay. Neonyne direction
 2026-12-28: HD-2D style liked, better/bigger 2D characters, start with
 8 directions (more can be added later), crystals 2D not 3D, 3D MC model

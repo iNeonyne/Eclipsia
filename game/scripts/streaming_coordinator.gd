@@ -147,13 +147,20 @@ func tick_chunks() -> Dictionary:
 func claim_chunk(id: String, reason: String = "fast_travel") -> Dictionary:
 	if reason == "":
 		return {"ok": false, "reason": "empty_reason"}
+	# Pins are a reason set, not a refcount: remember whether this
+	# reason was already held before the claim, so a failed claim
+	# only rolls back a pin it added — never steals a pre-existing
+	# claim held under the same reason (e.g. an interior parent).
+	var pin_preexisting: bool = chunks._chunks.has(id) \
+			and (chunks._chunks[id]["pins"] as Dictionary).has(reason)
 	if not chunks.pin(id, reason):
 		return {"ok": false, "reason": "unknown_id"}
 	var result := chunks.request_load(id)
 	if not bool(result["ok"]):
 		# Failed claim (e.g. failure cooldown) must not leak the
 		# pin: a pinned chunk never unloads/deactivates again.
-		chunks.unpin(id, reason)
+		if not pin_preexisting:
+			chunks.unpin(id, reason)
 		return result
 	match String(result["reason"]):
 		"queued":
@@ -166,10 +173,14 @@ func claim_chunk(id: String, reason: String = "fast_travel") -> Dictionary:
 				chunk_load_requested.emit(id,
 						chunks.scene_path_of(id))
 				_start_threaded(id)
-		"cache_hit", "already_loaded", "already_dormant":
-			# Resident already: no load will ever fire, so the
+		"cache_hit", "already_loaded", "already_dormant", \
+				"already_active":
+			# Resident already (incl. ACTIVE: request_load reports
+			# "already_" + state): no load will ever fire, so the
 			# fast-travel caller needs the activation request
-			# now (deltas first, then chunks.activate(id)).
+			# now (deltas first, then chunks.activate(id); for
+			# already_active that call is a harmless refusal and
+			# the instance is simply shown/enabled again).
 			chunk_activate_requested.emit(id)
 			if auto_threaded_loads:
 				_set_chunk_instance_active(id, true)

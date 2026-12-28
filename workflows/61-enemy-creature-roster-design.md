@@ -1,10 +1,12 @@
 # 61 — Enemy & Creature Roster Design
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = roles/04 + roles/05; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/05; unblock = body evidence.
 
-**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; skin hands.
+**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+
+**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. #14101C + small red-cross heraldry (PB-D4). Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
 
 ## 0. Decision question and core verdict
 
@@ -28,7 +30,7 @@ Plus, not counted as new types: the **elite modifier** `[Canon: elite as modifie
 
 - Canon §5.7 already names ten roles (swarm, front-line, rusher, kiter, caster, shield, bruiser, support, summoner, sniper) plus elite as a modifier.
 - With ≤6 bodies and ≤3 telegraphs `[Canon]`, variety cannot come from crowd size. It must come from composition: which 2–3 jobs are combined. Seven jobs give 21 pairs and 35 triples before terrain, ingress order, and elite/rare modifiers — more distinct fights than Chapter 1 has encounters `[Inference]`.
-- Each enemy is a full production unit (2D sprite set per 121, animation set, VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to final quality for Chapter 1 without placeholders, given strictly-final art is currently zero and Gate 1A was 0/2…
+- Each enemy is a full production unit (2D sprite set per 121, animation set, VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to `production` quality (58 §11A.1) for Chapter 1 without placeholders, given Neonyne-look-approved art is currently zero and Gate 1A was 0/2…
 ### 0.2 Roster growth across the three arcs
 
 `[Proposal]` Growth is front-loaded with teaching, then slows; later chapters buy **combinations and regional families**, not raw count. Cumulative regular types (bosses excluded, elite/rare are modifiers, regional variants counted only when job or silhouette changes — §9.5):
@@ -52,9 +54,9 @@ An enemy type is not done when its sprite set exists. It is done when: silhouett
 
 Summarised once, owned elsewhere; if any line here disagrees with canon or the owner Playbook, canon/owner wins and this file is the defect.
 
-- `[Canon]` Elyra: short white bob, red eyes/gems, thin gold halo and gold ear units, tattered black cloak (hood down), purple scarf and lining only, black armour dress, skin hands, mechanical boots. Her 12 white shards visibly assemble into Dual Blades, Sword, or Scythe — never solid standalone weapons. Each form has 3 skills + 1 ultimate;
+- `[Canon]` Elyra: short white bob, red eyes/gems, thin gold halo and no ear units, tattered black cloak (hood down), purple scarf and lining only, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim, mechanical boots. Her 12 white shards (never purple) visibly assemble into Dual Blades, Sword, or Scythe — never solid standalone weapons. Each form has 3 skills + 1 ultimate;
 - `[Canon]` Combat caps: ≤6 enemies alive, ≤3 simultaneous major telegraphs, telegraph floor 0.45 s, boss phases at 66% / 33% HP. Attack tokens: 1 in Chapter 1, 2 standard, 3 late-game (canon §5.7; enforcement owned by [17](17-enemy-ai.md)).
-- `[Canon]` Colour law: white crystal = Elyra/sanctuary only; purple = corruption plus Elyra's scarf/lining; red = danger, Elyra's eyes/gems, and the small heraldic cross; white/red-cross = banners, route, church. Corruption is purple, is not an element, and never appears in Briarford plaza.
+- `[Canon]` Colour law: white crystal = Elyra/sanctuary only; purple = corruption plus Elyra's scarf/lining; red = danger, Elyra's eyes/gems, and the small heraldic cross; #14101C + red cross = banners, route, church (chosen heraldry); blue = Elyra's blue segmented spine core on back (no chest core) (blue/navy allowed, PB-D4). Corruption is purple, is not an element, and never appears in Briarford plaza.
 - `[Canon]` Corruption: an outside entity that consumes/overwrites the world; full corruption is irreversible and destroys original intelligence; early corruption can be slowed/stabilised, never reversed. Corrupted gods are killed in later chapters. Nia dies at the end of Chapter 3 shielding Elyra from a strong corrupted dragon-like monster;
 - `[Canon]` World: five regions — West (humans/battlefield, opening; Briarford, Aldenmere, Millow, Veywatch Post), South (beastfolk), East (dwarves/dragons), North (elves), Center (mixed, artificial beings, ruined divine capital). Species concentrations are never exclusive except dragons in the East. Ordered main-quest chain with diegetic gating.
 - `[Canon]` No conventional gear; progression is levels + crystal. Death returns Elyra to the last sanctuary; sanctuaries are no-aggro. Enemy levels are displayed; everything scales inside regional bands (numbers owned by [48](48-game-balance.md)).
@@ -64,8 +66,8 @@ Summarised once, owned elsewhere; if any line here disagrees with canon or the o
 
 ## 2. Reference games — adopt / adapt / reject
 
-- Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades (Supergiant) — adopt the regional alphabet, reject the reskin debt; 2.2 CrossCode / Alabaster Dawn (Radical Fish) — adopt job-vs-form, reject mandatory counte…; 2.3 Death's Door (Acid Nerve) — adopt the miniature-exam introduction; 2.4 Children of Morta (Dead Mage) — adopt family/region identity, reject procedural diluti…; 2.5 Hollow Knight (Team Cherry) — adopt reserved colour, reject count envy; 2.6 Diablo (Blizzard) — reject the affix-and-grind model.
-- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Hades (Supergiant) — adopt the regional alphabet, reject the reskin debt; 2.2 CrossCode / Alabaster Dawn (Radical Fish) — adopt job-vs-form, reject mandatory counters; 2.3 Death's Door (Acid Nerve) — adopt the miniature-exam introduction; 2.4 Children of Morta (Dead Mage) — adopt family/region identity, reject procedural dilution; 2.5 Hollow Knight (Team Cherry) — adopt reserved colour, reject count envy; 2.6 Diablo (Blizzard) — reject the affix-and-grind model.
+- Sources for this section: 0 URL(s) retained (2026-12-27); file total 23 pre-trim URLs, none retained (§16) — re-verify before quoting (44).
 
 ## 3. Principles
 
@@ -149,7 +151,7 @@ Audit rule `[Proposal]`: if telemetry or playtest shows one form above ~70% usag
 | Creature | natural wildlife, not corrupted | field beasts, orchard pests (non-hostile variants exist) | regional natural palette; no purple; readable as animal |
 | Corrupted | once-living, overwritten | remnant soldiers, thorn beasts, dragon-like | corruption stage language (§8); purple budget by stage |
 | Artificial | made beings / constructs | sanctuary wardens gone wrong, forge constructs (later arcs) | crafted materials, seams/joints; never Elyra's white-crystal language; artificial *people* are free people `[Canon]` and are never roster fodder |
-| Church / human | organised people hunting Elyra | scout-hunters (Ch.3+) `[P]` | white/red-cross heraldry budget; human silhouettes; writers own who and why |
+| Church / human | organised people hunting Elyra | scout-hunters (Ch.3+) `[P]` | #14101C/red-cross heraldry budget; human silhouettes; writers own who and why |
 | God-touched / god | divine remnant or corrupted god | retinues (Arc 2), corrupted gods, Aevon corpse finale | unique silhouette, boss/mini-boss handling via [18](18-boss-design.md); never a regular pack member |
 
 Ethical/story guardrail `[Canon + Proposal]`: artificial beings and named peoples are people. Roster entries may include hostile constructs and hostile organised hunters as writers approve, but never "artificial-being fodder" or a species-as-enemy shortcut; species concentrations are non-exclusive `[Canon]`, so habitat text must never imply "this species = enemy".
@@ -229,7 +231,7 @@ All names are working names `[P]` for writers to approve/replace ([13](13-game-w
 ### 6.4 Banner Warden — shield `[P]`
 
 - **Question:** Can you stop hitting the front and take the angle?
-- **Silhouette:** broad rectangle, tower shield with torn white banner cloth (white/red-cross budget: route/church `[Canon]` — writers confirm heraldry use), helm crest horizontal. Widest Chapter 1 silhouette. Size 1.1×, wide.
+- **Silhouette:** broad rectangle, tower shield with torn #14101C banner cloth (#14101C/red-cross budget: route/church `[Canon]` — writers confirm heraldry use), helm crest horizontal. Widest Chapter 1 silhouette. Size 1.1×, wide.
 - **Telegraph:** short wide frontal arc (shield slam) + shield-raise pose; frontal hits spark/clang with a distinct sound family so "wrong side" is audible ([14](14-audio-music.md) owns craft).
 - **Corruption:** stage 2; the banner is the tragedy — a soldier still holding a position nobody ordered. Writers own that read.
 - **Habitat:** ruin pockets, gate/bridge chokepoints on the Millow road, Aldenmere outer streets. Placement needs flank space; a Warden in a corridor with no angle is a wall, not a question ([06](06-level-town-design.md) owns the space).
@@ -286,7 +288,7 @@ Character look and cast family are owned by [31](31-character-design.md); this s
 
 ### 7.3 Value and colour separation
 
-- `[Canon]` Colour law (§1) is a budget, not a suggestion: white crystal only Elyra/sanctuary, purple only corruption + Elyra's scarf, red only danger/eyes/small cross, white/red-cross only banners/route/church.
+- `[Canon]` Colour law (§1) is a budget, not a suggestion: white crystal only Elyra/sanctuary, purple only corruption + Elyra's scarf, red only danger/eyes/small cross, #14101C+red-cross only banners/route/church (chosen heraldry); blue/navy allowed (PB-D4), Elyra's spine core (back) is blue; no chest core — no enemy borrows that core glow.
 - `[Proposal]` Enemies separate from ground by **value first** (darker or lighter mass than the local ground family), hue second. West ground is warm cracked stone, white marble, green reclaim `[Canon]`; remnant armour (dark steel, rust, white cloth) must hold against all three, in day and night lighting, and in greyscale capture.
 - `[Proposal]` Elyra must remain the findable figure in any fight: white bob + shards + purple scarf is her reservation ([31](31-character-design.md) §6). No enemy may use white hair mass, halo/ring head shapes, scarf-like purple cloth, or floating white shard shapes. Nia and companions must not share a hostile silhouette;
 - `[Sourced]` Reserved colour only works if the reserve is real (§2.5): danger red on a harmless decoration, purple on a pretty flower, or white crystal on a loot prop each spend the language the roster depends on. Environment dressing is owned by [32](32-environment-storytelling.md); roster QC flags violations it spots (§12).
@@ -377,7 +379,7 @@ A shared template is an economy only if silhouettes stay distinct; the moment sh
 
 ### 9.4 Cost tiers with agent-time honesty
 
-`[Sourced]` External anchors: a stylised 3D character traditionally runs roughly 35–40 hours concept-to-in-engine for one artist, with savings concentrated in blockout/sculpt/texture and near-zero savings in retopology of deforming areas, rigging, and engine setup;
+`[Sourced, historical anchor — does NOT transfer]` A stylised 3D character traditionally runs roughly 35–40 hours concept-to-in-engine for one artist; Eclipsia enemies are 2D sprites (121), so retopology/rigging/skinning savings in that anchor are irrelevant here and it must never be quoted as an Eclipsia per-enemy cost.
 
 `[Proposal]` Eclipsia tiers, stated as relative production units until the studio measures its own velocity (first finished enemy sets the unit; report actuals, never quote this table as fact):
 
@@ -466,14 +468,15 @@ A roster entry fails validation when: job or tier missing; telegraph shape outsi
 | Priority read | first-target choice matches design | support/caster ignored or invisible |
 | Death attribution | players name the tell they missed | "unfair / didn't see it" cluster [27] |
 | Telegraph overlap | ≤3 live, shapes nameable in capture | shape confusion pairs (§7.4) |
-| Production honesty | candidate/final counts match QC records | final claimed without capture [58] |
+| Production honesty | `blockout / candidate / production` counts match maker/technical-validation records; Neonyne-look-approved counted separately | `production` claimed without capture/validation, or look approval claimed without Neonyne's verdict [58 §11A.1, PB-D14] |
 | Farming loop | story progression dominates rewards | one pack is the best farm [48] |
 
 Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdicts by [58](58-qc-quality-control.md). Metrics without a recorded build, device, and method are `[Unknown]`, not `[Observed]`.
 
 ## 12. QC gates — all NOT RUN
+**Gates (2026-12-28): NOT RUN;** owner = roles/04 + roles/05; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-`[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2, device NOT RUN).
+`[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-28 (header/§12 gate date; Chapter 1 not ready, Gate 1A 0/2, device NOT RUN — verify current in `../studio/STATUS.md`).
 
 | Gate | Check | Evidence |
 |---|---|---|
@@ -511,7 +514,7 @@ Failing ROS1–ROS3 blocks "final" for the type; failing ROS4–ROS7 blocks chap
 | HP sponge instead of a question | fight length grows, decisions don't [48] |
 | Random affix stacks / effect-screen density | elite has >1 behaviour change in Ch.1 (§9.6) |
 | New type without displacing something | Chapter 1 bill (§9.4) has no named trade |
-| Final status without independent QC | ROS9 record missing or maker-signed |
+| `production` status without maker conformance + technical-validation evidence, or look approval claimed without Neonyne's verdict (PB-D14) | ROS9 record missing, or status/verdict fields maker-invented |
 
 ### 13.2 Per-enemy checklist (copy into the ticket)
 
@@ -556,7 +559,7 @@ Failing ROS1–ROS3 blocks "final" for the type; failing ROS4–ROS7 blocks chap
 | OD-4 | Chapter 3 dragon-like monster: placement, foreshadowing line, lesser wyrm-thing approval (§8.3) | writers + [59](59-lore-worldbuilding-canon-continuity.md); canon gate | Chapter 2 roster lock |
 | OD-5 | Church/human hunter enemies: who, why, from which chapter (§4.3) | writers; canon gate | Chapter 3 roster lock |
 | OD-6 | Grave Mites origin and tone (carrion creature vs corrupted pest) | writers | Mites final art |
-| OD-7 | Banner heraldry: white/red-cross cloth (locked palette) | writers/art 31 | Warden/Standard final art |
+| OD-7 | Banner heraldry: RESOLVED — #14101C + red cross chosen heraldry (studio LEDGER D14, BOUNDARIES approvals record; PB-D4/PB-D5 palette) | writers/art 31 apply, no open decision | Warden/Standard final art |
 | OD-8 | Sniper/summoner/splitter exact Chapter 2 forms (South family) | roster + writers | Chapter 2 planning |
 | OD-9 | Elite marking language that spends no reserved colour (§6.8) | art [30](30-art-direction-bible.md) / [31](31-character-design.md) | elite production |
 | OD-10 | Measured agent production unit (§9.4) after first finished enemy | studio integrator | any roster growth ticket |
@@ -569,4 +572,4 @@ No open decision here blocks starting the Remnant Soldier family sprite template
 
 ## 16. Sources (accessed 2026-12-27; URLs copied verbatim)
 
-- Sources: 23 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
+- Sources: 23 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).

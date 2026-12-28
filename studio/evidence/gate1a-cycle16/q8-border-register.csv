@@ -1,0 +1,20 @@
+id,kind,state,story_flag,x_m,z_m,radius_m,note
+briarford.sanctuary,sanctuary,closed,,-12.2,-10.6,2.2,registry
+western_shrine.sanctuary,sanctuary,closed,,-15.0,-10.6,2.2,registry
+banner_road.shrine,shrine,closed,,0.0,18.0,2.2,registry
+briarford.shortcut.orchard_gate,shortcut,barred_from_this_side,,-9.0,6.0,2.2,registry
+briarford.shortcut.orchard_gate_far,shortcut,barred_from_this_side,,-10.5,6.0,2.2,registry
+veywatch.gate,door,sealed_by_story,flag_veywatch_open,48.0,-36.0,4.0,registry
+aldenmere.gate,lock,sealed_by_story,flag_aldenmere_open,64.0,0.0,4.0,registry
+briarford.door.well_house,door,closed,,1.8,-6.8,2.2,registry
+briarford.vendor.market,vendor,closed,,3.4,-1.6,2.6,registry
+briarford.vendor.repairer,vendor,closed,,-3.6,-2.6,2.6,registry
+briarford.bench.repairer,bench,closed,,-5.2,-1.2,2.4,registry
+briarford.vendor.inn,vendor,closed,,4.0,2.8,2.6,registry
+briarford.hearth.inn,hearth,closed,,6.2,4.6,2.6,registry
+briarford.vendor.maren,vendor,closed,,-9.5,-7.5,2.6,registry
+GAP-BRIDGE-PLAIN,border_gap,FAIL,,95,0,,"ModelStreaming bridge plain 1100x1100 m walkable, no enclosing diegetic border body in Ch1; sealed gates can be walked around on the plain (game/scripts/world/model_streaming.gd _bridge_ground)"
+GAP-VISTA-FALLBACK,border_gap,FAIL,,58,-20,,"west_aldenmere_vista fallback box foot 18.50x28.37 m h=9.54 (shrunk AABB x0.8) = large invisible-wall volume east of town, off-route (town-cycle2 flag, still open)"
+west_ch1 (streamed ring town),dormant_region,refused,PH-01,-190,0,82,"force_load refused, loads_started=0 asserted; no authored content inside dormant ground (RegionAuthoring.validate)"
+flag_region_west_open,story_gate,meal_gated,,,,,set only with flag_first_meal_done on ch1_briarford finish; boss/outro never sets it (quest_second_bowl.gd); any-order human proof NOT RUN
+marker_mode=Off,setting,selectable,,,,,Off selectable in Main3D; marker-off legibility human leg NOT RUN

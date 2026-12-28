@@ -1,0 +1,34 @@
+$ python3 game/tools/tests/test_sprite_validator.py
+test_alpha_254_body_is_not_semi (__main__.PerFrameChecks.test_alpha_254_body_is_not_semi) ... ok
+test_death_fade_endpoint_warns_not_fails (__main__.PerFrameChecks.test_death_fade_endpoint_warns_not_fails) ... ok
+test_edge_contact_fails (__main__.PerFrameChecks.test_edge_contact_fails) ... ok
+test_feet_baseline_off_fails_and_shadow_ignored (__main__.PerFrameChecks.test_feet_baseline_off_fails_and_shadow_ignored) ... ok
+test_good_elyra_cell_passes (__main__.PerFrameChecks.test_good_elyra_cell_passes) ... ok
+test_master_512x768_accepted_only_in_master_mode_d23 (__main__.PerFrameChecks.test_master_512x768_accepted_only_in_master_mode_d23) ... ok
+test_master_geometry_thresholds_scale_x2_d23 (__main__.PerFrameChecks.test_master_geometry_thresholds_scale_x2_d23) ... ok
+test_navy_blue_allowed_every_tier_d21_purple_not_navy (__main__.PerFrameChecks.test_navy_blue_allowed_every_tier_d21_purple_not_navy) ... ok
+test_no_alpha_fails (__main__.PerFrameChecks.test_no_alpha_fails) ... ok
+test_palette_trns_counts_as_alpha (__main__.PerFrameChecks.test_palette_trns_counts_as_alpha) ... ok
+test_semi_transparent_share_fails (__main__.PerFrameChecks.test_semi_transparent_share_fails) ... ok
+test_shard_must_be_white_dominant (__main__.PerFrameChecks.test_shard_must_be_white_dominant) ... ok
+test_wrong_cell_fails (__main__.PerFrameChecks.test_wrong_cell_fails) ... ok
+test_cli_exit_codes_and_summary (__main__.TresAndBatchChecks.test_cli_exit_codes_and_summary) ... ok
+test_cli_master_mode_and_tres_rejected_d23 (__main__.TresAndBatchChecks.test_cli_master_mode_and_tres_rejected_d23) ... ok
+test_complete_enemy_set_passes (__main__.TresAndBatchChecks.test_complete_enemy_set_passes) ... ok
+test_missing_direction_and_state_fail (__main__.TresAndBatchChecks.test_missing_direction_and_state_fail) ... ok
+test_named_talk_front_arc_exception (__main__.TresAndBatchChecks.test_named_talk_front_arc_exception) ... ok
+test_partial_mode_skips_completeness (__main__.TresAndBatchChecks.test_partial_mode_skips_completeness) ... ok
+test_shard_manifest_count (__main__.TresAndBatchChecks.test_shard_manifest_count) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 11.447s
+
+OK
+exit=0
+$ python3 -m unittest discover -s tools/studio/tests -p test_sprite*.py
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 5.996s
+
+OK
+exit=0

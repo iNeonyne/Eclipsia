@@ -2,7 +2,7 @@
 
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne.
+> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Tool status: see `workflows/BOUNDARIES.md` Tool Status (single source; do not restate installed/not-installed lists here). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne.
 > This file defines **who may decide what** (Neonyne gates vs internal
 > gates), the **proof ladder** every claim must climb, and how
 > **independent QC** works. Roadmap phases/gates: `03-ROADMAP-P0-P1.md`.
@@ -75,9 +75,9 @@ evidence at the end, decision recorded. They just don't wait on Neonyne.
 | Ticket Ready | Coordinator (role 01) | Definition of Ready complete (`05-TICKET-SYSTEM.md` §5) | Ticket may start |
 | Ticket Done | Independent QC (role 11) for code/proof; maker checks for art (§5) | Definition of Done complete, evidence attached | Ticket may close |
 | Cycle | Coordinator | Cycle goal state demonstrable in the integrated build + review verdict | Next cycle tickets spawn |
-| P0 exit | Coordinator + design (roles 01/02) | `03-ROADMAP-P0-P1.md` §2 exit checklist, item by item | P1 prototyping starts |
-| P1 exit (prototype) | Coordinator; QC verdict independent | §3 exit checklist: fresh-tester loop, readable telegraphs, repeatable rig pipeline, device smoke rung | Slice scope locks; keep/adjust/kill per system |
-| P2 exit (vertical slice) | Coordinator; QC + playtest evidence | §4 gate summary incl. measured unit costs + re-forecast | Chapter 1 production, rework, one more constrained iteration, or pivot-shelve |
+| Phase A exit (residency & truth) | Coordinator + performance/release (roles 01/12); QC independent | `03-ROADMAP-P0-P1.md` Phase A exit (D27): no hard RAM cap, 12 GB class first/leave headroom, sprites ~512 MiB + game ~1.5–2 GB guides (over-guide = WARN debt, not FAIL gate solely on budget), streaming/optimization + frozen truth FAILs named/owned, suite recorded in LEDGER | Gate 1A G6 can go green; shipping-set claims |
+| Phase F exit (vertical slice) | Coordinator; QC + playtest evidence | Phase F exit: fresh finish + readability + sustained device budget + **measured unit costs** (constrained slice run in parallel with C/D, not after E) + re-forecast | Chapter 1 production, rework, one more constrained iteration, or pivot-shelve |
+| Phase B/D exit (Gate 1A-G) | Coordinator; QC verdict independent | GATE-MAP G1A-G 11/11 PASS on frozen tree (fresh playthrough, collision, APK BUILT, touch, placeholder inventory) | Chapter 1 alpha claim; G1A-P (Phase E) proceeds |
 | Alpha entry/exit | Coordinator + QC | Feature-complete, start-to-finish playthrough by non-maker, triaged bug list; no new features after entry without change control | Feature lock; content completion |
 | Beta entry/exit | Coordinator + QC | Content-complete/locked, zero known blockers, balance/perf evidence on device | RC hardening |
 | RC / device-proof preparation | Performance/release (role 12), verified by QC | Named build + hash, device matrix results per criterion, residual risks accepted in writing, halt plan | *Preparation only* — shipping still needs the §2 publish gate |
@@ -104,7 +104,7 @@ Gate review discipline (every internal gate):
   roadmap first, mirror second; Docs Space kept current).
 
 **Kill/pivot authority:** internal gates may kill a mechanic, approach or
-spike against pre-written criteria (see roadmap P1/P2 triggers). Killing
+spike against pre-written criteria (see roadmap Phase F triggers). Killing
 early is the system working; sunk cost is not evidence. Killing or
 shrinking something identity-level (a form, an area, the boss, the
 quality bar) escalates to the §2 canon/identity gate.
@@ -283,7 +283,7 @@ never substitutes for a human playing the build.
   trigger tests as listening approval.
 - **Silent NOT RUN:** omitting unrun checks so the remainder looks complete.
 - **Percentage theatre:** progress % without a denominator, or blending
-  Gate 1A + P-phase + content counts into one number.
+  Gate 1A + phase (A–G) + content counts into one number.
 - **Moving-tree proof** presented as gate proof without the caveat + frozen
   rerun; inheriting a PASS across a tree change or an engine change.
 - **Art-gate creep** (re-imposing independent art QC) **or** its opposite

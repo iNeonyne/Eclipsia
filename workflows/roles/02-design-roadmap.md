@@ -1,22 +1,23 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = role 02; unblock = body evidence (§8).
 
-> Workflow reference for the agent(s) who design the game and shape its
-> roadmap. Research synthesis of big-studio design practice, scaled to
-> Eclipsia: story-driven dark-fantasy action RPG, 3D isometric per the
-> current workflow-library brief, Blazium/Godot 0.9.149 + GDScript, Blender
-> modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
-> AI agents.
->
-> **Authority:** canon + studio contract win on conflict; 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
->
-> Related files: `01-coordinator-producer.md` (delivery partner),
-> `../09-game-design-studio-process.md` (GDD/preproduction depth),
-> `../10-roadmap-studio-process.md` (milestone/estimation depth),
-> `../eclipsia-roadmap-draft.md` (P0–P6 draft), `../06-level-town-design.md`,
-> `../07-combat-design.md` (discipline depth).
+Workflow reference for the agent(s) who design the game and shape its
+roadmap. Research synthesis of big-studio design practice, scaled to
+Eclipsia: story-driven dark-fantasy action RPG, HD-2D detailed 2D cast
+in a 3D isometric town (PB-D1), Blazium 0.9.149 + GDScript, Blender
+for town/props only, Android mobile-only (no desktop), Neonyne as
+director, execution by parallel AI agents.
+
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise story detail within authorised scope (Ch1 dialogue authorised; later chapters ask), recording changes in canon/docs and reporting in the digest; canon/identity/publish/spend changes stay Neonyne-gated (§2.3).
+
+Related files: `01-coordinator-producer.md` (delivery partner),
+`../09-game-design-studio-process.md` (GDD/preproduction depth),
+`../10-roadmap-studio-process.md` (milestone/estimation depth),
+`../eclipsia-roadmap-draft.md` (HISTORICAL, superseded; P0–P6 draft), `../06-level-town-design.md`,
+`../07-combat-design.md` (discipline depth).
 
 ---
 
@@ -85,8 +86,7 @@ at preproduction.
   cooldowns, telegraph windows, encounter caps, difficulty curve) with
   the observation that would prove them wrong.
 - **UX/onboarding design**: first-session teaching through play, HUD
-  information tiers, touch input scheme (mobile-only), accessibility options
-  (text size, telegraph assists, effect intensity), failure/retry friction.
+  information tiers, touch input scheme (mobile-only), accessibility requirements as testable criteria (baseline owner role 09 / topic 16, PB-D11), failure/retry friction.
 - **Playtest design & interpretation**: hypothesis, observation protocol,
   behaviour-over-opinion analysis, keep/adjust/cut decisions recorded.
 - **Design documentation**: living core GDD + one spec per feature/system
@@ -120,7 +120,7 @@ at preproduction.
 
 | Input | Source | What design extracts |
 |---|---|---|
-| Canon + studio contract | `gdd-canon.md` (incl. §30 open world, §32 shard law), studio contract | Locked fantasy, forms/skills, world structure, non-negotiables |
+| Canon + studio contract | `../../story/gdd-canon.md` (incl. §30 open world, §32 shard law), studio contract | Locked fantasy, forms/skills, world structure, non-negotiables |
 | Director direction & verdicts | Neonyne | Identity, taste, what felt wrong/right; latest word wins |
 | Story outline & cast | Canon/story docs, writers (role 02) | Chapter beats, character arcs, dialogue authorisation scope (Ch1 yes; later chapters ask) |
 | Roadmap/acceptance + caps | `../../studio/03-ROADMAP-P0-P1.md` | Content budgets, POI caps, Gate 1A, cut triggers |
@@ -142,7 +142,7 @@ at preproduction.
 | Roadmap (design side) | Phase questions, gate criteria, MoSCoW, cut order, dependency order | Coordinator, Neonyne at gates |
 | Prototype brief | One question, throwaway-or-keep, timebox, keep/kill signals (§9) | Maker agent, reviewer |
 | Playtest plan + report | Hypothesis, protocol, observations, decision keep/adjust/cut | Coordinator, leads, digest |
-| Balance tables | Numbers with rationale + falsifying observation; data-driven where possible | Engineering, QA, tuning |
+| Balance targets | Testable targets + falsifying observation (canonical numbers/tables owned by topic 48 / role 18 — pointer, never a second table) | Engineering, QA, tuning |
 | Decision log entries | Decision, decider, why, rejected alternative, supersedes | Future agents (shared memory) |
 
 Tiered documentation, not one frozen bible: one-pager first, ten-pager
@@ -164,9 +164,10 @@ stale design docs are worse than none, because agents build from them.
 3. Name reference games and take/leave per game. Benchmark ≥3 for
    substantial work; study techniques, never reproduce identity.
 4. Write the concept question: the one thing the first prototype must
-   answer (candidate shape: "Does switching crystal-shard forms mid-fight
-   feel fast and readable in locked isometric view on a phone
-   touchscreen?").
+   answer (candidate shape, Ch1 kit only: "Does Dual Blades +
+   Dawnbrand combat — dash, telegraph read, shard assembly — feel
+   fast and readable in locked isometric view on a phone
+   touchscreen?" Form-switching is a Ch2 question, 49/70).
 5. Write non-goals explicitly. For Ch1: no regions 2–5 production, no
    Ch2–12 production, no multiplayer, no voice acting (text dialogue),
    no conventional gear/loot, no new forms beyond the three.
@@ -178,10 +179,14 @@ stale design docs are worse than none, because agents build from them.
    are throwaway spikes — pretending otherwise rots them into the
    shipping codebase.
 2. Greybox everything non-essential. If movement/combat isn't satisfying
-   with plain geometry and no final art, graphics will not save it.
-   (Greybox is a prototype tool, not shipped placeholder art — Neonyne's
-   final-only rule governs production content; prototype stand-ins are
-   labelled, timeboxed and deleted/replaced, never left in the game.)
+   with plain geometry and no production art, graphics will not save it.
+   (Greybox is a prototype tool, not shipped placeholder art.
+   Production content carries `../58-qc-quality-control.md` §11A.1
+   status (`blockout / candidate / production`; `production` =
+   maker conformance + technical validation, placeable, with
+   Neonyne's look verdict separate — no art-QC gate, PB-D14);
+   prototype stand-ins are labelled, timeboxed and
+   deleted/replaced, never left in the game.)
 3. Timebox hard. Exceeding it means scope was wrong — stop, reassess,
    narrow the question; don't silently extend.
 4. Instrument for the question: on-screen timings, telegraph windows,
@@ -265,7 +270,7 @@ Design rules that apply to every spec:
    time-to-kill, deaths per encounter, form usage split) — not vibes.
 2. Difficulty lives in readability, thumb reach, visual noise and
    cognitive load on mobile, not only enemy HP. Relax precision demands,
-   bias hitboxes toward the player, keep input buffer (200 ms locked).
+   bias hitboxes toward the player, keep input buffer (BOUNDARIES PB-D8).
 3. Polish is budgeted, not discovered: juice/feedback/bug-fixing takes a
    disproportionate share. A feature not worth polishing is cut — a
    half-polished feature is worse than none.
@@ -317,6 +322,8 @@ Design rules that apply to every spec:
 
 ## 8. QC gates — PASS/FAIL criteria (design-owned)
 
+**Gates: NOT RUN 2026-12-28; owner = role 02; unblock = named evidence below (independent review of design claims; Neonyne identity/look verdict separate).**
+
 | Gate | PASS requires | FAIL looks like |
 |---|---|---|
 | Concept | One-pager + pillars with exclusions + concept question + non-goals; Neonyne direction recorded | Feature list as vision; pillars that exclude nothing |
@@ -325,7 +332,7 @@ Design rules that apply to every spec:
 | Vertical Slice (design side) | Slice teaches loop, dialogue beat lands, combat readable/fun for fresh players, unit costs measured | Polished corridor proving nothing about loop or cost |
 | Alpha (design side) | All systems present + connected; full playthrough without progression blockers or developer help | Missing system relabelled "polish"; quest state soft-locks |
 | Beta (design side) | Content locked; balance targets met with data; telegraph fairness verified; onboarding unguided | Tuning by vibes; new content still entering |
-| Readability (any combat gate) | Telegraph ≥0.45 s floor in data; ≤6 enemies/≤3 telegraphs; danger readable at gameplay zoom on phone; player can state cause of death in one sentence | Overlapping telegraphs collapse window; VFX/HUD/thumbs mask danger; "unfair" deaths |
+| Readability (any combat gate) | Telegraph floor + encounter caps per 07 (pointer — roles own RACI, topics own numbers); danger readable at gameplay zoom on phone; player can state cause of death in one sentence | Overlapping telegraphs collapse window; VFX/HUD/thumbs mask danger; "unfair" deaths |
 | Onboarding | Fresh player reaches first win + understands core loop in opening minutes without text walls | Tutorial text dump; first session needs developer narration |
 | Roadmap honesty | Counts, capacity fit, cut order, no invented dates | Adjective scope; dates before velocity; Musts = everything |
 
@@ -404,62 +411,40 @@ Owner:             Dependencies in/out:
 - **Copying references**: reproducing a reference game's distinctive
   expression/assets instead of learning its technique.
 
-## 11. Eclipsia specifics
+## 11. Eclipsia specifics (pointers — canon is not restated here)
 
-- **Fantasy & identity**: Elyra, artificial being created by supreme god
-  Aevon (revealed only in finale), protects a world damaged by divine war
-  against an outside entity; corrupted corpse of the god as final boss
-  concept. Dark fantasy, ancient/lived-in/beautiful-but-damaged world;
-  environmental storytelling over exposition. Text dialogue only.
-- **Combat design contract (canon §32 wins)**: flying white crystal shards
-  visibly assemble into Dual Blades / Sword / Scythe — never solid
-  conventional weapons, no hilt, freeze-frame countable-shards test;
-  3 skills + ultimate per form, skills carry their element, form change
-  is part of skill execution/combination; ultimate enhances form and
-  self-damages Elyra, never below 1 HP; dash; soft auto-aim; input
-  buffer 200 ms; telegraph floor 0.45 s; ≤6 enemies, ≤3 simultaneous
-  telegraphs; unlocks Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance,
-  Ch8 Eclipse Requiem. No conventional gear — levels + crystal
-  progression. Death returns to last sanctuary (gameplay only, not lore).
-- **World/structure**: one compact connected continent, open world with
-  authored ordered main-quest chain, diegetic soft gating (danger,
-  terrain, story, abilities), regional-band scaling, sanctuary fast
-  travel, optional quest-marker toggle, streaming as a core system
-  (scope to Ch1 needs first). Five regions (West humans/battlefield,
-  South beastfolk, East dwarves/dragons, North elves, Center mixed/
-  artificial + ruined divine capital), species concentrations never
-  exclusive (dragons excepted), distinct culture-reflecting architecture
-  per region. West/Briarford (plaza/shrine/orchard/ford) is the opening;
-  Aldenmere, Millow, Veywatch Post in wider West.
-- **Chapter discipline**: 12-chapter authored outline exists (arcs 1–4,
-  5–8, 9–12); Chapter 1 fully made/good quality before later chapters
-  are built. Ch1 dialogue authorised; later-chapter dialogue asks again.
-  Studio choices already made: "Second Bowl" opens Ch1, Tomas quarantined
-  to Ch2+. Nia dies end of Ch3; Maren Holt lives to epilogue — design
-  pacing must protect these beats, not spend them early.
-- **Current honest state**: Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready; for the 3D
-  direction, late-concept/early-preproduction (Elyra/well/stairs
-  prototypes, no rig yet, pipeline unproven) regardless of 2D-era work.
-  Design priority order: Foundation > Core gameplay > World > Chapter 1
-  > Polish. First design proofs: shard-form readability + camera +
-  touch, in greybox, with fresh testers.
+- **Canon inputs:** fantasy/identity/cast, world/regions, story and
+  chapter beats, forms/skills and shard law live in
+  `../../story/gdd-canon.md` (esp. §30 open world, §32 shard law;
+  later superseding sections win) — do not copy them into specs;
+  cite the section. Craft/structure depth: `../59-lore-worldbuilding-canon-continuity.md`,
+  `../62-chapter-arc-structure-pacing.md`–`../66-narrative-systems-integration.md`,
+  `../73-corruption-system-design-production.md`; combat numbers/caps:
+  `../07-combat-design.md` (+ 49/70 for forms/skills). Design extracts
+  only pacing, gating and readability implications; a canon conflict
+  is escalated/recorded (§2.3), never silently redesigned around.
+- **Scope & state:** chapter/phase scope, caps and gate state are
+  `../../studio/03-ROADMAP-P0-P1.md` + `../../studio/STATUS.md` —
+  verify there before quoting any gate/chapter state (snapshots in
+  this file are historical). Chapter 1 first, fully made before later
+  chapters are built; Ch1 dialogue authorised, later chapters ask
+  again (Writer section below). Design priority: Foundation > Core
+  gameplay > World > Chapter 1 > Polish. First design proofs:
+  shard-form readability + camera + touch, in greybox, fresh testers.
+- **Presentation:** look rules are `../30-art-direction-bible.md`;
+  art status/verdict split is `../58-qc-quality-control.md` §11A.1
+  (`production` = production-usable on maker + technical validation;
+  Neonyne look verdict separate, can reject/reopen; PB-D14, no
+  art-QC gate). Design owns only the testable readability criteria
+  (§2.2), never the look verdict. Reference set + take/leave:
+  `../../story/ART_AND_LEVEL_DESIGN_BENCHMARK.md` (benchmark ≥3 for
+  substantial work; record take/leave in the spec, not here).
 - **Cut order (pre-agreed shape)**: Coulds → Shoulds with workarounds →
   content quantity at same quality (fewer sub-areas/variants/NPCs) →
   feature variants (skill flourishes, boss phases) → slice subsetting
-  (Sword/Scythe full sets P2→P3) → only by Neonyne decision: quality bar,
+  (Sword/Scythe full sets follow Ch2/Ch4 unlock staging, 49/70) → only by Neonyne decision: quality bar,
   a whole form, a whole Ch1 area, boss, platform. Never cut telegraph
   readability, playtest/QC, device proof, save integrity.
-- **Reference set** (studio contract): Children of Morta (iso atmosphere/
-  readability), CrossCode (world/puzzles), Hyper Light Drifter (visual
-  language/combat), Unsighted (structure/encounters), Eastward (detailed
-  settlements), Tunic (connectivity/secrets), Death's Door (pacing/
-  composition), Octopath Traveler (detail/lighting/depth). Benchmark ≥3
-  for substantial work; record take/leave.
-- **Presentation rules design must enforce**: strong contrast, elements
-  must not blend, consistent style/scale across cast and props, volume/
-  depth not flatness, no visible grid/checkerboard, landmark navigation,
-  organic streets/alleys, purposeful plazas. Concept/example before
-  building where practical; genuinely different variants, lore-following.
 
 ## 12. Key lessons (one line each)
 
@@ -476,7 +461,8 @@ Owner:             Dependencies in/out:
 
 Studio practice synthesis; Eclipsia canon/master/roadmap govern on
 conflict. Heuristic numbers from blogs/skills are starting assumptions to
-replace with measured Eclipsia data.
+replace with measured Eclipsia data. Accessed dates were not
+recorded — re-verify before quoting.
 
 - GDD structure, pillars, core loop, living document:
   https://gamedesign.guide/practice/practice/game-design-document-template
@@ -501,13 +487,13 @@ replace with measured Eclipsia data.
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
 - Internal canon/process (govern on conflict): studio contract, canon,
   sibling workflow files 06/07/09/10
-  and `eclipsia-roadmap-draft.md` in `../`.
+  and `../eclipsia-roadmap-draft.md` (HISTORICAL, superseded).
 
 ## Writer / Narrative ownership (role 02 — no separate writer role)
 
 Role 02 is the accountable owner for writing/narrative delivery; role 13
-owns canon/continuity records, role 09 owns dialogue UI presentation,
-role 05 owns 2D portraits. Topic files own craft rules (13 writing
+owns canon/continuity records, role 09 owns dialogue UI presentation;
+portrait rules/production are topics 67/122 (role 05 cast art). Topic files own craft rules (13 writing
 system, 59 lore, 62–66 structure/arcs/scene/branching/state, 64 line
 craft, 67 portraits); this section owns RACI/handoffs only.
 
@@ -518,14 +504,13 @@ craft, 67 portraits); this section owns RACI/handoffs only.
   plant/payoff ledger handoff to role 13.
 - **Decides (A):** scene/quest structure within canon; dialogue system
   requirements handed to gameplay (04) and UI (09). Canon/identity
-  changes stay Neonyne-gated; writers may revise canon/story within the
-  dark-fantasy vision, recorded in canon/docs + digest.
-- **Handoffs:** → 13 continuity check before text locks; → 09 text
+  changes stay Neonyne-gated; writers may revise story detail within
+  authorised scope, recorded in canon/docs + digest.
+- **Handoffs:** → role 13 continuity check before text locks; → role 09 text
   surfaces (2D portraits, text-only dialogue, no voice acting);
-  → 04/16 narrative-state flags and reachability proof (topic 66);
-  → 10 audio cues for dialogue/stingers. Cooking Ch1, healing
-  sanctuary+draughts, and shard law are canon inputs, not writer
-  inventions.
+  → role 04 implementation of narrative-state flags/reachability (topic 66 owns the rules);
+  → role 10 audio cues for dialogue/stingers. Canon inputs (cite
+  `../../story/gdd-canon.md` sections, §11) are not writer inventions.
 - **Gate:** text is done when continuity (13) passes, flags are
   reachable in-engine, and strings fit the 09 UI at accessibility text
   scales — prose quality alone is not a PASS. Code/state claims get

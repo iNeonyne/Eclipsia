@@ -1,0 +1,10 @@
+id,kind,option,closes_leak,canon_fit,cost,needs_asset_approval,prep_verdict
+A,border,Terrain chokepoint geography ring,"bypass,compass-wander",high,high,yes,candidate
+B,border,Chapter/streaming-scoped plain + diegetic dressing,"bypass,compass-wander",high,low-med,no,recommended-prep-with-A-or-D-dressing
+C,border,Soft-gate only (re-rule sealed lock + G2/G10 text),none-by-design,conflicts-current-gate,design-high,no,not-recommended-under-current-criteria
+D,border,Diegetic cordon segments from existing kit,"bypass,compass-wander",med-high,med,no,candidate
+X,border,Invisible wall ring,bypass,forbidden-canon-30,low,no,rejected
+V1,vista,Authored COL proxy in GLB,vista-volume,high,med,yes,recommended-if-vista-stays-reachable
+V2,vista,Code-side proxy set (3-5 shapes),vista-volume,med,low,no,interim-only-with-expiry
+V3,vista,Backdrop reclassify + move beyond border,vista-volume,high,low-med,no,recommended-if-outside-ruled-border
+V4,vista,Keep fallback AABB box,none,low,none,no,rejected-as-final

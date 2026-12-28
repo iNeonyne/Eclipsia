@@ -1,0 +1,50 @@
+== suite_before
+AUTOWORK TEST SUMMARY
+Tests Run: 530
+Passing Asserts: 38387
+Failing Asserts: None!
+== suite_conc_a
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38358
+Failing Asserts: 46
+== suite_conc_b
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38362
+Failing Asserts: 42
+== suite_stag_a
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_stag_b
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_after1
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_after_conc_a
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_after_conc_b
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_after_stag_a
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!
+== suite_after_stag_b
+AUTOWORK TEST SUMMARY
+Tests Run: 532
+Passing Asserts: 38404
+Failing Asserts: None!

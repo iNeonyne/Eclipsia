@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=35 format=3]
+[gd_resource type="SpriteFrames" load_steps=30 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_idle_0.png" id="1_c9b2d"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_idle_1.png" id="2_df8ef"]
@@ -15,23 +15,18 @@
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_s_0.png" id="13_43421"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_s_1.png" id="14_18277"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_s_2.png" id="15_4218b"]
-[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_s_3.png" id="16_c5338"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_se_0.png" id="17_b3313"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_se_1.png" id="18_3202a"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_se_2.png" id="19_1bab5"]
-[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_se_3.png" id="20_f2414"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_e_0.png" id="21_641d3"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_e_1.png" id="22_c6f0a"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_e_2.png" id="23_3d309"]
-[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_e_3.png" id="24_b081b"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_ne_0.png" id="25_e5425"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_ne_1.png" id="26_21b8e"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_ne_2.png" id="27_6a56c"]
-[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_ne_3.png" id="28_bfc4b"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_n_0.png" id="29_015d2"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_n_1.png" id="30_32e0b"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_n_2.png" id="31_23b73"]
-[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites_y368/npc_smith_walk_n_3.png" id="32_08c3c"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/portraits/npc_smith_portrait_384.png" id="33_bed90"]
 [ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/portraits/npc_smith_portrait_talk_384.png" id="34_dbed8"]
 
@@ -91,19 +86,19 @@ animations = [{
 "speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("12_3eafc")}],
 "loop": true,
 "name": &"idle_sw",
-"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("13_43421")}, {"duration": 1.0, "texture": ExtResource("14_18277")}, {"duration": 1.0, "texture": ExtResource("15_4218b")}, {"duration": 1.0, "texture": ExtResource("16_c5338")}],
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("13_43421")}, {"duration": 1.0, "texture": ExtResource("14_18277")}, {"duration": 1.0, "texture": ExtResource("15_4218b")}, {"duration": 1.0, "texture": ExtResource("14_18277")}],
 "loop": true,
 "name": &"walk_s",
-"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("17_b3313")}, {"duration": 1.0, "texture": ExtResource("18_3202a")}, {"duration": 1.0, "texture": ExtResource("19_1bab5")}, {"duration": 1.0, "texture": ExtResource("20_f2414")}],
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("17_b3313")}, {"duration": 1.0, "texture": ExtResource("18_3202a")}, {"duration": 1.0, "texture": ExtResource("19_1bab5")}, {"duration": 1.0, "texture": ExtResource("18_3202a")}],
 "loop": true,
 "name": &"walk_se",
-"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("21_641d3")}, {"duration": 1.0, "texture": ExtResource("22_c6f0a")}, {"duration": 1.0, "texture": ExtResource("23_3d309")}, {"duration": 1.0, "texture": ExtResource("24_b081b")}],
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("21_641d3")}, {"duration": 1.0, "texture": ExtResource("22_c6f0a")}, {"duration": 1.0, "texture": ExtResource("23_3d309")}, {"duration": 1.0, "texture": ExtResource("22_c6f0a")}],
 "loop": true,
 "name": &"walk_e",
-"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("25_e5425")}, {"duration": 1.0, "texture": ExtResource("26_21b8e")}, {"duration": 1.0, "texture": ExtResource("27_6a56c")}, {"duration": 1.0, "texture": ExtResource("28_bfc4b")}],
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("25_e5425")}, {"duration": 1.0, "texture": ExtResource("26_21b8e")}, {"duration": 1.0, "texture": ExtResource("27_6a56c")}, {"duration": 1.0, "texture": ExtResource("26_21b8e")}],
 "loop": true,
 "name": &"walk_ne",
-"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("29_015d2")}, {"duration": 1.0, "texture": ExtResource("30_32e0b")}, {"duration": 1.0, "texture": ExtResource("31_23b73")}, {"duration": 1.0, "texture": ExtResource("32_08c3c")}],
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("29_015d2")}, {"duration": 1.0, "texture": ExtResource("30_32e0b")}, {"duration": 1.0, "texture": ExtResource("31_23b73")}, {"duration": 1.0, "texture": ExtResource("30_32e0b")}],
 "loop": true,
 "name": &"walk_n",
 "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("33_bed90")}],

@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "file": "elyra_idleB_candidate_256x384.png",
+      "status": "WARN",
+      "fails": [],
+      "warns": [
+        "feet centre x 155 vs 128 (>16px design target)"
+      ],
+      "metrics": {
+        "width": 256,
+        "height": 384,
+        "opaque": 31045,
+        "opaque_frac": 0.3158,
+        "semi_frac": 0.0,
+        "bbox": [
+          4,
+          31,
+          251,
+          369
+        ],
+        "body_h": 338,
+        "feet_cx": 155.0,
+        "navy": 48,
+        "blue": 107,
+        "navy_blue_max_component": 106,
+        "white": 2817,
+        "purple": 2066,
+        "red": 1082
+      }
+    },
+    {
+      "file": "elyra_idleB_body_256x384.png",
+      "status": "WARN",
+      "fails": [],
+      "warns": [
+        "feet centre x 152 vs 128 (>16px design target)"
+      ],
+      "metrics": {
+        "width": 256,
+        "height": 384,
+        "opaque": 29756,
+        "opaque_frac": 0.3027,
+        "semi_frac": 0.0,
+        "bbox": [
+          25,
+          40,
+          251,
+          369
+        ],
+        "body_h": 329,
+        "feet_cx": 151.9,
+        "navy": 48,
+        "blue": 107,
+        "navy_blue_max_component": 106,
+        "white": 2327,
+        "purple": 2066,
+        "red": 1039
+      }
+    }
+  ],
+  "batch_fails": [],
+  "batch_warns": [],
+  "verdict": "PASS"
+}

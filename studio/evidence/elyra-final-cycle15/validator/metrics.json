@@ -1,0 +1,130 @@
+{
+  "sources": {
+    "front": {
+      "file": "front-fixed-512x768-128c.png",
+      "sha256": "f86bb4dff2d21b6b2ba0e9813b981f102ec4671cf0f706d59c3562ecc740d594",
+      "size": [
+        512,
+        768
+      ],
+      "colours": 128,
+      "identity_px": {
+        "purple": 4032,
+        "blue": 0,
+        "navy": 0,
+        "white": 10551,
+        "red": 4055
+      },
+      "blue_bbox": null,
+      "purple_bbox": [
+        162,
+        147,
+        452,
+        734
+      ],
+      "remap": {
+        "colours_used": 59,
+        "mean_rgb_distance_nonblack": 3.237,
+        "max_rgb_distance_nonblack": 9.17,
+        "identity_px": {
+          "purple": 4032,
+          "blue": 0,
+          "navy": 0,
+          "white": 10551,
+          "red": 4055
+        }
+      }
+    },
+    "back": {
+      "file": "back-fixed-512x768-128c.png",
+      "sha256": "21fc402510341cee65c85c6be9ae80d1c4982f10f005413fbdd7b0508802ce54",
+      "size": [
+        512,
+        768
+      ],
+      "colours": 128,
+      "identity_px": {
+        "purple": 8737,
+        "blue": 2108,
+        "navy": 4164,
+        "white": 12834,
+        "red": 4976
+      },
+      "blue_bbox": [
+        74,
+        45,
+        440,
+        728
+      ],
+      "purple_bbox": [
+        33,
+        44,
+        351,
+        738
+      ],
+      "remap": {
+        "colours_used": 68,
+        "mean_rgb_distance_nonblack": 2.648,
+        "max_rgb_distance_nonblack": 9.27,
+        "identity_px": {
+          "purple": 8737,
+          "blue": 2108,
+          "navy": 4164,
+          "white": 13800,
+          "red": 4976
+        }
+      }
+    },
+    "side": {
+      "file": "side-nocore-512x768-128c.png",
+      "sha256": "f0f44abbbd1236cdeffb288a712253d45a8a412a9b8640890380af28cab8a0c2",
+      "size": [
+        512,
+        768
+      ],
+      "colours": 128,
+      "identity_px": {
+        "purple": 7342,
+        "blue": 0,
+        "navy": 0,
+        "white": 13882,
+        "red": 1965
+      },
+      "blue_bbox": null,
+      "purple_bbox": [
+        184,
+        110,
+        451,
+        664
+      ],
+      "remap": {
+        "colours_used": 51,
+        "mean_rgb_distance_nonblack": 3.851,
+        "max_rgb_distance_nonblack": 9.22,
+        "identity_px": {
+          "purple": 7342,
+          "blue": 0,
+          "navy": 0,
+          "white": 13153,
+          "red": 1965
+        }
+      }
+    }
+  },
+  "union_colours": 370,
+  "intersection_colours": 4,
+  "pooled_nonblack_px": 335002,
+  "pooled_nonblack_colours": 369,
+  "palette": {
+    "colours": 128,
+    "reserved": "#000000",
+    "method": "PIL MAXCOVERAGE on pooled non-black pixels (127) + reserved #000000",
+    "identity_colours": {
+      "purple": 15,
+      "blue": 3,
+      "navy": 5,
+      "white": 10,
+      "red": 11
+    }
+  }
+}

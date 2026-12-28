@@ -1,8 +1,8 @@
 # 25 — Animation + Combat Feel / Game-Feel Juice (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: animation/combat feel for 2D sprite cast. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
+> Owner: animation/combat feel for 2D sprite cast. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. The one asymmetry that runs everything
 
@@ -511,6 +511,7 @@ Iso-specific failure modes and their fixes:
 - [ ] 30/60/120 fps + device + muted + sunlight passes
 
 ## 16. Gates (PASS / FAIL / NOT RUN — makers never self-QC proof claims)
+> Gate status 2026-12-28: NOT RUN until run; owner: 25 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Gate | Criterion |
 |---|---|
@@ -524,7 +525,8 @@ Iso-specific failure modes and their fixes:
 
 A move/enemy/boss is not "done" on animation existing — it is done when its
 gate rows pass with capture/log evidence. Until then: candidate, honestly
-labelled. (Art final-status rules are governed by master ruling 5; these
+labelled. (Art status is `blockout / candidate / production` per 58
+§11A.1 with Neonyne's look verdict separate, PB-D14; these
 gates govern *combat proof*, which makers still never self-QC.)
 
 ## 17. Pitfalls (each has shipped in a real game; don't repeat)

@@ -243,8 +243,34 @@ point here and to §26, they do not restate variants.**
   No blue/teal on Elyra herself.
 - **Thin gold halo; round gold ear units.** Halo/ear units **are**
   part of this design; no gold trails.
-- **Black armour dress; mechanical gloves and boots**, consistent
-  proportions, readable joints at gameplay scale.
+- **Halo arc (Neonyne, 2026-12-28, LEDGER D17):** the halo starts FULL and gets more damaged/cracked as Elyra becomes more human, breaking completely at the end. Stages H0 full → H1 hairline crack → H2 cracked → H3 fractured/missing segment → H4 broken/absent (finale/epilogue); chapter mapping proposal (evidence state table), endpoints/permanence canon. Halo damage = humanity progress, story-permanent, never repaired by healing/rest — distinct from the D16 HP-based left-chassis reveal below, with which it composes orthogonally. **Halo is authored as a separate layer like the shards** (per-stage H0–H3 overlay sets synced to body dirs/actions; H4 = no halo layer), never baked per-stage into body frames; same stage = same crack pattern across directions/actions/portraits (per-character consistency holds within a stage; the stage change itself is the authored exception). Ch.1 art is H0. No halo-stage art integrated/final; look verdict Neonyne's (D3).
+- **Armoured legs / thigh boots KEPT (Neonyne, 2026-12-28, LEDGER D18);** soft cloth-leg variant NOT chosen. Less arm armour + black cloth gloves with gold trim stay (D15).
+- **Fighting outfit variant C direction (2026-12-28): combat gown,
+  high-slit layered skirt, thigh boots, light armour, less arm
+  armour; black cloth gloves with gold trim KEPT** (replaces
+  skin-hands lock), consistent proportions, readable joints at
+  gameplay scale. Candidate reference only: `~/workspace/imagine_media/media-generation-edit-the-first-image-keep-elyr-0-b92ef05b-18de-4000-846a-a60d31ce266f.webp` — not
+  integrated, not approved as final sprite; earlier pixel sprite
+  candidate rejected.
+- **Pixel-sprite direction APPROVED (Neonyne, 2026-12-28, LEDGER
+  D19):** `~/workspace/imagine_media/media-generation-true-hd-2d-pixel-art-sprite-of-0-b36d87e5-aca0-4351-8390-7edc2c548d0d.webp` — true black, purple <15%, white hair/crystals, crimson eyes, antique gold sparse, contained silhouette, dark background; black cloth gloves gold trim, armoured legs/thigh boots, variant C combat gown. Direction approved, not final-sprite
+  approval: the verdict is on the authored 256×384 true-pixel master
+  (candidate in `studio/evidence/elyra-pixel-master-cycle10/`, maker
+  only, QC owed, not integrated into shipping game assets). Previous
+  detailed candidate FAIL by 2 artist reviews — do not use it.
+- **Idle poses + black hems APPROVED (Neonyne, 2026-12-28, LEDGER
+  D20):** idle poses **A regal still / B ready stance / C gentle human ALL approved** as context idles (A exploration, B combat, C dialogue) with humanity progression A→C alongside D17 halo damage; **black hems lock** (no white/grey lining). B ready stance authored first (cycle-10 pixel
+  master); A regal still (exploration) and C gentle human (dialogue)
+  owed to the same cell/layer/black-hems spec. Context selects the
+  pose; humanity progression shifts weighting A→C as the D17 halo
+  cracks (early regal/exploration → late gentle/dialogue), combat
+  stays B at every halo stage. Pose×halo variant matrix:
+  `studio/evidence/elyra-pixel-master-cycle10/README.md`.
+- **Android cues (Neonyne, 2026-12-28, LEDGER D16; options 1+2
+  combined):** at full health subtle seams, gold ear units, ring
+  irises, sternum port; when hurt, left chassis damage reveal.
+  **Ceramic doll option 3 NOT chosen.** Sits with variant C above,
+  black cloth gloves with gold trim, white crystals never purple.
 - **White floating crystal shards, separate layer** — never red,
   coral, or purple; never baked into body frames, never covering
   face or core.
@@ -252,8 +278,8 @@ point here and to §26, they do not restate variants.**
   colder/less-gold, A3 Cloak Wanderer, porcelain-mourner/twin-tail,
   v2 (more gold), and the original red-core design. Existing assets
   that do not match C hood-off are replaced sets, not final assets.
-- **Human-look / low-health robot reveal:** concept candidate only,
-  not integrated, not canon, awaiting a Neonyne canon/identity decision.
+- **Damage-state reveal (decided D16, art not integrated/final):**
+  CAST8-03 mapping: tier 0 / full health = subtle seams, gold ear units, ring irises, sternum port; D1 (≤50% HP) = left chassis reveal begins; D2 (≤25% HP) = left chassis reveal progressed / further exposed. No D1/D2 art exists yet; selection falls back to base honestly. Look verdict remains Neonyne's (LEDGER D3).
 - Any future refinement still requires concept + identity-sheet
   review (§5) before a production batch; the identity itself is locked.
 
@@ -305,10 +331,10 @@ skill, or enemy without palette approval. Quantified HD-prop limits
 |---|---|---|
 | **White** (pale lavender/grey shade steps) | All crystals: Elyra's core, floating shards, crystal weapons/effects, sanctuary crystal, crystal clusters. White is the only crystal colour. | Red/coral/purple/gold crystal masses anywhere, incl. enemy chest diamonds that read as crystals. A thin gold *edge* is tolerable only if the shard still reads white on light and dark. |
 | **Purple** | (a) Corruption: black-violet, near-black core, cracks, pools, glow — visibly wrong, never cloth-flat. (b) Elyra's scarf/lining only: flat, deep, matte cloth, no glow/cracks. | Purple crystals, purple telegraphs, purple as general accent/curtain/cape/roof colour (reads as corruption); lining so large it becomes the garment's main colour. HD props (no Elyra lining): vivid purple only as corruption, otherwise ≤0.1% of opaque pixels. |
-| **Red** | Elyra's eyes and gems; enemy telegraphs (coral/red fill + bright pulsing edge + shape redundancy); heraldic red cross on navy banners. Muted brick/terracotta roof material only, within QC-RUBRIC §3.1 limits (roof plane only, ≤35% opaque, never coral/telegraph red). | Red crystals/cores, red lining on Elyra, red capes/cloth/walls/awnings as decoration (dilutes telegraph meaning). Bright saturated red on an HD prop only as heraldic cross, ≤2% opaque. |
+| **Red** | Elyra's eyes and gems; enemy telegraphs (coral/red fill + bright pulsing edge + shape redundancy); heraldic red cross on ink-black banners. Muted brick/terracotta roof material only, within QC-RUBRIC §3.1 limits (roof plane only, ≤35% opaque, never coral/telegraph red). | Red crystals/cores, red lining on Elyra, red capes/cloth/walls/awnings as decoration (dilutes telegraph meaning). Bright saturated red on an HD prop only as heraldic cross, ≤2% opaque. |
 | **Gold** | Elyra's thin halo/round ear units (§3); sanctuary/shrine fittings; Radiance warm white-gold edge; heal/repair/sanctuary soft gold motes. | Gold outline replacing the dark-plum outline; gold crystal shards; gold trails on Elyra. |
-| **Black / dark plum** | Elyra's tattered hood-down cloak and armour dress, selective outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies keep a rim/value step). |
-| **Navy** | Banners with red cross and route/church signage, within QC-RUBRIC §3.1 limits (vivid navy ≤10% opaque per HD prop, ≤1 navy banner per village prop/scene rule). | Blue/teal on Elyra; navy roofs/awnings/walls or other decorative masses that spend the guidance signal. |
+| **Black / dark plum** | Elyra's tattered hood-down cloak and combat gown, selective outlines, corruption cores. | Pure-black masses with no value step against dark backgrounds (enemies keep a rim/value step). |
+| **Warm ink-black (D14, 2026-12-28)** | Heraldic banner field + route/church signage, with red cross/accents and gold trim, within QC-RUBRIC §3.1 limits (ink field ≤10% opaque per HD prop, ≤1 ink-black banner per village prop/scene rule). Base `#262018`, cloth ramp `#211C15`–`#31291E`. | **Navy anywhere (colour-law violation)**; blue/teal on Elyra; ink roofs/awnings/walls or other decorative masses that spend the guidance signal. |
 
 Corruption is **not an element** and stays visually distinct from
 Elyra's white crystals and from Void. Enemy "cores" are corruption,
@@ -400,8 +426,8 @@ a transparent checkerboard:
   controls, actual size and enlarged. An asset that only reads on one
   background is not done. Never bare #FFFFFF behind sprites/portraits
   in game UI (white hair/crystals/cream wash out); best light
-  presentation is warm marble, best overall dark navy panel + thin
-  gold border. On dark, navy/teal subjects need a faint warm rim/
+  presentation is warm marble, best overall dark ink panel + thin
+  gold border. On dark, ink/teal subjects need a faint warm rim/
   backing glow (stronger for boss).
 - **Binary alpha** for sprites: hard pixel edges, no semi-transparent
   fringe halos; transparency is reserved for deliberate VFX/telegraph
@@ -494,7 +520,10 @@ Space is a coordinator action, not yet done in that ticket.**
 | UI (113 sprites) + audio | Production candidates, **FAIL final**: device-applicable proof owed (POCO touch/readability screenshot; audio speaker/headphone mix playtest) — not faked |
 | VFX (all 4 sets: crystal/Dual Blades, combat/telegraphs, sanctuary/corruption, ambient) | **FAIL final grading** (re-QC #2); fix list + whole-set independent re-QC, in-engine telegraph measurement, cast side-by-side, POCO FPS/thermal owed before any set is final |
 | Crystal forms | Placeholder art only (§3); HD form candidates above do not change the placeholder-only production rule until the §5 gate passes |
-| Human-look Elyra | Concept candidate only, not integrated, not canon |
+| Elyra android cues (LEDGER D16, options 1+2) | Decided direction 2026-12-28 (full-health subtle seams/gold ear units/ring irises/sternum port; hurt left chassis reveal; ceramic doll option 3 NOT chosen), art not integrated/final; look verdict Neonyne's (D3) |
+| Elyra halo arc (LEDGER D17, H0–H4) + armoured legs (D18) | Decided 2026-12-28: FULL halo → cracks with humanity → broken/absent at end (story-permanent, never heal-repaired; separate layer like shards, H0–H3 overlay sets owed, H4 = none; beat mapping proposal); armoured legs/thigh boots kept, soft cloth-leg NOT chosen. Art not integrated/final; look verdict Neonyne's (D3) |
+| Elyra pixel-sprite direction (LEDGER D19) | **Direction APPROVED 2026-12-28** (true black, purple <15%, white hair/crystals, crimson eyes, antique gold sparse, contained silhouette, dark background); authored 256×384 true-pixel master = cycle-10 evidence candidate only, QC + Neonyne verdict on authored pixel owed, not integrated/final; previous detailed candidate FAIL by 2 artist reviews, do not use |
+| Elyra idle poses + black hems (LEDGER D20) | **APPROVED 2026-12-28**: A regal still (exploration) / B ready stance (combat) / C gentle human (dialogue), humanity progression A→C with D17 halo damage; black hems, no white/grey lining. B authored first (cycle-10 evidence candidate), A/C owed; not integrated/final, verdict Neonyne's (D3) |
 
 Known remaining art gaps are open decisions in
 `07_DECISIONS_NEEDED.md` (roots, rooftops, weather) — do not silently

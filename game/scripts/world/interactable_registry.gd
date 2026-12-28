@@ -23,6 +23,12 @@ const DOOR_STATES: Array[String] = ["open", "closed", "locked_by_key",
 const BANDS := {"sanctuary": 0, "door": 1, "lock": 1, "shortcut": 1,
 	"vendor": 1, "hearth": 1, "bench": 1,
 	"shrine": 2} ## lower wins (42 §5.1)
+## D28 open soft gating: these sealed gates are story locks on the
+## gate interactable/shortcut only. Geography around them stays
+## traversable (no border ring); early arrival is exploration and
+## quest machines refuse early/out-of-order story beats.
+const SOFT_GATE_STORY_LOCKS: Array[String] = ["veywatch.gate",
+	"aldenmere.gate"]
 const EXIT_RADIUS_FACTOR := 1.25
 const PERSISTENCE_BONUS := 0.75 ## metres of score for current target
 const MAX_ENTRIES := 512
@@ -313,7 +319,9 @@ static func default_west() -> InteractableRegistry:
 	# (briarford_models _outskirts), not at old greybox staging
 	# points: Veywatch post model (48,0,-36), sealed Aldenmere
 	# gate model (64,0,0) — the (42,0,2) east gate is Briarford's
-	# own town gate, not the sealed diegetic border. Radius 4.0:
+	# own town gate. D28: no borders; both sealed gates are soft
+	# story locks (SOFT_GATE_STORY_LOCKS), walk-around is intended.
+	# Radius 4.0:
 	# landmark-scale models (post ~4.1 m, sealed gate ~8.6 m wide)
 	# whose collision keeps the player off the centre point, so
 	# the default 2.2 m prompt radius would be unreachable.

@@ -6,17 +6,19 @@ extends Control
 ##
 ## Layout contract (PB29): max 6 always-visible combat buttons right
 ## (Attack, Dash, Skill1-3, Ultimate), Form-swap 7th and smaller on
-## the outer arc, Interact contextual (hidden until
-## set_interact_available) in a fixed slot that never moves other
-## buttons. Differentiated hit diameters in dp: ATK 80, Dash/Ult 68,
-## Skills 64, Interact 60, Form 56 (>=48dp Material floor, >=8dp gaps).
+## the outer arc, Flask (D1, 2026-12-28) 8th at 56dp on the outer
+## arc outside the mash arc, with charge pips under its label,
+## Interact contextual (hidden until set_interact_available) in a
+## fixed slot that never moves other buttons. Differentiated hit
+## diameters in dp: ATK 80, Dash/Ult 68, Skills 64, Interact 60,
+## Form/Flask 56 (>=48dp Material floor, >=8dp gaps).
 ## Floating joystick left ~40% width / lower ~65% height, travel
 ## radius 40dp, deadzone 0.15, ghost ring at rest. Context dimming
 ## (town/dialogue) changes opacity/enabled only, never positions.
 ##
 ## Routing: every press emits action_pressed(action) (same action
 ## names as project InputMap: attack, dash, skill_dawnbrand, skill_2,
-## skill_3, ultimate, form_switch, interact) plus the specific
+## skill_3, ultimate, form_switch, flask, interact) plus the specific
 ## form_swap_requested / interact_requested signals. Set
 ## route_to_input = true INSTEAD of connecting action_pressed if the
 ## integrator wants Input.action_press()/release() fed directly
@@ -43,6 +45,8 @@ const BUTTONS := {
 	&"skill_3": ["SK3", 64.0, Color(0.55, 0.45, 1.0)],
 	&"ultimate": ["ULT", 68.0, Color(1.0, 0.45, 0.45)],
 	&"form_switch": ["FORM", 56.0, Color(0.95, 0.95, 1.0)],
+	# D1 flask: generic verb only, canon name/flavour not invented.
+	&"flask": ["FLASK", 56.0, Color(0.45, 0.95, 0.7)],
 	&"interact": ["USE", 60.0, Color(0.45, 0.9, 0.55)],
 }
 const JOYSTICK_TRAVEL_DP := 40.0
@@ -62,6 +66,15 @@ var hud_scale := 0.92: ## player setting; clamped, never balloons (PB29)
 		hud_scale = clampf(value, 0.75, 1.1)
 		_layout() # joystick home radius/margin scale too
 		queue_redraw()
+## Player joystick-opacity setting (pause panel 0.3..1.0). STICK
+## ONLY: scales the ghost/active stick alphas in _joystick_batch;
+## combat buttons, labels and hit areas never dim with it (the old
+## MobileHud self_modulate dimmed the whole cluster). 1.0 = the
+## designed stick alphas, 0.3 = faint ghost.
+var joystick_opacity := 0.75:
+	set(value):
+		joystick_opacity = clampf(value, 0.3, 1.0)
+		queue_redraw()
 
 var _enabled := true
 var _context: StringName = &"combat" ## combat | town | dialogue
@@ -73,6 +86,8 @@ var _joystick_centre := Vector2.ZERO
 var _joystick_knob := Vector2.ZERO
 var _button_touches: Dictionary = {} ## touch index -> action
 var _pressed: Dictionary = {} ## action -> true while held
+var _flask_charges := 3 ## D1 pips; main pushes truth via setter
+var _flask_max := 3
 
 
 func _ready() -> void:
@@ -151,6 +166,9 @@ static func layout_buttons(safe: Rect2, per_dp: float,
 		&"skill_3": Vector2(216.0, 134.0),
 		&"ultimate": Vector2(52.0, 150.0),
 		&"form_switch": Vector2(140.0, 196.0),
+		# Flask: outer arc, clear of the ATK/Dash/Skill mash arc
+		# (gaps vs SK3/FORM verified in the D1 flask tests).
+		&"flask": Vector2(216.0, 212.0),
 		&"interact": Vector2(52.0, 228.0),
 	}
 	for action: StringName in slots:
@@ -174,6 +192,7 @@ func visible_actions() -> Array[StringName]:
 	var out: Array[StringName] = []
 	out.append_array(COMBAT_ACTIONS)
 	out.append(&"form_switch")
+	out.append(&"flask") # always visible: count must stay readable
 	if _interact_available:
 		out.append(&"interact")
 	return out
@@ -205,6 +224,18 @@ func set_interact_available(available: bool, label: String = "USE") -> void:
 	if not available:
 		_release_action(&"interact", true)
 	queue_redraw()
+
+
+## D1 flask charge count (pips under the FLASK label). Clamped;
+## 0 charges is shown by empty pips + main's locked action state.
+func set_flask_charges(charges: int, max_charges: int) -> void:
+	_flask_max = maxi(1, max_charges)
+	_flask_charges = clampi(charges, 0, _flask_max)
+	queue_redraw()
+
+
+func flask_charges() -> Vector2i:
+	return Vector2i(_flask_charges, _flask_max)
 
 
 ## locked: press emits denied() only. cooldown: 0 just used, 1 ready.
@@ -404,7 +435,7 @@ var _w_idx := PackedInt32Array()
 
 func _alpha_for(action: StringName) -> float:
 	if _context == &"town" and action not in [&"attack", &"dash",
-			&"interact", &"form_switch"]:
+			&"interact", &"form_switch", &"flask"]:
 		return 0.35
 	return 0.95 if _pressed.has(action) else 0.68
 
@@ -564,7 +595,8 @@ func _glyph_label(ts: TextServer, font_rid: RID, text: String,
 func _static_signature() -> String:
 	return str([size, _per_dp(), left_handed, _context,
 		_interact_available, _interact_label, _pressed.keys(),
-		_states, get_theme_default_font().get_instance_id()])
+		_states, _flask_charges, _flask_max,
+		get_theme_default_font().get_instance_id()])
 
 
 ## Rebuild cached button geometry + labels (never the joystick).
@@ -590,7 +622,7 @@ func _build_static() -> void:
 		var state: Dictionary = _states.get(action, {})
 		var locked := bool(state.get("locked", false))
 		var cooldown := float(state.get("cooldown", 1.0))
-		_disc(pos, radius, Color(0.04, 0.06, 0.14, alpha))
+		_disc(pos, radius, Color(UiKit.SCRIM, alpha))
 		_ring(pos, radius, 3.0, Color(colour, alpha))
 		if cooldown < 1.0: ## radial sweep remaining
 			_ring(pos, radius - 4.0, 4.0, Color(1, 1, 1, 0.75),
@@ -605,6 +637,21 @@ func _build_static() -> void:
 		var label_colour := Color(0.55, 0.58, 0.66, alpha) \
 			if locked else Color(1, 1, 1, alpha)
 		var baseline := pos + Vector2(0.0, font_size * 0.36)
+		if action == &"flask":
+			# Label rides up; charge pips (lit = held) sit under it
+			# inside the same static geometry batch (no extra draw).
+			baseline.y -= radius * 0.34
+			var pip_r := maxf(radius * 0.11, 2.0)
+			var pip_gap := pip_r * 2.8
+			var pip_x := pos.x - pip_gap * float(_flask_max - 1) * 0.5
+			for i in _flask_max:
+				var pip_pos := Vector2(pip_x + pip_gap * float(i),
+						pos.y + radius * 0.42)
+				if i < _flask_charges:
+					_disc(pip_pos, pip_r, Color(colour, alpha), 12)
+				else:
+					_ring(pip_pos, pip_r, 1.5,
+							Color(0.55, 0.58, 0.66, alpha), 12)
 		if ts == null or not font_rid.is_valid() \
 				or not _glyph_label(ts, font_rid, label, baseline,
 					font_size, label_colour):
@@ -640,12 +687,13 @@ func _joystick_batch() -> void:
 	_w_reset()
 	var jr := JOYSTICK_TRAVEL_DP * _per_dp()
 	var active := _joystick_touch != -1
+	var fade := joystick_opacity # stick-only, see property doc
 	_disc(_joystick_centre, jr,
-		Color(0.05, 0.04, 0.1, 0.35 if active else 0.16))
+		Color(0.05, 0.04, 0.1, (0.35 if active else 0.16) * fade))
 	_ring(_joystick_centre, jr, 2.0,
-		Color(1, 1, 1, 0.4 if active else 0.22))
+		Color(1, 1, 1, (0.4 if active else 0.22) * fade))
 	_disc(_joystick_knob, jr * 0.45,
-		Color(0.85, 0.8, 1.0, 0.5 if active else 0.28))
+		Color(0.85, 0.8, 1.0, (0.5 if active else 0.28) * fade))
 
 
 func _draw() -> void:

@@ -5,7 +5,7 @@ extends CanvasLayer
 ## must not be mixed in, per data/portraits.json), HP bar (+ damage
 ## ghost), cooldown bars (ATK / DASH / Dawnbrand), crystal form,
 ## objective, centre message, volume panel, debug overlay.
-## Surfaces are navy/gold UI-kit textures via UiKit (candidate kit,
+## Surfaces are ink/gold UI-kit textures via UiKit (D14; candidate kit,
 ## independent QC pending); no plain flat plate remains.
 ## Built from Controls in code so the scene file stays tiny.
 ##
@@ -37,6 +37,11 @@ extends CanvasLayer
 ## AudioManager they fall back to the matching AudioServer bus, squared
 ## for perceptual mapping (ui-systems-specs). AudioWiring joins the audio_manager group;
 ## AudioServer fallback remains for standalone HUD.
+## Volume panel persists to user://settings.cfg, section
+## "settings", keys volume_<bus> -- the SAME keys PauseSettingsPanel
+## owns, so both panels read/write one truth and neither clobbers
+## the other (load-modify-save). Persisted value wins at build;
+## every set_volume (slider or integrator) writes through.
 
 signal volume_changed(bus: StringName, linear: float)
 signal journal_toggled(open: bool) ## Main locks input while open.
@@ -53,6 +58,7 @@ const COOLDOWN_ROWS: Array = [
 ]
 const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"SFX",
 	&"UI", &"Ambience"] ## 14 §5.2: every named bus gets a slider
+const SETTINGS_PATH := "user://settings.cfg"
 ## Candidate portrait wired by integrator 2026-12-27 (was null after the
 ## art reset, leaving an empty black box in Main). Candidate, not final:
 ## independent QC owed. Single asset; HP state is frame tint + label.
@@ -93,6 +99,7 @@ var _journal_panel: PanelContainer
 var _journal_label: Label
 var _journal_provider: Callable ## () -> Dictionary (JournalCodex.entries)
 var journal_open := false
+var settings_path := SETTINGS_PATH ## overridable for tests
 var _volume_panel: PanelContainer
 var _volume_sliders: Dictionary = {} ## bus -> HSlider
 var _volume_values: Dictionary = {} ## bus -> linear 0..1 (UI value)
@@ -569,6 +576,11 @@ func _build_volume_ui() -> void:
 			func(value: float) -> void: set_volume(bus, value))
 		row.add_child(slider)
 		_volume_sliders[bus] = slider
+	# Persisted values must reach the bus/manager, not only the
+	# slider (standalone HUD has no pause panel applying them).
+	for bus: StringName in VOLUME_BUSES:
+		if _persisted_volume(bus) >= 0.0:
+			set_volume(bus, float(_volume_values[bus]))
 
 
 func toggle_volume_panel() -> void:
@@ -585,6 +597,7 @@ func volume(bus: StringName) -> float:
 func set_volume(bus: StringName, linear: float) -> void:
 	var value := clampf(linear, 0.0, 1.0)
 	_volume_values[bus] = value
+	_persist_volume(bus, value)
 	if _volume_sliders.has(bus):
 		(_volume_sliders[bus] as HSlider).set_value_no_signal(value)
 	var manager := _audio_manager()
@@ -616,6 +629,9 @@ func set_volume(bus: StringName, linear: float) -> void:
 
 
 func _initial_volume(bus: StringName) -> float:
+	var persisted := _persisted_volume(bus)
+	if persisted >= 0.0:
+		return persisted
 	var manager := _audio_manager()
 	if manager != null and manager.has_method("get_volume"):
 		return clampf(float(manager.call("get_volume", bus)), 0.0, 1.0)
@@ -626,6 +642,30 @@ func _initial_volume(bus: StringName) -> float:
 	var relative_db := AudioServer.get_bus_volume_db(index) \
 		- float(AudioWiring.BUS_GAIN_DB.get(String(bus), 0.0))
 	return clampf(sqrt(db_to_linear(relative_db)), 0.0, 1.0)
+
+
+static func volume_setting_key(bus: StringName) -> String:
+	return "volume_" + String(bus).to_lower()
+
+
+## Persisted linear volume, or -1 when settings.cfg has no key.
+func _persisted_volume(bus: StringName) -> float:
+	var config := ConfigFile.new()
+	if config.load(settings_path) != OK:
+		return -1.0
+	var key := volume_setting_key(bus)
+	if not config.has_section_key("settings", key):
+		return -1.0
+	return clampf(float(config.get_value("settings", key, 1.0)),
+		0.0, 1.0)
+
+
+## Load-modify-save: other settings keys (pause panel) survive.
+func _persist_volume(bus: StringName, value: float) -> void:
+	var config := ConfigFile.new()
+	config.load(settings_path) # missing file: fresh config is fine
+	config.set_value("settings", volume_setting_key(bus), value)
+	config.save(settings_path)
 
 
 func _audio_manager() -> Node:

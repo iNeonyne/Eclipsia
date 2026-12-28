@@ -1,0 +1,25 @@
+inventory: 119 topics, 16 roles, 27 tool files
+finder routes: 132; missing targets: 0
+tickets: 4 Ready (schema-enforced), 22 legacy prep (historical/not Ready)
+FAIL [navy-blue] x33
+  - workflows/BOUNDARIES.md:3: navy/blue as colour: > Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibilit
+  - workflows/roles/05-character-art.md:121: navy/blue as colour: blue chest core present (blue/navy allowed elsewhere, PB-D4)
+  - workflows/roles/05-character-art.md:150: navy/blue as colour: | Identity | Locked traits present in every direction | Hood up, missing blue chest core, uncovered/mechanical-shell han
+  - workflows/roles/09-ui-ux.md:596: navy/blue as colour: units, black cloak, purple scarf/lining only, small glowing blue chest core, L).
+  - workflows/02-blender-character.md:94: navy/blue as colour: 1. **Body/outfit** — light-armour fighting outfit (less arm armour) with small glowing blue chest core, boots
+  - workflows/02-blender-character.md:181: navy/blue as colour: - [ ] Black cloth gloves with gold trim + small glowing blue chest core visible; damage robotics layer present and swapp
+  - workflows/03-prop-modeling.md:801: navy/blue as colour: | G03-5 Colour law | Sampled captures: blue/navy allowed (PB-D4), heraldry = #14101C+red cross only (chosen heraldry), ≤
+  - workflows/04-pixel-textures-3d.md:522: navy/blue as colour: scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: blue/navy allowed (PB-D4), 0 off-palette > tole
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:58: navy/blue as colour: danger/eyes/gems; blue = Elyra's glowing chest core. **Blue/navy
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:272: navy/blue as colour: long hair); small glowing blue chest core present; red eyes (both, correct spacing/height — Track A detail
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:275: navy/blue as colour: fighting outfit masses (less arm armour); purple **only** scarf/lining; blue allowed, chest core glows blue;
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:351: navy/blue as colour: crystal, blue chest-core glow; 3–5-step hue-shifted ramps, shadows toward violet (blue/navy allowed, PB-D4),
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:371: navy/blue as colour: blue/navy mass is allowed on any tier (PB-D4; Elyra's core glows
+  - workflows/120-ai-2d-sprite-cleanup-consistency.md:372: navy/blue as colour: blue — §9 M15). Masks come from
+  - workflows/121-hd2d-sprite-cast-contract.md:115: navy/blue as colour: | DMG2 Exposed | ≤40% | **Overlay parts only**: left glove/forearm covering tears open (pale steel + gold joints + thin 
+  … and 18 more
+FAIL [negative] x2
+  - 'navy UI palette' does not print colour-violation fence
+  - 'blue outfit' does not print colour-violation fence
+FAIL: 35 error(s) in 2 check(s)
+exit=1
