@@ -160,7 +160,7 @@ before building, per `40` §0 current-state check:
   talk/bark set ids (`13` owns copy), animation set id, speed class,
   essential flag (unkillable/absent-proof, `42` §9.1).
 - `ScheduleEntry` (Resource): priority, conditions (phase, quest flag,
-  weather, town state), POI id or POI group, activity id, duration
+  weather, town_situation), POI id or POI group, activity id, duration
   range, facing/anchor. A schedule is an ordered array of entries —
   the §2.2 stack, flattened into data.
 - `PoiPoint` (Node3D marker in level, `06` owns placement): id,
@@ -229,7 +229,8 @@ whose conditions all pass wins `[Sourced pattern §19]`:
    exists. An NPC with no winning entry is a data bug (§4 validation).
 
 Conditions are a closed vocabulary `[Proposal]`: `phase ==`,
-`quest_flag`, `town_state`, `weather ==`, `companion_present`,
+`quest_flag`, `town_situation` (§11; not 79's restoration
+`town_state`), `weather ==`, `companion_present`,
 `talked_today`. New condition types need director support + a test;
 no arbitrary expressions in data.
 
@@ -332,7 +333,7 @@ Chime-in prompts only via `42` target system, never a second prompt.
   no cheering, no wandering through telegraphs. They are never
   combat targets in Chapter 1 `[Proposal]`; enemy perception ignores
   them (`17` owns enemy senses — confirm the ignore list there).
-- Alarm is a town_state (§11), not per-NPC panic simulation: one
+- Alarm is a town_situation (§11), not per-NPC panic simulation: one
   broadcast, staggered departures, doors close. All-clear returns
   people via resolver, with "aftermath" bark variants.
 ## 8. Crowd density, logic LOD, movement without fighting the player
@@ -556,10 +557,14 @@ Rules:
 
 ## 11. Quest-state reactivity
 
-Town state is a small authored enum per settlement `[Proposal]`:
-e.g. Briarford `normal / threatened / festival / aftermath /
-corruption_pressed` (`06` §7.3 already requires festival/threatened/
-after variants toggling without breaking nav/routines). Each state
+Town **situation** is a small authored enum per settlement
+`[Proposal]`: e.g. Briarford `normal / threatened / festival /
+aftermath / corruption_pressed` (`06` §7.3 already requires
+festival/threatened/after variants toggling without breaking
+nav/routines). Named `town_situation` to avoid colliding with
+79's `town_state` (completed restoration projects + derived
+tier) — routines may read both, they are different variables.
+Each situation
 swaps schedule variants, POI availability, bark sets, and paired
 chats through the §5.2 resolver — no per-NPC quest scripting.
 
@@ -574,7 +579,7 @@ chats through the §5.2 resolver — no per-NPC quest scripting.
 - **Reactivity is visible within one screen of the quest giver:**
   aftermath barks, changed stall stock props, shrine offerings,
   repaired fence. Big world change, small local proof.
-- Flags commit at authored nodes (`42` §11); town state derives from
+- Flags commit at authored nodes (`42` §11); town_situation derives from
   committed flags on load/stream-in, never from runtime-only memory.
 
 ## 12. Sprite animation reuse (HD-2D)
@@ -634,8 +639,8 @@ Extends `42` §11 matrix; every rule here is a test in §16.
 |---|---|
 | Quest NPC on routine far from quest POI | Override entry wins; if stage needs her *now*, she walks (visible) or is placed off-screen — marker/prompt never points at empty air |
 | Elyra talks mid-walk / mid-paired-chat | NPC stops, faces Elyra, dialogue runs (`42`); partner/chat ends cleanly; routine resumes after |
-| Elyra leaves / dies → sanctuary / fast-travels mid-routine or mid-escort | State re-derives from committed flags on arrival; escort NPC waits at authored hold POI or returns home per quest doc — never stranded mid-lane forever |
-| Save/reload/app-kill at any phase | Phase + town state + package ids reload; NPCs placed per resolver; no duplicate/missing named NPCs; Nia at comfort offset |
+| Elyra leaves / dies → sanctuary mid-routine or mid-escort (fast-travel leg DEFERRED Ch2 — 1 Ch1 sanctuary, 95/46) | State re-derives from committed flags on arrival; escort NPC waits at authored hold POI or returns home per quest doc — never stranded mid-lane forever |
+| Save/reload/app-kill at any phase | Phase + town_situation + package ids reload; NPCs placed per resolver; no duplicate/missing named NPCs; Nia at comfort offset |
 | Phase changes during dialogue | Dialogue finishes on old lines; resolver applies after talk ends; nobody walks off mid-sentence |
 | Alarm/combat during paired chat/vignette | Chat aborts, participants shelter (§7.4); vignette re-arms after all-clear if not retired |
 | Nia blocked by door/gate/one-way drop | Breadcrumb trail → warp rules (§9.4); quest expecting Nia never waits on pathing |
@@ -679,8 +684,8 @@ look/legibility art verdicts are the user's (no art-QC gate, PB-D14).
 | G6 | Alarm/shelter | Combat near plaza: townsfolk clear arena, return after; no NPC in telegraphs |
 | G7 | Nia follow | Tight-lane/door/stair/ford loop: no doorway standoff, no dash block, warps only off-screen/masked (log attached) |
 | G8 | Nia absence | Story-absent configuration: no dangling barks/UI/markers (DEFERRED leg: post-Ch3 configuration) |
-| G9 | Quest reactivity | Before/during/after per main quest: overrides enter/exit, lines retire, town state correct after reload |
-| G10 | Soft-lock matrix | §14 rows exercised in harness/manual script, incl. death/fast-travel/app-kill |
+| G9 | Quest reactivity | Before/during/after per main quest: overrides enter/exit, lines retire, town_situation correct after reload |
+| G10 | Soft-lock matrix | §14 rows exercised in harness/manual script, incl. death/app-kill (fast-travel leg DEFERRED Ch2) |
 | G11 | Perf | Device capture plaza-peak: §13 slice met, p95/worst frame reported, density-0 A/B delta |
 | G12 | Stuck/stall audit | Soak run (≥10 min town idle + phase cycles): zero on-screen wedged/vibrating NPCs; stall log reviewed |
 

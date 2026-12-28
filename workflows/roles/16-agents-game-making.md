@@ -2,6 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: agent orchestration method (RACI/capacity truth: role 14); coverage 66, 68, 70, 74, 84, 104, 112, 114–121 (agent pipeline incl. sprite cleanup/contract routing). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 How to run a multi-agent studio that actually ships a game — and how it
 fails when it doesn't. Written for the Eclipsia agent studio: solo

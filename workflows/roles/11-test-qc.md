@@ -2,6 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),

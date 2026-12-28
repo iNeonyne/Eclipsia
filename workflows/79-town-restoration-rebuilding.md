@@ -1,10 +1,10 @@
 # 79 — Town Restoration & Rebuilding Progression
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/ routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20/66…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20 save/streaming, 66 flags. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**79 resolution:** Restoration materials exist Ch1 sanctuary-only economy (71/78); town dressing white/red-cross heraldry, no former banner colour.
+**79 resolution:** Restoration materials exist Ch1, used at the sanctuary workbench/hearths only (71 §8/78); town heraldry is the chosen #14101C + red cross (PB-D4 — blue/navy allowed elsewhere, not a ban).
 
 ## 0. Verdict
 
@@ -54,12 +54,13 @@ time-skip at rest, 78/72) → **celebrate** (table scene, barks).
 ## 3. Town state model
 
 - One `town_state` per settlement = set of completed project ids +
-  derived tier (e.g. Briarford 0–3) computed, never hand-set (66
+  derived tier (Briarford 1–3, tier 1 = starting town; §10)
+  computed, never hand-set (66
   one-writer law). Tier gates: ambient population density (47),
   vendor stock depth (82), festival/table scenes, map icon state (46).
 - Before/after is **variant swapping**, not destruction sim: kit
   pieces have broken/repaired variants (69), collision/nav rebuilt
-  per state and validated both ways (06/60). Streaming chunk carries
+  per state and validated both ways (06/60). Streaming cell (64 m, PB-D8) carries
   state variants; only the active variant loads (20).
 - Save: project ids in save (20); old saves migrate with projects
   defaulting broken; a done project never un-dones (except authored
@@ -72,8 +73,9 @@ time-skip at rest, 78/72) → **celebrate** (table scene, barks).
 
 - Costs are sinks with a face: coins to named carpenter, timber from
   orchard quest, stone from quarry POI — never abstract "wood x50"
-  grind (19 anti-grind, 71 no-materials stance: project materials
-  are quest/key items, not a crafting inventory).
+  grind (19 anti-grind; 71 §8: materials exist Ch1 for
+  cooking/restoration, sanctuary workbench/hearth use only —
+  named project materials, never a field crafting inventory).
 - Total optional restoration cost per chapter is budgeted against
   chapter coin income (19/48) so a normal player can afford most
   projects without farming; completionists are not taxed.

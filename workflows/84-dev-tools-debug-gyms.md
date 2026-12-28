@@ -26,7 +26,7 @@ zoo, no paid addons without approval, no network debug services
   default; live inspector + cheat menu + time control in one panel.]
 - Panel sections (tabs, phone-readable):
   **State** (flags/quest/stage viewer, set flag with audit log) ·
-  **Teleport** (sanctuary/POI/chunk list, 46/20) ·
+  **Teleport** (sanctuary/POI/cell list, 46/20) ·
   **Spawn** (enemy/NPC/item by id, 61/71) ·
   **Combat** (god mode, dev-only shard refill — 12-shard lock unchanged in saves, kill target, status apply
   76, poise viewer, targeting score log 77) ·
@@ -44,11 +44,11 @@ zoo, no paid addons without approval, no network debug services
 
 | Gym | Proves | Owner gate |
 |---|---|---|
-| Metrics gym | jump/dash/stair/door dimensions | 06 MAP, 60 |
+| Metrics gym | step/vault/dash/stair/door dimensions (85 verb set — no jump verb) | 06 MAP, 60 |
 | Combat arena | rotations, telegraphs, status/poise, targeting | 07/76/77 |
 | Lineup street | asset scale/style/day-night contact sheet | 41/58 |
 | Dialogue stage | staging tiers, skip≡watched | 55 |
-| Streaming run | chunk traversal, hysteresis, load hitches | 20 |
+| Streaming run | cell (64 m, PB-D8) traversal, hysteresis, load hitches | 20 |
 | UI bench | HUD states, shop, pause stack, settings | 16/82/83 |
 | Save torture | migration goldens, corrupt slots | 20/83 |
 
@@ -72,7 +72,8 @@ it — gyms are tests, not museums.
 
 ## 4. Tester builds
 
-- Internal tester build = debug layer locked but present via
+- Internal tester build (a separate flavour, never the public/
+  release build) = debug layer locked but present via
   tester code [Proposal], crash log export, bug-report button that
   bundles version/save/log/screenshot (27 QA / 83 diagnostics; topic 36 cut).
 - Public/release build = debug layer absent; release gate greps
@@ -104,7 +105,10 @@ Owner: 84 maker; checker ≠ maker (independent code QC for code/proof; art look
 - DV3 all 7 gyms in §2 exist, deterministic (fixed seed), headless PASS/FAIL + artefact path.
 - DV4 command registry help/unknown/loud-fail; CLI reproduction.
 - DV5 tester build bug bundle end-to-end; release grep clean.
-- DV6 addon spike verdict recorded (adopt/reject + licence).
+- DV6 addon decision recorded: spike verdict (adopt/reject +
+  licence + Blazium-version check) if an addon is adopted;
+  building in-house without adopting satisfies DV6 — the spike
+  is a precondition for adoption, not a gate on the in-house route.
 
 ## 8. Sources
 

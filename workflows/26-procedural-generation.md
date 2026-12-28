@@ -22,8 +22,10 @@ strong recommendation).**
 - PCG fills coverage; authors own meaning. "Generate the forest, hand-place
   the cabin" (S). Every system gets an explicit authored/generated boundary
   before code is written (S).
-- Deterministic always: same inputs → byte-identical placement data, on
-  every machine, regardless of visit/load order (S). Determinism buys
+- Deterministic always: same inputs → identical placement IDs and
+  quantised transforms (hash over quantised data, §3.1.6 — raw
+  floats are not promised byte-identical across machines),
+  regardless of visit/load order (S). Determinism buys
   reproducible bugs, golden tests, tiny saves (seed + deltas) and streaming
   unload/reload with no state loss.
 - No generator ships without a validator. Generation without constraints
@@ -91,6 +93,9 @@ defaults.
 ---
 
 ## 3. Seed architecture (determinism contract)
+
+Terminology: "chunk" in this file = the 64 m streaming **cell**
+(PB-D8, owner 20) unless a smaller scatter grid is named.
 
 ### 3.1 Principles (S)
 
@@ -411,7 +416,7 @@ No weapons/armour/stat gear drops — forms/crystals are progression (L).
 
 | Source | Roll type | Anti-frustration / anti-farm |
 |---|---|---|
-| Chest / hidden cache (one-time) | Authored class; amount in band from anchor seed | Stable across reload; delta = opened; never reroll by save-scumming (seed fixed per save+anchor) |
+| Chest / hidden cache (one-time) | Authored class; amount in band from anchor seed | Stable across reload and saves; delta = opened; never reroll by save-scumming (seed fixed per anchor, §3.2) |
 | Elite/boss first kill | Authored essence amount (19 shares) | One-time; respawn rite diminished catch-up only |
 | Field enemy drop | Weighted table (consumable/coin/material) | Shuffle bag per region for material variety; pity for rare material; diminished after sub-area clear |
 | Gatherable node | Authored yield class, small variation | Respawn timer/rite; spacing prevents farm loop; flavour, never required (19) |
@@ -561,7 +566,7 @@ tools/pcg/ (editor/headless, @tool where useful)
   pcg_scatter.gd             # candidate gen + rules + occupied buffer
   pcg_terrain_masks.gd       # slope/moisture/splat/corruption masks
   pcg_poi_solver.gd          # generate-and-test placement
-  pcg_validate.gd            # V1–V12 headless validators + report
+  pcg_validate.gd            # V1–V14 headless validators + report
   pcg_bake.gd                # bake cells -> manifest + MultiMesh data
 runtime/
   encounter_director_lite.gd # respawn/ambient pacing only
@@ -591,7 +596,6 @@ runtime/
 > Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### Phases (P — planner tickets, makers never self-QC code/proof)
-> Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Phase | Deliverable | Gate |
 |---|---|---|
@@ -600,7 +604,7 @@ runtime/
 | P2 Terrain masks | Macro heightmap West, detail noise, splat/corruption masks, road carve to Millow/Veywatch, V3/V4 | G2: route walk timed, no-marker navigation, pad/grade PASS |
 | P3 POI + encounters | Template atoms (≥6 types), solver placement West, anchors+budget composition, V6/V9 | G3: cadence + readability PASS; composition sim vs caps |
 | P4 Loot/economy | Tables, bag/pity, chest/node deltas, V8/V12 | G4: 10k-roll sim + chapter budget sheet PASS (19) |
-| P5 Streaming proof | Bake→stream→unload→reload identical, fast travel pair, device worst view, V11/V14 | G5: device PASS/NOT RUN honest (08/20) |
+| P5 Streaming proof | Bake→stream→unload→reload identical, death/interior transition reload, device worst view, V11/V14 (fast-travel pair leg DEFERRED Ch2 — 1 Ch1 sanctuary, 95/46) | G5: device PASS/NOT RUN honest (08/20) |
 | P6 Region rollout (DEFERRED — post-Ch1 regions) | One ecotope+kit per remaining region, transition corridors, repetition audit V9 | G6 per region: identity nameable in playtest (21), no recolour region |
 | P7 Director-lite (optional, DEFERRED — only if a ticket adopts it) | Respawn pacing only, A/B in playtest | G7: keep only if pacing measurably better; else cut |
 
@@ -608,7 +612,6 @@ Chapter 1 first (L): P1–P5 on West/Briarford before other regions'
 production. PCG must not become a reason to build later chapters early.
 
 ### QC checklist (per bake / per region)
-> Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - [ ] Boundary respected: nothing generated that table §1.1 forbids
 - [ ] Seeds/streams/salts/version/param_hash recorded; golden hash updated intentionally or unchanged
@@ -616,7 +619,7 @@ production. PCG must not become a reason to build later chapters early.
 - [ ] V3 connectivity: sanctuary/town/quest/POI routes pathfind
 - [ ] V4 slope/grade/pad PASS; combat ground readable
 - [ ] V5 keep-clear/footprint/spacing/grounding zero violations
-- [ ] V6 encounter caps (≤6 alive, ≤3 telegraphs), spawn legality
+- [ ] V6 encounter caps (≤6 alive, ≤3 telegraphs L ceiling; staged pool 1 Ch1/2/3 late), spawn legality
 - [ ] V7 density/cadence/cell budgets within manifest
 - [ ] V8 economy sim within 19 chapter gates
 - [ ] V9 repetition audit: variant shares, template spacing, composition repeats

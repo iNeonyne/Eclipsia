@@ -2,6 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: playbook gaps, overlap audit, index hygiene; coverage 61–121 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120, 121). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 **HD-2D** (2D cast PB-D1, isometric 3D town), **mobile-only Android, no desktop**,

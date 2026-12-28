@@ -2,13 +2,13 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = role 01; unblock = body evidence (§10).
 
 Workflow reference for the agent who runs delivery. Research synthesis of
 big-studio production practice, scaled to Eclipsia: story-driven
-dark-fantasy action RPG, 3D isometric per the current workflow-library
-brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
-isometric 3D town, mobile-only Android, Neonyne as director,
-execution by parallel AI agents.
+dark-fantasy action RPG, HD-2D detailed 2D cast in an isometric 3D
+town (PB-D1), Blazium 0.9.149 + GDScript, mobile-only Android,
+Neonyne as director, execution by parallel AI agents.
 
 **Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer per BOUNDARIES. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
 
@@ -259,9 +259,11 @@ planning or research is not a go-ahead to resume building.
 
 ## 6. Milestone ladder (shared vocabulary)
 
-Definitions vary by studio; these are Eclipsia's working definitions,
-aligned to the P0–P6 draft. Write criteria down; do not move them
-mid-phase.
+Definitions vary by studio; these are Eclipsia's working definitions.
+The P0–P6 draft that first used them is HISTORICAL — the live
+mapping onto Gate 1A / Chapter 1 lives in the studio roadmap
+(`../../studio/03-ROADMAP-P0-P1.md`), never in this file or the
+draft. Write criteria down; do not move them mid-phase.
 
 | Milestone | Question | Exit evidence (summary) |
 |---|---|---|
@@ -457,7 +459,7 @@ false readiness and is prohibited.
   → vertical slice unit costs → Ch1 scope lock → alpha → beta →
   device proof. Biggest unknowns: sprite-cast repeatability, camera
   readability on phone, Android perf/thermal at final density, reuse
-  fraction of 2D-era code/dialogue/audio/UI.
+  fraction of prior-slice code/dialogue/audio/UI.
 - **Platforms**: Android mobile-only (no desktop) from one build. POCO X6 Pro is the
   current test device, not the minimum spec. 60 FPS design target / 120 gated opt-in
   (BOUNDARIES); device proof NOT RUN until run on device.
@@ -492,7 +494,8 @@ false readiness and is prohibited.
 
 Studio practice synthesis; definitions vary by studio, so Eclipsia's
 written criteria govern. Lower-authority items (skills/blogs) are labelled
-and used for checklists, not facts.
+and used for checklists, not facts. Accessed dates were not
+recorded — re-verify before quoting.
 
 - Game production phases/milestones, producer role:
   https://neuralprojectinstitute.com/project-management/industries/game-development-project-management/

@@ -4,7 +4,7 @@
 > Owner: 17 — enemy AI, perception, attack tokens. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-> Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow.
+> Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow; 15. Checklists; 16. Pitfalls; 17. Chapter 1 / Briarford application; 18. Sources.
 
 ## 1. Purpose and hard bounds
 
@@ -565,13 +565,13 @@ variants change the question, not only HP.
 | Archetype | Question it asks | Behaviour signature | Token / pacing | Counterplay to protect |
 |---|---|---|---|---|
 | **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, Dawnbrand arc (Scythe arcs from Ch4), stagger interrupts |
-| **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens; long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
+| **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens only when pool ≥2 (Ch1: holds the single token, §8.1); long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
 | **Ranged / caster** | "Will you move and switch targets?" | Holds firing band (T: 7–11 m), strafes, repositions when Elyra closes or LOS breaks; projectile/area telegraphs with travel time | Ranged sub-pool; longer per-attack cooldown | Close distance, break LOS, dash the projectile line; must not fire from occlusion or off-screen without audio + edge cue |
-| **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage; long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
+| **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage (2 only when pool ≥2; Ch1 pool 1); long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
 | **Support / buffer** | "Will you prioritise me?" | Stays behind allies, heals/buffs/shields with visible channel telegraph on the *ally*; flees when cornered | Support actions consume a token too (a heal is a threat); capped concurrent buffs | Target-switch, interrupt the channel; buff must be visible and removable, never invisible stat inflation |
 | **Exploder / volatile** | "Will you keep your distance?" | Approaches, arms with growing marker + rising sound, detonates; death may arm a smaller blast if telegraphed | 1 token from arming start (the telegraph *is* the attack) | Dash away, kill at range, knock it into its allies; blast marker = exact radius, always |
 | **Stalker / flanker** (later chapters) | "Are you watching your back?" | Prefers slots outside Elyra's facing, attacks from flank after a longer, louder telegraph | 1 token; grant priority penalty when off-camera (director compensates, §8.1) | Audio cue + marker must compensate for off-facing origin; never silent backstab damage |
-| **Boss / mini-boss** | "Have you learned the combination?" | Phase pools at 66/33% (L), no-repeat attack selection, arena layers, summons inside caps (L) | May hold 2 tokens for signature attacks; summons share the pool | Phase 1 teaches, later phases combine (workflow 07 §2.8); debug phase-start required |
+| **Boss / mini-boss** | "Have you learned the combination?" | Phase pools at 66/33% (L), no-repeat attack selection, arena layers, summons inside caps (L) | May hold 2 tokens for signature attacks only when pool ≥2 (Ch1 pool = 1, §8.1); summons share the pool | Phase 1 teaches, later phases combine (workflow 07 §2.8); debug phase-start required |
 
 Composition guidance (T): 2–3 questions per encounter; teach each
 archetype alone first; escalate by combining known questions and
@@ -637,14 +637,16 @@ AttackData (Resource): id, windup_s (>=0.45 L, validated), active_s,
                        pose_anim, marker_scene, audio_cue, danger_tier
 EncounterData:         id, region_band, roster[(enemy, spawn, ingress_trigger)],
                        max_alive (<=6 L, validated), token_pools{melee,ranged,area}
-                       (sum <=3 L, validated), grant_spacing_s,
+                       (sum == staged pool 1 Ch1/2 standard/3 late, §8.1,
+                       validated — ≤3 alone would pass an illegal Ch1 pool of 3),
+                       grant_spacing_s,
                        pressure_phases[], safe_pocket, exit_lanes, reset_policy
 RegionBandData:        band_id, level_range[min,max], stat_mult_curve,
                        composition_table, variant_unlocks (§11)
 ```
 
 Validation on load (debug + CI): windup ≥ 0.45 (L); token pools sum
-≤ 3 (L); roster alive ≤ 6 (L); every attack has marker + pose + sound;
+== staged pool for the chapter (1 Ch1 / 2 / 3, §8.1); roster alive ≤ 6 (L); every attack has marker + pose + sound;
 every spawn/patrol point is on navmesh and connected (§13). A data
 file that violates a locked bound fails loudly at load, not quietly
 in a playtest.
@@ -695,9 +697,9 @@ and wandering early is risky but not a wall of invisible numbers.
 
 Harder = less recovery, tighter pacing, richer composition (S
 principle: shorten the punish window and add questions, keep wind-ups
-readable). Accessibility options (marker contrast/colour, shake,
-buffer leniency — workflow 07) are separate from difficulty and never
-gated behind it.
+readable). Accessibility options (marker contrast/shape emphasis — telegraph
+fill stays RED, PB-D5 — shake, buffer leniency — workflow 07) are
+separate from difficulty and never gated behind it.
 
 ### 11.3 Anti-frustration valves (authored, visible)
 
@@ -771,7 +773,8 @@ AI bugs are timing bugs; they need harnesses, not hope.
   | Dasher | Dashes on telegraph start (reaction-delayed variants: 0.25/0.4 s) | Telegraph fairness: escapable at human reaction + dash startup? |
   | Brawler | Soft-aim attacks nearest, dashes sometimes | Stagger lock, poise tuning, form usage, clear time |
   | Wanderer | Random walk with seed | Wedges, navmesh holes, band-edge falls, chain-aggro |
-- **Assertions every run:** alive ≤ 6 (L); live telegraphs ≤ 3 (L);
+- **Assertions every run:** alive ≤ 6 (L); live telegraphs ≤ staged
+  token pool (1 Ch1 / 2 / 3, §8.1 — not merely the ≤3 ceiling);
   every wind-up ≥ 0.45 s (L); impact spacing ≥ grant-spacing rule;
   token pool conservation (§8.3); no enemy wedged > 2 s; no attack
   started while attacker fully occluded without marker+sound; no
@@ -856,7 +859,7 @@ AI bugs are timing bugs; they need harnesses, not hope.
 
 ### 15.2 Per encounter
 
-- [ ] Alive ≤ 6, telegraphs ≤ 3, enforced by director + assertions (L)
+- [ ] Alive ≤ 6, telegraphs ≤ staged token pool (1 Ch1 / 2 / 3), enforced by director + assertions (L)
 - [ ] 2–3 archetype questions; ingress staged; pressure curve authored
 - [ ] Safe pocket + exit lanes clear of markers, props, south occluders
 - [ ] Slots spread, visible-hemisphere preferred; no shared lanes
@@ -921,6 +924,10 @@ AI bugs are timing bugs; they need harnesses, not hope.
   and barks must not turn townsfolk into a stealth system.
 
 ## 18. Sources
+
+Accessed dates were not recorded; Godot doc links below are
+4.0/4.3-era while the engine line is Blazium 0.9.149 (Godot 4.8
+line, 28) — verify API names against the pinned build (§3).
 
 - Using NavigationAgents — Godot Engine documentation:
   https://docs.godotengine.org/en/4.0/tutorials/navigation/navigation_using_navigationagents.html

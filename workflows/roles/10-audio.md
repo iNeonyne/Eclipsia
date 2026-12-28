@@ -2,6 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Gates: NOT RUN 2026-12-28; owner = role 10; unblock = body evidence (§9).
 
 **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
 town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
@@ -132,7 +133,9 @@ larger team these split, but the deliverables and gates stay the same.
    attack class).
 5. **Technical constraints:** target devices (POCO X6 Pro 5G current
    test target, L; 60 FPS design target (120 gated opt-in) ⇒ audio CPU
-   budget is small), APK size budget, free-tools-only rule (ffmpeg INSTALLED at `/usr/bin/ffmpeg` for capture/loudness; LMMS/Audacity NOT INSTALLED locally — tool status: BOUNDARIES), no paid APIs/
+   budget is small), APK size budget, free-tools-only rule (ffmpeg
+   INSTALLED for capture/loudness; LMMS/Audacity NOT INSTALLED —
+   tool status: BOUNDARIES, commands: tools/ffmpeg), no paid APIs/
    libraries without explicit go (L).
 6. **Benchmarks:** ≥3 reference games for substantial work (L) —
    listen specifically for adaptive structure, UI sound palette,
@@ -152,8 +155,7 @@ never compose final music for an undesigned space and hope.
 | # | Output | Format / where |
 |---|---|---|
 | 1 | Audio design doc / "audio bible" | Sonic identity (3 adjectives), music state table, SFX taxonomy, bus layout, loudness target, naming convention, budgets — settled *before* asset production (S) |
-| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; source project/preset files from the installed route (rfxgen/ffmpeg;
-LMMS/Audacity NOT INSTALLED) + exported WAV masters |
+| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; source project/preset files from whatever route is actually installed (rfxgen = SFX synth, ffmpeg = edit/loudness; LMMS/Audacity NOT INSTALLED — a DAW route is a 22-governed install ticket, not an assumption) + exported WAV masters |
 | 3 | SFX deliverables | WAV masters (48 kHz/24-bit archive, S), variation pools per event, provenance/licence note per non-original sound |
 | 4 | Ambience deliverables | Beds (looping, crossfade-safe) + spot emitters per zone, zone/trigger map handed back to Level |
 | 5 | Implementation | Bus layout in project, `Audio` autoload/singleton API (`play_sfx(id)`, `set_music_state(name)`, `set_volume(bus, linear)` pattern, S), event table mapping code events → sounds, parameters |
@@ -214,7 +216,9 @@ temp music in a build that leaves the studio.
   timing) + **body** (100–400 ms, material) + **tail** (300 ms–2 s,
   size/space) (S). Trim leading silence to zero — 25 ms of dead air
   makes actions feel sluggish (S).
-- Clean in Audacity, compose/sequence in LMMS [both NOT INSTALLED locally — install is a 22-governed ticket];
+- Clean/edit with installed ffmpeg; compose/sequence only on an
+  installed route [Audacity/LMMS NOT INSTALLED locally — adopting
+  either is a 22-governed install ticket first];
   masters archived as WAV; engine imports compressed (Ogg Vorbis
   starting point for music/ambience, short SFX kept light — §6.4).
 
@@ -228,8 +232,10 @@ temp music in a build that leaves the studio.
   changes; layer fades for intensity; stingers for one-off events (S).
 
 ### 5.7 Test / Capture
-- Busiest-moment test: max enemies (6, L) + telegraphs (3, L) +
-  ultimate + UI — are priority cues still audible? Does ducking pump?
+- Busiest-moment test: max enemies (6, L) + wind-ups at the staged
+  token pool (1 Ch1 / 2 standard / 3 late, 07/17) + Dawnbrand
+  (ultimate leg DEFERRED Ch8) + UI — are priority cues still
+  audible? Does ducking pump?
 - Quiet test: exploration loop 10+ minutes — fatigue, loop seam,
   ambience repetition.
 - Device test: phone speaker (mono-ish, no bass), cheap earbuds,
@@ -286,12 +292,11 @@ Master
 - Duck music (and ambience) under dialogue scenes and big impacts:
   dedicated duck bus or sidechain; amount/hold tuned so it breathes,
   never pumps (S). Text dialogue still ducks — reading needs quiet.
-- Voice limits + stealing per category, starting points (S/T):
-  footsteps max 6 steal-oldest; impacts max 8 steal-quietest; enemy
-  vocals max 3 reject-new; UI max 2 always-play; ambience beds max 4
-  crossfade ~500 ms. Priority when pool is full:
-  player damage > dialogue/barks > player actions > enemy actions >
-  world ambience > distant enemies (S).
+- Voice limits + stealing per category: numeric budget owner is
+  topic 14 §5.4 / 109 (total ≤24 incl. music+ambience, combat
+  sub-cap, footsteps = Elyra + nearest few) — this role applies
+  that table, never a second set of caps. Stealing priority
+  follows 14 (telegraph > Elyra hurt > hit-confirm > …).
 - Define voice/CPU/memory budgets *before* production (S); unmanaged
   voices cause hitches on low-end phones.
 
@@ -522,17 +527,19 @@ scale. No casino/gacha sparkle language.
 
 ### 11.5 Chapter 1 priority order (T, within L priorities)
 1. Bus layout + `Audio` API + event registry + settings sliders.
-2. Combat core: telegraphs, hits, hurt, dash, form-switch, skills,
-   ultimate (+self-damage), enemy death.
+2. Combat core: telegraphs, hits, hurt, dash, Dual Blades +
+   Dawnbrand (S1) only, enemy death. (Form-switch Ch2, Scythe
+   Ch4, ultimate Ch8 — DEFERRED, 49/70.)
 3. UI palette + dialogue ducking/blip policy.
 4. Briarford ambience + Explore/Combat/Sanctuary music states.
-5. Sanctuary attune/travel/respawn, quest/level/unlock stingers.
+5. Sanctuary attune/respawn, quest/level/unlock stingers.
+   (Fast-travel sound DEFERRED Ch2 — 1 Ch1 sanctuary, 95/46.)
 6. Region ambience variants, boss system, polish layers.
 Chapter readiness follows studio contract gates — audio internal
 pass ≠ chapter ready, listening verdict still required (L).
 
 ### 11.6 Tools & constraints (L)
-ffmpeg (capture/loudness) INSTALLED (`/usr/bin/ffmpeg`); LMMS (music) and Audacity (clean/edit) NOT INSTALLED locally — install those via 22 policy only (tool status: BOUNDARIES). Free assets/tools only, CC0 only
+ffmpeg (capture/loudness) INSTALLED; LMMS (music) and Audacity (clean/edit) NOT INSTALLED locally — install those via 22 policy only (tool status: BOUNDARIES). Free assets/tools only, CC0 only
 if it fits theme and is reworked, no paid APIs, no signup/spend
 without explicit Neonyne go. Headless CLI route for engine work;
 network editor services off without security review + go.

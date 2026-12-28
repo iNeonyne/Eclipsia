@@ -6,12 +6,12 @@
 
 Workflow reference for the agent(s) who design the game and shape its
 roadmap. Research synthesis of big-studio design practice, scaled to
-Eclipsia: story-driven dark-fantasy action RPG, 3D isometric per the
-current workflow-library brief, Blazium/Godot 0.9.149 + GDScript, Blender
-modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
-AI agents.
+Eclipsia: story-driven dark-fantasy action RPG, HD-2D detailed 2D cast
+in a 3D isometric town (PB-D1), Blazium 0.9.149 + GDScript, Blender
+for town/props only, Android mobile-only (no desktop), Neonyne as
+director, execution by parallel AI agents.
 
-**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise story detail within authorised scope (Ch1 dialogue authorised; later chapters ask), recording changes in canon/docs and reporting in the digest; canon/identity/publish/spend changes stay Neonyne-gated (§2.3).
 
 Related files: `01-coordinator-producer.md` (delivery partner),
 `../09-game-design-studio-process.md` (GDD/preproduction depth),
@@ -165,9 +165,10 @@ stale design docs are worse than none, because agents build from them.
 3. Name reference games and take/leave per game. Benchmark ≥3 for
    substantial work; study techniques, never reproduce identity.
 4. Write the concept question: the one thing the first prototype must
-   answer (candidate shape: "Does switching crystal-shard forms mid-fight
-   feel fast and readable in locked isometric view on a phone
-   touchscreen?").
+   answer (candidate shape, Ch1 kit only: "Does Dual Blades +
+   Dawnbrand combat — dash, telegraph read, shard assembly — feel
+   fast and readable in locked isometric view on a phone
+   touchscreen?" Form-switching is a Ch2 question, 49/70).
 5. Write non-goals explicitly. For Ch1: no regions 2–5 production, no
    Ch2–12 production, no multiplayer, no voice acting (text dialogue),
    no conventional gear/loot, no new forms beyond the three.
@@ -418,8 +419,8 @@ Owner:             Dependencies in/out:
   3 skills + ultimate per form, skills carry their element, form change
   is part of skill execution/combination; ultimate enhances form and
   self-damages Elyra, never below 1 HP; dash; soft auto-aim; input
-  buffer (PB-D8); telegraph floor 0.45 s; ≤6 enemies, ≤3 simultaneous
-  telegraphs; unlocks Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance,
+  buffer (PB-D8); telegraph/token caps per 07/17 (roles own RACI,
+  topics own numbers); unlocks Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance,
   Ch8 Eclipse Requiem. No conventional gear — levels + crystal
   progression. Death returns to last sanctuary (gameplay only, not lore).
 - **World/structure**: one compact connected continent, open world with
@@ -478,7 +479,8 @@ Owner:             Dependencies in/out:
 
 Studio practice synthesis; Eclipsia canon/master/roadmap govern on
 conflict. Heuristic numbers from blogs/skills are starting assumptions to
-replace with measured Eclipsia data.
+replace with measured Eclipsia data. Accessed dates were not
+recorded — re-verify before quoting.
 
 - GDD structure, pillars, core loop, living document:
   https://gamedesign.guide/practice/practice/game-design-document-template
@@ -520,8 +522,8 @@ craft, 67 portraits); this section owns RACI/handoffs only.
   plant/payoff ledger handoff to role 13.
 - **Decides (A):** scene/quest structure within canon; dialogue system
   requirements handed to gameplay (04) and UI (09). Canon/identity
-  changes stay Neonyne-gated; writers may revise canon/story within the
-  dark-fantasy vision, recorded in canon/docs + digest.
+  changes stay Neonyne-gated; writers may revise story detail within
+  authorised scope, recorded in canon/docs + digest.
 - **Handoffs:** → 13 continuity check before text locks; → 09 text
   surfaces (2D portraits, text-only dialogue, no voice acting);
   → 04/16 narrative-state flags and reachability proof (topic 66);

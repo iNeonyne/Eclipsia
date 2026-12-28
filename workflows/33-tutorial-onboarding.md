@@ -1,7 +1,7 @@
 # 33 — Tutorial & Onboarding Playbook (First 5 / 15 / 60 Minutes)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: tutorial/onboarding; accessibility in scope. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: tutorial/onboarding (accessibility owner role 09, topic 16 implements, PB-D11). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 ## 1. Purpose
@@ -143,9 +143,10 @@ Goal: sanctuary loop + Dawnbrand + a fight that needs two verbs together. (No fo
    then a short fight where it is visibly better than basic attacks but
    basics still work — favour, never hard-gate, in teaching. Form swap is
    Ch2 (Sword) and is not previewed as an owned verb.
-4. **Combine fight (~12–15 min).** 3–4 enemies **[P]**, max 2 simultaneous
-   telegraphs **[P]** (canon cap 3 **[L]** is a ceiling, not a teaching
-   target): dash out of a telegraph → Dawnbrand into the group → finish.
+4. **Combine fight (~12–15 min).** 3–4 enemies **[P]**, telegraphs
+   **sequential — Ch1 attack-token pool = 1** (07/17; the ≤3
+   simultaneous-telegraph cap is a late-game ceiling, never the
+   Ch1 pool): dash out of a telegraph → Dawnbrand into the group → finish.
    Death here respawns at the sanctuary with quest state intact and a
    short walk back — the death loop is taught by being survivable.
 
@@ -190,10 +191,12 @@ Each later unlock repeats the four beats at smaller scale. No new UI tour.
   after 3 successful moves **[P]**. Dead-zone and radius are tuned on
   device (device verdict = Neonyne gate); tutorial must not compensate
   for a bad stick with more prompts.
-- **Buttons appear when taught, then never move.** Attack/Dash/Skills/
-  Ultimate/Form/Interact keep permanent slots (layout per `29`); a slot
-  is dim/silhouette before its verb exists so muscle memory is never
-  retrained. Contextual dimming in town is fine; relocation is not.
+- **Buttons appear when taught, then never move.** Attack/Dash/
+  Dawnbrand/Interact keep permanent slots (layout per `29`) once
+  taught. Form/Ultimate slots do not exist in Ch1 (no dim/grey
+  locked buttons, §5); they appear at their unlock chapter and
+  are permanent from then on. Contextual dimming in town is
+  fine; relocation is not.
 - **Prompt placement:** attached to the button or the world object, never
   centre-screen, never over Elyra, never over a telegraph. Right-thumb
   prompts sit above-left of the cluster so the thumb does not cover them.
@@ -238,8 +241,9 @@ Each later unlock repeats the four beats at smaller scale. No new UI tour.
 - Pause menu → "How to play": one card per verb, picture + one sentence
   **[S6 pattern]**, plus "Replay training" — a small sanctuary courtyard
   with targets that re-runs any verb's safe-practice beat **[P]**.
-- Returning after a break: first sanctuary visit re-pulses Interact/
-  fast-travel once; first combat re-pulses Dash once. No full re-tutorial.
+- Returning after a break: first sanctuary visit re-pulses Interact
+  once (fast-travel re-pulse only after its Ch2 unlock, §6);
+  first combat re-pulses Dash once. No full re-tutorial.
 - Difficulty/assist choice (see `34`) is offered *after* first sanctuary
   or from pause, with descriptive non-mocking names — not as a pre-game
   exam before the player knows what combat feels like **[P]**.
@@ -309,7 +313,7 @@ is not ready to build.
 | Introduce | Dash button fades into permanent slot as charger winds up; floor telegraph 0.45 s+ **[L floor]**, first charger slower/wider **[P]** |
 | Prompt | Button pulse + "Dash!" (1 word), above-left of cluster |
 | Success | Elyra exits telegraph shape before active frames, by dash *or* walking (walking counts — lesson is "leave the shape", dash is the tool) |
-| Idle escalation | 8 s no success → ghost finger taps Dash; second charger repeats wider |
+| Idle escalation | Across attempts, not inside one 0.45 s telegraph: failed/no-dash first charger → ghost finger taps Dash on the second, wider charger; ~8 s idle before engaging → prompt pulses stronger |
 | Consequence beat | Third charger, normal speed/damage, same shape language |
 | Combine beat | Charger + 2 weak enemies: dash out, Skill 1 into group |
 | Failure handling | Hit = chip damage, knockback out of shape, no stun-lock; death impossible in this beat (damage floor) **[P]** |
@@ -430,7 +434,8 @@ is honest; a gate not run cannot be called passed in any digest.
   success/reward timing, numbered tutorial steps, how-to-play cards.
   https://www.tyrbo.ai/game-tutorial-design
 
-*Source quality note:* S4 is official Google guidance; S1–S3, S5–S6 are
+*Source quality note:* S2 is an unpinned HEAD link — treat as a
+summary, re-verify before quoting numbers from it. S4 is official Google guidance; S1–S3, S5–S6 are
 practitioner guides summarising named research/practice — their numbers
 are starting budgets **[S]**, and every Eclipsia application above is
 labelled **[P]** until cold playtests on device prove it.

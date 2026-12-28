@@ -18,7 +18,8 @@ stays Neonyne's, art has no independent QC gate [Canon].
   drill and record]: a pixel counts changed if any channel
   differs by >8/255; capture FAILs review if changed pixels
   >0.1% of frame outside region masks for animated elements
-  (water, shards, particles); deterministic recapture of an
+  (water, particles — never Elyra/shards/HUD, whose regression
+  is the point); deterministic recapture of an
   unchanged build must diff exactly 0. Failure = reviewable
   side-by-side, not auto-fail of taste.
 - Re-baseline only by non-maker checker with reason logged
@@ -40,7 +41,9 @@ re-baseline log · renderer tagging · failure-report format.
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
 VR1 deterministic recapture diff = 0 changed px on unchanged
-build; seeded 1-sprite change detected (>0.1% threshold §1) ·
+build; seeded change sized to exceed the §1 threshold (e.g.
+recolour/remove one sprite-sized region) detected — a change
+smaller than the threshold is by construction not this gate ·
 VR2 re-baseline only by non-maker checker with logged reason;
 renderer sets separate (`gl_compatibility` current) · VR3 Ch1 suite = the seven goldens above (grows toward 20–50
 only from escaped failures, §1 — 20–50 is not a Ch1 gate),

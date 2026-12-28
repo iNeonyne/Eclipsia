@@ -215,7 +215,7 @@ Reading a lore item opens its text card (42 §9.5 examine) and may unlock a code
 
 - `[Canon/19]` Crystal progression is a resource (essence), spent on forms/tree/attunements. Exploration shard clusters grant essence **directly to wallet** on pickup (42 magnet, toast `+N essence`); they are never inventory stacks the player must "use" to convert. Conversion steps are friction with no decision inside them.
 - **Materials EXIST Ch1:** small named ingredient/material set (cooking/restoration), gathered/bought, used only at the Second Bowl/sanctuary hearths or sanctuary workbench; no field crafting, no gear crafting, no gathering-node grind, caps prevent hoarding (78/79).
-- If a later chapter adopts materials, entry conditions: a named sink shipping in the same chapter, ≤3 types, caps, a person who wants them (Maren's plants are the obvious fiction), and 19 re-running source/sink. Until then, "material" in a ticket is a review flag.
+- Expanding materials beyond the Ch1 set, entry conditions: a named sink shipping in the same chapter, ≤3 types, caps, a person who wants them (Maren's plants are the obvious fiction), and 19 re-running source/sink. Beyond that set, "material" in a ticket is a review flag.
 - Enemy drops: coin, essence (elites/bosses, authored); draught refill only where 48 caps it per encounter (48 §5.6: no infinite sustain). No random loot tables with rarity; drops are authored per encounter family with bounded variance (48 §6.2 reward cadence).
 ---
 
