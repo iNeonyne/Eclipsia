@@ -1,5 +1,8 @@
 # Eclipsia Studio — Autonomous Studio
 
+> **Start here:** [Workflow Index](WORKFLOW-INDEX.md) · [Workflow Architecture](WORKFLOW-ARCHITECTURE.md) · [Skills/Playbooks/Tools](SKILLS-AND-PLAYBOOKS.md). These route into the existing charter, operating loop, ticket contract, gates, and specialist library; they do not replace them.
+
+
 > **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
 
 Built 2026-12-27 at Neonyne's direction: *"use what you learn to make a full
