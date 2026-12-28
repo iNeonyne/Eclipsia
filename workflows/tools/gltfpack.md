@@ -39,12 +39,12 @@ Godot 4 **refuses required extensions** gltfpack emits by default
 | Blender Draco export (adjacent) | `KHR_draco_mesh_compression` | Same refusal class |
 
 Also NOT for:
-- **Rigged characters/enemies as a join/merge step.** Merging/flattening
-  destroys skeleton structure, named sockets, collision-suffix nodes
-  (`-colonly` etc.), per-part fade splits (roof/wall occlusion),
-  animation targets. Characters: no join; if gltfpack touches one at
-  all, `-noq -kn -km`, preserve animation, import + anim test — and
-  prefer fixing in Blender instead.
+- **Rigged/animated props as a join/merge step** (cast/enemies are
+  2D sprites, PB-D1 — no rigged character GLB exists). Merging/
+  flattening destroys skeleton structure, named sockets, collision-
+  suffix nodes (`-colonly` etc.), per-part fade splits (roof/wall
+  occlusion), animation targets. Animated props: no join; prefer
+  fixing in Blender instead.
 - Shrinking the APK by bytes alone: file size ≠ FPS. 276 meshes cost
   more than tri count (well v2, playbook 41 §9.1). Optimise
   node/surface count first; Godot compresses meshes itself on import.
@@ -83,8 +83,10 @@ $GT validate asset.glb
 #   -km   keep named materials, disable named-material merging
 #   -r    JSON report for the manifest
 
-# LOD copy simplification (never the only LOD0; kit = lock borders):
-~/workspace/tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
+# LOD copy simplification — TICKET-GATED: BOUNDARIES authorises only
+# `-noq -kn -km` on engine GLBs, so -si/-slb needs a 41/BOUNDARIES
+# update first (never the only LOD0; kit = lock borders):
+# ~/workspace/tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
 #   -si R target tri/point ratio; -se E error cap (default 0.01)
 #   -sa aggressive / -sp permissive: ticket-only, capture-compare
 
@@ -95,8 +97,8 @@ d=open(sys.argv[1],'rb').read(); n=struct.unpack('<I',d[12:16])[0]
 g=json.loads(d[20:20+n]); print(g.get('extensionsRequired',[]))
 PY
 ```
-Animation note: default resamples at 30 Hz (`-af`); `-noq` route still
-reorders/prunes — verify clip names, loop flags, length after import.
+Animation note (animated props only): default resamples at 30 Hz (`-af`);
+`-noq` route still reorders/prunes — verify clip names/loop/length after import.
 `-ke` keeps extras only if the manifest actually uses them.
 
 ## Gotchas / failure modes
@@ -128,7 +130,7 @@ reorders/prunes — verify clip names, loop flags, length after import.
 | Counts vs brief (meshes/surfaces/tris/materials) | within budget, suffix nodes present | over budget / suffix lost | not diffed |
 | Headless Blazium import + scene walk | clean log, structure matches | import error / missing nodes | not imported |
 | Capture vs reference (day/night, iso zoom) | silhouette/texel/palette hold | pop, seam gap, merged feature | no capture |
-| Device FPS/thermal claim | measured on POCO X6 Pro | regression | **default: NOT RUN** |
+| Device FPS/thermal claim | measured on the POCO device | regression | **default: NOT RUN** |
 
 ## Verdict
 **Verdict (2026-12-28, installed):** **KEEP — restricted.** Keep the binary for `-noq -kn -km` static

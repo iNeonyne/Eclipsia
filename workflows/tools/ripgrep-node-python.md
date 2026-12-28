@@ -7,7 +7,7 @@
 
 ```sh
 rg --version; node --version; python3 --version
-rg -n 'pattern' workflows/roles workflows/tools   # audit greps (banned-colour, dead refs, lock drift); banned-colour grep must stay zero
+rg -n 'pattern' workflows/roles workflows/tools   # audit greps (dead refs, lock drift; blue/navy allowed PB-D4 — no banned-colour grep)
 python3 -c "import PIL; print(PIL.__version__)"
 python3 script.py args   # pipeline scripts: independent code QC (role 11)
 node script.js           # only for ticketed JS tooling; game code is GDScript

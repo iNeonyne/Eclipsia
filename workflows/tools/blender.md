@@ -9,7 +9,7 @@
 |---|---|
 | Version | Blender **5.2.4 LTS** portable Linux x64, build 2026-11-10, hash `cd5dc428cce1` `[local: --version]` |
 | Binary | `~/workspace/tools/blender/blender` (~1.2 GB extracted tree) |
-| Provenance | Official mirror tarball, SHA-256 verified against `blender-5.2.4.sha256` (kept in `tools/blender/`), archive deleted after extract (APPS.md) |
+| Provenance | Official mirror tarball, SHA-256 verified against `blender-5.2.4.sha256` (kept in `~/workspace/tools/blender/`), archive deleted after extract (APPS.md) |
 | Config/addons | Portable config: `BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config`, `BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts` — always set both, or addons/preferences silently differ per run |
 | Bundled addons verified headless | Rigify, Node Wrangler, glTF exporter (`io_scene_gltf2`) `[local via APPS.md]` |
 | Installed extra addons | TexTools 1.6.2, PolyQuilt Fork 1.46.8, Mio3 UV 2.2.0, 3D Print Toolbox 1.5.0 — see [`blender-addons.md`](blender-addons.md) |
@@ -26,14 +26,17 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 
 ## 2. What it's for in Eclipsia
 
-- **Production meshes:** Elyra + cast, enemies, modular town kit
-  (walls/roofs/doors), props, crystal-shard weapon forms, terrain
-  pieces — modelled to the scale/grid contract in playbook 01
-  (1 unit = 1 m, 2 m planning module `[Eclipsia start]`).
+- **Production meshes:** modular town kit (walls/roofs/doors),
+  props, terrain pieces — modelled to the scale/grid contract in
+  playbook 01 (1 unit = 1 m, 2 m planning module `[Eclipsia start]`).
+  Elyra/NPCs/enemies are detailed 2D sprites (PB-D1, 121 contract)
+  and the 12 shards are a separate 2D layer (PB-D2): no cast mesh,
+  no shard-weapon mesh.
 - **Retopology, UVs, texel-density control** for pixel textures: UVs
   must give crisp, even pixel density at iso distance (playbook 04).
-- **Rigging + animation authoring** (Rigify or hand rig per playbook
-  05), exported as skinned GLB with actions.
+- **Animated-prop rigging only** where a town prop genuinely needs
+  bones (default: no rig / simple hand chain; cast rigging is 2D,
+  playbook 05 §16D). No skinned cast GLB.
 - **Baking:** AO/normal/ID/emissive masks where a ticket calls for them;
   CPU Cycles bakes are budgeted, small, and scripted.
 - **The GLB export boundary** to Blazium: one `.glb` per asset/kit
@@ -48,12 +51,12 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   Eevee/Cycles render never substitutes for a Blazium capture; lighting,
   filtering and occlusion differ. Blender previews are for the maker.
 - **Not a texture painter of record for pixel art.** Pixel textures are
-  authored as pixel art (LibreSprite/Krita concept rules in APPS.md,
-  playbook 04); Blender texture paint is for masks/roughness touch-ups
+  authored via the installed pixel route (Unfaker/Pillow/ImageMagick,
+  playbook 04; LibreSprite/Krita NOT INSTALLED); Blender texture paint is for masks/roughness touch-ups
   at most. No procedural-PBR generator is installed (Material Maker
   NOT INSTALLED, BOUNDARIES Tool Status; playbook 04/54 rules govern).
 - **Not for hero sculpting by script.** Agents have no hands: sculpt/
-  retopo judgement calls (Elyra face, cloak flow) go through the
+  retopo judgement calls on town/organic props go through the
   routes in playbook 02 (direct modelling, sculpt→retopo with GUI
   tools under Xvfb where an operator truly needs a viewport), never
   "generate a blob and ship it". Blockouts are Blender greybox only
@@ -112,7 +115,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
               origin/pivot rule, naming. No brief = no modelling.
 2. Blockout   scripted primitives / Blender reference (Sculta deleted,
               NOT INSTALLED — not a route); proportions
-              checked against Elyra scale figure + iso camera framing.
+              checked against the 256×384 cast scale reference + iso camera framing.
 3. Model      bpy script (versioned .py beside the .blend) and/or GUI
               session under Xvfb for judgement-heavy shaping. Save
               .blend source — GLB is never the only copy.
@@ -123,14 +126,14 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
               checker preview.
 6. Texture    pixel texture assigned via Principled BSDF; bake AO/
               normal/emissive only if ticketed; PNG, power-of-two.
-7. Rig/anim   characters only, playbook 05; weights normalised,
+7. Rig/anim   animated props only (cast is 2D); weights normalised,
               ≤4 influences/vertex for mobile skinning sanity [verify].
 8. Export     headless GLB export script (§6.3), fixed settings.
 9. Validate   re-import GLB in Blender (round-trip) + import in
               Blazium headless; capture in-engine at iso angle.
 10. Report    tri/vert counts, texture sizes, GLB bytes, PASS/FAIL/
-              NOT RUN per gate; independent QC promotes to final —
-              maker never self-QCs (master directive).
+              NOT RUN per gate; maker conformance + Neonyne look
+              verdict for art (PB-D14), independent QC for code/proof.
 ```
 
 Scripts are source: keep the `.py` that built an asset next to the
@@ -166,12 +169,12 @@ on "it was enabled in my GUI session".
 ```bash
 # from empty scene, args after --
 $BLENDER -b --factory-startup --python-exit-code 1 \
-  -P tools/scripts/ build_cottage.py -- \
+  -P <repo-relative-script>/build_cottage.py -- \
   --out <asset>.blend
 
 # operate on an existing file (file BEFORE -P: argument order matters)
 $BLENDER -b <asset>.blend \
-  --python-exit-code 1 -P tools/scripts/ cleanup.py -- \
+  --python-exit-code 1 -P <repo-relative-script>/cleanup.py -- \
   --report /tmp/cottage_report.json
 ```
 
@@ -201,8 +204,8 @@ bpy.ops.export_scene.gltf(
     export_yup=True,              # glTF/Blazium Y-up
     export_image_format='AUTO',   # PNG stays PNG (pixel art!)
     export_materials='EXPORT',
-    export_animations=True,
-    export_skins=True,
+    export_animations=False,  # True only for a ticketed animated prop
+    export_skins=False,       # cast is 2D sprites: no skins
 )
 print('OK exported')"
 ```
@@ -211,14 +214,14 @@ Settings discipline:
 
 - `export_apply=True` unless a ticket explicitly wants live modifiers
   (rare; Blazium won't evaluate Blender modifiers anyway).
-- Animations: exporter writes actions that are active or stashed in
-  NLA `[docs]` — "animation missing in engine" is usually an unstashed
-  action. Name actions for the game (`idle`, `walk`, `dash`), one
-  character rig per GLB.
-- Do **not** enable Draco/meshopt compression in the exporter by
-  default; compression is a separate, verified step (gltfpack exists
-  locally, APPS.md) only after Blazium+Android import proof for that
-  extension. Unverified compression = unimportable asset.
+- Animations (animated props only): exporter writes actions that are
+  active or stashed in NLA `[docs]` — "animation missing in engine"
+  is usually an unstashed action. Name actions for the game; static
+  town/kit GLBs export with animations/skins off.
+- Do **not** enable Draco/meshopt/quantization/KTX2/WebP for engine
+  GLBs (BOUNDARIES GLB rule: only `gltfpack -noq -kn -km` may touch
+  them; no compression extensions until a recorded Blazium smoke
+  proof + BOUNDARIES/41 update).
 - Textures: PNG only for pixel art (JPEG artefacts destroy pixels);
   power-of-two sizes; sRGB albedo, linear data maps.
 - Selection: export whole file by convention (one asset per .blend);
@@ -305,11 +308,11 @@ proves the GLB is well-formed; only Blazium proves it works in game.
 ## 7. Modelling conventions for agents
 
 - **Units/scale:** metric, 1 unit = 1 m; kit pieces on the 2 m module
-  (playbook 01); character height/scale figure locked in playbook 02.
+  (playbook 01); cast scale reference is the 256×384 sprite (121).
 - **Origin/pivot:** ground-contact centre for props/buildings (Y=0 at
-  floor in-engine), character origin at feet centre. Record exceptions
+  floor in-engine). Record exceptions
   in the ticket; wrong pivot = floating/sunken placement everywhere.
-- **Naming:** `west_cottage_wall_a`, `elyra_body`, `shard_blade_l` —
+- **Naming:** `west_cottage_wall_a`, `west_prop_banner_a` —
   lowercase, area/type first, no `Cube.003` in a deliverable. Material
   names likewise (`mat_west_plaster`).
 - **Topology:** quads where deformation/UV flow matters, tris fine on
@@ -322,9 +325,9 @@ proves the GLB is well-formed; only Blazium proves it works in game.
 - **Pixel-texture UVs:** even texel density across a kit, islands
   snapped/aligned where possible (Mio3/TexTools), padding between
   islands so mip bleeding doesn't smear colours at iso distance.
-- **Shard forms:** Elyra's weapons are assembled crystal shards, kept
-  as separate objects/bones, never merged into the body mesh
-  (canon/playbook 02).
+- **Shard forms:** the 12 white crystal shards are a separate 2D
+  sprite layer (PB-D2, topic 70) — never Blender objects/bones and
+  never merged into any mesh.
 
 ## 8. Gotchas / failure modes
 
@@ -385,13 +388,13 @@ proves the GLB is well-formed; only Blazium proves it works in game.
       Blender round-trip clean. PASS/FAIL
 - [ ] Blazium headless import clean; in-engine iso capture inspected
       (silhouette, pixel readability, occlusion). PASS/FAIL
-- [ ] Independent QC verdict (not the maker) before "final" is claimed.
+- [ ] Maker conformance evidence + Neonyne look verdict before "final" art is claimed (PB-D14; independent QC is for code/proof).
       PASS/FAIL/NOT RUN
 - [ ] Device look/performance on POCO. **NOT RUN** unless actually run.
 
 ## 10. Verdict
 
-**KEEP — production modelling/rig/export tool, pinned 5.2.4 LTS.**
+**KEEP — production town/prop modelling + GLB export tool, pinned 5.2.4 LTS** (cast/shards are 2D, PB-D1/PB-D2).
 Headless `bpy` + GLB export is the proven agent route on this VM
 (version/addons verified `[local]`); GUI-under-Xvfb is the exception
 for judgement work. Demote trigger: none realistic — the risk is not

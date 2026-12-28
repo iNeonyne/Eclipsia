@@ -7,8 +7,9 @@
 **Gate ownership:** owner = 59 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (worldbuilding
 theory/methods · reference-game lore systems · Eclipsia canon grounding),
-synthesised by one writer. Direction: Eclipsia is a **3D isometric,
-pixel-textured, dark-fantasy action RPG, mobile-only Android**
+synthesised by one writer. Direction: Eclipsia is an **HD-2D dark-fantasy action RPG
+(detailed 2D cast, PB-D1, in a 3D isometric pixel-textured town),
+mobile-only Android**
 (Neonyne locks 2026-12-27), Blazium 0.9.149, agent studio, Chapter 1
 (Briarford/West) first. Canon (`story/gdd-canon.md`)
 is story/design truth, the master directive is process authority,
@@ -89,10 +90,12 @@ Five rules carry most of the weight:
 
 **Chapter 1 scope:** rules and questions, not answers. Corruption
 behaves consistently and visibly (never in Briarford plaza);
-sanctuaries are safe and old; church presence is traces + Veywatch
+the sole Ch1 sanctuary (battlefield, 95) is safe and old; church presence is traces + Veywatch
 Post only — no hunt, no naming of Elyra, no church/village argument
 about her, and Alba's rite is pantheon practice at a village shrine
-(Seraphine-leaning, no church office, no signage naming Elyra)
+(shrine status = proposal pending LEDGER D4, 95 — never a
+sanctuary, no sanctuary ID seeded; Seraphine-leaning, no church
+office, no signage naming Elyra)
 `[Canon §36.1.7]`. At most one Seraphine trace in Ch.1 (the sanctuary
 light still lit on Second Bowl's first errand; journal: "unknown"),
 and traces never combine into confirmation `[Canon §36.2]`. No
@@ -202,10 +205,12 @@ Full audit trail: canon §§ cited.
   only) `[Canon §36.3, §36.5]`; form/motive/price remain open.
 - **Death** `[Canon]`: respawn at sanctuary is gameplay only; no
   character/dialogue/codex may reference respawning.
-- **Colour law** `[Canon, owner 30]`: white = crystal/sanctuary/
-  Elyra only; purple = corruption + scarf; red = danger/eyes/gems/
-  small heraldic cross; dark `#14101C` = West banner field. Summarise +
-  link 30, never re-table.
+- **Colour law** `[Canon, owner 30; PB-D4/PB-D5]`: white =
+  crystal/sanctuary/Elyra; purple = corruption + Elyra scarf/lining;
+  red = danger/telegraphs/eyes/gems/small heraldic cross; blue/navy
+  allowed, Elyra's small glowing blue chest core; heraldry stays
+  `#14101C` + red cross (chosen heraldry, not a blue ban). Summarise
+  + link 30/BOUNDARIES, never re-table.
 
 **Known stale wording** (flag, don't copy): Ruinlight as game title
 (Eclipsia is the name; §22.1 is a superseded working-title proposal);
@@ -397,7 +402,8 @@ non-believer. Wrede's religion questions are the checklist
 **Mobile rule** `[Proposal]`: every religion entry names ≥1
 visible, repeatable, phone-readable practice 32/47 can stage
 without text. Alba is settled: pantheon practice at a village
-shrine, Seraphine-leaning, no church office `[Canon §36.1.7]` — do
+shrine (proposal pending LEDGER D4, 95), Seraphine-leaning, no
+church office `[Canon §36.1.7]` — do
 not write her as a Seraphine priestess or church official. Gods
 characterised through how they
 talk about each other, not theology lectures `[Sourced, Hades]`;
@@ -638,8 +644,10 @@ before-adding pass documented. Briefs name this Playbook + 13/32
 via `find_playbook.py` route; checklists below become ticket items.
 
 **Briarford/West worked example** `[Proposal within Canon]`:
-Ring 1 shown — Alba's pantheon shrine practice (visible rite, §8),
-sanctuary register with Elyra entered beside ordinary names, war
+Ring 1 shown — Alba's pantheon shrine practice (visible rite, §8;
+shrine proposal pending LEDGER D4), battlefield sanctuary (sole
+Ch1 sanctuary, 95; sanctuary IDs pending LEDGER D4 — do not seed)
+register with Elyra entered beside ordinary names, war
 graves + salvage economy, sanctuary old and safe, corruption absent
 from plaza, first meal and Second Bowl's shared table. Ring 2
 implied — Aldenmere ruin, Exodus blame myth (West version, believed,

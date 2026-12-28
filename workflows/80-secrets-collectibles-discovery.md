@@ -1,10 +1,10 @@
 # 80 — Secrets, Collectibles & Discovery Rewards
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: this topic's rules/numbers (BOUNDARIES row); siblings summarise + link. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: secrets/collectible sets/discovery signalling+rewards; siblings summarise + link. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**80 resolution:** Secrets readable without colour alone; white/purple/red language only; accessibility IN SCOPE.
+**80 resolution:** Secrets readable without colour alone; reserved-colour language per PB-D4/PB-D5 (blue/navy allowed, never a secret cue by itself); accessibility IN SCOPE (PB-D11).
 
 ## 0. Verdict
 
@@ -29,7 +29,7 @@ Every discovery is assigned one primary type before placement.
 | Regional collection | Finite set of objects that express a region's craft/culture | Set scene, cosmetic/world dressing, curated lore |
 | Puzzle discovery | Optional puzzle or unusual interaction | Thematic reward, secret route, recipe |
 | Resource cache | Small authored cache placed for route exploration | Modest currency or common consumable |
-| Landmark discovery | A vista, hidden sanctuary-adjacent place or unusual natural feature | Map knowledge, journal sketch, quiet moment |
+| Landmark discovery | A vista, hidden landmark place (no sanctuary identity seeded — LEDGER D4 pending, 95) or unusual natural feature | Map knowledge, journal sketch, quiet moment |
 
 Do not create a new type for every reward. The type determines discovery language and validation, not a new subsystem.
 
@@ -135,19 +135,19 @@ Validation:
 ## 9. Gates (all NOT RUN)
 **Gates (2026-12-28): NOT RUN;** owner = 80 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
-- **SC1 Taxonomy:** every discovery has one type, purpose and owning system.
-- **SC2 Signal fairness:** representative secrets show far/near/immediate clues and are discoverable at phone gameplay zoom.
-- **SC3 Reward value:** reward effort/value reviewed by design and economy owners; no optional secret grants mandatory power.
-- **SC4 Set integrity:** finite member registry, no duplicates/phantom members; partial and complete states tested.
-- **SC5 Persistence:** save/load, death, streaming unload/reload and repeated interaction do not lose or duplicate rewards.
-- **SC6 Narrative safety:** lore and keepsake rewards pass canon/knowledge-tier/reveal review; no missable critical information.
+- **80 SC1 Taxonomy:** every discovery has one type, purpose and owning system.
+- **80 SC2 Signal fairness:** representative secrets show far/near/immediate clues and are discoverable at phone gameplay zoom.
+- **80 SC3 Reward value:** reward effort/value reviewed by design and economy owners; no optional secret grants mandatory power.
+- **80 SC4 Set integrity:** finite member registry, no duplicates/phantom members; partial and complete states tested.
+- **80 SC5 Persistence:** save/load, death, streaming unload/reload and repeated interaction do not lose or duplicate rewards.
+- **80 SC6 Narrative safety:** lore and keepsake rewards pass canon/knowledge-tier/reveal review; no missable critical information.
 
 ## 10. Chapter 1 scope
 
 Chapter 1 should prove the discovery language with a small number of high-quality examples, not mass content:
 - One visible-but-not-yet-reachable clue that advertises a future optional revisit, if level pacing supports it.
 - One short environmental detour with a useful modest cache.
-- One optional shard/environment puzzle reward that follows 75's rules.
+- One optional shard/environment puzzle reward that follows 75's rules — Ch1 form scope is Dual + Dawnbrand only; no Sword/Scythe-gated secret in Ch1.
 - One character- or place-specific keepsake with a short authored reaction.
 - A few purely environmental secrets that are not collectible UI entries.
 
@@ -165,4 +165,4 @@ The exact count and rewards remain [Proposal] until the Briarford route and econ
 - [ ] Journal/map reveals only what the player has learned.
 - [ ] Save/death/streaming/re-entry cannot lose or duplicate rewards.
 - [ ] Lore/keepsake passes canon and reveal-tier review.
-- [ ] Gates SC1–SC6 recorded with evidence; otherwise NOT RUN.
+- [ ] Gates 80 SC1–SC6 recorded with evidence; otherwise NOT RUN.

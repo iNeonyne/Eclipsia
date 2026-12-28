@@ -1,7 +1,7 @@
 # Role 04 — Gameplay / Combat Programming (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: gameplay/combat code (VFX construction = topic 15); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 **Project frame (brief):** Eclipsia — HD-2D dark-fantasy action RPG:
@@ -325,7 +325,7 @@ PASS/FAIL/BLOCKED/NOT RUN honestly; touch/device verdict NOT RUN until run.
 - [ ] Frame-counted tell→hit matches data at 60 fps (S)
 
 **Player kit**
-- [ ] Input→response ≤~100 ms; buffers per action, tested through hit-stop (S)
+- [ ] Input→response ≤~100 ms; locked 200 ms buffer (PB-D8, all actions), tested through hit-stop
 - [ ] Dash i-frames/distance/cooldown/cancels in config; wall-slide, no snag
 - [ ] Hurtbox < visual; mercy i-frames shown (S)
 - [ ] Soft-aim: cone excludes behind, stickiness, capped steering, stop distance (S)
@@ -442,7 +442,7 @@ logs, frame-count captures, debug-command reproduction — not "felt good".
 ### Shard forms (structure L, details T)
 | Form | Fantasy | Combo character | Skill questions (examples, T) | Ultimate (T) |
 |---|---|---|---|---|
-| Dual Blades | Shards split into twin short blades | Fastest chain, hold/delay branches, dash-cancel friendly | Gap-close flurry / cross-slash AoE / counter-step | Overdrive: faster chain + shard echoes |
+| Dual Blades | Shards split into twin short blades | Fastest chain, hold/delay branches, dash-cancel friendly | Gap-close flurry / cross-slash AoE / counter-step | Overdrive: faster chain + ghost-trail residue (never countable echo crystals, 70) |
 | Sword | Shards assemble into one balanced blade | Medium arcs, form-switch hub | Arc wave / guard-break thrust / rising launch | Radiant edge: extended reach + wave finishers |
 | Scythe | Shards assemble into a wide reaping arc | Slow, wide, reach, delayed-input branches | Sweep clear / pull-in / ground ring | Eclipse reap: huge ring + lingering shard field |
 
@@ -473,7 +473,9 @@ RED (PB-D5) + filled ground shape + class sound + rear/coil pose
   from hidden positions; canopy occlusion test with markers live.
 - **East edge:** corruption archetypes debut one question at a time along the
   gradient; exploder/support first appear here, alone first (S).
-- **Shrine terrace:** boss/mini-boss candidate (shrine ≠ sanctuary; sole Ch1 sanctuary is the battlefield wake, 95 — no sanctuary services staged here); markers verified on terrace
+- **Shrine terrace:** boss/mini-boss candidate (shrine ≠ sanctuary,
+  shrine status proposal pending LEDGER D4; sole Ch1 sanctuary is
+  the battlefield wake, 95 — no sanctuary services/IDs staged here); markers verified on terrace
   stone in shrine light; phases 66/33 (L), segmented bar, arena layers
   visible one at a time, caps hold with any summons.
 

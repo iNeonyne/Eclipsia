@@ -16,8 +16,11 @@
 - **Primary GLB inspector/validator** (Layer B, playbook 41 §8.2):
   `inspect` for meshes/materials/textures/extensions/draw-call proxy,
   `validate` (Khronos validator; nonzero exit on errors) as the gate.
-- **Safe cleanup passes** on engine-bound GLBs: `dedup`, `prune`,
-  `weld`, careful `resize` — no compression extensions emitted.
+- **Safe cleanup passes** (ticket-scoped; BOUNDARIES GLB rule
+  authorises only `gltfpack -noq -kn -km` as the optimiser route,
+  so transform mutation of an engine GLB needs the topic-41 ticket
+  to name the pass): `dedup`, `prune`, `weld`, careful `resize` —
+  no compression extensions emitted.
 - **Static-only `join`** to cut draw calls when inspect proves mesh
   count is the cost (well v2: 276 meshes), with named-node protection.
 - **`simplify` for LOD copies** / proven over-budget statics, with
@@ -35,10 +38,10 @@
   silently destroys names, collision suffixes, sockets, skeletons.
   If `optimize` is ever used, every dangerous step is explicitly off
   (command below) — individual passes are still preferred.
-- **Never join/flatten rigged characters/enemies.** Join implicitly
-  runs dedup+flatten; skeleton, skin weights, animation targets and
-  named sockets do not survive as contracted. Rigged = inspect/
-  validate/dedup/prune only, then import + anim proof.
+- **Never join/flatten rigged/animated props** (cast/enemies are 2D
+  sprites, PB-D1). Join implicitly runs dedup+flatten; skeleton,
+  skin weights, animation targets and named sockets do not survive
+  as contracted. Rigged = inspect/validate only, then import + anim proof.
 - Banned emitters for engine-bound GLBs (playbook 41 §7.2):
   `draco`, `meshopt`, `quantize` (required `KHR_mesh_quantization`
   refused), `etc1s`/`uastc` (KTX2/Basis unproven), `webp`/`avif`
@@ -134,7 +137,7 @@ PY
 | `inspect` before/after recorded | counts in manifest | bytes-only claim | not inspected |
 | `validate` errors = 0 | exit 0, warnings reviewed | errors > 0 | not run |
 | No banned emitter/default `optimize` | command recorded, disarmed | draco/meshopt/quantize/KTX2/WebP/instance/palette used | command unknown |
-| Rigged asset not joined/flattened | skeleton/clips intact post-import | join/flatten on rigged | not checked |
+| Animated prop not joined/flattened | skeleton/clips intact post-import | join/flatten on rigged prop | not checked |
 | `extensionsRequired` audit = ∅ banned | script output saved | banned extension present | not parsed |
 | Headless Blazium import + capture | clean, look holds | import error / visual break | not imported |
 | Device FPS claim | measured on device | regression | **default: NOT RUN** |

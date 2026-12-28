@@ -27,7 +27,9 @@ of unexplored percentages.
 
 ## 2. Chapter 1 slice
 Briarford revealed by walking it; Millow/Veywatch named on
-arrival; shrine ≠ sanctuary on the map (95).
+arrival; exactly 1 Ch1 sanctuary (battlefield, 95) — Briarford/
+Banner Road shrine ≠ sanctuary, its status is a proposal pending
+LEDGER D4, and no sanctuary ID is seeded for it (95).
 
 ## 3. Ticket checklist
 Reveal triggers per area · discovery sight-lines · save/

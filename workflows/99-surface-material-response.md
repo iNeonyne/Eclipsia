@@ -1,7 +1,7 @@
 # 99 — Surface & Material Response
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: this file owns surface-tag response contract (53 terrain/water, 14 audio, 15 VFX, 60/85 movement). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: this file owns surface-tag response contract (53 terrain/water, 14 audio, 15 VFX, 45 foliage, 60/85 movement, 56 chunk data). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 99 maker; unblock = body evidence.
 
 ## 0. Verdict
@@ -37,4 +37,4 @@ audit · pool/budget test · NPC rate caps · plaza-corruption check.
 
 ## 4. Gates (NOT RUN)
 Owner: 99 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-SF1 tags validated, 0 silent defaults · SF2 responses match visible material per tag · SF3 ford splash + 30% wade slow agree (85) · SF4 pooled within 08/15 budget · SF5 0 info-only-by-surface in audit · SF6 plaza→street→orchard→ford capture demonstrates all 7 Ch1 tags.
+SF1 tags validated, 0 silent defaults · SF2 responses match visible material per tag · SF3 ford splash + wade slow agree with 85 (number owned there) · SF4 pooled within 08/15 budget · SF5 0 info-only-by-surface in audit · SF6 plaza→street→orchard→ford capture demonstrates all 7 Ch1 tags.

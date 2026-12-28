@@ -118,8 +118,10 @@ stated hard rules), not a pile of prose notes that drifts quietly.
    approved update format — with no upgraded verdicts.
 5. **Space refresh packs** (copy ready for parent to apply) + verification
    note after application; unapplied packs labelled unapplied.
-6. **Glossary/ID registry upkeep:** names, place/character IDs, sanctuary
-   IDs, asset IDs — one spelling, one meaning, everywhere (corpus-pin
+6. **Glossary/ID registry upkeep:** names, place/character IDs, asset
+   IDs — one spelling, one meaning, everywhere; sanctuary IDs are
+   pending LEDGER D4: record the pending state, never invent/seed an
+   ID (sole Ch1 sanctuary = battlefield, 95) (corpus-pin
    drift like `dawnbrand` vs `dawnbrand_arc` is a continuity defect).
 
 ## 5. Workflow
@@ -154,7 +156,8 @@ stated hard rules), not a pile of prose notes that drifts quietly.
    consistent fields, status, relationships; timeline ordered;
    introductions precede uses; dead stay dead unless canon says else;
    hard rules list explicit (e.g. corruption never in Briarford plaza;
-   white crystal = Elyra/sanctuary only; heraldry rules).
+   white crystal = Elyra/sanctuary only; heraldry `#14101C` + red
+   cross, blue/navy allowed PB-D4).
 4. **Cross-surface check:** docs vs code behaviour vs Spaces vs digest
    wording — same gate numbers, same status words, same IDs.
 5. **Staleness check:** owner + last-verified on load-bearing pages;
@@ -260,8 +263,9 @@ gate claims; coordinator/TEST/QC cross-check counts).
 - **Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, no local variant stack. Spaces/digests are surfaces, never sources. Conflicts are filed and resolved at the higher authority, not averaged.
 - **Pivot history that must stay labelled:** Botobia scrapped;
   Ruinlight→Eclipsia; open-world→linear→open-world (canon §30);
-  Unity→Godot→Blazium 0.9.149 (§§33–34); 256 PPU = density intent, not
-  a literal setting; art resets + no-art-QC ruling; GitHub hourly→
+  Unity→Godot→Blazium 0.9.149 (§§33–34); historical 256 PPU wording
+  is not a setting and never overrides locked 128 px/m town texel
+  density / 256×384 cast cell (BOUNDARIES); art resets + no-art-QC ruling; GitHub hourly→
   local-first milestone mirror. Each is a trap if read as current.
 - **Live status discipline:** Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready, device
   NOT RUN until proof says otherwise; art status words follow the
@@ -281,8 +285,9 @@ gate claims; coordinator/TEST/QC cross-check counts).
 - **Neonyne-facing format:** Gate 1A + Chapter 1 bars, Done, Proof with
   PASS/FAIL/NOT RUN, Visual, Review, Blocked, Next with ETA; plain
   words, longer explanations, one digest. Screenshots only when asked.
-- **Free tools only;** no signup/spend/publish from this role; GitHub
-  mirror pushes need explicit approval like everything else.
+- **Free tools only;** no signup/spend/publish from this role; pushes
+  outside the coordinator's standing workflow, and any release/APK
+  distribution, need explicit Neonyne approval (38 §0).
 
 ## 11. Sources
 

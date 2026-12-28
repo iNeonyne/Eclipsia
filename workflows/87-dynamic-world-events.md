@@ -14,12 +14,12 @@ plazas [Canon].
 ## 1. Rules
 - Event types: ambush pocket, traveller in trouble, corrupted beast
   sighting, caravan passing, sanctuary light flicker (story trace,
-  capped 62/66). Each: trigger zone, cooldown, once-per-phase cap,
+  capped 62/66; authored sanctuary only — never the pending-D4
+  Briarford shrine, 95, and never implies safety is lost). Each: trigger zone, cooldown, once-per-phase cap,
   authored start/end, clean fail/ignore path.
 - Director budget: ≤1 active event per chunk, global cooldown
   [Proposal ≥4 min], no event during dialogue/cutscene/low-HP
-  retreat unless authored; difficulty from 34/48, ≤6 enemies and
-  ≤3 telegraphs still hold [Canon].
+  retreat unless authored; difficulty from 34/48; enemy/telegraph caps owned by 07 still hold.
 - Telegraphing per 07 (RED telegraphs, caps/floor owned there):
   sound/animals/sightline warn before ambush locks; player can
   always retreat; no arena lock without visible cause.

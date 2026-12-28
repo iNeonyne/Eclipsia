@@ -24,7 +24,7 @@ gdparse --version; gdradon --version # parser / complexity metrics
   never reformat the tree as a side effect. Config (`gdlintrc`/
   `gdformatrc`) changes are pipeline decisions (role 12).
 - Independent code QC (role 11) re-runs lint on the integrated tree;
-  makers never self-QC code. pre-commit 4.7.0 (installed, tools/bin)
+  makers never self-QC code. pre-commit 4.7.0 (installed, `~/workspace/tools/bin`)
   may wire gdtoolkit hooks — see ktx-rfxgen-ci-linters.md.
 
 ## Sources

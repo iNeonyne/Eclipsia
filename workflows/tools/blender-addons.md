@@ -18,12 +18,12 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 | Rigify | bundled with 5.2.4 | Blender built-in (`rigify`) | GPL | enable verified |
 | Node Wrangler | bundled with 5.2.4 | Blender built-in (`node_wrangler`) | GPL | enable verified |
 | glTF 2.0 exporter/importer | bundled with 5.2.4 | Blender built-in (`io_scene_gltf2`) | GPL / Apache-2.0 parts upstream | enable verified; export route in blender.md §6.3 |
-| TexTools | 1.6.2 (`bl_info`) | franMarz/TexTools-Blender master `89cb4cf`; `blender-config/scripts/addons/textools/`, zip kept in `tools/blender-addons/` | GPL | enable verified (`TEXTOOLS_OK`); harmless previews `ResourceWarning` on exit |
-| PolyQuilt Fork | 1.46.8, needs Blender ≥4.5 | Dangry98 clone `fe9d9b6`; `blender-config/scripts/addons/PolyQuilt_Fork/` | GPL-3.0-or-later | enable verified **only with local patch** (§6); operators GUI-only |
-| Mio3 UV | 2.2.0, needs Blender ≥5.0 | mio3io/mio3_uv `5a1a212`; `blender-config/scripts/addons/mio3_uv/` | GPL-3.0-or-later | enable verified; `uv.mio3_align` operator present |
-| 3D Print Toolbox | 1.5.0, needs Blender ≥4.2 | clone `ae8093b`, installed from `print3d_toolbox/source/`; `blender-config/scripts/addons/print3d_toolbox/` | GPL-3.0-or-later | enable verified; `mesh.print3d_check_all` on cube = FINISHED |
+| TexTools | 1.6.2 (`bl_info`) | franMarz/TexTools-Blender master `89cb4cf`; `~/workspace/tools/blender-config/scripts/addons/textools/`, zip kept in `~/workspace/tools/blender-addons/` | GPL | enable verified (`TEXTOOLS_OK`); harmless previews `ResourceWarning` on exit |
+| PolyQuilt Fork | 1.46.8, needs Blender ≥4.5 | Dangry98 clone `fe9d9b6`; `~/workspace/tools/blender-config/scripts/addons/PolyQuilt_Fork/` | GPL-3.0-or-later | enable verified **only with local patch** (§6); operators GUI-only |
+| Mio3 UV | 2.2.0, needs Blender ≥5.0 | mio3io/mio3_uv `5a1a212`; `~/workspace/tools/blender-config/scripts/addons/mio3_uv/` | GPL-3.0-or-later | enable verified; `uv.mio3_align` operator present |
+| 3D Print Toolbox | 1.5.0, needs Blender ≥4.2 | clone `ae8093b`, installed from its source clone; `~/workspace/tools/blender-config/scripts/addons/print3d_toolbox/` | GPL-3.0-or-later | enable verified; `mesh.print3d_check_all` on cube = FINISHED |
 
-Saved preferences (`blender-config/userpref.blend`) enable TexTools,
+Saved preferences (`~/workspace/tools/blender-config/userpref.blend`) enable TexTools,
 PolyQuilt Fork, Mio3 UV, 3D Print Toolbox. With `--factory-startup`
 nothing is enabled — scripts enable explicitly (§2). Bundled addons
 are among the few still shipped/documented in Blender 5.2; most
@@ -124,8 +124,8 @@ no viewer/preview nodes in deliverable materials. PASS/FAIL.
 discipline: [`blender.md`](blender.md) §6.3/§6.7 — this section is
 the addon-specific delta.
 
-**When NOT:** FBX/USD export "just in case"; Draco/meshopt
-compression toggles without Blazium+Android import proof; exporting
+**When NOT:** FBX/USD export "just in case"; Draco/meshopt/
+quantization/KTX2/WebP toggles for engine GLBs (BOUNDARIES GLB rule); exporting
 the whole multi-asset scene as one GLB (one asset per GLB, kit pieces
 separate for placement/culling/LOD in-engine).
 
@@ -137,7 +137,7 @@ bpy.ops.preferences.addon_enable(module='io_scene_gltf2')
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB',
     export_apply=True, export_yup=True,
     export_image_format='AUTO', export_materials='EXPORT',
-    export_animations=True, export_skins=True)
+    export_animations=False, export_skins=False)  # animated-prop ticket only
 # round-trip:
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=dst)
@@ -202,7 +202,7 @@ sculpting, so sculpt only what needs it.
 **Headless patch (important, local):** upstream creates GPU shaders
 at import, which fails in background mode ("GPU functions for drawing
 requires the gpu module to be initialized"). The installed copy only
-(`blender-config/scripts/addons/PolyQuilt_Fork/utils/draw_util.py`)
+(`~/workspace/tools/blender-config/scripts/addons/PolyQuilt_Fork/utils/draw_util.py`)
 is patched to defer shader creation when `bpy.app.background`; GUI
 behaviour unchanged, source clone untouched (APPS.md). Consequences:
 
@@ -215,16 +215,16 @@ behaviour unchanged, source clone untouched (APPS.md). Consequences:
   silently; that changes shared config for other agents.
 
 **Workflow:** sculpt/blockout → GUI retopo session → cleanup script
-(merge/normals/report, blender.md §5) → UV → rig. Save retopo mesh
+(merge/normals/report, blender.md §5) → UV (rig only for a ticketed animated prop). Save retopo mesh
 as its own object/.blend stage so the sculpt remains reference.
 
-**Gotchas:** retopo density must match deformation needs (joints
-denser, flat armour sparse) and mobile tri budget; symmetry must be
-applied/verified before UV/rig; drawing over a non-manifold sculpt
+**Gotchas:** retopo density must match the prop's silhouette needs
+and mobile tri budget; symmetry must be applied/verified before UV;
+drawing over a non-manifold sculpt
 produces non-manifold retopo — clean the source first.
 
-**QC:** quad flow at joints, tri count vs budget, non-manifold = 0,
-deformation pose test after rig. PASS/FAIL/NOT RUN (GUI session not
+**QC:** quad flow at silhouette breaks, tri count vs budget, non-manifold = 0
+(deformation test only if a ticketed animated prop is rigged). PASS/FAIL/NOT RUN (GUI session not
 yet run = NOT RUN, never implied PASS).
 
 ## 8. Mio3 UV 2.2.0
@@ -265,7 +265,7 @@ booleans, collision and shadow behaviour, not for printing.
 
 **When NOT:** enforcing print rules on game meshes (overhangs, drain
 holes, minimum wall thickness for FDM) — game kit legitimately has
-open shells, single-sided planes (cloak, foliage cards), and
+open shells, single-sided planes (foliage/banner cards), and
 intersecting kit pieces. A print-check FAIL is a prompt to look,
 not an automatic defect.
 
@@ -304,12 +304,18 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
 3. **Smoke-test operators before batch use.** Enable-verified ≠
    operator-verified. One cube/kit piece first, then the kit.
 4. **Patches are recorded.** PolyQuilt headless patch (§7) is the
-   only local addon patch; any new patch gets APPS.md + playbook
+   only local addon patch; any new patch gets an ENV.md + playbook
    entries and a re-apply note.
 5. **No addon creep.** QRemeshify clone was incomplete/do-not-use;
-   CloudRig/Sculpt Subtools/Open Painter identified, not installed
-   (APPS.md). New addon = licence check + ticket + headless smoke
-   test + this playbook updated.
+   CloudRig/Sculpt Subtools/Open Painter identified, not installed.
+   Other addon dirs present on disk under
+   `~/workspace/tools/blender-config/scripts/addons/` (coa_tools2,
+   paws_bakery, ucupaint — observed 2026-12-28) are **not adopted**:
+   no version/licence/headless verification stands and BOUNDARIES
+   lists only "Blender (+addons/config)"; do not enable them in
+   production scripts until a ticket verifies + records them here.
+   New addon = licence check + ticket + headless smoke test + this
+   playbook updated.
 6. **Addon output still passes game gates.** Rigify rig, TexTools
    density, Print Toolbox clean — none of it counts until GLB →
    Blazium import → in-engine capture (blazium.md §9).
@@ -347,7 +353,7 @@ equal — then remove from prefs + playbook together, reported.
 
 - Local: `~/workspace/tools/ENV.md` (install/enable verification,
   PolyQuilt patch, versions, QRemeshify do-not-use); addon manifests
-  in `blender-config/scripts/addons/*/blender_manifest.toml`
+  in `~/workspace/tools/blender-config/scripts/addons/*/blender_manifest.toml`
   (PolyQuilt 1.46.8, Mio3 2.2.0, Print3D 1.5.0), TexTools `bl_info`
   1.6.2 — read 2026-12-27.
 - Blender manual: Rigify, Node Wrangler, glTF 2.0 (docs.blender.org,

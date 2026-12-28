@@ -182,7 +182,7 @@ ROUTES = [
  ("Art direction / concept art / style consistency / reference board",
   "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law navy blue allowed chest core removal audit concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
   ["30-art-direction-bible.md"],
-  ["31-character-design.md", "04-pixel-textures-3d.md", "32-environment-storytelling.md"],
+  ["BOUNDARIES.md", "31-character-design.md", "04-pixel-textures-3d.md", "32-environment-storytelling.md"],
   ["roles/05-character-art.md", "roles/06-prop-environment-art.md"]),
  ("Isometric game design / iso view / pitch dimetric / arena readability",
   "isometric iso design pitch dimetric trimetric ortho orthographic camera angle arena readability height occlusion telegraph ground plane diorama",
@@ -347,7 +347,7 @@ ROUTES = [
   ["65-branching-consequence-endings.md","62-chapter-arc-structure-pacing.md","83-front-end-game-flow-screens.md"],
   ["roles/02-design-roadmap.md","roles/13-docs-continuity.md"]),
  ("Sanctuary / shrine / safe point / cleanse ledger / respawn anchor",
-  "sanctuary shrine safe point cleanse ledger activation resonance anchor services",
+  "sanctuary shrine safe point cleanse ledger activation activate activating resonance anchor services safety radius",
   ["95-sanctuary-system-services.md"],
   ["92-death-respawn-failure-recovery.md","46-map-navigation-fast-travel-quest-tracking.md","78-cooking-food-rest.md","21-world-design-open-world.md"],
   ["roles/03-level-town-design.md","roles/02-design-roadmap.md"]),
@@ -696,10 +696,12 @@ EXCLUDED = {  # accessibility is IN SCOPE baseline (2026-12-28, role 09)
     "ads", "advertising", "adverts",
 }
 DEAD_SCOPE = {"desktop", "wasd", "keyboard", "gamepad", "ultrawide",
-              "mouse controls", "pc port", "steam deck", "steam",
+              "mouse", "mouse controls", "mouse support", "mouse input",
+              "arrow keys", "trackpad", "pc port", "steam deck", "steam",
               "windows", "pc", "xbox controller", "ps5 controller",
               "playstation controller", "dualshock", "joycon",
-              "controller support", "controller input"}
+              "controller support", "controller input",
+              "ios", "iphone", "ipad"}
 # Tools whose playbooks are historical records: NOT INSTALLED locally.
 # Installed truth = BOUNDARIES.md Tool Status table (2026-12-28 verified):
 # Blazium, Blender+addons/config, Git LFS, JDK17, Android SDK+adb,
@@ -788,8 +790,8 @@ def _fence(query):
     if dead:
         return ("excluded",
                 f"⛔ FENCE — dead scope: {', '.join(dead)}. Eclipsia is "
-                "mobile-only Android (2026-12-28 lock): no desktop, WASD/"
-                "keyboard, gamepad or ultrawide work, and NOT routed to "
+                "mobile-only Android (PB-D12): no desktop, WASD/"
+                "keyboard/mouse, gamepad, ultrawide or iOS work, and NOT routed to "
                 "Playbook Scout. Touch controls: workflows/29-mobile-only-"
                 "android.md + workflows/16-ui-ux.md (role 09).")
     return None
@@ -816,6 +818,17 @@ def _warnings(query):
     if (" purple " in q or " violet " in q) and " telegraph" in q:
         out.append("⚠️ WARNING — purple telegraphs violate PB-D5; "
                    "telegraphs are RED shape+colour. Routing the fix.")
+    if (" blue " in q or " navy " in q) and " telegraph" in q:
+        # Blue/navy is allowed generally (PB-D4) and never fenced, but
+        # telegraph colour is still locked RED (PB-D5).
+        out.append("⚠️ WARNING — blue/navy is allowed (PB-D4), but "
+                   "telegraphs are RED shape+colour (PB-D5), never "
+                   "blue/navy fill. Routing to combat/telegraph rules.")
+    if (" purple " in q or " violet " in q) and (
+            " crystal" in q or " shard" in q):
+        out.append("⚠️ WARNING — Elyra's crystals/shards stay WHITE, "
+                   "never purple (PB-D2/PB-D3); purple is corruption "
+                   "+ scarf/lining (PB-D5). Routing the fix/check.")
     if "elyra" in q and (" 3d " in q or "3 d" in q or "model" in q
                          and "sprite" not in q):
         out.append("⚠️ WARNING — 3D Elyra is dead scope (PB-D1): Elyra "
@@ -862,8 +875,21 @@ INTENT_BOOSTS = [
      {"Weather / rain": 24}),
     (r"^corruption$|\bcorruption system\b|\bcleanse\b.*\bcorruption\b",
      {"Corruption system": 24}),
-    (r"^sanctuary$|\bsanctuary (system|service|shrine)\b",
-     {"Sanctuary / shrine": 24}),
+    # Sanctuary (95) owns the system in any phrasing, not just bare/
+    # system/service: activate/safety-radius/Ch1 sanctuary must not
+    # land on save (20) or death (92) by tie-break. Specific intents
+    # below still win: spacing=21, healing=96, respawn=92, save=20,
+    # fast travel=46 and cooking=78 via their own boosts/scores.
+    (r"\bsanctuary\b|\bsanctuaries\b",
+     {"Sanctuary / shrine": 18}),
+    (r"\bsanctuary\b.*\b(spacing|travel time|travel minutes|metres?|meters?)\b|\b(spacing|poi spacing)\b.*\bsanctuary\b|\bpoi spacing\b",
+     {"World / regions": 30}),
+    (r"\bheal\w*\b.*\bsanctuary\b|\bsanctuary\b.*\bheal\w*\b",
+     {"Healing / recovery": 30}),
+    (r"\bsanctuary\b.*\brespawn\b|\brespawn\b.*\bsanctuary\b",
+     {"Death / respawn": 24}),
+    (r"\b(save|checkpoint)\b.*\bsanctuary\b|\bsanctuary\b.*\b(save|checkpoint)\b",
+     {"Save / load": 24}),
     (r"\btelegraph", {"Combat:": 40, "Accessibility baseline": 10}),
     (r"\banimat|\bwalk cycle\b|\bframe by frame\b",
      {"Rig / animate": 40}),
@@ -919,6 +945,20 @@ INTENT_BOOSTS = [
     # Cooking verbs own 78; bare "recipe" stays shared with crafting 93.
     (r"\b(cooking|cook|hearth)\b",
      {"Cooking / food": 20}),
+    # Ch1/town building kit is the modular kit (69) + prop craft (03),
+    # not chapter-select (94) or NPC town life (47). Character/identity
+    # kits are deliberately excluded (121/47 own those).
+    (r"\b(chapter 1|chapter one|ch1|town|building|house|briarford|modular|architecture|street)\b.*\bkit\b|\bkit\b.*\b(town|building|house|briarford)\b",
+     {"Modular building kit": 24, "Make a house": 8}),
+    (r"\b(chapter 1|chapter one|ch1)\b.*\b(town|briarford|greybox)\b",
+     {"Make a game map": 12}),
+    # PB-D4/PB-D5 colour locks: 30 owns colour law, BOUNDARIES is the
+    # lock source (in 30's ALSO). Bare D<n> is the studio LEDGER
+    # namespace, never a playbook lock (BOUNDARIES namespace note).
+    (r"\bpb d[45]\b",
+     {"Art direction": 36, "Texture / material": 12}),
+    (r"\bstudio ledger\b|\bledger (decision|queue|entry|d[0-9]+)\b",
+     {"Studio operations": 40}),
 ]
 
 def score(route, query):

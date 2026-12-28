@@ -7,6 +7,7 @@ Run: python3 -m unittest workflows/test_find_playbook.py
 import contextlib
 import importlib.util
 import io
+import re
 import unittest
 from pathlib import Path
 
@@ -317,6 +318,125 @@ class FenceTests(unittest.TestCase):
             if "snapper" in line.lower():
                 self.assertRegex(line.lower(),
                                  r"banned|do not|never|not use|strike|delete")
+
+
+class AuditLaneETests(unittest.TestCase):
+    """Lane E audit 2026-12-28: routes/index/fences/sanctuary/Ch1 kit."""
+
+    def assert_top(self, query, prefix):
+        tops = top(query, 1)
+        self.assertTrue(tops and tops[0][0].startswith(prefix),
+                        (query, tops))
+
+    def test_132_routes_resolve_and_cover_all_topics(self):
+        self.assertEqual(len(finder.ROUTES), 132)
+        labels = [r[0] for r in finder.ROUTES]
+        self.assertEqual(len(labels), len(set(labels)))
+        for label, _kw, primary, also, roles in finder.ROUTES:
+            self.assertTrue(primary, label)
+            for f in primary + also + roles:
+                self.assertTrue((ROOT / f).is_file(), (label, f))
+        topics = {p.name for p in ROOT.glob("[0-9]*.md")}
+        self.assertEqual(len(topics), 119)
+        primaries = {f for r in finder.ROUTES for f in r[2]}
+        self.assertEqual(topics - primaries, set())
+
+    def test_readme_index_matches_119_topics(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("**119 topics**", readme)
+        self.assertIn("**132 finder routes**", readme)
+        rows = re.findall(
+            r"^\| (\d+|—|tools/|roles/) \| \[([^\]]+)\]\(([^)]+)\) \|"
+            r" (.+?) \|$", readme, re.M)
+        for _num, text, link, _title in rows:
+            self.assertEqual(text, link)
+            self.assertTrue((ROOT / link).is_file(), link)
+        topic_rows = [r for r in rows if r[0].isdigit()]
+        self.assertEqual(len(topic_rows), 119)
+        self.assertEqual({r[2] for r in topic_rows},
+                         {p.name for p in ROOT.glob("[0-9]*.md")})
+        for num, _text, link, title in topic_rows:
+            self.assertTrue(link.startswith(num + "-"), (num, link))
+            h1 = next(line[2:].strip() for line in
+                      (ROOT / link).read_text(encoding="utf-8",
+                                              errors="ignore")
+                      .splitlines() if line.startswith("# "))
+            # Index drops the "NN — " prefix and trailing " (Eclipsia)".
+            h1 = re.sub(r"^\d+ — ", "", h1)
+            h1 = re.sub(r" \(Eclipsia\)$", "", h1)
+            self.assertEqual(title, h1, link)
+
+    def test_router_in_sync_with_routes(self):
+        router = (ROOT / "ROUTER.md").read_text(encoding="utf-8")
+        self.assertEqual(finder.render_router(router), router)
+        rows = [line for line in router.splitlines()
+                if line.startswith("| ")
+                and not line.startswith("| If your task")]
+        self.assertEqual(len(rows), 132)
+
+    def test_sanctuary_phrasings(self):
+        for query in ("sanctuary", "sanctuary system",
+                      "activate the sanctuary",
+                      "sanctuary safety radius",
+                      "chapter 1 sanctuary",
+                      "cleanse ledger sanctuary"):
+            self.assert_top(query, "95-")
+        # Specific intents keep their owners, 95 second.
+        for query, first in (("heal at sanctuary", "96-"),
+                             ("sanctuary respawn", "92-"),
+                             ("sanctuary spacing", "21-"),
+                             ("sanctuary fast travel", "46-"),
+                             ("save at sanctuary", "20-")):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith(first), (query, tops))
+            self.assertTrue(tops[1][0].startswith("95-"), (query, tops))
+        self.assert_top("sanctuary hearth cooking", "78-")
+        self.assert_top("warp to sanctuary", "46-")
+
+    def test_pb_d4_blue_allowed_and_routed(self):
+        for query in ("PB-D4", "PB-D5", "blue chest core",
+                      "glowing blue chest core", "navy outfit"):
+            self.assertIsNone(finder._fence(query), query)
+            self.assert_top(query, "30-")
+        # Blue telegraph: not fenced (PB-D4), but RED lock warned.
+        self.assertIsNone(finder._fence("blue telegraph"))
+        self.assertTrue(any("telegraphs are RED" in w
+                            for w in finder._warnings("blue telegraph")))
+        self.assert_top("blue telegraph", "07-")
+        # Purple crystal/shard: warned (white lock), never fenced.
+        for query in ("purple crystal", "purple shards"):
+            self.assertIsNone(finder._fence(query), query)
+            self.assertTrue(any("WHITE" in w
+                                for w in finder._warnings(query)), query)
+
+    def test_ch1_kit_queries(self):
+        for query in ("chapter 1 kit", "Ch1 kit", "town kit",
+                      "chapter 1 starter kit", "Briarford kit",
+                      "modular building kit", "house kit"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("69-"), (query, tops))
+            self.assertTrue(tops[1][0].startswith("03-"), (query, tops))
+        self.assert_top("chapter 1 town", "06-")
+        self.assert_top("chapter 1 combat", "07-")
+        # Character/identity kits are not the building kit.
+        self.assertFalse(top("identity kit clone", 1)[0][0]
+                         .startswith("69-"))
+        self.assertFalse(top("character kit", 1)[0][0].startswith("69-"))
+
+    def test_platform_dead_scope_variants(self):
+        for query in ("ios port", "iphone version", "ipad build",
+                      "mouse", "mouse support", "arrow keys movement"):
+            kind, msg = finder._fence(query)
+            self.assertEqual(kind, "excluded", query)
+            self.assertIn("mobile-only Android", msg, query)
+        # Touch joystick is in-scope UI, not dead scope.
+        self.assertIsNone(finder._fence("touch joystick"))
+        self.assert_top("touch joystick", "16-")
+
+    def test_ledger_namespace(self):
+        # Bare D<n> = studio LEDGER queue, not a playbook lock.
+        self.assert_top("ledger D4", "39-")
+        self.assert_top("studio ledger", "39-")
 
 
 if __name__ == "__main__":

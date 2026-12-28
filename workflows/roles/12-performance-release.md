@@ -10,9 +10,10 @@ Roadmap/acceptance: `../../studio/03-ROADMAP-P0-P1.md`. This file defines a
 
 **Release rule that overrides all generic release advice:**
 local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
-milestone mirror only; **explicit Neonyne approval is required for every
-push, PR, merge, release, APK upload, or distribution** — no standing
-pre-approval, never force-push. This role *prepares* releasable builds
+milestone mirror only; **explicit Neonyne approval is required for
+release, APK upload/distribution, and any push/PR/merge outside the
+coordinator's standing workflow** (38 §0) — never force-push, no
+2D/3D assets pushed without approval. This role *prepares* releasable builds
 and evidence; Neonyne *decides* release. Preparing ≠ publishing.
 
 **Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
@@ -123,9 +124,9 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 
 ### 5.1 Performance loop (measure → rank → one category → re-measure)
 1. **Name the target:** tier, scene, duration (soak ≥ several minutes for
-   thermal claims), frame target (60 Hz sim; render up to 120 where the
-   panel and thermals allow — an uncapped 120 that throttles to stutter
-   is worse than a paced 60).
+   thermal claims), frame target (60 FPS design; 120 only as gated opt-in per 29/52,
+   never the design target — an uncapped 120 that throttles to
+   stutter is worse than a paced 60).
 2. **Baseline on device, release/profile build** — never editor FPS,
    never debug-build numbers presented as release numbers. Record
    renderer actually running — **locked renderer (BOUNDARIES PB-D6)**; draw-call counts are renderer-specific, so a draw-call number without the
@@ -149,12 +150,14 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    unlock, low-battery/thermal states, charger in/out where relevant.
    Average FPS with visible stutter = pacing problem until proven else.
 7. **Hand to TEST/QC** for independent verification of the claim on the
-   frozen tree; update budget table + known issues via DOCS/CONTINUITY.
+   frozen tree; record measurements + known issues via
+   DOCS/CONTINUITY (budget numbers change only in BOUNDARIES, by
+   its owner — this role proposes, never edits a second table).
 
 Frame budgets for reference: 120 FPS = 8.33 ms, 60 = 16.67 ms (BOUNDARIES p95 ≤16.7 ms)
 total frame. Budgets are Eclipsia decisions validated on device, not web
-facts; generic "≤100 draw calls" rules of thumb are starting hypotheses
-to measure, not gates, until Eclipsia data sets its own.
+facts; draw-call tiers are single-sourced in BOUNDARIES PB-D15 — generic
+web rules of thumb never replace or restate them.
 
 ### 5.2 Build / export workflow (local preparation)
 1. Confirm frozen tree + TEST/QC rung status; refuse gate builds from a
@@ -277,11 +280,12 @@ authorises an account, upload, or submission.
   Q-11 residency budget, Q-12 resource/scene streaming, Q-13 lower-tier
   device, Q-14 corpus/toolchain proof (with TEST/QC). Unity/Godot-era
   proof for these is history; passes are never inherited across engines.
-- **3D-specific costs (current direction, Neonyne 2026-12-27):** draw
-  calls, visible tris, overdraw/transparency, shadow-casting lights,
-  texture residency, UI CanvasLayer cost. Budgets single-sourced in
-  BOUNDARIES.md / 52 / 41 — do not re-derive here. (Older pure-2D
-  wording in this role was superseded; 3D isometric governs.)
+- **HD-2D costs (PB-D1):** draw calls (incl. 12 separate shard
+  sprites, 70), town visible tris, sprite-atlas residency/overdraw,
+  shadow-casting lights, texture residency, UI CanvasLayer cost.
+  Budgets single-sourced in BOUNDARIES.md / 52 / 41 — do not
+  re-derive here. (Older pure-2D and 3D-cast wording superseded:
+  detailed 2D cast in 3D isometric town governs.)
 - **Combat worst case is bounded by canon:** ≤6 enemies, ≤3 telegraphs,
   shard forms assembling — perf scenes should use that bound, not
   unbounded stress that canon forbids, nor empty rooms that flatter.
@@ -291,9 +295,10 @@ authorises an account, upload, or submission.
 - **Toolchain:** Blazium editor + matching templates installed locally
   (`~/workspace/tools/blazium/ (machine-local only)` per docs); debug APK export PROVEN 2026-12-28 (BOUNDARIES Tool Status);
   device proof + release NOT RUN until a ticket records them. Free tools only.
-- **GitHub:** milestone mirror only, explicit approval every push/PR/
-  merge/release/APK, never force-push, gitleaks/redaction check before
-  any approved mirror push.
+- **GitHub:** milestone mirror only; explicit approval for release/
+  APK/distribution and pushes outside the coordinator's standing
+  workflow (38 §0), never force-push, gitleaks/redaction check
+  before any approved mirror push.
 
 
 ## Pipeline / Tools ownership (role 12)

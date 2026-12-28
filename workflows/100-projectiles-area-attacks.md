@@ -20,9 +20,11 @@ with a readable tell before it can hurt. No homing in Ch1.
   invisible walls; dash i-frames answer every type (07/25).
 - Friendly fire off by default; enemy zones hurt enemies only
   where authored as a tactic, never by accident.
-- Colour law [Canon]: RED telegraph/danger, purple corruption zone,
-  white only Elyra/sanctuary; shape+motion carry meaning, colour
-  alone never does (accessibility).
+- Colour law (PB-D4/PB-D5): telegraph footprint/fill is RED
+  shape+colour, never purple fill — purple is corruption identity
+  inside an activated zone only; white only Elyra/sanctuary;
+  blue/navy allowed elsewhere, never as the danger cue. Shape+motion
+  carry meaning, colour alone never does (PB-D11).
 - Caps per screen [Proposal]: <=24 live projectiles, <=4 zones;
   oldest cosmetic trail dies first, gameplay shapes never culled.
 
@@ -36,4 +38,4 @@ caps test · dash-answer test · colour/shape read capture.
 
 ## 4. Gates (NOT RUN)
 Owner: 100 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-PJ1 tells meet 07 floor, footprint ≥ hit area (log/capture) · PJ2 0 tunnelling in swept-collision test · PJ3 ≤24 projectiles/≤4 zones in log · PJ4 dash (200 ms buffer) answers both Ch1 types · PJ5 shape read at phone size, colour removed · PJ6 worst-view within 52 budget.
+PJ1 tells meet 07 floor, footprint ≥ hit area (log/capture) · PJ2 0 tunnelling in swept-collision test · PJ3 ≤24 projectiles/≤4 zones in log · PJ4 dash (buffer PB-D8) answers both Ch1 types · PJ5 shape read at phone size, colour removed · PJ6 worst-view within 52 budget.

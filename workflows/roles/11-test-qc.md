@@ -1,32 +1,32 @@
 # 11 — TEST / QC Role — Eclipsia
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
-Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
-open-world compact continent, Chapter 1 / western region first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
-(canon §35, adopted by Neonyne 2026-12-27). Story/design truth:
+**Project shape:** Eclipsia — HD-2D action RPG (detailed 2D cast,
+PB-D1, in a 3D isometric pixel-texture town), mobile-only Android
+(no desktop/WASD/gamepad/ultrawide, PB-D12), Blazium **0.9.149** +
+GDScript, `gl_compatibility` (PB-D6), open-world compact continent,
+Chapter 1 / western region first. Story/design truth:
 `../../story/gdd-canon.md`. Roadmap/acceptance:
 `../../studio/03-ROADMAP-P0-P1.md`.
 This file defines a **role**, it does not change canon, gates, or status.
 At writing: Gate 1A **0/2** [historical snapshot — verify in studio/STATUS.md], Chapter 1 **not ready**, device proof
 **NOT RUN** — TEST/QC must never report otherwise on internal checks alone.
 
-> **Two non-negotiable Eclipsia rules shape this whole role:**
-> 1. **Makers never self-QC code / proof claims.** The agent that wrote a
->    system, fix, or test cannot be the sole checker who passes it.
-> 2. **No QC gate for art (Neonyne, 2026-12-27, "No need for qc for art").**
->    Candidate art that passes the *maker's* quality / consistency / cut /
->    fringe checks is usable / production-usable without an independent
->    art-QC verdict. Neonyne's identity/look verdict still wins and can
->    reject/reopen any asset. TEST/QC therefore does **not** block art
->    promotion, does not re-impose a "strictly-final by independent QC"
->    art gate, and does not spend cycles art-QC-ing. It *does* still test
->    code that loads/places/animates art, collisions, sorting, streaming,
->    save flags, and rendered behaviour — that is code/proof, not art taste.
+**Two non-negotiable Eclipsia rules shape this whole role (PB-D14):**
+1. **Makers never self-QC code / proof claims.** The agent that wrote a
+   system, fix, or test cannot be the sole checker who passes it.
+2. **No QC gate for art (Neonyne, 2026-12-27, "No need for qc for art").**
+   Candidate art that passes the *maker's* quality / consistency / cut /
+   fringe checks is usable / production-usable without an independent
+   art-QC verdict. Neonyne's identity/look verdict still wins and can
+   reject/reopen any asset. TEST/QC therefore does **not** block art
+   promotion, does not re-impose a "strictly-final by independent QC"
+   art gate, and does not spend cycles art-QC-ing. It *does* still test
+   code that loads/places/animates art, collisions, sorting, streaming,
+   save flags, and rendered behaviour — that is code/proof, not art taste.
 
 ---
 
@@ -300,12 +300,13 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 - **Canon oracles to pin in tests:** §32 shard identity (flying white
   shards visibly assembling into Dual Blades/Sword/Scythe, no solid
   weapon/hilt, freeze-frame countable shards); 3 skills + ultimate per
-  form; ultimate self-damage never below 1 HP; unlocks Ch1 Dawnbrand /
-  Ch2 Cinder Halo / Ch4 Umbral Lance / Ch8 Eclipse Requiem; telegraph
+  form; ultimate self-damage never below 1 HP; Ch1 scope = Dual +
+  Dawnbrand unlock (later: Ch2 Cinder Halo / Ch4 Umbral Lance /
+  Ch8 Eclipse Requiem); telegraph
   floor 0.45 s; ≤6 enemies / ≤3 telegraphs; locked input buffer (PB-D8);
   sanctuary respawn; ordered main-quest chain with diegetic soft gating.
-  (Shard count 12 is implementation truth with a Neonyne canon gate open
-  per KI-06 — test behaviour, do not cite §32 for the number.)
+  (Shard count/layer are locked: 12 white shards, separate 2D layer,
+  PB-D2 — pin the count in tests.)
 - **Known-issue regression targets (examples):** dialogue call-site
   coverage (15 sequences), meal-flag/west-open + legacy-save soft-lock,
   Dawnbrand locked before resonance, NPC prompt gating context,

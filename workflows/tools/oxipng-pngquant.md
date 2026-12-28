@@ -1,7 +1,7 @@
 # oxipng + pngquant — Playbook (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: oxipng + pngquant. Status (verified 2026-12-28): INSTALLED. oxipng 10.2.1 + pngquant 3.0.3. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: oxipng + pngquant. Status (verified 2026-12-28): INSTALLED. oxipng 10.2.1 + pngquant (libimagequant 3.0.3). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### When NOT to use
 - **Not an APK/VRAM optimisation.** Running it "before Blazium import
-  for APK sizing" is the superseded routing (APPS.md) — zero benefit,
+  for APK sizing" is superseded routing — zero benefit,
   extra binary diffs, false size claims.
 - Not with `--alpha` on production textures/sprites: it rewrites RGB
   of fully transparent pixels ("visually lossless", technically
@@ -94,8 +94,8 @@ dead weight there.
 
 ### Version / path / licence
 - **pngquant pkg 2.18.0-1build3** (binary prints libimagequant
-  `3.0.3`, verified 2026-12-28), `~/workspace/tools/bin/pngquant` wrapper →
-  `tools/pngquant/rootfs/` (Ubuntu noble deb extracted user-local,
+  `3.0.3`, verified 2026-12-28), `~/workspace/tools/bin/pngquant` →
+  `~/workspace/tools/pngquant/pngquant` (verified on disk 2026-12-28;
   no colour-profile support compiled in). **GPL-3.0.**
   Verified locally: `--version`/`--help`.
 - Lossy: converts 24/32-bit RGBA → ≤256-colour palette PNG with
@@ -111,7 +111,7 @@ dead weight there.
 
 ### When NOT to use
 - **Never on sprites, tiles, UI, pixel textures, atlases, normal/
-  emissive maps — ever** (APPS.md: REMOVE from game pipeline).
+  emissive maps — ever** (REMOVE from game pipeline; this file is the record).
   Palette quantise + dithering invents/shifts colours, breaks the
   palette contract, binary-alpha/fringe validation and texel read;
   and Blazium re-encodes anyway, so APK benefit is exactly zero.
@@ -174,7 +174,7 @@ python3 -c "from PIL import Image;import sys;im=Image.open(sys.argv[1]).convert(
 **Verdict (2026-12-28, installed):** **DEMOTE to web/docs only; REMOVE from game pipeline.** Binary kept
 for thumbnails/screenshots with quality floor + visual check.
 Never sprites — no exceptions without Neonyne explicitly reopening
-the APPS.md verdict.
+this verdict.
 
 ## Sources
 - https://github.com/oxipng/oxipng

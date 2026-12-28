@@ -207,7 +207,9 @@ Sourced calibration: mobile guides put small props at 100–300 tris (mid-range)
 §14.6]`. Iso camera + pixel textures argue for the low end; exceeding a row needs a written reason
 in the brief, not silent drift.
 
-### 5.2 Scene budgets (worst-case view: Briarford plaza combat) — pointer only
+### 5.2 Scene budgets (worst-case view: Briarford plaza benchmark-fiction combat load) — pointer only
+
+**Plaza label:** the plaza has no combat in gameplay (no-combat safe node, 07/17); "plaza combat" in this file always means a labelled perf-benchmark capture with capture-spawned enemies, never a gameplay encounter. The gameplay worst case is a real combat pocket (ford/orchard/east edge, 07).
 
 Scene/perf numbers live in **BOUNDARIES.md "Single-source provisional
 numbers"** (the only scene budget to quote; draw calls PB-D15) — no
@@ -1146,7 +1148,7 @@ Residency classes `[Proposal]`; rings/threading stay `20`, warm-up/hitch stay `1
 | CA4 Pack audit | Scripted per 121: 4 px padding + 2 px dilation, ≤2048² packs, 35 frames/2048² honest count, trim pivot offsets, mirror map, naming regex, cast `.import` lossless/no-mips | 0 FAIL on Briarford roster + Elyra packs |
 | CA5 Frame economy | Manifest frame counts vs **121 §3/§8**; 16-dir uniform per character or 8-dir; no form-baked body sets | Counts ≤ 121 rows or written exception + re-sum |
 | CA6 Streaming drill | Ring crossing, fast travel, dialogue in/out, form swap: load hitch log (`113`), VRAM return after unload, border-oscillation thrash count | No first-use hitch; VRAM returns ±5%; 0 thrash |
-| CA7 Worst-view draws | Briarford plaza combat, design-max cast incl. 12 shard Sprite3D draws: total draws incl. shadow/UI/VFX | within BOUNDARIES PB-D15 (§5.2 pointer only) |
+| CA7 Worst-view draws | Briarford plaza **benchmark-fiction** combat load (plaza has no gameplay combat, 07/17 — capture-spawned only; §5.2 label), design-max cast incl. 12 shard Sprite3D draws: total draws incl. shadow/UI/VFX; same load also counted in a real combat pocket | within BOUNDARIES PB-D15 (§5.2 pointer only) |
 | CA8 Device soak | POCO + one weaker/Adreno device: FPS, thermal minute-20, PSS vs `20` ceilings, low-tier shed order | `52` gates; POCO pass alone ≠ floor proof |
 
 ### 17.10 Sources for §17

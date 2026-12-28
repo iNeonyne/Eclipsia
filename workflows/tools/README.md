@@ -46,12 +46,15 @@ spriteterrain, sox, laigter, lmms, audacity.
 | [uv.md](uv.md) |
 
 `APPS.md` cited in per-tool files = repo-root `../../tools/APPS.md`
-(not in this directory). Cross-links: asset route [../41-asset-pipeline-import-validation.md](../41-asset-pipeline-import-validation.md) ·
+(not in this directory) — a historical install record only: its
+installed/KEEP claims are stale where they conflict with BOUNDARIES
+Tool Status, which wins. Machine-local install record:
+`~/workspace/tools/ENV.md` (outside the repo). Cross-links: asset route [../41-asset-pipeline-import-validation.md](../41-asset-pipeline-import-validation.md) ·
 engine [../28-engine-blazium-godot-deep.md](../28-engine-blazium-godot-deep.md) ·
 find any Playbook: `../ROUTER.md` or `python3 ../find_playbook.py "<task>"`.
-Repository automation (`tools/studio/validate_studio.py`,
-`new_ticket.py`) lives outside this index; see
-`studio/OPERATING-CONTRACT.md`.
+Repository automation (repo-relative `tools/studio/validate_studio.py`,
+`tools/studio/new_ticket.py`) lives outside this index; see
+`../../studio/OPERATING-CONTRACT.md`.
 
 Sprite conformance validator (repo automation, not a per-tool
-Playbook): `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra` — contract `../121-hd2d-sprite-cast-contract.md`, production `../02-blender-character.md`.
+Playbook; run from repo root): `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra` — contract `../121-hd2d-sprite-cast-contract.md`, production `../02-blender-character.md`.

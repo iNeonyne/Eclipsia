@@ -1,7 +1,7 @@
 # Role 08 — Sprite Animation: 2D Cast Animation (Eclipsia, HD-2D)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 2D sprite animation (directions, clips, timing); Blender = town only; coverage 61, 67, 70, 86, 100, 106, 110, 120, 121 (accountable for 121 cast contract with role 05) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
+> Owner: 2D sprite animation (directions, clips, timing); Blender = town only; coverage 61, 67, 70, 86, 100, 106, 110, 120, 121 (accountable for 121 cast contract with role 05) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 ## 1. Purpose
@@ -46,7 +46,7 @@ and no clip hides a RED telegraph or breaks grounding at locked pitch (PB-D7).
 
 **Does not own**
 - Sprite identity/production (05), combat rules/frame-data numbers
-  (04/25), VFX construction (06 — this role specs timing surfaces),
+  (04/25), VFX construction (15 — this role specs timing surfaces),
   town/Blender prop animation (06), audio (10 — cue markers only),
   accessibility sign-off (09 — reduced-motion/flash inputs supplied).
 
@@ -56,7 +56,7 @@ and no clip hides a RED telegraph or breaks grounding at locked pitch (PB-D7).
 |---|---|---|
 | Sprite sets | Role 05 | All directions, anchor, part splits if cutout |
 | Frame data | Role 04 / topic 25 | Startup/active/recovery, cancel windows, buffer |
-| Telegraph spec | Role 04 | Windup duration (≥0.45 s floor), RED marker shape |
+| Telegraph spec | Role 04 | Windup duration (07 floor), RED marker shape |
 | Behaviour | Roles 03/04, topics 17/47 | States, speeds (move PB-D8), crowd caps |
 | Shard forms | Topic 70 / canon | Form silhouettes, skill/ultimate beats |
 | Budgets | Role 12 / topic 41 | Atlas/frame caps, import settings |
@@ -101,7 +101,7 @@ role-12 ticket. Blender: town only, via role 06.
 - [ ] Guaranteed directions complete per locomotion clip (PB-D1/121; stretch only if ticketed)
 - [ ] Anchor stable; no foot sliding at locked speed (PB-D8); grounding read intact
 - [ ] Startup/active/recovery + cancels honour frame data, buffer (PB-D8)
-- [ ] Telegraph windup ≥0.45 s readable; RED marker never occluded
+- [ ] Telegraph windup meets 07 floor, readable; RED marker never occluded
 - [ ] Shards PB-D2 count, separate, countable freeze-frame in every form/beat
 - [ ] Black cloth gloves with gold trim visible in hand poses; torn-glove
       damage robotics stage clips present where locked
@@ -114,8 +114,8 @@ role-12 ticket. Blender: town only, via role 06.
 - **← Role 05:** sprites/portraits/shard sprites; redraw needs returned
   as explicit tickets (smear frames, damaged variants).
 - **→ Role 04:** clips + timing sheet + markers for state machines.
-- **→ Role 06:** VFX timing surfaces (trails, impacts, corruption
-  tells); town prop motion requests (Blender, 06-owned).
+- **→ Topic 15:** VFX timing surfaces (trails, impacts, corruption
+  tells). **→ Role 06:** town prop motion requests (Blender, 06-owned).
 - **→ Role 10:** cue markers; listening verdict is Neonyne's.
 - **→ Role 09:** reduced-motion/flash variants data for accessibility.
 - **→ Role 12:** atlas/frame counts for budgets; **→ 11:** code claims
@@ -127,7 +127,7 @@ role-12 ticket. Blender: town only, via role 06.
 |---|---|---|
 | Direction | Guaranteed-direction set (PB-D1) coherent, identity marks correct side | Flipped asymmetric mark |
 | Timing | Frame data + locked buffer (PB-D8) honoured | Recovery eats the buffer |
-| Telegraph | ≥0.45 s windup, RED marker legible throughout | Cloak/shards cover marker |
+| Telegraph | 07-floor windup, RED marker legible throughout | Cloak/shards cover marker |
 | Shard law | PB-D2 count countable, assembly readable, no hilt | Blurred solid blade |
 | Grounding | Anchor/feet stable at speed, sorting correct | Sliding, floating, prop clip |
 | Evidence | In-engine capture inspected, NOT RUN honest | Editor playback as device proof |
@@ -148,12 +148,15 @@ not asserted.
 - **Elyra:** tattered black cloak + purple scarf = secondary-motion
   signature; white bob follow-through without scarf covering hands/
   telegraphs; gold halo/ear units rigid; **black cloth gloves with gold
-  trim**; light armour, less arm armour; boots.
+  trim**; small glowing blue chest core (PB-D4; blue/navy allowed);
+  light armour, less arm armour; boots.
   **Damage robotics LOCKED** — damaged-stage clips are production
   scope, not a variant to rig later.
 - **Shards:** Dual Blades/Sword/Scythe from PB-D2 flying white shard
   sprites; ultimate enhances form, damages Elyra (floor 1 HP);
-  distinct silhouette per form/skill.
+  distinct silhouette per form/skill. **Ch1 clip scope = Dual +
+  Dawnbrand only** — Sword/Scythe clips are later-chapter, never a
+  Ch1 gate.
 - **Cast sharing:** shared timing/structure templates across named
   cast + enemies; creatures (dragons, corrupted beasts) bespoke clip
   sets, budgeted separately. Maren's corrupted arm animates as its

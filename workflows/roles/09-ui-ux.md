@@ -253,178 +253,113 @@ its states, strings, sounds, and accessibility pass are in.
 
 ---
 
-## 6. Design standards (numbers owner: topic 16)
+## 6. Design standards — pointer (numbers owner: topic 16)
 
-Numeric UI standards (touch sizes, text floors, contrast, token
-values) are owned by `../16-ui-ux.md` — this section is the role
-summary only; on any conflict 16 wins and this copy is the defect.
-Dark tokens are the purple-black family (PB-D4 token, chosen
-token; blue/navy allowed elsewhere).
+All numeric UI standards — touch sizes/spacing, text floors and
+scale, token values, contrast ratios, HUD homes, typewriter and
+motion timings, toast caps — are owned by `../16-ui-ux.md`.
+This section states only what the **role** owns: judgement,
+accountability, and the checks it signs. It restates no numbers;
+on any conflict 16 wins and a restated copy here is the defect.
+Dark tokens are the purple-black family (PB-D4 chosen token;
+blue/navy allowed elsewhere, RED telegraphs locked PB-D5).
 
-### 6.1 Touch & thumbs (S)
-- Minimum touch target **48×48 dp** (Android guidance; Android-only,
-  PB-D12 — no Apple/desktop floors) — a floor, not a target. Primary combat actions
-  **56–64 dp** (T within sourced range).
-- **≥8 dp** gap between adjacent targets; more between actions with
-  opposite outcomes (dash vs ultimate must never be neighbours at
-  minimum spacing).
-- Landscape two-thumb layout: left thumb = movement, right thumb =
-  actions; never require crossing. Centre of screen stays clear —
-  that is where Elyra, enemies, and telegraphs live.
-- Tappable area may be larger than the visible glyph; size for the
-  fingertip, not the icon.
-- Every press gives instant feedback: visual first (scale/pressed
-  state ~80 ms), then sound, then haptic — never skip visual (S).
-- Destructive/irreversible actions (delete save, spend rare crystal)
-  confirm once, with the safe choice as the easy tap.
-- Left-handed mirror layout + control size (80–120%) + opacity
-  settings are standard expectations, cheap if planned from day one.
+| Topic | Owner section in 16 |
+|---|---|
+| Colour/spacing/motion tokens | 16 §3 |
+| HUD glance tiers + fixed homes | 16 §4 |
+| Touch targets, joystick, action cluster | 16 §5 |
+| Dialogue presentation | 16 §6 |
+| Journal, map, menus, progression, settings | 16 §7 |
+| Iconography | 16 §8 |
+| Typography | 16 §9 |
+| States, feedback, accessibility floor | 16 §10 |
+| Scaling, resolutions, implementation | 16 §11 |
+| Per-screen workflow + QC checklist | 16 §12 |
+| Budget proposals | 16 §13 |
 
-### 6.2 Text & readability (S)
-- Body text floor ~**16 px at design size** (14 absolute minimum for
-  captions); dialogue text independently scalable, target up to
-  **200%** without loss of content/function.
-- Line length for dialogue ~**45–75 characters**; narrow box, not
-  edge-to-edge. Line spacing ≥1.5 for paragraph text.
-- One clear sans/display pairing: a characterful display face for
-  titles/name plates only, a plain readable face for body — and a
-  non-stylised alternative if the display face hurts legibility.
-  Fonts must be licence-clean for commercial shipping (check before
-  use; record provenance).
-- Never bake text into panel/icon art (text scaling breaks it).
+### 6.1 Touch & thumbs (role judgement)
+Landscape two-thumb play: left thumb moves, right thumb acts,
+thumbs never cross, centre of screen stays clear — that is where
+Elyra, enemies, and telegraphs live. Tappable area is sized for
+the fingertip, not the icon. Every press gives instant visual
+feedback first, then sound, then haptic — never skip visual.
+Destructive/irreversible actions confirm once, with the safe
+choice as the easy tap. Left-handed mirror, control size, and
+opacity are planned from day one, not retrofitted. Sizes and
+spacing themselves: 16 §5.
 
-### 6.3 White/gold system (brief L; values T — verify contrast)
-Proposed starting tokens, to be confirmed against real captures:
+### 6.2 Text & readability (role judgement)
+Dialogue is *read*, not skipped: narrow box, short lines, one
+idea per box — the line budget handed to Writers is enforced by
+spec here and by craft there. Display face for titles/name
+plates only, readable face for body, non-stylised alternative if
+legibility suffers. Fonts are licence-clean for commercial
+shipping, provenance recorded before use. Text is never baked
+into panel/icon art (text scaling breaks it). Floors, scale, and
+line measures: 16 §6 + §9.
 
-| Token | Starting value (T) | Use |
-|---|---|---|
-| `ink-900` | `#14101C` | Panel base, dialogue box (purple-black family, PB-D4) |
-| `ink-700` | `#211A2E` | Raised panel, button normal (purple-black family) |
-| `ink-500` | `#322747` | Button pressed/selected fill (purple-black family) |
-| `gold-500` | `#C9A227` | Borders, ornaments, icons, name plates |
-| `gold-300` | `#E8C96A` | Highlights, focus ring, important numerals |
-| `parchment` | `#F2EAD8` | Body text on ink |
-| `danger` | reserved red, shape+icon paired | Telegraphs, low HP, self-damage warning |
-| `success` | reserved, icon paired | Quest complete, sanctuary attuned |
+### 6.3 White/gold system (role judgement)
+Parchment-on-ink body text; gold is trim/accent, never paragraph
+text. Ornament density is a budget — filigree on corners and
+name plates, plain edges where thumbs and text live; ornament
+competing with telegraphs or HP is cut. Meaning is never carried
+by colour alone (rarity, danger, locked/available pair colour
+with icon, shape, pattern, or label), colourblind-checked.
+Panels carry their own contrast over the brightest and darkest
+world areas, proven on captures, not a neutral backdrop. One
+component family everywhere — every banner/icon looking
+different is a studio mistake not to repeat. Token values and
+contrast ratios: 16 §3 + §10; role 09 signs the measured
+contrast record (Accessibility ownership, below).
 
-Rules:
-- **Body text is parchment on ink, never gold on ink** for paragraphs
-  (gold is for accents/headings). Contrast: **≥4.5:1** normal text,
-  **≥3:1** large text and meaningful icons/borders (WCAG AA, S).
-  Measure the actual token pairs with a contrast tool and record the
-  ratios in the design-system doc — do not eyeball.
-- Gold ornament density is a budget: filigree on panel corners and
-  name plates; plain edges where thumbs and text live. Ornament that
-  competes with telegraphs or HP is cut.
-- Meaning never by colour alone: rarity, element, danger, and
-  locked/available all pair colour with icon, shape, pattern, or label
-  (S). Colourblind check (deuteranopia/protanopia/tritanopia) on HP,
-  enemy markers, and form icons.
-- Panels semi-opaque or solid enough that text passes contrast over
-  the brightest and darkest world areas — test over snow-bright and
-  cave-dark captures, not over a neutral backdrop. Body text always
-  gets a solid/adjustable plate behind it (S).
-- Same component, same look everywhere: one button family, one slot
-  family, one tab family. Every banner/flag/icon looking different
-  was already called out as a studio mistake not to repeat (L, art
-  consistency rule applies to UI equally).
+### 6.4 HUD layout (role judgement)
+Top corners orient, bottom corners are thumbs, centre is the
+world. HP never moves between sessions (muscle memory); low HP
+is never colour alone. **Ch1 cluster = attack + Dawnbrand (S1)
++ dash only** — no form-switch, S2/S3, or ultimate buttons
+(49/70); full-kit elements appear only at their unlock chapters,
+and the ultimate, when it exists, is separated so a panic tap
+can't fire it and shows its self-cost before activation.
+Cooldowns read as sweep + time + ready cue; a grey icon alone
+reads as "broken". Toasts never cover Elyra or the boss bar.
+Damage-number policy is joint with Combat and never hides
+telegraph fills. **No live minimap in Ch1** (46 owns this); do
+not design a Ch1 minimap HUD slot. Homes, tiers, and caps:
+16 §4.
 
-### 6.4 HUD layout (landscape, starting pattern S/T)
-```
-┌──────────────────────────────────────────────────────┐
-│ [HP + form portrait]        [Boss bar, if any]  [⚙ ⏸]│
-│ [Objective tracker]                    [Compass ticks] │
-│                                                      │
-│                    WORLD (clear)                     │
-│        [Interact prompt, contextual, near Elyra]     │
-│ [Joystick zone]              [Skills arc] [Attack]   │
-│                              [Dash]   [Dawnbrand Ch1] │
-└──────────────────────────────────────────────────────┘
-```
-- Top corners: orientation/status. Bottom corners: thumbs. Centre:
-  world. Boss HP top-centre, only during boss encounters (S).
-- HP bottom-left or top-left — pick one, never move it between
-  sessions (muscle memory, S). Colour shift + pulse + icon below 30%
-  (T), not colour alone.
-- Skill cluster bottom-right arc, sized by frequency/consequence,
-  attack largest. **Ch1 cluster = attack + Dawnbrand (S1) + dash
-  only** — no form-switch, S2/S3, or ultimate buttons (49/70).
-  Full-kit arc (3 skills + form-switch + dash + ultimate) is
-  DEFERRED to its unlock chapters; then ultimate gets a distinct
-  shape/ring, separated so a panic tap can't fire it — ultimate
-  **self-damage** (L) makes accidental activation a design fault,
-  and its button must show the self-cost affordance (e.g. HP-cost
-  pip) before activation, per Combat's final rule.
-- Cooldowns: radial sweep + numeric seconds under ~3 s (T) + dimmed
-  icon + "ready" flash/sound. A grey icon alone reads as "broken".
-- Toasts/banners: one queue, max ~3 visible, duplicates merged,
-  never over Elyra or the boss bar (S). Quest-complete, level-up,
-  and sanctuary cards are banners; loot spam is not.
-- Damage numbers: policy decision with Combat (on/off, player vs
-  enemy, crit treatment), tabular figures, capped count, toggle in
-  settings. Numbers must never hide telegraph fills.
-- Minimap: **no live minimap in Ch1** (46 owns this; objective chip
-  + compass ticks + full map). Revisit only per 46 §3.4 constraints;
-  do not design a Ch1 minimap HUD slot.
+### 6.5 Dialogue UI (role judgement)
+Text-only (L): bottom panel, name plate, consistent portrait
+frame (detailed 2D, PB-D10), continue indicator only when the
+line is complete. First tap completes the line, second tap
+advances — one press never does both. Nothing auto-advances by
+default. Choices look like choices; unavailable-choice policy
+is joint with Writers and applied consistently. Log/history
+always available; skip is deliberate, never a single accidental
+tap. Dialogue suspends combat input so taps advance text, not
+attacks. Measures and timings: 16 §6.
 
-### 6.5 Dialogue UI (text-only, L)
-- Bottom-anchored narrow panel, ink plate, gold name plate,
-  portrait frame left (consistent crop across aspect ratios),
-  continue indicator that pulses only when the line is complete.
-- Typewriter reveal ~30–60 chars/s (S), punctuation pauses, driven by
-  elapsed time not per-frame; **first tap completes the line, second
-  tap advances** — one press must never do both (input-buffer the
-  transition). Instant-text option + speed slider + reduced-motion
-  respect (S).
-- Nothing auto-advances on a timer by default; optional auto mode is
-  a setting, off by default (S).
-- Choices: large touch targets, generous vertical spacing, scrollable
-  bounded list if long, focused option kept visible; unavailable
-  choices hidden vs shown-disabled-with-reason is a Writers+UI joint
-  policy, applied consistently (S).
-- Conversation log/history always available; skip (hold-to-skip with
-  progress ring) for repeat scenes, never a single accidental tap.
-- Line budget handed to Writers: ~2–3 short lines per box, one idea
-  per box; walls of text train skipping (S). UI enforces by spec,
-  Writers enforce by craft.
-- Dialogue pauses or safely suspends combat input; skill buttons
-  hidden/disabled during dialogue so taps advance text, not attacks.
+### 6.6 Menus, journal, map, progression (role judgement)
+One primary action per screen, obvious at a glance; continue /
+new journey unmissable on title. Journal objective template:
+verb + target + place. Map markers differ by shape + label, not
+colour alone; sanctuary fast-travel exists only once a network
+exists — Ch1 has exactly 1 sanctuary, so no Ch1 travel action
+(95/46). Progression reads as form/skill unlocks and crystal
+nodes, never a gear paper-doll; locked nodes show their
+requirement. Inventory is tap-to-select/tap-to-use (hover does
+not exist on touch). Settings apply live where safe and say so
+where they don't. Save slots name chapter/place/time/level;
+overwrite and delete confirm with the slot named. Layouts and
+depth limits: 16 §7.
 
-### 6.6 Menus, journal, map, progression
-- One primary action per screen, obvious in 3 seconds; home/title
-  makes "continue / new journey" unmissable.
-- Quest journal: active/finished tabs, objective checklist with
-  progress, track-on-HUD toggle, rewards shown, marker-toggle
-  respected (L). Objective text template: verb + target + place.
-- Map: regions, sanctuary icons (attuned vs discovered vs unknown —
-  shape+label, not colour alone), player position + facing.
-  Fast-travel sanctuary→sanctuary (L) only once a network exists —
-  Ch1 has exactly 1 sanctuary, so no Ch1 travel action (95/46).
-- Progression: level + crystal progression (L) presented as
-  form/skill unlocks and crystal nodes — **not** a gear paper-doll.
-  Locked nodes show requirement; respec/reset policy stated on screen
-  if it exists.
-- Inventory: consumables + key items + materials (T taxonomy with
-  Game Design); stack counts, sort/filter, tap-for-detail bottom
-  sheet (hover tooltips don't exist on touch, S), compare view only
-  if a real comparison exists.
-- Settings: audio sliders (Master/Music/SFX/UI — contract with
-  Audio), text size, dialogue speed, control size/opacity/mirror,
-  damage numbers, marker toggle, reduced motion/flash, quality/FPS
-  options with Performance. Settings apply live where safe; Cancel
-  discards where not — and the screen says which.
-- Save/load: slots with chapter/place/time/level, overwrite confirm,
-  corrupted/empty slot states designed, autosave indicator that
-  never blocks input.
-
-### 6.7 Motion & feedback
-- UI motion is information: panel slide = hierarchy, banner = event,
-  button scale = press registered. Decorative motion that delays
-  input is cut. Reduced-motion setting disables slides/pulses/bobbing.
-- Nothing flashes >3 times/second (S, photosensitivity floor).
-- Loading screens: progress that reflects real work or an honest
-  indeterminate state + a lore tip; never a fake percentage that
-  stalls at 90%.
+### 6.7 Motion & feedback (role judgement)
+UI motion is information: panel slide = hierarchy, banner =
+event, button scale = press registered. Decorative motion that
+delays input is cut; reduced-motion replaces slides/pulses.
+Loading progress reflects real work or is honestly
+indeterminate with a lore tip — never a fake percentage.
+Durations and flash limits: 16 §3.3 + §10.
 
 ---
 

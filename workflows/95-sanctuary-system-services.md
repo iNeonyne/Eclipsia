@@ -35,14 +35,17 @@ and can recover; outside, the world is dangerous again.
 
 ## 2. Chapter 1 slice
 Exactly 1 Ch1 sanctuary: battlefield wake (teaches safety/respawn/
-cooking). [Proposal, pending LEDGER D4 above] Briarford shrine +
-floating white crystal = landmark only — not respawn/travel/heal
-node (SN4 tests the proposal once ruled). No fast-travel network
+cooking). [Proposal, pending LEDGER D4 above] A Briarford shrine,
+if ruled a shrine, is a landmark only — not respawn/travel/heal
+node, and carries no white-crystal/sanctuary language unless D4
+rules it a sanctuary (white crystal = Elyra/sanctuary, PB-D5;
+SN4 tests the proposal once ruled). No fast-travel network
 in Ch1.
 
 ## 3. Ticket checklist
 Service matrix per sanctuary · safety radius + leash test · ledger
-flag audit · shrine/sanctuary icon split · activation staging/skip.
+flag audit · shrine/sanctuary icon split (BLOCKED on LEDGER D4 —
+do not seed icons/IDs either way) · activation staging/skip.
 
 ## 4. Gates (NOT RUN)
 Owner: 95 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.

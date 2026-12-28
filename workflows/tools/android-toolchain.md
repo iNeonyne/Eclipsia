@@ -3,7 +3,7 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: Android toolchain — JDK 17 + SDK, Gradle AAB/APK for Eclipsia. Status (verified 2026-12-28): INSTALLED. JDK 17 (Temurin 17.0.21.1+2) + Android SDK/adb/build-tools 36.1.0 (+34.0.0)/platform android-36 (+android-34); licence-hash files present (offline equivalent); debug APK export PROVEN 2026-12-28, device/release NOT RUN. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-⚠️ **Android truth (2026-12-28, ENV.md update + disk + evidence):** build-tools **36.1.0** and platform **android-36** installed (official archives, SHA1-verified); `android-sdk/licenses/` holds the 6 standard published licence-hash files — the offline equivalent of `sdkmanager --licenses`, **not** first-party sdkmanager acceptance (Java TCP blocked; rerun once Java networking works). **Proven:** headless Blazium **debug APK export PASS** (attempt 5, EXIT=0; aapt2/apksigner/zipalign read-back PASS; `studio/evidence/apk-cycle3/`). **NOT RUN:** device install/on-device run, release AAB/signing, Play upload. Publish/send/APK distribution still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp; set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`.
+⚠️ **Android truth (2026-12-28, `~/workspace/tools/ENV.md` update + disk + evidence):** build-tools **36.1.0** and platform **android-36** installed (official archives, SHA1-verified); `android-sdk/licenses/` holds the 6 standard published licence-hash files — the offline equivalent of `sdkmanager --licenses`, **not** first-party sdkmanager acceptance (Java TCP blocked; rerun once Java networking works). **Proven:** headless Blazium **debug APK export PASS** (attempt 5, EXIT=0; aapt2/apksigner/zipalign read-back PASS; repo-relative `studio/evidence/apk-cycle3/`). **NOT RUN:** device install/on-device run, release AAB/signing, Play upload. Publish/send/APK distribution still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp; set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`.
 
 ## Version / path / licence
 
@@ -64,8 +64,9 @@ java -version; apkanalyzer --version; lint --version
    (commands below) — package, versions, ABIs, alignment, signature.
 5. **Lint** the Gradle project (`android/build`) when the template is
    installed; triage errors, baseline only with a ticket.
-6. **Hand off:** SHA-256 + inspection summary in the digest. Install/mirror
-   via `scrcpy-adb.md`. Publish/send = explicit Neonyne approval, always.
+6. **Hand off:** SHA-256 + inspection summary in the digest. Install/
+   logcat/screencap via `scrcpy-adb.md` (adb installed; scrcpy NOT
+   INSTALLED, mirroring NOT RUN). Publish/send = explicit Neonyne approval, always.
 
 ## Exact agent commands
 
@@ -78,7 +79,9 @@ ADB=$HOME/workspace/tools/android-sdk/platform-tools/adb   # SDK platform-tools 
 
 # --- Blazium headless export (binary path per install record pin) ---
 BLAZIUM=$HOME/workspace/tools/blazium/blazium   # verify exists; do not guess
-$BLAZIUM --headless --path game --install-android-build-template
+# Gradle template install is an approved-ticket step ONLY (not needed
+# for the proven non-Gradle debug export; creates game/android/build):
+# $BLAZIUM --headless --path game --install-android-build-template
 $BLAZIUM --headless --path game \
   --export-debug "Android" .qc/builds/eclipsia-debug.apk
 # Release AAB (approved tickets only; preset must be Gradle + AAB):
@@ -149,8 +152,8 @@ tools) de-obfuscates stack traces with that mapping file.
 
 ## Keystore / Secure Vault gate
 
-- Debug builds: standard debug keystore only (APPS.md:
-  `tools/blazium/keystores/`). Fine for POCO proof, never distributable.
+- Debug builds: standard debug keystore only
+  (`~/workspace/tools/blazium/keystores/`). Fine for POCO proof, never distributable.
 - Release keystore: **creating one, choosing its passwords, or using it
   requires explicit Neonyne approval**; passwords live in Secure Vault,
   never in chat, files, env, gradle.properties, or this repo. Agents
@@ -198,7 +201,7 @@ tools) de-obfuscates stack traces with that mapping file.
 platforms android-36/34 + build-tools **36.1.0**/34.0.0 (no NDK/CMake);
 licence-hash files present (offline equivalent, sdkmanager acceptance not
 proven); **debug APK export PROVEN** (attempt 5 + read-back PASS, evidence
-`studio/evidence/apk-cycle3/`); device run, release AAB/signing and 16 KB
+repo-relative `studio/evidence/apk-cycle3/`); device run, release AAB/signing and 16 KB
 `zipalign -P` proof NOT RUN. Release signing stays behind the Secure Vault gate.
 
 ## Sources

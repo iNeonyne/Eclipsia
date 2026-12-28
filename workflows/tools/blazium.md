@@ -13,7 +13,7 @@
 | Export templates `[local]` | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (`android_debug.apk`, `android_release.apk`, `version.txt` = `0.9.149.release`) |
 | Project `[local]` | `game/` (contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
 | Android preset `[local]` | name `Android`, platform Android, package `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
-| Renderer `[local]` | `gl_compatibility` (desktop + mobile keys in `project.godot`) — changing it is a coordinator decision per playbook 28 §3, not an agent whim |
+| Renderer `[local]` | `gl_compatibility` (PB-D6, mobile-only Android; any desktop key in `project.godot` is inert/dead scope) — changing it is a coordinator decision per playbook 28 §3, not an agent whim |
 | JDK / SDK | Temurin JDK **17** at `~/workspace/tools/jdk-17`; Android SDK/adb/build-tools 36.1.0 (+34.0.0), platforms android-36/34 at `~/workspace/tools/android-sdk`; export templates 0.9.149.release installed. Licence-hash files present (offline equivalent; sdkmanager acceptance not proven). **Debug APK export PROVEN 2026-12-28; device/release NOT RUN** (BOUNDARIES Tool Status). |
 | Licence | MIT (Blazium and Godot upstream). No account, no seat fee, no royalty, no licence gate — that is precisely why headless agent operation is viable |
 | Local record | `~/workspace/tools/ENV.md` § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
@@ -185,7 +185,7 @@ the `.import`):
   (shimmering otherwise), generated with alpha-aware settings where
   alpha cutout is used; off only for UI/atlas-exact textures `[verify
   per asset class in playbook 04/24]`.
-- Compression: lossless for hero/character textures; VRAM compression
+- Compression: lossless for hero/cast-sprite textures; VRAM compression
   (ETC2/ASTC on Android) only where a ticket proves no visible damage
   to the pixel look — block compression smears hard pixel edges.
 - Normal/ORM/data maps: linear (non-sRGB) import, never nearest-filtered
@@ -263,10 +263,12 @@ settings, preset `Android` present `[local]`. Headless export requires
 `export_presets.cfg` exactly.
 
 ```bash
-mkdir -p builds  # repo-relative output dir
+mkdir -p .qc/builds  # repo-relative output dir (run from repo root)
+export JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export
+# keep >~400M free in /tmp (BOUNDARIES export gotcha)
 timeout 900 $BLAZIUM --headless --path $PROJ \
-  --export-debug "Android" builds/eclipsia-debug.apk
-echo "exit=$?"; ls -lh builds/eclipsia-debug.apk
+  --export-debug "Android" .qc/builds/eclipsia-debug.apk
+echo "exit=$?"; ls -lh .qc/builds/eclipsia-debug.apk
 ```
 
 - `--export-release "Android" <path>.apk` for release APK; AAB for Play
@@ -301,7 +303,7 @@ in recovery mode.
 
 1. Receive GLB + textures per [`blender.md`](blender.md) QC (scale,
    origin, naming, poly/texture budget from playbook 01/08).
-2. Place under `assets/` by area/type; headless `--import` (§6.2).
+2. Place under repo-relative `game/assets/` by area/type; headless `--import` (§6.2).
 3. Verify `.import` settings (§6.4); fix and re-import if wrong.
 4. Create/extend a wrapper `.tscn`: collision, materials override,
    LOD/visibility range, occlusion behaviour (playbook 43), script hook.
@@ -360,8 +362,9 @@ in recovery mode.
     tested from fixture saves (playbook 20).
 14. **Addon/plugin creep.** Every editor plugin is code running in the
     editor with project access. No new addon without licence check +
-    ticket; PixelLight 2D etc. are recorded exceptions in APPS.md, and
-    2D-era addons must be re-justified for the 3D direction.
+    ticket; no recorded addon exceptions stand (pixellight-2d file
+    deleted 2026-12-28, NOT INSTALLED per BOUNDARIES), and 2D-era
+    addons must be re-justified for the HD-2D direction.
 
 ## 9. QC checklist (per ticket; mark PASS / FAIL / NOT RUN honestly)
 
@@ -400,7 +403,7 @@ decision with playbook 28 evidence (topic 11 cut), not an agent swap.
 - Local: `~/workspace/tools/ENV.md` (Blazium pin, Android trap,
   Autowork route, JDK/SDK, modules off); pinned binary `--version` /
   `--help` output, 2026-12-27; `game/project.godot`,
-  `export_presets.cfg`.
+  `game/export_presets.cfg`.
 - Blazium command line tutorial —
   https://docs.blazium.app/tutorials/editor/command_line_tutorial.html
 - Blazium exporting for Android —

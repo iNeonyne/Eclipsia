@@ -116,7 +116,8 @@ ffmpeg -framerate 60 -i /tmp/movie/frame%08d.png -i /tmp/movie/audio.wav \
 Xvfb / device capture encode, stills, GIF for Neonyne (only when asked):
 
 ```bash
-ffmpeg -i scrcpy_record.mp4 -c:v libx264 -crf 20 -preset medium \
+# adb/other capture; scrcpy NOT INSTALLED
+ffmpeg -i device_capture.mp4 -c:v libx264 -crf 20 -preset medium \
   -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart share.mp4
 ffmpeg -ss 5 -i review.mp4 -frames:v 1 -q:v 2 still_5s.png
 ffmpeg -ss 2 -t 4 -i review.mp4 -filter_complex \
@@ -148,7 +149,7 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
   q4≈128k — pick one convention per project, record in manifest.
 - **`--write-movie` ≠ device proof**: fixed-fps renderer frames prove
   look/content, not POCO FPS/touch/thermal. Device verdicts need
-  scrcpy/device capture + Neonyne gate. Verify flag behaviour and any
+  device capture (adb; scrcpy NOT INSTALLED) + Neonyne gate. Verify flag behaviour and any
   audio sidecar in pinned Blazium 0.9.149 before relying on it.
 - **GIF bloat/banding** without palette pass; pixel art + dither can
   shimmer — check frames. MP4 preferred; GIF only on request.
@@ -169,7 +170,7 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
 - [ ] Capture labelled movie-frames vs device; no FPS claim from movie
 - [ ] Nothing sent/published without Neonyne go
 - [ ] **Listening/viewing verdict — NOT RUN, Neonyne gate**
-- [ ] Independent QC (maker ≠ checker) before "final"
+- [ ] Independent code/proof QC (maker ≠ checker); listening/viewing verdict is Neonyne's (PB-D14)
 
 ## Verdict
 

@@ -74,7 +74,7 @@ rendering/environment/ssil/quality=0
 | Shadow distance | As short as gameplay allows; example cuts directional max distance 100 → 40, orthogonal single cascade on mobile | `[Sourced]` example → tune to iso view size (camera sees limited ground, shadows beyond view+margin are waste) |
 | Transparent overdraw | Few, small, short-lived | `[Sourced]` principle; shard trails/particles capped in §7 |
 
-Draw-call counting note: monitor counts rendered calls, culled objects excluded `[Sourced]` — measure in the worst real view (plaza combat, particles, NPCs), not an empty street.
+Draw-call counting note: monitor counts rendered calls, culled objects excluded `[Sourced]` — measure in the worst real view (a real combat pocket — ford/orchard/east edge, 07 — with particles and NPCs; the plaza itself is a no-combat safe node, 07/17, so a plaza-combat capture is perf-benchmark fiction only, never gameplay), not an empty street.
 
 ### 4. Textures & memory (biggest silent killer)
 
@@ -121,13 +121,13 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 - [ ] Cache node refs in `_ready()` (`@onready`), never `$Node` lookups / group scans per frame; throttle AI/pathfinding (e.g. every N frames, staggered per enemy); reuse arrays, avoid per-frame allocations `[Sourced guide]`.
 - [ ] No `print()` in hot paths in device builds `[Sourced checklist]`.
 - [ ] Physics: simple collision shapes, layer/mask discipline (workflow 01 §6), sleeping/static bodies for town, shard hits via areas/shape queries with masks — not rigid bodies per shard (shards are 2D sprites). Profile `Time > Physics Process` before changing tick rate.
-- [ ] Navigation: repath on interval/target-move threshold, not every physics frame per enemy; avoidance only for agents that need it; cap active combat AI count per arena `[Proposal — budget]` and prove worst case (plaza fight + NPCs fleeing).
+- [ ] Navigation: repath on interval/target-move threshold, not every physics frame per enemy; avoidance only for agents that need it; cap active combat AI count per arena `[Proposal — budget]` and prove worst case in a real combat pocket (ford/orchard/east edge) with NPCs fleeing — never stage it as plaza gameplay (plaza = no-combat safe node, 07/17; a plaza-fight variant is benchmark fiction only).
 - [ ] Animation: limit simultaneously skinned characters in view; distant NPC animation rate reduction; no per-frame skeleton work for off-screen actors.
 - [ ] Loading/streaming: threaded loads, prewarm shaders/materials for combat effects before the fight (first-use hitch), pool enemies/projectiles/particles/damage numbers.
 
 ### 9. Profile properly (the workflow, not a vibe)
 
-1. **Reproduce on device:** worst view script — Briarford plaza, Elyra + max enemies + shard ultimate + NPCs + lamps (night if applicable), 60 FPS cap, record device model, renderer, resolution scale, build type (debug vs release).
+1. **Reproduce on device:** worst view script — Briarford plaza as a **benchmark-fiction capture only** (the plaza has no combat in gameplay, 07/17; enemies are capture-spawned for load, never a gameplay encounter): Elyra (Ch1 kit = Dual + Dawnbrand; any ultimate load is later-kit fiction, not Ch1) + max enemies + NPCs + lamps (night if applicable), 60 FPS cap, record device model, renderer, resolution scale, build type (debug vs release). Pair it with the same load in a real combat pocket (ford/orchard/east edge) so the fiction never substitutes for a gameplay worst case.
 2. **Overlay on:** FPS, frame ms, draw calls, primitives, VRAM, physics ms. Note: some monitors are debug-only / 1 s delayed `[Sourced]`.
 3. **Split CPU vs GPU:** resolution scale 1.0 → 0.5. Big gain = GPU/fill/bandwidth (§§4,6,7). Little gain = CPU/draw calls/effects (§§5,8) `[Sourced troubleshooting]`.
 4. **Profiler capture:** Debugger → Profiler, Start, play the scenario, Stop; read Self time + Calls, not just Total `[Sourced]`. Monitors graph for draw calls/VRAM trend.
@@ -203,7 +203,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 ## Eclipsia-specific notes
 
-- **Briarford plaza combat is the benchmark scene:** Elyra + shard form + ultimate + max Chapter 1 enemies + NPCs + banners/foliage cutouts + lamps. If that holds 60 on minimum-spec at Medium, streets/interiors will follow.
+- **Briarford plaza combat load is a benchmark fiction, not a scene:** the plaza is a no-combat safe node in gameplay (07/17; corruption never in plaza) — enemies/telegraphs placed there exist only in a labelled perf capture, never as an encounter, tutorial, or story beat. As a capture it is still the densest load available: Elyra (Ch1: Dual + Dawnbrand; ultimate load = later-kit fiction) + capture-spawned max Chapter 1 enemies + NPCs + banners/foliage cutouts + lamps. If that holds 60 on minimum-spec at Medium, streets/interiors will follow — and the same load must also be proven in a real combat pocket (ford/orchard/east edge), where combat actually happens.
 - **Crystal shards:** 12 separate 2D sprites (never meshes/MultiMesh), pooled nodes, emissive-look + halo fake glow, capped ribbon trails; no per-shard lights, no per-attack instantiation. Ultimate is the particle/overdraw worst case — profile it specifically.
 - **Pixel-style textures help performance** (small textures, few samples) only if nearest/mipmap/compression settings are right; pixel look via fullscreen post can cost more than it saves — measure (workflow 01 §8).
 - **Iso camera is a performance gift:** fixed angle/distance = tight shadow distance, predictable view size, aggressive culling/chunking, baked lighting that matches the one view. Spend the savings on characters/combat readability, not on unseen geometry.

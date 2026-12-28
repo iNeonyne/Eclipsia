@@ -55,8 +55,9 @@ look copied (30 §8).
   character/room. Hero props (well, shrine, gate) stay handcrafted uniques like Hades rooms; repeat families
   (fence, crate, barrel, stall dressing) are where modularity pays. Hades' lesson cuts both ways: modularise
   only where repetition is real, or the kit costs more than the props.
-- **Reject:** 2D-painted environment textures and portrait-first character pipeline — Eclipsia is real 3D
-  geometry with pixel textures at a fixed iso camera; copying the surface would break occlusion, collision
+- **Reject:** 2D-painted environment textures and portrait-first character pipeline — the town is real 3D
+  geometry with pixel textures at a fixed iso camera and the cast is detailed 2D sprites (PB-D1; portraits
+  detailed 2D, PB-D10 — not rejected); copying the surface would break occlusion, collision
   honesty and day/night lighting.
 
 ### 1.2 TUNIC (Andrew Shouldice) — chunky iso readability
@@ -157,6 +158,9 @@ Boundary rules:
   standalone weapons `[Canon]`; no prop may borrow white-crystal language to look important.
 - If a prop fits two classes, the **stricter** class governs (interactable fence gate = P2+P5: state pair *and*
   snap contract).
+- **Shrine mentions are conditional:** sanctuary/shrine identity and IDs are pending studio LEDGER D4
+  (95) — do not seed, build or count a Briarford shrine as settled until it closes; the §11 bill's shrine
+  line is conditional (bill −1 if ruled out / reclassed).
 
 ### 2.2 Gameplay/story overlay (summary + link)
 
@@ -237,7 +241,7 @@ base course on anything masonry, timber framing rhythm shared with 69's building
 stone's lit face and lighter than Elyra's cloak. Variable: height within class range, cap pitch within the
 locked family angle, dressing attachments, wear marks. Exceptional: the well and shrine may exceed height/accent
 norms as landmarks — named in brief, not by drift. Prohibited: photographic texture, baked sunset,
-red/purple/white scenery masses, #14101C heraldry cloth beyond one banner element, corruption in the plaza `[Canon]`.
+red/purple/white scenery masses, #14101C heraldry cloth beyond one banner element, corruption in the plaza `[Canon]`. Blue/navy are allowed colours (PB-D4), not reserved scenery language.
 
 ---
 
@@ -587,8 +591,8 @@ banned (41).
 Shared mesh + shared material for repeats; MultiMesh for many copies, **chunked spatially** — MultiMesh draws
 all instances at one LOD and culls as a whole `[Sourced §16.14]`, so chunk size ≈ LOD0 distance band, per-chunk
 visibility range, tight AABB. Automatic instancing of identical MeshInstance3D is not assumed on locked gl_compatibility
-(41 §5.2). Every prop brief states its expected worst-view draw-call contribution; the plaza-combat worst view
-must hold ≤120 design `[Canon — BOUNDARIES]`, counted with shadow, UI and VFX, not props alone.
+(41 §5.2). Every prop brief states its expected worst-view draw-call contribution; the plaza worst view (plaza = no-combat safe node; "plaza combat" = benchmark-capture fiction only, 41 §5.2)
+must hold the PB-D15 design budget (BOUNDARIES, pointer only), counted with shadow, UI and VFX, not props alone.
 
 ### 8.5 Ground contact (prop half; ground half is 53 §8)
 
@@ -784,11 +788,9 @@ justification (32) and a cut or budget note. The bill is regenerated from the ma
 ---
 
 ## 12. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-> Gate status 2026-12-28: NOT RUN until run; owner: 03 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
-
 > Gate owner: 03 (prop modelling craft + reuse/parts library). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
-Makers never self-QC `[Canon]`; PASS needs evidence attached. Internal PASS is never "Chapter 1 ready" — Neonyne
+Makers never self-QC code/proof (PB-D14; art look = Neonyne, no art-QC gate); PASS needs evidence attached. Internal PASS is never "Chapter 1 ready" — Neonyne
 look verdict, device and playtest gates remain separate. **All gates below are currently `NOT RUN`** (no line-up
 capture, density lock, library audit or device proof exists yet for this system).
 
@@ -803,7 +805,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 | G03-7 Collision/LOD/occlusion | Walk tests 0 stuck, stair ramp climb pass, 0 visible LOD pops at swap, sight lanes clear | Test record + captures | `NOT RUN` |
 | G03-8 Ground contact | 0 floating props in street/plaza captures (contact gap ≤0.02 m) | Capture review (with 53) | `NOT RUN` |
 | G03-9 State pairs | Door/chest/breakable swaps keep footprint/collision/prompt; soft-lock cells pass | Test pack with 42 | `NOT RUN` |
-| G03-10 Worst-view budget | Plaza combat: draw calls ≤120 design (BOUNDARIES), ≤250k visible tris, p95 ≤16.7 ms on device | Profiler capture (08/29/52) | `NOT RUN` |
+| G03-10 Worst-view budget | Plaza benchmark capture (fiction load, plaza has no gameplay combat): draw calls within PB-D15 design budget (BOUNDARIES), ≤250k visible tris, p95 ≤16.7 ms on device | Profiler capture (08/29/52) | `NOT RUN` |
 | G03-11 Bill discipline | Manifest counts vs §11 bill within ±10%; growth explained or cut | Milestone count diff | `NOT RUN` |
 
 ---

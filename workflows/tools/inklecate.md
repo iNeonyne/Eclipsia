@@ -8,7 +8,7 @@
 | Item | Value |
 |---|---|
 | inklecate | Historical: **1.2.1** once recorded — **NOT INSTALLED now**, no local verification stands; MIT (inkle) upstream |
-| Binary | Historical only: a former `tools/bin/` path was once recorded — **not present now**, do not cite as current |
+| Binary | Historical only: a former machine-local `~/workspace/tools/bin/` path was once recorded — **not present now**, do not cite as current |
 | Usage line (historical) | `inklecate <options> <ink file>` — no `--help`/`--version` flag was recorded historically; not verified on any current binary |
 | Output | compiled story JSON for an Ink runtime (C#/JS ports; Blazium needs a GDScript Ink runtime or a ticketed bridge — see Gotchas) |
 
@@ -35,7 +35,7 @@
   voice cards, or the 12-chapter outline. Continuity review is separate.
 - Not the runtime: inklecate output JSON still needs an Ink runtime in
   Blazium. Do not claim "dialogue works in game" from a compile pass.
-- Not for localisation, voice (text-only game), or UI layout proof —
+- Not for excluded scope (localization is excluded, BOUNDARIES rule 6), voice, or UI layout proof —
   line length/readability on phone is a device/UI check.
 
 ## Dialogue authorisation gate (check before writing/compiling new scenes)
@@ -45,8 +45,9 @@
    change being recorded in canon/docs + digest?
 3. Only then: write `.ink` → compile gate → continuity/QC review → import.
 
-If (1) is no: stop, report BLOCKED on authorisation. Compiling existing
-authorised files for regression checks is always allowed.
+If (1) is no: stop, report BLOCKED on authorisation. (Historical
+note: compiling existing authorised files was the regression route —
+NOT RUNNABLE now, inklecate NOT INSTALLED.)
 
 ## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
@@ -139,7 +140,7 @@ without a ticket — plugin code execution).
 
 ## Verdict
 
-~~**KEEP — compile gate only.**~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only). No current compile gate, binary, or KEEP verdict stands; authorised-dialogue syntax proof is NOT RUN via inklecate. It grants no writing authorisation and no in-game claim.
+SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only). No current compile gate, binary, or KEEP verdict stands; authorised-dialogue syntax proof is NOT RUN via inklecate. It grants no writing authorisation and no in-game claim.
 
 ## Sources
 

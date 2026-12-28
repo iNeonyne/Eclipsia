@@ -27,8 +27,9 @@ never an invisible wall or a new minigame.
   and fairness, not rendering.
 
 ## 2. Chapter 1 slice
-Exactly 2 Ch1 doors: Veywatch sealed gate (sealed-by-story) + 1
-Briarford shortcut (barred-from-this-side). 0 key hunts, 0 lockpicking.
+Exactly 2 Ch1 *gated* doors: Veywatch sealed gate (sealed-by-story) + 1
+Briarford shortcut (barred-from-this-side). The 3 hero in-place
+interiors (43, BOUNDARIES) are not gated/locked doors and are not counted here (walk-in threshold vs door prompt = open decision in 43 §14/§15). 0 key hunts, 0 lockpicking.
 
 ## 3. Ticket checklist
 Door-state schema · key reachability validator · tell silhouettes ·

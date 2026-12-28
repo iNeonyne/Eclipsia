@@ -172,7 +172,9 @@ Facing rule: orbit is authored relative to Elyra's facing, but slot *world* posi
 - Greyscale + desaturate-shrink test `[Sourced, 15 §1.1/31 §5]`: form nameable, Elyra findable (white bob + scarf band + cloak mass), shards separable from hair (hair is a cap mass; shards are discrete points with gaps — never arrange shards as a second hair-like arc directly above the head).
 ### 7.2 Pose coupling (hands guide, never grip)
 
-`[Proposal]` Elyra's arms/hands *conduct* the shards: open gloved hands (black cloth gloves with gold trim), palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit shards;
+`[Proposal]` Elyra's arms/hands *conduct* the shards: open gloved hands (black cloth gloves with gold trim), palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit
+shards; Scythe = both arms conduct the crescent from inside its
+opening, guiding hand near the inner counter-arc, never on a shaft.
 
 ### 7.3 Ready idle per form
 
@@ -266,7 +268,8 @@ Form audio identity `[Sourced, 25 §3/§11]`: Dual bright short ticks, Sword mid
 5. **End**: §10.1 fade; if Elyra is at 1 HP, shards droop-dim briefly (danger read) without implying death.
 ### 10.4 Ultimate cost colour: RED (resolved)
 
-15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Owners (15/25/30) + integrator to rule;
+15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Resolved dark-red (70-Q1); owners (15/25/30) stage to that ruling —
+no open colour decision remains;
 
 ## 10A. Transformation staging (2026-12-27 research)
 

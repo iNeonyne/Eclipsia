@@ -94,8 +94,11 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 ### A. Set up the style standard (once)
 
 1. Extract palette from approved reference (existing well/stairs + Briarford concept): sample, reduce to ~32 colours, organise into named ramps. Save as a palette PNG swatch sheet + palette JSON; version it (`briarford_palette_v1`).
-2. Lock texel density via the decision test above; write it here/in kit README.
-3. Decide sampling: **Nearest** vs **Nearest-with-mipmaps** (see §Sampling decision). Decide compression: lossless vs VRAM-compressed (see §Import). Record both.
+2. Texel density is LOCKED at 128 px/m town (above/BOUNDARIES) —
+   do not re-run a density pick per asset; record conformance.
+3. Sampling is locked **Nearest-with-mipmaps** (working locks above);
+   compression per class (lossless atlases/hero/UI/alpha, ASTC only
+   large tiling). Record both in the kit README.
 4. Build a test strip scene: well, stairs, wall segment, house corner, ground tile, character-height reference — every new texture is judged there first.
 
 ### B. Procedural route — Blender nodes + Python/Pillow (tileable materials; Material Maker NOT INSTALLED)
@@ -184,7 +187,7 @@ Related import decisions:
 - [ ] Palette-locked (~32-colour Briarford palette, ramp steps only); colour count checked
 - [ ] Value read passes at 25% shrink and at gameplay zoom on phone resolution
 - [ ] Tiling tested 2×2/3×3 (if tileable); atlas margins ≥4 px + dilation (if atlas)
-- [ ] Closest in Blender preview; PNG export (no JPEG); source saved (.ptex / .kra / .blend image saved)
+- [ ] Closest in Blender preview; PNG export (no JPEG); source saved (generator script/seed / .blend image saved; Krita NOT INSTALLED, no .kra route)
 - [ ] No unused normal/ORM maps; emissive only where intended
 - [ ] CC0 log entry complete (if CC0-derived) with licence + date + modifications
 - [ ] In-engine: sampling = locked standard, wrap correct, day + night + moving-camera shimmer check
@@ -193,9 +196,9 @@ Related import decisions:
 
 ### Style-standard lock checklist (once)
 
-- [ ] Density decision test done (32/64/128) and locked value recorded
+- [ ] Locked 128 px/m town density conformance recorded (32/64 historical only)
 - [ ] Palette v1 saved (palette JSON + swatch PNG), accents included
-- [ ] Sampling decision (Nearest vs Nearest+mipmaps) + compression per class recorded
+- [ ] Locked Nearest-with-mipmaps sampling + compression per class recorded
 - [ ] Test strip scene built; well/stairs conform to the locked standard (or updated to it)
 
 ---
@@ -461,14 +464,17 @@ the oversampled image as the sprite.
   earn a palette slot [Sourced].
 - **Palette:** shared cast palette under 30's colour law (white crystal/
   sanctuary, purple scarf/lining + corruption, red eyes/gems/danger,
-  #14101C+red-cross heraldry); per-character 24–40 colours incl. outline [Proposal,
-  scaled from sourced 16@64² guidance]; 3–5-step hue-shifted ramps per
+  #14101C+red-cross heraldry); per-character 24–40 colours incl. outline for Track B / true
+  pixel-grid work only [Proposal, scaled from sourced 16@64²
+  guidance] — detailed Track A cast uses 120's soft lock / colour
+  band, never this hard count; 3–5-step hue-shifted ramps per
   material, saturation peaking mid-ramp, shadows toward violet/plum,
   highlights toward warm key light; step lightness perceptually, not
   by HSB brightness [Sourced]. Elyra ramps: hair (lavender-grey shadow →
   white highlight, broken band), skin, void-black cloak (lifted blacks,
   violet shadow bands), deep-violet scarf/lining, bone ceramic, gold,
-  red gem/eyes, white crystal.
+  red gem/eyes, white crystal, small glowing blue chest core
+  (blue/navy allowed, PB-D4).
 - **Outline:** one rule for the whole cast — [Proposal] **selout**
   (coloured outline, darkest ramp step of the neighbouring material,
   1 px, 2 px only on hero silhouette anchors like cloak hem/hair mass);
@@ -477,7 +483,9 @@ the oversampled image as the sprite.
   then never mix rules per character [Sourced: one outline rule].
 - **AA + dithering:** hand AA interior curves only, max 1 px, never
   against transparent edge (alpha-scissor + mip erosion, §Sampling);
-  binary alpha on the body, glow/aura on a separate blended layer.
+  controlled soft edge on the detailed (Track A) body per 120 §8 /
+  121 (semi-transparent share ≤3% PASS, alpha-scissor in engine;
+  binary alpha is Track B only), glow/aura on a separate blended layer.
   Dithering sparse and deliberate (cloak/scarf large gradients) or
   none; checker dither on moving cloth crawls [Sourced].
 - **Light:** one baked light direction for all cast (top, slightly
@@ -519,7 +527,8 @@ the oversampled image as the sprite.
 - **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
   verdict, sector-pop check. PASS: 8/8 directions, 0 sector pops in 360° turn, asymmetry log signed.
 - **PX10** Palette/cluster audit: colour count per sprite, off-palette
-  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: blue/navy allowed (PB-D4), 0 off-palette > tolerance, alpha ∈ {0,255} for body.
+  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: blue/navy allowed (PB-D4), 0 off-palette > tolerance, Track A
+  semi-transparent share ≤3% (121/120; binary alpha Track B only).
 - **PX11** Device: POCO capture/FPS/thermal with cast + town at locked
   size, gl_compatibility only; editor/Xvfb is not device proof. PASS: p95 ≤16.7 ms, PSS within 29 tier ceiling.
 
@@ -595,7 +604,8 @@ equality is wrong (cast stays highest detail); the target band:
 
 - **EF1 density:** ordinary town architecture/ground **128 px/m
   ±12.5%**; large/distant surfaces ≥96 px/m in the same frame; hero
-  doors/shrine/interactables 128–160 px/m. Cast:env authored-density
+  doors/shrine/interactables stay at locked 128 px/m (stronger
+  silhouette/value, not denser texels — §Numbers). Cast:env authored-density
   ratio **1.25–1.75:1, hard cap 2:1**. No adjacent gameplay surfaces
   differ >1.5× without a focal reason. Changing ortho size does not
   fix the ratio — it magnifies/hides both sides together.
@@ -720,8 +730,8 @@ not simply "darker background".
 
 Same real-renderer camera/pose/frame at pale plaza, dark wall/roof,
 busy market, shaded street/interior (+dusk if lighting changes):
-density 64/96/**128**/160-hero (repainted clusters, never upscaled
-64); Elyra detail original vs cluster-merged; outline none/1px
+density **128 locked** vs 64/96 historical controls only (repainted
+clusters, never upscaled 64; controls never authoring targets); Elyra detail original vs cluster-merged; outline none/1px
 black/**2–3px selout**/3px black; grounding none/blob/blob+cast/
 +shared light; palette current vs EF3/EF4 compressed; scale
 H=1.7/2.0/2.2 with town rescaled (+ one wrong control). Score:
@@ -786,7 +796,7 @@ alpha silhouette identical across all three:
 
 | Map | Channels | Content | Filter / colour space |
 |---|---|---|---|
-| Albedo | RGBA | Painted sprite, binary alpha, selout (EF5) | Locked sampling; `source_color` (sRGB) |
+| Albedo | RGBA | Painted sprite, controlled soft edge (120 §8/121), selout (EF5) | Locked sampling; `source_color` (sRGB) |
 | Normal | RGB (A unused) | Tangent-space, OpenGL Y+ (Godot convention [Sourced]); neutral = (128,128,255) | `hint_normal`; linear data, never sRGB; import Compress>Normal Map detect/RGTC [Sourced] |
 | Mask | R=specular, G=emissive, B=AO, A=rim | One packed data map; emissive colour = albedo × G (eyes/gems keep their painted hue) | Linear data, no `source_color`; lossless hero, ASTC only if A/B shows no channel bleed |
 
@@ -798,8 +808,8 @@ Packing rules:
 - Specular is a *material* map, not a brightness copy: cloak/hair/
   skin near-zero, ceramic/gold/gem/crystal high (table below).
   Brightness-derived spec makes white hair shine like metal.
-- Emissive G is sparse by design: eyes, gems, halo core, crystal
-  facets, corruption veins. Scarf/lining/cloak stay matte
+- Emissive G is sparse by design: eyes, gems, halo core, blue chest
+  core, crystal facets, corruption veins. Scarf/lining/cloak stay matte
   non-emissive (15 §16.5). Emissive strength is a preset uniform,
   scaled by night factor (24 §8), never baked per area.
 - AO B is painted occlusion (under hair/chin, cloak fold roots,
@@ -875,7 +885,7 @@ Pipeline [Proposal]:
    across directions/frames.
 2. **Height pass** (scripted layers, greyscale): three summed layers —
    (a) *body volume*: silhouette distance-transform bevel (scripted,
-   PIL/numpy) capped so cloak interior stays near-flat, hair mass
+   PIL only — NumPy is not a BOUNDARIES-listed dependency) capped so cloak interior stays near-flat, hair mass
    and torso round over; (b) *material relief*: hair strand bands,
    cloak fold ridges, ceramic plate steps, scarf wrap — painted
    broad (≥4 px features at 256 cell), never 1-px detail;
@@ -918,6 +928,7 @@ Material response table [Proposal starting values, 0–1 mask paint]:
 | Bone ceramic armour | 0.35–0.55 | 0 | Plate seams | 0.4 |
 | Gold (halo/ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
 | Red gem / eyes | 0.6 | 0.7–1.0 | — | 0 |
+| Blue chest core (PB-D4) | 0.4 | 0.7–1.0 | — | 0 |
 | White crystal shards | 0.8 | 0.5–0.9 facet-dependent | — | 0.8 |
 | Boots/leather | 0.1–0.2 | 0 | Ground contact | 0.2 |
 

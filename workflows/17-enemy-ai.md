@@ -346,41 +346,30 @@ waypoints, orbit Elyra forever, or stack into one capsule.
   off-screen*. A wedged enemy in view destroys encounter credibility
   faster than any balance error. Log every stall with position (§13).
 
-### 6.2 Baking the navmesh for iso levels
+### 6.2 Baking the navmesh for iso levels — pointer (owner: 111)
 
-Bake parameters describe the body the mesh is legal for (S):
+The bake contract — bake parameters (`agent_height`,
+`agent_max_climb`, `agent_max_slope`, `cell_size`/`cell_height`),
+one-profile-per-body-class, bake-from-collision, re-bake and
+connectivity checks, runtime re-baking — is owned by
+`111-navmesh-pathfinding-authoring.md` §2. This file does not
+restate it; on any conflict 111 wins and this copy is the defect.
 
-| Parameter | Meaning | Eclipsia starting point (T) |
-|---|---|---|
-| `agent_radius` | Clearance eroded from walls/ledges at bake | 0.45–0.55 m (body capsule + small margin) |
-| `agent_height` | Minimum vertical clearance | ~1.8 m; must be a multiple of `cell_height` or it rounds up |
-| `agent_max_climb` | Step height joined across surfaces | Match authored step/terrace risers (measure, §7) |
-| `agent_max_slope` | Steepest walkable incline | Just above steepest authored ramp; not the 45° default if ramps are gentler |
-| `cell_size` / `cell_height` | Bake voxel resolution; must match the navigation map | 0.25 m default; finer only where doorways demand it (bake cost + mesh size) |
+What 17 owns and hands to 111 as input is the **enemy body radius**:
 
-Rules:
-
-- **One bake profile per body class.** If a large brute (radius 0.8 m)
-  shares a mesh baked for 0.5 m, it will path through gaps it cannot
-  physically fit and wedge. Either bake for the largest body that
-  uses the area, use separate navigation layers/regions per class, or
-  keep brutes in authored arenas with hand-checked routes. Decide per
-  archetype in its brief (§9), not after it wedges in a doorway.
-- The avoidance radius (§6.3) is **not** the bake radius: bake radius
-  is legality (doorways), avoidance radius is preferred spacing and
-  may be slightly wider (S).
-- Bake from collision that matches visuals; decorative geometry with
-  no collision must not carve the mesh, and invisible blockers must
-  carve it. Re-bake is part of level change checklists (workflow 06);
-  a stale navmesh after moving a wall is a silent AI regression.
-- Debug with visible navigation + path lines in editor runs; verify
-  connectivity between every spawn, patrol point, LKP-search area, and
-  Elyra's likely positions **before** art polish. Unreachable patrol
-  points are found by the connectivity test (§13), not by players.
-- Runtime re-baking (destructibles, opened gates) is allowed but
-  budgeted: bake on a thread, swap regions, and never during a
-  telegraph. Prefer authored region enable/disable toggles for doors
-  and bridges — cheaper and deterministic.
+- Standard enemy `agent_radius` starting range: **0.45–0.55 m**
+  (body capsule + small margin) (T) — 111 picks the bake-profile
+  value inside this range.
+- A large brute is a bigger body class (radius **0.8 m** example,
+  T): it never shares a mesh baked for the standard class — 111
+  §2 gives it its own bake profile/layer or an authored arena.
+  Decide per archetype in its brief (§9), not after it wedges in
+  a doorway.
+- The avoidance radius (§6.3) is **not** the bake radius: bake
+  radius is legality (doorways), avoidance radius is preferred
+  spacing and may be slightly wider (S). Steering owns the
+  avoidance value; 111 owns the bake value derived from the
+  radius range above.
 
 ### 6.3 Local steering: separation, arrive, orbit
 

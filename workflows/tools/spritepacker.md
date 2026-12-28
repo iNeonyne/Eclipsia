@@ -24,9 +24,9 @@
   AtlasTexture/SpriteFrames handoff (roles 05→08). Padding/dilation
   per topic 41; trimming OFF for cast (anchor contract) unless the
   ticket proves anchor offsets are preserved.
-- Order: Unfaker/Pillow conformance → pack → pngquant (only where
-  loss proven invisible, originals kept) → oxipng last. See
-  oxipng-pngquant.md.
+- Order: Unfaker/Pillow conformance → pack. pngquant/oxipng are
+  web/docs-only (removed from the game pipeline — see
+  oxipng-pngquant.md); never quantize/squeeze the cast atlas.
 - Atlas/memory budgets: topic 41/BOUNDARIES; role 12 owns pipeline.
   Maker conformance checks; no art-QC gate.
 

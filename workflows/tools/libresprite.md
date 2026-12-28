@@ -3,25 +3,26 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: LibreSprite. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Unfaker (allowed) + Pillow/ImageMagick + spritepacker (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-~~> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
-> Historical only: LibreSprite is NOT installed. Current sprite route: Unfaker + Pillow/ImageMagick + spritepacker (installed); Aseprite NOT installed (paid).
-
+Historical only: LibreSprite is NOT installed (a same-day REVIVED
+claim is superseded). Current sprite route: Unfaker +
+Pillow/ImageMagick + spritepacker (installed); Aseprite NOT
+installed (paid, trial cannot save).
 
 ## Version / path / licence
 - Historical record only: **1.3** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); no local `--version` verification stands. **GPL-2.0** upstream (Aseprite fork).
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. In 3D iso, LibreSprite's job shifts from "character sprites" to **pixel textures for meshes** plus any true 2D elements (billboards, VFX flipbooks, UI pixel icons, decals).
 
-## Eclipsia use
+## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 - Author/fix **pixel textures** at final resolution: albedo tiles (stone, wood, roof, ground detail), trim sheets, decal/alpha cards (foliage, banners), emissive masks — crisp grid, controlled palette, binary/controlled alpha.
 - Pixel cleanup of generated/painted bases: palette reduction, cluster cleanup, seam fixing for tiling textures (tile preview), dither control.
 - True 2D leftovers: VFX flipbooks, UI pixel icons, sprite billboards if a ticket adopts them. Export sheet PNG + JSON → Blazium `SpriteFrames`/`AnimatedSprite2D`/`AtlasTexture`; no importer plugin.
 - Batch CLI export/scale/sheet generation in agent pipelines (its strongest agent feature).
 
 ## When NOT to use
-- Concept painting / soft illustration → Krita. Vector icons needing clean scaling → Inkscape.
+- Concept painting / soft illustration and vector icons → no installed tool (Krita/Inkscape NOT INSTALLED); ticketed route only.
 - 3D modelling/UV/baking → Blender; texture *placement* is a UV problem, not a LibreSprite problem.
 - Large photographic/soft textures where pixel grid is not the style — forcing them through LibreSprite just posterises.
-- Normal generation → no default generator installed (spritefusion-normals/laigter deleted, NOT INSTALLED); topic 04 SL rules govern — do not hand-paint normals. Background cutout → pixfix route (also NOT INSTALLED; Pillow/ImageMagick chroma route).
+- Normal generation → no default generator installed (spritefusion-normals/laigter deleted, NOT INSTALLED); topic 04 SL rules govern — do not hand-paint normals. Background cutout → Pillow/ImageMagick chroma route (pixfix NOT INSTALLED).
 
 ## Step workflow — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 1. Ticket states: final texture size (power-of-two for tiling 3D textures unless justified), texel density target, palette/reference, tiling axes, alpha mode (opaque / cutout binary / blended), mip behaviour expectation.
@@ -37,7 +38,7 @@ AppImage recipe (workspace TMPDIR/HOME mandatory; `/tmp` is 512 MB):
 
 ```text
 # HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
-cd tools/apps
+cd ~/workspace/tools/apps  # former machine-local AppImage dir (removed; historical)
 mkdir -p .tmp .home
 run_ls() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -67,7 +68,7 @@ rm -rf .tmp .home
 - Nearest + no mipmaps (2D habit) shimmers badly on 3D ground at iso angle on mobile. 3D texture import settings are a separate decision from sprite settings.
 - Parallel agents: separate `.tmp`/`.home` per agent.
 
-## QC checklist
+## QC checklist — NOT RUN (tool NOT INSTALLED; every item below is NOT RUN until a role-12 install ticket re-verifies it)
 - [ ] PASS/FAIL: `--version` = 1.3 headless; export exit 0; PNG size/palette/alpha match ticket (PIL).
 - [ ] PASS/FAIL: tiling textures pass edge-wrap + 3×3 repeat visual; no seam/repetition failure.
 - [ ] PASS/FAIL: sheet JSON frame count/rects match PNG; diffuse/`_n`/`_e` rects identical if atlased.
@@ -75,7 +76,7 @@ rm -rf .tmp .home
 - [ ] NOT RUN (state it): on-device FPS/filtering until a device build proves it.
 
 ## Verdict
-~~**KEEP — primary pixel authoring/batch tool**, re-scoped from 2D sprites to pixel textures + 2D leftovers. Godot/Blazium has no pixel editor; nothing replaces it.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
 - Local: BOUNDARIES Tool Status (NOT INSTALLED); upstream docs below are historical reference.

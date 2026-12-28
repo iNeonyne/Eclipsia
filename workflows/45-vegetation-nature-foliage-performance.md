@@ -110,7 +110,7 @@ Overdraw maths that drives the choice: stacked alpha cards make the GPU shade th
 Solid vs card canopy is the one construction choice big enough to deserve a measured test instead of an opinion `[Proposal]`:
 
 1. Build **one** Briarford broadleaf tree both ways, same trunk, same palette, same texel density (`04`), same triangle ballpark (§9.2): - **A — solid lobes**, pixel texture, vertex AO. - **B — alpha cards** (tight-cut, radial normals), same texture family.
-2. Place **20 instances** `[Eclipsia proposal — worst-screen tree count from §9.1]` of each in the test street/plaza scene, gameplay zoom, day + night, wind on, Elyra + enemies + telegraphs active.
+2. Place **20 instances** `[Eclipsia proposal — worst-screen tree count from §9.1]` of each in the test street/plaza scene, gameplay zoom, day + night, wind on, Elyra + enemies + telegraphs active — in the plaza variant that enemy/telegraph load is **benchmark fiction only** (plaza = no-combat safe node, 07/17; capture-spawned, never gameplay), and the same test must run in a real combat pocket (street/field arena) where combat actually happens.
 3. Capture in the real Blazium renderer (internal capture mandatory for visual work `[canon/master]`) and profile on device (`08` method): frame ms, draw calls, overdraw debug view, shadow quality, occlusion-fade behaviour walking behind both.
 4. **Decision rule:** solid wins ties (cheaper, safer fade/shadow). Cards win only if solid reads as "green rocks" in captures *and* card version holds frame budget on the weaker test phone with margin. Record the result in this file + `30` art bible; delete the losing variant's assets (non-needed material is deleted, not archived `[canon/master]`).
 
@@ -337,7 +337,7 @@ Frame/draw-call totals are single-source in BOUNDARIES (BOUNDARIES budget) and s
 
 ### 9.1 Per-screen budget (worst visible screen, Medium tier)
 
-Assumes §1.3 screen patch, combat happening, plaza/street/field worst case. Low/High scaling in §9.4.
+Assumes §1.3 screen patch, combat happening, plaza/street/field worst case — for the plaza row that combat load is benchmark fiction only (plaza has no gameplay combat, 07/17); street/field rows are the real gameplay worst case. Low/High scaling in §9.4.
 
 | Class | Instances on screen | Tris each (LOD0) | Tris subtotal |
 |---|---:|---:|---:|
@@ -504,7 +504,7 @@ Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/pro
 | **V1 Construction** | §4 canopy A/B test run and recorded; species match §3.2 assignment | Captures day/night + device profile, decision written in §4/`30` |
 | **V2 Asset** | Per species: budget, pivot, atlas, alpha mode, vertex-colour contract, normals/backface, silhouette irregular | Validator log (§13.3) + in-engine strip-scene capture beside Elyra/well reference `[local 04]` |
 | **V3 Placement** | Keep-clear, clumping/swaths, spacing, tended-vs-wild language, corruption mask zero in plaza | Bake report per chunk (§9.3) + top-down debug + gameplay captures |
-| **V4 Readability** | Elyra/enemies/telegraphs/paths/interactables read through planting; south-edge walk; behind-tree/hedge/orchard occlusion + X-ray; max-wind combat | Capture set: plaza combat, street, field arena, orchard, night — maker conformance + user look verdict (no art-QC gate) |
+| **V4 Readability** | Elyra/enemies/telegraphs/paths/interactables read through planting; south-edge walk; behind-tree/hedge/orchard occlusion + X-ray; max-wind combat | Capture set: plaza benchmark-fiction combat load (labelled as such — plaza has no gameplay combat, 07/17), street, field arena, orchard, night — maker conformance + user look verdict (no art-QC gate) |
 | **V5 Performance** | Worst-screen instances/tris/draw calls/card coverage vs §9; chunk culling actually culls; shadow casters counted | Device profile (`08` method): POCO X6 Pro + weaker mid-range phone, release build, sustained/thermal, frame ms + draws recorded. Editor numbers = NOT RUN |
 | **V6 Wind** | Gusts travel, no sync, roots planted, amplitudes within caps, rotated instances sway in world direction, screen-edge tips not clipped | Video/capture sequence + AABB margin check |
 | **V7 States** | Season/story tint swap, corruption stages, sanctuary restoration, night read | Before/after captures per state; colour-law check (no purple/white-crystal violations) |
