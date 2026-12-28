@@ -1,0 +1,184 @@
+Blazium: 0.9.149.release (4.8.dev.blazium).60a2daaec
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+SCRIPT ERROR: Parse Error: Could not resolve external class member "try_ultimate".
+          at: GDScript::reload (res://tests/gdscript/test_combat_kit.gd:131)
+SCRIPT ERROR: Parse Error: Cannot find member "STATUS" in base "CombatVfx".
+          at: GDScript::reload (res://tests/gdscript/test_combat_kit.gd:203)
+SCRIPT ERROR: Parse Error: Cannot find member "MAX_PARTICLES_TOTAL" in base "CombatVfx".
+          at: GDScript::reload (res://tests/gdscript/test_combat_kit.gd:204)
+ERROR: Failed to load script "res://tests/gdscript/test_combat_kit.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:50)
+Running Script: res://tests/gdscript/test_save_game.gd
+Running Script: res://tests/gdscript/test_save_game.gd
+	- test_default_state_valid
+
+[1m=== Script: res://tests/gdscript/test_save_game.gd ===[0m
+  [1mtest_default_state_valid[0m
+	- test_corrupt_non_dict_rejected_with_default
+
+[1m=== Script: res://tests/gdscript/test_save_game.gd ===[0m
+  [1mtest_corrupt_non_dict_rejected_with_default[0m
+	- test_second_bowl_quest_present
+
+[1m=== Script: res://tests/gdscript/test_save_game.gd ===[0m
+  [1mtest_second_bowl_quest_present[0m
+Running Script: res://tests/gdscript/test_shard_forms.gd
+Running Script: res://tests/gdscript/test_shard_forms.gd
+	- test_shard_pool_is_twelve
+
+[1m=== Script: res://tests/gdscript/test_shard_forms.gd ===[0m
+  [1mtest_shard_pool_is_twelve[0m
+	- test_three_forms_each_three_skills
+
+[1m=== Script: res://tests/gdscript/test_shard_forms.gd ===[0m
+  [1mtest_three_forms_each_three_skills[0m
+	- test_dual_unlocked_ch1_sword_scythe_locked
+
+[1m=== Script: res://tests/gdscript/test_shard_forms.gd ===[0m
+  [1mtest_dual_unlocked_ch1_sword_scythe_locked[0m
+	- test_ult_self_damage_fraction_and_floor_spec
+
+[1m=== Script: res://tests/gdscript/test_shard_forms.gd ===[0m
+  [1mtest_ult_self_damage_fraction_and_floor_spec[0m
+	- test_input_buffer_200ms
+
+[1m=== Script: res://tests/gdscript/test_shard_forms.gd ===[0m
+  [1mtest_input_buffer_200ms[0m
+Running Script: res://tests/gdscript/test_combat_telegraph_vfx.gd
+Running Script: res://tests/gdscript/test_combat_telegraph_vfx.gd
+	- test_enemy_and_telegraph_caps_are_canon_values
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_enemy_and_telegraph_caps_are_canon_values[0m
+	- test_telegraph_token_pool_refuses_fourth_and_release_frees
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_telegraph_token_pool_refuses_fourth_and_release_frees[0m
+	- test_windup_floor_is_045_and_never_undercut
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_windup_floor_is_045_and_never_undercut[0m
+	- test_circle_shape_boundary_is_exactly_telegraph_radius
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_circle_shape_boundary_is_exactly_telegraph_radius[0m
+	- test_sector_shape_matches_drawn_cone
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_sector_shape_matches_drawn_cone[0m
+	- test_fissure_shape_matches_drawn_lane
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_fissure_shape_matches_drawn_lane[0m
+	- test_drawn_polygon_is_the_strike_polygon
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_drawn_polygon_is_the_strike_polygon[0m
+SCRIPT ERROR: Invalid assignment of property or key 'polygon' with value of type 'PackedVector2Array' on a base object of type 'Nil'.
+          at: CorruptedRemnant._show_telegraph (res://scripts/corrupted_remnant.gd:245)
+          GDScript backtrace (most recent call first):
+              [0] _show_telegraph (res://scripts/corrupted_remnant.gd:245)
+              [1] start_telegraph (res://scripts/corrupted_remnant.gd:196)
+              [2] test_drawn_polygon_is_the_strike_polygon (res://tests/gdscript/test_combat_telegraph_vfx.gd:140)
+              [3] __run_tests__ (gdscript://-9223371988016297955.gd:69)
+		[FAIL] res://scripts/corrupted_remnant.gd:245 Invalid assignment of property or key 'polygon' with value of type 'PackedVector2Array' on a base object of type 'Nil'.
+		[FAIL] assert_true failed
+		[FAIL] assert_true failed
+	- test_every_form_layout_has_twelve_discrete_shards
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_every_form_layout_has_twelve_discrete_shards[0m
+		[FAIL] assert_gt failed (Expected 2.07231783866882 > 4.0)
+	- test_shard_count_holds_during_morph_and_ultimate
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_shard_count_holds_during_morph_and_ultimate[0m
+	- test_pending_particle_budget_registry_api_absent
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_pending_particle_budget_registry_api_absent[0m
+PENDING particle budget: no registry/emitter API yet; cap 300/500/100-per-emitter is untestable, not passed.
+	- test_pending_public_strike_shape_accessor_absent
+
+[1m=== Script: res://tests/gdscript/test_combat_telegraph_vfx.gd ===[0m
+  [1mtest_pending_public_strike_shape_accessor_absent[0m
+PENDING public strike-shape accessor: drawn=strike is verified via private shape only.
+Running Script: res://tests/gdscript/test_save_corpus.gd
+Running Script: res://tests/gdscript/test_save_corpus.gd
+	- test_newer_schema_refused
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_newer_schema_refused[0m
+	- test_missing_schema_refused
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_missing_schema_refused[0m
+	- test_v0_migration_flags_and_form
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_v0_migration_flags_and_form[0m
+	- test_hp_clamped_to_max
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_hp_clamped_to_max[0m
+	- test_unknown_form_sanitised
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_unknown_form_sanitised[0m
+	- test_non_bool_flags_dropped
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_non_bool_flags_dropped[0m
+	- test_unknown_keys_dropped
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_unknown_keys_dropped[0m
+	- test_seen_dialogue_deduped_and_typed
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_seen_dialogue_deduped_and_typed[0m
+	- test_quest_complete_implies_deliveries
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_quest_complete_implies_deliveries[0m
+	- test_quest_bad_state_and_pot_sanitised
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_quest_bad_state_and_pot_sanitised[0m
+	- test_sanctuary_id_preserved_verbatim_d4
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_sanctuary_id_preserved_verbatim_d4[0m
+	- test_empty_sanctuary_keeps_default
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_empty_sanctuary_keeps_default[0m
+	- test_roundtrip_primary
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_roundtrip_primary[0m
+	- test_corrupt_primary_falls_back_to_backup
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_corrupt_primary_falls_back_to_backup[0m
+	- test_both_corrupt_yields_default_not_ok
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_both_corrupt_yields_default_not_ok[0m
+	- test_no_save_yields_default
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_no_save_yields_default[0m
+	- test_self_test_green
+
+[1m=== Script: res://tests/gdscript/test_save_corpus.gd ===[0m
+  [1mtest_self_test_green[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 36
+Passing Asserts: 839
+Failing Asserts: 4
+=================================
+

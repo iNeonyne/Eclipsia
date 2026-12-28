@@ -1,0 +1,128 @@
+{
+  "ppu": 256,
+  "alpha": "hard 0/255 only",
+  "status": "candidate (maker pass; independent QC + in-engine + POCO owed; NOT final)",
+  "colour_language": {
+    "white_crystal": "#FFFFFF/#EEF0F8",
+    "gold_radiance": "#FFE08A/#E8B23E/#B0741C",
+    "plum_outline": "#3A2642",
+    "red_danger_only": "#FF5448/#CD2028/#7A0E1A/#460812",
+    "purple_corruption_only": "#D65CFF/#802CC4/#3E1468/#180A28"
+  },
+  "effects": [
+    {
+      "file": "vfx_dawnbrand_arc_sheet.png",
+      "cell_px": [
+        512,
+        384
+      ],
+      "cell_world_units": [
+        2.0,
+        1.5
+      ],
+      "rows": 1,
+      "cols": 8,
+      "fps": 12,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "one-shot, rotate to facing; peak f3 = hit frame"
+    },
+    {
+      "file": "vfx_dual_blade_ribbons_sheet.png",
+      "cell_px": [
+        384,
+        320
+      ],
+      "cell_world_units": [
+        1.5,
+        1.25
+      ],
+      "rows": 4,
+      "cols": 6,
+      "fps": 18,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "rows: combo1 L>R, combo2 R>L, combo3 rising, finisher; peak f2"
+    },
+    {
+      "file": "vfx_sanctuary_heal_ring_sheet.png",
+      "cell_px": [
+        512,
+        320
+      ],
+      "cell_world_units": [
+        2.0,
+        1.25
+      ],
+      "rows": 1,
+      "cols": 8,
+      "fps": 10,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "loop; pivot foot-centre"
+    },
+    {
+      "file": "vfx_enemy_telegraphs_sheet.png",
+      "cell_px": [
+        512,
+        320
+      ],
+      "cell_world_units": [
+        2.0,
+        1.25
+      ],
+      "rows": 4,
+      "cols": 4,
+      "fps": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "rows circle/cone/lane/targeted; cols fill/warn/lock/active; hold lock col until strike"
+    },
+    {
+      "file": "vfx_boss_sweep_slam_sheet.png",
+      "cell_px": [
+        640,
+        384
+      ],
+      "cell_world_units": [
+        2.5,
+        1.5
+      ],
+      "rows": 2,
+      "cols": 6,
+      "fps": 0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "rows sweep/slam; cols 0-3 red telegraph, 4 corruption impact, 5 dissipate"
+    },
+    {
+      "file": "vfx_hit_flash_damage_sheet.png",
+      "cell_px": [
+        256,
+        256
+      ],
+      "cell_world_units": [
+        1.0,
+        1.0
+      ],
+      "rows": 3,
+      "cols": 6,
+      "fps": 24,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "rows hit/crit/hurt; peak f2; hurt row screen-space or on Elyra"
+    }
+  ]
+}

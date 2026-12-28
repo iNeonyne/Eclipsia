@@ -1,0 +1,147 @@
+{
+ "character": "Elyra",
+ "identity": "C hood-off",
+ "status": "usable",
+ "cell": [
+  160,
+  168
+ ],
+ "foot_row_y": 160,
+ "pivot": [
+  80,
+  160
+ ],
+ "body_height_px": 148,
+ "display_height_px": 112,
+ "display_scale": 0.7568,
+ "directions": [
+  "E",
+  "ESE",
+  "SE",
+  "SSE",
+  "S",
+  "SSW",
+  "SW",
+  "WSW",
+  "W",
+  "WNW",
+  "NW",
+  "NNW",
+  "N",
+  "NNE",
+  "NE",
+  "ENE"
+ ],
+ "key_colour": "#00FF00 green (absent from Elyra; magenta rejected - purple scarf)",
+ "mirrored": [
+  "SSW<-SSE",
+  "SW<-SE",
+  "ENE<-WNW"
+ ],
+ "actions": {
+  "idle": {
+   "frames": 4,
+   "fps": 6,
+   "sheets": {
+    "body": "elyra_idle.png",
+    "normal": "elyra_idle_normal.png",
+    "emissive": "elyra_idle_emissive.png",
+    "shards": "elyra_shards_idle.png",
+    "shards_normal": "elyra_shards_idle_normal.png",
+    "shards_emissive": "elyra_shards_idle_emissive.png"
+   }
+  },
+  "walk": {
+   "frames": 6,
+   "fps": 10,
+   "sheets": {
+    "body": "elyra_walk.png",
+    "normal": "elyra_walk_normal.png",
+    "emissive": "elyra_walk_emissive.png",
+    "shards": "elyra_shards_walk.png",
+    "shards_normal": "elyra_shards_walk_normal.png",
+    "shards_emissive": "elyra_shards_walk_emissive.png"
+   }
+  },
+  "run": {
+   "frames": 6,
+   "fps": 12,
+   "sheets": {
+    "body": "elyra_run.png",
+    "normal": "elyra_run_normal.png",
+    "emissive": "elyra_run_emissive.png",
+    "shards": "elyra_shards_run.png",
+    "shards_normal": "elyra_shards_run_normal.png",
+    "shards_emissive": "elyra_shards_run_emissive.png"
+   }
+  },
+  "dash": {
+   "frames": 4,
+   "fps": 16,
+   "sheets": {
+    "body": "elyra_dash.png",
+    "normal": "elyra_dash_normal.png",
+    "emissive": "elyra_dash_emissive.png",
+    "shards": "elyra_shards_dash.png",
+    "shards_normal": "elyra_shards_dash_normal.png",
+    "shards_emissive": "elyra_shards_dash_emissive.png"
+   }
+  },
+  "attack": {
+   "frames": 6,
+   "fps": 14,
+   "sheets": {
+    "body": "elyra_attack.png",
+    "normal": "elyra_attack_normal.png",
+    "emissive": "elyra_attack_emissive.png",
+    "shards": "elyra_shards_attack.png",
+    "shards_normal": "elyra_shards_attack_normal.png",
+    "shards_emissive": "elyra_shards_attack_emissive.png"
+   }
+  },
+  "hurt": {
+   "frames": 3,
+   "fps": 12,
+   "sheets": {
+    "body": "elyra_hurt.png",
+    "normal": "elyra_hurt_normal.png",
+    "emissive": "elyra_hurt_emissive.png",
+    "shards": "elyra_shards_hurt.png",
+    "shards_normal": "elyra_shards_hurt_normal.png",
+    "shards_emissive": "elyra_shards_hurt_emissive.png"
+   }
+  }
+ },
+ "validation": {
+  "idle": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  },
+  "walk": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  },
+  "run": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  },
+  "dash": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  },
+  "attack": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  },
+  "hurt": {
+   "green_fringe_px": 0,
+   "semi_alpha_px": 0,
+   "px_below_foot_row": 0
+  }
+ }
+}

@@ -1,0 +1,271 @@
+# DRAFT merge patch -- cycle4 NPC integration (supersedes cycle3 draft).
+# Integrator only; NOT applied by prep lane. Read PLACEMENT-CYCLE3.md
+# S4 canon flags + VALIDATION-CYCLE4.md first. Prerequisites:
+#  1. Copy prep npc_sprite_layer.gd -> scripts/world/npc_sprite_layer.gd
+#     (this patch then modifies it in place; class_name NpcSpriteLayer,
+#     no collision in tree at validation). Let import generate its .uid.
+#  2. Copy detailed assets (tres ext_paths ALREADY namespaced
+#     res://assets/npc_detailed_ch1/... -- NO sed rewrite, cycle3
+#     header was stale; portraits must copy too, tres references
+#     them even though the layer never plays portrait anims):
+#       mkdir -p Eclipsia-Godot/assets/npc_detailed_ch1
+#       cp -r your_files/npc-detailed-ch1/{sprites_y368,spriteframes_y368,portraits} \
+#             Eclipsia-Godot/assets/npc_detailed_ch1/
+#     Verified cycle4: 6/6 tres, 198 sprites_y368, 12 portraits,
+#     every ext_resource resolves under that root, idle/talk +
+#     idle_<dir> x8 present, alpha bbox bottom = 368 (route A).
+#     NEVER pair ground_y=368 with 378 art (feet sink 10*pixel_size).
+#  3. cast_ch1 is already 256x384 in tree (320 exception obsolete);
+#     Maren figure_px 348->336 for the refit (sy 0.9648) is in-patch.
+# Expected bind: alba/nia/maren + 6 detailed = 9 bound,
+# 5 kit_fallback:no_detailed_sprite (repairer/trader/3 villagers).
+# Verify after apply (integrator, VM idle): headless import + run,
+# Autowork green (8 kits/discs unchanged; cycle8 keep-clear now
+# covers DETAILED_STAGED), bind status as above, ortho-9 town
+# capture beside Elyra (feet, sector dirs, guard/scout pair, inn
+# front, shrine lane clear, plate heights, double-shadow read).
+# NPC_CELL_M=2.9 is an A/B mirror, not a lock (see main hunk).
+# Device/touch/FPS/playtest/Neonyne verdict: NOT RUN.
+#
+--- a/scripts/world/npc_staging.gd
++++ b/scripts/world/npc_staging.gd
+@@ -30,9 +30,29 @@
+ 	"maren": Vector3(-4.2, 0, -4.6),
+ 	"millow_repairer": Vector3(-14.0, 0, 10.0),
+ 	"ford_trader": Vector3(20.5, 0, 2.2),
+-	"villager_woman": Vector3(4.0, 0, 2.0),
++	# Cycle4 re-stage: woman+child off the inn vendor point (4,2.8)
++	# to the well SE rim (Marker_NPC_Well), freeing inn front for
++	# the detailed innkeeper. Kit/disc/plate follow STAGED.
++	"villager_woman": Vector3(1.7, 0, 1.2),
+ 	"villager_man": Vector3(-6.0, 0, 3.0),
+-	"villager_child": Vector3(4.8, 0, 2.8),
++	"villager_child": Vector3(2.5, 0, 1.9),
++}
++## Cycle4 detailed ambient NPCs (npc-detailed-ch1, candidate,
++## UNNAMED/non-canon until writers name them: no nameplate, no
++## dialogue, public-tier knowledge only). Positions ONLY: no kit
++## body/disc is built for these ids (build() iterates STAGED), so
++## 8-body/disc contracts stay exact; NpcSpriteLayer spawns the
++## sprite (kit_required=false). Missing frames => ambient absent
++## + warning; services/quests never depend on these bodies. If
++## any id gains canon name/dialogue/quest role, add a BODY_SPECS
++## kit fallback instead (Option B, PLACEMENT-CYCLE3.md S5).
++const DETAILED_STAGED := {
++	"shrine_keeper": Vector3(-10.8, 0, -3.6), # shrine-lane mouth, off ramp
++	"guard_captain": Vector3(11.0, 0, 5.2), # E road mouth watch post
++	"innkeeper": Vector3(5.2, 0, 2.2), # inn/stall front, tray read
++	"scout_cartographer": Vector3(10.8, 0, 7.8), # SE signpost, pair w/ guard
++	"smith": Vector3(-6.4, 0, -1.6), # W of repair bench, mundane tools
++	"messenger_boy": Vector3(2.2, 0, 8.6), # S street E verge, satchel read
+ }
+ 
+ var staged_ids: Array[String] = []
+--- a/scripts/world/npc_sprite_layer.gd
++++ b/scripts/world/npc_sprite_layer.gd
+@@ -83,7 +83,7 @@
+ 			"figure_px": 262, "enabled": true, "ground_y": GROUND_Y,
+ 			"facing_mode": "flip", "kit_required": true},
+ 	"maren": {"path": "res://assets/characters/cast_ch1/maren_spriteframes.tres",
+-			"figure_px": 348, "enabled": true, "ground_y": GROUND_Y,
++			"figure_px": 336, "enabled": true, "ground_y": GROUND_Y,
+ 			"facing_mode": "flip", "kit_required": true},
+ 	"millow_repairer": {"path": "", "figure_px": 0, "enabled": true,
+ 			"ground_y": GROUND_Y, "facing_mode": "flip",
+@@ -100,40 +100,47 @@
+ 	"villager_child": {"path": "", "figure_px": 0, "enabled": true,
+ 			"ground_y": GROUND_Y, "facing_mode": "flip",
+ 			"kit_required": true},
+-	# Detailed lane (npc-detailed-ch1, candidate): 256x384, feet
+-	# ~y378, 8-dir + S idle/talk 2f, figure_px = manifest
+-	# target_height_px. DISABLED: no STAGED placement, no canon
+-	# name/role, no SpriteFrames in project yet. Paths below are
+-	# the proposed drop-in names, not existing resources.
++	# Detailed lane (npc-detailed-ch1, candidate, UNNAMED ambient,
++	# PLACEMENT-CYCLE3.md S4): 256x384 sector8, y368 re-anchored
++	# art (route A; alpha bbox bottom = 368 verified cycle4),
++	# positions in NpcStaging.DETAILED_STAGED. home_target =
++	# vignette facing (plaza default otherwise). All 6 enabled;
++	# disable per id if its tres is missing at apply time.
+ 	"shrine_keeper": {
+-			"path": "res://assets/characters/npc_detailed_ch1/shrine_keeper_spriteframes.tres",
+-			"figure_px": 338, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_shrine_keeper_spriteframes.tres",
++			"figure_px": 338, "enabled": true,
++			"home_target": Vector3(-12.6, 0, -4.8),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ 	"guard_captain": {
+-			"path": "res://assets/characters/npc_detailed_ch1/guard_captain_spriteframes.tres",
+-			"figure_px": 352, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_guard_captain_spriteframes.tres",
++			"figure_px": 352, "enabled": true,
++			"home_target": Vector3(20.5, 0, 2.2),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ 	"innkeeper": {
+-			"path": "res://assets/characters/npc_detailed_ch1/innkeeper_spriteframes.tres",
+-			"figure_px": 330, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_innkeeper_spriteframes.tres",
++			"figure_px": 330, "enabled": true,
++			"home_target": Vector3(0, 0, 0),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ 	"scout_cartographer": {
+-			"path": "res://assets/characters/npc_detailed_ch1/scout_cartographer_spriteframes.tres",
+-			"figure_px": 322, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_scout_cartographer_spriteframes.tres",
++			"figure_px": 322, "enabled": true,
++			"home_target": Vector3(9.5, 0, 8),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ 	"smith": {
+-			"path": "res://assets/characters/npc_detailed_ch1/smith_spriteframes.tres",
+-			"figure_px": 326, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_smith_spriteframes.tres",
++			"figure_px": 326, "enabled": true,
++			"home_target": Vector3(-5.2, 0, -1.2),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ 	"messenger_boy": {
+-			"path": "res://assets/characters/npc_detailed_ch1/messenger_boy_spriteframes.tres",
+-			"figure_px": 258, "enabled": false,
+-			"ground_y": DETAILED_GROUND_Y, "facing_mode": "sector8",
++			"path": "res://assets/npc_detailed_ch1/spriteframes_y368/npc_messenger_boy_spriteframes.tres",
++			"figure_px": 258, "enabled": true,
++			"home_target": Vector3(0, 0, 2),
++			"ground_y": GROUND_Y, "facing_mode": "sector8",
+ 			"kit_required": false},
+ }
+ 
+@@ -218,7 +225,7 @@
+ 	var ground_y := int(spec.get("ground_y", GROUND_Y))
+ 	if ground_y <= 0 or ground_y > CELL.y:
+ 		return _fallback(id, "bad_ground_y_%d" % ground_y)
+-	if not NpcStaging.STAGED.has(id):
++	if not _is_staged(id):
+ 		return _fallback(id, "not_staged")
+ 	var kit := _staging.get_node_or_null("NPC_" + id) as Node3D
+ 	if kit == null and bool(spec.get("kit_required", true)):
+@@ -247,7 +254,7 @@
+ 	spr.pixel_size = ps
+ 	spr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+ 	RegionModels._apply_range(spr, 0.0, NpcStaging.CULL_END)
+-	var ground: Vector3 = NpcStaging.STAGED[id]
++	var ground: Vector3 = _ground(id)
+ 	# Parametric feet: this spec's ground_y, not a global constant.
+ 	# Plate height below is figure_px-based and ground_y-free, so
+ 	# 368 art and 378 art read at the same figure height.
+@@ -273,6 +280,18 @@
+ 				+ float(spec["figure_px"]) * ps + PLATE_LIFT_M
+ 	_face_home(id)
+ 	return "bound"
++
++
++## Kit ids stage in STAGED; detailed ambient in DETAILED_STAGED.
++static func _is_staged(id: String) -> bool:
++	return NpcStaging.STAGED.has(id) \
++			or NpcStaging.DETAILED_STAGED.has(id)
++
++
++static func _ground(id: String) -> Vector3:
++	if NpcStaging.STAGED.has(id):
++		return NpcStaging.STAGED[id]
++	return NpcStaging.DETAILED_STAGED[id]
+ 
+ 
+ func _fallback(id: String, reason: String) -> String:
+@@ -368,9 +387,9 @@
+ 
+ 
+ func _face_home(id: String) -> void:
+-	# Home facing toward plaza centre, mirroring kit staging.
+-	var ground: Vector3 = NpcStaging.STAGED[id]
+-	_apply_facing(id, Vector3(0, 0, 2) - ground)
++	# Vignette home_target if specced, else plaza centre (kit parity).
++	var target: Vector3 = SPECS[id].get("home_target", Vector3(0, 0, 2))
++	_apply_facing(id, target - _ground(id))
+ 
+ 
+ func _apply_facing(id: String, to_target: Vector3) -> void:
+@@ -399,7 +418,7 @@
+ ## focus null = home facing (tests/capture).
+ func tick(focus: Variant = null) -> void:
+ 	for id: String in _sprites:
+-		var ground: Vector3 = NpcStaging.STAGED[id]
++		var ground: Vector3 = _ground(id)
+ 		if focus is Vector3:
+ 			var to_focus: Vector3 = (focus as Vector3) - ground
+ 			to_focus.y = 0.0
+--- a/scripts/main_3d.gd
++++ b/scripts/main_3d.gd
+@@ -73,6 +73,14 @@
+ const MOVE_SPEED := 5.2 ## matches Combat3DPlayerProto.MOVE_SPEED
+ const GRAVITY := 24.0
+ const ALBA_INTERACT_RANGE := 2.6
++## NPC sprite cell height (m) for NpcSpriteLayer: ONE shared
++## pixel_size = NPC_CELL_M / 384 for cast + detailed NPCs. 2.9
++## mirrors the Elyra controller's current display_height_m A/B
++## default; it is NOT read from the controller (its canvas is
++## 640x1024 rig space, and elyra_hd2d is still null inside
++## _load_world). Lock/change both in the same commit when the
++## Elyra A/B (2.6/2.9/3.05) lands; judge NPC scale only then.
++const NPC_CELL_M := 2.9
+ ## AUDIO-02: enemy strike at/above this is elyra_heavy_hurt (bruiser
+ ## 24 / boss 22 heavy; caster 16 / frontline 14 / rusher 12 normal).
+ const HEAVY_HURT_DAMAGE := 20.0
+@@ -204,6 +212,7 @@
+ var _last_form := -1 ## transform VFX only on a real form change
+ 
+ var elyra_hd2d: Node3D = null ## ElyraHd2dController, guarded.
++var _npc_sprites: NpcSpriteLayer = null ## detailed NPC sprites, guarded.
+ var hd2d_status := "not_run" ## bound|missing|load_failed|no_bind_player|bad_crystal_count|no_player
+ var player: Combat3DPlayerProto = null
+ var _rig: Node3D = null
+@@ -372,6 +381,13 @@
+ 	npcs.name = "NpcStaging"
+ 	add_child(npcs)
+ 	npcs.build()
++	# Detailed NPC sprites over kit bodies (NpcSpriteLayer):
++	# per-id atomic fallback to kit/ambient-absent, never a hole.
++	# Layer at origin, sibling of NpcStaging (STAGED world coords).
++	_npc_sprites = NpcSpriteLayer.new()
++	_npc_sprites.name = "NpcSpriteLayer"
++	add_child(_npc_sprites)
++	print("NpcSpriteLayer: ", _npc_sprites.bind(npcs, NPC_CELL_M))
+ 	# Cycle8 authored dressing: existing-prop clusters Briarford/Ch2.
+ 	var dressing := AuthoredDressing.new()
+ 	dressing.name = "AuthoredDressing"
+@@ -1698,11 +1714,15 @@
+ 	_refresh_audio_state()
+ 
+ 
+-func _on_dialogue_line_shown(_line_id: String, _speaker: String) -> void:
++func _on_dialogue_line_shown(_line_id: String, speaker: String) -> void:
+ 	_dispatch_audio(&"dialogue_advance")
++	if _npc_sprites != null:
++		_npc_sprites.set_talking(speaker)
+ 
+ 
+ func _on_dialogue_finished(sequence_id: String, skipped: bool) -> void:
++	if _npc_sprites != null:
++		_npc_sprites.set_talking("")
+ 	if _audio_dialogue_id == sequence_id:
+ 		_audio_dialogue_id = ""
+ 	if sequence_id.ends_with("_close"):
+--- a/tests/gdscript/test_cycle8_integrator.gd
++++ b/tests/gdscript/test_cycle8_integrator.gd
+@@ -16,6 +16,8 @@
+ 	for id: String in NpcStaging.STAGED:
+ 		# NPC-01: STAGED values are positions (were [texture, pos]).
+ 		keep_clear.append(NpcStaging.STAGED[id])
++	for id: String in NpcStaging.DETAILED_STAGED:
++		keep_clear.append(NpcStaging.DETAILED_STAGED[id])
+ 	for spawn: Dictionary in RegionAuthoring.ENEMY_SPAWNS:
+ 		keep_clear.append(spawn["pos"])
+ 	for id: String in plan:

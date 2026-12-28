@@ -1,0 +1,236 @@
+id,category,file,w,h,variant,key,fringe,interior_key,nine_slice,emissive,status
+panel_navy,panels,panels/panel_navy.png,256,256,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+panel_parchment,panels,panels/panel_parchment.png,256,256,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+panel_dark,panels,panels/panel_dark.png,256,256,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+dialogue_box,panels,panels/dialogue_box.png,512,160,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+nameplate,panels,panels/nameplate.png,256,64,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+tooltip,panels,panels/tooltip.png,256,128,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+modal_confirm,panels,panels/modal_confirm.png,384,256,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+inventory_panel,panels,panels/inventory_panel.png,512,384,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+map_panel,panels,panels/map_panel.png,512,384,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+skilltree_panel,panels,panels/skilltree_panel.png,512,384,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+settings_panel,panels,panels/settings_panel.png,512,384,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+sanctuary_panel,panels,panels/sanctuary_panel.png,384,320,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+journal_panel,panels,panels/journal_panel.png,512,384,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+quest_tracker,panels,panels/quest_tracker.png,320,128,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+title_panel,panels,panels/title_panel.png,512,192,day,FF00FF,0,0,"[28, 28, 28, 28]",False,candidate
+button_primary_normal,buttons,buttons/button_primary_normal.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_primary_hover,buttons,buttons/button_primary_hover.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_primary_pressed,buttons,buttons/button_primary_pressed.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_primary_disabled,buttons,buttons/button_primary_disabled.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_primary_locked,buttons,buttons/button_primary_locked.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_secondary_normal,buttons,buttons/button_secondary_normal.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_secondary_hover,buttons,buttons/button_secondary_hover.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_secondary_pressed,buttons,buttons/button_secondary_pressed.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_secondary_disabled,buttons,buttons/button_secondary_disabled.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_secondary_locked,buttons,buttons/button_secondary_locked.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_danger_normal,buttons,buttons/button_danger_normal.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_danger_hover,buttons,buttons/button_danger_hover.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_danger_pressed,buttons,buttons/button_danger_pressed.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_danger_disabled,buttons,buttons/button_danger_disabled.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_danger_locked,buttons,buttons/button_danger_locked.png,256,72,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_tab_normal,buttons,buttons/button_tab_normal.png,192,64,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_tab_hover,buttons,buttons/button_tab_hover.png,192,64,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_tab_pressed,buttons,buttons/button_tab_pressed.png,192,64,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_tab_disabled,buttons,buttons/button_tab_disabled.png,192,64,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_tab_locked,buttons,buttons/button_tab_locked.png,192,64,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_small_normal,buttons,buttons/button_small_normal.png,160,56,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_small_hover,buttons,buttons/button_small_hover.png,160,56,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_small_pressed,buttons,buttons/button_small_pressed.png,160,56,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_small_disabled,buttons,buttons/button_small_disabled.png,160,56,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_small_locked,buttons,buttons/button_small_locked.png,160,56,day,FF00FF,0,0,"[24, 24, 18, 18]",False,candidate
+button_round_normal,buttons,buttons/button_round_normal.png,128,128,day,FF00FF,0,0,"None",False,candidate
+button_round_small_normal,buttons,buttons/button_round_small_normal.png,96,96,day,FF00FF,0,0,"None",False,candidate
+button_close_normal,buttons,buttons/button_close_normal.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_arrow_right_normal,buttons,buttons/button_arrow_right_normal.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_round_hover,buttons,buttons/button_round_hover.png,128,128,day,FF00FF,0,0,"None",False,candidate
+button_round_small_hover,buttons,buttons/button_round_small_hover.png,96,96,day,FF00FF,0,0,"None",False,candidate
+button_close_hover,buttons,buttons/button_close_hover.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_arrow_right_hover,buttons,buttons/button_arrow_right_hover.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_round_pressed,buttons,buttons/button_round_pressed.png,128,128,day,FF00FF,0,0,"None",False,candidate
+button_round_small_pressed,buttons,buttons/button_round_small_pressed.png,96,96,day,FF00FF,0,0,"None",False,candidate
+button_close_pressed,buttons,buttons/button_close_pressed.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_arrow_right_pressed,buttons,buttons/button_arrow_right_pressed.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_round_disabled,buttons,buttons/button_round_disabled.png,128,128,day,FF00FF,0,0,"None",False,candidate
+button_round_small_disabled,buttons,buttons/button_round_small_disabled.png,96,96,day,FF00FF,0,0,"None",False,candidate
+button_close_disabled,buttons,buttons/button_close_disabled.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_arrow_right_disabled,buttons,buttons/button_arrow_right_disabled.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_round_locked,buttons,buttons/button_round_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+button_round_small_locked,buttons,buttons/button_round_small_locked.png,96,96,day,FF00FF,0,0,"None",False,candidate
+button_close_locked,buttons,buttons/button_close_locked.png,72,72,day,FF00FF,0,0,"None",False,candidate
+button_arrow_right_locked,buttons,buttons/button_arrow_right_locked.png,72,72,day,FF00FF,0,0,"None",False,candidate
+bar_hp_frame,bars,bars/bar_hp_frame.png,420,36,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_hp_fill,bars,bars/bar_hp_fill.png,420,36,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_hp_ghost,bars,bars/bar_hp_ghost.png,420,36,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_hp_segment,bars,bars/bar_hp_segment.png,420,36,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_energy_frame,bars,bars/bar_energy_frame.png,360,28,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_energy_fill,bars,bars/bar_energy_fill.png,360,28,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_energy_ghost,bars,bars/bar_energy_ghost.png,360,28,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_energy_segment,bars,bars/bar_energy_segment.png,360,28,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_ult_frame,bars,bars/bar_ult_frame.png,360,32,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_ult_fill,bars,bars/bar_ult_fill.png,360,32,day,FF00FF,0,0,"[28, 28, 8, 8]",True,candidate
+bar_ult_fill_emissive,bars,bars/bar_ult_fill_emissive.png,360,32,day,FF00FF,0,0,"None",True,candidate
+bar_ult_ghost,bars,bars/bar_ult_ghost.png,360,32,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_ult_segment,bars,bars/bar_ult_segment.png,360,32,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_boss_frame,bars,bars/bar_boss_frame.png,640,40,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_boss_fill,bars,bars/bar_boss_fill.png,640,40,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_boss_ghost,bars,bars/bar_boss_ghost.png,640,40,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_boss_segment,bars,bars/bar_boss_segment.png,640,40,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_xp_frame,bars,bars/bar_xp_frame.png,420,18,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_xp_fill,bars,bars/bar_xp_fill.png,420,18,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_xp_ghost,bars,bars/bar_xp_ghost.png,420,18,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+bar_xp_segment,bars,bars/bar_xp_segment.png,420,18,day,FF00FF,0,0,"[28, 28, 8, 8]",False,candidate
+hud_frame,hud,hud/hud_frame.png,512,128,day,FF00FF,0,0,"[60, 60, 20, 20]",True,candidate
+hud_frame_emissive,hud,hud/hud_frame_emissive.png,512,128,day,FF00FF,0,0,"None",True,candidate
+portrait_frame_round,hud,hud/portrait_frame_round.png,160,160,day,FF00FF,0,0,"None",False,candidate
+minimap_frame_round,hud,hud/minimap_frame_round.png,256,256,day,FF00FF,0,0,"None",False,candidate
+minimap_frame_square,hud,hud/minimap_frame_square.png,256,256,day,FF00FF,0,0,"None",False,candidate
+compass_strip,hud,hud/compass_strip.png,512,64,day,FF00FF,0,0,"[32, 32, 16, 16]",False,candidate
+joystick_base,hud,hud/joystick_base.png,192,192,day,FF00FF,0,0,"None",False,candidate
+joystick_knob,hud,hud/joystick_knob.png,96,96,day,FF00FF,0,0,"None",True,candidate
+joystick_knob_emissive,hud,hud/joystick_knob_emissive.png,96,96,day,FF00FF,0,0,"None",True,candidate
+cooldown_sweep_25,hud,hud/cooldown_sweep_25.png,128,128,day,FF00FF,0,0,"None",False,candidate
+cooldown_sweep_50,hud,hud/cooldown_sweep_50.png,128,128,day,FF00FF,0,0,"None",False,candidate
+cooldown_sweep_75,hud,hud/cooldown_sweep_75.png,128,128,day,FF00FF,0,0,"None",False,candidate
+cooldown_sweep_100,hud,hud/cooldown_sweep_100.png,128,128,day,FF00FF,0,0,"None",False,candidate
+target_marker,hud,hud/target_marker.png,96,96,day,FF00FF,0,0,"None",True,candidate
+target_marker_emissive,hud,hud/target_marker_emissive.png,96,96,day,FF00FF,0,0,"None",True,candidate
+interact_ring,hud,hud/interact_ring.png,128,128,day,FF00FF,0,0,"None",True,candidate
+interact_ring_emissive,hud,hud/interact_ring_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_dual_blades,icons,icons/icon_dual_blades.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_dual_blades_emissive,icons,icons/icon_dual_blades_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_sword_locked,icons,icons/icon_sword_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_scythe_locked,icons,icons/icon_scythe_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_dawnbrand,icons,icons/icon_dawnbrand.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_dawnbrand_emissive,icons,icons/icon_dawnbrand_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_skill_locked,icons,icons/icon_skill_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_ult_locked,icons,icons/icon_ult_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_form_switch,icons,icons/icon_form_switch.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_form_switch_emissive,icons,icons/icon_form_switch_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_dash,icons,icons/icon_dash.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_attack,icons,icons/icon_attack.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_interact,icons,icons/icon_interact.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_heal,icons,icons/icon_heal.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_shield,icons,icons/icon_shield.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_radiance,icons,icons/icon_radiance.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_radiance_emissive,icons,icons/icon_radiance_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_ember,icons,icons/icon_ember.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_void_locked,icons,icons/icon_void_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_corruption,icons,icons/icon_corruption.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_danger,icons,icons/icon_danger.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_stun,icons,icons/icon_stun.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_slow,icons,icons/icon_slow.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_regen,icons,icons/icon_regen.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_bread,icons,icons/icon_bread.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_herb,icons,icons/icon_herb.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_soup_pot,icons,icons/icon_soup_pot.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_crystal_shard,icons,icons/icon_crystal_shard.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_crystal_shard_emissive,icons,icons/icon_crystal_shard_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_relic,icons,icons/icon_relic.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_relic_emissive,icons,icons/icon_relic_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_key,icons,icons/icon_key.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_letter,icons,icons/icon_letter.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_pouch,icons,icons/icon_pouch.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_rest,icons,icons/icon_rest.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_repair,icons,icons/icon_repair.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_reset_skills,icons,icons/icon_reset_skills.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_fast_travel,icons,icons/icon_fast_travel.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_fast_travel_emissive,icons,icons/icon_fast_travel_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_save,icons,icons/icon_save.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_quest,icons,icons/icon_quest.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_quest_emissive,icons,icons/icon_quest_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+icon_codex,icons,icons/icon_codex.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_map_icon,icons,icons/icon_map_icon.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_settings,icons,icons/icon_settings.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_volume,icons,icons/icon_volume.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_music,icons,icons/icon_music.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_brightness,icons,icons/icon_brightness.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_controls,icons,icons/icon_controls.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_accessibility,icons,icons/icon_accessibility.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_language,icons,icons/icon_language.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_graphics,icons,icons/icon_graphics.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_vibration,icons,icons/icon_vibration.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_check,icons,icons/icon_check.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_cross,icons,icons/icon_cross.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_back,icons,icons/icon_back.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_pause,icons,icons/icon_pause.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_play,icons,icons/icon_play.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_offense,icons,icons/icon_offense.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_defense,icons,icons/icon_defense.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_mobility,icons,icons/icon_mobility.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_inn,icons,icons/icon_inn.png,128,128,day,FF00FF,0,0,"None",False,candidate
+icon_trader,icons,icons/icon_trader.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_player_marker,markers,markers/marker_player_marker.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_player_marker_emissive,markers,markers/marker_player_marker_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_sanctuary_marker,markers,markers/marker_sanctuary_marker.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_sanctuary_marker_emissive,markers,markers/marker_sanctuary_marker_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_quest,markers,markers/marker_quest.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_quest_emissive,markers,markers/marker_quest_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_poi_marker,markers,markers/marker_poi_marker.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_boss_marker,markers,markers/marker_boss_marker.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_undiscovered,markers,markers/marker_undiscovered.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_north,markers,markers/marker_north.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_danger,markers,markers/marker_danger.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_fast_travel,markers,markers/marker_fast_travel.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_fast_travel_emissive,markers,markers/marker_fast_travel_emissive.png,128,128,day,FF00FF,0,0,"None",True,candidate
+marker_inn,markers,markers/marker_inn.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_trader,markers,markers/marker_trader.png,128,128,day,FF00FF,0,0,"None",False,candidate
+marker_objective_arrow,markers,markers/marker_objective_arrow.png,96,96,day,FF00FF,0,0,"None",True,candidate
+marker_objective_arrow_emissive,markers,markers/marker_objective_arrow_emissive.png,96,96,day,FF00FF,0,0,"None",True,candidate
+marker_danger_zone,markers,markers/marker_danger_zone.png,128,128,day,FF00FF,0,0,"None",False,candidate
+portrait_elyra,portraits,portraits/portrait_elyra.png,256,256,day,FF00FF,0,0,"None",False,candidate
+portrait_nia,portraits,portraits/portrait_nia.png,256,256,day,FF00FF,0,0,"None",False,candidate
+portrait_maren,portraits,portraits/portrait_maren.png,256,256,day,FF00FF,0,0,"None",False,candidate
+portrait_alba,portraits,portraits/portrait_alba.png,256,256,day,FF00FF,0,0,"None",False,candidate
+portrait_frame,portraits,portraits/portrait_frame.png,288,288,day,FF00FF,0,0,"None",False,candidate
+slot_normal,inventory,inventory/slot_normal.png,128,128,day,FF00FF,0,0,"None",False,candidate
+slot_hover,inventory,inventory/slot_hover.png,128,128,day,FF00FF,0,0,"None",False,candidate
+slot_pressed,inventory,inventory/slot_pressed.png,128,128,day,FF00FF,0,0,"None",False,candidate
+slot_disabled,inventory,inventory/slot_disabled.png,128,128,day,FF00FF,0,0,"None",False,candidate
+slot_locked,inventory,inventory/slot_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+tab_codex,inventory,inventory/tab_codex.png,128,128,day,FF00FF,0,0,"None",False,candidate
+tab_bread,inventory,inventory/tab_bread.png,128,128,day,FF00FF,0,0,"None",False,candidate
+tab_herb,inventory,inventory/tab_herb.png,128,128,day,FF00FF,0,0,"None",False,candidate
+tab_quest,inventory,inventory/tab_quest.png,128,128,day,FF00FF,0,0,"None",False,candidate
+tab_key,inventory,inventory/tab_key.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_small_normal,skilltree,skilltree/node_small_normal.png,96,96,day,FF00FF,0,0,"None",False,candidate
+node_small_hover,skilltree,skilltree/node_small_hover.png,96,96,day,FF00FF,0,0,"None",False,candidate
+node_small_pressed,skilltree,skilltree/node_small_pressed.png,96,96,day,FF00FF,0,0,"None",False,candidate
+node_small_disabled,skilltree,skilltree/node_small_disabled.png,96,96,day,FF00FF,0,0,"None",False,candidate
+node_small_locked,skilltree,skilltree/node_small_locked.png,96,96,day,FF00FF,0,0,"None",False,candidate
+node_major_normal,skilltree,skilltree/node_major_normal.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_major_hover,skilltree,skilltree/node_major_hover.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_major_pressed,skilltree,skilltree/node_major_pressed.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_major_disabled,skilltree,skilltree/node_major_disabled.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_major_locked,skilltree,skilltree/node_major_locked.png,128,128,day,FF00FF,0,0,"None",False,candidate
+node_ult_normal,skilltree,skilltree/node_ult_normal.png,160,160,day,FF00FF,0,0,"None",True,candidate
+node_ult_normal_emissive,skilltree,skilltree/node_ult_normal_emissive.png,160,160,day,FF00FF,0,0,"None",True,candidate
+node_ult_hover,skilltree,skilltree/node_ult_hover.png,160,160,day,FF00FF,0,0,"None",False,candidate
+node_ult_pressed,skilltree,skilltree/node_ult_pressed.png,160,160,day,FF00FF,0,0,"None",False,candidate
+node_ult_disabled,skilltree,skilltree/node_ult_disabled.png,160,160,day,FF00FF,0,0,"None",False,candidate
+node_ult_locked,skilltree,skilltree/node_ult_locked.png,160,160,day,FF00FF,0,0,"None",False,candidate
+connector_line,skilltree,skilltree/connector_line.png,128,32,day,FF00FF,0,0,"[16, 16, 12, 12]",False,candidate
+connector_line_locked,skilltree,skilltree/connector_line_locked.png,128,32,day,FF00FF,0,0,"[16, 16, 12, 12]",False,candidate
+slider_track,settings,settings/slider_track.png,320,48,day,FF00FF,0,0,"[16, 16, 16, 16]",False,candidate
+slider_fill,settings,settings/slider_fill.png,320,48,day,FF00FF,0,0,"[16, 16, 16, 16]",False,candidate
+slider_knob_normal,settings,settings/slider_knob_normal.png,56,56,day,FF00FF,0,0,"None",False,candidate
+slider_knob_hover,settings,settings/slider_knob_hover.png,56,56,day,FF00FF,0,0,"None",False,candidate
+slider_knob_pressed,settings,settings/slider_knob_pressed.png,56,56,day,FF00FF,0,0,"None",False,candidate
+slider_knob_disabled,settings,settings/slider_knob_disabled.png,56,56,day,FF00FF,0,0,"None",False,candidate
+slider_knob_locked,settings,settings/slider_knob_locked.png,56,56,day,FF00FF,0,0,"None",False,candidate
+toggle_on,settings,settings/toggle_on.png,128,64,day,FF00FF,0,0,"None",False,candidate
+toggle_off,settings,settings/toggle_off.png,128,64,day,FF00FF,0,0,"None",False,candidate
+dropdown,settings,settings/dropdown.png,320,64,day,FF00FF,0,0,"[24, 24, 16, 16]",False,candidate
+scrollbar_track,settings,settings/scrollbar_track.png,64,320,day,FF00FF,0,0,"[16, 16, 20, 20]",False,candidate
+scrollbar_thumb,settings,settings/scrollbar_thumb.png,64,128,day,FF00FF,0,0,"[16, 16, 24, 24]",False,candidate
+fast_travel_row_normal,sanctuary,sanctuary/fast_travel_row_normal.png,384,80,day,FF00FF,0,0,"[28, 28, 20, 20]",False,candidate
+fast_travel_row_hover,sanctuary,sanctuary/fast_travel_row_hover.png,384,80,day,FF00FF,0,0,"[28, 28, 20, 20]",False,candidate
+fast_travel_row_pressed,sanctuary,sanctuary/fast_travel_row_pressed.png,384,80,day,FF00FF,0,0,"[28, 28, 20, 20]",False,candidate
+fast_travel_row_disabled,sanctuary,sanctuary/fast_travel_row_disabled.png,384,80,day,FF00FF,0,0,"[28, 28, 20, 20]",False,candidate
+fast_travel_row_locked,sanctuary,sanctuary/fast_travel_row_locked.png,384,80,day,FF00FF,0,0,"[28, 28, 20, 20]",False,candidate
+map_west,screens,screens/map_west.png,1024,640,day,FF00FF,0,0,"None",False,candidate
+title_logo,screens,screens/title_logo.png,1024,320,day,FF00FF,0,0,"None",True,candidate
+title_logo_emissive,screens,screens/title_logo_emissive.png,1024,320,day,FF00FF,0,0,"None",True,candidate
+app_icon_crystal_eclipse,screens,screens/app_icon_crystal_eclipse.png,512,512,day,FF00FF,0,0,"None",True,candidate
+app_icon_crystal_eclipse_emissive,screens,screens/app_icon_crystal_eclipse_emissive.png,512,512,day,FF00FF,0,0,"None",True,candidate
+splash,screens,screens/splash.png,1280,720,day,FF00FF,0,0,"None",False,candidate

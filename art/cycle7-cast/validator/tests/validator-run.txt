@@ -1,0 +1,2 @@
+PASS cycle7-cast hardened validation (11 states, 9 skills, pool=12, candidate_not_final, 0 fails)
+exit=0

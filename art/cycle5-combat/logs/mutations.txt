@@ -1,0 +1,6 @@
+parity-revert-(x+y) exit 1 RED ['FAIL parity_decorrelated_formula (x + (y>>1)) & 1', "FAILURES: ['parity_decorrelated_formula']"]
+dark-scale-1.0 exit 1 RED ['FAIL fill_area_Light>=1.4 worst=1.251 tones_drawn=2', 'FAIL fill_area_Standard>=1.4 worst=1.251 tones_drawn=2', 'FAIL fill_area_Heavy>=1.4 worst=1.251 tones_drawn=2']
+view-local-parity exit 1 RED ['FAIL view_consumes_core_pattern no view-local bayer/parity', "FAILURES: ['view_consumes_core_pattern']"]
+selftest-pin-removed exit 1 RED ['FAIL selftest_pins_parity C# self-test pins dark share/windows', "FAILURES: ['selftest_pins_parity']"]
+coverage-light-0.61 exit 1 RED ['FAIL coverage_Light_pinned coverage=0.17', "FAILURES: ['coverage_Light_pinned']"]
+bayer-threshold-shift exit 1 RED ['FAIL bayer_threshold_exact Bayer matrix + threshold pinned', "FAILURES: ['bayer_threshold_exact']"]

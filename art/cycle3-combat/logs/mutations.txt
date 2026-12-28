@@ -1,0 +1,5 @@
+revert-dark exit 1 RED ['FAIL edge_best_tone>=3.5_core_grounds', 'FAIL cvd_edge_best>=3.0', 'FAIL no_flat_ground_defeats_both both-fail lum width=0.0144 (old 0.0471)', 'FAIL internal_edge_contrast>=10_margin 8.39 (old 7.00)']
+revert-bright exit 1 RED ['FAIL internal_edge_contrast>=10_margin 9.08 (old 7.00)']
+revert-fill exit 1 RED ['FAIL fill_worst>=1.20_improved_not_1.4', 'FAIL fill_distinct_from_signature fill=(1.0, 0.32, 0.28)']
+revert-light-edge exit 1 RED ['FAIL light_edge>=1.0px_per_tone_720p edge_u=0.045 0.95px@720 1.53px@S96 (old 0.95/1.53)']
+weaken-selftest-ratio exit 1 RED ['FAIL selftest_pins_new_values ratio>=9 + floor 0.055 pinned']

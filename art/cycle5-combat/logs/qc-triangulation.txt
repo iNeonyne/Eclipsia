@@ -1,0 +1,3 @@
+ring strip mismatch 0 / 20000
+cone fan mismatch 0 / 20000
+clipped-circle fan mismatch 0 / 20000

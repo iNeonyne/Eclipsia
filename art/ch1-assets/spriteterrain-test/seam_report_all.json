@@ -1,0 +1,146 @@
+{
+ "warm_cracked": {
+  "source": "west_ground_warm_cracked_full.png",
+  "seam_before": 14.3,
+  "seam_after": 1.57,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "cracked": {
+  "source": "west_ground_cracked_marble_full.png",
+  "seam_before": 20.75,
+  "seam_after": 2.67,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "dirt_a": {
+  "source": "west_ground_dirt_dark_full.png",
+  "seam_before": 8.66,
+  "seam_after": 0.88,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "dirt_b": {
+  "source": "west_ground_dirt_mid_full.png",
+  "seam_before": 14.95,
+  "seam_after": 1.68,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "dirt_c": {
+  "source": "west_ground_dirt_light_full.png",
+  "seam_before": 10.38,
+  "seam_after": 1.1,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "grass": {
+  "source": "west_ground_grass_full.png",
+  "seam_before": 15.2,
+  "seam_after": 2.08,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "grass_edge": {
+  "source": "west_ground_grass_edge_full.png",
+  "seam_before": 19.45,
+  "seam_after": 2.31,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "stone_path": {
+  "source": "west_ground_stone_path_full.png",
+  "seam_before": 16.92,
+  "seam_after": 2.36,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "sanctuary": {
+  "source": "west_ground_sanctuary_full.png",
+  "seam_before": 6.55,
+  "seam_after": 0.75,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "boss_floor": {
+  "source": "west_ground_boss_floor_full.png",
+  "seam_before": 6.89,
+  "seam_after": 0.38,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "corruption": {
+  "source": "west_ground_corruption_full.png",
+  "seam_before": 10.06,
+  "seam_after": 1.71,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "cliff": {
+  "source": "west_ground_cliff_full.png",
+  "seam_before": 19.49,
+  "seam_after": 2.4,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "plaza": {
+  "source": "west_ground_plaza_full.png",
+  "seam_before": 21.94,
+  "seam_after": 2.88,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "corruption_deep": {
+  "source": "west_ground_corruption_deep_full.png",
+  "seam_before": 13.34,
+  "seam_after": 1.7,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "road_worn": {
+  "source": "west_ground_road_worn_full.png",
+  "seam_before": 16.62,
+  "seam_after": 1.84,
+  "size": [
+   256,
+   256
+  ]
+ },
+ "ash": {
+  "source": "west_ground_ash_full.png",
+  "seam_before": 17.01,
+  "seam_after": 2.31,
+  "size": [
+   256,
+   256
+  ]
+ }
+}

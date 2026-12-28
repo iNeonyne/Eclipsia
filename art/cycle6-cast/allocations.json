@@ -1,0 +1,431 @@
+{
+  "buffer_order": [
+    "dash",
+    "ultimate",
+    "skill",
+    "form_switch",
+    "basic"
+  ],
+  "elyra_identity": "C Battlefield Wanderer hood-off/down",
+  "gaps_source_px": {
+    "attack_apex_multiplier": 1.6,
+    "grip_gap_max": 20,
+    "grip_gap_min": 12,
+    "hit_frame_min": 6,
+    "rest_max": 14,
+    "rest_min": 8,
+    "shrink_test_factor": 0.25,
+    "shrink_test_min_clear_px": 2
+  },
+  "morph_ticks_60hz": [
+    {
+      "end": 5,
+      "phase": "break",
+      "start": 0
+    },
+    {
+      "end": 14,
+      "phase": "orbit",
+      "start": 6
+    },
+    {
+      "end": 19,
+      "phase": "assemble",
+      "start": 15
+    },
+    {
+      "end": 21,
+      "phase": "settle",
+      "start": 20
+    }
+  ],
+  "morph_total_s": 0.35,
+  "palette": {
+    "crystal_ramp_hex": [
+      "#FFFFFF",
+      "#F4F2FA",
+      "#D8D3E6",
+      "#A9A3C0",
+      "#2A2135"
+    ],
+    "ember_orange_edge_max_pct_skill_ult_only": 8,
+    "radiance_gold_edge_max_pct": 8,
+    "red_pct_idle_weapon_layer": 0,
+    "saturated_scarf_purple_pct_weapon_layer": 0,
+    "selout_hex": "#2A2135",
+    "void_indigo_black_edge_max_pct": 12,
+    "void_white_rim_required": true
+  },
+  "pool_sizes": {
+    "L": 4,
+    "M": 5,
+    "S": 3
+  },
+  "pool_total": 12,
+  "ppu": 256,
+  "pure_2d": true,
+  "readability": {
+    "backgrounds": [
+      "white",
+      "light_marble",
+      "dark",
+      "battlefield"
+    ],
+    "directions_authored": 16,
+    "face_core_covered": false,
+    "glance_s": 0.7,
+    "grayscale_form_naming_required": true,
+    "mirrored": false,
+    "smear": "translucent_segmented_per_shard_path_shards_on_top_outer_boundary_equals_hit_arc_below_telegraph_edges"
+  },
+  "shard_ids": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "skills": [
+    {
+      "basics": "after_return",
+      "form": "dual",
+      "id": "dawnbrand_arc",
+      "used": 8,
+      "waiting": 4
+    },
+    {
+      "basics": "after_return",
+      "form": "dual",
+      "id": "twinfall_cross",
+      "used": 8,
+      "waiting": 4
+    },
+    {
+      "basics": "unavailable_during",
+      "form": "dual",
+      "id": "radiant_waltz",
+      "used": 8,
+      "waiting": 4
+    },
+    {
+      "basics": "after_return",
+      "form": "sword",
+      "id": "emberfall_cleave",
+      "used": 9,
+      "waiting": 3
+    },
+    {
+      "basics": "unavailable_until_restack",
+      "form": "sword",
+      "id": "cinder_halo",
+      "used": 7,
+      "waiting": 5,
+      "waiting_detail": "2 guard at hand + 3 orbit"
+    },
+    {
+      "basics": "unavailable_during",
+      "form": "sword",
+      "id": "forgeheart_aegis",
+      "used": 12,
+      "waiting": 0,
+      "waiting_detail": "all 12 dome plates, continuous shield volume, gapped plates, true-radius edge ring"
+    },
+    {
+      "basics": "provisional_reduced_candidate",
+      "form": "scythe",
+      "id": "umbral_lance",
+      "used": 6,
+      "waiting": 6,
+      "waiting_detail": "4 shaft + 2 orbit; provisional regrowth from 2 orbit + 2 lent shaft shards until lance shards return"
+    },
+    {
+      "basics": "unavailable_during",
+      "form": "scythe",
+      "id": "grave_orbit",
+      "used": 6,
+      "waiting": 6,
+      "waiting_detail": "4 shaft + 2 orbit"
+    },
+    {
+      "basics": "after_return",
+      "form": "scythe",
+      "id": "reapers_toll",
+      "used": 10,
+      "waiting": 2
+    }
+  ],
+  "solid_furniture": {
+    "continuous_blade": false,
+    "grip_wrap": false,
+    "hilt": false,
+    "metal_crossguard": false,
+    "pommel": false,
+    "scabbard": false,
+    "solid_shaft": false
+  },
+  "states": [
+    {
+      "enhancement": 0,
+      "form": "none",
+      "freeze_countable": 12,
+      "id": "orbit_idle",
+      "kind": "idle",
+      "min_gap_px": 8,
+      "orbit": 12,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 4,
+          "M": 5,
+          "S": 3
+        },
+        "weapon": {}
+      },
+      "weapon": 0
+    },
+    {
+      "enhancement": 0,
+      "form": "switching",
+      "freeze_countable": 12,
+      "id": "morph_mid_orbit",
+      "kind": "morph",
+      "min_gap_px": 8,
+      "orbit": 12,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 4,
+          "M": 5,
+          "S": 3
+        },
+        "weapon": {}
+      },
+      "weapon": 0
+    },
+    {
+      "detail": "4+4",
+      "enhancement": 0,
+      "form": "dual",
+      "freeze_countable": 12,
+      "id": "dual_idle",
+      "kind": "idle",
+      "min_gap_px": 8,
+      "orbit": 4,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 2,
+          "M": 1,
+          "S": 1
+        },
+        "weapon": {
+          "L": 2,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 8
+    },
+    {
+      "detail": "4+4",
+      "enhancement": 0,
+      "form": "dual",
+      "freeze_countable": 12,
+      "id": "dual_attack_active",
+      "kind": "attack",
+      "min_gap_px": 6,
+      "orbit": 4,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 2,
+          "M": 1,
+          "S": 1
+        },
+        "weapon": {
+          "L": 2,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 8
+    },
+    {
+      "detail": "4+4 primary, 2+2 phantom/wing",
+      "enhancement": 4,
+      "form": "dual",
+      "freeze_countable": 12,
+      "id": "dual_ultimate",
+      "kind": "ultimate",
+      "min_gap_px": 8,
+      "orbit": 0,
+      "sizes": {
+        "enhancement": {
+          "L": 2,
+          "M": 1,
+          "S": 1
+        },
+        "orbit": {},
+        "weapon": {
+          "L": 2,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 8
+    },
+    {
+      "detail": "7 blade + 2 shard crossguard, telekinetic grip gap",
+      "enhancement": 0,
+      "form": "sword",
+      "freeze_countable": 12,
+      "id": "sword_idle",
+      "kind": "idle",
+      "min_gap_px": 8,
+      "orbit": 3,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 1,
+          "M": 1,
+          "S": 1
+        },
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 9
+    },
+    {
+      "detail": "7 blade + 2 shard crossguard",
+      "enhancement": 0,
+      "form": "sword",
+      "freeze_countable": 12,
+      "id": "sword_attack_active",
+      "kind": "attack",
+      "min_gap_px": 6,
+      "orbit": 3,
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 1,
+          "M": 1,
+          "S": 1
+        },
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 9
+    },
+    {
+      "detail": "7 blade + 2 guard + 1 greatblade extension + 2 wing",
+      "enhancement": 3,
+      "form": "sword",
+      "freeze_countable": 12,
+      "id": "sword_ultimate",
+      "kind": "ultimate",
+      "min_gap_px": 8,
+      "orbit": 0,
+      "sizes": {
+        "enhancement": {
+          "L": 1,
+          "M": 1,
+          "S": 1
+        },
+        "orbit": {},
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 2
+        }
+      },
+      "weapon": 9
+    },
+    {
+      "detail": "6 crescent (authored overlap) + 4 segmented shaft",
+      "enhancement": 0,
+      "form": "scythe",
+      "freeze_countable": 12,
+      "id": "scythe_idle",
+      "kind": "idle",
+      "min_gap_px": 8,
+      "orbit": 2,
+      "overlap_exception": "crescent_only",
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 1,
+          "M": 1
+        },
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 3
+        }
+      },
+      "weapon": 10
+    },
+    {
+      "detail": "6 crescent + 4 shaft",
+      "enhancement": 0,
+      "form": "scythe",
+      "freeze_countable": 12,
+      "id": "scythe_attack_active",
+      "kind": "attack",
+      "min_gap_px": 6,
+      "orbit": 2,
+      "overlap_exception": "crescent_only",
+      "sizes": {
+        "enhancement": {},
+        "orbit": {
+          "L": 1,
+          "M": 1
+        },
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 3
+        }
+      },
+      "weapon": 10
+    },
+    {
+      "detail": "6 crescent + 4 shaft + 1 crescent extension + 1 wing accent",
+      "enhancement": 2,
+      "form": "scythe",
+      "freeze_countable": 12,
+      "id": "scythe_ultimate",
+      "kind": "ultimate",
+      "min_gap_px": 8,
+      "orbit": 0,
+      "overlap_exception": "crescent_only",
+      "sizes": {
+        "enhancement": {
+          "L": 1,
+          "M": 1
+        },
+        "orbit": {},
+        "weapon": {
+          "L": 3,
+          "M": 4,
+          "S": 3
+        }
+      },
+      "weapon": 10
+    }
+  ],
+  "status": "candidate_not_final",
+  "switch_cooldown_s": 1.0
+}

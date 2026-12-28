@@ -1,0 +1,93 @@
+{
+ "variant": "day",
+ "batch": "batch10",
+ "assets": [
+  {
+   "name": "west_sanctuary_shrine",
+   "variant": "day",
+   "key": "magenta",
+   "key_hex": "FF00FF",
+   "file": "west_sanctuary_shrine.png",
+   "normal": "west_sanctuary_shrine_n.png",
+   "emissive": "west_sanctuary_shrine_e.png",
+   "source": "raw/media-generation-high-quality-detailed-producti-0-7a057029-631f-458c-9c56-d6161fcf3876.webp",
+   "source_sha256": "eb3cea74186b1319cd560bd0e86d5cef53e4948966c1be808cc75d5373f15513",
+   "size": [
+    1276,
+    1480
+   ],
+   "pivot": [
+    638,
+    1479
+   ],
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "status": "usable",
+   "alpha_values": [
+    0,
+    255
+   ],
+   "cutout": "combined pixfix chroma-key FF00FF tol 0.25 --no-quantize --grid-size 2 + despill/choke + binary-alpha trim",
+   "opaque_px": 861892,
+   "edge_px": 14391,
+   "magenta_fringe_edge_px": 0,
+   "magenta_opaque_px": 0,
+   "emissive_px": 102756,
+   "description": "white marble sanctuary shrine, floating white crystal over basin, ONE navy banner with small heraldic red cross, gold orb finial",
+   "heraldry": "one navy banner, small heraldic red cross only emblem, vivid navy <=10%",
+   "vivid_navy_pct_of_opaque": 3.55,
+   "heraldry_fix": {
+    "method": "masked recolour/removal (fix_banner_heraldry.py)",
+    "changed_px": 94874,
+    "mask_px": 94878,
+    "outside_mask_changed_px": 0,
+    "note": "masked fix 2026-12-27: removed centre+right gold-star banners, left banner gold star/diamond/hem filigree -> small red cross, basin gold star removed, star finial -> gold orb; 0px changed outside mask; _n/_e alpha synced; raw generation source is pre-fix provenance, do not re-derive finals from it without reapplying fix_banner_heraldry.py"
+   },
+   "sha256": "cd1403c87b34a27f84abf0e705a60b615674996d0c020c802da42823895de888",
+   "normal_sha256": "a0baee1b5ad50ea2b75e423c0f68e896763968702d8a71b2389b768e68999d0f",
+   "emissive_sha256": "0ebade397cc9115df82f685bfc27889740bd72778bb6ca01dd06aad6354a6952",
+   "source_prompt": "white marble sanctuary shrine, floating white crystal over basin, ONE navy banner with small heraldic red cross, gold orb finial; high-quality detailed 2:1 dimetric isometric pixel art, neutral midday upper-left, magenta FF00FF key, no ground/shadow; source: raw/media-generation-high-quality-detailed-producti-0-7a057029-631f-458c-9c56-d6161fcf3876.webp",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_market_stall",
+   "variant": "day",
+   "key": "magenta",
+   "key_hex": "FF00FF",
+   "file": "west_market_stall.png",
+   "normal": "west_market_stall_n.png",
+   "emissive": "west_market_stall_e.png",
+   "source": "raw/media-generation-high-quality-detailed-producti-0-c8072be4-22e0-4ef2-8d2a-23bbe2edc543.webp",
+   "source_sha256": "a09ee6ccbc9ab3fcea162de6d3304668fe5e4a80abb172556baeaa52b0e5e384",
+   "size": [
+    1288,
+    1092
+   ],
+   "pivot": [
+    644,
+    1091
+   ],
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "status": "usable",
+   "alpha_values": [
+    0,
+    255
+   ],
+   "cutout": "combined pixfix chroma-key FF00FF tol 0.25 --no-quantize --grid-size 2 + despill/choke + binary-alpha trim",
+   "opaque_px": 927463,
+   "edge_px": 7807,
+   "magenta_fringe_edge_px": 0,
+   "magenta_opaque_px": 0,
+   "emissive_px": 5406,
+   "sha256": "bdd4e1d31c993e4d21d9a379aff4a587c0e3036068bc883673c0ce9e14fd1cea",
+   "normal_sha256": "449efac9cedfddfa07f1259ec737ca560f04a23a10363ed2a1bb2abeb9bc3f8f",
+   "emissive_sha256": "4a3950f301ea2aee2a246a862ce59dd7aee27c746c1958fdcc5c9f20488ca63b",
+   "source_prompt": "west market stall; high-quality detailed 2:1 dimetric isometric pixel art, neutral midday upper-left, magenta FF00FF key, no ground/shadow; source: raw/media-generation-high-quality-detailed-producti-0-c8072be4-22e0-4ef2-8d2a-23bbe2edc543.webp",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  }
+ ],
+ "fix_cycle_c": "output sha256 + candidate status + source_prompt backfill; workshop_e alpha synced to diffuse"
+}

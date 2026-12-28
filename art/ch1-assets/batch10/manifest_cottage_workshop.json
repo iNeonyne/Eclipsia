@@ -1,0 +1,101 @@
+{
+ "variant": "day",
+ "key_colour": "magenta",
+ "assets": [
+  {
+   "name": "west_house_cottage",
+   "variant": "day",
+   "key_colour": "magenta",
+   "key_color": "#FF00FF",
+   "file": "west_house_cottage.png",
+   "normal_file": "west_house_cottage_n.png",
+   "emissive_file": "west_house_cottage_e.png",
+   "source": "raw/west_house_cottage_magenta.webp",
+   "source_sha256": "b205dd1a781bf4a4882d79e688a1948468a232ff7abfc619e75fd295ab787f83",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom",
+   "transparent": true,
+   "ground_shadow": false,
+   "ground_patch": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "status": "usable",
+   "cutout": "pixfix --no-config process --chroma-key FF00FF --chroma-tolerance 0.25 --no-quantize --grid-size 2 --overwrite + despill/choke (make_combined.py) + trim, binary alpha",
+   "trim_offset": [
+    474,
+    50
+   ],
+   "opaque_px": 846668,
+   "edge_px": 4646,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_fringe_edge_gt40": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "pixfix_raw_fringe_edge_gt60": 112,
+   "emissive_px": 12169,
+   "sha256": "a6559848e457042358283d5e6e8763e438a358a870b57b557a12059733a1ca0f",
+   "normal_sha256": "1527ce75a2f5bd43beed12128af574985191f57a1a00eac211a6cb73230ce169",
+   "emissive_sha256": "7eb88752a22db227cce2cc6dedae654ff70a73777390eb69e355ca2c32a94599",
+   "source_prompt": "west house cottage; high-quality detailed 2:1 dimetric isometric pixel art, neutral midday upper-left, magenta FF00FF key, no ground/shadow; source: raw/west_house_cottage_magenta.webp",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_workshop",
+   "variant": "day",
+   "key_colour": "magenta",
+   "key_color": "#FF00FF",
+   "file": "west_house_workshop.png",
+   "normal_file": "west_house_workshop_n.png",
+   "emissive_file": "west_house_workshop_e.png",
+   "source": "raw/west_house_workshop_magenta.webp",
+   "source_sha256": "00dae5b98d0abb1cccd35605b37a86a6e5dfc78d65a6d38ac0bf1d63567ab6b6",
+   "size": [
+    1288,
+    1078
+   ],
+   "pivot": [
+    644,
+    1077
+   ],
+   "pivot_anchor": "bottom",
+   "transparent": true,
+   "ground_shadow": false,
+   "ground_patch": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "status": "usable",
+   "cutout": "pixfix --no-config process --chroma-key FF00FF --chroma-tolerance 0.25 --no-quantize --grid-size 2 --overwrite + despill/choke (make_combined.py) + trim, binary alpha",
+   "trim_offset": [
+    476,
+    18
+   ],
+   "opaque_px": 943348,
+   "edge_px": 5368,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_fringe_edge_gt40": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "pixfix_raw_fringe_edge_gt60": 105,
+   "emissive_px": 11962,
+   "sha256": "7ed3f6e5dccc9a8d85531f5d81eccb9fedf6645b7f2bd30350e85268c9dc20a6",
+   "normal_sha256": "927f922922f664da33b0b5a80c73fccfbd12d59224997f300f01954e69561fe3",
+   "emissive_sha256": "746648764dfe16e8bf2e76b67a58f941e6c6748ef595c4b5a4de7cd812566db5",
+   "source_prompt": "west house workshop; high-quality detailed 2:1 dimetric isometric pixel art, neutral midday upper-left, magenta FF00FF key, no ground/shadow; source: raw/west_house_workshop_magenta.webp",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  }
+ ],
+ "fix_cycle_c": "output sha256 + candidate status + source_prompt backfill; workshop_e alpha synced to diffuse"
+}

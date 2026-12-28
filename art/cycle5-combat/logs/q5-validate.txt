@@ -1,0 +1,3 @@
+pools total slots=101 registry pool rows=24 (was 94; +4 boss 1->3 x2, +1 AMB-05 6->7, +2 HURT 2->4)
+NOT RUN: in-engine playtest; motion readability (human); sorting/occlusion at phone size; reduced shake/flash/motion end-to-end; greyscale element naming; POCO FPS/thermal; lower-tier; residency/ASTC
+PASS (pack consistency only, FAIL-final stands): patch applies to fresh copy, 14 wired ids, 10 blocked ids call-free, 9 sheets, 24 rows, 0 errors

@@ -1,0 +1,48 @@
+{
+ "cottage": {
+  "lod0_tris": 3904,
+  "lod1_tris": 1594,
+  "col_tris": 24,
+  "lod0_meshes": 14,
+  "materials": [
+   "banner_navy",
+   "banner_red",
+   "iron",
+   "lantern_glow",
+   "mat_cottage_bark",
+   "mat_cottage_roof_tile",
+   "mat_cottage_stone_wall",
+   "mat_cottage_teal",
+   "mat_cottage_timber",
+   "teal_dark",
+   "teal_paint",
+   "terracotta",
+   "timber_mid",
+   "window_glow"
+  ]
+ },
+ "tree_a": {
+  "lod0_tris": 1424,
+  "lod1_tris": 540,
+  "col_tris": 28,
+  "col_radius": 0.45,
+  "col_height": 2.32,
+  "height": 5.16
+ },
+ "tree_b": {
+  "lod0_tris": 786,
+  "lod1_tris": 295,
+  "col_tris": 28,
+  "col_radius": 0.36,
+  "col_height": 2.4,
+  "height": 6.19
+ },
+ "tree_c": {
+  "lod0_tris": 1495,
+  "lod1_tris": 567,
+  "col_tris": 28,
+  "col_radius": 0.45,
+  "col_height": 2.18,
+  "height": 4.84
+ }
+}

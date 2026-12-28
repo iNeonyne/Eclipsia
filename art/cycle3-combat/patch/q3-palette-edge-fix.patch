@@ -1,0 +1,65 @@
+--- a/Assets/Presentation/TelegraphView.cs
++++ b/Assets/Presentation/TelegraphView.cs
+@@ -44,11 +44,19 @@
+         public const int EdgeSortingBase = 8500;
+ 
+         // Two-tone edge carries the read (fill alone is hue-carried on
+-        // grass/dirt): one tone contrasts >=3:1 on every ground family,
+-        // neither does alone - this is the grayscale/phone read.
+-        public static readonly Color FillColor = new Color(1f, 0.32f, 0.28f, 1f);
+-        public static readonly Color EdgeDark = new Color(0.30f, 0.04f, 0.22f, 1f);
+-        public static readonly Color EdgeBright = new Color(1f, 0.78f, 0.55f, 1f);
++        // grass/dirt). Cycle-3 visual-QA fix: the old tones (internal
++        // contrast 7.0) left mid-luminance grounds (grass-like, rel.
++        // lum. 0.374-0.439) where BOTH tones fell under 3:1, and fill
++        // read 1.106:1 on grass. New tones: internal contrast 10.9
++        // (>=9 is the no-gap condition), best tone >=3.9:1 on every
++        // core ground incl. white/near-black, CVD worst 3.71:1, fill
++        // worst 1.251:1 (still under the 1.4 area-support target -
++        // edge, not fill, is the boundary claim). Headless proxy only;
++        // in-engine/device/human read NOT RUN. Signature palette
++        // (Q-9 patch) stays distinct: magenta-pink fill, double edge.
++        public static readonly Color FillColor = new Color(1f, 0.44f, 0.20f, 1f);
++        public static readonly Color EdgeDark = new Color(0.14f, 0.01f, 0.04f, 1f);
++        public static readonly Color EdgeBright = new Color(1f, 0.88f, 0.72f, 1f);
+         // Fill alpha cap: three overlaps must not white out (vfx-deep).
+         public const float FillAlphaCap = 0.62f;
+ 
+--- a/Assets/Core/Combat/TelegraphVolume.cs
++++ b/Assets/Core/Combat/TelegraphVolume.cs
+@@ -449,7 +449,7 @@
+             switch (tier)
+             {
+                 case TelegraphTier.Light:
+-                    return new TelegraphTierStyle(0.17f, 0.045f, 0, false);
++                    return new TelegraphTierStyle(0.17f, 0.055f, 0, false); // cycle-3: 0.045 = 0.95px/tone @720p min orientation (sub-pixel); 0.055 = 1.16px
+                 case TelegraphTier.Heavy:
+                     return new TelegraphTierStyle(0.61f, 0.080f, 8, false);
+                 case TelegraphTier.Signature:
+--- a/Assets/Core/Combat/TelegraphVolumeSelfTests.cs
++++ b/Assets/Core/Combat/TelegraphVolumeSelfTests.cs
+@@ -547,7 +547,7 @@
+             for (int t = 0; t < 4; t++)
+             {
+                 var style = TelegraphTierStyle.For((TelegraphTier)t);
+-                if (style.EdgeWidthUnits < 0.045f)
++                if (style.EdgeWidthUnits < 0.055f)
+                     failures.Add("tier " + (TelegraphTier)t
+                         + " edge below phone floor");
+                 if (style.FillCoverage <= 0f || style.FillCoverage > 0.85f)
+@@ -557,10 +557,12 @@
+             // Two-tone edge (TelegraphView.EdgeDark/EdgeBright values):
+             // dark plum vs bright coral must separate in grayscale, so
+             // one tone contrasts on light and dark grounds alike.
+-            double dark = Luminance(0.30, 0.04, 0.22);
+-            double bright = Luminance(1.0, 0.78, 0.55);
++            double dark = Luminance(0.14, 0.01, 0.04);
++            double bright = Luminance(1.0, 0.88, 0.72);
++            // Ratio >=9 is the no-gap condition: below it some flat
++            // ground defeats both tones at 3:1 (old 7.0 failed grass).
+             if (dark > 0.05 || bright < 0.40
+-                || (bright + 0.05) / (dark + 0.05) < 4.0)
++                || (bright + 0.05) / (dark + 0.05) < 9.0)
+                 failures.Add("edge tones do not separate in grayscale");
+         }
+ 

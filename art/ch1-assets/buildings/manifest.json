@@ -1,0 +1,1587 @@
+{
+ "variant": "day",
+ "category": "buildings B1-B16 + variations",
+ "status": "usable",
+ "assets": [
+  {
+   "name": "west_shrine_western",
+   "id": "B1",
+   "variant": "day",
+   "kind": "reused batch10 (hash-checked, no duplicate generation)",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_shrine_western.png",
+   "normal_file": "west_shrine_western_n.png",
+   "emissive_file": "west_shrine_western_e.png",
+   "source": "batch10/west_sanctuary_shrine.png",
+   "source_sha256": "cb61bfe4cee41e7e80fe5ab2c5b5e4bc8d66845c672bc2331a7d58a0d749963d",
+   "size": [
+    1276,
+    1480
+   ],
+   "pivot": [
+    638,
+    1479
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "sha256": "c435c2bd9aac507e2a80bd1c6b935130d661d1005c65ce08937dc6819b9b4e21",
+   "opaque_px": 931093,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "normal_sha256": "fd64f9960b68bf79100ae84bcb54d29a9629a8e54fadd9bf2bf4188df1eda7d0",
+   "emissive_sha256": "dad2ef8e173ad0e68936e5277743d359153b4241b0e726f92a55f34b3aed22b4",
+   "source_prompt": "west shrine western; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: batch10/west_sanctuary_shrine.png",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such"
+  },
+  {
+   "name": "west_house_cottage_a",
+   "id": "B3",
+   "variant": "day",
+   "kind": "reused batch10 (hash-checked, no duplicate generation)",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_a.png",
+   "normal_file": "west_house_cottage_a_n.png",
+   "emissive_file": "west_house_cottage_a_e.png",
+   "source": "batch10/west_house_cottage.png",
+   "source_sha256": "a6559848e457042358283d5e6e8763e438a358a870b57b557a12059733a1ca0f",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "sha256": "a6559848e457042358283d5e6e8763e438a358a870b57b557a12059733a1ca0f",
+   "opaque_px": 846668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "normal_sha256": "1527ce75a2f5bd43beed12128af574985191f57a1a00eac211a6cb73230ce169",
+   "emissive_sha256": "7eb88752a22db227cce2cc6dedae654ff70a73777390eb69e355ca2c32a94599",
+   "source_prompt": "west house cottage a; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: batch10/west_house_cottage.png",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_workshop",
+   "id": "B6",
+   "variant": "day",
+   "kind": "reused batch10 (hash-checked, no duplicate generation)",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_workshop.png",
+   "normal_file": "west_house_workshop_n.png",
+   "emissive_file": "west_house_workshop_e.png",
+   "source": "batch10/west_house_workshop.png",
+   "source_sha256": "7ed3f6e5dccc9a8d85531f5d81eccb9fedf6645b7f2bd30350e85268c9dc20a6",
+   "size": [
+    1288,
+    1078
+   ],
+   "pivot": [
+    644,
+    1077
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "sha256": "7ed3f6e5dccc9a8d85531f5d81eccb9fedf6645b7f2bd30350e85268c9dc20a6",
+   "opaque_px": 943348,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "normal_sha256": "927f922922f664da33b0b5a80c73fccfbd12d59224997f300f01954e69561fe3",
+   "emissive_sha256": "746648764dfe16e8bf2e76b67a58f941e6c6748ef595c4b5a4de7cd812566db5",
+   "source_prompt": "west house workshop; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: batch10/west_house_workshop.png",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_gate_village_east",
+   "id": "B8",
+   "variant": "day",
+   "kind": "reused batch10 (hash-checked, no duplicate generation)",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_gate_village_east.png",
+   "normal_file": "west_gate_village_east_n.png",
+   "emissive_file": "west_gate_village_east_e.png",
+   "source": "batch10/west_village_gate.png",
+   "source_sha256": "42b030ad9f3666113f0ea2295eb1dd6f490c5d4035f2e75398361084f2d1de3c",
+   "size": [
+    1508,
+    1300
+   ],
+   "pivot": [
+    754,
+    1299
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "sha256": "2451ad82c892a07eb7ab35ddc4cd083f04658c0269ab7fee8d902748a55ca01e",
+   "opaque_px": 1198307,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "normal_sha256": "cb3dff38fc4af2a9e59fd4ab3e037db0d38cf5dc9bd705b043cc26f7080757c7",
+   "emissive_sha256": "284eb7080fa66c17e2cdec35effb79cdf4efecabb73bda7e4bd2323667ce8284",
+   "source_prompt": "west gate village east; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: batch10/west_village_gate.png",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such"
+  },
+  {
+   "name": "west_shrine_briarford",
+   "id": "B2",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_shrine_briarford.png",
+   "normal_file": "west_shrine_briarford_n.png",
+   "emissive_file": "west_shrine_briarford_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    594,
+    584
+   ],
+   "pivot": [
+    297,
+    583
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 1189,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 196750,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "1097f9f428a0c876b46dc6a70d988cef5034fc094acc076624e5b4f46c38bff9",
+   "normal_sha256": "f22f839b3721b9824792302263b7e4214a7118c9d6ade2e1e9704fbb21e7ba40",
+   "emissive_sha256": "43ac1080ef7def5ad6152f0c13d21ef335528c752559d7566690bdd8f501fef2",
+   "source_prompt": "west shrine briarford; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such"
+  },
+  {
+   "name": "west_house_inn",
+   "id": "B4",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_inn.png",
+   "normal_file": "west_house_inn_n.png",
+   "emissive_file": "west_house_inn_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    686,
+    600
+   ],
+   "pivot": [
+    343,
+    599
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 2890,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 277296,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "f0398e686bbf19d7c337f0c28cb55dd99b8d887757545d75b6ac44484a5a8b06",
+   "normal_sha256": "83a8d1bd68775dfb7d87466e654102d5d0a6ecec626a02373651c28ba387e166",
+   "emissive_sha256": "fee53b0506f5a24de0a258a02da793c4408e01816c52b646d07949ccda76df39",
+   "source_prompt": "west house inn; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_b",
+   "id": "B5",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_b.png",
+   "normal_file": "west_house_cottage_b_n.png",
+   "emissive_file": "west_house_cottage_b_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    634,
+    616
+   ],
+   "pivot": [
+    317,
+    615
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 29294,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 274145,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "4e196d0bb246e86973a0bd7b1e2122c260604cb26c8e508f791438fbc3d6d76c",
+   "normal_sha256": "a86b2d4e1face8a54ebe3d4a40fc0e2d725d03d873d86cbe3bb1dff932331df7",
+   "emissive_sha256": "a02a7138ed2ea6884881f6e3609374a911d4e4c39d32b80024bce5aa1be7ce45",
+   "source_prompt": "west house cottage b; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_gate_chokepoint",
+   "id": "B7",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_gate_chokepoint.png",
+   "normal_file": "west_gate_chokepoint_n.png",
+   "emissive_file": "west_gate_chokepoint_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    702,
+    520
+   ],
+   "pivot": [
+    351,
+    519
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 244549,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "9750f5ed99accc9b9594fcea1d6f852ba00081282c266220b7ec0e6a3b3c1515",
+   "normal_sha256": "69b7154857929c925cb1a6c1965bfcd5bdc9afc171f80f85c398684f8dfe61b4",
+   "emissive_sha256": "3c2ab934fee46dc02e20c07f3b5205cd6eb41b4e0344c4ac4cca7f46288a0015",
+   "source_prompt": "west gate chokepoint; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_millow_farmhouse",
+   "id": "B12",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_millow_farmhouse.png",
+   "normal_file": "west_millow_farmhouse_n.png",
+   "emissive_file": "west_millow_farmhouse_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    564,
+    618
+   ],
+   "pivot": [
+    282,
+    617
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 18768,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 236840,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "21631aaa35e22c40810074ad37e0de45dd5d31a8d6b4fd43999a503053ca43f1",
+   "normal_sha256": "902b57da0edcf7e4cc67af158dc008900d9ed5c20a99c056f0daf886b790ecb7",
+   "emissive_sha256": "d859a75fe16e7e6446042f0abae5dd44df16a965fd535ddbf41dcc41a506045b",
+   "source_prompt": "west millow farmhouse; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_millow_barn",
+   "id": "B13",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_millow_barn.png",
+   "normal_file": "west_millow_barn_n.png",
+   "emissive_file": "west_millow_barn_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    586,
+    610
+   ],
+   "pivot": [
+    293,
+    609
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 2346,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 245326,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "2480bb5838999f04ad47d0c2e825425bcd05eaf1a907ad48683dd078d35e1b68",
+   "normal_sha256": "ffa202e23b7a3827b4324179a606e928a995346572267aeb1797bea090ece33c",
+   "emissive_sha256": "bf7335a04a895b3056eecc69779d8beff897d561315d413291d98a7dafdca317",
+   "source_prompt": "west millow barn; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-c4ec582e-3e44-4de1-b849-8ee4dc716ab1.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_veywatch_post",
+   "id": "B14",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_veywatch_post.png",
+   "normal_file": "west_veywatch_post_n.png",
+   "emissive_file": "west_veywatch_post_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    414,
+    492
+   ],
+   "pivot": [
+    207,
+    491
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 113,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 128468,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "54907f76055dcbd23f44c5f356330f5ece706063766b323bab2aa3a1a4650df5",
+   "normal_sha256": "744ec0db0c2a38c6dd454ce55a0799abe88122749778711a235c1a9193326164",
+   "emissive_sha256": "ddd4d11d92c1d4624e8bdff94eda05139433404f876b47dcfe2536945c21d5ff",
+   "source_prompt": "west veywatch post; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_aldenmere_gate_sealed",
+   "id": "B15",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_aldenmere_gate_sealed.png",
+   "normal_file": "west_aldenmere_gate_sealed_n.png",
+   "emissive_file": "west_aldenmere_gate_sealed_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    630,
+    718
+   ],
+   "pivot": [
+    315,
+    717
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 81,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 272997,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "0f76153f161566e2da561d3948e9820c58b2f2905b444b3e7611dab8e58a994b",
+   "normal_sha256": "45c98173e567c3931b92e2f26b4528792d62f71ee9eafa60ba1a1ffbea7cfd99",
+   "emissive_sha256": "73ba964b1d64deb048d241ad7cebc9681f3b4e10ffe84a9ecd1c1cfbad320233",
+   "source_prompt": "west aldenmere gate sealed; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such; pediment cross erased (blank medallion), one navy banner left"
+  },
+  {
+   "name": "west_aldenmere_vista",
+   "id": "B16",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_aldenmere_vista.png",
+   "normal_file": "west_aldenmere_vista_n.png",
+   "emissive_file": "west_aldenmere_vista_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    1780,
+    366
+   ],
+   "pivot": [
+    890,
+    365
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 371875,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "dbcb5a332cb4f835a21197b98b177dc9ee6d4ed38d2f4d2dc7cad025d2d58511",
+   "normal_sha256": "f689acacca8dda7a423009e249d0ef0b295d414de95dde795e06dacba705cdf4",
+   "emissive_sha256": "0dfa341f63fb5af2c23da1d4639dd3a627969ef0cb06e3b4ffec01f421c523c0",
+   "source_prompt": "west aldenmere vista; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-1d00cf7f-4cf2-4c3f-bded-61d74c31d4b7.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_wall_broken",
+   "id": "B9",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_wall_broken.png",
+   "normal_file": "west_wall_broken_n.png",
+   "emissive_file": "west_wall_broken_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    582,
+    540
+   ],
+   "pivot": [
+    291,
+    539
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 194631,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "c196ddbe87d2a0fe9059686290383d5e42543047bb97f015137b10a4a6be7a0f",
+   "normal_sha256": "5a92e718a07dc96ab4d42bf5837815c12015f3dd3bb781e7ba082b78e10371f1",
+   "emissive_sha256": "e05d672775a8206916909bb014d82958b91502d6e9eb66653c9cc00e6f044c9c",
+   "source_prompt": "west wall broken; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_terrace_wall",
+   "id": "B10",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_terrace_wall.png",
+   "normal_file": "west_terrace_wall_n.png",
+   "emissive_file": "west_terrace_wall_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    624,
+    532
+   ],
+   "pivot": [
+    312,
+    531
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 165927,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "80ab37234a6c8dbf54e29d329bc31c97a918c0dab6121a12bb8120f5e1c1376f",
+   "normal_sha256": "f5ac68efee35d1702cd0f59b08d8817158f23ca660c5d7b9d6bb777d1f7c37a5",
+   "emissive_sha256": "0684644825e5c5d4c9155b67287cf174ab913163616bef9ec7dee292a8db80a1",
+   "source_prompt": "west terrace wall; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_stone_steps",
+   "id": "B11",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_stone_steps.png",
+   "normal_file": "west_stone_steps_n.png",
+   "emissive_file": "west_stone_steps_e.png",
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    688,
+    564
+   ],
+   "pivot": [
+    344,
+    563
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 245556,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "494a860e5cea808f885ede177b4fb43ddba5893dd3919a8f550ad4e2d169ba3f",
+   "normal_sha256": "d471a44637794119ad26d86d2101b0344a0a3af91c800d75288f507a9c15e04b",
+   "emissive_sha256": "eadbfd0a5872838182a0b8ed1a702d55292a270a5906329d3915d38202e4ce79",
+   "source_prompt": "west stone steps; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-7b9eed28-29d2-41c4-9af3-d50bdf818b52.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_a_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_a_flip.png",
+   "normal_file": "west_house_cottage_a_flip_n.png",
+   "emissive_file": "west_house_cottage_a_flip_e.png",
+   "source": "derived from west_house_cottage_a",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 12169,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 846668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "000c6144740cbc1c362e5cc2c94c23012a98525e40e5a697d27118ac9d32826c",
+   "normal_sha256": "4901527fce3db3aad478e768be750ce34864fbe28f5bcbe950629596ceaa570b",
+   "emissive_sha256": "273d146569f0f99dcb1298972a06ed155ccddc46035f109cf110276bad6e8793",
+   "source_prompt": "west house cottage a flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_cottage_a",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_b_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_b_flip.png",
+   "normal_file": "west_house_cottage_b_flip_n.png",
+   "emissive_file": "west_house_cottage_b_flip_e.png",
+   "source": "derived from west_house_cottage_b",
+   "size": [
+    634,
+    616
+   ],
+   "pivot": [
+    317,
+    615
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 29294,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 274145,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "e4d1dfd0e5ca4170a8614d1a16a945422e2c66201567b28d57c500130b6bc631",
+   "normal_sha256": "308beb963ff7a13f60987e026da677df835a889fe8e2dad097368c03806d60e7",
+   "emissive_sha256": "0c8a262d6470d2d5dc87bd42f5c23859f69a6a0e21c242edec2432e70de77e05",
+   "source_prompt": "west house cottage b flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_cottage_b",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_inn_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_inn_flip.png",
+   "normal_file": "west_house_inn_flip_n.png",
+   "emissive_file": "west_house_inn_flip_e.png",
+   "source": "derived from west_house_inn",
+   "size": [
+    686,
+    600
+   ],
+   "pivot": [
+    343,
+    599
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 2890,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 277296,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "aa15868c767836871b9a03891ca1401180a0e483956802745e81638f4cdc12c3",
+   "normal_sha256": "ba4337e6405ddb4c52b3f8d8dc1e23fceec8e3167f63a87da6904158527be469",
+   "emissive_sha256": "9e9f2498d6f512a07c3caee050985d83dcfbed65a7b263791527e027e5e83525",
+   "source_prompt": "west house inn flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_inn",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_workshop_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_workshop_flip.png",
+   "normal_file": "west_house_workshop_flip_n.png",
+   "emissive_file": "west_house_workshop_flip_e.png",
+   "source": "derived from west_house_workshop",
+   "size": [
+    1288,
+    1078
+   ],
+   "pivot": [
+    644,
+    1077
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 11962,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 943348,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "c8a249a3d671a5285ef6afedaddb975007f36ef102ddfe68f03178ffc1fac43b",
+   "normal_sha256": "2c0485000b50dc0525ecfe4c1e3fb0d21e8de2f07f222a9daff710c40c82ebee",
+   "emissive_sha256": "b6a28bda5053bcd5f86950fc88e2355d0af6ab1b0433f0c35177969b7d040644",
+   "source_prompt": "west house workshop flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_workshop",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_millow_farmhouse_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_millow_farmhouse_flip.png",
+   "normal_file": "west_millow_farmhouse_flip_n.png",
+   "emissive_file": "west_millow_farmhouse_flip_e.png",
+   "source": "derived from west_millow_farmhouse",
+   "size": [
+    564,
+    618
+   ],
+   "pivot": [
+    282,
+    617
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 18768,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 236840,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "a87e5ec8af05ea35c7cff0407d3b9c9c910f9eee7a3c3c9e6ae460cd1f9b30cc",
+   "normal_sha256": "5ac65e30a074e7e6a95a47572e068cbf6e81a23a4af07f213045aae64e7e474a",
+   "emissive_sha256": "bc401c6844dcec1dd22763d00f65ec6a9efdf5b92fd441c6d2a3e1bcce261ad1",
+   "source_prompt": "west millow farmhouse flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_millow_farmhouse",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_millow_barn_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_millow_barn_flip.png",
+   "normal_file": "west_millow_barn_flip_n.png",
+   "emissive_file": "west_millow_barn_flip_e.png",
+   "source": "derived from west_millow_barn",
+   "size": [
+    586,
+    610
+   ],
+   "pivot": [
+    293,
+    609
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 2346,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 245326,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "dcb9348671eaeea838546b07f437a5fab803730a1cc7318ba0c888f4726df05f",
+   "normal_sha256": "31fdf1ee68d77f763f85e374753b85d849636b0bb15d1971cfd7a8d0bf48a25d",
+   "emissive_sha256": "7d079f634440fedb9564f0c958b6ed507bec77782a0a7db031a20b215c053ddd",
+   "source_prompt": "west millow barn flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_millow_barn",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_shrine_briarford_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_shrine_briarford_flip.png",
+   "normal_file": "west_shrine_briarford_flip_n.png",
+   "emissive_file": "west_shrine_briarford_flip_e.png",
+   "source": "derived from west_shrine_briarford",
+   "size": [
+    594,
+    584
+   ],
+   "pivot": [
+    297,
+    583
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 1189,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 196750,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "104485f26433ad8b4ba195c22cb6a6afd74b07ca4023a3de31e7f4b5ba1d57b3",
+   "normal_sha256": "bc98ff0ed58c7b608e6f508e00cb1d9cf61a88f1769520433d1fe55780974201",
+   "emissive_sha256": "7eeedfa4eb49a9b47ee103d05ed0c1e4962575070c6c0c5d8f4c71f6647b5113",
+   "source_prompt": "west shrine briarford flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_shrine_briarford",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such"
+  },
+  {
+   "name": "west_gate_chokepoint_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_gate_chokepoint_flip.png",
+   "normal_file": "west_gate_chokepoint_flip_n.png",
+   "emissive_file": "west_gate_chokepoint_flip_e.png",
+   "source": "derived from west_gate_chokepoint",
+   "size": [
+    702,
+    520
+   ],
+   "pivot": [
+    351,
+    519
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 244549,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "7f7bcd02e6935bb6585b077189d4ee7e1ee8dee332dd9f54e2e2745df9ca6add",
+   "normal_sha256": "7593f7e80959bf07e5d7759f6e8a0ced8dfeeb070ca51efa663796e50358e93e",
+   "emissive_sha256": "d78ed1bf3b157f29208e8f3492aa16b64137beda527808c334712c9ad6ab7cc0",
+   "source_prompt": "west gate chokepoint flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_gate_chokepoint",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_gate_village_east_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_gate_village_east_flip.png",
+   "normal_file": "west_gate_village_east_flip_n.png",
+   "emissive_file": "west_gate_village_east_flip_e.png",
+   "source": "derived from west_gate_village_east",
+   "size": [
+    1508,
+    1300
+   ],
+   "pivot": [
+    754,
+    1299
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 1451,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 1198307,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "c590aff4b3496b1b49afdbde9e715130a6e3444dbaf0e92646a2e59d0b081a77",
+   "normal_sha256": "4257c5441be9758ac7bf9423c962168fd458e93dcb1fa18c7c3f9c7b3a670730",
+   "emissive_sha256": "6b3dbe84c08bbbff6ab7cd97b302b2cac5a2aebb3f94d25cfa1d335fad87e529",
+   "source_prompt": "west gate village east flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_gate_village_east",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such"
+  },
+  {
+   "name": "west_wall_broken_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_wall_broken_flip.png",
+   "normal_file": "west_wall_broken_flip_n.png",
+   "emissive_file": "west_wall_broken_flip_e.png",
+   "source": "derived from west_wall_broken",
+   "size": [
+    582,
+    540
+   ],
+   "pivot": [
+    291,
+    539
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 194631,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "cd87e7af85b22d94f774eb71182af94844bd88c6539d7d5c70f140521eeda6f4",
+   "normal_sha256": "345471244121c63ccc3b3ed3051aee3aede387e3ce163ff2b533a18eec2136a3",
+   "emissive_sha256": "e0febe93d2340146eb980eb4ca9d3a957e63e780f1a9c14ff7efa4b8c37b9b6e",
+   "source_prompt": "west wall broken flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_wall_broken",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_terrace_wall_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_terrace_wall_flip.png",
+   "normal_file": "west_terrace_wall_flip_n.png",
+   "emissive_file": "west_terrace_wall_flip_e.png",
+   "source": "derived from west_terrace_wall",
+   "size": [
+    624,
+    532
+   ],
+   "pivot": [
+    312,
+    531
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 165927,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "72b3c6e9dbc929002e5ff19669b70ae935e1492b5ea313eb9abb605bbd08e0aa",
+   "normal_sha256": "c97d6e2cdd4a1b82db801de2f0b13792fe6fd15d17e70cd314632c83a9505014",
+   "emissive_sha256": "6affd15d666bbced7f198a7faf67f2c76abb1e44aec6a9fa2ab17bf3926d0ecc",
+   "source_prompt": "west terrace wall flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_terrace_wall",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_stone_steps_flip",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_stone_steps_flip.png",
+   "normal_file": "west_stone_steps_flip_n.png",
+   "emissive_file": "west_stone_steps_flip_e.png",
+   "source": "derived from west_stone_steps",
+   "size": [
+    688,
+    564
+   ],
+   "pivot": [
+    344,
+    563
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-right (mirrored variant)",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "mirror flip; light becomes upper-right, normal X inverted in post",
+   "opaque_px": 245556,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "1e11702c1f8821049184f8013b1a75e864a6837fdebd37dd053955f4529fb48e",
+   "normal_sha256": "b7fe2d8c6baa739bf4991cd8a8385856e1445df45dca822eedaa4e82c661ccbf",
+   "emissive_sha256": "4c77cf4f1afb342262d546b26b2de18abdd396c06c4a550030169cf8e346279e",
+   "source_prompt": "west stone steps flip; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_stone_steps",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_a_roof_slate",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_a_roof_slate.png",
+   "normal_file": "west_house_cottage_a_roof_slate_n.png",
+   "emissive_file": "west_house_cottage_a_roof_slate_e.png",
+   "source": "derived from west_house_cottage_a",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 12169,
+   "note": "roof palette swap red->slate grey (not navy)",
+   "opaque_px": 846668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "efd1bc6fb729ba8e1297cbfc2eb1b4cf63a03ada4f4e4dddb3894ff392b61889",
+   "normal_sha256": "9e0c6384f496391460c4cb4f56adf360476f3ad6e67c3f3d3ab5504baa95c371",
+   "emissive_sha256": "98e990218f2cde099d94542eadaa9794a42884ed4fac4ce01a82c9a2e0c1419e",
+   "source_prompt": "west house cottage a roof slate; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_cottage_a",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_a_roof_terracotta",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_a_roof_terracotta.png",
+   "normal_file": "west_house_cottage_a_roof_terracotta_n.png",
+   "emissive_file": "west_house_cottage_a_roof_terracotta_e.png",
+   "source": "derived from west_house_cottage_a",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 12169,
+   "note": "roof palette swap saturated red->muted terracotta (lore correction)",
+   "opaque_px": 846668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "18a221b45b94159a64a840a7a3b0a061a5797bcc2d720ba918f7b0d739fcebb5",
+   "normal_sha256": "5c76e0e9332f9cd3d8197fb84aea4ac9bf2640a4156ca8d68812c24479b33332",
+   "emissive_sha256": "e912bf8fd86753a8a2ed718c4a3f99aaab88d1575a6d463e170dbee7d6c589ce",
+   "source_prompt": "west house cottage a roof terracotta; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_cottage_a",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_inn_roof_terracotta",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_inn_roof_terracotta.png",
+   "normal_file": "west_house_inn_roof_terracotta_n.png",
+   "emissive_file": "west_house_inn_roof_terracotta_e.png",
+   "source": "derived from west_house_inn",
+   "size": [
+    686,
+    600
+   ],
+   "pivot": [
+    343,
+    599
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 2890,
+   "note": "roof palette swap brown->muted terracotta",
+   "opaque_px": 277296,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "4f52af1f7568f269f879de663d3f7b544579a52cafc30020adbe79d7473df3cc",
+   "normal_sha256": "fcdf3e3b55f705a9063f886a9144f14830fdc62b186b60f45a8fa504b24e1320",
+   "emissive_sha256": "c9c27280583109d055067ef1b75efaaa65c8718ef314c7631ebb0827f2b1c03d",
+   "source_prompt": "west house inn roof terracotta; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_inn",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_house_cottage_a_wall_rose",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_house_cottage_a_wall_rose.png",
+   "normal_file": "west_house_cottage_a_wall_rose_n.png",
+   "emissive_file": "west_house_cottage_a_wall_rose_e.png",
+   "source": "derived from west_house_cottage_a",
+   "size": [
+    1286,
+    1010
+   ],
+   "pivot": [
+    643,
+    1009
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 12169,
+   "note": "wall palette swap whitewash->warm rose plaster",
+   "opaque_px": 846668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "45a89e94ffa8aa489f4183a1227c471b9210edbf2cafdc0472a4c900786e6b67",
+   "normal_sha256": "825e6938576a2ea15a4bed8deb5be9c2836508b892fbcd783eb84f508a87c3ec",
+   "emissive_sha256": "7eb88752a22db227cce2cc6dedae654ff70a73777390eb69e355ca2c32a94599",
+   "source_prompt": "west house cottage a wall rose; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_house_cottage_a",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_millow_farmhouse_wall_rose",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_millow_farmhouse_wall_rose.png",
+   "normal_file": "west_millow_farmhouse_wall_rose_n.png",
+   "emissive_file": "west_millow_farmhouse_wall_rose_e.png",
+   "source": "derived from west_millow_farmhouse",
+   "size": [
+    564,
+    618
+   ],
+   "pivot": [
+    282,
+    617
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 18768,
+   "note": "wall palette swap ->warm rose plaster",
+   "opaque_px": 236840,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "955e0d7d22f08c1cf77224f19c1df6217e8cfb455846ad856c809b2aa8dd6170",
+   "normal_sha256": "5f1ea5e5899a82f48a6b7698f383bdb6eb637465933943617533963aa1d36412",
+   "emissive_sha256": "d859a75fe16e7e6446042f0abae5dd44df16a965fd535ddbf41dcc41a506045b",
+   "source_prompt": "west millow farmhouse wall rose; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_millow_farmhouse",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_stone_steps_dry",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_stone_steps_dry.png",
+   "normal_file": "west_stone_steps_dry_n.png",
+   "emissive_file": "west_stone_steps_dry_e.png",
+   "source": "derived from west_stone_steps",
+   "size": [
+    688,
+    564
+   ],
+   "pivot": [
+    344,
+    563
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "moss->dry straw palette variant",
+   "opaque_px": 245556,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "40bf106c741191b0cea434a20d3dd1187bbb4b64aff6cbd9c709d2fc261f397b",
+   "normal_sha256": "939459bb01f4c18f9afbb37eac847d987432b140ef3dfdffd82ba71df411db1a",
+   "emissive_sha256": "eadbfd0a5872838182a0b8ed1a702d55292a270a5906329d3915d38202e4ce79",
+   "source_prompt": "west stone steps dry; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: derived from west_stone_steps",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_fence_corner",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_fence_corner.png",
+   "normal_file": "west_fence_corner_n.png",
+   "emissive_file": "west_fence_corner_e.png",
+   "source": "composed west_fence_straight+mirror",
+   "size": [
+    2301,
+    778
+   ],
+   "pivot": [
+    1150,
+    777
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "corner run composed from straight run + mirror, shared end overlap",
+   "opaque_px": 705166,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "2cb681cf6faff6667a8404e62cff977e13d033adffe6430f545986445ca07b94",
+   "normal_sha256": "c413a880a54f3847231f88bfe852c2a600f6c1266997cf4b967244f82e6868ab",
+   "emissive_sha256": "d59f82156a98161a871d60dcbb9f7f308b2ae2045512ab17bbc28278c60a4851",
+   "source_prompt": "west fence corner; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: composed west_fence_straight+mirror",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_terrace_wall_corner",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_terrace_wall_corner.png",
+   "normal_file": "west_terrace_wall_corner_n.png",
+   "emissive_file": "west_terrace_wall_corner_e.png",
+   "source": "composed west_terrace_wall+mirror",
+   "size": [
+    1124,
+    532
+   ],
+   "pivot": [
+    562,
+    531
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "corner run composed from straight run + mirror, shared end overlap",
+   "opaque_px": 308910,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "2b8e7a1ec58a27bb56becc68067dcb9aaed22721c5d1543e304a8c3a5c6796d5",
+   "normal_sha256": "713412abb31ae1d1c1c8cbd2ad8f2274848c5d897ed8b3e232c4a6178481d276",
+   "emissive_sha256": "2d8c574cf3d9b13773afc1ac36ef4924c11e01d510e03367202c6f774688bc47",
+   "source_prompt": "west terrace wall corner; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: composed west_terrace_wall+mirror",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_terrace_wall_end",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_terrace_wall_end.png",
+   "normal_file": "west_terrace_wall_end_n.png",
+   "emissive_file": "west_terrace_wall_end_e.png",
+   "source": "end segment cropped from west_terrace_wall",
+   "size": [
+    212,
+    348
+   ],
+   "pivot": [
+    106,
+    347
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "run end/terminator segment",
+   "opaque_px": 53668,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "5baade66a566a365a498426e74ee27e17ca672c83e95b8d13189b178f723f4fb",
+   "normal_sha256": "d2a91cde90c5c69b808a4f5e10501d59dc8f9a561c0ce2db47d3cfbb4c42e523",
+   "emissive_sha256": "eef2318dd5be4537fe01e5493888ecae5f547590113f4375476b8298cf8368da",
+   "source_prompt": "west terrace wall end; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: end segment cropped from west_terrace_wall",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_wall_end",
+   "id": "variation",
+   "variant": "day",
+   "kind": "variation",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_wall_end.png",
+   "normal_file": "west_wall_end_n.png",
+   "emissive_file": "west_wall_end_e.png",
+   "source": "end segment cropped from west_wall_broken",
+   "size": [
+    197,
+    410
+   ],
+   "pivot": [
+    98,
+    409
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 0,
+   "note": "run end/terminator segment",
+   "opaque_px": 57214,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "66625c2eeedee6d392182deff306d3b41b50716fa66afb91275f7d30639e6016",
+   "normal_sha256": "5379624670379ef119487143206ae339b66b482ccdd6dbedc9a3e48e83c3fc06",
+   "emissive_sha256": "e7f8a45ddb8b47885a3f3c80e282ebfe698b3e32a15ab8e05edaa47b30b3e911",
+   "source_prompt": "west wall end; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: end segment cropped from west_wall_broken",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded"
+  },
+  {
+   "name": "west_sanctuary_shrine",
+   "id": "west_sanctuary_shrine",
+   "variant": "day",
+   "kind": "generated",
+   "key_colour": "magenta #FF00FF",
+   "file": "west_sanctuary_shrine.png",
+   "normal_file": null,
+   "emissive_file": null,
+   "source": "raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "size": [
+    678,
+    640
+   ],
+   "pivot": [
+    297,
+    583
+   ],
+   "pivot_anchor": "bottom-front footprint",
+   "transparent": true,
+   "ground_shadow": false,
+   "light_direction": "upper-left",
+   "lighting": "neutral midday daylight, not sunset",
+   "projection": "2:1 dimetric 26.565",
+   "status": "usable",
+   "emissive_px": 1189,
+   "note": "combined pixfix chroma FF00FF tol0.25 grid2 + despill/choke 2 passes + binary trim",
+   "opaque_px": 247766,
+   "magenta_fringe_edge_gt60": 0,
+   "magenta_opaque_gt120": 0,
+   "alpha_values": [
+    0,
+    255
+   ],
+   "sha256": "11195719d36b5bab39b3fa4881ffd2df38af50c00fd09e6d2cc22716b49ec3c6",
+   "normal_sha256": "f22f839b3721b9824792302263b7e4214a7118c9d6ade2e1e9704fbb21e7ba40",
+   "emissive_sha256": "43ac1080ef7def5ad6152f0c13d21ef335528c752559d7566690bdd8f501fef2",
+   "source_prompt": "west shrine briarford; high-detail clustered pixel art, 2:1 dimetric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: raw/media-generation-match-the-high-detail-clustere-0-28de7350-d9fa-4c62-803a-b54413f58133.webp (3-asset magenta sheet, cluster-sliced)",
+   "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
+   "heraldry": "batch10 sanctuary shrine fallback id (west_world sanctuary slots); no banner change in freeze fix"
+  }
+ ],
+ "fix_cycle_c": "output sha256 refreshed (workshop/cottage/shrine _e alpha sync) + source_prompt backfill",
+ "fix_cycle_B": "FIX cycle B (2026-12-27): debris/sliver components removed; child rescaled 260->306px (58% adult, foot row 616); sage_b/deep canopy leaf-bridge; bushes saturation grade + 0.86 iso squash; market_stall_sage canopy-only recolour (wood/produce restored); fence_end re-derived from fence_straight bay (scale/style, no crop); vista slate grade; caster strays removed; shield emissive redo (purple cracks only); boss phase progression dormant->66->33 purple 508/5222/19341px. Binary alpha, fringe0 on base sprites (normal-map magenta hues are legit normals). Candidate, independent QC pending.",
+ "freeze_fix_2026_12_27": "banner-fixed project files synced to source (incl. Aldenmere pediment cross erased); fence straight/end dupes deleted source (canonical props/west_prop_fence_*); hashes refreshed; aliases declared. heraldry ruling (freeze fix 2026-12-27): max ONE navy banner (small red cross only) per prop/building; grey cloth is UNDYED extra cloth, not a banner/emblem, and is retained as such",
+ "exact_duplicate_aliases": {
+  "7eb88752a22db227": [
+   "west_house_cottage_a_e.png",
+   "west_house_cottage_a_wall_rose_e.png"
+  ],
+  "d859a75fe16e7e64": [
+   "west_millow_farmhouse_e.png",
+   "west_millow_farmhouse_wall_rose_e.png"
+  ],
+  "eadbfd0a58728381": [
+   "west_stone_steps_dry_e.png",
+   "west_stone_steps_e.png"
+  ]
+ }
+}

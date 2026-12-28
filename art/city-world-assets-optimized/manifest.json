@@ -1,0 +1,5364 @@
+{
+ "status": "candidate - lossless-optimized copies, originals untouched",
+ "ppu": 256,
+ "assets": [
+  {
+   "id": "architecture-modules__arched_window_dark",
+   "path": "architecture-modules/arched_window_dark.png",
+   "category": "architecture-modules",
+   "sha256": "2d968ae7e46b6bf7",
+   "dhash": "7060670cc7e11c3c3c1f790f39a739273b0739076b0721870067404708030103",
+   "width": 348,
+   "height": 512,
+   "bytes": 213594,
+   "world_w_units": 1.359,
+   "world_h_units": 2.0,
+   "bbox": [
+    0,
+    0,
+    348,
+    512
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 127627,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/arched_window_dark.png",
+   "optimized_bytes": 210199,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__arched_window_lit",
+   "path": "architecture-modules/arched_window_lit.png",
+   "category": "architecture-modules",
+   "sha256": "1b75ab767e0b728c",
+   "dhash": "7060670cc7e11c3c3c1f790f3b0779677b673b676a6720870067404708030103",
+   "width": 348,
+   "height": 512,
+   "bytes": 223921,
+   "world_w_units": 1.359,
+   "world_h_units": 2.0,
+   "bbox": [
+    0,
+    0,
+    348,
+    512
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 127475,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/arched_window_lit.png",
+   "optimized_bytes": 221031,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__balcony_timber",
+   "path": "architecture-modules/balcony_timber.png",
+   "category": "architecture-modules",
+   "sha256": "fdd4ff29cf746694",
+   "dhash": "20d003c019d061c4a7f0cf9c8f878ff38c0ec278b1cf0dbf21fc299838b03200",
+   "width": 501,
+   "height": 640,
+   "bytes": 334625,
+   "world_w_units": 1.957,
+   "world_h_units": 2.5,
+   "bbox": [
+    0,
+    0,
+    501,
+    640
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 194591,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/balcony_timber.png",
+   "optimized_bytes": 330186,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__chimney_stone",
+   "path": "architecture-modules/chimney_stone.png",
+   "category": "architecture-modules",
+   "sha256": "60e8148038ee9824",
+   "dhash": "807c071f31e3279f21fb2fc3259b31cb3597298b25a72dbb2ba7259709af01f8",
+   "width": 264,
+   "height": 560,
+   "bytes": 219671,
+   "world_w_units": 1.031,
+   "world_h_units": 2.188,
+   "bbox": [
+    0,
+    0,
+    264,
+    560
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 111666,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/chimney_stone.png",
+   "optimized_bytes": 217309,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__dormer_window_module",
+   "path": "architecture-modules/dormer_window_module.png",
+   "category": "architecture-modules",
+   "sha256": "1ed04da7e53054f4",
+   "dhash": "261003c04cb8873c895e21df419b153723161e771c9716370e8f06bf07be0338",
+   "width": 384,
+   "height": 411,
+   "bytes": 202209,
+   "world_w_units": 1.5,
+   "world_h_units": 1.605,
+   "bbox": [
+    0,
+    0,
+    384,
+    411
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 104225,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00037,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/dormer_window_module.png",
+   "optimized_bytes": 200418,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__roof_segment_slate",
+   "path": "architecture-modules/roof_segment_slate.png",
+   "category": "architecture-modules",
+   "sha256": "ee2a04679b74be2f",
+   "dhash": "043410f443340c5a337cc99d1c76083f0d1b8a6d49b306df223e00fc11e009c8",
+   "width": 512,
+   "height": 507,
+   "bytes": 256070,
+   "world_w_units": 2.0,
+   "world_h_units": 1.98,
+   "bbox": [
+    0,
+    0,
+    512,
+    507
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 143061,
+   "vivid_purple_ratio": 3e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/roof_segment_slate.png",
+   "optimized_bytes": 252935,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__roof_segment_terracotta",
+   "path": "architecture-modules/roof_segment_terracotta.png",
+   "category": "architecture-modules",
+   "sha256": "a4e13bb3dc040925",
+   "dhash": "043010f043340c5a339ccd5d37d62313164b8d994e670d9f267e01f813e00980",
+   "width": 512,
+   "height": 511,
+   "bytes": 242416,
+   "world_w_units": 2.0,
+   "world_h_units": 1.996,
+   "bbox": [
+    0,
+    0,
+    512,
+    511
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 143968,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/roof_segment_terracotta.png",
+   "optimized_bytes": 238971,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__stone_stairs_corner",
+   "path": "architecture-modules/stone_stairs_corner.png",
+   "category": "architecture-modules",
+   "sha256": "069ad40384cdba04",
+   "dhash": "08c81174233a4e0d18ed9076249a26b34965475993368e2c271b1f270e0f4c4c",
+   "width": 640,
+   "height": 456,
+   "bytes": 359742,
+   "world_w_units": 2.5,
+   "world_h_units": 1.781,
+   "bbox": [
+    0,
+    0,
+    640,
+    456
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 192789,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/stone_stairs_corner.png",
+   "optimized_bytes": 356252,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__stone_stairs_straight",
+   "path": "architecture-modules/stone_stairs_straight.png",
+   "category": "architecture-modules",
+   "sha256": "8a9955c23ece32a8",
+   "dhash": "10e8416807341cda339a362d58e64b9b2c7354cd533d39632d8f0cbe01f110c4",
+   "width": 512,
+   "height": 559,
+   "bytes": 359473,
+   "world_w_units": 2.0,
+   "world_h_units": 2.184,
+   "bbox": [
+    0,
+    0,
+    512,
+    559
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 192938,
+   "vivid_purple_ratio": 2e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/stone_stairs_straight.png",
+   "optimized_bytes": 355880,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "architecture-modules__wooden_door_arched_closed",
+   "path": "architecture-modules/wooden_door_arched_closed.png",
+   "category": "architecture-modules",
+   "sha256": "053566eafeea39d2",
+   "dhash": "0301100f00e30f0761634fa14e734c934c774c674cf74ce74c0f4c236c1f7c78",
+   "width": 284,
+   "height": 512,
+   "bytes": 201827,
+   "world_w_units": 1.109,
+   "world_h_units": 2.0,
+   "bbox": [
+    0,
+    0,
+    284,
+    512
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 117154,
+   "vivid_purple_ratio": 3e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "architecture-modules/wooden_door_arched_closed.png",
+   "optimized_bytes": 198657,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "city-architecture__aldenmere_townhouse_narrow",
+   "path": "city-architecture/aldenmere_townhouse_narrow.png",
+   "category": "city-architecture",
+   "sha256": "ef9d741d4d18fc7a",
+   "dhash": "021d001d405e0e371b5b157b16c3365f125b1f4b065f267726737661074e01cc",
+   "width": 439,
+   "height": 768,
+   "bytes": 523886,
+   "world_w_units": 1.715,
+   "world_h_units": 3.0,
+   "bbox": [
+    3,
+    3,
+    436,
+    765
+   ],
+   "padding_ratio": 0.0214,
+   "semi_alpha_px": 0,
+   "opaque_px": 238839,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00724,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/aldenmere_townhouse_narrow.png",
+   "optimized_bytes": 523797,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0013
+   ]
+  },
+  {
+   "id": "city-architecture__aldenmere_townhouse_narrow_evening",
+   "path": "city-architecture/aldenmere_townhouse_narrow_evening.png",
+   "category": "city-architecture",
+   "sha256": "741b5c347f2a9805",
+   "dhash": "041d001d405e0a771b5b157b16c3361f12531f0b065f267726735665074e01cc",
+   "width": 421,
+   "height": 736,
+   "bytes": 467568,
+   "world_w_units": 1.645,
+   "world_h_units": 2.875,
+   "bbox": [
+    3,
+    3,
+    418,
+    733
+   ],
+   "padding_ratio": 0.0223,
+   "semi_alpha_px": 0,
+   "opaque_px": 219429,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.00011,
+   "vivid_navy_ratio": 0.0006,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/aldenmere_townhouse_narrow_evening.png",
+   "optimized_bytes": 467485,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0014
+   ]
+  },
+  {
+   "id": "city-architecture__barracks_longhouse",
+   "path": "city-architecture/barracks_longhouse.png",
+   "category": "city-architecture",
+   "sha256": "94a367467e3d709b",
+   "dhash": "30003b80272067d027e46bf832cf59ce654b38db0c7b46b322a7007d041f009e",
+   "width": 768,
+   "height": 641,
+   "bytes": 631779,
+   "world_w_units": 3.0,
+   "world_h_units": 2.504,
+   "bbox": [
+    3,
+    3,
+    765,
+    638
+   ],
+   "padding_ratio": 0.0171,
+   "semi_alpha_px": 0,
+   "opaque_px": 271320,
+   "vivid_purple_ratio": 2e-05,
+   "bright_red_ratio": 2e-05,
+   "vivid_navy_ratio": 0.00715,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/barracks_longhouse.png",
+   "optimized_bytes": 631675,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0016
+   ]
+  },
+  {
+   "id": "city-architecture__chapel_small",
+   "path": "city-architecture/chapel_small.png",
+   "category": "city-architecture",
+   "sha256": "18eed2b47ed46173",
+   "dhash": "00300038027a0c7a0c3d49b60e730feb16ef33715bc7519732bf12bf09bc08f0",
+   "width": 412,
+   "height": 576,
+   "bytes": 336459,
+   "world_w_units": 1.609,
+   "world_h_units": 2.25,
+   "bbox": [
+    2,
+    3,
+    410,
+    574
+   ],
+   "padding_ratio": 0.0183,
+   "semi_alpha_px": 0,
+   "opaque_px": 138503,
+   "vivid_purple_ratio": 4e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00706,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/chapel_small.png",
+   "optimized_bytes": 336452,
+   "trim": {
+    "left": 0,
+    "top": 1,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "city-architecture__chapel_small_winter",
+   "path": "city-architecture/chapel_small_winter.png",
+   "category": "city-architecture",
+   "sha256": "134378356d4869ce",
+   "dhash": "0034003a003a0c3f0c7d45268773032b10a7376f4b63519736bf12bd09bc08b0",
+   "width": 389,
+   "height": 544,
+   "bytes": 319684,
+   "world_w_units": 1.52,
+   "world_h_units": 2.125,
+   "bbox": [
+    2,
+    3,
+    387,
+    542
+   ],
+   "padding_ratio": 0.0194,
+   "semi_alpha_px": 0,
+   "opaque_px": 123460,
+   "vivid_purple_ratio": 2e-05,
+   "bright_red_ratio": 1e-05,
+   "vivid_navy_ratio": 0.00672,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/chapel_small_winter.png",
+   "optimized_bytes": 319673,
+   "trim": {
+    "left": 0,
+    "top": 1,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "city-architecture__fallen_column_horizontal",
+   "path": "city-architecture/fallen_column_horizontal.png",
+   "category": "city-architecture",
+   "sha256": "d01fbf64551437c0",
+   "dhash": "00220083030d040f20cd01cf51fe56db376b37d577697f343d243a543a94b400",
+   "width": 640,
+   "height": 405,
+   "bytes": 288303,
+   "world_w_units": 2.5,
+   "world_h_units": 1.582,
+   "bbox": [
+    4,
+    4,
+    636,
+    401
+   ],
+   "padding_ratio": 0.032,
+   "semi_alpha_px": 0,
+   "opaque_px": 119922,
+   "vivid_purple_ratio": 5e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/fallen_column_horizontal.png",
+   "optimized_bytes": 288206,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.005
+   ]
+  },
+  {
+   "id": "city-architecture__marble_archway_broken",
+   "path": "city-architecture/marble_archway_broken.png",
+   "category": "city-architecture",
+   "sha256": "0ed4060abdfddcba",
+   "dhash": "03d007680f340f344e202d4d1e0f1e4e1e8e1e37181b18f9114d263933f06189",
+   "width": 544,
+   "height": 608,
+   "bytes": 432107,
+   "world_w_units": 2.125,
+   "world_h_units": 2.375,
+   "bbox": [
+    2,
+    3,
+    542,
+    605
+   ],
+   "padding_ratio": 0.0171,
+   "semi_alpha_px": 0,
+   "opaque_px": 166593,
+   "vivid_purple_ratio": 2e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.01251,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/marble_archway_broken.png",
+   "optimized_bytes": 432093,
+   "trim": {
+    "left": 0,
+    "top": 1,
+    "right": 0,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0017
+   ]
+  },
+  {
+   "id": "city-architecture__marble_archway_intact",
+   "path": "city-architecture/marble_archway_intact.png",
+   "category": "city-architecture",
+   "sha256": "27c51503644a1c74",
+   "dhash": "01f883bf0d970b874e072d961e961e961c961e071c0f103d51ef663e27f1138e",
+   "width": 583,
+   "height": 704,
+   "bytes": 565326,
+   "world_w_units": 2.277,
+   "world_h_units": 2.75,
+   "bbox": [
+    3,
+    3,
+    580,
+    701
+   ],
+   "padding_ratio": 0.0187,
+   "semi_alpha_px": 0,
+   "opaque_px": 238686,
+   "vivid_purple_ratio": 3e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.01587,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/marble_archway_intact.png",
+   "optimized_bytes": 565247,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0014
+   ]
+  },
+  {
+   "id": "city-architecture__marble_archway_intact_autumn",
+   "path": "city-architecture/marble_archway_intact_autumn.png",
+   "category": "city-architecture",
+   "sha256": "bfe012f4ac2c96f6",
+   "dhash": "01f883bf0d970b875e070d961e961e961c961e071c0f103d51ef663e27f1138e",
+   "width": 556,
+   "height": 672,
+   "bytes": 517449,
+   "world_w_units": 2.172,
+   "world_h_units": 2.625,
+   "bbox": [
+    3,
+    3,
+    553,
+    669
+   ],
+   "padding_ratio": 0.0196,
+   "semi_alpha_px": 0,
+   "opaque_px": 217299,
+   "vivid_purple_ratio": 3e-05,
+   "bright_red_ratio": 1e-05,
+   "vivid_navy_ratio": 0.01569,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/marble_archway_intact_autumn.png",
+   "optimized_bytes": 517399,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0015
+   ]
+  },
+  {
+   "id": "city-architecture__market_cross_monument",
+   "path": "city-architecture/market_cross_monument.png",
+   "category": "city-architecture",
+   "sha256": "c967e0da04484768",
+   "dhash": "008000f000e000d800fc04b404f004c000fc23bb01fc195330d35cc105ff02fc",
+   "width": 428,
+   "height": 640,
+   "bytes": 272470,
+   "world_w_units": 1.672,
+   "world_h_units": 2.5,
+   "bbox": [
+    2,
+    3,
+    426,
+    638
+   ],
+   "padding_ratio": 0.0171,
+   "semi_alpha_px": 0,
+   "opaque_px": 112368,
+   "vivid_purple_ratio": 7e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.02051,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/market_cross_monument.png",
+   "optimized_bytes": 272467,
+   "trim": {
+    "left": 0,
+    "top": 1,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "city-architecture__stone_bridge_segment",
+   "path": "city-architecture/stone_bridge_segment.png",
+   "category": "city-architecture",
+   "sha256": "24b713124697872c",
+   "dhash": "4420679040e49b329ddfc36c4db752d9756d3cbf3a534257321f021b001e001d",
+   "width": 704,
+   "height": 593,
+   "bytes": 567576,
+   "world_w_units": 2.75,
+   "world_h_units": 2.316,
+   "bbox": [
+    3,
+    3,
+    701,
+    590
+   ],
+   "padding_ratio": 0.0186,
+   "semi_alpha_px": 0,
+   "opaque_px": 223829,
+   "vivid_purple_ratio": 7e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/stone_bridge_segment.png",
+   "optimized_bytes": 567519,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0017
+   ]
+  },
+  {
+   "id": "city-architecture__stone_bridge_segment_mossy_wet",
+   "path": "city-architecture/stone_bridge_segment_mossy_wet.png",
+   "category": "city-architecture",
+   "sha256": "b6abe80352c79b98",
+   "dhash": "4420679048e49f321ddfc36c4db752d9756d3cbf3a534257321f021b001e001c",
+   "width": 672,
+   "height": 566,
+   "bytes": 506597,
+   "world_w_units": 2.625,
+   "world_h_units": 2.211,
+   "bbox": [
+    3,
+    3,
+    669,
+    563
+   ],
+   "padding_ratio": 0.0194,
+   "semi_alpha_px": 0,
+   "opaque_px": 203943,
+   "vivid_purple_ratio": 5e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-architecture/stone_bridge_segment_mossy_wet.png",
+   "optimized_bytes": 506516,
+   "trim": {
+    "left": 1,
+    "top": 1,
+    "right": 1,
+    "bottom": 1
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0018
+   ]
+  },
+  {
+   "id": "city-dressing__crop_row_vegetables",
+   "path": "city-dressing/crop_row_vegetables.png",
+   "category": "city-dressing",
+   "sha256": "119709678ee44e18",
+   "dhash": "001a021c006f089313b34317849d1aff64fe64fd13b04be04bc017800e004700",
+   "width": 508,
+   "height": 311,
+   "bytes": 187872,
+   "world_w_units": 1.984,
+   "world_h_units": 1.215,
+   "bbox": [
+    4,
+    4,
+    504,
+    307
+   ],
+   "padding_ratio": 0.0411,
+   "semi_alpha_px": 0,
+   "opaque_px": 78243,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 1e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/crop_row_vegetables.png",
+   "optimized_bytes": 187114,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0065
+   ]
+  },
+  {
+   "id": "city-dressing__crop_row_wheat",
+   "path": "city-dressing/crop_row_wheat.png",
+   "category": "city-dressing",
+   "sha256": "6c6fc06aca735b79",
+   "dhash": "008d010e0237082320ef033f05bf3cfd27ff0bee0dd90f700ee81f800f004e80",
+   "width": 508,
+   "height": 347,
+   "bytes": 220107,
+   "world_w_units": 1.984,
+   "world_h_units": 1.355,
+   "bbox": [
+    4,
+    4,
+    504,
+    343
+   ],
+   "padding_ratio": 0.0384,
+   "semi_alpha_px": 0,
+   "opaque_px": 88096,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/crop_row_wheat.png",
+   "optimized_bytes": 219236,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0058
+   ]
+  },
+  {
+   "id": "city-dressing__crop_row_wheat_green",
+   "path": "city-dressing/crop_row_wheat_green.png",
+   "category": "city-dressing",
+   "sha256": "27a362e9fe20b2a3",
+   "dhash": "008d010e0437082320ef033f07bf3ced27b70b6e0dd90f700ce81b800f004680",
+   "width": 508,
+   "height": 347,
+   "bytes": 194742,
+   "world_w_units": 1.984,
+   "world_h_units": 1.355,
+   "bbox": [
+    4,
+    4,
+    504,
+    343
+   ],
+   "padding_ratio": 0.0384,
+   "semi_alpha_px": 0,
+   "opaque_px": 88096,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/crop_row_wheat_green.png",
+   "optimized_bytes": 193538,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0058
+   ]
+  },
+  {
+   "id": "city-dressing__grain_sacks_cluster",
+   "path": "city-dressing/grain_sacks_cluster.png",
+   "category": "city-dressing",
+   "sha256": "273f52110cb1a7d5",
+   "dhash": "073426340670043a07ba279d27b60f8f3b1b36a7359f258f079f879f029c00c1",
+   "width": 388,
+   "height": 320,
+   "bytes": 168027,
+   "world_w_units": 1.516,
+   "world_h_units": 1.25,
+   "bbox": [
+    4,
+    4,
+    384,
+    316
+   ],
+   "padding_ratio": 0.0451,
+   "semi_alpha_px": 0,
+   "opaque_px": 74576,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/grain_sacks_cluster.png",
+   "optimized_bytes": 166930,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0063
+   ]
+  },
+  {
+   "id": "city-dressing__hand_cart_loaded",
+   "path": "city-dressing/hand_cart_loaded.png",
+   "category": "city-dressing",
+   "sha256": "e502bf9ca68c2118",
+   "dhash": "0052026c02f7026f0379139b033d027700e747a9135f334dc9cb938606040d00",
+   "width": 508,
+   "height": 397,
+   "bytes": 237318,
+   "world_w_units": 1.984,
+   "world_h_units": 1.551,
+   "bbox": [
+    4,
+    4,
+    504,
+    393
+   ],
+   "padding_ratio": 0.0356,
+   "semi_alpha_px": 0,
+   "opaque_px": 105057,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/hand_cart_loaded.png",
+   "optimized_bytes": 236320,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0051
+   ]
+  },
+  {
+   "id": "city-dressing__haystack",
+   "path": "city-dressing/haystack.png",
+   "category": "city-dressing",
+   "sha256": "89f1a7661a923b9f",
+   "dhash": "04a009d001e813f423fa24da47bd4b7d8cf691f603fb1bfb0b7f075f115c2366",
+   "width": 473,
+   "height": 447,
+   "bytes": 267702,
+   "world_w_units": 1.848,
+   "world_h_units": 1.746,
+   "bbox": [
+    4,
+    4,
+    469,
+    443
+   ],
+   "padding_ratio": 0.0345,
+   "semi_alpha_px": 0,
+   "opaque_px": 106504,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/haystack.png",
+   "optimized_bytes": 266637,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0045
+   ]
+  },
+  {
+   "id": "city-dressing__haystack_pale_dry",
+   "path": "city-dressing/haystack_pale_dry.png",
+   "category": "city-dressing",
+   "sha256": "b3cd152257756765",
+   "dhash": "04a009d001e813f423fa24da47bd4b7d8cf691f603fb1bfb0b7f075f115c2366",
+   "width": 473,
+   "height": 447,
+   "bytes": 269806,
+   "world_w_units": 1.848,
+   "world_h_units": 1.746,
+   "bbox": [
+    4,
+    4,
+    469,
+    443
+   ],
+   "padding_ratio": 0.0345,
+   "semi_alpha_px": 0,
+   "opaque_px": 106504,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/haystack_pale_dry.png",
+   "optimized_bytes": 268647,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0045
+   ]
+  },
+  {
+   "id": "city-dressing__lantern_post_lit",
+   "path": "city-dressing/lantern_post_lit.png",
+   "category": "city-dressing",
+   "sha256": "caca626d419067ef",
+   "dhash": "261c24ce258f478c071f271b2717271f27000712074047000fc02e78667427a0",
+   "width": 235,
+   "height": 508,
+   "bytes": 101314,
+   "world_w_units": 0.918,
+   "world_h_units": 1.984,
+   "bbox": [
+    4,
+    4,
+    231,
+    504
+   ],
+   "padding_ratio": 0.0493,
+   "semi_alpha_px": 0,
+   "opaque_px": 47768,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/lantern_post_lit.png",
+   "optimized_bytes": 100276,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.004
+   ]
+  },
+  {
+   "id": "city-dressing__lantern_post_unlit",
+   "path": "city-dressing/lantern_post_unlit.png",
+   "category": "city-dressing",
+   "sha256": "f419fc65b6aca19a",
+   "dhash": "271c24ce258f478c071f270b2717271f270807120740470007c02f70667427e0",
+   "width": 238,
+   "height": 508,
+   "bytes": 96429,
+   "world_w_units": 0.93,
+   "world_h_units": 1.984,
+   "bbox": [
+    4,
+    4,
+    234,
+    504
+   ],
+   "padding_ratio": 0.0488,
+   "semi_alpha_px": 0,
+   "opaque_px": 48015,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/lantern_post_unlit.png",
+   "optimized_bytes": 95278,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.004
+   ]
+  },
+  {
+   "id": "city-dressing__laundry_line",
+   "path": "city-dressing/laundry_line.png",
+   "category": "city-dressing",
+   "sha256": "c348d95105e5f78e",
+   "dhash": "0000000400132043d007e427a9279b279b271b271bcc1c109a86c000d8005000",
+   "width": 508,
+   "height": 376,
+   "bytes": 123479,
+   "world_w_units": 1.984,
+   "world_h_units": 1.469,
+   "bbox": [
+    4,
+    4,
+    504,
+    372
+   ],
+   "padding_ratio": 0.0367,
+   "semi_alpha_px": 0,
+   "opaque_px": 58692,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/laundry_line.png",
+   "optimized_bytes": 122413,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0054
+   ]
+  },
+  {
+   "id": "city-dressing__laundry_line_variant",
+   "path": "city-dressing/laundry_line_variant.png",
+   "category": "city-dressing",
+   "sha256": "ed4b6b26c3c7292c",
+   "dhash": "0004000400032043d2036427a927bb273b271b271bcc1c189a84c000d8005000",
+   "width": 508,
+   "height": 376,
+   "bytes": 114362,
+   "world_w_units": 1.984,
+   "world_h_units": 1.469,
+   "bbox": [
+    4,
+    4,
+    504,
+    372
+   ],
+   "padding_ratio": 0.0367,
+   "semi_alpha_px": 0,
+   "opaque_px": 58692,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/laundry_line_variant.png",
+   "optimized_bytes": 112832,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0054
+   ]
+  },
+  {
+   "id": "city-dressing__market_awning",
+   "path": "city-dressing/market_awning.png",
+   "category": "city-dressing",
+   "sha256": "37521f3ac27dcd63",
+   "dhash": "042410ba015d156e2ab7254b12b5095cccb944e5510549214b414b400b400b40",
+   "width": 489,
+   "height": 508,
+   "bytes": 201346,
+   "world_w_units": 1.91,
+   "world_h_units": 1.984,
+   "bbox": [
+    4,
+    4,
+    485,
+    504
+   ],
+   "padding_ratio": 0.0319,
+   "semi_alpha_px": 0,
+   "opaque_px": 106948,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/market_awning.png",
+   "optimized_bytes": 199015,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.004
+   ]
+  },
+  {
+   "id": "city-dressing__market_awning_sage",
+   "path": "city-dressing/market_awning_sage.png",
+   "category": "city-dressing",
+   "sha256": "404e015f8da2882d",
+   "dhash": "043410ba005d156e2a97254b12b5295cccb940e5511549414b414b400b400b40",
+   "width": 489,
+   "height": 508,
+   "bytes": 186747,
+   "world_w_units": 1.91,
+   "world_h_units": 1.984,
+   "bbox": [
+    4,
+    4,
+    485,
+    504
+   ],
+   "padding_ratio": 0.0319,
+   "semi_alpha_px": 0,
+   "opaque_px": 106948,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/market_awning_sage.png",
+   "optimized_bytes": 184418,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.004
+   ]
+  },
+  {
+   "id": "city-dressing__woodpile",
+   "path": "city-dressing/woodpile.png",
+   "category": "city-dressing",
+   "sha256": "f20b4d9f80f9f806",
+   "dhash": "098061200b284de9536858b952f3526655ac52d315935587564f14cb41ab0539",
+   "width": 448,
+   "height": 365,
+   "bytes": 207070,
+   "world_w_units": 1.75,
+   "world_h_units": 1.426,
+   "bbox": [
+    4,
+    4,
+    444,
+    361
+   ],
+   "padding_ratio": 0.0394,
+   "semi_alpha_px": 0,
+   "opaque_px": 90424,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "city-dressing/woodpile.png",
+   "optimized_bytes": 206087,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0055
+   ]
+  },
+  {
+   "id": "house-interiors__bookshelf-variant-sage",
+   "path": "house-interiors/bookshelf-variant-sage.png",
+   "category": "house-interiors",
+   "sha256": "43355e4c99dd3c57",
+   "dhash": "20df0297073d03ed662d742d65a5459547d547bd44fd24c524cd24bd03f80700",
+   "width": 298,
+   "height": 590,
+   "bytes": 230809,
+   "world_w_units": 1.164,
+   "world_h_units": 2.305,
+   "bbox": [
+    0,
+    0,
+    298,
+    590
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 142250,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/bookshelf-variant-sage.png",
+   "optimized_bytes": 226663,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__bookshelf",
+   "path": "house-interiors/bookshelf.png",
+   "category": "house-interiors",
+   "sha256": "ee068749c5c8146c",
+   "dhash": "1f8f07be10ff1e7b0e4f1a691bab1b2b396b3c8b65ab76ab066b0069202f040e",
+   "width": 403,
+   "height": 625,
+   "bytes": 343434,
+   "world_w_units": 1.574,
+   "world_h_units": 2.441,
+   "bbox": [
+    0,
+    0,
+    403,
+    625
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 202031,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/bookshelf.png",
+   "optimized_bytes": 337448,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__child-small-bed-variant",
+   "path": "house-interiors/child-small-bed-variant.png",
+   "category": "house-interiors",
+   "sha256": "cee37cdec91f95d5",
+   "dhash": "0b401b403f40473007c89cf2033d2c4e116f917d90fa00f341c610de04790124",
+   "width": 566,
+   "height": 535,
+   "bytes": 282861,
+   "world_w_units": 2.211,
+   "world_h_units": 2.09,
+   "bbox": [
+    0,
+    0,
+    566,
+    535
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 167328,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/child-small-bed-variant.png",
+   "optimized_bytes": 279285,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__child-small-bed",
+   "path": "house-interiors/child-small-bed.png",
+   "category": "house-interiors",
+   "sha256": "2912ce936907cb2a",
+   "dhash": "2280068026208f909de413f926dc0ca615e79277926d42f321a6087c02320134",
+   "width": 640,
+   "height": 556,
+   "bytes": 323088,
+   "world_w_units": 2.5,
+   "world_h_units": 2.172,
+   "bbox": [
+    0,
+    0,
+    640,
+    556
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 190432,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.00918,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/child-small-bed.png",
+   "optimized_bytes": 319075,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__dining-table-bowls",
+   "path": "house-interiors/dining-table-bowls.png",
+   "category": "house-interiors",
+   "sha256": "fc61299557f5ef42",
+   "dhash": "8e41072413c313e333b3095f636721ed605b611f019b51db11cb12cd11d8011a",
+   "width": 619,
+   "height": 455,
+   "bytes": 321966,
+   "world_w_units": 2.418,
+   "world_h_units": 1.777,
+   "bbox": [
+    0,
+    0,
+    619,
+    455
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 149207,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/dining-table-bowls.png",
+   "optimized_bytes": 320661,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__fireplace-mantel-variant",
+   "path": "house-interiors/fireplace-mantel-variant.png",
+   "category": "house-interiors",
+   "sha256": "55eff46b94857794",
+   "dhash": "01f0417f020f050f45cd04cd2c4d29bd32af39d9387531357d350f3500ff203c",
+   "width": 384,
+   "height": 600,
+   "bytes": 346707,
+   "world_w_units": 1.5,
+   "world_h_units": 2.344,
+   "bbox": [
+    0,
+    0,
+    384,
+    600
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 170058,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/fireplace-mantel-variant.png",
+   "optimized_bytes": 344709,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__kitchen-counter",
+   "path": "house-interiors/kitchen-counter.png",
+   "category": "house-interiors",
+   "sha256": "f6e9915c22654783",
+   "dhash": "132047800c782d3e26331f1d062f30ff2c792c642bb50b7d035f21ee08780220",
+   "width": 527,
+   "height": 500,
+   "bytes": 344578,
+   "world_w_units": 2.059,
+   "world_h_units": 1.953,
+   "bbox": [
+    0,
+    0,
+    527,
+    500
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 169299,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/kitchen-counter.png",
+   "optimized_bytes": 342125,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__pantry-shelves-jars",
+   "path": "house-interiors/pantry-shelves-jars.png",
+   "category": "house-interiors",
+   "sha256": "87008c68d511fbcb",
+   "dhash": "0f8174f8569f79f1609d1a579707c6f5dacf134f431c983d1d1f09330017081c",
+   "width": 391,
+   "height": 580,
+   "bytes": 373787,
+   "world_w_units": 1.527,
+   "world_h_units": 2.266,
+   "bbox": [
+    0,
+    0,
+    391,
+    580
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 179247,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/pantry-shelves-jars.png",
+   "optimized_bytes": 371442,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__rug-round-woven-variant",
+   "path": "house-interiors/rug-round-woven-variant.png",
+   "category": "house-interiors",
+   "sha256": "09d490ef12ddd5f0",
+   "dhash": "217a417d8176069f0b2f16971c47296b196714d70b2f44d522bb907646ad20fa",
+   "width": 564,
+   "height": 330,
+   "bytes": 315817,
+   "world_w_units": 2.203,
+   "world_h_units": 1.289,
+   "bbox": [
+    0,
+    0,
+    564,
+    330
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 138467,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/rug-round-woven-variant.png",
+   "optimized_bytes": 315018,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__rug-round-woven",
+   "path": "house-interiors/rug-round-woven.png",
+   "category": "house-interiors",
+   "sha256": "0ee2973a6990908c",
+   "dhash": "21fa40fd90fe233b069d0ccf1aa792979aa608ef0ccf033d20ff90f644dd20fa",
+   "width": 601,
+   "height": 350,
+   "bytes": 361171,
+   "world_w_units": 2.348,
+   "world_h_units": 1.367,
+   "bbox": [
+    0,
+    0,
+    601,
+    350
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 153942,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/rug-round-woven.png",
+   "optimized_bytes": 360352,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__staircase-interior-wooden",
+   "path": "house-interiors/staircase-interior-wooden.png",
+   "category": "house-interiors",
+   "sha256": "4056cb793b665b99",
+   "dhash": "01010233047f003700ef135d05b103634f5392a30dc319174eae3d780de00780",
+   "width": 616,
+   "height": 640,
+   "bytes": 456049,
+   "world_w_units": 2.406,
+   "world_h_units": 2.5,
+   "bbox": [
+    0,
+    0,
+    616,
+    640
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 239817,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/staircase-interior-wooden.png",
+   "optimized_bytes": 452486,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__wardrobe-variant-closed",
+   "path": "house-interiors/wardrobe-variant-closed.png",
+   "category": "house-interiors",
+   "sha256": "6d1146d7a00f12e4",
+   "dhash": "101f0007011f09f307854425608534e5249d54e514cd14e514cd74fd07e00708",
+   "width": 354,
+   "height": 555,
+   "bytes": 229272,
+   "world_w_units": 1.383,
+   "world_h_units": 2.168,
+   "bbox": [
+    0,
+    0,
+    354,
+    555
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 151323,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/wardrobe-variant-closed.png",
+   "optimized_bytes": 223873,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__wardrobe",
+   "path": "house-interiors/wardrobe.png",
+   "category": "house-interiors",
+   "sha256": "9764cf37ec1ab6f0",
+   "dhash": "07c009fc201f040f0e1d1cf11cdb1c5b1cdb1cd90c5b0f1b449b40d9201f0418",
+   "width": 353,
+   "height": 525,
+   "bytes": 256517,
+   "world_w_units": 1.379,
+   "world_h_units": 2.051,
+   "bbox": [
+    0,
+    0,
+    353,
+    525
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 139744,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/wardrobe.png",
+   "optimized_bytes": 252551,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__wash-basin-stand",
+   "path": "house-interiors/wash-basin-stand.png",
+   "category": "house-interiors",
+   "sha256": "92a74bdfca671276",
+   "dhash": "20f8491f90360a6fc17fa0fe39ba1d8f3adb3c9f1c9d4ecd42fcd0e204d840d0",
+   "width": 370,
+   "height": 430,
+   "bytes": 181767,
+   "world_w_units": 1.445,
+   "world_h_units": 1.68,
+   "bbox": [
+    0,
+    0,
+    370,
+    430
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 93915,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/wash-basin-stand.png",
+   "optimized_bytes": 180070,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__window-seat-cushions",
+   "path": "house-interiors/window-seat-cushions.png",
+   "category": "house-interiors",
+   "sha256": "6849166298dd98b9",
+   "dhash": "001c012e022f222702670e2f09e718c771a3033f702f2c1f0d990173201f041e",
+   "width": 399,
+   "height": 545,
+   "bytes": 300479,
+   "world_w_units": 1.559,
+   "world_h_units": 2.129,
+   "bbox": [
+    0,
+    0,
+    399,
+    545
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 154345,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/window-seat-cushions.png",
+   "optimized_bytes": 298029,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "house-interiors__writing-desk",
+   "path": "house-interiors/writing-desk.png",
+   "category": "house-interiors",
+   "sha256": "fb583b7e76ddfb95",
+   "dhash": "006088250c4d207e227b23ff51ee25e933e7cd8fc613e617c64d064886cc000c",
+   "width": 449,
+   "height": 505,
+   "bytes": 265451,
+   "world_w_units": 1.754,
+   "world_h_units": 1.973,
+   "bbox": [
+    0,
+    0,
+    449,
+    505
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 142284,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "house-interiors/writing-desk.png",
+   "optimized_bytes": 262491,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_aldenmere_marble_townhouse",
+   "path": "houses/house_aldenmere_marble_townhouse.png",
+   "category": "houses",
+   "sha256": "76b1eaa3b4d2c8a5",
+   "dhash": "081a201dc39e199f19cb0d8b6e6b676b774f173b636b676f6767170f039f835c",
+   "width": 685,
+   "height": 895,
+   "bytes": 986219,
+   "world_w_units": 2.676,
+   "world_h_units": 3.496,
+   "bbox": [
+    0,
+    0,
+    685,
+    895
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 454089,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00536,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_aldenmere_marble_townhouse.png",
+   "optimized_bytes": 981909,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_cottage_thatch_small",
+   "path": "houses/house_cottage_thatch_small.png",
+   "category": "houses",
+   "sha256": "8c0050e50ea8e1e8",
+   "dhash": "4e1d4c3f49c60b1f986f29cd44ef95c913616b876797079d479f037c06724340",
+   "width": 732,
+   "height": 628,
+   "bytes": 690071,
+   "world_w_units": 2.859,
+   "world_h_units": 2.453,
+   "bbox": [
+    0,
+    0,
+    732,
+    628
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 332548,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00055,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_cottage_thatch_small.png",
+   "optimized_bytes": 686465,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_miller_attached_shed",
+   "path": "houses/house_miller_attached_shed.png",
+   "category": "houses",
+   "sha256": "afa8882fbed2c83c",
+   "dhash": "0c344874495a06de872d1f363f3e2d6605c32e2726a737bd17a9179b078e4380",
+   "width": 773,
+   "height": 750,
+   "bytes": 792423,
+   "world_w_units": 3.02,
+   "world_h_units": 2.93,
+   "bbox": [
+    0,
+    0,
+    773,
+    750
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 380330,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0005,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_miller_attached_shed.png",
+   "optimized_bytes": 788580,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_orchard_farmhouse",
+   "path": "houses/house_orchard_farmhouse.png",
+   "category": "houses",
+   "sha256": "7ec14b2334bb5f8b",
+   "dhash": "008d021e081620bb065103230b1d0e65758b1a1b931f337f53fc91f104c80b90",
+   "width": 802,
+   "height": 650,
+   "bytes": 666461,
+   "world_w_units": 3.133,
+   "world_h_units": 2.539,
+   "bbox": [
+    0,
+    0,
+    802,
+    650
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 324198,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00088,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_orchard_farmhouse.png",
+   "optimized_bytes": 662493,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_ruined_collapsed_roof",
+   "path": "houses/house_ruined_collapsed_roof.png",
+   "category": "houses",
+   "sha256": "32b68a35dc9ca93d",
+   "dhash": "0c304c1c4b9f0b4e1b8e358f358716e306f327c726a7368d56cf16cf073e43f0",
+   "width": 764,
+   "height": 770,
+   "bytes": 892868,
+   "world_w_units": 2.984,
+   "world_h_units": 3.008,
+   "bbox": [
+    0,
+    0,
+    764,
+    770
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 408182,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00202,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_ruined_collapsed_roof.png",
+   "optimized_bytes": 888929,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_scout_lodge_log",
+   "path": "houses/house_scout_lodge_log.png",
+   "category": "houses",
+   "sha256": "3080955511e586b3",
+   "dhash": "0c1a4c7c49ad0b3606b71733132f29fb45871b370ba54b291b1f034e036c1092",
+   "width": 659,
+   "height": 716,
+   "bytes": 666878,
+   "world_w_units": 2.574,
+   "world_h_units": 2.797,
+   "bbox": [
+    0,
+    0,
+    659,
+    716
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 312702,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 2e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_scout_lodge_log.png",
+   "optimized_bytes": 664349,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_stone_slate",
+   "path": "houses/house_stone_slate.png",
+   "category": "houses",
+   "sha256": "a51a96404d1c201e",
+   "dhash": "0cc04f1099c09878389c119f19b70b6750cb14d91531697b0b7306e740e710e4",
+   "width": 668,
+   "height": 690,
+   "bytes": 633096,
+   "world_w_units": 2.609,
+   "world_h_units": 2.695,
+   "bbox": [
+    0,
+    0,
+    668,
+    690
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 309090,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 2e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_stone_slate.png",
+   "optimized_bytes": 629205,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "houses__house_timber_two_storey",
+   "path": "houses/house_timber_two_storey.png",
+   "category": "houses",
+   "sha256": "6e979cce19414e5d",
+   "dhash": "080c002d433686731e5b1f5b373b368b267b02d78ba74b360b66836f03cf01dc",
+   "width": 663,
+   "height": 828,
+   "bytes": 774651,
+   "world_w_units": 2.59,
+   "world_h_units": 3.234,
+   "bbox": [
+    0,
+    0,
+    663,
+    828
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 372110,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00078,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "houses/house_timber_two_storey.png",
+   "optimized_bytes": 770606,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "settlement-props-2__01_blacksmith_anvil_forge",
+   "path": "settlement-props-2/01_blacksmith_anvil_forge.png",
+   "category": "settlement-props-2",
+   "sha256": "37e015abb960dc74",
+   "dhash": "0038003f0033108742cb06bf1ccf245f29df33131f172e9548e618e818e441c0",
+   "width": 442,
+   "height": 512,
+   "bytes": 155332,
+   "world_w_units": 1.727,
+   "world_h_units": 2.0,
+   "bbox": [
+    1,
+    9,
+    433,
+    503
+   ],
+   "padding_ratio": 0.057,
+   "semi_alpha_px": 0,
+   "opaque_px": 125820,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00277,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/01_blacksmith_anvil_forge.png",
+   "optimized_bytes": 153253,
+   "trim": {
+    "left": 0,
+    "top": 7,
+    "right": 7,
+    "bottom": 7
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.508,
+    0.0141
+   ]
+  },
+  {
+   "id": "settlement-props-2__02_bakery_oven_outdoor",
+   "path": "settlement-props-2/02_bakery_oven_outdoor.png",
+   "category": "settlement-props-2",
+   "sha256": "65ce73a67501c2c1",
+   "dhash": "098013e827f44bf859f8147e925885f691c6119b2d8775cf7d251d251c3c18d0",
+   "width": 547,
+   "height": 544,
+   "bytes": 192398,
+   "world_w_units": 2.137,
+   "world_h_units": 2.125,
+   "bbox": [
+    10,
+    10,
+    537,
+    534
+   ],
+   "padding_ratio": 0.072,
+   "semi_alpha_px": 0,
+   "opaque_px": 161792,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/02_bakery_oven_outdoor.png",
+   "optimized_bytes": 189805,
+   "trim": {
+    "left": 8,
+    "top": 8,
+    "right": 8,
+    "bottom": 8
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0152
+   ]
+  },
+  {
+   "id": "settlement-props-2__03_apothecary_herb_rack",
+   "path": "settlement-props-2/03_apothecary_herb_rack.png",
+   "category": "settlement-props-2",
+   "sha256": "7a16a04a00280f9b",
+   "dhash": "1c404f8808e00a9c91d6b496ac1e2e8e2aca0adb0cbb46374d9d6d47606e402c",
+   "width": 361,
+   "height": 448,
+   "bytes": 132895,
+   "world_w_units": 1.41,
+   "world_h_units": 1.75,
+   "bbox": [
+    7,
+    7,
+    354,
+    441
+   ],
+   "padding_ratio": 0.0688,
+   "semi_alpha_px": 0,
+   "opaque_px": 75912,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00402,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/03_apothecary_herb_rack.png",
+   "optimized_bytes": 131309,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0114
+   ]
+  },
+  {
+   "id": "settlement-props-2__04_scout_training_dummy",
+   "path": "settlement-props-2/04_scout_training_dummy.png",
+   "category": "settlement-props-2",
+   "sha256": "04e526cfd65d5a6d",
+   "dhash": "20a003c0676877ac4fe0076d07cf07cc23b001310168094f029f049d051f084c",
+   "width": 328,
+   "height": 480,
+   "bytes": 105468,
+   "world_w_units": 1.281,
+   "world_h_units": 1.875,
+   "bbox": [
+    7,
+    7,
+    321,
+    473
+   ],
+   "padding_ratio": 0.0706,
+   "semi_alpha_px": 0,
+   "opaque_px": 60249,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00041,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/04_scout_training_dummy.png",
+   "optimized_bytes": 104026,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0106
+   ]
+  },
+  {
+   "id": "settlement-props-2__05_archery_target",
+   "path": "settlement-props-2/05_archery_target.png",
+   "category": "settlement-props-2",
+   "sha256": "b12f791dd8fd99f9",
+   "dhash": "4468106840f0657c08ba2abb24b8073320f1044926632d660d2f9d2b143b0078",
+   "width": 341,
+   "height": 416,
+   "bytes": 96575,
+   "world_w_units": 1.332,
+   "world_h_units": 1.625,
+   "bbox": [
+    7,
+    7,
+    340,
+    409
+   ],
+   "padding_ratio": 0.0563,
+   "semi_alpha_px": 0,
+   "opaque_px": 52907,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00068,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/05_archery_target.png",
+   "optimized_bytes": 95441,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 0,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.4926,
+    0.0123
+   ]
+  },
+  {
+   "id": "settlement-props-2__06_supply_tent",
+   "path": "settlement-props-2/06_supply_tent.png",
+   "category": "settlement-props-2",
+   "sha256": "380a07cfcbd04872",
+   "dhash": "16c0032021c804e441d887de85ce138f1f6d9716959305930dd125c101d00cc1",
+   "width": 623,
+   "height": 512,
+   "bytes": 242818,
+   "world_w_units": 2.434,
+   "world_h_units": 2.0,
+   "bbox": [
+    7,
+    7,
+    616,
+    505
+   ],
+   "padding_ratio": 0.0492,
+   "semi_alpha_px": 0,
+   "opaque_px": 152551,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/06_supply_tent.png",
+   "optimized_bytes": 240440,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.01
+   ]
+  },
+  {
+   "id": "settlement-props-2__07_pilgrim_campfire",
+   "path": "settlement-props-2/07_pilgrim_campfire.png",
+   "category": "settlement-props-2",
+   "sha256": "69276206f680acea",
+   "dhash": "09a003c007c046408d60186030e8c1e291cd4d8e0cb730eb24b3273712ec20b1",
+   "width": 444,
+   "height": 384,
+   "bytes": 153660,
+   "world_w_units": 1.734,
+   "world_h_units": 1.5,
+   "bbox": [
+    4,
+    4,
+    440,
+    380
+   ],
+   "padding_ratio": 0.0385,
+   "semi_alpha_px": 0,
+   "opaque_px": 61184,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00103,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/07_pilgrim_campfire.png",
+   "optimized_bytes": 152549,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0053
+   ]
+  },
+  {
+   "id": "settlement-props-2__08_scavenger_scrap_pile",
+   "path": "settlement-props-2/08_scavenger_scrap_pile.png",
+   "category": "settlement-props-2",
+   "sha256": "27ac4fa653c4c319",
+   "dhash": "0d044ccc04ca04fa0a9d0b96893b8d2b0c6b29390b99125b126681dc491e0138",
+   "width": 477,
+   "height": 320,
+   "bytes": 198216,
+   "world_w_units": 1.863,
+   "world_h_units": 1.25,
+   "bbox": [
+    5,
+    5,
+    472,
+    315
+   ],
+   "padding_ratio": 0.0516,
+   "semi_alpha_px": 0,
+   "opaque_px": 83104,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 6e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/08_scavenger_scrap_pile.png",
+   "optimized_bytes": 197253,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0096
+   ]
+  },
+  {
+   "id": "settlement-props-2__09_broken_siege_ladder",
+   "path": "settlement-props-2/09_broken_siege_ladder.png",
+   "category": "settlement-props-2",
+   "sha256": "2c9ffd41627178e2",
+   "dhash": "0026004d009b0127044e0098036e00e409b013b025800b4036804d0096003000",
+   "width": 549,
+   "height": 576,
+   "bytes": 130889,
+   "world_w_units": 2.145,
+   "world_h_units": 2.25,
+   "bbox": [
+    4,
+    4,
+    545,
+    572
+   ],
+   "padding_ratio": 0.0283,
+   "semi_alpha_px": 0,
+   "opaque_px": 44969,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/09_broken_siege_ladder.png",
+   "optimized_bytes": 129578,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0035
+   ]
+  },
+  {
+   "id": "settlement-props-2__10_field_medical_cot",
+   "path": "settlement-props-2/10_field_medical_cot.png",
+   "category": "settlement-props-2",
+   "sha256": "fd03edf3d64b8f03",
+   "dhash": "0043009700cb04eb08cf23df41ef88cd279d379d1f9e0f8e4b0c2c100b004980",
+   "width": 424,
+   "height": 288,
+   "bytes": 118421,
+   "world_w_units": 1.656,
+   "world_h_units": 1.125,
+   "bbox": [
+    5,
+    5,
+    419,
+    283
+   ],
+   "padding_ratio": 0.0575,
+   "semi_alpha_px": 0,
+   "opaque_px": 50802,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "settlement-props-2/10_field_medical_cot.png",
+   "optimized_bytes": 117415,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0106
+   ]
+  },
+  {
+   "id": "shops__apothecary-shopfront-variant-b",
+   "path": "shops/apothecary-shopfront-variant-b.png",
+   "category": "shops",
+   "sha256": "a1c015a05f65531e",
+   "dhash": "08b000b448380e3c97fc2bb83b3e113f2b3e226b2469652d452e19ab0cdf304c",
+   "width": 692,
+   "height": 848,
+   "bytes": 694761,
+   "world_w_units": 2.703,
+   "world_h_units": 3.312,
+   "bbox": [
+    7,
+    7,
+    685,
+    841
+   ],
+   "padding_ratio": 0.0364,
+   "semi_alpha_px": 0,
+   "opaque_px": 344311,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0031,
+   "magenta_px": 0,
+   "optimized_path": "shops/apothecary-shopfront-variant-b.png",
+   "optimized_bytes": 689104,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.006
+   ]
+  },
+  {
+   "id": "shops__apothecary-shopfront",
+   "path": "shops/apothecary-shopfront.png",
+   "category": "shops",
+   "sha256": "d0ab1eb56e536b99",
+   "dhash": "9c20978091f0923a357c296f5ec703b73d65565d5b565acb59db11cf01be20f0",
+   "width": 728,
+   "height": 768,
+   "bytes": 723663,
+   "world_w_units": 2.844,
+   "world_h_units": 3.0,
+   "bbox": [
+    7,
+    7,
+    721,
+    761
+   ],
+   "padding_ratio": 0.0371,
+   "semi_alpha_px": 0,
+   "opaque_px": 360574,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/apothecary-shopfront.png",
+   "optimized_bytes": 718116,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0066
+   ]
+  },
+  {
+   "id": "shops__bakery-shopfront-variant-b",
+   "path": "shops/bakery-shopfront-variant-b.png",
+   "category": "shops",
+   "sha256": "c0bdfc6997250b93",
+   "dhash": "042d100e206d416e086f10db1a5f3b2e1fab03b103130d9664bf339b11f70070",
+   "width": 680,
+   "height": 784,
+   "bytes": 700131,
+   "world_w_units": 2.656,
+   "world_h_units": 3.062,
+   "bbox": [
+    7,
+    7,
+    673,
+    777
+   ],
+   "padding_ratio": 0.0381,
+   "semi_alpha_px": 0,
+   "opaque_px": 352315,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/bakery-shopfront-variant-b.png",
+   "optimized_bytes": 694177,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0065
+   ]
+  },
+  {
+   "id": "shops__bakery-shopfront",
+   "path": "shops/bakery-shopfront.png",
+   "category": "shops",
+   "sha256": "76ad683f7ce9f446",
+   "dhash": "8e30978091f0323c256e4de724e71d672f75164f065e35d64dcf05cf01bd4160",
+   "width": 760,
+   "height": 800,
+   "bytes": 757366,
+   "world_w_units": 2.969,
+   "world_h_units": 3.125,
+   "bbox": [
+    7,
+    7,
+    753,
+    793
+   ],
+   "padding_ratio": 0.0356,
+   "semi_alpha_px": 0,
+   "opaque_px": 402820,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/bakery-shopfront.png",
+   "optimized_bytes": 749788,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0063
+   ]
+  },
+  {
+   "id": "shops__blacksmith-shopfront",
+   "path": "shops/blacksmith-shopfront.png",
+   "category": "shops",
+   "sha256": "7dc1c7e7d41dabe7",
+   "dhash": "1e10178011f8923815be2d6f35f73aa719b525e7318e34ca34cf64cf01ec1170",
+   "width": 804,
+   "height": 832,
+   "bytes": 778700,
+   "world_w_units": 3.141,
+   "world_h_units": 3.25,
+   "bbox": [
+    7,
+    7,
+    797,
+    825
+   ],
+   "padding_ratio": 0.0339,
+   "semi_alpha_px": 0,
+   "opaque_px": 414029,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/blacksmith-shopfront.png",
+   "optimized_bytes": 771551,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0061
+   ]
+  },
+  {
+   "id": "shops__general-store-shopfront",
+   "path": "shops/general-store-shopfront.png",
+   "category": "shops",
+   "sha256": "18545adba0390af8",
+   "dhash": "9c20878091f03638267f226724c6652f35650d4f435f32cb3ccd069103372160",
+   "width": 821,
+   "height": 864,
+   "bytes": 888485,
+   "world_w_units": 3.207,
+   "world_h_units": 3.375,
+   "bbox": [
+    8,
+    8,
+    813,
+    856
+   ],
+   "padding_ratio": 0.0376,
+   "semi_alpha_px": 0,
+   "opaque_px": 471303,
+   "vivid_purple_ratio": 1e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/general-store-shopfront.png",
+   "optimized_bytes": 880169,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.007
+   ]
+  },
+  {
+   "id": "shops__inn-entrance-signpost",
+   "path": "shops/inn-entrance-signpost.png",
+   "category": "shops",
+   "sha256": "b91587d62f8682f2",
+   "dhash": "9c609e6823e828f05dbe03dc6b9b64fb2ed922995ec85aca1aca029f033821f2",
+   "width": 889,
+   "height": 900,
+   "bytes": 951915,
+   "world_w_units": 3.473,
+   "world_h_units": 3.516,
+   "bbox": [
+    8,
+    8,
+    881,
+    892
+   ],
+   "padding_ratio": 0.0355,
+   "semi_alpha_px": 0,
+   "opaque_px": 500751,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/inn-entrance-signpost.png",
+   "optimized_bytes": 943436,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0068
+   ]
+  },
+  {
+   "id": "shops__market-stall-cloth",
+   "path": "shops/market-stall-cloth.png",
+   "category": "shops",
+   "sha256": "8a14caeb920ec00c",
+   "dhash": "130c43e00d7c1adf25bb037e40f3195335572197499b638f664d62ef00fc2471",
+   "width": 515,
+   "height": 576,
+   "bytes": 372262,
+   "world_w_units": 2.012,
+   "world_h_units": 2.25,
+   "bbox": [
+    5,
+    5,
+    510,
+    571
+   ],
+   "padding_ratio": 0.0364,
+   "semi_alpha_px": 0,
+   "opaque_px": 196887,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/market-stall-cloth.png",
+   "optimized_bytes": 367646,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0053
+   ]
+  },
+  {
+   "id": "shops__market-stall-pottery",
+   "path": "shops/market-stall-pottery.png",
+   "category": "shops",
+   "sha256": "a99e72b37bfdbe43",
+   "dhash": "061027c201f809b71b6742db51f31d39378b1e070f5f11731cd30b3f033d40b8",
+   "width": 520,
+   "height": 608,
+   "bytes": 407580,
+   "world_w_units": 2.031,
+   "world_h_units": 2.375,
+   "bbox": [
+    5,
+    5,
+    515,
+    603
+   ],
+   "padding_ratio": 0.0354,
+   "semi_alpha_px": 0,
+   "opaque_px": 195570,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/market-stall-pottery.png",
+   "optimized_bytes": 404591,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.005
+   ]
+  },
+  {
+   "id": "shops__market-stall-produce-variant-b",
+   "path": "shops/market-stall-produce-variant-b.png",
+   "category": "shops",
+   "sha256": "60d3a4dcc03710e4",
+   "dhash": "27144be115fc2ab7457302d721db1dd13f57299f187f1ef50ee506c520df085c",
+   "width": 604,
+   "height": 624,
+   "bytes": 474864,
+   "world_w_units": 2.359,
+   "world_h_units": 2.438,
+   "bbox": [
+    6,
+    6,
+    598,
+    618
+   ],
+   "padding_ratio": 0.0387,
+   "semi_alpha_px": 0,
+   "opaque_px": 239960,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/market-stall-produce-variant-b.png",
+   "optimized_bytes": 470358,
+   "trim": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0065
+   ]
+  },
+  {
+   "id": "shops__market-stall-produce",
+   "path": "shops/market-stall-produce.png",
+   "category": "shops",
+   "sha256": "159f270401703a15",
+   "dhash": "261847c10b7c16bf2d7302fb70f94ced033f26e70ebb62392c612ec5069f4058",
+   "width": 593,
+   "height": 640,
+   "bytes": 477723,
+   "world_w_units": 2.316,
+   "world_h_units": 2.5,
+   "bbox": [
+    6,
+    6,
+    587,
+    634
+   ],
+   "padding_ratio": 0.0386,
+   "semi_alpha_px": 0,
+   "opaque_px": 248978,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/market-stall-produce.png",
+   "optimized_bytes": 473461,
+   "trim": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0063
+   ]
+  },
+  {
+   "id": "shops__tailor-shopfront",
+   "path": "shops/tailor-shopfront.png",
+   "category": "shops",
+   "sha256": "6c67598c1308e711",
+   "dhash": "068016209f8023f02c7c49bf216f7c770f4d2191363626761ad70edb03de11b0",
+   "width": 723,
+   "height": 736,
+   "bytes": 655280,
+   "world_w_units": 2.824,
+   "world_h_units": 2.875,
+   "bbox": [
+    7,
+    7,
+    716,
+    729
+   ],
+   "padding_ratio": 0.038,
+   "semi_alpha_px": 0,
+   "opaque_px": 335033,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/tailor-shopfront.png",
+   "optimized_bytes": 649419,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0069
+   ]
+  },
+  {
+   "id": "shops__travelling-merchant-cart-variant-b",
+   "path": "shops/travelling-merchant-cart-variant-b.png",
+   "category": "shops",
+   "sha256": "0ead7f3fd5391474",
+   "dhash": "47188fc010fd0e7e81e6a0d38ed98db91a9d009e09a7098792b710be00f000c8",
+   "width": 619,
+   "height": 608,
+   "bytes": 403324,
+   "world_w_units": 2.418,
+   "world_h_units": 2.375,
+   "bbox": [
+    6,
+    6,
+    613,
+    602
+   ],
+   "padding_ratio": 0.0387,
+   "semi_alpha_px": 0,
+   "opaque_px": 201590,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00067,
+   "magenta_px": 0,
+   "optimized_path": "shops/travelling-merchant-cart-variant-b.png",
+   "optimized_bytes": 399877,
+   "trim": {
+    "left": 4,
+    "top": 4,
+    "right": 4,
+    "bottom": 4
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0067
+   ]
+  },
+  {
+   "id": "shops__travelling-merchant-cart",
+   "path": "shops/travelling-merchant-cart.png",
+   "category": "shops",
+   "sha256": "9c06614c4b121e75",
+   "dhash": "0234103a004d43ef18bc94ff94c3051b4d3b483909c948e912ef62e8cc611a00",
+   "width": 708,
+   "height": 640,
+   "bytes": 475043,
+   "world_w_units": 2.766,
+   "world_h_units": 2.5,
+   "bbox": [
+    5,
+    5,
+    703,
+    635
+   ],
+   "padding_ratio": 0.0295,
+   "semi_alpha_px": 0,
+   "opaque_px": 226040,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "shops/travelling-merchant-cart.png",
+   "optimized_bytes": 472104,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0047
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_ash_battlefield",
+   "path": "terrain-tiles/tile_ash_battlefield.png",
+   "category": "terrain-tiles",
+   "sha256": "64468621f06bb774",
+   "dhash": "04d008681374227a479d933e0b3b249135a539a799b648bd20fa11f4086804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 59551,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_ash_battlefield.png",
+   "optimized_bytes": 58776,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_ash_battlefield_b",
+   "path": "terrain-tiles/tile_ash_battlefield_b.png",
+   "category": "terrain-tiles",
+   "sha256": "4d6e2031152e98ce",
+   "dhash": "04d008e81374227a435d933e2b3b249135a139a799a649ad20fa11f4086804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 60010,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_ash_battlefield_b.png",
+   "optimized_bytes": 59258,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_cobble_plaza",
+   "path": "terrain-tiles/tile_cobble_plaza.png",
+   "category": "terrain-tiles",
+   "sha256": "1a8eedacecc10247",
+   "dhash": "04d008e81334221a4cad995612ab2b5156ab23539626485d253a137408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 16766,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_cobble_plaza.png",
+   "optimized_bytes": 15516,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_cobble_plaza_b",
+   "path": "terrain-tiles/tile_cobble_plaza_b.png",
+   "category": "terrain-tiles",
+   "sha256": "88e173309f432549",
+   "dhash": "04d008e81334251a45ad9a561a2b6d15752b335398ee4d5d26ba117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 16543,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_cobble_plaza_b.png",
+   "optimized_bytes": 15360,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_dirt_road_corner",
+   "path": "terrain-tiles/tile_dirt_road_corner.png",
+   "category": "terrain-tiles",
+   "sha256": "fdaf548ce638e457",
+   "dhash": "04d008e81134213a4c4d84d620f76267636711778066404d213a113408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 58744,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_dirt_road_corner.png",
+   "optimized_bytes": 58457,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_grass_cobble_transition",
+   "path": "terrain-tiles/tile_grass_cobble_transition.png",
+   "category": "terrain-tiles",
+   "sha256": "458393e64b749c1d",
+   "dhash": "04d008e81074209a49cd9dc624cb11d51cab0b539a26495d253a137408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 40778,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_grass_cobble_transition.png",
+   "optimized_bytes": 39862,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_marble_plaza_cracked",
+   "path": "terrain-tiles/tile_marble_plaza_cracked.png",
+   "category": "terrain-tiles",
+   "sha256": "d45e1353027377a1",
+   "dhash": "04d008e8117422ba49fd98e60edb4b0d279918d389e6459d223a117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 43670,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_marble_plaza_cracked.png",
+   "optimized_bytes": 41618,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_marble_plaza_cracked_b",
+   "path": "terrain-tiles/tile_marble_plaza_cracked_b.png",
+   "category": "terrain-tiles",
+   "sha256": "f0d0917d381eae76",
+   "dhash": "04d008e8107425ba48ad98e632b36d09462d24938c66435d22ba117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 42787,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_marble_plaza_cracked_b.png",
+   "optimized_bytes": 40887,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_marsh_reeds_edge",
+   "path": "terrain-tiles/tile_marsh_reeds_edge.png",
+   "category": "terrain-tiles",
+   "sha256": "b2eade235d06e781",
+   "dhash": "04d008e8117420da4ecd994e3043524773a9313389ae491d239a117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 58776,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_marsh_reeds_edge.png",
+   "optimized_bytes": 57793,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_meadow_cleansed_flowers",
+   "path": "terrain-tiles/tile_meadow_cleansed_flowers.png",
+   "category": "terrain-tiles",
+   "sha256": "374673a12c3d79e5",
+   "dhash": "04d008e8113421ba499d899623a328e526212427869e499d259a117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 70400,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_meadow_cleansed_flowers.png",
+   "optimized_bytes": 69540,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_meadow_cleansed_flowers_b",
+   "path": "terrain-tiles/tile_meadow_cleansed_flowers_b.png",
+   "category": "terrain-tiles",
+   "sha256": "1a13d616a6a493fd",
+   "dhash": "04d008e8113421ba49cd85b62ba72da32661269b88d6499d243a113408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 70512,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_meadow_cleansed_flowers_b.png",
+   "optimized_bytes": 69647,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_water_clean",
+   "path": "terrain-tiles/tile_water_clean.png",
+   "category": "terrain-tiles",
+   "sha256": "ee8eee6611436297",
+   "dhash": "04d008e8137423ba45cd909e305b68c53cc511c399c64c5d261a117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 40123,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_water_clean.png",
+   "optimized_bytes": 38764,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "terrain-tiles__tile_water_clean_b",
+   "path": "terrain-tiles/tile_water_clean_b.png",
+   "category": "terrain-tiles",
+   "sha256": "ca44173fe638dac8",
+   "dhash": "04d008e8137422ba45cd905e305b70c17cc511c389c64c5d261a117408e804d0",
+   "width": 512,
+   "height": 256,
+   "bytes": 40079,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "bbox": [
+    1,
+    0,
+    511,
+    256
+   ],
+   "padding_ratio": 0.0039,
+   "semi_alpha_px": 0,
+   "opaque_px": 65536,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "terrain-tiles/tile_water_clean_b.png",
+   "optimized_bytes": 38711,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__01_blacksmith_anvil_forge__slate-roof",
+   "path": "variants/01_blacksmith_anvil_forge__slate-roof.png",
+   "category": "variants",
+   "sha256": "bb7f8ff756b513a3",
+   "dhash": "0038003f0033108742eb863f1ccf245f29df33131f172e9548e618e818e441c0",
+   "width": 442,
+   "height": 512,
+   "bytes": 154380,
+   "world_w_units": 1.727,
+   "world_h_units": 2.0,
+   "bbox": [
+    1,
+    9,
+    433,
+    503
+   ],
+   "padding_ratio": 0.057,
+   "semi_alpha_px": 0,
+   "opaque_px": 125820,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00039,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/01_blacksmith_anvil_forge__slate-roof.png",
+   "optimized_bytes": 152140,
+   "trim": {
+    "left": 0,
+    "top": 7,
+    "right": 7,
+    "bottom": 7
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.508,
+    0.0141
+   ]
+  },
+  {
+   "id": "variants__02_bakery_oven_outdoor__weathered-mossy",
+   "path": "variants/02_bakery_oven_outdoor__weathered-mossy.png",
+   "category": "variants",
+   "sha256": "7f64d8f99ef47199",
+   "dhash": "098013e827f44bf859f8147e925885f691c6119b2d87758f7d251d251c3c18d0",
+   "width": 547,
+   "height": 544,
+   "bytes": 183860,
+   "world_w_units": 2.137,
+   "world_h_units": 2.125,
+   "bbox": [
+    10,
+    10,
+    537,
+    534
+   ],
+   "padding_ratio": 0.072,
+   "semi_alpha_px": 0,
+   "opaque_px": 161792,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/02_bakery_oven_outdoor__weathered-mossy.png",
+   "optimized_bytes": 180921,
+   "trim": {
+    "left": 8,
+    "top": 8,
+    "right": 8,
+    "bottom": 8
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0152
+   ]
+  },
+  {
+   "id": "variants__03_apothecary_herb_rack__autumn-dried",
+   "path": "variants/03_apothecary_herb_rack__autumn-dried.png",
+   "category": "variants",
+   "sha256": "366d48ff05f5dd8e",
+   "dhash": "1c404f880ae00a9c91d6b496ac1e2e8e2aca0adb0ebb46374d9d6d47606e402c",
+   "width": 361,
+   "height": 448,
+   "bytes": 132303,
+   "world_w_units": 1.41,
+   "world_h_units": 1.75,
+   "bbox": [
+    7,
+    7,
+    354,
+    441
+   ],
+   "padding_ratio": 0.0688,
+   "semi_alpha_px": 0,
+   "opaque_px": 75912,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00402,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/03_apothecary_herb_rack__autumn-dried.png",
+   "optimized_bytes": 130678,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0114
+   ]
+  },
+  {
+   "id": "variants__05_archery_target__weathered-faded",
+   "path": "variants/05_archery_target__weathered-faded.png",
+   "category": "variants",
+   "sha256": "1c77410008c489b2",
+   "dhash": "4468106840f0657c08ba2abb24b8073320f1044926632d670d279d2b143b0078",
+   "width": 341,
+   "height": 416,
+   "bytes": 90224,
+   "world_w_units": 1.332,
+   "world_h_units": 1.625,
+   "bbox": [
+    7,
+    7,
+    340,
+    409
+   ],
+   "padding_ratio": 0.0563,
+   "semi_alpha_px": 0,
+   "opaque_px": 52907,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/05_archery_target__weathered-faded.png",
+   "optimized_bytes": 89065,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 0,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.4926,
+    0.0123
+   ]
+  },
+  {
+   "id": "variants__06_supply_tent__sage-canvas",
+   "path": "variants/06_supply_tent__sage-canvas.png",
+   "category": "variants",
+   "sha256": "13612674f28536bc",
+   "dhash": "16c0032021c806e441f887de87ce138f1f6d97169793059305d105c101d00cc1",
+   "width": 623,
+   "height": 512,
+   "bytes": 235133,
+   "world_w_units": 2.434,
+   "world_h_units": 2.0,
+   "bbox": [
+    7,
+    7,
+    616,
+    505
+   ],
+   "padding_ratio": 0.0492,
+   "semi_alpha_px": 0,
+   "opaque_px": 152551,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/06_supply_tent__sage-canvas.png",
+   "optimized_bytes": 232578,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.01
+   ]
+  },
+  {
+   "id": "variants__06_supply_tent__terracotta-canvas",
+   "path": "variants/06_supply_tent__terracotta-canvas.png",
+   "category": "variants",
+   "sha256": "c98ad38bf9c81568",
+   "dhash": "16c0032021c806e441f887de87ce138f1b4f17129793059305d105c101d00cc1",
+   "width": 623,
+   "height": 512,
+   "bytes": 236963,
+   "world_w_units": 2.434,
+   "world_h_units": 2.0,
+   "bbox": [
+    7,
+    7,
+    616,
+    505
+   ],
+   "padding_ratio": 0.0492,
+   "semi_alpha_px": 0,
+   "opaque_px": 152551,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/06_supply_tent__terracotta-canvas.png",
+   "optimized_bytes": 234271,
+   "trim": {
+    "left": 5,
+    "top": 5,
+    "right": 5,
+    "bottom": 5
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.01
+   ]
+  },
+  {
+   "id": "variants__07_pilgrim_campfire__night-lit",
+   "path": "variants/07_pilgrim_campfire__night-lit.png",
+   "category": "variants",
+   "sha256": "f4564c9ea72e1160",
+   "dhash": "098003c007c046408c601c6030e8c1e091cc4d8e0cb730eb24b3253712ec20b0",
+   "width": 444,
+   "height": 384,
+   "bytes": 133364,
+   "world_w_units": 1.734,
+   "world_h_units": 1.5,
+   "bbox": [
+    4,
+    4,
+    440,
+    380
+   ],
+   "padding_ratio": 0.0385,
+   "semi_alpha_px": 0,
+   "opaque_px": 61184,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/07_pilgrim_campfire__night-lit.png",
+   "optimized_bytes": 132211,
+   "trim": {
+    "left": 2,
+    "top": 2,
+    "right": 2,
+    "bottom": 2
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0053
+   ]
+  },
+  {
+   "id": "variants__10_field_medical_cot__terracotta-blanket",
+   "path": "variants/10_field_medical_cot__terracotta-blanket.png",
+   "category": "variants",
+   "sha256": "3621f54dc519b7f0",
+   "dhash": "0043009700cb04eb08cf23df41ef88cd269d3f9d1d9e0f8e4b0c2c100b004980",
+   "width": 424,
+   "height": 288,
+   "bytes": 119706,
+   "world_w_units": 1.656,
+   "world_h_units": 1.125,
+   "bbox": [
+    5,
+    5,
+    419,
+    283
+   ],
+   "padding_ratio": 0.0575,
+   "semi_alpha_px": 0,
+   "opaque_px": 50802,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/10_field_medical_cot__terracotta-blanket.png",
+   "optimized_bytes": 118703,
+   "trim": {
+    "left": 3,
+    "top": 3,
+    "right": 3,
+    "bottom": 3
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0106
+   ]
+  },
+  {
+   "id": "variants__arched_window_dark__night-lit",
+   "path": "variants/arched_window_dark__night-lit.png",
+   "category": "variants",
+   "sha256": "1d23db5710f919b8",
+   "dhash": "78604f0cc3e11a7c3c5f790f69a74b276b2769275a6720e70067402700030103",
+   "width": 348,
+   "height": 512,
+   "bytes": 175400,
+   "world_w_units": 1.359,
+   "world_h_units": 2.0,
+   "bbox": [
+    0,
+    0,
+    348,
+    512
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 127627,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/arched_window_dark__night-lit.png",
+   "optimized_bytes": 169928,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__balcony_timber__greyed-timber",
+   "path": "variants/balcony_timber__greyed-timber.png",
+   "category": "variants",
+   "sha256": "bff5f922395f1fc8",
+   "dhash": "20d003c019d061c4a7f0cf9c8f878ff38c0ec278b1c70dbf23fc299838b03200",
+   "width": 501,
+   "height": 640,
+   "bytes": 332017,
+   "world_w_units": 1.957,
+   "world_h_units": 2.5,
+   "bbox": [
+    0,
+    0,
+    501,
+    640
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 194591,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/balcony_timber__greyed-timber.png",
+   "optimized_bytes": 326933,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__chimney_stone__soot-weathered",
+   "path": "variants/chimney_stone__soot-weathered.png",
+   "category": "variants",
+   "sha256": "8861eb9d202d64ff",
+   "dhash": "007c071f31e3279f21fb2fc3259b31cb3597298b25a72d9b2ba3259309af01f8",
+   "width": 264,
+   "height": 560,
+   "bytes": 198451,
+   "world_w_units": 1.031,
+   "world_h_units": 2.188,
+   "bbox": [
+    0,
+    0,
+    264,
+    560
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 111666,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/chimney_stone__soot-weathered.png",
+   "optimized_bytes": 194980,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__dormer_window_module__slate-roof-night-lit",
+   "path": "variants/dormer_window_module__slate-roof-night-lit.png",
+   "category": "variants",
+   "sha256": "f9487d07ccc573e2",
+   "dhash": "061003c00cb8073c895e21df419b15372b161e761c9616770e8f06bf07ba0338",
+   "width": 384,
+   "height": 411,
+   "bytes": 165925,
+   "world_w_units": 1.5,
+   "world_h_units": 1.605,
+   "bbox": [
+    0,
+    0,
+    384,
+    411
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 104225,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/dormer_window_module__slate-roof-night-lit.png",
+   "optimized_bytes": 161728,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_aldenmere_marble_townhouse__sage-roof",
+   "path": "variants/house_aldenmere_marble_townhouse__sage-roof.png",
+   "category": "variants",
+   "sha256": "c460b24cd2909b56",
+   "dhash": "081a201dc19e199f198b0d8b6e6b676b774f173b636b676f6767170f039f835c",
+   "width": 685,
+   "height": 895,
+   "bytes": 963307,
+   "world_w_units": 2.676,
+   "world_h_units": 3.496,
+   "bbox": [
+    0,
+    0,
+    685,
+    895
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 454089,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00014,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_aldenmere_marble_townhouse__sage-roof.png",
+   "optimized_bytes": 957193,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_cottage_thatch_small__snow-dusted",
+   "path": "variants/house_cottage_thatch_small__snow-dusted.png",
+   "category": "variants",
+   "sha256": "49a37fb0e69cf968",
+   "dhash": "4e0d0c1f49c60ba798e72ccd44c795cd19d16b276797079d479f037c06724340",
+   "width": 732,
+   "height": 628,
+   "bytes": 707895,
+   "world_w_units": 2.859,
+   "world_h_units": 2.453,
+   "bbox": [
+    0,
+    0,
+    732,
+    628
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 332548,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00055,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_cottage_thatch_small__snow-dusted.png",
+   "optimized_bytes": 704617,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_cottage_thatch_small__weathered-damaged",
+   "path": "variants/house_cottage_thatch_small__weathered-damaged.png",
+   "category": "variants",
+   "sha256": "cff6431d18ed4340",
+   "dhash": "4e1d4c3e49c60b1f986729cf44e795c913716b876797079d47df137c06724340",
+   "width": 732,
+   "height": 628,
+   "bytes": 641123,
+   "world_w_units": 2.859,
+   "world_h_units": 2.453,
+   "bbox": [
+    0,
+    0,
+    732,
+    628
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 332548,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_cottage_thatch_small__weathered-damaged.png",
+   "optimized_bytes": 634525,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_miller_attached_shed__slate-roof",
+   "path": "variants/house_miller_attached_shed__slate-roof.png",
+   "category": "variants",
+   "sha256": "598f532085db5ac3",
+   "dhash": "0c3448744b5a0ede872d1f763f3e2d6605c72f2326a737bd07a9179b078e4380",
+   "width": 773,
+   "height": 750,
+   "bytes": 783443,
+   "world_w_units": 3.02,
+   "world_h_units": 2.93,
+   "bbox": [
+    0,
+    0,
+    773,
+    750
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 380330,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 6e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_miller_attached_shed__slate-roof.png",
+   "optimized_bytes": 777852,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_orchard_farmhouse__sage-roof",
+   "path": "variants/house_orchard_farmhouse__sage-roof.png",
+   "category": "variants",
+   "sha256": "435e7659bd44c402",
+   "dhash": "008d021e081620bb065b03270b1d0e657dcb1b1b931f337f53fc91f104c80b90",
+   "width": 802,
+   "height": 650,
+   "bytes": 641133,
+   "world_w_units": 3.133,
+   "world_h_units": 2.539,
+   "bbox": [
+    0,
+    0,
+    802,
+    650
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 324198,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0008,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_orchard_farmhouse__sage-roof.png",
+   "optimized_bytes": 635164,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_ruined_collapsed_roof__moss-overgrown",
+   "path": "variants/house_ruined_collapsed_roof__moss-overgrown.png",
+   "category": "variants",
+   "sha256": "b5c55c015e7ae4b1",
+   "dhash": "0c304c1c4b9f0d4e1b8e358f35a716e706f327f726a736cd52dd16ef073e43f0",
+   "width": 764,
+   "height": 770,
+   "bytes": 797215,
+   "world_w_units": 2.984,
+   "world_h_units": 3.008,
+   "bbox": [
+    0,
+    0,
+    764,
+    770
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 408182,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_ruined_collapsed_roof__moss-overgrown.png",
+   "optimized_bytes": 789318,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_scout_lodge_log__terracotta-roof",
+   "path": "variants/house_scout_lodge_log__terracotta-roof.png",
+   "category": "variants",
+   "sha256": "09a13417d95b0c90",
+   "dhash": "0c1a487c49ad0b3606b71713132f29fb45c71b370ba54b291b1f034e036c1092",
+   "width": 659,
+   "height": 716,
+   "bytes": 669386,
+   "world_w_units": 2.574,
+   "world_h_units": 2.797,
+   "bbox": [
+    0,
+    0,
+    659,
+    716
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 312702,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 2e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_scout_lodge_log__terracotta-roof.png",
+   "optimized_bytes": 666305,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_stone_slate__terracotta-roof",
+   "path": "variants/house_stone_slate__terracotta-roof.png",
+   "category": "variants",
+   "sha256": "5904e1076772fbf2",
+   "dhash": "0cc00f1099c09878389c51bf19b7096750cb14d91531697b0b7306e740e710e4",
+   "width": 668,
+   "height": 690,
+   "bytes": 644186,
+   "world_w_units": 2.609,
+   "world_h_units": 2.695,
+   "bbox": [
+    0,
+    0,
+    668,
+    690
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 309090,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 2e-05,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_stone_slate__terracotta-roof.png",
+   "optimized_bytes": 640280,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_timber_two_storey__night-lit",
+   "path": "variants/house_timber_two_storey__night-lit.png",
+   "category": "variants",
+   "sha256": "34d4d7b12d93d011",
+   "dhash": "080c002c033606731e5b1f19373b2e8b265b02d70ba74f360266826f038f01cc",
+   "width": 663,
+   "height": 828,
+   "bytes": 633044,
+   "world_w_units": 2.59,
+   "world_h_units": 3.234,
+   "bbox": [
+    0,
+    0,
+    663,
+    828
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 372110,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_timber_two_storey__night-lit.png",
+   "optimized_bytes": 621298,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__house_timber_two_storey__slate-roof",
+   "path": "variants/house_timber_two_storey__slate-roof.png",
+   "category": "variants",
+   "sha256": "98bc7743f6d9ec39",
+   "dhash": "080c006d433686731e5b1f1b373b368b265b02d78ba74b360b66836f03cf01dc",
+   "width": 663,
+   "height": 828,
+   "bytes": 770744,
+   "world_w_units": 2.59,
+   "world_h_units": 3.234,
+   "bbox": [
+    0,
+    0,
+    663,
+    828
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 372110,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.00046,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/house_timber_two_storey__slate-roof.png",
+   "optimized_bytes": 765694,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__roof_segment_slate__terracotta",
+   "path": "variants/roof_segment_slate__terracotta.png",
+   "category": "variants",
+   "sha256": "618d0a8f7869c840",
+   "dhash": "043410f443340c5a333ccc9d1c7e083f0d1b8a6d49f302df223e00fc11f009c8",
+   "width": 512,
+   "height": 507,
+   "bytes": 235085,
+   "world_w_units": 2.0,
+   "world_h_units": 1.98,
+   "bbox": [
+    0,
+    0,
+    512,
+    507
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 143061,
+   "vivid_purple_ratio": 3e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/roof_segment_slate__terracotta.png",
+   "optimized_bytes": 231100,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__roof_segment_terracotta__sage",
+   "path": "variants/roof_segment_terracotta__sage.png",
+   "category": "variants",
+   "sha256": "ce73f69026800a85",
+   "dhash": "043410f443340c5a339ccd5d37d62313164b8d994e674d8f267e01fc13e00bc8",
+   "width": 512,
+   "height": 511,
+   "bytes": 248793,
+   "world_w_units": 2.0,
+   "world_h_units": 1.996,
+   "bbox": [
+    0,
+    0,
+    512,
+    511
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 143968,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/roof_segment_terracotta__sage.png",
+   "optimized_bytes": 245690,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__roof_segment_terracotta__snow-dusted",
+   "path": "variants/roof_segment_terracotta__snow-dusted.png",
+   "category": "variants",
+   "sha256": "74d82b8b6eda39cb",
+   "dhash": "043410f443b406da326dc75d119e1b3a16ef86991a0f469f267f01fc11f00bc8",
+   "width": 512,
+   "height": 511,
+   "bytes": 253776,
+   "world_w_units": 2.0,
+   "world_h_units": 1.996,
+   "bbox": [
+    0,
+    0,
+    512,
+    511
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 143968,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/roof_segment_terracotta__snow-dusted.png",
+   "optimized_bytes": 250903,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__stone_stairs_corner__moss-overgrown",
+   "path": "variants/stone_stairs_corner__moss-overgrown.png",
+   "category": "variants",
+   "sha256": "bc70a1a7fa04d6ab",
+   "dhash": "08c81174233a4e0d18ed907620da22334965475993368f2c271b1f270e0f8c0c",
+   "width": 640,
+   "height": 456,
+   "bytes": 330717,
+   "world_w_units": 2.5,
+   "world_h_units": 1.781,
+   "bbox": [
+    0,
+    0,
+    640,
+    456
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 192789,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/stone_stairs_corner__moss-overgrown.png",
+   "optimized_bytes": 325471,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__stone_stairs_straight__snow-dusted",
+   "path": "variants/stone_stairs_straight__snow-dusted.png",
+   "category": "variants",
+   "sha256": "30c027d30ae84514",
+   "dhash": "10d8416807341cda33cb362d58e64b13647376cd533939632c8f0cbe01f110c4",
+   "width": 512,
+   "height": 559,
+   "bytes": 378077,
+   "world_w_units": 2.0,
+   "world_h_units": 2.184,
+   "bbox": [
+    0,
+    0,
+    512,
+    559
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 192938,
+   "vivid_purple_ratio": 2e-05,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/stone_stairs_straight__snow-dusted.png",
+   "optimized_bytes": 374762,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "variants__wooden_door_arched_closed__weathered-mossy",
+   "path": "variants/wooden_door_arched_closed__weathered-mossy.png",
+   "category": "variants",
+   "sha256": "8be116725de58e32",
+   "dhash": "0101100f00e30f0765634fa34e734c934c754d774cf74c354e0f4c63641f7c78",
+   "width": 284,
+   "height": 512,
+   "bytes": 183133,
+   "world_w_units": 1.109,
+   "world_h_units": 2.0,
+   "bbox": [
+    0,
+    0,
+    284,
+    512
+   ],
+   "padding_ratio": 0.0,
+   "semi_alpha_px": 0,
+   "opaque_px": 117154,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "variants/wooden_door_arched_closed__weathered-mossy.png",
+   "optimized_bytes": 178652,
+   "trim": {
+    "left": 0,
+    "top": 0,
+    "right": 0,
+    "bottom": 0
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0
+   ]
+  },
+  {
+   "id": "world-nature__01_clean_stream_segment",
+   "path": "world-nature/01_clean_stream_segment.png",
+   "category": "world-nature",
+   "sha256": "44ecc9a51a054bd0",
+   "dhash": "268047400d8007d02be013f41978873e425f213f10b300670027001e003d0032",
+   "width": 640,
+   "height": 498,
+   "bytes": 296557,
+   "world_w_units": 2.5,
+   "world_h_units": 1.945,
+   "bbox": [
+    8,
+    8,
+    632,
+    490
+   ],
+   "padding_ratio": 0.0563,
+   "semi_alpha_px": 0,
+   "opaque_px": 138143,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00083,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/01_clean_stream_segment.png",
+   "optimized_bytes": 296187,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0123
+   ]
+  },
+  {
+   "id": "world-nature__02_wooden_footbridge",
+   "path": "world-nature/02_wooden_footbridge.png",
+   "category": "world-nature",
+   "sha256": "966f1a5e7602f246",
+   "dhash": "3600169024c027780b9a68ec31367936381e340f40032127011d011f001e001d",
+   "width": 600,
+   "height": 490,
+   "bytes": 292960,
+   "world_w_units": 2.344,
+   "world_h_units": 1.914,
+   "bbox": [
+    8,
+    8,
+    592,
+    482
+   ],
+   "padding_ratio": 0.0584,
+   "semi_alpha_px": 0,
+   "opaque_px": 123070,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/02_wooden_footbridge.png",
+   "optimized_bytes": 292703,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0126
+   ]
+  },
+  {
+   "id": "world-nature__03_mossy_boulder_cluster",
+   "path": "world-nature/03_mossy_boulder_cluster.png",
+   "category": "world-nature",
+   "sha256": "4442883b0414055d",
+   "dhash": "03a007d04be043ea079a877d96de8c9e4e9d271d6399639b279337670e6c03a2",
+   "width": 448,
+   "height": 374,
+   "bytes": 223548,
+   "world_w_units": 1.75,
+   "world_h_units": 1.461,
+   "bbox": [
+    8,
+    8,
+    440,
+    366
+   ],
+   "padding_ratio": 0.077,
+   "semi_alpha_px": 0,
+   "opaque_px": 101656,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/03_mossy_boulder_cluster.png",
+   "optimized_bytes": 223230,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0166
+   ]
+  },
+  {
+   "id": "world-nature__04_vine_ruin_wall_chunk",
+   "path": "world-nature/04_vine_ruin_wall_chunk.png",
+   "category": "world-nature",
+   "sha256": "3f7a35585041cf12",
+   "dhash": "04360038005e4586442604364c3f0c3b1ad71adb1a3b1aef19fc5e7255b82580",
+   "width": 576,
+   "height": 499,
+   "bytes": 395087,
+   "world_w_units": 2.25,
+   "world_h_units": 1.949,
+   "bbox": [
+    8,
+    8,
+    568,
+    491
+   ],
+   "padding_ratio": 0.059,
+   "semi_alpha_px": 0,
+   "opaque_px": 167413,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/04_vine_ruin_wall_chunk.png",
+   "optimized_bytes": 394661,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0123
+   ]
+  },
+  {
+   "id": "world-nature__05_shrub_flowering_cream",
+   "path": "world-nature/05_shrub_flowering_cream.png",
+   "category": "world-nature",
+   "sha256": "1fd2a33b71cd2311",
+   "dhash": "12b6053081f60ace0b3e2e6f275927c736c366b327bf112364eb366b153f01d8",
+   "width": 384,
+   "height": 363,
+   "bytes": 231134,
+   "world_w_units": 1.5,
+   "world_h_units": 1.418,
+   "bbox": [
+    8,
+    8,
+    376,
+    355
+   ],
+   "padding_ratio": 0.0839,
+   "semi_alpha_px": 0,
+   "opaque_px": 97027,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 2e-05,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/05_shrub_flowering_cream.png",
+   "optimized_bytes": 230839,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0171
+   ]
+  },
+  {
+   "id": "world-nature__06_shrub_dry",
+   "path": "world-nature/06_shrub_dry.png",
+   "category": "world-nature",
+   "sha256": "602760ac9c0cd95b",
+   "dhash": "00c8031c19b608f3497b31ce14db99fb116f277d0e9d1d433f232e2724ff01f8",
+   "width": 355,
+   "height": 384,
+   "bytes": 190489,
+   "world_w_units": 1.387,
+   "world_h_units": 1.5,
+   "bbox": [
+    8,
+    8,
+    347,
+    376
+   ],
+   "padding_ratio": 0.0849,
+   "semi_alpha_px": 0,
+   "opaque_px": 67831,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 6e-05,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/06_shrub_dry.png",
+   "optimized_bytes": 190189,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0161
+   ]
+  },
+  {
+   "id": "world-nature__07_corruption_spikes_cluster",
+   "path": "world-nature/07_corruption_spikes_cluster.png",
+   "category": "world-nature",
+   "sha256": "c5d8d0c7548d9748",
+   "dhash": "0300030009800980018001ac62ac20dc12fb096625ef365b30171167037e22f8",
+   "width": 512,
+   "height": 496,
+   "bytes": 207376,
+   "world_w_units": 2.0,
+   "world_h_units": 1.938,
+   "bbox": [
+    8,
+    8,
+    504,
+    488
+   ],
+   "padding_ratio": 0.0625,
+   "semi_alpha_px": 0,
+   "opaque_px": 102310,
+   "vivid_purple_ratio": 0.02896,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.02193,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/07_corruption_spikes_cluster.png",
+   "optimized_bytes": 204877,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0124
+   ]
+  },
+  {
+   "id": "world-nature__08_cleansed_sprout_cluster",
+   "path": "world-nature/08_cleansed_sprout_cluster.png",
+   "category": "world-nature",
+   "sha256": "a429bf325021565a",
+   "dhash": "0440007815644e2a0d6d9aef11ed239b469f068f2dab3d632d630b6f81be01f0",
+   "width": 320,
+   "height": 313,
+   "bytes": 133676,
+   "world_w_units": 1.25,
+   "world_h_units": 1.223,
+   "bbox": [
+    8,
+    8,
+    312,
+    305
+   ],
+   "padding_ratio": 0.0986,
+   "semi_alpha_px": 0,
+   "opaque_px": 49713,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00012,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/08_cleansed_sprout_cluster.png",
+   "optimized_bytes": 133512,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0199
+   ]
+  },
+  {
+   "id": "world-nature__09_war_remains_armour_stakes",
+   "path": "world-nature/09_war_remains_armour_stakes.png",
+   "category": "world-nature",
+   "sha256": "5ccaab2b95cb13b0",
+   "dhash": "59004800094049806368317a88dc099e31cb2ddb0d9d2f3706e7899f023c06f1",
+   "width": 448,
+   "height": 343,
+   "bytes": 188375,
+   "world_w_units": 1.75,
+   "world_h_units": 1.34,
+   "bbox": [
+    8,
+    8,
+    440,
+    335
+   ],
+   "padding_ratio": 0.0807,
+   "semi_alpha_px": 0,
+   "opaque_px": 74033,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 1e-05,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/09_war_remains_armour_stakes.png",
+   "optimized_bytes": 188152,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0181
+   ]
+  },
+  {
+   "id": "world-nature__10_ancient_milestone_marker",
+   "path": "world-nature/10_ancient_milestone_marker.png",
+   "category": "world-nature",
+   "sha256": "e821ad06eae63dce",
+   "dhash": "08e810f4027421f020f821f802f821fa01fd81f601f718f33b6907cf097e40f9",
+   "width": 398,
+   "height": 416,
+   "bytes": 185840,
+   "world_w_units": 1.555,
+   "world_h_units": 1.625,
+   "bbox": [
+    8,
+    8,
+    390,
+    408
+   ],
+   "padding_ratio": 0.0771,
+   "semi_alpha_px": 0,
+   "opaque_px": 84303,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.02236,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/10_ancient_milestone_marker.png",
+   "optimized_bytes": 185580,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0149
+   ]
+  },
+  {
+   "id": "world-nature__11_shrub_flowering_cream_variant_b",
+   "path": "world-nature/11_shrub_flowering_cream_variant_b.png",
+   "category": "world-nature",
+   "sha256": "63af195128b4fd39",
+   "dhash": "00e201f885ef04f30b9b36a735cb3b3b33370e4f0b0f117719bc1ac712ef15ae",
+   "width": 257,
+   "height": 384,
+   "bytes": 168782,
+   "world_w_units": 1.004,
+   "world_h_units": 1.5,
+   "bbox": [
+    8,
+    8,
+    249,
+    376
+   ],
+   "padding_ratio": 0.1013,
+   "semi_alpha_px": 0,
+   "opaque_px": 64474,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00031,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/11_shrub_flowering_cream_variant_b.png",
+   "optimized_bytes": 168519,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0161
+   ]
+  },
+  {
+   "id": "world-nature__12_mossy_boulder_variant_b",
+   "path": "world-nature/12_mossy_boulder_variant_b.png",
+   "category": "world-nature",
+   "sha256": "a497f5381df1730c",
+   "dhash": "01c001e807e843f047f846f847784ef89698073c0c3f363d3c793c7306f7005c",
+   "width": 400,
+   "height": 398,
+   "bytes": 213830,
+   "world_w_units": 1.562,
+   "world_h_units": 1.555,
+   "bbox": [
+    8,
+    8,
+    392,
+    390
+   ],
+   "padding_ratio": 0.0786,
+   "semi_alpha_px": 0,
+   "opaque_px": 85894,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.06961,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/12_mossy_boulder_variant_b.png",
+   "optimized_bytes": 213581,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0155
+   ]
+  },
+  {
+   "id": "world-nature__13_vine_ruin_wall_variant_b",
+   "path": "world-nature/13_vine_ruin_wall_variant_b.png",
+   "category": "world-nature",
+   "sha256": "8875e63ef3f5e18f",
+   "dhash": "060019e013a632c0026e02cf039f211b031f011f093b191e0cdb331f63df24db",
+   "width": 508,
+   "height": 512,
+   "bytes": 410577,
+   "world_w_units": 1.984,
+   "world_h_units": 2.0,
+   "bbox": [
+    8,
+    8,
+    500,
+    504
+   ],
+   "padding_ratio": 0.0618,
+   "semi_alpha_px": 0,
+   "opaque_px": 161220,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.01999,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/13_vine_ruin_wall_variant_b.png",
+   "optimized_bytes": 410218,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.012
+   ]
+  },
+  {
+   "id": "world-nature__14_corruption_spikes_variant_b",
+   "path": "world-nature/14_corruption_spikes_variant_b.png",
+   "category": "world-nature",
+   "sha256": "d8faa17df73793dc",
+   "dhash": "04000600270226a606a4116e525c6a9d0933594f2b5f5535266b1da701b601d0",
+   "width": 448,
+   "height": 339,
+   "bytes": 172893,
+   "world_w_units": 1.75,
+   "world_h_units": 1.324,
+   "bbox": [
+    8,
+    8,
+    440,
+    331
+   ],
+   "padding_ratio": 0.0812,
+   "semi_alpha_px": 0,
+   "opaque_px": 77024,
+   "vivid_purple_ratio": 0.02143,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.0,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/14_corruption_spikes_variant_b.png",
+   "optimized_bytes": 172598,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0183
+   ]
+  },
+  {
+   "id": "world-nature__15_ancient_milestone_variant_b",
+   "path": "world-nature/15_ancient_milestone_variant_b.png",
+   "category": "world-nature",
+   "sha256": "64f7ec45cc990c2b",
+   "dhash": "0479001e095f095f12db121f13b622f6217e056c036c027f38d317e70b9f00f8",
+   "width": 330,
+   "height": 368,
+   "bytes": 168644,
+   "world_w_units": 1.289,
+   "world_h_units": 1.438,
+   "bbox": [
+    8,
+    8,
+    322,
+    360
+   ],
+   "padding_ratio": 0.0899,
+   "semi_alpha_px": 0,
+   "opaque_px": 68371,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.04107,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/15_ancient_milestone_variant_b.png",
+   "optimized_bytes": 168352,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0169
+   ]
+  },
+  {
+   "id": "world-nature__16_wooden_footbridge_variant_b",
+   "path": "world-nature/16_wooden_footbridge_variant_b.png",
+   "category": "world-nature",
+   "sha256": "e61c934804f56505",
+   "dhash": "0228046811c623194e0e9817905b533303230de3279333a033c227c083c02780",
+   "width": 544,
+   "height": 361,
+   "bytes": 202569,
+   "world_w_units": 2.125,
+   "world_h_units": 1.41,
+   "bbox": [
+    8,
+    8,
+    536,
+    353
+   ],
+   "padding_ratio": 0.0724,
+   "semi_alpha_px": 0,
+   "opaque_px": 78059,
+   "vivid_purple_ratio": 0.0,
+   "bright_red_ratio": 0.0,
+   "vivid_navy_ratio": 0.00701,
+   "magenta_px": 0,
+   "optimized_path": "world-nature/16_wooden_footbridge_variant_b.png",
+   "optimized_bytes": 202326,
+   "trim": {
+    "left": 6,
+    "top": 6,
+    "right": 6,
+    "bottom": 6
+   },
+   "pivot_assumption": "original pivot (0.5,0) bottom-centre; tiles may need centre pivot - verify at import",
+   "pivot_xy": [
+    0.5,
+    0.0172
+   ]
+  }
+ ]
+}

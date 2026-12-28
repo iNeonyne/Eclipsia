@@ -1,0 +1,629 @@
+{
+ "status": "CANDIDATE - maker does not self-promote; independent QC/playtest owed",
+ "ppu": 256,
+ "gate": "Gate 1A NOT passed",
+ "count": 27,
+ "assets": [
+  {
+   "file": "TIL_WaterGrassEdge_256.png",
+   "kind": "tile",
+   "variant_state": "transition: grass|clean water",
+   "width_px": 512,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "note": "E-02 ford/water edge",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 65330,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0036
+   }
+  },
+  {
+   "file": "TIL_WaterDirtFordEdge_256.png",
+   "kind": "tile",
+   "variant_state": "transition: dirt|shallow ford water",
+   "width_px": 512,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "note": "E-02 ford",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 65361,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "TIL_GrassDirtTransition_256.png",
+   "kind": "tile",
+   "variant_state": "transition: grass|dirt road",
+   "width_px": 512,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "note": "E-01/E-02",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 65297,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "TIL_MarbleGrassTransition_256.png",
+   "kind": "tile",
+   "variant_state": "transition: marble plaza|grass",
+   "width_px": 512,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "note": "E-03",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 65341,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "TIL_CleansedScar_256.png",
+   "kind": "tile",
+   "variant_state": "state: cleansed/scarred (post-boss)",
+   "width_px": 512,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "note": "E-05 cleansed variant",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 67089,
+    "vivid_purple_ratio": 0.019,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0117
+   }
+  },
+  {
+   "file": "ENV_NavyBannerRedCross_256.png",
+   "kind": "prop",
+   "variant_state": "variant: intact standing, RED cross fix",
+   "width_px": 384,
+   "height_px": 768,
+   "ppu": 256,
+   "declared_world_height_units": 3.0,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.03
+   ],
+   "note": "E-09; replaces gold-cross read",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 107426,
+    "vivid_purple_ratio": 0.3507,
+    "bright_red_ratio": 0.1074,
+    "navy_ratio": 0.5383
+   }
+  },
+  {
+   "file": "ENV_NavyBannerRedCrossNight_256.png",
+   "kind": "prop",
+   "variant_state": "state: night + lantern lit",
+   "width_px": 384,
+   "height_px": 768,
+   "ppu": 256,
+   "declared_world_height_units": 3.0,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.03
+   ],
+   "note": "E-09/L-04 night variant",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 110312,
+    "vivid_purple_ratio": 0.0803,
+    "bright_red_ratio": 0.0194,
+    "navy_ratio": 0.3023
+   }
+  },
+  {
+   "file": "ENV_SignpostRouteB_256.png",
+   "kind": "prop",
+   "variant_state": "variant B: carved marks, no text",
+   "width_px": 384,
+   "height_px": 640,
+   "ppu": 256,
+   "declared_world_height_units": 2.5,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.04
+   ],
+   "note": "E-09 second signpost",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 58840,
+    "vivid_purple_ratio": 0.0156,
+    "bright_red_ratio": 0.0083,
+    "navy_ratio": 0.0276
+   }
+  },
+  {
+   "file": "ENV_FordMarker_256.png",
+   "kind": "prop",
+   "variant_state": "variant: ford crossing marker",
+   "width_px": 320,
+   "height_px": 448,
+   "ppu": 256,
+   "declared_world_height_units": 1.75,
+   "declared_world_width_units": 1.25,
+   "pivot": [
+    0.5,
+    0.05
+   ],
+   "note": "E-02/E-09",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 29683,
+    "vivid_purple_ratio": 0.057,
+    "bright_red_ratio": 0.0152,
+    "navy_ratio": 0.057
+   }
+  },
+  {
+   "file": "ENV_AlbaStoveLit_256.png",
+   "kind": "prop",
+   "variant_state": "state: lit (same asset as unlit)",
+   "width_px": 512,
+   "height_px": 512,
+   "ppu": 256,
+   "declared_world_height_units": 2.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-11 stove",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 97119,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0337,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_AlbaStoveUnlit_256.png",
+   "kind": "prop",
+   "variant_state": "state: unlit/off (same asset as lit)",
+   "width_px": 512,
+   "height_px": 512,
+   "ppu": 256,
+   "declared_world_height_units": 2.0,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-11 stove",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 97077,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_SoupPot_256.png",
+   "kind": "prop",
+   "variant_state": "tabletop/stove prop",
+   "width_px": 384,
+   "height_px": 320,
+   "ppu": 256,
+   "declared_world_height_units": 1.25,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "note": "E-11 first meal",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 52223,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.1009,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_SoupBowlsBread_256.png",
+   "kind": "prop",
+   "variant_state": "tabletop set: 3 bowls + bread",
+   "width_px": 448,
+   "height_px": 288,
+   "ppu": 256,
+   "declared_world_height_units": 1.125,
+   "declared_world_width_units": 1.75,
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "note": "E-11 first meal",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 41402,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0323,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_RegisterOpen_256.png",
+   "kind": "prop",
+   "variant_state": "state: open (closed exists)",
+   "width_px": 384,
+   "height_px": 320,
+   "ppu": 256,
+   "declared_world_height_units": 1.25,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "note": "E-11 register",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 50776,
+    "vivid_purple_ratio": 0.0162,
+    "bright_red_ratio": 0.0036,
+    "navy_ratio": 0.0162
+   }
+  },
+  {
+   "file": "ENV_WarHelmetCluster_256.png",
+   "kind": "prop",
+   "variant_state": "variant cluster x3 (hero helmet exists)",
+   "width_px": 384,
+   "height_px": 288,
+   "ppu": 256,
+   "declared_world_height_units": 1.125,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.07
+   ],
+   "note": "E-07",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 30338,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_BrokenShieldWeapons_256.png",
+   "kind": "prop",
+   "variant_state": "cluster: cracked shield + broken weapons",
+   "width_px": 448,
+   "height_px": 320,
+   "ppu": 256,
+   "declared_world_height_units": 1.25,
+   "declared_world_width_units": 1.75,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-07",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 46636,
+    "vivid_purple_ratio": 0.1808,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.1808
+   }
+  },
+  {
+   "file": "ENV_RemainsArmourCluster_256.png",
+   "kind": "prop",
+   "variant_state": "cluster, non-graphic armour-covered",
+   "width_px": 448,
+   "height_px": 384,
+   "ppu": 256,
+   "declared_world_height_units": 1.5,
+   "declared_world_width_units": 1.75,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-07",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 59570,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_GraveVariantB_256.png",
+   "kind": "prop",
+   "variant_state": "variant B upright",
+   "width_px": 256,
+   "height_px": 384,
+   "ppu": 256,
+   "declared_world_height_units": 1.5,
+   "declared_world_width_units": 1.0,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-12 (only A existed)",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 39352,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_GraveVariantC_Broken_256.png",
+   "kind": "prop",
+   "variant_state": "variant C broken marker",
+   "width_px": 256,
+   "height_px": 320,
+   "ppu": 256,
+   "declared_world_height_units": 1.25,
+   "declared_world_width_units": 1.0,
+   "pivot": [
+    0.5,
+    0.07
+   ],
+   "note": "E-12",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 25887,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_GraveFlowers_256.png",
+   "kind": "prop",
+   "variant_state": "variant: grave flowers",
+   "width_px": 320,
+   "height_px": 256,
+   "ppu": 256,
+   "declared_world_height_units": 1.0,
+   "declared_world_width_units": 1.25,
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "note": "E-12",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 21681,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_TallyBoard_256.png",
+   "kind": "prop",
+   "variant_state": "Millow tally board",
+   "width_px": 384,
+   "height_px": 512,
+   "ppu": 256,
+   "declared_world_height_units": 2.0,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.05
+   ],
+   "note": "E-13 (was 0)",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 88345,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_NoticePost_256.png",
+   "kind": "prop",
+   "variant_state": "Veywatch register/notice post",
+   "width_px": 384,
+   "height_px": 576,
+   "ppu": 256,
+   "declared_world_height_units": 2.25,
+   "declared_world_width_units": 1.5,
+   "pivot": [
+    0.5,
+    0.05
+   ],
+   "note": "E-14 (was 0)",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 87979,
+    "vivid_purple_ratio": 0.1067,
+    "bright_red_ratio": 0.0138,
+    "navy_ratio": 0.1067
+   }
+  },
+  {
+   "file": "ENV_PalisadeGate_256.png",
+   "kind": "prop",
+   "variant_state": "gate segment (straight existed)",
+   "width_px": 768,
+   "height_px": 640,
+   "ppu": 256,
+   "declared_world_height_units": 2.5,
+   "declared_world_width_units": 3.0,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-14",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 261012,
+    "vivid_purple_ratio": 0.0245,
+    "bright_red_ratio": 0.008,
+    "navy_ratio": 0.0245
+   }
+  },
+  {
+   "file": "ENV_FenceStraight_256.png",
+   "kind": "prop",
+   "variant_state": "straight segment",
+   "width_px": 512,
+   "height_px": 320,
+   "ppu": 256,
+   "declared_world_height_units": 1.25,
+   "declared_world_width_units": 2.0,
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "note": "E-10 (gate only existed)",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 38064,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_FenceCorner_256.png",
+   "kind": "prop",
+   "variant_state": "corner segment",
+   "width_px": 448,
+   "height_px": 384,
+   "ppu": 256,
+   "declared_world_height_units": 1.5,
+   "declared_world_width_units": 1.75,
+   "pivot": [
+    0.5,
+    0.07
+   ],
+   "note": "E-10",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 38818,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_HayBaleCart_256.png",
+   "kind": "prop",
+   "variant_state": "Millow hay cart",
+   "width_px": 640,
+   "height_px": 448,
+   "ppu": 256,
+   "declared_world_height_units": 1.75,
+   "declared_world_width_units": 2.5,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-13",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 100185,
+    "vivid_purple_ratio": 0.0,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.0
+   }
+  },
+  {
+   "file": "ENV_CorruptionFrontEdge_256.png",
+   "kind": "prop",
+   "variant_state": "front-edge wall segment",
+   "width_px": 640,
+   "height_px": 448,
+   "ppu": 256,
+   "declared_world_height_units": 1.75,
+   "declared_world_width_units": 2.5,
+   "pivot": [
+    0.5,
+    0.06
+   ],
+   "note": "E-05 boundary (diegetic wall)",
+   "qc": {
+    "semi_alpha_px": 0,
+    "magenta_px": 0,
+    "opaque_px": 122493,
+    "vivid_purple_ratio": 0.3564,
+    "bright_red_ratio": 0.0,
+    "navy_ratio": 0.6537
+   }
+  }
+ ]
+}

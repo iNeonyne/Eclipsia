@@ -1,0 +1,173 @@
+{
+  "character": {
+    "id": "217fda9c-27e4-42fb-9b14-152c62f34453",
+    "name": "Idle",
+    "prompt": "Young woman dark fantasy warrior, bare head with short white bob haircut fully visible, red eyes, thin gold halo floating above head, round gold circular ear covers on both ears, long tattered black cloak flowing from her shoulders with deep purple lining, deep purple scarf around neck, black armoured dress, mechanical black and gold gloves, mechanical black boots, a few small floating white crystal shards beside her, detailed pixel art, neutral daylight, upper-left light",
+    "size": {
+      "width": 128,
+      "height": 128
+    },
+    "directions": 8,
+    "view": "high top-down"
+  },
+  "spritesheet": {
+    "path": "Elyra_v2-Idle.png",
+    "cell_size": {
+      "width": 172,
+      "height": 172
+    },
+    "sheet_size": {
+      "width": 1376,
+      "height": 2924
+    },
+    "columns": 8,
+    "pivot": "cell-center",
+    "rows": [
+      {
+        "row": 0,
+        "type": "rotations",
+        "frame_count": 8,
+        "directions": [
+          "south",
+          "south-east",
+          "east",
+          "north-east",
+          "north",
+          "north-west",
+          "west",
+          "south-west"
+        ]
+      },
+      {
+        "row": 1,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "south"
+      },
+      {
+        "row": 2,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "south-east"
+      },
+      {
+        "row": 3,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "east"
+      },
+      {
+        "row": 4,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "north-east"
+      },
+      {
+        "row": 5,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "north"
+      },
+      {
+        "row": 6,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "north-west"
+      },
+      {
+        "row": 7,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "west"
+      },
+      {
+        "row": 8,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "walk",
+        "animation_group_id": "76f0f953-1e48-4b54-97c7-50d1ed3057f3",
+        "direction": "south-west"
+      },
+      {
+        "row": 9,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "south"
+      },
+      {
+        "row": 10,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "south-east"
+      },
+      {
+        "row": 11,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "east"
+      },
+      {
+        "row": 12,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "north-east"
+      },
+      {
+        "row": 13,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "north"
+      },
+      {
+        "row": 14,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "north-west"
+      },
+      {
+        "row": 15,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "west"
+      },
+      {
+        "row": 16,
+        "type": "animation",
+        "frame_count": 8,
+        "animation": "idle",
+        "animation_group_id": "940ee9ed-e712-42d4-9af8-f7ea023b13e0",
+        "direction": "south-west"
+      }
+    ]
+  },
+  "export_version": "1.0",
+  "export_date": "2026-12-27T11:41:08.668694+00:00"
+}

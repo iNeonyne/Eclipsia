@@ -1,0 +1,364 @@
+{
+  "pivot_px": [
+    256,
+    462
+  ],
+  "frame_px": [
+    512,
+    512
+  ],
+  "body_height_px": 392,
+  "shards": {
+    "count": 12,
+    "ids": [
+      "A1",
+      "A2",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6"
+    ],
+    "allocations": {
+      "dual": "6+6 (each 1A+2M+3S)",
+      "sword": "10 blade + 2S counterweight orbit",
+      "scythe": "9 crescent + 3 inner counter-arc (1A+2S)"
+    }
+  },
+  "input_buffer_ms": 200,
+  "clips": {
+    "ready_dual": {
+      "frames": 4,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ready_dual.png"
+    },
+    "ready_sword": {
+      "frames": 4,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ready_sword.png"
+    },
+    "ready_scythe": {
+      "frames": 4,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ready_scythe.png"
+    },
+    "orbit_idle": {
+      "frames": 4,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/orbit_idle.png"
+    },
+    "assemble_orbit_to_dual": {
+      "frames": 8,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 230,
+      "hitstop_ms": 0,
+      "cancel": "actionable before settle",
+      "note": "form switch 180-280ms band",
+      "sheet": "spritesheets/assemble_orbit_to_dual.png"
+    },
+    "switch_dual_to_sword": {
+      "frames": 8,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 230,
+      "hitstop_ms": 0,
+      "cancel": "actionable before settle",
+      "note": "form switch 180-280ms band",
+      "sheet": "spritesheets/switch_dual_to_sword.png"
+    },
+    "switch_sword_to_scythe": {
+      "frames": 8,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 230,
+      "hitstop_ms": 0,
+      "cancel": "actionable before settle",
+      "note": "form switch 180-280ms band",
+      "sheet": "spritesheets/switch_sword_to_scythe.png"
+    },
+    "dual_combo": {
+      "frames": 12,
+      "fps_preview": 12,
+      "startup_ms": 75,
+      "active_ms": 90,
+      "recovery_ms": 115,
+      "hitstop_ms": 32,
+      "cancel": "dash/switch early-recovery",
+      "note": "per hit x4; ender recovery 260",
+      "sheet": "spritesheets/dual_combo.png"
+    },
+    "sword_combo": {
+      "frames": 10,
+      "fps_preview": 12,
+      "startup_ms": 130,
+      "active_ms": 120,
+      "recovery_ms": 190,
+      "hitstop_ms": 55,
+      "cancel": "dash/switch mid-recovery",
+      "note": "per hit x3; ender recovery 370",
+      "sheet": "spritesheets/sword_combo.png"
+    },
+    "scythe_combo": {
+      "frames": 11,
+      "fps_preview": 12,
+      "startup_ms": 220,
+      "active_ms": 160,
+      "recovery_ms": 320,
+      "hitstop_ms": 85,
+      "cancel": "dash/switch late-recovery",
+      "note": "per hit x3; ender recovery 610; startup filled with assembly motion",
+      "sheet": "spritesheets/scythe_combo.png"
+    },
+    "dual_skill1_crosscut": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 110,
+      "active_ms": 120,
+      "recovery_ms": 240,
+      "hitstop_ms": 40,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 1 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/dual_skill1_crosscut.png"
+    },
+    "dual_skill2_shard_dash": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 170,
+      "active_ms": 160,
+      "recovery_ms": 350,
+      "hitstop_ms": 60,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 2 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/dual_skill2_shard_dash.png"
+    },
+    "dual_skill3_fan_volley": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 230,
+      "active_ms": 200,
+      "recovery_ms": 460,
+      "hitstop_ms": 90,
+      "cancel": "dash late-recovery",
+      "note": "Skill 3 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/dual_skill3_fan_volley.png"
+    },
+    "sword_skill1_pierce_line": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 170,
+      "active_ms": 150,
+      "recovery_ms": 320,
+      "hitstop_ms": 40,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 1 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/sword_skill1_pierce_line.png"
+    },
+    "sword_skill2_counter_arc": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 230,
+      "active_ms": 190,
+      "recovery_ms": 430,
+      "hitstop_ms": 60,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 2 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/sword_skill2_counter_arc.png"
+    },
+    "sword_skill3_planted_ring": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 290,
+      "active_ms": 230,
+      "recovery_ms": 540,
+      "hitstop_ms": 90,
+      "cancel": "dash late-recovery",
+      "note": "Skill 3 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/sword_skill3_planted_ring.png"
+    },
+    "scythe_skill1_wide_reap": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 260,
+      "active_ms": 190,
+      "recovery_ms": 460,
+      "hitstop_ms": 40,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 1 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/scythe_skill1_wide_reap.png"
+    },
+    "scythe_skill2_pull_crescent": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 320,
+      "active_ms": 230,
+      "recovery_ms": 570,
+      "hitstop_ms": 60,
+      "cancel": "dash mid-recovery",
+      "note": "Skill 2 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/scythe_skill2_pull_crescent.png"
+    },
+    "scythe_skill3_eclipse_wheel": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 380,
+      "active_ms": 270,
+      "recovery_ms": 680,
+      "hitstop_ms": 90,
+      "cancel": "dash late-recovery",
+      "note": "Skill 3 staging proposal; cooldown/cost owned by 48/49, not set here",
+      "sheet": "spritesheets/scythe_skill3_eclipse_wheel.png"
+    },
+    "dash": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 180,
+      "recovery_ms": 120,
+      "hitstop_ms": 0,
+      "cancel": "cancels per form table",
+      "note": "i-frames inside active: proposal, tune; press->motion next frame",
+      "sheet": "spritesheets/dash.png"
+    },
+    "hurt": {
+      "frames": 7,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 320,
+      "hitstop_ms": 75,
+      "cancel": "none until recovery end",
+      "note": "mercy i-frames after: 0.5-1.5s sourced range, tune (07)",
+      "sheet": "spritesheets/hurt.png"
+    },
+    "death": {
+      "frames": 10,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 1400,
+      "hitstop_ms": 120,
+      "cancel": "none",
+      "note": "then sanctuary respawn (gameplay only, canon)",
+      "sheet": "spritesheets/death.png"
+    },
+    "ultimate_activate": {
+      "frames": 11,
+      "fps_preview": 12,
+      "startup_ms": 420,
+      "active_ms": 260,
+      "recovery_ms": 520,
+      "hitstop_ms": 160,
+      "cancel": "none during activation",
+      "note": "self-damage at activation beat, floor 1 HP (canon); enhanced window after",
+      "sheet": "spritesheets/ultimate_activate.png"
+    },
+    "ultimate_ready_dual": {
+      "frames": 3,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ultimate_ready_dual.png"
+    },
+    "ultimate_ready_sword": {
+      "frames": 3,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ultimate_ready_sword.png"
+    },
+    "ultimate_ready_scythe": {
+      "frames": 3,
+      "fps_preview": 12,
+      "startup_ms": 0,
+      "active_ms": 0,
+      "recovery_ms": 0,
+      "hitstop_ms": 0,
+      "cancel": "loop",
+      "note": "ready/idle loop",
+      "sheet": "spritesheets/ultimate_ready_scythe.png"
+    }
+  },
+  "directions_8": {
+    "E": {
+      "arc_angle_deg": 0,
+      "body": "front-3/4 base",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "SE": {
+      "arc_angle_deg": 45,
+      "body": "front-3/4 base",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "S": {
+      "arc_angle_deg": 90,
+      "body": "front-3/4 base",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "SW": {
+      "arc_angle_deg": 135,
+      "body": "flip",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "W": {
+      "arc_angle_deg": 180,
+      "body": "flip",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "NW": {
+      "arc_angle_deg": 225,
+      "body": "flip",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "N": {
+      "arc_angle_deg": 270,
+      "body": "front-3/4 base",
+      "status": "shard-arc only; true body pose NOT RUN"
+    },
+    "NE": {
+      "arc_angle_deg": 315,
+      "body": "front-3/4 base",
+      "status": "shard-arc only; true body pose NOT RUN"
+    }
+  }
+}

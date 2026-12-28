@@ -1,0 +1,1012 @@
+{
+  "instruction": "Neonyne: Delete all the art we made",
+  "kept": [
+    "code/docs/audio",
+    "workspace/your_files/village-assets/ASSET_LIST.md"
+  ],
+  "count": 200,
+  "bytes": 61069362,
+  "files": [
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_briarford_tree.png-f41bd375537c1db7f52d622fbc88905e.ctex",
+      "bytes": 18384,
+      "sha256": "25785d33cff68ff53f043f69244329a4bd322ca407c4528c7b962b9f421c8db4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_briarford_tree.png-f41bd375537c1db7f52d622fbc88905e.md5",
+      "bytes": 91,
+      "sha256": "25a0ab73aec5bd77bef82022770e6332b1ddf855cbbbc1bcae74269420d94d8a"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_briarford_tree_shadow.png-f23e009ca8f56b9b98fd03714af7e675.ctex",
+      "bytes": 2488,
+      "sha256": "69ea232feec45ffd9f0dfd189c1baf4da28828c28cc69e4e8fdf5849243ff7c4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_briarford_tree_shadow.png-f23e009ca8f56b9b98fd03714af7e675.md5",
+      "bytes": 91,
+      "sha256": "6bca13a507c043e0472c3189590f6f57e474491f4c01f3faa25cc880e4db84da"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_ground_patch.png-074f9d0cf77d32261740971a6becd774.ctex",
+      "bytes": 84458,
+      "sha256": "a3fce2123d25219ee84c107cd6e04f1e48015408b233c1ab3a68736d4e3b27ff"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_ground_patch.png-074f9d0cf77d32261740971a6becd774.md5",
+      "bytes": 91,
+      "sha256": "e49ff54ec831208c2841f155521f0030e2419cfa0b1031c81974ae17def1cc3b"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_cottage_b.png-9eff154d3bd3017643cdfe37e4bbf15d.ctex",
+      "bytes": 464744,
+      "sha256": "93eb62a7c28f7de6df32707eb41e052b327a2e397a03e983b697180558a6817c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_cottage_b.png-9eff154d3bd3017643cdfe37e4bbf15d.md5",
+      "bytes": 91,
+      "sha256": "2be3fa07fa178f3fd7010f08b14903f4c9a164f48609fe70379ee458adfaa670"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_full.png-cf791e981adfa405b1c91fd285b8ac83.ctex",
+      "bytes": 430850,
+      "sha256": "0898c3f23c066d72340c069b5b90485a325a78fb2f0848f7003b3b1eb833c3bc"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_full.png-cf791e981adfa405b1c91fd285b8ac83.md5",
+      "bytes": 91,
+      "sha256": "280bfebbc0989260e0ba8845afb9fa43f3173c0689aaeacb416d1e77518cb0bf"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_ground_patch.png-5cb0e31f33f9c98d5aa217b202f61a5e.ctex",
+      "bytes": 166348,
+      "sha256": "9bfa718b8d5e6097ae5914d185f68a46e01346c34be2003677724bcf4e3dd266"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_ground_patch.png-5cb0e31f33f9c98d5aa217b202f61a5e.md5",
+      "bytes": 91,
+      "sha256": "5684b26fa3eae68cd09bf4214568e1b7c3e60b9f763606d7dec8ca867ca1e3bd"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_only.png-af43d97d372c00b337a2f5c23cde5f00.ctex",
+      "bytes": 321822,
+      "sha256": "61d25867ae8f2a738e536907b2e3ba69fb94d57734f225891b89f05c82d3b520"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_house_only.png-af43d97d372c00b337a2f5c23cde5f00.md5",
+      "bytes": 91,
+      "sha256": "4733fac621e29a305d0b198cbfc7f85d72465123597b50a79b722a633b96e0bf"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_full.png-ba08dd9fd6165138a0b72c3cd3696c2a.ctex",
+      "bytes": 478784,
+      "sha256": "d8a87b6a95725af0c06aecb2eafb712ca78328ddd7b28de1401073a54af35e87"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_full.png-ba08dd9fd6165138a0b72c3cd3696c2a.md5",
+      "bytes": 91,
+      "sha256": "f977fc67f4b2b23d4dabd187d6bf7101ab765591b71d7753f333ed466a76f23a"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_ground_patch.png-62f23d38eee42148d3656cf89e186561.ctex",
+      "bytes": 196900,
+      "sha256": "afa7d510752b4844585a7ff6758d0ea1f335a2dabd160b12b78e9fafae5791d3"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_ground_patch.png-62f23d38eee42148d3656cf89e186561.md5",
+      "bytes": 91,
+      "sha256": "d2e33742e8384aa0bfb3c3febf2a4697c0a613ccb817e21a93f6bb124ab17e29"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_only.png-38eaa1d1cc5d9829dd18c823f17829aa.ctex",
+      "bytes": 385704,
+      "sha256": "ae85d39f871ea655413c796b3f65d07782e0a1431921529b3dd9679b58b52ba1"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_inn_only.png-38eaa1d1cc5d9829dd18c823f17829aa.md5",
+      "bytes": 91,
+      "sha256": "498075cf625cefb5ade2dd9f1688e2f7c56919de41ff604d78b92d55dc2e1718"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_full.png-99c8f1432eaf5bd154cb2d88a792cb33.ctex",
+      "bytes": 259354,
+      "sha256": "bda946ce7a1284603b207e9146dbf8faafc6e6ded38460c27ceba78b48a39ae7"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_full.png-99c8f1432eaf5bd154cb2d88a792cb33.md5",
+      "bytes": 91,
+      "sha256": "2b3c2a01b4c06e5787b099ac9a0ca82e25f3a25e76015c16071ad249a8a67446"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_ground_patch.png-de631bf19623af305e3f919ac9abaead.ctex",
+      "bytes": 114020,
+      "sha256": "8c7d1c67d5672301ce7922d658f942bdcebd22c89751a5a466fb4f97ba8a4e50"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_ground_patch.png-de631bf19623af305e3f919ac9abaead.md5",
+      "bytes": 91,
+      "sha256": "46af6c592f8a11db2ad565c80a00ab62e4cc15b119bbe019fbbcd0b860ad9720"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_only.png-3d458518e31f4ece4830d09f3e8adf90.ctex",
+      "bytes": 240838,
+      "sha256": "47792be1f3060bc80607de3389f95956c17a16c6a7e4449a0f507f91d3b144c4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_rock_only.png-3d458518e31f4ece4830d09f3e8adf90.md5",
+      "bytes": 91,
+      "sha256": "3168f5cd8a7e32447114bef93e053017505c54eafc29ac6d06b379e8a2098624"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_sanctuary_shrine.png-cb3ff92cec66817eceafd78872ff2dd6.ctex",
+      "bytes": 357782,
+      "sha256": "d543d5eeaf46892adc1e347fc24acb7157085d6ad49e564971587325a6c5fe8d"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_sanctuary_shrine.png-cb3ff92cec66817eceafd78872ff2dd6.md5",
+      "bytes": 91,
+      "sha256": "e5ad827c9c28cb018992da19f66072993cf1742119e15fc8978ef281ce81005c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tileset.png-2c7377c86b2457a0852191b4122cb3fa.ctex",
+      "bytes": 16416,
+      "sha256": "cc1522a10bc64f6536ba8cc56edd2a4c1f87f1c309c3aeee2575fc44ada469b9"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tileset.png-2c7377c86b2457a0852191b4122cb3fa.md5",
+      "bytes": 91,
+      "sha256": "48e9f5d399f81c701013083e11355ce2d201fb2ac4464676f2bea9b7536128ca"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tree_full.png-b2f683430eacc0b9ae6a544a9b3e39d7.ctex",
+      "bytes": 377638,
+      "sha256": "cff8efcf69dd4efb013ae0e5813a30958432f47c2788674d58d7ac6226866424"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tree_full.png-b2f683430eacc0b9ae6a544a9b3e39d7.md5",
+      "bytes": 91,
+      "sha256": "6d8343221f1db85ebd3f352e334f3556799f75ab698b101efea07363056ff018"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tree_only.png-1a899f1d497458fbcca1cd95f881530b.ctex",
+      "bytes": 299460,
+      "sha256": "5c120871ae267781493d5170e63c09e080b80c1032bb07680047b3f9b9b98cdf"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_tree_only.png-1a899f1d497458fbcca1cd95f881530b.md5",
+      "bytes": 91,
+      "sha256": "3ea916eb0a67285b97bbc08adbb8a84192e5a4b67b53bdd0c7c8aca2515b1217"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_well.png-0ba9abc29c2a700e7dd2442e654daa3b.ctex",
+      "bytes": 224590,
+      "sha256": "72f777c615455e94ffdca8657b660b97a37d9754e6199b08e7fa43f62632ee15"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/.godot/imported/west_well.png-0ba9abc29c2a700e7dd2442e654daa3b.md5",
+      "bytes": 91,
+      "sha256": "c9a1a6c585d66c72feea3fd6b995bdad17b9545f1223b34fddee6204e36a0601"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_00_guides.png",
+      "bytes": 2684,
+      "sha256": "b516c3344fac1fb3e9c29ff578608cd2c59dfc0a6413efdf55483bc269833ca4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_00_guides.png.import",
+      "bytes": 1095,
+      "sha256": "8ded028e9666b668138ae01c903768f99f4f03a97862f45c00ea4966729f8830"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_01_shadow.png",
+      "bytes": 6241,
+      "sha256": "eb9a263284a1199b0219ae51249568abe214002cec9636359f1adfeba7be5f04"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_01_shadow.png.import",
+      "bytes": 1096,
+      "sha256": "fbb1103b4fdd381f2e025fa8cee2679f823cdcd1066fb35d159bff030309f790"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_02_trunk.png",
+      "bytes": 10226,
+      "sha256": "28e6bd7dd343e599889a21dd39f439d18ab0097debc47105ff1cd7b38d0ea23a"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_02_trunk.png.import",
+      "bytes": 1093,
+      "sha256": "2d8f93d456d23df479df34d2c61c54f1eb4baf21ec26178f30a4d795f44f95d0"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_03_canopy_back.png",
+      "bytes": 17843,
+      "sha256": "cb955f9993209d8d53d86816b6bb1dd48e207bef3770144c7e40eba43f938f08"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_03_canopy_back.png.import",
+      "bytes": 1111,
+      "sha256": "5bcb1b542076da5ae23e1a035157b9ffc0a8146d93e797b45e29530b9a7ac7aa"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_04_canopy_mid.png",
+      "bytes": 15420,
+      "sha256": "22f3f286b5188514f9b49c264fc297b78588f218490818340d4123ecc8f4854e"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_04_canopy_mid.png.import",
+      "bytes": 1108,
+      "sha256": "e23c37b03b3a1ab45459206c07f5c964638b0359d24fb1999d458a701b4a12cb"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_05_front_branches.png",
+      "bytes": 3676,
+      "sha256": "b4bc47f9d8ba21e3121b498f5e4cbc03047c315c8aaec64c50610e31433da66d"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_05_front_branches.png.import",
+      "bytes": 1120,
+      "sha256": "029a4b3bc95831c24bdda28ff6a024ef4c39164eff8d1ec2f94090dbdd5e1c3c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_06_canopy_front.png",
+      "bytes": 13093,
+      "sha256": "31c85666ce05efc4dfda50c97fce0f424784300ad5430f5fde0b5cea3782d677"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_06_canopy_front.png.import",
+      "bytes": 1114,
+      "sha256": "a747f5bcb0c106be20d792caa5acd763a50346d91693640da031e1df2c74a053"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_07_details.png",
+      "bytes": 9648,
+      "sha256": "df8df4fc9dc3dab7f0aeb2c4db4beead432cec91409e09a6236e451ddeafc08c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/layer_07_details.png.import",
+      "bytes": 1098,
+      "sha256": "e69d7a48aa80f75f1e0855a06a253a5d5d81db9155c9e2e0397c9c0a73d76394"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/art/source/vegetation/west_briarford_tree/west_briarford_tree.aseprite",
+      "bytes": 59992,
+      "sha256": "405f7c5e06b2151a52c332930acfdd1fd0de10965bb868f229b7d6523246686c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_cottage_b.png",
+      "bytes": 603539,
+      "sha256": "9dcc05122c08742cf425dc70cd455465306b6d3f0bf18bcc80ba4822b1c970a0"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_cottage_b.png.import",
+      "bytes": 1097,
+      "sha256": "21c391d68589da4038a6ac471638443b0a94e116d93a0ab28779eb34741ee9de"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_cottage_b_libre.png",
+      "bytes": 42966,
+      "sha256": "482e6f1412370b6152c1bb148efad4f346dbf0301c071a3d1a2e267dabe5a60d"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_cottage_b_pixelorama.png",
+      "bytes": 47411,
+      "sha256": "87dbf3c8e616fd76b3531ef1c4c59c737f0962c868b04545d8e80ccbed370c67"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_full.png",
+      "bytes": 567521,
+      "sha256": "8dbae140cad566d3dd9adb0dc973c9de7bbab5dbc54de1b8b19453b6b1c0b2fc"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_full.png.import",
+      "bytes": 1082,
+      "sha256": "1f7e557ef831f4b906147f4886ec23ec48090b4791569c3926f67b4339ae4ba7"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_ground_patch.png",
+      "bytes": 204507,
+      "sha256": "81e3399d5ce14a0b3d209ba1ed87cef1bff6e83e921eb334803ba10e4d865397"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_ground_patch.png.import",
+      "bytes": 1106,
+      "sha256": "0b88c56b46c73c01415224caa2d65af077b7ea183a2ec01dfcd74a8a69675670"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_only.png",
+      "bytes": 427305,
+      "sha256": "f4753a8f14a07f75a96325d611414d2dfee5a42747c4f239308eebb79ded61a6"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_house_only.png.import",
+      "bytes": 1082,
+      "sha256": "a4b26b9f2536b3d698695244d5201abd4405cfd71baeb582e255fde8df8ab56c"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_full.png",
+      "bytes": 641785,
+      "sha256": "cb46299734d112508e9a5975b1591f14be326276fb309fda313ee51e3da74d88"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_full.png.import",
+      "bytes": 1076,
+      "sha256": "eef36b4d173a3b03f8d7b588b1299000e8363c2d9885149f65899d96e5d0060a"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_ground_patch.png",
+      "bytes": 244710,
+      "sha256": "dadc46dea38600bd219e7e9ee973287ee0c89db9ac675eade908c3340475c1fa"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_ground_patch.png.import",
+      "bytes": 1100,
+      "sha256": "899e139200d3d28af8196be67648950de8d80e5bb65cc6ec6bfdfcf3a6240e51"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_only.png",
+      "bytes": 517288,
+      "sha256": "1595ea56892773925ed11696efea4d8f515181dd2e8cabdae49a5488175f95b4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_inn_only.png.import",
+      "bytes": 1076,
+      "sha256": "681d08a8c6bcb84b28442d47cf81b5a9bbcb6df5a139a788025424b59d191df0"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_sanctuary_shrine.png",
+      "bytes": 476534,
+      "sha256": "cd6ca943e14d0c739393f01aa9c50124cc6b907b095ecae3a3617bf42f161ffd"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_sanctuary_shrine.png.import",
+      "bytes": 1100,
+      "sha256": "fae354bbb6a5caa43b1f3bd0e80b8363a46eb0bd3cc8fdbc2810374b6c309f3b"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_sanctuary_shrine_libre.png",
+      "bytes": 25311,
+      "sha256": "6f423ed065d35635a3c2e35b5887ec37a07e22aa05b95dd36ff6231c121e0931"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/buildings/west_sanctuary_shrine_pixelorama.png",
+      "bytes": 29816,
+      "sha256": "1785ce4c9d04c1330a43746d374b9bc4fde1ebabf29c8c7f221830ee0766b1e4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_full.png",
+      "bytes": 336031,
+      "sha256": "d8416b4a4f691374400ac65f37dbaa9422372171a5f22d5ef70a45e924c54c1d"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_full.png.import",
+      "bytes": 1075,
+      "sha256": "add1ccec09e25b828c48adb721ff11e10bdfe98137e9135c7b3be316fa8df135"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_ground_patch.png",
+      "bytes": 139154,
+      "sha256": "6ddbffad93bdef4e6ab2ffa9f69c9dd45b7c33d66a3398c0e8157da31f9c5184"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_ground_patch.png.import",
+      "bytes": 1099,
+      "sha256": "28121c60a9acc76be4c4b0f5caf32866b54341682d8eeb6269fc73e762634d10"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_only.png",
+      "bytes": 305517,
+      "sha256": "0a9cfbd64ffe758965223352820956b2d8bf1c50a76314880f81f31cf12ecbf1"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_rock_only.png.import",
+      "bytes": 1075,
+      "sha256": "a1b6c47b1c53cad05014ba4a892c7cae08d0a16292ccc57e87267ad1aa1219e9"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_well.png",
+      "bytes": 297017,
+      "sha256": "9a322fb46b7e66027f9185e02b96c19c2b2a226af0de5fddb4b30f8ba45af64b"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/props/west_well.png.import",
+      "bytes": 1059,
+      "sha256": "bb48e1d3eeb02374faa051ec62326ad3ac62620f79b394600e8e602bb5be6516"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_briarford_tree.png",
+      "bytes": 41545,
+      "sha256": "6031861ee198203d301ac05c427f45a17c54112c9da0fe062b7aa97e6de74aee"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_briarford_tree.png.import",
+      "bytes": 1095,
+      "sha256": "23a9ccc945ffb2c92a4f9e8274d331889b92fbad16b63859924d960bcc3a743e"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_briarford_tree_shadow.png",
+      "bytes": 6241,
+      "sha256": "eb9a263284a1199b0219ae51249568abe214002cec9636359f1adfeba7be5f04"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_briarford_tree_shadow.png.import",
+      "bytes": 1116,
+      "sha256": "beacbb8a2ee8d7d4a3a15814b916f7638bcb7e23ca416047348498bdb137f206"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_ground_patch.png",
+      "bytes": 101619,
+      "sha256": "b5d56ecd77c7dca15e56d9fcb74072c0a3abc429aad7a34ed8f1b7e402cbabd4"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_ground_patch.png.import",
+      "bytes": 1088,
+      "sha256": "c8ad8ddf50bcbe4148bb4c5fbf2281663b95c3822b0a562b5db92b247b7b95a5"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_tree_full.png",
+      "bytes": 471123,
+      "sha256": "b05c76756f3235c4fd41691e367f14ffdcb8c2d51451df5647848f31e7c2311d"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_tree_full.png.import",
+      "bytes": 1080,
+      "sha256": "3001ebd6b8c9ced1efc92222a6ace40d2bbfef946c10c0605a4d412b5000b6a6"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_tree_only.png",
+      "bytes": 371492,
+      "sha256": "b9ee39a6d381b093f35f3f520e5ba69bb6d305d74605837e2f98caeb4dd9096f"
+    },
+    {
+      "path": "workspace/Eclipsia-Godot/assets/world/west/vegetation/west_tree_only.png.import",
+      "bytes": 1079,
+      "sha256": "1ca23a9f4c3648a5ce4fa94369c1f093c50e8158d52b78417ae1cedf7457a6b3"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-high-detail-isometric-pixel-ar-0-199a194f-6c8a-4389-9a2e-56e5312d684a.webp",
+      "bytes": 578604,
+      "sha256": "fe188883caf2278a45b5a88527f80b1f334971817246a683705472c431cd6c7e"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-high-detail-isometric-pixel-ar-0-1de31881-fb22-4507-872d-8d29da480c26.webp",
+      "bytes": 557572,
+      "sha256": "b13ab06914a89b07ceaa6fb1f21f00e69c50e5e2c27a9a7bb7ac901949def27a"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-high-detail-isometric-pixel-ar-0-6acaa3c3-57d1-4fa9-9071-5ea21f317bbc.webp",
+      "bytes": 408812,
+      "sha256": "08f78297848ed04df6810b1d7bb9ff7f93f94429002a0ff6cb3d81e94160d3da"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-high-detail-isometric-pixel-ar-0-a58b54f0-49eb-4d0f-93e4-7e918a8ca015.webp",
+      "bytes": 450102,
+      "sha256": "93d2de67a0ff6c636e57fc2ec9cc93c86e230e49bb6a724d45ee1d8658ef2789"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-make-a-new-original-game-house-0-3ab2a16d-f6cf-43ce-a4b9-ab206038ceab.webp",
+      "bytes": 506540,
+      "sha256": "643eb125fc0fa602abc7d0320405f55a513d41030a1af450eabc4902e14d95bf"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-make-a-new-original-game-rock-0-74f6054b-0560-41c8-b3b7-038e06594b37.webp",
+      "bytes": 426276,
+      "sha256": "8e27ea76d7fe8d0d028cf06a13b80e539a17b0654fc7938bcc0ce67dc9b8ccbc"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-make-a-new-original-game-tree-0-87d5b43c-f5a2-4d08-b6f9-7db1e948c609.webp",
+      "bytes": 426892,
+      "sha256": "f0a1fdc4575f51bb37cd838fc87783ee73bcd372b7aa4dbf5aef00b85b043f74"
+    },
+    {
+      "path": "workspace/imagine_media/media-generation-make-another-new-original-game-0-3da2afeb-ac5e-4fc7-8ede-6e2279ea33a3.webp",
+      "bytes": 581514,
+      "sha256": "fefe942773966cd95712ed25df2866a790d51586138c3d08147ef9b3e8fbc41b"
+    },
+    {
+      "path": "workspace/your_files/house-asset/ground_patch.png",
+      "bytes": 204507,
+      "sha256": "81e3399d5ce14a0b3d209ba1ed87cef1bff6e83e921eb334803ba10e4d865397"
+    },
+    {
+      "path": "workspace/your_files/house-asset/house_full.png",
+      "bytes": 567521,
+      "sha256": "8dbae140cad566d3dd9adb0dc973c9de7bbab5dbc54de1b8b19453b6b1c0b2fc"
+    },
+    {
+      "path": "workspace/your_files/house-asset/house_full_source.png",
+      "bytes": 2363780,
+      "sha256": "ceb0971dba3e4da0f097d5ba3151409b1ebf7256d3cd1020cf5d3e081eb2dd62"
+    },
+    {
+      "path": "workspace/your_files/house-asset/house_only.png",
+      "bytes": 427305,
+      "sha256": "f4753a8f14a07f75a96325d611414d2dfee5a42747c4f239308eebb79ded61a6"
+    },
+    {
+      "path": "workspace/your_files/house-asset/preview_dark.png",
+      "bytes": 485268,
+      "sha256": "fe10d1401201e0428f8f448c133d610bd56d6d307b6e8c3fc12c2742f519df6e"
+    },
+    {
+      "path": "workspace/your_files/house-asset/preview_ingame.png",
+      "bytes": 678539,
+      "sha256": "7a0631603746e491a49fdd99cf51c5f5354c5c3afce456b37fe05c82f9daba18"
+    },
+    {
+      "path": "workspace/your_files/house-asset/preview_light.png",
+      "bytes": 490073,
+      "sha256": "51641b28e9ab3c5d00c8ffda62c46329c302a9d062c5be7081dd5b525ce5c3b7"
+    },
+    {
+      "path": "workspace/your_files/house-asset/preview_modular.png",
+      "bytes": 559616,
+      "sha256": "e7603117969de0edc2927704b0e4629dff169f176051aa738a2942bf208b23ad"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/ground_patch.png",
+      "bytes": 244710,
+      "sha256": "dadc46dea38600bd219e7e9ee973287ee0c89db9ac675eade908c3340475c1fa"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/house_full.png",
+      "bytes": 641785,
+      "sha256": "cb46299734d112508e9a5975b1591f14be326276fb309fda313ee51e3da74d88"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/house_full_source.png",
+      "bytes": 2688903,
+      "sha256": "c17a1bf2c80e85c555019d4e4686ab95cd07b47ec6f9bc41d1426ad86ad59aca"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/house_only.png",
+      "bytes": 517288,
+      "sha256": "1595ea56892773925ed11696efea4d8f515181dd2e8cabdae49a5488175f95b4"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/preview_dark.png",
+      "bytes": 548433,
+      "sha256": "995b9d00c4d0251db10a6d18730fdfad9b462ffe2a25d388cbd26a60f2412e61"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/preview_ingame.png",
+      "bytes": 659280,
+      "sha256": "803464a2b51d3194312dbfbc49eefe587b139531146acf996d1926cb6a69bfa5"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/preview_light.png",
+      "bytes": 556247,
+      "sha256": "6575037ea4f625c23c34e5bc319e01442bb9518d57420d568dbb638d9ce00b4d"
+    },
+    {
+      "path": "workspace/your_files/house2-asset/preview_modular.png",
+      "bytes": 679817,
+      "sha256": "70639126bae2fd2d2c488544693987077b75dd0416947a06d79679e7867a9d35"
+    },
+    {
+      "path": "workspace/your_files/layout/briarford_west_layout.png",
+      "bytes": 188784,
+      "sha256": "7bbc16a891ea7aa5d507b9af980bc469869a5c7eebd8b436d215e40723feadd9"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/ground_patch.png",
+      "bytes": 139154,
+      "sha256": "6ddbffad93bdef4e6ab2ffa9f69c9dd45b7c33d66a3398c0e8157da31f9c5184"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/preview_dark.png",
+      "bytes": 287149,
+      "sha256": "ff6139e05d698a95f381b74f8b1ccbdea9db3ef25ec3e09b3f34bed6dee4a209"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/preview_ingame.png",
+      "bytes": 485142,
+      "sha256": "1e94c1e8d4cb7e8323a88f10760468732dd57579bb0740cfdd68e59199ead3c1"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/preview_light.png",
+      "bytes": 291651,
+      "sha256": "974a46dc9b5a0be839c4367262a709e220cbe54b81844f9d84fabbbf736a13d0"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/preview_modular.png",
+      "bytes": 405058,
+      "sha256": "96e0cbd85907bade5d8bdb60d491a7bfce3be976408e7a822e16f46ed9991590"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/rock_full.png",
+      "bytes": 336031,
+      "sha256": "d8416b4a4f691374400ac65f37dbaa9422372171a5f22d5ef70a45e924c54c1d"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/rock_full_source.png",
+      "bytes": 2002134,
+      "sha256": "930e6b0002eb8004bf91e86480aeb01124d2e8d3616c5a3fede71597773f2796"
+    },
+    {
+      "path": "workspace/your_files/rock-asset/rock_only.png",
+      "bytes": 305517,
+      "sha256": "0a9cfbd64ffe758965223352820956b2d8bf1c50a76314880f81f31cf12ecbf1"
+    },
+    {
+      "path": "workspace/your_files/sculta-tree/tree.glb",
+      "bytes": 247000,
+      "sha256": "498394577b956f30b788271213b6d60d84b33217055c4328c20b53e8684eb266"
+    },
+    {
+      "path": "workspace/your_files/sculta-tree/tree.sculta",
+      "bytes": 10303,
+      "sha256": "9ae176ac911b837c6d94e2a4836526553198708f04278ad2ed355579ea3e1727"
+    },
+    {
+      "path": "workspace/your_files/sculta-tree/tree_iso.png",
+      "bytes": 239457,
+      "sha256": "b8bc1c62d28745c8cf26fd57a8af160ab7c295334db5467e69ca93e58648d008"
+    },
+    {
+      "path": "workspace/your_files/sculta-tree/tree_quad.png",
+      "bytes": 352109,
+      "sha256": "3ca504c46cd1bf04395f0f3fadd9d1af16d6abd9b4f4cbb1c6b23a59fac6c6bf"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_2_5d_pixel.png",
+      "bytes": 11050,
+      "sha256": "8ec51b7d1a200b9b17c05a63736aa8146dbb51a51651d4c7d74e572d339d540f"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_2_5d_pixel_noshadow.png",
+      "bytes": 10810,
+      "sha256": "9a9464c0f7670a0394617144851875b1da8faad4a6d91c2a0db3bcbaf5dd9fff"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_2_5d_preview_dark.png",
+      "bytes": 17240,
+      "sha256": "f315b876df67763387e92af2381cbaba9a11d44fc4c07dfb214c2124fc84a303"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_2_5d_preview_light.png",
+      "bytes": 17190,
+      "sha256": "d0bb9a23e801be5027cfac88f570c456b1fb8bc7a243209961c657545c95d330"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_3d_vs_2_5d.png",
+      "bytes": 122992,
+      "sha256": "caf49b8b7e8ee4eb908dc8671fb7ffc25298459ebc2df16402536f0adc806e5a"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_noground.sculta",
+      "bytes": 10205,
+      "sha256": "46dd7c761739b3b809da4a4a36802274ebeaee0f3c6074f165180247849a1eed"
+    },
+    {
+      "path": "workspace/your_files/tree-2_5d/tree_render_raw.png",
+      "bytes": 682011,
+      "sha256": "858d6ce4b651f1a795ed181de02d9c1e7d9271ed0435b6b64c534001b392c6fa"
+    },
+    {
+      "path": "workspace/your_files/tree-2d/preview_dark.png",
+      "bytes": 33414,
+      "sha256": "4fb218ab317048b0439c4b517d5117e65ba4cb3b6a90ba55c8186b7111e8e521"
+    },
+    {
+      "path": "workspace/your_files/tree-2d/preview_light.png",
+      "bytes": 33330,
+      "sha256": "4ac76d75b4beef9a3d2b4367a75460e0a434b58aeb4b924565414865efbbb719"
+    },
+    {
+      "path": "workspace/your_files/tree-2d/tree_2d_pixel.png",
+      "bytes": 25478,
+      "sha256": "02423d76c76158f97f4a954dfc3b586dc407bf37f6b390832df8848d4b707894"
+    },
+    {
+      "path": "workspace/your_files/tree-3d/tree.sculta",
+      "bytes": 2022,
+      "sha256": "13f2d68d1525240d78336c1af324fe6c0463a502248c53b6925dd6925352b450"
+    },
+    {
+      "path": "workspace/your_files/tree-3d/tree_3d.blend",
+      "bytes": 4103268,
+      "sha256": "21b5fb529403125a84d01fd85c211869415f37b98785e41d47133605ec040271"
+    },
+    {
+      "path": "workspace/your_files/tree-3d/tree_3d.png",
+      "bytes": 1029407,
+      "sha256": "8d7184b9923c28ff22fc68854d6275089e1626cb42a85d5626c4d40d1916a4fd"
+    },
+    {
+      "path": "workspace/your_files/tree-3d/tree_sculta.glb",
+      "bytes": 255908,
+      "sha256": "d23ddbf4bebd77b5092786d047f66b7421b1f45384fa7a07b6faa1a2b69fd95a"
+    },
+    {
+      "path": "workspace/your_files/tree-3d/tree_sculta.png",
+      "bytes": 199604,
+      "sha256": "6da2b374e042bf6c5e41f9ac29be49e485b4c4bfdd2012fe7f45b59e48a60549"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/ground_patch.png",
+      "bytes": 101619,
+      "sha256": "b5d56ecd77c7dca15e56d9fcb74072c0a3abc429aad7a34ed8f1b7e402cbabd4"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/preview_dark.png",
+      "bytes": 392995,
+      "sha256": "23d9bc1fb64956fbb462ce111b0311b04eeb3239548eb470c25bf4b3b2c04a9a"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/preview_ingame.png",
+      "bytes": 707921,
+      "sha256": "1a90e34174c9c8d0c8cbc617d83fb77b0812907c939aa506f5ab242f0f41613e"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/preview_light.png",
+      "bytes": 404229,
+      "sha256": "0d27bebadca818408e66560030d8afeb57b5cbbc12faad4eaca361c0b7e6896b"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/preview_modular.png",
+      "bytes": 415914,
+      "sha256": "2a1d69deead474ab6dfbc26a515f2c456c8c98647b54ee153075fcdebe12843f"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/tree_full.png",
+      "bytes": 471123,
+      "sha256": "b05c76756f3235c4fd41691e367f14ffdcb8c2d51451df5647848f31e7c2311d"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/tree_full_source.png",
+      "bytes": 2040579,
+      "sha256": "bab2241aa5c113bc3a799a0ea628846164fe111a9c5432b8b4bfa20692d9eddd"
+    },
+    {
+      "path": "workspace/your_files/tree-asset/tree_only.png",
+      "bytes": 371492,
+      "sha256": "b9ee39a6d381b093f35f3f520e5ba69bb6d305d74605837e2f98caeb4dd9096f"
+    },
+    {
+      "path": "workspace/your_files/tree-code/preview_dark.png",
+      "bytes": 47945,
+      "sha256": "ef4e634191954484dc7872a33cd02cc2b86f4817c8f5a8e349f62027a06b77cf"
+    },
+    {
+      "path": "workspace/your_files/tree-code/preview_light.png",
+      "bytes": 47944,
+      "sha256": "3352a6cfcef3c9a585a0de8a7785ba42a53abfeefc8383b8b88cf2c89638b3e3"
+    },
+    {
+      "path": "workspace/your_files/tree-code/tree_code.png",
+      "bytes": 50615,
+      "sha256": "c7274a78dd7389f56ce938c91b10b3754dfcd31b198584336b7647b2dbdda495"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd.glb",
+      "bytes": 493004,
+      "sha256": "4335ad0a009dbf1e9c524d77d0f8322c96fd22384e078bcc6ac803774742b149"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd.sculta",
+      "bytes": 29947,
+      "sha256": "ea8978b9b24058c69f63a4cb9bf5a31bee6c24626dd8b4fb67462f098341128d"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd_3d_vs_2_5d.png",
+      "bytes": 191780,
+      "sha256": "71272490d7b950efb00289981e36f34c3143ab040315a31a1942e192aa3e532b"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd_pixel.png",
+      "bytes": 46859,
+      "sha256": "604e91398677d12a2d7b5cac5828c7205b9b1a44ffe63d1d8fc3f89f27db34d8"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd_pixel_noshadow.png",
+      "bytes": 46435,
+      "sha256": "e09ca3b41972242b6c76cbcc67c599d5cd18647ea1bd9ede8e3c5983166cc4a8"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd_preview_dark.png",
+      "bytes": 56620,
+      "sha256": "9dff1cf55b5f100b9972300a1ca7e58f434b2532b6d532fc27c0c2d1db90da07"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_hd_preview_light.png",
+      "bytes": 56234,
+      "sha256": "1f848071386aa930f643f40cf00e5f35faaab0fd7b89786fc422c265d6800342"
+    },
+    {
+      "path": "workspace/your_files/tree-hd/tree_render_raw.png",
+      "bytes": 883474,
+      "sha256": "6b3a16632cc4b1b9930cebc538cb559f87d7d0e87e5ff424617e3b85bfa69976"
+    },
+    {
+      "path": "workspace/your_files/tree-pipeline/tree_ingame.png",
+      "bytes": 70611,
+      "sha256": "6e27a1c6aa6d2892fb8c7c5e6b8738aab0ce81640634d2c325bbecb336fcc7ae"
+    },
+    {
+      "path": "workspace/your_files/tree-pipeline/west_briarford_tree.png",
+      "bytes": 41545,
+      "sha256": "6031861ee198203d301ac05c427f45a17c54112c9da0fe062b7aa97e6de74aee"
+    },
+    {
+      "path": "workspace/your_files/village-assets/preview_cottage_shrine_dark.png",
+      "bytes": 916315,
+      "sha256": "84c1cbdec5a72c66b0fefd384559cd2e70912fc1533d36be3259eece7752f553"
+    },
+    {
+      "path": "workspace/your_files/village-assets/preview_cottage_shrine_light.png",
+      "bytes": 918156,
+      "sha256": "bfbce54986932fcb51ca41094c15003f79ff88748373ce7644e5677f0eb7b6c4"
+    },
+    {
+      "path": "workspace/your_files/village-assets/west_house_cottage_b.png",
+      "bytes": 603539,
+      "sha256": "9dcc05122c08742cf425dc70cd455465306b6d3f0bf18bcc80ba4822b1c970a0"
+    },
+    {
+      "path": "workspace/your_files/village-assets/west_house_cottage_b_source.png",
+      "bytes": 2627229,
+      "sha256": "8718015c1eaf97787653ec40cbf47b0fa6a65a3b719a91723e6fd9ec1250dc32"
+    },
+    {
+      "path": "workspace/your_files/village-assets/west_sanctuary_shrine.png",
+      "bytes": 476534,
+      "sha256": "cd6ca943e14d0c739393f01aa9c50124cc6b907b095ecae3a3617bf42f161ffd"
+    },
+    {
+      "path": "workspace/your_files/village-assets/west_sanctuary_shrine_source.png",
+      "bytes": 1914411,
+      "sha256": "18351392ac33a69a2c793dd0482a5085d8306f84253c8f65300e72d262abaabc"
+    },
+    {
+      "path": "workspace/your_files/village-cosprite/cottage_cosprite_render.png",
+      "bytes": 33774,
+      "sha256": "55a6ea03e696f44a0ba29a5a114f6c1242d4571dd5f17445c8ab98098a57c964"
+    },
+    {
+      "path": "workspace/your_files/village-cosprite/cottage_src.png",
+      "bytes": 15750,
+      "sha256": "117c381b35a8bdd398e605b0dd5f6c784f920fc3ae1397c6388ad8fb0e81271b"
+    },
+    {
+      "path": "workspace/your_files/village-cosprite/preview_dark.png",
+      "bytes": 20610,
+      "sha256": "9d1682fa3dfe927e1b83cc68006272ecb15c3b4cbd357ad0bacc4221cf237bc3"
+    },
+    {
+      "path": "workspace/your_files/village-cosprite/preview_light.png",
+      "bytes": 20455,
+      "sha256": "7d6ce7d625ccbee72d894c75916c4ca9ee4e6928d35861ef5866502a06ad4460"
+    },
+    {
+      "path": "workspace/your_files/village-cosprite/west_house_cottage_b.sprite.json",
+      "bytes": 167897,
+      "sha256": "0238c7e359f03e2999dd6d8df49ecce29c2e994eb9a3be5059b93063b52b39b2"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/preview_libre_dark.png",
+      "bytes": 66761,
+      "sha256": "ac1794b6ac283f99022221440b49fc53d47ed204ce7c94e3bf3224418008ed31"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/preview_libre_light.png",
+      "bytes": 66868,
+      "sha256": "803d2ef52bdbc001566ae960c8a5101151802922e8e842b96309d4d6b5403b21"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/seed512.png",
+      "bytes": 1350,
+      "sha256": "75d0dfb9715cc43ccbb1c231b6310b64506a4dffc1b88dba8e5a893465b53187"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/west_house_cottage_b_libre.aseprite",
+      "bytes": 26215,
+      "sha256": "fdfb5551a96ac30a849680abb2fab22e4362285806b6746bf2a52ecead05bc4d"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/west_house_cottage_b_libre.png",
+      "bytes": 42966,
+      "sha256": "482e6f1412370b6152c1bb148efad4f346dbf0301c071a3d1a2e267dabe5a60d"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/west_sanctuary_shrine_libre.aseprite",
+      "bytes": 16581,
+      "sha256": "9c687df8cc84004814532095ae4f1238b28aed05adba65dc24069006661d8350"
+    },
+    {
+      "path": "workspace/your_files/village-libresprite/west_sanctuary_shrine_libre.png",
+      "bytes": 25311,
+      "sha256": "6f423ed065d35635a3c2e35b5887ec37a07e22aa05b95dd36ff6231c121e0931"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/preview_pixelorama_dark.png",
+      "bytes": 75873,
+      "sha256": "76857be26e6a29ea383dbbb2324db5adf4577f5624923dc37b6fddcce44c1bef"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/preview_pixelorama_light.png",
+      "bytes": 75933,
+      "sha256": "2bb027365ebe0e4b34375e1b83de170ea1e54dd85d4c1f42ffbe2ab9e9f75f66"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/west_house_cottage_b.pxo",
+      "bytes": 112355,
+      "sha256": "323423946099a1955556510732b6a53ee7d57ecab403424babaf58f218167778"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/west_house_cottage_b_pixelorama.png",
+      "bytes": 47411,
+      "sha256": "87dbf3c8e616fd76b3531ef1c4c59c737f0962c868b04545d8e80ccbed370c67"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/west_sanctuary_shrine.pxo",
+      "bytes": 73676,
+      "sha256": "52e527cf638cca1d8084a73c56b94094fa41b295f29b0ceef3464f9f0ccec92c"
+    },
+    {
+      "path": "workspace/your_files/village-pixelorama/west_sanctuary_shrine_pixelorama.png",
+      "bytes": 29816,
+      "sha256": "1785ce4c9d04c1330a43746d374b9bc4fde1ebabf29c8c7f221830ee0766b1e4"
+    },
+    {
+      "path": "workspace/your_files/well-asset/ground_patch.png",
+      "bytes": 182542,
+      "sha256": "4747ebd45c251b07f88eb5333cfb07e2dd5fed065ca4bc7486898a7c71c111f2"
+    },
+    {
+      "path": "workspace/your_files/well-asset/preview_dark.png",
+      "bytes": 292326,
+      "sha256": "c53afe2a43363afe5b6a1156a1ce112ae7b88a2860268381ea5d14a38e33a271"
+    },
+    {
+      "path": "workspace/your_files/well-asset/preview_light.png",
+      "bytes": 298596,
+      "sha256": "42ee9b264768cc73eb77ec3174f16fdd6ff75fd75aacac0cfb8767bcc07ae522"
+    },
+    {
+      "path": "workspace/your_files/well-asset/preview_modular.png",
+      "bytes": 353877,
+      "sha256": "56668fd7ec5d524fed33714e8fd7bb3be13c80f7341b135e6a6b86d7a9dc330f"
+    },
+    {
+      "path": "workspace/your_files/well-asset/well_full.png",
+      "bytes": 346784,
+      "sha256": "ad85af6ca8332ce9ffd2ee723459c207934ba16da49f20317da446fde34bc77e"
+    },
+    {
+      "path": "workspace/your_files/well-asset/well_full_source.png",
+      "bytes": 2376245,
+      "sha256": "586f1202c0951a152959acdfe4ca7110964318de3aff211401f16076fb9a3697"
+    },
+    {
+      "path": "workspace/your_files/well-asset/well_only.png",
+      "bytes": 220591,
+      "sha256": "250df4f2580de02abf7b4d30fb6d278ebc7f6c75b672f744f4674504424bd448"
+    },
+    {
+      "path": "workspace/your_files/well-noground-asset/preview_dark.png",
+      "bytes": 253832,
+      "sha256": "6796fb54f6411400d0eede42490339767721f94ca3ccd341dc48368c829aae15"
+    },
+    {
+      "path": "workspace/your_files/well-noground-asset/preview_light.png",
+      "bytes": 259043,
+      "sha256": "e60a2b064f0c27c42ed1c619be926c0305eb628caa965f9acd96bab53dc49d99"
+    },
+    {
+      "path": "workspace/your_files/well-noground-asset/well_noground.png",
+      "bytes": 297017,
+      "sha256": "9a322fb46b7e66027f9185e02b96c19c2b2a226af0de5fddb4b30f8ba45af64b"
+    },
+    {
+      "path": "workspace/your_files/well-noground-asset/well_noground_source.png",
+      "bytes": 1955967,
+      "sha256": "6cb714ca401fae4bc842d482bc3ff55d597a30263c8364b08d503f6caad1ca02"
+    },
+    {
+      "path": "workspace/user/files/clip_1798359763451_6_v8mu.png",
+      "bytes": 288276,
+      "sha256": "3e0a98dd9a6fc55dbda3f1b45282a0ec71c8a77fc854bbfd4af6601d7d92c7c5",
+      "note": "reference, deleted on follow-up instruction"
+    }
+  ]
+}

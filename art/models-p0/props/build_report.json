@@ -1,0 +1,110 @@
+[
+  {
+    "name": "west_prop_well",
+    "visual_tris": 596,
+    "dims_m": [
+      2.177,
+      1.96,
+      2.77
+    ],
+    "z_min": -0.01,
+    "blend_bytes": 104454,
+    "glb_bytes": 50868
+  },
+  {
+    "name": "west_prop_market_stall",
+    "visual_tris": 708,
+    "dims_m": [
+      2.921,
+      1.948,
+      2.639
+    ],
+    "z_min": -0.02,
+    "blend_bytes": 106824,
+    "glb_bytes": 60840
+  },
+  {
+    "name": "west_prop_lamp_post",
+    "visual_tris": 416,
+    "dims_m": [
+      1.256,
+      0.82,
+      3.13
+    ],
+    "z_min": -0.02,
+    "blend_bytes": 102539,
+    "glb_bytes": 38132
+  },
+  {
+    "name": "west_prop_fence_straight",
+    "visual_tris": 304,
+    "dims_m": [
+      2.559,
+      0.544,
+      1.23
+    ],
+    "z_min": -0.01,
+    "blend_bytes": 99789,
+    "glb_bytes": 30824
+  },
+  {
+    "name": "west_prop_fence_gate",
+    "visual_tris": 500,
+    "dims_m": [
+      2.68,
+      0.715,
+      1.36
+    ],
+    "z_min": 0.0,
+    "blend_bytes": 102305,
+    "glb_bytes": 44216
+  },
+  {
+    "name": "west_prop_banner",
+    "visual_tris": 338,
+    "dims_m": [
+      1.135,
+      0.72,
+      3.94
+    ],
+    "z_min": 0.0,
+    "blend_bytes": 100312,
+    "glb_bytes": 32524
+  },
+  {
+    "name": "west_prop_route_marker",
+    "visual_tris": 280,
+    "dims_m": [
+      1.155,
+      0.82,
+      1.06
+    ],
+    "z_min": 0.0,
+    "blend_bytes": 99462,
+    "glb_bytes": 29668
+  },
+  {
+    "name": "west_prop_crates_barrels",
+    "visual_tris": 736,
+    "dims_m": [
+      2.011,
+      1.66,
+      1.05
+    ],
+    "z_min": -0.02,
+    "blend_bytes": 104598,
+    "glb_bytes": 55492
+  },
+  {
+    "name": "west_prop_shared_table",
+    "visual_tris": 836,
+    "dims_m": [
+      2.4,
+      1.86,
+      1.27
+    ],
+    "z_min": 0.0,
+    "blend_bytes": 106199,
+    "glb_bytes": 64564
+  }
+]

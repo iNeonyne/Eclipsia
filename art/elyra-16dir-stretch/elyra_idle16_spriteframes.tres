@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/characters/elyra/elyra_16dir_atlas_256x384.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e"]
+atlas = ExtResource("1")
+region = Rect2(0, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ese"]
+atlas = ExtResource("1")
+region = Rect2(768, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se"]
+atlas = ExtResource("1")
+region = Rect2(512, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sse"]
+atlas = ExtResource("1")
+region = Rect2(256, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssw"]
+atlas = ExtResource("1")
+region = Rect2(768, 1152, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sw"]
+atlas = ExtResource("1")
+region = Rect2(512, 1152, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsw"]
+atlas = ExtResource("1")
+region = Rect2(256, 1152, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w"]
+atlas = ExtResource("1")
+region = Rect2(0, 1152, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnw"]
+atlas = ExtResource("1")
+region = Rect2(768, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nw"]
+atlas = ExtResource("1")
+region = Rect2(512, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nnw"]
+atlas = ExtResource("1")
+region = Rect2(256, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n"]
+atlas = ExtResource("1")
+region = Rect2(0, 768, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nne"]
+atlas = ExtResource("1")
+region = Rect2(768, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne"]
+atlas = ExtResource("1")
+region = Rect2(512, 384, 256, 384)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ene"]
+atlas = ExtResource("1")
+region = Rect2(256, 384, 256, 384)
+
+[resource]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_e")}], "loop": true, "name": &"idle_e", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ese")}], "loop": true, "name": &"idle_ese", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_se")}], "loop": true, "name": &"idle_se", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_sse")}], "loop": true, "name": &"idle_sse", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_s")}], "loop": true, "name": &"idle_s", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ssw")}], "loop": true, "name": &"idle_ssw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_sw")}], "loop": true, "name": &"idle_sw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_wsw")}], "loop": true, "name": &"idle_wsw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_w")}], "loop": true, "name": &"idle_w", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_wnw")}], "loop": true, "name": &"idle_wnw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_nw")}], "loop": true, "name": &"idle_nw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_nnw")}], "loop": true, "name": &"idle_nnw", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_n")}], "loop": true, "name": &"idle_n", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_nne")}], "loop": true, "name": &"idle_nne", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ne")}], "loop": true, "name": &"idle_ne", "speed": 5.0}, {"frames": [{"duration": 1.0, "texture": SubResource("AtlasTexture_ene")}], "loop": true, "name": &"idle_ene", "speed": 5.0}]

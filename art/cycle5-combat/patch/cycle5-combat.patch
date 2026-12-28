@@ -1,0 +1,215 @@
+--- a/Assets/Core/Combat/TelegraphVolume.cs
++++ b/Assets/Core/Combat/TelegraphVolume.cs
+@@ -46,12 +46,86 @@
+         /// measures >=2.40:1 area metric (>=1.69:1 best cell vs ground)
+         /// on every core ground at progress-0 alpha
+         /// (was 1.251:1 single-tone, under the 1.4 area-support target;
+-        /// amber fill rejected - Ember/danger identity risk).</summary>
++        /// amber fill rejected - Ember/danger identity risk). Those
++        /// numbers only hold where a dark cell exists: cycle-5 fixed
++        /// the parity correlation that left Light/Standard with none
++        /// (see TelegraphFillPattern).</summary>
+         public const float FillDarkCellScale = 0.20f;
+         /// <summary>Fill alpha cap: three overlaps must not white out.</summary>
+         public const float FillAlphaCap = 0.62f;
+     }
+ 
++    /// <summary>
++    /// Fill pattern: SINGLE source (cycle-5 checker-parity fix).
++    /// Presentation builds its 16x16 tile from these functions and the
++    /// Core self-tests measure them directly, so pattern logic cannot
++    /// drift past the readability gates in view-only code (the cycle-4
++    /// D1 lesson, applied to pattern as well as palette).
++    ///
++    /// The cycle-4 tile split on-texel tone by (x + y) parity, but the
++    /// Bayer on-set is parity-correlated: every low Bayer value sits
++    /// on an even-parity cell, so Light (coverage 0.17) and Standard
++    /// (0.33) got ZERO dark cells (single-tone fill, 1.251:1 on grass,
++    /// under the 1.4 target) and Heavy/Signature only 20%/33% dark.
++    /// The cycle-4 contrast numbers assumed a dark cell exists; for
++    /// two of four tiers it did not. Dark assignment here uses
++    /// (x + (y >> 1)) parity, which is decorrelated from the Bayer
++    /// threshold: measured dark share of on-texels is Light 16/48,
++    /// Standard 48/80, Heavy 80/160, Signature 96/192, and every
++    /// 4x4-texel (0.25u) window of every tier holds both tones with
++    /// minor share >= 1/3 (self-test pinned). Coverage, footprint,
++    /// alpha and tier density are unchanged; only tone assignment
++    /// moves. Coordinates are tile texels; x/y may be any int (the
++    /// functions are periodic), so origin-anchored UV phase is stable.
++    /// </summary>
++    public static class TelegraphFillPattern
++    {
++        /// <summary>Tile edge in texels; one tile per ground unit, so
++        /// cells are 1/16u.</summary>
++        public const int TileSize = 16;
++        /// <summary>Alpha of an on-texel (before FillAlphaCap/progress).</summary>
++        public const float OnAlpha = 1f;
++        /// <summary>Alpha of an off-texel: faint tint so the whole
++        /// footprint reads, never a second boundary.</summary>
++        public const float OffAlpha = 0.22f;
++
++        // 4x4 Bayer ordered-dither ranks.
++        private static readonly int[,] Bayer =
++        {
++            { 0, 8, 2, 10 }, { 12, 4, 14, 6 },
++            { 3, 11, 1, 9 }, { 15, 7, 13, 5 },
++        };
++
++        /// <summary>Is texel (x, y) an on-texel at this tier coverage?</summary>
++        public static bool IsOn(int x, int y, float coverage)
++        {
++            float threshold = (Bayer[y & 3, x & 3] + 0.5f) / 16f;
++            return threshold < coverage;
++        }
++
++        /// <summary>Does an on-texel at (x, y) take the dark cell tone?
++        /// NEVER (x + y) parity: it is Bayer-correlated (see above).</summary>
++        public static bool IsDarkCell(int x, int y)
++        {
++            return ((x + (y >> 1)) & 1) == 1;
++        }
++
++        /// <summary>RGB tone scale for a texel (1 = bright fill,
++        /// FillDarkCellScale = dark cell; off-texels stay bright-tinted
++        /// at OffAlpha).</summary>
++        public static float ToneScale(int x, int y, float coverage)
++        {
++            return IsOn(x, y, coverage) && IsDarkCell(x, y)
++                ? TelegraphPalette.FillDarkCellScale : 1f;
++        }
++
++        /// <summary>Texel alpha for a texel at this tier coverage.</summary>
++        public static float Alpha(int x, int y, float coverage)
++        {
++            return IsOn(x, y, coverage) ? OnAlpha : OffAlpha;
++        }
++    }
++
+     /// <summary>One telegraph's ground-space strike volume, snapshotted
+     /// at windup begin (origin + direction never re-aimed).</summary>
+     public readonly struct TelegraphVolume
+--- a/Assets/Core/Combat/TelegraphVolumeSelfTests.cs
++++ b/Assets/Core/Combat/TelegraphVolumeSelfTests.cs
+@@ -584,6 +584,57 @@
+                 failures.Add("fill checker cell tones do not separate");
+             if (TelegraphPalette.FillAlphaCap > 0.62f)
+                 failures.Add("fill alpha cap above overlap ceiling");
++            // Checker parity (cycle-5): tone separation is worthless
++            // if a tier has no dark cells. The cycle-4 (x + y) parity
++            // split was Bayer-correlated - Light/Standard measured
++            // 0 dark on-texels, Heavy 20%, Signature 33%. Pin, per
++            // tier, from Core TelegraphFillPattern (what the view
++            // draws): both tones present, dark share of on-texels in
++            // [1/3, 2/3], and every 4x4-texel (0.25u) window - any
++            // phase offset - holds both tones with minor share >= 1/3,
++            // so no local patch of a small telegraph is single-tone.
++            for (int t = 0; t < 4; t++)
++            {
++                float coverage = TelegraphTierStyle.For(
++                    (TelegraphTier)t).FillCoverage;
++                int size = TelegraphFillPattern.TileSize;
++                int on = 0, darkCells = 0;
++                for (int y = 0; y < size; y++)
++                    for (int x = 0; x < size; x++)
++                    {
++                        if (!TelegraphFillPattern.IsOn(x, y, coverage))
++                            continue;
++                        on++;
++                        if (TelegraphFillPattern.IsDarkCell(x, y))
++                            darkCells++;
++                    }
++                if (on == 0 || darkCells == 0 || darkCells == on
++                    || darkCells * 3 < on || darkCells * 3 > on * 2)
++                    failures.Add("tier " + (TelegraphTier)t
++                        + " fill checker dark share out of [1/3, 2/3]: "
++                        + darkCells + "/" + on);
++                for (int oy = 0; oy < size; oy++)
++                    for (int ox = 0; ox < size; ox++)
++                    {
++                        int wOn = 0, wDark = 0;
++                        for (int y = oy; y < oy + 4; y++)
++                            for (int x = ox; x < ox + 4; x++)
++                            {
++                                if (!TelegraphFillPattern.IsOn(
++                                        x, y, coverage))
++                                    continue;
++                                wOn++;
++                                if (TelegraphFillPattern.IsDarkCell(x, y))
++                                    wDark++;
++                            }
++                        int minor = Math.Min(wDark, wOn - wDark);
++                        if (wOn == 0 || minor == 0 || minor * 3 < wOn)
++                            failures.Add("tier " + (TelegraphTier)t
++                                + " fill checker 4x4 window at " + ox
++                                + "," + oy + " single-tone: " + wDark
++                                + "/" + wOn);
++                    }
++            }
+         }
+ 
+         private static double Luminance(double r, double g, double b)
+--- a/Assets/Presentation/TelegraphView.cs
++++ b/Assets/Presentation/TelegraphView.cs
+@@ -51,8 +51,9 @@
+         // (>=9 is the no-gap condition), best tone >=3.9:1 on every
+         // core ground incl. white/near-black, CVD worst 3.71:1, fill
+         // single-tone worst 1.251:1, under the 1.4 area-support
+-        // target; cycle-4 two-tone checker cells (bright / fill x0.20)
+-        // lift area metric to >=2.40:1 (>=1.69 best cell vs ground). Headless proxy only;
++        // target; two-tone checker cells (bright / fill x0.20, cycle-5
++        // parity fix so every tier actually has dark cells) lift area
++        // metric to >=2.40:1 (>=1.69 best cell vs ground). Headless proxy only;
+         // in-engine/device/human read NOT RUN. Signature palette
+         // (Q-9 patch) stays distinct: magenta-pink fill, double edge.
+         // Palette values live in Core TelegraphPalette (single source,
+@@ -492,32 +493,29 @@
+         }
+ 
+         // 16x16 checker tile, one tile per ground unit (1/16u cells).
+-        // Bayer-ordered on/off texels give the tier coverage fraction;
+-        // off texels keep a faint tint so the whole footprint reads.
+-        // Cycle-4: on-texels alternate bright fill / dark fill
+-        // (TelegraphPalette.FillDarkCellScale) in a 2x2 checker, so the
+-        // fill AREA carries a luminance read on mid-luminance grounds
+-        // (grass) where single-tone fill was hue-only (1.251:1 < 1.4).
+-        // Tier coverage and footprint are unchanged; only cell tone
+-        // splits. Signature tier inherits the split under its hue.
++        // Pattern logic lives in Core TelegraphFillPattern (single
++        // source, self-test measured): Bayer on/off texels give the
++        // tier coverage, off texels keep a faint tint, and on-texels
++        // split bright / dark (FillDarkCellScale) so the fill AREA
++        // carries a luminance read on mid-luminance grounds (grass)
++        // where single-tone fill was hue-only (1.251:1 < 1.4).
++        // Cycle-5: the cycle-4 (x + y) parity split was Bayer-
++        // correlated and left Light/Standard with zero dark cells;
++        // Core now assigns tone decorrelated from the threshold.
++        // Tier coverage and footprint are unchanged. Signature tier
++        // inherits the split under its hue.
+         private static Texture2D PatternTexture(float coverage)
+         {
+-            int[,] bayer =
+-            {
+-                { 0, 8, 2, 10 }, { 12, 4, 14, 6 },
+-                { 3, 11, 1, 9 }, { 15, 7, 13, 5 },
+-            };
+-            var tex = new Texture2D(16, 16, TextureFormat.RGBA32, false);
++            int size = TelegraphFillPattern.TileSize;
++            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+             tex.wrapMode = TextureWrapMode.Repeat;
+             tex.filterMode = FilterMode.Point;
+-            for (int y = 0; y < 16; y++)
+-                for (int x = 0; x < 16; x++)
++            for (int y = 0; y < size; y++)
++                for (int x = 0; x < size; x++)
+                 {
+-                    float threshold = (bayer[y % 4, x % 4] + 0.5f) / 16f;
+-                    bool on = threshold < coverage;
+-                    float a = on ? 1f : 0.22f;
+-                    float tone = on && ((x + y) & 1) == 1
+-                        ? TelegraphPalette.FillDarkCellScale : 1f;
++                    float tone = TelegraphFillPattern.ToneScale(
++                        x, y, coverage);
++                    float a = TelegraphFillPattern.Alpha(x, y, coverage);
+                     tex.SetPixel(x, y, new Color(tone, tone, tone, a));
+                 }
+             tex.Apply(false, true);

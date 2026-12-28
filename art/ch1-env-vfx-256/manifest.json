@@ -1,0 +1,2198 @@
+{
+ "status": "candidate only - independent QC decides final",
+ "ppu": 256,
+ "count": 122,
+ "assets": [
+  {
+   "name": "base_grass_a",
+   "path": "terrain/base_grass_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass interior tile"
+  },
+  {
+   "name": "base_grass_b",
+   "path": "terrain/base_grass_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass interior tile"
+  },
+  {
+   "name": "base_dirt_a",
+   "path": "terrain/base_dirt_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt interior tile"
+  },
+  {
+   "name": "base_dirt_b",
+   "path": "terrain/base_dirt_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt interior tile"
+  },
+  {
+   "name": "base_cobble_a",
+   "path": "terrain/base_cobble_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cobble interior tile"
+  },
+  {
+   "name": "base_cobble_b",
+   "path": "terrain/base_cobble_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cobble interior tile"
+  },
+  {
+   "name": "base_water_a",
+   "path": "terrain/base_water_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "water interior tile"
+  },
+  {
+   "name": "base_water_b",
+   "path": "terrain/base_water_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "water interior tile"
+  },
+  {
+   "name": "base_cleansed_a",
+   "path": "terrain/base_cleansed_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed interior tile"
+  },
+  {
+   "name": "base_cleansed_b",
+   "path": "terrain/base_cleansed_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed interior tile"
+  },
+  {
+   "name": "base_corrupted_a",
+   "path": "terrain/base_corrupted_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "corrupted interior tile"
+  },
+  {
+   "name": "base_corrupted_b",
+   "path": "terrain/base_corrupted_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "corrupted interior tile"
+  },
+  {
+   "name": "base_marble_a",
+   "path": "terrain/base_marble_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble interior tile"
+  },
+  {
+   "name": "base_marble_b",
+   "path": "terrain/base_marble_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble interior tile"
+  },
+  {
+   "name": "base_marble_cracked_a",
+   "path": "terrain/base_marble_cracked_a.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble_cracked interior tile"
+  },
+  {
+   "name": "base_marble_cracked_b",
+   "path": "terrain/base_marble_cracked_b.png",
+   "category": "terrain_base",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble_cracked interior tile"
+  },
+  {
+   "name": "trans_grass_dirt_ne_a",
+   "path": "terrain/trans_grass_dirt_ne_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward ne"
+  },
+  {
+   "name": "trans_grass_dirt_ne_b",
+   "path": "terrain/trans_grass_dirt_ne_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward ne"
+  },
+  {
+   "name": "trans_grass_dirt_se_a",
+   "path": "terrain/trans_grass_dirt_se_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward se"
+  },
+  {
+   "name": "trans_grass_dirt_se_b",
+   "path": "terrain/trans_grass_dirt_se_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward se"
+  },
+  {
+   "name": "trans_grass_dirt_sw_a",
+   "path": "terrain/trans_grass_dirt_sw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward sw"
+  },
+  {
+   "name": "trans_grass_dirt_sw_b",
+   "path": "terrain/trans_grass_dirt_sw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward sw"
+  },
+  {
+   "name": "trans_grass_dirt_nw_a",
+   "path": "terrain/trans_grass_dirt_nw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward nw"
+  },
+  {
+   "name": "trans_grass_dirt_nw_b",
+   "path": "terrain/trans_grass_dirt_nw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->dirt toward nw"
+  },
+  {
+   "name": "trans_dirt_cobble_ne_a",
+   "path": "terrain/trans_dirt_cobble_ne_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward ne"
+  },
+  {
+   "name": "trans_dirt_cobble_ne_b",
+   "path": "terrain/trans_dirt_cobble_ne_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward ne"
+  },
+  {
+   "name": "trans_dirt_cobble_se_a",
+   "path": "terrain/trans_dirt_cobble_se_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward se"
+  },
+  {
+   "name": "trans_dirt_cobble_se_b",
+   "path": "terrain/trans_dirt_cobble_se_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward se"
+  },
+  {
+   "name": "trans_dirt_cobble_sw_a",
+   "path": "terrain/trans_dirt_cobble_sw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward sw"
+  },
+  {
+   "name": "trans_dirt_cobble_sw_b",
+   "path": "terrain/trans_dirt_cobble_sw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward sw"
+  },
+  {
+   "name": "trans_dirt_cobble_nw_a",
+   "path": "terrain/trans_dirt_cobble_nw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward nw"
+  },
+  {
+   "name": "trans_dirt_cobble_nw_b",
+   "path": "terrain/trans_dirt_cobble_nw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "dirt->cobble toward nw"
+  },
+  {
+   "name": "trans_grass_water_ne_a",
+   "path": "terrain/trans_grass_water_ne_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward ne"
+  },
+  {
+   "name": "trans_grass_water_ne_b",
+   "path": "terrain/trans_grass_water_ne_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward ne"
+  },
+  {
+   "name": "trans_grass_water_se_a",
+   "path": "terrain/trans_grass_water_se_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward se"
+  },
+  {
+   "name": "trans_grass_water_se_b",
+   "path": "terrain/trans_grass_water_se_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward se"
+  },
+  {
+   "name": "trans_grass_water_sw_a",
+   "path": "terrain/trans_grass_water_sw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward sw"
+  },
+  {
+   "name": "trans_grass_water_sw_b",
+   "path": "terrain/trans_grass_water_sw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward sw"
+  },
+  {
+   "name": "trans_grass_water_nw_a",
+   "path": "terrain/trans_grass_water_nw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward nw"
+  },
+  {
+   "name": "trans_grass_water_nw_b",
+   "path": "terrain/trans_grass_water_nw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "grass->water toward nw"
+  },
+  {
+   "name": "trans_cleansed_corrupted_ne_a",
+   "path": "terrain/trans_cleansed_corrupted_ne_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward ne"
+  },
+  {
+   "name": "trans_cleansed_corrupted_ne_b",
+   "path": "terrain/trans_cleansed_corrupted_ne_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward ne"
+  },
+  {
+   "name": "trans_cleansed_corrupted_se_a",
+   "path": "terrain/trans_cleansed_corrupted_se_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward se"
+  },
+  {
+   "name": "trans_cleansed_corrupted_se_b",
+   "path": "terrain/trans_cleansed_corrupted_se_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward se"
+  },
+  {
+   "name": "trans_cleansed_corrupted_sw_a",
+   "path": "terrain/trans_cleansed_corrupted_sw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward sw"
+  },
+  {
+   "name": "trans_cleansed_corrupted_sw_b",
+   "path": "terrain/trans_cleansed_corrupted_sw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward sw"
+  },
+  {
+   "name": "trans_cleansed_corrupted_nw_a",
+   "path": "terrain/trans_cleansed_corrupted_nw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward nw"
+  },
+  {
+   "name": "trans_cleansed_corrupted_nw_b",
+   "path": "terrain/trans_cleansed_corrupted_nw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "cleansed->corrupted toward nw"
+  },
+  {
+   "name": "trans_marble_marble_cracked_ne_a",
+   "path": "terrain/trans_marble_marble_cracked_ne_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward ne"
+  },
+  {
+   "name": "trans_marble_marble_cracked_ne_b",
+   "path": "terrain/trans_marble_marble_cracked_ne_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward ne"
+  },
+  {
+   "name": "trans_marble_marble_cracked_se_a",
+   "path": "terrain/trans_marble_marble_cracked_se_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward se"
+  },
+  {
+   "name": "trans_marble_marble_cracked_se_b",
+   "path": "terrain/trans_marble_marble_cracked_se_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward se"
+  },
+  {
+   "name": "trans_marble_marble_cracked_sw_a",
+   "path": "terrain/trans_marble_marble_cracked_sw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward sw"
+  },
+  {
+   "name": "trans_marble_marble_cracked_sw_b",
+   "path": "terrain/trans_marble_marble_cracked_sw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward sw"
+  },
+  {
+   "name": "trans_marble_marble_cracked_nw_a",
+   "path": "terrain/trans_marble_marble_cracked_nw_a.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward nw"
+  },
+  {
+   "name": "trans_marble_marble_cracked_nw_b",
+   "path": "terrain/trans_marble_marble_cracked_nw_b.png",
+   "category": "terrain_transition",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "marble->marble_cracked toward nw"
+  },
+  {
+   "name": "proof_3x3_grass_dirt",
+   "path": "proofs/proof_3x3_grass_dirt.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 directional transition proof (A|trans NE|B)"
+  },
+  {
+   "name": "proof_3x3_dirt_cobble",
+   "path": "proofs/proof_3x3_dirt_cobble.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 directional transition proof (A|trans NE|B)"
+  },
+  {
+   "name": "proof_3x3_grass_water",
+   "path": "proofs/proof_3x3_grass_water.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 directional transition proof (A|trans NE|B)"
+  },
+  {
+   "name": "proof_3x3_cleansed_corrupted",
+   "path": "proofs/proof_3x3_cleansed_corrupted.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 directional transition proof (A|trans NE|B)"
+  },
+  {
+   "name": "proof_3x3_marble_marble_cracked",
+   "path": "proofs/proof_3x3_marble_marble_cracked.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 directional transition proof (A|trans NE|B)"
+  },
+  {
+   "name": "proof_3x3_base_grass",
+   "path": "proofs/proof_3x3_base_grass.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_dirt",
+   "path": "proofs/proof_3x3_base_dirt.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_cobble",
+   "path": "proofs/proof_3x3_base_cobble.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_water",
+   "path": "proofs/proof_3x3_base_water.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_cleansed",
+   "path": "proofs/proof_3x3_base_cleansed.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_corrupted",
+   "path": "proofs/proof_3x3_base_corrupted.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_marble",
+   "path": "proofs/proof_3x3_base_marble.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "proof_3x3_base_marble_cracked",
+   "path": "proofs/proof_3x3_base_marble_cracked.png",
+   "category": "proof",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 768,
+   "world_w_units": 6.0,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 1,
+   "palette_role": "3x3 base repeat proof"
+  },
+  {
+   "name": "water_clean_f01",
+   "path": "water/water_clean_f01.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f02",
+   "path": "water/water_clean_f02.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f03",
+   "path": "water/water_clean_f03.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f04",
+   "path": "water/water_clean_f04.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f05",
+   "path": "water/water_clean_f05.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f06",
+   "path": "water/water_clean_f06.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f07",
+   "path": "water/water_clean_f07.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "water_clean_f08",
+   "path": "water/water_clean_f08.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "clean water loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f01",
+   "path": "water/stream_segment_f01.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f02",
+   "path": "water/stream_segment_f02.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f03",
+   "path": "water/stream_segment_f03.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f04",
+   "path": "water/stream_segment_f04.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f05",
+   "path": "water/stream_segment_f05.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "stream_segment_f06",
+   "path": "water/stream_segment_f06.png",
+   "category": "water_anim",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "stream segment loop frame",
+   "suggested_fps": 8
+  },
+  {
+   "name": "bank_foam_overlay_f01",
+   "path": "water/bank_foam_overlay_f01.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "bank foam overlay",
+   "suggested_fps": 6
+  },
+  {
+   "name": "bank_foam_overlay_f02",
+   "path": "water/bank_foam_overlay_f02.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "bank foam overlay",
+   "suggested_fps": 6
+  },
+  {
+   "name": "bank_foam_overlay_f03",
+   "path": "water/bank_foam_overlay_f03.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "bank foam overlay",
+   "suggested_fps": 6
+  },
+  {
+   "name": "bank_foam_overlay_f04",
+   "path": "water/bank_foam_overlay_f04.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 256,
+   "world_w_units": 2.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "bank foam overlay",
+   "suggested_fps": 6
+  },
+  {
+   "name": "ripple_f01",
+   "path": "water/ripple_f01.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 256,
+   "height": 128,
+   "world_w_units": 1.0,
+   "world_h_units": 0.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "ripple ring",
+   "suggested_fps": 8
+  },
+  {
+   "name": "ripple_f02",
+   "path": "water/ripple_f02.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 256,
+   "height": 128,
+   "world_w_units": 1.0,
+   "world_h_units": 0.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "ripple ring",
+   "suggested_fps": 8
+  },
+  {
+   "name": "ripple_f03",
+   "path": "water/ripple_f03.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 256,
+   "height": 128,
+   "world_w_units": 1.0,
+   "world_h_units": 0.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "ripple ring",
+   "suggested_fps": 8
+  },
+  {
+   "name": "ripple_f04",
+   "path": "water/ripple_f04.png",
+   "category": "water_overlay",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 256,
+   "height": 128,
+   "world_w_units": 1.0,
+   "world_h_units": 0.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 4,
+   "palette_role": "ripple ring",
+   "suggested_fps": 8
+  },
+  {
+   "name": "vfx_dawnbrand_arc_sheet",
+   "path": "vfx/vfx_dawnbrand_arc_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 384,
+   "world_w_units": 12.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "Dawnbrand white/gold arc (Radiance)",
+   "frame_size": [
+    384,
+    384
+   ],
+   "suggested_fps": 16
+  },
+  {
+   "name": "vfx_dual_blade_ribbon_sheet",
+   "path": "vfx/vfx_dual_blade_ribbon_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 384,
+   "world_w_units": 12.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "dual-blade white ribbons",
+   "frame_size": [
+    384,
+    384
+   ],
+   "suggested_fps": 18
+  },
+  {
+   "name": "vfx_heal_ring_sheet",
+   "path": "vfx/vfx_heal_ring_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 4096,
+   "height": 256,
+   "world_w_units": 16.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "heal ring gold/white",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 12
+  },
+  {
+   "name": "vfx_telegraph_light_sheet",
+   "path": "vfx/vfx_telegraph_light_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 256,
+   "world_w_units": 12.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "enemy telegraph light (red danger, dither fill)",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 12
+  },
+  {
+   "name": "vfx_telegraph_standard_sheet",
+   "path": "vfx/vfx_telegraph_standard_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 256,
+   "world_w_units": 12.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "enemy telegraph standard (red danger, dither fill)",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 12
+  },
+  {
+   "name": "vfx_telegraph_heavy_sheet",
+   "path": "vfx/vfx_telegraph_heavy_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 256,
+   "world_w_units": 12.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "enemy telegraph heavy (red danger, dither fill)",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 12
+  },
+  {
+   "name": "vfx_boss_sweep_sheet",
+   "path": "vfx/vfx_boss_sweep_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 6144,
+   "height": 384,
+   "world_w_units": 24.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.2,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "boss sweep cone red/purple-corruption",
+   "frame_size": [
+    768,
+    384
+   ],
+   "suggested_fps": 14
+  },
+  {
+   "name": "vfx_boss_slam_sheet",
+   "path": "vfx/vfx_boss_slam_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 6144,
+   "height": 384,
+   "world_w_units": 24.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "boss slam shockwave red/purple-corruption",
+   "frame_size": [
+    768,
+    384
+   ],
+   "suggested_fps": 14
+  },
+  {
+   "name": "vfx_sanctuary_cleanse_sheet",
+   "path": "vfx/vfx_sanctuary_cleanse_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 4096,
+   "height": 256,
+   "world_w_units": 16.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.5
+   ],
+   "frames": 8,
+   "palette_role": "sanctuary cleanse white/gold, corruption fragments fall",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 12
+  },
+  {
+   "name": "vfx_hit_spark_sheet",
+   "path": "vfx/vfx_hit_spark_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 256,
+   "world_w_units": 6.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.43,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "hit spark white/gold directional",
+   "frame_size": [
+    256,
+    256
+   ],
+   "suggested_fps": 20
+  },
+  {
+   "name": "vfx_dash_trail_sheet",
+   "path": "vfx/vfx_dash_trail_sheet.png",
+   "category": "vfx",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 2304,
+   "height": 192,
+   "world_w_units": 9.0,
+   "world_h_units": 0.75,
+   "pivot_xy": [
+    0.86,
+    0.5
+   ],
+   "frames": 6,
+   "palette_role": "dash trail low white streaks",
+   "frame_size": [
+    384,
+    192
+   ],
+   "suggested_fps": 18
+  },
+  {
+   "name": "banner_navy_red_cross",
+   "path": "variants/banner_navy_red_cross.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 512,
+   "height": 1024,
+   "world_w_units": 2.0,
+   "world_h_units": 4.0,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "navy church banner, muted red cross (canon fix)",
+   "state_of": "ENV_NavyBanner_256"
+  },
+  {
+   "name": "ENV_AlbaHouse_256_night",
+   "path": "variants/ENV_AlbaHouse_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 768,
+   "world_w_units": 3.25,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AlbaHouse_256"
+  },
+  {
+   "name": "ENV_AlbaHearth_256_night",
+   "path": "variants/ENV_AlbaHearth_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 768,
+   "world_w_units": 3.25,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AlbaHearth_256"
+  },
+  {
+   "name": "ENV_AlbaHearth_256_interior_warm",
+   "path": "variants/ENV_AlbaHearth_256_interior_warm.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 768,
+   "world_w_units": 3.25,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "interior_warm state of existing 256 prop",
+   "state_of": "ENV_AlbaHearth_256"
+  },
+  {
+   "name": "ENV_AlbaTable_256_night",
+   "path": "variants/ENV_AlbaTable_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 640,
+   "world_w_units": 3.25,
+   "world_h_units": 2.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AlbaTable_256"
+  },
+  {
+   "name": "ENV_AlbaTable_256_interior_warm",
+   "path": "variants/ENV_AlbaTable_256_interior_warm.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 640,
+   "world_w_units": 3.25,
+   "world_h_units": 2.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "interior_warm state of existing 256 prop",
+   "state_of": "ENV_AlbaTable_256"
+  },
+  {
+   "name": "ENV_AlbaBed_256_night",
+   "path": "variants/ENV_AlbaBed_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 640,
+   "world_w_units": 3.25,
+   "world_h_units": 2.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AlbaBed_256"
+  },
+  {
+   "name": "ENV_AlbaBed_256_interior_warm",
+   "path": "variants/ENV_AlbaBed_256_interior_warm.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 640,
+   "world_w_units": 3.25,
+   "world_h_units": 2.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "interior_warm state of existing 256 prop",
+   "state_of": "ENV_AlbaBed_256"
+  },
+  {
+   "name": "ENV_AlbaShelves_256_night",
+   "path": "variants/ENV_AlbaShelves_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 640,
+   "height": 896,
+   "world_w_units": 2.5,
+   "world_h_units": 3.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AlbaShelves_256"
+  },
+  {
+   "name": "ENV_AlbaShelves_256_interior_warm",
+   "path": "variants/ENV_AlbaShelves_256_interior_warm.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 640,
+   "height": 896,
+   "world_w_units": 2.5,
+   "world_h_units": 3.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "interior_warm state of existing 256 prop",
+   "state_of": "ENV_AlbaShelves_256"
+  },
+  {
+   "name": "ENV_BriarfordHouse_256_night",
+   "path": "variants/ENV_BriarfordHouse_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 896,
+   "height": 896,
+   "world_w_units": 3.5,
+   "world_h_units": 3.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_BriarfordHouse_256"
+  },
+  {
+   "name": "ENV_MarketStall_256_night",
+   "path": "variants/ENV_MarketStall_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 896,
+   "height": 768,
+   "world_w_units": 3.5,
+   "world_h_units": 3.0,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_MarketStall_256"
+  },
+  {
+   "name": "ENV_VillageWell_256_night",
+   "path": "variants/ENV_VillageWell_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 768,
+   "height": 896,
+   "world_w_units": 3.0,
+   "world_h_units": 3.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_VillageWell_256"
+  },
+  {
+   "name": "ENV_VillageShrine_256_night",
+   "path": "variants/ENV_VillageShrine_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 768,
+   "height": 640,
+   "world_w_units": 3.0,
+   "world_h_units": 2.5,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_VillageShrine_256"
+  },
+  {
+   "name": "ENV_AncientTree_256_night",
+   "path": "variants/ENV_AncientTree_256_night.png",
+   "category": "variant",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 832,
+   "height": 960,
+   "world_w_units": 3.25,
+   "world_h_units": 3.75,
+   "pivot_xy": [
+    0.5,
+    0.02
+   ],
+   "frames": 1,
+   "palette_role": "night state of existing 256 prop",
+   "state_of": "ENV_AncientTree_256"
+  },
+  {
+   "name": "ambient_smoke_sheet",
+   "path": "ambient/ambient_smoke_sheet.png",
+   "category": "ambient",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 2048,
+   "height": 384,
+   "world_w_units": 8.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.5,
+    0.0
+   ],
+   "frames": 8,
+   "palette_role": "chimney smoke loop",
+   "frame_size": [
+    256,
+    384
+   ],
+   "suggested_fps": 8
+  },
+  {
+   "name": "ambient_lantern_sheet",
+   "path": "ambient/ambient_lantern_sheet.png",
+   "category": "ambient",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 512,
+   "world_w_units": 6.0,
+   "world_h_units": 2.0,
+   "pivot_xy": [
+    0.5,
+    0.0
+   ],
+   "frames": 6,
+   "palette_role": "lantern flicker + dither glow",
+   "frame_size": [
+    256,
+    512
+   ],
+   "suggested_fps": 8
+  },
+  {
+   "name": "ambient_laundry_sheet",
+   "path": "ambient/ambient_laundry_sheet.png",
+   "category": "ambient",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 3072,
+   "height": 256,
+   "world_w_units": 12.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    1.0
+   ],
+   "frames": 6,
+   "palette_role": "laundry wave loop",
+   "frame_size": [
+    512,
+    256
+   ],
+   "suggested_fps": 6
+  },
+  {
+   "name": "ambient_sign_swing_sheet",
+   "path": "ambient/ambient_sign_swing_sheet.png",
+   "category": "ambient",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 384,
+   "world_w_units": 6.0,
+   "world_h_units": 1.5,
+   "pivot_xy": [
+    0.5,
+    0.0
+   ],
+   "frames": 6,
+   "palette_role": "inn sign swing loop",
+   "frame_size": [
+    256,
+    384
+   ],
+   "suggested_fps": 6
+  },
+  {
+   "name": "ambient_grass_sway_sheet",
+   "path": "ambient/ambient_grass_sway_sheet.png",
+   "category": "ambient",
+   "status": "candidate",
+   "ppu": 256,
+   "width": 1536,
+   "height": 256,
+   "world_w_units": 6.0,
+   "world_h_units": 1.0,
+   "pivot_xy": [
+    0.5,
+    0.0
+   ],
+   "frames": 6,
+   "palette_role": "grass tuft sway loop",
+   "frame_size": [
+    256,
+    256
+   ],
+   "suggested_fps": 6
+  }
+ ]
+}

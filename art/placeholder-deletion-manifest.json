@@ -1,0 +1,2472 @@
+[
+ {
+  "path": "your_files/west-map/west-map-greybox-preview.png",
+  "size": 212078,
+  "sha256": "1dcb42b29126662ef27b48358e59fa0fa6addc33615f99333687a690a8161c62"
+ },
+ {
+  "path": "your_files/elyra-mc/elyra-concept-turnaround-placeholder.png",
+  "size": 422153,
+  "sha256": "515f72c3911f7ccadc0f05806d5c60db51424256c421f2cdbf5bb5a97d463fe4"
+ },
+ {
+  "path": "your_files/elyra-mc/elyra-concept-turnaround-placeholder-v2.png",
+  "size": 418253,
+  "sha256": "9c77103ce7280c2790d0dc052c300d252733341090c9921be87a5fde1dd96ce6"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_s_idle_0.png",
+  "size": 1702,
+  "sha256": "7c2067555da6238e93b49a0ce420ec7ff719e84d92c5a73a8b7e52062c0ca064"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_se_idle_0.png",
+  "size": 1702,
+  "sha256": "7c2067555da6238e93b49a0ce420ec7ff719e84d92c5a73a8b7e52062c0ca064"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_e_idle_0.png",
+  "size": 1538,
+  "sha256": "953c00ff259254e13597489f92aa265b87f20a11682601c19aa4deaf0c981ba2"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_ne_idle_0.png",
+  "size": 1445,
+  "sha256": "bea62e094772153dde8676000fef99dd25e55397ce037924614b52df073d1a10"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_n_idle_0.png",
+  "size": 1445,
+  "sha256": "bea62e094772153dde8676000fef99dd25e55397ce037924614b52df073d1a10"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_nw_idle_0.png",
+  "size": 1445,
+  "sha256": "bea62e094772153dde8676000fef99dd25e55397ce037924614b52df073d1a10"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_w_idle_0.png",
+  "size": 1515,
+  "sha256": "cd2feaf0ccaddd322065dffb65885f34f2de81d72b5e31094a65dff4f28eae49"
+ },
+ {
+  "path": "your_files/elyra-mc/frames/elyra_mc_placeholder_sw_idle_0.png",
+  "size": 1702,
+  "sha256": "7c2067555da6238e93b49a0ce420ec7ff719e84d92c5a73a8b7e52062c0ca064"
+ },
+ {
+  "path": "your_files/cycle3-ground/patched/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 116636,
+  "sha256": "5f35a1caab6396a5398fbd4838c4c7f77c9e213efc33250b41707b92a2690af5"
+ },
+ {
+  "path": "your_files/cycle3-ground/copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 113210,
+  "sha256": "41cf6ac6c2e2cd0570b42d3b20a4c49c82df45c8e885e03df80710fc38a035e7"
+ },
+ {
+  "path": "your_files/cycle4-ground/copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 113210,
+  "sha256": "41cf6ac6c2e2cd0570b42d3b20a4c49c82df45c8e885e03df80710fc38a035e7"
+ },
+ {
+  "path": "your_files/cycle4-ground/patched/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 116636,
+  "sha256": "5f35a1caab6396a5398fbd4838c4c7f77c9e213efc33250b41707b92a2690af5"
+ },
+ {
+  "path": "your_files/cycle5-ground/copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 113210,
+  "sha256": "41cf6ac6c2e2cd0570b42d3b20a4c49c82df45c8e885e03df80710fc38a035e7"
+ },
+ {
+  "path": "your_files/cycle5-ground/patched/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 116636,
+  "sha256": "5f35a1caab6396a5398fbd4838c4c7f77c9e213efc33250b41707b92a2690af5"
+ },
+ {
+  "path": "your_files/cycle7-combat/bootstrap/copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136069,
+  "sha256": "68a2665546399d751b4d952c2b040c4693bba9932fc24de5a315d5ba4fc0e6d1"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1318/game/Assets/Data/PlaceholderVisualMap.cs",
+  "size": 10477,
+  "sha256": "873d08efb4f6f50cc4c781d4fe8c7a9b92c75750859bc860fd502e6f79c4d6d9"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1318/game/Assets/Data/PlaceholderVisualSelfTests.cs",
+  "size": 9084,
+  "sha256": "656bede1eb0cd21559999212c1c6a4df3df168af9fb0c53340cb4ae2432821ab"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1318/game/Assets/Editor/GreyboxScreenshot.cs",
+  "size": 16824,
+  "sha256": "498fb236fa9690d7e51f42f55f04f26031834a2c655c8499cb2f42177f7970ad"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1318/game/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 67031,
+  "sha256": "11cf08d72834df56cb6459dc9524a1c0c746e67cd0669622446011d62a6b53b5"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Data/PlaceholderVisualMap.cs",
+  "size": 15980,
+  "sha256": "f357e9b3119817e05666e6bf5a48dc720406fbc5a1be33d338ed39fdfcd6826c"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Data/PlaceholderVisualSelfTests.cs",
+  "size": 12049,
+  "sha256": "3d7387930a3316a3038a72b5911ca15e31ce8ee681f89692fa100183529119f7"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Editor/GreyboxScreenshot.cs",
+  "size": 18919,
+  "sha256": "96a4fe30a8c37e1b23c9279e05c78f0c8cff2f0293780e9aa527bff41a1f28c0"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 64797,
+  "sha256": "adde4bb369f4616bbfca63500d89160615fe7594517a13432f9d4c3f3aec92b1"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Presentation/ElyraPlaceholderSprite.cs",
+  "size": 2984,
+  "sha256": "56d676230025d7d638e52566b66d17f7b715d74fd085565ff8e64d843563243f"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 86037,
+  "sha256": "ac7110b6884cf285a74af60839de9c8fc3ddcf4f0efdbfce620d8f94911f5a73"
+ },
+ {
+  "path": "goals/ruinlight-story-action-rpg/hidden_files/eclipsia-push-2026-12-26-1418/game/Assets/Presentation/GreyboxCamera.cs",
+  "size": 2922,
+  "sha256": "87294a69f2568b6372e277c892cb8ab55b9bea19fbf753c327a801e9560699b5"
+ },
+ {
+  "path": "eclipsia-upload/docs/crystal-forms-placeholder-sheet.png",
+  "size": 98401,
+  "sha256": "e19b88a63b76fb71265a68178d6cac13611285b700e2b08fb58db8853c91e3d5"
+ },
+ {
+  "path": "eclipsia-upload/docs/generate_crystal_forms_placeholder.py",
+  "size": 15889,
+  "sha256": "e8807547533787dd95cfbbe28ae51072bc73c6e983de19eb7219c1af91b5b0d0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Data/PlaceholderVisualMap.cs.meta",
+  "size": 243,
+  "sha256": "65cbfac0fa62b93db9e7c6e06665484721a109385fdd267572c3a91c393f6e64"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Data/PlaceholderVisualSelfTests.cs.meta",
+  "size": 243,
+  "sha256": "786a1eb8615e4e9f4b52101b13b975b5a1ac7296608ec5a6ea83f1b20e6bdad6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Data/PlaceholderVisualMap.cs",
+  "size": 15980,
+  "sha256": "f357e9b3119817e05666e6bf5a48dc720406fbc5a1be33d338ed39fdfcd6826c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Data/PlaceholderVisualSelfTests.cs",
+  "size": 11501,
+  "sha256": "90477db7b856840a6276c93d76e61683b724bf7b83443899f0e4a733a9f9f1a0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Editor/GreyboxEditorTools.cs",
+  "size": 1137,
+  "sha256": "0841d47f1df4e76a8f39473af09de0a9c2711cfff4489abfd528ccbed4d73fe7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Editor/GreyboxEditorTools.cs.meta",
+  "size": 243,
+  "sha256": "0e8f21f5dc2f0948fc29c8eaec83c1cb2b19e14e581c70a34a3a722244efc39c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Editor/GreyboxScreenshot.cs.meta",
+  "size": 59,
+  "sha256": "4dac1809354cd314788dffc095ac9e303b82b0573262b287392b97c7b0b554b3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Editor/GreyboxScreenshot.cs",
+  "size": 18919,
+  "sha256": "96a4fe30a8c37e1b23c9279e05c78f0c8cff2f0293780e9aa527bff41a1f28c0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Gameplay/GreyboxLevelBuilder.cs.meta",
+  "size": 243,
+  "sha256": "c8676a8c7afc05dcf5dcc1dbe1af051a4a0c96cc8a524be485224189f9bb369a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 64797,
+  "sha256": "adde4bb369f4616bbfca63500d89160615fe7594517a13432f9d4c3f3aec92b1"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/ElyraPlaceholderSprite.cs.meta",
+  "size": 59,
+  "sha256": "c74da4a98f8c6c397aa3511cc5185e00520c18b0310d486e3b9b993249c13c4b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/GreyboxBootstrap.cs.meta",
+  "size": 243,
+  "sha256": "767b97c55332d71b7cfa3a014a5448106627502951ed2acf9629f459449672c8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/GreyboxCamera.cs",
+  "size": 2922,
+  "sha256": "87294a69f2568b6372e277c892cb8ab55b9bea19fbf753c327a801e9560699b5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/GreyboxCamera.cs.meta",
+  "size": 243,
+  "sha256": "75f6a70c6047bbff81831ac18151ab23d9e09fe46c9ee6dc0374a89f0fcbd081"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder.meta",
+  "size": 172,
+  "sha256": "8593a9bee3c838296b069037b86544d093c77fdecdb95942965f941b54ba3db5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 86037,
+  "sha256": "ac7110b6884cf285a74af60839de9c8fc3ddcf4f0efdbfce620d8f94911f5a73"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/ElyraPlaceholderSprite.cs",
+  "size": 2984,
+  "sha256": "56d676230025d7d638e52566b66d17f7b715d74fd085565ff8e64d843563243f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder.json.meta",
+  "size": 158,
+  "sha256": "593a97a4ae832c406d80f1e2c95699b75d2be631ddb7434aae3c452848517488"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "e71b3cd2ac96e2a5810f6632d8fa53e42d090ef87b37a4d69dadc4e2a719f662"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "3ea73867575960d55644b049f156cae143526f84663cd40b1b16746826d83b2f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "29ff2923c85bc6d22a30ca9ecbee64045c032de73e7a128017f9ff9a86f5a4b8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "4d0eab07cdd74f90d15774af106db5af7261bdd4b248d35f5d14c49d38f7570b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "ab420480402d74f14a76b07c14de8f206a78230222bd13a8065a42144c491df3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "f5abc8f350422581e3e8ce64d45b5fa59fc98721d4334f088f1e0d161cc02081"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "b1272b50330451533d5eac03617ce3d1bc3255ed186431febd6102d882f47a6f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "31265f8599baccf2056fef7f785114a317ae94e9608c6f2e2f98fc809b5f5962"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "22332c6e5982d2d436a8fb229894d2e91495db5c4c5f76ab20a8e4ed6918aa50"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "4fd4498dae347e26117e694292f22154685a15b0627a354997be8cf366a11427"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "70851db522fdd50c44cb8a40f0f5feb3072bea7dc950936e4cf80943838d933e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "15e608d620cd73b7ae8d272cffa5e31655fb6a1650765822a891a0e14dbb38cf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "42b01d10543ed441106c25bcd967a9ae3370e53c17fd26658b0826d9aa733586"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "5cae55d27fa92336db2d61abdfe85733d736666092b883ac34b11b4afdf7e538"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "e305305868a39a2c99083d1263bad7db3c75a32995c8ae6a445d3fe35203f834"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "c4cab785ceb867f28b5dc1a87ade50aec9c30224e07331b1af33d6a0bcd35542"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "b89a697d412975c1adb7407375016aaa4cb46949ea26506c38bc6a6135e2d89d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "56aadd8c7e246868102eb1cceb1558d1328e4eeb2771b5c64d9b9c14887cd16e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "34a5851b04bf9cdac1a027e8ce11b25e24585837e65280871c3ee869d8c0aed0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "170dadfb78416863e27f9ea6e05bfbb29f5fd9d055ee5deede2282b8cd4d3534"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "37a907c44b1577819b936bac26da863d1ce35242457f872af5aac27f21d00d93"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "4c4036a93e418612095bfb9600c499b4554757c4863211613ae875043c6c5bee"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "534b6d66fef8a28f51fb6134d48aefa8d9bc500042b6bed5c58a10eae8604c29"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "d9aecf9edf5785714779f9e6c06f94348c3093ceab8891158b4360af41226c7a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "ef735b21224799ed98ea0ffea3f49063e60f89c1059ce8955e4be9c312c9a8a4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "957db05f7270efeb8413ccd2d348f16578ab94cbc9528d18fe5d95d910d20ae0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "d1590142117d1c6ab90470fb28e5e4237f89dd9c5de816e533cd12e60c3b42f3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "789949bc0486d9e30ccedcb4734b88746cb2e715ab4a64cade72355a78cafdca"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "2cdcfbd81d6f37644c42b6a361ddde2d08349b0cf400d7c97e7fd61695d2cbe8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "b7ca40ee9e73035cde99174bb874522ae8e8a09c9a23d30ba13f1e13a0b226b2"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "ea087f05e15406b06a75abbe53b49a1bbbea5621997d772c5b731e6e2a509bca"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "db116ae8e4774154341e4ff6d74dbbf3127b2d884bf41a6f2c6f48e79fdfc07d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "81dc008ec28bda1ae4aaa1488dcaebc378d482b283b5bd8997d41a5ee9828921"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "f37f00225d2acb68ffa0cd36b572aa693aa8781a74d4c936b5e1fff959caccdd"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "a764de499ccff07779b883e2f4349affd09a34cd789b451aa710f777395557d8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "7c675822084b1ccf4a5d87093c4635831285cdc151f3dc85657031d14fc4eb0b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "f1d3ad19b352db2d2f0e4823ad9660ad049e92a369ccd368c30947284fed110a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "7a5facd98e62f2f637c023c4e4abc5cfe081b30bd68eddf59e6eb8e38d9c4099"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "9403bdd22d5cb9aab372b90e610685af31d1f14827fe2ae233e19334ec7a2883"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "f510835c8354652e3e2f3d5cbc6cc064e8fba7ecbb18de2460da543a482c76f3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "ede96a44daec1eb35172de88072e53321977b4dff692183a5717c5996a656c82"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "01d60b301fdc8f4333a28aec762815e4f214d5db07daa3b32f76cdfc45a9afea"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "ec622913745eaf108d8873a0c2b0a8747c5d34cae6d95ded9ff1cd58d9e182de"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "b4da0c50e9ca5a0486b5e0d80bcee47e9eaf79a943d048c467f113752ac5c4ad"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "f8b4efe84e585c5f7bd8e7cf206a60a26fdc179ca7ebfd605435d5df6c441a0a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "472d570004f941b998ef029a14b81bf796b0f31aecbaf7cf2cbbe8d1b00db0a9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "5ac212283d7643166787c522216545e5e66231ad12993981b74e1f48e0a9a776"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "17379cc28b18bccfcd59e494e6508dc365d5d024178884a27ee0e24a7b6d6bee"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "837319b6a59ca1c8497a422217276b01ce434a4e5718f1227b240a875fc809a4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder.json",
+  "size": 483,
+  "sha256": "9202bde911aec12877572dd82974ef0cfdff15fb880e541f3fc1060a40ca6a74"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_idle_0.png",
+  "size": 1850,
+  "sha256": "77f1b0115183755e0a0f2560665bf492c44fa9ec3025a81519563c2ee55b8b10"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_idle_1.png",
+  "size": 1843,
+  "sha256": "e3cc53342ed3298ad2f864495f3d381fd7f2d0b3192af7b3066a89778928d315"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_0.png",
+  "size": 1850,
+  "sha256": "77f1b0115183755e0a0f2560665bf492c44fa9ec3025a81519563c2ee55b8b10"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_1.png",
+  "size": 1877,
+  "sha256": "3d3c80a8ef3ddff44ccb88340b7354acdcded39abc98a5fef6df651a4cebfa9f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_2.png",
+  "size": 1850,
+  "sha256": "77f1b0115183755e0a0f2560665bf492c44fa9ec3025a81519563c2ee55b8b10"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_e_walk_3.png",
+  "size": 1854,
+  "sha256": "1945e79d7d75d72e498875d50b6adb2cf2ffb455b5b6e1e066051d824b01812f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_idle_0.png",
+  "size": 1790,
+  "sha256": "e73fe708de921cd27b638945aba42f07a3f28aa32ec831469eced21a1fd3255b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_idle_1.png",
+  "size": 1816,
+  "sha256": "6bf9872dc11c8865f23e25a83a19226a8533d52d6dd2a59ad853ae0beb86d1ca"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_0.png",
+  "size": 1790,
+  "sha256": "e73fe708de921cd27b638945aba42f07a3f28aa32ec831469eced21a1fd3255b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_1.png",
+  "size": 1820,
+  "sha256": "9ce368167dc2b7ff9941c50fce00e619f717deaf0fa0ca0786aadf97aa091ef5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_2.png",
+  "size": 1790,
+  "sha256": "e73fe708de921cd27b638945aba42f07a3f28aa32ec831469eced21a1fd3255b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_n_walk_3.png",
+  "size": 1789,
+  "sha256": "130f02f258e81767393a85a86de8864b488d7ebf3abe9271d28950baaafd6c27"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_idle_0.png",
+  "size": 1808,
+  "sha256": "634e4e385edac2c82a4f8b924658cbc7f5367c21206610897938740ceddd9506"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_idle_1.png",
+  "size": 1821,
+  "sha256": "3fda90991682a330e12d37e49af7ffd1a8d940452ec2335c6455f9e5b89c3aef"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_0.png",
+  "size": 1808,
+  "sha256": "634e4e385edac2c82a4f8b924658cbc7f5367c21206610897938740ceddd9506"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_1.png",
+  "size": 1863,
+  "sha256": "c474d6a5f96357b08d7798d2243d2c2afe0fb2c4fc7bf9269f816c8b5b3943d7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_2.png",
+  "size": 1808,
+  "sha256": "634e4e385edac2c82a4f8b924658cbc7f5367c21206610897938740ceddd9506"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_ne_walk_3.png",
+  "size": 1807,
+  "sha256": "6787feb4c18306549f7f9d411c9e895d7fb48e75ffb6e930ddc7e634c2ff6050"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_idle_0.png",
+  "size": 1844,
+  "sha256": "b68cf0b4a892e6e4bfa67fda24724ff85e08dd90d2e049d7d18a82782d71234c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_idle_1.png",
+  "size": 1810,
+  "sha256": "2c18495255ff4e86d50d5bf0db3e1e67a71223e616c965cd10f08d6dacafefc2"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_0.png",
+  "size": 1844,
+  "sha256": "b68cf0b4a892e6e4bfa67fda24724ff85e08dd90d2e049d7d18a82782d71234c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_1.png",
+  "size": 1883,
+  "sha256": "9ffcaf0607f9f5a6d2139790dd38cc41883b0f75ae1501b4816115da2fb1f95d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_2.png",
+  "size": 1844,
+  "sha256": "b68cf0b4a892e6e4bfa67fda24724ff85e08dd90d2e049d7d18a82782d71234c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_nw_walk_3.png",
+  "size": 1844,
+  "sha256": "eeb6b4131853c3e94e254498b231ec1fb27f60c85243cc8c419f06524e13e1b6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_idle_0.png",
+  "size": 2076,
+  "sha256": "4987567227d5313b3f888da920cb5097069142fb93a5429955de11e3297a5d26"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_idle_1.png",
+  "size": 2112,
+  "sha256": "3321a958844d8792dc2be6a53a76f8f92b8f5c00a1620a655b6697b38178171e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_0.png",
+  "size": 2076,
+  "sha256": "4987567227d5313b3f888da920cb5097069142fb93a5429955de11e3297a5d26"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_1.png",
+  "size": 2122,
+  "sha256": "dab7852ab1f6d6e93291f698f0004fd7a75a810f098229c74fa2d2e9b25f3147"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_2.png",
+  "size": 2076,
+  "sha256": "4987567227d5313b3f888da920cb5097069142fb93a5429955de11e3297a5d26"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_s_walk_3.png",
+  "size": 2093,
+  "sha256": "a30dc8875e6245a046099e5cb0dde403d74fc58eedc2248ea45e9493d3b3e8cf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_idle_0.png",
+  "size": 2057,
+  "sha256": "c57bc6a3966ecdaa2bd0279768fef35a10d40786c2d8f29d92d3e599afce6781"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_idle_1.png",
+  "size": 2102,
+  "sha256": "de43ab6ce9b84ee32ecc2c8bbe6855e17cc02bdbe512a4c08988af98cd600189"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_0.png",
+  "size": 2057,
+  "sha256": "c57bc6a3966ecdaa2bd0279768fef35a10d40786c2d8f29d92d3e599afce6781"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_1.png",
+  "size": 2121,
+  "sha256": "769cb4d0f5b36636cff625c7fab791fa46664abc3d499d9164699408982f9c92"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_2.png",
+  "size": 2057,
+  "sha256": "c57bc6a3966ecdaa2bd0279768fef35a10d40786c2d8f29d92d3e599afce6781"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_se_walk_3.png",
+  "size": 2077,
+  "sha256": "298cd9febd68cd0d6ab3d7eff188198f4f1a688a27052c5d42a6d73e381c62f6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sheet.png",
+  "size": 36031,
+  "sha256": "bbcb8ee56b9f114bb209ad9cbd05e773f195ee382a1e365c4236ed6f485c064b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_idle_0.png",
+  "size": 2122,
+  "sha256": "e6b5594f1ba1da5a2c1ab7c26951e9c005d97f4de3f6eb81dd8df2e5ba050c03"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_idle_1.png",
+  "size": 2090,
+  "sha256": "822a3be1c2eb2af62a0375b8bb196637fa04051ff86f510970b931c7fe4c55e3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_0.png",
+  "size": 2122,
+  "sha256": "e6b5594f1ba1da5a2c1ab7c26951e9c005d97f4de3f6eb81dd8df2e5ba050c03"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_1.png",
+  "size": 2168,
+  "sha256": "f36b40d4ca2ad545b13a40e8af0f4a1ee828f710b5d74b9cfdd98b6d89b35886"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_2.png",
+  "size": 2122,
+  "sha256": "e6b5594f1ba1da5a2c1ab7c26951e9c005d97f4de3f6eb81dd8df2e5ba050c03"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_sw_walk_3.png",
+  "size": 2107,
+  "sha256": "d3b164376c7b41d81f2049179894d366762c6f26dc5761b1eaf3a36550219bc3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_idle_0.png",
+  "size": 1899,
+  "sha256": "1bd8acf8e778ca580124f8844d6ec09a856fc182e1326d006513198a666a1064"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_idle_1.png",
+  "size": 1905,
+  "sha256": "d5a6b79b45efeff7eb5381ecf39764b965682d6458d38ca6cd4a56690a4753c7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_0.png",
+  "size": 1899,
+  "sha256": "1bd8acf8e778ca580124f8844d6ec09a856fc182e1326d006513198a666a1064"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_1.png",
+  "size": 1914,
+  "sha256": "693a1e34150e6d62ea43a3c825f1407b83a0d6d27aadf6a3d00d2fbd3312b1f6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_2.png",
+  "size": 1899,
+  "sha256": "1bd8acf8e778ca580124f8844d6ec09a856fc182e1326d006513198a666a1064"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/elyra_placeholder_w_walk_3.png",
+  "size": 1924,
+  "sha256": "8b76d3517b01e41bc577e8168f186ffca30321ece3e01d5cf2eb7989081dd438"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/make_elyra_placeholder.py.txt.meta",
+  "size": 158,
+  "sha256": "130af2736393bd0e03e1ba1a9735ba24847087ad769f361c7bf3a982b76a8cf6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Elyra/make_elyra_placeholder.py.txt",
+  "size": 13445,
+  "sha256": "7efac1a025b7667ae841d5f7435a0000dcd4bdd1c120591953c67631ec86dd68"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/cast_placeholder.json",
+  "size": 756,
+  "sha256": "1ac2368cbfe5f36c27ceb977685c6c98ed0128d2db7cbaf024aa2420f29f03b1"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/make_cast_placeholder.py.txt",
+  "size": 21117,
+  "sha256": "a900cfe842252c4cbed10d3c2d6573809329045443cf246e9ecd8e9d42ad5513"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_idle_0.png",
+  "size": 1583,
+  "sha256": "36f021d5fc7639e232f29d1b2f958a572655abc2cbcc398ffef504b79a418e01"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_idle_1.png",
+  "size": 1607,
+  "sha256": "e5b26a397a896dbc45a54a0372e408a933ac49931ade400545f64bc0fc484b1c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_0.png",
+  "size": 1583,
+  "sha256": "36f021d5fc7639e232f29d1b2f958a572655abc2cbcc398ffef504b79a418e01"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_1.png",
+  "size": 1627,
+  "sha256": "40956f28b6fe67f355f604b99f0db8d60e86c1f00093f3267dd9989f2d2e3555"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_2.png",
+  "size": 1582,
+  "sha256": "d9f478bbd31c8592fbae07a6c3eeeb68899bc07e9464a30a1eafe7ad008a4881"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_3.png",
+  "size": 1612,
+  "sha256": "7bdc5b1b175fabe9a6c0572eaa23219ffd8b2d6c59102f1ac738b85f11bddb09"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_idle_0.png",
+  "size": 1337,
+  "sha256": "18b76bc0a05326fb2c4c83500594214e5efa1b0d4708db929319004f8ebb00fe"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_idle_1.png",
+  "size": 1339,
+  "sha256": "d127bf9cb4eaf9ee6daa75287d70e09c496c7de3e8cbafc19690650ce58bc6ec"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_0.png",
+  "size": 1337,
+  "sha256": "18b76bc0a05326fb2c4c83500594214e5efa1b0d4708db929319004f8ebb00fe"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_1.png",
+  "size": 1346,
+  "sha256": "ed4210bde8679c25ea5db6977f68f05db2fa803cd87dfa99d24569453504aa48"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_2.png",
+  "size": 1335,
+  "sha256": "bfe0af9916d28f839bdf4b811341f437b8b8d79e651f1180d6bca64ebd82896d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_3.png",
+  "size": 1317,
+  "sha256": "13f0503ea82193e6d2b612fc214abd58ac4d9126d29944890edeb6d0ad255c41"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_idle_0.png",
+  "size": 1375,
+  "sha256": "3f842173000c6868d0b5994aa7a66faf4ce0199cb8b675ed7214ae663a3d3d5d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_idle_1.png",
+  "size": 1375,
+  "sha256": "df0e321cb169befa982d81287a9f67b147eabaef5414003c5fcc77d25121b89b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_0.png",
+  "size": 1375,
+  "sha256": "3f842173000c6868d0b5994aa7a66faf4ce0199cb8b675ed7214ae663a3d3d5d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_1.png",
+  "size": 1381,
+  "sha256": "6c30ef25ed538b5a96e36bf277b6b8008d7c36ec0327364b58e2bd41ee1d6d90"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_2.png",
+  "size": 1374,
+  "sha256": "2e7d53247759c5755e4a9ab81e4b7eb5490679ea9b1277be9719f1e03c86b861"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_3.png",
+  "size": 1348,
+  "sha256": "ab6f4b4353cd20079824892ad582c29d44ce7094821f9c9f27470cb06ffbb933"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_idle_0.png",
+  "size": 1309,
+  "sha256": "6a9dc13a9057e9f3c9b106cf5cd1014545ba2af4382e9b09f7801095faecb5bf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_idle_1.png",
+  "size": 1308,
+  "sha256": "df0d89b17bff29c0dfb0ad9a9943dd74bf3b371189957b7fe628b28ab2da67b0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_0.png",
+  "size": 1309,
+  "sha256": "6a9dc13a9057e9f3c9b106cf5cd1014545ba2af4382e9b09f7801095faecb5bf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_1.png",
+  "size": 1313,
+  "sha256": "60c123e1222690a9509da813bf4bdc8f375b3230ddd0dad7147d1d7193ff770f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_2.png",
+  "size": 1307,
+  "sha256": "f82f23b8a02330c4448c06a8b70cc5e1d080e23c1ad5a5b0ad52941d21093b85"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_3.png",
+  "size": 1286,
+  "sha256": "bb6e6217ba102be6d00e066fb280bccc6876e78ca5d77bc296394418d10a6f81"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_idle_0.png",
+  "size": 1769,
+  "sha256": "efaf844331f54b7be34253284704f1e03f39774b64bc9d366290e6c17ebf2f91"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_idle_1.png",
+  "size": 1771,
+  "sha256": "7fea6bed0d2749ed57d8c7aaf4e46a4f9f8dcbe5d9d7945bacbb349d8cf17b8e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_0.png",
+  "size": 1769,
+  "sha256": "efaf844331f54b7be34253284704f1e03f39774b64bc9d366290e6c17ebf2f91"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_1.png",
+  "size": 1732,
+  "sha256": "9f5139effd2ef65819006945c16d4e1413f59fac5e41e9aa020aff173b094601"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_2.png",
+  "size": 1766,
+  "sha256": "d4447d88828efe7cef4fdbf0dbdbac9a4e4c8d474408f3d04a93666ba20aa37f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_3.png",
+  "size": 1780,
+  "sha256": "2ecba682842fff6d8a0e9289dd5dde2a624cfee8f735b2bc0b1359b9aebcad67"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_idle_0.png",
+  "size": 1718,
+  "sha256": "3cb43b731a04512d9c5ac450fa10566125d244c15ddb584d1cc64769a747e53b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_idle_1.png",
+  "size": 1736,
+  "sha256": "ba0ca4334d206afc10efaef91b6abe23518ed035093ecebfe006fe7fc0a058f5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_0.png",
+  "size": 1718,
+  "sha256": "3cb43b731a04512d9c5ac450fa10566125d244c15ddb584d1cc64769a747e53b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_1.png",
+  "size": 1721,
+  "sha256": "028683ad43c84127535dbac096bf25de099eaa3c3a81798ad1967e1874c14827"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_2.png",
+  "size": 1716,
+  "sha256": "a765d259861e2eb0b51b35bce4c2e81c05ef7dc2e3b9cb41e60d8b7c6b45658e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_3.png",
+  "size": 1743,
+  "sha256": "df30d4b17730899ce6daae0188e899ff7c3c4dbabf5ba9db101e96d673f7e0ea"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sheet.png",
+  "size": 27051,
+  "sha256": "2671bb944e829cb1b1e9f515d7e9fbcc7b311cde9498cac8acd141aa647116bc"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_idle_0.png",
+  "size": 1817,
+  "sha256": "037b323d9690b9e05f15624f89c13ecbd73b06031bb835f314d06e20e4b04ee0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_idle_1.png",
+  "size": 1828,
+  "sha256": "d8c8c61a8322e0006bf138605d8f70cb6fc64683fda5ba2d1c20311ef913ea52"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_0.png",
+  "size": 1817,
+  "sha256": "037b323d9690b9e05f15624f89c13ecbd73b06031bb835f314d06e20e4b04ee0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_1.png",
+  "size": 1802,
+  "sha256": "775a90b713fd378b1ec0e4a9b997dba98190bc045b7c205f3819d2f433e22f71"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_2.png",
+  "size": 1816,
+  "sha256": "dfb3c705b67d8894dd7ddf9a719a0e243c3b6bba2508f3a1b94be9b2d78cba31"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_3.png",
+  "size": 1821,
+  "sha256": "d09f4dbbcd9c6bd4a141a7da56fbe29c16eeabe527295fbbbe760293f12835ce"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_idle_0.png",
+  "size": 1653,
+  "sha256": "9e243a97dec346a2fd9424818cecdbea1306217839b411dd44e796e202ca194d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_idle_1.png",
+  "size": 1671,
+  "sha256": "00999ecb9b9066266724f5efe48f7a9aac5041d2a2a83a68dd05009416c6345c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_0.png",
+  "size": 1653,
+  "sha256": "9e243a97dec346a2fd9424818cecdbea1306217839b411dd44e796e202ca194d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_1.png",
+  "size": 1670,
+  "sha256": "7275938d1ce8764883806a555e59ada4c19b447cdd272eb12941da49124b1730"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_2.png",
+  "size": 1651,
+  "sha256": "5a6bf23446abc762d9a05093c9b54dc6d490cc3bc59c48e1c9f3048b9c33607a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_3.png",
+  "size": 1660,
+  "sha256": "f04a08f1e685fb5694018f7c022b0e383657da4cfec9021bc71a057983d7a084"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_idle_0.png",
+  "size": 1482,
+  "sha256": "f4bae2889ae3a4cff4888c0649f507c1766d8c22ac2086e7eaf07106bece1713"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_idle_1.png",
+  "size": 1462,
+  "sha256": "fdcf0f719bfec8784260377fd65595eb47b7f30af07926bd4f286702a10d8777"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_0.png",
+  "size": 1482,
+  "sha256": "f4bae2889ae3a4cff4888c0649f507c1766d8c22ac2086e7eaf07106bece1713"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_1.png",
+  "size": 1519,
+  "sha256": "57a62bc4c3bcb8b88f712ee93e5c5f824bc5e725d3af05feec63a4ac64bc1d2a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_2.png",
+  "size": 1480,
+  "sha256": "08385e7e0484e7dd301929b3b00edafd953155c91dd04273fa163d03593e88bf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_3.png",
+  "size": 1448,
+  "sha256": "288ca28e35638e9f0e049f1c6cee63f5015d80ae5fe668cb94e4587235ce58fc"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_idle_0.png",
+  "size": 1265,
+  "sha256": "5ef5211c834885f23eb06d259c3b536bf875672e37ae4a6d1692678c9750a207"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_idle_1.png",
+  "size": 1262,
+  "sha256": "78194a2ed757594dcf72fb4fb6c3306dbfbe21146a8dac5225126e6609ac12b9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_0.png",
+  "size": 1265,
+  "sha256": "5ef5211c834885f23eb06d259c3b536bf875672e37ae4a6d1692678c9750a207"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_1.png",
+  "size": 1240,
+  "sha256": "26533cc344dccc587b61423a8f57f91e058d6af59dbc7f508976595649e7d7bf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_2.png",
+  "size": 1263,
+  "sha256": "133be197c202615e1b5f42ed0bd2e5f876ab3c47e2d5a1fca6e4922986290e10"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_3.png",
+  "size": 1221,
+  "sha256": "be38e75a7f6a370386b8e82e447f83e9e88e60aaa8d4094f66521db566c23dc2"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_idle_0.png",
+  "size": 1280,
+  "sha256": "41b169f7511009b2f7abfbc6d84d6c20fba1e9a6bcace8e8d526b67ad3afb1e3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_idle_1.png",
+  "size": 1251,
+  "sha256": "73bf841c09139691de1c57dba0fc5fd4e04924db231a12fe0e9b95cee3844289"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_0.png",
+  "size": 1280,
+  "sha256": "41b169f7511009b2f7abfbc6d84d6c20fba1e9a6bcace8e8d526b67ad3afb1e3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_1.png",
+  "size": 1269,
+  "sha256": "d0394b0e17612eb61d0311e6d284a83eacbc1596ea03439b4c57d43fdbab02ca"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_2.png",
+  "size": 1278,
+  "sha256": "66c9598eed2497801f122b5ff5bc86dd62292b4668214c7102387237db09a509"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_3.png",
+  "size": 1235,
+  "sha256": "c0770f9a7080b750dd0b6cb0894b6ae6678714836daab593026f0c0c5f18bfd7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_idle_0.png",
+  "size": 1277,
+  "sha256": "e7e943f0da040d0d5b76df14b31da2ffa35540c9ce8a2d82c54e81facf806d2b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_idle_1.png",
+  "size": 1255,
+  "sha256": "91b640e4a8586135a4f1fbba44db25cfef039f81acc84e221aa4778183041593"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_0.png",
+  "size": 1277,
+  "sha256": "e7e943f0da040d0d5b76df14b31da2ffa35540c9ce8a2d82c54e81facf806d2b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_1.png",
+  "size": 1293,
+  "sha256": "b2ba228a1cd8c04326272835ad4872372b9af37a2bd6cfb757c48b58dfcdbe04"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_2.png",
+  "size": 1275,
+  "sha256": "6a1e63ecbb1bb9bf28586ebfe797be81338699220c8528809ae2194c063cb93d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_3.png",
+  "size": 1227,
+  "sha256": "f484a1f1f9cef0f3194f2888a87fd570d72ff3384ccabdc07a5a95b0c16e5a1c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_idle_0.png",
+  "size": 1559,
+  "sha256": "1fb8009caadddad5ed3b4489a89b5ffce8712dc8bf8fa3ad83dc9bc8fcc570d9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_idle_1.png",
+  "size": 1575,
+  "sha256": "ed9a2f9569eb3af3a2990d5f0fcf074783a46d3a76930d712f81efbc11fb6064"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_0.png",
+  "size": 1559,
+  "sha256": "1fb8009caadddad5ed3b4489a89b5ffce8712dc8bf8fa3ad83dc9bc8fcc570d9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_1.png",
+  "size": 1544,
+  "sha256": "6a5e9ef0ae408658948c128f6ce9e9424ca8d22a79bf88475fa4ae0e8a10b6f4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_2.png",
+  "size": 1557,
+  "sha256": "194d95ec3dc62ebd075c7fe0d2ac15fe15596e6cc375ffbb665228cfdf653cc6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_3.png",
+  "size": 1535,
+  "sha256": "230960dde1f9da596850e79b57b19ebfe5c7d224431853de217e08bc3ba814cc"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_idle_0.png",
+  "size": 1643,
+  "sha256": "1b3b402d0af5edb1da8ab285e7097a87c87b20d2a391d317a572cec947acba36"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_idle_1.png",
+  "size": 1614,
+  "sha256": "f2ccb9fed02b11f0fad3bba94c4761616803f1e347ea778edf7eda958c7ad758"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_0.png",
+  "size": 1643,
+  "sha256": "1b3b402d0af5edb1da8ab285e7097a87c87b20d2a391d317a572cec947acba36"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_1.png",
+  "size": 1657,
+  "sha256": "9ef39056af3a4bed157328aeaf14790d887d0039eec9e58ef63b8c520a411f00"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_2.png",
+  "size": 1641,
+  "sha256": "c42994a94e2340db42669b6079b2d8c78a3db78c6148714bb320ca160cbf9d25"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_3.png",
+  "size": 1589,
+  "sha256": "7ab98cf7b9a19b4c0d096e3ad2a8a0eab5aa0539c8d70da7eff20f0c657b4c21"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sheet.png",
+  "size": 28009,
+  "sha256": "5c69809f61e5cbb63be773fb83dee80177d99adf24479b82688d965f6305b1b2"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_idle_0.png",
+  "size": 1605,
+  "sha256": "18c81797cf2385dfd8ca5542637f24ec9f0dcd7607d514bc6d7e23738e2a4d40"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_idle_1.png",
+  "size": 1622,
+  "sha256": "1a2240b4335c1de14f10558cef31ec1f8cb81c839914fa0007e5801d126742ed"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_0.png",
+  "size": 1605,
+  "sha256": "18c81797cf2385dfd8ca5542637f24ec9f0dcd7607d514bc6d7e23738e2a4d40"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_1.png",
+  "size": 1612,
+  "sha256": "c9a36dbd9b41dd378cc8e073224b15f19c8ca67d8fcf65d9972e110b300e1bfa"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_2.png",
+  "size": 1603,
+  "sha256": "64defc6b0ff698ea729a5bbf867e32154c31dbe0ec686c3a80845ea52f7bb2c7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_3.png",
+  "size": 1599,
+  "sha256": "92c6b587299df15f27ba07fc9d4340c2a9c507e9adcc14cc63a9ffa2d7ba9f26"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_idle_0.png",
+  "size": 1446,
+  "sha256": "33f9ea13df635854e9e67e12ac9e77d46bbd3fa06ce0e635ed2efeea727c6208"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_idle_1.png",
+  "size": 1446,
+  "sha256": "40c56bb4dfb8001fcb5aa730bf7b06f301481ea965b9b530503e92bdcbd4d84c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_0.png",
+  "size": 1446,
+  "sha256": "33f9ea13df635854e9e67e12ac9e77d46bbd3fa06ce0e635ed2efeea727c6208"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_1.png",
+  "size": 1455,
+  "sha256": "44c7af38c96d601316822166a855fadb97291eee87117b81311fb5c130ced9a4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_2.png",
+  "size": 1444,
+  "sha256": "664b0c3316e72383213ac85f6b4da5eeac2002b8447232a0cd9c5365c1ad5c41"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_3.png",
+  "size": 1439,
+  "sha256": "8db27090afada895e0e5ecd9ff6ed409013098817d43da79e483aff684c3d0ba"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/cast_placeholder.json.meta",
+  "size": 158,
+  "sha256": "c266f72a0367d071b3e784aa2341caf4e000ca50dc812a955d1c2d98c98bee9e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/make_cast_placeholder.py.txt.meta",
+  "size": 158,
+  "sha256": "39d4954a112a78a0ab2afbc75587b386e8cbb715995c90250a02d8a0d74b7016"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "7c552310c5a3afe431c178a38c5f44b1808d1115ffd792dcca27d3140d9b1a62"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "902ecf70d0a59327e4d6d1d87d73ab73b352690cc6c8c162adc8bf836fb66324"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "82ca7737e0f0c0d3347e467fc6e66a5fb8a4aba8ebe0527d41042c2fe148b89b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "4461ede3214b28694d30fb6e6b9018e7a4abf5eb2f574d53fe142b476ca78c40"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "9647f9a0ef57e7e0a395fd7d402a2b987fb39dd3fffd6b3acb040bf9085b4805"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_e_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "67ee9122590a7f4f95c130948bb6dd75ae2577e740621fa60d2048eece96e3af"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "ade2783e04eb2e5fe1ab756e61e84fcc0e2b760af9ae39376bc2729b3affe797"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "695234981609a38fa39e80d2b3315ee845e2f2670a1732f8a45a32289ae4eb10"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "9172bbdf10badd33c766ba553998c70aa907fb5b646d64f6fa265d6b34f9c2d1"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "5b664fbfdaf5e55f70e13883e66ed505259e46c5e62938aa0723bcc8c8b76b84"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "b2bc64439867b449992e0ed33ac4c76cdaa95c4cb6f43eaace7ae7ddae04e974"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_n_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "2440534aa691026fa4cd43ebcddf65c36393871c0c7f88caff6c8dad46284e7e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "44e64b8715553ef3b115befaacf07c6d37b7449849eb962bd84405746ff70a83"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "fb826578bce0e9d6e225009d2679777d6a2141128f6fe6ee6e9fc0953f80bb79"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "eb16ae149b6e8c7b1eb71b02d0b8997c91fccf2c205ff1d82526bca8cc0890d0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "322a3d04896b1f9b3c21edfeccf826c14101d5e2f9ee2e798ca24bb6972815a1"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "b6c55c823f51cb1a96a45ad7634b33c5aa85b6b500d92ea097a657d23c77380c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_ne_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "9ec64fbd291c09a31b78b9cdbc63db2de90ba04ac34a8be4110e0319a05fa9d7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "c814c01f6b3c8332c347f49f2a5ea54dc025b305c6f8679dc8d5f99ed00c464a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "42d8d9a21b5623485bb98c520a4463e73324fa3a7a297237ba11477b71763bf5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "592677dbf08191e6fdf55c0e1fffa31b924db4f4806673511f57a2f449a5cc4c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "977a70502cc6a020b673dbf97e72922f68ad3a7dc137391c281c715a3f897c77"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "0b739d85403cc0b4a7b7c1a7a6f14f2d2ef39aa80ae3cbbb738f2293979468d1"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_nw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "79110e68d0b1b2f07eb0467e5eb85730512a4fc579b1909ec6817668bdbbd4aa"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "a370ad86588a2a3cdedeec64a0e8827364c44aee4c7d98fdabd57ea14291b222"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "ec81a91a2c912f98071e5703bb2c71cfce4ef893181be7b357e8530f557b4cc5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "361fe38b4b197b99dda3bf3d92ef98de089b7e89412bc7544e49c1bad21ac34c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "f1674efdf627f85953177d53c8bf7d5137d8bd24c4907ffd9fa7695b0b26ff9c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "a5a7220a703b4f1d88b38fb636d1ec44b513fd5af7920e0617a01d4c292b5b3d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_s_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "03fa3be01aa7f974e179e0ef829dbe7c61d29beaaa227d2dd2ed4c10a5eeed31"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "1d5d45d789eccacc56745c2d6fe42f06ff874de81ec002ca149b96a12b1ae50e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "dc47a8bc2226ffdba1db6a9f9a5315ce2ff626f6b4bc1b7c034e2c55e8bea5a8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "1b09ad6d6ef989cdcbf9c3121edf6ba20c8c34ff68ccb74d433e385db07546d9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "42bf048a2792a2b6fdc4d0f88920c76ce43477c72bbe27ea10dd8053f9dcd58a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "c6f4b37e9deea283b5bc0e02fbdfc187330ac6b42b346aa43e2baf73e8451f66"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_se_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "7902b8e470442d11c749357573617fc564b55408ca9a86a53bcd35b56880955d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "5e9c31902d9a9a4703cc71e04531b1cf7984a155258b2169fecff266bf9fc736"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "fb91125109d9e26d3dff0277a43c8dd82ad4b0cc4e5f1ba6c42f986db7b01238"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "6d09deb80f01247f36967ba4d6e1065a850a4e6c60a7dcda9b232767f29c3607"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "04022dba22c4ca5efb5badbfe1546a0d3fd490a03c624760ce93d079dbfd9482"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "17ed2e6a0fb94cccfd0c6674e4f1d06867c3f5caebe7dc5214f9b08127790be8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "1167f57fbb704e1b98e5a65a833c89d6e7347d0cba27d478e672693051a98242"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_sw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "ff2ffcbc2939698261f0c7894d67299a77962a757efca78d535708e9aefb0a4e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "24111e807812664388eed83b1badc9220005ac8a74a5a518d57163f6b024b713"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "6b9a55fb6edfd5ab968ea6ad828208a1bd22a85d72a0e765e25802219a8cf1a8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "2a2a11458efbe7a2633ce7982cf7e17405966d61072069fdecdff2092d02885a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "facbfbef578a2da32330aa962e65492b17ccd6424b4f76526d9a35c0a11428e2"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "5451112596458810f35a1295571ac05e6c75acaa3e25705f3465f744fb807003"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/maren_placeholder_w_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "de612551bcbfe583c2d00ef2084c0510bda6cd882a8458412d124ee7bae07392"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "3f064b8e38916a8fe42c767d999a48d87b3c9a5de9a0af28f69b92c1380bab6c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "1872e8cf6e6fe85cf4c59b0f81b544503a1cedc47726e7f1e9a2bfb27a894e7a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "5cba1fe9cadd3eca554ea929c755fdc4c258d4c8b28a6ee332ed811f7c655152"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "1d31328827ea9480e4d0271106b9ba7178b87b2b5b7f2a5c1fb7837506eded3b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "4c0edf2be67d4c5b41b39e03a82b811019505aaf8db38a3237a3ea6562ed8f5f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_e_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "6c45469b225ed3d853bb8fbfbd90f7ca4cc6a8b6904148dd6ed6780fe75b24a7"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "f5dc739a2ea0e4fb1307ca19c3eb19933ca2d6ab15f5ff01bbe2393a097b9ff4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "83a6be1b4761d736bac588d899be0b85cc5e4c602f8aef429f4838f653be83f6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "93b70ec12b5de000c17ae4d26e0e99f3b46d66458201300e027277fb3dd2d051"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "aa620ee6bf4460f5d945b129169679b40a66fed329438204a6f798fc217ebfb4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "f2e42112a588c4da88a37678c6f39965e130641861294f67f84e341990e6921f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_n_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "6a0c890a6246473c9e62ed754a60569ac85b798829db50b5eb88aab00bce19b6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "5b23c24874a60cca9cad222d93c2baa26858944cc5d424097560204931ffe6e4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "aea754d23bb246130ed1cd90b015234cca8d7e38318fff0366db5db265057738"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "bb545edd8de3d9a3c1f60aac9e6927d64cf33309741ea6ae8672661786fbdf9e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "485e00663bc86d01017811f447d736bf7de06a123f021b50c17d70ee8cdec766"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "87c1c88810251056152967445e774f7e0b36ff877d483f705b5636369b25a6a8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_ne_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "3e464903d4aa3aea8a657b23feb6d6d6569007a29e834ef6e50b4174c8724033"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "537a9d29e6c14a2eb08a27b567f9e31b7a806cd02ecbe6aac38bb1a037df1f6b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "4c57fbe82e6509db1aec7e17013ff09220c8f8d4c745b0baa1c7e7c964e2de80"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "3c6b0bc219f886087c79eaea5ec74937dfbaab8af60deac992b295060b86f694"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "ad8802cad521ae93b97bd839f90f3279287b2577d5e6338873ac0ecc92319298"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "e8417f08fc704e11dc84ac47011e6213b84deed8dcc8893a75472d1d8c7909be"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_nw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "95b3be80c24fea2d192c8edffd60652229a00e4cf03367f23ec128c24e4e5a66"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "8b4d3cd44866d35ac69481d23b626fa0fc0d2113049be0ad392d82555dd71bab"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "32d570bad414a1b1f05903d6b3502fc8466c9a44d1935f40ff5453194bd35d80"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "f03f58adbe54838e321547b78b6f55bedd299cf46ee0b71fb1e47614565bfeaa"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "9dc62f86f66f77da5759dea49e93ad427eeaf87f761c5b67de0a74865c4438bf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "c87ba3adfa37fc0a3197ef7253bed364503a307b4784261d3891b7c5f675c1d5"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_s_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "4a6c63aa240530e01e8f57d23fb014e2abcfcf6ac3c728b96e71dc197453400d"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "09420a87036ab27f2ee64298a7c988e9c78297cfeb34be24cc4759bba4715d4c"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "baafa11075fae227a92fedda01a12196e9d380ff434c4f3ccd9ad8ab45b8a7dc"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "47e1eaa4b6bea810511a7811830787ff5c2f7667a1c8f6f651f5740f0e73f495"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "f9806898498fdae2db385cf8f1d2c21cb8d7c1cdaadf93838d76255e4982db13"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "8267e52e8da9d9e10a8839eb6e5c1109023b081e50e64aa45df02d01fd8db941"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_se_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "387a26dc506672143d084612cfe8660b029d6ad71eb6534d28f6f9ad49bad7e9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "e01fd97d46923b9fca05bfd8e90fc0a22576e068a1a04c981c849e6d7c3e5b09"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "a47b75c2cefe3a056a04bd8de169f56ba51d9b8b6eb2d6d3780258cb9d027ab8"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "9e492023c4deac689d6a67b6730ea239a50f05ecb8ca1b0fc918e47ce532c8b6"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "148b44c8359450ff145ad3393c950b2bb464a867639c2e5e317a249a877b441f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "b0abd69fcb800ced15e95efb49624e1a8191eed68a999a46daf019064ac2e890"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "09910642a5b57597fd741c1f72d4e0c1591d4b4d787a56eb24a94c37796d5935"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_sw_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "64b3f182a414066071f0e27c75660ea84ea1b97aecacc3e5df35c9fc5513ed95"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_idle_0.png.meta",
+  "size": 3009,
+  "sha256": "785e1e1c193a56592e8ef7bc2d1aca8274830999dee012bd6b24f3ff1a872c58"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_idle_1.png.meta",
+  "size": 3009,
+  "sha256": "458a596275e7563b29d533b5ada91648b121aa2d21fd24f94cb4e82e8e3426ae"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_0.png.meta",
+  "size": 3009,
+  "sha256": "19335b550e3b83f0a9716e3d768e8673594b0ac938c3e7aa4a18a739bf4c8c2f"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_1.png.meta",
+  "size": 3009,
+  "sha256": "cb3b15adeeee9460b21bfd27ff8e65ae4baa873ba3c8cd9ed2867da16c839833"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_2.png.meta",
+  "size": 3009,
+  "sha256": "b9fe2d144aa2e61eb7ff6669445b0d177693bb4735f1cea31b3dc7b92b5deb84"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Cast/nia_placeholder_w_walk_3.png.meta",
+  "size": 3009,
+  "sha256": "9d28c401fb15f24109967d89af54b40527c2cb137ce14e6bd1f27066adbc483a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/boss_placeholder_sheet.png",
+  "size": 14701,
+  "sha256": "c00ab097c987bccd2b029802529e263790f8976c8c5e86094bb5513acf67b25b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/enemy_placeholder_sheet.png",
+  "size": 53110,
+  "sha256": "effdfd1dd96348450b4efd00361c54d916129b4db8a57963b4970b338110aead"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/generate_enemy_boss_placeholders.py",
+  "size": 27310,
+  "sha256": "f152367a57e658a24904c793b1b020c572b61afa9500ec6cec0fa93c6259b9a0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/placeholder_enemies_metadata.json",
+  "size": 1009,
+  "sha256": "900e7b4ee6dccda64f6230c2b40ce11d5f12ccfa137bcf22af79c54bff57406b"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/boss_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "9d96f22bb4397f791ed5b995e18c8fb50cdf235116de20b0d715ec49359a1bdf"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/enemy_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "1292a273bd08082b5acf09695892329b013c68702886f780afc28513b71c2875"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/generate_enemy_boss_placeholders.py.meta",
+  "size": 155,
+  "sha256": "cb8ec8d85818458a24cb530623a670b7ebad26bd100cdcf937b2783f0ca86190"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Enemies/placeholder_enemies_metadata.json.meta",
+  "size": 158,
+  "sha256": "7b1d90d21827483182fee109cb31163394545cbe2e687f5b0b50fee9198d86a0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/env_placeholder_manifest.json",
+  "size": 11166,
+  "sha256": "0bce6acab9e9d6d945d1072b87963e2132f78c2a4e13a98a9563eda9f3818c30"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/env_placeholder_manifest.json.meta",
+  "size": 158,
+  "sha256": "14e9e7ccaa083d1709b38b0be0163c40e4c1414f2e83f0f3fc7202a60a92b009"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/environment_placeholder.json",
+  "size": 8013,
+  "sha256": "2cbdcd51bed3fba23ca791d78677eba82dbc1cee607ed4965d584f2d0b1c7016"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/generate_placeholder_environment.py",
+  "size": 20206,
+  "sha256": "2ff2b47b7b23dd346274a940b08f31372476e2c64848a836416a48cbbe699109"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/make_env_placeholder.py.txt",
+  "size": 29518,
+  "sha256": "ac840bcf303f7456c29138dbca9d08a32227a7f86f3b47140c5b9092c9b1f387"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/make_env_placeholder.py.txt.meta",
+  "size": 158,
+  "sha256": "00a0211a4253ad245571340e6e7e8b9233f09afa802caad06b132c4f403ab7ca"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/validate_env_placeholder.py.txt",
+  "size": 4227,
+  "sha256": "5b8fdf759641fe531f3bf06d857fe84aa9d1eab521d89d41f2ea39bf84fc3436"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/validate_env_placeholder.py.txt.meta",
+  "size": 158,
+  "sha256": "e4c14b72537ffd3739886948af99b51a7ebe1ffadd6830cc786ecbb2823983e0"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/environment_placeholder.json.meta",
+  "size": 158,
+  "sha256": "91269791da96f4ac5bc58d71a4e073115adfcfb74f7c222a5e2a2d92cd9fefc3"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/generate_placeholder_environment.py.meta",
+  "size": 155,
+  "sha256": "b43f55561ee1a3235b0afb9b2b7dbc7310e35adb8a9be032ee5a0d6b6a63ae6a"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/generate_west_placeholder.py",
+  "size": 28784,
+  "sha256": "ed6ed9a9a0bf2fa49d7ee3fe5f657e14346f5bbbdf9bd815fc4a4215e0be48e9"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/generate_west_placeholder.py.meta",
+  "size": 155,
+  "sha256": "2d202afd66289f505353f824c461efe0263c1298358ec29dd0ead69c90813d5e"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/west_placeholder.json",
+  "size": 8221,
+  "sha256": "2559e5a5ec3d4ad398ca493b71964b3d8326a03421cc38cd0fce7f0f34338112"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Presentation/Placeholder/Environment/west_placeholder.json.meta",
+  "size": 155,
+  "sha256": "b1cee613e4f0c7f3e2e0219d329f7832081bd6113815a5f559a5413b964b5398"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Scenes/GreyboxGate1A.unity",
+  "size": 6578,
+  "sha256": "fba1984e5867aca2fdfa2ae62bc085dd9520357095a25abc773bb51825b7c7c4"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Scenes/GreyboxGate1A.unity.meta",
+  "size": 155,
+  "sha256": "0679375dbf8769e097ec4f5d1d1cf7f7c4a90299e847d738a470892edc01b400"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Tests/EditMode/GreyboxMathTests.cs",
+  "size": 4848,
+  "sha256": "abca0bea1e9f32d3d375fa23c68296c796ab028c24330e34381aadf3a0846066"
+ },
+ {
+  "path": "eclipsia-upload/game/Assets/Tests/EditMode/GreyboxMathTests.cs.meta",
+  "size": 243,
+  "sha256": "75679c0eb3c41ea5f0dc41e95765e2d52b5eb387b87865ef68f49d94719bd077"
+ },
+ {
+  "path": "eclipsia-upload/game/Docs/greybox-gate1a-preview-replica.png",
+  "size": 48453,
+  "sha256": "caf581bba3c0d7b943597dfb98fb9411b6cb5307b963c3fe34245bc7abfcedc8"
+ },
+ {
+  "path": "eclipsia-upload/game/Docs/greybox-gate1a-screenshot.png",
+  "size": 341355,
+  "sha256": "651cefd3f3a2e08431b5443d79540e93bb70d75106df0633cc7b617a2aa29e80"
+ },
+ {
+  "path": "eclipsia-upload/game/Docs/GREYBOX-GATE1A.md",
+  "size": 4154,
+  "sha256": "a0b17059ad8549796024058b92fce2f2a1ae62e9b73efff7dcea826be9612cec"
+ },
+ {
+  "path": "eclipsia-upload/game/Tools/greybox.json",
+  "size": 19606,
+  "sha256": "12e7134a16b8da66283db3e73f6f759582bb07c16b4efd852d7217761ddb5967"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/elyra-placeholder-sheet.png",
+  "size": 54920,
+  "sha256": "c8b5adedbd92efcb3a17070f8c8e35f875adcfdab65297a231ddf5864be1d535"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_idle_0.png",
+  "size": 1572,
+  "sha256": "5683e75effb8b3a3d6d55583b09b254f1de67d89bb5a9217dd62f6fa0c6a966b"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_idle_1.png",
+  "size": 1570,
+  "sha256": "67b25b5b6d5e8dd7b49d6f012cacdbbcf77366d9cea5431e56eaf0991f32e0ac"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_walk_0.png",
+  "size": 1572,
+  "sha256": "5683e75effb8b3a3d6d55583b09b254f1de67d89bb5a9217dd62f6fa0c6a966b"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_walk_1.png",
+  "size": 1583,
+  "sha256": "1ec9e243da4f8c17456d9812e48378f7c2bd10587d3ccf1a516af863b6280c13"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_walk_2.png",
+  "size": 1572,
+  "sha256": "5683e75effb8b3a3d6d55583b09b254f1de67d89bb5a9217dd62f6fa0c6a966b"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_e_walk_3.png",
+  "size": 1569,
+  "sha256": "bb2cc16759e4014434c5aa6fd579119c6bf7bf6f141e28a37d5eec6575fe5bfe"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_idle_0.png",
+  "size": 1285,
+  "sha256": "dfcf56c5586cfebd87fb8b7c2051fcfd0307eee42bd30d18296ab946c772de53"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_idle_1.png",
+  "size": 1268,
+  "sha256": "10b8dbafb9cab36d1adc1fe77f0fe111015e9c24f86e0ff38f8fcd1a46be660e"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_walk_0.png",
+  "size": 1285,
+  "sha256": "dfcf56c5586cfebd87fb8b7c2051fcfd0307eee42bd30d18296ab946c772de53"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_walk_1.png",
+  "size": 1280,
+  "sha256": "7758cae55c50131430d463a594bf6959ef1eff6d8f6c97b57adff3f77dfd25b8"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_walk_2.png",
+  "size": 1285,
+  "sha256": "dfcf56c5586cfebd87fb8b7c2051fcfd0307eee42bd30d18296ab946c772de53"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_n_walk_3.png",
+  "size": 1274,
+  "sha256": "d6a51c88c33ff8b580975df6a0dd68367c2a750b3302b723f6ca9c8836afd4b0"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_idle_0.png",
+  "size": 1316,
+  "sha256": "76a71d88cfe96f97e584e2d695de19aa6e04ef7ce2e87b404793869ee3a7034c"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_idle_1.png",
+  "size": 1304,
+  "sha256": "de16b4143f07f19c413fab2f8eac21b8265cbf4e164cc1db3a2f1ee8034fc191"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_walk_0.png",
+  "size": 1316,
+  "sha256": "76a71d88cfe96f97e584e2d695de19aa6e04ef7ce2e87b404793869ee3a7034c"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_walk_1.png",
+  "size": 1319,
+  "sha256": "793124bcbc8c994dc7d095ba7a616e28398813a425f42735f65d538b25dc786d"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_walk_2.png",
+  "size": 1316,
+  "sha256": "76a71d88cfe96f97e584e2d695de19aa6e04ef7ce2e87b404793869ee3a7034c"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_ne_walk_3.png",
+  "size": 1307,
+  "sha256": "82d9452918b016b1a41e7b5bf3e6cf1b647c072a5b1fe440321a951003ce4ba5"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_idle_0.png",
+  "size": 1301,
+  "sha256": "0a9a47c46fe30531eaefd7ceb78992e9ab741393f94cb477afbdbae55d314423"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_idle_1.png",
+  "size": 1285,
+  "sha256": "eb39cb77c10f5417ba4cc0d6991730221fff3698a24924b4b67a0fce0a4c1ada"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_walk_0.png",
+  "size": 1301,
+  "sha256": "0a9a47c46fe30531eaefd7ceb78992e9ab741393f94cb477afbdbae55d314423"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_walk_1.png",
+  "size": 1291,
+  "sha256": "98ab8597f46bf78653981f25de0f1c75b07c8586f3a43d4340360feb8d1c368b"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_walk_2.png",
+  "size": 1301,
+  "sha256": "0a9a47c46fe30531eaefd7ceb78992e9ab741393f94cb477afbdbae55d314423"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_nw_walk_3.png",
+  "size": 1278,
+  "sha256": "e841bc89ee70f2585dd91e9cc624b86ba3e400176430ee77d2d2b28751728f81"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_idle_0.png",
+  "size": 1544,
+  "sha256": "c713dcc2e04c96d4afd5e30d93585ecad7e9e6e247b2a59fd8f6ffb0ed4ff694"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_idle_1.png",
+  "size": 1541,
+  "sha256": "a51c3d26ee48eda982b55e116ec667589383da02baea83a4edd3aab993b82e20"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_walk_0.png",
+  "size": 1544,
+  "sha256": "c713dcc2e04c96d4afd5e30d93585ecad7e9e6e247b2a59fd8f6ffb0ed4ff694"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_walk_1.png",
+  "size": 1560,
+  "sha256": "62dff1caff2a0574ad4a2d213a0125c730554cfc881bba5edf3dce9116182ce5"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_walk_2.png",
+  "size": 1544,
+  "sha256": "c713dcc2e04c96d4afd5e30d93585ecad7e9e6e247b2a59fd8f6ffb0ed4ff694"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_s_walk_3.png",
+  "size": 1550,
+  "sha256": "5e206d58f52c2ebfae38e8d9f64a772c86524792cf387696b0952b7592126af6"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_idle_0.png",
+  "size": 1576,
+  "sha256": "d5ea47edba3dfb900234991947cd8bab6d890e3aa602d09945c58a07e96b672f"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_idle_1.png",
+  "size": 1574,
+  "sha256": "f1b40bb9c4a02f141a9de9f0b422006473b18ae8121c9dda9bda608fa60013f9"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_walk_0.png",
+  "size": 1576,
+  "sha256": "d5ea47edba3dfb900234991947cd8bab6d890e3aa602d09945c58a07e96b672f"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_walk_1.png",
+  "size": 1587,
+  "sha256": "522301056d71a02d8f5020a49ca1f9a7699ac9d2a42ddff9ce6bb8555676b908"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_walk_2.png",
+  "size": 1576,
+  "sha256": "d5ea47edba3dfb900234991947cd8bab6d890e3aa602d09945c58a07e96b672f"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_se_walk_3.png",
+  "size": 1573,
+  "sha256": "4a50ef92d426a758c99e5ceb9fb4d45000911c53daf235f75e949c10ff66ad25"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sheet.png",
+  "size": 27606,
+  "sha256": "7ca5970481981783a48188435fa86864ee3970e67dada858cd09967596d2e7b8"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_idle_0.png",
+  "size": 1564,
+  "sha256": "4b57816a07072597ebccda4980f2147d4b6a80f92471a0e6972fe70e079b9a00"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_idle_1.png",
+  "size": 1563,
+  "sha256": "3edb3f1b4d5d402d5b36f1396c15f328837b0242e34f20826837adde27a7efe5"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_walk_0.png",
+  "size": 1564,
+  "sha256": "4b57816a07072597ebccda4980f2147d4b6a80f92471a0e6972fe70e079b9a00"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_walk_1.png",
+  "size": 1575,
+  "sha256": "269b88ea8194b50bf8b81d454806fc4f89bedf391ca69155e4d236b8495085c2"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_walk_2.png",
+  "size": 1564,
+  "sha256": "4b57816a07072597ebccda4980f2147d4b6a80f92471a0e6972fe70e079b9a00"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_sw_walk_3.png",
+  "size": 1563,
+  "sha256": "913b3d9b9a0075b6590b7527aada7a86dd23cdc43e712236f73438ece6e71b5d"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_idle_0.png",
+  "size": 1560,
+  "sha256": "360fa8caa1166c4b2e02e572e14a5508b430f4ac1ac528e3e04aefecc968f74e"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_idle_1.png",
+  "size": 1559,
+  "sha256": "0c00fafb42ae9642df38a1e6b0b717dfe43bb70ce863b15c08b207450e11a6f9"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_walk_0.png",
+  "size": 1560,
+  "sha256": "360fa8caa1166c4b2e02e572e14a5508b430f4ac1ac528e3e04aefecc968f74e"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_walk_1.png",
+  "size": 1572,
+  "sha256": "a1a1aedf64a9ebb8b908efef85a0233c2d82085eb095d53219668fe0208de4c5"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_walk_2.png",
+  "size": 1560,
+  "sha256": "360fa8caa1166c4b2e02e572e14a5508b430f4ac1ac528e3e04aefecc968f74e"
+ },
+ {
+  "path": "eclipsia-upload/game/elyra/placeholder/before/elyra_placeholder_w_walk_3.png",
+  "size": 1558,
+  "sha256": "a770f384be92918ff6171ba395b0beb4d1b0710d91b587c4873aadd56ee9edd9"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/PlaceholderArt.cs",
+  "size": 5685,
+  "sha256": "7d537510d06a7cf301a4cc89d769900adf6c2e2f87b82c75f68378820852cbf3"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/PlaceholderArt.cs.meta",
+  "size": 59,
+  "sha256": "14ba9f27d0371227ff46e6b7030b29c40262f0f137d261a6953e03b2f7c1835a"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder.meta",
+  "size": 172,
+  "sha256": "d485a0d7b7c51a67721f2a9c1f4cad0078b981862440ec99a1199a712b206e9c"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/elyra_placeholder_sheet.png",
+  "size": 32394,
+  "sha256": "73675ba8e4a641f69dd2c7134b813f702b7a07867938c63cd741c7b544ac1be5"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/nia_placeholder_sheet.png",
+  "size": 28009,
+  "sha256": "5c69809f61e5cbb63be773fb83dee80177d99adf24479b82688d965f6305b1b2"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/maren_placeholder_sheet.png",
+  "size": 27051,
+  "sha256": "2671bb944e829cb1b1e9f515d7e9fbcc7b311cde9498cac8acd141aa647116bc"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/environment_placeholder_sheet.png",
+  "size": 17947,
+  "sha256": "59d5fc6bb5a78aa2107c96071ba5b88baff855711d56ea22385e98a3b572bfd2"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/enemy_placeholder_sheet.png",
+  "size": 53110,
+  "sha256": "effdfd1dd96348450b4efd00361c54d916129b4db8a57963b4970b338110aead"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/boss_placeholder_sheet.png",
+  "size": 14701,
+  "sha256": "c00ab097c987bccd2b029802529e263790f8976c8c5e86094bb5513acf67b25b"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/west_placeholder_sheet.png",
+  "size": 15606,
+  "sha256": "4f648acb92008e71c60acf86518726ed0f2a65d50b8f872303141ebc0642d519"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/boss_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "e8afbc8e501cbd0b1af853360c78951383827ccb40a3e6911de17c7d380d8e63"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/elyra_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "9520672352ff067036ea0c52f90d9987f24e28d96471907bf6bea35a4cde98d1"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/enemy_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "0c5eb19e6743732af67057f6645e2521055b8f62a9d3972295b4f069547f2599"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/environment_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "bda0bbfa6140086f0afa70423f227b1752e34a4166cc6c46e69ef2989e5a5de4"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/maren_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "e6f4d0ad7bbc86e15be68967390230a2693c4922cbc5ad5b1d134ef384f3ab40"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/nia_placeholder_sheet.png.meta",
+  "size": 3009,
+  "sha256": "a5da22bdba08b0d93135ae9b12bf3602697a587c8bc21c0709993029d4b7b357"
+ },
+ {
+  "path": "eclipsia-noplaceholders/removed-runtime-placeholder/Placeholder/west_placeholder_sheet.png.meta",
+  "size": 3628,
+  "sha256": "db8560c8b199b04d9869a168d4c99a90d45950b732efb319dad4c2a3679a1e64"
+ },
+ {
+  "path": "studio-prep/combat-vfx-cycle1/q5-wiring/snippets/02-greybox-bootstrap-wiring.cs.txt",
+  "size": 14876,
+  "sha256": "6db63be8469537cff1063d589a49a51845e7991888d1403426a94bd9cdc724de"
+ },
+ {
+  "path": "studio-prep/cycle2-combat/q3/apply-proof/copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136817,
+  "sha256": "a443811942a81508c77d999e9e4aaa0f3672547f7e9a98b111cb0ee2b85c8ea0"
+ },
+ {
+  "path": "studio-prep/cycle2-combat/q5/patched-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 142044,
+  "sha256": "1dabb5197a2fa98d36c2fc6b8c615d4b1db7bcff877fbd968b78d5dba9fe3c1d"
+ },
+ {
+  "path": "studio-prep/cycle2-ground/q2/patched/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground/q8/copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136850,
+  "sha256": "1e01c92c596571842ad035d4f1f6ccc71200fec3b092b02ae1f320e132dbd81f"
+ },
+ {
+  "path": "studio-prep/cycle2-ground/q8/patched/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground/q8/apply-check/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/rehearsal-q2q8/combined-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/rehearsal-q2q8/combined-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/combined-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/combined-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/reverse-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/reverse-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/mutation-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/mutation-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/rollback-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 113210,
+  "sha256": "41cf6ac6c2e2cd0570b42d3b20a4c49c82df45c8e885e03df80710fc38a035e7"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/rollback-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136850,
+  "sha256": "1e01c92c596571842ad035d4f1f6ccc71200fec3b092b02ae1f320e132dbd81f"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/rollback-q2only-copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 113210,
+  "sha256": "41cf6ac6c2e2cd0570b42d3b20a4c49c82df45c8e885e03df80710fc38a035e7"
+ },
+ {
+  "path": "studio-prep/cycle2-ground2/qc/rehearsal-qc/rollback-q2only-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 135947,
+  "sha256": "6b6ef9f3472d7553bbeb6f6269f7e4191b5bee1cc9d93fd03dc69c46597747be"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/q4/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/q4/patch-proof/tree/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136850,
+  "sha256": "1e01c92c596571842ad035d4f1f6ccc71200fec3b092b02ae1f320e132dbd81f"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/proof-A/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 137125,
+  "sha256": "c8e52f30a05f1aa8665dc978d99efb5931d480375b3004ea6db0af00afedef8e"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/proof-B/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 137125,
+  "sha256": "c8e52f30a05f1aa8665dc978d99efb5931d480375b3004ea6db0af00afedef8e"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/proof-C/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 137125,
+  "sha256": "c8e52f30a05f1aa8665dc978d99efb5931d480375b3004ea6db0af00afedef8e"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/proof-D/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 137125,
+  "sha256": "c8e52f30a05f1aa8665dc978d99efb5931d480375b3004ea6db0af00afedef8e"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/proof-E/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136850,
+  "sha256": "1e01c92c596571842ad035d4f1f6ccc71200fec3b092b02ae1f320e132dbd81f"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-enter025/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-exit030-nohyst/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-enter-lt/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-exit-ge/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-body-write/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-hue-red/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q4/mut-pulse-strobe/pack/patches/05-GreyboxBootstrap-dimming-wiring.patch",
+  "size": 871,
+  "sha256": "d6ca6da48eb95cb540cf3e9424ba38ab186d6bdb5059ba21ffec1e55d6cee446"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6/fresh-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/pristine/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 136850,
+  "sha256": "1e01c92c596571842ad035d4f1f6ccc71200fec3b092b02ae1f320e132dbd81f"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/tree/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/mut-map-shrink-110to60/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/mut-map-scale-revert-height1080/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/mut-touchh-106to90/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/mut-plate-clamp-removed/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/qc/q6-reqc/mut-sanctuary-clear-removed/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-cast2/q6-fix/fresh-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle2-combat2/rehearsal/copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 146772,
+  "sha256": "1c661401eb8be44c98ff7e743894afb50a717723daaab02832396b740a9a005b"
+ },
+ {
+  "path": "studio-prep/cycle2-ground3/s1-deep-marsh/copy/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 129999,
+  "sha256": "7ff51101527447180f8036cf9e013d03c4c167ac787aad5d2b2632c646a3f9d4"
+ },
+ {
+  "path": "studio-prep/cycle2-ground3/s1-deep-marsh/patched/Assets/Gameplay/GreyboxLevelBuilder.cs",
+  "size": 133367,
+  "sha256": "6e6ebcd88442bc2e23c7d69e1e603cee26ef815d5b66cfe5f1def9f36ee64cbf"
+ },
+ {
+  "path": "studio-prep/cycle2-cast3/q6-corner/fresh-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 141973,
+  "sha256": "9220bc955fa769ca4f0fea025be1d85162c2ce8a91baf6b147744ff0ac94686b"
+ },
+ {
+  "path": "studio-prep/cycle3-combat/q5-split-suppress/patched-copy/Assets/Presentation/GreyboxBootstrap.cs",
+  "size": 147978,
+  "sha256": "9f02987a8d390bde7008173d67f8a86cc18549be0278e1e3fda7cf639ec1f551"
+ }
+]

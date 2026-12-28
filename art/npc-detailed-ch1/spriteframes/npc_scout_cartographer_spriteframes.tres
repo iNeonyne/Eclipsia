@@ -1,0 +1,116 @@
+[gd_resource type="SpriteFrames" load_steps=35 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_idle_0.png" id="1_5f0d4"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_idle_1.png" id="2_195a4"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_talk_0.png" id="3_0a0e4"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_talk_1.png" id="4_a51b5"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_s.png" id="5_ca952"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_se.png" id="6_308d0"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_e.png" id="7_645f6"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_ne.png" id="8_003ff"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_n.png" id="9_9ce14"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_nw.png" id="10_78a2d"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_w.png" id="11_83364"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_sw.png" id="12_2455f"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_s_0.png" id="13_c8fe3"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_s_1.png" id="14_99bb1"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_s_2.png" id="15_8fbf0"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_s_3.png" id="16_37a08"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_se_0.png" id="17_dabc2"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_se_1.png" id="18_55674"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_se_2.png" id="19_805e2"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_se_3.png" id="20_41bc1"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_e_0.png" id="21_92b25"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_e_1.png" id="22_4b328"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_e_2.png" id="23_9a1d3"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_e_3.png" id="24_02909"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_ne_0.png" id="25_5c672"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_ne_1.png" id="26_80236"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_ne_2.png" id="27_034de"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_ne_3.png" id="28_27975"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_n_0.png" id="29_1e0d2"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_n_1.png" id="30_d14c7"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_n_2.png" id="31_ad95b"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/sprites/npc_scout_cartographer_walk_n_3.png" id="32_2db2a"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/portraits/npc_scout_cartographer_portrait_384.png" id="33_d189b"]
+[ext_resource type="Texture2D" path="res://assets/npc_detailed_ch1/portraits/npc_scout_cartographer_portrait_talk_384.png" id="34_6c35d"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("1_5f0d4")}, {"duration": 1.0, "texture": ExtResource("2_195a4")}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("3_0a0e4")}, {"duration": 1.0, "texture": ExtResource("4_a51b5")}],
+"loop": true,
+"name": &"talk",
+"speed": 4.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("5_ca952")}],
+"loop": true,
+"name": &"dir_s",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("1_5f0d4")}, {"duration": 1.0, "texture": ExtResource("2_195a4")}],
+"loop": true,
+"name": &"idle_s",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("6_308d0")}],
+"loop": true,
+"name": &"dir_se",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("6_308d0")}],
+"loop": true,
+"name": &"idle_se",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("7_645f6")}],
+"loop": true,
+"name": &"dir_e",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("7_645f6")}],
+"loop": true,
+"name": &"idle_e",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("8_003ff")}],
+"loop": true,
+"name": &"dir_ne",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("8_003ff")}],
+"loop": true,
+"name": &"idle_ne",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("9_9ce14")}],
+"loop": true,
+"name": &"dir_n",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("9_9ce14")}],
+"loop": true,
+"name": &"idle_n",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("10_78a2d")}],
+"loop": true,
+"name": &"dir_nw",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("10_78a2d")}],
+"loop": true,
+"name": &"idle_nw",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("11_83364")}],
+"loop": true,
+"name": &"dir_w",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("11_83364")}],
+"loop": true,
+"name": &"idle_w",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("12_2455f")}],
+"loop": true,
+"name": &"dir_sw",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("12_2455f")}],
+"loop": true,
+"name": &"idle_sw",
+"speed": 2.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("13_c8fe3")}, {"duration": 1.0, "texture": ExtResource("14_99bb1")}, {"duration": 1.0, "texture": ExtResource("15_8fbf0")}, {"duration": 1.0, "texture": ExtResource("16_37a08")}],
+"loop": true,
+"name": &"walk_s",
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("17_dabc2")}, {"duration": 1.0, "texture": ExtResource("18_55674")}, {"duration": 1.0, "texture": ExtResource("19_805e2")}, {"duration": 1.0, "texture": ExtResource("20_41bc1")}],
+"loop": true,
+"name": &"walk_se",
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("21_92b25")}, {"duration": 1.0, "texture": ExtResource("22_4b328")}, {"duration": 1.0, "texture": ExtResource("23_9a1d3")}, {"duration": 1.0, "texture": ExtResource("24_02909")}],
+"loop": true,
+"name": &"walk_e",
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("25_5c672")}, {"duration": 1.0, "texture": ExtResource("26_80236")}, {"duration": 1.0, "texture": ExtResource("27_034de")}, {"duration": 1.0, "texture": ExtResource("28_27975")}],
+"loop": true,
+"name": &"walk_ne",
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("29_1e0d2")}, {"duration": 1.0, "texture": ExtResource("30_d14c7")}, {"duration": 1.0, "texture": ExtResource("31_ad95b")}, {"duration": 1.0, "texture": ExtResource("32_2db2a")}],
+"loop": true,
+"name": &"walk_n",
+"speed": 8.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("33_d189b")}],
+"loop": true,
+"name": &"portrait",
+"speed": 1.0}, {"frames": [{"duration": 1.0, "texture": ExtResource("33_d189b")}, {"duration": 1.0, "texture": ExtResource("34_6c35d")}],
+"loop": true,
+"name": &"portrait_talk",
+"speed": 3.0
+}]

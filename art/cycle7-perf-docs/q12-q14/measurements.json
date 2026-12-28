@@ -1,0 +1,367 @@
+{
+ "q12_addressables": {
+  "westcells_entries": 4,
+  "addresses": [
+   "west/cell/-1,-1",
+   "west/cell/-1,0",
+   "west/cell/0,-1",
+   "west/cell/0,0"
+  ],
+  "expected_cells": 16,
+  "verdict": "FAIL 4/16",
+  "schemas": [
+   {
+    "schema": "Default Local Group_BundledAssetGroupSchema.asset",
+    "m_BundleMode": 0,
+    "m_Compression": 1
+   },
+   {
+    "schema": "WestCells_BundledAssetGroupSchema.asset",
+    "m_BundleMode": 0,
+    "m_Compression": 1
+   }
+  ],
+  "scenes_on_disk": [
+   "WestCell_-1_-1.unity",
+   "WestCell_-1_0.unity",
+   "WestCell_0_-1.unity",
+   "WestCell_0_0.unity"
+  ],
+  "scene_bytes_total": 2869054,
+  "addressables_version": "2.7.4",
+  "m_BuildRemoteCatalog": 0,
+  "m_BuildAddressablesWithPlayerBuild": 0,
+  "android_content_dirs": [],
+  "content_state_files": [
+   "AddressableAssetsData/Linux/addressables_content_state.bin"
+  ],
+  "q12_patch_applies_clean": true,
+  "live_has_BatchGenerateAllAndBuild": false,
+  "live_has_PackSeparately": false,
+  "live_has_WorldWestShared": false,
+  "resources_bytes": 149160793,
+  "resources_mib": 142.2508,
+  "resources_eviction_ranked": [
+   {
+    "top": "Production256",
+    "bytes": 97557708,
+    "mib": 93.0383,
+    "files": 2202,
+    "cs_ref_mentions": 39,
+    "resources_load_mentions": 6
+   },
+   {
+    "top": "Production",
+    "bytes": 43191522,
+    "mib": 41.1906,
+    "files": 1074,
+    "cs_ref_mentions": 38,
+    "resources_load_mentions": 15
+   },
+   {
+    "top": "CityWorld256",
+    "bytes": 5500972,
+    "mib": 5.2461,
+    "files": 34,
+    "cs_ref_mentions": 4,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "Ch1Next256",
+    "bytes": 2894694,
+    "mib": 2.7606,
+    "files": 38,
+    "cs_ref_mentions": 15,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "Dialogue",
+    "bytes": 15037,
+    "mib": 0.0143,
+    "files": 2,
+    "cs_ref_mentions": 2,
+    "resources_load_mentions": 1
+   },
+   {
+    "top": "Dialogue.meta",
+    "bytes": 172,
+    "mib": 0.0002,
+    "files": 1,
+    "cs_ref_mentions": 0,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "Production.meta",
+    "bytes": 172,
+    "mib": 0.0002,
+    "files": 1,
+    "cs_ref_mentions": 0,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "Production256.meta",
+    "bytes": 172,
+    "mib": 0.0002,
+    "files": 1,
+    "cs_ref_mentions": 0,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "CityWorld256.meta",
+    "bytes": 172,
+    "mib": 0.0002,
+    "files": 1,
+    "cs_ref_mentions": 0,
+    "resources_load_mentions": 0
+   },
+   {
+    "top": "Ch1Next256.meta",
+    "bytes": 172,
+    "mib": 0.0002,
+    "files": 1,
+    "cs_ref_mentions": 0,
+    "resources_load_mentions": 0
+   }
+  ],
+  "device": "NOT RUN"
+ },
+ "q13_lower_tier": {
+  "floor_in_doc06": true,
+  "floor_decided_line": "lower-tier floor = Helio G99-class (Mali-G57 MC2, 6 GB, 120 Hz panel),",
+  "unqualified_claim_lines": [],
+  "device": "NOT RUN",
+  "verdict": "BLOCKED"
+ },
+ "q14_save": {
+  "corpus_caseCount": 44,
+  "corpusVersion": 2,
+  "corpus_status": "candidate-seed-pack; progression cases are synthetic placeholders pending real-build capture; NOT gate evidence",
+  "seededFrom": {
+   "buildId": null,
+   "commit": null,
+   "reviewedBy": null,
+   "schemaVersion": 1,
+   "seededBy": "generate_corpus.py (synthetic)"
+  },
+  "manifest_sha256": "8f207365bfdf921beb5da5bf28a98600ab2e4f7c9d0c9302667bde9ade4544f6",
+  "cases_in_manifest": 44,
+  "kinds": {
+   "progression-synthetic-seed": 14,
+   "version-migration": 4,
+   "derived-corrupt": 15,
+   "derived-unknown-id": 5,
+   "fault-interruption": 3,
+   "edge": 2,
+   "derived": 1
+  },
+  "expected_statuses": {
+   "Loaded": 28,
+   "RefusedNewerVersion": 1,
+   "LoadedFromBackup": 10,
+   "NoValidSave": 4,
+   "NoSave": 1
+  },
+  "case9_id": "c1-sanctuary-network",
+  "case9_files": [
+   "schema-v1/c1-sanctuary-network.autosave.json"
+  ],
+  "banner_road_hits": [
+   {
+    "file": "Data/TiledWestMap.cs",
+    "line": 600,
+    "test": false,
+    "text": "Poi(level, \"sanctuary_banner_road\", \"Banner Road Shrine\", \"sanctuary\", 38.15f, -6.2f, \"banner_road\");"
+   },
+   {
+    "file": "Data/WestMapLevel.cs",
+    "line": 244,
+    "test": false,
+    "text": "Poi(level, \"sanctuary_banner_road\", \"Banner Road Shrine\", \"sanctuary\", 38.15f, -6.2f, \"banner_road\"); // aligned to shrine prop east face: w"
+   },
+   {
+    "file": "Data/WestMapSelfTests.cs",
+    "line": 51,
+    "test": true,
+    "text": "if (poi.Id == \"sanctuary_banner_road\" && poi.Kind == \"sanctuary\")"
+   },
+   {
+    "file": "Data/WestMapSelfTests.cs",
+    "line": 61,
+    "test": true,
+    "text": "failures.Add(\"missing sanctuary_banner_road POI\");"
+   },
+   {
+    "file": "Data/WestMapSelfTests.cs",
+    "line": 148,
+    "test": true,
+    "text": "if (level.Pois[i].Id == \"sanctuary_banner_road\")"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuaryTravelSelfTests.cs",
+    "line": 17,
+    "test": true,
+    "text": "private const string Banner = \"sanctuary_banner_road\";"
+   },
+   {
+    "file": "Presentation/GreyboxBootstrap.cs",
+    "line": 1388,
+    "test": false,
+    "text": "return sanctuaryId == \"sanctuary_banner_road\""
+   },
+   {
+    "file": "Presentation/GreyboxBootstrap.cs",
+    "line": 1410,
+    "test": false,
+    "text": "bool hold = HoldRespawnFor(\"sanctuary_banner_road\");"
+   },
+   {
+    "file": "Presentation/GreyboxBootstrap.cs",
+    "line": 1418,
+    "test": false,
+    "text": "hold ? \"sanctuary_banner_road\" : \"\","
+   }
+  ],
+  "banner_road_non_test_files": [
+   "Data/TiledWestMap.cs",
+   "Data/WestMapLevel.cs",
+   "Presentation/GreyboxBootstrap.cs"
+  ],
+  "millow_hits": [
+   {
+    "file": "Core/Save/SaveSelfTests.cs",
+    "line": 52,
+    "test": true,
+    "text": "DiscoveredSanctuaryIds = new List<string> { \"sanctuary\", \"millow_shrine\" },"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 34,
+    "test": true,
+    "text": "service.Register(new SanctuaryDef(\"millow_shrine\", \"western_battlefield\", new Vec2(40f, 8f)));"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 51,
+    "test": true,
+    "text": "Check(f, \"other not discovered\", !s.IsDiscovered(\"millow_shrine\"));"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 79,
+    "test": true,
+    "text": "s.TryFastTravel(\"sanctuary\", \"millow_shrine\", false, health).Refusal =="
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 91,
+    "test": true,
+    "text": "s.Discover(\"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 94,
+    "test": true,
+    "text": "s.TryFastTravel(\"sanctuary\", \"millow_shrine\", true, health).Refusal =="
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 101,
+    "test": true,
+    "text": "FastTravelResult ok = s.TryFastTravel(\"sanctuary\", \"millow_shrine\", false, health);"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 103,
+    "test": true,
+    "text": "ok.Destination.Id == \"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 105,
+    "test": true,
+    "text": "Check(f, \"travel moves respawn point\", s.LastSanctuaryId == \"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 114,
+    "test": true,
+    "text": "s.Discover(\"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 115,
+    "test": true,
+    "text": "s.TryFastTravel(\"sanctuary\", \"millow_shrine\", false, health);"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 120,
+    "test": true,
+    "text": "Check(f, \"respawn at last sanctuary\", plan.SanctuaryId == \"millow_shrine\" &&"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 144,
+    "test": true,
+    "text": "s.Discover(\"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 155,
+    "test": true,
+    "text": "data.DiscoveredSanctuaryIds[0] == \"millow_shrine\" &&"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 164,
+    "test": true,
+    "text": "restored.IsDiscovered(\"millow_shrine\"));"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 204,
+    "test": true,
+    "text": "RestResult held = s.Rest(\"millow_shrine\", health,"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 207,
+    "test": true,
+    "text": "Check(f, \"held rest discovers\", s.IsDiscovered(\"millow_shrine\"));"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 212,
+    "test": true,
+    "text": "RestResult moved = s.Rest(\"millow_shrine\", health);"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 215,
+    "test": true,
+    "text": "&& s.LastSanctuaryId == \"millow_shrine\");"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 218,
+    "test": true,
+    "text": "RestResult first = fresh.Rest(\"millow_shrine\", health,"
+   },
+   {
+    "file": "Gameplay/Sanctuary/SanctuarySelfTests.cs",
+    "line": 222,
+    "test": true,
+    "text": "&& fresh.LastSanctuaryId == \"millow_shrine\");"
+   }
+  ],
+  "millow_non_test_files": [],
+  "awakening_non_test_files": [
+   "Data/TiledWestMap.cs",
+   "Data/WestMapLevel.cs",
+   "Presentation/GreyboxBootstrap.cs"
+  ],
+  "decision13_in_doc06": true,
+  "device": "NOT RUN"
+ },
+ "doc06_sha256": "34b1e865d0bb9591fc2c854776f40d4cb1e257ae0cc53bd42f20400c5d37cbed"
+}

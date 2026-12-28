@@ -1,0 +1,1370 @@
+{
+ "tiles": {
+  "cliff_strata_marble_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    171.3,
+    163.3,
+    145.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2145
+  },
+  "cliff_strata_west_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    128.1,
+    118.9,
+    105.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2788
+  },
+  "cliff_strata_west_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    127.9,
+    118.5,
+    105.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2538
+  },
+  "decal_contact_ao_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 18.5,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    61.7,
+    56.4,
+    44.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 146
+  },
+  "decal_contact_ao_e_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 16.7,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    61.6,
+    55.5,
+    44.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 110
+  },
+  "decal_contact_ao_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 17.3,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    65.5,
+    56.8,
+    45.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 131
+  },
+  "decal_contact_ao_n_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 18.0,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    67.4,
+    59.7,
+    45.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 130
+  },
+  "decal_contact_ao_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 17.4,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    55.7,
+    49.6,
+    42.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 128
+  },
+  "decal_contact_ao_s_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 18.6,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    52.3,
+    46.9,
+    39.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 140
+  },
+  "decal_contact_ao_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 17.1,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    61.3,
+    58.7,
+    44.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 136
+  },
+  "decal_contact_ao_w_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 16.9,
+   "max_alpha": 205,
+   "mean_rgb_opaque": [
+    62.0,
+    53.8,
+    43.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 134
+  },
+  "decal_contact_shadow_actor_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 10.0,
+   "max_alpha": 138,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_contact_shadow_large_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 26.7,
+   "max_alpha": 126,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_contact_shadow_small_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 4.8,
+   "max_alpha": 134,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_foundation_corner_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 24.9,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    117.1,
+    101.5,
+    82.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 931
+  },
+  "decal_foundation_corner_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 25.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    115.8,
+    100.3,
+    81.3
+   ],
+   "purple_dominant_px": 0,
+   "colours": 915
+  },
+  "decal_foundation_edge_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 15.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    114.4,
+    98.1,
+    78.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 927
+  },
+  "decal_foundation_edge_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 14.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    112.9,
+    97.0,
+    77.8
+   ],
+   "purple_dominant_px": 0,
+   "colours": 716
+  },
+  "decal_foundation_edge_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 15.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    114.5,
+    98.0,
+    78.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 739
+  },
+  "decal_foundation_edge_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 15.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    119.7,
+    103.4,
+    83.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 692
+  },
+  "decal_threshold_packed_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 19.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    117.9,
+    99.1,
+    77.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1018
+  },
+  "decal_threshold_stone_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 19.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    123.3,
+    107.3,
+    88.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1023
+  },
+  "decal_threshold_stone_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 19.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    123.8,
+    107.7,
+    88.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 965
+  },
+  "decal_wallfoot_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 13.2,
+   "max_alpha": 130,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_wallfoot_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 13.7,
+   "max_alpha": 130,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_wallfoot_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 14.0,
+   "max_alpha": 140,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "decal_wallfoot_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 13.7,
+   "max_alpha": 136,
+   "mean_rgb_opaque": [
+    40.0,
+    36.0,
+    32.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1
+  },
+  "skirt_ash_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.3,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    97.0,
+    90.3,
+    79.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1021
+  },
+  "skirt_ash_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 39.3,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    101.2,
+    94.0,
+    81.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1753
+  },
+  "skirt_ash_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.6,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    106.2,
+    99.5,
+    84.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1247
+  },
+  "skirt_cobble_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    100.8,
+    95.4,
+    83.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1021
+  },
+  "skirt_cobble_s_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.9,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    101.8,
+    96.3,
+    84.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 982
+  },
+  "skirt_cobble_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 38.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    111.4,
+    104.2,
+    91.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1680
+  },
+  "skirt_cobble_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    123.7,
+    115.9,
+    101.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1060
+  },
+  "skirt_cobble_w_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    111.9,
+    105.6,
+    90.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1216
+  },
+  "skirt_corrupted_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    94.3,
+    83.1,
+    81.3
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1221
+  },
+  "skirt_corrupted_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 39.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    100.6,
+    88.5,
+    85.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1817
+  },
+  "skirt_corrupted_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    106.0,
+    92.4,
+    88.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1229
+  },
+  "skirt_dirt_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.1,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    101.0,
+    88.5,
+    72.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1334
+  },
+  "skirt_dirt_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 38.6,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    112.2,
+    99.3,
+    81.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2033
+  },
+  "skirt_dirt_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    117.9,
+    103.7,
+    85.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1405
+  },
+  "skirt_grass_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    99.1,
+    103.6,
+    77.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1529
+  },
+  "skirt_grass_s_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    98.7,
+    102.2,
+    77.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1554
+  },
+  "skirt_grass_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 38.1,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    105.0,
+    105.9,
+    81.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2099
+  },
+  "skirt_grass_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    109.1,
+    110.9,
+    83.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1618
+  },
+  "skirt_grass_w_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    116.1,
+    117.2,
+    89.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1463
+  },
+  "skirt_marble_cracked_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    115.8,
+    108.4,
+    94.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1239
+  },
+  "skirt_marble_cracked_s_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    114.5,
+    107.6,
+    93.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1102
+  },
+  "skirt_marble_cracked_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 39.1,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    122.3,
+    113.9,
+    98.8
+   ],
+   "purple_dominant_px": 0,
+   "colours": 2016
+  },
+  "skirt_marble_cracked_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    132.4,
+    122.8,
+    106.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1351
+  },
+  "skirt_marble_cracked_w_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    131.9,
+    122.5,
+    106.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1389
+  },
+  "skirt_marble_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    120.2,
+    112.1,
+    99.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1041
+  },
+  "skirt_marble_s_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    117.8,
+    110.3,
+    97.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1014
+  },
+  "skirt_marble_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 38.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    119.9,
+    111.9,
+    97.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1702
+  },
+  "skirt_marble_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    131.9,
+    122.4,
+    107.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1321
+  },
+  "skirt_marble_w_b": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.9,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    134.5,
+    124.4,
+    109.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1191
+  },
+  "skirt_packed_s_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 20.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    107.9,
+    96.1,
+    80.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1061
+  },
+  "skirt_packed_sw_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 38.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    110.8,
+    98.2,
+    81.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1925
+  },
+  "skirt_packed_w_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    123.7,
+    109.3,
+    91.3
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1124
+  },
+  "stair_riser_marble_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    107.6,
+    98.1,
+    86.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 961
+  },
+  "stair_riser_west_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    106.8,
+    97.7,
+    86.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1311
+  },
+  "stair_tread_marble_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    179.1,
+    170.3,
+    151.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1460
+  },
+  "stair_tread_west_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    142.7,
+    132.2,
+    117.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1629
+  },
+  "stair_tread_west_x_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 100.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    140.6,
+    129.7,
+    115.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1345
+  },
+  "trim_ash_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    107.6,
+    101.2,
+    90.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 585
+  },
+  "trim_ash_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.3,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    112.7,
+    106.0,
+    94.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 549
+  },
+  "trim_ash_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    111.1,
+    104.6,
+    93.7
+   ],
+   "purple_dominant_px": 0,
+   "colours": 658
+  },
+  "trim_cobble_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    124.0,
+    118.9,
+    106.1
+   ],
+   "purple_dominant_px": 0,
+   "colours": 498
+  },
+  "trim_cobble_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    128.3,
+    123.2,
+    109.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 494
+  },
+  "trim_cobble_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.6,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    122.7,
+    118.0,
+    105.3
+   ],
+   "purple_dominant_px": 0,
+   "colours": 608
+  },
+  "trim_corrupted_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    107.0,
+    92.7,
+    97.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 719
+  },
+  "trim_corrupted_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    108.2,
+    93.7,
+    98.3
+   ],
+   "purple_dominant_px": 0,
+   "colours": 735
+  },
+  "trim_corrupted_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.9,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    106.0,
+    91.8,
+    96.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 825
+  },
+  "trim_dirt_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.2,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    125.7,
+    109.2,
+    90.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 710
+  },
+  "trim_dirt_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    126.3,
+    109.6,
+    89.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 818
+  },
+  "trim_dirt_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.4,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    122.0,
+    104.9,
+    85.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 936
+  },
+  "trim_grass_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.7,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    115.0,
+    125.4,
+    90.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1041
+  },
+  "trim_grass_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 11.6,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    112.9,
+    121.8,
+    89.2
+   ],
+   "purple_dominant_px": 0,
+   "colours": 930
+  },
+  "trim_grass_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    110.5,
+    121.8,
+    86.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 1105
+  },
+  "trim_marble_cracked_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 13.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    144.5,
+    136.6,
+    120.8
+   ],
+   "purple_dominant_px": 0,
+   "colours": 631
+  },
+  "trim_marble_cracked_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.3,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    148.6,
+    140.4,
+    124.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 735
+  },
+  "trim_marble_cracked_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 21.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    150.5,
+    142.1,
+    126.0
+   ],
+   "purple_dominant_px": 0,
+   "colours": 799
+  },
+  "trim_marble_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.6,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    150.6,
+    142.1,
+    127.8
+   ],
+   "purple_dominant_px": 0,
+   "colours": 639
+  },
+  "trim_marble_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 11.8,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    148.3,
+    139.8,
+    125.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 557
+  },
+  "trim_marble_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.1,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    149.4,
+    140.9,
+    126.6
+   ],
+   "purple_dominant_px": 0,
+   "colours": 608
+  },
+  "trim_packed_e_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.3,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    127.9,
+    112.5,
+    93.9
+   ],
+   "purple_dominant_px": 0,
+   "colours": 616
+  },
+  "trim_packed_n_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 12.5,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    125.7,
+    110.1,
+    91.5
+   ],
+   "purple_dominant_px": 0,
+   "colours": 662
+  },
+  "trim_packed_ne_a": {
+   "size": [
+    512,
+    256
+   ],
+   "alpha_coverage_pct": 22.0,
+   "max_alpha": 255,
+   "mean_rgb_opaque": [
+    129.8,
+    114.2,
+    95.4
+   ],
+   "purple_dominant_px": 0,
+   "colours": 801
+  }
+ },
+ "checks": {
+  "cliff_strata_west_a_wrap_lr_meanabs": 3.26,
+  "cliff_strata_west_a_wrap_tb_meanabs": 26.41,
+  "cliff_strata_west_b_wrap_lr_meanabs": 3.39,
+  "cliff_strata_west_b_wrap_tb_meanabs": 12.14,
+  "cliff_strata_marble_a_wrap_lr_meanabs": 2.5,
+  "cliff_strata_marble_a_wrap_tb_meanabs": 16.09,
+  "skirt_grass_s_a_edge_lr_meanabs": 13.68,
+  "skirt_marble_s_a_edge_lr_meanabs": 15.72,
+  "trim_marble_n_a_edge_lr_meanabs": 0.99,
+  "decal_contact_shadow_actor_a": {
+   "max_alpha": 138,
+   "alpha_centroid": [
+    256.0,
+    132.0
+   ],
+   "foot_anchor": [
+    256,
+    132
+   ]
+  },
+  "decal_contact_shadow_small_a": {
+   "max_alpha": 134,
+   "alpha_centroid": [
+    256.0,
+    132.0
+   ],
+   "foot_anchor": [
+    256,
+    132
+   ]
+  },
+  "decal_contact_shadow_large_a": {
+   "max_alpha": 126,
+   "alpha_centroid": [
+    256.0,
+    132.0
+   ],
+   "foot_anchor": [
+    256,
+    132
+   ]
+  },
+  "tile_count": 88,
+  "all_512x256": true
+ }
+}

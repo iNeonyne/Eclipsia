@@ -1,0 +1,49 @@
+{
+  "source": "/home/hatch/workspace/imagine_media/media-generation-high-detail-isometric-pixel-ar-0-1de31881-fb22-4507-872d-8d29da480c26.webp",
+  "source_size": [
+    1600,
+    1600
+  ],
+  "trim_box_original": [
+    54,
+    62,
+    1546,
+    1534
+  ],
+  "well_full.png": {
+    "size": [
+      519,
+      512
+    ],
+    "pivot_px": [
+      258,
+      511
+    ],
+    "footprint": "ground diamond, bottom tip = pivot"
+  },
+  "well_only.png": {
+    "size": [
+      519,
+      512
+    ],
+    "pivot_px": [
+      258,
+      511
+    ]
+  },
+  "ground_patch.png": {
+    "size": [
+      515,
+      267
+    ],
+    "pivot_px": [
+      256,
+      266
+    ],
+    "offset_in_well_sprite_px": [
+      2,
+      245
+    ]
+  },
+  "scale_from_source": 0.3478
+}

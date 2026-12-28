@@ -1,0 +1,14 @@
+{
+ "grass": {
+  "seam_before": 15.2,
+  "seam_after": 18.45
+ },
+ "plaza": {
+  "seam_before": 21.94,
+  "seam_after": 12.48
+ },
+ "road_worn": {
+  "seam_before": 16.62,
+  "seam_after": 14.51
+ }
+}

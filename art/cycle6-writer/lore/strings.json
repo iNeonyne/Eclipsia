@@ -1,0 +1,190 @@
+{
+  "status": "candidate",
+  "chapter": 1,
+  "play_window": "ch1",
+  "env": [
+    {
+      "id": "env_ch1_sign_causeway",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "SANCTUARY AHEAD. BRIARFORD BEYOND. ALDENMERE ROAD: NO PASSAGE."
+    },
+    {
+      "id": "env_ch1_sign_veywatch",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "VEYWATCH POST. TRAVELLERS REPORT AT THE GATE. NO ENTRY WITHOUT ORDERS."
+    },
+    {
+      "id": "env_ch1_notice_01",
+      "gate": "after-meet",
+      "play_window": "ch1",
+      "text": "HERB RUN TO MILLOW: TWO HANDS, ONE BASKET, HOME BY DARK."
+    },
+    {
+      "id": "env_ch1_grave_03",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "THE REST OF THIS NAME IS UNDER THE MOSS."
+    },
+    {
+      "id": "env_ch1_sign_ford_depth",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "FORD: KNEE-DEEP IS A LIE AFTER RAIN. USE THE ROPE."
+    },
+    {
+      "id": "env_ch1_sign_orchard",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "ORCHARD. WINDFALLS FREE. BRANCHES ARE NOT."
+    },
+    {
+      "id": "env_ch1_sign_millow_racks",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "HERB RACKS. BITTER LEAVES DRY HERE. DO NOT TASTE."
+    },
+    {
+      "id": "env_ch1_sign_front_stakes",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "STAKES MARK THE POOLS. KEEP TO THE MARKED GROUND."
+    },
+    {
+      "id": "env_ch1_sign_grave_rows",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "GRAVE ROWS. WALK SOFTLY. LEAVE NAMES AS FOUND."
+    },
+    {
+      "id": "env_ch1_grave_04",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "— WHO KEPT THE FORD ROPE, AND NEVER LET GO FIRST."
+    },
+    {
+      "id": "env_ch1_grave_05",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "— WHO COOKED FOR THE WHOLE ROW, AND ATE LAST."
+    },
+    {
+      "id": "env_ch1_grave_06",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "THIS STONE WAS READ OFTEN. THE LETTERS WORE KIND."
+    },
+    {
+      "id": "env_ch1_notice_05",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "FORD ROPE REPLACED. THANK WHOEVER. USE IT."
+    },
+    {
+      "id": "env_ch1_notice_06",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "ORCHARD LADDER MISSING ONE RUNG. CLIMB LIKE IT."
+    },
+    {
+      "id": "env_ch1_notice_07",
+      "gate": "after-meal",
+      "play_window": "ch1",
+      "text": "SOUP POT SCRUBBED. SECONDS ARE NOT A DEBT."
+    },
+    {
+      "id": "env_ch1_notice_08",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "GRAIN WEIGHED FAIR. ARGUE WITH THE SCALES, NOT THE WEIGHER."
+    },
+    {
+      "id": "env_ch1_notice_09",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "MENDING LEFT OVERNIGHT IS MENDING DONE. PAY IN BREAD."
+    },
+    {
+      "id": "env_ch1_notice_10",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "ROAD REPORTS AT THE GATE. POOLS MARKED, NOT CROSSED."
+    },
+    {
+      "id": "env_ch1_notice_11",
+      "gate": "post-boss",
+      "play_window": "ch1",
+      "text": "CAUSEWAY CLEAR. REPORTS STILL REQUIRED. — THE POST"
+    },
+    {
+      "id": "env_ch1_notice_12",
+      "gate": "pre-boss",
+      "play_window": "ch1",
+      "text": "CAUSEWAY SHUT. FORD IS THE ROAD. SOUP AT THE KITCHEN BY THE FORD."
+    },
+    {
+      "id": "env_ch1_notice_13",
+      "gate": "pre-boss",
+      "play_window": "ch1",
+      "text": "CAUSEWAY SHUT. GRAIN BY THE LONG LANE. WEIGHED AS USUAL."
+    },
+    {
+      "id": "env_ch1_notice_14",
+      "gate": "any",
+      "play_window": "ch1",
+      "text": "FLOWERS LEFT HERE ARE NOT MOVED."
+    }
+  ],
+  "codex": [
+    {
+      "id": "codex_ch1_west_road",
+      "title": "The West Road",
+      "unlock": "reaching causeway sign",
+      "play_window": "ch1",
+      "text": "Marble ruins. Navy banners. Grass through cracked stone. The sign said Briarford beyond. No passage to Aldenmere."
+    },
+    {
+      "id": "codex_ch1_briarford",
+      "title": "Briarford",
+      "unlock": "after-meal",
+      "play_window": "ch1",
+      "text": "Alba fed me here, by the shallow ford. Bread and herb soup, still warm. I ate, and stayed a while."
+    },
+    {
+      "id": "codex_ch1_millow",
+      "title": "Millow",
+      "unlock": "entering Millow after-meet",
+      "play_window": "ch1",
+      "text": "Grain sacks. Herb racks. Cloth on lines. The air smelled of bitter leaves and dust."
+    },
+    {
+      "id": "codex_ch1_veywatch",
+      "title": "Veywatch Post",
+      "unlock": "seeing post from road",
+      "play_window": "ch1",
+      "text": "A post behind a shut gate. A sign said travellers report there. I kept to the road."
+    },
+    {
+      "id": "codex_ch1_pools",
+      "title": "The Purple Pools",
+      "unlock": "first pool-edge interact",
+      "play_window": "ch1",
+      "text": "Purple, and still. It did not reflect the sky. My shards stayed white, and apart from it. I did not cross."
+    },
+    {
+      "id": "codex_ch1_grave_rows",
+      "title": "The Grave Rows",
+      "unlock": "first grave interact",
+      "play_window": "ch1",
+      "text": "Stones in rows. Half-names under the moss. I read what I could, and left the rest as found."
+    },
+    {
+      "id": "codex_ch1_shards",
+      "title": "The Shards",
+      "unlock": "first shard-formed strike (silent unlock)",
+      "play_window": "ch1",
+      "text": "White shards, apart from me and of me. They do not join. They hold a shape, with gaps, then scatter and return. My hands do not hold them."
+    }
+  ]
+}

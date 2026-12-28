@@ -1,0 +1,471 @@
+{
+ "fails": [],
+ "warns": [
+  "S footCx drift 70.7px <=30 (foot_cx [263.6, 288.8, 218.1, 263.1])",
+  "N loop seam not largest transition (seam 9636 vs internal [7985, 4066, 6335])",
+  "SW footCx drift 36.2px <=30 (foot_cx [228.8, 205.6, 198.1, 234.3])"
+ ],
+ "report": {
+  "CHAR_ElyraCHoodOff_Dash_Sheet_P0_256.png": {
+   "palette": {
+    "opaque": 647382,
+    "blue_strict": 0,
+    "magenta_pure": 0,
+    "mauve_class": 1920,
+    "purple_class": 42487,
+    "semi_alpha": 5473,
+    "unique_rgb_opaque": 67499
+   },
+   "dirs": {
+    "S": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      255.5,
+      256.0,
+      256.0,
+      255.5
+     ],
+     "foot_cx": [
+      263.6,
+      288.8,
+      218.1,
+      263.1
+     ],
+     "tops": [
+      303,
+      293,
+      292,
+      286
+     ],
+     "halo": [
+      {
+       "gold_top70": 312,
+       "gold_w": 90
+      },
+      {
+       "gold_top70": 253,
+       "gold_w": 86
+      },
+      {
+       "gold_top70": 292,
+       "gold_w": 87
+      },
+      {
+       "gold_top70": 306,
+       "gold_w": 87
+      }
+     ],
+     "alpha_xor": [
+      14777,
+      21539,
+      13946,
+      4386
+     ],
+     "loop_seam_f3_f0": 4386
+    },
+    "SE": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      254.5,
+      253.5,
+      252.5,
+      255.0
+     ],
+     "foot_cx": [
+      294.4,
+      306.7,
+      314.1,
+      292.2
+     ],
+     "tops": [
+      300,
+      294,
+      295,
+      287
+     ],
+     "halo": [
+      {
+       "gold_top70": 255,
+       "gold_w": 86
+      },
+      {
+       "gold_top70": 257,
+       "gold_w": 79
+      },
+      {
+       "gold_top70": 235,
+       "gold_w": 86
+      },
+      {
+       "gold_top70": 270,
+       "gold_w": 78
+      }
+     ],
+     "alpha_xor": [
+      9313,
+      5746,
+      9974,
+      6515
+     ],
+     "loop_seam_f3_f0": 6515
+    },
+    "E": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      252.0,
+      253.0,
+      250.5,
+      254.0
+     ],
+     "foot_cx": [
+      278.2,
+      288.0,
+      283.3,
+      286.2
+     ],
+     "tops": [
+      295,
+      298,
+      300,
+      286
+     ],
+     "halo": [
+      {
+       "gold_top70": 307,
+       "gold_w": 90
+      },
+      {
+       "gold_top70": 366,
+       "gold_w": 93
+      },
+      {
+       "gold_top70": 297,
+       "gold_w": 96
+      },
+      {
+       "gold_top70": 392,
+       "gold_w": 96
+      }
+     ],
+     "alpha_xor": [
+      18318,
+      8913,
+      14840,
+      9963
+     ],
+     "loop_seam_f3_f0": 9963
+    },
+    "NE": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      251.0,
+      255.5,
+      254.0,
+      257.0
+     ],
+     "foot_cx": [
+      278.7,
+      278.3,
+      278.9,
+      277.1
+     ],
+     "tops": [
+      305,
+      281,
+      273,
+      278
+     ],
+     "halo": [
+      {
+       "gold_top70": 335,
+       "gold_w": 88
+      },
+      {
+       "gold_top70": 282,
+       "gold_w": 90
+      },
+      {
+       "gold_top70": 266,
+       "gold_w": 88
+      },
+      {
+       "gold_top70": 345,
+       "gold_w": 87
+      }
+     ],
+     "alpha_xor": [
+      21561,
+      8875,
+      15815,
+      9049
+     ],
+     "loop_seam_f3_f0": 9049
+    }
+   }
+  },
+  "CHAR_ElyraCHoodOff_Dash_Sheet_P1_256.png": {
+   "palette": {
+    "opaque": 662234,
+    "blue_strict": 0,
+    "magenta_pure": 0,
+    "mauve_class": 3439,
+    "purple_class": 42544,
+    "semi_alpha": 9144,
+    "unique_rgb_opaque": 61503
+   },
+   "dirs": {
+    "N": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      255.5,
+      255.5,
+      255.5,
+      256.0
+     ],
+     "foot_cx": [
+      264.2,
+      263.5,
+      261.7,
+      261.6
+     ],
+     "tops": [
+      311,
+      273,
+      260,
+      275
+     ],
+     "halo": [
+      {
+       "gold_top70": 255,
+       "gold_w": 90
+      },
+      {
+       "gold_top70": 263,
+       "gold_w": 84
+      },
+      {
+       "gold_top70": 321,
+       "gold_w": 84
+      },
+      {
+       "gold_top70": 344,
+       "gold_w": 86
+      }
+     ],
+     "alpha_xor": [
+      7985,
+      4066,
+      6335,
+      9636
+     ],
+     "loop_seam_f3_f0": 9636
+    },
+    "NW": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      260.0,
+      254.5,
+      256.0,
+      256.0
+     ],
+     "foot_cx": [
+      256.0,
+      246.3,
+      253.6,
+      253.2
+     ],
+     "tops": [
+      306,
+      280,
+      272,
+      279
+     ],
+     "halo": [
+      {
+       "gold_top70": 395,
+       "gold_w": 86
+      },
+      {
+       "gold_top70": 393,
+       "gold_w": 87
+      },
+      {
+       "gold_top70": 333,
+       "gold_w": 87
+      },
+      {
+       "gold_top70": 352,
+       "gold_w": 85
+      }
+     ],
+     "alpha_xor": [
+      23919,
+      10462,
+      9826,
+      13293
+     ],
+     "loop_seam_f3_f0": 13293
+    },
+    "W": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      259.0,
+      258.0,
+      257.0,
+      256.5
+     ],
+     "foot_cx": [
+      219.6,
+      222.9,
+      220.7,
+      224.5
+     ],
+     "tops": [
+      295,
+      299,
+      300,
+      286
+     ],
+     "halo": [
+      {
+       "gold_top70": 79,
+       "gold_w": 83
+      },
+      {
+       "gold_top70": 100,
+       "gold_w": 86
+      },
+      {
+       "gold_top70": 120,
+       "gold_w": 88
+      },
+      {
+       "gold_top70": 122,
+       "gold_w": 87
+      }
+     ],
+     "alpha_xor": [
+      16234,
+      8610,
+      14393,
+      9937
+     ],
+     "loop_seam_f3_f0": 9937
+    },
+    "SW": {
+     "foot_y": [
+      640,
+      640,
+      640,
+      640
+     ],
+     "bbox_cx": [
+      256.5,
+      258.0,
+      258.5,
+      256.0
+     ],
+     "foot_cx": [
+      228.8,
+      205.6,
+      198.1,
+      234.3
+     ],
+     "tops": [
+      299,
+      294,
+      294,
+      286
+     ],
+     "halo": [
+      {
+       "gold_top70": 149,
+       "gold_w": 83
+      },
+      {
+       "gold_top70": 154,
+       "gold_w": 83
+      },
+      {
+       "gold_top70": 112,
+       "gold_w": 74
+      },
+      {
+       "gold_top70": 151,
+       "gold_w": 83
+      }
+     ],
+     "alpha_xor": [
+      14121,
+      7484,
+      13641,
+      7724
+     ],
+     "loop_seam_f3_f0": 7724
+    }
+   }
+  },
+  "portrait_elyra": {
+   "opaque": 100692,
+   "blue_strict": 0,
+   "magenta_pure": 0,
+   "mauve_class": 412,
+   "purple_class": 7020,
+   "semi_alpha": 0,
+   "unique_rgb_opaque": 10127
+  },
+  "portrait_nia": {
+   "opaque": 104124,
+   "blue_strict": 0,
+   "magenta_pure": 0,
+   "mauve_class": 0,
+   "purple_class": 0,
+   "semi_alpha": 0,
+   "unique_rgb_opaque": 10953
+  },
+  "portrait_maren": {
+   "opaque": 126524,
+   "blue_strict": 0,
+   "magenta_pure": 0,
+   "mauve_class": 0,
+   "purple_class": 136,
+   "semi_alpha": 0,
+   "unique_rgb_opaque": 7703
+  }
+ }
+}

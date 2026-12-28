@@ -1,0 +1,213 @@
+{
+  "set": "Eclipsia stairs assets (candidate, not final)",
+  "ppu": 256,
+  "status": "candidate",
+  "height_band_note": "1 band = one terrace level in greybox (nominal ~0.9 world-unit vertical rise, tune to controller); sprite height includes isometric depth projection and is not literal rise",
+  "palette_note": "white crystals only; purple=corruption only (corrupted stairs); muted red=heraldic runner only; navy=church/route banner only",
+  "assets": [
+    {
+      "file": "stairs_wooden_narrow_exterior.png",
+      "width_px": 384,
+      "height_px": 512,
+      "ppu": 256,
+      "world_width_units": 1.5,
+      "world_height_units": 2.0,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+2",
+      "purpose": "Narrow exterior wooden flight to raised porch/terrace; open risers, one handrail.",
+      "footprint_collision_note": "Walkable flight 1.0u wide centred; side stringers/rail blocking; footprint ~1.5x2.2u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_marble_processional_wide.png",
+      "width_px": 896,
+      "height_px": 894,
+      "ppu": 256,
+      "world_width_units": 3.5,
+      "world_height_units": 3.492,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+2",
+      "purpose": "Wide marble processional stairs to chapel/plaza upper terrace; muted red heraldic runner centre only.",
+      "footprint_collision_note": "Walkable full width; balustrade cheeks blocking; footprint ~3.5x2.4u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_ruined_broken_stone.png",
+      "width_px": 640,
+      "height_px": 642,
+      "ppu": 256,
+      "world_width_units": 2.5,
+      "world_height_units": 2.508,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+1",
+      "purpose": "Broken ruined stone stairs, collapsed side, rubble; damaged route/shortcut, gap readable.",
+      "footprint_collision_note": "Walkable centre-left; rubble + collapsed right side blocking; footprint ~2.5x2.2u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_grass_earth_terrace.png",
+      "width_px": 768,
+      "height_px": 761,
+      "ppu": 256,
+      "world_width_units": 3.0,
+      "world_height_units": 2.973,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+1",
+      "purpose": "Grass/earth terrace steps cut into bank; natural route between height bands.",
+      "footprint_collision_note": "Walkable grass treads full width; soil side faces blocking; footprint ~3.0x2.2u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_sanctuary_shrine_crystal.png",
+      "width_px": 640,
+      "height_px": 651,
+      "ppu": 256,
+      "world_width_units": 2.5,
+      "world_height_units": 2.543,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+1",
+      "purpose": "Sanctuary shrine steps with white crystal clusters and stone lanterns; sacred threshold to raised sanctuary.",
+      "footprint_collision_note": "Walkable centre; plinths/lanterns/crystals blocking; footprint ~2.5x2.0u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_shop_porch_small.png",
+      "width_px": 510,
+      "height_px": 338,
+      "ppu": 256,
+      "world_width_units": 1.992,
+      "world_height_units": 1.32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+0.5",
+      "purpose": "Small three-step shop/porch entrance, wooden threshold, potted herbs; half-band doorstep rise. (Floating awning from generation removed in extraction.)",
+      "footprint_collision_note": "Walkable centre; pots blocking; footprint ~2.0x1.6u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_watchtower_steep_balcony.png",
+      "width_px": 448,
+      "height_px": 692,
+      "ppu": 256,
+      "world_width_units": 1.75,
+      "world_height_units": 2.703,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+3",
+      "purpose": "Steep watchtower stair-ladder to balcony platform; tall vertical route, rope rails.",
+      "footprint_collision_note": "Walkable narrow flight + top platform; supports/rails blocking, under-platform blocked; footprint ~1.75x1.8u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_cellar_stone_descending.png",
+      "width_px": 640,
+      "height_px": 664,
+      "ppu": 256,
+      "world_width_units": 2.5,
+      "world_height_units": 2.594,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "-1",
+      "purpose": "Interior/cellar stone stairs descending through arch into darkness, amber lantern; down one band.",
+      "footprint_collision_note": "Walkable descending centre through arch; walls blocking; footprint ~2.5x2.0u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_switchback_landing_stone.png",
+      "width_px": 768,
+      "height_px": 1107,
+      "ppu": 256,
+      "world_width_units": 3.0,
+      "world_height_units": 4.324,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+2",
+      "purpose": "Switchback stone stairs with mid landing, 180-degree turn; compact two-band climb in tight footprint.",
+      "footprint_collision_note": "Walkable both flights + landing; parapets blocking; footprint ~3.0x2.6u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_corrupted_edge_purple.png",
+      "width_px": 640,
+      "height_px": 642,
+      "ppu": 256,
+      "world_width_units": 2.5,
+      "world_height_units": 2.508,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+1",
+      "purpose": "Corrupted-edge stone stairs; purple corruption crystals/tendrils on edges/cracks only, centre climbable.",
+      "footprint_collision_note": "Walkable centre; purple edge growth blocking/hazard visual; footprint ~2.5x2.2u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_cleansed_flower_white_crystal.png",
+      "width_px": 640,
+      "height_px": 653,
+      "ppu": 256,
+      "world_width_units": 2.5,
+      "world_height_units": 2.551,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+1",
+      "purpose": "Cleansed flower steps reclaimed by grass/cream flowers, small white crystal sprouts at base.",
+      "footprint_collision_note": "Walkable centre; flower/crystal edges soft-blocking; footprint ~2.5x2.2u",
+      "status": "candidate"
+    },
+    {
+      "file": "stairs_bifurcated_plaza_navy_banner.png",
+      "width_px": 896,
+      "height_px": 712,
+      "ppu": 256,
+      "world_width_units": 3.5,
+      "world_height_units": 2.781,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "pivot_note": "bottom-centre of trimmed sprite (foot/entry centre approx.) for foot-Y sorting",
+      "height_band_rise": "+2",
+      "purpose": "Bifurcated plaza stairs splitting to upper terrace, navy route/church banner at centre landing.",
+      "footprint_collision_note": "Walkable both upper flights + landing; parapets/banner wall blocking; footprint ~3.5x2.4u",
+      "status": "candidate"
+    }
+  ]
+}

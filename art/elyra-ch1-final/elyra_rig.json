@@ -1,0 +1,53 @@
+{
+ "character": "elyra",
+ "cell": [
+  256,
+  384
+ ],
+ "baseline_y": 368,
+ "pivot_feet": [
+  128,
+  368
+ ],
+ "dirs": [
+  "s",
+  "se",
+  "e",
+  "ne",
+  "n",
+  "nw",
+  "w",
+  "sw"
+ ],
+ "layers_per_dir": [
+  "scarf_cloak(z0)",
+  "leg_l/leg_r(z10)",
+  "torso(z20)",
+  "head(z30)",
+  "halo(z35)",
+  "shards_separate(z40)"
+ ],
+ "bones": [
+  "root",
+  "legs",
+  "torso",
+  "scarf_cloak",
+  "head",
+  "halo",
+  "shards_orbit"
+ ],
+ "shards": {
+  "count": 12,
+  "separate_layer": true,
+  "forms": [
+   "orbit",
+   "dual",
+   "sword",
+   "scythe",
+   "ultimate_ring"
+  ],
+  "data": "elyra_shard_forms.json",
+  "sprite": "shards/crystal_shard_2d.png"
+ },
+ "notes": "Procedural rig-layer animation from elyra-8dir cutouts; leg L/R feather split. Painted-under joints/arm split still owed for large rotations."
+}

@@ -1,0 +1,9 @@
+r0 S  robust_ratio 1.5085 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.5971 (<=0.60) main_offsets [0.5, 2.0, 1.0, 0.0]
+r1 SE robust_ratio 1.4653 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.4724 (<=0.60) main_offsets [-9.5, -0.5, 1.0, 0.5]
+r2 E  robust_ratio 1.2542 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.5247 (<=0.60) main_offsets [0.5, 0.0, 0.0, 0.0]
+r3 NE robust_ratio 1.3214 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.5198 (<=0.60) main_offsets [0.5, -0.5, 1.0, 0.5]
+r4 N  robust_ratio 1.4882 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.5851 (<=0.60) main_offsets [0.5, -15.5, 1.0, 0.0]
+r5 NW robust_ratio 1.1935 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.3903 (<=0.60) main_offsets [0.5, 0.0, 0.0, 0.0]
+r6 W  robust_ratio 1.4557 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.4294 (<=0.60) main_offsets [0.5, 0.5, 0.0, 0.0]
+r7 SW robust_ratio 1.1835 (>=1.15) height_ratio 1.2411 (>=1.10) IoU_ant_lock 0.3815 (<=0.60) main_offsets [0.5, 0.5, 0.5, 0.0]
+PASS sheet (option-c robust gate)
