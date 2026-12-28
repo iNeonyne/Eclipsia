@@ -1,14 +1,14 @@
 # Playbook: Git LFS — honest current state (2026-12-28), adoption rules
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Git LFS — honest current state (2026-12-28), adoption rules. Status (verified 2026-12-28): INSTALLED. Git LFS 3.8.1. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Git LFS — honest current state (2026-12-28), adoption rules. Status (verified 2026-12-28): INSTALLED. Git LFS 3.8.1. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
 | Git LFS | **3.8.1** (`git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)`, verified), MIT |
-| Binary | `~/workspace/tools/git-lfs/git-lfs` (machine-local, outside this repo; Git LFS **3.8.1**) — use via `PATH=~/workspace/tools/git-lfs:$PATH git lfs …` (the binary's own dir must be on PATH; `~/workspace/tools` alone does not resolve `git lfs`, verified 2026-12-28) |
+| Binary | `~/workspace/tools/git-lfs` (machine-local, outside this repo; Git LFS **3.8.1**) — use via `PATH=~/workspace/tools:$PATH git lfs …` |
 | State today (2026-12-28) | Root `.gitattributes` **does** cover `*.glb`, `*.blend`, `*.fbx` (`filter=lfs diff=lfs merge=lfs -text`), **but** the main GLB/BLEND files already in the repo are plain Git blobs with **~0 LFS objects**, and PNGs (~1.73 GB) are **not** LFS-tracked. So LFS is configured on paper, not actually carrying the assets. **No asset migration** is performed or implied by this file; any migration needs explicit user approval. |
 
 How it works: tracked files become small text pointer files in Git; real
@@ -65,7 +65,7 @@ If any box is unchecked: stay on plain Git + size discipline
    (mirror/quota/public-exposure implications named).
 2. `git lfs install` (per-user filters; `--local` for repo-only), commit
    `.gitattributes` with agreed patterns (starter set in 37 §6.5, scoped
-   by path where possible, e.g. `game/assets/**` over bare `*.bin`).
+   by path where possible, e.g. `assets/**` over bare `*.bin`).
 3. Add a test binary, commit, verify pointer in Git + object in
    `.git/lfs`; fresh-clone test: clone → `git lfs pull` → open project →
    headless Blazium import/build.
@@ -77,7 +77,7 @@ If any box is unchecked: stay on plain Git + size discipline
 ## Exact agent commands
 
 ```bash
-export PATH=$HOME/workspace/tools/git-lfs:$PATH  # machine-local git-lfs 3.8.1
+export PATH=$HOME/workspace/tools:$PATH  # machine-local git-lfs 3.8.1
 git lfs version                       # expect 3.8.1
 
 # --- inspection (safe any time, read-only) ---
@@ -89,21 +89,21 @@ git check-attr filter -- path/to/file.blend   # is this path LFS-tracked?
 # --- adoption (ticket + approval only) ---
 git lfs install                       # or: git lfs install --local
 git lfs track "*.blend" "*.glb"       # writes .gitattributes — quote patterns!
-git lfs track "game/assets/textures/**"    # path-scoped beats extension-wide
+git lfs track "assets/textures/**"    # path-scoped beats extension-wide
 git add .gitattributes && git commit -m "chore: adopt Git LFS for binary assets"
 git lfs ls-files --size               # verify after adding assets
 
 # --- fetch / checkout discipline ---
 GIT_LFS_SKIP_SMUDGE=1 git clone <url> # pointers only (code-only agent)
 git lfs pull                          # materialise LFS files in worktree
-git lfs fetch --include="game/assets/**" --exclude=""   # selective fetch
+git lfs fetch --include="assets/**" --exclude=""   # selective fetch
 git lfs prune --dry-run               # see what local cache cleanup would drop
 
 # --- locking (needs LFS server + lockable attribute) ---
 # .gitattributes:  *.blend filter=lfs diff=lfs merge=lfs -text lockable
 git lfs locks                         # who holds what
-git lfs lock <path/to/town-or-prop>.blend  # Elyra is 2D (PB-D1): no Elyra .blend exists
-git lfs unlock <path/to/town-or-prop>.blend
+git lfs lock assets/elyra/elyra.blend
+git lfs unlock assets/elyra/elyra.blend
 # unlock --force is for breaking a stale lock: ticket + owner notified, never routine
 
 # --- migration analysis (read-only; import = history rewrite, gated) ---
@@ -161,7 +161,7 @@ Locking policy lives in 37 §7 either way.
 
 ## Sources
 
-- Local: machine-local `~/workspace/tools/git-lfs/git-lfs` (3.8.1); root `.gitattributes` in this repo.
+- Local: machine-local `~/workspace/tools/git-lfs` (3.8.1); root `.gitattributes` in this repo.
 - Playbook 37: `workflows/37-version-control-backup.md` (§6–§7, §12).
 - Git LFS: https://git-lfs.com — docs/man pages in https://github.com/git-lfs/git-lfs
 - GitHub LFS quotas/limits: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage

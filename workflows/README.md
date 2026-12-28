@@ -105,7 +105,7 @@ Audit record:
 | 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) | Dialogue Portraits & Expression Art (2D portraits LOCKED) |
 | 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) | Post-Launch Chapter Content Update Pipeline |
 | 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) | Modular Architecture & Building Kit |
-| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | Elyra Weapon Forms (Dual Daggers Live; 12-Shard System Paused) |
+| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | Elyra Shard Forms Production (12-Shard Presentation System) |
 | 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) | Inventory, Items, Consumables & Key Items |
 | 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) | Weather + Day/Night as a Gameplay System (conditional) |
 | 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) | Corruption System: Design, Production, and Chapter 1 Scope |
@@ -158,8 +158,8 @@ Audit record:
 | 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | AI 2D Sprite Cleanup & Consistency |
 | 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) | HD-2D Sprite Cast Contract |
 | 122 | [122-portrait-dialogue-expression-production.md](122-portrait-dialogue-expression-production.md) | Portrait & Dialogue Expression Production |
-| 123 | [123-weapon-shard-layer-production.md](123-weapon-shard-layer-production.md) | Weapon Layer Production (Short Dual Crystal Daggers; 12-Shard Route Paused) |
-| 124 | [124-total-size-budget-12gb.md](124-total-size-budget-12gb.md) | Total Size Budget: 12 GB Optimize Target, No Hard Cap (Allocation, Play Packs, Growth Gates) |
+| 123 | [123-weapon-shard-layer-production.md](123-weapon-shard-layer-production.md) | Weapon / Shard Layer Production |
+| 124 | [124-total-size-budget-12gb.md](124-total-size-budget-12gb.md) | Total Size Budget: 12 GB Ceiling (Allocation, Play Packs, Growth Gates) |
 | 125 | [125-chapter-estimation-eta.md](125-chapter-estimation-eta.md) | Chapter Estimation & ETA |
 | 126 | [126-art-agent-review-protocol.md](126-art-agent-review-protocol.md) | Art Agent Review Protocol |
 | 127 | [127-sprite-sheet-making-pixelorama.md](127-sprite-sheet-making-pixelorama.md) | Sprite-Sheet Making with Pixelorama |

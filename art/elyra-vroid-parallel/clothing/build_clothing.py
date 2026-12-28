@@ -6,10 +6,6 @@ Blender Z-up, FRONT = +Y (exports to glTF front -Z, matching the VRM).
 Scale note: uniform x1.03..x1.12 on whole character -> 1.65..1.79 m.
 Canon: black armour dress, tattered black split-panel cloak, purple
 scarf + cloak lining ONLY, gold trim, red gems, skin hands (not covered).
-HISTORICAL candidate description: superseded 2026-12-28 (LEDGER D15) by
-variant C combat gown/high-slit layered skirt/thigh boots/light armour/
-less arm armour, white crystals never purple, black cloth gloves with
-gold trim kept (replaces skin-hands lock). Not integrated/final.
 Real volume: fold displacement in geometry, solidify thickness on all
 cloth shells, layered strata dress < cloak < scarf, lining inset shell.
 """

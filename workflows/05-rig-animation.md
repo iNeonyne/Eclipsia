@@ -1,10 +1,8 @@
 # 05 — 2D Rig + Animation Craft: HD-2D Sprite Cast (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -24,13 +22,12 @@ they differ in detail. This front section is the contract they implement.
 - **Cast:** detailed 2D sprites in 3D iso town; camera ortho ~9 m,
   pitch −35.264°/yaw 45°, 128 px/m; renderer `gl_compatibility`;
   mobile-only Android, touch only, no desktop/WASD.
-- **Dual crystal daggers = separate combat-only layer (D26); idle 0 crystals (D24).** Daggers are never
+- **12 white shards = separate sprite layer, LOCKED.** Shards are never
   rigged to the body, never merged into body frames, never weighted/baked
   into a solid weapon. This file owns the body gesture + sync marker;
   70 owns shard assembly/choreography; 15 owns trails/glow presentation.
-- **Black cloth gloves with gold trim; damage reveals robotics, LOCKED.**
-  Hand poses are gloved hands; damaged state swaps in torn-glove robotics
-  overlays (02). Light-armour fighting outfit, less arm armour.
+- **Skin hands; damage reveals robotics, LOCKED.** Hand poses are skin
+  hands; damaged state swaps in the robotics layer (02). No glove shells.
 - **Colour law in motion:** white = sanctuary/Elyra, purple = corruption +
   scarf/lining, red = danger/RED telegraphs/eyes/gems. Animation never
   recolours a telegraph purple to match a corrupted enemy.
@@ -73,7 +70,7 @@ attack 4–8 keys with uneven holds (§16E.4 — ms timeline, never flat fps).
 
 | Class | Clips |
 |---|---|
-| Elyra | idle, walk, run, dash, hurt, death/respawn, talk, interact; per form (Dual/Sword/Scythe): light combo, skill 1–3 gestures, ultimate gesture — body only, shards separate. **Production staging set; Ch1 player availability = Dual + Dawnbrand only (49/70)** |
+| Elyra | idle, walk, run, dash, hurt, death/respawn, talk, interact; per form (Dual/Sword/Scythe): light combo, skill 1–3 gestures, ultimate gesture — body only, shards separate |
 | Named NPC | idle, walk, talk (2-frame minimum), gesture set per role (47) |
 | Enemy | idle, move, windup (telegraph pose), strike, recover, hurt, death; windup silhouette must differ from idle at town zoom |
 | Boss | enemy set + phase-change, stagger, arena-entry; telegraph floor 0.45 s (07/18) is never eaten by animation |
@@ -113,19 +110,21 @@ Every combat clip carries markers: `windup_start`, `active_start`,
   cancel logic. Direction is a sector parameter, not 8 duplicated trees.
 - Shards: 12 separate sprite nodes, pooled, scripted transforms (70);
   sync via clip markers, never parented to a hand bone.
-- Particles in animation (dust, sparks): `CPUParticles3D` default;
-  GPUParticles3D runs in Compatibility minus trails/sub-emitters/SDF/`emit_particle()` (15 §4, 24/28) — never depend on those four.
+- Particles in animation (dust, sparks): `CPUParticles3D` only —
+  gl_compatibility has no GPU particles (15 §4).
 - Atlas/import: lossless, Nearest-with-mipmaps per 04, padding/dilation
   checked; animation data is frame/marker tables in text form, diffable.
 
 ## Tools (installed truth)
 
-Tool status truth = BOUNDARIES Tool Status (single source; do not
-restate the installed list here). This file uses: Python+Pillow,
-ImageMagick, Unfaker (cleanup only; **Pixel Snapper BANNED**, mention
-only as banned), Blazium capture; Blender is town/props only here.
-Onion-skin/preview via Pillow scripts + Blazium capture — NOT-installed
-editors (BOUNDARIES) are never claimed.
+Installed: Blazium 0.9.149, Blender (town/props only here), Git LFS,
+JDK 17, Android SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled,
+Python+Pillow, ffmpeg, ripgrep, Node, `tools/bin` (gdtoolkit, spritepacker,
+oxipng, pngquant, gltfpack, glTF-Transform, KTX, rfxgen, actionlint,
+shellcheck, pre-commit). Cleanup = Unfaker only; **Pixel Snapper BANNED**
+(mention only as banned). NOT installed: Krita, Inkscape, Audacity, LMMS,
+Material Maker, LibreSprite, laigter, sox, astcenc — onion-skin/preview
+via Pillow scripts + Blazium capture, never claimed otherwise.
 
 ## Validation
 
@@ -142,7 +141,6 @@ editors (BOUNDARIES) are never claimed.
    counts vs manifest, origin constancy, shard count = 12 separate nodes.
 
 ## Gates — PASS / FAIL / NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 05 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 05 (2D rig/animation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -195,20 +193,19 @@ Yes — a 2D design can be rigged like a puppet. Bones move layered art
 pieces; optional mesh vertices + weights bend soft pieces (cloak, scarf,
 hair, skirt) instead of rotating them as stiff cards `[Sourced S68][S72]`.
 The catch: **one flattened PNG is not a rig-ready character.** The current
-2D Elyra (877×1446 single pose, not a repo path — see 02/31) is a
+2D Elyra (`your_files/elyra-2d-mc/char_elyra_mc_2d.png`, 877×1446) is a
 look target / single pose. Full motion needs the same design re-authored
 as separated layers with hidden overlap painted under joints; weights
 cannot separate pixels that overlap in one flat image (arm over chest,
 cloak over leg) without smearing the neighbour `[Sourced S73]`.
 
 Recommended Elyra mode = **hybrid**:
-- **Rigid cutout** for face/head, halo (no ear units), the light armour's
-  reduced arm armour (less arm armour — minimal guards), gloved hands,
-  bone panel, thigh armour, boots — armour bending reads broken.
+- **Rigid cutout** for face/head, halo, ear units, pauldrons, arm guards,
+  hands, bone panel, thigh armour, boots — armour bending reads broken.
 - **Mesh-deformed** for cloak panels + lining, scarf wraps/tails, hair
   locks, dress skirt/tassets, detached sleeves — silhouette motion lives
   here, exactly where the 3D candidate read blocky.
-- **Code-driven separate layer** for the Dual crystal daggers (123; 70 paused forms): never bake
+- **Code-driven separate layer** for the 12 white shards (70): never bake
   shards into the body rig; orbit/assembly stays gameplay code.
 
 ### 16D.2 Three modes — pick lightest that survives the poses
@@ -263,9 +260,9 @@ with no shadow floats no matter how good the rig is.
   clip; downscale with nearest/cluster rules (04), never smooth-blur
   pixel clusters.
 - Layers (back→front slots): cloak back panels, lining, scarf tails,
-  back hair, legs/boots, skirt/tassets, torso/light armour, bone panel,
-  arms (less arm armour)/gloved hands, scarf wraps, head/face, front hair
-  locks, halo (no ear units), chest gem. Every cut gets **hidden-cap overlap** painted under
+  back hair, legs/boots, skirt/tassets, torso/armour, bone panel, arms/
+  guards/hands, scarf wraps, head/face, front hair locks, halo, ear
+  units, chest gem. Every cut gets **hidden-cap overlap** painted under
   the joint (starting rule 6–10% of limb width at source res) so bends
   never open transparent holes `[Sourced S72][S73]`.
 - Bones 28–38 hero: root/hips/spine/chest/neck/head, shoulder/upper/
@@ -277,16 +274,16 @@ with no shadow floats no matter how good the rig is.
   ≤3 influences/vertex hero, ≤2 NPC, prune near-zero weights — vertex
   transform cost scales with vertices × influences `[Sourced S74]`.
 - Draw order is an animated state, not a fixed tree: arm behind/in-front
-  of cloak, scarf over/under reduced arm armour, leg crossing skirt. Native route
+  of cloak, scarf over/under pauldron, leg crossing skirt. Native route
   = discrete `z_index`/visibility keys at occlusion beats; pop hidden by
   switching during fast motion or behind cloak mass `[Sourced S75]`.
 - IK: `SkeletonModification2DTwoBoneIK` exists for arms/legs but the
   modification classes are **experimental** in Godot docs — spike in
   Blazium 0.9.149 before depending on them `[Sourced S69]`. FK clips
   must read correctly with IK off (low tier / fallback), same rule as
-  §16D.3. Procedural layer after clips: breathing, turn lean, dash
-  squash, cloak/scarf spring lag (code springs on tip bones; secondary-motion
-  tuning spirit: 25), hurt flash via modulate/material zone.
+  §16C.2. Procedural layer after clips: breathing, turn lean, dash
+  squash, cloak/scarf spring lag (code springs on tip bones, §8A tuning
+  spirit), hurt flash via modulate/material zone.
 - Face: swap sprites (eyes/mouth/brows) on head bone, dialogue set
   larger; never mesh-deform the face at gameplay size.
 
@@ -315,16 +312,17 @@ drawing. Smooth facing = more authored/baked facings + transition tricks:
 | Tool | Verdict |
 |---|---|
 | **Blazium/Godot native Skeleton2D** | **Default.** Free, no runtime licence/plugin, AnimationTree reuse `[S68]` |
-| Krita | **NOT INSTALLED** — historical/research only; layered parts via Pillow/ImageMagick + Blender paint |
-| COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical/research mention only; no local enable proof claimed) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
-| Pixelorama 1.2.5 (MIT) | **INSTALLED** (127/tools/pixelorama): frame/tag/palette authoring + headless sheet export. LibreSprite/Krita NOT INSTALLED |
-| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical/research mention only), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
+| Krita (already kept) | Layered part authoring + hidden caps; export layers to atlas | (not in installed set — see tool truth above)
+| COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28) (2.2.1, Blender 5.2.4 enable PASS) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
+| Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0) | **NOT INSTALLED locally** (historical/research mention): bigger-sprite frame/tag/palette authoring + headless sheet export; Krita likewise NOT INSTALLED locally (not primary painting locally) |
+| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
 | DragonBones / LoongBones | Legacy editor, runtimes open but Godot path unproven; successor is paid cloud — **not** the free pipeline `[S77]` | (not in installed set — see tool truth above)
 | Spine | Paid + runtime licence terms — reference craft only, rejected under free-only rule | (not in installed set — see tool truth above)
 | Rigby2D / OpenBone (new open-source claims) | Watch/spike only: beta, no Android arm64 build — gated on device proof before any production dependence `[S78]` |
 | Live2D / Rive / Synfig / OpenToonz | Rejected: proprietary/free-tier traps, no Linux/Godot runtime, or bake-only |
 
-Tool truth = BOUNDARIES Tool Status: every non-native tool in this table is NOT INSTALLED unless BOUNDARIES says otherwise — historical/research mentions only, never a prescribed route. Installing any is a 22-policy ticket, not assumed here.
+Installs above were Neonyne-directed 2026-12-28 (research + install
+useful, licence-checked, record tools/APPS.md + Playbook 22).
 
 ### 16D.7 Mobile budgets + production order `[Proposal]`
 
@@ -388,7 +386,7 @@ production shortcut that must not destroy the pixel silhouette (§16E.3).
 ### 16E.2 Verdict: rig the body, redraw the extremes `[Proposal]`
 
 Pure frame-by-frame Elyra at 8 directions = ~1,120 unique paintings
-(lean, mirrored; §16E.5 — full 3-form combat scope; the production contract is 121 §3/§8: 293 body frames + 71 overlays, form difference via shards, so §16E.5 is rig-economics planning, not a second production count) and every timing/identity edit repaints ×5
+(lean, mirrored; §16E.5) and every timing/identity edit repaints ×5
 authored facings. Pure rig = rubbery armour, smeared overlaps, no true
 facing change (§16D). Hybrid, per clip:
 
@@ -444,9 +442,8 @@ Dual Blades startup 60–90 ms (25 §3) is shorter than one 12 fps hold
 lands late or anticipation vanishes. Combat = key poses on an ms
 timeline: anticipation ≤16.7 ms after press, smear/contact 30–50 ms at
 the exact hitbox timestamp, recovery easing out. Rates: idle ~8,
-walk 12 (8 drawings = 667 ms cycle; at locked 4.5 m/s that needs a 3.0 m
-stride/cycle or feet slide — so walk cycle rate/stride must be solved
-against 4.5 m/s in the first-direction proof, not assumed at 12), dash 15–24-equivalent, talk 8 + face swaps, death 12 with
+walk 12 (8 drawings = 667 ms cycle; ground speed = stride ÷ cycle or
+feet slide), dash 15–24-equivalent, talk 8 + face swaps, death 12 with
 held tail. 24 fps judders at 60 Hz display (2.5 holds/drawing); fine
 for one-shot contact sequences timed in ms, not loops. A rig keys this
 natively; baked frames must preserve per-frame durations
@@ -470,15 +467,15 @@ rigs + keyframed poses retargeted across facings + ~200 redrawn partials
 larger cells; new character on same skeleton ≈15–30% of first. Texture
 area ~140× less (parts atlas vs frame cells) `[S97]`.
 
-Memory (trimmed ~50%, mips ×4/3, ASTC 6×6 = 16 B/36 px): the full
-1,120-frame lean set at 256×384 cells ≈ **31 MiB** — not resident-viable
-baked whole. The production contract is smaller: 121's 293 full body
-frames ≈ 8.1 MiB on the same maths (+71 small overlay parts, not full
-cells), which is why 121, not this planning set, governs residency.
-ASTC 4×4 (1 B/px) would put 293 frames at ≈18 MiB, so block size
-decides the cap. Rigged parts atlas ≤2 MiB even at 512 lossless.
-Proposed resident caps: Elyra ≤16 MiB (needs ASTC 6×6-class or rig/bake
-split — prove, don't assume), enemy type ≤4 MiB, NPC ≤2 MiB.
+Memory (trimmed ~50% after padding, mips ×4/3): baked lean Elyra
+ASTC 6×6 ≈15.6 MiB at 256-tall cells, 35 MiB at 384, 62 MiB at 512 —
+01 §11's "~4 MiB" does not survive bigger cells. At 04's proposed
+256×384 hero cell it falls to ~6 MiB, so **cell size (04) decides
+whether baked Elyra is resident-viable; authoring volume (1,120
+paintings) is the cost either way**. Rigged parts atlas ≤2 MiB even at
+512 lossless — hero can afford lossless/ASTC 4×4 palette-exact; ASTC
+8×8 on character alpha presumed guilty, ETC2 never for characters (41).
+Proposed resident caps: Elyra ≤16 MiB, enemy type ≤4 MiB, NPC ≤2 MiB.
 Verify Blazium 0.9.149 exposes ASTC block-size control before budgeting
 6×6; if absent, baked sets pay 4×4 rates (2.25×) `[Verify]`.
 
@@ -581,7 +578,6 @@ A2D6 POCO device FPS/thermal live Elyra + 6 baked enemies + town.
 - [S65] Responsiveness beats fidelity — cancel windows/control-return, commitment as design dial: http://adventuresincausality.com/principles/GDC-L1-ANIM-0002/
 - [S66] Godot AnimationTree architecture: state machine modes, BlendSpace1D speed, OneShot upper-body, root-motion extraction: https://github.com/jacobelder/jakes-skills/blob/HEAD/game-development/references/animation-trees.md
 - [S67] Character skinning techniques: LBS volume loss/candy-wrap, DQS, corrective/PSD fixes: https://game-ace.com/blog/game-character-skinning/
-- [S68–S78] 2D skeletal/cutout research citations in §16D: URLs not retained in this file — re-verify before quoting (44); §16D claims resting on them are `[Proposal]` until re-sourced.
 - [S79] Octopath II HD-2D interview (2D pixel characters, 3D backgrounds, camera/Sequencer): https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style
 - [S80] Octopath II taller bodies, per-skill animations vs I reuse: https://www.nintendolife.com/news/2022/10/octopath-traveler-ii-devs-aimed-to-make-its-hd-2d-visuals-picture-perfect
 - [S81] Octopath 0 recruitable cap tied to per-character production: https://www.square-enix-games.com/en_EU/news/interview-octopath-traveler-0-developers-talk-town-building-ultimate-techniques-more
@@ -603,4 +599,4 @@ A2D6 POCO device FPS/thermal live Elyra + 6 baked enemies + town.
 - [S97] Skeletal vs sprite-sheet size/cost comparisons: https://esotericsoftware.com/spine-demos · https://boneloom.com/guides/skeletal-vs-sprites
 - [S98] Godot AnimationPlayer discrete frame tracks vs AnimatedSprite: https://spriteworkbench.com/guides/godot-animatedsprite-vs-animationplayer/ · https://spriteworkbench.com/guides/godot-animation-from-images/
 - [S99] Pixel cutout rig grid-warp risk: https://github.com/haingt-dev/godot-pixel-cutout-rig/blob/HEAD/docs/WHY-CUTOUT-RIG.md
-- Internal: [02](02-blender-character.md), [12](12-blender-3d-modeling-deep.md), [15](15-vfx.md), [25](25-animation-combat-feel.md), [31](31-character-design.md), [41](41-asset-pipeline-import-validation.md), [44](44-how-to-research-game-dev.md), [47](47-ambient-npc-town-life-companion.md), [61](61-enemy-creature-roster-design.md), [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) (new), [BOUNDARIES](BOUNDARIES.md), tools/blender.md, tools/blender-addons.md. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order).
+- Internal: [02](02-blender-character.md), [12](12-blender-3d-modeling-deep.md), [15](15-vfx.md), [25](25-animation-combat-feel.md), [31](31-character-design.md), [41](41-asset-pipeline-import-validation.md), [44](44-how-to-research-game-dev.md), [47](47-ambient-npc-town-life-companion.md), [61](61-enemy-creature-roster-design.md), [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) (new), [BOUNDARIES](BOUNDARIES.md), tools/blender.md, tools/blender-addons.md. Canon/master directive win on conflict.

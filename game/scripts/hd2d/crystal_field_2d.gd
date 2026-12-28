@@ -78,27 +78,6 @@ func blend_amount() -> float:
 	return _blend
 
 
-## Per-crystal metadata snapshot (01 s12.5 prep): one dict per
-## shard with live position/rotation/scale/depth band, in the
-## same shape Hd2dShardMetadata.frame_specs() derives from the
-## baked-set JSON, so a future per-crystal node layer can consume
-## either source. Read-only; changes no rendering.
-func shard_metadata_snapshot() -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	for i in _shards.size():
-		var s := _shards[i]
-		out.append({
-			"i": i,
-			"pos": s.position,
-			"rot_deg": rad_to_deg(s.rotation),
-			"scale": s.scale.x,
-			"depth_band": "front" if s.z_index >= 0 else "back",
-			"alpha": s.modulate.a,
-			"variant": "crystal_shard_2d",
-		})
-	return out
-
-
 func advance(delta: float) -> void:
 	if _shards.is_empty():
 		build()

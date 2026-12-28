@@ -1,8 +1,6 @@
 # Eclipsia — All Art Bible Sources Scraped & Compiled
 Compiled 2026-12-27. Local + GitHub `iNeonyne/Eclipsia` main `327685c` (PR #9/#10 merged, no open PRs at check).
 
-> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
-
 ## Source inventory (authority order)
 1. **Neonyne latest decisions + canon** `~/workspace/ruinlight-design/gdd-canon.md` (§26 Elyra, §27/§32 shards, §34 Blazium, §35 master) — wins conflicts.
 2. **Master directive** `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` — process authority.

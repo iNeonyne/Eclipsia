@@ -4,7 +4,10 @@
 > Owner: image-reference provenance — saved prompts, model/tool choice, seed/settings, accepted/rejected references, faithful-edit record. Look/identity = 31, cleanup = 120, cast contract = 121, review protocol = 126, SHA manifest/handoffs = 129, verdict system = 58. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = art lane + integrator; unblock = body evidence (§9).
 
-**Identity locks (D24–D26, BOUNDARIES reconciled cycle 19):** idle 0 crystals, no ear/chest core, spine core back-only, Dual daggers combat-only. This ledger records what was prompted/shown/verdicted; it never settles identity. A recorded prompt is provenance, not
+**Identity conflict flag (from 126, 2026-12-28):** studio LEDGER
+D24/D25 vs PB-D2/PB-D4/31/121 identity wording is unreconciled
+(123-Q1). This ledger records what was prompted/shown/verdicted;
+it never settles identity. A recorded prompt is provenance, not
 canon, and not approval to draw final identity from it.
 
 ## 1. Purpose — the one gap this file owns

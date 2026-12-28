@@ -52,9 +52,6 @@ const VOLUME_BUSES := {
 }
 
 var settings_path := SETTINGS_PATH ## overridable for tests
-## Test/capture seam: >0 simulates a phone density (units per
-## dp) headlessly. 0 = live density. Set before building/opening.
-var per_dp_override := 0.0
 ## Integrator seams (main sets both): volume routing + pause duck
 ## without tree searches; group/name lookup remains the fallback.
 var audio_manager: Node = null ## AudioWiring, guarded
@@ -82,7 +79,7 @@ func _ready() -> void:
 	_root.visible = false
 	add_child(_root)
 	_dim = ColorRect.new()
-	_dim.color = Color(UiKit.SCRIM, 0.72)
+	_dim.color = Color(0.01, 0.02, 0.06, 0.72)
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_dim)
 
@@ -118,8 +115,7 @@ func _ready() -> void:
 		map_requested.emit()))
 	_pause_box.add_child(_menu_button("Settings", func() -> void:
 		_show(&"settings")))
-	# S-10: this is the manual save point; say so on the button.
-	_pause_box.add_child(_menu_button("Save & Title (manual save)", func() -> void:
+	_pause_box.add_child(_menu_button("Save & Title", func() -> void:
 		save_and_title_requested.emit()))
 
 	_scroll = ScrollContainer.new()
@@ -147,15 +143,14 @@ func _ready() -> void:
 
 
 func _per_dp() -> float:
-	return per_dp_override if per_dp_override > 0.0 \
-		else SafeAreaLayout.current_per_dp(self)
+	return SafeAreaLayout.current_per_dp(self)
 
 
 ## Panel inside the display safe area, re-laid-out on resize.
 ## Height is capped to the safe rect; the settings scroll absorbs
 ## the difference so Back/resume rows never clip off-screen.
 func _layout() -> void:
-	if _panel == null:
+	if _panel == null or not is_inside_tree():
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
 	var rect := SafeAreaLayout.panel_rect(safe,
@@ -392,7 +387,7 @@ func set_setting(key: StringName, value: Variant) -> void:
 		return
 	_settings[key] = value
 	_apply_volume(key)
-	_save_settings(key)
+	_save_settings()
 	setting_changed.emit(key, value)
 
 
@@ -402,7 +397,7 @@ func reset_defaults() -> void:
 		_apply_volume(key)
 		_sync_control(key)
 		setting_changed.emit(key, DEFAULTS[key])
-	_save_settings(&"__all__")
+	_save_settings()
 
 
 func _sync_control(key: StringName) -> void:
@@ -489,21 +484,8 @@ func _load_settings() -> void:
 		_apply_volume(key)
 
 
-## Load-modify-save. Volume keys another panel (legacy HUD volume
-## panel, same settings.cfg keys) wrote since this panel loaded
-## are newer than our in-memory copy -- this panel saves on every
-## change, so a differing disk value can only be another writer.
-## Adopt those (except the key being changed / a full reset)
-## instead of stomping them back.
-func _save_settings(changed: StringName = &"") -> void:
+func _save_settings() -> void:
 	var config := ConfigFile.new()
-	if config.load(settings_path) == OK and changed != &"__all__":
-		for key: StringName in VOLUME_BUSES:
-			if key != changed and config.has_section_key(
-					"settings", String(key)):
-				_settings[key] = config.get_value(
-					"settings", String(key),
-					_settings.get(key, DEFAULTS[key]))
 	for key: StringName in _settings:
 		config.set_value("settings", String(key), _settings[key])
 	config.save(settings_path)

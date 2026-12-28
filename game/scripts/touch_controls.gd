@@ -378,7 +378,7 @@ func _draw() -> void:
 		# Darker plate than the old translucent colour fill so the
 		# white label keeps contrast without the outline pass.
 		_disc(pos, button_radius(),
-			Color(UiKit.SCRIM, 0.85 if pressed else 0.62))
+			Color(0.04, 0.06, 0.14, 0.85 if pressed else 0.62))
 		_ring(pos, button_radius(), 3.0,
 			Color(color.r, color.g, color.b, 0.95 if pressed else 0.9))
 		labels.append({"pos": pos + Vector2(0.0, font_size * 0.35),

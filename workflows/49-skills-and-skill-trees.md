@@ -1,8 +1,8 @@
 # 49 — Skills & Skill Trees (Active Verbs, Builds, Respec)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 49 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. Pointers (duplication trim)
@@ -77,13 +77,10 @@ level", it belongs to level growth, not the tree.
 
 - Shared slot cooldowns across forms vs independent cooldowns (`48` §5.2
   prefers shared slots [P]) — decide before skill data is authored.
-- Exact tree size/point income (this file §7 counted candidate is the single
-  tree source; `19` §4.2 owns point income only — reconciled 2026-12-28).
+- Exact tree size/point income (this file §7 proposes a counted candidate;
+  `19` §4.2 proposes 75–85 nodes / 49 points — reconcile in one ticket).
 - Respec cost: free at sanctuary [P, `19`] vs cheap coin — decide by playtest.
-- Which canon crystal/tree nodes grant S2/S3 (studio LEDGER D12 source
-  DECIDED 2026-12-28, BOUNDARIES approvals record; nodes/beats unnamed,
-  no Ch1 grant — Ch1 availability itself is canon-locked above:
-  Dual + Dawnbrand only, Sword Ch2, Scythe Ch4, ultimate Ch8).
+- How many forms/skills are actually available in Chapter 1 vs later chapters.
 - Whether capstone attunement is per-form or one global attunement (§7.3).
 
 ## 3. Reference games: take / adapt / reject
@@ -96,7 +93,7 @@ for a **single-character, story, mobile** action RPG — not a loot grinder.
 | **Alabaster Dawn / CrossCode** (Radical Fish) | Per-weapon trees whose payoff is new **Combat Arts** (verbs), not only stats; break-gauge synergy; timed-input branches | Per-**form** trunks; arts = skill mutations; break = one skill job among several | 8 weapons' worth of separate progression; gem/crafting layers on top (no gear [L]) |
 | **Hades** (Supergiant) | Few fixed **verb sockets** (Attack/Special/Cast/Dash/Call) that all modifiers attach to; additive % pool so stacking has diminishing returns; Mirror-style pick-one-of-a-pair for identity | Sockets = Skill Slot 1/2/3 + Dash + Ultimate per form; forks = pick-one pairs | Run-random drafts as the main build system (Eclipsia is authored story, not roguelike runs) |
 | **Last Epoch** | **Each active skill has its own small tree**; form/conversion/trigger nodes change what a skill *is*; trees deliberately not completable (20 points), powerful nodes mutually exclusive; limited equipped/specialised slots force choice | Per-skill mutation forks inside each form trunk (§7); slot scarcity already exists via 3 skills/form | 100+ trees' content volume; loot/gear supplying the numbers |
-| **Diablo II → III → IV arc** | Diablo II: too few points to max everything = each point shuts a door. Diablo IV: cheap tree respec, permanence pushed to slower systems | Cheap/free sanctuary respec; permanence = story unlocks + crystal investment | Diablo II no-respec bricked characters; Diablo III removing the tree entirely (no identity); guide-copying as the intended path |
+| **Diablo II → III → IV arc** | D2: too few points to max everything = each point shuts a door. D4: cheap tree respec, permanence pushed to slower systems | Cheap/free sanctuary respec; permanence = story unlocks + crystal investment | D2 no-respec bricked characters; D3 removing the tree entirely (no identity); guide-copying as the intended path |
 | **Path of Exile** | Keystones with real tradeoffs; scarcity law (own ~10% of the web); pathing cost as a decision | 1–2 keystone-style rule nodes per form with a downside | 1,300-node web on a phone; needing a third-party planner = UX failure [S]; respec priced in regret orbs |
 | **World of Warcraft (old → MoP talents)** | Lesson: huge combination spaces guarantee unbeatable + unusable builds and guide-copying; fewer, bigger picks fixed it | Small tree, big nodes, solver-checked (§14) | Talent rows copied wholesale; PvP-driven homogenisation |
 
@@ -260,14 +257,14 @@ Per form trunk (×3 forms):
 | **Per form** | **22** | **18** | |
 
 Shared Elyra trunk: **12 positions** — pick-one tiers for dash, sanctuary,
-survival, exploration; verb/rule only, no raw +damage.
+survival, exploration; verb/rule only, no raw +damage (`19` §4.1).
 
 **Totals: 78 positions, 66 ownable.** Point income candidate [P, from
 `19`]: 1 point/level → 49 by cap 50, +1 per form unlock. Fork/capstone
 nodes cost 2 points, others 1 → full ownable cost ≈ 78–84 points, so a
 finished build affords **~60%** — inside the sourced 40–70% scarcity band
 [S]. Crystal essence (`19`) gates top tiers/capstones so points alone
-cannot rush a capstone in Chapter 2. **Validate with the solver (§13)
+cannot rush a capstone in Chapter 2. **Validate with the solver (§14)
 before locking**; if typical builds afford >70%, cut points or raise fork
 costs — do not add filler nodes to dilute.
 
@@ -283,7 +280,7 @@ ban [S]).
 - **Capstones:** soft exclusivity — unlock freely, **attune one** per
   loadout at a sanctuary (`19` [P]). Open decision: per-form attunement
   vs one global. Global is the stronger identity choice; per-form is
-  kinder to form-swappers. Prototype both, decide with telemetry (§15).
+  kinder to form-swappers. Prototype both, decide with telemetry (§16).
 - **Keystones (optional, ≤1 per form):** rule flip **with a downside**
   (e.g. "shards never reform: +break, −dash charges") — build-enabling
   for some, build-breaking for others [S]. A keystone picked by >90% of
@@ -426,7 +423,7 @@ handed to the player when they are least equipped to parse it [S]. Rules:
 
 - **One trunk per tab** (Dual Blades / Sword / Scythe / Elyra), shared
   centre visible; never a 78-node wall. Pinch/pan only inside a trunk,
-  with an overview strip showing where you are in the trunk [P] (tree UI only — not a world minimap; 46 owns map UX and Ch1 has no live minimap).
+  with a minimap strip showing where you are [P].
 - **Visual weight = actual weight:** capstones/forks large with distinct
   art; magnitude nodes small, uniform, low-contrast [S]. Regional identity
   per form (colour + icon + shard silhouette) so navigation works before
@@ -499,30 +496,26 @@ Budget by type before authoring; verb/fork nodes are the expensive ones:
 Cut order when scope bites (`10` MoSCoW): magnitude nodes first, then
 shared-trunk breadth, then second capstone per form. **Never** cut fork
 animation/VFX reads to save cost — an invisible choice is a trap node.
-Chapter 1 player scope [Canon]: Dual Blades + Dawnbrand (S1) only;
-S2/S3 locked throughout Ch1 (LEDGER D12 source decided, granting nodes unnamed).
-Vertical-slice staging [P] may stage a second form / S2/S3 beats in dev
-builds — one fork per staged skill, shared trunk tier 1–2, no capstones —
-to prove the loop (spend → feel difference → respec → try other side)
-before authoring 78 positions, without granting them in Ch1. Full tree is
-Chapter 2+ production, sized after slice verdict.
+Chapter 1 / vertical-slice scope [P]: 1–2 forms, their 3 skills each,
+one fork per skill, shared trunk tier 1–2, no capstones — prove the loop
+(spend → feel difference → respec → try other side) before authoring 78
+positions. Full tree is Chapter 2+ production, sized after slice verdict.
 
 ## 15. Testing and QC gates
-**Gates (2026-12-28): NOT RUN;** owner = 49 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Record PASS / FAIL / NOT RUN / BLOCKED honestly; makers never self-QC
 substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):
 
 | Gate | Criterion |
 |---|---|
-| **SKL1 Brief** | Every skill has a one-page brief (§4.1); every node serves a build sentence (§9) |
-| **SKL2 Solver** | §13 validator green: reachability, exclusivity, scarcity ≤70%, chapter budgets |
-| **SKL3 Viability** | ≥6 named builds clear anchor encounters inside `48` bands; no form/skill dominant or chaff |
-| **SKL4 Fork honesty** | Each fork side picked 20–80% in playtests; each side wins somewhere measurable |
-| **SKL5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
-| **SKL6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
-| **SKL7 Respec/save** | Free sanctuary respec, presets, orphan cascade (DEFERRED leg: patch-migration golden saves — no shipped save to migrate) |
-| **SKL8 Device** | Ch1 rotation + form swap (DEFERRED leg: full 9-skill rotation — later forms, 70 §15) at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
+| **S1 Brief** | Every skill has a one-page brief (§4.1); every node serves a build sentence (§9) |
+| **S2 Solver** | §13 validator green: reachability, exclusivity, scarcity ≤70%, chapter budgets |
+| **S3 Viability** | ≥6 named builds clear anchor encounters inside `48` bands; no form/skill dominant or chaff |
+| **S4 Fork honesty** | Each fork side picked 20–80% in playtests; each side wins somewhere measurable |
+| **S5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
+| **S6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
+| **S7 Respec/save** | Free sanctuary respec, presets, orphan cascade, patch-migration golden saves pass |
+| **S8 Device** | 9-skill rotation + form swap at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
 
 **Telemetry (local-first, `23`):** node pick rate, fork split, live
 fraction (% nodes in ≥1% of builds), build entropy, respec count, skill
@@ -561,7 +554,7 @@ choice overload tell [S].
 - [ ] Teach moment + trial preview exist (§10)
 - [ ] UI states/path-cost/compare verified on phone size (§12)
 - [ ] Respec/preset/migration tested (§11)
-- [ ] Telemetry events added; gates SKL1–SKL8 recorded honestly (§15)
+- [ ] Telemetry events added; gates S1–S8 recorded honestly (§15)
 
 ## Sources
 

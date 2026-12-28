@@ -5,8 +5,7 @@ extends AutoworkTest
 ## D4 pin: sanctuary IDs are preserved verbatim — never alias
 ## millow_shrine; sanctuary_banner_road resolution is owed at seeding.
 
-## Pid-unique: parallel Autowork processes share user:// (suitefix-cycle3).
-var PATH := "user://eclipsia_save_corpus_test_%d.json" % OS.get_process_id()
+const PATH := "user://eclipsia_save_corpus_test.json"
 
 
 func _cleanup() -> void:

@@ -16,7 +16,8 @@ restate versions/paths from memory. Two sheets, never conflated
 (127 §0): Pixelorama authoring sheet (review/slicing, never ships)
 vs spritepacker shipping atlas (padding 4, no trim).
 
-Identity locks (D24–D26 reconciled cycle 19): idle 0 crystals; daggers never enter the body file.
+⚠️ Identity conflict (127 header, 2026-12-28): LEDGER D24/D25 vs
+PB-D2/PB-D4/121 — 123-Q1 owed; shards never enter the body file.
 
 ## Trigger / inputs
 - Trigger: one character × one clip of frames is ready to assemble,
@@ -57,7 +58,7 @@ Identity locks (D24–D26 reconciled cycle 19): idle 0 crystals; daggers never e
 ## Checks
 ```sh
 python3 tools/studio/sprite_validator.py --tier elyra --json cleaned/
-# idle crystal/shard files FAIL by default (D24); never --expect-shards 12
+python3 tools/studio/sprite_validator.py --tier shard --expect-shards 12 cleaned/
 ```
 - Batch handoff runs **without** `--no-directions`; FAIL blocks
   packing, WARN = fix or recorded waiver. Label known caveats:

@@ -21,7 +21,7 @@ gothic armour-cloth, red/coral core+eyes, floating shards (**white per current c
 blue/teal on Elyra** — automated check: 0 blue/teal-dominant pixels in
 `elyra_atlas_16dir.png`) and approved first-area reference
 `ruinlight-design/first-area-style-reference.webp` (warm cracked stone, white
-marble/vines, golden shrine, ink-black banners red cross gold trim (D14), green reclaiming grass,
+marble/vines, golden shrine, navy banners red cross, green reclaiming grass,
 purple corruption pools; corruption is not an element and never Elyra-red).
 
 ## Asset rules (Neonyne, 2026-12-27)
@@ -82,7 +82,7 @@ floors. Diamonds are edge-to-edge; place on a 2:1 iso grid
 (step x ±64, y ±32 per tile at native size).
 
 ## Props — `props/`
-Bottom-centre pivot `(width/2, height)` unless noted: ink-black red-cross banner (D14)
+Bottom-centre pivot `(width/2, height)` unless noted: navy red-cross banner
 + broken banner, marble columns (tall/ruined/fallen), rubble small/large,
 rock, grass tufts, broken sword/shield/helmet (individual), war remains,
 spear cluster, wall/gate, dead/sage trees, route marker, awakening crater

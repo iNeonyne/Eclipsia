@@ -1,10 +1,10 @@
 # 17 — Enemy AI Workflow (Perception, Brains, Steering, Tokens)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 17 — enemy AI, perception, attack tokens. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 17 — enemy AI, perception, attack tokens. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow; 15. Checklists; 16. Pitfalls; 17. Chapter 1 / Briarford application; 18. Sources.
+> Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow.
 
 ## 1. Purpose and hard bounds
 
@@ -96,7 +96,7 @@ Rules that keep the layers honest:
 ```text
 Enemy (CharacterBody3D)            enemy.gd — body, health, stagger
 ├── CollisionShape3D               capsule; hurtbox = this body
-├── Visual (Node3D)                2D sprite (256×384, 8-dir), facing sector
+├── Visual (Node3D)                model/sprite rig, facing rotation
 ├── NavigationAgent3D              route + optional RVO avoidance (§6)
 ├── Perception (Node)              senses, awareness, blackboard writes
 ├── Brain (Node)                   FSM/state chart/BT player (§4)
@@ -244,7 +244,7 @@ it last confirmed, and how sure am I?* Everything else is brain.
   glimpses, orchard rows, doorway crossings), not to make a stealth
   game. Damage taken sets awareness to 100 instantly: being hit by an
   unseen attacker must aggro, or ranged Elyra play becomes free.
-- **Facing is information.** The cone follows the sprite's facing sector
+- **Facing is information.** The cone follows the visual model's
   facing, and turn rate is capped (T: 180–360°/s by archetype) so the
   player can read where an enemy is looking and slip past a patrol.
   Instant snap-turning to Elyra is omniscience with extra steps.
@@ -346,30 +346,41 @@ waypoints, orbit Elyra forever, or stack into one capsule.
   off-screen*. A wedged enemy in view destroys encounter credibility
   faster than any balance error. Log every stall with position (§13).
 
-### 6.2 Baking the navmesh for iso levels — pointer (owner: 111)
+### 6.2 Baking the navmesh for iso levels
 
-The bake contract — bake parameters (`agent_height`,
-`agent_max_climb`, `agent_max_slope`, `cell_size`/`cell_height`),
-one-profile-per-body-class, bake-from-collision, re-bake and
-connectivity checks, runtime re-baking — is owned by
-`111-navmesh-pathfinding-authoring.md` §2. This file does not
-restate it; on any conflict 111 wins and this copy is the defect.
+Bake parameters describe the body the mesh is legal for (S):
 
-What 17 owns and hands to 111 as input is the **enemy body radius**:
+| Parameter | Meaning | Eclipsia starting point (T) |
+|---|---|---|
+| `agent_radius` | Clearance eroded from walls/ledges at bake | 0.45–0.55 m (body capsule + small margin) |
+| `agent_height` | Minimum vertical clearance | ~1.8 m; must be a multiple of `cell_height` or it rounds up |
+| `agent_max_climb` | Step height joined across surfaces | Match authored step/terrace risers (measure, §7) |
+| `agent_max_slope` | Steepest walkable incline | Just above steepest authored ramp; not the 45° default if ramps are gentler |
+| `cell_size` / `cell_height` | Bake voxel resolution; must match the navigation map | 0.25 m default; finer only where doorways demand it (bake cost + mesh size) |
 
-- Standard enemy `agent_radius` starting range: **0.45–0.55 m**
-  (body capsule + small margin) (T) — 111 picks the bake-profile
-  value inside this range.
-- A large brute is a bigger body class (radius **0.8 m** example,
-  T): it never shares a mesh baked for the standard class — 111
-  §2 gives it its own bake profile/layer or an authored arena.
-  Decide per archetype in its brief (§9), not after it wedges in
-  a doorway.
-- The avoidance radius (§6.3) is **not** the bake radius: bake
-  radius is legality (doorways), avoidance radius is preferred
-  spacing and may be slightly wider (S). Steering owns the
-  avoidance value; 111 owns the bake value derived from the
-  radius range above.
+Rules:
+
+- **One bake profile per body class.** If a large brute (radius 0.8 m)
+  shares a mesh baked for 0.5 m, it will path through gaps it cannot
+  physically fit and wedge. Either bake for the largest body that
+  uses the area, use separate navigation layers/regions per class, or
+  keep brutes in authored arenas with hand-checked routes. Decide per
+  archetype in its brief (§9), not after it wedges in a doorway.
+- The avoidance radius (§6.3) is **not** the bake radius: bake radius
+  is legality (doorways), avoidance radius is preferred spacing and
+  may be slightly wider (S).
+- Bake from collision that matches visuals; decorative geometry with
+  no collision must not carve the mesh, and invisible blockers must
+  carve it. Re-bake is part of level change checklists (workflow 06);
+  a stale navmesh after moving a wall is a silent AI regression.
+- Debug with visible navigation + path lines in editor runs; verify
+  connectivity between every spawn, patrol point, LKP-search area, and
+  Elyra's likely positions **before** art polish. Unreachable patrol
+  points are found by the connectivity test (§13), not by players.
+- Runtime re-baking (destructibles, opened gates) is allowed but
+  budgeted: bake on a thread, swap regions, and never during a
+  telegraph. Prefer authored region enable/disable toggles for doors
+  and bridges — cheaper and deterministic.
 
 ### 6.3 Local steering: separation, arrive, orbit
 
@@ -432,7 +443,7 @@ Iso cameras hide height differences that gameplay must respect. Most
    explicit `NavigationLink3D` connections with their own traversal
    animation/state — never emergent from a generous climb value.
 3. **Ground markers on slopes and steps.** The telegraph shape is
-   projected onto the walkable surface (ground-quad/shader conforming to
+   projected onto the walkable surface (decal/shader conforming to
    terrain), clipped at band edges, and must match the damage volume's
    XZ footprint at Elyra's height. A marker that renders on the
    terrace while the hitbox covers the ground below (or vice versa)
@@ -463,12 +474,12 @@ Iso cameras hide height differences that gameplay must respect. Most
 The director is where fairness is *enforced*. Individual enemies ask;
 the director decides who may threaten Elyra, when, and from where.
 
-### 8.1 Attack tokens (canon §5.7 via 61; ≤3 telegraphs is the separate L ceiling)
+### 8.1 Attack tokens (≤3 telegraphs, L)
 
 - An enemy may enter Windup **only while holding a token**. Pool size
-  = **1 in Chapter 1, 2 standard, 3 late-game** (canon §5.7); at pool 2–3,
-  2 melee + 1 ranged is a readable default (T); a brute/boss heavy attack may cost 2
-  tokens only when the pool is ≥2 (in Ch1 it holds the single token) so one big question replaces two small ones.
+  = 3 (L), but composition usually runs below it: 2 melee + 1 ranged
+  is a readable default (T); a brute/boss heavy attack may cost 2
+  tokens (S pattern) so one big question replaces two small ones.
 - **Separate sub-pools by threat kind** (melee / ranged / area) inside
   the total cap, so three ranged wind-ups cannot crowd out all melee
   pressure or vice versa. Sub-pool sizes are encounter data (T).
@@ -488,7 +499,7 @@ the director decides who may threaten Elyra, when, and from where.
   the pool. No enemy may hold a token while searching, returning, or
   staggered.
 - Difficulty (§11) may change *pacing* (grant spacing, sub-pool mix,
-  cooldowns) but never the staged pool size (canon §5.7), the ≤3 telegraph ceiling (L), or telegraph floor (L).
+  cooldowns) but never the pool ceiling (L) or telegraph floor (L).
 
 ### 8.2 Orbit slots: what tokenless enemies do
 
@@ -522,9 +533,8 @@ per archetype and state it in the brief). **Token release is
 guaranteed** on: Recovery end (normal), stagger, death, leash-return,
 state exit for any reason, encounter reset. Implement release in one
 cleanup function called from every exit path, and assert in debug
-builds that free + held = staged pool size (1 Ch1 / 2 standard / 3 late,
-§8.1) every frame. A leaked token silently
-turns a staged fight into a one-threat-shorter fight; a double-release turns
+builds that pool + held = 3 (L) every frame. A leaked token silently
+turns a 3-threat fight into a 2-threat fight; a double-release turns
 it into an unfair one. Both are P0 bugs.
 
 ### 8.4 Spawning and ingress
@@ -553,14 +563,14 @@ variants change the question, not only HP.
 
 | Archetype | Question it asks | Behaviour signature | Token / pacing | Counterplay to protect |
 |---|---|---|---|---|
-| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, Dawnbrand arc (Scythe arcs from Ch4), stagger interrupts |
-| **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens only when pool ≥2 (Ch1: holds the single token, §8.1); long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
+| **Skirmisher / fodder** | "Can you manage space and count?" | Fast approach, short melee combo, orbits close, low poise | 1 token, short cooldown; the filler between bigger questions | Dash through, wide Scythe arcs, stagger interrupts |
+| **Brute / tank** | "Can you commit to a long punish?" | Slow advance, huge telegraphed arcs/slams, high poise, armour flash on uninterruptible wind-ups | Heavy attack costs 2 tokens; long recovery = the reward | Bait, dash out, punish recovery; never a pure HP sponge — needs stagger/weak-point mechanic |
 | **Ranged / caster** | "Will you move and switch targets?" | Holds firing band (T: 7–11 m), strafes, repositions when Elyra closes or LOS breaks; projectile/area telegraphs with travel time | Ranged sub-pool; longer per-attack cooldown | Close distance, break LOS, dash the projectile line; must not fire from occlusion or off-screen without audio + edge cue |
-| **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage (2 only when pool ≥2; Ch1 pool 1); long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
+| **Charger / lunger** | "Can you sidestep a line?" | Lines up at mid-range, long line telegraph, committed charge, wall-crash stagger if it misses into geometry | 1–2 tokens by damage; long reposition cooldown | Sidestep/dash across the line; baiting into walls is a designed answer, so crash state must exist |
 | **Support / buffer** | "Will you prioritise me?" | Stays behind allies, heals/buffs/shields with visible channel telegraph on the *ally*; flees when cornered | Support actions consume a token too (a heal is a threat); capped concurrent buffs | Target-switch, interrupt the channel; buff must be visible and removable, never invisible stat inflation |
 | **Exploder / volatile** | "Will you keep your distance?" | Approaches, arms with growing marker + rising sound, detonates; death may arm a smaller blast if telegraphed | 1 token from arming start (the telegraph *is* the attack) | Dash away, kill at range, knock it into its allies; blast marker = exact radius, always |
 | **Stalker / flanker** (later chapters) | "Are you watching your back?" | Prefers slots outside Elyra's facing, attacks from flank after a longer, louder telegraph | 1 token; grant priority penalty when off-camera (director compensates, §8.1) | Audio cue + marker must compensate for off-facing origin; never silent backstab damage |
-| **Boss / mini-boss** | "Have you learned the combination?" | Phase pools at 66/33% (L), no-repeat attack selection, arena layers, summons inside caps (L) | May hold 2 tokens for signature attacks only when pool ≥2 (Ch1 pool = 1, §8.1); summons share the pool | Phase 1 teaches, later phases combine (workflow 07 §2.8); debug phase-start required |
+| **Boss / mini-boss** | "Have you learned the combination?" | Phase pools at 66/33% (L), no-repeat attack selection, arena layers, summons inside caps (L) | May hold 2 tokens for signature attacks; summons share the pool | Phase 1 teaches, later phases combine (workflow 07 §2.8); debug phase-start required |
 
 Composition guidance (T): 2–3 questions per encounter; teach each
 archetype alone first; escalate by combining known questions and
@@ -606,7 +616,7 @@ isolation.
   slides sideways out of a committed combo feels like the game
   stealing hits.
 - Recovery windows (T: 0.5–1.0 s, workflow 07) are sized so
-  dash-out → punish is real for every *unlocked* form (Ch1: Dual; slow Scythe from Ch4).
+  dash-out → punish is real for every form, including slow Scythe.
 
 ## 10. Data model: everything tunable, nothing buried
 
@@ -626,16 +636,14 @@ AttackData (Resource): id, windup_s (>=0.45 L, validated), active_s,
                        pose_anim, marker_scene, audio_cue, danger_tier
 EncounterData:         id, region_band, roster[(enemy, spawn, ingress_trigger)],
                        max_alive (<=6 L, validated), token_pools{melee,ranged,area}
-                       (sum == staged pool 1 Ch1/2 standard/3 late, §8.1,
-                       validated — ≤3 alone would pass an illegal Ch1 pool of 3),
-                       grant_spacing_s,
+                       (sum <=3 L, validated), grant_spacing_s,
                        pressure_phases[], safe_pocket, exit_lanes, reset_policy
 RegionBandData:        band_id, level_range[min,max], stat_mult_curve,
                        composition_table, variant_unlocks (§11)
 ```
 
 Validation on load (debug + CI): windup ≥ 0.45 (L); token pools sum
-== staged pool for the chapter (1 Ch1 / 2 / 3, §8.1); roster alive ≤ 6 (L); every attack has marker + pose + sound;
+≤ 3 (L); roster alive ≤ 6 (L); every attack has marker + pose + sound;
 every spawn/patrol point is on navmesh and connected (§13). A data
 file that violates a locked bound fails loudly at load, not quietly
 in a playtest.
@@ -686,9 +694,9 @@ and wandering early is risky but not a wall of invisible numbers.
 
 Harder = less recovery, tighter pacing, richer composition (S
 principle: shorten the punish window and add questions, keep wind-ups
-readable). Accessibility options (marker contrast/shape emphasis — telegraph
-fill stays RED, PB-D5 — shake, buffer leniency — workflow 07) are
-separate from difficulty and never gated behind it.
+readable). Accessibility options (marker contrast/colour, shake,
+buffer leniency — workflow 07) are separate from difficulty and never
+gated behind it.
 
 ### 11.3 Anti-frustration valves (authored, visible)
 
@@ -731,8 +739,8 @@ the risk. Budget AI so it never becomes the frame's problem
   thresholds (§6.1) + stagger solve it. Navmesh size is a memory/
   streaming cost: bake per region/chunk aligned with world streaming,
   not one continent-wide mesh.
-- **Animation** is usually the real per-enemy cost (2D sprite layers/
-  SubViewport rigs, 05 — cast has no skinning). AI states drive a small shared state set;
+- **Animation** is usually the real per-enemy cost (skinning, blend
+  trees). AI states should drive a small shared animation graph;
   distant/dormant enemies freeze or LOD animation before AI logic is
   ever cut — a frozen patrol at 40 m is invisible, a stupid engaged
   enemy at 4 m is not.
@@ -762,8 +770,7 @@ AI bugs are timing bugs; they need harnesses, not hope.
   | Dasher | Dashes on telegraph start (reaction-delayed variants: 0.25/0.4 s) | Telegraph fairness: escapable at human reaction + dash startup? |
   | Brawler | Soft-aim attacks nearest, dashes sometimes | Stagger lock, poise tuning, form usage, clear time |
   | Wanderer | Random walk with seed | Wedges, navmesh holes, band-edge falls, chain-aggro |
-- **Assertions every run:** alive ≤ 6 (L); live telegraphs ≤ staged
-  token pool (1 Ch1 / 2 / 3, §8.1 — not merely the ≤3 ceiling);
+- **Assertions every run:** alive ≤ 6 (L); live telegraphs ≤ 3 (L);
   every wind-up ≥ 0.45 s (L); impact spacing ≥ grant-spacing rule;
   token pool conservation (§8.3); no enemy wedged > 2 s; no attack
   started while attacker fully occluded without marker+sound; no
@@ -848,7 +855,7 @@ AI bugs are timing bugs; they need harnesses, not hope.
 
 ### 15.2 Per encounter
 
-- [ ] Alive ≤ 6, telegraphs ≤ staged token pool (1 Ch1 / 2 / 3), enforced by director + assertions (L)
+- [ ] Alive ≤ 6, telegraphs ≤ 3, enforced by director + assertions (L)
 - [ ] 2–3 archetype questions; ingress staged; pressure curve authored
 - [ ] Safe pocket + exit lanes clear of markers, props, south occluders
 - [ ] Slots spread, visible-hemisphere preferred; no shared lanes
@@ -913,10 +920,6 @@ AI bugs are timing bugs; they need harnesses, not hope.
   and barks must not turn townsfolk into a stealth system.
 
 ## 18. Sources
-
-Accessed dates were not recorded; Godot doc links below are
-4.0/4.3-era while the engine line is Blazium 0.9.149 (Godot 4.8
-line, 28) — verify API names against the pinned build (§3).
 
 - Using NavigationAgents — Godot Engine documentation:
   https://docs.godotengine.org/en/4.0/tutorials/navigation/navigation_using_navigationagents.html

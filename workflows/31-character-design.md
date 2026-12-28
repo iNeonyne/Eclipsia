@@ -1,24 +1,34 @@
 # 31 — Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
-
-**Elyra user approval (DECIDED 2026-12-28):** "Elyra approve" — user
-look verdict **PASS** for the Elyra candidate/identity as presented
-(PB-D14: user's look verdict decides art; no independent art-QC gate).
-Direction approval only: it does **not** claim defects are fixed,
-does not make any candidate final/integrated, and does not settle
-the cycle-18 merged candidate (validator PASS, look NOT RUN —
-CURRENT). Identity locks are D24–D26 / BOUNDARIES PB-D2/D4/D5.
-
-> Summary: 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template); 10. Checklists and QC gates; 11. Anti-patterns; 12. Open decisions; 13. Sources.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
-Four jobs at iso distance, on a phone, in motion/crowd/fight: **be recognised** (<1 s, shape alone) · **promise a role** before nameplate/dialogue · **belong to the family** (proportions/material language, file 30 P2) · **never steal Elyra's identity** (§6). Order: silhouette → colour blocking → detail last; detail before silhouette/colour pass will be deleted `[Sourced]` (§13.3). Out of scope: rig/animation technique, combat numbers, dialogue, monetization/localization/marketing; accessibility in scope (colour+shape+motion, never colour alone); animation readability in, production in rig/animation playbooks.
+A character in Eclipsia must do four jobs at once, at isometric distance,
+on a phone, in motion, often in a crowd or a fight:
+
+1. **Be recognised** — who is this, in under a second, from shape alone.
+2. **Promise a role** — ally, civilian, threat, boss, healer, guard —
+   before any nameplate or dialogue.
+3. **Belong to the family** — same proportions system, same texture/
+   material language, same world as Elyra and Briarford (file 30, P2).
+4. **Never steal Elyra's identity** — her white/purple/red/black/gold
+   combination and shard silhouette are hers alone (§6).
+
+This file is the method for achieving all four, in the order that works:
+silhouette first, colour blocking second, detail last. That order is the
+discipline: a gorgeous face on a same-shaped body loses; a crude shape
+that reads at thumbnail size wins `[Sourced]` (§13.3). Detail added
+before silhouette and colour pass is detail that will be deleted.
+
+Out of scope here: rigging/animation technique, combat numbers, dialogue
+writing, monetization, localization, marketing. Accessibility is in scope (colour+shape+motion, never colour alone). Animation
+*readability* (poses, telegraphs) is in scope because it is design;
+animation production is in the rig/animation playbooks.
+
+---
 
 ## 2. Principles
 
@@ -131,6 +141,7 @@ second motif — detail is not identity, a *distinct* detail is
 `[Sourced]` (§13.3): a healer's unhurried walk and a guard's planted
 stance are design deliverables, handed to animation as intent.
 
+---
 
 ## 3. Step workflow (per character)
 
@@ -148,7 +159,7 @@ Do not start final sprite production before step 4 passes.
 4. **Colour block.** Flat main/secondary/accent; squint, greyscale
    and colour-law tests. Fix value before hue.
 5. **Production sheet** (§9): 8-direction poses (16 stretch),
-   256×384 frame spec, palette, costume layers, hands (Elyra: §6), motif,
+   256×384 frame spec, palette, costume layers, skin hands, motif,
    do/don't; Elyra adds damage overlays + separate shard layer.
    Named cast: user look/identity verdict before production.
 6. **Sprite blockout.** Rough 8-dir frames at final size, captured
@@ -183,7 +194,7 @@ cast line-up capture:
 | Enemies (humanoid) | 5–7, distorted | Wrongness via proportion: too-long arms, hunched, asymmetric |
 | Bosses | Scale + proportion both | §8.3; size alone is not a design |
 
-**Superseded for the HD-2D cast by §7.12** (Elyra/heroic adult 4.3–5.0 heads etc., the bigger-sprite A/B proposal) — §4.1 remains the general/non-HD-2D reference only; do not author cast proportions from this table. These numbers are proposals, not sourced facts about Eclipsia. The lock,
+These numbers are proposals, not sourced facts about Eclipsia. The lock,
 once Neonyne's verdict lands on the line-up, is the *band per class*;
 individual characters vary inside it. A character outside their band is
 either a named exception or a mistake.
@@ -206,8 +217,9 @@ Practical consequences `[Proposal]`:
 - Faces: at gameplay zoom, face detail is Read 3 only. Eyes are value/
   colour accents (Elyra's red), not modelled features. Do not spend
   triangle/texture budget on noses nobody will see; spend it on hair,
-  shoulders, costume masses, hands (Elyra: §6), boots.
-- Hands/feet enlarged within family band (§4.1); Elyra's gloves (§6) must read as gloves, separated from cloak/dress (damage §6A);
+  shoulders, costume masses, skin hands, boots.
+- Hands and feet enlarged within the family band (§4.1): Elyra's
+  **skin hands** read as skin (damage reveals robotics, §6A);
   mechanical boots read as distinct dark masses with gold/steel
   separation from cloak and ground.
 
@@ -215,8 +227,8 @@ Practical consequences `[Proposal]`:
 
 - Frame: **256×384**, 8 directions guaranteed / 16 stretch; feet/base
   line and head guides identical across facings; origin at feet.
-- Separate layers where they help: hair, scarf, cloak, halo, hands (Elyra: §6), damage-robotics overlays,
-  motif prop, and (Elyra) the 12
+- Separate layers where they help: hair, scarf, cloak, halo, skin
+  hands, damage-robotics overlays, motif prop, and (Elyra) the 12
   white shards — never merged into the body sprite.
 - Asymmetry (damage side, motif side) lives on unmirrored overlay
   layers; base body may mirror only if identity survives (§6A.2).
@@ -233,8 +245,7 @@ Practical consequences `[Proposal]`:
   therefore does not exist at Read 1.
 - Layers read by value steps: each costume layer differs from the layer
   beneath by a clear value or hue step, so iso top view separates
-  hair / scarf / cloak / dress / gloved hands (§6)
-  as stacked shapes
+  hair / scarf / cloak / dress / skin hands as stacked shapes
   `[Proposal]`.
 - Fasteners, trim, embroidery, patches: Read 3 detail, budgeted (§2.5),
   placed at focal areas (chest, hem, cuff), never uniform noise.
@@ -242,6 +253,7 @@ Practical consequences `[Proposal]`:
   wear level 1 (patched, mended, practical); corruption-touched wear
   level 3 with purple discipline; sanctuary/crystal pristine.
 
+---
 
 ## 5. Readability at iso mobile zoom — the test battery
 
@@ -271,23 +283,21 @@ Run all of these; record PASS/FAIL/NOT RUN per character (§10).
 A character that passes in a large sheet close-up and fails tests 1–6 is not
 "nearly done"; it is designed for the wrong camera.
 
+---
 
 ## 6. Elyra — locked identity and protection rules `[Canon]`
 
 Locked elements: short white bob, red eyes, thin gold halo + gold ear
-units, purple scarf/lining, black light-armour fighting outfit (less arm
-armour) + tattered black cloak (hood off/down), **black cloth gloves with
-gold trim — KEPT** (user lock 2026-12-28) intact at full health, white
-crystal shards (never purple) as a separate layer/system (assembling into
-weapon forms), **blue segmented spine core on the back (no chest core)** (blue/navy allowed, PB-D4).
+units, purple scarf/lining, black armour dress + tattered black cloak
+(hood off/down), skin hands at full health, white crystal shards as a
+separate layer/system (assembling into weapon forms), no blue outfit.
 
 Design consequences:
 
 - **Iso signature stack** `[Proposal]`: white bob cap (top) →
   gold halo ring above/around head → purple scarf band at neck/shoulders
-  → blue segmented spine core on the back (no chest core) → black cloak/dress mass → black cloth gloves with gold trim /
-  mechanical boots with steel/gold separation → white shards
-  orbiting/assembled. Each layer must separate
+  → black cloak/dress mass → dark skin hands/mechanical boots with steel/gold
+  separation → white shards orbiting/assembled. Each layer must separate
   by value from its neighbours in greyscale; the purple scarf is the
   colour bridge between white hair and black cloak and must not darken
   into the cloak or brighten into corruption neon.
@@ -312,15 +322,14 @@ Design consequences:
   decisions: proposed with sheets/captures, decided by Neonyne, recorded
   here. Agents do not drift Elyra by increments.
 
+---
 
 ## 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait
 
 Scout topic 5, approved 2026-12-28. This section owns *what Elyra's
 damage looks like and how it reads* in the detailed 2D presentation
-(§7.12). It does not re-own neighbours: `02` owns the sprite-cast
-production route for the 2D damage layer/variant (layer stack,
-per-direction drawing, cleanup/atlas; no 3D cast, so no
-topology/shader-mask damage), `05` §16E owns posture animation,
+(§7.12). It does not re-own neighbours: `02` owns 3D topology/shader-mask
+damage, `05` §16A.6/§16E owns posture,
 limp/arm-clutch/head-tilt additives and the 2D rig/part-swap technique,
 `30` §8A.5 owns the production-sheet requirement to show both states,
 `67` owns portrait expression sets/crop (coordinator crosslinks 67; this
@@ -329,22 +338,12 @@ file supplies the damage layer that sits on top of its expressions),
 `96` owns healing rules, `15`/`16` own hit flash, vignette and HUD.
 Where this section and a neighbour both mention a cue, the neighbour's
 numbers/technique govern; this section governs stage design and read.
-**Authority split (reconciled 2026-12-28):** this section (§6A) is
-identity/design authority for stage definitions DMG0–DMG4, names,
-HP thresholds and read; `121` §4/§8 is production authority for what
-is drawn and counted (DMG0 drawn base set, DMG1–DMG3 overlay parts
-only, DMG4 pulse-only — no per-stage clip sets). Namespace:
-`DMG<n>` = Elyra damage stage, never `PB-D<n>` (BOUNDARIES locks)
-and never bare `D<n>` (studio LEDGER queue).
 
-**Canon `[Canon]`:** Elyra wears **black cloth gloves with gold trim —
-KEPT** (user lock 2026-12-28), intact at full health, in a light-armour
-fighting outfit with less arm armour; damage tears/cracks the gloves,
-progressively revealing gold joints and robotic parts. Identity (§6):
-short white bob, red eyes, thin gold halo + no ear units, purple
-scarf/lining only, black light-armour outfit/cloak, white crystal shards
-separate — **white crystals, never purple**. Ultimate enhances the form
-and damages Elyra herself,
+**Canon `[Canon]`:** Elyra is more human, with skin hands, at full
+health; more robotic parts show when damaged. Identity (§6): short
+white bob, red eyes, thin gold halo + gold ear units, purple
+scarf/lining only, black armour dress/cloak, white crystal shards
+separate. Ultimate enhances the form and damages Elyra herself,
 floored at 1 HP — it can never kill her. 
 ### 6A.1 Research takeaways (general craft, no IP copied)
 
@@ -385,29 +384,25 @@ floored at 1 HP — it can never kill her.
 ### 6A.2 Design principles `[Proposal]`
 
 1. **Reveal, not replacement.** Damage uncovers what was always under
-   the glove/outfit surface — torn black glove cloth (gold trim scraps
-   remain as the tell), clean panel seams, pale warm steel, gold joint
-   work, one thin blue core-glow seam per exposed area (the spine core (back) is blue; no chest core). She becomes *more
+   the human surface — clean panel seams, pale warm steel, gold joint
+   work, one thin red core seam per exposed area. She becomes *more
    visibly herself*, never a different character, never a monster.
-2. **No gore, ever.** No blood, flesh, muscle, organs or peeling.
-   Gloves tear as cloth and armour/cheek surfaces crack like
-   porcelain/ceramic shell; parts separate along designed seams. If a
-   drawing would read as a wound on a human, redraw it as torn cloth/panel.
+2. **No gore, ever.** No blood, flesh, muscle, organs, torn-skin flaps
+   or peeling. The surface cracks like porcelain/ceramic shell and
+   parts separate along designed seams. If a drawing would read as a
+   wound on a human, redraw it as a panel.
 3. **Identity invariants at every stage, including 1 HP:** white bob
    mass and outline unchanged; both red eyes present and uncovered;
    face at least ~80% intact surface; gold halo complete and unbroken;
    purple scarf band intact (never torn, never darkened into cloak);
-   black light-armour/cloak masses and the §6 iso signature stack
-   unchanged (gloves alone progress: intact → torn → mostly gone, gold
-   trim remnants persisting); 0 floating crystals in idle; Dual daggers white, never purple, combat only
-   (count never drops — losing a shard is not
+   black armour/cloak masses and the §6 iso signature stack unchanged;
+   12 white shards present (count never drops — losing a shard is not
    a mechanic, `70`). A stage that breaks an invariant is rejected,
    however dramatic.
 4. **Damage ≠ corruption.** Corruption is saturated purple growth
-   (§8.1); Elyra's damage is pale steel + gold + thin blue core-glow seam. No
+   (§8.1); Elyra's damage is pale steel + gold + thin red seam. No
    purple cracks on her body — purple on Elyra is scarf/lining only
-   (§6), or she reads as corrupted. Crystals stay white at every stage,
-   never purple. The one transient exception is the
+   (§6), or she reads as corrupted. The one transient exception is the
    ultimate cost pulse owned by `70`/`15`, which never lingers as a
    stage tint.
 5. **Fixed asymmetry.** Damage always appears on the same parts in the
@@ -418,9 +413,9 @@ floored at 1 HP — it can never kill her.
    and players cannot learn it. Asymmetry lives on separate unmirrored
    overlay layers; the base body may still mirror.
 6. **Monotonic and legible in order.** Each stage adds exposed area and
-   posture change; a viewer shown DMG0–DMG3 shuffled at phone size must be
+   posture change; a viewer shown D0–D3 shuffled at phone size must be
    able to sort them (§6A.8). Within a stage, one continuous sub-cue —
-   blue core-glow seam brightness — interpolates with HP so small hits/heals
+   red seam brightness — interpolates with HP so small hits/heals
    register without part swaps.
 7. **No implied stat change.** Posture/limp is presentation (`05`);
    move speed, dash and attack timings do not change with stage unless
@@ -430,27 +425,26 @@ floored at 1 HP — it can never kill her.
 
 ### 6A.3 HP thresholds `[Eclipsia proposal — not canon]`
 
-Thresholds ~70/40/15% are defined here (§6A.3 table; no `05` §16A
-posture table exists — earlier cross-ref was dead) so
+Aligned to `05` §16A.6's existing ~70/40/15% posture thresholds so
 body, posture and portrait change together; `48` may retune the
 numbers, but stages must stay synchronised across files.
 
 | Stage | Name | Enter (HP falls to) | Exit on heal (hysteresis) |
 |---|---|---|---|
-| DMG0 | Intact (gloves intact) | >70% | — |
-| DMG1 | Scuffed | ≤70% | >75% |
-| DMG2 | Exposed | ≤40% | >45% |
-| DMG3 | Critical | ≤15% | >20% |
-| DMG4 | Brink | exactly 1 HP | >5% or any heal above 1 HP, whichever `48` proves |
+| D0 | Intact / human | >70% | — |
+| D1 | Scuffed | ≤70% | >75% |
+| D2 | Exposed | ≤40% | >45% |
+| D3 | Critical | ≤15% | >20% |
+| D4 | Brink | exactly 1 HP | >5% or any heal above 1 HP, whichever `48` proves |
 
 - **Hysteresis (+5 points)** stops stage flicker when HP hovers on a
   boundary under chip damage/small heals `[Sourced]` (§13.19): enter
   and exit use different limits, the gap holds the state.
-- **DMG4 is DMG3 plus urgency cues, not a fifth body** (§6A.4): it exists
+- **D4 is D3 plus urgency cues, not a fifth body** (§6A.4): it exists
   because ultimate self-damage floors at 1 HP `[Canon]`, and "one hit
   from death because I chose the ultimate" must read differently from
   ordinary critical. Enemy damage leaving her at 1 HP shows the same
-  DMG4 — the body does not know who hurt her.
+  D4 — the body does not know who hurt her.
 - Stage is derived from current HP only. No permanent scarring, no
   damage memory across sanctuary rest (story-authored injury, if ever,
   is a separate flag with Neonyne approval, §6 variants rule).
@@ -460,31 +454,30 @@ numbers, but stages must stay synchronised across files.
 Gameplay sprite = §7.12 detailed 2D, 8 directions (5 authored).
 Portrait = `67` bust, expression layer underneath (§6A.5).
 
-| Part | DMG1 Scuffed (≤70%) | DMG2 Exposed (≤40%) | DMG3 Critical (≤15%) | DMG4 Brink (1 HP) |
+| Part | D1 Scuffed (≤70%) | D2 Exposed (≤40%) | D3 Critical (≤15%) | D4 Brink (1 HP) |
 |---|---|---|---|---|
-| Hands/forearms | Character-left glove tears/cracks at knuckles/wrist, one gold finger joint visible through the tear. Glove (black cloth, gold trim) still dominant; right glove intact | Left glove + forearm covering tears open along seam (less arm armour = cloth/light covering, not a heavy shell): pale steel + gold elbow/wrist joints, thin blue core-glow seam, gold-trim glove scraps remain; right glove tears as DMG1-left, one gold joint showing | Both gloves/forearm coverings torn away, forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed with glove remnants. Curl visibly capped in idle/talk, never in grip-critical combat frames | DMG3 + faint blue core-glow seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
-| Face/cheek | Nothing. Face stays clean — first damage must not touch identity | Character-right cheek: one small shell crack + steel plate edge below the eye, eye untouched | Cheek plate larger, one gold seam to jaw (no ear units); still ≥80% face intact, both red eyes clear | DMG3; eyes never dim, flicker or close — she is conscious and choosing |
-| Neck/shoulder | Nothing | Right neck/shoulder joint seam opens (visible in portrait + back/diagonal sprite), scarf still covers front | Left shoulder seam joins; posture carries the rest (`05` arm-clutch) | DMG3 |
-| Torso/armour | One crack line across light-armour fighting outfit, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + left chassis reveal (D16; spine core back-only, never a glowing weak-point target) | Second panel offset, blue core glow brighter; silhouette mass unchanged | DMG3 + core seam pulse with hands |
-| Cloak/scarf | Cloak hem dust/scuff value shift only | One hem notch (silhouette nick, back view cue); scarf untouched | Hem notch + one tear slit; purple lining still reads; scarf untouched | DMG3 |
-| Legs/boots | Nothing | Nothing (boots are already mechanical) | One shin plate offset, gold ankle joint exposed — limp side (`05`) | DMG3 |
-| Halo (no ear units; D17 arc is story-permanent, separate from HP damage) | Unchanged | Unchanged | Halo tilts/drops slightly (rig transform, no redraw); HP damage never cracks/repairs the halo (D17 stage only) | DMG3; halo steadies during ultimate enhancement (§6A.6) |
-| Crystals (12, white, never purple) | Unchanged | Orbit droop begins (`70`: height −15% low-HP row) | Droop + slow wobble, slight dim; still white (never purple), still 12, no cracks, no missing shards | Dim-droop held; ultimate enhancement brightens shards while body stays DMG4 — cost and power in one frame |
-| Posture (`05`) | Upright; idle breath slightly heavier | Shoulder drop, head tilt begins | Limp + arm-clutch + head tilt additives over locomotion; cancel in dash/attack | DMG3 posture; no collapse — collapse is death (`92`) |
+| Hands/forearms | Character-left hand: hairline shell cracks at knuckles/wrist, one gold finger joint visible. Skin still dominant | Left forearm shell opens along seam: pale steel + gold elbow/wrist joints, thin red seam; right hand cracks as D1-left | Both forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed. Curl visibly capped in idle/talk, never in grip-critical combat frames | D3 + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
+| Face/cheek | Nothing. Face stays clean — first damage must not touch identity | Character-right cheek: one small shell crack + steel plate edge below the eye, eye untouched | Cheek plate larger, one gold seam to ear unit; still ≥80% face intact, both red eyes clear | D3; eyes never dim, flicker or close — she is conscious and choosing |
+| Neck/shoulder | Nothing | Right neck/shoulder joint seam opens (visible in portrait + back/diagonal sprite), scarf still covers front | Left shoulder seam joins; posture carries the rest (`05` arm-clutch) | D3 |
+| Torso/armour | One crack line across armour dress, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + red core seam at sternum (small, never a glowing weak-point target) | Second panel offset, core seam brighter; silhouette mass unchanged | D3 + core seam pulse with hands |
+| Cloak/scarf | Cloak hem dust/scuff value shift only | One hem notch (silhouette nick, back view cue); scarf untouched | Hem notch + one tear slit; purple lining still reads; scarf untouched | D3 |
+| Legs/boots | Nothing | Nothing (boots are already mechanical) | One shin plate offset, gold ankle joint exposed — limp side (`05`) | D3 |
+| Halo/ear units | Unchanged | Unchanged | Halo tilts/drops slightly (rig transform, no redraw), character-right ear-unit light dims; halo never breaks, never disappears | D3; halo steadies during ultimate enhancement (§6A.6) |
+| Crystals (12, white) | Unchanged | Orbit droop begins (`70`: height −15% low-HP row) | Droop + slow wobble, slight dim; still white, still 12, no cracks, no missing shards | Dim-droop held; ultimate enhancement brightens shards while body stays D4 — cost and power in one frame |
+| Posture (`05`) | Upright; idle breath slightly heavier | Shoulder drop, head tilt begins | Limp + arm-clutch + head tilt additives over locomotion; cancel in dash/attack | D3 posture; no collapse — collapse is death (`92`) |
 
-Read check per stage: DMG0 = intact black cloth gloves with gold trim.
-DMG1 = one torn-glove cue, one gold joint (Read 3/portrait-close; at
-gameplay zoom DMG1 may be near-invisible and that is acceptable — HUD
-carries it). DMG2 = forearm + cheek + armour panel (Read 2 value change:
-pale steel against black armour/cloak). DMG3 = both arms + posture +
-drooping shards (Read 1: silhouette/posture change in a crowd). DMG4 =
-pulse sync only. If DMG2 cannot be told from DMG0 at phone size in the
+Read check per stage: D1 = one hand cue (Read 3/portrait-close; at
+gameplay zoom D1 may be near-invisible and that is acceptable — HUD
+carries it). D2 = forearm + cheek + armour panel (Read 2 value change:
+pale steel against black armour/cloak). D3 = both arms + posture +
+drooping shards (Read 1: silhouette/posture change in a crowd). D4 =
+pulse sync only. If D2 cannot be told from D0 at phone size in the
 §6A.8 test, enlarge exposed value area before adding detail.
 
 ### 6A.5 Portrait sync (`67` interface) `[Proposal]`
 
 - Damage is **one overlay layer above the expression layer**: cheek
-  plate, neck/shoulder seam, hair-muss at DMG3, scarf/armour edge as in
+  plate, neck/shoulder seam, hair-muss at D3, scarf/armour edge as in
   §6A.4. It is never baked into expressions — baking multiplies
   8 expressions × 3 stages = 24 extra frames; overlay = 3 drawings
   (§6A.7). `67` §5 rule 2 already requires state as layer, not set.
@@ -495,9 +488,9 @@ pulse sync only. If DMG2 cannot be told from DMG0 at phone size in the
   stage is read from HP at dialogue entry and updates if a scripted
   heal/harm changes it mid-scene.
 - Portrait crop may exclude hands: cheek + neck/shoulder carry the
-  portrait read, which is why face damage starts at DMG2, not DMG3.
+  portrait read, which is why face damage starts at D2, not D3.
   If `67` proof adopts a wider crop, the left hand enters frame at
-  DMG2+ as a bonus cue — do not redraw stages for it.
+  D2+ as a bonus cue — do not redraw stages for it.
 - Coordinator crosslinks this subsection from `67`; until portraits
   are adopted (`67` gates NOT RUN), the overlay spec is ready-to-draw,
   not authorised art.
@@ -509,60 +502,68 @@ pulse sync only. If DMG2 cannot be told from DMG0 at phone size in the
   120–200 ms seam-light travel along the new opening. No interrupt,
   no input lock, no camera move. Crossing two stages in one hit shows
   only the final stage (one beat, not two).
-- **Healing reverses in reverse order, visibly** (§6A.3 hysteresis):
+- **Healing reverses in reverse order, visibly** (`05` §16A.6):
   last-opened closes first; seam light runs gold-white (sanctuary/
   crystal white family, never purple, never green cliché unless `30`
-  colour law adopts it) as panels reseat and glove cloth mends; gloves
-  restored intact and whole at DMG0 — no scars, no torn remnants. Small heals inside a stage brighten/dim the seam
+  colour law adopts it) as panels reseat; skin surface restored whole
+  at D0 — no scars. Small heals inside a stage brighten/dim the seam
   sub-cue immediately, so healing registers before the threshold
   crossing; the part swap itself waits for the hysteresis exit
   (§6A.3) so she does not flicker whole/broken at a boundary.
-  Sanctuary rest / respawn (`92`/`95`) always returns DMG0.
+  Sanctuary rest / respawn (`92`/`95`) always returns D0.
 - **Ultimate self-damage** `[Canon floor 1 HP]`: stage update lands on
   the cost-paid frame synchronised with `70` §10.3 (HP drain frame =
   cost pulse frame = stage-swap frame). If the ultimate crosses a
   threshold, the new stage is part of the cost read; if it lands her
-  at 1 HP, DMG4 pulse begins as enhancement ends (`70` droop-dim beat).
+  at 1 HP, D4 pulse begins as enhancement ends (`70` droop-dim beat).
   During enhancement, shards brighten and halo steadies while the body
-  keeps its stage — power up, body paying. Ultimate at DMG3/DMG4 never
+  keeps its stage — power up, body paying. Ultimate at D3/D4 never
   shows death cues; she chose this and remains in control.
-- **Death** is not DMG5: DMG3/DMG4 is the most damaged living read; death
-  presentation and sanctuary return are `92`'s, and she respawns DMG0.
+- **Death** is not D5: D3/D4 is the most damaged living read; death
+  presentation and sanctuary return are `92`'s, and she respawns D0.
 
 ### 6A.7 Asset-count budget `[Proposal]`
 
 Rule: overlays/part-swaps on the §7.12 rig only. No stage redraws a
-clip, a direction set, or an expression set. DMG4 adds zero drawings.
-Production counting lives in `121` §4/§8: the 71 gameplay parts below
-(DMG1 10 + DMG2 28 + DMG3 33) are overlay part drawings over the
-293-frame DMG0 body set, not additional body frames.
+clip, a direction set, or an expression set. D4 adds zero drawings.
 
 | Item | Drawings | Maths |
 |---|---|---|
-| Forearm/hand overlays | 25 small parts | (left DMG1–DMG3 + right DMG2–DMG3 = 5 designs) × 5 authored directions; hand pose silhouettes reused from `05` swap library, damage is surface/seam layer + DMG3 damaged-hand pose already budgeted there |
-| Torso/armour panel overlays | 15 | DMG1–DMG3 × 5 directions |
-| Neck/shoulder seam overlays | 10 | DMG2–DMG3 × 5 directions |
-| Cloak hem notch/tear | 10 | DMG2–DMG3 × 5 directions (mesh-deform caution: notch is an overlay alpha shape, cloak clip unchanged) |
-| Face/cheek plate | 6 | DMG2–DMG3 × 3 front-ish directions (S/SE/E + mirrors); back facings omit, as faces do (`05`) |
-| Shin/ankle plate | 5 | DMG3 × 5 directions |
+| Forearm/hand overlays | 25 small parts | (left D1–D3 + right D2–D3 = 5 designs) × 5 authored directions; hand pose silhouettes reused from `05` swap library, damage is surface/seam layer + D3 damaged-hand pose already budgeted there |
+| Torso/armour panel overlays | 15 | D1–D3 × 5 directions |
+| Neck/shoulder seam overlays | 10 | D2–D3 × 5 directions |
+| Cloak hem notch/tear | 10 | D2–D3 × 5 directions (mesh-deform caution: notch is an overlay alpha shape, cloak clip unchanged) |
+| Face/cheek plate | 6 | D2–D3 × 3 front-ish directions (S/SE/E + mirrors); back facings omit, as faces do (`05`) |
+| Shin/ankle plate | 5 | D3 × 5 directions |
 | Halo tilt / ear dim / crystal droop-dim | 0 | Rig transform + palette/parameter (`05`/`70`) |
 | **Gameplay total** | **71 small part drawings** | One-time; every clip/direction reuses them |
-| Portrait overlays | 4 | DMG1–DMG3 composite + DMG3 hair-muss; over all `67` expressions |
+| Portrait overlays | 4 | D1–D3 composite + D3 hair-muss; over all `67` expressions |
 | **Grand total** | **75 drawings** | vs 24 baked portrait frames + full-sprite stage sets (refused) |
 
 Caps: damage parts ≤10% of Elyra's atlas area (measure with `04`/`41`;
 parts are small, mostly forearm/torso), same atlas page as base parts
 (no extra texture bind in combat), stage swap = visibility toggles on
 already-loaded parts (no streaming hitch mid-fight, `20`). Proof set
-before production: S + SE directions only, DMG1–DMG3, ≈18 parts + 3
+before production: S + SE directions only, D1–D3, ≈18 parts + 3
 portrait overlays, judged in the §6A.8 sort test; production completes
 the remaining directions only after Neonyne's look verdict (§6
 variants gate). Cut order if budget squeezes: shin plate → cloak tear
-→ DMG1 glove tear (keep DMG2/DMG3 forearm, cheek, armour — the Read 2/1
+→ D1 hand cracks (keep D2/D3 forearm, cheek, armour — the Read 2/1
 cues). Never cut by baking stages into frames.
 
 ### 6A.8 Gates (all `NOT RUN`)
-Defined/carried once in §10.2 G31-14–G31-18 (stage sort, identity hold, portrait matrix, sync beats, budget/atlas); maker checks + Neonyne look verdict, no art-QC gate.
+
+Maker checks + Neonyne look verdict; no art-QC gate re-imposed.
+
+| Gate | Check | PASS evidence | Status |
+|---|---|---|---|
+| G31-14 Stage sort | Naive viewer sorts shuffled D0–D3 captures at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | `NOT RUN` |
+| G31-15 Identity hold | §6A.2 invariants verified at D3/D4 incl. black-fill + greyscale; still unmistakably Elyra in crowd (§5.6) | Captures + verdict | `NOT RUN` |
+| G31-16 Portrait matrix | Every `67` expression × D0–D3 overlay, no baked frames, expression still readable | Matrix sheet | `NOT RUN` |
+| G31-17 Sync beats | Stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross and 1 HP D4, death/respawn D0 | Clips + HP log | `NOT RUN` |
+| G31-18 Budget/atlas | ≤75 drawings, ≤10% atlas, same-page, swap hitch measured on device | Count + profile | `NOT RUN` |
+
+---
 
 ## 7. Cast family consistency
 
@@ -724,7 +725,7 @@ builds attachment through repeated brief encounters and callbacks, not one big s
 
 ### 7.10 Quest-giver signalling without "!" flood `[Proposal]`
 
-Yakuza: Like a Dragon uses grey bubbles for new substories, a distinct hue for continuation —
+Yakuza: Like a Dragon uses grey bubbles for new substories, blue for continuation —
 discoverable without exclamation spam; CrossCode signals talkable NPCs by proximity icon and
 overheard conversation, some interruptible into real dialogue `[Sourced]` (§13.17). Three
 layers, **max 2 active signals in Briarford at once** (aligns with file 13 discovery budget):
@@ -748,6 +749,7 @@ nothing is discovered — and discovery is the side-quest product (file 13 §4.8
 Counts are file 47's; this table adds only the visual-spend column. Dialogue word budgets are
 file 13's to lock — do not quote line counts from here as canon.
 
+---
 
 ### 7.12 2D character design for bigger HD-2D cast (2026-12-28) `[Proposal]`
 
@@ -803,8 +805,7 @@ top + side/back outline per named character, 2–3 large internal
 clusters, value separation from face/shoulders; hats/hoods/ears/halo
 are part of the head silhouette. Costume = one dominant garment, one
 waist break, one chest/shoulder feature, large sleeves/skirt/coat-tails/
-apron/armour masses, boots/hands (Elyra: §6)
-as value blocks; pattern only at
+apron/armour masses, boots/skin hands as value blocks; pattern only at
 surviving scale (2–3 large marks), trim rationed to focal areas.
 Detail/contrast concentrate face–chest–weapon–hands `[Sourced]` (§13.18).
 
@@ -844,9 +845,8 @@ body only if asymmetric identity (scarf, hair, damage state) stays
 separate unmirrored layers — 2D crystals are separate sprites, so shard
 side/form survives mirroring; otherwise draw all 8. Named: mirror if
 costume near-symmetric; NPC/enemy: mirror always; boss: mirror unless
-identity-critical. Background NPCs are **8 directions like all cast** (5 unique drawings +
-mirrors); no 4-direction background tier. Reserve extra clips, not facings,
-for scene/combat NPCs. More directions later (16) reuse
+identity-critical. Background NPCs may drop to 4 directions; reserve
+5-unique rigs for scene/combat NPCs. More directions later (16) reuse
 the same sheet/pivot/landmarks — design diagonals honestly now so 16
 is interpolation, not redesign.
 
@@ -943,6 +943,7 @@ no art-QC gate re-imposed.
   (more purple corruption, cracked armour revealing red danger core),
   not only in health-bar behaviour.
 
+---
 
 ## 9. Production sheet (template)
 
@@ -978,9 +979,9 @@ A sheet with empty palette hexes, no black-fill view, or no verdict line
 for named cast is incomplete, and modelling from it is at the maker's
 risk of rework.
 
+---
 
 ## 10. Checklists and QC gates
-> Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### 10.1 Maker checklist (per character)
 
@@ -1012,77 +1013,178 @@ risk of rework.
 | G31-11 8-dir sheet | §7.12 turnaround height/pivot/asymmetry/back-read | Sheet + turn capture | `NOT RUN` |
 | G31-12 Anti-clone matrix | §7.12 ≥3 primary identifiers differ | Matrix audit | `NOT RUN` |
 | G31-13 Bigger-cast crowd | §7.12 crowd/motion/occlusion phone size | Scene capture/clip | `NOT RUN` |
-| G31-14 Damage stage sort | §6A.8 naive viewer sorts shuffled DMG0–DMG3 at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | `NOT RUN` |
-| G31-15 Damage identity hold | §6A.8 invariants at DMG3/DMG4 incl. black-fill + greyscale, unmistakably Elyra in crowd (§5.6) | Captures + verdict | `NOT RUN` |
-| G31-16 Portrait damage matrix | §6A.8 every `67` expression × DMG0–DMG3 overlay, no baked frames, expression readable | Matrix sheet | `NOT RUN` |
-| G31-17 Damage sync beats | §6A.8 stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross + 1 HP DMG4, death/respawn DMG0 | Clips + HP log | `NOT RUN` |
-| G31-18 Damage budget | §6A.8 ≤75 drawings, ≤10% atlas, same-page, swap hitch measured on device | Count + profile | `NOT RUN` |
+| G31-14 Damage stage sort | §6A.8 D0–D3 shuffled sort at phone size | Captures + sort result | `NOT RUN` |
+| G31-15 Damage identity hold | §6A.8 invariants at D3/D4, crowd + greyscale | Captures + verdict | `NOT RUN` |
+| G31-16 Portrait damage matrix | §6A.8 expressions × D0–D3 overlays | Matrix sheet | `NOT RUN` |
+| G31-17 Damage sync beats | §6A.8 hit/heal/ultimate-1HP/respawn sync | Clips + HP log | `NOT RUN` |
+| G31-18 Damage budget | §6A.8 ≤75 drawings, ≤10% atlas, no swap hitch | Count + profile | `NOT RUN` |
 
 PASS requires evidence attached. Maker confidence is not evidence, and
 internal PASSes are never reported as chapter readiness.
 
+---
 
 ## 11. Anti-patterns
 
-1. **Same body, different hats.** Silhouette collision across cast. Fix: shape + palette + motif differentiation, parade test.
-2. **Detail-first design.** Trim and texture over an unreadable blob. Fix: §3 order; detail last, budgeted.
-3. **Front-view design for an iso game.** Identity in boots/trousers, blank from above. Fix: design hair/shoulders/cloak/weapon top read.
-4. **Elyra dilution.** White-haired NPC, purple dress, red-eyed enemy "for variety". Fix: §6 protection rules.
-5. **Reserved-colour costume.** Red dress villager, purple cloak mage, white armour guard. Fix: colour-law sample at colour-block step.
+1. **Same body, different hats.** Silhouette collision across cast.
+   Fix: shape + palette + motif differentiation, parade test.
+2. **Detail-first design.** Trim and texture over an unreadable blob.
+   Fix: §3 order; detail last, budgeted.
+3. **Front-view design for an iso game.** Identity in boots/trousers,
+   blank from above. Fix: design hair/shoulders/cloak/weapon top read.
+4. **Elyra dilution.** White-haired NPC, purple dress, red-eyed enemy
+   "for variety". Fix: §6 protection rules.
+5. **Reserved-colour costume.** Red dress villager, purple cloak mage,
+   white armour guard. Fix: colour-law sample at colour-block step.
 6. **Recolour enemies.** Same silhouette, new hue = new enemy. Fix: §8.1.
-7. **Telegraph invention.** Each boss invents symbols/colours. Fix: closed vocabulary, red danger, shape grammar (§8.2).
-8. **Realistic proportions at phone zoom.** 7.5-head figures, tiny heads, invisible faces, merged limbs. Fix: §4.1 bands, §4.2 enlargement.
-9. **Texture-only costume.** Painted apron/armour on body form. Fix: costume as modelled masses (§4.4).
-10. **Symmetric statue.** No asymmetry, no negative space, arms fused to torso. Fix: §2.1 asymmetry/negative-space checks in every pose.
-11. **Motif pile-up.** Three props, two symbols, four accents. Fix: one motif, one accent (§2.5, §2.6).
-12. **Sheet-free modelling.** Decisions made in Blender, undocumented, unrepeatable. Fix: §9 sheet before modelling, as-built after.
-13. **Bigger sprite, Octopath town.** Elyra enlarged, doors/streets/NPCs not rescaled. Fix: §7.12 size A/B then rescale world to winner.
-14. **Front-only approval.** Named cast approved from one illustration; back/diagonals improvised. Fix: §7.12 8-dir sheet before production.
-15. **Mirror-flipped identity.** Weapon hand/scarf/damage side swaps turning. Fix: asymmetry log; separate layers or draw all 8.
-16. **Gore damage / identity loss.** Blood, torn flesh, broken halo, covered eye at low HP. Fix: §6A.2 porcelain-panel reveal + invariants; damage shows what she is, never destroys who she is.
-17. **Baked damage states.** Stage redrawn per frame/expression/ direction until budget explodes. Fix: §6A.7 overlay/part-swap skins only; DMG4 is cues, not a fifth body.
-18. **Purple damage.** Corruption colour used for Elyra's wounds until she reads as corrupted. Fix: §6A.2 steel/gold/red-seam palette; purple stays scarf/lining (ultimate pulse transient only, `70`).
+7. **Telegraph invention.** Each boss invents symbols/colours. Fix:
+   closed vocabulary, red danger, shape grammar (§8.2).
+8. **Realistic proportions at phone zoom.** 7.5-head figures, tiny heads,
+   invisible faces, merged limbs. Fix: §4.1 bands, §4.2 enlargement.
+9. **Texture-only costume.** Painted apron/armour on body form. Fix:
+   costume as modelled masses (§4.4).
+10. **Symmetric statue.** No asymmetry, no negative space, arms fused to
+    torso. Fix: §2.1 asymmetry/negative-space checks in every pose.
+11. **Motif pile-up.** Three props, two symbols, four accents. Fix: one
+    motif, one accent (§2.5, §2.6).
+12. **Sheet-free modelling.** Decisions made in Blender, undocumented,
+    unrepeatable. Fix: §9 sheet before modelling, as-built after.
+13. **Bigger sprite, Octopath town.** Elyra enlarged, doors/streets/NPCs
+    not rescaled. Fix: §7.12 size A/B then rescale world to winner.
+14. **Front-only approval.** Named cast approved from one illustration;
+    back/diagonals improvised. Fix: §7.12 8-dir sheet before production.
+15. **Mirror-flipped identity.** Weapon hand/scarf/damage side swaps
+    turning. Fix: asymmetry log; separate layers or draw all 8.
+16. **Gore damage / identity loss.** Blood, torn skin, broken halo,
+    covered eye at low HP. Fix: §6A.2 porcelain-panel reveal +
+    invariants; damage shows what she is, never destroys who she is.
+17. **Baked damage states.** Stage redrawn per frame/expression/
+    direction until budget explodes. Fix: §6A.7 overlay/part-swap
+    skins only; D4 is cues, not a fifth body.
+18. **Purple damage.** Corruption colour used for Elyra's wounds until
+    she reads as corrupted. Fix: §6A.2 steel/gold/red-seam palette;
+    purple stays scarf/lining (ultimate pulse transient only, `70`).
 
-
+---
 
 ## 12. Open decisions
 
-1. **Proportion bands** (§4.1) exact values per class. Decider: cast line-up capture + Neonyne verdict.
-2. **Dialogue/close framing** existence and distance — sets face detail budget and hero texel tier. Decider: UI/dialogue direction.
-3. **Elyra separation treatment** on dark backgrounds: value lift vs rim vs selective outline (with file 30 §3.3). Decider: three-background capture + verdict.
-4. **Crowd kit size**: how many body/head/cloth variants Chapter 1 needs before repetition shows. Decider: populated Briarford capture.
-5. **Faction palette hexes** (§7.1) and heraldry exact proportions. Decider: swatch sheet + guard/banner capture.
-6. **Corruption tier visuals**: purple amount/asymmetry per tier (§8.1). Decider: enemy line-up + story review.
-7. **Boss scale factor and phase-change language** (§8.3) for first boss. Decider: boss sheet + arena capture.
-8. **Child/elder representation** in Briarford (present? proportion/ posture treatment). Decider: story/cast direction + verdict.
-9. **HD-2D character size** 14–17% vs 18–22% screen (§7.12, with 04). Decider: Briarford A/B capture + Neonyne verdict.
-10. **Elyra mirroring** 5-unique+mirror vs draw all 8 (§7.12). Decider: asymmetry sheet + turn capture + verdict.
-11. **Damage thresholds/stages** 70/40/15% + 1 HP brink, hysteresis +5 (§6A.3), damaged-side diagonal and cheek-plate extent (§6A.4). Decider: proof-set sort test (G31-14) + Neonyne look verdict; numbers retune with `48`/`05` together, never one file alone.
-12. **Gloves locked (KEPT, §6/6A)** — sheet showing uncovered/mechanical-shell hands at full health is rejected.
+1. **Proportion bands** (§4.1) exact values per class. Decider: cast
+   line-up capture + Neonyne verdict.
+2. **Dialogue/close framing** existence and distance — sets face detail
+   budget and hero texel tier. Decider: UI/dialogue direction.
+3. **Elyra separation treatment** on dark backgrounds: value lift vs rim
+   vs selective outline (with file 30 §3.3). Decider: three-background
+   capture + verdict.
+4. **Crowd kit size**: how many body/head/cloth variants Chapter 1 needs
+   before repetition shows. Decider: populated Briarford capture.
+5. **Faction palette hexes** (§7.1) and heraldry exact proportions.
+   Decider: swatch sheet + guard/banner capture.
+6. **Corruption tier visuals**: purple amount/asymmetry per tier (§8.1).
+   Decider: enemy line-up + story review.
+7. **Boss scale factor and phase-change language** (§8.3) for first boss.
+   Decider: boss sheet + arena capture.
+8. **Child/elder representation** in Briarford (present? proportion/
+   posture treatment). Decider: story/cast direction + verdict.
+9. **HD-2D character size** 14–17% vs 18–22% screen (§7.12, with 04).
+   Decider: Briarford A/B capture + Neonyne verdict.
+10. **Elyra mirroring** 5-unique+mirror vs draw all 8 (§7.12).
+    Decider: asymmetry sheet + turn capture + verdict.
+11. **Damage thresholds/stages** 70/40/15% + 1 HP brink, hysteresis
+    +5 (§6A.3), damaged-side diagonal and cheek-plate extent (§6A.4).
+    Decider: proof-set sort test (G31-14) + Neonyne look verdict;
+    numbers retune with `48`/`05` together, never one file alone.
+12. **Skin hands are locked** — damage reveals robotics (§6A); any sheet showing covered hands at full health is rejected.
 
 Decided items are written into the relevant section with date/evidence
 and removed here. Assumed-by-repetition is drift; surface it.
 
-
+---
 
 ## 13. Sources
 
-- **13.1 Silhouette, shape language, colour, exaggeration, readability:** https://characters.biz/character-design-101
-- **13.2 Three-read hierarchy, scale/parade tests, over-design:** https://github.com/chasexu168340-rgb/codex-skills/blob/HEAD/character-design/references/patterns.md
-- **13.3 Silhouette/role/voice levers, verb-first, one motif:** https://hayao.dev/docs/codex/world-character-design
-- **13.4 Faction codes, reserved player colour, asymmetry, negative space:** https://www.skillopedia.ai/skills/gamedev-2d-art-character-design
-- **13.5 Value grouping, 60/30/10 colour, iso/mobile enlargement:** https://www.creatuneagency.com/en/blog/character-silhouette-and-readability/
-- **13.6 Proportions in heads, triangle spend order, modelling pose:** https://learn.sharebox.app/3d-modelling/3-1/
-- **13.7 Blender character workflow, topology for motion, mobile budgets:** https://www.bevelfish.com/blog/game-character-creation-blender https://quickpoly.com/blog/how-to-model-a-low-poly-character-in-blender-from-blockout-to-game-ready
-- **13.8 Tiered mobile triangle budgets, detail by screen size:** https://triverse.ai/blog/how-to-create-low-poly-models-for-mobile-games
-- **13.9 Enemy roles/silhouettes, telegraph vocabulary and salience:** https://github.com/rondorkerin/gamestack/blob/HEAD/plugins/gamestack/skills/combat-design/CHECKLIST.md
-- **13.10 Telegraph shape grammar, audit at gameplay zoom:** https://gamineai.com/blog/enemy-telegraph-shape-language-top-down-boss-fights-fast-visual-consistency-audit-2026
-- **13.11 Dark-fantasy boss design, visual layer separation:** https://www.underworld-game.net/boss-design-dark-fantasy-games-fear-mastery.html
-- **13.12 Mobile iso readability context (small-screen character scale):** http://videocue.io/looks/clash-of-clans-cartoony-3d
-- **13.13 NPC identity card: character bible, data identity axes, verbal tic:** https://www.numberanalytics.com/blog/ultimate-guide-to-character-bible-in-game-narrative https://stardewvalleywiki.com/mediawiki/index.php?title=Modding:NPC_data&oldid=149440 https://datafield.dev/video-game-design/part-05/chapter-21/case-study-02.html
-- **13.14 Modular kit variation, crowd cohesion lanes, recycled-body caution:** https://www.gamedevmarket.net/asset/pixel-art-rpg-characters-modular-townsfolk-npc-creator-farm-villagers-4000-variations https://sarahclaritystudios.com/chapter-4-npc-crowds-and-spawn-pools-variety-with-cohesion/ https://myanimelist.net/blog/Optuna
-- **13.15 Iso/mobile NPC role readability; recognisable shopkeepers:** https://www.creatuneagency.com/en/blog/character-silhouette-and-readability/ https://www.quaternionstudios.com/blog/silhouette-first https://rpgamer.com/review/crosscode-review/
-- **13.16 Relationship memory: hearts vs repeated encounters/callbacks:** https://teemo.dev/game-design/stardew-valley/systems/friendship-and-npc-interaction/ https://yakuza789.com/yakuza-substory-npc-emotional-investment-side-characters/
-- **13.17 Quest-giver signalling without marker flood:** https://gamefaqs.gamespot.com/ps4/272324-yakuza-like-a-dragon/faqs/78735/substories https://www.neoseeker.com/crosscode/Chapter_2:_Rhombus_Square
-- **13.18 2D character design for bigger HD-2D cast (2026-12-28):** HD-2D definition / sprite-in-3D integration: https://macmyths.com/what-is-hd-2d-how-the-visual-style-combines-pixel-art-and-3d/ Octopath II larger sprites, reduced head ratio: https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style Live A Live larger redraws/gestures: https://nichegamer.com/reviews/live-a-live-review/ ; https://www.polygon.com/23278977/live-a-live-hd-2d-remake-square-enix-jrpg DQIII proportions/map scale retuned together: http://blog.playstation.com/2024/11/08/dragon-quest-iii-hd-2d-remake-interview-how-the-classic-rpg-was-revamped-for-its-ps5-debut ; https://www.inverse.com/gaming/dragon-quest-3-remake-interview-hd-2d-final-fantasy-vi Star Ocean R / Eiyuden larger detailed sprites: https://www.square-enix-games.com/en_US/games/star-ocean-second-story-r ; https://www.digitaltrends.com/gaming/eiyuden-chronicle-hundred-heroes-preview/ Sea of Stars 8 angles / navigation animation count: https://www.nintendolife.com/features/i-dont-want-to-copy-paying-homage-to-childhood-rpgs-with-sea-of-stars CrossCode action sprites; successor bone-sprite parts: https://spritesanddice.com/posts/something-shiny-indie-pc-game-crosscode/ ; https://seanrich92.github.io/tools/bone-sprite-animation-system Hades pre-rendered 3D-to-2D pipeline scale: https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/ Silhouette-first / TF2 class read: https://www.gamedeveloper.com/art/in-depth-how-valve-makes-art-to-enhance-gameplay Pixel silhouette/proportions/readability rules: https://pixeli.pebbly.space/knowledge/rules/03-silhouette-and-form ; https://pixeli.pebbly.space/knowledge/rules/14-readability-and-scale ; https://pixeli.pebbly.space/knowledge/rules/30-proportions-by-size ; https://pixeli.pebbly.space/knowledge/rules/36-character-design ; https://pixeli.pebbly.space/knowledge/rules/75-rotation-and-turnarounds Face/eye priority at small size: https://www.spritegen.io/guides/how-to-draw-a-pixel-art-character/ Clusters/selout/ramps: https://mcp.deadbrands.co/hub/skills/pixel-art-and-retro-aesthetics ; https://pixelart.school/learn/pixel-art-terms Character sheet contents: https://www.adobe.com/uk/products/firefly/discover/character-design-sheet.html 8-direction consistency/mirroring: https://spritefy.com/blog/eight-direction-character-sprite ; https://blog.spiritmarch.com/guides/how-to-make-an-8-direction-sprite-sheet ; https://gridwright.dev/blog/8-direction-sprite-rotation/ ; https://gridsprite.com/blog/8-direction-isometric-sprites Cutout part separation / hidden overlap: https://esotericsoftware.com/blog/How-to-cut-your-assets-for-animation ; https://quivo.in/blog/spine-2d-part-separation ; https://digiclawstudio.com/blog/prepare-character-art-for-2d-animation/ Godot cutout/Skeleton2D: https://docs.godotengine.org/en/4.2/tutorials/animation/2d_skeletons.html ; https://docs.godotengine.org/en/2.1/learning/features/animation/cutout_animation.html
-- **13.19 Damage-state readability, portrait bands, layered skins (2026-12-28):** Character as UI, injury stance at critical threshold, behaviour/visual agreement: https://www.gamedeveloper.com/design/designing-characters-as-ui-in-i-state-of-decay-2-star-citizen-and-battletech-i- Diegetic health slower/camera-dependent, urgent state needs overlay or redundancy: https://andradepsa.github.io/dragonfly-game/articles/diegetic-interface-hud-legibility-spine-light-wrist-map/ ; https://datafield.dev/video-game-design/part-07/chapter-29/case-study-01.html Status-face health bands (~20-point steps) + directional hurt reaction: https://doomwiki.org/w/index.php?title=Status_bar_face&oldid=70977 Fighting-game facial damage reads in close-up, hard to spot at gameplay distance: https://www.oneesports.gg/street-fighter/street-fighter-6-game-damage/ Damage state as layered skin, author only changed slots: https://spritestudio.app/docs/workflows/character-skin-variants Hysteresis: separate enter/exit thresholds prevent boundary flicker: https://www.codewizardry.org/games/cyberpunk-2077/articles/hud-menus-and-the-map/
+### 13.1 Silhouette, shape language, colour, exaggeration, readability
+- https://characters.biz/character-design-101
+
+### 13.2 Three-read hierarchy, scale/parade tests, over-design
+- https://github.com/chasexu168340-rgb/codex-skills/blob/HEAD/character-design/references/patterns.md
+
+### 13.3 Silhouette/role/voice levers, verb-first, one motif
+- https://hayao.dev/docs/codex/world-character-design
+
+### 13.4 Faction codes, reserved player colour, asymmetry, negative space
+- https://www.skillopedia.ai/skills/gamedev-2d-art-character-design
+
+### 13.5 Value grouping, 60/30/10 colour, iso/mobile enlargement
+- https://www.creatuneagency.com/en/blog/character-silhouette-and-readability/
+
+### 13.6 Proportions in heads, triangle spend order, modelling pose
+- https://learn.sharebox.app/3d-modelling/3-1/
+
+### 13.7 Blender character workflow, topology for motion, mobile budgets
+- https://www.bevelfish.com/blog/game-character-creation-blender
+- https://quickpoly.com/blog/how-to-model-a-low-poly-character-in-blender-from-blockout-to-game-ready
+
+### 13.8 Tiered mobile triangle budgets, detail by screen size
+- https://triverse.ai/blog/how-to-create-low-poly-models-for-mobile-games
+
+### 13.9 Enemy roles/silhouettes, telegraph vocabulary and salience
+- https://github.com/rondorkerin/gamestack/blob/HEAD/plugins/gamestack/skills/combat-design/CHECKLIST.md
+
+### 13.10 Telegraph shape grammar, audit at gameplay zoom
+- https://gamineai.com/blog/enemy-telegraph-shape-language-top-down-boss-fights-fast-visual-consistency-audit-2026
+
+### 13.11 Dark-fantasy boss design, visual layer separation
+- https://www.underworld-game.net/boss-design-dark-fantasy-games-fear-mastery.html
+
+### 13.12 Mobile iso readability context (small-screen character scale)
+- http://videocue.io/looks/clash-of-clans-cartoony-3d
+
+### 13.13 NPC identity card: character bible, data identity axes, verbal tic
+- https://www.numberanalytics.com/blog/ultimate-guide-to-character-bible-in-game-narrative
+- https://stardewvalleywiki.com/mediawiki/index.php?title=Modding:NPC_data&oldid=149440
+- https://datafield.dev/video-game-design/part-05/chapter-21/case-study-02.html
+
+### 13.14 Modular kit variation, crowd cohesion lanes, recycled-body caution
+- https://www.gamedevmarket.net/asset/pixel-art-rpg-characters-modular-townsfolk-npc-creator-farm-villagers-4000-variations
+- https://sarahclaritystudios.com/chapter-4-npc-crowds-and-spawn-pools-variety-with-cohesion/
+- https://myanimelist.net/blog/Optuna
+
+### 13.15 Iso/mobile NPC role readability; recognisable shopkeepers
+- https://www.creatuneagency.com/en/blog/character-silhouette-and-readability/
+- https://www.quaternionstudios.com/blog/silhouette-first
+- https://rpgamer.com/review/crosscode-review/
+
+### 13.16 Relationship memory: hearts vs repeated encounters/callbacks
+- https://teemo.dev/game-design/stardew-valley/systems/friendship-and-npc-interaction/
+- https://yakuza789.com/yakuza-substory-npc-emotional-investment-side-characters/
+
+### 13.17 Quest-giver signalling without marker flood
+- https://gamefaqs.gamespot.com/ps4/272324-yakuza-like-a-dragon/faqs/78735/substories
+- https://www.neoseeker.com/crosscode/Chapter_2:_Rhombus_Square
+
+### 13.18 2D character design for bigger HD-2D cast (2026-12-28)
+- HD-2D definition / sprite-in-3D integration: https://macmyths.com/what-is-hd-2d-how-the-visual-style-combines-pixel-art-and-3d/
+- Octopath II larger sprites, reduced head ratio: https://www.unrealengine.com/developer-interviews/octopath-traveler-ii-builds-a-bigger-bolder-world-in-its-stunning-hd-2d-style
+- Live A Live larger redraws/gestures: https://nichegamer.com/reviews/live-a-live-review/ ; https://www.polygon.com/23278977/live-a-live-hd-2d-remake-square-enix-jrpg
+- DQIII proportions/map scale retuned together: http://blog.playstation.com/2024/11/08/dragon-quest-iii-hd-2d-remake-interview-how-the-classic-rpg-was-revamped-for-its-ps5-debut ; https://www.inverse.com/gaming/dragon-quest-3-remake-interview-hd-2d-final-fantasy-vi
+- Star Ocean R / Eiyuden larger detailed sprites: https://www.square-enix-games.com/en_US/games/star-ocean-second-story-r ; https://www.digitaltrends.com/gaming/eiyuden-chronicle-hundred-heroes-preview/
+- Sea of Stars 8 angles / navigation animation count: https://www.nintendolife.com/features/i-dont-want-to-copy-paying-homage-to-childhood-rpgs-with-sea-of-stars
+- CrossCode action sprites; successor bone-sprite parts: https://spritesanddice.com/posts/something-shiny-indie-pc-game-crosscode/ ; https://seanrich92.github.io/tools/bone-sprite-animation-system
+- Hades pre-rendered 3D-to-2D pipeline scale: https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/
+- Silhouette-first / TF2 class read: https://www.gamedeveloper.com/art/in-depth-how-valve-makes-art-to-enhance-gameplay
+- Pixel silhouette/proportions/readability rules: https://pixeli.pebbly.space/knowledge/rules/03-silhouette-and-form ; https://pixeli.pebbly.space/knowledge/rules/14-readability-and-scale ; https://pixeli.pebbly.space/knowledge/rules/30-proportions-by-size ; https://pixeli.pebbly.space/knowledge/rules/36-character-design ; https://pixeli.pebbly.space/knowledge/rules/75-rotation-and-turnarounds
+- Face/eye priority at small size: https://www.spritegen.io/guides/how-to-draw-a-pixel-art-character/
+- Clusters/selout/ramps: https://mcp.deadbrands.co/hub/skills/pixel-art-and-retro-aesthetics ; https://pixelart.school/learn/pixel-art-terms
+- Character sheet contents: https://www.adobe.com/uk/products/firefly/discover/character-design-sheet.html
+- 8-direction consistency/mirroring: https://spritefy.com/blog/eight-direction-character-sprite ; https://blog.spiritmarch.com/guides/how-to-make-an-8-direction-sprite-sheet ; https://gridwright.dev/blog/8-direction-sprite-rotation/ ; https://gridsprite.com/blog/8-direction-isometric-sprites
+- Cutout part separation / hidden overlap: https://esotericsoftware.com/blog/How-to-cut-your-assets-for-animation ; https://quivo.in/blog/spine-2d-part-separation ; https://digiclawstudio.com/blog/prepare-character-art-for-2d-animation/
+- Godot cutout/Skeleton2D: https://docs.godotengine.org/en/4.2/tutorials/animation/2d_skeletons.html ; https://docs.godotengine.org/en/2.1/learning/features/animation/cutout_animation.html
+
+### 13.19 Damage-state readability, portrait bands, layered skins (2026-12-28)
+- Character as UI, injury stance at critical threshold, behaviour/visual agreement: https://www.gamedeveloper.com/design/designing-characters-as-ui-in-i-state-of-decay-2-star-citizen-and-battletech-i-
+- Diegetic health slower/camera-dependent, urgent state needs overlay or redundancy: https://andradepsa.github.io/dragonfly-game/articles/diegetic-interface-hud-legibility-spine-light-wrist-map/ ; https://datafield.dev/video-game-design/part-07/chapter-29/case-study-01.html
+- Status-face health bands (~20-point steps) + directional hurt reaction: https://doomwiki.org/w/index.php?title=Status_bar_face&oldid=70977
+- Fighting-game facial damage reads in close-up, hard to spot at gameplay distance: https://www.oneesports.gg/street-fighter/street-fighter-6-game-damage/
+- Damage state as layered skin, author only changed slots: https://spritestudio.app/docs/workflows/character-skin-variants
+- Hysteresis: separate enter/exit thresholds prevent boundary flicker: https://www.codewizardry.org/games/cyberpunk-2077/articles/hud-menus-and-the-map/

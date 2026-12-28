@@ -216,9 +216,9 @@ func test_systems_nonfinite_and_heal_never_lowers_hp() -> void:
 	var rec := SysRecovery.new()
 	rec.note_ultimate_self_damage(90.0)
 	var r := rec.heal("field_consumable", 80.0, 100.0, {})
-	# D1 flask heal is over time via use_flask, never instant here;
-	# assert the refused result is sane and a sanctuary heal never
-	# lowers HP either.
+	# Field consumable model is undecided (refused) — use meal path:
+	# meal repays debt, so instead assert the refused result is sane
+	# and a sanctuary heal never lowers HP either.
 	assert_false(bool(r["ok"]))
 	assert_almost_eq(float(r["new_hp"]), 80.0, 0.001)
 	var r2 := rec.heal("sanctuary_rest", 80.0, 100.0,

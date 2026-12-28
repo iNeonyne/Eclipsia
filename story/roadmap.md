@@ -329,9 +329,7 @@
 - **Decisions: ALL 15 in §11 are DECIDED (2026-12-27)** — studio-
   delegated: #1 difficulty presets, #3 keystore not yet, #4 splash
   dark landscape, #5 Ashes of the West = Ch1 title only, #8 Elyra
-  human-look rejected (**superseded 2026-12-28 by LEDGER D16
-  android cues, options 1+2; ceramic doll option 3 NOT chosen**),
-  #9 input buffer 200 ms locked, #10
+  human-look rejected, #9 input buffer 200 ms locked, #10
   playable-immediately opening, #12 C2 dialogue NOT authorised, #13
   Banner Road demoted to shrine, #14 lower-tier Helio G99-class
   (claims POCO-class only until it runs), #15 West opening
@@ -1358,13 +1356,8 @@ record governs. Publish/spend still need Neonyne's explicit go.
    Asset Store items (Editor has no signed-in session; CLI sign-in
    does not carry over). Agents-only rule means this account step is
    Neonyne's; everything after it is agent work.
-8. **Elyra android cues** — **DECIDED 2026-12-28 (Neonyne, LEDGER D16):
-   options 1+2 combined** — full health subtle seams, gold ear units,
-   ring irises, sternum port; hurt = left chassis damage reveal
-   (CAST8-03 D1 begins / D2 progressed). Ceramic doll option 3 NOT
-   chosen. Art not integrated/final; look verdict Neonyne's (D3).
-9. **Input buffer confirmation**
-8b. **Elyra halo arc + legs** — **DECIDED 2026-12-28 (Neonyne, LEDGER D17+D18):** FULL halo at start, more damaged/cracked as she becomes more human, breaks completely at the end (H0→H4; story-permanent, never heal/rest-repaired; distinct from D16 HP chassis reveal; chapter mapping proposal, evidence `studio/evidence/elyra-halo-arc-cycle9/`; halo = separate layer like shards). Armoured legs/thigh boots KEPT, soft cloth-leg variant NOT chosen; less arm armour + black cloth gloves gold trim stay. Art not integrated/final; look verdict Neonyne's (D3).
+8. **Elyra human-look / low-health robot reveal** — concept candidate
+   only, not integrated, not canon; canon/identity decision.
 9. **Input buffer confirmation** — implemented uniformly at 200 ms;
     120 ms in older docs is stale. Recommendation: keep 200 ms;
     confirm so docs/code lock to one number.
@@ -1401,8 +1394,7 @@ debug signing never ships; #4 splash = dark landscape candidate,
 chapter-neutral, integration + launcher-mask check still owed; #5
 "Ashes of the West" is Chapter 1's title only, not the game subtitle;
 #8 human-look/low-health robot reveal rejected as canon — Elyra C
-mechanical identity always visible, low health read via crystals/HUD
-(**superseded 2026-12-28 by Neonyne LEDGER D16 android cues above**);
+mechanical identity always visible, low health read via crystals/HUD;
 #9 input buffer locked at 200 ms; #10 playable-immediately opening,
 portrait+box primary dialogue (in-world barks only), sanctuary rest menu;
 #12 C2 dialogue NOT authorised yet — ask again in the C1 gate-pass digest

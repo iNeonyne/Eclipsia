@@ -28,7 +28,7 @@ game rule, number, asset spec, or canon fact.
 | Asset pipeline, import validation, per-asset budgets, model-QC catalogue | 41 | Record identity/provenance of an asset (§3), never its quality |
 | QC verdict system, independent code QC, art verdict policy (PB-D14) | 58 | Carry the verdict + evidence pointer in the handoff |
 | Version control, backup, push mechanics | 37 | Add the manifest check to the pre-push list (§3.4) |
-| Security/privacy, secret handling | 38 + `workflows/tools/gitleaks.md` | Ban secrets from handoffs/manifests/skills; scan before push |
+| Security/privacy, secret handling | 38 + `tools/gitleaks.md` | Ban secrets from handoffs/manifests/skills; scan before push |
 | Research method, playbook lifecycle | 44 | Reuse its fresh-executor test for skills (§5.4) |
 | RACI, who leads/reviews | `roles/` (14 = RACI truth) | Name owner/reviewer/integrator per handoff |
 | **Handoff file contract, SHA-256 manifest schema/checks, three-layer index, portable-skill extraction/adoption** | **129** | — |
@@ -55,7 +55,7 @@ the wrong layer is how stale numbers and invented canon happen.
 | Layer | Question it answers | Source of truth | Examples |
 |---|---|---|---|
 | **Context** — what is true *now* | What did Neonyne decide? What state is the game in? What is locked? | `workflows/BOUNDARIES.md` (PB-D1–PB-D15 locks, tool status, ownership) · confirmed canon records named by the contract/CURRENT (e.g. `studio/CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`, `story/gdd-canon.md`) · `studio/CURRENT.md` (current state; history in `studio/CHANGELOG.md`, decision queue in `studio/LEDGER.md`) | "Is blue allowed?" → PB-D4. "Is Gate 1A passing?" → CURRENT. "Who is Elyra?" → canon, not a playbook summary |
-| **Knowledge** — how the subject works | How do we make/check X well? What are the numbers? | Topic playbooks `workflows/NN-*.md` (owner per BOUNDARIES table) · `workflows/roles/` (RACI/handoffs only, never numbers) · `workflows/tools/` (per-tool commands/gotchas; installed truth stays BOUNDARIES) | Sprite cell/pivot → 121. Draw-call budget → BOUNDARIES provisional table via 52/41. gitleaks invocation → `workflows/tools/gitleaks.md` |
+| **Knowledge** — how the subject works | How do we make/check X well? What are the numbers? | Topic playbooks `workflows/NN-*.md` (owner per BOUNDARIES table) · `workflows/roles/` (RACI/handoffs only, never numbers) · `workflows/tools/` (per-tool commands/gotchas; installed truth stays BOUNDARIES) | Sprite cell/pivot → 121. Draw-call budget → BOUNDARIES provisional table via 52/41. gitleaks invocation → `tools/gitleaks.md` |
 | **Processes** — how work moves | How is work split, handed off, costed, gated, integrated? | **39** parallel agents/briefs/integration · **10** roadmap/milestones/DoD · **74** token economy/lean returns · **129** (this file) handoffs/manifest/index/skills | "Can these lanes run together?" → 39. "Is this milestone done?" → 10. "Why is this brief expensive?" → 74. "Where does the result live?" → 129 |
 
 Precedence between layers is not this file's to invent: it is
@@ -93,19 +93,6 @@ route → owner topic slice → role file → the one process file
 (39/10/74/129) the task actually touches. Anything more must be
 justified by the ticket, not by anxiety.
 
-
-### 1.2 Index — verified paths per layer (2026-12-28)
-
-Pointers only; the target file wins over this index. Re-verify on
-use (136 freshness); a missing path here is a defect to flag, not
-a licence to guess a replacement.
-
-| Layer | Entry points (repo-relative) |
-|---|---|
-| Context | `studio/OPERATING-CONTRACT.md` §1 precedence · `workflows/BOUNDARIES.md` PB-D1–PB-D15 + tool status + ownership · `studio/CURRENT.md` current state · `studio/LEDGER.md` decision queue · `studio/CHANGELOG.md` history · canon: `story/gdd-canon.md`, `studio/CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md` |
-| Knowledge | `workflows/find_playbook.py` route first · `workflows/ROUTER.md` generated routes · `workflows/README.md` topic index · `workflows/NN-*.md` topic owners · `workflows/roles/` RACI · `workflows/tools/` per-tool notes · `workflows/skills/` candidate portable packs (index: `workflows/skills/README.md`) |
-| Processes | `workflows/39-agents-parallel-work.md` lanes/briefs/integration · `workflows/10-roadmap-studio-process.md` + `studio/03-ROADMAP-P0-P1.md` milestones/DoD · `workflows/74-token-economy-lean-briefs.md` token economy · `workflows/129-studio-knowledge-handoffs-portable-skills.md` (this file) handoffs/manifest/index/skills · records: `studio/handoffs/` (+ `TEMPLATE-feature-handoff.md`), `studio/manifests/assets.jsonl` (+ `tools/asset_manifest.py`) |
-
 ## 2. Handoff files — no chat-only handoffs
 
 ### 2.1 Rule
@@ -138,13 +125,6 @@ reconstructs state from files or not at all.
   failed lane reads as "never attempted" and gets re-attempted.
 
 ### 2.2 Template (copy verbatim, fill every field)
-
-Canonical copy source: `studio/handoffs/TEMPLATE-feature-handoff.md`
-(extends the lean core below with the freshness stamp, verbatim
-user-decisions table, proof-links table, Next-3 and tokens fields;
-index + per-cycle auto-update rules: `studio/handoffs/README.md`).
-If template and this section disagree, this section wins on
-contract, the template wins on field layout — flag the drift.
 
 ```md
 # Handoff — <task title>
@@ -211,10 +191,7 @@ did it come from, and may it ship?"* — questions filenames
 cannot answer after the third `elyra_final_v2_REAL.png`.
 
 Two text forms, one truth: the **living registry** below
-(integrator-owned, `studio/manifests/assets.jsonl` — schema/tool/
-zero-asset rules in `studio/manifests/README.md`; created empty
-2026-12-28, zero rows recorded yet — rows are added per asset by
-integrator merge, never backfilled from filenames — one
+(integrator-owned, e.g. `studio/manifests/assets.jsonl`, one
 JSON object per line so lanes can propose rows without merge
 conflicts; lanes propose rows in their handoff/evidence,
 **integrator merges** — manifest files are integrator hotspots,
@@ -277,13 +254,13 @@ byte-identical to what was verdicts-pending. Asset-adjacent
 files (`.import`, `.tres`, atlases, baked data) are classified
 by the integrator; default when unsure: hold as asset.
 
-### 3.4 Pre-push sequence (adds to 37 + workflows/tools/gitleaks.md)
+### 3.4 Pre-push sequence (adds to 37 + tools/gitleaks.md)
 
 1. Manifest verify (§3.2) on the exact push set.
 2. Asset audit of the staged set: zero 2D/3D assets unless
    Neonyne approved those assets explicitly for this push.
 3. gitleaks `git` + `dir`, redacted, clean or triaged
-   (`workflows/tools/gitleaks.md` canonical invocation) — handoffs and
+   (`tools/gitleaks.md` canonical invocation) — handoffs and
    manifest included; a hash is not a secret, a pasted token in
    a handoff is.
 4. Explicit Neonyne push approval naming repo/branch/scope;
@@ -338,7 +315,7 @@ external skill is untrusted until read and vetted (contract §5).
 ### 5.2 Pack shape (SKILL.md-style, standalone)
 
 Candidate location (integrator-owned):
-`workflows/skills/<slug>/SKILL.md` (+ optional
+`workflows/skills-candidates/<slug>/SKILL.md` (+ optional
 `scripts/`, `examples/` — text only). Frontmatter + body:
 
 ```md
@@ -411,7 +388,7 @@ edit cannot retroactively change what a past verdict meant.
 | Second source of truth | Skill/handoff restates locks or numbers | Pointers only; copies are defects (BOUNDARIES rule 1) |
 | Skill drift | Pack edited, past verdicts silently change meaning | §5.3 version pinning in handoffs |
 | Untested skill adopted | Author-only know-how routed as process | §5.4 fresh-executor + known-bad + independent QC |
-| Secret in text layer | Token pasted into handoff/skill example | §2.4/§5.2 ban + gitleaks pre-push (§3.4); rotate if found, never just delete (workflows/tools/gitleaks.md) |
+| Secret in text layer | Token pasted into handoff/skill example | §2.4/§5.2 ban + gitleaks pre-push (§3.4); rotate if found, never just delete (tools/gitleaks.md) |
 | Index rot | Handoffs/manifest/skills exist but unfindable | Integrator index + finder/README/ROUTER sync (§0, §2.1) |
 
 ## 7. Checklists

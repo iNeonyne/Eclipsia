@@ -160,7 +160,7 @@ The palette is semantic. The locked colour assignments in Art & Asset Bible §4 
 - Purple-black is corruption; Elyra's purple is limited to her matte dress lining.
 - Red/coral is reserved for Elyra's eyes/gems, enemy danger language, and the defined heraldic/roof exceptions.
 - Gold is limited to Elyra's defined hardware, sanctuary fittings, healing/repair, and Radiance's warm white-gold accents.
-- Warm ink-black (D14) is reserved for the defined banner/signage role, with red cross/accents + gold trim. Navy is a violation everywhere.
+- Navy is reserved for the defined banner/signage role.
 - Void, Ember, Radiance, and corruption remain distinct; corruption is not an element.
 - Never rely on colour alone for gameplay. Pair danger with shape, pulse, pattern, or motion. Critical silhouettes keep the documented ≥3:1 local value contrast.
 
@@ -191,7 +191,7 @@ The Art & Asset Bible §3 and `pixel-rig-spec.md` define Elyra and the character
 - Animate with purposeful anticipation, action, impact, and recovery. Strong poses matter more than extra in-between frames.
 - Keep contact shadows separate. Shards, core glow, cloth accents, and weapon forms remain separate rig/VFX layers where the rig spec requires.
 - Basic attacks are quick and visually restrained. Skill attacks have a readable anticipation and impact. The ultimate owns the strongest frame, silhouette change, and light event.
-- Low-health Elyra presentation follows LEDGER D16 (Neonyne, 2026-12-28): Android cues (Neonyne, 2026-12-28, LEDGER D16; options 1+2 combined): at full health subtle seams, gold ear units, ring irises, sternum port; when hurt, left chassis damage reveal. Ceramic doll option 3 NOT chosen. CAST8-03 mapping: tier 0 / full health = subtle seams, gold ear units, ring irises, sternum port; D1 (≤50% HP) = left chassis reveal begins; D2 (≤25% HP) = left chassis reveal progressed / further exposed. No D1/D2 art exists yet; selection falls back to base honestly. Art is not integrated/final until Neonyne's look verdict (D3). Halo arc (Neonyne, 2026-12-28, LEDGER D17): Elyra starts with a FULL halo; it gets more damaged/cracked as she becomes more human and breaks completely at the end — halo damage = humanity progress (story arc), story-permanent and monotonic, never repaired by healing/rest/sanctuary/death-respawn, and distinct from the D16 battle-damage left-chassis reveal (HP-based, reversible by heal). Stage plan H0 full → H1 hairline crack → H2 cracked → H3 fractured/missing segment → H4 broken/absent (finale/epilogue); endpoints + permanence are canon, the chapter/beat mapping is proposal (state table in `studio/evidence/elyra-halo-arc-cycle9/`). Halo is a separate sprite layer like the shards (stage flag in save; orthogonal to CAST8-03 damage tier), so body frames are not re-authored per stage. No halo-stage art integrated/final; look verdict Neonyne's (D3). Not to be confused with the Cinder Halo skill. Legs (Neonyne, 2026-12-28, LEDGER D18): armoured legs / thigh boots KEPT; the soft cloth-leg variant is NOT chosen. Less arm armour + black cloth gloves with gold trim stay (D15).
+- Low-health Elyra presentation must respect canon and current identity approvals. Do not turn a concept-only reveal into production art or story canon.
 
 Use the current frame budgets and exact direction order in `pixel-rig-spec.md`. The project is not authorised to silently expand the character animation plan or redesign a character.
 
@@ -286,7 +286,7 @@ No single score can waive a hard failure. A batch passes only when every hard ga
 | Canon and identity | Canon + identity-sheet comparison | Changed Elyra identity, species coding, unapproved story/region design |
 | 2D-only source | Editable 2D source and export provenance | 3D render source, 3D model/scene used for final asset |
 | Pixel craft | Native-grid close-up and cluster review | Blur, resampling, AA fringe, noisy isolated pixels, broken diagonals |
-| Palette | Measured palette audit and semantic check | Off-role red/purple/white/gold/ink (any navy) or unclear element/corruption signal |
+| Palette | Measured palette audit and semantic check | Off-role red/purple/white/gold/navy or unclear element/corruption signal |
 | Silhouette | Native-size view plus 50%/25% reduction | Player/enemy/prop merges into background or loses interaction cue |
 | Value | Grayscale thumbnail and local critical contrast | No hierarchy, critical shape below required contrast |
 | Composition | Full gameplay-camera screenshot | Competing focal points, blocked route, cluttered combat space |

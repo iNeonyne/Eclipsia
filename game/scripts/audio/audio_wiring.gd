@@ -5,8 +5,6 @@ extends Node
 ## 2026-12-27): normalized pack installed (loops -18 LUFS, TP <= -1,
 ## OGG q6, close stem repaired), .import loop=true, ALL 111 files in
 ## the cue map (68 previously unwired, telegraphs first), master
-## Cycle16: +2 Q-9 Signature candidate cues (113 files / 94 cues):
-## boss_telegraph_signature + boss_signature_strike (see registry).
 ## limiter ceiling -1 dB, bus/cue gains and tier-1 priority ducking
 ## per audit MANIFEST. Buses (Music/SFX/UI/Ambience), SFX pool,
 ## looping music/ambience channels with crossfade/stop, dialogue
@@ -44,14 +42,9 @@ const BUS_GAIN_DB := {"Music": 0.0, "SFX": 0.0, "UI": 0.0,
 const CUE_GAIN_DB := {"music_combat": -6.0,
 	"amb_corruption_pool": -3.0, "amb_sanctuary_hum": -3.0}
 ## Cues that duck music: every telegraph (canon: damaging attacks are
-## telegraphed in sound and must cut through), player hurt, boss slam.
-## NOT death_transition: death ducking is owned by the registry's
-## controller death profile (-10 dB Music held 1.2 s); listing it here
-## too stacked -15 dB then stepped up mid-respawn (cycle 2 fix,
-## pinned by AudioEventRegistry.validate()).
+## telegraphed in sound and must cut through), player hurt, death.
 const PRIORITY_DUCK_CUES: Array[String] = [
-	"player_hit", "player_heavy_hit", "boss_slam",
-	"boss_signature_strike"]
+	"player_hit", "player_heavy_hit", "death_transition", "boss_slam"]
 const DEFAULT_FADE_SECONDS := 1.5
 const SILENT_DB := -60.0
 
@@ -94,11 +87,6 @@ const CUES := {
 	"boss_telegraph_slam": ["sfx/sfx_boss_telegraph_slam.wav"],
 	"boss_telegraph_sweep": ["sfx/sfx_boss_telegraph_sweep.wav"],
 	"boss_telegraph_pool": ["sfx/sfx_boss_telegraph_pool.wav"],
-	# Cycle16 Q-9 Signature candidates (unique sound, doc06 Q-9):
-	# 1.05 s pulsed crystal telegraph + annulus strike. Candidate
-	# only — listening/mix/phone-speaker NOT RUN.
-	"boss_telegraph_signature": ["sfx/sfx_boss_telegraph_signature.wav"],
-	"boss_signature_strike": ["sfx/sfx_boss_signature_strike.wav"],
 	"enemy_frontline_alert": ["sfx/sfx_enemy_frontline_alert.wav"],
 	"enemy_frontline_attack": ["sfx/sfx_enemy_frontline_attack.wav"],
 	"enemy_frontline_hit": ["sfx/sfx_enemy_frontline_hit.wav"],
@@ -174,16 +162,9 @@ const UI_CUES: Array[String] = ["dialogue_advance", "interact_prompt",
 ## Elyra hurt/death/ultimate 1, hit-confirm family 2, shard/dash 3,
 ## other SFX 4, UI 5. Registry event priorities must match cue_priority.
 const PRIORITY_1_CUES: Array[String] = ["player_hit",
-	"player_heavy_hit", "death_transition", "blade_finisher",
-	# Signature strike: sole band above heavy (Q-9), never stolen
-	# by ordinary combat cues; telegraph itself is tier 0.
-	"boss_signature_strike"]
+	"player_heavy_hit", "death_transition", "blade_finisher"]
 const PRIORITY_2_CUES: Array[String] = ["blade_hit", "weakness_hit",
-	"resist_hit", "sanctuary_heal", "sanctuary_resonance",
-	# Cycle 2: payoff/warning cues a footstep must never steal.
-	"dawnbrand_impact", "low_hp_warn", "stagger_break", "boss_defeat",
-	"enemy_frontline_defeat", "enemy_rusher_defeat",
-	"enemy_shield_defeat", "enemy_swarm_defeat"]
+	"resist_hit", "sanctuary_heal", "sanctuary_resonance"]
 const PRIORITY_3_CUES: Array[String] = ["blade_swing",
 	"dual_blades_assembly", "dash"]
 const MUSIC_CUES: Array[String] = [
@@ -217,12 +198,6 @@ var _music_base_db := 0.0
 var _ducked := false
 var _priority_ducked := false
 var _priority_timer: Timer = null
-## Cycle20: main's AudioEventRegistry (untyped RefCounted to avoid a
-## class cycle). When set, UiKit UI cues route through the registry
-## (per-event cooldown/priority/history) instead of play_cue direct,
-## which bypassed the registry cooldown domain main dispatches in.
-var event_registry: RefCounted = null
-var last_ui_event_result: Dictionary = {} ## test/debug seam
 static var _mix_applied := false ## Bus gains/limiter applied once.
 
 
@@ -441,23 +416,6 @@ func missing_cues() -> Array[String]:
 		if not missing.has(cue):
 			missing.append(cue)
 	return missing
-
-
-## UI event through the registry when main wired one; a registry
-## refusal (cooldown/unknown) is final — never fall back to a direct
-## play, or the cooldown is decoration. No registry (title/tests
-## before main boots audio) keeps the direct-cue path. UI event ids
-## equal their cue ids (ui_tap/ui_skip/... in the registry table).
-func emit_ui_event(event: StringName) -> Dictionary:
-	if event_registry != null and event_registry.has_method("emit_event"):
-		last_ui_event_result = event_registry.call(
-				"emit_event", event, self, null)
-	else:
-		var ok := play_cue(String(event))
-		last_ui_event_result = {"ok": ok, "cue": String(event),
-			"reason": "" if ok else "cue_unavailable",
-			"route": "direct_cue_fallback"}
-	return last_ui_event_result
 
 
 ## Play a cue: music/ambience cues crossfade on their looping channel,
@@ -782,7 +740,7 @@ func _music_target_db(cue: String = "") -> float:
 		+ (PRIORITY_DUCK_DB if _priority_ducked else 0.0)
 
 
-## Tier-1 duck: music dips under telegraphs/player-hurt/boss-slam for a
+## Tier-1 duck: music dips under telegraphs/player-hurt/death for a
 ## short window, then restores (dialogue duck stacks). Off-tree the
 ## state still applies to the target level; the timer runs in-tree.
 func duck_priority(seconds: float = PRIORITY_DUCK_SECONDS) -> void:

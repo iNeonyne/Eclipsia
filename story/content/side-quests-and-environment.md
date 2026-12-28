@@ -191,7 +191,7 @@ and orders versus conscience — small kindnesses continuing among remains.
   **enter** the pocket, **defend** the register satchel from remnant
   soldiers while it is unsealed, **carry** it back, **witness** Vey read
   the names aloud at the post shrine. Visible change — a names board and a
-  mended ink-black banner at Veywatch Post; scouts on later visits stop at the
+  mended navy banner at Veywatch Post; scouts on later visits stop at the
   board before reporting.
 - **Objectives:** 1) Take Vey's request (he asks; he does not order).
   2) Reach the abandoned patrol camp. 3) Hold the ground while the satchel
@@ -648,7 +648,7 @@ Critical path is understood with no optional reading. Nothing here confirms
 the battlefield's true history, who made Elyra, or why she is in the field;
 the field raises those questions and refuses to answer them. Palette and
 silhouettes follow the approved first-area reference: warm cracked stone,
-white marble ruins with vines, golden sanctuary shrine, ink-black banners with
+white marble ruins with vines, golden sanctuary shrine, navy banners with
 red cross, green reclaiming grass, purple corruption pools — corruption
 never reads as Elyra's white crystals (§26), and colour never carries meaning
 alone (shape, motion, and sound agree).
@@ -660,7 +660,7 @@ alone (shape, motion, and sound agree).
    Aldenmere built over them. Who: mixed crews fleeing Threnos generations
    before the kingdom. Why it matters: the West was a road before it was a
    kingdom, and the road points home.
-2. **Aldenmere layer.** White marble plaza slabs, broken columns, and ink-black
+2. **Aldenmere layer.** White marble plaza slabs, broken columns, and navy
    red-cross banner poles laid over the roadbed — a post-exodus capital
    copying Threnos's plazas in grief, centuries after the exodus. Who:
    Aldenmere's builders. Why: pride and mourning in architecture.
@@ -688,7 +688,7 @@ alone (shape, motion, and sound agree).
 | Prop | Who / why | If removed, the player loses |
 |---|---|---|
 | Half-buried mile shrine, arm toward the Center | Exodus road crews; shelter and direction for fleeing families | The knowledge that this field sits on a road home, older than the kingdom |
-| Ink-black banner, torn, on a plaza pole | Aldenmere standard-bearers; the kingdom announcing itself | Whose field this was — the remains become anonymous |
+| Navy banner, torn, on a plaza pole | Aldenmere standard-bearers; the kingdom announcing itself | Whose field this was — the remains become anonymous |
 | Repaired banner at the sanctuary, mismatched cloth | Briarford villagers, recently; care, not restoration | Proof the living still tend this place |
 | Helmet with a bird's nest | War left it; reclaim filled it | The tone contract in one image: grief and ordinary life together |
 | Fresh flowers by one grave row, none by others | Alba or a Briarford family, this week; one row is still visited by name | That remembrance here is personal and uneven, not ceremonial |
@@ -713,7 +713,7 @@ stats, and stays at hint tier for guarded truths.
   handle polished by decades of feeding travellers she did not know. She
   says a ladle is a promise you can hold. Elyra's first meal was served
   with it."
-- **Banner Cloth, Mismatched.** "A strip of ink-black banner cloth from the
+- **Banner Cloth, Mismatched.** "A strip of navy banner cloth from the
   sanctuary at the Awakening Battlefield, patched with Briarford curtain
   linen. The red cross is original. The repair is the point."
 - **Mile Shrine Rubbing.** "A charcoal rubbing of the half-buried mile
@@ -834,7 +834,7 @@ Codex author: the tally board itself, kept by rotating households;
 Tomas's corrected road map is its biased companion piece.
 
 **Veywatch Post (church scouts; Captain Vey).**
-Layers: exodus road watch under church post timber and ink-black banners;
+Layers: exodus road watch under church post timber and navy banners;
 present scout duty; doubt layer after Ch.3 accusation (main-story state,
 not the retired register quest).
 Absence: no cell, no trophy wall, no portrait of a church leader — orders

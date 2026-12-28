@@ -25,13 +25,10 @@ func test_ef1_density_bands() -> void:
 func test_ef6_scale_ratios_current_town() -> void:
 	var h := EnvFit.figure_height_m(2.07, 349.0)
 	assert_true(absf(h - 1.88) < 0.01, "figure H %.3f" % h)
-	# Greybox door was 1.7m = 0.90H (below EF6); cycle2 code-side
-	# constants raised it to 2.35m = 1.25H, inside 1.15-1.35H.
-	# Model-town GLB doors still await asset rescale approval.
-	assert_true(EnvFit.ratio_in_band(2.35, h, EnvFit.DOOR_H_RATIO),
-			"greybox door 2.35m inside EF6 band at current H")
+	# Greybox door 1.7m is 0.90H: below EF6 1.15-1.35H. This pins
+	# the known mismatch so a town rescale flips it deliberately.
 	assert_true(not EnvFit.ratio_in_band(1.7, h, EnvFit.DOOR_H_RATIO),
-			"old 1.7m door remains below band (regression guard)")
+			"greybox door below EF6 band at current H (known)")
 	assert_true(EnvFit.ratio_in_band(0.9, h, EnvFit.FENCE_H_RATIO),
 			"fence 0.9m inside EF6 fence band")
 	assert_true(EnvFit.ratio_in_band(0.9, h, EnvFit.DOOR_W_RATIO),
@@ -72,9 +69,9 @@ func test_ef8_clamped_tint_floor() -> void:
 
 func test_sorting_bands_contract() -> void:
 	assert_eq(EnvFit.PRIORITY_BODY, 0, "scissor layers priority 0")
-	assert_true(EnvFit.PRIORITY_BLOB < EnvFit.PRIORITY_TELEGRAPH
-			and EnvFit.PRIORITY_TELEGRAPH + 1 < EnvFit.PRIORITY_BODY,
-			"blob < telegraph fill/rim < body blend order (121 s6)")
+	assert_true(EnvFit.PRIORITY_TELEGRAPH < EnvFit.PRIORITY_BLOB
+			and EnvFit.PRIORITY_BLOB < EnvFit.PRIORITY_BODY,
+			"telegraph < blob < body blend order")
 	assert_true(absf(EnvFit.SHARD_SORTING_OFFSET_M) <= 0.10,
 			"sorting_offset inside 01 s12.4 tie-break cap")
 
@@ -157,7 +154,7 @@ func test_controller_envfit_wiring() -> void:
 			and shards.sorting_offset <= 0.10,
 			"shard coplanar tie-break offset")
 	assert_eq((blob.mesh as CylinderMesh).material.render_priority,
-			EnvFit.PRIORITY_BLOB, "blob material in -10 band")
+			EnvFit.PRIORITY_BLOB, "blob material in s12.4 -5 band")
 	assert_true(blob.scale.z < blob.scale.x,
 			"blob ellipse squashed on depth axis")
 	var ratio := EnvFit.contact_screen_ratio(
@@ -221,16 +218,8 @@ func test_ef9_probe_matrix_headless_only() -> void:
 	var base := Ef9.metrics(arms[0])
 	assert_eq(String(base["density_band"]), "in_band",
 			"baseline 128px/m in EF1 band")
-	# Cycle20: probe props synced to greybox EF6 constants
-	# (door 2.35m = 1.25H); greybox only, model-town GLB rescale
-	# still pending asset approval.
-	assert_true(bool(base["door_h_in_ef6"]),
-			"baseline greybox door 2.35m inside EF6 band")
-	var ratios: Dictionary = base["prop_h_ratios"]
-	assert_true(absf(float(ratios["counter_h"]) - 0.43) < 0.02,
-			"counter 0.8m = 0.43H in EF6 table band")
-	assert_true(float(ratios["awning_h"]) > 1.15,
-			"awning clearance 2.45m above 1.15H")
+	assert_true(not bool(base["door_h_in_ef6"]),
+			"baseline door known below EF6 (town rescale pending)")
 	var report := Ef9.report()
 	assert_eq(String(report["visual_verdict"]), "NOT RUN",
 			"report never claims visual PASS")

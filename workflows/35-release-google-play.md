@@ -1,8 +1,8 @@
 # 35 — Release & Google Play Playbook (AAB, Tracks, Signing, Rollout)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: release/Google Play owner: AAB, tracks, signing, declarations, rollout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: release/Google Play owner: AAB, tracks, signing, declarations, rollout. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -148,9 +148,8 @@ App content declarations **[P checklist]**: privacy policy URL (live,
 reachable, matches actual behaviour), Data safety form (§7), content
 rating questionnaire (dark fantasy violence — answer accurately;
 rating is an outcome, not a choice), target audience, ads declaration
-(truthful — monetization excluded per BOUNDARIES rule 6, so declare
-no ads/IAP; any change is a fresh Neonyne decision + file revision
-before Console work, and declaration must match the shipped build), app category, contact email, permissions
+(truthful — monetization decision is a Neonyne gate; declaration must
+match the shipped build), app category, contact email, permissions
 declaration if any sensitive permission is requested (goal: none
 beyond essentials; every permission needs a feature justification).
 
@@ -241,7 +240,6 @@ no kill-switch, which is a feature — do not add server dependency
 casually at release time.
 
 ## 10. Release timeline (relative, gate-driven) **[P]**
-> Gate status 2026-12-28: NOT RUN until run; owner: 35 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | When | Work | Gate |
 |---|---|---|
@@ -310,7 +308,6 @@ release log, resubmit once clean. Repeated identical resubmissions and
 appeals without changes waste weeks and account standing.
 
 ## 11. QC gates
-> Gate status 2026-12-28: NOT RUN until run; owner: 35 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Verdicts only **PASS / FAIL / NOT RUN / BLOCKED**, evidence attached
 (AAB checksum, Console screenshots, device model, tester sheet).
@@ -321,12 +318,12 @@ A release with any FAIL, or NOT RUN on G1–G6, does not ship.
 | G1 Artifact | AAB (not APK), release-signed with upload key, debug off, targetSdk ≥36 **[S3]**, package/version correct in manifest | Debug keystore; targetSdk 35; wrong package id |
 | G2 16 KB | Native libs 16 KB-aligned, Console bundle explorer clean **[S8]** | Alignment warning ignored |
 | G3 Keystore | Upload key backed up ×2, passwords in vault, fingerprints recorded, Play App Signing confirmed **[S7]** | Keystore only on VM; password in git/chat |
-| G4 Install/upgrade | Fresh install pass on device (DEFERRED leg: upgrade-over-previous + save migration — no previous release yet) | Save wipe on upgrade; crash on first launch |
+| G4 Install/upgrade | Fresh install + upgrade-over-previous + save migration pass on device | Save wipe on upgrade; crash on first launch |
 | G5 Tracks evidence | Internal passed; closed 12/14 met if applicable **[S4]** with opt-in sheet; feedback triaged | 11 testers; tester restarted day 13 unnoticed |
 | G6 Listing/content | Assets meet specs **[S11]**, real captures, rating/Data safety/privacy submitted and consistent with build | Mock screenshots; Data safety says no collection but analytics SDK present |
 | G7 Permissions | Manifest diff reviewed; every permission justified | New sensitive permission, no declaration |
-| G8 Rollback readiness (DEFERRED until first release exists to roll back to) | Previous AAB archived, halt procedure known, hotfix branch/version plan ready | "We'll rebuild old version if needed" |
-| G9 Monitoring (DEFERRED until post-release; halt criteria leg stays with G8/G10) | Vitals/reviews checked daily post-release; halt criteria agreed before rollout | Rollout raised while crash cluster open |
+| G8 Rollback readiness | Previous AAB archived, halt procedure known, hotfix branch/version plan ready | "We'll rebuild old version if needed" |
+| G9 Monitoring | Vitals/reviews checked daily post-release; halt criteria agreed before rollout | Rollout raised while crash cluster open |
 | G10 Gates | Neonyne explicit go recorded for this exact upload/promotion/rollout step | "Approved last time" reused for new build |
 
 BLOCKED examples: no Play account yet, account type/date unknown,
@@ -359,9 +356,8 @@ blocker; do not convert BLOCKED into a schedule promise.
 4. Tablet/foldable support declared or phone-only listing?
 5. Analytics/crash SDK: none (recommended **[P]**) vs named SDK with
    Data safety consequences.
-6. Monetization: **excluded** (BOUNDARIES rule 6 — no ads/IAP to
-   declare). Pricing (free vs paid) remains a Neonyne gate, settled
-   before listing/App content can be finalised truthfully.
+6. Monetization/pricing: **Neonyne gate, undecided here** — must be
+   settled before listing/App content can be finalised truthfully.
 7. Countries/regions for first release; staged country rollout?
 8. Open testing before production (if account allows) or closed-only?
 9. Privacy policy host/URL and contact email ownership.

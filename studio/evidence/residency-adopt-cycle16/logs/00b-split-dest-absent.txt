@@ -1,1 +1,0 @@
-ls: cannot access 'game/assets/characters/split': No such file or directory

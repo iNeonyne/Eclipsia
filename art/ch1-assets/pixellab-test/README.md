@@ -1,7 +1,5 @@
 # PixelLab Elyra test (2026-12-27)
 
-> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
-
 Free trial only, no paid plan/payment. Token used transient via env, not stored here.
 
 - Balance before: 38/40 generations remaining. After: 15/40.

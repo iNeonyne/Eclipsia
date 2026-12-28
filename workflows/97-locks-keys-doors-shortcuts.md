@@ -1,8 +1,8 @@
 # 97 — Locks, Keys, Doors & Shortcuts
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 97 maker; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 [Canon] Gating is diegetic and soft: the world shows why Elyra
@@ -27,57 +27,12 @@ never an invisible wall or a new minigame.
   and fairness, not rendering.
 
 ## 2. Chapter 1 slice
-Exactly 2 Ch1 *gated* doors: Veywatch sealed gate (sealed-by-story) + 1
-Briarford shortcut (barred-from-this-side). The 3 hero in-place
-interiors (43, BOUNDARIES) are not gated/locked doors and are not counted here (walk-in threshold vs door prompt = open decision in 43 §14/§15). 0 key hunts, 0 lockpicking.
+Exactly 2 Ch1 doors: Veywatch sealed gate (sealed-by-story) + 1
+Briarford shortcut (barred-from-this-side). 0 key hunts, 0 lockpicking.
 
 ## 3. Ticket checklist
 Door-state schema · key reachability validator · tell silhouettes ·
 shortcut pairing audit · enemy pathing test · save-state test.
 
 ## 4. Gates (NOT RUN)
-Owner: 97 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-LK1 (DEFERRED — 0 key hunts/keys in Ch1, §2; validator leg runs with first key) validator: 0 key-behind-own-door · LK2 states save/reload (test log) · LK3 sealed/barred tells distinct (DEFERRED leg: locked tell — no locked door in Ch1) in phone-zoom capture (shape+sound) · LK4 shortcut stays open after reload · LK5 0 kite-through-door in combat test · LK6 0 invisible-wall gates in map audit.
-
-## 5. Worked example, failure modes, evidence [Proposal]
-
-### Worked example [Proposal] — sealed gate and barred shortcut
-- Elyra reaches the Veywatch sealed gate (§2): its silhouette,
-  sound and journal wording read as sealed-by-story before any
-  prompt (42/13), so the player understands the answer is story
-  progress, not a key hunt — Ch1 has none (§2).
-- Later, from the far side of the Briarford shortcut, Elyra
-  lifts the bar; the door state flips from
-  shortcut-barred-from-this-side to open under its single
-  writer, saves (20), and stays open on return and reload.
-- The hero interiors are untouched by this example: they are
-  not gated doors (§2), and their threshold-vs-prompt question
-  stays with 43, not decided here.
-- Enemies path around both states (17); neither door becomes a
-  kite-through-door combat exploit (07).
-
-### Failure modes [Proposal]
-- Sealed reads as locked (or secret): player hunts for a key
-  that does not exist. Catch: LK3 sealed/barred tell capture at
-  phone zoom, shape+sound; the locked tell leg stays DEFERRED
-  until a locked door exists (§4).
-- Shortcut re-bars on reload, or a one-way drop strands Elyra
-  with no return route/sanctuary. Catch: LK4 reload test and
-  the §1 shortcut-pairing audit.
-- Invisible-wall gating creeps in where a diegetic tell was
-  owed. Catch: LK6 map audit.
-- Two writers fight over one door state, or state is lost on
-  save/reload. Catch: one-writer rule (§1) and LK2 test log.
-- Key-before-door soft-lock in future content: a key behind
-  its own door, or a consumed key needed again. Catch: LK1
-  validator — DEFERRED while Ch1 has no keys (§2/§4); it runs
-  with the first key, not before.
-
-### Evidence pack (NOT RUN)
-NOT RUN as of 2026-12-28. To unblock LK2–LK6, attach:
-door-state schema, save/reload test log, sealed/barred tell
-capture (shape+sound), shortcut pairing audit, enemy-pathing
-and kite-through-door combat test, and invisible-wall map
-audit. LK1 and the LK3 locked-tell leg remain DEFERRED as
-tagged in §4. No asset is approved or included by this
-section; PB-D1–PB-D15 locks apply.
+LK1 validator: 0 key-behind-own-door · LK2 states save/reload · LK3 sealed/locked/barred tells distinct in phone-zoom capture (shape+sound) · LK4 shortcut stays open after reload · LK5 0 kite-through-door in combat test · LK6 0 invisible-wall gates in map audit.

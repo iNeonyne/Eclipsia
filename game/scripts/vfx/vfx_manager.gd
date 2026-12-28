@@ -146,14 +146,13 @@ func spawn_hit_sparks(position: Vector3, direction: Vector3,
 func spawn_telegraph(position: Vector3, shape: TelegraphMarker3D.Shape,
 		radius: float, facing_yaw: float = 0.0, width: float = 1.0,
 		angle_deg: float = 70.0, inner_ratio: float = 0.55,
-		player_owned: bool = false,
-		signature: bool = false) -> TelegraphMarker3D:
+		player_owned: bool = false) -> TelegraphMarker3D:
 	var n := _checkout(&"telegraph") as TelegraphMarker3D
 	if n == null:
 		return null
 	n.position = position
 	n.rotation.y = facing_yaw
-	n.configure(shape, radius, width, angle_deg, inner_ratio, player_owned, signature)
+	n.configure(shape, radius, width, angle_deg, inner_ratio, player_owned)
 	return n
 
 

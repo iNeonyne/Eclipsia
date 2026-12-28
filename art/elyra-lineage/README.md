@@ -2,8 +2,6 @@
 See LINEAGE_DECISION.md (one lineage + frozen references) and ANIMATION_SET.md.
 Build: `build_lineage.py` (Blender 5.2.4 headless, deterministic). Validate: `validate_glb.py`.
 
-> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
-
 | | dialogue | gameplay |
 |---|---|---|
 | GLB | elyra_lineage_dialogue.glb (9.6 MB) | elyra_lineage_gameplay.glb (7.5 MB) |

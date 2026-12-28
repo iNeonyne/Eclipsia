@@ -574,10 +574,8 @@ func _outskirts() -> void:
 	for c in cottages:
 		_place_r(c[0], Vector3(c[1], 0, c[2]), c[3], 0.65)
 	# Variant market row S of plaza + variant trees outer scatter.
-	# D14: ink-black is reserved heraldry; navy is a violation.
-	# Ordinary stall cloth never heraldic (var_stall_canopy-navy removed cycle2).
 	var stalls := ["var_stall_canopy-crimson", "var_stall_canopy-mustard",
-			"var_stall_canopy-crimson", "var_stall_canopy-teal"]
+			"var_stall_canopy-navy", "var_stall_canopy-teal"]
 	for i in stalls.size():
 		_place_r(stalls[i], Vector3(-9 + i * 6.0, 0, 24), 180, 1.0)
 	var vtrees := ["var_tree-a_v1-small-deep", "var_tree-a_v2-large-light",
@@ -1276,12 +1274,6 @@ func set_occlusion_target(node: Node3D) -> void:
 	_occ_target = node
 
 
-## Provisional figure height for the occlusion aim point
-## (0.75H head/torso read, OcclusionFade.target_point); matches
-## the current 2.07 m cell / 349 px figure. Retune with EF9.
-const OCC_TARGET_FIGURE_H_M := 1.88
-
-
 func _process(delta: float) -> void:
 	if _occ_entries.is_empty():
 		return
@@ -1296,25 +1288,14 @@ func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
 	if target == null or cam == null:
 		return
-	tick_occlusion(cam.global_position, target.global_position, step)
-
-
-## One roof/occluder fade tick (CAST8-06): camera->Elyra segment
-## pierce fades tall town placements, recovery restores them.
-## Split from _process so headless tests drive the exact town
-## path without a viewport camera. Returns changed ids.
-func tick_occlusion(camera_pos: Vector3, target_feet: Vector3,
-		delta: float) -> Array[String]:
-	var changed := occlusion.update(camera_pos,
-			OcclusionFade.target_point(target_feet,
-					OCC_TARGET_FIGURE_H_M), delta)
+	var changed := occlusion.update(cam.global_position,
+			target.global_position + Vector3(0, 1.0, 0), step)
 	occlusion_faded_count = 0
 	for id: String in _occ_entries:
 		if occlusion.is_fading(id):
 			occlusion_faded_count += 1
 	for id in changed:
 		_apply_occlusion_alpha(_occ_entries[id], occlusion.alpha_of(id))
-	return changed
 
 
 func _apply_occlusion_alpha(rec: Dictionary, alpha: float) -> void:
@@ -1355,16 +1336,7 @@ func _set_visuals(node: Node, show: bool, alpha: float,
 				gi.visible = show
 				_set_mesh_alpha(gi as MeshInstance3D, alpha)
 			if alpha < 0.999:
-				# shadow_off holds [gi, cast] pairs: has(gi) never
-				# matched, so repeats appended pairs capturing the
-				# already-OFF state and restore never re-enabled
-				# shadows (cycle2 fix).
-				var tracked := false
-				for pair: Array in rec["shadow_off"]:
-					if pair[0] == gi:
-						tracked = true
-						break
-				if not tracked:
+				if not (rec["shadow_off"] as Array).has(gi):
 					(rec["shadow_off"] as Array).append(
 							[gi, gi.cast_shadow])
 				gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

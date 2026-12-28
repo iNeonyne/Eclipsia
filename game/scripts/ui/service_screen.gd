@@ -18,7 +18,7 @@ signal service_requested(vendor_id: String, service: String)
 
 const BUTTON_H := 56.0 ## design units; button_height() floors at 48dp
 const TITLES := {"vendor": "Trade", "cooking": "Cook at the hearth",
-	"crafting": "Workbench", "sanctuary": "Sanctuary"}
+	"crafting": "Workbench"}
 const REASONS := {
 	"insufficient_coin": "not enough coin", "out_of_stock": "sold out",
 	"stack_full": "pack full", "not_stocked": "not stocked here",
@@ -29,16 +29,9 @@ const REASONS := {
 	"not_at_hearth": "needs a hearth", "in_combat": "not in combat",
 	"chapter_locked": "not yet", "unknown_recipe": "unknown recipe",
 	"no_service": "not offered here",
-	"not_a_sanctuary": "only at a sanctuary",
-	"not_discovered": "sanctuary not yet discovered",
-	"unknown_service": "not offered here",
 }
 
 var mode := ""
-## Test/capture seam: >0 simulates a phone density (units per
-## dp) headlessly, where DisplayServer reports no real dpi.
-## 0 = live density. Set before opening a mode.
-var per_dp_override := 0.0
 var vendor_id := ""
 var chapter := 1
 var last_result: Dictionary = {}
@@ -83,7 +76,7 @@ func _build() -> void:
 	_root.visible = false
 	add_child(_root)
 	var dim := ColorRect.new()
-	dim.color = Color(UiKit.SCRIM, 0.72)
+	dim.color = Color(0.01, 0.02, 0.06, 0.72)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
 	_panel = PanelContainer.new()
@@ -127,8 +120,7 @@ func _build() -> void:
 
 
 func _per_dp() -> float:
-	return per_dp_override if per_dp_override > 0.0 \
-		else SafeAreaLayout.current_per_dp(self)
+	return SafeAreaLayout.current_per_dp(self)
 
 
 ## Row height: 56 design units is only ~34dp on a POCO-class
@@ -138,7 +130,7 @@ func button_height() -> float:
 
 
 func _layout() -> void:
-	if _panel == null:
+	if _panel == null or not is_inside_tree():
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
 	var rect := SafeAreaLayout.panel_rect(safe, Vector2(860.0, 700.0),
@@ -149,18 +141,7 @@ func _layout() -> void:
 		_body.add_theme_constant_override("separation",
 			int(ceil(SafeAreaLayout.gap_units(_per_dp()))))
 	if _close_button != null:
-		_close_button.custom_minimum_size = Vector2(
-			maxf(120.0, 72.0 * _per_dp()), button_height())
-		_close_button.add_theme_font_size_override("font_size",
-			SafeAreaLayout.font_size(19, 1.0, _per_dp()))
-	# Cycle16 dp audit: status was a fixed 17 units (~10.3dp on
-	# POCO, under the 12dp text floor); floor both header fonts.
-	if _title != null:
-		_title.add_theme_font_size_override("font_size",
-			SafeAreaLayout.font_size(24, 1.0, _per_dp(), 18.0))
-	if _status != null:
-		_status.add_theme_font_size_override("font_size",
-			SafeAreaLayout.font_size(17, 1.0, _per_dp()))
+		_close_button.custom_minimum_size.y = button_height()
 
 
 # ------------------------------------------------------------------ API
@@ -194,37 +175,6 @@ func open_crafting(crafting: SysCrafting, inv: SysInventory,
 	_inv = inv
 	chapter = maxi(p_chapter, 1)
 	return _open_mode("crafting")
-
-
-## S-12 sanctuary UI (cycle12 stub, cycle16 reachable): repair /
-## skill-reset rows. Free services (doc03 free respec); main owns
-## the rules via try_sanctuary_service and reports the verdict
-## back. The live sanctuary interact rests first (heal + flask +
-## respawn anchor + MANUAL save, S-10), then opens this menu —
-## unless the resonance dialogue starts, in which case the menu
-## waits for the next interact instead of covering the dialogue.
-## Repair/reset persist as AUTOSAVE only and never overwrite the
-## manual save; the screen says so in text (never colour alone).
-var sanctuary_id := ""
-var sanctuary_rested := false ## interact already rested us
-var sanctuary_manual_saved := false ## manual write actually landed
-
-
-func open_sanctuary(p_sanctuary_id: String, rested: bool = false,
-		manual_saved: bool = false) -> bool:
-	if p_sanctuary_id == "":
-		return false
-	sanctuary_id = p_sanctuary_id
-	vendor_id = p_sanctuary_id # service_requested carries it
-	sanctuary_rested = rested
-	sanctuary_manual_saved = manual_saved
-	var opened := _open_mode("sanctuary")
-	if opened and rested:
-		status_text = "Rested — manual save written here." \
-				if manual_saved else \
-				"Rested. No manual save was written."
-		_status.text = status_text
-	return opened
 
 
 func _open_mode(p_mode: String) -> bool:
@@ -334,8 +284,6 @@ func _rebuild() -> void:
 		_body.remove_child(child)
 		child.queue_free()
 	_title.text = String(TITLES.get(mode, ""))
-	if mode == "sanctuary" and sanctuary_id != "":
-		_title.text += " — " + pretty(sanctuary_id)
 	if mode == "vendor":
 		_title.text += " — " + pretty(vendor_id.trim_prefix("vendor_")
 				.trim_prefix("service_"))
@@ -347,8 +295,6 @@ func _rebuild() -> void:
 			_build_cooking()
 		"crafting":
 			_build_crafting()
-		"sanctuary":
-			_build_sanctuary()
 
 
 func _label(text: String) -> void:
@@ -411,23 +357,6 @@ func _build_vendor() -> void:
 					func() -> void: perform_sell(item_id), true)
 	if not any_sellable:
 		_label("Nothing sellable in your pack.")
-
-
-func _build_sanctuary() -> void:
-	_label("Rest, repair and skill resets are free here. " \
-		+ "Crystal ranks are permanent and never reset.")
-	# S-10 distinction in plain text: resting here is the manual
-	# save point; the services below autosave only.
-	_label("Resting at a sanctuary writes your manual save. " \
-		+ "Repair and skill reset autosave only — they never " \
-		+ "overwrite your manual save.")
-	_row("Repair — full restore, flask refilled (free)",
-		func() -> void: perform_service("repair"), true)
-	_row("Reset skills — free, crystal ranks remain",
-		func() -> void: perform_service("skill_reset"), true)
-	# Thumb-reachable exit at the bottom of the list, not only
-	# the header Close (same >=48dp row floor as every row).
-	_row("Leave sanctuary", func() -> void: close(), true)
 
 
 func _ingredients_text(ingredients: Dictionary) -> String:

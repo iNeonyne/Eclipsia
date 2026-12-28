@@ -1,8 +1,8 @@
 # 27 — QA + Playtest
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: QA/playtest proof; accessibility checks in scope (§7.5). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: QA/playtest proof; accessibility checks in scope (§7.5). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -49,7 +49,7 @@ proves the layers above it.
 | Real Blazium renderer capture | Visual/behavioural evidence at gameplay resolution, internal inspection | `[Eclipsia canon/local]` |
 | Debug overlay + event log (dev builds) | Flags/quest state, cell residency, FPS/frame-time, enemy/telegraph counts, save state | `[Proposal]` |
 | Blazium Debugger Monitors + Profiler | Draw calls, primitives, VRAM, frame/physics time (see workflow 08) | `[Eclipsia canon/local]` |
-| Physical Android device(s) | Only trustworthy touch/thermal/frame-pacing proof; emulator/desktop editor = breadth, never device proof, never a target schema | `[Sourced]` |
+| Physical Android device(s) + desktop | Only trustworthy touch/thermal/frame-pacing proof; emulator = breadth, never device proof | `[Sourced]` |
 | Screen + voice recording (with consent), note sheet | Playtest observation with timestamps | `[Sourced]` |
 | Golden save fixtures | Every shipped schema version, legacy/corrupt saves, migration proof (workflow 20) | `[Eclipsia canon/local]` |
 
@@ -226,10 +226,11 @@ implementation `[Eclipsia canon/local]`. Verify each against current
 `gdd-canon.md` before pinning; canon can be revised by writers/continuity
 within the dark-fantasy vision, recorded in canon/docs.
 
-- [ ] **Shard identity (`story/gdd-canon.md` §32 law):** weapons are Elyra's flying white shards
+- [ ] **Shard identity (§32 law):** weapons are Elyra's flying white shards
       visibly assembling into forms — never a solid/conventional weapon,
       no hilt; freeze-frame test: shards remain countable mid-assembly.
-      (Shard count 12 is LOCKED, BOUNDARIES PB-D2 — test count + separateness.)
+      (Shard count 12 is implementation truth with a Neonyne canon gate
+      open — test behaviour, do not cite §32 for the number.)
 - [ ] **Forms:** Dual Blades / Sword / Scythe first; each form 3 skills +
       ultimate; ultimate enhances the form and damages Elyra herself,
       **never below 1 HP**; form-switch mid-skill, mid-dash, mid-ultimate
@@ -243,7 +244,7 @@ within the dark-fantasy vision, recorded in canon/docs.
       spawn-in, respawn, and fast-travel arrival.
 - [ ] **Input:** 200 ms input buffer — inputs inside the window execute,
       outside it do not queue forever; dash + soft auto-aim behave on
-      touch input (mobile-only; editor input is debug only).
+      touch and desktop input alike.
 - [ ] **Sanctuaries:** death returns to last sanctuary; fast travel
       sanctuary-to-sanctuary, discovered only; arrival only into fully
       loaded, collision-ready space (workflow 20).
@@ -337,7 +338,7 @@ within the dark-fantasy vision, recorded in canon/docs.
       last good save survives; no half-old/half-new state
 - [ ] Low storage: save fails safely with actionable message `[Sourced]`
 - [ ] Android lifecycle: background, incoming call, screen lock, split-
-      screen/resize, audio-route change — session state preserved,
+      screen/resize, controller disconnect — session state preserved,
       audio/input recover `[Sourced]`
 - [ ] Settings separate from saves: deleting a slot never resets controls/
       audio/display; remaps persist across update
@@ -355,7 +356,7 @@ for design, labelled by tier, not silent passes.
       safe areas/notch respected, left-handed layout if offered
 - [ ] Mobile-only Android: no desktop keyboard/mouse/controller checklist (touch is the target)
 - [ ] Hold vs toggle alternatives for sustained inputs; input buffer and
-      touch-layout choices survive restart (mobile-only, PB-D12) `[Sourced]`
+      remaps survive restart `[Sourced]`
 - [ ] Text: scalable, readable at gameplay distance on phone, contrast
       ≥4.5:1 normal text / 3:1 large UI as a floor `[Sourced]`, dialogue
       + HUD + objective text all scale, not dialogue only
@@ -371,9 +372,10 @@ for design, labelled by tier, not silent passes.
       cutscenes actually stop) `[Sourced]`
 - [ ] Difficulty/assist options if designed: each selectable, persistent,
       actually changes the stated parameters, changeable mid-chapter
-- [ ] Localisation: excluded (BOUNDARIES rule 6) — no readiness
-      checklist, no PASS claim; string IDs stay stable for 56 data
-      validation only.
+- [ ] Localisation readiness (if/when in scope): no hard-coded strings in
+      UI, text expansion fits, RTL/BiDi shaping checked in engine,
+      numbers/dates formatted — `[Proposal]` until a language
+      list is decided; do not claim localisation PASS before that
 
 ### 7.6 Audio (evidence for listening gate, not the verdict)
 
@@ -496,14 +498,14 @@ whether help was given, or the numbers are not comparable between rounds
   slope checked across cycles, not a single snapshot `[Sourced pattern]`.
   `[Proposal]` gate soak: ≥30 min continuous Chapter 1 traversal
   + combat on device, plus ≥20 sanctuary fast-travel/death-respawn cycles
-  headless/editor, leak slope flat within noise.
+  headless/desktop, leak slope flat within noise.
 - **Determinism/replay:** seeded RNG everywhere in tests; a recorded
   input/seed replay that diverges is a bug report with a repro attached.
 
 
 ## 10. Performance + device QA (with workflow 08)
 
-Performance budgets are single-sourced in BOUNDARIES (52 frame cost, 41 per-asset, 08 device proof; role 12 owns RACI only); QA tests against
+Performance budgets are owned by PERFORMANCE/RELEASE; QA tests against
 them and reports breaches `[Eclipsia canon/local]`. Principles:
 
 - **Measure frame time, not only FPS:** averages hide spikes; record
@@ -521,10 +523,10 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
   representative high-end, across OS versions, CPU/GPU/RAM tiers, display
   resolution/aspect/refresh, input and audio routes `[Sourced]`.
   Emulators give breadth but cannot replace real-device thermal, suspend/
-  resume, sensor, audio-routing, or storage checks
+  resume, controller, sensor, audio-routing, or storage checks
   `[Sourced]`. `[Proposal]` minimum matrix until min-spec is
   decided: current POCO X6 Pro + one lower-tier/older Android + one
-  editor host for breadth only; every result names its device,
+  desktop (integrated GPU if available); every result names its device,
   and "Android PASS" without a device name is NOT RUN.
 - **Stability thresholds are product decisions:** no universal frame-rate
   floor, crash-free percentage, or bug count makes every indie game safe
@@ -611,7 +613,6 @@ Charter output is findings + new scripted/regression cases for anything
 found, not a vibe summary.
 
 ## 13. Gates — PASS / FAIL / NOT RUN / BLOCKED
-> Gate status 2026-12-28: NOT RUN until run; owner: 27 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Gate verdicts count items (pass/fail/blocked/not-run); a single NOT RUN on
 a required item downgrades the gate — it is never rounded up
@@ -685,10 +686,10 @@ and QA must not add network reporting as a side effect of testing.
 
 ## 16. Sources
 
-Local pointers (precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order)):
+Local authority (read before acting; these win on conflict):
 `game/docs/MASTER_AGENT_INSTRUCTIONS.md` (process,
 gates, no-art-QC ruling); `story/gdd-canon.md`
-(story/design, §32 shard law); `studio/03-ROADMAP-P0-P1.md` + `studio/04-GATES-AND-QC.md`
+(story/design, §32 shard law); handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md`
 (gate counting); `workflows/roles/11-test-qc.md` (role, proof ladder);
 sibling workflows 07 combat, 08 mobile performance, 16 UI/UX, 20
 save/streaming, 21 open world.

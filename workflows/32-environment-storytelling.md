@@ -1,10 +1,8 @@
 # 32 — Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: environment storytelling props/ruin/lived-in detail. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-> Summary: 1. Purpose; 2. Principles; 3. Prop system; 4. Ruin and decay language; 5. Lived-in detail; 6. Lore delivery tiers; 7. Briarford / West application; 8. Anti-clutter and mobile readability budget; 9. Step workflow (per location); 10. Checklists and QC gates; 11. Anti-patterns and open decisions; 12. Sources; 13. Worldbuilding + asset placement deep dive (2026-12-27); 14. Story → game prop (2026-12-28).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: environment storytelling props/ruin/lived-in detail. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -503,7 +501,6 @@ test because it is "only decoration".
 ---
 
 ## 10. Checklists and QC gates
-> Gate status 2026-12-28: NOT RUN until run; owner: 32 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### 10.1 Maker checklist (per location)
 
@@ -519,7 +516,6 @@ test because it is "only decoration".
 - [ ] Before/after states listed and captured where beats require (§7.4).
 
 ### 10.2 Gates — PASS / FAIL / NOT RUN / BLOCKED
-> Gate status 2026-12-28: NOT RUN until run; owner: 32 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
@@ -626,7 +622,7 @@ Assumption by repetition is drift; surface it.
 
 Ownership: **32 owns placement craft** (why an asset is here, composition,
 lived-in logic, placement validation contract); 21 macro world/variety/
-verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
+verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
 53 ground, 45 vegetation, 69 kit, 41 import budgets. Numbers are
 `[Proposal]` until Briarford capture + device proof; gates NOT RUN.
 
@@ -698,11 +694,11 @@ verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
   MultiMesh doesn't feed baking); frustum culling per chunk +
   visibility ranges. Lint camera→Elyra rays at POIs, flag occluders
   covering >30% character height.
-- Per locked ~9 m ortho view: draw calls per BOUNDARIES pointer (no numbers restated); scene visible-tris total per BOUNDARIES/41.
-  Placement/dressing share ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
+- Per locked ~9 m ortho view: draw calls per BOUNDARIES pointer (no numbers restated).
+  ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
   ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
   large scatter. Device profiling decides (52 owns cost proof).
-- Placement sub-chunks 32×32 m (2×2 per locked 64 m streaming cell, PB-D8/20 — not a second streaming cell), 3×3 load + hysteresis; ownership by asset origin
+- Chunks 32×32 m, 3×3 load + hysteresis; ownership by asset origin
   (no border duplicates); border-crossers hand-placed persistent or
   clipped by design; deterministic seeds, rebake diffable; nav seams
   overlap + connectivity lint.
@@ -822,7 +818,6 @@ in reusable `.tscn` with collision/interaction.
   unless profiling proves need (41/52).
 
 ### 14.6 Gates SP1–SP5 — NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 32 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 SP1 beat-extraction audit (every hero has beat + one job) · SP2 tier/
 spend audit (bespoke only heroes, registry reuse) · SP3 mobile read
 (black-silhouette + greyscale + 3-second inference at gameplay size) ·

@@ -103,7 +103,7 @@ func test_resonance_unlocks_dawnbrand_only() -> void:
 	assert_false(bool(_hud().call("skill_cooldown",
 			&"skill_dawnbrand")["locked"]))
 	assert_true(bool(_hud().call("skill_cooldown",
-			&"skill_2")["locked"]), "S2 milestone tier 0 in save: locked")
+			&"skill_2")["locked"]), "S2 milestone not in save: locked")
 	_main.mobile_hud.emit_signal("action_pressed", &"skill_dawnbrand")
 	_main._physics_process(0.016)
 	assert_true(_main.player.skill_cooldown_left(0) > 0.0,
@@ -253,10 +253,7 @@ func test_settings_consumers() -> void:
 	panel.call("set_setting", &"joystick_opacity", 0.5)
 	assert_almost_eq(float(_main.mobile_hud.get("joystick_opacity")),
 			0.5, 0.001)
-	# UI cycle2: opacity is stick-only; the whole cluster (buttons/
-	# labels/hit areas) must NOT dim via self_modulate any more.
-	assert_almost_eq(float(touch.get("joystick_opacity")), 0.5, 0.001)
-	assert_almost_eq((touch.get("self_modulate") as Color).a, 1.0, 0.001)
+	assert_almost_eq((touch.get("self_modulate") as Color).a, 0.5, 0.001)
 	panel.call("set_setting", &"marker_mode", "Direction")
 	assert_eq(_main.marker_mode, "Direction")
 	assert_eq(String(_main.mobile_hud.get("marker_mode")), "Direction")

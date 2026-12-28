@@ -1,7 +1,5 @@
 # Eclipsia — Gameplay Specification
 
-> **Crystal companion/shards DITCHED/PAUSED for now (Neonyne, 2026-12-28, cycle 14, LEDGER D24):** no floating crystals in Elyra idle design (idle crystal expectation **0**); the 6 faceted white variant-B proposal is **ditched/paused, not a lock**. Existing candidates with floating idle crystals are **non-conforming** for idle — rebuild owed, none final/integrated. **Weapon-form implications OPEN user decision:** Dual/Sword/Scythe shard assembly (keep / redesign / replace) is undecided; combat is **not redesigned** by this update and existing shard code stands as-is pending that decision, not as endorsed final design. `workflows/` sync owed (not edited by this lane).
-
 > **Master directive pointer (2026-12-27):** the canonical primary
 > directive is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
 > (Neonyne adopted 2026-12-27; Blazium 0.9.149 / GDScript). Read it

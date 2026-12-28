@@ -198,11 +198,6 @@ func test_boss_phases_exact_double_cross_death() -> void:
 	boss.take_hit(1.0) # 198/600 = 33.0% exactly -> phase 3
 	assert_eq(boss.phase, 3)
 	assert_eq(phases, [2, 3])
-	# Q-9 (cycle11): phase-3 entry arms the Signature (token 3,
-	# alone under the cap); normal phase params stay token 2.
-	assert_true(boss.signature_pending)
-	assert_eq(int(boss.attack_params()["token_cost"]), 3)
-	boss.signature_pending = false
 	for ph in [1, 2, 3]:
 		boss.phase = ph
 		var params := boss.attack_params()

@@ -88,11 +88,10 @@ func rest_at(sanctuary_id: String) -> Dictionary:
 	return ledger.rest(sanctuary_id)
 
 
-func fast_travel(from_id: String, to_id: String,
-		ctx: Dictionary = {}) -> Dictionary:
-	var verdict := ledger.can_travel(from_id, to_id, ctx)
+func fast_travel(from_id: String, to_id: String) -> Dictionary:
+	var verdict := ledger.can_travel(from_id, to_id)
 	if not bool(verdict["ok"]):
 		return verdict
 	chunks.pin("chunk_briarford", "fast_travel")
 	chunks.request_load("chunk_briarford")
-	return ledger.travel(from_id, to_id, ctx)
+	return ledger.travel(from_id, to_id)

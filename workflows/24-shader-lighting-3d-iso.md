@@ -1,10 +1,8 @@
 # 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-> Summary: Renderer lock (fact-checked); 1. The look decision in one page; 2. Renderer feature matrix (Compatibility LOCKED; other columns = do-not-design-around); 3. Lighting architecture (the rig); 4. Shadows under an orthographic iso camera; 5. Pixel-style rendering: textures, resolution, AA; 6. Outlines; 7. Day/night system; 8. Emissive, crystals and glow; 9. Fog and atmosphere; 10. Occlusion fade (seeing Elyra behind roofs/walls); 11. Shader family catalogue (what to actually write); 12. Performance rules for shaders/lighting; 13. Implementation order (tickets); 14. QC checklist (per lighting/shader change); 15. Failure modes (seen in sources / project history); 16. Lighting deep dive — light as design (added 2026-12-27); Sources.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Renderer lock (fact-checked)
 
@@ -21,12 +19,12 @@ NOT to design around; there is no renderer flip ticket.
   fallback for small counts. Per-effect Blazium proof still owed
   (owner: 24; evidence: capture + frame time, NOT RUN until recorded).
 - No compute/RenderingDevice, no volumetric fog, no SDFGI/VoxelGI/
-  SSR/SSIL, no FXAA/SMAA/TAA/FSR2, LDR colour. Texture compression per BOUNDARIES texture row (lossless cast/hero/UI; ASTC large tiling town) — ETC2-only claims elsewhere are superseded, verify in-build (41 CA1).
+  SSR/SSIL, no FXAA/SMAA/TAA/FSR2, LDR colour, ETC2 textures.
   Glow is the simplified Compatibility glow — cost it on device.
 - Cast is HD-2D 2D sprites (256×384, 8/16-dir) in the 3D town:
   sprite lighting = shared-light tint/rim in the sprite shader or
   baked value + contact shadow; never a skinned-mesh toon shader.
-  Dual daggers are separate combat-layer 2D sprites (0 idle crystals). Heraldry = #14101C field + small red cross (single spec);
+  12 shards are separate sprites. Dark ground/heraldry = #14101C;
   white=sanctuary, purple=corruption+Elyra scarf, red=danger+RED
   telegraphs.
 
@@ -59,7 +57,7 @@ captures for visual verdicts (sent only when asked).
 | Lighting model | Forward single-pass | Forward single-pass, shadowed lights multi-pass | Clustered forward | Compatibility: shadowed lights are multi-pass — cap shadowed lights |
 | Omni/Spot per mesh | 8 + 8, 256/view | 8 + 8 (adjustable) | 512/cluster | Plaza lamp overlap is the budget, not total lamp count |
 | DirectionalLights | 8 | 8 | 8 | Sun+moon possible; shadowed ones are the cost |
-| LightmapGI | Supported | Render only, bake needs RenderingDevice | Supported | Bake in editor either way (not a desktop target) |
+| LightmapGI | Supported | Render only, bake needs RenderingDevice | Supported | Bake on desktop editor either way |
 | VoxelGI / SDFGI / SSIL / SSR | ❌ | ❌ | ✔ | No realtime GI on Android. Bake or fake bounce |
 | SSAO | ❌ | ✔ (newer) | ✔ | Do **not** design around SSAO; vertex/texture AO instead |
 | Volumetric fog / FogVolume | ❌ | ❌ | ✔ | Atmosphere = depth/height fog + sprites (§9) |
@@ -129,7 +127,7 @@ LightmapGI (optional, static interiors / fixed-time areas only — §3.4)
   specular sparkle on nearest-filtered textures reads as noise
   `[Proposal]`.
 
-### 3.2 Fake bounce / grounding (no GI under gl_compatibility)
+### 3.2 Fake bounce / grounding (no GI on Mobile)
 
 - [ ] **Vertex-colour AO baked in Blender** on static kit (under
   eaves, wall bases, inside corners, prop undersides): exports via
@@ -141,7 +139,7 @@ LightmapGI (optional, static interiors / fixed-time areas only — §3.4)
   reveals, window frames); pack into albedo multiply at authoring time
   rather than a second texture sample `[Proposal]`.
 - [ ] **Blob/contact shadows** under Elyra, NPCs, enemies: Decal
-  (Compatibility: 8/surface cap, 64/view newer docs) or a simple dark quad with
+  (Mobile: 8/surface cap `[Sourced]`) or a simple dark quad with
   radial-gradient alpha, slightly above ground, `render_priority`
   sorted. Keeps actors grounded at night / in baked areas where the
   directional shadow is weak or absent; Godot docs explicitly cite
@@ -154,7 +152,7 @@ LightmapGI (optional, static interiors / fixed-time areas only — §3.4)
 
 ### 3.3 Light count discipline
 
-Compatibility cap is **8 omni + 8 spot per mesh** (table above);
+Mobile cap is **8 omni + 8 spot per mesh, 256 per view** `[Sourced]`;
 the practical cap is far lower. `[Proposal]` budgets
 (validate in plaza worst-case, workflow 08):
 
@@ -196,7 +194,7 @@ exclude it from bake — use bake mode `Disabled` `[Sourced]`.
 - [ ] Lightmap probes: dynamic actors in baked areas need probes or
   they shade wrong; check Elyra walking plaza→interior transition.
 
-**[gate 24 G1]** Lighting architecture recorded: renderer, ambient mode,
+**[gate G1]** Lighting architecture recorded: renderer, ambient mode,
 fill on/off, lamp strategy, lightmap policy per area type. No town
 lighting built twice.
 
@@ -233,7 +231,7 @@ defaults (PSSM 4 splits over 100 m).
   Normal bias thins shadows `[Sourced]`. Record final values; bias is
   scale-dependent, recheck if kit scale changes.
 - [ ] **Shadow colour:** `shadow_color`/opacity — never pure black.
-  Purple-black (#14101C family)/violet shadow tint is core dark-fantasy palette; blue/navy allowed (PB-D4), telegraphs stay RED (PB-D5)
+  Cool indigo/violet shadow tint is core dark-fantasy palette
   `[Proposal]`; keep shadowed areas readable (telegraphs
   must read in shadow, workflow 07).
 - [ ] **Casters:** `cast_shadow` off for tiny props, grass tufts,
@@ -252,7 +250,7 @@ defaults (PSSM 4 splits over 100 m).
   colour, maybe softer/longer. Shadow must still ground Elyra;
   blob shadow (§3.2) carries readability if moon shadow is faint.
 
-**[gate 24 G2]** Shadow capture set passes independent QC: plaza noon,
+**[gate G2]** Shadow capture set passes independent QC: plaza noon,
 plaza night, alley (acne check), stairs (bias check), slow pan
 (shimmer check), combat in shadow (telegraph readability).
 
@@ -261,11 +259,11 @@ plaza night, alley (acne check), stairs (bias check), slow pan
 Two different things both called "pixel look" — don't conflate:
 
 **Route 1 — Native-res 3D + pixel textures `[Eclipsia proposal,
-default]`:** render at the 52 §9.1 preset scale (Medium 0.67 default; design range 0.67–0.85),
+default]`:** render at device resolution (or 3D scale 0.75–1.0),
 pixel-art textures with Nearest filtering + mipmaps, toon banding,
 selective outlines. Crisp, readable telegraphs/UI, scales to 120 FPS
 target. Pixel-ness comes from texture texel density (workflow 04,
-128 px/m locked, PB-D7) + palette + banding.
+128 px/m candidate) + palette + banding.
 
 **Route 2 — Low-res render + nearest upscale:** SubViewport at e.g.
 480×270 / 640×360, integer upscale, UI outside at native res
@@ -306,7 +304,7 @@ Briarford into a colouring book. Outline by gameplay job:
 
 | Subject | Outline? `[Proposal]` |
 |---|---|
-| Elyra | Baked into sprite (selout) + occlusion safety (§10) — never hull |
+| Elyra | Yes — identity + occlusion safety |
 | Enemies (combat) | Yes, thin, dark; telegraph colour must win over outline |
 | Interactables / pickups | Yes or emissive rim, state-driven |
 | NPCs | Optional thin; decide from cast capture |
@@ -341,7 +339,9 @@ Methods compared:
 for Elyra/enemies/interactables only; Method 4 for world. Outline
 colour = very dark desaturated violet/near-black from palette, never
 pure black; thickness tuned at gameplay zoom (~1.5–2.5 px screen
-equivalent), constant because ortho distance is fixed. 2D cast sprites: outline is baked into the sprite / alpha edge, never a hull (no skeleton/weights on cast); shards get emissive rim instead of hull.
+equivalent), constant because ortho distance is fixed. 2D cast sprites: outline is baked into the sprite / alpha edge, never a hull;
+hull pass must use same skeleton/weights — test cloak/hair/shards;
+shards get emissive rim instead of hull.
 
 - [ ] Outline pass: `shadows_disabled`, unshaded, fog handling
   decided (outline fading with fog or popping?) — test at plaza edge.
@@ -350,7 +350,7 @@ equivalent), constant because ortho distance is fixed. 2D cast sprites: outline 
 - [ ] Count outline draw calls in budget: every outlined mesh = +1
   draw call + shadow-pass exclusion check.
 
-**[gate 24 G3]** Cast lineup capture (Elyra + NPC + enemy + prop) at
+**[gate G3]** Cast lineup capture (Elyra + NPC + enemy + prop) at
 gameplay zoom, day + night, passes independent QC for separation
 against plaza ground/roofs. Makers don't self-QC.
 
@@ -358,7 +358,7 @@ against plaza ground/roofs. Makers don't self-QC.
 
 ### 7.1 Design rules `[Proposal]`
 
-- **One clock, keyframed states** (72 owns clock/weather gameplay, 108 celestial state; Ch1 = fixed daytime, 108 §2 — cycle below is later-chapter proposal), not free-running astronomy:
+- **One clock, keyframed states**, not free-running astronomy:
   Dawn / Day / Dusk / Night (+ scripted states: Eclipse, corruption
   surge, interior). Gameplay areas may lock a state; open world
   transitions slowly. Chapter 1 Briarford: decide locked-time vs
@@ -366,7 +366,7 @@ against plaza ground/roofs. Makers don't self-QC.
 - **Sun azimuth stays in a readable arc.** Full 360° rotation sweeps
   shadows across streets and eventually lights the camera-facing
   walls from behind/below. Rotating the light alone also lights the
-  scene from under the ground at night and leaves a daytime sky —
+  scene from under the ground at night and leaves the sky blue —
   energy must go to 0 below horizon and sky/ambient must be driven
   from the same clock `[Sourced failure mode]`.
 - **Iso readability beats realism:** shadow direction should ground
@@ -382,14 +382,14 @@ scattered in scenes.
 | Channel | Dawn | Day | Dusk | Night |
 |---|---|---|---|---|
 | Sun/moon elevation | low | high | low | moon mid |
-| Directional colour | warm rose | neutral-warm white | amber/violet | pale white-violet (moon) |
+| Directional colour | warm rose | neutral-warm white | amber/violet | cool blue |
 | Directional energy | 0.5–0.8 | 1.0–1.2 | 0.4–0.7 | 0.25–0.45 |
-| Ambient colour/energy | warm-violet low | pale neutral | violet low | purple-black #14101C family, low but readable |
-| Sky top/horizon | rose/violet | pale white/violet | violet/amber | purple-black #14101C/pale violet |
-| Fog colour/density | pale rose | pale violet-white, thin | violet, thicker | purple-black, thicker |
+| Ambient colour/energy | cool-warm low | sky neutral | violet low | deep blue, low but readable |
+| Sky top/horizon | rose/violet | blue/pale | violet/amber | near-black blue |
+| Fog colour/density | pale rose | pale blue, thin | violet, thicker | dark blue, thicker |
 | Emissive/lamp factor | 0.6 | 0.15 (off-ish) | 1.0 | 1.0 |
 | Real lamp lights | some | off | on (pooled) | on (pooled) |
-| Shadow tint/opacity | soft violet | desaturated violet | deep violet | faint purple-black |
+| Shadow tint/opacity | soft violet | cool indigo | deep violet | faint blue |
 
 Values are `[Proposal]` starting points for capture tuning,
 not sourced constants. Sky: `ProceduralSkyMaterial` keyframed
@@ -418,10 +418,10 @@ cheap sky-shader points or a backdrop; only if frame edge shows sky.
 - [ ] Save/load: clock state is saved state (workflow 20); loading
   into night must restore lamp/emissive state, not just sun angle.
 
-**[gate 24 G4]** Four-state capture set (same plaza camera): Dawn/Day/
+**[gate G4]** Four-state capture set (same plaza camera): Dawn/Day/
 Dusk/Night + transition video/pan. Telegraphs, Elyra silhouette and
-NPC faces readable in all four; no under-ground lighting; no daytime
-sky at midnight; blue/navy allowed (PB-D4), night palette stays purple-black/violet by choice.
+NPC faces readable in all four; no under-ground lighting; no blue
+sky at midnight.
 
 ## 8. Emissive, crystals and glow
 
@@ -479,9 +479,9 @@ verify in capture]`.
 - [ ] **Mist sprites:** few large, very low-alpha, slow-drifting
   quads in alleys/hollows at dawn/night; overdraw-capped (workflow
   08), depth-fade to avoid hard intersections with walls. Additive
-  mist at night = grey soup; use normal blending, purple-black.
+  mist at night = grey soup; use normal blending, dark blue.
 - [ ] Fog colour is keyframed by DayNight clock (§7.2) — fog that
-  stays noon-pale at midnight is the classic tell.
+  stays noon-blue at midnight is the classic tell.
 - [ ] Interiors/dungeons: fog off or local height fog; never inherit
   plaza fog through a doorway transition without a fade.
 
@@ -530,7 +530,7 @@ Layered, cheapest first (extends workflow 01 §7):
 - [ ] GridMap tiles: per-tile fade is not natural; hero buildings
   free-placed (workflow 01) partly for this reason.
 
-**[gate 24 G5]** Occlusion test scene passes: behind house, inside
+**[gate G5]** Occlusion test scene passes: behind house, inside
 house, behind tree, behind market stall, two buildings in a row,
 enemy behind house, slow pan along roof edge (no strobe/swim).
 
@@ -542,7 +542,7 @@ maintenance, QC surface.
 | Shader | Used by | Key features | Cost notes |
 |---|---|---|---|
 | `world_toon` (or StandardMaterial Toon) | Buildings, props, ground | Albedo nearest, vertex-colour AO multiply, emission mask optional, alpha-scissor variant for foliage | 1 texture sample ideal; no screen/depth reads |
-| `sprite_shared_light` (quad shader, 04 SL1–SL8) | Elyra, cast, enemies (2D sprites) | Shared-light tint/rim, clamped response, hit-flash instance uniform; outline baked in sprite | One quad/actor; no hull, no skeleton |
+| `actor_toon` (custom `light()`) | Elyra, cast, enemies | 2–3 bands, coloured shadow tint, rim, hit-flash instance uniform, outline next pass | `light()` runs per light per pixel `[Sourced]` — keep maths tiny |
 | `crystal` | Shards, shrine crystal | Emissive + rim + pulse (global time/night), alpha-scissor or opaque | Additive halo separate, capped |
 | `outline_hull` | 3D props/interactables next pass (cast outline is baked in sprite) | Unshaded, cull_front, normal push | +1 draw call per outlined mesh (BOUNDARIES pointer) |
 | `occluder_fade` | Roofs/walls variant of world | Bayer dither discard, instance `fade_amount` | Discard cost; occluders only |
@@ -646,16 +646,16 @@ Extends workflow 08; shader-specific discipline:
   (§11), prewarm combat materials before fights (first-use hitch).
 - [ ] **Vertex cost:** hull outlines (props only) + shadow + main pass;
   cast sprites are quads — keep shadow casters simplified.
-- [ ] **Resolution scale** is the big lever: preset ladder owned by
-  52 §9.1 (Medium 0.67; BOUNDARIES design range 0.67–0.85), bilinear
-  (FSR Forward+-only, unavailable); UI native. No second ladder here. Pixel textures tolerate
+- [ ] **Resolution scale** is the big lever: 3D scale High 1.0 /
+  Medium 0.85 / Low 0.67–0.75, bilinear (FSR Forward+-only, unavailable)
+  `[Sourced, workflow 08]`; UI native. Pixel textures tolerate
   scale-down better than PBR detail — use that.
 - [ ] **Quality tiers** map to: resolution scale, MSAA 2×/off,
   shadow atlas 2048/1024, shadow distance, real lamp count,
   glow on/off, mist count, sprite outline baked in (no runtime toggle).
   Renderer itself is not a runtime setting `[Sourced]`.
 
-**[gate 24 G6]** Device proof (workflow 08 method): Briarford plaza
+**[gate G6]** Device proof (workflow 08 method): Briarford plaza
 worst case — Elyra + max enemies + ultimate + NPCs + lamps at night —
 on POCO X6 Pro **and** a weaker mid-range phone, release build,
 sustained minutes (thermals), frame time + draw calls recorded.
@@ -663,29 +663,28 @@ Editor numbers prove nothing about Android; proof = gl_compatibility on device.
 
 ## 13. Implementation order (tickets)
 
-1. **P0 Renderer lock** (24 G0): gl_compatibility is LOCKED — capture in it, record; no flip.
+1. **P0 Renderer lock** (G0): gl_compatibility is LOCKED — capture in it, record; no flip.
 2. **P0 Lighting prototype scene:** one street corner (house, roof,
    lamp, well, tree, Elyra stand-in, enemy stand-in) with rig §3,
    four day/night states, A/B: Standard-Toon town vs sprite shared-light,
    ambient sky vs colour, fill on/off, MSAA 2× vs none,
    Route 1 vs Route 2 pixel rendering. Capture set → independent QC.
-3. **P1 Shadow tuning** (24 G2) on prototype, then plaza.
-4. **P1 Outline + occlusion** (24 G3, 24 G5): hull/stencil verify, dither
+3. **P1 Shadow tuning** (G2) on prototype, then plaza.
+4. **P1 Outline + occlusion** (G3, G5): hull/stencil verify, dither
    fade, X-ray fallback.
-5. **P1 DayNight controller** (24 G4): keyframes, global uniforms,
+5. **P1 DayNight controller** (G4): keyframes, global uniforms,
    emissive/lamp coupling, save/load state.
 6. **P2 Fog/atmosphere + emissive/glow decision** (§8–9) with
    device A/B for glow.
-7. **P2 Quality tiers + device proof** (24 G6), then lock values into
+7. **P2 Quality tiers + device proof** (G6), then lock values into
    project settings + this file's appendix.
 
 Do not build Briarford-wide lighting before P0 prototype passes;
 relighting a town is the expensive version of this lesson.
 
 ## 14. QC checklist (per lighting/shader change)
-> Gate status 2026-12-28: NOT RUN until run; owner: 24 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-- [ ] Real Blazium renderer captures, phone aspects only (16:9 + tall 20:9; mobile-only, no desktop schema)
+- [ ] Real Blazium renderer captures, phone aspect + desktop aspect
 - [ ] Day + dusk + night (not just noon)
 - [ ] Gameplay zoom (not editor close-up) + slow camera pan (shimmer)
 - [ ] Elyra/enemy/telegraph readability in shadow and behind roof
@@ -699,7 +698,7 @@ relighting a town is the expensive version of this lesson.
 
 - Tuning on any other renderer, shipping gl_compatibility — look changes,
   features vanish silently.
-- Rotating sun only for day/night → daytime sky at midnight, light from
+- Rotating sun only for day/night → blue sky at midnight, light from
   under ground `[Sourced]`.
 - Every lamp a shadowed omni → atlas thrash, thermal throttle.
 - Outline everything → doubled draw calls, colouring-book town.
@@ -743,7 +742,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
   everything equally has flattened the scene — reduce fill, don't
   raise key. Rim/back edge separates Elyra/enemies from ground;
   in iso, rim comes from actor shader (§11), not a placed light.
-- [ ] Hue-shift shadows toward purple-black/violet (blue/navy allowed, PB-D4; shadow family by palette choice) and highlights warm;
+- [ ] Hue-shift shadows cool (indigo/violet) and highlights warm;
   never just darken albedo. Corruption purple vs dark #14101C heraldry at
   night separates by value/shape/motion, not hue alone (30 §4.9).
 
@@ -788,7 +787,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
 - [ ] Each region gets a lighting card (key angle/colour, ambient,
   fog, practical temperature, shadow tint) within the one rig —
   West battlefield grey-amber, South warm-green shade, East forge
-  orange/pale stone, North pale white-violet, Center ruined divine
+  orange/cool stone, North pale blue-white, Center ruined divine
   white/grey (proposals; canon culture wins). Same rig, different
   keyframes — never per-region shader forks.
 - [ ] Interior/exterior transition: swap Environment + ambient +
@@ -822,7 +821,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
 objective/Elyra <1 s at phone size, 4 states) · LT2 practical audit
 (every light motivated, ≤5 competing pools/screen) · LT3 combat
 readability floor in shadow/dusk/night · LT4 interior transition
-no-leak capture · LT5 device worst-case night plaza (24 G6 method).
+no-leak capture · LT5 device worst-case night plaza (G6 method).
 Open: glow on/off, ambient sky-vs-colour, fill on/off — all owed
 to P0/P1 prototype capture, not decided here.
 

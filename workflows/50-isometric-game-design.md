@@ -1,11 +1,10 @@
 # 50 — Isometric Game Design
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 50 — Isometric Game Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 50 — Isometric Game Design. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-> Summary: 1. The one-sentence contract; 2. Terminology correction — read before touching any camera; 3. History in one page — why iso keeps returning; 4. Reference teardown — adopt / adapt / reject; 5. Camera contract — lock before asset production; 6. Movement, aim, and the depth ambiguity; 7. Level grammar for a locked iso camera; 8. Arenas and encounter space; 9. Telegraphs, AoE, projectiles, feedback; 10. Mobile iso: scale, thumbs, value, texels; 11. Pitfalls catalogue; 12. Briarford reference application; 13. QC gates and playtest metrics; 14. Decisions (recorded / open); Sources.
-
+**Gate ownership:** owner = 50 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 
 ## 1. The one-sentence contract
@@ -63,8 +62,8 @@ right, because this exact confusion was already in Playbook 01 (fixed
 - `[Sourced]` Why 2:1 existed: a 30° line steps irregularly on square pixels;
   2:1 steps exactly 2px across / 1px down, giving clean 64×32 tiles.
 - `[Proposal]` **Key consequence for Eclipsia:** with real 3D geometry, the
-  pixel-tile reason for 2:1 largely evaporates. Pitch is recorded −35.264° (below, PB-D7); the 2:1 form is
-  vocabulary/history only. 2:1 still matters only if billboard sprites / diamond ground
+  pixel-tile reason for 2:1 largely evaporates. Pitch is recorded −35.264° (below); vocabulary only:
+  inheritance. 2:1 still matters only if billboard sprites / diamond ground
   art / texel snapping depend on it.
 
 ### Pitch trade-offs `[derived]` (yaw 45°, orthographic)
@@ -79,32 +78,152 @@ right, because this exact confusion was already in Playbook 01 (fixed
 
 \* vs v moving screen-left/right at the same world speed.
 
-- *Historical (superseded by PB-D7):* −30° dimetric = taller/heroic characters, better façades, worse occlusion; −45° = cleanest ground, stubby characters; trimetric yaw ≠45° rejected (directionally asymmetric ranges; symmetry is a gameplay feature — authored cutscene yaw offset only). Direct 30°/35.3°/45° test: 30° best character readability, worst occlusion; 35.3° balance point `[Sourced]`.
-- **Decision RECORDED (2026-12-28): pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m (PB-D7). CLOSED** — no A/B, no custom −33°, no per-area variant. Material above is vocabulary/history.
+- **−30° (2:1 dimetric):** characters taller/more heroic, façades/doors/
+  banners/outfits read better — valuable for a story RPG town. Ground
+  flatter, north–south distance heavily compressed, more vertical overlap
+  (walls/trees hide more), northward movement looks slowest. A direct
+  30°/35.3°/45° test found 30° best for character readability/personality,
+  worst for occlusion, recommended where faces/outfits matter `[Sourced]`.
+- **−35.264° (true iso):** more architectural/diorama/tactical; foot
+  placement, ground position, AoE extent read cleaner; roofs/ground more
+  prominent, façades less; south objects hide a shorter strip. Same test
+  called 35.3° the balance point `[Sourced]`.
+- **−45° (high iso):** cleanest ground/hitbox reading, minimal occlusion,
+  but vertical height ≈71% and slim characters look stubby `[Sourced]`.
+- **Trimetric (yaw ≠45°):** can favour a hero façade and break the "Diablo
+  clone" diamond, but movement/aim/range become directionally asymmetric —
+  identical world ranges look different by direction. `[Proposal]` Not for
+  Eclipsia's main combat camera; symmetry is a gameplay feature in a fast
+  shard ARPG. A small authored yaw offset for a cutscene vista is safer.
+- **Decision RECORDED (2026-12-28): pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m. CLOSED** — no A/B, no custom −33°, no per-area variant. Material above is vocabulary/history.
 
 ### Orthographic vs perspective
-- `[Sourced]` Ortho: parallel lines stay parallel, size constant with distance — distant units don't shrink; enemy/telegraph/shard size identical top/bottom of screen, composition stable, texel density constant (what makes 3D read as pixel art), culling footprint a predictable rectangle.
-- Costs `[Proposal]`: no size cue for distance (depth rides on overlap, shadow, value, fog, ground contact, motion); no horizon drama; height-vs-north ambiguity (§6).
-- `[Proposal]` Ortho locked. Never fake perspective by scaling models by depth — breaks hitbox/telegraph trust.
+
+- `[Sourced]` Ortho keeps parallel lines parallel and size constant with
+  distance; no vanishing point. Constant scale is why it suits iso RPGs —
+  distant units don't shrink and break spatial judgement.
+- Gains `[Proposal]`: enemy/telegraph/shard size identical top and bottom of
+  screen; authored composition stable; texel density can stay constant
+  (what makes 3D read as pixel art `[Sourced]`); culling footprint is a
+  predictable rectangle.
+- Costs `[Proposal]`: no size cue for distance (depth must ride on overlap,
+  shadow, value, fog, ground contact, motion); no horizon drama; height vs
+  north ambiguity (§6).
+- `[Proposal]` Ortho is locked for Eclipsia. Do **not** fake perspective by
+  scaling models by depth — that reintroduces the readability costs without
+  parallax and breaks hitbox/telegraph trust.
+
 ---
 
 ## 3. History in one page — why iso keeps returning
-1. **1980s fake 3D** (Zaxxon, Knight Lore): parallel projection revealed floor + two walls + height — iso was born a *readability compromise*, never just style `[Sourced]`.
-2. **1990s PC RPG/tactics/sim** (SimCity 2000, X-COM, Diablo, Civ II, Fallout, Baldur's Gate; Front Mission/Tactics Ogre/FFT): iso + grid + height became a language `[Sourced]`.
-3. **2000s decline:** successors went true-3D perspective but kept high angled framing — modern "iso" success is **3D geometry + locked high camera**, exactly Eclipsia's plan; the camera contract survived, sprites didn't need to `[Sourced]`.
-4. **2010s–now revival** (Shadowrun Returns, Pillars, Tyranny, Bastion→Transistor→Hades): overview, composed scenes, controllable art cost `[Sourced]`.
-Terminology honesty: CrossCode/Hyper Light Drifter are 3/4 top-down, not iso; Tunic/Death's Door are perspective 3D framed iso; Alabaster Dawn is "2.5D pixelart + subtle 3D perspective" `[Sourced]`. Eclipsia's locked ortho iso is *more* constrained than its combat inspiration — design for that.
+
+1. **1980s, fake 3D:** Zaxxon (1982), Knight Lore — parallel projection
+   revealed floor + two walls + height without 3D hardware `[Sourced]`. Iso
+   was born as a *readability compromise*, never just a style.
+2. **1990s, PC RPG/tactics/sim camera:** SimCity 2000, X-COM, Diablo,
+   Civilization II, Fallout, Baldur's Gate; Japanese tactics (Front Mission,
+   Tactics Ogre, Final Fantasy Tactics) made iso + grid + height a language
+   `[Sourced]`.
+3. **2000s decline:** successors went true-3D perspective (XCOM, Diablo III,
+   SimCity, Civ VI) but kept the high angled framing `[Sourced]`. Lesson:
+   modern "iso" success is usually **3D geometry + locked high camera** —
+   exactly Eclipsia's plan. The camera contract survived; sprites didn't
+   need to.
+4. **2010s–now revival:** Shadowrun Returns, Pillars of Eternity, Tyranny,
+   Supergiant's Bastion → Transistor → Hades — overview, composed scenes,
+   controllable art cost `[Sourced]`.
+
+Terminology honesty for benchmarks: CrossCode and Hyper Light Drifter are
+3/4 top-down, not iso. Tunic / Death's Door are perspective 3D framed to
+feel iso. Alabaster Dawn is officially "2.5D art style combining pixelart
+with a subtle 3D perspective" `[Sourced]` (Radical Fish presskit). Eclipsia's
+locked ortho iso is *more* constrained than its combat inspiration — design
+for that constraint, don't wish it away.
+
 ---
 
 ## 4. Reference teardown — adopt / adapt / reject
-- **Diablo→Hades (action-iso):** town hub/descent/light-radius dread → direct movement/dash, authored arenas, reserved-colour readability `[Sourced]`. **Adopt:** arena legibility, reserved colour Elyra/shards vs region, dash as primary defence, town/sanctuary reset. **Adapt:** darkness/light-radius sparingly in corrupted areas (small screen + darkness = unreadable). **Reject:** click-to-move, loot-affix grind, roguelike runs, Hades density on touch untested.
-- **Bastion/Transistor (authored stage):** fought the "distractingly angular" iso grid with organic shapes; story while moving; "we didn't want to make Diablo" `[Sourced]`. **Adopt:** organic non-grid Briarford, composed plaza/shrine vista, story while moving. **Adapt:** world-assembling → shard world-repair as authored beats only. **Reject:** freeze-planning core, floating-void levels.
-- **CrossCode→Alabaster Dawn (fluid combat + height):** combo depth, form-switching, enemy mini-puzzles, visible-but-unreachable chests `[Sourced]`; transfer problem = free aim/precise height/many enemies assumed. **Adopt:** hold/delay/timing combo branching on few touch inputs, mid-combo form switch (= shard forms), form-specific enemy puzzles, unreachable-until-route rewards. **Adapt:** ricochet → shard throw soft lock + floor trajectory; auto-jump → auto-step/vault, no jump button. **Reject:** dungeon puzzle density in Ch1 town, precision landing judgement.
-- **Children of Morta (home as heart):** **Adopt:** Briarford/sanctuary visibly changes after quests; progression shared across shard forms; corruption as domestic threat. **Reject:** procedural repetition, playable roster, grind pacing in Ch1.
-- **Tunic/Death's Door (secrets & shortcuts):** **Adopt:** shortcut loops (gate from far side, shrine-hill ladder), melee builds shard-throw resource (anti-kite), occlusion secrets for optional rewards only. **Adapt:** one Ch1 knowledge "aha", not whole-game opacity. **Reject:** no-map purity, punishment density.
-- **Hyper Light Drifter (top-down contrast):** **Adopt:** dash as traversal+combat+expression, region palettes, consistent secret glyph (dark `#14101C`/gold; white crystal stays Elyra/sanctuary). **Reject:** wordlessness, few-hit death in Ch1, top-down flatness.
-- **Baldur's Gate/Fallout/XCOM (world, not combat):** **Adopt:** town as choice/dialogue space, height as sightline, cover breaking enemy LoS, facing for tells. **Adapt:** slow-mo only form-switch/ultimate; height bonus small + icon-shown. **Reject:** party/AP/turn combat, grid movement, roof-peeling, CRPG density on mobile.
-**Best-fit lineage:** Hades arena legibility + Bastion organic stage + Death's Door shortcut/vertical town + Morta home-that-changes + CrossCode timing-combo/form-switch, translated to soft-aim touch.
+
+### Diablo (1996) → Hades (2020): the action-iso lineage
+Diablo: town hub → descent → loot; iso overview + light radius = dread
+despite seeing the room; position-and-click combat `[Sourced]`. Hades:
+direct movement/dash, authored arena rooms, build synergies, reserved-colour
+readability (region palette vs god palette kept separate) `[Sourced]`.
+- **Adopt:** arena legibility; reserved colour for Elyra/shards vs region
+  palette; dash as primary defence; town/sanctuary as emotional reset.
+- **Adapt:** Diablo darkness/light-radius for corrupted areas, sparingly —
+  small screen + darkness = unreadable `[Proposal]`.
+- **Reject:** click-to-move, loot-affix grind, roguelike run structure,
+  Hades enemy density on touch without testing.
+
+### Bastion (2011) / Transistor (2014): authored stage
+Bastion's art direction explicitly fought the "distractingly angular"
+iso-grid feeling with organic shapes `[Sourced]`; story delivered while
+moving. Transistor tried other views, returned to iso; "we didn't want to
+make Diablo" `[Sourced]`.
+- **Adopt:** organic non-grid Briarford (curved streets, clustered
+  buildings — the grid is the enemy); composed vista on entering
+  plaza/shrine; story while moving, not only cutscenes.
+- **Adapt:** world-assembling → shard world-repair as authored beats only
+  `[Proposal]`.
+- **Reject:** freeze-planning core loop; floating-void levels for a grounded
+  connected town.
+
+### CrossCode (3/4) → Alabaster Dawn: fluid combat + height
+Combo depth, form/element switching mid-combo, enemies as mini-puzzles,
+visible-but-unreachable chests, multi-height routes `[Sourced]`. Transfer
+problem: their fluidity assumes free aim, precise height reading, many
+simultaneous enemies. Locked iso + mobile makes height reading *harder* and
+forces soft-aim + lower counts.
+- **Adopt:** combo branching by hold/delay/timing on few touch inputs
+  `[Proposal]`; mid-combo form switching (maps to shard forms); specific-form
+  enemy puzzles; unreachable-until-route rewards.
+- **Adapt:** ricochet aim → shard throw with soft lock + floor trajectory;
+  auto-jump → auto-step/vault low ledges, no jump button `[Proposal]`.
+- **Reject:** dungeon puzzle density in the Ch1 town; precision landing
+  judgement in iso.
+
+### Children of Morta (2019): home as heart
+Family progression, no permadeath, home scenes between runs `[Sourced]`.
+- **Adopt:** Briarford/sanctuary as a home that visibly changes after
+  quests; progression shared across shard forms so switching never feels
+  like starting over `[Proposal]`; corruption as domestic threat.
+- **Reject:** procedural repetition, playable roster, grind pacing in Ch1.
+
+### Tunic (2022) / Death's Door (2021): secrets & shortcuts
+Occlusion secrets, interconnected shortcuts, melee-recharges-ranged,
+compact structure `[Sourced]`.
+- **Adopt:** shortcut loops (gate opened from far side, ladder from shrine
+  hill); melee builds shard-throw resource (prevents kiting) `[Proposal]`;
+  occlusion secrets for optional rewards only, never main path.
+- **Adapt:** one Ch1 knowledge "aha" (a form reveals a crystal path that was
+  always visible), not whole-game opacity `[Proposal]`.
+- **Reject:** no-map purity for open-world mobile; punishment density.
+
+### Hyper Light Drifter (2016): top-down contrast
+Dash-chaining, sword recharges gun, region palettes, symbol-language secrets
+`[Sourced]`.
+- **Adopt:** dash as traversal + combat + expression; region palette
+  identity; consistent secret glyph language (crystal glyph = secret near)
+  `[Proposal]`.
+- **Reject:** wordlessness (Eclipsia is dialogue story); few-hit death in
+  Ch1; top-down flatness — iso must show faces/height HLD cannot.
+
+### Baldur's Gate / Fallout / XCOM: world lessons, not combat
+Party/RTwP, AP choice-RPG, grid/LoS/height tactics `[Sourced]`.
+- **Adopt:** town as choice/dialogue space with visible consequences; height
+  as sightline (archer on shrine steps sees over fence); cover breaking
+  enemy line-of-sight; facing matters for tells.
+- **Adapt:** slow-mo only on form-switch/ultimate `[Proposal]`; height bonus
+  small and icon-shown, not hidden % `[Proposal]`.
+- **Reject:** party control, AP/turn combat, grid movement, roof-peeling
+  complexity, CRPG systems density on mobile.
+
+**Best-fit lineage for Eclipsia:** Hades arena legibility + Bastion composed
+organic stage + Death's Door shortcut/vertical town + Children of Morta
+home-that-changes + CrossCode/Alabaster timing-combo and form-switching,
+translated to soft-aim touch.
+
 ---
 
 ## 5. Camera contract — lock before asset production
@@ -168,7 +287,7 @@ Smoothly lerp `size`; never change pitch/yaw in normal play.
   not ARPG measurements.
 - `[Proposal]` Small deadzone (small combat adjustments don't slide the
   world; define in screen terms, playtest north movement — its screen speed
-  is 0.577× east/west at locked pitch). Capped velocity look-ahead (buys reaction
+  is half of east/west at 30°). Capped velocity look-ahead (buys reaction
   time, costs behind-view — cap hard in combat). Boss/aim bias toward
   Elyra–boss midpoint. Dash: no edge-reaching lag, no telegraph-jumping
   snap. Bounds clamp at area edges/interiors, eased. Shake screen-space,
@@ -209,9 +328,8 @@ outside combat, costed for all four façades before approval.
 1. **Input magnitude** `[Sourced]`: unnormalised (1,1) input is √2 ≈ 41%
    faster. Clamp magnitude >1, preserve analogue <1.
 2. **Projection anisotropy** `[derived]`: even with perfect world-speed
-   normalisation, screen speed at locked pitch −35.264° is 1.00v
-   screen-left/right, ≈0.82v world-axis diagonals, 0.577v
-   screen-up/down. (0.79v is the superseded 30° value.)
+   normalisation, screen speed at pitch 30° is 1.00v screen-left/right,
+   ≈0.79v world-axis diagonals, 0.50v screen-up/down (0.577v at 35.264°).
 - `[Proposal]` Do **not** "fix" feel with faster northward world speed —
   AoE escape, dash distance, and pursuit become direction-dependent hidden
   unfairness. Mitigate with pitch choice, stride tuning, dust/shard trails,
@@ -238,8 +356,7 @@ outside combat, costed for all four façades before approval.
 ### "North, or up?" — the core ambiguity
 - `[derived]` Raising an object by h moves it up-screen h·cos(pitch);
   moving it away on the ground by h·cot(pitch) gives the same displacement.
-  At locked −35.264°, a shard 1 m up looks like a ground
-  object 1.41 m farther north (1.73 m was the 30° value).
+  At 30°, a shard 1 m up looks like a ground object 1.73 m farther north.
 - Highest-risk reads: projectiles, flying shards, leaping enemies, falling
   debris, raised platforms, cliff-edge vs north-of-cliff characters.
 - `[Sourced]` Blob shadows communicate height: shadow stays on the ground,
@@ -483,7 +600,7 @@ the visual match the class:
 
 Waist-high crate silently blocking a high shard, or a banner blocking
 movement, both feel broken. Decide which prop heights block shards before
-building arenas (open decision, §14).
+building arenas (open decision §12).
 
 ### Enemy placement by screen depth `[Proposal]`
 Far-side enemies read easily but projectiles travel toward camera and appear
@@ -535,10 +652,8 @@ enemy projectiles differ from shards by shape/motion/sound/shadow, not
 colour alone. Form-switch = distinct silhouette + sound + floor-ring shape
 per form, not colour alone.
 - `[Sourced]` Flat AoE projectors clip on ramps/stairs/uneven terrain; Godot
-  Decals do run under locked `gl_compatibility` (≤8/surface,
-  24/28) but are rationed (≤4/ground mesh, 24); ground
-  quad/mesh is the default, Decal only where projection over
-  steps/slopes earns its cost (blob shadows included). `[Proposal]` World-space decal/mesh conforming to target
+  Decal needs Mobile/Forward+ — unavailable under locked gl_compatibility; use ground quad/mesh instead. It would suit
+  blob shadows. `[Proposal]` World-space decal/mesh conforming to target
   floor, cull layers so telegraphs don't paint characters/roofs/props. AoE
   crossing a height edge: clip visibly at edge + damage that band only, or
   project both bands with connecting edge. Never draw one band, damage
@@ -647,11 +762,11 @@ walk-through, collision-free where it looks open).
   fraction = more warning, detail stops reading. Rough bands 8–15% screen
   height top-down action, 4–8% tactics tokens. Specify smallest on-screen
   size first; silhouette + dominant value + signature accent must survive.
-- `[Proposal]` **Elyra 18–22% of landscape screen height** at
-  ortho ~9 m (04 owner band; the older 10–14% band belonged to
-  superseded ortho 12 m). Enemies/elites/bosses scale by ratio
-  to Elyra height H (below), feet/shadow always on screen
-  during attacks; reaction distance arbitrates any change. Express
+- `[Proposal]` **Elyra 10–14% of landscape screen height** (feet-to-head,
+  excluding shards/FX) as starting band; normal enemies 8–13%, elites
+  14–20%, bosses larger with feet/shadow always on screen during attacks.
+  (Track B suggested testing 12–18%; reconcile in the pitch/framing test —
+  the band is a hypothesis, reaction distance arbitrates.) Express
   everything as ratios to Elyra height H (door ≈1.3H, normal enemy
   0.9–1.1H, corridor clear ≥2.2H) and never re-derive scale per asset
   `[Sourced principle]`.
@@ -745,12 +860,11 @@ walk-through, collision-free where it looks open).
   (16–64 range), nearest filtering; general non-pixel mobile guidance
   256–512 px/m with consistency at same camera distance. These describe
   different looks — reconcile via `04`.
-- `[Proposal]` Governing numbers are **04's, not this file's**:
-  town 128 px/m locked (≈0.94 screen px per town texel at
-  1080p/ortho ~9 m), cast authored finer at EF1 ratio
-  1.25–1.75:1 — densities are deliberately *not* identical
-  ground-vs-cast. This file's rule is only: no accidental
-  "mixels" within a surface class; check against 04 EF1.
+- `[Proposal]` Governing metric: **screen pixels per texel at reference
+  framing** (≈2–3 screen px per texel at 1080p-class landscape), identical
+  on ground/walls/props/characters — no "mixels". Derive px/m from Elyra
+  height. Character texture at 4× ground density looks pasted; ground at
+  character density becomes noise.
 - `[Sourced]` Sub-pixel positions shimmer even with nearest filtering;
   integer snapping fixes most wobble; non-integer scaling = uneven pixels;
   pad atlases ~2px extrusion against neighbour bleed in camera movement.
@@ -786,7 +900,7 @@ hardware, never an empty level. Budgets: `08`/`29`.
 | Confusing elevation | `[Sourced]` Height added vertically, no horizon; bridges/stairs/multi-level ambiguous without rules | §7 bands, riser+edge+transition cues, one elevation language |
 | Diagonal corridors/doorways | `[derived]` Axis corridors run diagonal, width compresses, south doorways edge-on | §7 width in H, stub south walls, threshold/light/prompt, south-approach test |
 | Diagonal movement mapping | `[Sourced]` Rotated input confused Q*bert players | Screen-relative stick always (§6) |
-| North movement feels slow | `[derived]` 0.577v screen speed at locked −35.264° | Stride/trails/look-ahead; never world-speed cheat, pitch is closed PB-D7 (§6) |
+| North movement feels slow | `[derived]` 0.50v screen speed at 30° | Pitch test, stride/trails/look-ahead; never world-speed cheat (§6) |
 | Tap precision | `[Sourced]` Decorative geometry vs gameplay boundaries; overlapping picks | Joystick-first + context button; enlarged pick + ground marker if tap exists (§10) |
 | Foot/pivot drift, floating | `[Sourced]` Tall art extends behind logical cell; feet/tile mismatch floats/slides | Feet = logical position; QC overlay all directions (§7) |
 | Shadow/telegraph confusion | `[Sourced]` Decorative shadows resembling gameplay, low-contrast selection on busy floors, fades revealing behind closed walls | Reserved languages: soft ellipse shadow / saturated hard-edge telegraph / ring selection; nothing decorative borrows them |
@@ -831,7 +945,8 @@ hardware, never an empty level. Budgets: `08`/`29`.
 
 **Validation questions for Ch1:** (a) readable shard combat on a phone?
 (b) town reads as diorama *and* navigates without grid/minimap? (c) height/
-secrets feel discovered, not unfairly hidden? Any failure → fix occlusion/enemy density (pitch closed, PB-D7) before adding content.
+secrets feel discovered, not unfairly hidden? Any failure → fix pitch/
+occlusion/enemy density before adding content.
 
 ---
 
@@ -863,7 +978,6 @@ readability — pair with captures + tasks.
 | Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
-**Gates (2026-12-28): NOT RUN;** owner = 50 playbook maker (this file); checker = independent checker for code/data/proof claims (PB-D14: no art-QC gate — look verdict = Neonyne); unblock = named evidence here.
 - **ISO-1 Camera contract:** pitch −35.264°/yaw 45°/ortho ~9 m verified in scene; same scene/size/
   encounter on phone, verdict recorded; contract fields (§5) written in
   ticket; reference captures at 16:9 / 19.5:9 / 20:9 / 21:9, cutout both
@@ -903,19 +1017,104 @@ readability — pair with captures + tasks.
   (frame time, overdraw, transparent layers, shadow casters, dynamic
   lights, texture memory) — editor/empty-room numbers are NOT RUN.
 
-Visual proof = real Blazium renderer captures (sent to Neonyne only when asked); device proof = phone; a still never proves readability.
+Makers never self-QC substantial work; visual proof is real Blazium renderer
+captures (sent to Neonyne only when asked), device proof is a phone, and a
+still image never proves readability.
 
 ---
 
 ## 14. Decisions (recorded / open)
-1. **Pitch: RECORDED −35.264°, yaw 45°, ortho ~9 m, 128 px/m (PB-D7, 2026-12-28). CLOSED** — no A/B owed; supersedes geometrically-wrong "−30° vs −26.57°" (26.565° is screen slope).
-2. Remaining open items keep owner + unblock in their sections; gates NOT RUN until run (owner 50).
+
+1. **Pitch −35.264° vs −30°: RECORDED −35.264° (2026-12-28),
+   yaw 45°, ortho ~9 m, 128 px/m. CLOSED** — not an open
+   decision, no A/B owed. (Supersedes old "−30° vs −26.57°"
+   wording, geometrically wrong: 26.565° is screen slope.)
+2. Remaining open items keep owner + unblock in their sections;
+   gates NOT RUN until run (owner 50 for iso contract).
 
 ## Sources
 
-Researched 2026-12-27 (reference/history, camera/projection, level/combat, mobile/art/QC); no independent verifier pass on citations yet; gates ISO-1…ISO-10 NOT RUN (2026-12-28, header gate date) until Briarford greybox + phone playtest. Accessibility IN SCOPE (PB-D11).
+Projection/camera/design:
+- https://en.wikipedia.org/wiki/Isometric_graphics_in_video_games
+- https://en.wikipedia.org/wiki/Isometric_graphics_in_video_games_and_pixel_art
+- https://isometriccities.com/blog/isometric-vs-axonometric/
+- https://gridwright.store/blog/isometric-vs-dimetric-pixel-art
+- https://gridwright.store/blog/isometric-pixel-art-games-getting-started
+- https://gridwright.store/blog/shadows-under-pixel-art-characters
+- https://medium.com/@gridwright/the-graphics-tool-behind-games-like-clash-of-clans-is-a-camera-angle-ab36eeffa2d5
+- https://itch.io/devlog/1808132/tested-3-isometric-angles-on-the-same-pixel-grid-heres-what-changed.amp
+- https://deepshallow.itch.io/isometric-8dir-character-base-chibi-anthro/devlog/1808132/tested-3-isometric-angles-on-the-same-pixel-grid-heres-what-changed
+- https://zeravoxstudios.com/isometric-video-game-graphics/
+- https://zeravoxstudios.com/isometric-game-meaning/
+- https://arkenyxgames.com/isometric-game-design/
+- https://nexvoriagames.com/what-is-isometric-perspective/
+- https://korvexagames.com/isometric-perspective-game/
+- https://www.observer.games/2026/12/09/isometric-graphics/
+- https://nyrvexstudios.com/isometric-viewpoint/
+- https://bandurart.com/what-is-an-isometric-game/
+- https://significant-bits.com/a-laymans-guide-to-projection-in-videogames/
+- https://docs.godotengine.org/en/4.4/classes/class_camera3d.html
+- https://docs.godotengine.org/en/latest/classes/class_navigationmesh.html
+- https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html
+- https://docs.godotengine.org/en/4.2/classes/class_decal.html
+- https://sokolinski.com/skille/en/s/godot-orthographic-follow-camera-b8e4b6
 
-- **Projection/camera/design:** https://en.wikipedia.org/wiki/Isometric_graphics_in_video_games · https://en.wikipedia.org/wiki/Isometric_graphics_in_video_games_and_pixel_art · https://isometriccities.com/blog/isometric-vs-axonometric/ · https://gridwright.store/blog/isometric-vs-dimetric-pixel-art · https://gridwright.store/blog/isometric-pixel-art-games-getting-started · https://gridwright.store/blog/shadows-under-pixel-art-characters · https://medium.com/@gridwright/the-graphics-tool-behind-games-like-clash-of-clans-is-a-camera-angle-ab36eeffa2d5 · https://itch.io/devlog/1808132/tested-3-isometric-angles-on-the-same-pixel-grid-heres-what-changed.amp · https://deepshallow.itch.io/isometric-8dir-character-base-chibi-anthro/devlog/1808132/tested-3-isometric-angles-on-the-same-pixel-grid-heres-what-changed · https://zeravoxstudios.com/isometric-video-game-graphics/ · https://zeravoxstudios.com/isometric-game-meaning/ · https://arkenyxgames.com/isometric-game-design/ · https://nexvoriagames.com/what-is-isometric-perspective/ · https://korvexagames.com/isometric-perspective-game/ · https://www.observer.games/2026/12/09/isometric-graphics/ · https://nyrvexstudios.com/isometric-viewpoint/ · https://bandurart.com/what-is-an-isometric-game/ · https://significant-bits.com/a-laymans-guide-to-projection-in-videogames/ · https://docs.godotengine.org/en/4.4/classes/class_camera3d.html · https://docs.godotengine.org/en/latest/classes/class_navigationmesh.html · https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html · https://docs.godotengine.org/en/4.2/classes/class_decal.html · https://sokolinski.com/skille/en/s/godot-orthographic-follow-camera-b8e4b6
-- **Reference games:** https://www.radicalfishgames.com/presskit/sheet.php?p=alabaster_dawn · https://www.g-rev.com/reviews/hades-review · https://mastersofsight.com/masters/supergiant-games/ · https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/ · https://teemo.dev/game-design/hades/systems/game-feel-and-juice/ · https://www.gamedeveloper.com/game-platforms/road-to-the-igf-supergiant-games-dynamically-narrated-i-bastion-i- · https://www.shacknews.com/article/80993/transistor-didnt-always-have-bastions-isometric-viewpoint · https://press-start.com.au/features/2021/03/27/we-spoke-to-the-team-at-acid-nerve-about-the-stylish-looking-deaths-door/ · https://checkpointgaming.net/reviews/2022/03/tunic-review-a-true-hidden-gem · https://irrationalpassions.com/crosscode-the-modern-psone-classic/ · https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor · https://www.oldgames.sk/en/game/diablo · https://33rdsquare.com/is-diablo-4-isometric/ · https://xander51.medium.com/diablo-ivs-cramped-camera-zoom-is-a-terrible-design-choice-c872f35dafcb · https://devtrackers.gg/diablo3/p/1301496b-diablo-iv-quarterly-update-december-2021 · https://www.theseus.fi/bitstreams/e011aaf2-4b1d-4698-8ba7-956babfde381/download
-- **Level/combat/readability:** https://gamedesign.gg/articles/level-design-principles/ · https://crafting-play.vercel.app/game-design/level-and-encounter-design/wayfinding-and-environmental-communication/ · https://www.nextleveldesign.org/index.php?/content/articles/when-i%E2%80%99m-designing-a-level-r51/ · https://www.vfxapprentice.com/blog/area-of-effect-aoe-in-games · https://particlefx.studio/guides/aoe-telegraph-ground-markers · https://gamineai.com/blog/top-down-combat-vfx-readability-2026-color-timing-system-busy-screens · https://forums.unrealengine.com/t/isometric-mouse-aim-how-to-make-it-precise/76601 · https://phaser.io/packs/blob-shadows-3d · https://doctorallen.github.io/tycho/docs/study/buildings.html · https://doctorallen.github.io/tycho/docs/study/notes/buildings_interiors_sorting.html · https://pzfans.com/project-zomboid-walls-not-disappearing/ · https://www.itechguides.com/how-open-world-games-hide-secrets-and-reward-exploration/ · https://www.framesprite.com/guides/eight-way-sprite-diagonal-speed-normalization · https://www.gdquest.com/tutorial/godot/2d/top-down-movement/
-- **Mobile/art/QC:** https://blog.makko.ai/character-scale-relationships/ · https://nextmars.com/post/mobile-rpg-character-art-spec-checklist · https://jream.com/blog/designing-readable-isometric-pixel-art-tilesets · https://pixeli.pebbly.space/knowledge/rules/71-isometric · https://skillmd.com/skills/alexgalhardo/pixel-logic · https://appliedmanifold.com/learn/texel-density/ · https://ilovesprites.com/blog/godot-sprite-nuances-best-practices · https://egmatic.com/blog/mobile-game-touch-controls-design-for-thumbs · https://paxl.co/blog/mobile-touch-controls-design · https://ragequit-arcade.com/blog/mobile-game-touch-controls · https://developer.android.com/develop/ui/compose/system/insets · https://gdcs.coody.app/performance/gpu/overdraw · https://egmatic.com/blog/optimize-2d-games-mobile-performance · https://playableplan.com/blog/run-indie-game-playtest-before-you-feel-ready · https://playtestquest.com/blog/qualitative-vs-quantitative-playtest-data · https://game-design-cards.pages.dev/ · https://www.spritecook.ai/blog/2d-camera-follow-dead-zone-look-ahead
+Reference games:
+- https://www.radicalfishgames.com/presskit/sheet.php?p=alabaster_dawn
+- https://www.g-rev.com/reviews/hades-review
+- https://mastersofsight.com/masters/supergiant-games/
+- https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/
+- https://teemo.dev/game-design/hades/systems/game-feel-and-juice/
+- https://www.gamedeveloper.com/game-platforms/road-to-the-igf-supergiant-games-dynamically-narrated-i-bastion-i-
+- https://www.shacknews.com/article/80993/transistor-didnt-always-have-bastions-isometric-viewpoint
+- https://press-start.com.au/features/2021/03/27/we-spoke-to-the-team-at-acid-nerve-about-the-stylish-looking-deaths-door/
+- https://checkpointgaming.net/reviews/2022/03/tunic-review-a-true-hidden-gem
+- https://irrationalpassions.com/crosscode-the-modern-psone-classic/
+- https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor
+- https://www.oldgames.sk/en/game/diablo
+- https://33rdsquare.com/is-diablo-4-isometric/
+- https://xander51.medium.com/diablo-ivs-cramped-camera-zoom-is-a-terrible-design-choice-c872f35dafcb
+- https://devtrackers.gg/diablo3/p/1301496b-diablo-iv-quarterly-update-december-2021
+- https://www.theseus.fi/bitstreams/e011aaf2-4b1d-4698-8ba7-956babfde381/download
+
+Level/combat/readability:
+- https://gamedesign.gg/articles/level-design-principles/?utm_source=share&utm_medium=social&utm_campaign=article-share&utm_content=level-design-principles
+- https://crafting-play.vercel.app/game-design/level-and-encounter-design/wayfinding-and-environmental-communication/
+- https://www.nextleveldesign.org/index.php?/content/articles/when-i%E2%80%99m-designing-a-level-r51/
+- https://www.vfxapprentice.com/blog/area-of-effect-aoe-in-games
+- https://particlefx.studio/guides/aoe-telegraph-ground-markers
+- https://gamineai.com/blog/top-down-combat-vfx-readability-2026-color-timing-system-busy-screens
+- https://forums.unrealengine.com/t/isometric-mouse-aim-how-to-make-it-precise/76601
+- https://phaser.io/packs/blob-shadows-3d
+- https://doctorallen.github.io/tycho/docs/study/buildings.html
+- https://doctorallen.github.io/tycho/docs/study/notes/buildings_interiors_sorting.html
+- https://pzfans.com/project-zomboid-walls-not-disappearing/
+- https://www.itechguides.com/how-open-world-games-hide-secrets-and-reward-exploration/
+- https://www.framesprite.com/guides/eight-way-sprite-diagonal-speed-normalization
+- https://www.gdquest.com/tutorial/godot/2d/top-down-movement/
+
+Mobile/art/QC:
+- https://blog.makko.ai/character-scale-relationships/
+- https://nextmars.com/post/mobile-rpg-character-art-spec-checklist
+- https://jream.com/blog/designing-readable-isometric-pixel-art-tilesets
+- https://pixeli.pebbly.space/knowledge/rules/71-isometric
+- https://skillmd.com/skills/alexgalhardo/pixel-logic
+- https://appliedmanifold.com/learn/texel-density/
+- https://ilovesprites.com/blog/godot-sprite-nuances-best-practices
+- https://egmatic.com/blog/mobile-game-touch-controls-design-for-thumbs
+- https://paxl.co/blog/mobile-touch-controls-design
+- https://ragequit-arcade.com/blog/mobile-game-touch-controls
+- https://developer.android.com/develop/ui/compose/system/insets
+- https://gdcs.coody.app/performance/gpu/overdraw
+- https://egmatic.com/blog/optimize-2d-games-mobile-performance
+- https://playableplan.com/blog/run-indie-game-playtest-before-you-feel-ready
+- https://playtestquest.com/blog/qualitative-vs-quantitative-playtest-data?utm_source=social
+- https://game-design-cards.pages.dev/
+- https://www.spritecook.ai/blog/2d-camera-follow-dead-zone-look-ahead
+
+*Researched 2026-12-27 in four parallel tracks (reference/history,
+camera/projection, level/combat, mobile/art/QC), single-writer synthesis.
+Candidate status: no independent verifier pass on citations yet, no device
+proof run — gates ISO-1…ISO-10 are NOT RUN until Briarford greybox + phone
+playtest exist. Accessibility IN SCOPE (2026-12-28 lock); see header.
+monetization) not researched per Neonyne direction.*

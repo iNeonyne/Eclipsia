@@ -1,20 +1,18 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
-
-> Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28); Sources.
+> Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28).
 
 ## Purpose
 
-A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — HD-2D dark-fantasy action RPG (detailed 2D cast in a 3D isometric town, PB-D1), Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Blender nodes + Python/Pillow), hand-painting (Blender texture paint); Material Maker/Krita NOT INSTALLED locally, licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
+A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — 3D isometric dark-fantasy action RPG, Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Blender nodes + Python/Pillow), hand-painting (Blender texture paint); Material Maker/Krita NOT INSTALLED locally, licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
 
 Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, budgets). Texture resolution is meaningless without the model's UVs and texel density — the two files share one locked standard.
 
-**Starting point:** existing well + stairs candidate assets with procedural **256 px** pixel textures, Closest interpolation (Sculta NOT INSTALLED — historical origin only, never a route); Installed route: Blender + Python/Pillow + ImageMagick + Unfaker (Material Maker/Krita NOT INSTALLED); free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
+**Starting point already in hand:** existing Sculta/Blender well + stairs with procedural **256 px** pixel textures, Closest interpolation; Installed route: Blender + Python/Pillow + ImageMagick + Unfaker (Material Maker/Krita NOT INSTALLED); free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
 
 > **Working locks (updated 2026-12-28):** **128 px/m town + Nearest-with-mipmaps** (64 px/m superseded); lossless atlases/hero/character/UI/alpha, ASTC only large tiling via engine import (astcenc NOT installed); camera **ortho ~9 m** (ortho 12 m superseded), pitch −35.264°/yaw 45°. Elyra/NPC sprite **256×384** (128×160 superseded), 8 directions guaranteed / 16 stretch. Track B fake-pixel cleanup = **Unfaker only; Pixel Snapper banned — do not use.**
 >
@@ -54,21 +52,17 @@ Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, b
 - Mobile/lightweight painted density 64–128 px/m; standard props 256–512 px/m (painted look — not the pixel target, listed so the difference is explicit).
 - UV margins: 1–2 texels can suffice with Nearest and no mipmaps; mip levels blend 2^k × 2^k blocks, so islands closer than that bleed at distance — margin + painting colour beyond island edges (dilation) prevents wrong-colour bleed. 4–8 px padding is a common rule at 2048 px painted textures.
 
-### Eclipsia density — LOCKED 128 px/m town (BOUNDARIES; test below is historical)
+### Eclipsia starting proposal (test, then lock one density)
 
 Existing textures are 256 px. What they cover depends on density:
 
 | Locked density | 256 px texture covers | 128 px covers | Feel (to verify at gameplay zoom) |
 |---:|---:|---:|---|
 | 32 px/m | 8 m | 4 m | Very chunky retro; stone course ≈ few texels. |
-| 64 px/m [superseded] | 4 m | 2 m | Historical candidate; maths in older drafts at this density are superseded — do not author to it. |
-| **128 px/m town LOCKED** | **2 m** | **1 m** | Locked density (BOUNDARIES texel row; EF1 band §Density). All cluster/course maths in 54 §7 is at this density. |
+| **64 px/m [superseded → 128 px/m town] (primary candidate)** | **4 m** | **2 m** | Chunky but detailed enough for stone/wood courses on a house wall / well. |
+| 128 px/m | 2 m | 1 m | Finer pixel detail; more texture memory, texels may vanish on phone at isometric zoom. |
 
-**Historical decision test (superseded by the 128 px/m lock):** the
-32/64/128 comparison is no longer an open pick — author at 128 px/m
-town and judge captures against EF1–EF9. Reopening density is a
-coordinator/BOUNDARIES change, not a per-asset test. Hero props do
-**not** get higher density — they get stronger silhouette/value contrast.
+**Decision test (do once, record result):** apply the existing well/stairs textures at 32 / 64 / 128 px/m equivalents, screenshot in Blazium at gameplay camera on phone resolution, day + night. Pick the density where stone courses/planks read clearly, texels look deliberate (not noisy, not mushy), and Elyra/props/ground share texel size. Then lock it in both workflow files and the kit README. Hero props do **not** get higher density — they get stronger silhouette/value contrast.
 
 **Texture size by use (proposal, at locked density):**
 
@@ -77,7 +71,7 @@ coordinator/BOUNDARIES change, not a per-asset test. Hero props do
 | Unique hero prop (well, shrine, gate) | 256×256 | Or atlas cell of equivalent texel area. |
 | Standard prop / clutter | Atlas cell (64–128 px worth) | Shared 256×256 prop atlas. |
 | Modular kit trim sheet | 256×256 (or 256×128 strips) | Horizontal strips: stone, plaster, timber, roof edge, trim. |
-| Tiling wall/ground material | 256×256 tileable | Repeat by world size at locked density (256 px tile = 2 m at 128 px/m town). |
+| Tiling wall/ground material | 256×256 tileable | Repeat by world size at locked density (e.g. 4 m tile at 64 px/m [superseded → 128 px/m town]). |
 | Palette texture (flat-colour props) | 16×16–64×64 swatches | Faces' UVs collapsed onto swatches; whole kit can share one. |
 | Emissive (window, lamp, crystal) | Same size as albedo cell | Separate small emissive atlas; keep accents rare/saturated. |
 
@@ -96,11 +90,8 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 ### A. Set up the style standard (once)
 
 1. Extract palette from approved reference (existing well/stairs + Briarford concept): sample, reduce to ~32 colours, organise into named ramps. Save as a palette PNG swatch sheet + palette JSON; version it (`briarford_palette_v1`).
-2. Texel density is LOCKED at 128 px/m town (above/BOUNDARIES) —
-   do not re-run a density pick per asset; record conformance.
-3. Sampling is locked **Nearest-with-mipmaps** (working locks above);
-   compression per class (lossless atlases/hero/UI/alpha, ASTC only
-   large tiling). Record both in the kit README.
+2. Lock texel density via the decision test above; write it here/in kit README.
+3. Decide sampling: **Nearest** vs **Nearest-with-mipmaps** (see §Sampling decision). Decide compression: lossless vs VRAM-compressed (see §Import). Record both.
 4. Build a test strip scene: well, stairs, wall segment, house corner, ground tile, character-height reference — every new texture is judged there first.
 
 ### B. Procedural route — Blender nodes + Python/Pillow (tileable materials; Material Maker NOT INSTALLED)
@@ -108,7 +99,7 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 Best for: stone wall, plaster, roof shingles, wood planks, ground, path — surfaces that tile or fill trim strips.
 
 1. Start from a parameterised Pillow/Blender-node generator (bricks/wood/etc.) rather than blank; keep the generator script + seed as source.
-2. Build the pattern at large scale logic (courses/planks/shingles sized in *world metres*: e.g. stone course height = texels ÷ density — at locked 128 px/m a 0.25 m course = 32 texels), then **pixelize/quantize down to final size** so texels are deliberate squares, not downscaled mush.
+2. Build the pattern at large scale logic (courses/planks/shingles sized in *world metres*: e.g. stone course height = texels ÷ density — at 64 px/m [superseded → 128 px/m town] a 0.25 m course = 16 texels), then **pixelize/quantize down to final size** so texels are deliberate squares, not downscaled mush.
 3. Colour only from palette ramps: map pattern value bands to ramp steps (colorize/gradient-map style), hue-shifted shadows/highlights. No continuous photographic gradients in final albedo.
 4. Add breakup sparingly: 1-texel cracks, edge chips, moss/dirt patches in crevices — clustered shapes, not per-texel random noise (noise shimmers under Nearest + camera movement).
 5. Make tileable; test 2×2 / 3×3 tiling for seams and obvious repetition. Vary with a second variant + vertex tint in-engine rather than one huge texture.
@@ -159,12 +150,12 @@ Godot's BaseMaterial3D documentation describes the options plainly:
 - **Nearest with mipmaps** (`TEXTURE_FILTER_NEAREST_WITH_MIPMAPS`): nearest pixel + blends between nearest mipmaps — **pixelated up close, smooth from a distance**.
 - Linear variants blend neighbouring texels — soft/blurry; not for this look.
 
-**Eclipsia lock (working locks above): Nearest-with-mipmaps + mipmaps generated on import** for all pixel materials, because isometric scenes contain a range of distances (near foreground vs far street end) and plain Nearest shimmers/grain on ground/walls when the camera moves. Plain Nearest is a historical comparison control in the test strip only, never a per-prop choice — mixing filters per prop breaks texel consistency. Reopening the lock is a BOUNDARIES/coordinator change; verify the equivalent setting name/behaviour in Blazium.
+**Eclipsia proposal:** start with **Nearest-with-mipmaps + mipmaps generated on import**, because isometric scenes still contain a range of distances (near foreground vs far street end) and plain Nearest shimmers/grain on ground/walls when the camera moves. Compare against plain Nearest in the test strip (still + moving camera, phone resolution). Whichever wins becomes the single standard for all pixel materials — mixing filters per prop breaks texel consistency. Record the decision; verify the equivalent setting name/behaviour in Blazium.
 
 Related import decisions:
 
 - **Mipmaps:** generate for 3D textures (distance shimmer control). Atlas margins/dilation (above) are what make mipmaps safe for pixel atlases.
-- **Compression (per class, locked above):** lossless for atlases/hero/character/UI/alpha; ASTC only for large tiling via engine import (astcenc NOT installed). VRAM block artifacts can shift palette colours and dirty flat texel areas, so no per-asset compression choice — a class change is recorded with side-by-side colour-shift evidence.
+- **Compression:** VRAM compression (ASTC/ETC2 on mobile) saves memory but block artifacts can shift palette colours and dirty flat texel areas. At 256 px, textures are already tiny — proposal: test **lossless** first for palette/atlas textures, compressed for large tiling ground/wall if memory demands; compare side-by-side for colour shift. Lock per texture class, not per whim.
 - **Repeat wrapping:** tiling materials repeat; atlas/unique textures clamp. Wrong wrap = whole-atlas repeat bug or smeared edges. Set deliberately per texture.
 - **Alpha:** cutout (alpha scissor/test) for foliage/signs with hard pixel edges; avoid alpha-blended pixel textures (sorting + soft edges + instancing limits).
 
@@ -185,11 +176,11 @@ Related import decisions:
 
 ### Per-texture done checklist
 
-- [ ] Final size power-of-two; texel density = locked standard; world coverage recorded (256 px = 2 m at locked 128 px/m town)
+- [ ] Final size power-of-two; texel density = locked standard; world coverage recorded (e.g. 256 px = 4 m at 64 px/m [superseded → 128 px/m town])
 - [ ] Palette-locked (~32-colour Briarford palette, ramp steps only); colour count checked
 - [ ] Value read passes at 25% shrink and at gameplay zoom on phone resolution
 - [ ] Tiling tested 2×2/3×3 (if tileable); atlas margins ≥4 px + dilation (if atlas)
-- [ ] Closest in Blender preview; PNG export (no JPEG); source saved (generator script/seed / .blend image saved; Krita NOT INSTALLED, no .kra route)
+- [ ] Closest in Blender preview; PNG export (no JPEG); source saved (.ptex / .kra / .blend image saved)
 - [ ] No unused normal/ORM maps; emissive only where intended
 - [ ] CC0 log entry complete (if CC0-derived) with licence + date + modifications
 - [ ] In-engine: sampling = locked standard, wrap correct, day + night + moving-camera shimmer check
@@ -198,9 +189,9 @@ Related import decisions:
 
 ### Style-standard lock checklist (once)
 
-- [ ] Locked 128 px/m town density conformance recorded (32/64 historical only)
+- [ ] Density decision test done (32/64/128) and locked value recorded
 - [ ] Palette v1 saved (palette JSON + swatch PNG), accents included
-- [ ] Locked Nearest-with-mipmaps sampling + compression per class recorded
+- [ ] Sampling decision (Nearest vs Nearest+mipmaps) + compression per class recorded
 - [ ] Test strip scene built; well/stairs conform to the locked standard (or updated to it)
 
 ---
@@ -224,12 +215,12 @@ Related import decisions:
 
 ## Eclipsia notes
 
-- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, #14101C+red-cross banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
+- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, charcoal-black/gold banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
 - **Well + stairs are the texture reference** (256 px procedural, Closest). Every new material is approved next to them; if the locked density/palette changes, update them too — no legacy exceptions.
 - **Day/night is a texture test, not just lighting:** check albedo value separation under both; emissive windows/lamps carry night readability; avoid albedo so dark that night turns Briarford into silhouettes, or so bright that day washes out.
 - **Mobile:** tiny textures are a performance gift — keep them tiny, share atlases/materials, instance repeats (file 03). Spend budget on variants and dressing, not resolution.
 - **Blazium verification:** Godot docs (BaseMaterial3D filter modes, glTF import) are the reference; confirm equivalent names/defaults in the installed Blazium build and record differences in the kit README.
-- **Status honesty:** label textures `blockout / candidate / production` only (58 §11A.1); `production` = palette + density + in-engine day/night maker conformance + technical validation, placeable — not Neonyne-look-approved; Neonyne's look verdict is separate and can reopen (PB-D14, no independent art-QC gate).
+- **Status honesty:** label textures blockout/candidate/final; production = palette + density + in-engine day/night maker conformance + Neonyne look verdict (58 §11A; art "final" retired).
 
 ---
 
@@ -258,7 +249,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
 | HD-2D / Octopath [Sourced] | Miniature-diorama staging, focal lighting | Sprite-in-3D technique, heavy DOF/tilt-shift — blurs telegraphs/enemies, fill-rate cost on mobile |
 | Alabaster Dawn [Sourced] | Closest genre ref: pixel + subtle 3D perspective, silhouette + combat readability in dense effects | — (CrossCode is 2D: animation/telegraph ref only, not a 3D-texture ref) |
 | Prodeus / DUSK [Sourced] | Hard value contrast, emissive accents | Sprite billboards, FPS darkness — iso needs stable ground contact/direction read |
-| Pseudoregalia / Corn Kidz 64 | Proof chunky geometry charms | PS1/N64 smear, vertex wobble, posterised animation — fights crisp locked 128 px/m town + fast combat |
+| Pseudoregalia / Corn Kidz 64 | Proof chunky geometry charms | PS1/N64 smear, vertex wobble, posterised animation — fights crisp 64 px/m [superseded → 128 px/m town] + fast combat |
 | A Short Hike [Sourced] | Flat cohesive shading, soft selective outlines, no AA | Full-screen low-res pixelation — Eclipsia pixelates via textures; a second pass double-pixelates and shimmers |
 
 ### Style pillars
@@ -267,14 +258,14 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
    edges, thick roofs/branches/shards, clear negative space. Texture features
    span **2–4 texels** [Proposal]; isolated 1-texel noise/thin lines/photographic
    detail = moiré at iso zoom. Detail invisible at phone size is cut (30 §8B).
-2. **One town texel density** — props/terrain/kit at locked 128 px/m
-   town (cast authored finer, EF1 ratio); exceptions documented, never per-agent taste. Hero assets get
+2. **One texel density everywhere** — characters, props, terrain (64 px/m [superseded → 128 px/m town]
+   working lock); exceptions documented, never per-agent taste. Hero assets get
    stronger silhouette/value, not denser texels.
 3. **Limited palette, strong values** (30 owns law): 3–5-step hue-shifted
    ramps, muted ground, saturation reserved for Elyra/crystal/corruption/
-   interactable/danger. Shadows shift hue (plum/purple-black), never just to black; blue/navy allowed (PB-D4), shadow family stays plum/purple-black by palette choice.
+   interactable/danger. Shadows shift hue (plum/plum/teal), never just to black.
    Colour law holds: white crystal/sanctuary only, purple corruption + Elyra
-   scarf/lining, red danger/gems, #14101C+red-cross heraldry; no corruption in Briarford plaza.
+   scarf/lining, red danger/gems, charcoal-black heraldry; no corruption in Briarford plaza.
 4. **Modern but simple lighting** (24 owns placement): one shadowed directional,
    coloured ambient/hemisphere, baked/vertex AO + contact shadow under actors,
    few dynamic points. No glossy PBR, fine normal maps, or soft shadow blur
@@ -285,17 +276,16 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
 6. **Post restraint:** grade/vignette/very light bloom only. No DOF, chromatic
    aberration, grain, or screen pixelation. MSAA for geometry edges only if
    device cost allows [Verify]; FXAA/TAA off (they smear the grid).
-7. **Animation/VFX coherence** (05/15 own craft): smooth 2D rig/frame motion for the cast (05 §16D/§16E),
+7. **Animation/VFX coherence** (05/15 own craft): smooth skeletal motion,
    strong poses, no low-fps posterisation; VFX = hard-alpha pixel clusters,
    chunky shard trails, flat telegraphs at texture scale. Smooth gradients/
    soft smoke/realistic particles read as a different game.
 
 ### Screen maths — texel vs render pixel [Sourced/derived]
 
-Ortho size ~9 m (PB-D7) ⇒ render px/m = viewport_height / 9. A locked
-128 px/m town texel is exactly 1 render pixel only at **1152 px render
-height**; at 1080p it is ≈0.94 px; at 540p ≈0.47 px (minification
-shimmer — mipmaps + cluster size, 54 §7, carry the read).
+Ortho size 12 m [superseded → ortho ~9 m] ⇒ render px/m = viewport_height / 12. A 64 px/m [superseded → 128 px/m town] texel is
+exactly 1 render pixel only at **768 px render height**; at 1080p it is
+≈1.41 px (crisp, not texel-perfect); at 540p ≈0.70 px (minification shimmer).
 Ground/wall/roof texels cannot all be 1:1 at once at −35.264°/45° — do not
 chase perfect texel alignment per plane.
 
@@ -346,19 +336,17 @@ chase perfect texel alignment per plane.
   ambient and fog colour animate from one time-of-day gradient (24/72 own).
   Smooth fog creates off-palette gradients — quantise/dither or keep density low.
   Sparse hard-edged emissive/glow; half-res glow can flicker as camera steps.
-- **Outlines:** inverted hull (`next_pass`, grow) robust under `gl_compatibility` but
-  doubles outlined draw/vertex cost, width varies — 3D hero props only, never the 2D cast (cast outline = selout, EF5).
+- **Outlines:** inverted hull (`next_pass`, grow) robust on both renderers but
+  doubles outlined draw/vertex cost, width varies — heroes/characters only.
   Depth-edge post = uniform 1 px, no geometry, but renderer/depth handling +
   foliage noise [Verify]. Texture-painted edge lines are the default.
 
 ### Per-surface rules
 
-- **Characters:** 256×384 sprite cast authored finer than town (EF1 ratio 1.25–1.75:1); face/eyes painted for iso read, not portrait
-  detail; Elyra in light-armour fighting outfit (less arm armour) +
-  black cloth gloves with gold trim undamaged, robotic internals revealed
-  through glove tears when damaged — damage read by silhouette/value/emissive
-  cracks, not texture noise. Shards separate layer, white crystal (never
-  purple), chunky facets, never solid weapon.
+- **Characters:** same 64 px/m [superseded → 128 px/m town]; face/eyes painted for iso read, not portrait
+  detail; Elyra human body + skin hands undamaged, robotic internals revealed
+  damaged — damage read by silhouette/value/emissive cracks, not texture noise.
+  Shards separate layer, white crystal, chunky facets, never solid weapon.
 - **Buildings/kit:** geometry carries roof/wall planes; texture carries courses/
   planks/shingles at 2–4 texel features; 1-texel edge highlight + shadow line
   fake sub-pixel bevel light. House lesson: tiles/stones as geometry = 63k tris
@@ -370,7 +358,7 @@ chase perfect texel alignment per plane.
   purple corruption emissive seams; telegraph floor readable in shadow/night —
   hiding state is wrong, not the telegraph (24).
 
-### Failure modes (pixel-3D style)
+### Failure modes
 
 Mixed texel density; stretched UVs; 1-texel detail moiré; mip-bleed seams;
 actors matching ground value; muddy brown/grey palette; plastic specular;
@@ -378,19 +366,19 @@ bloom/DOF hiding attacks; outlines on everything; VFX smoother than world;
 retro wobble/blur mistaken for pixel art; double pixelation; posterize crawl.
 
 ### Gates PX1–PX6 — all NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **PX1** Density/screen A/B: native+snapping vs 768p SubViewport, phone-size
-  moving capture, day/night — lock one presentation. PASS: one route locked in writing; texel size variance ≤1 px across capture; 0 unreadable telegraphs.
+  moving capture, day/night — lock one presentation.
 - **PX2** Shimmer walk: diagonal pan + street traversal, ground/roof/fence
-  texel stability, mip-bias/anisotropy verdict recorded. PASS: 0 crawling edges in 10 s pan at phone size; settings recorded.
+  texel stability, mip-bias/anisotropy verdict recorded.
 - **PX3** Line-up: Elyra/NPC/enemy/house/tree/well at true scale, greyscale +
-  colour + phone thumbnail — town texel size uniform, cast finer by the EF1 ratio, value separation. PASS: town authored 128 px/m (capture measurement variance ±10%); cast:env ratio 1.25–1.75:1; actor-vs-ground value Δ ≥0.15 (0–1) greyscale.
+  colour + phone thumbnail — one texel size, value separation.
 - **PX4** Lighting bands: toon vs custom quantised light(), shadow-band +
-  night plaza capture, telegraph readability floor. PASS: RED telegraph edge contrast ≥3:1 vs ground in all captures; ≥0.45 s floor intact.
+  night plaza capture, telegraph readability floor.
 - **PX5** Alpha/foliage distance: scissor erosion at gameplay + far zoom,
-  dilation/coverage fix proven. PASS: alpha coverage loss ≤10% gameplay→far zoom; 0 halo/fringe pixels at phone size.
-- **PX6** Device: **gl_compatibility only** (single locked renderer, PB-D6 — no Mobile/Forward+ capture pair) on POCO-class phone, FPS/thermal with chosen scaling/MSAA — editor/Xvfb is not device proof. PASS: p95 frame ≤16.7 ms sustained (BOUNDARIES), 0 renderer flips in log.
+  dilation/coverage fix proven.
+- **PX6** Device: Mobile + Compatibility captures on POCO-class phone,
+  FPS/thermal with chosen scaling/MSAA — desktop/Xvfb is not device proof.
 
 
 ## Pixel design for bigger HD-2D characters (2026-12-28)
@@ -427,10 +415,8 @@ in-engine A/B and Neonyne look verdict.
 
 ### Canvas and grid [Proposal, A/B then lock]
 
-Cast and environment grids differ deliberately (EF1): town texel =
-1/128 m; a 1.7 m figure at town density would be ≈218 px, while the
-256×384 cast cell draws the body ≈300–364 px (121 §1 owner band; ratio 1.25–1.75:1).
-Authoring far above
+One art-pixel grid for cast + environment: sprite texel ≈ environment
+texel (64 px/m [superseded → 128 px/m town] working lock ⇒ 1.7 m ≈ 109 art px). Authoring far above
 that (e.g. the 877×1446 concept-led 2D MC, ~6× oversampled) is a look
 target only; downscale-quantize-handfix to the locked grid, never ship
 the oversampled image as the sprite.
@@ -441,11 +427,11 @@ the oversampled image as the sprite.
 | Named NPC / enemy | 256×384 LOCKED (same canvas family) | drawn height per 31/61 | 8-dir guaranteed / 16 stretch |
 | Background NPC | 256×384 canvas, drawn smaller inside it | per 31 | 8-dir; fewer states, baked atlas |
 | Child | 256×384 canvas, child proportions drawn inside it | per 31 | proper child proportions, never shrunk adult |
-| Small enemy | 192×288 (121 §8) | drawn height per 61 | 8-dir, fewer states |
-| Boss / large enemy | 384×512, huge 512×640 exception (121 §8) | drawn height per 61/18 | silhouette-led |
+| Boss / large enemy | 256×384 canvas (exception only via 61) | drawn large inside canvas | silhouette-led |
 | Dialogue bust | separate 2D portrait | — | 2D portrait system (67), not gameplay grid |
 
-- Head share [Proposal]: Elyra 4.3–5.0 heads (31 §7.12 owner band; authored head ≈60–85 px in the 256×384 cell at 300–364 px body) — concept proportions compressed for face/hair read;
+- Head share [Proposal]: Elyra ~4–4.5 heads at gameplay size (head
+  ~28–32 px) — concept proportions compressed for face/hair read;
   dialogue bust carries true concept proportions. Judge at phone size,
   greyscale + colour, in motion — not zoomed in the editor.
 - Pivot/baseline: feet-centre, same cell + baseline every direction and
@@ -466,28 +452,23 @@ the oversampled image as the sprite.
   earn a palette slot [Sourced].
 - **Palette:** shared cast palette under 30's colour law (white crystal/
   sanctuary, purple scarf/lining + corruption, red eyes/gems/danger,
-  #14101C+red-cross heraldry); per-character 24–40 colours incl. outline for Track B / true
-  pixel-grid work only [Proposal, scaled from sourced 16@64²
-  guidance] — detailed Track A cast uses 120's soft lock / colour
-  band, never this hard count; 3–5-step hue-shifted ramps per
+  charcoal-black heraldry); per-character 24–40 colours incl. outline [Proposal,
+  scaled from sourced 16@64² guidance]; 3–5-step hue-shifted ramps per
   material, saturation peaking mid-ramp, shadows toward violet/plum,
   highlights toward warm key light; step lightness perceptually, not
   by HSB brightness [Sourced]. Elyra ramps: hair (lavender-grey shadow →
   white highlight, broken band), skin, void-black cloak (lifted blacks,
   violet shadow bands), deep-violet scarf/lining, bone ceramic, gold,
-  red gem/eyes, white crystal, blue segmented spine core on the back (no chest core)
-  (blue/navy allowed, PB-D4).
+  red gem/eyes, white crystal.
 - **Outline:** one rule for the whole cast — [Proposal] **selout**
   (coloured outline, darkest ramp step of the neighbouring material,
-  2–3 authored px per EF5, material-darkened);
+  1 px, 2 px only on hero silhouette anchors like cloak hem/hair mass);
   full black outline flattens dark-fantasy values and fights the 3D
   town; lineless risks merging with ground value. Pick in the A/B,
   then never mix rules per character [Sourced: one outline rule].
 - **AA + dithering:** hand AA interior curves only, max 1 px, never
   against transparent edge (alpha-scissor + mip erosion, §Sampling);
-  controlled soft edge on the detailed (Track A) body per 120 §8 /
-  121 (semi-transparent share ≤3% PASS, alpha-scissor in engine;
-  binary alpha is Track B only), glow/aura on a separate blended layer.
+  binary alpha on the body, glow/aura on a separate blended layer.
   Dithering sparse and deliberate (cloak/scarf large gradients) or
   none; checker dither on moving cloth crawls [Sourced].
 - **Light:** one baked light direction for all cast (top, slightly
@@ -515,24 +496,22 @@ the oversampled image as the sprite.
   hair); frame accents for attacks/ultimates where poses must snap.
   Frame economy [Sourced ranges]: idle 4–6, walk 8, run 8, dash 4–6,
   attack 4–8 at 8–15 fps feel; fewer well-timed keys beat many weak
-  in-betweens. Onion-skin/tags via Pillow preview scripts (LibreSprite NOT INSTALLED locally), palette-indexed files, atlas via `~/workspace/tools/bin/godot_universal_spritepacker`
+  in-betweens. Onion-skin/tags via Pillow preview scripts (LibreSprite NOT INSTALLED locally), palette-indexed files, atlas via `tools/bin` spritepacker
   pipeline (22) — lossless, Nearest, alpha-scissor in engine.
 - Turn read: sector hysteresis + lean/cloak lag hide direction pops
   (05 §16D); held crossfades ghost — rejected.
 
 ### Gates PX7–PX11 — all NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-- **PX7** Size proof at LOCKED ortho ~9 m in Briarford plaza + combat pocket, phone-size capture, RED telegraph/town read — screen-height % recorded, user verdict. PASS: Elyra 256×384 cell at ortho ~9 m; screen-height % recorded; Neonyne verdict recorded.
+- **PX7** Size proof at LOCKED ortho ~9 m in Briarford plaza + combat pocket, phone-size capture, RED telegraph/town read — screen-height % recorded, user verdict.
 - **PX8** Line-up: Elyra/Nia/Maren/Alba/enemy/boss cells at true scale
-  vs house/well/tree — one grid, value separation, greyscale pass. PASS: all cast 8-dir (bg NPCs included); feet pivot variance ≤2 px; value Δ ≥0.15.
+  vs house/well/tree — one grid, value separation, greyscale pass.
 - **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
-  verdict, sector-pop check. PASS: 8/8 directions, 0 sector pops in 360° turn, asymmetry log signed.
+  verdict, sector-pop check.
 - **PX10** Palette/cluster audit: colour count per sprite, off-palette
-  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: blue/navy allowed (PB-D4), 0 off-palette > tolerance, Track A
-  semi-transparent share ≤3% (121/120; binary alpha Track B only).
+  scan, 1-px noise count, alpha binary check — scripted, repeatable.
 - **PX11** Device: POCO capture/FPS/thermal with cast + town at locked
-  size, gl_compatibility only; editor/Xvfb is not device proof. PASS: p95 ≤16.7 ms, PSS within 29 tier ceiling.
+  size; desktop/Xvfb is not device proof.
 
 
 ## Making the 3D environment fit the detailed 2D cast (2026-12-28)
@@ -597,22 +576,23 @@ that blurs/desaturates telegraphs, crystals or Elyra.
 ### Density + detail hierarchy [Proposal gates EF1–EF2]
 
 Sprite density = visible body px ÷ world height H. Detailed cell
-256×384, visible body ≈300–364 px (121 §1) depending pose/halo/cloak. At
-H=1.7–1.8 m that is ≈167–214 px/m authored. Against locked 128 px/m
-town that is a **1.3–1.7× ratio** — inside the EF1 band below; one
-town texel is ≈0.94 screen px at 1080p/ortho 9, so town edges must
-stay low-frequency or they compete with her selout. Exact 1:1
+256×384, visible body ≈300–368 px depending pose/halo/cloak. At
+H=1.7–1.8 m that is ≈167–216 px/m authored. Briarford's 64 px/m [superseded → 128 px/m town]
+working lock is therefore **2.6–3.4× coarser** — town texels read as
+hard blocks beside her fine clusters, and one town edge (≈1.9 screen
+px at 1080p/ortho 9) already competes with her selout. Exact 1:1
 equality is wrong (cast stays highest detail); the target band:
 
-- **EF1 density:** ordinary town architecture/ground authored at the locked **128 px/m** (±12.5% is capture-measurement tolerance only, never an authoring band); large/distant surfaces ≥96 px/m in the same frame as a documented exception; hero
-  doors/shrine/interactables stay at locked 128 px/m (stronger
-  silhouette/value, not denser texels — §Numbers). Cast:env authored-density
+- **EF1 density:** ordinary town architecture/ground **128 px/m
+  ±12.5%**; large/distant surfaces ≥96 px/m in the same frame; hero
+  doors/shrine/interactables 128–160 px/m. Cast:env authored-density
   ratio **1.25–1.75:1, hard cap 2:1**. No adjacent gameplay surfaces
   differ >1.5× without a focal reason. Changing ortho size does not
   fix the ratio — it magnifies/hides both sides together.
-- The old 64 px/m branch (H≥2.34 m dollhouse rescale, or simplifying
-  Elyra to ≈90–128 px/m clusters) is superseded by the 128 lock —
-  do not reopen it per asset.
+- If 64 px/m [superseded → 128 px/m town] must stay, compensate honestly: H≥2.34 m with doors/
+  props rescaled (dollhouse risk), or simplify Elyra's effective
+  clusters to ≈90–128 px/m equivalent, or accept diorama mismatch
+  proven by A/B. Weakest option for a detailed (non-chibi) cast.
 - **EF2 detail:** Elyra edge density 1.5–2.5× immediate background,
   2–3× average town; interactables/enemies 1.2–1.8× town. Median
   meaningful cluster: Elyra secondary forms 3–8 screen px, town
@@ -637,8 +617,8 @@ coherent routes, never mixed by accident:
   craft in 54; density numbers here.
 - **B. Literal pixel town:** only if Elyra's clusters/alpha/selout
   are visibly pixel-grid based, shared 3–5-step ramps cast+town,
-  town at locked 128 px/m. Soft detailed heroine + hard pixel town
-  will not unify by palette alone at any density.
+  town raised to 96–128 px/m. Soft detailed heroine + hard 64 px/m [superseded → 128 px/m town]
+  pixel town will not unify by palette alone.
 - DQIII counter-example proves a non-pixel 3D background can fit —
   but only when palette/saturation/effects are re-stylised to the
   cast, not left neutral. Star Ocean R lesson: sharp sprites over
@@ -680,7 +660,6 @@ not simply "darker background".
   don't duplicate her shard/halo silhouette on every roof/fence.
 
 ### Grounding + shared light [Proposal gates EF7–EF8; mechanics 01/24]
-> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **EF7 grounding:** contact ellipse always (even with real shadow):
   width 1.1–1.4× foot span (≈0.55–0.75× body width if cloak hides
@@ -692,8 +671,8 @@ not simply "darker background".
   made permanent; grounding survives soft/long sun and telegraphs.
 - **EF8 shared light:** painted key direction matches town sun
   within ≈15° screen terms; she receives zone tint/ambient (never
-  full daylight in shade/night) with readability floor per the per-area preset table below
-  (shader `light_floor` 0.18–0.45 by zone); normal/mask light response in 3–5
+  full daylight in shade/night) with readability floor ≈0.12–0.25
+  emission-equivalent per zone; normal/mask light response in 3–5
   bands, posterize the *light*, never her painted albedo. Rim from
   actual key/sky direction, weaker than crystal/eye accents.
   Implementation stack (01/24 own mechanics): QuadMesh + custom
@@ -701,7 +680,7 @@ not simply "darker background".
   SubViewport Skeleton2D hero/named only; shaded-flat alone = uniform
   tint, rejected as final; full billboard rejected for grounded
   characters (head depth/sorting), lean-back 10–15° A/B only;
-  alpha-scissor casts, alpha-blend cannot; crystals are 12 separate `Sprite3D` sprites (PB-D2/70, never MultiMesh/merged),
+  alpha-scissor casts, alpha-blend cannot; crystals one MultiMesh,
   no per-crystal light; DOF/glow post off by default on mobile.
 - **Per-map preset** (named, versioned): exposure, ambient colour,
   fog colour/density, glow threshold, shadow opacity, Elyra
@@ -727,12 +706,11 @@ not simply "darker background".
    the language.
 
 ### A/B proof — gates EF1–EF9, all NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Same real-renderer camera/pose/frame at pale plaza, dark wall/roof,
 busy market, shaded street/interior (+dusk if lighting changes):
-density **128 locked** vs 64/96 historical controls only (repainted
-clusters, never upscaled 64; controls never authoring targets); Elyra detail original vs cluster-merged; outline none/1px
+density 64/96/**128**/160-hero (repainted clusters, never upscaled
+64); Elyra detail original vs cluster-merged; outline none/1px
 black/**2–3px selout**/3px black; grounding none/blob/blob+cast/
 +shared light; palette current vs EF3/EF4 compressed; scale
 H=1.7/2.0/2.2 with town rescaled (+ one wrong control). Score:
@@ -797,7 +775,7 @@ alpha silhouette identical across all three:
 
 | Map | Channels | Content | Filter / colour space |
 |---|---|---|---|
-| Albedo | RGBA | Painted sprite, controlled soft edge (120 §8/121), selout (EF5) | Locked sampling; `source_color` (sRGB) |
+| Albedo | RGBA | Painted sprite, binary alpha, selout (EF5) | Locked sampling; `source_color` (sRGB) |
 | Normal | RGB (A unused) | Tangent-space, OpenGL Y+ (Godot convention [Sourced]); neutral = (128,128,255) | `hint_normal`; linear data, never sRGB; import Compress>Normal Map detect/RGTC [Sourced] |
 | Mask | R=specular, G=emissive, B=AO, A=rim | One packed data map; emissive colour = albedo × G (eyes/gems keep their painted hue) | Linear data, no `source_color`; lossless hero, ASTC only if A/B shows no channel bleed |
 
@@ -809,8 +787,8 @@ Packing rules:
 - Specular is a *material* map, not a brightness copy: cloak/hair/
   skin near-zero, ceramic/gold/gem/crystal high (table below).
   Brightness-derived spec makes white hair shine like metal.
-- Emissive G is sparse by design: eyes, gems, halo core, blue chest
-  core, crystal facets, corruption veins. Scarf/lining/cloak stay matte
+- Emissive G is sparse by design: eyes, gems, halo core, crystal
+  facets, corruption veins. Scarf/lining/cloak stay matte
   non-emissive (15 §16.5). Emissive strength is a preset uniform,
   scaled by night factor (24 §8), never baked per area.
 - AO B is painted occlusion (under hair/chin, cloak fold roots,
@@ -822,9 +800,9 @@ Packing rules:
   cloak hem, halo), not rim itself. Rim is computed from light
   direction (below), so it moves correctly at dusk/interior.
 - Crystals (2D, separate layer): no normal map. Painted facets +
-  emissive G + rim A + one shared material for the Dual daggers (paused 12-shard route: 70); spec
+  emissive G + rim A + one shared material for all 12 shards; spec
   sparkle from mask R only. Per-crystal lights/maps are banned
-  (15/24); 12 separate `Sprite3D` sprites sharing one atlas/material (PB-D2/70 — never MultiMesh/merged).
+  (15/24); one MultiMesh/quad batch (EF8).
 
 Tiering by cast importance (memory is the constraint, below):
 
@@ -861,8 +839,8 @@ sheet residency problem. Rules:
   with uniforms, no per-character `#define` variants (52 §8.2
   variant discipline).
 - Phone proof is part of the gate, not an afterthought: POCO X6
-  Pro 5G frame time with full cast + town, `gl_compatibility` only
-  (52 §10 protocol owns thresholds).
+  Pro 5G frame time with full cast + town, Mobile and Compatibility
+  (52 bake-off protocol owns thresholds).
 
 ### Authoring pipeline — free tools only
 
@@ -870,11 +848,11 @@ Order matters: **height first, normal derived, masks painted from
 material ID.** Auto-generating normals from albedo brightness is the
 known failure: white highlights become spikes, dark cloak folds
 become pits, selout becomes a cliff [Sourced: brightness-guess
-generators vs hand-authored shape]. Laigter is **NOT INSTALLED** (BOUNDARIES) — historical/research
-mention only, never a route or control input. Godot docs mention it
-for normal/specular/occlusion generation [Sourced]; Eclipsia route is
-the studio Sobel/height script + hand correction, never an
-uninstalled generator's output as shipped map.
+generators vs hand-authored shape]. Laigter (GPL-3.0 source;
+ready-made builds may be paid — build from source or verify licence
+before use [Sourced]) and Godot's own docs recommend it for
+normal/specular/occlusion generation [Sourced], but for Elyra it is
+a *starting guess to hand-correct*, never the shipped map.
 SpriteIlluminator is paid — excluded by the free-tools rule.
 
 Pipeline [Proposal]:
@@ -886,15 +864,16 @@ Pipeline [Proposal]:
    across directions/frames.
 2. **Height pass** (scripted layers, greyscale): three summed layers —
    (a) *body volume*: silhouette distance-transform bevel (scripted,
-   PIL only — NumPy is not a BOUNDARIES-listed dependency) capped so cloak interior stays near-flat, hair mass
+   PIL/numpy) capped so cloak interior stays near-flat, hair mass
    and torso round over; (b) *material relief*: hair strand bands,
    cloak fold ridges, ceramic plate steps, scarf wrap — painted
    broad (≥4 px features at 256 cell), never 1-px detail;
    (c) *edge falloff*: height → 0 at silhouette so normals return
    to neutral at the selout instead of a hard rim cliff.
-3. **Height → normal**: studio's own Sobel script only
-   (deterministic, batchable, versioned). Krita/GIMP/Laigter are
-   NOT INSTALLED — historical/research mentions, no commands.
+3. **Height → normal**: Krita Filter > Edge Detection > Height to (NOT INSTALLED locally — historical/research mention only)
+   Normal Map, or GIMP Filters > Generic > Normal Map (Scale,
+   Flip X/Y controls [Sourced]), or the studio's own Sobel script
+   (deterministic, batchable, versioned — preferred for agents).
    OpenGL Y+ out; if a tool emits DirectX Y−, flip green once at
    import (`process/normal_map_invert_y` [Sourced]) — never twice.
 4. **Facet-quantise the normal** [Proposal]: snap normal directions
@@ -905,7 +884,8 @@ Pipeline [Proposal]:
 5. **Masks from ID**: spec/AO/rim/emissive painted per material
    table below, then hand-cleaned (emissive only where intended,
    rim only on silhouette-adjacent masses, AO only in true
-   occlusions). ID table decides; no uninstalled-generator seed.
+   occlusions). Laigter specular/occlusion output may seed, ID
+   table decides.
 6. **Temporal coherence check**: flip through direction/frame set;
    normals must not swim or flicker between frames. Per-frame
    auto-generation fails this — height is authored per rig part /
@@ -913,7 +893,7 @@ Pipeline [Proposal]:
 7. **Mirror rule**: mirrored directions flip normal R
    (R′ = 255 − R) and mirror masks with albedo; scarf-tail/star-clip
    asymmetry verdict (PX9) applies to maps exactly as to albedo.
-8. Export PNG, no scaling; sources kept (layered height/ID sources via Pillow/Blender — Krita NOT INSTALLED, no `.kra` route +
+8. Export PNG, no scaling; sources kept (`.kra` height/ID layers +
    generator settings/script version) beside shipped maps. Naming:
    `elyra_s_albedo.png`, `elyra_s_normal.png`, `elyra_s_mask.png`
    per direction/part, atlas manifest records cell layout.
@@ -923,13 +903,12 @@ Material response table [Proposal starting values, 0–1 mask paint]:
 | Material | Spec R | Emissive G | AO B behaviour | Rim A |
 |---|---:|---:|---|---:|
 | Hair (white bob) | 0.05–0.15 | 0 | Under-mass shadow | 0.6–1.0 edge |
-| Skin (face/neck) / black cloth gloves | 0.05 | 0 | Chin/neck; glove gold trim takes gold row | 0.2 |
+| Skin / hands | 0.05 | 0 | Chin/neck | 0.2 |
 | Cloak (void-black) | 0.0–0.05 | 0 | Fold roots, hem | 0.5–0.8 hem/shoulder |
 | Scarf/lining (purple) | 0.05 | 0 | Wrap shadow | 0.3 |
 | Bone ceramic armour | 0.35–0.55 | 0 | Plate seams | 0.4 |
-| Gold (halo; no ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
+| Gold (halo/ear units) | 0.7–0.9 | 0.1–0.3 halo core only | Recesses | 0.6 |
 | Red gem / eyes | 0.6 | 0.7–1.0 | — | 0 |
-| Blue spine core, back only (PB-D4) | 0.4 | 0.7–1.0 | — | 0 |
 | White crystal shards | 0.8 | 0.5–0.9 facet-dependent | — | 0.8 |
 | Boots/leather | 0.1–0.2 | 0 | Ground contact | 0.2 |
 
@@ -983,7 +962,7 @@ void light() {
     float ndl = dot(NORMAL, LIGHT);
     float wrapped = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
     float band = floor(wrapped * 4.0) / 4.0;
-    vec3 col = mix(shadow_tint, vec3(light_ceiling), band); // ceiling must actually clamp — an unused uniform is a defect
+    vec3 col = mix(shadow_tint, vec3(1.0), band);
     DIFFUSE_LIGHT += col * LIGHT_COLOR * ATTENUATION / PI;
 
 
@@ -1005,7 +984,7 @@ Notes that decide correctness:
 - **Shadow response:** cast shadows arrive through `ATTENUATION`
   in `light()`; floor term keeps her readable inside building
   shadow (never full daylight in shade, never silhouette-black —
-  EF8 preset floor, table below). Contact blob + cast
+  EF8 floor ≈0.12–0.25 emission-equivalent). Contact blob + cast
   shadow both stay (EF7); maps do not replace grounding.
 - Specular uses half-vector glint scaled by mask R; on detailed
   paint keep spec *tight and rare* (gold/gem/crystal/ceramic) —
@@ -1037,7 +1016,7 @@ blob shadow carry her (Live A Live indoor solution [Sourced]);
 normal depth rises slightly because lamp direction is the only
 modelling cue.
 
-### Failure modes (lighting maps)
+### Failure modes
 
 Double-shading mud (painted × engine shadow); brightness-derived
 normal spikes on highlights/selout cliff; smooth CG normals over
@@ -1066,31 +1045,30 @@ dimming albedo (identity loss — clamp depth/floor instead).
       maps must not eat the outline or the value design
 
 ### Gates SL1–SL8 — all NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Same real-Blazium-renderer frame/pose/camera (ortho ≈9, Briarford
 plaza + shaded street + interior + dusk), variants: unshaded /
 shaded-flat / normal-only depth 0.25·0.4·0.7 / full stack /
-full stack on de-lit albedo / brightness-guess auto-normal control (scripted, labelled failure control).
+full stack on de-lit albedo / auto-generated (Laigter raw) control.
 
 - **SL1** Anti-flat verdict: blind "pasted on vs belongs" 1–5 +
   Neonyne look verdict; full stack must beat shaded-flat without
-  losing identity/detail at phone size. PASS: blind mean ≥4/5 and ≥+1 vs shaded-flat.
+  losing identity/detail at phone size.
 - **SL2** Depth clamp: chosen normal_depth recorded; 1.0 control
-  shown to prove clamp necessity (or depth raised with evidence). PASS: chosen depth ≤0.7 unless capture proves higher; value recorded.
+  shown to prove clamp necessity (or depth raised with evidence).
 - **SL3** Shadow/floor: building-shadow + interior-lamp captures;
-  readable, tinted, never daylight-in-shade or silhouette-black. PASS: shadowed Elyra value Δ ≥0.12 vs floor; 0 silhouette-black frames.
+  readable, tinted, never daylight-in-shade or silhouette-black.
 - **SL4** Material read: gold/gem/crystal glint, cloak/hair matte,
-  emissive sparse; greyscale + colour, day + night. PASS: emissive area ≤5% of sprite; material named correctly in blind sort ≥4/5.
+  emissive sparse; greyscale + colour, day + night.
 - **SL5** Rim: edge separation vs dark wall + pale plaza (EF3/EF5
-  metrics), no uniform glow, rim colour follows key/preset. PASS: rim Δ ≥0.15 vs both backgrounds; rim width ≤3 px, non-uniform.
+  metrics), no uniform glow, rim colour follows key/preset.
 - **SL6** Coherence: 8-dir turn + walk cycle flip test, mirror
-  R-flip, no normal swim/flicker, doorway preset lerp. PASS: 8/8 dirs, 0 swim/flicker frames in turn+walk loop.
+  R-flip, no normal swim/flicker, doorway preset lerp.
 - **SL7** Cast tiers: named NPC half-mask + townsfolk no-normal
-  beside Elyra — one light language, no tier looks pasted. PASS: all tiers blind "belongs" ≥4/5 (SL1 method).
+  beside Elyra — one light language, no tier looks pasted.
 - **SL8** Device: POCO X6 Pro 5G FPS/thermal/memory with map set +
-  town at ortho 9, gl_compatibility only; editor/Xvfb is not
-  device proof. PASS: p95 ≤16.7 ms sustained, no thermal step-down in 30-min soak (08/52).
+  town at ortho 9, gl_compatibility; desktop/Xvfb is not
+  device proof (52 thresholds).
 
 
 ## Sources

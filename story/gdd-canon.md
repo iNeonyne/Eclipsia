@@ -71,7 +71,7 @@
 > is a hard rule (§2.2). This integration closes only name/camera/scale;
 > every other open decision stays open (§19), including exact battlefield
 > layout/dimensions, sanctuary appearance, boss design/attack set,
-> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, ink-black banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra's approved identity is now C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, variant C combat gown (high-slit layered skirt, thigh boots, light armour, less arm armour), black cloth gloves with gold trim kept (2026-12-28, replaces skin-hands lock), android cues D16 (options 1+2: full-health subtle seams, gold ear units, ring irises, sternum port; hurt = left chassis damage reveal; ceramic doll option 3 NOT chosen), and white crystal shards, never purple, as a separate layer (§26); any Elyra depiction in that reference that differs is not the current identity. The production v3 colder/less-gold design and the porcelain-mourner/twin-tail design are superseded/rejected history. Per-character consistency still governs.
+> Dawnbrand Arc unlock presentation, and weather/time-of-day/final palette. Approved first-area style reference (locked 2026-12-26): `~/workspace/ruinlight-design/first-area-style-reference.webp` (copy of `~/workspace/imagine_media/media-generation-edit-the-first-image-into-much-0-63e57068-e9ec-41e5-8704-5fd090b5a4ec.webp`) — warm cracked stone battlefield, white marble ruins/columns with vines, golden sanctuary shrine, navy banners with red cross, helmets/shields/swords among the remains, green reclaiming grass, and purple corruption pools kept visually distinct (not an element, never Elyra's white crystals, §26); Elyra's approved identity is now C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer (§26); any Elyra depiction in that reference that differs is not the current identity. The production v3 colder/less-gold design and the porcelain-mourner/twin-tail design are superseded/rejected history. Per-character consistency still governs.
 
 > **Camera now / side parked (updated 2026-12-26, Neonyne: "keep
 > isometric for now"):** **Isometric dimetric is the only current camera**
@@ -162,7 +162,7 @@ until then use it as the title in docs and builds. See §22.1.
 
 ## 2.2 Appearance
 
-> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, variant C combat gown, black cloth gloves with gold trim kept (2026-12-28), android cues D16 (options 1+2: full-health subtle seams, gold ear units, ring irises, sternum port; hurt = left chassis damage reveal; ceramic doll option 3 NOT chosen), and white crystal shards as a separate layer; production v3 colder/less-gold was rejected by Neonyne and the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
+> **SUPERSEDED 2026-12-26 (Neonyne):** the locked design below (short bob / gold halo / purple / red-core, `main-character-locked.png`) is no longer current. Current Elyra design is §26 — C Battlefield Wanderer with hood off/down — tattered black cloak (hood down, never covering her head/face), purple scarf/lining only, short white bob, red eyes/gems, thin gold halo, round gold ear units, black armour dress, mechanical gloves/boots, and white crystal shards as a separate layer; production v3 colder/less-gold was rejected by Neonyne and the Option A porcelain-mourner/twin-tail concept is superseded history. The text below is retained as history only; do not use it for new art.
 
 Use the locked reference image
 `~/workspace/ruinlight-design/main-character-locked.png` as the canonical
@@ -597,13 +597,9 @@ canon (tuning data, playtest-revisable; no story canon changed):
   Standard, assists never lock story or rewards, and there is no hidden
   dynamic difficulty / rubber-banding. "Ashes of the West" is Chapter
   1's title only, not the game subtitle. The human-look / low-health
-  robot-reveal concept was rejected as canon (2026-12-27) —
-  **superseded 2026-12-28 by Neonyne LEDGER D16 android cues
-  (options 1+2: full-health subtle seams, gold ear units, ring
-  irises, sternum port; hurt = left chassis damage reveal;
-  ceramic doll option 3 NOT chosen; §26)**. Elyra's C mechanical
-  identity (halo, ear units, black cloth gloves with gold trim, thigh boots) remains
-  visible; crystal/HUD low-health reads remain as well.
+  robot-reveal concept is rejected as canon: Elyra's C mechanical
+  identity (halo, ear units, mechanical gloves/boots) is always
+  visible; low health is read via crystal dimming/scatter and HUD.
 - Boss order/answers per proposal §5 (Ch.1 Remnant … Ch.12 Aevon corpse;
   finale order refuse → free → absorb → lose powers, §24.11–12).
   Eclipse Requiem unlocks Ch.8 (fixing the old Ch.9 table entry).
@@ -930,10 +926,10 @@ its peoples, and it does not confine that god (or any species) there.
 
 #### West — grief and ordinary life
 
-- **Capital/hub — Aldenmere (ruined, post-exodus):** the fallen post-exodus majority-human capital, built after the flight west from Threnos/Center — white marble, ink-black banners and broken plazas; no king rules there now. Scavengers, church villages and relic traders use its safer outer districts, while remnant soldiers and corruption pools hold the inner streets. It is a destination and warning, not a functioning capital hub in Chapter 1.
+- **Capital/hub — Aldenmere (ruined, post-exodus):** the fallen post-exodus majority-human capital, built after the flight west from Threnos/Center — white marble, navy banners and broken plazas; no king rules there now. Scavengers, church villages and relic traders use its safer outer districts, while remnant soldiers and corruption pools hold the inner streets. It is a destination and warning, not a functioning capital hub in Chapter 1.
 - **Settlements:** **Briarford** — Sister Alba's village, first meal, bread/herb soup, ordinary kindness; **Millow** — farming village feeding Briarford, Tomas Reed trades relic maps for food here; **Veywatch Post** — small church scout waystation linked to Captain Vey's later hunt, not evil, orders and doubt.
 
-- **Look:** warm cracked stone and white marble ruins, ink-black banners, and
+- **Look:** warm cracked stone and white marble ruins, navy banners, and
   green nature reclaiming plains, coastlines, and ancient settlements.
 - **People and food:** human villages and scavengers living among the
   ruins; simple bread and herb soup, including Elyra's first meal with
@@ -2290,8 +2286,6 @@ in-world as above, never invisible walls.
     epilogue echoing Alba's first meal. No travelling-alone ending, no
     post-credits.
 
-**Halo arc over these chapters (D17, 2026-12-28) [canon endpoints/permanence; proposal mapping]:** H0 full Ch.1–2 → H1 hairline crack end Ch.3 (Nia's death) through Ch.4 → H2 cracked Ch.5–8 → H3 fractured/missing segment Ch.9–11 → H4 broken/absent Ch.12 finale/epilogue. Never heal/rest-repaired; distinct from D16 HP chassis reveal. Detail: §26 + evidence state table.
-
 # END OF HANDOFF
 
 **Current stopping point:** The world has five established geographical regions in a ring map around Threnos/Center, six major species, a central ruined original mixed capital, post-exodus regional capitals (Aldenmere/Kharum/Karadun/Lirathen), and a broad history: the races originally lived together in Threnos/Center, fled outward after Aevon's sacrifice/death, and fought wars over land, resources, blame, and the gods, leaving concentrations with minorities everywhere. The detailed map, kingdoms, gods, settlement names, and individual chapter locations still require development.
@@ -2760,10 +2754,7 @@ Current Elyra visual anchors (approved C Battlefield Wanderer, hood off):
 - **Purple scarf/lining only:** purple on Elyra is limited to the scarf and cloak/dress lining — never crystals, effects or a general accent colour.
 - **Short white bob; red eyes/gems** (red reserved for eyes and gems, never the crystal/core colour). Preserve the same face and hair silhouette in every direction.
 - **Thin gold halo; round gold ear units.** Halo/ear units are part of this design.
-- **Halo arc (Neonyne, 2026-12-28, LEDGER D17):** Elyra starts with a FULL halo; it gets more damaged/cracked as she becomes more human and breaks completely at the end. Halo damage = humanity progress (story arc), story-permanent/monotonic, never repaired by healing/rest/sanctuary/death-respawn, distinct from the D16 battle-damage left-chassis reveal (HP-based, reversible by heal). Stages H0 full → H1 hairline crack → H2 cracked → H3 fractured/missing segment → H4 broken/absent finale/epilogue; endpoints + permanence canon, chapter/beat mapping proposal (state table in `studio/evidence/elyra-halo-arc-cycle9/`). Halo is a separate sprite layer like the shards, stage flag in save, orthogonal to CAST8-03 damage tier. No halo-stage art integrated/final; look verdict Neonyne's (LEDGER D3). Cinder Halo the skill is a separate shard ring, not her head halo.
-- **Armoured legs / thigh boots KEPT (Neonyne, 2026-12-28, LEDGER D18);** soft cloth-leg variant NOT chosen. Less arm armour + black cloth gloves with gold trim stay (D15).
-- **Fighting outfit variant C direction (Neonyne, 2026-12-28): combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; black cloth gloves with gold trim KEPT** (replaces the skin-hands lock), with consistent proportions and readable joints at gameplay scale. White crystals, never purple. Candidate reference only: `~/workspace/imagine_media/media-generation-edit-the-first-image-keep-elyr-0-b92ef05b-18de-4000-846a-a60d31ce266f.webp` — not integrated, not approved as final sprite. Earlier pixel sprite candidate rejected.
-- **Android cues (Neonyne, 2026-12-28, LEDGER D16; options 1+2 combined):** at full health subtle seams, gold ear units, ring irises, sternum port; when hurt, left chassis damage reveal. **Ceramic doll option 3 NOT chosen.** Sits with variant C above, black cloth gloves with gold trim, white crystals never purple. CAST8-03 mapping: tier 0 / full health = subtle seams, gold ear units, ring irises, sternum port; D1 (≤50% HP) = left chassis reveal begins; D2 (≤25% HP) = left chassis reveal progressed / further exposed. No D1/D2 art exists yet; selection falls back to base honestly. No asset integrated/final; look verdict Neonyne's (LEDGER D3).
+- **Black armour dress; mechanical gloves and boots**, with consistent proportions and readable joints at gameplay scale.
 - **White crystal shards separate:** white floating shards remain a separate rig/VFX layer, never baked into body frames and never covering the face or core.
 - Corruption is an outside influence, not an element; its black-violet/purple effects must remain visually distinct from Elyra's white crystals and from her flat purple scarf/lining.
 - **Status:** the C production sheet is a **production candidate pending independent QC, in-engine playtest and device proof — not final**, and not Final Assets-eligible until that promotion passes. New production art is **pure 2D at 256 PPU** (no 3D runtime/render/baked workflow); the legacy v3 48-frame 48 PPU sheet is a replaced set, not the current identity or a final asset.
@@ -3516,9 +3507,8 @@ corrected inline (§1.1, §2.1, §14.2, §14.4, §15.5).
    naming of Elyra; **corruption never appears in Briarford plaza**;
    colour law — white crystal is Elyra/sanctuary only, purple is
    corruption (and Elyra's scarf/lining), red is eyes/gems/danger/
-   the small heraldic cross, warm ink-black is the banner/route/
-   church field (D14, gold trim; navy is a violation), at most
-   one ink-black banner with small red cross per prop. Alba's rite is
+   the small heraldic cross, navy is banners/route/church, at most
+   one navy banner with small red cross per prop. Alba's rite is
    pantheon practice at a village shrine (Seraphine-leaning, no
    church office, no signage naming Elyra).
 

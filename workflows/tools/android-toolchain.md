@@ -1,9 +1,9 @@
 # Playbook: Android toolchain — JDK 17 + SDK, Gradle AAB/APK for Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Android toolchain — JDK 17 + SDK, Gradle AAB/APK for Eclipsia. Status (verified 2026-12-28): INSTALLED. JDK 17 (Temurin 17.0.21.1+2) + Android SDK/adb/build-tools 36.1.0 (+34.0.0)/platform android-36 (+android-34); licence-hash files present (offline equivalent); debug APK export PROVEN 2026-12-28, device/release NOT RUN. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Android toolchain — JDK 17 + SDK, Gradle AAB/APK for Eclipsia. Status (verified 2026-12-28): INSTALLED. JDK 17 (Temurin 17.0.21.1+2) + Android SDK/adb/build-tools 34.0.0/platform android-34. SDK licences PENDING — APK export NOT proven. Precedence/tool status: BOUNDARIES.
 
-⚠️ **Android truth (2026-12-28, `~/workspace/tools/ENV.md` update + disk + evidence):** build-tools **36.1.0** and platform **android-36** installed (official archives, SHA1-verified); `android-sdk/licenses/` holds the 6 standard published licence-hash files — the offline equivalent of `sdkmanager --licenses`, **not** first-party sdkmanager acceptance (Java TCP blocked; rerun once Java networking works). **Proven:** headless Blazium **debug APK export PASS** (attempt 5, EXIT=0; aapt2/apksigner/zipalign read-back PASS; repo-relative `studio/evidence/apk-cycle3/`). **NOT RUN:** device install/on-device run, release AAB/signing, Play upload. Publish/send/APK distribution still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp; set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`.
+> ⚠️ **SDK LICENCES PENDING (2026-12-28):** licence acceptance is blocked (Java TCP block); **APK/AAB export is NOT proven** until licences are accepted and an export actually runs. JDK 17, SDK, adb, build-tools 34 and Blazium export templates are installed/verified present — that is not export proof. Publish/send/APK distribution still needs explicit Neonyne go.
 
 ## Version / path / licence
 
@@ -11,11 +11,11 @@
 |---|---|
 | JDK | **Temurin 17.0.21.1+2** at `~/workspace/tools/jdk-17/` (`bin/java -version` verified 2026-12-27). No system Java. Licence: GPL-2.0 + Classpath Exception (OpenJDK). |
 | Android SDK | `~/workspace/tools/android-sdk/` |
-| Platforms | `platforms/android-36` rev 2 (SHA1-verified, required by Blazium targetSdk 36) + `platforms/android-34` (both verified present on disk 2026-12-28) |
-| Build-Tools | `build-tools/36.1.0` (aapt2 2.20-14042983, SHA1-verified) + `build-tools/34.0.0` (both verified present on disk 2026-12-28) |
+| Platforms | `platforms/android-34` (verified present 2026-12-28) |
+| Build-Tools | `build-tools/34.0.0` (verified present 2026-12-28) |
 | Cmdline-tools | **22.0 (15859902)** at `cmdline-tools/latest/` (apkanalyzer, lint, sdkmanager, avdmanager, retrace) per `~/workspace/tools/ENV.md` |
 | Platform-tools | `platform-tools/` adb 37.0.4, fastboot |
-| Licence | Android SDK terms — 6 standard licence-hash files in `android-sdk/licenses/` (offline equivalent; first-party `sdkmanager --licenses` acceptance NOT proven, Java TCP block — rerun once Java networking is allowed) |
+| Licence | Android SDK terms — **licences PENDING** (not accepted; Java TCP block, per ENV.md; accept via sdkmanager once Java networking is allowed) |
 
 Blazium editor settings must point at exactly these: Java SDK Path =
 `~/workspace/tools/jdk-17`, Android SDK Path = `~/workspace/tools/android-sdk`. JDK 17 is the Blazium/Godot-required
@@ -46,7 +46,7 @@ java -version; apkanalyzer --version; lint --version
 - Not to install extra SDK components (NDK/CMake/emulator images) without a
   ticket — disk + licence surface. (No NDK is needed to *export*; Blazium
   templates ship prebuilt native libs. No NDK/CMake dirs are installed
-  locally — build-tools 36.1.0/34.0.0 + platforms android-36/34.)
+  locally — only build-tools 34.0.0 + platforms/android-34.)
 - Never mix Godot/Redot export templates with the Blazium editor, and
   never ship an APK from Blazium 0.9.83–0.9.142 (install-then-close bug;
   fixed in 0.9.149 — see APPS.md).
@@ -64,9 +64,8 @@ java -version; apkanalyzer --version; lint --version
    (commands below) — package, versions, ABIs, alignment, signature.
 5. **Lint** the Gradle project (`android/build`) when the template is
    installed; triage errors, baseline only with a ticket.
-6. **Hand off:** SHA-256 + inspection summary in the digest. Install/
-   logcat/screencap via `scrcpy-adb.md` (adb installed; scrcpy NOT
-   INSTALLED, mirroring NOT RUN). Publish/send = explicit Neonyne approval, always.
+6. **Hand off:** SHA-256 + inspection summary in the digest. Install/mirror
+   via `scrcpy-adb.md`. Publish/send = explicit Neonyne approval, always.
 
 ## Exact agent commands
 
@@ -74,27 +73,24 @@ java -version; apkanalyzer --version; lint --version
 # --- environment (every shell) ---
 export JAVA_HOME=$HOME/workspace/tools/jdk-17
 export ANDROID_HOME=$HOME/workspace/tools/android-sdk
-BT=$ANDROID_HOME/build-tools/36.1.0
+BT=$ANDROID_HOME/build-tools/34.0.0
 ADB=$HOME/workspace/tools/android-sdk/platform-tools/adb   # SDK platform-tools adb (installed)
 
 # --- Blazium headless export (binary path per install record pin) ---
 BLAZIUM=$HOME/workspace/tools/blazium/blazium   # verify exists; do not guess
-# Gradle template install is an approved-ticket step ONLY (not needed
-# for the proven non-Gradle debug export; creates game/android/build):
-# $BLAZIUM --headless --path game --install-android-build-template
+$BLAZIUM --headless --path game --install-android-build-template
 $BLAZIUM --headless --path game \
   --export-debug "Android" .qc/builds/eclipsia-debug.apk
 # Release AAB (approved tickets only; preset must be Gradle + AAB):
 # $BLAZIUM --headless --path game \
 #   --export-release "Android" .qc/builds/eclipsia-release.aab
 
-# --- Gradle direct: NOT PRESENT on disk 2026-12-28 ---
-# No game/android/ template is installed in this checkout, so there is
-# no gradlew to run. Only after an approved --install-android-build-template
-# creates game/android/build/ do these become real (then re-verify paths):
-#   (cd game/android/build && ./gradlew assembleDebug)
-#   (cd game/android/build && ./gradlew bundleRelease)  # signing config required
-#   (cd game/android/build && ./gradlew lint)
+# --- Gradle direct (inside generated android/build, when debugging export) ---
+cd game/android/build
+./gradlew assembleDebug            # APK
+./gradlew bundleRelease            # AAB (signing config must already exist)
+./gradlew lint                     # Android Lint on the generated project
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath | head -50
 
 # --- artifact inspection (APK) ---
 APK=.qc/builds/eclipsia-debug.apk
@@ -111,9 +107,8 @@ $BT/apksigner verify --verbose --print-certs $APK
 $BT/zipalign -c -v 4 $APK                          # zip alignment check
 
 # --- 16 KB page size (mandatory for targetSdk 35+ on Play; Eclipsia has native .so) ---
-# build-tools 36.1.0 is installed, so the check is runnable; it has NOT
-# been run/recorded yet — run and record before any release claim:
-# $BT/zipalign -c -P 16 -v 4 $APK
+# NOT RUN locally: zipalign -c -P 16 needs build-tools >= 35; only 34.0.0 is installed.
+# Do not run it here — 16 KB zip-alignment proof awaits a ticketed newer build-tools install.
 # ELF segment alignment per 64-bit lib (need llvm-objdump from NDK, or):
 python3 - <<'PY'
 import zipfile, struct, sys
@@ -152,8 +147,8 @@ tools) de-obfuscates stack traces with that mapping file.
 
 ## Keystore / Secure Vault gate
 
-- Debug builds: standard debug keystore only
-  (`~/workspace/tools/blazium/keystores/`). Fine for POCO proof, never distributable.
+- Debug builds: standard debug keystore only (APPS.md:
+  `tools/blazium/keystores/`). Fine for POCO proof, never distributable.
 - Release keystore: **creating one, choosing its passwords, or using it
   requires explicit Neonyne approval**; passwords live in Secure Vault,
   never in chat, files, env, gradle.properties, or this repo. Agents
@@ -190,7 +185,7 @@ tools) de-obfuscates stack traces with that mapping file.
 - [ ] PASS/FAIL/NOT RUN — versionName/Code, min/target SDK as intended
 - [ ] PASS/FAIL/NOT RUN — ABIs present (arm64-v8a required; note others)
 - [ ] PASS/FAIL/NOT RUN — apksigner verify passes; cert is debug (debug) / release (release)
-- [ ] PASS/FAIL/NOT RUN — zipalign `-c 4` check (PASS on debug APK 2026-12-28); 16 KB `-c -P 16 4` = NOT RUN yet (runnable with build-tools 36.1.0, not yet recorded)
+- [ ] PASS/FAIL/NOT RUN — zipalign `-c 4` check; 16 KB `-c -P 16 4` = NOT RUN (needs build-tools ≥35; only 34.0.0 installed)
 - [ ] PASS/FAIL/NOT RUN — ELF 16 KB alignment of 64-bit `.so` verified or NOT RUN stated
 - [ ] PASS/FAIL/NOT RUN — lint run / triaged (or NOT RUN with reason)
 - [ ] PASS/FAIL/NOT RUN — no keystore/password material in repo, logs or chat
@@ -198,11 +193,9 @@ tools) de-obfuscates stack traces with that mapping file.
 ## Verdict
 
 **Verdict (2026-12-28, installed):** **KEEP — pinned, with caveats.** Temurin 17 +
-platforms android-36/34 + build-tools **36.1.0**/34.0.0 (no NDK/CMake);
-licence-hash files present (offline equivalent, sdkmanager acceptance not
-proven); **debug APK export PROVEN** (attempt 5 + read-back PASS, evidence
-repo-relative `studio/evidence/apk-cycle3/`); device run, release AAB/signing and 16 KB
-`zipalign -P` proof NOT RUN. Release signing stays behind the Secure Vault gate.
+platforms/android-34 + **build-tools 34.0.0 only** (no 35/36, no NDK/CMake) are installed
+for inspection; **SDK licences PENDING — APK/AAB export is NOT proven**, and 16 KB
+`zipalign -P` proof is NOT RUN (needs build-tools ≥35). Release signing stays behind the Secure Vault gate.
 
 ## Sources
 

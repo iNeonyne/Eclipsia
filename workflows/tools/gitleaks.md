@@ -1,14 +1,14 @@
 # Playbook: gitleaks — secret audit before any Eclipsia push
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: gitleaks — secret audit before any Eclipsia push. Status (verified 2026-12-28): INSTALLED. gitleaks 8.30.1. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gitleaks — secret audit before any Eclipsia push. Status (verified 2026-12-28): INSTALLED. gitleaks 8.30.1. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Value |
 |---|---|
 | gitleaks | **8.30.1** (verified `gitleaks version`), MIT |
-| Binary | `~/workspace/tools/gitleaks/gitleaks` (21 MB; SHA-256 verified at install per install record; `~/workspace/tools/bin/gitleaks` symlinks here — commands below use the bin path) |
+| Binary | `~/workspace/tools/gitleaks/gitleaks` (21 MB; SHA-256 verified at install per install record) |
 | Modes | `git` (history), `dir` (working tree), `stdin` (pipe); `detect`/`protect` are deprecated pre-8.19 names — do not use in new scripts |
 | Exit codes | 0 = no leaks; 1 = leaks **or** error; 126 = unknown flag (set `--exit-code 2` to tell leaks from crashes) |
 
@@ -26,9 +26,8 @@ silent swap.
   or pipe `git diff --cached` to `stdin`).
 - Audit build/artifact folders before anything is shared (APK/AAB folders,
   zips, Docs exports) with `dir`.
-- Redacted reports (`--redact` = 100% when passed; redaction is
-  opt-in, not the default) attached to the milestone record — proof
-  the audit ran, without re-leaking anything.
+- Redacted reports (`--redact`, default 100%) attached to the milestone
+  record — proof the audit ran, without re-leaking anything.
 
 ## When NOT to use
 
@@ -65,18 +64,7 @@ Neonyne. Report redacted: rule id, file, commit — never the secret value.
 2. `gitleaks dir` on the working tree / artifact folder.
 3. Triage findings: real secret → stop/rotate (above). False positive →
    narrow allowlist (`.gitleaks.toml` path+rule, or `.gitleaksignore`
-   fingerprint) with a comment why; re-run to green. Fingerprints are
-   mode- and invocation-specific (verified cycle 32, synthetic tree):
-   `git` = `<commit>:<file>:<rule>:<line>` (stable), but `dir` embeds
-   the scanned path verbatim (`x.txt:…` from repo root with target
-   `.`, `repo/x.txt:…` relative, `/abs/path/x.txt:…` absolute) — an
-   entry generated one way does not match another, and a `dir`
-   fingerprint never covers the `git` finding (or vice versa). So:
-   generate ignore entries only with the canonical gate invocation
-   below (repo root, `REPO=.`), add **both** the `git` and `dir`
-   fingerprints for the same false positive, never commit an
-   absolute-path fingerprint (breaks other checkouts, leaks the local
-   path), and re-run both modes exactly as the gate will.
+   fingerprint) with a comment why; re-run to green.
 4. Save redacted JSON reports with the milestone record.
 5. Proceed to approval gate. Record scan version + result in digest.
 
@@ -127,22 +115,13 @@ if a ticket adds one; never set env config silently in scripts.
   `--exit-code 2` in gates and read the log, not just the code.
 - Reports contain secret values unless `--redact` is set. Redact always;
   treat unredacted reports as secrets themselves (never commit/share).
-- `dir` scans what's on disk incl. build outputs, but skips `.git/`
-  internals (verified 2026-12-28, cycle 31 temp-tree probe) — a clean
-  `dir` scan says nothing about history; the `git` scan is still
-  mandatory. It also does not follow symlinks unless
-  `--follow-symlinks` is passed (same probe: symlinked file unscanned),
-  so artifact folders built from symlinks need that flag or a copy.
-  Large binary trees are slow — scope to repo/artifact, use
+- `dir` scans what's on disk incl. `.git`-adjacent junk and build outputs;
+  large binary trees are slow — scope to repo/artifact, use
   `--max-target-megabytes` deliberately (skipped files are unscanned).
 - Archive scanning is off by default (`--max-archive-depth 0`): a secret
   inside a zip in the tree won't be found. Unzip-then-scan artifacts.
 - Allowlist creep: path-wide allowlists hide real leaks. Prefer
   fingerprint-level `.gitleaksignore` entries with a reason comment.
-  But a fingerprint only matches the mode + target-path form that
-  generated it (see Step workflow 3): a green re-run with a different
-  invocation (absolute path, other cwd) proves nothing about the
-  gate invocation, and vice versa.
 - Baseline amnesty: a baseline records known findings to fail only on new
   ones — it is a triage list, not forgiveness. Real secrets in a baseline
   still need rotation.
@@ -171,16 +150,6 @@ approval ≠ skip scan.
 ## Sources
 
 - Local: `~/workspace/tools/ENV.md`; `gitleaks version`/`git --help` verified 2026-12-27.
-  Cycle 31 (2026-12-28): version 8.30.1, unknown-flag exit 126, leak
-  exit 2 under `--exit-code 2`, redacted JSON report, target
-  `.gitleaksignore` fingerprint, and `dir` `.git/`+symlink skips
-  re-verified on a synthetic temp tree (no real secret; fixture deleted).
-- Cycle 32 (2026-12-28): `dir` fingerprint embeds the scanned path
-  verbatim (relative vs absolute target = different fingerprint;
-  `git` fingerprint is `<commit>:<file>:<rule>:<line>` and stable),
-  error exit 1 under `--exit-code 2` (bad target path), leak exit 2 —
-  re-verified on a synthetic temp tree (no real secret; fixture
-  deleted). Canonical-invocation + dual-fingerprint rule above.
 - gitleaks: https://github.com/gitleaks/gitleaks
 - Cross-link: `workflows/37-version-control-backup.md` (mirror/backup rules),
   `workflows/tools/git-lfs.md` (public LFS exposure).

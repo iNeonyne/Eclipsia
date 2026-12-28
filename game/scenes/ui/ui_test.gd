@@ -13,7 +13,7 @@ func label(txt: String, pos: Vector2, col := Color(0.97, 0.98, 1), sz := 22) -> 
 	add_child(l); return l
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var bg := ColorRect.new(); bg.color = Color(0.15, 0.125, 0.094) # UiKit.INK dark neutral (navy removed); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
+	var bg := ColorRect.new(); bg.color = Color(0.043, 0.07, 0.16); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	theme = load(U + "theme/eclipsia_ui_theme.tres")
 	# HUD top-left: frame + bars (event-driven in production; static here)
 	img("hud/hud_frame.png", Vector2(16, 12), Vector2(430, 108))

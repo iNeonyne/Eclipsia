@@ -1,8 +1,8 @@
 # 14 — Audio & Music: Design and Implementation
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 14 — audio/music/SFX. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 14 — audio/music/SFX. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Principles
 
@@ -49,7 +49,7 @@
 
 | Layer | Palette proposal | Avoid |
 |---|---|---|
-| Elyra / shards | Glass/crystal pings, bowed metal, soft sine sub, airy whoosh; pitched to the current music key where practical | Laser/sci-fi zaps, solid sword "shing" (shards assemble, no hilt — canon `story/gdd-canon.md` §32) |
+| Elyra / shards | Glass/crystal pings, bowed metal, soft sine sub, airy whoosh; pitched to the current music key where practical | Laser/sci-fi zaps, solid sword "shing" (shards assemble, no hilt — canon §32) |
 | Sanctuary | Warm low pad, single crystal chime motif, room tone drops, heartbeat-slow pulse | Generic "heal harp gliss" cliché every time |
 | Briarford | Wood knock, cloth, distant market murmur (non-verbal), birds sparse, hearth crackle indoors, mill/water if placed | Church bells, crowd walla with recognisable words, modern traffic |
 | Corruption | Detuned crystal (same motif, wrong), reversed swells, granular grit, sub pulse irregular | Jump-scare stingers for ordinary corruption |
@@ -175,7 +175,7 @@ proposal), and must survive being heard 500 times.
   3 variants + pitch/volume randomisation; no immediate repeats.
 - Pitch jitter small: ±1–1.5 semitones with variants, up to ±2 for a
   single file. Volume jitter ±1.5–2 dB. Bigger reads as comedy.
-- Per-family cooldown + max simultaneous voices (§5.4): the 6th
+- Per-family cooldown + max simultaneous voices (§6.3): the 6th
   simultaneous hit sound adds noise, not information — steal/skip
   lowest priority.
 - Every loop checked for clicks, phasey chorus and audible loop
@@ -268,7 +268,7 @@ same bus (double-duck pumping).
 
 ### 5.4 Voice budget & priority (proposal)
 
-- Total simultaneous voices cap **≤24** on phone (109 numeric budget, stricter; music layers +
+- Total simultaneous voices cap ≈ **24–32** on phone (music layers +
   ambience included); combat SFX sub-cap ≈ 12; telegraphs ≤3 (canon);
   footsteps 1 (Elyra) + nearest few NPCs/enemies only.
 - Priority order when stealing: telegraph > Elyra hurt > hit-confirm
@@ -313,8 +313,8 @@ Elyra. Spatial rules must serve readability on a phone, not realism.
 6. **Height:** iso screens compress verticality; do not encode
    critical info in "above/below" audio cues. Left/right + distance
    + timbre only.
-7. **No pure-2D fallback:** cast is 2D sprites in the 3D town (PB-D1);
-   positional audio stays `AudioStreamPlayer3D` (UI/dialogue non-positional).
+7. **2D fallback:** if a scene is ever pure 2D, same rules with
+   `AudioStreamPlayer2D`; bus/taxonomy/manifest unchanged.
 
 ## 7. Formats & compression for mobile
 
@@ -322,7 +322,7 @@ Godot/Blazium imports WAV, Ogg Vorbis and MP3. Sourced trade-offs:
 WAV = cheapest CPU, largest; Ogg Vorbis = smallest, more decode CPU;
 MP3 = middle size, less decode CPU than Ogg, but encoder padding
 makes seamless loops unreliable — **no MP3 loops** (standing pipeline
-rule in `../tools/APPS.md`).
+rule in `tools/APPS.md`).
 
 | Content | Format proposal | Settings proposal |
 |---|---|---|
@@ -358,11 +358,11 @@ rule in `../tools/APPS.md`).
 
 ## 8. Tools (free route)
 
-Tool status truth = BOUNDARIES Tool Status (single source; do not restate the installed list here). This file uses: ffmpeg, Python, `~/workspace/tools/bin/rfxgen`, Blazium audio. NOT-installed DAW/editors (BOUNDARIES) are never claimed.
+Installed locally: Blazium 0.9.149, Blender, Git LFS, JDK 17, Android SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow, ffmpeg, ripgrep, Node, and `tools/bin` (gdtoolkit, spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit). NOT installed: Krita, Inkscape, Audacity, LMMS, Material Maker, LibreSprite, laigter, sox, astcenc — never claim otherwise.
 
 - **Installed route:** ffmpeg (encode, loudness measure, trim/convert/level,
   loop repair via crossfade filters), Python (manifest validator, synth
-  scripts), `~/workspace/tools/bin/rfxgen` (deterministic synth SFX → WAV, clean
+  scripts), `tools/bin/rfxgen` (deterministic synth SFX → WAV, clean
   afterwards), Blazium native audio buses/streams (§10–§11).
 - **LMMS, Audacity, sox: NOT INSTALLED locally.** Older wording naming them
   as the pipeline is historical only; do not write commands for them. If a
@@ -549,7 +549,6 @@ over hundreds of hits; how telegraph audio stays readable on phone
 speakers. Name the three references in the ticket.
 
 ## 13. QC listening checklist
-> Gate status 2026-12-28: NOT RUN until run; owner: 14 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Record PASS / FAIL / NOT RUN / BLOCKED per item. Listening items are
 NOT RUN until a human listened; meter items need the measured number.
@@ -604,7 +603,7 @@ NOT RUN until a human listened; meter items need the measured number.
 |---|---|
 | Integrated loudness (play capture) | −18 LUFS ±2, true peak ≤ −1 dBTP |
 | Music loop length | 32–64 s/segment; stingers ≤2 s, ≤8 in Ch1 |
-| Simultaneous voices | ≤24 total (109), combat ≤12, telegraphs ≤3 |
+| Simultaneous voices | 24–32 total, combat ≤12, telegraphs ≤3 |
 | Variants per repeated SFX | ≥4 (or 3 + jitter); pitch ±1–1.5 st, vol ±1.5–2 dB |
 | Audio size in APK (Ch1) | Music ≤25 MB, ambience ≤8 MB, SFX ≤12 MB |
 | Formats | Music/ambience Ogg 64–128 kbps; short SFX WAV mono QOA-import; no MP3 loops |
@@ -646,5 +645,5 @@ NOT RUN until a human listened; meter items need the measured number.
   https://gamedevguide.top/guides/adaptive-game-audio-middleware-guide/
 - Free tools comparison (LMMS/Audacity/Ardour):
   https://www.gappsy.com/compare/ardour-vs-audacity-vs-lmms/
-- Local: `../tools/APPS.md` (ffmpeg/Python/rfxgen pipeline rules; LMMS/Audacity/sox NOT INSTALLED), workflows 07 (combat telegraphs) and 08 (mobile
+- Local: `tools/APPS.md` (ffmpeg/Python/rfxgen pipeline rules; LMMS/Audacity/sox NOT INSTALLED), workflows 07 (combat telegraphs) and 08 (mobile
   performance), master directive + canon (gates, shard identity).

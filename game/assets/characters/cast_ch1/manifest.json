@@ -788,66 +788,6 @@
           1536
         ]
       }
-    },
-    "millow_repairer": {
-      "label": "Millow Repairer",
-      "kind": "cast",
-      "figure_px": 325,
-      "animations": {
-        "idle": {
-          "frames": 4,
-          "speed_fps": 6.0,
-          "frame_durations": [
-            1,
-            1,
-            1,
-            1
-          ]
-        },
-        "talk": {
-          "frames": 6,
-          "speed_fps": 8.0,
-          "frame_durations": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "cycle19": "cast8dir candidate integrated prep (cast-millow-ford-cycle18); look NOT RUN"
-    },
-    "ford_trader": {
-      "label": "Travelling Trader (Ford)",
-      "kind": "cast",
-      "figure_px": 313,
-      "animations": {
-        "idle": {
-          "frames": 4,
-          "speed_fps": 6.0,
-          "frame_durations": [
-            1,
-            1,
-            1,
-            1
-          ]
-        },
-        "talk": {
-          "frames": 6,
-          "speed_fps": 8.0,
-          "frame_durations": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "cycle19": "cast8dir candidate integrated prep (cast-millow-ford-cycle18); look NOT RUN"
     }
   },
   "refit_note": "cycle2: 256x384 all characters (Neonyne ruling); per-char sx fit >=6px clearance, sy retains 55% height; packed shelf atlases, lossless optimize; telegraph timing unchanged",
@@ -1286,30 +1226,5 @@
       "integration": "core locomotion set: idle_<facing>/walk_<facing> from one resource; attack/hurt/death remain front-facing in the cycle2 atlas (flip for left), boss phase2/3 walk remains front-facing in the cycle3 phases atlas"
     },
     "honest_limit": "candidate directional reads, not hand-drawn back/profile views; walk has no true leg stepping (cycle2 warp family); mirrored dirs flip held props (staff/banner/shield); not yet seen in-engine or on device: NOT RUN"
-  },
-  "cycle19": {
-    "cast_integrate_prep": {
-      "npc_cast8dir": [
-        "millow_repairer",
-        "ford_trader"
-      ],
-      "enemy_full_core8dir": [
-        "pool_acolyte",
-        "standard_remnant",
-        "battlefield_brute",
-        "corrupted_remnant_boss"
-      ],
-      "enemy_states_added": [
-        "attack",
-        "hurt",
-        "death"
-      ],
-      "split_pages": "idle/talk (npc), attack/hurt/death (enemy) dirhalf pages in assets/characters/split/",
-      "source": [
-        "studio/evidence/cast-millow-ford-cycle18",
-        "studio/evidence/cast-fix-cycle18"
-      ],
-      "look_device_playtest": "NOT RUN"
-    }
   }
 }

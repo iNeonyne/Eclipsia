@@ -2,7 +2,7 @@
 
 > **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Tool status: see `workflows/BOUNDARIES.md` Tool Status (single source; do not restate installed/not-installed lists here). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne —
+> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne —
 > he directs, decides identity/publish, and playtests; he does not control
 > agents and is never asked to do manual editor/dev steps. The coordinator
 > decides agent count, roles, tickets and parallelism.
@@ -56,7 +56,7 @@ A ticket missing any mandatory field is not Ready and cannot be Done.
 2. **Briefs must name playbook + role.** Find them first via
    `workflows/ROUTER.md` or
    `python3 workflows/find_playbook.py "<task>"`
-   (`--grep "<term>"` searches inside playbooks; 132 routes, `--list` shows
+   (`--grep "<term>"` searches inside playbooks; 120 routes, `--list` shows
    all). Overlap/conflict: `workflows/BOUNDARIES.md` decides the
    owner. Every ticket brief names the
    relevant playbook file(s) in `workflows/` and the owning

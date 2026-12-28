@@ -1,11 +1,11 @@
 # astcenc — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: astcenc. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Blazium import compression (ETC2/ASTC via editor import, topic 41) + KTX-Software `toktx` (installed). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: astcenc. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Blazium import compression (ETC2/ASTC via editor import, topic 41) + KTX-Software `toktx` (installed,…. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 - Historical record only: **astcenc 5.7.1** (Arm ASTC Encoder) was
-  once recorded at a former machine-local `~/workspace/tools/bin/astcenc` — **NOT INSTALLED / not
+  once recorded at `tools/bin/astcenc` — **NOT INSTALLED / not
   present now** (BOUNDARIES Tool Status); no local verification
   stands. **Apache-2.0** upstream. (Historical note: `-help`, not
   `--help`.)
@@ -13,8 +13,8 @@
   all 2D block sizes 4x4–12x12 (8.00–0.89 bpp), quality presets
   `-fastest`…`-exhaustive`, test mode with quality statistics.
 
-## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
-- **QA / budget checks only** (historical demote): predict what ASTC
+## Eclipsia use
+- **QA / budget checks only** (APPS.md demote): predict what ASTC
   block compression does to a pixel texture *before* committing an
   import mode — encode → decode → diff colours/error, per block size.
 - Answer ticket questions with numbers: "256² atlas at ASTC 4x4 =
@@ -22,7 +22,7 @@
   mips); how many palette colours move, by how much?"
 - Compare block sizes (4x4 vs 6x6 vs 8x8) and profiles (sRGB albedo
   vs linear data) on representative textures: palette atlas, tiling
-  ground/wall, large tiling atlas, alpha-cutout foliage.
+  ground/wall, character atlas, alpha-cutout foliage.
 - Sanity reference if engine VRAM import output ever looks wrong:
   independent encode/decode of the same source.
 
@@ -73,19 +73,18 @@ QA at 4x4 proves nothing about shipping 8x8.
 
 ## Exact agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
-```text
-# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
+```bash
 cd <repo-root>  # historical command; tool NOT INSTALLED
-<former-astcenc-binary> -version
-<former-astcenc-binary> -help | head -n 40
+tools/bin/astcenc -version
+tools/bin/astcenc -help | head -n 40
 # QA round-trip, sRGB albedo, 4x4, thorough (offline QA: quality > speed):
-<former-astcenc-binary> -cs tex_atlas_256.png /tmp/tex_4x4.astc 4x4 -thorough
-<former-astcenc-binary> -ds /tmp/tex_4x4.astc /tmp/tex_4x4_decoded.png
+tools/bin/astcenc -cs tex_atlas_256.png /tmp/tex_4x4.astc 4x4 -thorough
+tools/bin/astcenc -ds /tmp/tex_4x4.astc /tmp/tex_4x4_decoded.png
 # Test mode: compress + decompress + quality stats in one step:
-<former-astcenc-binary> -ts tex_atlas_256.png /tmp/tex_6x6_decoded.png 6x6 -thorough
+tools/bin/astcenc -ts tex_atlas_256.png /tmp/tex_6x6_decoded.png 6x6 -thorough
 # Linear data texture (normal/mask): -cl / -tl, never -cs:
-<former-astcenc-binary> -tl tex_normal_256.png /tmp/n_4x4_decoded.png 4x4 -thorough
+tools/bin/astcenc -tl tex_normal_256.png /tmp/n_4x4_decoded.png 4x4 -thorough
 # Error diff (colours, changed px, max channel error):
 python3 - tex_atlas_256.png /tmp/tex_4x4_decoded.png <<'PY'
 from PIL import Image; import sys
@@ -108,7 +107,7 @@ understate achievable quality and must not lock a class decision.
   the cutout boundary; check fringe at gameplay zoom, not just
   global error. Foliage/banner cards are the usual casualty.
 - Palette shift is the pixel-art failure: mean error can look tiny
-  while reserved colours (#14101C heraldry field, crystal white, corruption
+  while reserved colours (white banner, crystal white, corruption
   purple) move. Diff must report worst-case + reserved-colour check.
 - Mips: astcenc QA on base level only; mip levels blend 2^k blocks
   and bleed atlas neighbours. Padding/dilation (playbook 41 §4.3)
@@ -121,7 +120,7 @@ understate achievable quality and must not lock a class decision.
 - `.astc` outputs are QA artefacts: keep in scratch/ticket evidence,
   never commit as game textures, never hand-place in the project.
 
-## QC checklist — NOT RUN (astcenc NOT INSTALLED; every item below is NOT RUN until a role-12 install ticket re-verifies it)
+## QC checklist (PASS / FAIL / NOT RUN)
 | Check | PASS | FAIL | NOT RUN |
 |---|---|---|---|
 | Decision + texture class stated | ticket names class/mode | generic "ASTC smaller" | no decision framed |
@@ -133,12 +132,13 @@ understate achievable quality and must not lock a class decision.
 | Device VRAM/FPS claim | measured on device | regression | **default: NOT RUN** |
 
 ## Verdict
-SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only; no KEEP/DEMOTE verdict stands).
-Production compression is
+~~**DEMOTE — QA/budget only.** Keep for encode/decode error evidence~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+behind per-class import decisions. Production compression is
 Blazium VRAM import (ETC2/ASTC) or lossless, proven in-engine and
 on device; astcenc output never ships.
 
 ## Sources
 - https://developer.arm.com/documentation/102162/0430/About-Arm-ASTC-Encoder
+- https://developer.arm.com/Tools and Software/ASTC Encoder
 - https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_images.html
 - Local: BOUNDARIES Tool Status (NOT INSTALLED); `workflows/41-asset-pipeline-import-validation.md` §7.3. Historical astcenc verification claims are withdrawn.

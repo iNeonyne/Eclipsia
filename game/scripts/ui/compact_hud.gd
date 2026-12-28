@@ -184,7 +184,7 @@ func _label(font_size: int, colour: Color,
 	label.add_theme_color_override("font_color", colour)
 	if outline:
 		label.add_theme_color_override("font_outline_color",
-			Color(UiKit.SCRIM, 0.9))
+			Color(0.02, 0.03, 0.08, 0.9))
 		label.add_theme_constant_override("outline_size", 4)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(label)
@@ -746,7 +746,7 @@ func _draw_hud(canvas: Control) -> void:
 			_tex["panel"], Vector4(28, 28, 28, 28))
 	# Cooldown strip backing (cycle2 contrast fix): the strip sits
 	# below the plate over the world, so PAPER_TEXT alone washed
-	# out on bright ground. Same ink panel texture (D14), same batch
+	# out on bright ground. Same navy panel texture, same batch
 	# (no extra draw); text inset below matches the plate padding.
 	var strip := Rect2(_cooldown_label.position,
 			_cooldown_label.size)

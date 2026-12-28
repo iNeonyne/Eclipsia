@@ -132,16 +132,8 @@ func rest(id: String) -> Dictionary:
 
 
 ## Sanctuary-to-sanctuary only, both discovered, never to self,
-## never from/to a shrine (21 §9 canon wording), never in combat
-## or a boss room (doc06 G5: free, sanctuary-to-sanctuary, never
-## in combat/boss room). ctx: {in_combat: bool, boss_room: bool};
-## absent ctx = legacy pure-ledger callers, no combat known.
-func can_travel(from_id: String, to_id: String,
-		ctx: Dictionary = {}) -> Dictionary:
-	if bool(ctx.get("boss_room", false)):
-		return {"ok": false, "reason": "boss_room"}
-	if bool(ctx.get("in_combat", false)):
-		return {"ok": false, "reason": "in_combat"}
+## never from/to a shrine (21 §9 canon wording).
+func can_travel(from_id: String, to_id: String) -> Dictionary:
 	if not is_sanctuary(from_id):
 		return {"ok": false, "reason": "origin_not_sanctuary"}
 	if not is_sanctuary(to_id):
@@ -158,9 +150,8 @@ func can_travel(from_id: String, to_id: String,
 ## Validated travel: moves the respawn anchor, returns spawn data.
 ## Chunk residency for the destination is the streaming contract's
 ## job (pin the target chunk before calling this in the integrator).
-func travel(from_id: String, to_id: String,
-		ctx: Dictionary = {}) -> Dictionary:
-	var verdict := can_travel(from_id, to_id, ctx)
+func travel(from_id: String, to_id: String) -> Dictionary:
+	var verdict := can_travel(from_id, to_id)
 	if not bool(verdict["ok"]):
 		return verdict
 	_respawn_id = to_id

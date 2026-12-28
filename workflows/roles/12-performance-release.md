@@ -1,30 +1,28 @@
 # 12 — PERFORMANCE / RELEASE Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118, 124. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118. Precedence/tool status: BOUNDARIES.
 
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
-
-HD-2D cast in 3D isometric town (locks/precedence: header + BOUNDARIES).
-Roadmap/acceptance: `../../studio/03-ROADMAP-P0-P1.md`. This file defines a
-**role**; it authorises no publish, push, spend, or signup.
-
-**Release rule that overrides all generic release advice:**
-local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
-milestone mirror only; **explicit Neonyne approval is required for
-release, APK upload/distribution, and any push/PR/merge outside the
-coordinator's standing workflow** (38 §0) — never force-push, no
-2D/3D assets pushed without approval. This role *prepares* releasable builds
-and evidence; Neonyne *decides* release. Preparing ≠ publishing.
-
-**Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
-may measure art cost (texture residency, overdraw, draw calls) and report
-it, but must not block usable art behind an invented art-QC/perf-final
-verdict; optimisation that changes look needs the owning maker +
-Neonyne identity/look verdict where identity is affected.
-**Code rule:** makers never self-QC code/proof — perf claims and build
-claims from this role are verified by TEST/QC (role 11), and vice versa.
+> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+> Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
+> Process authority: `../../studio/OPERATING-CONTRACT.md`
+> (canon §35). Roadmap/acceptance: `studio/03-ROADMAP-P0-P1.md`. This file defines a
+> **role**; it authorises no publish, push, spend, or signup.
+>
+> **Release rule that overrides all generic release advice:**
+> local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
+> milestone mirror only; **explicit Neonyne approval is required for every
+> push, PR, merge, release, APK upload, or distribution** — no standing
+> pre-approval, never force-push. This role *prepares* releasable builds
+> and evidence; Neonyne *decides* release. Preparing ≠ publishing.
+>
+> **Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
+> may measure art cost (texture residency, overdraw, draw calls) and report
+> it, but must not block usable art behind an invented art-QC/perf-final
+> verdict; optimisation that changes look needs the owning maker +
+> Neonyne identity/look verdict where identity is affected.
+> **Code rule:** makers never self-QC code/proof — perf claims and build
+> claims from this role are verified by TEST/QC (role 11), and vice versa.
 
 ---
 
@@ -57,8 +55,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 - Profiling method and records: profile before optimising; name renderer,
   device, build, scene, duration with every number.
 - Renderer/project-settings baseline for Android (with technical lead):
-  locked `gl_compatibility` (PB-D6) — not a per-ticket choice and
-  no Forward+/Mobile fallback tier; settings documented, not cargo-culted.
+  one deliberate choice, documented, not cargo-culted per ticket.
 - Streaming/world-loading performance (core open-world system): residency
   caps, hysteresis, seam hitches, threaded load/free proof — logic-only
   PASS is not seam proof.
@@ -66,9 +63,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
   a defect with evidence, routed to the owning maker.
 - Quality-scaling design input: what degrades, in what order, on weaker
   tiers (lights, particles, resolution scale, effects) without breaking
-  readability, canon telegraphs, or the PB-D11 accessibility baseline
-  (text scale, telegraph shape+colour, reduce flash/shake, touch-zone
-  size — owner role 09; perf scaling never sheds these).
+  readability or canon telegraphs.
 
 ### Release — owns (preparation only)
 - Export pipeline: matching **Blazium** templates (never Godot templates),
@@ -105,7 +100,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 | Frozen tree + QC verdicts | Coordinator / TEST/QC | Exact tree to build; no build from a moving/dirty tree for gate proof |
 | Representative scenes | Level/combat leads | Worst-credible scenes, not empty-room benchmarks |
 | Art/asset manifest | Art makers | Texture set actually shipped vs all-assets on disk (residency honesty) |
-| Toolchain state | `../../game/docs/android-export.md`, `../../game/docs/BLAZIUM-FEATURES.md` | Editor/templates installed, SDK/JDK paths, keystore location (never values in docs/repo) |
+| Toolchain state | `docs/android-export.md`, `docs/BLAZIUM-FEATURES.md` | Editor/templates installed, SDK/JDK paths, keystore location (never values in docs/repo) |
 | Prior perf records | Improvement log / perf notes | Baseline to diff against; stale numbers labelled stale |
 
 ## 4. Outputs
@@ -114,7 +109,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    actually used, scene, duration, frame-time distribution (not just avg
    FPS), draw calls, residency/memory, thermal behaviour, budget verdict
    per item PASS/FAIL/NOT RUN, top bottleneck + next fix.
-2. **Budget measurements** against the BOUNDARIES budget table (pointer only, no second table here): tier × metric × measured × date/tree.
+2. **Budget table** (living): tier × metric × budget × measured × date/tree.
 3. **Prepared build artifact** (local): APK/AAB as appropriate, hash,
    size, version, signing/read-back record, install/launch smoke result.
 4. **Release pack draft:** notes/changelog, known issues, evidence links,
@@ -129,12 +124,12 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 
 ### 5.1 Performance loop (measure → rank → one category → re-measure)
 1. **Name the target:** tier, scene, duration (soak ≥ several minutes for
-   thermal claims), frame target (60 FPS design; 120 only as gated opt-in per 29/52,
-   never the design target — an uncapped 120 that throttles to
-   stutter is worse than a paced 60).
+   thermal claims), frame target (60 Hz sim; render up to 120 where the
+   panel and thermals allow — an uncapped 120 that throttles to stutter
+   is worse than a paced 60).
 2. **Baseline on device, release/profile build** — never editor FPS,
    never debug-build numbers presented as release numbers. Record
-   renderer actually running — **locked renderer (BOUNDARIES PB-D6)**; draw-call counts are renderer-specific, so a draw-call number without the
+   renderer actually running — **`gl_compatibility` LOCKED**; draw-call counts are renderer-specific, so a draw-call number without the
    renderer named is meaningless.
 3. **Split the frame:** CPU process/physics vs GPU render vs present/
    pacing. Resolution-scale A/B (drop to 0.5: if FPS barely moves, the
@@ -143,11 +138,11 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    mismatch, or Android game-mode intervention — not raw cost.
 4. **Rank bottlenecks** by measured ms: draw calls/batching breaks
    (unique materials, texture swaps, CanvasItem variety), overdraw/
-   transparency, shadow-casting lights, particles, shaders/screen-texture
-   passes, ground/kit cost, script `_process` load, physics/
+   transparency, 2D lights/shadows, particles, shaders/screen-texture
+   passes, TileMapLayer/ground cost, script `_process` load, physics/
    navigation, streaming hitches, texture residency/bandwidth.
-   For HD-2D the usual suspects are draw calls, overdraw, shadow pass,
-   sprite-atlas residency and town tris (BOUNDARIES budget table).
+   For a 2D pixel-art game the usual suspects are overdraw, lights,
+   unbatched sprites, and residency — not triangle count.
 5. **Fix one category**, bounded, with look-risk stated. Re-measure same
    scene/device/build type. Report delta; if no delta, say so and revert
    or keep with reason — do not stack speculative optimisations.
@@ -155,14 +150,12 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    unlock, low-battery/thermal states, charger in/out where relevant.
    Average FPS with visible stutter = pacing problem until proven else.
 7. **Hand to TEST/QC** for independent verification of the claim on the
-   frozen tree; record measurements + known issues via
-   DOCS/CONTINUITY (budget numbers change only in BOUNDARIES, by
-   its owner — this role proposes, never edits a second table).
+   frozen tree; update budget table + known issues via DOCS/CONTINUITY.
 
-Frame budgets for reference: 120 FPS = 8.33 ms, 60 = 16.67 ms (BOUNDARIES p95 ≤16.7 ms)
+Frame budgets for reference: 120 FPS = 8.3 ms, 60 = 16.6 ms, 30 = 33.3 ms
 total frame. Budgets are Eclipsia decisions validated on device, not web
-facts; draw-call tiers are single-sourced in BOUNDARIES PB-D15 — generic
-web rules of thumb never replace or restate them.
+facts; generic "≤100 draw calls" rules of thumb are starting hypotheses
+to measure, not gates, until Eclipsia data sets its own.
 
 ### 5.2 Build / export workflow (local preparation)
 1. Confirm frozen tree + TEST/QC rung status; refuse gate builds from a
@@ -210,7 +203,7 @@ authorises an account, upload, or submission.
 - [ ] Texture residency: shipped set vs all-assets, audit vs device PSS distinguished
 - [ ] Memory/PSS, load times, seam hitches measured
 - [ ] Thermal soak (minutes, sustained), battery/heat noted
-- [ ] Touch latency / input buffer behaviour sanity (PB-D8 buffer intact)
+- [ ] Touch latency / input buffer behaviour sanity (200 ms buffer intact)
 - [ ] Budget verdicts PASS/FAIL/NOT RUN per item; breaches ticketed
 - [ ] Independent verification by TEST/QC requested/recorded
 
@@ -237,8 +230,6 @@ authorises an account, upload, or submission.
 | PERF/RELEASE → Coordinator/Neonyne | Release pack + approvals needed | Decision is Neonyne's; silence ≠ go |
 
 ## 8. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-
-> Gate status 2026-12-28: NOT RUN until run (debug APK export proven per BOUNDARIES Tool Status; device/release NOT RUN); owner: role 12; checker: role 11; unblock: named-device evidence.
 
 | Gate | PASS requires | FAIL / NOT RUN examples |
 |---|---|---|
@@ -285,12 +276,11 @@ authorises an account, upload, or submission.
   Q-11 residency budget, Q-12 resource/scene streaming, Q-13 lower-tier
   device, Q-14 corpus/toolchain proof (with TEST/QC). Unity/Godot-era
   proof for these is history; passes are never inherited across engines.
-- **HD-2D costs (PB-D1):** draw calls (incl. 12 separate shard
-  sprites, 70), town visible tris, sprite-atlas residency/overdraw,
-  shadow-casting lights, texture residency, UI CanvasLayer cost.
-  Budgets single-sourced in BOUNDARIES.md / 52 / 41 — do not
-  re-derive here. (Older pure-2D and 3D-cast wording superseded:
-  detailed 2D cast in 3D isometric town governs.)
+- **3D-specific costs (current direction, Neonyne 2026-12-27):** draw
+  calls, visible tris, overdraw/transparency, shadow-casting lights,
+  texture residency, UI CanvasLayer cost. Budgets single-sourced in
+  BOUNDARIES.md / 52 / 41 — do not re-derive here. (Older pure-2D
+  wording in this role was superseded; 3D isometric governs.)
 - **Combat worst case is bounded by canon:** ≤6 enemies, ≤3 telegraphs,
   shard forms assembling — perf scenes should use that bound, not
   unbounded stress that canon forbids, nor empty rooms that flatter.
@@ -298,12 +288,11 @@ authorises an account, upload, or submission.
   caps/hysteresis/coordinator logic exist in candidate form; threaded
   load/free of the resident world + seam/device proof are the owed rung.
 - **Toolchain:** Blazium editor + matching templates installed locally
-  (`~/workspace/tools/blazium/ (machine-local only)` per docs); debug APK export PROVEN 2026-12-28 (BOUNDARIES Tool Status);
-  device proof + release NOT RUN until a ticket records them. Free tools only.
-- **GitHub:** milestone mirror only; explicit approval for release/
-  APK/distribution and pushes outside the coordinator's standing
-  workflow (38 §0), never force-push, gitleaks/redaction check
-  before any approved mirror push.
+  (`~/workspace/tools/blazium/ (machine-local only)` per docs); Android export BUILT and
+  device proof NOT RUN until a ticket records them. Free tools only.
+- **GitHub:** milestone mirror only, explicit approval every push/PR/
+  merge/release/APK, never force-push, gitleaks/redaction check before
+  any approved mirror push.
 
 
 ## Pipeline / Tools ownership (role 12)
@@ -325,7 +314,6 @@ topic 41 owns asset import validation. This section owns RACI/handoffs.
   → 01 capacity/cost of tool changes; → 17 playbook index sync when a
   tool file is created/merged/deleted (integrator deletes/merges in
   index — this role files the request, never silently forks counts).
-- **Size budget:** coverage includes 124 (12 GB ceiling proposal; 68 binding interim per BOUNDARIES) — this role reports measured size against it, never treats the proposal as a shipped-size claim.
 - **Gate:** a tool is "installed" only with a dated verification
   (binary path + `--help`/`--version` actually run); otherwise its file
   says NOT INSTALLED + replacement. NOT RUN is never PASS.
@@ -334,14 +322,12 @@ topic 41 owns asset import validation. This section owns RACI/handoffs.
 ## 11. Sources
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§12–13, 15 + rulings
-2, 5; doc 06 (Q-10–Q-14, Gate 1A); `../../game/docs/android-export.md`;
-`../../game/docs/KNOWN_ISSUES.md` KI-02, KI-13.
+2, 5; doc 06 (Q-10–Q-14, Gate 1A); `docs/android-export.md`;
+`docs/KNOWN_ISSUES.md` KI-02, KI-13.
 
 Web (accessed 2026-12-27; reference only — dated store/API facts must be
 re-checked before any real submission):
-- Godot/Blazium perf: profiler/monitors, batching, frame budgets
-  (3.5-era page below is historical only — re-verify against
-  Blazium 0.9.149 / Godot 4 docs before quoting, 44):
+- Godot/Blazium perf: profiler/monitors, batching, frame budgets:
   https://docs.godotengine.org/en/3.5/tutorials/performance/cpu_optimization.html ·
   https://t1k.the1studio.org/skills/t1k-godot-base-render-perf/ ·
   https://slicker.me/godot/mobile-optimization.html ·

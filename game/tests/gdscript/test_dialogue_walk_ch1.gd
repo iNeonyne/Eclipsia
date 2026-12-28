@@ -154,8 +154,7 @@ func test_full_ch1_chain_flags_quest_and_save_roundtrip() -> void:
 	assert_true(bool(SecondBowlQuest.on_dialogue_finished(
 		s, "sq_second_bowl_ford", false)["ok"]))
 	# Save/load round-trip mid-quest preserves flags/quest/unlocks.
-	var path := "user://eclipsia_dialogue_walk_test_%d.json" \
-			% OS.get_process_id() # parallel-suite isolation
+	var path := "user://eclipsia_dialogue_walk_test.json"
 	assert_true(bool(SaveGame.save_state(s, path)["ok"]))
 	var loaded := SaveGame.load_state(path)
 	assert_true(bool(loaded["ok"]), str(loaded["errors"]))

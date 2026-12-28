@@ -1,18 +1,10 @@
 # 06 — Game Maps & Map Making: Level + Town Design & Production
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 06 — single-map design + production. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 06 — single-map design + production. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-**User decision 2026-12-28 — "design Millow":** Millow design
-work is authorised by the user. This is a design-work go only:
-Millow is not designed yet by this record, and no Millow canon
-(layout, functions, identity, or story detail beyond what canon
-already states, e.g. Millow + herb road in §7.2/§8) is invented
-or decided here. Design output still needs its own evidence;
-gates remain NOT RUN.
-
-> Summary: 1. Purpose; 2. Principles; 3. Step-by-step workflow; 4. Checklists; 5. Metrics summary (sourced vs. locked vs. to-tune); 6. Pitfalls; 7. Eclipsia / Briarford application; 8. Map types — contracts (what kind of map is this?); 9. Topology catalogue (graph shapes); 10. Arena & encounter-space patterns; 11. Map-making production pipeline (brief → shipped); 12. Automated map validation + playtest evidence; 13. Reference verdicts (adopt / adapt / reject); 14. Sources; 15. City/town morphology + level integration (2026-12-28).
+> Summary: 1. Purpose; 2. Principles; 3. Step-by-step workflow; 4. Checklists; 5. Metrics summary (sourced vs. locked vs. to-tune); 6. Pitfalls; 7. Eclipsia / Briarford application; 8. Map types — contracts (what kind of map is this?); 9. Topology catalogue (graph shapes); 10. Arena & encounter-space patterns; 11. Map-making production pipeline (brief → shipped); 12. Automated map validation + playtest evidence; 13. Reference verdicts (adopt / adapt / reject); 14. Sources.
 
 ## 1. Purpose
 
@@ -59,7 +51,7 @@ Scale guidance strength to the cost of a wrong turn (S):
 | Leading lines | Road edges, fences, banner poles, tree rows converging on the plaza/shrine |
 | Framing | Gate/arch/alley mouth framing the shrine terrace or the ford |
 | Landmark pull ("weenie") | One tall, unique silhouette visible over roofs (shrine, bell/banner tower) |
-| Contrast/colour | #14101C banners + small red cross = Briarford civic identity; reserve saturated corruption colours for danger only |
+| Contrast/colour | Charcoal-black banners with gold trim = Briarford civic identity; reserve saturated corruption colours for danger only |
 
 ### 2.3 Landmarks, districts, paths, edges, nodes
 
@@ -289,7 +281,7 @@ For each fight pocket (detail in `07-combat-design.md`):
 - Fix the blockout, not the player. Log decisions ("moved second encounter
   because sightline from terrace spoiled it") attached to the level doc (S).
 
-### Step 8 — Greybox-exit check, then dress (not an art-QC gate; PB-D14)
+### Step 8 — Art gate, then dress
 
 Nothing gets textured/lit/dressed until (S):
 
@@ -363,9 +355,9 @@ the greybox's readability.
 | Show-before-ask lead time | 3–8 s before acting | S |
 | Beat sheet length | 8–15 beats | S |
 | Greybox playtesters before art | 3 external (+ self runs) | S |
-| Time-to-complete tolerance at greybox-exit check | ±30% of target | S |
+| Time-to-complete tolerance at art gate | ±30% of target | S |
 | Comfortable vs. stretch vs. impossible gap (jump games) | 75% / 90% / 115%+ of max | S — adapt to dash gaps (T) |
-| Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m | **L** (PB-D7) |
+| Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m |
 | Max enemies alive / simultaneous telegraphs | 6 / 3 | **L** |
 | Telegraph floor | 0.45 s | **L** (see workflow 07) |
 | Street/alley/door widths, arena diameters, node spacing | from metrics block | T until controller measured |
@@ -380,7 +372,7 @@ the greybox's readability.
   streets, plazas and transitions before placing assets.
 - **Identical landmarks / identical banners.** If every banner, house and tree
   looks different *or* identical at random, orientation dies. One civic
-  identity (#14101C field + small red cross for Briarford), varied within the family.
+  identity (charcoal-black + gold trim for Briarford), varied within the family.
 - **Designer blindness.** You know where everything is; readability failures
   are invisible to the builder (S). Naive testers or it did not happen.
 - **Cutting the troughs.** Removing release beats makes pacing exhausting and
@@ -406,8 +398,8 @@ corruption pressing the east edge — safety and threat readable from one screen
 
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
-| Plaza | Central node, meeting place, quest crossings | Well + banner poles, #14101C banners + small red cross | Market stalls, notice board, NPC crossings, festival state |
-| Shrine terrace | Primary landmark, vista over town (shrine ≠ sanctuary; identity pending LEDGER D4, 95) | Shrine silhouette above roofs, warm light, steps as leading line | Lore, key dialogue only — rest/sanctuary + Dawnbrand resonance are at the battlefield sanctuary (§7.2, 95), never here |
+| Plaza | Central node, meeting place, quest crossings | Well + banner poles, charcoal-black banners, gold trim | Market stalls, notice board, NPC crossings, festival state |
+| Shrine terrace | Primary landmark, story/sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance beat staging |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows (contrast with organic streets), press/barrels | Pickers' routines, side quest, hidden path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion + sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
 | East edge | Threat edge, corruption gradient | Corruption colour/shape language *only* here, dead trees, motes | Warning beats, patrol post, later-state advance |
@@ -444,16 +436,18 @@ superseded):
    sanctuary pool, Ch3 Severance staging, epilogue tending — do not build
    over them in Ch1.
 
-Sanctuary identity: Ch1 respawn anchor = battlefield sanctuary, exactly 1 in Ch1 (95); Briarford/Banner Road shrine status is a proposal pending LEDGER D4 — shrine ≠ sanctuary, do not seed a Briarford sanctuary/pool/register as a node. §7.1's
+Open decision: which Briarford node is the respawn/fast-travel sanctuary
+(battlefield first sanctuary, Briarford sanctuary pool/register, and Banner
+Road Shrine are three different things; shrine ≠ sanctuary, 21 §9.2). §7.1's
 district plan (plaza/shrine terrace/orchard/ford/east edge) is a **proposal
 skeleton (P)**, not canon — ford-as-reason-for-town, market/festival, east
 corruption gradient must be confirmed by writers before hardening.
 
 ### 7.3 Briarford checks
 
-- [ ] From plaza and from the ford branch (not an arrival route, §7.2), shrine visible; from shrine, plaza + orchard + east
+- [ ] From ford arrival, shrine visible; from shrine, plaza + orchard + east
       edge all identifiable (landmark + mental map).
-- [ ] #14101C+red-cross heraldry consistent on banners, gate, warden post;
+- [ ] Charcoal-black/gold-trim heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
 - [ ] Orchard rows do not occlude player/telegraphs (canopy height/fade test).
 - [ ] Ford crossing reads crossable (shallows, stones, ruts) and its gating
@@ -484,10 +478,10 @@ convert, never copy metres from first-person games.
 **Chapter 1 map inventory (canon-grounded):** Awakening Battlefield
 (tutorial field) · first sanctuary · resonance gate/causeway · Remnant boss
 arena · Briarford (town; plaza/shrine/orchard/ford playable) · 3 hero
-interiors (43; count = 3 hero interiors, other houses honest facades) · Millow + herb road ·
+interiors (43 proposal; other houses honest facades) · Millow + herb road ·
 Veywatch Post (church spur) · Banner Road Shrine · graves + corruption-front
 secrets · ruin pockets + Aldenmere approach (vista/gate) · West field/road
-network. No West sanctuary network in Ch1 — exactly 1 sanctuary (battlefield, 95); later-chapter spacing owned by 21. P1 greybox is only a
+network · West sanctuary network (spacing owned by 21). P1 greybox is only a
 street+plaza fragment; P2 slice is street→plaza→shrine approach — do not
 build Ch1-full scope into P1/P2.
 
@@ -556,7 +550,7 @@ readability, 07/18 combat/boss rules, 61 composition).
 - **Shapes:** circle+centre obstacle (boss/duel, anti-circling) · lane/
   chokepoint widened mid-fight (ambush) · ring (crowd spacing) · open with
   4–6 asymmetric cover clusters (S heuristics, tune in greybox).
-- **Form affinity (P; Ch1 = Dual Blades + Dawnbrand S1 only, 49/70 — Sword Ch2, Scythe Ch4, ultimate Ch8):** Dual Blades = close/centre obstacle; Sword =
+- **Form affinity (P):** Dual Blades = close/centre obstacle; Sword =
   lanes/chokepoint; Scythe = ring/crowd. Same box + different enemies =
   failed arena design.
 - **Ingress:** staged, 2–4 directions rotated vs corner-camping; never spawn
@@ -716,47 +710,77 @@ Neonyne verdict — three separate rungs, never conflated.
   chaining, triangle masses at iso scale (hide/reveal, over/around); reject
   BotW scale/climb/glide freedom, small-key fetch chains.
 
-**Open decisions:** shrine/sanctuary identity + IDs (LEDGER D4, 95 — Ch1 sanctuary is the battlefield one); ford/orchard/market
-invention confirmation (writers); camera pitch is LOCKED −35.264° (PB-D7, no A/B);
+**Open decisions:** Briarford sanctuary node identity; ford/orchard/market
+invention confirmation (writers); camera pitch phone A/B (−35.264° working);
 metrics lock (P0-LVL-01: speed locked 4.5 m/s, street/plaza dimensions);
 occlusion/LightmapGI device A/B; dungeon length/session split; secret count
 per map. **Gates MAP-1…MAP-8: NOT RUN.**
-## 14. Sources (link list; URLs preserved)
+## 14. Sources
 
-- Planning of Video Game Cities (80 Level, Konstantinos Dimopoulos interview):: https://80.lv/articles/planning-of-video-game-cities
-- Level Design Principles: The Complete Guide (GameDesign.gg):: https://gamedesign.gg/articles/level-design-principles/?utm_source=share&utm_medium=social&utm_campaign=article-share&utm_content=level-design-principles
-- Greybox First: A Level Blockout Workflow That Saves Months of Rework (GameDesignerX):: https://gamedesignerx.com/blog/greybox-first-a-level-blockout-workflow-that-saves-months-of-rework
-- Level design skill summary — blockout workflow, metrics, gating (Skillopedia):: https://www.skillopedia.ai/skills/level-design-gamedev-skills
-- Alabaster Dawn press kit (Radical Fish Games):: https://www.radicalfishgames.com/presskit/sheet.php?p=alabaster_dawn
-- Alabaster Dawn preview (Gamesurf):: https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor
-- What Makes a Virtual City Feel Lived-In (GamersDen):: https://gamersden.tv/blog/2026/06/02/what-makes-a-virtual-city-feel-lived-in/
-- How to Create a Fantasy Town That Feels Alive (The Quest Ledger):: https://thequestledger.com/articles/how-to-create-a-fantasy-town-that-feels-alive.html
-- Encounter Design (Hayao Design Codex):: https://hayao.dev/docs/codex/system-encounter-design
-- Camera3D class reference (Godot Engine documentation):: https://docs.godotengine.org/en/4.0/classes/class_camera3d.html
-- Godot orthographic follow camera skill summary (Skills Library):: https://sokolinski.com/skille/en/s/godot-orthographic-follow-camera-b8e4b6
-- Godot Isometric Tilemap: TileMapLayer Setup in Godot 4 (2D branch only):: https://www.spritegenai.com/blog/godot-isometric-tilemap/
-- Isometric Tileset Godot 4: Setup, Heights and Y Sort (2D branch only):: https://gridwright.dev/blog/isometric-tileset-godot-4/
-- Dungeon/topology design, mission graphs (GameDesign.gg):: https://gamedesign.gg/articles/dungeon-design/
-- Pacing in level design (GameDesign.gg):: https://gamedesign.gg/articles/pacing-in-level-design/
-- Open world design principles (GameDesign.gg):: https://gamedesign.gg/articles/open-world-design-principles/
-- Lynch/weenies in game worlds (Zach Simms):: https://www.zachsimms.com/writing/worldbuilding/game-worlds/
-- BotW triangle rule lessons (Game Developer):: https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-
-- Hades level design (Kotaku):: https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545
-- Hollow Knight ability-gated world map:: https://teemo.dev/game-design/hollow-knight/systems/ability-gated-world-map/
-- CSG tools, prototyping-only (Godot docs):: https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html
-- Using GridMaps (Godot docs):: https://docs.godotengine.org/en/latest/tutorials/3d/using_gridmaps.html
-- Navigation meshes (Godot docs):: https://docs.godotengine.org/en/4.2/tutorials/navigation/navigation_using_navigationmeshes.html
-- Using MultiMesh (Godot docs):: https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html
-- Occlusion culling (Godot docs):: https://docs.godotengine.org/en/4.3/tutorials/3d/occlusion_culling.html
-- Visibility ranges (Godot docs):: https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html
-- Background loading (Godot docs):: https://docs.godotengine.org/en/4.4/tutorials/io/background_loading.html
-- Import node-type customization / suffixes (Godot docs):: https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_3d_scenes/node_type_customization.html
-- Automated reachability testing, Go-Explore (arXiv):: https://arXiv.org/abs/2209.00570
+- Planning of Video Game Cities (80 Level, Konstantinos Dimopoulos interview):
+  https://80.lv/articles/planning-of-video-game-cities
+- Level Design Principles: The Complete Guide (GameDesign.gg):
+  https://gamedesign.gg/articles/level-design-principles/?utm_source=share&utm_medium=social&utm_campaign=article-share&utm_content=level-design-principles
+- Greybox First: A Level Blockout Workflow That Saves Months of Rework
+  (GameDesignerX):
+  https://gamedesignerx.com/blog/greybox-first-a-level-blockout-workflow-that-saves-months-of-rework
+- Level design skill summary — blockout workflow, metrics, gating (Skillopedia):
+  https://www.skillopedia.ai/skills/level-design-gamedev-skills
+- Alabaster Dawn press kit (Radical Fish Games):
+  https://www.radicalfishgames.com/presskit/sheet.php?p=alabaster_dawn
+- Alabaster Dawn preview (Gamesurf):
+  https://www.gamesurf.it/en/previews/game/alabaster-dawn-a-preview-of-crosscode-s-successor
+- What Makes a Virtual City Feel Lived-In (GamersDen):
+  https://gamersden.tv/blog/2026/06/02/what-makes-a-virtual-city-feel-lived-in/
+- How to Create a Fantasy Town That Feels Alive (The Quest Ledger):
+  https://thequestledger.com/articles/how-to-create-a-fantasy-town-that-feels-alive.html
+- Encounter Design (Hayao Design Codex):
+  https://hayao.dev/docs/codex/system-encounter-design
+- Camera3D class reference (Godot Engine documentation):
+  https://docs.godotengine.org/en/4.0/classes/class_camera3d.html
+- Godot orthographic follow camera skill summary (Skills Library):
+  https://sokolinski.com/skille/en/s/godot-orthographic-follow-camera-b8e4b6
+- Godot Isometric Tilemap: TileMapLayer Setup in Godot 4 (2D branch only):
+  https://www.spritegenai.com/blog/godot-isometric-tilemap/
+- Isometric Tileset Godot 4: Setup, Heights and Y Sort (2D branch only):
+  https://gridwright.dev/blog/isometric-tileset-godot-4/
+- Dungeon/topology design, mission graphs (GameDesign.gg):
+  https://gamedesign.gg/articles/dungeon-design/
+- Pacing in level design (GameDesign.gg):
+  https://gamedesign.gg/articles/pacing-in-level-design/
+- Open world design principles (GameDesign.gg):
+  https://gamedesign.gg/articles/open-world-design-principles/
+- Lynch/weenies in game worlds (Zach Simms):
+  https://www.zachsimms.com/writing/worldbuilding/game-worlds/
+- BotW triangle rule lessons (Game Developer):
+  https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-
+- Hades level design (Kotaku):
+  https://kotaku.com/hades-level-design-is-less-random-than-it-seems-1845254545
+- Hollow Knight ability-gated world map:
+  https://teemo.dev/game-design/hollow-knight/systems/ability-gated-world-map/
+- CSG tools, prototyping-only (Godot docs):
+  https://docs.godotengine.org/en/stable/tutorials/3d/csg_tools.html
+- Using GridMaps (Godot docs):
+  https://docs.godotengine.org/en/latest/tutorials/3d/using_gridmaps.html
+- Navigation meshes (Godot docs):
+  https://docs.godotengine.org/en/4.2/tutorials/navigation/navigation_using_navigationmeshes.html
+- Using MultiMesh (Godot docs):
+  https://docs.godotengine.org/en/stable/tutorials/performance/using_multimesh.html
+- Occlusion culling (Godot docs):
+  https://docs.godotengine.org/en/4.3/tutorials/3d/occlusion_culling.html
+- Visibility ranges (Godot docs):
+  https://docs.godotengine.org/en/4.0/tutorials/3d/visibility_ranges.html
+- Background loading (Godot docs):
+  https://docs.godotengine.org/en/4.4/tutorials/io/background_loading.html
+- Import node-type customization / suffixes (Godot docs):
+  https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_3d_scenes/node_type_customization.html
+- Automated reachability testing, Go-Explore (arXiv):
+  https://arXiv.org/abs/2209.00570
 
 ## 15. City/town morphology + level integration (2026-12-28)
 
 Ownership: 06 town morphology + single-map level integration; 21 macro
-size/spacing (21 §20), 53 terrain production (53 §18), 47 NPC behaviour,
+size/spacing (§20), 53 terrain production (§18), 47 NPC behaviour,
 69 building kit, 43 occlusion. Numbers = Eclipsia proposals, gates NOT RUN.
 
 ### 15.1 Morphology before placement (why placement felt weird)
@@ -805,7 +829,7 @@ inset ≥0.35 m from visual walls/props (clipping is a defect, never
 ### 15.2 Level integration: beats, sightlines, loops, pacing
 - Zone beat sheet: arrive → orient → choose → fight/explore → reward →
   NPC/quest change → exit sightline. New enemy/skill: solo-safe → pair
-  → mixed roles → twist; attack-token pool 1 Ch1 / 2 standard / 3 late simultaneous attackers (07/17; ≤3 RED telegraphs) on
+  → mixed roles → twist; ≤3 melee + 2 ranged simultaneous attackers on
   touch until device proof. Never spike combat + navigation together.
 - Quest legs: accept→first objective ≤60 s, leg ≤3 min, return by
   shortcut/state change not identical backtrack; early concurrency
@@ -830,7 +854,6 @@ inset ≥0.35 m from visual walls/props (clipping is a defect, never
   in retrospect). Test forward AND reverse.
 
 ### 15.3 Gates CT1–CT4 (NOT RUN)
-> Gate status 2026-12-28: NOT RUN until run; owner: 06 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 CT1 morphology plan labels hierarchy/blocks/plots/frontages/yards/growth
 before assets; frontage % + blank-wall measured. CT2 section/occlusion:
 walk every primary/secondary route in-engine, Elyra/doors/NPCs/exits

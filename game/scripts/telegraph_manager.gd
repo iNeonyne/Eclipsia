@@ -327,14 +327,6 @@ func register_enemy(enemy: Node) -> bool:
 	if not _enemy_alive(enemy):
 		return false ## Dead enemies never register (cap is live-only).
 	if enemy in _enemies:
-		# Revive recheck: this enemy died (freeing its slot for a
-		# replacement) and came back while still registered. If
-		# the live count now exceeds the cap, the revived enemy —
-		# not an incumbent — loses registration (and its token).
-		if live_enemy_count() > MAX_LIVE_ENEMIES:
-			_enemies.erase(enemy)
-			release_telegraph(enemy)
-			return false
 		return true
 	if live_enemy_count() >= MAX_LIVE_ENEMIES:
 		return false

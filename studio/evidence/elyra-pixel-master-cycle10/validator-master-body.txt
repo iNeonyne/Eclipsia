@@ -1,4 +1,0 @@
-PASS studio/evidence/elyra-pixel-master-cycle10/elyra_pixel_master_256x384.png
-WARN studio/evidence/elyra-pixel-master-cycle10/elyra_body_256x384.png
-     WARN feet centre x 109 vs 128 (>16px design target)
-VERDICT PASS (2 files, tier=elyra, cell=256x384)

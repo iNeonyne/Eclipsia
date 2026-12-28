@@ -1,8 +1,8 @@
 # 75 — Puzzle Design (shard-form & environmental puzzles)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns interaction/prompts. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: puzzle grammar, teach/test/twist sequencing, hint ladder, puzzle state/reset, shard-form puzzle verbs. 06 owns map layout, 33 owns onboarding, 70 owns shard presentation, 42 owns…. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **75 resolution:** Church/route mechanisms read white/red-cross; purple = corruption to sever/cleanse; danger RED. Shard puzzles use the 12 separate 2D shard sprites.
 
@@ -62,8 +62,8 @@ impossible, test it with exactly one added friction, twist rarely
 - Beat-sheet the chapter's puzzles as one-line beats before geometry
   (06 greybox after, not before). Chapter 1 example [Proposal]:
   teach sever tendril (battlefield) → test sever under light combat →
-  teach pressure plate with Nia (Briarford) → optional sever-ring
-  braziers (secret, 80; Dual Blades — Scythe is Ch4, §10) → twist: cleanse node feeds the gate it blocks.
+  teach pressure plate with Nia (Briarford) → optional scythe-ring
+  braziers (secret, 80) → twist: cleanse node feeds the gate it blocks.
 
 ## 3. Fairness laws
 
@@ -130,7 +130,6 @@ teaches a rule used once ever · unskippable block puzzle in a story
 game · "stand here" with no visible plate language.
 
 ## 8. Gates (all NOT RUN)
-**Gates (2026-12-28): NOT RUN;** owner = 75 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 - PZ1 grammar table exists; every puzzle maps to a verb×noun cell.
 - PZ2 teach room cannot fail; test adds exactly one friction (review).
@@ -157,7 +156,7 @@ All Eclipsia counts/timings above are [Proposal] until PZ gates run.
 1. Battlefield tendril gate (teach sever, no enemies, Nia bark T1).
 2. Sanctuary approach: sever under light combat (test, one friction).
 3. Briarford well-yard pressure plate with Nia (teach stand/weight).
-4. Orchard brazier ring (optional sever secret — Dual Blades, Ch1-available per 70 §15; Scythe is Ch4, never a Ch1 gate; recipe reward 78/80).
+4. Orchard brazier ring (optional scythe secret, recipe reward 78/80).
 5. Millow road cleanse-node twist (node feeds the gate it blocks).
 Each ships with the §6 one-page brief; total main-path solve budget
 ≤9 minutes across Chapter 1, optional excluded.

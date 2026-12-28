@@ -30,7 +30,7 @@ if [ -n "$APK" ]; then
   run BUILT "$B" --headless --path "$PROJECT" --export-debug "Android" "$APK"
   if [ "${R[BUILT]}" = PASS ] && [ -f "$APK" ]; then
     ls -l "$APK"; sha256sum "$APK"
-    AAPT="$(find "$HOME/workspace/tools/android-sdk/build-tools" -maxdepth 2 -name aapt2 2>/dev/null | sort -V | tail -1)"
+    AAPT="$(ls "$HOME"/workspace/android-toolchain/sdk/build-tools/*/aapt2 2>/dev/null | tail -1)"
     [ -n "$AAPT" ] && "$AAPT" dump badging "$APK" 2>/dev/null | head -3 || true
   else R[BUILT]=FAIL; fi
 else R[BUILT]=NOT_RUN; echo "BUILT NOT RUN (no --with-apk)"; fi

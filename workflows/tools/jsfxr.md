@@ -1,19 +1,19 @@
 # jsfxr Playbook — Deterministic SFX Synth (Node)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: jsfxr Playbook — Deterministic SFX Synth (Node). Status (verified 2026-12-28): NOT INSTALLED. Replacement: rfxgen 5.0 (installed, `~/workspace/tools/bin/rfxgen`) for retro SFX presets; ffmpeg for processing. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: jsfxr Playbook — Deterministic SFX Synth (Node). Status (verified 2026-12-28): NOT INSTALLED. Replacement: rfxgen 5.0 (installed, `~/workspace/tools/bin/rfxgen`) for retro SFX presets; ffmpeg for processing. Precedence/tool status: BOUNDARIES.
 
 ## Version / path / licence
 
 | Item | Historical value (NOT INSTALLED now; BOUNDARIES Tool Status) |
 |---|---|
 | Version | Historical: **jsfxr 1.4.1** (npm); sfxr port by Eric Fredricksen, maintained by Chris McCormick — not present locally |
-| Path | Historical only: former machine-local `~/workspace/tools/jsfxr/` — **not present now**, do not cite as current |
+| Path | Historical only: `tools/jsfxr/` — **not present now**, do not cite as current |
 | Licence | **Unlicense** (public domain) — generated sounds are ours, no attribution; log recipe in manifest anyway |
 | API | `sfxr.generate(preset)`, `sfxr.toWave(sound)` → WAV dataURI, `sfxr.toBuffer`, `b58encode/b58decode`, `Params`/`SoundEffect` classes |
 | Presets | `pickupCoin laserShoot explosion powerUp hitHurt jump blipSelect synth tone click random` |
 
-## Eclipsia use — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
+## Eclipsia use
 
 - **Original, licence-clean synth SFX**: crystal shard ticks/pings,
   UI confirm/cancel/focus, dialogue blips, sanctuary chime seeds,
@@ -22,21 +22,21 @@
   (`params.mutate()`) → sibling variants (3–5 per repeated sound,
   playbook 14 §4) rendered to WAV, cleaned, shipped as WAV mono.
 - **Prototypes/placeholders-that-aren't**: audible stand-ins for
-  telegraphs/UI while finals are made (LMMS NOT INSTALLED) — labelled candidate,
+  telegraphs/UI while LMMS/CC0 finals are made — labelled candidate,
   never silently final (makers never self-QC).
 - Pitch recipes to the current music key where practical (crystal =
   pitched, clean, glassy; corruption = same motif detuned — §2).
 
 ## When NOT to use jsfxr
 
-- **Music/ambience beds** — no installed composer (LMMS NOT INSTALLED); jsfxr is one-shot synth only.
+- **Music/ambience beds** — LMMS composes; jsfxr is one-shot synth only.
 - **Realistic foley** (wood/cloth/water/footsteps) — CC0/reworked or
-  a ticketed route (LMMS NOT INSTALLED); raw jsfxr reads 8-bit/retro and breaks dark-fantasy tone if
+  LMMS; raw jsfxr reads 8-bit/retro and breaks dark-fantasy tone if
   shipped unprocessed. `pickupCoin`/`laserShoot` clichés are banned
   as-is (no coin sparkle, no sci-fi zap — playbook 14 §2).
 - **Final hero sounds without layering/cleaning** — shard form/ultimate,
-  boss telegraphs need layering + ffmpeg clean + in-engine mix (LMMS/SoX/Audacity NOT INSTALLED).
-- **Loops** — jsfxr envelopes are one-shot; looping beds are OGG via ffmpeg (LMMS NOT INSTALLED).
+  boss telegraphs need LMMS layers + SoX/Audacity clean + in-engine mix.
+- **Loops** — jsfxr envelopes are one-shot; looping beds are LMMS/OGG.
 - Runtime synthesis in the shipped game — bake WAV at build time;
   Blazium plays files, not a JS synth. No web/sfxr.me dependency in
   pipeline (offline Node only; sfxr.me is a human recipe finder).
@@ -54,9 +54,9 @@
 4. **Render 16-bit** at project rate (48 kHz proposal; jsfxr default
    44100, CLI default `sample_size=8` — override both, 8-bit is harsh
    on phone speakers and wastes the clean-up stage).
-5. **Clean route (mandatory)**: ffmpeg high-pass (SoX NOT INSTALLED), trim silence,
+5. **Clean route (mandatory)**: SoX/ffmpeg high-pass, trim silence,
    micro-fades, peak headroom; optionally layer 2–3 renders (fundamental
-   + octave ping + soft noise) in ffmpeg. Raw jsfxr WAV
+   + octave ping + soft noise) in SoX `-m` mix or LMMS. Raw jsfxr WAV
    never ships directly.
 6. **Ship WAV mono** for short/positional SFX (Blazium QOA import);
    long dissolves/ultimates → OGG via ffmpeg. Manifest row + variants
@@ -64,13 +64,12 @@
 
 ## Exact headless / agent commands — HISTORICAL / NOT RUNNABLE (NOT INSTALLED)
 
-> **HISTORICAL / NOT RUNNABLE:** NOT INSTALLED (BOUNDARIES); do not run — use header replacement.
+> **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 
 Seeded, frozen-recipe render (the deterministic route):
 
-```text
-# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
-cd ~/workspace/tools/jsfxr  # former dir, removed; historical
+```bash
+cd tools/jsfxr
 cat > /tmp/render_sfx.js <<'JS'
 // Seed Math.random (mulberry32) BEFORE requiring/generating
 let s = 1234567 >>> 0;
@@ -100,20 +99,18 @@ sha256sum ui_confirm_raw.wav ui_confirm_raw2.wav   # must match for non-noise
 
 CLI route (b58 definition from sfxr.me, or JSON on stdin):
 
-```text
-# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
-cd ~/workspace/tools/jsfxr  # former dir, removed; historical
+```bash
+cd tools/jsfxr
 node node_modules/jsfxr/sfxr-to-wav <B58_DEFINITION> out.wav
 cat recipe.json | node node_modules/jsfxr/sfxr-to-wav out.wav
 # NOTE: CLI defaults sample_size=8, sample_rate=44100, sound_vol=0.25
 # unless the definition overrides — prefer the script route above.
 ```
 
-Clean route (historical SoX; installed route is ffmpeg) + verify:
+Clean route (SoX) + verify:
 
-```text
-# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
-SOX=<former-sox-binary>  # sox NOT INSTALLED; historical
+```bash
+SOX=tools/bin/sox
 $SOX ui_confirm_raw.wav ui_confirm.wav highpass 120 \
   silence 1 0.01 0.1% reverse silence 1 0.01 0.1% reverse \
   fade 0.002 -0 0.01 norm -6
@@ -138,19 +135,19 @@ ffprobe -v error -show_entries stream=sample_rate,channels \
 - **`sound_vol` is exponential** (`gain = exp(vol)-1`): small changes,
   big level jumps. Final level set in clean/mix stage, not by vol alone.
 - **No stereo/position**: output is mono — correct for positional SFX;
-  stereo UI/music width comes from the engine/mix, not jsfxr (LMMS NOT INSTALLED).
+  stereo UI/music width comes from LMMS/engine, not jsfxr.
 - Recipe JSON field names are jsfxr-internal (`wave_type`, `p_env_*`,
   `p_freq_*`, …); treat JSON as opaque source, edit via preset/mutate
   + re-render proof, don't hand-tune blind.
 - `sfxr.play/toAudio` are browser WebAudio — irrelevant headless;
   agents use `toWave/toBuffer` only.
 
-## QC checklist — NOT RUN (jsfxr NOT INSTALLED; every item below is NOT RUN until a role-12 install ticket re-verifies it)
+## QC checklist (PASS / FAIL / NOT RUN)
 
 - [ ] Recipe JSON/b58 + seed committed beside WAV; re-render hash matches
 - [ ] 16-bit, project rate, mono, duration within family spec
 - [ ] Clean route applied (highpass/trim/fades/headroom); raw not shipped
-- [ ] Peak ≤ −3 dBFS pre-mix, DC ≈ 0, no click at head/tail (ffmpeg `astats`; sox NOT INSTALLED)
+- [ ] Peak ≤ −3 dBFS pre-mix, DC ≈ 0, no click at head/tail (`sox stat`)
 - [ ] Variants sound like siblings (same recipe family, seeded mutations)
 - [ ] No banned cliché (coin/laser) recognisable in final layer
 - [ ] Manifest row: family/bus/variants/polyphony/source=jsfxr+recipe
@@ -159,8 +156,9 @@ ffprobe -v error -show_entries stream=sample_rate,channels \
 
 ## Verdict
 
-SUPERSEDED (former verdict withdrawn): NOT INSTALLED 2026-12-28 (historical verdict only; no KEEP verdict stands).
-Installed SFX route is rfxgen + ffmpeg; raw synth output is
+~~**KEEP — synth SFX seed generator.** Free, offline, recipe-as-source,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+perfect for crystal/UI families and fast variants — **provided** the
+seed/freeze discipline and clean route are followed. Raw output is
 candidate material, never final audio.
 
 ## Sources

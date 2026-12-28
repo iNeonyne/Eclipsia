@@ -1,12 +1,8 @@
 # 28 — Engine Deep Dive: Blazium / Godot for HD-2D Mobile
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
-
-> Summary: 0. Verdict in one page; 1. What Blazium is, and the fork risk; 2. Engine architecture agents must internalise; 3. Rendering: the three renderers and the decision; 4. Movement and physics; 5. Navigation; 6. Animation — 2D sprite cast; 7. Instancing, LOD, culling; 8. Streaming and loading; 9. Language: GDScript vs C# vs GDExtension; 10. Android export pipeline; 11. Mobile budgets, profiling, display, thermal; 12. Agent workflow: headless CLI, Autowork, MCP off; 13. glTF asset contract: Blender → Blazium [Sourced] (see 01–05); 14. Pinning, upgrade, fallback; 15. Pitfalls checklist + proof gates; 16. Sources.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict in one page
 
@@ -22,8 +18,7 @@
    are rejected — no flip ticket. Design inside the Compatibility
    subset from day one (§3): GPUParticles3D runs (transform
    feedback) minus trails/sub-emitters/SDF/`emit_particle()`;
-   Decals run (≤8/surface) but rationed (24); no compute,
-   volumetric fog, SDFGI/VoxelGI/SSR, FXAA/SMAA/TAA.
+   no compute, volumetric fog, SDFGI/VoxelGI/SSR, FXAA/SMAA/TAA.
 
 3. **Godot gives strong primitives, not a turnkey open world.** Scene
    composition, CharacterBody3D, navmesh, sprite animation (AnimatedSprite3D/SpriteFrames), MultiMesh,
@@ -186,7 +181,7 @@ separate optional platform, not required by the engine.
 | Particle trails / SDF collision / sub-emitters | ✗ | ✓ | ✓ |
 | Compute / RenderingDevice / Compositor | ✗ | ✓ (penalty on old devices) | ✓ |
 | Colour/depth | LDR sRGB, 24-bit, no reverse-Z | RGB10A2, 24-bit reverse-Z | RGBA16F, 32-bit reverse-Z |
-| Texture compression | Per BOUNDARIES texture row: lossless cast/hero/UI, ASTC large tiling town (verify in-build, 41 CA1; ETC2-only is superseded) | **ASTC** high-quality | ASTC/BPTC |
+| Texture compression | ETC2 only | **ASTC** high-quality | ASTC/BPTC |
 | Adaptive/Mailbox VSync | ✗ | ✓ | ✓ |
 | Shader warm-up | Manual (show each material ≥1 frame) | Ubershaders + pipeline precompile (4.4+) | ✓ |
 
@@ -229,13 +224,12 @@ the re-light cost later.
 ### 3.3 Recommendation — LOCKED
 
 **gl_compatibility only.** Widest Android reach, lowest base cost,
-simplified glow, BOUNDARIES texture row, manual shader warm-up duty. The
+simplified glow, ETC2 textures, manual shader warm-up duty. The
 Mobile/Forward+ columns in §3.1 are a do-not-design-around list,
 not options. Any proposal to change renderer is a user decision
 with a full re-light + re-proof, not an agent ticket.
 
 ### 3.4 Proof gate (not a renderer decision)
-> Gate status 2026-12-28: NOT RUN until run; owner: 28 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Owner: 28. Build one Briarford-density scene (town + foliage +
 accent lights + shard sprites/particles + fog) in gl_compatibility;
@@ -308,8 +302,9 @@ it. Reported Jolt strengths: stacking stability, reliable
 
 `[Eclipsia]` Default to **Jolt** for a 4.8-line project, lock before tuning
 movement/combat, run a physics regression scene (slopes, stairs, capsule
-pushing, Area3D vs static, shard raycasts, destructibles; no ragdoll/physical-bone cast — cast is 2D sprites). Eclipsia is not a rigid-body game: minimise `RigidBody3D`
-to props/debris moments; gameplay motion stays kinematic for
+pushing, Area3D vs static, shard raycasts, ragdoll/physical bones,
+destructibles). Eclipsia is not a rigid-body game: minimise `RigidBody3D`
+to props/debris/ragdoll moments; gameplay motion stays kinematic for
 determinism and feel — which also de-risks the engine choice. Simple
 primitives (capsule/box/sphere/cylinder) for actors/most props; concave
 trimesh only for static terrain/architecture, never moving bodies.
@@ -396,10 +391,9 @@ motion — do not write tickets for them. Blender animation serves
   animation mirrors it** (state + direction + frame), never a second
   hidden logic layer. Locomotion is code velocity (locked
   4.5 m/s); dash/lunge displacement is code, collision always applies.
-- Dual daggers are separate combat-layer sprites driven by code/shader, never bones (0 idle crystals)
-  and never merged into the body sprite. Black cloth gloves with gold trim
-  intact at full health; damage tears gloves, revealing robotics via
-  overlay/part-swap sprites (31 §6A).
+- 12 shards are separate sprites driven by code/shader, never bones
+  and never merged into the body sprite. Skin hands at full health;
+  damage reveals robotics via overlay/part-swap sprites (31 §6A).
 - 2D portraits are separate assets (67 interface via 31 §6A.5).
 - Distant actors: lower frame-update rate, cull with streaming;
   measure sprite/atlas cost on device `[Verify]`. Owner: 28;
@@ -439,7 +433,8 @@ motion — do not write tickets for them. Blender animation serves
   rendered primitives are typically **2–3× scene vertex count**.
   Transparent objects sort/batch poorly — minimise, prefer alpha-scissor.
 
-`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's Dual daggers — separate combat-layer 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
+`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/crystals/debris/shard
+swarms, **chunked by streamed cell and LOD level**, tight AABBs, visibility
 ranges. Instances have no scripts/collision: add simplified StaticBody3D
 only where gameplay needs it. GridMap only where grid is diegetic
 (dungeon/ruin interiors, modular walls/floors, paving kits) — organic
@@ -448,7 +443,8 @@ rejects; towns/fields = hand-placed scenes + MultiMesh scatter. Iso
 camera = bounded frustum wedge looking down: frustum culling + streaming +
 visibility ranges do most work; occlusion culling pays mainly in dense
 towns/interiors — per-area toggle proven by profiling, never global
-assumption. LOD stack: auto mesh LOD (props/architecture; cast is 2D sprites, no skinned LOD) → visibility-range HLOD clusters (near detailed → far
+assumption. LOD stack: auto mesh LOD (props/architecture; validate
+skinned separately) → visibility-range HLOD clusters (near detailed → far
 merged proxy → culled) → distance fade/cull small props/decals/lights/
 particles, shadow casting off far/small. Iso distance varies less than
 first-person: tune ranges against actual camera height/zoom, prefer hard
@@ -469,7 +465,8 @@ Sub-threads can speed loading but slow the main thread. Resources cached;
 cache mode controls reuse. Ubershader precompilation (4.4+ Forward+/
 Mobile) reduces but does not eliminate first-use hitches.
 
-`[Eclipsia]` Cell manager (autoload or Main-owned): cells **64 m LOCKED (PB-D8)**; load ring = visible + 1 margin, unload
+`[Eclipsia]` Cell manager (autoload or Main-owned): cells **64 m LOCKED** starting
+proposal tuned by view distance; load ring = visible + 1 margin, unload
 ring larger with hysteresis; threaded requests queued by priority/
 distance; instantiate + `add_child` on main thread budgeted per frame
 (max N cells or max ms) because instantiation is not threaded. Persistent
@@ -531,12 +528,10 @@ shadow/light counts.
   cmdline-tools/latest, NDK 29, cmake 3.22.1; Linux: no distro-packaged
   SDK. Editor Settings (per-user) needs Java + Android SDK paths. Godot
   4.8 adds in-editor Android SDK Manager + auto-managed Gradle dir
-  `[Verify in Blazium 0.9.149]`. **Local caveat (2026-12-28): build-tools
-  36.1.0 (+34.0.0) + platforms/android-36 (+android-34) installed**,
-  JDK 17 + SDK/adb present, **headless debug APK export proven**
-  2026-12-28; first-party sdkmanager licence acceptance not proven,
-  device install / release AAB NOT RUN (BOUNDARIES Tool Status
-  caveat). Local package
+  `[Verify in Blazium 0.9.149]`. **Local caveat (2026-12-28): installed locally is
+  only build-tools 34.0.0 + platforms/android-34** (not build-tools 36.1.0 /
+  android-36 above; no NDK/CMake), JDK 17 + SDK/adb present, **SDK licences
+  PENDING — APK export NOT proven** (BOUNDARIES Tool Status). Local package
   `com.eclipsia.game` `[local: game/export_presets.cfg package/unique_name; not in project.godot]`.
 - **Signing:** release keystore via `keytool` (RSA, validity 10000);
   **keystore password = key password** currently required; avoid special
@@ -594,8 +589,8 @@ RGBA = 8 bpp; mipmaps ×1.33. 2048² albedo ≈ 2.5 MB ASTC 6×6 resident vs
 
 `[Eclipsia]` Presets: 3D albedo/normal/ORM VRAM Compressed = **ETC2 in
 gl_compatibility** (ASTC half of the import flag is inert), mipmaps on.
-Per-class texture caps are owned by 41 / BOUNDARIES (pointer only —
-no second cap table here); UI/icons stay lossless/lossy crisp.
+Caps: props 512–1024, tiling environment 1024
+(2048 hero surfaces only), UI lossless/lossy crisp, icons lossless.
 Power-of-two for mipmapped/compressed. Pack ORM into one texture; atlases/
 shared materials across kit. glTF textures: **Extract Textures** on import
 (controllable, shareable) over embedded.
@@ -609,15 +604,19 @@ frame time sustained, not 100% burst (thermals). POCO X6 Pro: Dimensity
 native res 3.31 Mpx, ~397 Mpx/s shading at 120 FPS before overdraw, the
 single biggest cost. Render scale 0.75 → 1.86 Mpx (−44%); 0.66 → ~1.44 Mpx.
 
-Scene/perf budget numbers (draw calls PB-D15, tris, primitives,
-lights, render scale, VRAM) live in **BOUNDARIES.md "Single-source
-provisional numbers"** — pointer only, no second table here; presets
-52 §9.1, device-proof method 08. 120 FPS mode tightens only on device
-proof, never by a second authored column.
+| Worst-case view (town/combat) | 60 FPS mode | 120 FPS mode |
+|---|---|---|
+| Draw calls/frame incl. shadow/UI/VFX | (BOUNDARIES pointer) | (BOUNDARIES pointer) |
+| Visible triangles pre-shadow/prepass | ≤ 500k | ≤ 300k |
+| `RENDER_TOTAL_PRIMITIVES_IN_FRAME` | ≤ 1.2M | ≤ 750k |
+| 2D cast sprites on screen | ≤ 12 | ≤ 8 |
+| Shadow-casting dynamic lights | 1 dir + ≤2 local | 1 dir only |
+| 3D render scale | 0.85–1.0 | 0.66–0.8 |
+| Resident texture VRAM (streamed set) | ≤ 350 MB | same |
 
 Cast has no triangle budget (256×384 sprites; atlas budget in 41).
-3D per-asset triangles: 41 §5.1 is the only per-asset table
-(pointer — no second ranges here). Hit draw-call budget (BOUNDARIES pointer)
+3D per-asset triangles: modular building piece 300–2.5k, prop 100–1.5k,
+vegetation card-based ≤1k. Hit draw-call budget (BOUNDARIES pointer)
 via shared materials/atlases, merged static HLOD per chunk, MultiMesh
 repeats, visibility ranges, few pooled transparent VFX. Count UI too.
 
@@ -663,12 +662,12 @@ supported apps") — verify actual frame times on device, not settings.
 
 ### 11.5 Modes and thermal policy `[Eclipsia]`
 
-Player modes per BOUNDARIES/29/52: **60 design (default) / 90 optional / 120 gated opt-in** (no Battery-30 mode is owned anywhere — do not ship one without a 29/52 decision),
+Player modes **Battery 30 / Balanced 60 (default) / High 90 / Ultra 120**,
 each pairing `max_fps` with render-scale + shadow/MSAA preset. Never ship
 uncapped. Dynamic resolution: rolling frame-time window steps
-`scaling_3d_scale` through the 52 §9.1 preset ladder only (no second ladder here) with hysteresis — cheapest thermal
+`scaling_3d_scale` 1.0/0.85/0.75/0.66 with hysteresis — cheapest thermal
 lever, near-invisible in iso vs frame drops. Acceptance: 30 min continuous
-play on POCO at 60 design and 120 opt-in, logged; pass = no degradation beyond
+play on POCO at Balanced and Ultra, logged; pass = no degradation beyond
 one resolution step, no thermal warnings, device holdable. Burst
 benchmarks lie; Dimensity 8300-class throttles after minutes at full
 GPU+120 Hz+native res. Android Thermal API (`getCurrentThermalStatus`,
@@ -677,7 +676,7 @@ needs Gradle plugin/GDExtension `[Verify]`; until then frame-time dynamic
 resolution covers most benefit. Touch: track by `index` (joystick thumb
 never steals ability thumb), floating-origin joystick + deadzone, ability
 targets ≥ ~56 dp inside safe area clear of punch-hole corner, 200 ms
-buffer applies to touch input (mobile-only, PB-D12), handle touch cancel/backgrounding
+buffer applies to touch as to keys, handle touch cancel/backgrounding
 (stuck joystick), palm basics. If gameplay reads touch events directly,
 consider Emulate Mouse From Touch OFF to prevent double-handling — then
 verify all Controls still respond in Blazium build. Lifecycle: on pause/
@@ -779,7 +778,7 @@ one project, read-only first, time-boxed, security review + go first.
   (fix in Blender); front = Blender −Y; scripted export preset (`.glb`,
   +Y Up, Apply Modifiers, Materials Export, Compression off, Actions mode,
   deformation bones only) versioned, artists don't hand-tweak; shared
-  material library names (case convention undecided — 41 §3.1/§15.2 owns the call; do not mint `MAT_…` and `mat_…` in parallel) enabling external-material
+  material library names (`MAT_Stone_Wall`) enabling external-material
   override = draw-call strategy; no cast rigging/retargeting (2D sprites); simplified
   `-colonly`/`-convcolonly` collision proxies, never trimesh render
   geometry for dynamic objects; import presets per class (prop/kit/vegetation; cast sprites via 41) + post-import script enforcing LODs/shadow meshes/
@@ -862,14 +861,11 @@ explicit decision, not agent drift). Fallback rules:
 15. Audio latency varies by device/route; no rhythm-tight audio cues;
     verify audio focus on calls/notifications.
 16. Unknown CLI args silently ignored (§12.1); exit code alone is not proof.
-17. Package-size budget is owned by 124 (12 GB ceiling proposal; 68
-    binding interim) — no second size number here. Play Asset Delivery
-    is another Gradle/plugin integration; decide early if world size
-    implies it.
+17. Package-size budget: AAB download target ≤ ~600 MB–1 GB for Chapter 1
+    `[Eclipsia]`; Play Asset Delivery if exceeded = another Gradle/plugin
+    integration, decide early if world size implies it.
 
 ### 15.2 Proof gates `[Eclipsia]`
-
-> Gate status 2026-12-28: NOT RUN until run; owner: 28 (this file); unblock: named evidence per gate (independent code QC; device verdict Neonyne).
 
 - **G-Engine:** `--version` matches pin; import PASS; Autowork PASS;
   settings grep clean (analytics/crash/MCP/store off).
@@ -883,8 +879,7 @@ explicit decision, not agent drift). Fallback rules:
   gameplay → background/foreground → save persists; logcat clean;
   editor+template versions in build log.
 - **G-Perf:** benchmark scenes within §11.2 budgets; 30-min thermal soak
-  at 60 design and 120 gated opt-in (§11.5 modes); actual refresh/frame
-  times recorded.
+  Balanced + Ultra; actual refresh/frame times recorded.
 - **G-Asset:** per-asset validation gate §13 before level entry.
 
 ### 15.3 Open verifications — do not assume `[Verify]`
@@ -955,7 +950,7 @@ https://developer.android.com/guide/practices/page-sizes ·
 https://www.mi.com/my/product/poco-x6-pro/specs/ ·
 https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html
 
-Local: `../tools/APPS.md` (Blazium section),
+Local: `tools/APPS.md` (Blazium section),
 `game/project.godot`,
 `game/export_presets.cfg`,
-workflows `01`, `08`, `20`, `24`, `27` (topic 11 cut 2026-12-28).
+workflows `01`, `08`, `11`, `20`, `24`, `27`.

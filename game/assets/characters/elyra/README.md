@@ -3,12 +3,8 @@
 Status: **candidate, pending independent QC + playtest/device proof. Not final.**
 Identity C hood-off locked from the approved reference + 16-dir test sheet
 (`33710e3c`): short white bob, red eyes/gems, thin gold halo, round gold ear
-units, hood-down tattered black cloak, purple scarf/lining ONLY, no blue outfit.
-Identity target updated 2026-12-28 (LEDGER D15): fighting outfit variant C
-direction — combat gown, high-slit layered skirt, thigh boots, light armour,
-less arm armour; black cloth gloves with gold trim kept (replaces skin-hands
-lock); white crystals, never purple. This candidate set predates that lock and
-is not final/integrated as final. White crystal shards are a
+units, hood-down tattered black cloak, purple scarf/lining ONLY, black armour
+dress, mechanical gloves/boots, no blue outfit. White crystal shards are a
 **separate layer, never baked into the body sheets**.
 
 ## Layout

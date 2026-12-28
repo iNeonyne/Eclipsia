@@ -1,7 +1,5 @@
 # Elyra uploaded-improved — worked on, textured, rigged
 
-> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
-
 Source: `workspace/user/files/elyra-improved-v1_1_unw4.glb` (the better uploaded one)
 Reference: `workspace/user/files/1000536271_2_pbko.png` (Elyra MC Eclipsia sheet)
 Goal look = reference sheet. Full health only.

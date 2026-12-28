@@ -1,8 +1,8 @@
 # 83 — Front-End & Game-Flow Screens (title/pause/settings)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: this file owns front-end screens/flow incl. chapter-select screen (94 NG+/replay rules, 16 UI/HUD, 20 save impl). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 83 maker; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns front-end screens/flow incl. chapter-select screen (94 NG+/replay rules, 16 UI/HUD, 20 save impl). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -32,7 +32,7 @@ Game → Chapter end → recap/continue (62) → Title or next chapter
   dialogue, shop, map are in-game layers (16/42/46/82), not
   front-end screens — pause must compose with them safely (§3).
 - Title shows: game logo/icon identity (51), Continue (if save),
-  version/build number small (support, 27 QA — topic 36 cut), no news/ads/store
+  version/build number small (support, 36), no news/ads/store
   banners (marketing/monetization excluded).
 
 ## 2. Save slots & continue
@@ -69,15 +69,13 @@ Game → Chapter end → recap/continue (62) → Title or next chapter
 | Graphics | quality preset (Low/Med/High), FPS cap 60/90/120-gated, render scale | 52/29 |
 | Audio | master/music/SFX/voice-bark volumes, mute on background | 14 |
 | Controls | aim assist strength, lock toggle/hold, joystick size/opacity, haptics on/off+strength | 77/29 |
-| Game/accessibility | marker mode Full/Direction/Off, damage numbers, camera shake (incl. reduced), text speed+size, flash reduction, touch-zone size | roles/09 owner (PB-D11), 16 implements; values 46/55 |
+| Game/accessibility | marker mode Full/Direction/Off, damage numbers, camera shake (incl. reduced), text speed+size, flash reduction | 46/16/55 |
 
 Rules: every setting applies immediately or says why not; defaults
 are the designed experience; no setting required to finish Ch1;
 settings persist separate from save slots (20); reset-to-defaults
-per group. Accessibility is IN SCOPE baseline (PB-D11; owner
-roles/09, implementation 16, this file only hosts the settings
-screen): text size, reduced shake/flash, telegraph shape+colour
-(never colour alone, 07), touch-zone/joystick size+opacity,
+per group. Accessibility is IN SCOPE: text size, reduced shake/flash,
+telegraph shape+motion (never colour alone, 07), joystick size/opacity,
 haptics off — all in Settings from Ch1. Localization/marketing stay
 excluded unless reopened.
 
@@ -86,7 +84,7 @@ excluded unless reopened.
 Credits screen: studio roles (agents named as studio), tool/engine
 licences (Blazium MIT, Blender, addons), asset provenance summary
 (41 manifest), font licences. Reachable from title and pause.
-Version + build + save-format version shown for bug reports (27 QA; topic 36 cut);
+Version + build + save-format version shown for bug reports (36);
 copy-to-clipboard diagnostics button [Proposal] — no account, no
 telemetry consent dark patterns (38/23).
 
@@ -115,7 +113,6 @@ back button quitting the app from settings · credits buried/missing
 licences · title art the game doesn't resemble.
 
 ## 9. Gates (all NOT RUN)
-Owner: 83 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FE1 cold boot → Continue → gameplay ≤10 s on device class (29), timed capture.
 - FE2 flow state machine tests: every screen/back path, pause stack.
@@ -144,53 +141,3 @@ flow machine already has the states reserved.
 - [ ] Settings immediate/persist/reset; defaults are the design
 - [ ] Credits/licences/version/diagnostics complete and reachable
 - [ ] Boot-to-play timed on device; gates FE1–FE6 stated
-
-## 12. Worked example, failure modes, evidence [Proposal]
-
-### Worked example [Proposal] — returning player, interrupted
-- Cold boot shows honest loading stages, then title with
-  Continue highlighted and labelled as the most recent save
-  (§2/§6); one tap path reaches gameplay, timed against FE1.
-- In game, pause stacks above the map layer; back returns to
-  the map, not to title, and timers/status/buffs stay frozen
-  while paused (§3). Resume flushes buffered taps per the
-  §3 input grace.
-- A call backgrounds the app mid-dialogue: autosave attempt
-  plus freeze, then resume exactly or title with Continue —
-  never a half-loaded scene (§3, FE4).
-- Settings changed in pause (e.g. reduced shake, text size)
-  apply immediately, persist apart from save slots, and
-  reset per group (§4, FE5).
-- Chapter select does not appear in this Ch1 example: the
-  screen is owned here but arrives post-Ch1 (§1/§10), with
-  NG+/replay rules DEFERRED to 94.
-
-### Failure modes [Proposal]
-- Back button quits from settings, or pause dumps the player
-  to title. Catch: FE2 every-screen/back-path and pause-stack
-  tests against the §1 state machine.
-- Overwrite/delete on an unnamed or same-target tap, or New
-  Game silently replacing a save. Catch: FE3 two-step named
-  confirm flows (§2).
-- Corrupt/old-version slot crashes or silently wipes instead
-  of showing its honest state + recovery path. Catch: FE3
-  against 20 goldens (recovery policy 104).
-- Pause that does not pause: timers, status durations, meal
-  buff or enemy AI advancing under the pause layer. Catch:
-  §3 freeze audit in FE2/FE4.
-- Interruption loses progress beyond the autosave point, or
-  a setting needs a silent restart. Catch: FE4 interruption
-  matrix and FE5 apply/persist/reset audit.
-- Credits/licences incomplete against the 41 manifest, or
-  title art promising a look the game does not keep (§7).
-  Catch: FE6 manifest check; art look verdict = Neonyne.
-
-### Evidence pack (NOT RUN)
-NOT RUN as of 2026-12-28. To unblock FE1–FE6, attach: timed
-boot-to-play capture on the 29 device class, flow/back-path
-and pause-stack test output, slot-flow results vs 20
-goldens, interruption-matrix record, settings
-apply/persist/reset audit, and credits/licences check vs the
-41 manifest. Chapter-select and chapter-end recap legs are
-DEFERRED to the post-Ch1 scope in §10. No asset is approved
-or included by this section; PB-D1–PB-D15 locks apply.

@@ -1,265 +1,40 @@
 #!/usr/bin/env python3
 """Eclipsia HD-2D sprite validator (workflows/121 §9, 120 §9).
 
-PIL-only (NumPy not required; not a BOUNDARIES-listed dependency).
-Checks cell size (256x384 runtime cell; --master = D23 authored
-512x768 master in the 256x384 cell, loose PNGs only, geometry
-thresholds x2; 512x768 without --master still FAILs), alpha,
-feet origin, identity colours, direction
-completeness from filename tokens (skip with --no-directions for
-single-file/partial-set checks), and shard count. Subset states
-(121 §3 exception): interact/talk = {s,se,sw} front arc OR the
-full direction set (cycle20 contract fix: named-cast runtime
-NpcSpriteLayer.anim_for prefers talk_<dir> for all 8 sectors,
-detailed NPCs use the plain-talk front arc; a partial talk set
-that is neither is still missing dirs),
-work/routine = authored subset; every other state needs the full
-direction set. Death/down are NOT a subset (cycle19 contract
-fix): runtime plays death_<dir> for all 8 sectors (enemy
-EnemySpriteLayer.has_state/anim_for, Elyra controller DIRS8
-action rows), so a death set must carry the full direction set;
-s-only death is missing 7 dirs, not an exception. Feet centre = alpha-weighted centroid x of the
-bottom band (bottom 32px of bbox, scaled by cell height);
-WARN >16px from cell centre (121 §1 design target), FAIL >40px.
-Padding (left/right/top): WARN 2-3px, FAIL <2px (design >=4px).
+PIL-only. Checks cell size, alpha, feet origin, identity colours
+(navy FAIL everywhere; saturated blue mass FAIL for Elyra),
+direction completeness from filename tokens (skip with
+--no-directions for single-file/partial-set checks), and shard count.
+Feet centre = alpha-weighted centroid x of the bottom band
+(bottom 32px of bbox, scaled by cell height); WARN >24px from
+cell centre, FAIL >40px (121 §1 design target ±16px).
 
-Colour law (LEDGER D21, 2026-12-28): the no-blue rule is REMOVED
--- blue is allowed on every tier, including navy; residual navy
-is not FAIL and no navy purge is owed. This supersedes the
-former BOUNDARIES PB-D4 navy/blue violation (workflows/ sync
-owed to the Playbook loop; not edited here). D14 heraldry
-(warm ink-black/red/gold as applied) stands, not reverted.
-Blue is allowed generally (D21), but the cycle-15 Elyra lock
-places the blue core on the SPINE (back only, D22): no chest
-core, front/side show no blue core. --elyra-final gates that
-placement; the general tier does not. Look = Neonyne verdict.
-Navy/blue are still counted and reported as metrics only
-(inventory, e.g. spine-core size), never FAIL/WARN outside
---elyra-final placement checks. Scan counts
-pixels with alpha > 16 (semi-transparent fringe counts;
-alpha 1-16 is stray-alpha noise; alpha=0 RGB is dilation
-carrier and is not counted as mass).
-  navy:  B >= 50 and B > R + 25 and B > G + 15 and R < 100
-         and G < 120 and R <= G + 10
-  blue:  B > 100 and B > R + 40 and B > G + 25 and R <= G + 10
-  (R <= G + 10 keeps violet/purple, where R > G, out of navy/blue.)
-Elyra identity note (2026-12-28, LEDGER D15): fighting outfit
-variant C direction (combat gown, high-slit layered skirt, thigh
-boots, light armour, less arm armour); black cloth gloves with
-gold trim KEPT (replaces skin-hands lock); crystals white, never
-purple. This validator checks colours/cell/shards only.
-Crystal companion DITCHED/PAUSED (LEDGER D24, Neonyne
-2026-12-28, cycle 14): no floating crystals in Elyra idle design
--- idle crystal expectation is 0 (EXPECTED_IDLE_CRYSTALS).
-The 6 faceted white variant-B proposal is ditched/paused, not a
-lock. Existing candidates with floating idle crystals (incl.
-the 12-crystal sets) are NON-CONFORMING for idle, rebuild owed.
-Weapon-form implications (Dual/Sword/Scythe shard assembly)
-are an OPEN user decision: this validator does not redesign
-combat and non-idle shard counts are unchanged pending it.
-Android cues (D16 as amended by D22 + cycle-15 lock):
-full-health subtle seams, ring irises, short BLUE SPINE core
-on the upper back (no chest core); hurt = left chassis damage
-reveal; ceramic doll NOT chosen; dress gold minimal; NO ear
-units; purple scarf AND purple lining; shared 128-colour
-palette; 512x768 master / 256x384 cell; no idle crystals.
---elyra-final (requires --palette with exactly 128 colours)
-gates the machine-checkable subset; gloves/outfit/ear-in-
-pixels/segment shape/look remain Neonyne's verdict.
-Halo arc (LEDGER D17): FULL halo at start, cracks as Elyra
-becomes more human, breaks completely at the end (H0-H4);
-story-permanent, never heal/rest-repaired, distinct from
-the D16 HP chassis reveal; separate layer like shards.
-Armoured legs/thigh boots KEPT, soft cloth-leg NOT chosen
-(LEDGER D18). This validator does NOT verify halo stage/
-crack pattern or legs; that is Neonyne's look verdict.
-(Future check, proposal: _h0-_h4 filename token +
-per-stage completeness; gold-presence must stay WARN-only
-since H4 legitimately has no halo.)
-Identity-presence colours (opaque pixels, alpha > 128):
+Colour thresholds (opaque pixels, alpha > 128):
+  navy:  B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120
+  blue:  B > 100 and B > R + 40 and B > G + 25
   white: R,G,B all > 200 ; purple: R > 50, B > R + 10, B > G + 30, R > G
   red:   R > 120 and R > G + 50 and R > B + 50
+Navy/blue FAIL when count > max(50, 0.1% of opaque) (blue: Elyra only).
 
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error.
-Validator is code: independent code QC owed (maker never
-self-QCs); it never overrides Neonyne's look verdict.
 """
 import argparse, hashlib, json, os, re, sys
 from collections import defaultdict
 
 try:
-    from PIL import Image, ImageDraw
+    from PIL import Image
 except ImportError:
     print("FAIL: Pillow not installed", file=sys.stderr); sys.exit(2)
 
 TIER_SIZE = {"elyra": (256, 384), "npc": (256, 384), "enemy": (256, 384),
              "small": (192, 288), "boss": (384, 512), "shard": (64, 96)}
-# D23 master: 512x768 authored in a 256x384 runtime cell.
-MASTER_SIZE = {t: (2 * w, 2 * h) for t, (w, h) in TIER_SIZE.items()
-               if (w, h) == (256, 384)}
-# D24: crystal companion ditched/paused; 0 floating idle crystals.
-EXPECTED_IDLE_CRYSTALS = 0
 DIRS8 = ["s", "se", "e", "ne", "n", "nw", "w", "sw"]
 DIRS16 = ["s", "sse", "se", "ese", "e", "ene", "ne", "nne",
           "n", "nnw", "nw", "wnw", "w", "wsw", "sw", "ssw"]
 DIR_RE = re.compile(r"_(sse|ese|ene|nne|nnw|wnw|wsw|ssw|se|ne|nw|sw|s|e|n|w)(?:_|$|\.)")
 
-# --- Cycle-15 Elyra production lock (2026-12-28) -------------------
-# 512x768 authored master in the 256x384 runtime cell (D23), ONE
-# shared 128-colour palette across views/states, NO floating
-# crystals in idle (D24), blue SPINE core on the back only (D22;
-# no chest core, front/side show no blue core), purple scarf AND
-# purple lining (resolves the D22 scarf ambiguity), NO ear units
-# (D22). --elyra-final gates the machine-checkable parts: master
-# size, palette membership/count, purple presence, direction-
-# aware blue-core placement, detached idle components (floating
-# crystals; halo layers exempt), ear-token layer files. It does
-# NOT verify ear absence in pixels, scarf vs lining placement,
-# spine-core segment count/shape, or look -- Neonyne verdict.
-ELYRA_RUNTIME_CELL = (256, 384)
-ELYRA_MASTER_SIZE = (512, 768)
-ELYRA_PALETTE_COLOURS = 128
-BACK_DIRS = {"n", "ne", "nw", "nne", "nnw"}
-FRONT_SIDE_DIRS = {"s", "se", "sw", "e", "w",
-                   "sse", "ssw", "ese", "wsw", "ene", "wnw"}
 
-
-def load_palette(path):
-    """Load an RGB palette: JSON list/dict, .gpl, .hex/.txt, PNG swatch.
-
-    Entries may be "#rrggbb" or [r, g, b]. Raises ValueError/OSError
-    on unreadable or malformed input (CLI maps that to exit 2).
-    Transparent is not a palette colour and is never counted.
-    """
-    colours = set()
-    if path.lower().endswith(".png"):
-        with Image.open(path) as im:
-            for px in set(im.convert("RGBA").getdata()):
-                if px[3] > 128:
-                    colours.add(px[:3])
-    elif path.lower().endswith(".json"):
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-        if isinstance(data, dict):
-            data = next((data[k] for k in ("colours", "colors", "palette")
-                         if k in data), None)
-        if not isinstance(data, list):
-            raise ValueError(f"{path}: palette JSON is not a colour list")
-        for entry in data:
-            if isinstance(entry, str):
-                entry = entry.lstrip("#")
-                colours.add(tuple(int(entry[i:i + 2], 16)
-                                  for i in (0, 2, 4)))
-            else:
-                colours.add(tuple(int(v) for v in entry[:3]))
-    else:  # .gpl / .hex / .txt: "#rrggbb" or "r g b" lines
-        with open(path, encoding="utf-8", errors="ignore") as fh:
-            for line in fh:
-                line = line.strip()
-                m = re.fullmatch(r"#?([0-9a-fA-F]{6})", line)
-                if m:
-                    hx = m.group(1)
-                    colours.add(tuple(int(hx[i:i + 2], 16)
-                                      for i in (0, 2, 4)))
-                    continue
-                m = re.match(r"(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\b", line)
-                if m:
-                    colours.add(tuple(int(v) for v in m.groups()))
-    if not colours or any(len(c) != 3 or not all(0 <= v <= 255 for v in c)
-                          for c in colours):
-        raise ValueError(f"{path}: no valid RGB palette colours found")
-    return colours
-
-
-def has_ear_token(name):
-    """True for ear/ear-disc/ear-fin/ear-unit layer filenames.
-
-    Token-based so 'heart'/'learn' do not match. No-ear (D22) is
-    only machine-checkable at layer/manifest level, not in pixels.
-    """
-    tokens = [t for t in re.split(r"[^a-z0-9]+",
-                                  os.path.basename(name).lower()) if t]
-    if any(t in ("ear", "eardisc", "earfin", "earunit") for t in tokens):
-        return True
-    return any(a == "ear" and b in ("disc", "fin", "unit")
-               for a, b in zip(tokens, tokens[1:]))
-
-
-def direction_of(name):
-    """Direction token from a filename, else front/back/side word."""
-    base = os.path.basename(name).lower()
-    m = DIR_RE.search(base)
-    if m:
-        return m.group(1)
-    tokens = re.split(r"[^a-z0-9]+", base)
-    for word, d in (("back", "n"), ("front", "s"), ("side", "e")):
-        if word in tokens:
-            return d
-    return None
-
-
-def detached_stats(alpha, w, h):
-    """4-connected alpha>128 components: (count, largest_detached_px).
-
-    The largest component is the body; anything else is detached
-    (floating crystal / halo / weapon). Halo layers are exempted
-    by the caller, never silently here.
-    """
-    # PIL floodfill (C, 4-connected) per component; seed search
-    # and counting are C scans, so masters stay fast.
-    mask = Image.frombytes("L", (w, h), bytes(alpha)).point(
-        lambda v: 255 if v > 128 else 0)
-    sizes = []
-    while True:
-        idx = mask.tobytes().find(b"\xff")
-        if idx < 0:
-            break
-        before = mask.histogram()[255]
-        ImageDraw.floodfill(mask, (idx % w, idx // w), 128)
-        sizes.append(before - mask.histogram()[255])
-    if not sizes:
-        return 0, 0
-    sizes.sort(reverse=True)
-    return len(sizes), (sizes[1] if len(sizes) > 1 else 0)
-
-
-def elyra_final_fails(name, direction, state, bbox, w, h, scale,
-                      n_opaque, purple, blue, blue_upper_central,
-                      detached_max):
-    """Cycle-15 lock checks that pixels/filenames can honestly gate."""
-    fails = []
-    if (w, h) != ELYRA_MASTER_SIZE:
-        fails.append(f"elyra-final master {w}x{h} != 512x768 "
-                     f"(256x384 runtime cell)")
-    purple_min = max(20, round(0.001 * n_opaque))
-    if purple < purple_min:
-        fails.append(f"purple scarf/lining nearly absent "
-                     f"({purple}px < {purple_min}px, cycle-15 lock)")
-    if direction in BACK_DIRS:
-        spine_min = max(20, round(0.0005 * n_opaque))
-        if blue_upper_central < spine_min:
-            fails.append(f"blue spine core missing on back view "
-                         f"(upper-central blue {blue_upper_central}px "
-                         f"< {spine_min}px, D22/cycle-15)")
-    elif direction in FRONT_SIDE_DIRS:
-        blue_max = max(50, round(0.001 * n_opaque))
-        if blue > blue_max:
-            fails.append(f"blue core visible on front/side view "
-                         f"({blue}px > {blue_max}px; spine core is "
-                         f"back-only, no chest core, D22/cycle-15)")
-    base = os.path.basename(name).lower()
-    if ("idle" in base or state == "idle") and "halo" not in base:
-        limit = 50 * scale * scale
-        if detached_max >= limit:
-            fails.append(f"detached component {detached_max}px in idle "
-                         f"(>= {limit:.0f}px; floating crystals are "
-                         f"ditched in idle, D24/cycle-15)")
-    return fails
-
-
-
-def check_file(path, tier, size, master=False, palette=None,
-               max_colours=0, elyra_final=False):
+def check_file(path, tier, size):
     r = {"file": path, "status": "PASS", "fails": [], "warns": [], "metrics": {}}
     try:
         im = Image.open(path)
@@ -267,16 +42,8 @@ def check_file(path, tier, size, master=False, palette=None,
         r["fails"].append(f"unreadable: {e}"); r["status"] = "FAIL"; return r
     if im.format != "PNG":
         r["fails"].append(f"not PNG ({im.format})")
-    scale = 2.0 if master else 1.0
-    r["metrics"].update(master=bool(master),
-                        runtime_cell=list(TIER_SIZE.get(tier, size)))
     if im.size != size:
-        kind = "master" if master else "cell"
-        r["fails"].append(
-            f"{kind} {im.size[0]}x{im.size[1]} != {size[0]}x{size[1]}"
-            + (" (512x768 master in 256x384 cell, D23; use --master)"
-               if not master and im.size == (512, 768)
-               and TIER_SIZE.get(tier) == (256, 384) else ""))
+        r["fails"].append(f"cell {im.size[0]}x{im.size[1]} != {size[0]}x{size[1]}")
     if im.mode not in ("RGBA", "LA", "PA"):
         r["fails"].append(f"no alpha channel (mode {im.mode})")
         r["status"] = "FAIL"; return r
@@ -299,32 +66,18 @@ def check_file(path, tier, size, master=False, palette=None,
     if bbox is None:
         r["fails"].append("fully transparent"); r["status"] = "FAIL"; return r
     r["metrics"]["bbox"] = bbox
-    pad = 2 * scale
-    if bbox[0] < pad or bbox[1] < pad or bbox[2] > w - pad or bbox[3] > h - pad:
-        r["fails"].append(f"edge contact / padding <{pad:.0f}px bbox={bbox}")
-    elif min(bbox[0], bbox[1], w - bbox[2]) < 4 * scale:
-        r["warns"].append(
-            f"padding {pad:.0f}-{4 * scale - 1:.0f}px "
-            f"(design >={4 * scale:.0f}px, 121 §1) bbox={bbox}")
-    r["metrics"]["body_h"] = bbox[3] - bbox[1]
-    if tier == "elyra" and not re.search(r"(death|down)", os.path.basename(path), re.I):
-        lo, hi = 300 * scale, 364 * scale
-        if not lo <= bbox[3] - bbox[1] <= hi:
-            r["warns"].append(
-                f"Elyra body height {bbox[3]-bbox[1]}px outside "
-                f"{lo:.0f}-{hi:.0f} (121 §1)")
+    if bbox[0] < 2 or bbox[1] < 2 or bbox[2] > w - 2 or bbox[3] > h - 2:
+        r["fails"].append(f"edge contact / padding <2px bbox={bbox}")
     for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
         if im.getpixel((cx, cy))[3] > 0:
             r["fails"].append("non-transparent corner"); break
     # feet origin: pivot (w/2, h - 16*h/384)
     pivot_y = h - 16 * h / 384
     if tier != "shard":
-        if abs(bbox[3] - pivot_y) > 12 * scale:
+        if abs(bbox[3] - pivot_y) > 12:
             r["fails"].append(f"bbox bottom {bbox[3]} far from feet line {pivot_y:.0f}")
-        elif abs(bbox[3] - pivot_y) > 4 * scale:
-            r["warns"].append(
-                f"bbox bottom {bbox[3]} vs feet line {pivot_y:.0f} "
-                f"(>{4 * scale:.0f}px)")
+        elif abs(bbox[3] - pivot_y) > 4:
+            r["warns"].append(f"bbox bottom {bbox[3]} vs feet line {pivot_y:.0f} (>4px)")
         # alpha-weighted centroid of the feet band (bottom of bbox),
         # so cloak/weapon overhang above the feet cannot skew centre
         band = max(4, round(32 * h / 384))
@@ -338,95 +91,31 @@ def check_file(path, tier, size, master=False, palette=None,
                     num += a * (x + 0.5); den += a
         feet_cx = num / den if den else (bbox[0] + bbox[2]) / 2
         r["metrics"]["feet_cx"] = round(feet_cx, 1)
-        if abs(feet_cx - w / 2) > 40 * scale:
-            r["fails"].append(
-                f"feet centre x {feet_cx:.0f} vs {w/2:.0f} "
-                f"(>{40 * scale:.0f}px)")
-        elif abs(feet_cx - w / 2) > 16 * scale:
-            r["warns"].append(
-                f"feet centre x {feet_cx:.0f} vs {w/2:.0f} "
-                f"(>{16 * scale:.0f}px design target)")
-    # identity colours. Navy/blue scan (metrics only, D21):
-    # alpha > 16 (fringe counts, alpha=0 dilation RGB does not).
-    # Presence scan: opaque > 128.
-    def is_navy(R, G, B):
-        return B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120 and R <= G + 10
-    def is_blue(R, G, B):
-        return B > 100 and B > R + 40 and B > G + 25 and R <= G + 10
+        if abs(feet_cx - w / 2) > 40:
+            r["fails"].append(f"feet centre x {feet_cx:.0f} vs {w/2:.0f} (>40px)")
+        elif abs(feet_cx - w / 2) > 24:
+            r["warns"].append(f"feet centre x {feet_cx:.0f} vs {w/2:.0f} (>24px)")
+    # identity colours
     def cnt(pred):
         return sum(1 for R, G, B, A in opaque if pred(R, G, B))
-    navy = blue = 0
-    bad = set()
-    for i, (R, G, B, A) in enumerate(px):
-        if A <= 16:
-            continue
-        if is_navy(R, G, B):
-            navy += 1; bad.add((i % w, i // w))
-        if is_blue(R, G, B):
-            blue += 1; bad.add((i % w, i // w))
-    max_comp = 0
-    while bad:
-        stack = [bad.pop()]; comp = 0
-        while stack:
-            x, y = stack.pop(); comp += 1
-            for q in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):
-                if q in bad:
-                    bad.remove(q); stack.append(q)
-        max_comp = max(max_comp, comp)
+    navy = cnt(lambda R, G, B: B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120)
+    blue = cnt(lambda R, G, B: B > 100 and B > R + 40 and B > G + 25)
     white = cnt(lambda R, G, B: R > 200 and G > 200 and B > 200)
     purple = cnt(lambda R, G, B: R > 50 and B > R + 10 and B > G + 30 and R > G)
     red = cnt(lambda R, G, B: R > 120 and R > G + 50 and R > B + 50)
-    r["metrics"].update(navy=navy, blue=blue, navy_blue_max_component=max_comp,
-                        white=white, purple=purple, red=red)
-    # D21: blue/navy allowed on every tier (incl. Elyra blue chest
-    # core) -- navy/blue/max_comp above are reported metrics only,
-    # never FAIL/WARN. No navy purge is owed.
+    r["metrics"].update(navy=navy, blue=blue, white=white, purple=purple, red=red)
+    thresh = max(50, int(0.001 * n_op))
+    if navy > thresh:
+        r["fails"].append(f"NAVY pixels {navy} > {thresh} (NO navy lock)")
+    if blue > thresh:
+        (r["fails"] if tier == "elyra" else r["warns"]).append(
+            f"saturated blue mass {blue} > {thresh}")
     if tier == "elyra":
         for name, c in (("white", white), ("purple", purple), ("red", red)):
             if c < 20:
                 r["warns"].append(f"Elyra identity colour {name} nearly absent ({c}px; ok for back view)")
     if tier == "shard" and white < 0.3 * max(1, n_op):
         r["fails"].append("shard not white-family dominant")
-    # Shared-palette / colour-count gate (cycle-15: 128 shared).
-    if palette is not None or max_colours:
-        used = {}
-        for R, G, B, A in px:
-            if A > 128:
-                used[(R, G, B)] = used.get((R, G, B), 0) + 1
-        r["metrics"]["colours_used"] = len(used)
-        if max_colours and len(used) > max_colours:
-            r["fails"].append(f"colours used {len(used)} > "
-                              f"{max_colours} (shared palette cap)")
-        if palette is not None:
-            off = {c: n for c, n in used.items() if c not in palette}
-            r["metrics"].update(
-                palette_colours=len(palette),
-                off_palette_colours=len(off),
-                off_palette_px=sum(off.values()),
-                off_palette_examples=["#%02x%02x%02x" % c
-                                      for c in sorted(off)[:5]])
-            if off:
-                r["fails"].append(
-                    f"off-palette {sum(off.values())}px in "
-                    f"{len(off)} colours (shared 128 palette)")
-    if elyra_final:
-        direction = direction_of(path)
-        x0 = bbox[0] + 0.35 * (bbox[2] - bbox[0])
-        x1 = bbox[0] + 0.65 * (bbox[2] - bbox[0])
-        y0 = bbox[1] + 0.10 * (bbox[3] - bbox[1])
-        y1 = bbox[1] + 0.55 * (bbox[3] - bbox[1])
-        blue_uc = sum(1 for i, (R, G, B, A) in enumerate(px)
-                      if A > 128 and is_blue(R, G, B)
-                      and x0 <= i % w < x1 and y0 <= i // w < y1)
-        comps, detached = detached_stats(
-            [p[3] for p in px], w, h)
-        r["metrics"].update(direction=direction,
-                            blue_upper_central=blue_uc,
-                            detached_components=comps,
-                            detached_max_px=detached)
-        r["fails"] += elyra_final_fails(
-            path, direction, None, bbox, w, h, scale, n_op,
-            purple, blue, blue_uc, detached)
     r["status"] = "FAIL" if r["fails"] else ("WARN" if r["warns"] else "PASS")
     return r
 
@@ -436,52 +125,14 @@ def main():
     ap.add_argument("paths", nargs="+", help="PNG files or directories")
     ap.add_argument("--tier", choices=sorted(TIER_SIZE), default="elyra")
     ap.add_argument("--size", help="override cell WxH, e.g. 512x640")
-    ap.add_argument("--master", action="store_true",
-                    help="D23 authored-master mode: loose PNGs for "
-                         "256x384 tiers must be 512x768 (authored "
-                         "in the 256x384 runtime cell); "
-                         "mutually exclusive with --size")
     ap.add_argument("--directions", type=int, choices=(8, 16), default=8)
     ap.add_argument("--no-directions", action="store_true",
                     help="skip direction completeness (single-file/"
                          "partial-set mode); per-file checks still run")
     ap.add_argument("--expect-shards", type=int, default=0)
-    ap.add_argument("--palette", help="shared palette file "
-                    "(JSON/.gpl/.hex/PNG swatch); opaque colours "
-                    "must be palette members")
-    ap.add_argument("--max-colours", type=int, default=0,
-                    help="FAIL if distinct opaque colours exceed N")
-    ap.add_argument("--elyra-final", action="store_true",
-                    help="cycle-15 Elyra lock: --tier elyra "
-                         "--master 512x768 (256x384 cell), "
-                         "--palette with exactly 128 colours, "
-                         "purple scarf/lining, spine-core-back, "
-                         "no idle crystals, no ear layers")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
-    palette = None
-    if a.palette:
-        try:
-            palette = load_palette(a.palette)
-        except Exception as e:
-            print(f"FAIL: palette: {e}", file=sys.stderr); return 2
-    if a.elyra_final:
-        if a.tier != "elyra":
-            ap.error("--elyra-final requires --tier elyra")
-        if palette is None or len(palette) != ELYRA_PALETTE_COLOURS:
-            ap.error("--elyra-final requires --palette with exactly "
-                     "128 colours (shared palette lock)")
-        if a.max_colours and a.max_colours != ELYRA_PALETTE_COLOURS:
-            ap.error("--elyra-final fixes --max-colours 128")
-        a.master, a.max_colours = True, ELYRA_PALETTE_COLOURS
     size = TIER_SIZE[a.tier]
-    if a.master:
-        if a.size:
-            ap.error("--master and --size are mutually exclusive")
-        if a.tier not in MASTER_SIZE:
-            ap.error(f"--master: tier {a.tier} has no D23 "
-                     f"512x768 master (256x384 tiers only)")
-        size = MASTER_SIZE[a.tier]
     if a.size:
         m = re.fullmatch(r"(\d+)x(\d+)", a.size)
         if not m:
@@ -498,10 +149,7 @@ def main():
             print(f"FAIL: no such path {p}", file=sys.stderr); return 2
     if not files:
         print("FAIL: no PNGs found", file=sys.stderr); return 2
-    results = [check_file(f, a.tier, size, master=a.master,
-                          palette=palette, max_colours=a.max_colours,
-                          elyra_final=a.elyra_final)
-               for f in files]
+    results = [check_file(f, a.tier, size) for f in files]
     batch_fails, batch_warns = [], []
     # direction completeness, grouped by name with direction token removed
     groups = defaultdict(set)
@@ -511,51 +159,16 @@ def main():
         if m:
             groups[DIR_RE.sub("_DIR_", base, count=1)].add(m.group(1))
     want = set(DIRS8 if a.directions == 8 else DIRS16)
-    if not a.no_directions and a.tier != "shard" and not groups:
-        batch_fails.append("no direction tokens found (use --no-directions only "
-                           "for single-file/partial-set checks)")
     for g, have in sorted(groups.items()) if not a.no_directions else []:
-        # 121 §3 subset-state exception; all other states full set.
-        # Death/down: full set (cycle19; runtime death_<dir> x8).
-        # Talk/interact: front-arc subset {s,se,sw} (detailed NPCs)
-        # OR full set (cycle20; named-cast runtime talk_<dir> x8).
-        if re.search(r"(interact|talk)", g):
-            expect = want if have == want else {"s", "se", "sw"}
-        elif re.search(r"(work|routine)", g):
-            expect = None  # authored subset: any non-empty subset of want
-        else:
-            expect = want
-        if expect is None:
-            if not have or have - want:
-                batch_fails.append(f"direction set {g}: authored subset has extra {sorted(have-want)}")
-        elif have != expect:
-            batch_fails.append(f"direction set {g}: missing {sorted(expect-have)} extra {sorted(have-expect)}")
-    # duplicate hashes: same bytes serving two directions = a copy
-    # pretending to be authored/mirrored (FAIL); same-direction
-    # duplicate may be a held pose (WARN, record in manifest)
+        if have and have != want:
+            batch_fails.append(f"direction set {g}: missing {sorted(want-have)} extra {sorted(have-want)}")
+    # duplicate hashes
     seen = {}
     for f in files:
         digest = hashlib.sha256(open(f, "rb").read()).hexdigest()
-        m = DIR_RE.search(os.path.basename(f).lower())
-        d = m.group(1) if m else None
         if digest in seen:
-            prev_f, prev_d = seen[digest]
-            if d and prev_d and d != prev_d:
-                batch_fails.append(f"duplicate frame across directions ({prev_d}/{d}): {f} == {prev_f}")
-            else:
-                batch_warns.append(f"duplicate frame: {f} == {prev_f}")
-        else:
-            seen[digest] = (f, d)
-    for f in files:
-        base = os.path.basename(f).lower()
-        if a.tier == "elyra" and has_ear_token(f):
-            batch_fails.append(
-                f"ear layer {f}: NO ear units (D22/cycle-15)")
-        if "idle" in base and re.search(r"(shard|crystal)", base):
-            batch_fails.append(
-                f"idle crystal layer {f}: D24 ditched/paused, "
-                f"expected {EXPECTED_IDLE_CRYSTALS} floating "
-                f"idle crystals")
+            batch_warns.append(f"duplicate frame: {f} == {seen[digest]}")
+        seen[digest] = f
     if a.expect_shards:
         shards = [f for f in files if re.search(r"(shard|crystal)", os.path.basename(f), re.I)]
         if len(shards) != a.expect_shards:
@@ -564,12 +177,6 @@ def main():
     if a.json:
         print(json.dumps({"results": results, "batch_fails": batch_fails,
                           "batch_warns": batch_warns,
-                          "master": bool(a.master),
-                          "elyra_final": bool(a.elyra_final),
-                          "palette_colours": (len(palette)
-                                              if palette else None),
-                          "max_colours": a.max_colours or None,
-                          "runtime_cell": list(TIER_SIZE[a.tier]),
                           "verdict": "FAIL" if failed else "PASS"}, indent=2))
     else:
         for r in results:
@@ -583,8 +190,7 @@ def main():
         for x in batch_warns:
             print(f"WARN batch: {x}")
         print("VERDICT", "FAIL" if failed else "PASS",
-              f"({len(files)} files, tier={a.tier}, cell={size[0]}x{size[1]}"
-              f"{' master D23' if a.master else ''})")
+              f"({len(files)} files, tier={a.tier}, cell={size[0]}x{size[1]})")
     return 1 if failed else 0
 
 

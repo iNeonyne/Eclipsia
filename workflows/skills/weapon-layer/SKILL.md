@@ -1,6 +1,6 @@
 ---
 name: weapon-layer
-description: Produce the separate Dual dagger weapon layer for Ch1 Dual + Dawnbrand; NOT for Sword/Scythe/orbit (paused), form choreography (70), or body sprites (121).
+description: Produce the separate weapon/shard layer for Ch1 Dual + Dawnbrand; NOT for Sword/Scythe/orbit (paused), form choreography (70), or body sprites (121).
 version: 0.1.0
 status: candidate
 date: 2026-12-28
@@ -17,12 +17,13 @@ Locks: BOUNDARIES PB-D1–PB-D15; tool status: BOUNDARIES.
 - Trigger: Ch1 weapon layer work is briefed (Dual + Dawnbrand S1
   only, 123 §9) — sheet, anchors, assembly, or handoff.
 - **Status gate first (123 §0, read before producing anything):**
-  LEDGER D24–D26 / BOUNDARIES PB-D2 (reconciled cycle 19): idle
-  0 crystals, spine core back-only, Dual crystal daggers,
-  Sword/Scythe + 12-shard orbit paused/spec-ready. Producible:
-  separate combat-only dagger layer, nothing baked into body.
-  A brief asking orbit/Sword/Scythe art while paused is
-  escalated, not executed.
+  playbooks (12 shards, idle orbit, chest core) vs LEDGER D24–D26
+  (idle 0 crystals, spine core, Dual crystal daggers, Sword/Scythe
+  paused) is unresolved — 123-Q1. Producible now: separate
+  combat-only layer, idle = no floating crystals, nothing baked
+  into the body sprite. Route (12-shard vs D26 dagger) must be
+  confirmed in the brief; a brief asking orbit/Sword/Scythe art
+  while paused is escalated, not executed.
 - Inputs: confirmed route + direction set (8) + state matrix
   (§5.3); current body batch (hand anchors §5.4); cleanup route 120.
 
@@ -42,12 +43,12 @@ Locks: BOUNDARIES PB-D1–PB-D15; tool status: BOUNDARIES.
    8 directions × Ready/Strike, diagonal collapse, bright plaza +
    night, roof-fade interior, worst frame with RED telegraphs.
    Editor-zoom/beauty captures are not proof.
-6. Pack one dagger atlas + record residency actuals (§10); run
+6. Pack one shard atlas + record residency actuals (§10); run
    Checks; assemble evidence + handoff (129 §2).
 
 ## Checks
 ```sh
-# idle crystal/shard files FAIL by default (D24 idle-0); never --expect-shards 12
+python3 tools/studio/sprite_validator.py --tier shard --expect-shards 12 <dir>
 ```
 - Cite only checks the validator actually implements: §12 items
   1–6 (manifest count, anchor completeness, mirror provenance,
@@ -58,11 +59,11 @@ Locks: BOUNDARIES PB-D1–PB-D15; tool status: BOUNDARIES.
 - Known-bad test: idle crystal file and a blue/purple-tinted shard
   fixture must FAIL; a hand-copied "mirror" must be caught.
 - Gates WL1–WL10 (§14) honest PASS/FAIL/NOT RUN; WL2 BLOCKED on
-  WL9 DEFERRED (paused forms). All NOT RUN 2026-12-28.
+  123-Q1 route, WL9 DEFERRED (paused forms). All NOT RUN 2026-12-28.
 - Checklist §15 copied into the ticket, every line answered.
 
 ## Evidence
-Dagger manifest (instance map, anchor keys, mirror provenance),
+Shard manifest (instance map, anchor keys, mirror provenance),
 atlas pitch/occupancy/bytes + measured residency vs 41/113
 ceilings, capture set (§11.5), validator output, gate rows,
 handoff (129 §2) pinning "ran weapon-layer v0.1.0". Existing baked
@@ -78,7 +79,8 @@ material, never cited as conforming layer evidence.
 - Stale hand anchors after body redraw → re-issue with body batch.
 
 ## Boundaries
-Never producible under either §0 side: baked shards/weapons, solid hilted weapon / paused 12-shard orbit, purple/blue crystals, bigger
+Never producible under either §0 side: baked shards/weapons, solid
+hilted weapon on the 12-shard route, purple/blue crystals, bigger
 body cell for weapon reach, idle orbit presented as conforming.
 Art look verdict = Neonyne (PB-D14, no art-QC gate); validator/
 director code = independent code QC. No asset push/publish

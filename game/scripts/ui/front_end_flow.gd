@@ -31,9 +31,6 @@ const SLOT_COUNT := 3
 const BUTTON_H := 60.0
 
 var slot_provider: Callable ## () -> Array[Dictionary] summaries
-## Test/capture seam: >0 simulates a phone density (units per
-## dp) headlessly. 0 = live density. Set before showing a screen.
-var per_dp_override := 0.0
 var ui_scale := 0.92:
 	set(value):
 		ui_scale = SafeAreaLayout.clamp_scale(value)
@@ -60,7 +57,7 @@ func _ready() -> void:
 	_root.visible = false
 	add_child(_root)
 	var dim := ColorRect.new()
-	dim.color = Color(UiKit.SCRIM, 0.78)
+	dim.color = Color(0.01, 0.02, 0.06, 0.78)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
@@ -89,13 +86,12 @@ func _ready() -> void:
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	outer.add_child(_status)
-	if is_inside_tree():
-		get_viewport().size_changed.connect(_layout)
+	get_viewport().size_changed.connect(_layout)
 	_layout()
 
 
 ## Panel height fits the current screen's content (cycle2: the
-## fixed 640-tall panel left ~35% empty ink under the title
+## fixed 640-tall panel left ~35% empty navy under the title
 ## buttons). Pure-ish: button count + status lines; panel_rect
 ## still caps it to the safe area and the body scrolls past that.
 func desired_panel_height() -> float:
@@ -120,8 +116,7 @@ func desired_panel_height() -> float:
 
 
 func _per_dp() -> float:
-	return per_dp_override if per_dp_override > 0.0 \
-		else SafeAreaLayout.current_per_dp(self)
+	return SafeAreaLayout.current_per_dp(self)
 
 
 func _layout() -> void:
@@ -158,8 +153,7 @@ func is_showing() -> bool:
 
 ## Summaries: Array of SLOT_COUNT dicts; {} or missing = empty slot.
 ## Occupied keys read (all optional): chapter, place, sanctuary_id,
-## playtime_sec, saved_at_unix, form, save_kind (manual|autosave,
-## S-10), status (recovered). Extra keys ignored.
+## playtime_sec, saved_at_unix, form. Extra keys ignored.
 func set_slot_summaries(summaries: Array) -> void:
 	_summaries = summaries.duplicate()
 	if is_showing():
@@ -256,7 +250,12 @@ func _show(screen_name: StringName) -> void:
 ## Menu row height: design 60 units, never under 48dp (PB16/29;
 ## 60 units is only ~36dp on a POCO-class screen).
 func button_height() -> float:
-	return maxf(BUTTON_H * ui_scale, 48.0 * _per_dp())
+	var view := get_viewport().get_visible_rect().size \
+		if is_inside_tree() else Vector2(1280.0, 720.0)
+	var per_dp := MobileTouchCluster.units_per_dp(
+		float(DisplayServer.screen_get_dpi()),
+		Vector2(DisplayServer.window_get_size()), view)
+	return maxf(BUTTON_H * ui_scale, 48.0 * per_dp)
 
 
 func _button(text: String, on_pressed: Callable,
@@ -303,11 +302,6 @@ func _build_title() -> void:
 func _build_slots(for_new_game: bool) -> void:
 	_title_label.text = "New Game — choose a slot" if for_new_game \
 		else "Load Game"
-	# S-10 distinction in plain text, on both slot screens.
-	_status.text = "Manual save: sanctuary rest / Save & Title. " \
-		+ "Autosave: latest automatic progress. Loading uses " \
-		+ "the newer of the two; autosaves never overwrite a " \
-		+ "manual save."
 	var summaries := slot_summaries()
 	for slot: int in SLOT_COUNT:
 		var summary := _summary_at(slot, summaries)
@@ -351,10 +345,6 @@ func _build_confirm() -> void:
 	_status.text = slot_summary_text(summary, _confirm_slot) \
 		+ ("\nThe damaged file will be replaced."
 			if is_corrupt(summary) else "") \
-		+ "\nBoth the manual save and its autosave in this " \
-		+ "slot will be " \
-		+ ("replaced." if _confirm_action == &"overwrite"
-			else "deleted.") \
 		+ "\nThis cannot be undone."
 	_button("Yes, %s slot %d" % [
 			"overwrite" if _confirm_action == &"overwrite" else "delete",
@@ -424,18 +414,9 @@ static func slot_summary_text(summary: Dictionary, slot: int) -> String:
 		return "Slot %d — Empty" % (slot + 1)
 	var place := String(summary.get("place",
 		summary.get("sanctuary_id", "the West")))
-	# S-10: say WHICH save Continue/Load would actually load,
-	# right after the slot number — at POCO density the row
-	# ellipsises its tail, so a trailing label would be cut off
-	# (cycle16 capture). Summaries without save_kind (older
-	# callers/tests) stay unlabelled, never guessed.
-	var parts: Array[String] = ["Slot %d" % (slot + 1)]
-	var kind := save_kind_label(summary)
-	if kind != "":
-		parts.append(kind)
-	parts.append_array(["Chapter %d" % int(summary.get("chapter", 1)),
-		place,
-		format_playtime(float(summary.get("playtime_sec", 0.0)))])
+	var parts: Array[String] = ["Slot %d" % (slot + 1),
+		"Chapter %d" % int(summary.get("chapter", 1)), place,
+		format_playtime(float(summary.get("playtime_sec", 0.0)))]
 	var form := String(summary.get("form", ""))
 	if form != "":
 		parts.append(String(CompactHud.FORM_NAMES.get(form, form)))
@@ -443,22 +424,6 @@ static func slot_summary_text(summary: Dictionary, slot: int) -> String:
 	if saved != "":
 		parts.append(saved)
 	return " · ".join(parts)
-
-
-## "Autosave" / "Manual save" (+ "recovered" when the surviving
-## file carried a damaged partner), or "" when unknown.
-static func save_kind_label(summary: Dictionary) -> String:
-	var label := ""
-	match String(summary.get("save_kind", "")):
-		"autosave":
-			label = "Autosave"
-		"manual":
-			label = "Manual save"
-		_:
-			return ""
-	if String(summary.get("status", "")) == "recovered":
-		label += " (recovered)"
-	return label
 
 
 static func format_playtime(seconds: float) -> String:

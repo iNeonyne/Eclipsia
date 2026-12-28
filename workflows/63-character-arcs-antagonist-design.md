@@ -1,10 +1,10 @@
 # 63 — Character Arcs & Antagonist Design: Earning Change in Playable Scenes
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Character arcs over chapters, antagonist dramaturgy, arc quotas/ledgers. 18 owns boss mechanics, 31 owns look. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
-**63 resolution — Corvin decision (canon-consistent):** **Corvin LIVES.** Defeated Ch.9, not killed; enhancements burn out, Selene strips office, confined to guarded waystation service, absent from epilogue table (canon §14.2 + §25.5, superseding older killed text). Setup/payoff rows → canon §36.5, governance/epilogue staging → [65](65-branching-consequence-endings.md); this file owns arc sheets/quotas only.
+**63 resolution — Corvin decision (canon-consistent):** **Corvin LIVES.** Defeated Ch.9, not killed; enhancements burn out, Selene strips office, confined to guarded waystation service, absent from epilogue table (canon §14.2 + §25.5, superseding older killed text). Ledger/epilogue staging → [65](65-branching-consequence-endings.md); this file owns arc sheets/quotas only.
 
 ## 1. Verdict in one page
 
@@ -23,14 +23,14 @@ Eclipsia's cast endpoints are unusually well locked — who dies, who lives maim
 Summary only — `gdd-canon.md` wins; do not re-table beyond this. Chapter references are the 12-chapter working outline (canon §22.6 / §23–24), revisable in count, not in locked beats.
 
 - **Elyra** `[Canon]`: android girl, wakes nameless/amnesiac on the Western Awakening Battlefield; created by Aevon to protect the world from the outside entity — **learns this only in the Ch.12 finale, from Aevon**; hints allowed, confirmation never before.
-- **Nia** `[Canon]`: brave, stubborn Briarford girl; Sister Alba is her aunt/guardian, Maren her late mother's friend. Names Elyra (naming precedes the first meal), travels with her early, wants to be trusted with the Millow herb run / a healer's place, and **dies end of Ch.3 shielding Elyra from Ashwing**; grave at Briarford, never resurrected — entity mimicry (voice Ch.8, shape Ch.10) is always wrong.
-- **Maren Holt** `[Canon]`: a man (he/him), travelling healer. Only *suspects* Elyra's identity from forbidden texts; Ch.3 scouts *accuse* her (a claim she can doubt); Maren privately confirms only his suspicion and **says nothing**. Leaves Ch.4 chasing records; traces Ch.6 unsent letter → Ch.7 missing page → sealed Corvin reliquary opened with his healing hand. Returns Ch.9 partially corrupted and **lives**: corrupted arm/hand, healing magic lost, confession after Corvin, herbal healing relearned Ch.10–epilogue, never cured, present in the epilogue.
-- **Seraphine** `[Canon]`: Radiance goddess, **protects Elyra secretly, not openly**; clues the player can notice before Elyra (sanctuary light, one trace per chapter until Ch.5, never combining into confirmation); Ch.9 gives only a missing register page, recognition by Elyra alone lands in a quiet Ch.10 beat `[Canon §36.3]` and never confirms creator/motive. Form, motive and the price asked/declined at recognition `[Canon §36.5]` remain `[Unknown]` — a canon decision owed, §9.5 proposes staging functions only.
-- **Selene / Corvin / church** `[Canon]`: church worships all eight gods as a pantheon, never monolithic, **split three ways over Elyra** — protect (Selene's circle), hunt (scouts incl. Captain Vey, following orders, later doubts), use (Corvin's loyalists, pursuing his secret divine-power/human-control agenda, which is personal, not doctrine). Selene knows neither creator nor entity, first appears in person Ch.9, takes power and remains through the ending; Corvin is defeated Ch.9 and **lives** confined to guarded waystation service; Vey refuses the final hunt order, resigns, lives as road-warden. Alba is not church: pantheon shrine practice, Seraphine-leaning, no office, public-tier knowledge only `[Canon §36.1.7]`.
-- **Eight lesser gods** `[Canon]`: one order under Aevon, scattered as **individuals** after the sacrifice; Protector/Purist are later philosophy labels, never blocs, never predict a stance. Stances: Seraphine secretly protects; Sylune neutral-life (helps only if Elyra protects the living); Lirien sympathetic grief/memory ally; Bramok tests and respects endurance; Ashkar hunts her as an abomination; Thalor opportunistic, wants her aimed at the entity; Morvain wants cold containment; Vexara wants to use then discard her. Exactly three die — corrupted Morvain Ch.7 (mercy), Ashkar Ch.10 (the one normal god, killed defending people), corrupted Thalor Ch.11 — Seraphine, Sylune, Lirien, Bramok and Vexara survive.
+- **Nia** `[Canon]`: brave, stubborn Briarford girl; Sister Alba is her aunt/guardian, Maren her late mother's friend. Names Elyra, travels with her early.
+- **Maren Holt** `[Canon]`: a man, travelling healer. Only *suspects* Elyra's identity from forbidden texts; Ch.3 scouts *accuse* her (a claim she can doubt); Maren privately confirms his suspicion and **says nothing**. Leaves Ch.4 chasing records; traces Ch.6 unsent letter → Ch.7 missing page → sealed Corvin reliquary opened with his healing hand.
+- **Seraphine** `[Canon]`: Radiance goddess, **protects Elyra secretly, not openly**; clues the player can notice before Elyra (sanctuary light); recognised by Elyra alone in Ch.9; recognition never confirms creator/motive. Exact form, motive and reveal timing beyond that: `[Unknown]` — §9.5 proposes staging, not facts.
+- **Selene / Corvin / church** `[Canon]`: church worships all eight gods as a pantheon, never monolithic, **split three ways over Elyra** — protect (Selene's circle), hunt (scouts incl. Captain Vey, following orders, later doubts), use (Corvin's loyalists, pursuing his secret divine-power/human-control agenda, which is personal, not doctrine).
+- **Eight lesser gods** `[Canon]`: one order under Aevon, scattered as **individuals** after the sacrifice; Protector/Purist are later philosophy labels, never blocs, never predict a stance. Stances: Seraphine secretly protects; Sylune neutral-life (helps only if Elyra protects the living); Lirien sympathetic grief/memory ally;
 - **Outside entity** `[Canon]`: **unnamed deliberately**, intelligent predator, wants to consume/overwrite the world; learns only via corruption/hosts; mimicry always *wrong*, never resurrection; first notices Elyra at Nia's death; hunts her because she can kill gods/free Aevon **and** because her personhood offends it.
 - **Supporting cast** `[Canon]`: speaking production cast = core five + Alba, Vey, Runa, Pip, Branka, Kaizhar, Letha, Jun/Sol (+ gods as shrine/voice beats, Aevon finale). Pip refuses to be kept as Nia-debt (no naming/shield/death parallel). Artificial beings are free people, not Elyra's siblings.
-**Review findings this Playbook must fix as proposals** (brief): Selene/Seraphine/Maren arcs asserted not earned → §9.3–9.5 staged middles; few ordinary shared scenes → §5 + quotas §14; Seraphine no post-recognition payoff → §9.5; Maren herbal relearning unstaged → §9.3; Elyra rest tracked weaker than food → §11; setup/payoff rows in canon §36.5, arc inputs → §14.
+**Review findings this Playbook must fix as proposals** (brief): Selene/Seraphine/Maren arcs asserted not earned → §9.3–9.5 staged middles; few ordinary shared scenes → §5 + quotas §14; Seraphine no post-recognition payoff → §9.5; Maren herbal relearning unstaged → §9.3; Elyra rest tracked weaker than food → §11; no setup/payoff ledger → §14.
 
 ## 3. Arc theory, adapted to a playable 12-chapter game
 
@@ -100,7 +100,7 @@ The review's central finding is a shortage of ordinary shared life. This section
 | Rest at sanctuary / being seen tired | learns rest `[Canon]`; §11 | stands watch→sits→sleeps while another keeps watch→offers watch to Maren |
 | Name use | Nia names Elyra; "El" unique to Nia `[Canon]` | Elyra answers late→answers→re-chooses name Ch.9→introduces herself in epilogue |
 | Grave visit | Briarford grave `[Canon]` | carried there→returns Ch.9→tends it→leaves something ordinary, not a weapon |
-| Sanctuary light | Seraphine clues `[Canon]` | unnoticed→player notices→missing page Ch.9→Elyra recognises Ch.10→Elyra leaves light for another (§9.5) |
+| Sanctuary light | Seraphine clues `[Canon]` | unnoticed→player notices→Elyra notices Ch.9→Elyra leaves light for another (§9.5) |
 | Maren's hands | healing hand → corrupted hand `[Canon]` | heals→withholds→opens reliquary (trace)→herbal hands, slower, teaching (§9.3) |
 | Selene's teasing / tea | older-sister bond, jokes taken literally `[Canon]` | dead-drop formality→tease misread→tease understood→Elyra teases back, badly, once |
 
@@ -201,7 +201,7 @@ Canon facts are labelled; everything else is `[Proposal]` staging for writers/co
 
 ### 9.1 Elyra — protagonist, Tier A
 
-- **Lie `[Canon false belief §28.2]`:** "If I become strong/useful enough, I earn my place and no one dies for me." (Stated never, behaved always; do not substitute a softer sheet-only version.)
+- **Lie `[Proposal]`:** "If I am useful and undemanding, I may stay." (Weapon's version of belonging; stated never, behaved always.)
 - **Ghost:** partitioned creation/purpose `[Canon, private]`; on the surface, waking among the dead with no name and no one expecting her. Player learns surface first; truth Ch.12 only `[Canon]`.
 - **Want:** who made me / what am I for — pursuable via travel, sanctuaries, records, gods. **Ordinary want `[Canon]`:** Alba's soup and a table people return to. The two wants must compete for scene time; if the identity want eats every scene, the ordinary want is a poster, not an arc.
 - **Need:** to be a person by choice, including being fed, resting, grieving and staying — psychological cost: accepting care she cannot repay in usefulness; moral cost: refusing the weapon's ending when it would be cleaner (Ch.11–12 `[Canon]`).
@@ -211,7 +211,7 @@ Canon facts are labelled; everything else is `[Proposal]` staging for writers/co
 ### 9.2 Nia — companion, Tier A (Ch.1–3, presence thereafter)
 
 - **Lie `[Proposal]`:** "If I am brave enough, nobody has to leave me behind." **Ghost:** mother dead, Alba guardian, Maren the mother's friend `[Canon]` — a child already practised at loss, which is why she names a stranger instead of fearing her.
-- **Want `[Canon §28.4, §36.2]`:** to be trusted with the Millow herb run alone / earn a healer's place Alba is resisting — asked plainly in Ch.1, unanswered, advanced by a Ch.2 risk for someone else, so Ch.3 shielding is the same trait at fatal scale. **Need:** to be a child whose place is kept whether or not she is useful — shown by Alba's table, her errands, her room/place in Briarford `[Canon requirement]`, so her death removes a *place*, not only a companion slot (47 owns follower behaviour; 63 owns the place).
+- **Want:** to be taken seriously / to go where the story is going. **Need:** to be a child whose place is kept whether or not she is useful — shown by Alba's table, her errands, her room/place in Briarford `[Canon requirement]`, so her death removes a *place*, not only a companion slot (47 owns follower behaviour; 63 owns the place).
 - **Beats:** establish Ch.1 (herb run, naming, table place, jokes — ordinary life first `[Canon]`); crack/escalation Ch.2 (ordinary shared life; protected successfully by Cinder — she learns Elyra can keep her safe, which Ch.3 must then break honestly, not by Elyra's failure of love);
 - **After death:** presence via grave, Alba's grief, name ritual, recipe, mimicry refusals (voice Ch.8, shape Ch.10 `[Canon]`) — each callback cites a specific mandatory ritual (§5.2), never a generic "remember Nia" line. Pip is never her replacement `[Canon]`. **Never:** resurrection/true return; death used only to power Elyra up;
 ### 9.3 Maren Holt — mentor/healer, Tier A (fix: asserted → earned)
@@ -228,10 +228,10 @@ Canon facts are labelled; everything else is `[Proposal]` staging for writers/co
 - **Never:** knows creator/motive; destiny speech; warmth asserted by narration/other characters instead of staged; romance framing.
 ### 9.5 Seraphine — secret protector, Tier A (fix: post-recognition payoff)
 
-- **Canon:** Radiance, secretly protects, clues player notices before Elyra, missing register page Ch.9, recognised by Elyra alone Ch.10 `[Canon §36.3]`, never confirms creator/motive; form/motive/price `[Unknown]`. The sheet therefore proposes *staging functions*, not motives: whatever continuity records as her motive must be playable through these beats or the beats change.
+- **Canon:** Radiance, secretly protects, clues player notices before Elyra, recognised by Elyra alone Ch.9, never confirms creator/motive; form/motive/timing beyond that `[Unknown]`. The sheet therefore proposes *staging functions*, not motives: whatever continuity records as her motive must be playable through these beats or the beats change.
 - **Lie `[Proposal, writers-only until recorded]`:** "Protection that is never seen cannot become another chain." (A god who watched Aevon's order break may fear owning Elyra by helping her openly — proposal only; do not author as fact.) **Want:** Elyra survives to choose.
-- **Earning it `[Proposal inside Canon §36.2]`:** at most one trace per chapter until Ch.5 (Ch.1: light still lit on Second Bowl's errand; Ch.5: a second sanctuary lights before she reaches it), each with a mundane alternative explanation so the player *suspects* without confirmation; traces never combine — soldier ring + light + lit lamp together is a rewrite, not layering.
-- **Never:** open protection before the Ch.10 recognition; a second trace in any chapter before Ch.5 or traces combining into confirmation; creator/motive confirmation; power-granting (Dawnbrand resonance is a key, not her gift); solving a boss/plot problem for her (soft god magic complicates and exacts prices, 59).
+- **Earning it `[Proposal]`:** Ch.1–4 traces only (sanctuary light behaving kindly, Dawnbrand resonance ambiguity `[Canon traces]`), each with a mundane alternative explanation so the player *suspects* without confirmation; Ch.5 sanctuary-light clue `[Canon]`;
+- **Never:** open protection before Ch.9; creator/motive confirmation; power-granting; solving a boss/plot problem for her (soft god magic complicates and exacts prices, 59).
 ### 9.6 Outside entity — antagonist, Tier A (predator sheet)
 
 - **Lie/truth:** flat-negative; it does not arc, it *learns*. Sheet fields translate: want = consume/overwrite, and Elyra specifically (god-killer + personhood offence `[Canon]`); wound = none — do not give it a sympathetic ghost;
@@ -244,10 +244,10 @@ One half-sheet each (§8.1); group rules here. Each god: stance enacted before l
 ### 9.8 Corvin and the church thirds — Tier A/B
 
 - **Corvin lie `[Proposal]`:** "Persons are safest when someone strong decides what they are for." Ghost: gods' mistakes destroyed the world `[Canon belief]`; enhancement as self-proof. Want: divine power under human control, Elyra controlled/used `[Canon]`. Need (refused — negative arc): to trust a person he cannot price.
-- **Church thirds** each get a treatment signature (§6.2) and one named face in play (Selene / Vey / Corvin-loyalist) `[Proposal]`; Vey's doubt arc (orders → doubt → deed `[Canon]`) is Tier B: establish competence and decency Ch.3 (he does not speak in Ch.1), crack via orders that harm ordinary people, proof is canon — Ch.9 he refuses Corvin's final hunt order, opens the gate for Selene's circle, resigns his commission and takes road-warden service, answering to Briarford in person. No sudden defection speech, and no earlier disobedience that spends that deed.
+- **Church thirds** each get a treatment signature (§6.2) and one named face in play (Selene / Vey / Corvin-loyalist) `[Proposal]`; Vey's doubt arc (orders → doubt `[Canon]`) is Tier B: establish competence and decency Ch.3, crack via an order that harms ordinary people, proof via a small disobedience that costs him — never a sudden defection speech.
 ### 9.9 Alba — Tier B, the ordinary-life anchor
 
-Warm village shrine-keeper: pantheon practice, Seraphine-leaning, no church office and not church-political `[Canon §36.1.7]`; gives the first meal; Nia's aunt/guardian. Public-tier knowledge only — she never references shards, Dawnbrand or Elyra's origin. Arc function: flat-arc truth-holder (ordinary life is worth defending) whose grief after Ch.3 proves the table was real.
+Warm village priestess of Seraphine, not church-political, gives first meal `[Canon]`; Nia's aunt/guardian. Arc function: flat-arc truth-holder (ordinary life is worth defending) whose grief after Ch.3 proves the table was real.
 
 ## 10. Arc beats per chapter — the weave
 
@@ -255,17 +255,17 @@ One character's choice beat per chapter climax (§3.2); everyone else gets crack
 
 | Ch | Canon spine (summary) | Arc choice / climax owner | Ordinary + trace obligations |
 |---|---|---|---|
-| 1 | Wake, sanctuary/Dawnbrand, Nia names Elyra, remnant boss, Alba first meal, Second Bowl + light trace | Elyra first crack (keeps recipe) | Nia table place + witnessed want; Maren competence; entity unnoticed |
+| 1 | Wake, Nia names Elyra, Alba first meal, Dawnbrand, remnant boss | Elyra first crack (keeps recipe) | Nia table place; Maren competence; entity trace only |
 | 2 | Cinder succeeds protecting Nia; ordinary shared life | Nia trusted-in-danger; Elyra not yet at rest | ≥2 ordinary shared scenes; Maren teaches small skill |
 | 3 | Vey accusation; Severance limit; Nia dies; entity notices | Nia choice/death; Maren silence witnessed | Alba grief begins; grave; no comic release after |
 | 4 | South; Pip refuses Nia-debt; Maren leaves; soup fails kindly | Elyra grief carried, not cured | Pip ordinary scene (not replacement); Maren leaving = love+evasion |
-| 5 | Ashkar hunt-sign; stabilisation choice, then Aegis; "made to kill a god"; second sanctuary lights | Elyra midpoint glimpse | Seraphine trace only (finite cost is Ch.10–11); Maren absence trace 1 |
-| 6 | Stoneheart; Stormstep/Thalor trial; Selene dead-drop; unsent letter | Selene formality + human leak | Thalor stance clean; Maren absence trace (letter) — no herbal relearning yet, his magic is intact until the reliquary |
+| 5 | Ashkar hunt-sign; Aegis; "made to kill a god"; Seraphine clue | Elyra midpoint glimpse | Seraphine cost trace begins; Maren absence trace 1 |
+| 6 | Stoneheart; Stormstep/Thalor trial; Selene dead-drop; unsent letter | Selene formality + human leak | Thalor stance clean; Maren herbal trace off-screen |
 | 7 | Kill corrupted Morvain; thaw; hunt hardens; missing page | Morvain mercy; world reacts | Gods react individually; Selene spends ground anonymously |
-| 8 | Tidebound; Eclipse climax alone; Aurelith fragment; Nia-voice refused | Elyra darkest point + refusal | Rest ritual under pressure; no Seraphine price yet (Ch.10 recognition) |
-| 9 | Grave rest, name re-chosen; Maren returns (cost visible); Corvin boss; Maren confession after; Selene power; Vey refuses/resigns; Seraphine missing page only | Elyra choice (name); Maren confession; Selene answers for silence; Vey's deed | Selene first in person — ordinary shared beat inside Ch.9, none before it |
-| 10 | Seraphine recognised (quiet road beat); Kaizhar terms; Nia-shape refused; kill Ashkar defending people | Elyra mercy attempted, cost stands | Maren herbal relearning begins (fail → taught); forges colder; Selene/Vey consequences land |
-| 11 | Vexara refused while help is needed; kill corrupted Thalor at storm-rift gate; serve-then-open free choice | Elyra free choice (table want earned) | Survivors' stance beats; soup cooked for others at Garden Rows |
+| 8 | Tidebound; Eclipse climax; Aurelith fragment; Nia-voice refused | Elyra darkest point + refusal | Rest ritual under pressure; Seraphine protection priced |
+| 9 | Grave, name re-chosen; Maren returns/confesses; Corvin boss; Selene power; Seraphine recognised | Elyra choice (name); Maren confession; Selene answers for silence | Ordinary shared scene Selene/Elyra before power change |
+| 10 | Kaizhar terms; kill Ashkar defending people; Nia-shape refused | Elyra mercy attempted, cost stands | Maren herbal attempt fails then adequate; forges colder |
+| 11 | Kill corrupted Thalor; Vexara refused; free choice | Elyra free choice (table want earned) | Survivors' stance beats; soup cooked for others |
 | 12 | Aevon-mimic refused; creator revealed by Aevon; kill/free→absorb→lose powers; epilogue meal | Elyra personhood proof; Seraphine respects refusal | Epilogue closure per §13; no post-credits |
 
 Weave rules `[Proposal]`: a chapter with a boss *and* a revelation owes the player an ordinary scene after, not before only (return of life, 13 §3.9); grief chapters (4, 9 prologue) cap antagonist ladder climbs so mourning is not interrupted by escalation; if a beat moves chapter, its setup ledger rows move first and are re-checked (§14).
@@ -287,7 +287,7 @@ Nia's death is the load-bearing loss; Morvain/Ashkar/Thalor deaths and Aevon's f
 2. **The death is a choice with a limit, not a punishment.** Nia chooses; Severance/Cinder limits are world-rules shown in play beforehand `[Canon]`; Elyra's guilt is real and *misplaced*, and the arc is learning that distinction (Maren stops her hand `[Canon]` — stage it, do not summarise it).
 3. **Grief has a body and a place.** Carrying, grave at Briarford, Alba's grief, empty table place, recipe kept `[Canon + §5]`. Memorial verbs (visit, tend, leave something ordinary) repeat with changed meaning; grief is not a debuff with a timer.
 4. **Grief is not linear and not cured.** Ch.4 carries it south; Pip refuses replacement `[Canon]`; Runa teaches grief is not weakness `[Canon cast]`; Ch.8 voice-mimicry and Ch.10 shape-mimicry test it; Ch.9 name re-choice integrates it. Acceptance = preserving memory while living `[Canon §13.2]`, never "moving on" as deletion.
-5. **Other people's grief counts.** Alba, Maren, Briarford grieve Nia; elves/forges react to god-deaths; Selene grieves the church she inherited from Corvin (alive, confined) — his fate is settled, not a variant. A death only Elyra mourns shrinks the world.
+5. **Other people's grief counts.** Alba, Maren, Briarford grieve Nia; elves/forges react to god-deaths; Selene grieves the church she inherited from Corvin (alive, confined) whatever his fate. A death only Elyra mourns shrinks the world.
 6. **Tone discipline:** no quip/comic release immediately after death, confession or mimicry refusal (13 §3.9); next ordinary moment carries return of life. No respawn reference ever `[Canon]` — narrative death is irreversible precisely where mechanical death is not, and the game must never blur that.
 7. **God-deaths are grief too.** Morvain mercy, Ashkar cost, Thalor refusal each get an aftermath delta and a witness who mourns or fears (§7.1) — otherwise Elyra's arc teaches that killing persons is progress, contradicting her need.
 
@@ -342,7 +342,7 @@ Quotas are floors for *staged* scenes, not line counts; a quota met by dialogue-
 
 ## 15. Reference verdicts — take / adapt / reject
 
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
 
 ## 16. Agent workflow
 
@@ -355,7 +355,6 @@ Quotas are floors for *staged* scenes, not line counts; a quota met by dialogue-
 ---
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 All gates **NOT RUN** at writing (no chapter content has been through this system). Independent QC only; makers never self-QC. A gate passes on staged/played evidence, never on outline intent.
 
@@ -363,14 +362,14 @@ All gates **NOT RUN** at writing (no chapter content has been through this syste
 |---|---|---|
 | CHR1 Sheet completeness | Every Tier A/B character has §8.2 sheet; lie/want one sentence, playable; knowledge boundary vs 59 | NOT RUN |
 | CHR2 Earned turns | Each core beat passes setup/cost/witness (§3.3) in staged scenes | NOT RUN |
-| CHR3 Ordinary supply | Quotas §14.2 met Ch.1 (DEFERRED leg: Ch.2 + pre-Nia-death lock) | NOT RUN |
+| CHR3 Ordinary supply | Quotas §14.2 met Ch.1–2 before Nia death content locks | NOT RUN |
 | CHR4 Antagonist rationing | Ladder ≤ caps; never-list §6.4; no early creator/entity/Seraphine confirmation | NOT RUN |
 | CHR5 Boss-as-character | §7.1 brief complete per named boss; aftermath delta staged same chapter | NOT RUN |
 | CHR6 Ledger integrity | Orphan payoffs = 0; unfired setups = 0 or recorded exceptions; entity learning sourced | NOT RUN |
-| CHR7 Grief handling (DEFERRED — post-Nia-death content) | §12 rules; skipper still grieves; no replacement, no cure, no respawn reference | NOT RUN |
+| CHR7 Grief handling | §12 rules; skipper still grieves; no replacement, no cure, no respawn reference | NOT RUN |
 | CHR8 Food/rest parity | §11 threads both ledgered per chapter; rest not system-only | NOT RUN |
-| CHR9 Asserted-arc fixes (DEFERRED — character middles, later chapters) | Selene/Seraphine/Maren middles staged (§9.3–9.5) incl. post-recognition payoff + herbal relearning | NOT RUN |
-| CHR10 Epilogue closure (DEFERRED — epilogue) | §13 ordinary images staged; debts closed/open-by-design; no summary speech | NOT RUN |
+| CHR9 Asserted-arc fixes | Selene/Seraphine/Maren middles staged (§9.3–9.5) incl. post-recognition payoff + herbal relearning | NOT RUN |
+| CHR10 Epilogue closure | §13 ordinary images staged; debts closed/open-by-design; no summary speech | NOT RUN |
 
 ## 18. Anti-patterns (detection test each)
 
@@ -394,15 +393,15 @@ All gates **NOT RUN** at writing (no chapter content has been through this syste
 For Neonyne / continuity / writers through the canon path; none filled silently here.
 
 1. Corvin fate: RESOLVED — lives (canon §14.2/§25.5); no open decision.
-2. **Seraphine form/motive/price `[Unknown, Canon]`:** recognition timing is settled (Ch.10, §36.3); §9.5 proposes staging functions only. Form/motive/price must be recorded before the Ch.10 recognition locks, or clues cannot be checked for fairness — canon decision for Neonyne/coordinator, not filled here.
+2. **Seraphine form/motive/timing `[Unknown, Canon]`:** §9.5 proposes staging functions only. Motive must be recorded before Ch.5 clue content locks, or clues cannot be checked for fairness.
 3. **Adopt/revise quotas §14.2** as production floors, with playtest (27) validation of scene length/count on phone.
 4. **Elyra lie sentence §9.1** and each Tier A lie: writers confirm or replace — but one sentence each, in idiom, before Ch.1 lock.
-5. **Selene ordinary shared scene placement** inside Ch.9 (she is dead-drop only before it; an earlier in-person scene would contradict the outline) and its staging cost.
-6. **Maren herbal teacher** for the Ch.10–epilogue relearning stages `[Canon §36.5]` (Alba/Runa/Letha, §9.3) — choice changes regional weave and who witnesses his repair.
+5. **Selene ordinary shared scene placement** (before Ch.9, §9.4) and its staging cost (new location vs existing church lands).
+6. **Maren herbal teacher** (Alba/Runa/Letha, §9.3) — choice changes regional weave and who witnesses his repair.
 7. **Rest-thread staging budget:** which rest instances need new animation/staging (55/47/05) vs reuse of sanctuary/table staging.
 8. **Ledger home:** file/tool and ID registry ownership (56 data vs continuity doc) — one ledger, cross-referenced, not duplicated.
 
 ## 20. Sources (researched 2026-12-27, own-wording synthesis)
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 20.1 Arc theory; 20.2 Antagonist / boss dramaturgy; 20.3 Reference games; 20.4 Death and grief in games; 20.5 Setup and payoff.
-- Sources: 20 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Sources: 20 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).

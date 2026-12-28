@@ -6,7 +6,7 @@
 
 ## 1. Target result
 
-Create one polished, playable-camera composition that looks like Eclipsia at native phone size: a scarred battlefield being reclaimed by nature, with pale marble ruins, a warm sanctuary focal point, restrained ink-black/red/gold heraldry, green growth, and visually distinct black-violet corruption.
+Create one polished, playable-camera composition that looks like Eclipsia at native phone size: a scarred battlefield being reclaimed by nature, with pale marble ruins, a warm sanctuary focal point, restrained navy/red heraldry, green growth, and visually distinct black-violet corruption.
 
 The pilot must be recognisably part of the current West setting and the approved first-area style reference at `docs/first-area-style-reference.webp`. It must not invent a new region palette, change character canon, or redesign the map.
 

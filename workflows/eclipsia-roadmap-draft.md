@@ -91,12 +91,12 @@ Must include (all core systems at minimum):
 - **Measured unit costs:** one building module, one prop, one NPC, one enemy, one street segment, one animation — actual agent-time incl. rework/QC. This is a deliverable, not a by-product.
 
 **Exit gate P2 (the big gate):**
-- [ ] Maker conformance + technical validation for `production` art status (58 §11A.1) in real Blazium renderer captures + playable build; independent QC re-runs code/proof claims only (makers don't self-QC code/proof), Neonyne look verdict decides look — no independent art-QC gate (PB-D14).
+- [ ] Independent QC pass on visual quality/consistency (in real Blazium renderer captures + playable build; makers don't self-QC).
 - [ ] Playtest: fresh players finish slice, report combat readable/fun; dialogue beat lands; no guidance needed.
 - [ ] Performance: slice meets draft frame budget on desktop + at least one real Android device (smoke tier; full matrix P6).
 - [ ] Unit costs measured; Ch1 forecast rebuilt from them (features × polish × content vs capacity). If forecast doesn't fit, scope cuts (§7) applied **now**, before P3.
 - [ ] Post-mortem: Keep / Rework / Defer / Cut per system.
-- **Decision:** Proceed to Ch1 production / Proceed with rework list / One more constrained slice iteration / Pivot-shelve. Director informed with evidence; identity/look verdicts are Neonyne's; art status is `blockout / candidate / production` (58 §11A.1, maker conformance + technical validation) and independent QC covers code/proof claims only (PB-D14).
+- **Decision:** Proceed to Ch1 production / Proceed with rework list / One more constrained slice iteration / Pivot-shelve. Director informed with evidence; identity/look verdicts are Neonyne's, final-asset status is independent QC's.
 - **Kill trigger:** quality bar missed *or* unit cost × Ch1 content exceeds capacity even after §7 cuts → shrink Ch1 (fewer areas/enemies/forms at same quality) or rework pipeline. Entering P3 on hope is prohibited by this draft.
 
 ### P3 — Chapter 1 Production (Size: L)

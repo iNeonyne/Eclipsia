@@ -1,18 +1,16 @@
 # 69 — Modular Architecture & Building Kit (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = roles/03 + roles/06; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = roles/03 + roles/06; unblock = named evidence in body.
 
-**69 resolution:** #14101C field + small red-cross heraldry (PB-D4; blue allowed, field is chosen not banned) only; pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
+**69 resolution:** White/red-cross heraldry only (no former banner colour); pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
 
 ## 0. Verdict in one page
 
-**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside the BOUNDARIES PB-D15 draw budget (pointer only) / ≤250k tris on Android, and (d) the 3 hero interiors and honest facades both come from
-the same pieces?*
+**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside ≤120 draw calls / ≤250k tris [Canon] on Android, and (d) the 3 hero interiors and behi…
 
-**Verdict [Proposal]: author modular, ship merged.** Pieces are modelled once on a strict grid with socket contracts (§3–§6), assembled into a building *recipe* (piece + transform list), then baked/merged per building into a small number of fade-group meshes sharing one trim/atlas material family (§11). The recipe is the source of truth for layout; the merged mesh is a
-build artefact, never hand-edited (§7).
+**Verdict [Proposal]: author modular, ship merged.** Pieces are modelled once on a strict grid with socket contracts (§3–§6), assembled into a building *recipe* (piece + transform list), then baked/merged per building into a small number of fade-group meshes sharing one trim/atlas material family (§11). The recipe is the source of truth for layout;
 
 1. **The kit is a contract, not a pile of parts.** Grid, pivot, socket, wall thickness, storey height, and roof pitch are signed before the first production piece; changing one later invalidates every piece already made [Sourced §19.4, practitioner consensus; Proposal for Eclipsia values].
 2. **Openings are pieces, never booleans.** A door/window is a wall variant with the hole modelled in, sharing footprint/pivot/UV layout with the plain wall, so layout never breaks when art improves [Sourced §19.1–19.2; Proposal].
@@ -30,15 +28,15 @@ build artefact, never hand-edited (§7).
 
 - **White crystal = Elyra/sanctuary only.** No white-crystal trim, finials, or window glass on ordinary buildings. Sanctuary/shrine pieces are a separate, named sub-kit (§6.8) so the material cannot leak into houses by kitbash.
 - **Purple = corruption + Elyra's scarf.** No purple roofs, doors, shutters, or banners in the West kit. Corruption variants of kit pieces exist only as a labelled overlay set (§8.4) and **never in Briarford plaza**.
-- **Red = eyes/gems/danger/small heraldic cross.** The only red on a Briarford building is the small cross inside the #14101C/red-cross heraldry cell (54 §12.3), at most **one small-red-cross banner per prop/building** [Canon, brief]. No red roofs/doors as "variety".
-- **#14101C banners with small red cross** are Briarford civic identity (06); every banner maps to the same atlas heraldry cell — consistency made physical (54 §12.3). The kit provides banner *mounts*; it never provides a second cross.
+- **Red = eyes/gems/danger/small heraldic cross.** The only red on a Briarford building is the small cross inside the white/red-cross heraldry cell (54 §12.3), at most **one small-red-cross banner per prop/building** [Canon, brief]. No red roofs/doors as "variety".
+- **White banners** are Briarford civic identity (06); every banner maps to the same atlas heraldry cell — consistency made physical (54 §12.3). The kit provides banner *mounts*; it never provides a second cross.
 - **Distinct culture architecture per region** — West humans/battlefield, South beastfolk, East dwarves/dragons, North elves, Center mixed/ruined capital — with species concentrations **non-exclusive** [Canon]. §9 turns this into parameters; a building must not require a species to make sense.
 - **No placeholders shipped as final; quality and consistency are hard rules** [Canon]. A kit piece is blockout / candidate / production (41 vocabulary); "snaps together" is not "finished".
 
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Bethesda kits — Skyrim / Fallout 3–4 (architectural kit system); 2.2 Townscaper (irregular grid, corner pieces, solver); 2.3 Valheim (snap points as authored data); 2.4 Practitioner kit workflow (grid/pivot/texel lock, greybox-from-kit).
-- Sources: see §19 (14 pre-trim URLs, not retained — re-verify before quoting, 44).
+- Sources: 0 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
 
 ## 3. Footprint & grid law
 
@@ -276,7 +274,7 @@ All culture kits share: 2 m module, socket types/positions, door clear width, st
 | Roof | Steep gable/hip, shingle | Broad low slope, deep eaves | Shallow stone/tile, parapet options | Very steep, tall gable/dormer | Broken vaults, patched slopes |
 | Wall | Stone plinth + plaster/timber | Timber/woven screen + clay | Dressed stone, metal trim | Pale timber/stone, tall openings | Marble ruin + brick/timber repair |
 | Openings | Rect., shuttered, aligned heads | Wide, screened, low sill | Small, deep-set, arched | Tall, narrow, pointed option | Grand ruined + small domestic |
-| Motif/trim | #14101C/red-cross heraldry, beam ends | Carved post, woven band | Geometric stone/metal band | Leaf/branch carve, finial | Divine geometry, re-cut by hand |
+| Motif/trim | White/red-cross heraldry, beam ends | Carved post, woven band | Geometric stone/metal band | Leaf/branch carve, finial | Divine geometry, re-cut by hand |
 | Identity risk | Generic medieval | "Tribal hut" cliché | "Dwarf fortress" cliché | "Elf spire" cliché | Ruin = empty set |
 
 The right column is the point: each parameter set names its own cliché failure so QC can reject it. A parameter is derived from climate/material/livelihood/history (59/32 method) or it is a hat.
@@ -314,7 +312,7 @@ Painting craft is 54, density numbers 04, budgets 41. Kit-side law [Proposal]:
 - Tiling fields never inside atlas cells (repeat wraps the atlas, 03/41); roof/wall fields are tiling textures or trim-mapped geometry, decided per surface in the sheet plan, not per piece.
 - Heraldry cell is the only cross source; banner mounts (§6.6) + atlas cell + ≤1 cross banner per building [Canon] are checked together in K7 — geometry, texture, and count.
 - Normal/emissive maps: emissive panes/lamps only by default; normal maps by recorded exception (54 §11). A kit piece that needs a normal map to read has a silhouette problem first.
-Draw-call accounting [Proposal, gate K9 measures worst view]: buildings 2–3 draws facade / 6–8 hero (§7.2); ground chunks, props/MultiMesh, characters, VFX, UI share the remainder of the BOUNDARIES PB-D15 budget (pointer only). **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only).
+Draw-call accounting [Proposal, gate K9 measures worst view]: buildings 2–3 draws facade / 6–8 hero (§7.2); ground chunks, props/MultiMesh, characters, VFX, UI share the remainder of the ≤120 target [Canon].
 
 ## 12. Authoring workflow — Blender → recipe → GLB → Blazium
 
@@ -332,7 +330,7 @@ Pipeline contract is 41; this is the kit-specific route [Proposal].
 
 1. Recipe from 06 footprint/class + §8 variant choices + dressing mounts (32). Greybox recipe first with proxy pieces sharing final footprints (layout proof before art, §2.4).
 2. Merge bake (§7.2) → building GLB + collision/occluder proxies.
-3. Import to Blazium (41 presets), place at recipe transform, capture gameplay zoom day/night at locked pitch −35.264° only (§5.4).
+3. Import to Blazium (41 presets), place at recipe transform, capture gameplay zoom day/night, both camera pitches until pitch locks (§5.4).
 4. Street test with neighbours (K5); device/worst-view count (K9) at street completion, not per house.
 ### 12.3 Naming & manifest
 
@@ -393,11 +391,11 @@ Planning envelope until 06 confirms layout: **16 buildings** (3 hero in-place [C
 
 - Of these, **structural core** (ground+walls+roofs+doors/windows+ stairs/porch+chimney = 48) must exist before street production; trim/mounts/open/sealed sets may trail by one batch [Proposal].
 - Variants inside the count: wear states are texture/ramp variants (§8), not extra geometry, except damaged/ruined geometry variants deferred until story placement demands them — budget +6 pieces contingency, unspent until 32/06 name the buildings [Proposal].
-- Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4 pieces, shared across heroes; furniture is 03 props, not kit [Proposal]. Programme total is therefore **74 unique pieces** (70 BOM + 4 hero-interior delta), not 70 all-in.
-- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at **128 px/m town texel density** (64 px/m superseded; owner 04/BOUNDARIES) [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
+- Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4 pieces, shared across heroes; furniture is 03 props, not kit [Proposal].
+- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] candidate [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
 ### 15.2 Placement estimate (what the BOM buys)
 
-16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 40–57 draws for heroes+facades if *all* visible (3 heroes × 6–8 = 18–24 + 11 facades × 2–3 = 22–33, §7.2), plus shrine/gate draws not yet estimated; a plaza view sees a subset — K9 measures the real worst view, no plaza number is claimed here [Proposal estimate]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
+16 buildings × ~18 piece placements ≈ 290 placements from 70 pieces (≈4× reuse) [Proposal arithmetic]; shipped as ~16 merged buildings ≈ 40–50 draws worst-case if all visible, ~25 in a typical plaza view [Proposal estimate, K9 measures]. If 06's layout doubles building count, piece BOM barely moves; recipe/dressing labour is the scaling cost (§16).
 
 ### 15.3 Later cultures (delta estimate)
 
@@ -423,22 +421,21 @@ Costs are relative agent-effort units until timed; the house test must return ac
 - Schedule honesty: no date/percent claims from this model. Report pieces production / recipes baked / gates passed with PASS/FAIL/NOT RUN; Chapter 1 readiness is Neonyne's call on playtest + device proof, never internal counts [Canon].
 
 ## 17. QC gates — all NOT RUN
-**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/06; checker = independent checker for code/data/proof claims (PB-D14: no art-QC gate — look verdict = Neonyne); unblock = named evidence here.
 
 Independent QC reruns proof claims; makers never self-QC [Canon]. Each gate: PASS / FAIL / NOT RUN / BLOCKED with evidence link.
 
 | Gate | Check | Status |
 |---|---|---|
 | K1 Piece intake | Dimensions/sockets ±1 mm, pivot/facing, naming regex, tri/material budget, sheet revision, manifest complete | NOT RUN |
-| K2 Snap yard | Every socket pairing assembled; no gaps/overlaps/z-fight; trim alignment; locked pitch −35.264° captured | NOT RUN |
+| K2 Snap yard | Every socket pairing assembled; no gaps/overlaps/z-fight; trim alignment; both camera pitches captured | NOT RUN |
 | K3 House proof | One facade + one hero from recipes: merge groups, fade split, door capsule test, day/night phone-zoom capture beside proof sheet | NOT RUN |
 | K4 Variant swap | Plain↔window↔door↔wear swap on placed building: neighbours/collision/nav unchanged | NOT RUN |
 | K5 Street test | §8.3 squint/family/grid/canon tests on a full street, day + night | NOT RUN |
 | K6 Fade/occlusion | Behind-house fade, hero enter/exit reveal, stub collision, no baked occluder on fade groups, telegraph visibility behind buildings | NOT RUN |
 | K7 Canon seal | No sanctuary/corruption pieces in ordinary recipes; colour-law scan; ≤1 cross banner/building; facade honesty (no ajar/glow tease) | NOT RUN |
 | K8 Pipeline round-trip | Blender→GLB→Blazium 0.9.149: groups/names/collision suffixes survive; gltfpack `-noq -kn -km` only; EXT_mesh_gpu_instancing behaviour recorded either way | NOT RUN |
-| K9 Worst-view budget | Plaza combat view on device: draw calls vs BOUNDARIES PB-D15 (pointer only), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
-| K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | DEFERRED (beyond Ch1/West slice, BOUNDARIES rule 8; not a Ch1 NOT RUN) |
+| K9 Worst-view budget | Plaza combat view on device: draw calls vs ≤120/target ≤150 / ship-block >300 (BOUNDARIES tiers), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
+| K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | NOT RUN |
 
 Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; K8 with first bake; K9 at first full street on device; K10 before second region production. A FAIL stops the batch it covers, not the studio: fix the shared artefact (piece/sheet/recipe rule) before fixing instances (54 §13.3 mechanism).
 
@@ -456,12 +453,12 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 - Sanctuary/corruption pieces in ordinary recipes; red/purple "variety" accents; second cross banner.
 - Facade tease (ajar door, glowing handle, interior hint) or hero interior bigger than its footprint (43 honesty).
 - Warehouse copy-paste buildings; hero piece per house; variant that moves sockets; `.001`/final2 forks.
-- Declaring `production`/Neonyne-look-approved from Blender viewport (58 §11A.1); quoting proposal numbers as measured; merging before K3 proof.
+- Declaring final from Blender viewport; quoting proposal numbers as measured; merging before K3 proof.
 ### 18.2 Open decisions [Verify — owner named, not assumed]
 
 1. Roof pitch value + wall thickness lock — house test (03/54 + Neonyne look verdict). Blocks: roof piece production.
 2. Camera pitch: RESOLVED −35.264° locked.
-3. Texel density: **128 px/m town** (04/BOUNDARIES; 64 px/m superseded — no 64/96 A/B reopens it). Sheet layout assuming 64 is superseded; EF9 verdict = sheet revision (§12.4).
+3. Texel density lock (04 EF1/EF9): 128 px/m town proposal vs 64/96 A/B NOT RUN — sheet layout assuming 64 is superseded; EF9 verdict = sheet revision (§12.4).
 4. Merge bake location (Blender script vs Blazium step) + group/suffix survival (41/K8).
 5. GridMap/MultiMesh/EXT instancing measured behaviour in Blazium 0.9.149 (K8/K9) — merging stays law until beaten.
 6. Briarford building count/footprints/classes + which 3 heroes (06/writing, 43 §15) — §15 envelope updates to match.
@@ -471,10 +468,10 @@ Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; 
 10. Culture parameter tables (§9.1) adoption/replacement by writers/continuity (59) before non-West production.
 ---
 
-## 19. Sources (pre-trim URLs not retained — re-verify, 44)
+## 19. Sources (verbatim URLs only, from search/open results)
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 19.1 Bethesda modular kits / kitbashing / art fatigue; 19.2 Townscaper (irregular grid, dual-grid corners, solver); 19.3 Valheim snap points (authored sockets; missing-snap frustration); 19.4 Practitioner modular-kit workflow (grid/pivot/texel lock, repetition ladder); 19.5 Godot primary docs (GridMap, mesh LOD, visibility ranges); 19.6 Blender primary docs (glTF exporter, GPU instances); 19.7 Local playbooks (owners linked, not duplicated).
-- Sources: 14 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- Sources: 14 URL(s) in pre-trim research (2026-12-27); decisions/numbers above are the retained record — re-verify externally before quoting a source as fact (44).
 
 ## 20. Checklists (copy into tickets)
 

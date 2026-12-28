@@ -1,8 +1,6 @@
 class_name Combat3DRemnantDummy
 extends Node3D
-## Corrupted Remnant enemy: CAST8-01 EnemySpriteLayer 8-dir
-## sprite body when the archetype's core8dir set validates,
-## capsule + crystal dressing as the fallback body.
+## Corrupted Remnant capsule enemy (proto, no character model).
 ## AI states IDLE->CHASE->WINDUP(telegraph)->ACTIVE->RECOVERY, plus
 ## STAGGERED (poise break, 76 §5) and DEAD. Arena owns the attack
 ## token/telegraph budget (07 §2.4) and calls begin_windup(); this
@@ -18,21 +16,10 @@ signal phase_changed(phase: int) ## boss only: 2 at <=66%, 3 at <=33%
 enum State { IDLE, CHASE, WINDUP, ACTIVE, RECOVERY, STAGGERED, DEAD,
 		RETURN } ## RETURN appended: existing state ints unchanged
 
-const EnvFit := preload("res://scripts/hd2d/env_fit.gd")
 const MAX_HP := 60.0 ## front-line default (legacy constant)
 const BREAK_VULN_MULT := 1.3
 const POST_BREAK_IMMUNITY := 4.0 ## no stun-lock loops (76 §5)
 const PHASE_THRESHOLDS := [0.66, 0.33] ## locked (07 Step 1/6)
-## Q-9 Signature (doc06): boss-only, sole band above heavy.
-## Placeholder-readable form: once per phase-3 entry (retries if
-## interrupted before recovery), ring with a genuinely safe centre,
-## largest extent/area of any telegraph, 1.05 s windup, token cost
-## 3 (alone under the <=3 cap), authored 1.2 s recovery. Unique
-## shape/colour/timing; unique sound cue NOT claimed (no asset).
-const SIGNATURE_TELEGRAPH := 1.05
-const SIGNATURE_RADIUS := 3.8
-const SIGNATURE_INNER_RATIO := 0.55
-const SIGNATURE_RECOVERY := 1.2
 const LOSE_MULT := 1.5 ## lose/home-leash range = aggro x this (17 §4
 ## hysteresis, tuning proposal): aggro < lose, no boundary flicker
 const POISE_QUIET := 3.0 ## s without poise damage before gauge decays
@@ -82,21 +69,8 @@ var poise_left: float = 40.0
 var status := Combat3DStatus.new()
 var is_boss: bool = false
 var phase: int = 1
-var signature_pending: bool = false ## Q-9: armed on phase-3 entry
-var signature_active: bool = false ## Q-9: winding/striking now
 var launched_left: float = 0.0
 var arena_clamp := true ## main clears for authored region spawns
-var sprite_id: String = "" ## per-spawn override ("" = archetype map)
-var sprite_display_height_m: float = \
-		EnemySpriteLayer.DEFAULT_DISPLAY_HEIGHT_M ## main passes its cell const
-var sprite_status: String = "capsule_fallback:not_bound"
-## CAST8-03 damage tier mirror (layer is source of truth):
-## generic 0 base, 1 <=50% HP, 2 <=25% HP; boss 1 <=66%,
-## 2 <=33% (121 s4 phase enters, cycle7); status records
-## art fallback honestly (no overlay art exists today).
-var damage_tier: int = 0
-var damage_status: String = "d0:base:idle"
-var _sprite_layer: EnemySpriteLayer = null
 var home_position := Vector3.ZERO ## spawn post; leash return/reset
 var _state_left: float = 0.0 ## recovery/stagger/transition timer
 var _break_immunity_left: float = 0.0
@@ -273,74 +247,6 @@ func _build_presentation() -> void:
 	RegionModels._apply_range(ring, 0.0, CULL_END)
 	_dressing.add_child(ring)
 	_build_hp_bar()
-	_bind_sprite()
-
-
-## CAST8-01: bind the archetype's 8-dir sprite set; on success
-## hide capsule + dressing (HP bar stays), on failure show
-## them (fallback contract). Re-run on every presentation
-## rebuild, so configure("boss") swaps the sprite too.
-func _bind_sprite() -> void:
-	if _sprite_layer == null:
-		_sprite_layer = EnemySpriteLayer.new()
-		_sprite_layer.name = "EnemySpriteLayer"
-		add_child(_sprite_layer)
-	sprite_status = _sprite_layer.bind(archetype, sprite_id,
-			sprite_display_height_m,
-			float(_params()["scale"]), CULL_END)
-	_sync_damage_tier() # rebind keeps current HP tier
-	var bound := _sprite_layer.is_bound()
-	if _mesh != null:
-		_mesh.visible = not bound
-	if _dressing != null:
-		_dressing.visible = not bound
-	if _hp_bar != null: # bar rides the sprite cell, not the capsule
-		_hp_bar.position.y = (sprite_display_height_m + 0.2) \
-				/ float(_params()["scale"]) if bound else 2.05
-	_refresh_sprite()
-
-
-func sprite_bound() -> bool:
-	return _sprite_layer != null and _sprite_layer.is_bound()
-
-
-## CAST8-03: push current HP fraction into the sprite layer's
-## damage-tier selection (hysteresis inside the layer). Boss
-## syncs through the 66/33 phase enters (121 s4); every other
-## archetype stays generic 50/25.
-func _sync_damage_tier() -> void:
-	if _sprite_layer == null:
-		return
-	damage_tier = _sprite_layer.set_hp_fraction(hp_frac(),
-			EnemySpriteLayer.visual_state(state,
-					hurt_left > 0.0 and alive, false), is_boss)
-	damage_status = _sprite_layer.damage_status
-
-
-## Face a world-space ground direction and refresh the sprite
-## sector/blob in the same tick (F2, qc-cast8-01): main owns
-## authored-enemy facing and rotates AFTER tick(), so a bare
-## rotation.y write would leave the sector a frame stale --
-## and a stationary in-range enemy never rotated at all.
-## Callers gate on can_windup(): windup/active/recovery sector
-## stays frozen on the telegraph snapshot facing. A near-zero
-## direction keeps the current facing (no atan2(0,0) snap).
-func face_toward(to: Vector3) -> void:
-	var flat := Vector3(to.x, 0.0, to.z)
-	if flat.length() <= 0.01:
-		return
-	rotation.y = atan2(-flat.x, -flat.z)
-	_refresh_sprite()
-
-
-## Facing vector (front = -Z under rotation.y) + state drive
-## for the sprite layer; delta > 0 samples ground movement.
-func _refresh_sprite(delta: float = 0.0) -> void:
-	if _sprite_layer == null:
-		return
-	var facing := Vector3(-sin(rotation.y), 0.0, -cos(rotation.y))
-	_sprite_layer.update_visual(delta, state, facing,
-			hurt_left > 0.0 and alive)
 
 
 func _build_hp_bar() -> void:
@@ -359,11 +265,7 @@ func _build_hp_bar() -> void:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-		# CAST8-06: depth-tested (never through roofs/walls);
-		# prompt band orders it above cast, fill one step over bg.
-		m.no_depth_test = false
-		m.render_priority = EnvFit.PRIORITY_PROMPT \
-				+ (1 if float(spec[2]) > 0.0 else 0)
+		m.no_depth_test = true
 		q.material = m
 		quad.mesh = q
 		quad.position.z = float(spec[2])
@@ -392,18 +294,11 @@ func _set_state(next: int) -> void:
 		return
 	state = next
 	telegraphing = state == State.WINDUP
-	_refresh_sprite()
 	state_changed.emit(state)
 
 ## Attack data for arena telegraph; boss phases intensify inside the
 ## locked floors/caps (telegraph never below 0.45 s).
 func attack_params() -> Dictionary:
-	if is_boss and (signature_pending or signature_active):
-		return {"telegraph": SIGNATURE_TELEGRAPH, "shape": "ring",
-				"radius": SIGNATURE_RADIUS, "damage": 30.0,
-				"cooldown": 2.6, "range": 5.0, "token_cost": 3,
-				"recovery": SIGNATURE_RECOVERY, "signature": true,
-				"inner_ratio": SIGNATURE_INNER_RATIO}
 	var p := _params()
 	var radius := float(p["radius"])
 	var cooldown := float(p["cooldown"])
@@ -425,8 +320,7 @@ func attack_params() -> Dictionary:
 	return {"telegraph": maxf(telegraph, 0.45), "shape": shape,
 			"radius": radius, "damage": damage, "cooldown": cooldown,
 			"range": float(p["range"]),
-			"token_cost": int(p["token_cost"]),
-			"recovery": 0.8, "signature": false, "inner_ratio": 0.0}
+			"token_cost": int(p["token_cost"])}
 
 func hyperarmor_active() -> bool:
 	return bool(_params()["hyperarmor"]) \
@@ -439,26 +333,16 @@ func can_windup() -> bool:
 
 func begin_windup() -> void:
 	if can_windup():
-		if signature_pending:
-			signature_pending = false
-			signature_active = true
-		# Failsafe: owner (arena/main) resolves at telegraph expiry;
-		# if it never does, self-recover instead of sticking in
-		# WINDUP/ACTIVE forever (can_windup would stay false).
-		_state_left = float(attack_params()["telegraph"]) + 0.5
 		_set_state(State.WINDUP)
 
 func begin_active() -> void:
 	if state == State.WINDUP:
 		_set_state(State.ACTIVE)
 
-func begin_recovery(p_recovery: float = -1.0) -> void:
+func begin_recovery() -> void:
 	if state != State.ACTIVE:
 		return
-	# Punish window (07 §2.5); Signature authors 1.2 s (Q-9 sheet).
-	_state_left = p_recovery if p_recovery > 0.0 \
-			else float(attack_params().get("recovery", 0.8))
-	signature_active = false
+	_state_left = 0.8 # punish window (07 §2.5)
 	_set_state(State.RECOVERY)
 
 ## Legacy plain damage. Returns true if the hit landed.
@@ -506,18 +390,13 @@ func _apply_hp_loss(dealt: float) -> void:
 	if _mat != null:
 		_mat.albedo_color = Color(1, 0.85, 0.85) # hurt flash
 	hurt.emit(dealt, hp)
-	_sync_damage_tier() # CAST8-03 tier before anim refresh
-	_refresh_sprite()
-	damage_status = _sprite_layer.damage_status \
-			if _sprite_layer != null else damage_status
 	_refresh_hp_bar()
 	_check_boss_phase()
 	if hp <= 0.0 and alive:
 		alive = false
 		_set_state(State.DEAD)
-		if not sprite_bound(): # sprite death anim owns the corpse
-			rotation_degrees.x = -82.0 # death fall (proto)
-			position.y = 0.35
+		rotation_degrees.x = -82.0 # death fall (proto)
+		position.y = 0.35
 		if _mat != null:
 			_mat.albedo_color = Color(0.16, 0.12, 0.2)
 		_refresh_hp_bar() # hides bar on the corpse
@@ -535,37 +414,27 @@ func _check_boss_phase() -> void:
 		return
 	while phase < 3 and hp_frac() <= float(PHASE_THRESHOLDS[phase - 1]):
 		phase += 1
-		if phase == 3:
-			signature_pending = true # Q-9: next windup is Signature
 		# Transition beat: respite, current telegraph cancelled by arena
 		# via state leaving WINDUP. Hook = phase_changed signal.
 		if state != State.STAGGERED: # poise break keeps its window
 			_state_left = 0.8
 			_set_state(State.RECOVERY)
-		if _sprite_layer != null:
-			# Recorded only: p2/p3 phase art is single-direction,
-			# no swap faked (CAST8-01/03).
-			_sprite_layer.set_phase(phase)
 		phase_changed.emit(phase)
 
 func apply_launch() -> void:
 	if alive:
 		launched_left = 0.7
 
-## Pull/knockback. Hyperarmor (bruiser/boss windup/active) refuses
-## displacement exactly as it refuses poise break, so a committed
-## telegraph cannot be dragged off its marker. Returns moved.
-func apply_displacement(dir: Vector3, dist: float) -> bool:
-	if not alive or hyperarmor_active():
-		return false
+func apply_displacement(dir: Vector3, dist: float) -> void:
+	if not alive:
+		return
 	var flat := Vector3(dir.x, 0, dir.z)
 	if flat.length() < 0.01:
-		return false
+		return
 	position += flat.normalized() * dist
 	if arena_clamp:
 		position.x = clampf(position.x, -11.0, 11.0)
 		position.z = clampf(position.z, -11.0, 11.0)
-	return true
 
 func revive() -> void:
 	_build()
@@ -574,8 +443,6 @@ func revive() -> void:
 	hp = max_hp
 	alive = true
 	phase = 1
-	signature_pending = false
-	signature_active = false
 	poise_left = float(p["poise"])
 	status.clear()
 	status.threshold_mult = 2.0 if is_boss else (1.5
@@ -594,10 +461,6 @@ func revive() -> void:
 		_mat.albedo_color = _base_color
 	_set_state(State.IDLE)
 	telegraphing = false
-	if _sprite_layer != null:
-		_sprite_layer.set_phase(1)
-	_sync_damage_tier() # full HP: back to tier 0
-	_refresh_sprite()
 	_refresh_hp_bar()
 
 ## Advance AI/status/timers. player_pos only used when has_target.
@@ -625,7 +488,6 @@ func tick(delta: float, player_pos: Vector3 = Vector3.ZERO,
 	elif _mesh != null:
 		_mesh.position.y = 0.9
 	if not alive:
-		_refresh_sprite(delta)
 		return
 	var dot := status.tick(delta)
 	if dot > 0.0:
@@ -649,11 +511,6 @@ func tick(delta: float, player_pos: Vector3 = Vector3.ZERO,
 				_move_toward(player_pos, delta)
 		State.RETURN:
 			_move_home(delta) # ignores target until home (17 §4)
-		State.WINDUP, State.ACTIVE:
-			_state_left -= delta # failsafe only; owner resolves first
-			if _state_left <= 0.0:
-				_state_left = 0.8
-				_set_state(State.RECOVERY)
 		State.RECOVERY, State.STAGGERED:
 			_state_left -= delta
 			if _state_left <= 0.0:
@@ -665,7 +522,6 @@ func tick(delta: float, player_pos: Vector3 = Vector3.ZERO,
 					_set_state(State.CHASE)
 		_:
 			pass # WINDUP/ACTIVE timed by arena telegraph
-	_refresh_sprite(delta)
 
 func _flat_dist(to: Vector3) -> float:
 	return Vector2(global_position.x - to.x,

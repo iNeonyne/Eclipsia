@@ -1,3 +1,0 @@
-tres=46 png=88
-copied+hash-verified 134 files to game/assets/characters/split
-excluded families not placed: []

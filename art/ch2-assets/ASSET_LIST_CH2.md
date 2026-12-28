@@ -1,7 +1,5 @@
 # Eclipsia — Chapter 2 Asset List (The Marble Ruin)
 
-> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
-
 Date: 2026-12-27 · Status: **PREP ONLY — list, no generation, no entry final,
 nothing here authorises building Ch.2 ahead of Chapter 1 / Gate 1A**
 (master directive: Ch.1 first; roadmap doc 06 §7: C2 OUTLINE-ONLY).

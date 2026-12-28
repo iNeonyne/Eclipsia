@@ -37,7 +37,7 @@ Briarford street/plaza corner readable at iso on mobile.
 | 4 | Cottage A (B3) | 1 hero + recolour/roof variants ×2–3 for street | 1.5–4k shell | Pixel texture (plaster/stone/tile/ivy); box+roof collision; LOD1/2. Use existing 63k house as hero reference/source, decimate | Have candidate, needs LOD/collision/texture |
 | 5 | Inn (B4) plaza landmark | 1 | 2.5–5k | Pixel texture, blank hanging sign (separate mesh), lantern emissive; collision; LOD1 | Missing |
 | 6 | Alba cottage B (B5, thatched) | 1 | 1.5–4k | Pixel texture (thatch/roses/firewood as geometry-light props); collision; LOD1 | Missing |
-| 7 | Briarford shrine/sanctuary (B2) | 1 | 2–4k + floating crystal | Marble/gold pixel texture, white crystal emissive, one ink-black cloth w/ small red cross; step collision; LOD1 | Missing |
+| 7 | Briarford shrine/sanctuary (B2) | 1 | 2–4k + floating crystal | Marble/gold pixel texture, white crystal emissive, one navy cloth w/ small red cross; step collision; LOD1 | Missing |
 | 8 | Sage tree (V1) | 1 hero + 2–3 scale/rotation variants | ≤1.5k (C measured 1,495) | Pixel texture on trunk/canopy; trunk capsule; LOD1 (canopy blob) | Have A/B/C candidates → pick + texture/LOD/collision |
 | 9 | Street prop kit: well (P13), market stall (P17), lamp post (P16), fence run+gate (P14/P15), banner pole (P5), route marker (P10), crates/barrels (P18), shared table (P23) | 8 models, instanced ×many | 100–900 each | Shared pixel-texture atlas; simple box/capsule collision each; LOD1 for stall/well, none for small props | Missing |
 | 10 | Ground/terrain set for slice: plaza cobble (G10), grass (G6), stone path (G8), road worn (G9), sanctuary marble (G11), grass/plaza edge (G18) | 6 material sets + terrain mesh | Terrain mesh budget TBD by streaming | Seamless pixel textures + normal; terrain collision; texture streaming/mips | Missing |
@@ -75,7 +75,7 @@ interiors generally (no interior models in Ch1 list).
 3. Remnant soldier + boss design (boss explicitly not canon-locked);
    corruption purple language vs white crystal separation.
 4. Nia / Maren / Alba faces and outfits in 3D (same style family as Elyra).
-5. Shrine/sanctuary crystal + banner heraldry (ink-black, small red cross, gold trim,
+5. Shrine/sanctuary crystal + banner heraldry (navy, small red cross,
    max one banner per prop; corruption never in Briarford plaza).
 6. Inn landmark silhouette + blank sign; Alba cottage warmth read.
 

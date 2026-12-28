@@ -1,7 +1,5 @@
 # Elyra VRoid build — independent QC checklist + integration gates
 
-> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
-
 Lane: **QC/VALIDATOR (independent — maker never self-QC)**. This lane owns only
 `elyra-vroid-parallel/qc/`. It does not edit the model, rig, hair, textures or
 props; it inspects a frozen candidate and issues a bounded verdict.

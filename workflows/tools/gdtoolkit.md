@@ -1,7 +1,7 @@
 # gdtoolkit (gdlint/gdformat/gdparse/gdradon) — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: gdtoolkit (gdlint/gdformat/gdparse/gdradon). Status (verified 2026-12-28): INSTALLED. gdtoolkit 4.8.0. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gdtoolkit (gdlint/gdformat/gdparse/gdradon). Status (verified 2026-12-28): INSTALLED. gdtoolkit 4.8.0. Precedence/tool status: BOUNDARIES.
 
 ## Verified commands (2026-12-28)
 
@@ -24,7 +24,7 @@ gdparse --version; gdradon --version # parser / complexity metrics
   never reformat the tree as a side effect. Config (`gdlintrc`/
   `gdformatrc`) changes are pipeline decisions (role 12).
 - Independent code QC (role 11) re-runs lint on the integrated tree;
-  makers never self-QC code. pre-commit 4.7.0 (installed, `~/workspace/tools/bin`)
+  makers never self-QC code. pre-commit 4.7.0 (installed, tools/bin)
   may wire gdtoolkit hooks — see ktx-rfxgen-ci-linters.md.
 
 ## Sources

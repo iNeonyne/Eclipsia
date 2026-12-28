@@ -1,7 +1,7 @@
 # Eclipsia Portable Skills — Index
 
 > Extracted 2026-12-28 per `../129-studio-knowledge-handoffs-portable-skills.md`
-> §5. All eight packs are **candidate** (v0.1.0): usable by their author
+> §5. All five packs are **candidate** (v0.1.0): usable by their author
 > lane, citable as candidate, **not routed as studio process** until
 > adopted (129 §5.4). Playbooks remain the detailed authority.
 
@@ -14,9 +14,6 @@
 | [weapon-layer](weapon-layer/SKILL.md) | Produce the separate weapon/shard layer (Ch1 Dual + Dawnbrand) | `../123-weapon-shard-layer-production.md` (+121 §5, 70 forms) | roles/04 + roles/08 |
 | [sprite-sheet](sprite-sheet/SKILL.md) | Turn cleaned/authored frames into a validated shipping atlas | `../127-sprite-sheet-making-pixelorama.md` (+121 contract, 120 cleanup) | role 05 |
 | [residency](residency/SKILL.md) | Measure/warm residency + shader-compile hitches for an area | `../113-memory-shader-compile-stutter.md` (+118 pooling, 20 streaming) | 113 maker |
-| [handoff](handoff/SKILL.md) | Write the durable lane handoff file + propose manifest rows | `../129-studio-knowledge-handoffs-portable-skills.md` §2–§3 (+39, 74, 58 pointers) | 129 maker + integrator |
-| [video-watch](video-watch/SKILL.md) | Turn video into timestamped frame/clip evidence + review report | `../130-video-watch.md` (+05, 25, 58, 112, 126 pointers) | 130 maker |
-| [image-ledger](image-ledger/SKILL.md) | Record append-only provenance row per image generation/edit | `../131-image-reference-ledger.md` (+31, 120, 121, 126, 129 pointers) | art lane + integrator |
 
 ## Extraction rule (129 §5.1–§5.2)
 
@@ -50,7 +47,7 @@ read and vetted.
 5. **Retirement:** mark `retired` with a pointer to the successor;
    never delete while cited (grep first).
 
-None of the eight packs above has passed this test yet — all are
+None of the five packs above has passed this test yet — all are
 candidate v0.1.0, gates in their source playbooks NOT RUN (residency
 MS2 FAIL stands, see that pack). Do not cite a pack as process
 evidence beyond the files themselves.
@@ -70,4 +67,3 @@ edit cannot retroactively change what a past verdict meant.
 ## Changelog
 
 - 2026-12-28 — index created with five candidate packs (v0.1.0).
-- 2026-12-28 — handoff, video-watch, image-ledger added (eight packs, all candidate v0.1.0).

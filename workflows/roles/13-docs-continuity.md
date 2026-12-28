@@ -1,26 +1,24 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = role 13; unblock = body evidence (§8).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence/tool status: BOUNDARIES.
 
-**Project lock:** Eclipsia — HD-2D action RPG (detailed 2D cast in a 3D
-isometric town, PB-D1), Android mobile-only, Blazium Engine **0.9.149** +
-GDScript, Chapter 1 first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Story/design truth = `../../story/gdd-canon.md`;
-roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
-mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
-This role keeps those authorities *findable, current, and non-contradictory*.
-It does not outrank them, and it authorises no publish/spend/signup.
-
-**Continuity ≠ art QC.** No QC gate for art (Neonyne, 2026-12-27):
-DOCS/CONTINUITY records art status as makers/Neonyne state it
-(`blockout / candidate / production` per 58 §11A.1, plus Neonyne look
-verdict / rejected-by-Neonyne) and must not re-impose an
-independent art-QC/"strictly-final" gate in documentation wording.
-**Code/proof:** makers never self-QC — docs must never upgrade a maker
-claim into a PASS; verdicts are quoted from TEST/QC (role 11) with
-PASS / FAIL / NOT RUN / BLOCKED intact.
+> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+> Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
+> Authorities: process = `../../studio/OPERATING-CONTRACT.md`
+> (canon §35); story/design truth = `../../story/gdd-canon.md`;
+> roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
+> mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
+> This role keeps those authorities *findable, current, and non-contradictory*.
+> It does not outrank them, and it authorises no publish/spend/signup.
+>
+> **Continuity ≠ art QC.** No QC gate for art (Neonyne, 2026-12-27):
+> DOCS/CONTINUITY records art status as makers/Neonyne state it
+> (candidate/usable/rejected-by-Neonyne) and must not re-impose an
+> independent art-QC/"strictly-final" gate in documentation wording.
+> **Code/proof:** makers never self-QC — docs must never upgrade a maker
+> claim into a PASS; verdicts are quoted from TEST/QC (role 11) with
+> PASS / FAIL / NOT RUN / BLOCKED intact.
 
 ---
 
@@ -74,7 +72,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
   date on load-bearing pages.
 - **Alignment audits:** periodic sweep for contradictions (engine,
   world structure, art rules, gates, names/IDs), each defect filed,
-  fixed at source, re-checked — the PB-D1/PB-D7/PB-D8/PB-D14 class of defect.
+  fixed at source, re-checked — the D1/D7/D8/D14 class of defect.
 - **Handoff quality:** session/cycle digests and role files (like this
   set) that let a fresh agent act without the chat history.
 
@@ -103,7 +101,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
 | Master directive | `../../studio/OPERATING-CONTRACT.md` + rulings | Process, gates, reporting format |
 | Roadmap | Doc 06 | STATE, queue, gate checklists, Q-items |
 | Work outputs | Makers, TEST/QC, PERF/RELEASE | Verdicts quoted verbatim with tree/date; counts; NOT RUNs |
-| Known issues/backlog/log | `game/docs/` (repo-relative) | KI items, B-items, research findings, tech debt |
+| Known issues/backlog/log | `docs/` (repo-relative) | KI items, B-items, research findings, tech debt |
 | Spaces copy | Docs / Studio Live / Final Assets | Neonyne-facing wording to verify against canonical docs |
 
 ## 4. Outputs
@@ -119,10 +117,8 @@ stated hard rules), not a pile of prose notes that drifts quietly.
    approved update format — with no upgraded verdicts.
 5. **Space refresh packs** (copy ready for parent to apply) + verification
    note after application; unapplied packs labelled unapplied.
-6. **Glossary/ID registry upkeep:** names, place/character IDs, asset
-   IDs — one spelling, one meaning, everywhere; sanctuary IDs are
-   pending LEDGER D4: record the pending state, never invent/seed an
-   ID (sole Ch1 sanctuary = battlefield, 95) (corpus-pin
+6. **Glossary/ID registry upkeep:** names, place/character IDs, sanctuary
+   IDs, asset IDs — one spelling, one meaning, everywhere (corpus-pin
    drift like `dawnbrand` vs `dawnbrand_arc` is a continuity defect).
 
 ## 5. Workflow
@@ -157,8 +153,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
    consistent fields, status, relationships; timeline ordered;
    introductions precede uses; dead stay dead unless canon says else;
    hard rules list explicit (e.g. corruption never in Briarford plaza;
-   white crystal = Elyra/sanctuary only; heraldry `#14101C` + red
-   cross, blue/navy allowed PB-D4).
+   white crystal = Elyra/sanctuary only; heraldry rules).
 4. **Cross-surface check:** docs vs code behaviour vs Spaces vs digest
    wording — same gate numbers, same status words, same IDs.
 5. **Staleness check:** owner + last-verified on load-bearing pages;
@@ -241,7 +236,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
 ## 9. Anti-patterns
 
 - **Docs as afterthought:** work lands, docs "later", next agent builds
-  from the stale rule. Docs update is part of done.
+  from the stale rule. Docs update is part of done (master §18).
 - **Silent supersession:** editing old text so history looks unanimous;
   or leaving superseded rules unlabelled to trap the next agent.
 - **Verdict laundering:** maker claim → doc "PASS"; point-in-time counts
@@ -255,26 +250,28 @@ gate claims; coordinator/TEST/QC cross-check counts).
   facts buried without typed entries, relationships, or hard-rules list.
 - **Archive-instead-of-delete / delete-the-record:** clutter kept
   "just in case" while licence/canon-history records are deleted —
-  exactly backwards (precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order)).
+  exactly backwards per studio ruling 3.
 - **Jargon walls:** status Neonyne cannot parse; or plain-words vagueness
   where exact IDs/counts were owed. Both fail; plain *and* exact.
 
 ## 10. Eclipsia specifics
 
-- **Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, no local variant stack. Spaces/digests are surfaces, never sources. Conflicts are filed and resolved at the higher authority, not averaged.
+- **Authority stack:** studio contract (process, §35) + rulings >
+  gdd-canon (story/design, §32 shard law wins over master generalities)
+  > doc 06 roadmap (gates/queue) > canon + studio docs > skills/role
+  files > Spaces/digests (surfaces, never sources). Conflicts are filed
+  and resolved at the higher authority, not averaged.
 - **Pivot history that must stay labelled:** Botobia scrapped;
   Ruinlight→Eclipsia; open-world→linear→open-world (canon §30);
-  Unity→Godot→Blazium 0.9.149 (§§33–34); historical 256 PPU wording
-  is not a setting and never overrides locked 128 px/m town texel
-  density / 256×384 cast cell (BOUNDARIES); art resets + no-art-QC ruling; GitHub hourly→
+  Unity→Godot→Blazium 0.9.149 (§§33–34); 256 PPU = density intent, not
+  a literal setting; art resets + no-art-QC ruling; GitHub hourly→
   local-first milestone mirror. Each is a trap if read as current.
 - **Live status discipline:** Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready, device
   NOT RUN until proof says otherwise; art status words follow the
-  no-QC ruling (`blockout / candidate / production` per 58 §11A.1 —
-  `production` = maker conformance + technical validation, not
-  look-approved; Neonyne look verdict can reopen).
-- **Known continuity debts (examples):** PB-D1/PB-D7/PB-D8/PB-D14 alignment defects;
-  KI-06 shard-count circular citation (historical — count LOCKED at 12, PB-D2; close the citation loop, do not re-gate the count); KI-10
+  no-QC ruling (usable on maker checks; Neonyne look verdict can
+  reopen); strictly-final art wording is historical.
+- **Known continuity debts (examples):** D1/D7/D8/D14 alignment defects;
+  KI-06 shard-count circular citation awaiting Neonyne gate; KI-10
   Spaces packs prepared-not-applied; doc 05 Unity technical design =
   historical; Q-14 corpus pin drift. DOCS owns tracking these to closure
   with evidence, not by editing the claim away.
@@ -287,14 +284,13 @@ gate claims; coordinator/TEST/QC cross-check counts).
 - **Neonyne-facing format:** Gate 1A + Chapter 1 bars, Done, Proof with
   PASS/FAIL/NOT RUN, Visual, Review, Blocked, Next with ETA; plain
   words, longer explanations, one digest. Screenshots only when asked.
-- **Free tools only;** no signup/spend/publish from this role; pushes
-  outside the coordinator's standing workflow, and any release/APK
-  distribution, need explicit Neonyne approval (38 §0).
+- **Free tools only;** no signup/spend/publish from this role; GitHub
+  mirror pushes need explicit approval like everything else.
 
 ## 11. Sources
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§4, 10, 14, 17–19 +
-rulings 3, 5; doc 06; `game/docs/KNOWN_ISSUES.md` KI-06, KI-07, KI-10;
+rulings 3, 5; doc 06; `docs/KNOWN_ISSUES.md` KI-06, KI-07, KI-10;
 canon + studio docs index.
 
 Web (accessed 2026-12-27; reference only):

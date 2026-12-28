@@ -41,7 +41,7 @@ history. The questions are the hook; the warmth is why the player stays.
 ring.*
 
 *Light returns slowly. A battlefield under a pale morning sky: warm cracked
-stone, white marble columns broken and green with vines, ink-black banners with
+stone, white marble columns broken and green with vines, navy banners with
 red crosses hanging still. Helmets, shields, and swords among the remains
 of thousands of soldiers. Grass has come back between the stones. Purple
 pools sit in the low places, wrong and quiet, reflecting nothing.*
@@ -82,7 +82,7 @@ with her, uneven, some cracked through with dull light.*
 
 ### Optional object dialogue — awakening field
 
-**Fallen banner:** Ink-black cloth, red cross. The stitching is careful. Someone
+**Fallen banner:** Navy cloth, red cross. The stitching is careful. Someone
 made this to be seen from far away. It is seen by no one now.
 
 **Helmet:** Grass through the visor. Elyra holds it a moment longer than
@@ -624,7 +624,7 @@ in front of it.*
 toward Elyra at once, though there is still no wind. The armour that
 makes its body loosens — breastplate, helmets, spear-ribs — and re-forms
 around the banner-spine: taller now, narrower, a standard-bearer made of
-the dead, its ink-black banner unfurled and blackening at the edges with
+the dead, its navy banner unfurled and blackening at the edges with
 corruption. The pools draw back from the road and gather at its feet
 like a shadow learning a new shape.*
 

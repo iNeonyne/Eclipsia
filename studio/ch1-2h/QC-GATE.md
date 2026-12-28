@@ -46,13 +46,9 @@ cannot clear any criterion (58 §11.4).
 - **F1 Identity conformance (Elyra, checkable items only).** Hood off,
   short white bob, red eyes, *thin* gold halo, gold ear units visible
   at gameplay size, black cloak with purple **scarf/lining only**
-  (purple must not dominate cloak tails/exterior), variant C combat gown (high-slit layered skirt, thigh boots, light
-  armour, less arm armour), black cloth gloves with gold trim kept
-  (replaces skin-hands lock, 2026-12-28 LEDGER D15), android cues
-  D16 options 1+2 (full health: subtle seams, gold ear units, ring
-  irises, sternum port; hurt: left chassis damage reveal — CAST8-03
-  D1 begins / D2 progressed; ceramic doll option 3 NOT chosen),
-  no blue outfit, white crystals (never purple). Any item absent/dominant-wrong =
+  (purple must not dominate cloak tails/exterior), black armour dress,
+  skin hands at full health (robotic parts only as damage state),
+  no blue outfit, white crystals. Any item absent/dominant-wrong =
   FAIL; borderline taste = Neonyne look packet, not QC PASS.
   Cast: one style family with Elyra at gameplay size (G1A-P item 3),
   ≥3 primary silhouette differences per named character, reserved
@@ -118,7 +114,7 @@ README limits were treated as claims to falsify, not evidence.
 | Asset | Verdict | Evidence / why |
 |---|---|---|
 | `your_files/elyra-2d-mc-v3` (6 files; 925×1503 RGBA + 256×384 cell) | **FAIL** as game asset; reference only | Single pose: F2/F3/F5/F6 absent by its own README. F1 breach visible in preview: purple cloak tails dominate (not lining-only), white dress panel vs black armour dress, baked pale shards not reliably countable as 12 (F4 FAIL). Detailed style may inform Lane A; nothing here promotes. |
-| `your_files/elyra-hd2d-8dir` (66 files; 8-dir sheet 4096×1024, 49 part PNGs, 8 Briarford captures + hero 1280×720) | **CANDIDATE** — closest to gate, not final-candidate | Real-renderer Briarford captures exist, 12 2D shards orbiting, pre-lock skin hands (historical candidate description, superseded by 2026-12-28 black-glove lock)/white bob/red eyes present. Blockers: **8 dirs, not 16** (F2); rectangle-masked parts, no painted-under joints (F3); idle/walk only, no combat/hurt/death clips, not wired to movement/facing, proto capsule hidden only for capture (F3/F6); hero proof at **ortho 6.0 m, ~3.05 m sprite** — production 12 m read unproven (F5); purple tails still dominate in S/SE/SW, ear units barely read, shards read as large flat white paper planes in hero shot (F1/F4 borderline→FAIL until fixed/proven at gameplay size); device NOT RUN (F10). |
+| `your_files/elyra-hd2d-8dir` (66 files; 8-dir sheet 4096×1024, 49 part PNGs, 8 Briarford captures + hero 1280×720) | **CANDIDATE** — closest to gate, not final-candidate | Real-renderer Briarford captures exist, 12 2D shards orbiting, skin hands/white bob/red eyes present. Blockers: **8 dirs, not 16** (F2); rectangle-masked parts, no painted-under joints (F3); idle/walk only, no combat/hurt/death clips, not wired to movement/facing, proto capsule hidden only for capture (F3/F6); hero proof at **ortho 6.0 m, ~3.05 m sprite** — production 12 m read unproven (F5); purple tails still dominate in S/SE/SW, ear units barely read, shards read as large flat white paper planes in hero shot (F1/F4 borderline→FAIL until fixed/proven at gameplay size); device NOT RUN (F10). |
 | 2D crystals (8dir orbit + `hd2d-combat` shard set) | **CANDIDATE** | Count discipline is right: combat data `count:12`, allocations 6+6 / 10+2 / 9+3, no solid weapon/hilt (F4 construction PASS). Readability FAIL-risk: hero capture shards are oversized flat planes; combat frames are dark-background staging. Needs in-engine gameplay-camera count+read proof in all forms (F4/F5). |
 | `your_files/hd2d-cast` (143 files, 25 entries, 768×1024 cell, foot y=960, 160-colour palette) | **CANDIDATE** | QC re-ran `tools/validate_hd2d_cast.py`: **PASS all checks**, 25 entries (cell/foot/binary-alpha/palette/hashes/no-duplicates/layer-stack/emissive). Contact sheet: distinct silhouettes, light+dark reads. Blockers: **S direction only** — N/E/W NOT RUN (F2); idle/walk are procedural TEST strips, no authored attack/hurt (F3); **no in-engine Sprite3D capture** at gameplay camera (F5/F6); style-family gap vs detailed Elyra (chunky cast vs fine-detail MC — F1/G1A-P item 3 unproven, needs true-scale line-up); townsfolk purple trousers spend reserved purple on a villager (F1 flag for Neonyne packet). |
 | `your_files/hd2d-combat` (218 files, 25 clip dirs, `combat_clips.json`) | **CANDIDATE** (blocking/staging); **FAIL** as final animation | Clip coverage + ms timing table + 200 ms buffer + ult 1 HP floor are the right shape (F3 data). Contact sheet falsifies final: **one front-¾ body + flip** (F2), no independent limb articulation — attacks read from shard motion + grey wedge arcs that are not hitbox-fitted (F3/F6), body is the older MC cutout with same purple-tail identity issue (F1), never imported/proven in engine (F5). Re-key onto Lane A rig; do not ship wedges. |

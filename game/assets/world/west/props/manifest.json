@@ -124,7 +124,7 @@
    "emissive_sha256": "37986518bdcf6ad9e22e3b65f4c1ba6ac8c5640575ab67ea4b1ef59f5f687d31",
    "source_prompt": "west prop banner cream; high-detail clustered pixel art, 2:1 dimetric isometric, neutral midday upper-left, magenta FF00FF key, no ground shadow; source: sheetD:media-generation-high-detail-clustered-pixel-ar-0-f631da82-3eb8-4da9-b26d-18ef90c79aa1.webp cell r1c1",
    "source_prompt_provenance": "backfilled_from_manifest_description/source/style; verbatim generation prompt not recorded",
-   "heraldry": "D14 2026-12-28: warm ink-black cloth, small red cross, gold trim (legacy filename west_prop_banner_navy); one ink-black banner"
+   "heraldry": "renamed from west_prop_banner_cream (cloth is navy, small red cross); one navy banner"
   },
   {
    "name": "west_prop_banner_flip",

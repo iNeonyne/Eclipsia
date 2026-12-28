@@ -1,10 +1,8 @@
 # 21 — World Design: Open World, Regions, Routes, Gating, Density
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: WLD1–WLD5/WLD7/WLD8 + WLD6-West/WLD9-Ch1 legs NOT RUN, WLD6/WLD9/WLD10 future legs DEFERRED (2026-12-28); owner = this file; unblock = §14 evidence.
-
-> Summary: 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications; 11. Worked example: Briarford and the West; 12. World-state change across chapters; 13. Metrics and playtest (world level); 14. QC gates WLD1–WLD10 (Ch1 legs NOT RUN, future legs DEFERRED); 15. Anti-pattern ban list; 16. Open decisions; 17. Sources (link list; URLs preserved, fetched 2026-12-27); 18. Checklist (macro world review); 19. Variety + natural-looking worlds + verticality (2026-12-27); 20. Map size — minutes, not km² (2026-12-28).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Decision questions (44: decision-first)
 
@@ -116,7 +114,7 @@ load to cross (§10).
   settlement (06 owns placement inside towns). Landmark clones are banned (§15): three
   identical towers navigate worse than one tower + one crane.
 - **Colour law is navigation** `[Canon]`: white = sanctuary/crystal (Elyra/sanctuary only),
-  purple = corruption (+ Elyra's scarf), dark #14101C + small red cross = route/church heraldry (single spec, 30 §4.1), red = danger + RED telegraphs. Macro design
+  purple = corruption (+ Elyra's scarf), dark #14101C = route/church heraldry, red = danger + RED telegraphs. Macro design
   never spends these colours decoratively; a white light on a ridge must mean sanctuary, a
   purple pool must mean corruption. 30 owns the law; this file owns not breaking it at
   continent scale.
@@ -246,11 +244,11 @@ sites/routes/borders/distances remain open in canon and are proposed here.
 
 ### 5.1 West — grief and ordinary life (opening region)
 
-- **Identity** `[Canon]`: warm cracked stone, white marble ruins, #14101C+red-cross banners, green nature
+- **Identity** `[Canon]`: warm cracked stone, white marble ruins, dark #14101C banners, green nature
   reclaiming plains/coast/ancient settlements. Battlefield Wanderer opening; first meal;
   ordinary kindness among remains.
 - **Capital/hub** `[Canon]`: **Aldenmere** — ruined post-exodus majority-human capital,
-  white marble/dark #14101C+red-cross/broken plazas, no king; scavengers/church villages/relic traders in
+  white marble/dark #14101C/broken plazas, no king; scavengers/church villages/relic traders in
   safer outer districts, remnant soldiers + corruption pools inner. Destination and warning,
   **not a functioning hub in Chapter 1**.
 - **Settlements** `[Canon]`: **Briarford** (Sister Alba's village, first meal), **Millow**
@@ -261,7 +259,7 @@ sites/routes/borders/distances remain open in canon and are proposed here.
   plains with ruin pockets. Ford/river geography at Briarford (06 owns town layout; 53 owns
   ford build).
 - **Architecture culture** `[Canon/Inference]`: post-exodus human rebuilding in Threnos
-  marble vocabulary — #14101C banner + small red cross civic identity (single spec) at Briarford (06), white
+  marble vocabulary — dark #14101C banner + small red cross civic identity at Briarford (06), white
   marble ruin grammar at Aldenmere; villages timber/stone, clustered, varied.
 - **Enemies/corruption** `[Canon macro]`: remnant soldiers replaying the war, corruption
   pools (purple, never Briarford plaza), corrupted battlefield remnant boss Ch.1. Danger
@@ -278,8 +276,8 @@ sites/routes/borders/distances remain open in canon and are proposed here.
 
 ### 5.2 South — grief is not weakness
 
-- **Identity** `[Canon]`: dry badlands + warm forests, amber earth, muted green-grey
-  water/shade accents (region palette only; blue/navy allowed, PB-D4). Tracking, hunts, heat/shade routes.
+- **Identity** `[Canon]`: dry badlands + warm forests, amber earth, muted river-teal
+  water/shade accents (region palette only). Tracking, hunts, heat/shade routes.
 - **Capital/hub** `[Canon]`: **Kharum Gathering** — post-exodus majority-beastfolk gathering
   capital; no permanent city, clans gather seasonally around communal pots/story
   fires/hunt-law; when clans leave: tents, bones, banners, memory. Macro consequence
@@ -483,13 +481,8 @@ risk/reward route pairs on at least one leg per region `[Proposal]`.
 
 Canon: ordered main-quest chain, diegetic/soft gating, free exploration inside the unlocked
 danger band, optional quest-marker toggle, regional-band scaling `[Canon]`. Never hard
-invisible walls. **D28 (2026-12-28) overrides any border reading below: NO BORDERS —
-traversal is open, sealed gates can be walked around by design; gating is soft only
-(`sealed_by_story` locks the gate interactable/shortcut, quest machines refuse
-early/out-of-order beats with no flag set, danger/band scaling teaches the route).
-Never add a border/wall ring or story-flag load gate. Border FAIL legs are removed
-(empty plain = content debt, vista fallback = G3 collision debt); G2/G3/G9/G10
-still NOT PASS (CURRENT).** Edges below are readable geography/soft cues, not enclosures.
+invisible walls. Edges are readable geography: river, ridge, cliff, wall, corruption scar,
+closed gate with a keeper, dragon terms.
 
 | Gate type | How it reads in world | Where `[Proposal on Canon]` | Opens by |
 |---|---|---|---|
@@ -583,7 +576,7 @@ icon count.
 ## 9. Sanctuary spacing, shrines, death runs
 
 Canon: death returns to last sanctuary; fast travel sanctuary-to-sanctuary, free, discovered
-only; strict sanctuary-to-sanctuary wording stands **until Neonyne changes it** — 46 §14 (46-Q1)
+only; strict sanctuary-to-sanctuary wording stands **until Neonyne changes it** — 46 §14-D1
 flags anywhere-safe→sanctuary as an open Neonyne decision, and this file does not pre-decide
 it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 
@@ -616,11 +609,11 @@ it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 ### 9.2 Shrine vs sanctuary
 
 `[Proposal on Canon demotion]` Banner Road's demotion sets the vocabulary: a **sanctuary**
-is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (Second Bowl + sanctuary hearths, PB-D9)**, fast-travel endpoint, save/autosave
+is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (sanctuary-only)**, fast-travel endpoint, save/autosave
 anchor (20), story weight. A **shrine** is a minor POI — resonance, lore, map annotation — **no healing** (healing = sanctuary + limited draughts only) — with **no respawn, no fast travel**. Shrines fill micro/minor cadence
 between sanctuaries without diluting sanctuary meaning; if every white light teleports, none
 of them feel like arrival (46 §2.1 adapt). Colour law holds: both may use white crystal
-grammar, sanctuary at landmark scale, shrine at human scale `[Inference — 30 art direction; look verdict Neonyne, no art-QC gate, PB-D14]`.
+grammar, sanctuary at landmark scale, shrine at human scale `[Inference — art gate 30]`.
 
 ### 9.3 Death-run budget
 
@@ -649,7 +642,7 @@ This file sets macro density; owners set numbers. Cite, don't re-derive (BOUNDAR
 
 Streaming implications `[Proposal, implementation owned by 20]`:
 
-- Cell size **64 m × 64 m LOCKED (PB-D8)**: ~28×28 bounding
+- Cell size **64 m × 64 m** stands (20's proposal; thin version agreed): ~28×28 bounding
   grid over 1.8 km, ~250–350 land cells after ocean/void subtraction `[Inference]`. Route
   spacing (§6.2) crosses a 64 m cell every ~14 s pure at 4.5 m/s — load ring must stay ahead at dash-burst
   speed, which is 20's hysteresis/ring design (near 3×3, keep larger), not re-derived here.
@@ -773,14 +766,13 @@ has walked this continent.
 | Session fit | 10/15/25 min sessions: beats completed, sanctuary reached | A satisfying stopping point inside every band (§2.3) |
 | Worst-view performance | Declared worst views (§10) on device, 08 gate | PASS per 08/52 budgets or density cut — never waived by design |
 
-## 14. QC gates WLD1–WLD10 (Ch1 legs NOT RUN; future legs DEFERRED)
-> Gate status 2026-12-28: NOT RUN until run; owner: 21 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
+## 14. QC gates WLD1–WLD10 (all NOT RUN)
 
 Independent QC decides (58); makers never self-QC. Each gate: PASS / FAIL / BLOCKED / NOT
 RUN, honestly, per master directive.
 
 - **WLD1 Scale lock** — Elyra travel speed measured in greybox; §2.2 metres re-derived from
-  minutes; continent bounding box signed by coordinator. NOT RUN (greybox measurement owed; the 4.5 m/s lock itself is closed, PB-D8/D-W1).
+  minutes; continent bounding box signed by coordinator. NOT RUN (speed `[Unknown]`).
 - **WLD2 Route timing** — every §6.2 edge walked/timed in greybox; bands met or graph
   amended. NOT RUN.
 - **WLD3 Beat cadence** — time-to-next-interesting-thing per §13 on West main routes. NOT
@@ -791,15 +783,16 @@ RUN, honestly, per master directive.
   build. NOT RUN.
 - **WLD6 Region identity** — five region sheets each pass Lynch/ identity test in greybox
   screenshots (internal real-renderer capture per master directive; sent to Neonyne only on
-  ask). West leg NOT RUN; other-region legs DEFERRED (only West greybox is even in scope first).
+  ask). NOT RUN (only West greybox is even in scope first).
 - **WLD7 Gating audit** — every gate diegetic, legible, far side visible/rumoured; zero
   invisible walls in collision audit. NOT RUN.
 - **WLD8 Streaming/density proof** — worst views (§10) on real Android device at 60 FPS
   design target, no pop-in/hitch at cell boundaries, deterministic return identical
   (20/08/52 gates). NOT RUN — device proof NOT RUN project-wide.
-- **WLD9 Backtracking audit** — §6.4 budget checked against chapter quest routes Ch.1–3. Ch1 leg NOT RUN; Ch2–Ch3 legs DEFERRED.
+- **WLD9 Backtracking audit** — §6.4 budget checked against chapter quest routes Ch.1–3. NOT
+  RUN.
 - **WLD10 World-state pipeline** — one chapter state change (§12) applied via save deltas
-  and re-walked markers-off. DEFERRED (no chapter transition exists yet).
+  and re-walked markers-off. NOT RUN (no chapter transition exists yet).
 
 Chapter 1 readiness is never claimed from these gates alone: Gate 1A, playtest and device
 proof govern (master directive).
@@ -843,7 +836,7 @@ Reject in review; each ban names its failure case (§4.3):
 |---|---|---|---|
 | D-W1 | Elyra travel speed | **LOCKED 4.5 m/s**; greybox timing evidence NOT RUN, owner 21 | Closed (lock); evidence owed |
 | D-W2 | Continent size lock | 1.8×1.8 km bounding, 1.2–1.5 km² traversable (§2.2) | Coordinator; Neonyne informed (scope) |
-| D-W3 | Fast-travel origin: strict sanctuary→sanctuary vs anywhere-safe | Strict stands `[Canon]`; 46-Q1 already flags it | **Neonyne** (canon wording) |
+| D-W3 | Fast-travel origin: strict sanctuary→sanctuary vs anywhere-safe | Strict stands `[Canon]`; 46 D1 already flags it | **Neonyne** (canon wording) |
 | D-W4 | North first-entry geography (high pass closed `[Canon]`) | Church-lands/shore road (§5.4) | Writers + coordinator |
 | D-W5 | Sanctuary spacing reconciliation with 46 §8.4 | Pure 89–144 s / experienced 3–5 min (§9.1) | 21 owns spacing metres/minutes; 46 owns fast-travel UX |
 | D-W6 | Global landmark final list/heights | §3 candidates | Art lead (30) + writers (59); identity-level sample to Neonyne if look changes |
@@ -852,26 +845,52 @@ Reject in review; each ban names its failure case (§4.3):
 | D-W9 | Region order beyond West | **Closed**: canon order West→South→East→North→return→Center; listed so nobody re-opens it as a design choice | Canon |
 | D-W10 | Camera | **LOCKED ortho yaw 45° pitch −35.264° ~9 m, 128 px/m** | Closed (lock) |
 
-## 17. Sources (link list; URLs preserved, fetched 2026-12-27)
+## 17. Sources
 
-Load-bearing numbers above are `[Proposal]` until greybox/device data replaces them (44).
-1. Density arithmetic: https://gamedesignerx.com/blog/minutes-per-landmark-designing-open-world-density-and-travel-time
-2. POI/fast-travel spacing: https://www.strayspark.studio/blog/open-world-design-pacing-player-freedom
-3. Open-world size/cost: https://www.embeddedtechno.com/articles/open-world-size-unreal-engine
-4. Route density: https://crafting-play.vercel.app/game-design/world-design-and-environmental-systems/world-density-and-content-distribution/
-5. Principles/triangle rule: https://gamedesign.gg/articles/open-world-design-principles/
-6. BotW triangle rule: https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-
-7. Design survey: https://www.zachsimms.com/game-dev/design/open-world/
-8. Death's Door: https://www.bayjinger.com/2021/07/28/deaths-door-2021/ · https://www.xboxtavern.com/deaths-door-review/
-9. CrossCode: https://www.chalgyr.com/2020/07/review-switch-crosscode.html · https://crosscode.fandom.com/wiki/CrossCode
-10. Elden Ring dungeons: https://www.polygon.com/elden-ring-video-game-architecture-book-chapter-5-excerpt/ · https://usecaddie.app/s/the-world-design-of-elden-ring
-11. Checklist fatigue: https://editorialge.com/open-world-fatigue/ · https://medium.com/@choost-games/why-the-best-open-world-games-ignore-their-own-maps-f7b12e7b10c4
-12. Genshin regions: https://mobxio.com/blog/genshin-impact-makes-getting-sidetracked-the-best-part
-13. Hades structure: https://hayao.dev/docs/codex/anchor-hades
-14. Hub-and-spoke: https://datafield.dev/video-game-design/part-04/chapter-19/index.html
-15. Retained provenance: https://www.efeanidi.com/articles/3d-world-exploration/ · https://codex.sweatthis.com/library/murderlands/environment/biome-transitions-and-world-density/ · https://humzatariq.ca/notes/godot-deterministic-chunk-streaming/ · https://www.spritecook.ai/blog/game-optimization-culling-pooling-chunk-streaming
+Retained from thin version (still valid): sources 1, 5 and the BotW/Lynch/CrossCode
+references below. URLs verbatim from search/fetch 2026-12-27 or the thin file; never
+guessed. Search snippets are leads per 44 — load-bearing numbers above are labelled
+`[Proposal]` until greybox/device data replaces them.
 
-Internal: `story/gdd-canon.md` §7–7.3.1, §32; BOUNDARIES; Playbooks 06, 20, 26, 32, 44, 46, 50, 53, 59.
+1. Minutes-per-landmark density arithmetic, beat tiers, sightline chain:
+  https://gamedesignerx.com/blog/minutes-per-landmark-designing-open-world-density-and-travel-time
+2. POI spacing sweet spot, fast-travel spacing, checklist failure:
+  https://www.strayspark.studio/blog/open-world-design-pacing-player-freedom
+3. Open-world size, area-cost square law, on-foot RPG range:
+  https://www.embeddedtechno.com/articles/open-world-size-unreal-engine
+4. Density measured on travelled routes, spacing worked examples:
+  https://crafting-play.vercel.app/game-design/world-design-and-environmental-systems/world-density-and-content-distribution/
+5. Open-world principles, triangle rule, verb budget, clustering:
+  https://gamedesign.gg/articles/open-world-design-principles/
+6. BotW triangle rule (CEDEC 2017 report):
+  https://www.gamedeveloper.com/design/5-design-lessons-learned-from-i-the-legend-of-zelda-breath-of-the-wild-i-
+7. Open-world design survey (landmarks, gating, hub-and-spoke, small-team warning):
+  https://www.zachsimms.com/game-dev/design/open-world/
+8. Death's Door interconnected shortcuts, small team, no map:
+  https://www.bayjinger.com/2021/07/28/deaths-door-2021/ and
+  https://www.xboxtavern.com/deaths-door-review/
+9. CrossCode height layers, landmarks/fast travel, interconnected world:
+  https://www.chalgyr.com/2020/07/review-switch-crosscode.html and
+  https://crosscode.fandom.com/wiki/CrossCode
+10. Elden Ring legacy dungeons, architecture as destination:
+  https://www.polygon.com/elden-ring-video-game-architecture-book-chapter-5-excerpt/ and
+  https://usecaddie.app/s/the-world-design-of-elden-ring 11. Checklist fatigue / empty-scale
+  failure cases: https://editorialge.com/open-world-fatigue/ and
+  https://medium.com/@choost-games/why-the-best-open-world-games-ignore-their-own-maps-f7b12e7b10c4
+  12. Genshin region identity, waypoint shape, short-session payoff (systems lessons only):
+  https://mobxio.com/blog/genshin-impact-makes-getting-sidetracked-the-best-part 13. Hades
+  hub/death-returns-to-story structure: https://hayao.dev/docs/codex/anchor-hades 14.
+  Hub-and-spoke / gating taxonomy:
+  https://datafield.dev/video-game-design/part-04/chapter-19/index.html 15. Thin-version
+  sources retained: https://www.efeanidi.com/articles/3d-world-exploration/ ·
+  https://codex.sweatthis.com/library/murderlands/environment/biome-transitions-and-world-density/
+  · https://humzatariq.ca/notes/godot-deterministic-chunk-streaming/ ·
+  https://www.spritecook.ai/blog/game-optimization-culling-pooling-chunk-streaming
+  (streaming detail now owned by 20; kept as provenance)
+
+Internal authorities: `gdd-canon.md` §7–7.3.1, chapter outline, §32 shard/form unlocks;
+BOUNDARIES.md ownership + provisional numbers; Playbooks 06, 20, 26, 32, 44, 46, 50, 53, 59
+as linked.
 
 ## 18. Checklist (macro world review)
 
@@ -981,7 +1000,6 @@ grid-like, repetitive, or flat.
   setbacks before adding decoration.
 
 ### 19.4 Gates (all NOT RUN)
-> Gate status 2026-12-28: NOT RUN until run; owner: 21 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 - **WLD11 Variety audit** — screenshot repeat check per view/25 m, greyscale
   silhouette test, hide-the-art enemy-decision test. NOT RUN.
 - **WLD12 Naturalness audit** — no straight material edge >6 m, ecotone
@@ -1029,12 +1047,11 @@ Always state gross / traversable / interior separately.
 - Comparisons are scope warnings, not targets: Elden Ring ≈13.5 km²
   playable, Diablo IV ≈60 km², Genshin land ≈24 km², BotW ≈73 km² —
   all 10–50× Eclipsia with mounts/climbing/vehicles/AAA teams.
-- Streaming: **cell 64 m LOCKED (PB-D8)** (~28×28 bounding grid, §10);
-  load 5×5 around Elyra, simulate inner 3×3, one-cell unload
+- Streaming proposal: 128 m chunks (15×15 continent, crossed ≈26 s),
+  load 5×5 around Elyra, simulate inner 3×3, one-chunk unload
   hysteresis, distant landmarks as impostors/HLOD (52 trick stack).
-  (128 m chunk proposal superseded.)
   Gates SZ1–SZ3 NOT RUN: zero pop-in in camera view, no frame >33 ms
-  crossing 64 m cells on POCO target, fast-travel load ≤5 s; session loop
+  crossing chunks on POCO target, fast-travel load ≤5 s; session loop
   satisfying at 10–15 min, sanctuary→objective 2–4 min, never require
   the 8.5-min diagonal.
 

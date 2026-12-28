@@ -18,12 +18,6 @@ extends RefCounted
 ## sequences; conditional bundles go through select_*_line() +
 ## start_line(id). Pot interact calls take_pot()/return_pot();
 ## barks come from eligible_barks(state, DialogueBox barks).
-## D12 milestone beats: an authored crystal-milestone beat grants
-## via grant_milestone_beat(state, beat_id) (or declares
-## grants_milestone_beats in its trigger rule, applied by
-## on_dialogue_finished), then the integrator persists and re-syncs
-## unlocks (story_unlocks -> apply_story_unlocks). No other caller
-## may grant S2/S3.
 
 const PLAY_WINDOW_CHAPTER := 1
 const CONDITIONAL_SEQUENCES: Array[String] = [
@@ -182,14 +176,11 @@ static func is_retired(state: Dictionary) -> bool:
 ## Story unlock derivation (canon unlock order, inventory PH-CODE-06):
 ## Dual Blades from spawn, Dawnbrand Arc (Dual S1) only at the
 ## sanctuary resonance flag, Sword Ch.2, Scythe Ch.4, ultimates
-## Ch.8. Pure over save state so any combat path can gate
-## form/skill/ultimate input on the same truth. S2/S3 read the
-## save's skill_milestones tiers (systems cycle2: 1 = S2, 2 = S3;
-## SaveGame.skill_milestone sanitises corrupt tiers to locked).
-## A milestone earned before its form/S1 unlock stays recorded in
-## the save but reports 0 slots here: skill_slots is a contiguous
-## count, so reporting S2 early would also unlock Dawnbrand Arc
-## (Dual slot 0, resonance-only) as a side effect.
+## Ch.8. Pure over save state so any combat path (2D ShardForms
+## gates already enforce this; the 3D proto does not yet) can gate
+## form/skill/ultimate input on the same truth. S2/S3 crystal
+## milestones are NOT in save state yet, so slots 1/2 report locked
+## here rather than inventing a milestone source.
 const FORM_IDS: Array[String] = ["dual_blades", "sword", "scythe"]
 const FORM_UNLOCK_CHAPTER := {"dual_blades": 1, "sword": 2, "scythe": 4}
 const ULTIMATE_UNLOCK_CHAPTER := 8
@@ -203,17 +194,16 @@ static func story_unlocks(state: Dictionary) -> Dictionary:
 	for form_id: String in FORM_IDS:
 		if chapter >= int(FORM_UNLOCK_CHAPTER[form_id]):
 			forms.append(form_id)
-	var slots: Dictionary = {}
-	for form_id: String in FORM_IDS:
-		var s1 := resonance if form_id == "dual_blades" \
-				else chapter >= int(FORM_UNLOCK_CHAPTER[form_id])
-		slots[form_id] = mini(3, 1 + SaveGame.skill_milestone(
-				state, form_id)) if s1 else 0
 	return {
 		"chapter": chapter,
 		"forms": forms,
 		"dawnbrand_arc": resonance,
-		"skill_slots": slots,
+		# Skill slots usable per form (S1 only; see header note).
+		"skill_slots": {
+			"dual_blades": 1 if resonance else 0,
+			"sword": 1 if chapter >= 2 else 0,
+			"scythe": 1 if chapter >= 4 else 0,
+		},
 		"ultimate": chapter >= ULTIMATE_UNLOCK_CHAPTER,
 	}
 
@@ -232,82 +222,6 @@ static func can_use_skill(state: Dictionary, form_id: String,
 
 static func can_use_ultimate(state: Dictionary) -> bool:
 	return bool(story_unlocks(state)["ultimate"])
-
-
-## D12 S2/S3 crystal-milestone beats (proposal B, user-approved
-## 2026-12-28). Canon: Skill 2/3 unlock by crystal upgrade /
-## skill-tree milestones in the same arc as the form, player-paced
-## with resonance flavour only, never scripted story beats
-## (gdd s27.2/s28.1; exact nodes = progression ticket, still owed).
-## Beat ids are stable generic placeholders (code/tests only, never
-## player-facing text) until canon names the nodes; renaming an id
-## after saves carry its mirror flag would orphan that flag, so ids
-## are append-only. skill_milestones tier is the unlock source of
-## truth; the mirror flag exists only so dialogue/bark gating can
-## read the beat like any other story flag — derivation never reads
-## it, so a flag without the tier unlocks nothing.
-const MILESTONE_BEATS := {
-	"milestone_dual_blades_s2": {"form_id": "dual_blades", "tier": 1,
-		"flag": "flag_milestone_dual_blades_s2_done"},
-	"milestone_dual_blades_s3": {"form_id": "dual_blades", "tier": 2,
-		"flag": "flag_milestone_dual_blades_s3_done"},
-	"milestone_sword_s2": {"form_id": "sword", "tier": 1,
-		"flag": "flag_milestone_sword_s2_done"},
-	"milestone_sword_s3": {"form_id": "sword", "tier": 2,
-		"flag": "flag_milestone_sword_s3_done"},
-	"milestone_scythe_s2": {"form_id": "scythe", "tier": 1,
-		"flag": "flag_milestone_scythe_s2_done"},
-	"milestone_scythe_s3": {"form_id": "scythe", "tier": 2,
-		"flag": "flag_milestone_scythe_s3_done"},
-}
-
-
-static func milestone_beat(beat_id: String) -> Dictionary:
-	return (MILESTONE_BEATS.get(beat_id, {}) as Dictionary).duplicate()
-
-
-## Milestone beats a main-chain dialogue sequence grants on finish,
-## from its trigger rule (grants_milestone_beats; side sequences
-## grant via grant_milestone_beat directly). No Ch.1 rule declares
-## any: Ch.1 stays Dual + Dawnbrand by design.
-static func grants_on_finish(sequence_id: String) -> Array:
-	var rule: Dictionary = trigger_rules().get(sequence_id, {})
-	var out: Array = []
-	for beat_v: Variant in rule.get("grants_milestone_beats", []):
-		out.append(String(beat_v))
-	return out
-
-
-## The only S2/S3 grant path: authored milestone beat -> here ->
-## save tier + mirror flag. Idempotent and once-only: replaying a
-## landed beat is a no-op success (granted=false), so unlock
-## presentation keyed on granted fires exactly once. S3 before S2
-## refuses and records nothing (one verb at a time, s27.2); unknown
-## beat ids fail closed. A beat earned before its form/S1 unlock
-## still records — story_unlocks hides it until S1 lands, so it can
-## never leak Dawnbrand Arc. Returns {ok, reason, granted, beat_id,
-## form_id, tier, flag}; the caller logs/persists (pure logic here).
-static func grant_milestone_beat(state: Dictionary,
-		beat_id: String) -> Dictionary:
-	var beat := milestone_beat(beat_id)
-	if beat.is_empty():
-		return {"ok": false, "reason": "unknown_milestone_beat",
-			"granted": false, "beat_id": beat_id}
-	var form_id := String(beat["form_id"])
-	var tier := int(beat["tier"])
-	var current := SaveGame.skill_milestone(state, form_id)
-	if tier == 2 and current < 1:
-		return {"ok": false, "reason": "requires_s2_milestone_first",
-			"granted": false, "beat_id": beat_id,
-			"form_id": form_id, "tier": tier}
-	var rose := SaveGame.grant_skill_milestone(state, form_id, tier)
-	# Mirror flag reconciles even on replay (tier landed via an
-	# older save path): flag follows tier, never the reverse.
-	_flags(state)[String(beat["flag"])] = true
-	return {"ok": true, "reason": "" if rose else "already_granted",
-		"granted": rose, "beat_id": beat_id, "form_id": form_id,
-		"tier": SaveGame.skill_milestone(state, form_id),
-		"flag": String(beat["flag"])}
 
 
 static func quest(state: Dictionary) -> Dictionary:
@@ -654,31 +568,6 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 			return {"ok": false, "reason": String(gate["reason"]),
 				"retry": false, "applied": applied,
 				"missing": gate["missing"], "forbidden": gate["forbidden"]}
-	# D12 grants declared by the trigger rule are pre-validated
-	# before anything applies: an unknown beat id or an S3 without
-	# its S2 (counting grants earlier in the same list) refuses the
-	# whole finish atomically — data drift must never half-land a
-	# beat or silently lock a skill. Replay of a landed sequence
-	# returned above, so a grant added to data later never backfills
-	# an already-seen beat (backfill policy: none).
-	var milestone_grants: Array = grants_on_finish(sequence_id) \
-		if sequence_id in MAIN_SEQUENCES else []
-	if not milestone_grants.is_empty():
-		var sim_tiers: Dictionary = {}
-		for form_id: String in FORM_IDS:
-			sim_tiers[form_id] = SaveGame.skill_milestone(state, form_id)
-		for beat_v: Variant in milestone_grants:
-			var beat := milestone_beat(String(beat_v))
-			if beat.is_empty():
-				return {"ok": false, "reason": "unknown_milestone_beat",
-					"retry": false, "applied": applied}
-			var beat_form := String(beat["form_id"])
-			if int(beat["tier"]) == 2 and int(sim_tiers[beat_form]) < 1:
-				return {"ok": false,
-					"reason": "requires_s2_milestone_first",
-					"retry": false, "applied": applied}
-			sim_tiers[beat_form] = maxi(int(sim_tiers[beat_form]),
-				int(beat["tier"]))
 
 	match sequence_id:
 		"ch1_briarford":
@@ -810,15 +699,6 @@ static func on_dialogue_finished(state: Dictionary, sequence_id: String,
 				# SaveGame.validate re-derives it for legacy saves.
 				state["chapter"] = PLAY_WINDOW_CHAPTER + 1
 				applied.append("chapter_advanced_to_2")
-
-	# Pre-validated D12 grants land with the beat (skip follows the
-	# same policy as sets_on_finish). applied carries the beat id
-	# only when the tier actually rose: that entry is the caller's
-	# once-only unlock-presentation/log token.
-	for beat_v: Variant in milestone_grants:
-		var grant := grant_milestone_beat(state, String(beat_v))
-		if bool(grant["granted"]):
-			applied.append(String(beat_v))
 
 	if not seen.has(sequence_id):
 		seen.append(sequence_id)

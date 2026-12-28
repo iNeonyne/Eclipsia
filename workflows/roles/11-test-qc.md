@@ -1,34 +1,31 @@
 # 11 — TEST / QC Role — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence/tool status: BOUNDARIES.
 
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+> Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
+> open-world compact continent, Chapter 1 / western region first.
+> Process authority: `../../studio/OPERATING-CONTRACT.md`
+> (canon §35, adopted by Neonyne 2026-12-27). Story/design truth:
+> `../../story/gdd-canon.md`. Roadmap/acceptance:
+> `../../studio/03-ROADMAP-P0-P1.md`.
+> This file defines a **role**, it does not change canon, gates, or status.
+> At writing: Gate 1A **0/2** [historical snapshot — verify in studio/STATUS.md], Chapter 1 **not ready**, device proof
+> **NOT RUN** — TEST/QC must never report otherwise on internal checks alone.
 
-**Project shape:** Eclipsia — HD-2D action RPG (detailed 2D cast,
-PB-D1, in a 3D isometric pixel-texture town), mobile-only Android
-(no desktop/WASD/gamepad/ultrawide, PB-D12), Blazium **0.9.149** +
-GDScript, `gl_compatibility` (PB-D6), open-world compact continent,
-Chapter 1 / western region first. Story/design truth:
-`../../story/gdd-canon.md`. Roadmap/acceptance:
-`../../studio/03-ROADMAP-P0-P1.md`.
-This file defines a **role**, it does not change canon, gates, or status.
-At writing: Gate 1A **0/2** [historical snapshot — verify in studio/STATUS.md], Chapter 1 **not ready**, device proof
-**NOT RUN** — TEST/QC must never report otherwise on internal checks alone.
-
-**Two non-negotiable Eclipsia rules shape this whole role (PB-D14):**
-1. **Makers never self-QC code / proof claims.** The agent that wrote a
-   system, fix, or test cannot be the sole checker who passes it.
-2. **No QC gate for art (Neonyne, 2026-12-27, "No need for qc for art").**
-   Candidate art that passes the *maker's* quality / consistency / cut /
-   fringe checks is usable / production-usable without an independent
-   art-QC verdict. Neonyne's identity/look verdict still wins and can
-   reject/reopen any asset. TEST/QC therefore does **not** block art
-   promotion, does not re-impose a "strictly-final by independent QC"
-   art gate, and does not spend cycles art-QC-ing. It *does* still test
-   code that loads/places/animates art, collisions, sorting, streaming,
-   save flags, and rendered behaviour — that is code/proof, not art taste.
+> **Two non-negotiable Eclipsia rules shape this whole role:**
+> 1. **Makers never self-QC code / proof claims.** The agent that wrote a
+>    system, fix, or test cannot be the sole checker who passes it.
+> 2. **No QC gate for art (Neonyne, 2026-12-27, "No need for qc for art").**
+>    Candidate art that passes the *maker's* quality / consistency / cut /
+>    fringe checks is usable / production-usable without an independent
+>    art-QC verdict. Neonyne's identity/look verdict still wins and can
+>    reject/reopen any asset. TEST/QC therefore does **not** block art
+>    promotion, does not re-impose a "strictly-final by independent QC"
+>    art gate, and does not spend cycles art-QC-ing. It *does* still test
+>    code that loads/places/animates art, collisions, sorting, streaming,
+>    save flags, and rendered behaviour — that is code/proof, not art taste.
 
 ---
 
@@ -87,10 +84,7 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
   verdicts that are Neonyne gates — TEST/QC prepares evidence; Neonyne
   decides where the studio contract says so.
 - Publishing, pushing, APK distribution, spend, signups — explicit Neonyne
-  approval; TEST/QC never authorises these. Recorded exception, not a
-  blanket: **push go 2026-12-28** (BOUNDARIES approvals record) authorises
-  push only — still zero 2D/3D assets without separate approval, no
-  force-push, no APK publish/send.
+  approval every time; TEST/QC never authorises these.
 - Performance budgets themselves (PERFORMANCE/RELEASE owns budgets;
   TEST/QC tests *against* them and reports breaches) — see role 12.
 - Documentation truth (DOCS/CONTINUITY owns it; TEST/QC flags
@@ -101,11 +95,11 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
 | Input | Source of truth | What TEST/QC extracts |
 |---|---|---|
 | Ticket + acceptance criteria | Coordinator / planner | Expected behaviour, out-of-scope, evidence required |
-| Canon / design facts | `../../story/gdd-canon.md` (incl. §32 shard law), canon | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
+| Canon / design facts | `gdd-canon.md` (incl. §32 shard law), canon | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
 | Roadmap gates | Doc 06 (Gate 1A-Greybox → 1A-Production → C1…) | Gate checklist items, Q-10–Q-14 proof items, what counts as exit evidence |
 | Maker handoff | Maker agent | Diff/file list, maker's own test results (treated as *claims*, not proof), known limitations |
 | Frozen tree identity | Local workspace | Commit/hash or file-hash manifest; proof on a moving tree is point-in-time only |
-| Known issues / backlog | `../../game/docs/KNOWN_ISSUES.md`, `../../game/docs/IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
+| Known issues / backlog | `docs/KNOWN_ISSUES.md`, `IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
 | Build/device state | PERFORMANCE/RELEASE | Which APK/build, which device (POCO X6 Pro is current test target, not min spec), renderer actually used |
 | Prior QC verdicts | QC records / improvement log | What was FAIL/NOT RUN last cycle; nothing is upgraded by optimism |
 
@@ -176,7 +170,7 @@ BLOCKED/NOT RUN for the affected checks and tests what *can* be tested.
 5. **Adversarial pass:** try to break it — boundary values, legacy saves,
    skipped/repeated triggers, death/respawn mid-quest, form-switch
    mid-skill, ultimate self-damage floor (never below 1 HP), input
-   buffering (PB-D8), dialogue re-entry. Seek counterexamples, not
+   buffering (200 ms), dialogue re-entry. Seek counterexamples, not
    confirmation.
 6. **Check the tests themselves:** would removing the core logic turn a
    test red? (removable-handler litmus). Tests asserting private internals,
@@ -198,7 +192,7 @@ NOT RUN on a required item downgrades the gate — it is never rounded up.
 ### 5.4 Bug lifecycle
 Report → triage (severity × priority, owner) → maker fix + regression
 test → TEST/QC verifies fix *and* neighbours → close with evidence in
-`../../game/docs/IMPROVEMENT_LOG.md` / known-issues update via DOCS/CONTINUITY.
+`IMPROVEMENT_LOG.md` / known-issues update via DOCS/CONTINUITY.
 Reopened bugs keep their history; regressions get a test before the fix.
 
 ## 6. Checklists & templates
@@ -305,20 +299,17 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 - **Canon oracles to pin in tests:** §32 shard identity (flying white
   shards visibly assembling into Dual Blades/Sword/Scythe, no solid
   weapon/hilt, freeze-frame countable shards); 3 skills + ultimate per
-  form; ultimate self-damage never below 1 HP; Ch1 scope = Dual +
-  Dawnbrand unlock (later: Ch2 Cinder Halo / Ch4 Umbral Lance /
-  Ch8 Eclipse Requiem); telegraph
-  floor 0.45 s; ≤6 enemies / ≤3 telegraphs; locked input buffer (PB-D8);
+  form; ultimate self-damage never below 1 HP; unlocks Ch1 Dawnbrand /
+  Ch2 Cinder Halo / Ch4 Umbral Lance / Ch8 Eclipse Requiem; telegraph
+  floor 0.45 s; ≤6 enemies / ≤3 telegraphs; 200 ms input buffer;
   sanctuary respawn; ordered main-quest chain with diegetic soft gating.
-  (Weapon layer per PB-D2/D24/D26: idle 0 floating crystals,
-  Dual daggers separate combat-only layer, Sword/Scythe paused.)
+  (Shard count 12 is implementation truth with a Neonyne canon gate open
+  per KI-06 — test behaviour, do not cite §32 for the number.)
 - **Known-issue regression targets (examples):** dialogue call-site
   coverage (15 sequences), meal-flag/west-open + legacy-save soft-lock,
   Dawnbrand locked before resonance, NPC prompt gating context,
   streaming decision logic vs wired coordinator (logic PASS ≠ seam/device
-  proof, Q-12), residency audit ≠ device PSS (Q-11). Residency go
-  2026-12-28 (BOUNDARIES) authorises implementation; it is not residency
-  proof and does not upgrade any NOT RUN.
+  proof, Q-12), residency audit ≠ device PSS (Q-11).
 - **Current baseline discipline:** counts quoted in docs (e.g. Autowork
   205/5038, autotest 32/32 at a 2026-12-27 cycle) are point-in-time on a
   parallel-edited tree. TEST/QC re-runs on the identified tree and quotes
@@ -338,7 +329,7 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§9, 12, 18–19 + ruling 5
 (no art QC); studio roadmap/gates docs (PASS/FAIL/NOT RUN counting);
-`../../game/docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
+`docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
 
 Web (accessed 2026-12-27; reference only, Eclipsia rules win on conflict):
 - Independent verification / maker≠checker for agent teams:

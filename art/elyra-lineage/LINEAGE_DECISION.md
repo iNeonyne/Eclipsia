@@ -1,7 +1,5 @@
 # Elyra single lineage — decision + candidate (audit order 2, 2026-12-28)
 
-> **Historical candidate description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Wording below (incl. any skin-hands mention) describes this older candidate, not the current lock.
-
 Candidate, NOT final. No game code/scene integration (perf lane), no Playbook edits, no export/publish.
 Concept goal: `~/workspace/user/files/1000536271_2_pbko.png` — white bob, red eyes, thin gold
 halo/ear units, black cloak with purple scarf/lining only, skin hands at full health, 12 white

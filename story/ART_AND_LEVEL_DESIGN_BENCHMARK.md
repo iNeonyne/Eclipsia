@@ -32,7 +32,7 @@ Primary research:
 ### Keep
 - Pure, directly authored 2D isometric pixel art. No 3D production renders or 2D/3D hybrid assets.
 - Detailed atmospheric pixel art (detail level C), with painted volume built from pixel clusters.
-- The first-area material identity: warm cracked battlefield stone, pale marble ruins, reclaiming green growth, golden sanctuary details, ink-black/red/gold heraldry and visually distinct violet-black corruption.
+- The first-area material identity: warm cracked battlefield stone, pale marble ruins, reclaiming green growth, golden sanctuary details, navy/red heraldry and visually distinct violet-black corruption.
 - Elyra's locked production-v3 identity and white crystal system. Existing canon/palette rules remain authoritative.
 - Strong contrast between the readable actor layer and quieter environment layer.
 

@@ -10,15 +10,15 @@ owner: 113 maker · source playbooks: 113 (118, 20, 41/52, 105, 84 pointers)
 
 Authority: `../../113-memory-shader-compile-stutter.md`. This pack
 only sequences it; on conflict 113 §1/§4 win over its §5 examples.
-Locks: BOUNDARIES PB-D1–PB-D15; LEDGER D27 (no hard RAM cap,
-~512 MiB sprite / ~1.5–2 GB game guides, 12 GB class first).
+Locks: BOUNDARIES PB-D1–PB-D15. User decision 2026-12-28
+"residency go" (LEDGER D13, not PB-D13) authorises implementation
+only — it is not a gate verdict and claims no PASS.
 
-**Standing evidence (cycle 19 sync):** adoption **EXECUTED
-cycle 18** (cast+Elyra-body, flag on, maker targeted PASS, QC
-owed); audit **FAIL** (14/15 hard, guide 3/5, duplicate 12.54 MiB
-FAIL, static 731.23 WARN vs guide, S2 163.47 in guide), G6 NOT
-PASS, MS2 FAIL, MS1/MS3/device/frozen NOT RUN. Never report MS2
-clean without duplicate fix + frozen re-measure (113 §1/§4).
+**Standing evidence:** MS2 is **FAIL** on 2026-12-28 evidence
+(frozen-tree worst resident 2,063.85 MiB vs ≤80 MiB hard) until
+the D13 decided shipping set is applied and re-measured on the
+frozen tree. MS1/MS3 NOT RUN. Never report MS2 clean, "close",
+or NOT RUN without that re-measure (113 §1/§4/§5.2).
 
 ## Trigger / inputs
 - Trigger: an area/transition ticket needs a warm-up manifest,
@@ -26,7 +26,7 @@ clean without duplicate fix + frozen re-measure (113 §1/§4).
   (113 §3 checklist), or a hitch/residency claim needs measuring.
 - Inputs: ticket + area/transition (from → to); frozen tree/commit;
   device + dev build id; chunk-ring state (current + neighbours,
-  20); adoption scope applied (cycle-18 cast+Elyra-body — which scope, explicitly).
+  20); shipping set applied (LEDGER D13 — which one, explicitly).
 - Editor-only numbers are labelled as such and never close a
   device gate.
 
@@ -44,8 +44,8 @@ clean without duplicate fix + frozen re-measure (113 §1/§4).
    to 118 — do not enlarge the warm-up manifest to hide it.
 4. Measure residency as **two separate lines, never merged** (§1):
    streamed texture VRAM vs its ceiling (BOUNDARIES provisional
-   table, 41/28), current + neighbour ring only; resident sprites
-   vs ~512 MiB D27 guide (WARN over guide). Check eviction on ring
+   table, 41/28), current + neighbour ring only; cast/Elyra
+   residency vs its hard/target ceilings. Check eviction on ring
    exit (ring creep = residency grows with session length).
 5. Low-tier shed drill (§5.3): force low tier in the same view,
    shed backdrop/ambience first, capture worst view; telegraph/
@@ -55,20 +55,20 @@ clean without duplicate fix + frozen re-measure (113 §1/§4).
 - MS1: manifest covers 100% of incoming shaders/materials; drill
   spike log 0 first-use spikes. "Only the first cast" is the
   failure MS1 exists to catch, not an excuse.
-- MS2: guide + hard audit checks held in profiler on the stated
-  frozen tree/device; a different tree, partial cast set, or
-  warm editor session does not supersede the cycle-18 FAIL.
+- MS2: both ceilings held in profiler on the stated frozen tree/
+  device after the D13 shipping set; a different tree, partial
+  cast set, or warm editor session does not supersede the FAIL.
 - MS3: shed list exercised in §1 order + readability capture;
   harder-to-read RED telegraph = MS3 FAIL even if residency improved.
-- Known-bad test: cycle-18 duplicate 12.54 MiB must read FAIL
-  under the §5.2 reading; if your table calls it PASS/NOT RUN, the table is
+- Known-bad test: the 2026-12-28 figure must read FAIL under the
+  §5.2 reading; if your table calls it PASS/NOT RUN, the table is
   wrong. Thresholds change in 113 §1/§4 or not at all — no local
   looser spike definition.
 
 ## Evidence
 Copy the 113 §7 template per ticket, every field filled: tree/
 device/area/ring, manifest + drill order + spike log path with
-cause tags, two-line residency + profiler capture + adoption scope,
+cause tags, two-line residency + profiler capture + shipping set,
 shed list + readability capture, verdicts MS1/MS2/MS3 honest
 PASS/FAIL/NOT RUN. Handoff per 129 §2 pinning "ran residency v0.1.0".
 

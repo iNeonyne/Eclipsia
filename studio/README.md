@@ -11,11 +11,9 @@ and traditional detailed 2D pixel-art characters. **Mobile-only Android**,
 Blazium/GDScript + Blender. Elyra's crystal shards assemble into Dual Blades /
 Sword / Scythe. Chapter 1: Briarford.
 
-**Knowledge base:** Eclipsia Studio Playbooks — at HEAD `6dff073`+: `workflows/` (119 topic playbooks, 01–121 excl. 11/36) +
-`workflows/roles/` (16 role playbooks) + `workflows/tools/`
-(27 tool files), 132 finder routes. Playbook improvement loops continue per cycle;
-its counts/changes are not cited as committed — re-sync this README
-when it lands,
+**Knowledge base:** Eclipsia Studio Playbooks — `workflows/`
+(120 topic playbooks, 01–120) + `workflows/roles/` (18 role playbooks,
+01–18) + `workflows/tools/` (32 tool files),
 including the Playbook Scout, role 17, who researches missing/useful
 playbooks and guards the library).
 Every ticket brief names its playbook + role; checklists become ticket items.
@@ -30,7 +28,7 @@ no duplicate numbers. Newest additions: 41 asset pipeline, 42 interaction,
 51 icons, 52 rendering, 53 terrain/ground/roads/water, 54 hand-painted
 texture craft, 55 cutscene/dialogue staging, 56 content authoring/data,
 57 CI/headless automation, 58 QC, 59 lore/worldbuilding,
-60 character controller/physics/collision, 61 enemy/creature roster; newest expansion: 04 environment-fit detailed 2D cast (EF1–EF9 NOT RUN; dedicated finder route + consumer pointers synced 2026-12-28, 132 routes),
+60 character controller/physics/collision, 61 enemy/creature roster; newest expansion: 04 environment-fit detailed 2D cast (EF1–EF9 NOT RUN; dedicated finder route + consumer pointers synced 2026-12-28, 120 routes),
 62 chapter/arc structure, 63 character arcs/antagonists, 64 scene-writing
 craft, 65 branching/consequence/endings, 66 narrative systems integration,
 67 dialogue portraits (decision-blocked), 68 post-launch chapter pipeline,
@@ -55,7 +53,7 @@ allocation, 119 deterministic fixed-tick/replay, 120 AI 2D sprite cleanup/consis
 03 props/reuse, 05 rig/animation, 06 game maps/map-making, 13 writing/quests,
 20 save/streaming and 21 world design expanded; 02 human-model deep dive
 (image-to-3D/prompt/Blender) and 39 §18 autonomous workflow + 09 §13B
-added 2026-12-28 (wave additions above are uncommitted until the fix wave lands). Counts cited: committed HEAD 119 topics / 16 roles / 27 tool files / 132 finder routes; wave counts not cited as committed. Tool status: LEDGER D11 (Blazium, Blender, Git LFS, JDK/Android — build-tools 36.1.0 + licences missing, APK FAIL config — ImageMagick, gitleaks, Unfaker, Tiled, tools/bin set installed); Pixel Snapper banned, Unfaker allowed.
+added 2026-12-28. Counts verified 2026-12-28 (cycle2 docs sync: 120 topics 01–120 no gaps, 18 roles, 32 tool files (incl. unfaker.md added 2026-12-28), 120 finder routes). Tool status (lock 2026-12-28): local tools Blazium + Blender + Git LFS only; Pixel Snapper banned, Unfaker allowed; earlier installed/revived/deleted tool lists are historical, not approved routes.
 
 > **Standing rule (Neonyne, 2026-12-27): always update the studio as we
 > add Playbooks.** A new, expanded, merged or retired Playbook (topic, role
@@ -73,18 +71,18 @@ added 2026-12-28 (wave additions above are uncommitted until the fix wave lands)
 | File | What |
 |---|---|
 | [00-CHARTER.md](00-CHARTER.md) | Mission, locked direction, pillars, autonomy + Neonyne gates |
-| [01-ORG-AND-LEADS.md](01-ORG-AND-LEADS.md) | Coordinator, 5 leads, 16 roles (HEAD), RACI, spawn rules |
+| [01-ORG-AND-LEADS.md](01-ORG-AND-LEADS.md) | Coordinator, 5 leads, 18 roles, RACI, spawn rules |
 | [02-OPERATING-LOOP.md](02-OPERATING-LOOP.md) | Cycle: tickets → benchmark → build → QC → integrate → digest → loop |
-| [03-ROADMAP-P0-P1.md](03-ROADMAP-P0-P1.md) | Whole-game roadmap: honest baseline, phases A–G, lane map, decisions, risks (filename kept for links) |
+| [03-ROADMAP-P0-P1.md](03-ROADMAP-P0-P1.md) | P0 re-baseline, P1 3D prototype, P2 vertical-slice gate |
 | [04-GATES-AND-QC.md](04-GATES-AND-QC.md) | Neonyne gates, internal gates, proof ladder PASS/FAIL/NOT RUN/BLOCKED |
 | [05-TICKET-SYSTEM.md](05-TICKET-SYSTEM.md) | Ticket template/states/priority, definition of done, digest format |
 | [06-VERTICAL-SLICE-PREP.md](06-VERTICAL-SLICE-PREP.md) | Briarford street slice prep: bounds, Elyra, enemy, camera, assets |
-| [tickets/P0-P1-TICKETS.md](tickets/P0-P1-TICKETS.md) | Legacy P0/P1 tickets + §Cycle 2 tickets C2-* (statuses current: C2-AUDIO/UI/QUEST done headless) |
+| [tickets/P0-P1-TICKETS.md](tickets/P0-P1-TICKETS.md) | Concrete P0/P1 tickets by lead, parallel batches |
 | [07-BEHAVIOUR-TOUCH-MAP.md](07-BEHAVIOUR-TOUCH-MAP.md) | GiantWaffle discipline: design-doc pointer, CHANGELOG, touch/don't-touch map, playable turnaround |
 | [CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md](CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md) | Approved HD-2D visual target, audio/music direction, text-only dialogue policy, narrative research mandate and canon safeguards |
 | [CURRENT.md](CURRENT.md) | **Current state (1 page, overwritten each cycle) — read this first** |
 | [CHANGELOG.md](CHANGELOG.md) | Append-only history (newest on top; never current truth) |
-| [GATE-MAP.md](GATE-MAP.md) | Gate 1A ↔ roadmap phases A–G mapping (old P0–P6 traceability) |
+| [GATE-MAP.md](GATE-MAP.md) | Gate 1A ↔ P0–P6 phase mapping |
 | [LEDGER.md](LEDGER.md) | Metrics per cycle + decision queue + machinery honesty |
 | [STATUS.md](STATUS.md) | Pointer to CURRENT.md (kept so existing links do not break) |
 
@@ -121,7 +119,7 @@ traceability, WIP caps by review capacity, frozen-tree proof, isolation
 pilot, fresh-context executors, reuse/hardening slice, reviewer-owned
 core tests, accepted-work metrics, research stop rule, Neonyne decision
 packets. Report after one cycle; keep/tune/drop with Neonyne before
-permanent. Gates VB1–VB5 NOT RUN. Committed library counts 119 topics / 16 roles / 27 tool files / 132 routes (above); fix wave mid-sync uncommitted.
+permanent. Gates VB1–VB5 NOT RUN. Counts then unchanged; library now 120 topics / 120 routes (above).
 
 ## Honest state at founding
 

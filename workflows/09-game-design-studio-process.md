@@ -1,8 +1,8 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 09 — game design process, pillars, GDD, slice content. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 09 — game design process, pillars, GDD, slice content. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -154,7 +154,7 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 - Story structure (acts/chapters, main quest chain):
 - Regions/zones (count + one line each):
 - Main characters (one line + link to character page):
-- Dialogue format (text only?): (localisation excluded, BOUNDARIES rule 6 — never re-propose)
+- Dialogue format (text only?), localisation plan:
 
 ## 6. Level / content structure
 - World structure (open / hub / mission / chapter):
@@ -180,7 +180,7 @@ Owner: [name/role] | Version: [x.y] | Last updated: [YYYY-MM-DD] | Status: Conce
 - Pipelines (art, level, dialogue, build):
 - Save system, offline/online, backend (or none):
 - Performance budgets: quote only the BOUNDARIES authoritative perf table
-  (BOUNDARIES PB-D15 draw tiers + perf table; owners 52/41/29/08) —
+  (draws ≤120/>150/>300, tris ≤250k, primitives ≤750k; owners 52/41/29/08) —
   never a second budget table in a GDD/spec:
 
 ## 10. Scope & production plan
@@ -464,11 +464,11 @@ Decisions: fix / adjust / cut / retest — owner + date
 | **Publisher/demo slice** | Built to impress a meeting/screenshot, not to be played | Honest playable build first, capture second; stranger installs and plays it |
 | **Vague done** | "Combat feels good", "nearly done" meaning 3 different things | Binary exit criteria a stranger can mark pass/fail |
 | **Playtesting opinions** | Asking friends "was it fun?", helping testers, reusing testers for onboarding | One question, fresh target players, silent observation, behaviour over words |
-| **Designing in prose** | Balance/lore/dialogue all in paragraphs; numbers unfindable | Balance = tables/diagrams; dialogue = string/ID tables (56; localisation excluded); narrative = wiki |
+| **Designing in prose** | Balance/lore/dialogue all in paragraphs; numbers unfindable | Balance = tables/diagrams; dialogue = localisation tables; narrative = wiki |
 | **No decision trace** | Same idea re-pitched monthly; nobody knows why combat works this way | Decision log + cut list with reasons, append-only |
 | **Skipping preproduction** | Full content production before loop/art/tech are proven; expensive rework | Small prepro team, prototypes, slice, then scale content |
 | **Alpha/beta drift** | New features in beta; content added after "lock" | Publish phase exit criteria; formal change process after alpha |
-| **Placeholder = production confusion** | Greybox/`candidate` shown or counted as finished | Label art `blockout / candidate / production` only (58 §11A.1; `production` = maker conformance + technical validation, not Neonyne-look-approved); features carry PASS/FAIL/NOT RUN/BLOCKED from independent code/proof QC (PB-D14) |
+| **Placeholder = final confusion** | Greybox/candidate shown or counted as finished | Label every asset/feature: placeholder / candidate / validated / final (independent QC) |
 
 ---
 
@@ -535,7 +535,7 @@ not punishment); scope (reuse regions transformed, not 12 continents).
 Mobile session layers [Proposal]: 3–5 min fight/quest, 15–25 min
 story beat, longer boss/chapter, instant resume. Gates GEN1–GEN3
 (genre-expectation read, chapter visible-change audit, session-layer
-playtest) **NOT RUN** (2026-12-28; owner: 09). Storytelling craft itself: 13; foreshadowing
+playtest) **NOT RUN**. Storytelling craft itself: 13; foreshadowing
 13 §10A; chapter load 62.
 
 
@@ -553,7 +553,7 @@ fun/story/readability or final balance. Missing canon/spec escalates —
 agents never invent to fill gaps. Bounded repair rounds, checkpoint/
 resume, hard token/time budgets with reserve gate, golden regression
 suite. Reject autonomous creative director, taste-debate swarms,
-self-play balancing. Gates AU1–AU5 (39 §18) **NOT RUN** (2026-12-28; owner: 09/39).
+self-play balancing. Gates AU1–AU5 (39 §18) **NOT RUN**.
 
 ## 13C. Vibe-coding B pilot — design side (Neonyne approved 2026-12-28)
 
@@ -566,7 +566,7 @@ scope without an offsetting cut; Neonyne-directed research/model work
 and Neonyne override anytime (B pilot, not the C hard freeze).
 Neonyne verdicts arrive as decision packets (39 §19.4 item 14): pic/
 build, what changed, 2–3 options, recommendation, exact decision.
-Gates VB1–VB5 (39 §19) **NOT RUN** (2026-12-28; owner: 09/39); pilot reports after one cycle.
+Gates VB1–VB5 (39 §19) **NOT RUN**; pilot reports after one cycle.
 
 ## 14. Sources
 

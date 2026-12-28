@@ -4,40 +4,16 @@
 Parses .import files + image headers + export_presets.cfg exclude_filter
 from source (no hardcoded counts). Pixel pages must stay lossless
 (compress/mode=0), mipmaps off, nearest (project default filter=0).
-Budget GUIDE (LEDGER D27, Neonyne 2026-12-28 cycle16): NO hard
-RAM cap. Target the 12 GB RAM phone class first, do not use it
-all, leave headroom: resident sprites ~512 MiB guide, full game
-~1.5-2 GB guide -- guides for optimization/streaming, NOT hard
-gates. Exceeding the sprite guide is reported WARN (guide
-exceeded), never a FAIL gate solely on budget; streaming/
-optimization is still required (static worst 914.23 MiB is over
-the ~512 guide). Supersedes D23 256 MiB max-safe (cycle13;
-Q-11 80 hard / 64 target before). MAX_SAFE/TARGET/HARD names
-kept = guide value for check-name/JSON compatibility only.
-Master sprites are authored 512x768 in a 256x384 runtime cell
-(D23, unchanged); this audit prices shipped
-runtime pages, so a resident 512x768 master would count 4x its
-256x384 cell (1.5 vs 0.375 MiB) and is not assumed. All-resident
-shipped set is the worst case until Q-12 streaming lands.
---mutations proves the hard checks can fail and the budget
-guide can WARN. Exit 1 on any hard FAIL (guide WARN alone
-does not fail the audit).
+Budgets (Q-11 provisional, performance-and-packages.md): resident
+textures <=64 MiB target / <=80 MiB hard; all-resident shipped set is
+the worst case until Q-12 streaming lands. --mutations proves the
+checks can fail. Exit 1 on any FAIL.
 """
 import fnmatch, glob, hashlib, json, pathlib, re, sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-GUIDE_MIB = 512.0  # D27 sprite guide, NOT a hard cap (was D23 256)
-MAX_SAFE_MIB = GUIDE_MIB  # compat alias; 'max-safe' retired by D27
-TARGET_MIB = HARD_MIB = GUIDE_MIB  # compat aliases, not hard/target gates
-# Cycle12 ASTC allowlist seam: compress/mode=2 (VRAM/ASTC) is
-# permitted ONLY under these prefixes, and only once the Q-10
-# device/look gate flips them in. EMPTY today = no .import may
-# be mode 2 (pixel_lossless_mode0 unchanged). Adding a prefix
-# without the gate would turn this audit green on unproven
-# compression, so the runtime-credit checks below also require
-# the adapter flag + divisor to agree before crediting ASTC.
-ASTC_ALLOWLIST_PREFIXES = ()
+TARGET_MIB, HARD_MIB = 64.0, 80.0
 
 def excluded(rel, patterns):
     # Export exclude_filter entries are globs like *assets/qa/*;
@@ -79,22 +55,11 @@ def run(mutate=None):
     total = sum(r["rgba_mib"] for r in shipped)
     hard = HARD_MIB if mutate != "budget" else 1.0
     checks = []
-    guide_checks = []
     def check(name, ok, detail=""):
         checks.append(ok); print(f"{'PASS' if ok else 'FAIL'} {name} {detail}")
-    def guide_check(name, ok, detail=""):
-        # D27: budget guide only -- over-guide is WARN, not FAIL,
-        # and never fails a gate solely on budget.
-        guide_checks.append(ok)
-        print(f"{'PASS' if ok else 'WARN'} {name} {detail} "
-              f"[guide ~{GUIDE_MIB:.0f} MiB, not a hard gate]")
     check("imports_found", len(rows) > 0, f"{len(rows)} textures")
-    bad = [r["path"] for r in rows if r["mode"] != 0
-           and not (r["mode"] == 2 and r["path"].startswith(
-               ASTC_ALLOWLIST_PREFIXES or ("\0",)))]
-    check("pixel_lossless_mode0", not bad,
-          f"non-lossless={bad[:3]} "
-          f"astc_allowlist={list(ASTC_ALLOWLIST_PREFIXES)}")
+    bad = [r["path"] for r in rows if r["mode"] != 0]
+    check("pixel_lossless_mode0", not bad, f"non-lossless={bad[:3]}")
     # Cycle4: 3D model textures SHOULD mipmap (minification shimmer);
     # 2D pixel pages must not. Split the old blanket check.
     bad = [r["path"] for r in rows if r["mips"]
@@ -271,17 +236,14 @@ def run(mutate=None):
     always = _dedup_mib(always_map, fams)
     briar = _dedup_mib(briar_map, fams)
     worst_resident = always + briar + worst_region[1]
-    guide_check("worst_resident_le_hard", worst_resident <= hard,
+    check("worst_resident_le_hard", worst_resident <= hard,
           f"always={always:.2f} + briarford_registry={briar:.2f} + "
           f"worst_region {worst_region[0]}={worst_region[1]:.2f} = "
-          f"{worst_resident:.2f} MiB vs guide {hard} "
-          f"(D27; was D23 256, 80 hard/64 target before); "
-          f"all_shipped={total:.2f} (APK, "
+          f"{worst_resident:.2f} MiB vs hard {hard} "
+          f"(target {TARGET_MIB}); all_shipped={total:.2f} (APK, "
           f"streamed, not resident; atlas families shared once)")
-    guide_check("worst_resident_le_target", worst_resident <= TARGET_MIB,
-          f"worst={worst_resident:.2f} vs guide {TARGET_MIB} "
-          f"(target retired; duplicate of hard check, "
-          f"name kept for evidence comparability)")
+    check("worst_resident_le_target", worst_resident <= TARGET_MIB,
+          f"worst={worst_resident:.2f} vs target {TARGET_MIB}")
     # Duplicate diet: byte-identical shipped textures waste APK
     # bytes per path (RGBA MiB here is the if-all-resident bound;
     # file-byte waste is the APK cost). ASSET-01 classification:
@@ -312,10 +274,8 @@ def run(mutate=None):
           f" waste={_dup_waste:.2f}MiB_rgba"
           f" waste_bytes={_dup_bytes / 1048576:.2f}MiB"
           f" classes={dict(sorted(_dup_classes.items()))}")
-    # Q-12 streaming bound: the pure core caps resident cells and
-    # bytes at/below the D27 guide, hysteresis included.
-    # The world-streaming default byte budget (64 MiB) is a
-    # conservative sub-budget and is NOT raised by D23/D27.
+    # Q-12 streaming bound: the pure core must cap resident cells and
+    # bytes at/below the residency target, hysteresis ring included.
     core = (ROOT / "scripts/world/resource_streaming.gd").read_text() \
         if (ROOT / "scripts/world/resource_streaming.gd").exists() else ""
     def const_int(name):
@@ -328,184 +288,29 @@ def run(mutate=None):
     check("streaming_resident_bounded",
           max_res is not None and ring is not None and max_res <= ring,
           f"max_resident={max_res} unload_ring={ring}")
-    guide_check("streaming_byte_budget_le_target",  # name kept; = guide
+    check("streaming_byte_budget_le_target",
           budget is not None and budget <= TARGET_MIB * 1048576,
           f"budget_mib={None if budget is None else budget / 1048576}")
-    # --- Cycle12 runtime credit ---------------------------------
-    # The static worst_resident above can never pass while whole
-    # cast pages ship, no matter what runtime does. Credit the
-    # bounded runtime instead -- conditionally and honestly:
-    # parse the planner caps + adapter flag + loader wiring from
-    # source, price the S2 bound (Elyra cap + cast cache cap +
-    # overhead reserve), and FAIL credit until the flag is on
-    # AND compression is actually adopted (allowlist non-empty).
-    # Under D27 (~512 guide, not a hard gate) lossless S2
-    # (163.47) and S1 town (274.47) / combat (358.47) bounds
-    # are within guide arithmetic; under D23 256, S1 failed.
-    # Bounds are not residency proof: flag is default-off,
-    # per-state split pages do not ship yet, tree is not
-    # frozen, and the static set (914.23) is over guide --
-    # streaming/optimization still required, headroom kept.
-    def _src(rel):
-        f = ROOT / rel
-        return f.read_text() if f.exists() else ""
-    planner_src = _src("scripts/world/cast_residency.gd")
-    adapter_src = _src("scripts/world/cast_residency_adapter.gd")
-    def _const(src, name):
-        mm = re.search(rf"const {name} := ([\d.]+)", src)
-        return float(mm.group(1)) if mm else None
-    elyra_cap = _const(planner_src, "ELYRA_CAP_RGBA_MIB")
-    cast_cap = _const(planner_src, "CAST_CACHE_CAP_RGBA_MIB")
-    overhead = _const(planner_src, "OVERHEAD_RESERVE_RGBA_MIB")
-    flag_off = "const DEFAULT_ENABLED := false" in adapter_src
-    loaders_wired = all(
-        "cast_residency_adapter.gd" in _src(rel)
-        and "acquire_blocking" in _src(rel) for rel in (
-            "scripts/combat3d/enemy_sprite_layer.gd",
-            "scripts/world/npc_sprite_layer.gd",
-            "scripts/hd2d/elyra_hd2d_controller.gd"))
-    # Cycle18 adoption evidence, parsed not asserted: split
-    # pages shipped, loaders point at them, superseded whole
-    # pages export-excluded (no shipped oversize page).
-    split_shipped = [r for r in shipped if r["path"].startswith(
-        "assets/characters/split/")]
-    loaders_split = all(
-        "assets/characters/split/" in _src(rel) for rel in (
-            "scripts/combat3d/enemy_sprite_layer.gd",
-            "scripts/world/npc_sprite_layer.gd",
-            "scripts/hd2d/elyra_hd2d_controller.gd"))
-    split_adopted = (len(split_shipped) >= 88 and loaders_split
-                     and not big)
-    threaded = "load_threaded_request" in adapter_src \
-        and "request_encounter" in adapter_src
-    check("runtime_planner_wired_behind_flag",
-          None not in (elyra_cap, cast_cap, overhead)
-          and loaders_wired and threaded,
-          f"elyra_cap={elyra_cap} cast_cap={cast_cap} "
-          f"overhead={overhead} loaders_wired={loaders_wired} "
-          f"threaded_adapter={threaded} flag_default_off={flag_off} "
-          f"split_shipped={len(split_shipped)} "
-          f"loaders_split={loaders_split}")
-    runtime_rgba = None if None in (elyra_cap, cast_cap, overhead) \
-        else elyra_cap + cast_cap + overhead
-    guide_check("runtime_bound_lossless_le_hard",
-          runtime_rgba is not None and runtime_rgba <= hard,
-          f"s2_rgba={runtime_rgba} vs guide {hard} "
-          f"(bound arithmetic; cycle18 split adopted + flag on; "
-          f"device proof owed; ASTC not arithmetic-required "
-          f"for S2/S1, D8 still pending for headroom/device/look)")
-    # ASTC4 arithmetic bound (divisor 4) -- credited as a bound
-    # only, NOT as residency: credit_active below credits lossless
-    # adoption (cycle18) or the ASTC path.
-    runtime_astc4 = None if runtime_rgba is None \
-        else runtime_rgba / 4.0
-    guide_check("runtime_bound_astc4_le_target_arithmetic",
-          runtime_astc4 is not None
-          and runtime_astc4 <= TARGET_MIB,
-          f"s2_astc4={runtime_astc4} vs guide {TARGET_MIB} "
-          f"(arithmetic only, Q-10 not adopted)")
-    # Cycle18: credit the bounded runtime when EITHER the
-    # lossless adoption is complete (flag on + split pages
-    # shipped + loaders rewired + whole pages excluded +
-    # S2 lossless bound within D27 guide; ASTC stays the
-    # separate Q-10 device/look gate) OR the ASTC allowlist
-    # path is adopted. Static worst above remains a guide
-    # WARN by construction (all split pages priced resident).
-    lossless_credit = (not flag_off and split_adopted
-                       and runtime_rgba is not None
-                       and runtime_rgba <= GUIDE_MIB)
-    astc_credit = (not flag_off and bool(ASTC_ALLOWLIST_PREFIXES)
-                   and runtime_astc4 is not None
-                   and runtime_astc4 <= TARGET_MIB)
-    check("runtime_credit_active",
-          lossless_credit or astc_credit,
-          f"flag_default_off={flag_off} "
-          f"split_adopted={split_adopted} "
-          f"split_shipped={len(split_shipped)} "
-          f"s2_lossless={runtime_rgba} vs guide {GUIDE_MIB} "
-          f"astc_allowlist={list(ASTC_ALLOWLIST_PREFIXES)} "
-          f"lossless_credit={lossless_credit} "
-          f"astc_credit={astc_credit} -- device VRAM/FPS/"
-          f"look NOT RUN, credit is bound+adoption arithmetic")
-    # Encounter rule: <=3 distinct archetypes per co-aggro
-    # pocket. Region spawns: pockets = connected components
-    # under aggro-circle overlap (parsed from source, not
-    # hardcoded). Chapter spawns: each chapter's authored set
-    # is one encounter composition.
-    cap_m = re.search(r"MAX_ENCOUNTER_ARCHETYPES := (\d+)",
-                      planner_src)
-    enc_cap = int(cap_m.group(1)) if cap_m else None
-    region_src = _src("scripts/world/region_authoring.gd")
-    spawns = [(a, float(x), float(z), float(r)) for a, x, z, r
-              in re.findall(
-                  r'"archetype": "(\w+)", "pos": '
-                  r'Vector3\((-?[\d.]+), [\d.]+, (-?[\d.]+)\),'
-                  r'\s*"quest_event": "[^"]*", '
-                  r'"aggro_radius": ([\d.]+)', region_src)]
-    parent = list(range(len(spawns)))
-    def _find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]; i = parent[i]
-        return i
-    for i in range(len(spawns)):
-        for j in range(i + 1, len(spawns)):
-            dx = spawns[i][1] - spawns[j][1]
-            dz = spawns[i][2] - spawns[j][2]
-            if (dx * dx + dz * dz) ** 0.5 <= spawns[i][3] + spawns[j][3]:
-                parent[_find(i)] = _find(j)
-    pockets = {}
-    for i, sp in enumerate(spawns):
-        pockets.setdefault(_find(i), set()).add(sp[0])
-    pocket_max = max((len(v) for v in pockets.values()), default=0)
-    chapter_src = _src("scripts/world/chapter_authoring.gd")
-    chapter_sets = [set(re.findall(r'\["ch\d+_\w+", "(\w+)"', blk))
-                    for blk in re.findall(
-                        r'"enemies": \[(.*?)\]\}', chapter_src,
-                        re.S)]
-    chapter_max = max((len(v) for v in chapter_sets), default=0)
-    check("encounter_archetypes_le_3_authored",
-          enc_cap == 3 and bool(spawns) and bool(chapter_sets)
-          and pocket_max <= 3 and chapter_max <= 3,
-          f"cap={enc_cap} region_pockets="
-          f"{sorted(sorted(v) for v in pockets.values())} "
-          f"pocket_max_distinct={pocket_max} "
-          f"chapter_sets={len(chapter_sets)} "
-          f"chapter_max_distinct={chapter_max}")
     print(json.dumps({"textures": len(rows), "shipped": len(shipped),
                       "all_shipped_mib": round(total, 2), "always_mib": round(always, 2), "briarford_registry_mib": round(briar, 2), "worst_region": worst_region[0], "worst_region_mib": round(worst_region[1], 2), "worst_resident_mib": round(worst_resident, 2),
                       "all_assets_mib": round(sum(r['rgba_mib'] for r in rows), 2),
                       "target_mib": TARGET_MIB, "hard_mib": HARD_MIB,
-                      "max_safe_mib": MAX_SAFE_MIB,
-                      "guide_mib": GUIDE_MIB,
-                      "guide_within": sum(guide_checks),
-                      "guide_total": len(guide_checks),
                       "top_shipped": [(r["path"], round(r["rgba_mib"], 2))
                                       for r in sorted(shipped, key=lambda r: -r["rgba_mib"])[:5]],
                       "top_always": [(p, round(m, 2)) for p, m in
                                      sorted(always_map.items(),
                                             key=lambda kv: -kv[1])[:5]],
-                      "runtime_s2_rgba_mib": runtime_rgba,
-                      "runtime_s2_astc4_mib": runtime_astc4,
-                      "runtime_credit_active": lossless_credit
-                          or astc_credit,
-                      "split_shipped_pages": len(split_shipped),
-                      "encounter_pocket_max_distinct": pocket_max,
                       "missing_import_count": len(missing),
                       "missing_import_mib": round(
                           sum(m for _, m in missing), 2)}))
-    print(f"{sum(checks)}/{len(checks)} PASS hard checks; "
-          f"guide {sum(guide_checks)}/{len(guide_checks)} within "
-          f"~{GUIDE_MIB:.0f} MiB (WARN over guide, not a hard gate)")
+    print(f"{sum(checks)}/{len(checks)} PASS")
     return 0 if all(checks) else 1
 
 if __name__ == "__main__":
     if "--mutations" in sys.argv:
         ok = True
         for mut in ("lossy", "mips", "budget"):
-            print(f"-- mutation {mut} (hard must FAIL; "
-                  f"budget guide must WARN) --")
-            # budget mutation sets guide=1: over-guide WARN is
-            # the proof; hard FAILs already present also exit 1.
+            print(f"-- mutation {mut} (must FAIL) --")
             ok = run(mut) != 0 and ok
         print("MUTATIONS", "PASS" if ok else "FAIL")
         sys.exit(0 if ok else 1)

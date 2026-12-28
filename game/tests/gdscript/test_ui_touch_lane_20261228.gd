@@ -330,9 +330,7 @@ func test_quest_marker_modes_and_screen_button_floors() -> void:
 func test_pause_settings_left_handed_and_marker_toggle() -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	var panel := PauseSettingsPanel.new()
-	var cfg_path := "user://ui_touch_lane_test_%d.cfg" \
-			% OS.get_process_id() # parallel-suite isolation
-	panel.settings_path = cfg_path
+	panel.settings_path = "user://ui_touch_lane_test.cfg"
 	tree.root.add_child(panel)
 	await tree.process_frame
 	assert_eq(panel.get_setting(&"left_handed"), false)
@@ -384,4 +382,4 @@ func test_pause_settings_left_handed_and_marker_toggle() -> void:
 	panel.free()
 	DirAccess.remove_absolute(
 		ProjectSettings.globalize_path(
-			cfg_path))
+			"user://ui_touch_lane_test.cfg"))

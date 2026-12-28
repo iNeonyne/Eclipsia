@@ -196,7 +196,7 @@ state survives.
   meal, and learn what her crystals can and cannot yet do.
 - **Region / route:** West — battlefield → first sanctuary →
   Briarford. Warm cracked stone, white marble ruins with vines,
-  golden shrine, ink-black/red-cross banners, reclaiming green, purple
+  golden shrine, navy/red-cross banners, reclaiming green, purple
   corruption pools [C style reference].
 - **Cast:** Elyra; Nia (Briarford girl returning from a Millow herb
   run); Maren Holt (her late mother's friend, escorting her home)

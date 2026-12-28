@@ -1,25 +1,24 @@
 # 10 — Audio Role: Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = role 10; unblock = body evidence (§9).
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence/tool status: BOUNDARIES.
 
-**Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
-town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
-lock; the former "2D isometric pixel art, Android + desktop" text is
-superseded/historical — see §11.1). Audio design below is
-renderer-agnostic; positional-audio deltas are flagged where they
-differ.
-**Identity anchors:** #14101C dark-token UI with gold/white accents (PB-D4) (UI sounds must feel like that
-world — §11.3), **text dialogue, no voice acting** (L).
-**Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
-starting point, **(T)** to-tune placeholder. Never present (S)/(T)
-as locked canon.
-Core loop:
-Inspect → Research → Design → Prototype → Implement → Test →
-Capture → Review → Improve. **Listening/device verdicts need
-Neonyne's explicit go (L)** — the role prepares evidence, it does
-not declare its own mix final.
+> **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
+> town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
+> lock; the former "2D isometric pixel art, Android + desktop" text is
+> superseded/historical — see §11.1). Audio design below is
+> renderer-agnostic; positional-audio deltas are flagged where they
+> differ.
+> **Identity anchors:** white/gold UI (UI sounds must feel like that
+> world — §11.3), **text dialogue, no voice acting** (L).
+> **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
+> starting point, **(T)** to-tune placeholder. Never present (S)/(T)
+> as locked canon.
+> **Process authority:** studio contract (canon §35); core loop
+> Inspect → Research → Design → Prototype → Implement → Test →
+> Capture → Review → Improve. **Listening/device verdicts need
+> Neonyne's explicit go (L)** — the role prepares evidence, it does
+> not declare its own mix final.
 
 ---
 
@@ -28,8 +27,7 @@ not declare its own mix final.
 Audio in Eclipsia has three jobs, in priority order:
 
 1. **Gameplay information.** Telegraph charge cues, hit confirmation,
-   form-switch assembly (Ch2+) / ultimate self-damage warning (Ch8)
-   when those legs unlock, sanctuary
+   form-switch assembly, ultimate self-damage warning, sanctuary
    attunement, quest completion — the player must be able to play
    *better* with sound on, and never be *unable* to play with sound
    off (every essential audio cue has a visual partner; §6.5).
@@ -116,13 +114,10 @@ larger team these split, but the deliverables and gates stay the same.
 ## 3. Inputs
 
 1. **Canon/design truth:** studio contract + `gdd-canon.md` facts
-   that shape sound: crystal-shard forms (Ch1 Dual Blades +
-   Dawnbrand S1 only; Sword Ch2, Scythe Ch4, ultimate Ch8, 49/70),
-   dash, soft auto-aim, sanctuaries (exactly 1 in Ch1, battlefield;
-   fast travel Ch2+, 95/46), corruption vs radiance,
-   five regions/cultures, text dialogue, ≤6 enemies, attack-token
-   pool 1 Ch1 / 2 standard / 3 late (≤3 telegraphs = separate
-   ceiling, 07/17),
+   that shape sound: crystal-shard forms (Dual Blades/Sword/Scythe,
+   3 skills + ultimate, ultimate self-damage), dash, soft auto-aim,
+   sanctuaries (respawn/fast travel), corruption vs radiance,
+   five regions/cultures, text dialogue, ≤6 enemies / ≤3 telegraphs,
    0.45 s telegraph floor (all L). A telegraph cue that starts after
    the visual is already late — audio timing is a fairness input.
 2. **The audible-moments list:** walk one minute of gameplay second
@@ -137,9 +132,7 @@ larger team these split, but the deliverables and gates stay the same.
    attack class).
 5. **Technical constraints:** target devices (POCO X6 Pro 5G current
    test target, L; 60 FPS design target (120 gated opt-in) ⇒ audio CPU
-   budget is small), APK size budget, free-tools-only rule (ffmpeg
-   INSTALLED for capture/loudness; LMMS/Audacity NOT INSTALLED —
-   tool status: BOUNDARIES, commands: tools/ffmpeg), no paid APIs/
+   budget is small), APK size budget, free-tools-only rule (ffmpeg INSTALLED at `/usr/bin/ffmpeg` for capture/loudness; LMMS/Audacity NOT INSTALLED locally — tool status: BOUNDARIES), no paid APIs/
    libraries without explicit go (L).
 6. **Benchmarks:** ≥3 reference games for substantial work (L) —
    listen specifically for adaptive structure, UI sound palette,
@@ -159,7 +152,7 @@ never compose final music for an undesigned space and hope.
 | # | Output | Format / where |
 |---|---|---|
 | 1 | Audio design doc / "audio bible" | Sonic identity (3 adjectives), music state table, SFX taxonomy, bus layout, loudness target, naming convention, budgets — settled *before* asset production (S) |
-| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; source project/preset files from whatever route is actually installed (rfxgen = SFX synth, ffmpeg = edit/loudness; LMMS/Audacity NOT INSTALLED — a DAW route is a 22-governed install ticket, not an assumption) + exported WAV masters |
+| 2 | Music deliverables | Stems/layers per state (same tempo/key/length within a set), loop points documented, stingers, intro/outro segments; project files (LMMS) + exported WAV masters |
 | 3 | SFX deliverables | WAV masters (48 kHz/24-bit archive, S), variation pools per event, provenance/licence note per non-original sound |
 | 4 | Ambience deliverables | Beds (looping, crossfade-safe) + spot emitters per zone, zone/trigger map handed back to Level |
 | 5 | Implementation | Bus layout in project, `Audio` autoload/singleton API (`play_sfx(id)`, `set_music_state(name)`, `set_volume(bus, linear)` pattern, S), event table mapping code events → sounds, parameters |
@@ -220,9 +213,7 @@ temp music in a build that leaves the studio.
   timing) + **body** (100–400 ms, material) + **tail** (300 ms–2 s,
   size/space) (S). Trim leading silence to zero — 25 ms of dead air
   makes actions feel sluggish (S).
-- Clean/edit with installed ffmpeg; compose/sequence only on an
-  installed route [Audacity/LMMS NOT INSTALLED locally — adopting
-  either is a 22-governed install ticket first];
+- Clean in Audacity, compose/sequence in LMMS [both NOT INSTALLED locally — install is a 22-governed ticket];
   masters archived as WAV; engine imports compressed (Ogg Vorbis
   starting point for music/ambience, short SFX kept light — §6.4).
 
@@ -236,10 +227,8 @@ temp music in a build that leaves the studio.
   changes; layer fades for intensity; stingers for one-off events (S).
 
 ### 5.7 Test / Capture
-- Busiest-moment test: max enemies (6, L) + wind-ups at the staged
-  token pool (1 Ch1 / 2 standard / 3 late, 07/17) + Dawnbrand
-  (ultimate leg DEFERRED Ch8) + UI — are priority cues still
-  audible? Does ducking pump?
+- Busiest-moment test: max enemies (6, L) + telegraphs (3, L) +
+  ultimate + UI — are priority cues still audible? Does ducking pump?
 - Quiet test: exploration loop 10+ minutes — fatigue, loop seam,
   ambience repetition.
 - Device test: phone speaker (mono-ish, no bass), cheap earbuds,
@@ -258,9 +247,8 @@ against personal taste alone.
 ### 5.9 Improve
 Tune (T) values (hold times, duck amounts, variation counts, bus
 levels) from playtest; log changes in audio bible + loudness log.
-Delete replaced/non-needed audio material only with explicit
-Neonyne go (asset deletion is standing NOT approved, BOUNDARIES;
-hash/reference-verified, reported; licence-provenance records kept
+Delete replaced/non-needed audio material per studio ruling
+(hash/reference-verified, reported; licence-provenance records kept
 labelled historical, L).
 
 ---
@@ -297,25 +285,23 @@ Master
 - Duck music (and ambience) under dialogue scenes and big impacts:
   dedicated duck bus or sidechain; amount/hold tuned so it breathes,
   never pumps (S). Text dialogue still ducks — reading needs quiet.
-- Voice limits + stealing per category: numeric budget owner is
-  topic 14 §5.4 / 109 (total ≤24 incl. music+ambience, combat
-  sub-cap, footsteps = Elyra + nearest few) — this role applies
-  that table, never a second set of caps. Stealing priority
-  follows 14 (telegraph > Elyra hurt > hit-confirm > …).
+- Voice limits + stealing per category, starting points (S/T):
+  footsteps max 6 steal-oldest; impacts max 8 steal-quietest; enemy
+  vocals max 3 reject-new; UI max 2 always-play; ambience beds max 4
+  crossfade ~500 ms. Priority when pool is full:
+  player damage > dialogue/barks > player actions > enemy actions >
+  world ambience > distant enemies (S).
 - Define voice/CPU/memory budgets *before* production (S); unmanaged
   voices cause hitches on low-end phones.
 
 ### 6.3 SFX taxonomy (Eclipsia starting set, T)
-
-Staging: Ch1 = Dual Blades + Dawnbrand (S1) only (49/70); form-switch/Sword Ch2, Scythe Ch4, ultimate Ch8, sanctuary fast-travel Ch2 (1 Ch1 sanctuary, 95) — taxonomy rows for those are DEFERRED legs, not Ch1 scope.
-
 | Category | Events (examples) | Notes |
 |---|---|---|
 | Elyra / shards | shard idle hum (subtle), form-switch assembly (per form), skill casts ×3/form, ultimate charge/release + self-damage sting, dash, hurt, low-HP warning, death | Forms distinguishable by ear; assembly = multiple small chimes converging (§11.2) |
 | Combat feedback | swing whiff, hit flesh/armour/crystal, block/parry, enemy windup/telegraph charge (per class), enemy death, boss phase sting | Telegraph cue starts *with* visual, resolves at active frame |
 | Enemies | idle/aggro barks (non-verbal), attack, hurt, death, corruption effects | ≤6 alive (L) bounds density; cap simultaneous barks |
 | World | footsteps per surface (grass/stone/wood/water…), door, chest, breakable, pickup, sanctuary attune/heal/fast-travel, region transition | Surface via parameter/switch, not separate code paths |
-| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); #14101C + gold/white palette §11.3 |
+| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); white/gold palette §11.3 |
 | Dialogue | text blip per speaker class (optional, mutable, off-able), choice select, page advance | Blips fatigue fast: very quiet, pitch-varied, setting to disable |
 | Ambience | region beds (West fields, village, interior, cave, sanctuary), weather, water, wildlife spots, corruption zones | Beds loop seamlessly; spots randomised, never metronomic |
 
@@ -411,7 +397,7 @@ Visual > audio > haptic feedback priority; never skip visual (S).
 | In | Writers | Scene/chapter mood briefs, stinger/silence moments, speaker classes for blips | Mood brief (3 adjectives + references) |
 | In | Level/World | Region/interior list, ambience zones, emitter placements, sanctuary locations | Zone map; Audio returns zone/trigger requirements |
 | In | UI/UX | UI trigger list + priorities, slider contract, caption needs | Event-name table (see 09-ui-ux.md §8) |
-| In | Art | Visual identity (#14101C + gold/white, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
+| In | Art | Visual identity (white/gold, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
 | Out | Engineering | Bus layout, `Audio` API, event registry, parameter list, format/budget spec | In-repo docs + implemented singleton |
 | Out | UI/UX | Implemented UI sounds + levels, haptic triggers, caption text for audio cues | Trigger table marked done + capture |
 | Out | QA / independent QC | Test scene, event list, captures, loudness log, known issues | Listening packet; verdict PASS/FAIL/NOT RUN |
@@ -426,7 +412,6 @@ capture — without the maker in the room.
 
 ## 9. QC gates
 
-**Gates: NOT RUN 2026-12-28; owner = role 10; unblock = evidence in the table (listening/device verdict = Neonyne).**
 Makers never self-QC proof claims; listening/device verdicts are
 Neonyne gates (L).
 
@@ -511,7 +496,7 @@ Godot 4.x API parity. (Flagged for parent digest, same as UI file.)
   layer under movement/hurt sounds is available as identity —
   tasteful, optional, Neonyne identity verdict applies.
 
-### 11.3 #14101C + gold/white UI palette (brief L → design T)
+### 11.3 White/gold UI palette (brief L → design T)
 UI sounds: soft gold-metal ticks, muted crystal confirms, deep ink
 "thock" cancels — short, quiet, consistent family (one palette, like
 one button family). Error = dull, low, non-punishing. Quest complete
@@ -536,19 +521,17 @@ scale. No casino/gacha sparkle language.
 
 ### 11.5 Chapter 1 priority order (T, within L priorities)
 1. Bus layout + `Audio` API + event registry + settings sliders.
-2. Combat core: telegraphs, hits, hurt, dash, Dual Blades +
-   Dawnbrand (S1) only, enemy death. (Form-switch Ch2, Scythe
-   Ch4, ultimate Ch8 — DEFERRED, 49/70.)
+2. Combat core: telegraphs, hits, hurt, dash, form-switch, skills,
+   ultimate (+self-damage), enemy death.
 3. UI palette + dialogue ducking/blip policy.
 4. Briarford ambience + Explore/Combat/Sanctuary music states.
-5. Sanctuary attune/respawn, quest/level/unlock stingers.
-   (Fast-travel sound DEFERRED Ch2 — 1 Ch1 sanctuary, 95/46.)
+5. Sanctuary attune/travel/respawn, quest/level/unlock stingers.
 6. Region ambience variants, boss system, polish layers.
 Chapter readiness follows studio contract gates — audio internal
 pass ≠ chapter ready, listening verdict still required (L).
 
 ### 11.6 Tools & constraints (L)
-ffmpeg (capture/loudness) INSTALLED; LMMS (music) and Audacity (clean/edit) NOT INSTALLED locally — install those via 22 policy only (tool status: BOUNDARIES). Free assets/tools only, CC0 only
+ffmpeg (capture/loudness) INSTALLED (`/usr/bin/ffmpeg`); LMMS (music) and Audacity (clean/edit) NOT INSTALLED locally — install those via 22 policy only (tool status: BOUNDARIES). Free assets/tools only, CC0 only
 if it fits theme and is reworked, no paid APIs, no signup/spend
 without explicit Neonyne go. Headless CLI route for engine work;
 network editor services off without security review + go.

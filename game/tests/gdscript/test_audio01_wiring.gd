@@ -23,7 +23,7 @@ func test_registry_covers_emitted_events_and_routing() -> void:
 	# unregistered and dispatched to unknown_event silence.
 	assert_true(AudioEventRegistry.has_event(&"quest_update"))
 	assert_true(AudioEventRegistry.has_event(&"interact_confirm"))
-	assert_eq(AudioEventRegistry.EVENTS.size(), 82) # +2 Signature cycle16
+	assert_eq(AudioEventRegistry.EVENTS.size(), 19)
 	assert_eq(AudioEventRegistry.MUSIC_STATES.size(), 5)
 	assert_eq(AudioEventRegistry.AMBIENCE_ZONES.size(), 8)
 	var result := AudioEventRegistry.validate()
@@ -162,8 +162,8 @@ func test_pause_process_modes_and_validate() -> void:
 		Node.PROCESS_MODE_INHERIT)
 	var result := w.validate()
 	assert_true(bool(result["ok"]), str(result["failures"]))
-	assert_eq(int(result["cues"]), 94)
-	assert_eq(int(result["wired_files"]), 113)
+	assert_eq(int(result["cues"]), 92)
+	assert_eq(int(result["wired_files"]), 111)
 	assert_true(bool(result["limiter"]))
 	assert_eq(String(result["listening"]), "NOT RUN")
 	_free_wiring(w)

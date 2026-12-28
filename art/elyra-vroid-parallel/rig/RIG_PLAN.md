@@ -1,7 +1,5 @@
 # Elyra VRoid rig/animation lane — candidate
 
-> **Historical candidate/spec description — superseded Elyra look (2026-12-28, LEDGER D15):** fighting outfit variant C direction — combat gown, high-slit layered skirt, thigh boots, light armour, less arm armour; white crystals (never purple); **black cloth gloves with gold trim KEPT** (replaces the skin-hands lock). Candidate reference only, not integrated/final; earlier pixel sprite candidate rejected. Elyra appearance wording below (incl. mechanical gloves/armour dress) is not the current lock.
-
 Status: **candidate, not final, not QC-passed.** Playbooks used: 05 Rig/Animation
 (§2 rig standards, §3 skinning/deformation, §4 export, §5 Elyra set, §8/8A
 secondary/springs, §14 gates) + 02 Blender Character (joint topology/deformation,

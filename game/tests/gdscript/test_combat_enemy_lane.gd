@@ -27,7 +27,6 @@ func test_hq_visual_socket_fallback_and_attach() -> void:
 
 func test_form_reapply_does_not_restart_assembly() -> void:
 	var p := Combat3DPlayerProto.new()
-	p.debug_unlock_all = true # QA: Sword/Scythe story-gated
 	add_child(p)
 	p.set_form(Combat3DFormKit.Form.SWORD)
 	p.tick(0.1) # mid-assembly
@@ -82,12 +81,6 @@ func test_boss_phase_shapes_and_stagger_survives() -> void:
 	boss.take_hit(boss.max_hp * 0.35) # -> phase 3 (<=33%)
 	assert_eq(boss.phase, 3)
 	assert_eq(boss.state, Combat3DRemnantDummy.State.STAGGERED)
-	# Q-9 (cycle11/13): phase-3 entry arms the one-shot Signature
-	# ring first; the normal P3 slam shape sits underneath it.
-	assert_true(boss.signature_pending)
-	assert_eq(String(boss.attack_params()["shape"]), "ring")
-	boss.signature_pending = false
-	boss.signature_active = false
 	assert_eq(String(boss.attack_params()["shape"]), "circle")
 	assert_true(float(boss.attack_params()["radius"]) >= 3.0)
 	assert_true(float(boss.attack_params()["telegraph"]) >= 0.45)

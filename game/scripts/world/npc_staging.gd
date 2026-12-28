@@ -38,20 +38,6 @@ extends Node3D
 ## finding, not a guess. Audit only: no body/prompt moves, no
 ## canon role invented for the unnamed detailed cast; the pending
 ## integrator patch stays cycle10's (validated, not re-issued).
-## Cycle6 (CAST8-04 follow-up): the 6 detailed NPCs join ROUTES
-## with short role loops around their DETAILED_STAGED vignette
-## posts (first POI = home, longest dwell there, so each stays
-## findable at their place most of the loop), so their authored
-## walk finally plays in the shipped town via NpcSpriteLayer
-## route sync. Legs were physics-probed against the model town
-## + dressing collision (sphere r0.30 at body height, 41
-## samples/leg). Cycle7 (qc-cycle6 scout FAIL): scout home was
-## inside cottage_a (10.2,9.6) main collision at (10.8,7.8);
-## home/POIs moved to clear ground on the SE junction north/
-## east verge (home (9.6,6.2), by the (9.5,8) signpost, pair
-## w/ guard) and every detailed leg re-probed zero hits. Talk-
-## freeze now covers detailed ids too (main freezes "all" for
-## dialogue; detailed sprites must hold like kit bodies).
 
 const HEIGHT_M := 1.7 ## reference height; per-role in BODY_SPECS
 const CULL_END := SysPerfBudget.ACTOR_END
@@ -89,29 +75,14 @@ const DETAILED_STAGED := {
 	"shrine_keeper": Vector3(-10.8, 0, -3.6), # shrine-lane mouth, off ramp
 	"guard_captain": Vector3(11.0, 0, 5.2), # E road mouth watch post
 	"innkeeper": Vector3(5.2, 0, 2.2), # inn/stall front, tray read
-	"scout_cartographer": Vector3(9.6, 0, 6.2), # SE junction N verge, signpost S, pair w/ guard
+	"scout_cartographer": Vector3(10.8, 0, 7.8), # SE signpost, pair w/ guard
 	"smith": Vector3(-6.4, 0, -1.6), # W of repair bench, mundane tools
 	"messenger_boy": Vector3(2.2, 0, 8.6), # S street E verge, satchel read
 }
 
-## Ambient loops: id -> [[poi_pos, dwell_s], ...] walked in
-## order, looping. First POI == home (STAGED for kit villagers,
-## DETAILED_STAGED for detailed sprites; cycle8 clearance
-## contract unchanged) and carries the longest dwell, so the
-## vignette post stays the anchor. Detailed loops (cycle6) are
-## role-local (<=4.3 m from home, every POI <=15.2 m from the
-## plaza so plaza approach lazy-binds all 6) with staggered
-## first dwells so the town never starts walking in sync:
-## shrine_keeper tends the shrine-lane mouth (never on the
-## 1.8 m ramp corridor x=-12.6), guard_captain patrols the E
-## road mouth, innkeeper works inn front -> well -> hearth
-## side, scout_cartographer surveys the SE junction/road
-## verge, smith bench -> repairer vendor -> plaza edge,
-## messenger_boy runs well -> shared table -> S street verge.
-## Legs physics-probed clear of model-town/dressing collision
-## (cycle7 re-probe: all detailed legs zero hits); POIs keep off
-## named posts and, except the intended smith/bench and
-## innkeeper/inn adjacencies, off service-prompt points.
+## T3 ambient loops: id -> [[poi_pos, dwell_s], ...] walked in
+## order, looping. First POI == STAGED home (cycle8 clearance
+## contract unchanged); legs stay on open plaza/inn ground.
 const ROUTES := {
 	"villager_woman": [[Vector3(1.7, 0, 1.2), 6.0],
 		[Vector3(2.2, 0, 4.6), 5.0], [Vector3(-0.6, 0, 3.4), 7.0],
@@ -122,34 +93,9 @@ const ROUTES := {
 	"villager_child": [[Vector3(2.5, 0, 1.9), 3.0],
 		[Vector3(6.4, 0, 5.4), 3.0], [Vector3(3.2, 0, 6.2), 4.0],
 		[Vector3(5.6, 0, 3.8), 2.5]],
-	"shrine_keeper": [[Vector3(-10.8, 0, -3.6), 9.0],
-		[Vector3(-9.2, 0, -2.2), 5.0],
-		[Vector3(-8.2, 0, -4.8), 6.0]],
-	"guard_captain": [[Vector3(11.0, 0, 5.2), 8.0],
-		[Vector3(12.8, 0, 6.6), 6.0],
-		[Vector3(14.0, 0, 4.6), 5.0]],
-	"innkeeper": [[Vector3(5.2, 0, 2.2), 11.0],
-		[Vector3(3.4, 0, 2.6), 4.0], [Vector3(2.6, 0, 5.2), 4.0],
-		[Vector3(4.6, 0, 6.2), 5.0], [Vector3(3.0, 0, 4.6), 3.0]],
-	"scout_cartographer": [[Vector3(9.6, 0, 6.2), 7.0],
-		[Vector3(12.2, 0, 5.8), 4.0],
-		[Vector3(13.2, 0, 8.4), 6.0],
-		[Vector3(11.4, 0, 7.0), 5.0]],
-	"smith": [[Vector3(-6.4, 0, -1.6), 12.0],
-		[Vector3(-5.0, 0, -2.4), 3.0],
-		[Vector3(-4.0, 0, -3.4), 5.0],
-		[Vector3(-3.8, 0, -0.6), 4.0],
-		[Vector3(-5.6, 0, 0.6), 5.0]],
-	"messenger_boy": [[Vector3(2.2, 0, 8.6), 6.0],
-		[Vector3(0.0, 0, 7.4), 3.0], [Vector3(-0.2, 0, 5.0), 4.0],
-		[Vector3(-1.8, 0, 9.2), 4.0],
-		[Vector3(1.4, 0, 11.2), 5.0]],
 }
 const WALK_SPEED := {"villager_woman": 0.85, "villager_man": 0.9,
-		"villager_child": 1.15, "shrine_keeper": 0.80,
-		"guard_captain": 0.85, "innkeeper": 0.90,
-		"scout_cartographer": 0.85, "smith": 0.85,
-		"messenger_boy": 1.10} ## m/s, amble not commute (47)
+		"villager_child": 1.15} ## m/s, amble not commute (47)
 const SIDESTEP_RANGE := 1.25 ## m; inside this, yield to Elyra
 const SIDESTEP_MAX := 0.55 ## m visual offset, never a shove
 const LOGIC_LOD_RANGE := 34.0 ## m; far movers hold their POI
@@ -306,9 +252,7 @@ func _build_body_mesh(spec: Dictionary) -> ArrayMesh:
 	add.call(cone.call(0.20, 0.21, 0.08), Vector3(0, 0.84, 0), accent)
 	add.call(ball.call(0.155), Vector3(0, 1.55, 0), skin,
 			Vector3.ZERO, Vector3(0.92, 1.08, 0.98))
-	# Arms angled down-out + skin hands (generic NPC greybox
-	# silhouette, 31 — NOT Elyra, who wears black cloth gloves
-	# with gold trim per 2026-12-28 lock, LEDGER D15).
+	# Arms angled down-out + skin hands (silhouette, 31).
 	for side in [-1.0, 1.0]:
 		add.call(capsule.call(0.065, 0.58), Vector3(0.28 * side, 1.02, 0),
 				torso, Vector3(0, 0, -0.16 * side))
@@ -431,13 +375,12 @@ static func pose_at(id: String, t: float) -> Vector3:
 			absf(sin(t * 1.8 + phase)) * BOB_M, 0.0)
 
 
-## Pure ambient pose for a route NPC at time t: walks ROUTES
+## Pure ambient pose for a T3 villager at time t: walks ROUTES
 ## legs at WALK_SPEED, dwells at each POI facing the plaza.
 ## Returns {pos, yaw, moving}; named/unknown ids hold home.
 static func route_pose(id: String, t: float) -> Dictionary:
 	if not ROUTES.has(id):
-		var home: Vector3 = STAGED.get(id,
-				DETAILED_STAGED.get(id, Vector3.ZERO))
+		var home: Vector3 = STAGED.get(id, Vector3.ZERO)
 		return {"pos": home, "yaw": atan2(-home.x, 2.0 - home.z),
 				"moving": false}
 	var legs: Array = ROUTES[id]
@@ -464,27 +407,6 @@ static func route_pose(id: String, t: float) -> Dictionary:
 					"yaw": atan2(dir.x, dir.z)}
 		tt -= walk
 	return {"pos": legs[0][0], "yaw": 0.0, "moving": false}
-
-
-## Live ambient pose for sprite layers (CAST8-04): route_pose
-## at this staging's clock plus flat velocity (zero on dwell /
-## talk-freeze, WALK_SPEED along the leg while travelling), so
-## a bound sprite plays walk vs idle by actual speed and its
-## node follows the same pose as the kit body. Non-route ids
-## hold their staged home at speed 0.
-func ambient_pose(id: String) -> Dictionary:
-	var pose := route_pose(id, _time)
-	var velocity := Vector3.ZERO
-	if bool(pose["moving"]) and not is_talk_frozen(id):
-		var yaw := float(pose["yaw"])
-		velocity = Vector3(sin(yaw), 0.0, cos(yaw)) \
-				* float(WALK_SPEED.get(id, 0.85))
-	if is_talk_frozen(id):
-		pose["pos"] = _frozen_pos.get(id, pose["pos"])
-		pose["moving"] = false
-	pose["velocity"] = velocity
-	pose["speed"] = velocity.length()
-	return pose
 
 
 static func route_period(id: String) -> float:
@@ -515,18 +437,12 @@ static func sidestep_offset(body: Vector3, focus: Vector3) -> Vector3:
 
 ## Dialogue lane hook: hold one NPC (or "all") in place + facing
 ## player while talked to; release resumes the loop in phase.
-## "all" covers kit bodies AND detailed route sprites (cycle6:
-## main freezes everyone for dialogue, so a detailed walker
-## must hold mid-leg too, not stroll through the conversation).
 func set_talk_freeze(id: String, frozen: bool) -> void:
 	if id == "all":
 		for sid: String in staged_ids:
 			set_talk_freeze(sid, frozen)
-		for sid: String in DETAILED_STAGED:
-			set_talk_freeze(sid, frozen)
 		return
-	if frozen and (staged_ids.has(id)
-			or DETAILED_STAGED.has(id)):
+	if frozen and staged_ids.has(id):
 		_talk_frozen[id] = true
 		_frozen_pos[id] = npc_world_pos(id)
 	else:
@@ -540,14 +456,10 @@ func is_talk_frozen(id: String) -> bool:
 
 ## Current body position (route/sidestep aware) for prompt or
 ## staging alignment by the integrator; home if not staged.
-## Detailed route sprites have no kit node: their live ambient
-## pose (talk-freeze aware) is the position, never origin.
 func npc_world_pos(id: String) -> Vector3:
 	var body := get_node_or_null("NPC_" + id) as MeshInstance3D
 	if body != null:
 		return body.position
-	if ROUTES.has(id) or DETAILED_STAGED.has(id):
-		return ambient_pose(id)["pos"]
 	return STAGED.get(id, Vector3.ZERO)
 
 

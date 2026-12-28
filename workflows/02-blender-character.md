@@ -1,10 +1,8 @@
 # 02 — Sprite-Cast Production: Detailed 2D Cast for the 3D Iso Town (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
-
-**Identity sync (2026-12-28, cycle 19):** LEDGER D24–D26 win — idle **0 floating crystals**, **no ear units, no chest/side core, blue segmented spine core on back (8 orbs as drawn, D25), purple scarf + inside lining (<15%)**, Dual = short pure-crystal daggers separate combat layer, Sword/Scythe paused. BOUNDARIES PB-D2/D4/D5 reconciled (123-Q1 document side done); any 12-shard/chest-core/ear-unit text below is paused/spec-ready or historical, never Ch1 production. State/look verdicts: `studio/CURRENT.md`.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
 
@@ -15,7 +13,7 @@ people. Blender is used only for town/props (03/12/69) and, optionally, as a
 proportion/blockout reference that is then redrawn as sprites — never shipped
 as a character.
 
-This file owns the production route (how); contract/spec (canvas/directions/layers/palette) is owned by `121-hd2d-sprite-cast-contract.md` and wins on conflict. Layer stack,
+This file owns the production route: canvas/direction contract, layer stack,
 palette law, per-direction drawing order, variant economy, cleanup/atlas
 pipeline with installed tools, and the conformance checks a maker runs before
 the user's look verdict. Identity/look decisions belong to 31/30; this file
@@ -26,19 +24,18 @@ executes them repeatably.
 - **Canvas:** Elyra/NPC gameplay sprite **256×384**; **8 directions
   guaranteed, 16 stretch**. Enemies use the same canvas family unless 61
   records a deliberate exception.
-- **Dual crystal daggers = separate combat-only layer (D26); idle 0
-  floating crystals (D24).** One node/sprite per dagger, own origin,
-  never merged into the body sheet. Sword/Scythe + 12-shard assembly
-  paused/spec-ready (70; 123 production, 05 body gesture + sync).
-- **Black cloth gloves with gold trim, KEPT.** Gloves intact at full health;
-  **damage tears/cracks gloves, revealing robotics, LOCKED** — the damaged state is a separate
+- **12 white shards = separate sprite layer, LOCKED.** One node/sprite per
+  shard, own origin at crystal centre, never merged into the body sheet,
+  never painted into a solid weapon. Forms (Dual Blades/Sword/Scythe) are
+  shard arrangements (70 owns choreography; 05 owns body gesture + sync).
+- **Skin hands, NOT glove shells.** Hands are skin at full health;
+  **damage reveals robotics, LOCKED** — the damaged state is a separate
   layer/variant showing robotic internals, swapped by damage state, not a
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
-  scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only;
-  blue = Elyra's blue segmented spine core on back (no chest core); blue/navy allowed elsewhere too (PB-D4), never as a reserved-meaning substitute.
-  Dark UI/world cloth is purple-black (`#14101C` family, chosen token).
-  Heraldic cloth is #14101C purple-black field + small red cross only (chosen heraldry, single spec, 30 §4.1).
+  scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only.
+  Dark UI/world cloth is purple-black (`#14101C` family)
+  or charcoal-black. Heraldic cloth is charcoal-black with gold trim.
 - **Portraits are 2D** (67 owns portrait art; 16 owns dialogue layout).
 - **Renderer:** `gl_compatibility`; sprites are alpha-scissor in the opaque
   pass for exact depth vs town (01 §11–§12 owns presentation/sorting).
@@ -48,20 +45,22 @@ executes them repeatably.
 
 ## Tools (installed truth)
 
-Tool status truth = BOUNDARIES Tool Status (single source; do not
-restate the installed list here). This file uses: Unfaker, Python+Pillow,
-ImageMagick, `~/workspace/tools/bin/godot_universal_spritepacker`, Blazium capture.
+Installed locally: Blazium 0.9.149, Blender, Git LFS, JDK 17, Android
+SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow, ffmpeg,
+ripgrep, Node, and `tools/bin` (gdtoolkit, spritepacker, oxipng, pngquant,
+gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit).
 
 - **Drawing/cleanup:** generated or hand-authored source art cleaned with
   **Unfaker** (fake-pixel cleanup; **Pixel Snapper is BANNED — mention only
   as banned, never run it**) + Python/Pillow scripts (palette quantize,
   selout, layer compositing, contact sheets) + ImageMagick (trim, montage,
   compare).
-- **Atlas/pack:** `~/workspace/tools/bin/godot_universal_spritepacker`; lossless PNG, oxipng/pngquant
+- **Atlas/pack:** `tools/bin` spritepacker; lossless PNG, oxipng/pngquant
   only where palette/alpha checks still pass.
 - **Preview/proof:** Blazium real-renderer capture at gameplay zoom in the
   town scene (01 §11), phone aspects. No mock/PIL composite as visual proof.
-- **NOT installed** (BOUNDARIES list): never claim them; routes below use
+- **NOT installed:** Krita, Inkscape, Audacity, LMMS, Material Maker,
+  LibreSprite, laigter, sox, astcenc. Never claim them; routes below use
   only the installed set. A missing free tool is a tools ticket, not a
   reason to invent a command.
 
@@ -79,7 +78,7 @@ ImageMagick, `~/workspace/tools/bin/godot_universal_spritepacker`, Blazium captu
 
 Direction economy: draw S, SE, E, NE, N as authored directions; mirror
 SE→SW, E→W, NE→NW **only** where asymmetry survives mirroring. Elyra is
-asymmetric (scarf, cloak tear, hair parting; no ear units): mirrored Elyra
+asymmetric (scarf, cloak tear, ear units, hair parting): mirrored Elyra
 directions are candidates, not assumed — each mirrored direction is checked
 against the identity sheet (31) and redrawn if the asymmetry reads wrong.
 NPCs with symmetric kits may mirror freely; named NPCs follow the Elyra rule.
@@ -93,13 +92,13 @@ Do not start 16 until the 8-dir set is in-engine and user-approved.
 Author and keep these layers separate in source; flatten only at export,
 and never flatten shards or damage state into the body:
 
-1. **Body/outfit** — light-armour fighting outfit (less arm armour) with blue segmented spine core on the back (no chest core), boots
-   (mechanical boots are fine), cloak base.
+1. **Body/outfit** — armour dress, boots (mechanical boots are fine; hands
+   are skin), cloak base.
 2. **Cloak/scarf** — tattered black cloak, purple lining/scarf (purple's
    only friendly use). Separate layer so 05 can lag/swap it per direction.
-3. **Head/hair** — short white bob, red eyes/gems, no ear units.
+3. **Head/hair** — short white bob, red eyes/gems, gold ear units.
 4. **Halo** — thin gold halo, own layer/sprite, follows head anchor (01).
-5. **Black cloth gloves with gold trim** — readable gloved fingers at 256×384.
+5. **Skin hands** — skin, readable fingers at 256×384; no glove shells.
 6. **Damage robotics** — robotic internals revealed when damaged (LOCKED),
    swapped in by damage state; authored per direction, not a tint.
 7. **Shards** — 12 white crystals, separate layer/sheet, own origins.
@@ -148,7 +147,7 @@ enlarge it into a shape.
    against asymmetry, interleaved 16 only as stretch.
 7. **Cleanup:** Unfaker for fake-pixel sources; Pillow quantize/selout;
    ImageMagick trim/compare. Pixel Snapper banned at every step.
-8. **Atlas + manifest:** godot_universal_spritepacker atlas, manifest row per frame
+8. **Atlas + manifest:** spritepacker atlas, manifest row per frame
    (name, direction, state, origin, layer set, source, licence if any).
 9. **In-engine proof:** Blazium capture in town at gameplay zoom, day +
    night, behind-roof occlusion case (01/43), combat telegraph overlap.
@@ -167,7 +166,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 ## Damage and state variants
 
 - Damage robotics layer per direction, revealed by damage state (LOCKED);
-  the transition must read at gameplay zoom (intact gloves → torn gloves → exposed internals),
+  the transition must read at gameplay zoom (skin → exposed internals),
   not as a recolour.
 - Hurt/death/respawn states are 05 animation states using these layers;
   death/respawn colour language stays white/sanctuary (15).
@@ -179,10 +178,10 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 
 - [ ] Canvas 256×384, feet origin identical, 8 directions present
       (16 only if stretch approved), naming per contract.
-- [ ] Dual daggers separate combat layer, countable in combat capture, 0 crystals in idle capture, own origins.
-- [ ] Black cloth gloves with gold trim + blue segmented spine core on the back (no chest core) visible; damage robotics layer present and swappable.
+- [ ] 12 shards separate layer/sheet, countable in capture, own origins.
+- [ ] Skin hands visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
-- [ ] Palette JSON + swatch kept with source layers (commit/push of art/source assets only with Neonyne asset approval); atlas padding
+- [ ] Palette JSON + swatch committed with source layers; atlas padding
       and dilation checked; lossless export.
 - [ ] In-engine captures: plaza day/night, interior, occlusion, combat
       with RED telegraphs; phone aspects.
@@ -190,7 +189,6 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
       (Unfaker/Pillow/ImageMagick) with script + seed where applicable.
 
 ## Gates — PASS / FAIL / NOT RUN
-> Gate status 2026-12-28: NOT RUN until run; owner: 02 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 02 (sprite-cast production). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -198,7 +196,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 |---|---|---|---|
 | G02-1 Canvas/directions | 256×384, 8 dirs, origin row constant (script) | Manifest + audit output | NOT RUN |
 | G02-2 Shard layer | 12 separate shard sprites, countable, own origins | Atlas + town capture | NOT RUN |
-| G02-3 Hands/damage | Black cloth gloves with gold trim; torn-glove robotics layer swaps by damage state | Layer sheet + capture | NOT RUN |
+| G02-3 Hands/damage | Skin hands; robotics layer swaps by damage state | Layer sheet + capture | NOT RUN |
 | G02-4 Colour law | Reserved-colour audit zero violations | Script report | NOT RUN |
 | G02-5 Town read | Silhouette/value read at ortho ~9 m, day+night, phone width | Real-renderer captures | NOT RUN |
 | G02-6 Look verdict | User approves look | User verdict recorded | NOT RUN |
@@ -210,8 +208,8 @@ topology/weight gates for Elyra) are removed, not carried as NOT RUN noise.
 
 - **Painting shards into the body sheet** — breaks counting, sorting and
   form assembly. Separate layer, always.
-- **Mechanical hand shells / uncovered hands** — superseded identity. Black
-  cloth gloves with gold trim; robotics only as damage reveal through glove tears.
+- **Glove-shell hands** — superseded identity. Skin hands; robotics only
+  as damage reveal.
 - **Mirroring asymmetric Elyra without checking** — scarf/cloak/ear-unit
   asymmetry flips and identity breaks.
 - **Detail at canvas zoom that dies at town zoom** — judge at ortho ~9 m

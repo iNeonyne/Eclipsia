@@ -33,11 +33,10 @@ class FinderGoldenTests(unittest.TestCase):
         for i, prefix in enumerate(("120-", "121-", "121-")):
             self.assertTrue(any(p.startswith(prefix) for p in tops[i]),
                             (i, tops))
-        elyra = top("Elyra sprite", 3)  # 121 contract + 02 production
+        elyra = top("Elyra sprite", 3)  # 121/120/31, never 02 primary
         self.assertTrue(elyra[0][0].startswith("121-"), elyra)
-        flat = [p for primaries in elyra for p in primaries]
-        self.assertTrue(any(p.startswith("02-") for p in flat), elyra)
-        self.assertTrue(any(p.startswith("31-") for p in flat), elyra)
+        self.assertFalse(any(p.startswith("02-")
+                             for primaries in elyra for p in primaries))
 
     def test_misroutes_and_plurals(self):
         for query, prefix in (("weather", "72-"), ("corruption", "73-"),
@@ -45,20 +44,17 @@ class FinderGoldenTests(unittest.TestCase):
             self.assertTrue(top(query, 1)[0][0].startswith(prefix), query)
 
     def test_sprite_tools_not_installed(self):
-        for query in ("libresprite", "laigter", "aseprite"):
+        for query in ("libresprite", "laigter"):
             self.assertTrue(any("NOT INSTALLED" in n
                                 for n in finder._not_installed_notes(query)))
 
     def test_negative_routing(self):
         for query in ("localization", "marketing", "monetization",
-                      "desktop WASD controls", "gamepad",
-                      "translate dialogue", "add IAP", "ads",
-                      "Steam release", "Windows port", "PC version",
-                      "controller support"):
+                      "desktop WASD controls", "gamepad"):
             kind, msg = finder._fence(query)
             self.assertEqual(kind, "excluded")
             self.assertIn("NOT routed", msg)
-        self.assertIsNone(finder._fence("accessibility"))  # in scope PB-D11
+        self.assertIsNone(finder._fence("accessibility"))  # in scope D11
         kind, msg = finder._fence("use pixel snapper")
         self.assertEqual(kind, "banned")
         self.assertIn("Unfaker", msg)

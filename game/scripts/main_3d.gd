@@ -30,14 +30,8 @@ extends Node3D
 ## inventory/cooking/crafting/recovery) state via save world_deltas
 ## (SaveGame.validate drops unknown top-level keys by design).
 ## No character models, no day/night/dynamic lights (roadmap only).
-## D1 DECIDED (2026-12-28): capped refillable flask wired here —
-## touch FLASK button / keyboard flask action -> SysRecovery
-## use_flask (charge spent at drink start, 1.2 s movement/attack
-## lock, damage interrupts), ticked in _physics_process, refilled
-## at sanctuary rest + cooking/meal rest + death respawn only
-## (shrine examine never refills), charges persisted in
-## world_deltas.systems and shown as HUD pips. Canon flask
-## name/flavour + tutorial beat are still owed (not invented).
+## Consumable model stays UNDECIDED (SysBalance.CONSUMABLE_MODEL):
+## field-consumable healing is refused by SysRecovery, not wired here.
 ## Story lane: fresh-save chain is wired here (wake on start, combat-
 ## pocket first-fight/boss, sanctuary resonance, Alba meal/Second
 ## Bowl, delivery/cart staging points, close after quest complete).
@@ -66,10 +60,6 @@ const WORLD_SYSTEMS_PATH := "res://scenes/world/world_systems.tscn"
 ## cannot break main parse; on failure the 3D capsule/shards stay
 ## visible as playable fallback.
 const ELYRA_HD2D_PATH := "res://scripts/hd2d/elyra_hd2d_controller.gd"
-## Cycle18 residency adoption: shared cast adapter (flag
-## default ON) for poll/encounter call sites below.
-const ResidencyAdapter := preload(
-		"res://scripts/world/cast_residency_adapter.gd")
 ## Provisional display height of one 256x384 candidate cell, in
 ## metres (integrator pin, 2026-12-28; judge at ortho 9 in town,
 ## not final). Set on the controller BEFORE add_child/bind_player
@@ -201,14 +191,6 @@ var _audio_ambience_zone: StringName = &""
 var _combat_hold_left := 0.0
 var _close_hold_left := 0.0
 var _audio_dialogue_id := ""
-var last_audio_event: StringName = &"" ## last routed event (attempt)
-var last_audio_result: Dictionary = {}
-var audio_event_history: Array[StringName] = [] ## capped, test/debug seam
-var _low_hp_warned := false
-var _dawnbrand_cooling := false
-var _interact_prompt_id := ""
-var _was_on_floor := true
-var _prev_move_dir := Vector3.ZERO
 var vfx: Node = null ## VfxManager, guarded.
 var surface: RefCounted = null ## SurfaceResponse
 var ch2_quest: RefCounted = null ## Ch2CinderHaloQuest (proto)
@@ -217,7 +199,6 @@ var current_slot := -1
 var game_started := false
 var last_respawn: Dictionary = {}
 var last_respawn_refusal: Dictionary = {} ## {slot, reason, errors, cause}; surfaced until a respawn/load/new game succeeds
-var last_fast_travel_refusal: Dictionary = {} ## {from_id, to_id, reason}; G5 refusal is recorded, never a silent teleport/no-op
 var last_objective_fail: Dictionary = {}
 var last_chunk_plan: Dictionary = {}
 var current_interactable: Dictionary = {}
@@ -225,10 +206,6 @@ var perf_report: Dictionary = {}
 var service_screen: ServiceScreen = null
 var region_enemies: Array[Dictionary] = [] ## {node,id,quest_event,...}
 var last_service_result: Dictionary = {}
-var last_sanctuary_service_result: Dictionary = {} ## S-12 repair/skill_reset verdict, recorded never silent
-var last_persist_kind := "" ## S-10: "manual" | "autosave" | "" (no write landed)
-var last_flask_result: Dictionary = {} ## last try_use_flask verdict
-var _prev_player_hp := -1.0 ## damage-interrupt edge detect (flask)
 var last_zone_result: Dictionary = {}
 var last_authored_result: Dictionary = {}
 var last_swap_errors: Array = []
@@ -260,13 +237,6 @@ var _alba_reoffer_shown := false
 var _alba_abandon_shown := false
 
 var elyra_hd2d: Node3D = null ## ElyraHd2dController, guarded.
-## Residency hook (cycle3): streamed attack/ultimate/death pages
-## preload (threaded) on combat entry, release on combat exit /
-## sanctuary / fast travel. Latched = preload issued this combat;
-## release_pending = controller refused (mid streamed action or
-## preload in flight), retried per physics tick until it lands.
-var _hd2d_streamed_latched := false
-var _hd2d_release_pending := false
 var _npc_sprites: NpcSpriteLayer = null ## detailed NPC sprites, guarded.
 var hd2d_status := "not_run" ## bound|missing|load_failed|no_bind_player|bad_crystal_count|no_player
 var player: Combat3DPlayerProto = null
@@ -379,93 +349,6 @@ func _pulse_hd2d_crystals(strength: float = 1.0) -> void:
 		elyra_hd2d.call("attack_pulse", strength)
 
 
-## Combat entry: threaded preload of the streamed group, once per
-## combat (latch is the double-call guard; the controller also
-## skips loaded/pending pages). A beat landing mid-preload still
-## sync-loads its own pages via play_action, so entry never waits.
-func _preload_hd2d_streamed() -> void:
-	if _hd2d_streamed_latched:
-		return
-	_hd2d_streamed_latched = true
-	_hd2d_release_pending = false # re-entry cancels a refused release
-	if elyra_hd2d != null and is_instance_valid(elyra_hd2d) \
-			and elyra_hd2d.has_method("preload_streamed_group"):
-		elyra_hd2d.call("preload_streamed_group")
-
-
-## Combat exit / sanctuary / region change: release the streamed
-## group. The controller refuses while a streamed action is on
-## screen or a preload is in flight; a refusal stays pending and
-## _tick_hd2d_residency retries it, so the saving is delayed by
-## the anim, never lost and never forced mid-action.
-func _release_hd2d_streamed() -> void:
-	_hd2d_streamed_latched = false
-	if elyra_hd2d == null or not is_instance_valid(elyra_hd2d) \
-			or not elyra_hd2d.has_method("release_streamed_group"):
-		_hd2d_release_pending = false # 3D fallback: nothing held
-		return
-	_hd2d_release_pending = not bool(
-			elyra_hd2d.call("release_streamed_group"))
-
-
-## Per-physics-tick residency edges, driven by the same aggro
-## state as combat music. Exit waits out COMBAT_HOLD_S so a leash
-## flap does not release/re-preload churn; sanctuary, respawn,
-## fast travel and save-to-title release immediately instead.
-func _tick_hd2d_residency() -> void:
-	# Cycle18: collect threaded split-page loads each tick
-	# (bounded hitch budget); no-op when flag-off.
-	ResidencyAdapter.shared().poll(2)
-	if bool(_aggro_state()["any"]):
-		if not _hd2d_streamed_latched:
-			_request_cast_encounter()
-		_preload_hd2d_streamed()
-	elif _hd2d_release_pending:
-		_release_hd2d_streamed() # retry a refused release
-	elif _hd2d_streamed_latched and _combat_hold_left <= 0.0:
-		_release_hd2d_streamed() # combat exit, hold expired
-
-
-## Cycle18 encounter composition: aggroed archetypes'
-## split-state groups through the adapter encounter gate
-## (<=3 distinct archetypes; excess defers, displayed
-## pinned groups still load flagged). Also prefetches
-## locomotion/attack states for aggroed sets. Flag-off:
-## adapter request is a no-op.
-func _request_cast_encounter() -> void:
-	var groups := {}
-	var paths := {}
-	var pinned: Array = []
-	for entry: Dictionary in region_enemies:
-		if not bool(entry.get("aggroed", false)):
-			continue
-		var enemy = entry.get("node")
-		if enemy == null or not enemy.alive:
-			continue
-		var archetype := String(enemy.archetype)
-		var set_id := EnemySpriteLayer.sprite_id_for(
-				archetype, String(enemy.sprite_id))
-		if set_id == "":
-			continue
-		EnemySpriteLayer.prefetch_residency(
-				archetype, String(enemy.sprite_id))
-		var gids: Array = groups.get(archetype, [])
-		for state_name: String in EnemySpriteLayer \
-				.split_states_for(set_id):
-			var gid := EnemySpriteLayer.residency_group_for(
-					set_id, state_name)
-			if gid not in gids:
-				gids.append(gid)
-			paths[gid] = EnemySpriteLayer.split_path(
-					set_id, state_name)
-			if state_name == "idle" and gid not in pinned:
-				pinned.append(gid)
-		groups[archetype] = gids
-	if not groups.is_empty():
-		ResidencyAdapter.shared().request_encounter(
-				groups, pinned, paths)
-
-
 func _lock_camera() -> void:
 	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	_camera.size = CAMERA_ORTHO_SIZE
@@ -519,11 +402,6 @@ func _load_world() -> void:
 				dup.queue_free()
 		if greybox != null:
 			_hide_greybox_duplicates(greybox)
-		# CAST8-06 roof fade: explicit occlusion target (town
-		# _process otherwise falls back to the ElyraProto sibling
-		# name); camera is read from the viewport per tick.
-		if player != null and models.has_method("set_occlusion_target"):
-			models.call("set_occlusion_target", player)
 	if greybox == null and models == null:
 		_proto_ground()
 	# All-chapters region models stream in around Briarford by distance
@@ -634,14 +512,7 @@ func _spawn_enemy(spawn: Dictionary) -> void:
 	enemy.position = spawn["pos"]
 	add_child(enemy)
 	enemy._build()
-	# CAST8-01: enemy sprite cell shares the Elyra/NPC display
-	# height; spawn may override the archetype sprite id.
-	enemy.sprite_display_height_m = NPC_CELL_M
-	enemy.sprite_id = String(spawn.get("sprite_id", ""))
 	enemy.configure(String(spawn["archetype"]))
-	# Cycle18: spawn prefetch (non-pinned; planner caps it).
-	EnemySpriteLayer.prefetch_residency(
-			String(spawn["archetype"]), enemy.sprite_id)
 	enemy.arena_clamp = false # authored world pos, not arena box
 	var entry := {"node": enemy, "id": String(spawn["id"]),
 			"quest_event": String(spawn["quest_event"]),
@@ -651,13 +522,14 @@ func _spawn_enemy(spawn: Dictionary) -> void:
 			"home": spawn["pos"],
 			"aggro_radius": float(spawn["aggro_radius"]),
 			"leash_radius": float(spawn["leash_radius"]),
-			"aggroed": false, "returning": false, "strike": {},
-			"boss_rise_done": false}
+			"aggroed": false, "returning": false, "strike": {}}
 	region_enemies.append(entry)
 	enemy.hurt.connect(_on_enemy_hurt.bind(entry))
 	enemy.died.connect(_on_region_enemy_died.bind(entry))
-	enemy.poise_broken.connect(_on_enemy_poise_broken.bind(entry))
-	enemy.phase_changed.connect(_on_enemy_phase_changed.bind(entry))
+	enemy.poise_broken.connect(
+			func() -> void: _dispatch_audio(&"hit_weakness"))
+	enemy.phase_changed.connect(
+			func(_p: int) -> void: _dispatch_audio(&"telegraph_boss"))
 	if String(spawn["id"]) == "ch1_ford_frontline":
 		_dummy = enemy
 
@@ -736,9 +608,6 @@ func _wire_systems() -> void:
 		mobile_hud.connect("objective_track_requested",
 				_on_objective_track)
 		mobile_hud.connect("setting_changed", _on_setting_changed)
-		if mobile_hud.has_signal("quest_abandon_requested"):
-			mobile_hud.connect("quest_abandon_requested",
-					_on_quest_abandon)
 		_apply_initial_settings()
 		# screens/choice_polish exist only after MobileHud._ready
 		# (in-tree); off-tree tests wire signals only.
@@ -778,46 +647,25 @@ func _set_hud_context(context: StringName) -> void:
 		mobile_hud.call("set_context", context)
 
 
-## Returns true only when a write actually landed. confirm=true is
-## reserved for explicit save points (sanctuary rest, slot claim,
-## save-and-title): save_confirm must not chirp on every quest-beat
-## persist (audio cycle2 row 14).
-## S-10 (doc05/doc06): confirm=true is a MANUAL save and writes the
-## slot file; confirm=false is an AUTOSAVE and writes only the
-## slot's disjoint autosave file — autosave never clobbers a
-## manual save. Continue/Load merges the two (newer valid wins,
-## SaveGame.load_slot_with_autosave). Doc05 throttle +
-## never-mid-combat autosave gating are not implemented yet.
-func _persist(confirm: bool = false) -> bool:
+func _persist() -> void:
 	if save == null:
-		return false
+		return
 	# Unvalidatable (e.g. newer-schema) state: never sync live values
 	# into it or write it. Syncing would mutate data this build does
 	# not understand; save_slot would refuse the write, but the
 	# in-memory dict (title/continue) must stay byte-identical too.
 	if not bool(SaveGame.validate(save.get("state")).get("ok", false)):
-		return false
+		return
 	_sync_state_from_live()
 	if not persist_enabled:
-		return false
-	var wrote := false
+		return
 	if current_slot >= 0:
-		var result: Dictionary = SaveGame.save_slot(
-				save.get("state"), current_slot) if confirm \
-			else SaveGame.save_autosave(
-				save.get("state"), current_slot)
-		wrote = bool(result.get("ok", false))
-		if wrote:
-			last_persist_kind = "manual" if confirm else "autosave"
+		SaveGame.save_slot(save.get("state"), current_slot)
 		var checked: Dictionary = SaveGame.validate(save.get("state"))
 		if bool(checked.get("ok", false)):
 			save.set("state", checked["state"])
 	elif save.has_method("save_now"):
-		wrote = bool((save.call("save_now") as Dictionary)
-				.get("ok", false))
-	if wrote and confirm:
-		_dispatch_audio(&"save_confirm")
-	return wrote
+		save.call("save_now")
 
 
 func _refresh_objective() -> void:
@@ -891,9 +739,6 @@ func _wire_lanes() -> void:
 	audio.name = "AudioManager"
 	add_child(audio)
 	audio_registry = AudioEventRegistry.new()
-	# UiKit cues (front-end/pause/HUD/dialogue skip) share this
-	# registry's cooldown domain instead of bypassing it (cycle20).
-	audio.set("event_registry", audio_registry)
 	duck = AudioDuckController.new()
 	duck.name = "AudioDuckController"
 	add_child(duck)
@@ -952,13 +797,7 @@ func _wire_lanes() -> void:
 	service_screen.changed.connect(_on_service_changed)
 	service_screen.service_requested.connect(_on_service_requested)
 	service_screen.closed.connect(func() -> void:
-		# Sanctuary has its own registered close cue (cycle20: it
-		# sat silent while the generic cancel played); mode is
-		# retained after close(), other modes keep ui_cancel.
-		_dispatch_audio(&"sanctuary_menu_close"
-				if service_screen.mode == "sanctuary"
-				else &"ui_cancel")
-		_set_hud_context(&"town") # flow exists to menu-close (row 11)
+		_set_hud_context(&"town")
 		_refresh_audio_state())
 	if world_systems != null:
 		var registry: RefCounted = world_systems.get("interactables")
@@ -1022,7 +861,7 @@ func _on_front_load(slot: int) -> void:
 	if persist_enabled or load_slot_override.is_valid():
 		var result: Dictionary = load_slot_override.call(slot) \
 				if load_slot_override.is_valid() \
-				else SaveGame.load_slot_with_autosave(slot) # S-10 merge
+				else SaveGame.load_slot(slot)
 		if not bool(result.get("ok", false)):
 			# Damaged/empty slot: refuse honestly. Never swap in the
 			# default state as a silent new game, never claim the
@@ -1056,19 +895,13 @@ func _on_front_new_game(slot: int) -> void:
 	if world_systems != null:
 		world_systems.get("ledger").call("import_state", {})
 	player.hp = Combat3DPlayerProto.MAX_HP
-	_sync_story_unlocks() # fresh state: Dual only, Dawnbrand locked
 	player.set_form(Combat3DFormKit.Form.DUAL)
-	if persist_enabled:
-		# S-10: the previous profile's autosave in this slot must
-		# never resurrect over the fresh manual claim.
-		SaveGame.clear_autosave(slot)
-	_persist(true) # claim the slot at once (overwrite confirmed)
+	_persist() # claim the slot at once (overwrite already confirmed)
 	_start_game()
 
 
 func _on_front_delete(slot: int) -> void:
 	if persist_enabled:
-		SaveGame.clear_autosave(slot) # S-10: delete means both files
 		var path := SaveGame.slot_path(slot)
 		if path != "":
 			for suffix: String in ["", ".bak", ".tmp"]:
@@ -1087,8 +920,7 @@ func _on_front_settings() -> void:
 
 
 func _on_save_and_title() -> void:
-	_persist(true)
-	_release_hd2d_streamed() # session boundary: title holds loco only
+	_persist()
 	game_started = false
 	_set_hud_visible(false)
 	if front_end != null and front_end.get("_root") != null:
@@ -1109,8 +941,7 @@ func _reset_systems() -> void:
 
 ## Systems + ledger + interactable deltas ride in world_deltas plain
 ## data (validate() drops unknown top-level keys; depth/breadth caps
-## in SaveGame bound them). D1 flask charges + ult debt ride here
-## too (recovery dict + flat mirrors for older readers).
+## in SaveGame bound them). Consumable flag is recorded, not decided.
 func _sync_state_from_live() -> void:
 	if save == null:
 		return
@@ -1127,10 +958,6 @@ func _sync_state_from_live() -> void:
 	var recovery: RefCounted = systems.get("recovery")
 	if recovery != null:
 		sys["ult_debt"] = float(recovery.get("ult_debt"))
-		if recovery.has_method("to_dict"):
-			sys["recovery"] = recovery.call("to_dict")
-		if recovery.has_method("flask_charges"):
-			sys["flask_charges"] = int(recovery.call("flask_charges"))
 	deltas["systems"] = sys
 	if world_systems != null:
 		deltas["sanctuary_ledger"] = world_systems.get("ledger") \
@@ -1145,10 +972,6 @@ func _apply_loaded_state(place_player: bool) -> void:
 	if save == null:
 		return
 	var state: Dictionary = save.get("state")
-	_sync_story_unlocks() # proto gates must match quest truth first
-	_low_hp_warned = float(state.get("hp", 100.0)) \
-			<= 0.25 * Combat3DPlayerProto.MAX_HP
-	_dawnbrand_cooling = false
 	player.hp = clampf(float(state.get("hp", player.hp)), 1.0,
 			Combat3DPlayerProto.MAX_HP)
 	var form_index := FORM_IDS.find(String(state.get("form", "dual_blades")))
@@ -1167,23 +990,7 @@ func _apply_loaded_state(place_player: bool) -> void:
 			holder.call("from_dict", sys[key])
 	var recovery: RefCounted = systems.get("recovery")
 	if recovery != null:
-		if typeof(sys.get("recovery")) == TYPE_DICTIONARY \
-				and recovery.has_method("from_dict"):
-			recovery.call("from_dict", sys["recovery"])
-		else:
-			# Pre-flask save: ult debt as before, charges missing
-			# key = legacy full flask (SysRecovery.from_dict rule);
-			# a flat flask_charges mirror, if present, is honoured.
-			var legacy := {"ult_debt": sys.get("ult_debt", 0.0)}
-			if sys.has("flask_charges"):
-				legacy["flask_charges"] = sys["flask_charges"]
-			if recovery.has_method("from_dict"):
-				recovery.call("from_dict", legacy)
-			else:
-				recovery.set("ult_debt",
-						maxf(float(sys.get("ult_debt", 0.0)), 0.0))
-		_prev_player_hp = player.hp
-		_refresh_flask_hud()
+		recovery.set("ult_debt", maxf(float(sys.get("ult_debt", 0.0)), 0.0))
 	if world_systems != null:
 		var ledger: RefCounted = world_systems.get("ledger")
 		if deltas.has("sanctuary_ledger"):
@@ -1222,38 +1029,6 @@ func _sync_dialogue_seen() -> void:
 	dialogue.call("set_seen_sequences",
 			(seen as Array).duplicate() if typeof(seen) == TYPE_ARRAY
 			else [])
-
-
-## Authoritative proto sync (combat cycle2): the 3D player now
-## enforces locked verbs itself, so every load/new-game/unlock
-## beat (and every input gate below, in case state moved through
-## a path main did not witness) re-derives from quest truth.
-## apply_story_unlocks replaces, never widens; debug_unlock_all
-## (QA probe/arena only) is untouched by it.
-func _sync_story_unlocks() -> void:
-	if player == null or quest == null or save == null \
-			or not quest.has_method("story_unlocks"):
-		return
-	player.apply_story_unlocks(
-			quest.call("story_unlocks", save.get("state")))
-
-
-## Objectives-tab abandon initiation (UI cycle2): Second Bowl only;
-## quest.abandon guards active/retired, returns pot to kitchen,
-## deliveries persist. Alba reaccept flow is try_alba_interact.
-func _on_quest_abandon(quest_id: String) -> bool:
-	if quest_id != "sq_west_second_bowl" or quest == null \
-			or save == null or not quest.has_method("abandon"):
-		return false
-	var verdict: Dictionary = quest.call("abandon", save.get("state"))
-	if not bool(verdict.get("ok", false)):
-		_dispatch_audio(&"ui_denied")
-		return false
-	_alba_abandon_shown = false # first Alba talk plays abandon line
-	_dispatch_audio(&"quest_update")
-	_persist()
-	_refresh_objective()
-	return true
 
 
 # ------------------------------------------------- story unlock gates
@@ -1339,7 +1114,6 @@ func _vibrate(duration_ms: int) -> void:
 
 
 func _sync_hud_combat() -> void:
-	_sync_story_unlocks()
 	if not _hud_ready():
 		return
 	_bind_hud()
@@ -1348,34 +1122,10 @@ func _sync_hud_combat() -> void:
 				_next_unlocked_form_id())
 	if mobile_hud.has_method("set_shards"):
 		mobile_hud.call("set_shards", 12, 12)
-	_refresh_flask_hud()
 	_refresh_cooldown_hud()
 
 
-## D1 flask HUD truth: charge pips + locked state (empty flask or
-## mid-drink press = denied cue, never a silent no-op). Safe
-## before the HUD exists (off-tree tests, boot order).
-func _refresh_flask_hud() -> void:
-	if not _hud_ready():
-		return
-	var recovery: RefCounted = systems.get("recovery")
-	var charges := SysBalance.CONSUMABLE_CHARGES_MAX
-	var drinking := false
-	if recovery != null:
-		if recovery.has_method("flask_charges"):
-			charges = int(recovery.call("flask_charges"))
-		if recovery.has_method("is_drinking"):
-			drinking = bool(recovery.call("is_drinking"))
-	if mobile_hud.has_method("set_flask_charges"):
-		mobile_hud.call("set_flask_charges", charges,
-				SysBalance.CONSUMABLE_CHARGES_MAX)
-	if mobile_hud.has_method("set_action_state"):
-		mobile_hud.call("set_action_state", &"flask",
-				charges < 1 or drinking, 0.0 if drinking else 1.0)
-
-
 func _refresh_cooldown_hud() -> void:
-	_tick_dawnbrand_ready()
 	if not _hud_ready() or not mobile_hud.has_method("set_action_state"):
 		return
 	var actions: Array[StringName] = [&"skill_dawnbrand", &"skill_2",
@@ -1397,53 +1147,16 @@ func _refresh_cooldown_hud() -> void:
 
 
 # ------------------------------------------------------- audio / VFX
-## Single audio route (audio cycle2): emit_event dispatches and
-## acquires the controller-owned duck (ultimate/death) itself;
-## main must not also acquire (one owner). Attempts are recorded
-## (last_audio_event/history) so routing is headless-testable
-## off-tree, where play_cue honestly refuses; audibility/mix
-## remain NOT RUN. Wiring-owned ducks never bus-acquire.
-func _record_audio(event: StringName,
-		result: Dictionary) -> Dictionary:
-	last_audio_event = event
-	last_audio_result = result
-	audio_event_history.append(event)
-	while audio_event_history.size() > 64:
-		audio_event_history.pop_front()
-	return result
-
-
 func _dispatch_audio(event: StringName) -> Dictionary:
 	if audio_registry == null or audio == null:
-		return _record_audio(event,
-				{"ok": false, "reason": "audio_missing"})
-	if audio_registry.has_method("emit_event"):
-		return _record_audio(event, audio_registry.call(
-				"emit_event", event, audio, duck))
-	return _record_audio(event,
-			audio_registry.call("dispatch", event, audio))
-
-
-func _dispatch_enemy_audio(enemy: Combat3DRemnantDummy,
-		verb: StringName) -> Dictionary:
-	if audio_registry == null or audio == null or enemy == null:
-		return _record_audio(verb,
-				{"ok": false, "reason": "audio_missing"})
-	var event := StringName(audio_registry.call("enemy_event",
-			StringName(enemy.archetype), verb)) \
-			if audio_registry.has_method("enemy_event") else verb
-	return _record_audio(event, audio_registry.call("emit_enemy",
-			StringName(enemy.archetype), verb, audio, duck))
-
-
-func _dispatch_boss_audio(verb: StringName) -> Dictionary:
-	if audio_registry == null or audio == null:
-		return _record_audio(verb,
-				{"ok": false, "reason": "audio_missing"})
-	var event := StringName(audio_registry.call("boss_event", verb)) \
-			if audio_registry.has_method("boss_event") else verb
-	return _record_audio(event, audio_registry.call("emit_boss",
-			verb, audio, duck))
+		return {"ok": false, "reason": "audio_missing"}
+	var result: Dictionary = audio_registry.call("dispatch", event, audio)
+	# Controller-owned duck profiles only; wiring-owned (dialogue/
+	# telegraph) are refused by AudioDuckController by design.
+	var profile := StringName(result.get("duck", &""))
+	if profile in [&"ultimate", &"death"] and duck != null:
+		duck.call("acquire", profile, 1.2)
+	return result
 
 
 ## Music-state priority (AUDIO-02, Playbook 14 §3.2): boss > combat
@@ -1547,38 +1260,9 @@ func _refresh_audio_state() -> bool:
 	return true
 
 
-## Dawnbrand ready: cooldown >0 -> 0 edge, once per cycle, only
-## while unlocked. Armed only by seeing it cooling, so load /
-## resonance itself never chirps.
-func _tick_dawnbrand_ready() -> void:
-	if player == null:
-		return
-	var cooling := player.skill_cooldowns[0] > 0.0
-	if cooling:
-		_dawnbrand_cooling = true
-	elif _dawnbrand_cooling:
-		_dawnbrand_cooling = false
-		if player.is_dawnbrand_unlocked():
-			_dispatch_audio(&"dawnbrand_ready")
-
-
-## Low-HP warn: crossing <=25% downward, re-armed above 35%.
-func _tick_low_hp() -> void:
-	if player == null:
-		return
-	var frac := player.hp / Combat3DPlayerProto.MAX_HP
-	if frac > 0.35:
-		_low_hp_warned = false
-	elif frac <= 0.25 and player.hp > 0.0 and not _low_hp_warned:
-		_low_hp_warned = true
-		_dispatch_audio(&"low_hp_warn")
-
-
 ## Per-physics-tick audio state: holds decay, aggro refreshes the
 ## combat hold, a live close dialogue pins the close hold.
 func _tick_audio_state(delta: float) -> void:
-	_tick_dawnbrand_ready()
-	_tick_low_hp()
 	if bool(_aggro_state()["any"]):
 		_combat_hold_left = COMBAT_HOLD_S
 	else:
@@ -1598,15 +1282,9 @@ func _on_player_attacked(_target_id: int, hit: bool) -> void:
 				player.facing)
 
 
-func _on_player_skill(form: int, slot: int, hits: int) -> void:
+func _on_player_skill(_form: int, _slot: int, hits: int) -> void:
 	_pulse_hd2d_crystals(1.2)
-	if Combat3DFormKit.skill_id(form, slot) == "dawnbrand_arc":
-		_dispatch_audio(&"dawnbrand_cast")
-		_dispatch_audio(&"dawnbrand_arc")
-		if hits > 0:
-			_dispatch_audio(&"dawnbrand_impact")
-	else:
-		_dispatch_audio(&"hit_confirm" if hits > 0 else &"shard_swing")
+	_dispatch_audio(&"hit_confirm" if hits > 0 else &"shard_swing")
 	if hits > 0 and _dummy != null and vfx != null:
 		vfx.call("spawn_hit_sparks", _dummy.global_position + Vector3.UP,
 				player.facing)
@@ -1640,86 +1318,7 @@ func _on_player_ultimate(cost_paid: float, _mult: float) -> void:
 	_refresh_cooldown_hud()
 
 
-## D1 flask drink (touch FLASK / keyboard flask action). Charge
-## spends at drink start inside SysRecovery; refusals (empty,
-## already drinking, full/ceiling HP, dialogue/service open, game
-## not started) spend nothing and deny audibly. Returns the
-## recovery verdict dict for tests/UI.
-func try_use_flask() -> Dictionary:
-	var recovery: RefCounted = systems.get("recovery")
-	if recovery == null or not recovery.has_method("use_flask"):
-		last_flask_result = {"ok": false, "reason": "recovery_missing"}
-		return last_flask_result
-	var talking := (dialogue != null
-			and dialogue.has_method("is_active")
-			and bool(dialogue.call("is_active"))) \
-			or (service_screen != null and service_screen.is_open())
-	if talking or (boot_front_end and not game_started
-			and is_inside_tree()):
-		last_flask_result = {"ok": false, "reason": "busy",
-				"charges_left": int(recovery.call("flask_charges"))}
-		_dispatch_audio(&"ui_denied")
-		return last_flask_result
-	last_flask_result = recovery.call("use_flask", player.hp,
-			Combat3DPlayerProto.MAX_HP, {})
-	if bool(last_flask_result.get("ok", false)):
-		# No dedicated flask cue exists in the registry yet; the
-		# sanctuary heal cue is the honest existing heal sound
-		# (audio lane may split a flask cue later, not invented).
-		_dispatch_audio(&"sanctuary_heal")
-		_persist() # spent charge must survive a crash/quit
-	else:
-		_dispatch_audio(&"ui_denied")
-	_refresh_flask_hud()
-	return last_flask_result
-
-
-func _flask_drinking() -> bool:
-	var recovery: RefCounted = systems.get("recovery")
-	return recovery != null and recovery.has_method("is_drinking") \
-			and bool(recovery.call("is_drinking"))
-
-
-func _flask_locked() -> bool:
-	var recovery: RefCounted = systems.get("recovery")
-	return recovery != null and recovery.has_method("flask_lock_left") \
-			and float(recovery.call("flask_lock_left")) > 0.0
-
-
-## Advance the drink; heal lands on live HP. Called every physics
-## tick (also while talking: a drink started before dialogue
-## finishes rather than wedging, lock still gates movement).
-func _tick_flask(delta: float) -> void:
-	if not _flask_drinking():
-		return
-	var recovery: RefCounted = systems.get("recovery")
-	var r: Dictionary = recovery.call("tick_flask", delta,
-			player.hp, Combat3DPlayerProto.MAX_HP)
-	if bool(r.get("ok", false)):
-		player.hp = float(r.get("new_hp", player.hp))
-		_prev_player_hp = player.hp # heal tick is not damage
-	if not bool(r.get("drinking", false)):
-		_refresh_flask_hud()
-		_persist() # healed HP + spent charge land together
-
-
-## Damage interrupts the drink (charge stays spent, D1). Any HP
-## drop while drinking counts, including ult self-damage.
-func _interrupt_flask_on_damage() -> void:
-	var recovery: RefCounted = systems.get("recovery")
-	if recovery != null and recovery.has_method("cancel_flask") \
-			and bool(recovery.call("cancel_flask")):
-		_dispatch_audio(&"ui_denied")
-		_refresh_flask_hud()
-		_persist()
-
-
-func _on_player_health(hp: float, _max_hp: float) -> void:
-	if _prev_player_hp >= 0.0 and hp < _prev_player_hp - 0.001 \
-			and _flask_drinking():
-		_interrupt_flask_on_damage()
-	_prev_player_hp = hp
-	_tick_low_hp()
+func _on_player_health(_hp: float, _max_hp: float) -> void:
 	_refresh_cooldown_hud()
 
 
@@ -1730,26 +1329,10 @@ func _on_enemy_hurt(_amount: float, _hp_left: float,
 	# so there is no elemental-resist hook to emit from instead.
 	var enemy: Combat3DRemnantDummy = entry.get("node")
 	if enemy != null and enemy.alive and enemy.hyperarmor_active():
-		_dispatch_audio(&"hit_resist") # resist replaces the hit cue
-	elif enemy != null and not enemy.is_boss and _hp_left > 0.0:
-		_dispatch_enemy_audio(enemy, &"hit") # lethal: defeat cue owns it
+		_dispatch_audio(&"hit_resist")
 	if vfx != null and _dummy != null:
 		vfx.call("spawn_hit_sparks", _dummy.global_position + Vector3.UP,
 				-player.facing)
-
-
-func _on_enemy_poise_broken(entry: Dictionary) -> void:
-	var enemy: Combat3DRemnantDummy = entry.get("node")
-	if enemy != null and enemy.is_boss:
-		_dispatch_boss_audio(&"stagger")
-	else:
-		_dispatch_audio(&"stagger_break")
-
-
-## Phase escalation (66/33) is a rise, not a telegraph: the next
-## windup grant emits its own shape telegraph.
-func _on_enemy_phase_changed(_phase: int, _entry: Dictionary) -> void:
-	_dispatch_boss_audio(&"rise")
 
 
 func _on_enemy_died() -> void:
@@ -1769,52 +1352,39 @@ func _on_region_enemy_died(entry: Dictionary) -> void:
 				save.get("state"), quest_flag)
 		if int((save.get("state") as Dictionary).get(
 				"chapter", 1)) != before:
-			_sync_story_unlocks() # chapter unlock beat
 			_respawn_chapter_enemies()
 	var quest_event := String(entry.get("quest_event", ""))
 	if quest_event != "" and ch2_quest != null and save != null:
 		last_zone_result = ch2_quest.call("on_event",
 				save.get("state"), quest_event)
-	var dead: Combat3DRemnantDummy = entry.get("node")
-	if dead != null and dead.is_boss:
-		_dispatch_boss_audio(&"defeat")
-	elif dead != null:
-		_dispatch_enemy_audio(dead, &"defeat")
-	else:
-		_dispatch_audio(&"hit_weakness") # legacy dummy-less entry
+	_dispatch_audio(&"hit_weakness")
 	var progression: RefCounted = systems.get("progression")
-	if progression != null and int(progression.call(
-			"gain_xp", 25.0)) > 0: # tuning proposal, 48 owns balance
-		_dispatch_audio(&"level_up")
+	if progression != null:
+		progression.call("gain_xp", 25.0) # tuning proposal, 48 owns balance
 	var inv: RefCounted = systems.get("inventory")
 	if inv != null: # coin source so vendor trade is reachable (82)
+		var enemy: Combat3DRemnantDummy = entry.get("node")
 		inv.set("coin", int(inv.get("coin"))
-				+ (60 if dead != null and dead.is_boss else 12))
-		_dispatch_audio(&"pickup_material")
+				+ (60 if enemy != null and enemy.is_boss else 12))
 	_persist()
 	_refresh_objective()
 
 
 # ------------------------------------------- death / objective failure
-## Death is a full restore: ult debt never survives it (SAVE-01/02)
-## and the flask refills (D1). A refused respawn wakes in-session at
-## full HP, so debt still clears there — refill=false, because no
-## sanctuary was reached and the flask must not refill.
-func _clear_ult_debt(refill: bool = true) -> void:
+## Death is a full restore: ult debt never survives it (SAVE-01/02).
+func _clear_ult_debt() -> void:
 	var recovery: RefCounted = systems.get("recovery")
 	if recovery != null and recovery.has_method("clear_ult_debt"):
-		recovery.call("clear_ult_debt", refill)
+		recovery.call("clear_ult_debt")
 
 
 ## Death -> sanctuary respawn (92/95). Quest/objective failure is a
 ## separate retry-in-place route and never comes through here.
 func _on_player_died() -> void:
 	_dispatch_audio(&"elyra_death")
+	_clear_ult_debt() # before any persist syncs ult_debt to disk
 	if save == null:
-		_clear_ult_debt() # full restore + flask refill (D1)
 		player.hp = Combat3DPlayerProto.MAX_HP
-		_prev_player_hp = player.hp
-		_refresh_flask_hud()
 		player.velocity = Vector3.ZERO
 		return
 	last_respawn = SaveGame.respawn_at_sanctuary(
@@ -1839,16 +1409,10 @@ func _on_player_died() -> void:
 				"cause": String(last_respawn.get("cause", _last_death_cause))}
 		push_warning("Respawn refused, save untouched: %s"
 				% str(last_respawn_refusal))
-		_clear_ult_debt(false) # in-session full-HP wake; no flask refill
-		_prev_player_hp = player.hp
-		_refresh_flask_hud()
 		_refresh_objective()
 		_refresh_audio_state()
 		return
 	last_respawn_refusal = {}
-	_clear_ult_debt() # respawn is real: debt cleared, flask refilled
-	_prev_player_hp = player.hp
-	_refresh_flask_hud()
 	var sid := String(last_respawn.get("sanctuary_id", "western_awakening"))
 	if SANCTUARY_POS.has(sid):
 		player.global_position = SANCTUARY_POS[sid] + Vector3.UP
@@ -1859,7 +1423,6 @@ func _on_player_died() -> void:
 	if vfx != null:
 		vfx.call("spawn_sanctuary_glow", player.global_position, 2.2)
 	_dispatch_audio(&"sanctuary_heal")
-	_release_hd2d_streamed() # respawned at sanctuary, combat over
 	_persist()
 	_refresh_objective()
 	_refresh_audio_state()
@@ -1895,10 +1458,6 @@ func _on_chunk_plan(plan: Dictionary) -> void:
 
 func _on_current_interactable(avail: Dictionary) -> void:
 	current_interactable = avail
-	var id := String(avail.get("id", ""))
-	if id != "" and _interact_prompt_id == "":
-		_dispatch_audio(&"interact_prompt") # edge only, not per-frame
-	_interact_prompt_id = id
 
 
 func _world_ctx() -> Dictionary:
@@ -1954,7 +1513,6 @@ func _tick_quest_zones() -> void:
 				and not bool(result.get("already_done", false)):
 			last_zone_result = result
 			_dispatch_audio(&"quest_update")
-			_sync_story_unlocks()
 			_apply_state_swaps() # e.g. masonry ruins the marble house
 			_persist()
 			_refresh_objective()
@@ -1990,7 +1548,6 @@ func _fire_chapter_beat(flag: String) -> Dictionary:
 			and String(result.get("reason", "")) != "already_set":
 		last_zone_result = result
 		_dispatch_audio(&"quest_update")
-		_sync_story_unlocks() # chapter unlock beat (Sword/Scythe/ult)
 		_apply_state_swaps()
 		if int(state.get("chapter", 1)) != before:
 			_respawn_chapter_enemies()
@@ -2052,7 +1609,6 @@ func try_authored_interact() -> String:
 			String(trigger["action"]))
 	if bool(last_authored_result.get("ok", false)):
 		_dispatch_audio(&"quest_update")
-		_sync_story_unlocks()
 		_apply_state_swaps()
 		_persist()
 		_refresh_objective()
@@ -2077,14 +1633,8 @@ func _tick_surface(delta: float, moving: bool) -> void:
 	if _step_accum < 0.38:
 		return
 	_step_accum = 0.0
-	# Particles via SurfaceResponse, cue via registry step_* event
-	# (cooldown/priority owned there; no double play). step_wood
-	# still has no surface tag, so it stays silent until VFX lane.
-	var response: Dictionary = surface.call("trigger", _surface_tag(),
-			player.global_position, null, vfx)
-	var cue := String(response.get("cue", ""))
-	if cue != "":
-		_dispatch_audio(StringName(cue))
+	surface.call("trigger", _surface_tag(), player.global_position,
+			audio, vfx)
 
 
 ## Sanctuary/shrine/door execution through the registry + ledger.
@@ -2100,15 +1650,11 @@ func try_world_interact() -> String:
 	ctx["position"] = player.global_position
 	var result: Dictionary = registry.call("execute", id, ctx)
 	if not bool(result.get("ok", false)):
-		_dispatch_audio(&"gate_resonance_denied"
-				if _is_gate_id(id) else &"ui_denied")
 		return "blocked:" + String(result.get("reason", ""))
 	if kind == "sanctuary":
 		var ledger_id := id.trim_suffix(".sanctuary")
-		var first_discover := not _sanctuary_discovered(ledger_id)
 		var rest: Dictionary = world_systems.call("rest_at", ledger_id)
 		if not bool(rest.get("ok", false)):
-			_dispatch_audio(&"ui_denied")
 			return "blocked:" + String(rest.get("reason", ""))
 		var recovery: RefCounted = systems.get("recovery")
 		if recovery != null:
@@ -2126,69 +1672,23 @@ func try_world_interact() -> String:
 		if vfx != null:
 			vfx.call("spawn_sanctuary_glow", player.global_position, 2.2)
 		_dispatch_audio(&"sanctuary_heal")
-		if first_discover:
-			_dispatch_audio(&"sanctuary_secured")
-		_refresh_flask_hud() # sanctuary rest refilled the flask
-		var manual_saved := _persist(true) # explicit save point (row 14)
-		_release_hd2d_streamed() # sanctuary: streamed pages go
-		var story := try_story_trigger("ch1_sanctuary") # resonance
-		# Cycle16: sanctuary service UI is reachable from the live
-		# interact. Rest semantics are unchanged (above); the menu
-		# (repair / skill reset / leave) opens after resting,
-		# except when the resonance dialogue just started — the
-		# menu must not cover it, so it waits for the next
-		# interact (the beat is one-shot, so that opens at once).
-		var talking := dialogue != null \
-			and dialogue.has_method("is_active") \
-			and bool(dialogue.call("is_active"))
-		if story != "ch1_sanctuary" and not talking \
-				and service_screen != null:
-			if service_screen.open_sanctuary(ledger_id, true,
-					manual_saved):
-				_dispatch_audio(&"sanctuary_menu_open") # cycle20
-				_set_hud_context(&"dialogue") # gated like talk
-				_refresh_audio_state()
+		_persist()
+		try_story_trigger("ch1_sanctuary") # Dawnbrand resonance beat
 		return "rest:" + ledger_id
 	if kind in ["vendor", "hearth", "bench"]:
 		var opened := open_service_screen(
 				String(result.get("screen", kind)),
 				String(result.get("vendor_id", "")))
-		if not opened:
-			_dispatch_audio(&"ui_denied")
 		return ("service:" + kind) if opened else "blocked:screen"
 	if kind == "shrine":
-		# D1: shrine examine/resonance NEVER refills the flask.
 		if vfx != null:
 			vfx.call("spawn_sanctuary_glow", player.global_position, 1.4)
 		_dispatch_audio(&"sanctuary_resonance")
 		_persist()
 		return "examine:" + id
-	if kind in ["door", "lock", "shortcut"] and _is_gate_id(id) \
-			and String(result.get("to_state", "")) == "open":
-		_dispatch_audio(&"gate_resonance_open")
-	else:
-		_dispatch_audio(&"ui_tap")
+	_dispatch_audio(&"ui_tap")
 	_persist()
 	return "toggle:" + id
-
-
-static func _is_gate_id(id: String) -> bool:
-	return id.ends_with(".gate") or id.ends_with("_gate") \
-			or id.contains(".gate.")
-
-
-func _sanctuary_discovered(ledger_id: String) -> bool:
-	if save == null:
-		return true # unknown: never claim a first discover
-	var state: Dictionary = save.get("state")
-	var discovered: Array = state.get("discovered_sanctuaries", [])
-	if discovered.has(ledger_id):
-		return true
-	# Ledger/save id alias for the awakening shrine.
-	return ledger_id == "western_shrine" and (
-			discovered.has("western_awakening")
-			or String(state.get("sanctuary_id", ""))
-				== "western_awakening" and not discovered.is_empty())
 
 
 ## Recipe unlocks from story beats (teachers in SysBalance data):
@@ -2212,7 +1712,7 @@ func _sync_recipe_unlocks() -> void:
 			"chapter", 1)) >= 2:
 		cooking.call("learn", "trout_supper")
 		cooking.call("learn", "honey_tea")
-		# D1: no craftable heal (flask only); cleanse tonic remains.
+		crafting.call("learn", "craft_field_poultice")
 		crafting.call("learn", "craft_cleanse_tonic")
 
 
@@ -2249,89 +1749,9 @@ func _on_service_changed(_mode: String) -> void:
 	_persist()
 
 
-## S-12 sanctuary repair / skill-reset (doc00 §13 sanctuaries
-## provide healing, repair, saving, skill management, skill-tree
-## resets; doc03: sanctuary rest = full heal/repair, FREE respec
-## at sanctuaries, crystal ranks permanent; doc01/doc02: resets
-## only here). Honest limits (gate1a-cycle12): the 3D main path
-## has no crystal-integrity pool (that pool lives in 2D elyra.gd)
-## and no allocatable skill-point state to refund — skill_
-## milestones ARE the crystal ranks and stay permanent. So repair
-## applies the full-restore leg that exists (HP + ult debt +
-## flask) and reports integrity_modelled=false; skill_reset is
-## free, sanctuary-only, resets 0 allocations and preserves
-## milestones verbatim. Neither is a silent no-op: every verdict
-## is recorded in last_sanctuary_service_result. Shrines refuse
-## (not in SANCTUARY_POS as a service node / not discovered).
-func try_sanctuary_service(service: String,
-		sanctuary_id: String = "") -> Dictionary:
-	var fail := func(reason: String) -> Dictionary:
-		last_sanctuary_service_result = {"ok": false,
-			"service": service, "sanctuary_id": sanctuary_id,
-			"reason": reason}
-		_dispatch_audio(&"ui_denied")
-		return last_sanctuary_service_result
-	if service not in ["repair", "skill_reset"]:
-		return fail.call("unknown_service")
-	if sanctuary_id == "" and save != null:
-		sanctuary_id = String((save.get("state") as Dictionary).get(
-			"sanctuary_id", ""))
-	if sanctuary_id == "western_awakening":
-		sanctuary_id = "western_shrine" # legacy anchor alias
-	if not SANCTUARY_POS.has(sanctuary_id) \
-			or sanctuary_id == "western_awakening":
-		return fail.call("not_a_sanctuary")
-	if not _sanctuary_discovered(sanctuary_id):
-		return fail.call("not_discovered")
-	if bool(_world_ctx()["in_combat"]):
-		return fail.call("in_combat")
-	if service == "repair":
-		var recovery: RefCounted = systems.get("recovery")
-		if recovery == null:
-			return fail.call("recovery_missing")
-		var healed: Dictionary = recovery.call("heal",
-			"sanctuary_rest", player.hp,
-			Combat3DPlayerProto.MAX_HP, {"at_sanctuary": true})
-		if not bool(healed.get("ok", false)):
-			return fail.call(String(healed.get("reason", "refused")))
-		player.hp = float(healed.get("new_hp", player.hp))
-		_refresh_flask_hud()
-		last_sanctuary_service_result = {"ok": true,
-			"service": service, "sanctuary_id": sanctuary_id,
-			"reason": "", "hp": player.hp,
-			"flask_charges": int(healed.get("charges_left", -1)),
-			"integrity_modelled": false,
-			"crystal_integrity": null}
-		_dispatch_audio(&"sanctuary_repair_confirm")
-	else: # skill_reset: free respec, crystal ranks permanent
-		var milestones: Dictionary = {}
-		if save != null:
-			milestones = ((save.get("state") as Dictionary).get(
-				"skill_milestones", {}) as Dictionary).duplicate()
-		last_sanctuary_service_result = {"ok": true,
-			"service": service, "sanctuary_id": sanctuary_id,
-			"reason": "", "cost": 0, "allocations_reset": 0,
-			"allocation_system": "none_yet",
-			"skill_milestones_preserved": milestones}
-		_dispatch_audio(&"interact_confirm")
-	_persist() # autosave leg (S-10); never the manual slot file
-	return last_sanctuary_service_result
-
-
 ## Paid services: pay first (closed table), then apply the effect
 ## through recovery; a refused payment changes nothing.
 func _on_service_requested(vendor_id: String, service: String) -> void:
-	# S-12: sanctuary services are free and never vendor-paid;
-	# vendor_id carries the sanctuary id from the sanctuary screen.
-	if service in ["repair", "skill_reset"]:
-		var verdict := try_sanctuary_service(service, vendor_id)
-		# S-10 in the verdict text: services autosave only; the
-		# manual save from resting here is untouched.
-		var text := "Repaired. Shards whole again. (Autosaved.)" \
-			if service == "repair" \
-			else "Skills reset. Crystal ranks remain. (Autosaved.)"
-		service_screen.report_service(verdict, text)
-		return
 	var inv: RefCounted = systems.get("inventory")
 	var recovery: RefCounted = systems.get("recovery")
 	if inv == null or recovery == null:
@@ -2339,8 +1759,6 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 	var paid: Dictionary = inv.call("pay_service", vendor_id, service)
 	if not bool(paid.get("ok", false)):
 		last_service_result = paid
-		_dispatch_audio(&"repair_denied"
-				if service == "repair_town_object" else &"ui_denied")
 		service_screen.report_service(paid, "")
 		return
 	var text := ServiceScreen.pretty(service) + " done."
@@ -2351,7 +1769,6 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 					{"at_hearth": true})
 			player.hp = float(healed.get("new_hp", player.hp))
 			inv.call("restock")
-			_refresh_flask_hud() # meal/cooking rest refills flask
 			text = "Rested and fed. Wares restocked."
 		"heal", "cleanse":
 			var healed2: Dictionary = recovery.call("heal",
@@ -2363,17 +1780,6 @@ func _on_service_requested(vendor_id: String, service: String) -> void:
 			text = "Repaired. Briarford stands a little straighter."
 	last_service_result = {"ok": true, "service": service,
 			"spent": int(paid.get("spent", 0))}
-	match service:
-		"cleanse":
-			_dispatch_audio(&"sanctuary_cleanse")
-		"repair_town_object":
-			# Generic repair completion, not the sanctuary-specific
-			# confirm cue (cycle20; REGISTRY triggers are distinct).
-			# repair_start stays silent: no timed repair flow exists
-			# to start, and stacking start+complete would double-play.
-			_dispatch_audio(&"repair_complete")
-		_:
-			_dispatch_audio(&"interact_confirm")
 	service_screen.report_service(last_service_result, text)
 	_persist()
 
@@ -2409,28 +1815,13 @@ func _on_fast_travel(place_id: String) -> void:
 			.get("sanctuary_id", ""))
 	if from_id == "western_awakening":
 		from_id = "western_shrine"
-	# G5 (doc06): sanctuary-to-sanctuary, free, NEVER in combat or
-	# a boss room. The map button is not the guard — this is: an
-	# aggroed boss counts as both, any aggroed enemy as combat.
-	var aggro := _aggro_state()
-	var ctx := {"in_combat": bool(_world_ctx()["in_combat"])
-			or bool(aggro["any"]),
-			"boss_room": bool(aggro["boss"])}
 	var verdict: Dictionary = world_systems.call(
-			"fast_travel", from_id, place_id, ctx)
-	if not bool(verdict.get("ok", false)):
-		last_fast_travel_refusal = {"from_id": from_id,
-				"to_id": place_id,
-				"reason": String(verdict.get("reason", ""))}
-		_dispatch_audio(&"ui_denied")
-		return
-	last_fast_travel_refusal = {}
-	if SANCTUARY_POS.has(place_id):
+			"fast_travel", from_id, place_id)
+	if bool(verdict.get("ok", false)) and SANCTUARY_POS.has(place_id):
 		player.global_position = SANCTUARY_POS[place_id] + Vector3.UP
 		_rig.global_position = player.global_position
 		_dispatch_audio(&"sanctuary_resonance")
 		_combat_hold_left = 0.0
-		_release_hd2d_streamed() # region change via fast travel
 		_persist()
 		_refresh_audio_state()
 
@@ -2438,8 +1829,6 @@ func _on_fast_travel(place_id: String) -> void:
 func _screen_data() -> Dictionary:
 	var state: Dictionary = save.get("state") if save != null else {}
 	var discovered: Array = state.get("discovered_sanctuaries", [])
-	var travel_blocked := bool(_world_ctx()["in_combat"]) \
-			or bool(_aggro_state()["any"])
 	var places: Array = []
 	for sid: String in ["western_shrine", "briarford"]:
 		var pos: Vector3 = SANCTUARY_POS[sid]
@@ -2449,18 +1838,13 @@ func _screen_data() -> Dictionary:
 				"discovered": discovered.has(sid)
 					or sid == String(state.get("sanctuary_id", "")),
 				"sanctuary": true,
-				"current": sid == String(state.get("sanctuary_id", "")),
-				"travel_blocked": travel_blocked})
+				"current": sid == String(state.get("sanctuary_id", ""))})
 	var objectives: Array = []
 	if quest != null and save != null:
 		for oid: Variant in quest.call("displayed_objectives", state):
-			var entry := {"id": String(oid),
+			objectives.append({"id": String(oid),
 					"title": OBJECTIVE_TEXT.get(String(oid), String(oid)),
-					"tracked": true, "done": false}
-			if String(oid).begins_with("obj_sq_west_second_bowl_"):
-				entry["quest_id"] = "sq_west_second_bowl"
-				entry["abandonable"] = true
-			objectives.append(entry)
+					"tracked": true, "done": false})
 	var journal: Dictionary = {}
 	if dialogue != null and dialogue.has_method("side_quest_data"):
 		journal = JournalCodex.entries(state,
@@ -2509,7 +1893,6 @@ func _on_dialogue_finished(sequence_id: String, skipped: bool) -> void:
 		# retry (meal skipped before first viewing): do not persist
 		# seen; the Alba interact re-offers the meal.
 		if bool(last_dialogue_result.get("ok", false)):
-			_sync_story_unlocks() # resonance / chapter-close beats
 			_persist()
 	# Seen list may have grown (or not, on meal retry): re-feed
 	# the skip guard from the authoritative save either way.
@@ -2540,8 +1923,6 @@ func _on_choice_made(_choice_id: String, _option_id: String,
 		last_choice_result = quest.call("apply_choice_sets",
 				save.get("state"), sets)
 		if bool(last_choice_result.get("ok", false)):
-			_dispatch_audio(&"ui_choice")
-			_sync_story_unlocks()
 			_persist()
 			_alba_reoffer_shown = false # accept/defer restarts talk
 	_refresh_objective()
@@ -2727,10 +2108,6 @@ func _on_interact_requested() -> void:
 
 # ------------------------------------------------------------ combat
 func _on_touch_action(action: StringName) -> void:
-	if action == &"flask":
-		try_use_flask()
-		return
-	_sync_story_unlocks()
 	# Touch buttons feed the same 200 ms buffer as keyboard input.
 	# Story-locked skill/ultimate presses never enter the buffer
 	# (the cluster also shows them locked and denies with a cue);
@@ -2739,10 +2116,8 @@ func _on_touch_action(action: StringName) -> void:
 			&"skill_2", &"skill_3"]
 	if action in skill_actions \
 			and not _can_use_skill_slot(skill_actions.find(action)):
-		_dispatch_audio(&"ui_denied")
 		return
 	if action == &"ultimate" and not _can_use_ultimate():
-		_dispatch_audio(&"ui_denied")
 		return
 	if action in [&"attack", &"dash", &"skill_dawnbrand", &"skill_2",
 			&"skill_3", &"ultimate"]:
@@ -2750,14 +2125,12 @@ func _on_touch_action(action: StringName) -> void:
 
 
 func _on_form_swap() -> bool:
-	_sync_story_unlocks()
 	# Story-gated cycle: swap only to the next UNLOCKED form
 	# (Ch.1 Dual-only = no-op, Ch.2 Dual<->Sword skipping the
 	# locked Scythe, Ch.4+ full cycle). form_changed dispatch
 	# plays transform VFX/audio and rebinds the HUD form row.
 	var next := _next_unlocked_form_id()
 	if next == "":
-		_dispatch_audio(&"ui_denied")
 		_sync_hud_combat() # HUD next-form stays truthful (none)
 		return false
 	return player.set_form(FORM_IDS.find(next))
@@ -2846,13 +2219,6 @@ func _update_aggro_leash(delta: float) -> void:
 			continue
 		var was := bool(entry["aggroed"])
 		entry["aggroed"] = allowed.has(entry["id"])
-		if not was and bool(entry["aggroed"]):
-			if enemy.is_boss:
-				if not bool(entry.get("boss_rise_done", false)):
-					entry["boss_rise_done"] = true
-					_dispatch_boss_audio(&"rise")
-			else:
-				_dispatch_enemy_audio(enemy, &"alert")
 		if was and not bool(entry["aggroed"]):
 			_cancel_telegraph(entry) # leash break interrupts windup
 			entry["returning"] = true
@@ -2870,7 +2236,6 @@ func _tick_leash_return(entry: Dictionary, delta: float) -> void:
 	if to_home.length() <= 0.4:
 		enemy.global_position = home
 		enemy.revive() # reset HP/poise/phase at the authored post
-		entry["boss_rise_done"] = false
 		entry["returning"] = false
 		entry["cooldown"] = 0.0
 		return
@@ -2894,11 +2259,6 @@ static func _strike_contains(strike: Dictionary,
 	var rel := point - origin
 	rel.y = 0.0
 	var radius := float(strike.get("radius", 0.0))
-	if String(strike.get("shape", "circle")) == "ring":
-		# Q-9 Signature annulus: safe centre inside inner_ratio.
-		var d := rel.length()
-		return d >= radius * float(strike.get("inner_ratio", 0.55)) \
-				and d <= radius
 	if String(strike.get("shape", "circle")) == "lane":
 		var dir: Vector3 = strike.get("dir", Vector3(0, 0, -1))
 		dir.y = 0.0
@@ -2934,23 +2294,6 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 					float(entry["telegraph_left"]) / total, 0.0, 1.0))
 		if float(entry["telegraph_left"]) <= 0.0:
 			enemy.begin_active()
-			var strike_shape := String(
-					(entry.get("strike", {}) as Dictionary)
-					.get("shape", "circle"))
-			var strike_signature := bool(
-					(entry.get("strike", {}) as Dictionary)
-					.get("signature", false))
-			if enemy.is_boss:
-				# Q-9 Signature strike has its own cue (cycle16),
-				# never the ordinary slam impact.
-				if strike_signature:
-					_dispatch_boss_audio(&"signature_strike")
-				elif strike_shape == "lane":
-					_dispatch_boss_audio(&"sweep")
-				else:
-					_dispatch_boss_audio(&"slam")
-			else:
-				_dispatch_enemy_audio(enemy, &"attack")
 			# Strike = the shape drawn at windup start (snapshot),
 			# never re-read attack_params(): phase/archetype swaps
 			# after the marker spawned cannot move the hit area.
@@ -2972,7 +2315,7 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 					_dispatch_audio(&"elyra_heavy_hurt"
 						if damage >= HEAVY_HURT_DAMAGE
 						else &"elyra_hurt")
-			enemy.begin_recovery(float(params.get("recovery", 0.8)))
+			enemy.begin_recovery()
 			entry["cooldown"] = float(params["cooldown"])
 		return
 	entry["cooldown"] = maxf(float(entry["cooldown"]) - delta, 0.0)
@@ -2984,19 +2327,10 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 			enemy.archetype]
 	if not bool(entry.get("aggroed", false)) or player.hp <= 0.0:
 		return # idle: outside authored aggro / over cap / leashed
-	# F2 (qc-cast8-01): face the player whenever aggroed and
-	# able to wind up, not only while closing -- a stationary
-	# in-range enemy (cooldown/token/range wait) must track a
-	# circling player so the sprite sector agrees with the
-	# telegraph snapshot taken at grant below. can_windup()
-	# excludes WINDUP/ACTIVE/RECOVERY/STAGGERED, so facing and
-	# sector freeze on the snapshot through the strike; the
-	# snapshot dir/origin themselves are untouched.
-	if enemy.can_windup():
-		enemy.face_toward(to_player)
 	if dist > float(arch["preferred"]) and enemy.can_windup():
 		enemy.global_position += to_player / dist \
 				* float(arch["speed"]) * delta
+		enemy.rotation.y = atan2(-to_player.x, -to_player.z)
 	elif float(entry["cooldown"]) <= 0.0 and enemy.can_windup() \
 			and dist <= float(params2["range"]) \
 			and _telegraph_grant_left <= 0.0 \
@@ -3006,20 +2340,8 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 		# Floor is law at the grant site too, not only in archetype
 		# data: no future data edit can shorten a windup under 0.45 s.
 		entry["telegraph_left"] = maxf(0.45, float(params2["telegraph"]))
-		# Boss P2 lane = sweep telegraph; P1/P3 circle = slam;
-		# Q-9 Signature ring = its own 1.05 s telegraph cue
-		# (cycle16, unique sound). No pool shape exists in
-		# attack_params, so telegraph_pool stays silent rather
-		# than faking a pool attack.
-		if enemy.is_boss:
-			if bool(params2.get("signature", false)):
-				_dispatch_boss_audio(&"telegraph_signature")
-			elif String(params2["shape"]) == "lane":
-				_dispatch_boss_audio(&"telegraph_sweep")
-			else:
-				_dispatch_boss_audio(&"telegraph_slam")
-		else:
-			_dispatch_enemy_audio(enemy, &"telegraph")
+		_dispatch_audio(&"telegraph_boss" if enemy.is_boss
+				else &"telegraph_enemy")
 		# Lane shape on the main path (rusher, boss P2): arena lane
 		# geometry is radius=half-length, half-width=0.45r, centre
 		# enemy+dir*0.8r (telegraph_decal/arena). TelegraphMarker3D
@@ -3034,21 +2356,9 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 				"radius": radius2, "damage": float(params2["damage"]),
 				"cooldown": float(params2["cooldown"]),
 				"telegraph": maxf(0.45, float(params2["telegraph"])),
-				"recovery": float(params2.get("recovery", 0.8)),
-				"signature": bool(params2.get("signature", false)),
-				"inner_ratio": float(params2.get("inner_ratio", 0.0)),
 				"origin": enemy.global_position, "dir": dir}
 		if vfx != null:
-			if String(params2["shape"]) == "ring":
-				# Q-9 Signature: annulus marker on the boss, white
-				# rim; drawn extent == _strike_contains annulus.
-				entry["marker"] = vfx.call("spawn_telegraph",
-						Vector3(enemy.global_position.x, 0.03,
-								enemy.global_position.z),
-						TelegraphMarker3D.Shape.RING, radius2, 0.0, 1.0,
-						70.0, float(params2.get("inner_ratio", 0.55)),
-						false, true)
-			elif is_lane:
+			if is_lane:
 				var start := enemy.global_position - dir * radius2 * 0.2
 				entry["marker"] = vfx.call("spawn_telegraph",
 						Vector3(start.x, 0.03, start.z),
@@ -3101,11 +2411,9 @@ func _physics_process(delta: float) -> void:
 	if boot_front_end and not game_started and is_inside_tree():
 		return # title up: world composed, gameplay not started
 	player.tick(delta) # dash/attack/i-frame timers + shard assembly
-	_tick_flask(delta) # D1 drink heal-over-time + lock countdown
 	_tick_enemy(delta)
 	_tick_world(delta)
-	_tick_audio_state(delta) # refreshes combat hold residency reads
-	_tick_hd2d_residency()
+	_tick_audio_state(delta)
 	if _dummy != null and _dummy.alive and player.global_position \
 			.distance_to(_dummy.global_position) < 9.0:
 		try_story_trigger("ch1_boss_intro") \
@@ -3115,24 +2423,10 @@ func _physics_process(delta: float) -> void:
 			and dialogue.has_method("is_active")
 			and bool(dialogue.call("is_active"))) \
 			or (service_screen != null and service_screen.is_open())
-	# D1 drink lock: movement + attacks gated for the lock window
-	# (heal keeps ticking after it, until done or interrupted).
-	var flask_locked := _flask_locked()
-	var vec := Vector2.ZERO if talking or flask_locked \
-			else _input_vector()
+	var vec := Vector2.ZERO if talking else _input_vector()
 	var move := SCREEN_RIGHT * vec.x + SCREEN_UP * -vec.y
 
-	# Keyboard flask rides _unhandled_input (interact pattern);
-	# polling here too would double-fire the drink.
-	if flask_locked and not talking:
-		# Drain buffered combat verbs so none fires the instant
-		# the lock lifts (same rule as story-locked skills).
-		var drain_now := Time.get_ticks_msec()
-		for verb: StringName in [&"attack", &"dash",
-				&"skill_dawnbrand", &"skill_2", &"skill_3",
-				&"ultimate", &"form_switch"]:
-			player.buffer.consume(verb, drain_now)
-	if not talking and not flask_locked:
+	if not talking:
 		var now := Time.get_ticks_msec()
 		if InputMap.has_action("attack") \
 				and Input.is_action_just_pressed("attack"):
@@ -3147,26 +2441,18 @@ func _physics_process(delta: float) -> void:
 				player.buffer.push(action, now)
 		if talking:
 			player.buffer.clear() # no combat input through dialogue
-		if player.buffer.has(&"skill_dawnbrand", now) \
-				or player.buffer.has(&"skill_2", now) \
-				or player.buffer.has(&"skill_3", now) \
-				or player.buffer.has(&"ultimate", now):
-			_sync_story_unlocks()
 		if player.buffer.consume(&"form_switch", now):
 			_on_form_swap() # story-gated inside
-		if player.buffer.consume(&"ultimate", now):
-			if _can_use_ultimate():
-				player.try_ultimate()
-			else: # drained: never fires late after an unlock
-				_dispatch_audio(&"ui_denied")
+		if player.buffer.consume(&"ultimate", now) \
+				and _can_use_ultimate():
+			player.try_ultimate()
 		var skill_actions: Array[StringName] = [&"skill_dawnbrand",
 				&"skill_2", &"skill_3"]
 		for slot in 3:
 			if not _can_use_skill_slot(slot):
 				# Drain a locked press so it cannot fire late
 				# if an unlock lands inside the buffer window.
-				if player.buffer.consume(skill_actions[slot], now):
-					_dispatch_audio(&"ui_denied")
+				player.buffer.consume(skill_actions[slot], now)
 			elif player.skill_cooldown_left(slot) <= 0.0 \
 					and player.buffer.consume(skill_actions[slot], now):
 				player.try_skill(slot, _attack_candidates())
@@ -3180,10 +2466,7 @@ func _physics_process(delta: float) -> void:
 			player.try_attack(_attack_candidates())
 
 	var velocity := player.velocity
-	if flask_locked:
-		velocity.x = 0.0
-		velocity.z = 0.0
-	elif player.is_dashing():
+	if player.is_dashing():
 		velocity.x = player.facing.x * Combat3DPlayerProto.DASH_SPEED
 		velocity.z = player.facing.z * Combat3DPlayerProto.DASH_SPEED
 	else:
@@ -3192,23 +2475,8 @@ func _physics_process(delta: float) -> void:
 	velocity.y = -2.0 if player.is_on_floor() \
 			else velocity.y - GRAVITY * delta
 	player.velocity = velocity
-	var was_on_floor := _was_on_floor
-	var fall_speed := velocity.y
 	if is_inside_tree():
 		player.move_and_slide() # no physics space off-tree (tests)
-		# Landing/skid main edge-detect (audio row 18): real fall
-		# only (step-down gravity baseline is -2), hard reversal
-		# at speed on the floor. Registry cooldowns cap retrigger.
-		if game_started and not was_on_floor \
-				and player.is_on_floor() and fall_speed < -4.0:
-			_dispatch_audio(&"landing")
-		_was_on_floor = player.is_on_floor()
-	if game_started and move.length() > 0.05 \
-			and _prev_move_dir.length() > 0.05 \
-			and move.normalized().dot(_prev_move_dir.normalized()) \
-				< -0.7 and Vector2(velocity.x, velocity.z).length() > 3.0:
-		_dispatch_audio(&"skid")
-	_prev_move_dir = move
 	_tick_surface(delta, move.length() > 0.05 and not talking)
 	if move.length() > 0.05 and not player.is_dashing():
 		player.facing = move.normalized()
@@ -3240,6 +2508,3 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_on_interact_requested()
-	elif InputMap.has_action("flask") \
-			and event.is_action_pressed("flask"):
-		try_use_flask()

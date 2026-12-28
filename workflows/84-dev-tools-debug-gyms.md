@@ -1,8 +1,8 @@
 # 84 — Dev Tools, Debug Menus & Test Gyms
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: this file owns dev/debug tools+gyms (57 CI/headless, 40 code, 27 QA, 38 security). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 84 maker; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns dev/debug tools+gyms (57 CI/headless, 40 code, 27 QA, 38 security). Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -14,21 +14,18 @@ score log 77, status simulation 76, map validation 06). No tool
 zoo, no paid addons without approval, no network debug services
 (MCP-off rule, master directive).
 
-## 1. The debug layer (one panel, touch + dev-only keyboard exception)
+## 1. The debug layer (one panel, touch + keyboard)
 
 - Toggle: hidden gesture/sequence on touch + dev keyboard key in
-  debug builds only. **Keyboard here is a dev-only exception to
-  mobile-only PB-D12** (workstation/headless debugging), never a
-  player input scheme; it is compiled out of release with the
-  rest of the debug layer and no gate may require it on device. Release builds: code path removed or locked
+  debug builds only. Release builds: code path removed or locked
   behind build flag — verified by release checklist (35/57), not
   by trust. [Sourced pattern: Godot consoles lock in release by
   default; live inspector + cheat menu + time control in one panel.]
 - Panel sections (tabs, phone-readable):
   **State** (flags/quest/stage viewer, set flag with audit log) ·
-  **Teleport** (sanctuary/POI/cell list, 46/20) ·
+  **Teleport** (sanctuary/POI/chunk list, 46/20) ·
   **Spawn** (enemy/NPC/item by id, 61/71) ·
-  **Combat** (god mode, dev-only weapon-state reset — idle-0/Dual lock unchanged in saves, kill target, status apply
+  **Combat** (god mode, dev-only shard refill — 12-shard lock unchanged in saves, kill target, status apply
   76, poise viewer, targeting score log 77) ·
   **Time** (pause/step/slow-mo, phase set 72) ·
   **Render** (FPS/frame graph, draw calls, tris, overdraw view,
@@ -44,11 +41,11 @@ zoo, no paid addons without approval, no network debug services
 
 | Gym | Proves | Owner gate |
 |---|---|---|
-| Metrics gym | step/vault/dash/stair/door dimensions (85 verb set — no jump verb) | 06 MAP, 60 |
+| Metrics gym | jump/dash/stair/door dimensions | 06 MAP, 60 |
 | Combat arena | rotations, telegraphs, status/poise, targeting | 07/76/77 |
 | Lineup street | asset scale/style/day-night contact sheet | 41/58 |
 | Dialogue stage | staging tiers, skip≡watched | 55 |
-| Streaming run | cell (64 m, PB-D8) traversal, hysteresis, load hitches | 20 |
+| Streaming run | chunk traversal, hysteresis, load hitches | 20 |
 | UI bench | HUD states, shop, pause stack, settings | 16/82/83 |
 | Save torture | migration goldens, corrupt slots | 20/83 |
 
@@ -60,10 +57,9 @@ it — gyms are tests, not museums.
 
 ## 3. Headless & CLI surface (agent-first)
 
-- One named entry: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`) — verify present on the identified tree before citing either as proof (undated presence claims are not evidence). No verify-tier script is claimed here — do not cite one until 57 creates it and it is verified on-tree. Gym runners print verdicts, not logs (74): PASS/FAIL + artefact paths.
+- One entry, verified present: `game/tools/run_blazium.sh` (+ `game/tools/proof_ladder.sh`). No verify-tier script exists — do not cite one until 57 creates it. Gym runners print verdicts, not logs (74): PASS/FAIL + artefact paths.
 - Debug commands callable headless (spawn, set flag, teleport,
-  capture) so agents reproduce bugs without a human at a dev
-  keyboard (dev-only exception above).
+  capture) so agents reproduce bugs without a human at a keyboard.
   Command registry is data-driven; `help` lists all, unknown
   command fails loudly.
 - Screenshot capture uses the real Blazium renderer only (master
@@ -72,10 +68,9 @@ it — gyms are tests, not museums.
 
 ## 4. Tester builds
 
-- Internal tester build (a separate flavour, never the public/
-  release build) = debug layer locked but present via
+- Internal tester build = debug layer locked but present via
   tester code [Proposal], crash log export, bug-report button that
-  bundles version/save/log/screenshot (27 QA / 83 diagnostics; topic 36 cut).
+  bundles version/save/log/screenshot (36/83 diagnostics).
 - Public/release build = debug layer absent; release gate greps
   the export for debug scene ids/commands (57 sabotage suite).
 - No remote debug, no network console, no analytics backdoor
@@ -98,17 +93,13 @@ network debug services · tool zoo nobody maintains · overlays in
 evidence captures unlabelled · paid addon without approval.
 
 ## 7. Gates (all NOT RUN)
-Owner: 84 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - DV1 debug toggle works in debug export; release export grep = 0 debug scene ids/commands.
 - DV2 cheat audit log + dev_tainted save marking works.
 - DV3 all 7 gyms in §2 exist, deterministic (fixed seed), headless PASS/FAIL + artefact path.
 - DV4 command registry help/unknown/loud-fail; CLI reproduction.
 - DV5 tester build bug bundle end-to-end; release grep clean.
-- DV6 addon decision recorded: spike verdict (adopt/reject +
-  licence + Blazium-version check) if an addon is adopted;
-  building in-house without adopting satisfies DV6 — the spike
-  is a precondition for adoption, not a gate on the in-house route.
+- DV6 addon spike verdict recorded (adopt/reject + licence).
 
 ## 8. Sources
 
@@ -130,7 +121,7 @@ Console) runs parallel as a verdict ticket, not a dependency.
 ## 10. Ticket checklist
 
 - [ ] Dev flag/build lock verified in debug and release exports
-- [ ] Panel sections phone-readable; touch toggle + dev-only keyboard exception (PB-D12) absent from release
+- [ ] Panel sections phone-readable; touch + keyboard toggle
 - [ ] Cheat audit log; story-flag sets confirm-listed first
 - [ ] dev_tainted saves excluded from goldens/QC proof
 - [ ] Gyms deterministic, outside shipping scenes, verdict output

@@ -79,7 +79,7 @@ Common spine — every promotion requires ALL of:
 **C. Elyra MC** (identity-bearing)
 - candidate→production (usable): maker conformance vs approved identity
   (hood off, short white bob, red eyes/gems, gold halo+ear units, black
-  cloak purple scarf/lining only, skin hands full health (historical cycle-1 wording, superseded 2026-12-28 by black cloth gloves with gold trim kept, LEDGER D15) / robotic when
+  cloak purple scarf/lining only, skin hands full health / robotic when
   damaged, 12 white shards separate — count itself is implementation truth,
   KI-06, not Neonyne canon) + 41 Layers A/B/C (source/GLB/import audits,
   budgets, naming, pivot/scale/facing, no banned extensions) independently

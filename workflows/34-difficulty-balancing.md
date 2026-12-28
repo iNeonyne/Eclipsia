@@ -1,8 +1,8 @@
 # 34 — Difficulty & Balancing Playbook (Assists, Tuning, Death Loop)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: difficulty/assists/balancing; accessibility in scope. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: difficulty/assists/balancing; accessibility in scope. Precedence/tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
 
@@ -19,7 +19,7 @@ Locked combat facts this file tunes around **[L]**: forms Dual Blades /
 Sword / Scythe, 3 skills + ultimate per form, ultimate enhances the form
 and damages Elyra herself (never below 1 HP), dash, soft auto-aim,
 telegraph floor 0.45 s, max 6 enemies / 3 simultaneous telegraphs,
-boss phases at 66% / 33% HP, sanctuary respawn (fast travel later chapters, §7),
+boss phases at 66% / 33% HP, sanctuary respawn + free fast travel,
 input buffer 200 ms, regional-band scaling direction, ordered main
 quest in an open world.
 
@@ -178,12 +178,9 @@ table even if "balanced" by feel.
   only HP/damage is the easiest knob and the easiest to spot **[S4]**.
 - Telegraph language is global: same shape/colour/sound family = same
   meaning in every region. Difficulty never comes from re-learning
-  what red means: telegraphs are RED, locked (PB-D5), and accessibility
-  varies shape/pattern/edge/motion/contrast, never hue away from red.
-  Accessibility baseline is in scope (PB-D11; owner role 09, topic 16
-  implements) — this file's assists (§4) are the difficulty dials, not a
-  second accessibility programme; shape+sound redundancy is required by
-  fairness principle §2.3.
+  what red means. (Colour-vision specifics are in scope here and in 27 §7.5;
+  programme, out of scope here; shape+sound redundancy is still
+  required by fairness principle §2.3.)
 - Spawn fairness: no off-screen charger telegraphs, no spawn-inside-
   telegraph, queue spawns visibly (gate/portal/approach) so count cap
   never feels like teleporting punishment.
@@ -214,9 +211,7 @@ table even if "balanced" by feel.
 ## 7. Death loop & sanctuary
 
 Canon: death returns Elyra to last sanctuary; free sanctuary-to-
-sanctuary fast travel once discovered **[L]** — later chapters only:
-Ch1 has exactly one sanctuary and no fast-travel network (95/46), so
-Ch1 run-back is walked, never fast-travelled.
+sanctuary fast travel once discovered **[L]**.
 
 Tuning rules **[P]**:
 
@@ -230,13 +225,12 @@ Tuning rules **[P]**:
 - **Respawn rules:** normal enemies in the immediate area reset;
   elites/bosses reset fully (phase 1) — partial boss HP persistence
   teaches suicide-rushing; opened gates/shortcuts/quest flags persist.
-- **Heal economy (PB-D9):** sanctuary rest fully heals; in-field healing
-  is **limited non-farmable draughts only** (71 owns item/cap, 96 cadence);
-  **cooking exists in Ch1 at the Second Bowl + sanctuary hearths only
-  (78) and meals give buffs, never heal** — so attrition matters between
-  rests. Sanctuary spacing is therefore a difficulty knob in later
-  chapters; Ch1 has exactly one sanctuary (95), so Ch1 tuning assumes
-  draughts + run-back, never a second rest point before a peak.
+- **Heal economy:** sanctuary rest fully heals; in-field healing is
+  **limited draughts only** (per `19`); **cooking is Ch1 sanctuary-only**
+  so attrition matters between
+  sanctuaries. Sanctuary spacing is therefore a difficulty knob:
+  Chapter 1 sanctuaries before/after each peak, never two peaks
+  without a rest option.
 - **Death screen:** one line of cause if known ("Caught in the
   charger's path"), respawn prompt, assist/preset shortcut after
   repeated deaths ("Adjust difficulty?" → menu, no shame copy).
@@ -334,8 +328,6 @@ change invalidates every TTK in this file until re-checked).
 
 
 ## 11. QC gates
-Cite qualified outside this file (`34 G1`–`34 G10`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
-> Gate status 2026-12-28: NOT RUN until run; owner: 34 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Verdicts only **PASS / FAIL / NOT RUN / BLOCKED**, with build, device,
 preset/assist state and n testers as evidence.

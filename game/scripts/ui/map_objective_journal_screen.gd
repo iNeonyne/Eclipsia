@@ -13,17 +13,11 @@ extends CanvasLayer
 ##   player_pos: Vector2 0..1, objective_pos: Vector2 0..1
 ##   marker_mode: "Full" | "Direction" | "Off" (canon toggle, PB46
 ##             §7.2 — Off hides the objective pin and direction)
-##   objectives: [{id, title, place, person, reason, tracked, done,
-##             quest_id?, abandonable?}] -- an active Second Bowl
-##             objective (quest_id sq_west_second_bowl, or the
-##             obj_sq_west_second_bowl_* ids main feeds today) gets
-##             a two-tap Abandon button; abandonable=false opts out
+##   objectives: [{id, title, place, person, reason, tracked, done}]
 ##   journal: JournalCodex.entries(state, side) output Dictionary
 ## Signals: closed, tab_changed(tab), fast_travel_requested(place_id)
 ## (discovered sanctuaries only, never the current one),
-## objective_track_requested(id), place_selected(id),
-## quest_abandon_requested(quest_id) -- initiation only: the
-## integrator runs SecondBowlQuest.abandon(state) + persist.
+## objective_track_requested(id), place_selected(id).
 ## Opening pauses the tree (restores prior state); Back closes one
 ## level to wherever it was opened from (pause menu stays beneath).
 
@@ -32,20 +26,13 @@ signal tab_changed(tab: StringName)
 signal fast_travel_requested(place_id: String)
 signal objective_track_requested(objective_id: String)
 signal place_selected(place_id: String)
-signal quest_abandon_requested(quest_id: String)
 
 const TABS: Array[StringName] = [&"map", &"objectives", &"journal"]
 const BUTTON_H := 56.0 ## design units; button_height() floors at 48dp
 const ZOOM_MIN := 1.0
 const ZOOM_MAX := 3.0
-const SECOND_BOWL_QUEST_ID := "sq_west_second_bowl"
-const SECOND_BOWL_OBJECTIVE_PREFIX := "obj_sq_west_second_bowl_"
 
 var data_provider: Callable ## () -> Dictionary, refreshed on open
-## 0 = live density. Set before opening (cycle20 seam, like the
-## cycle16 screens) so headless tests/captures can simulate POCO
-## density; DisplayServer reports no real dpi under Xvfb.
-var per_dp_override := 0.0
 var ui_scale := 0.92:
 	set(value):
 		ui_scale = SafeAreaLayout.clamp_scale(value)
@@ -61,7 +48,6 @@ var _tab_row: HBoxContainer
 var _body: VBoxContainer
 var _outer: VBoxContainer
 var _map: MapCanvas
-var _abandon_armed := "" ## quest id awaiting confirm tap
 
 
 ## Map drawing surface: discovered places, player, objective pin.
@@ -73,7 +59,6 @@ class MapCanvas:
 	var player_pos := Vector2(0.5, 0.5)
 	var objective_pos := Vector2(-1.0, -1.0) ## negative = hidden
 	var zoom := 1.0
-	var per_dp := 0.0 ## units per dp; 0 = design geometry
 	var pan := Vector2.ZERO
 	var _drag_from := Vector2.ZERO
 	var _panning := false
@@ -117,9 +102,7 @@ class MapCanvas:
 
 	func _tap(at: Vector2) -> void:
 		var best_id := ""
-		# >=48dp tap catchment (PB29): 56 design units is only
-		# ~34dp at POCO density (cycle20 fix).
-		var best_dist := tap_catchment_units()
+		var best_dist := 56.0 ## >=48dp tap catchment (PB29)
 		for place_v: Variant in places:
 			var place: Dictionary = place_v
 			var point := MapObjectiveJournalScreen.project(
@@ -131,17 +114,9 @@ class MapCanvas:
 		if best_id != "":
 			place_tapped.emit(best_id)
 
-	## Map labels floored at 12dp (PB16): fixed 16 units was
-	## ~9.7dp at POCO density (cycle20).
-	func label_font_size() -> int:
-		return SafeAreaLayout.font_size(16, 1.0, per_dp)
-
-	func tap_catchment_units() -> float:
-		return maxf(56.0, 48.0 * per_dp)
-
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size),
-			Color(UiKit.INK, 0.95))
+			Color(0.05, 0.08, 0.18, 0.95))
 		var font := get_theme_default_font()
 		for place_v: Variant in places:
 			var place: Dictionary = place_v
@@ -163,7 +138,7 @@ class MapCanvas:
 				draw_arc(point, 16.0, 0.0, TAU, 32, Color.WHITE, 2.5)
 			draw_string(font, point + Vector2(14, 5),
 				String(place.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT,
-				-1.0, label_font_size(), UiKit.PAPER_TEXT)
+				-1.0, 16, UiKit.PAPER_TEXT)
 		var player := MapObjectiveJournalScreen.project(
 			player_pos, size, zoom, pan)
 		draw_circle(player, 6.0, Color.WHITE)
@@ -175,7 +150,7 @@ class MapCanvas:
 				pin + Vector2(0, -16), pin + Vector2(10, 6),
 				pin + Vector2(-10, 6)]), Color(1.0, 0.55, 0.4))
 			draw_string(font, pin + Vector2(13, 5), "Objective",
-				HORIZONTAL_ALIGNMENT_LEFT, -1.0, label_font_size(),
+				HORIZONTAL_ALIGNMENT_LEFT, -1.0, 16,
 				Color(1.0, 0.8, 0.7))
 
 
@@ -187,7 +162,7 @@ func _ready() -> void:
 	_root.visible = false
 	add_child(_root)
 	var dim := ColorRect.new()
-	dim.color = Color(UiKit.SCRIM, 0.72)
+	dim.color = Color(0.01, 0.02, 0.06, 0.72)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(dim)
 	_panel = PanelContainer.new()
@@ -231,8 +206,7 @@ func _ready() -> void:
 
 
 func _per_dp() -> float:
-	return per_dp_override if per_dp_override > 0.0 \
-			else SafeAreaLayout.current_per_dp(self)
+	return SafeAreaLayout.current_per_dp(self)
 
 
 ## Row height: design 56 units is only ~34dp on a POCO-class
@@ -259,26 +233,16 @@ func _layout() -> void:
 	if _outer != null:
 		_outer.add_theme_constant_override("separation",
 			maxi(gap, 10))
-	# Tab/close rows were built once (possibly before a density
-	# override/resize); re-floor height, close width and fonts.
+	# Tab/close rows were built once; re-floor them on resize.
 	if _tab_row != null:
 		for child: Node in _tab_row.get_children():
 			if child is Button:
-				var b := child as Button
-				b.custom_minimum_size.y = button_height()
-				if b.text == "Close":
-					b.custom_minimum_size.x = maxf(120.0,
-							72.0 * _per_dp())
-				b.add_theme_font_size_override("font_size",
-						SafeAreaLayout.font_size(19, ui_scale, _per_dp()))
-	if _map != null:
-		_map.per_dp = _per_dp()
-		_map.queue_redraw()
+				(child as Button).custom_minimum_size.y = \
+					button_height()
 
 
 # ------------------------------------------------------------------ API
 func set_data(data: Dictionary) -> void:
-	_abandon_armed = ""
 	_data = data.duplicate(true)
 	if _open:
 		_rebuild()
@@ -302,9 +266,8 @@ func open(tab_name: StringName = &"map") -> void:
 		if typeof(provided) == TYPE_DICTIONARY:
 			_data = (provided as Dictionary).duplicate(true)
 	if not _open:
-		_was_paused = is_inside_tree() and get_tree().paused
-		if is_inside_tree():
-			get_tree().paused = true
+		_was_paused = get_tree().paused
+		get_tree().paused = true
 		_open = true
 		_root.visible = true
 	show_tab(tab_name if TABS.has(tab_name) else &"map")
@@ -315,10 +278,8 @@ func close() -> void:
 	if not _open:
 		return
 	_open = false
-	_abandon_armed = ""
 	_root.visible = false
-	if is_inside_tree():
-		get_tree().paused = _was_paused
+	get_tree().paused = _was_paused
 	closed.emit()
 
 
@@ -330,8 +291,6 @@ func handle_back() -> bool:
 
 
 func show_tab(tab_name: StringName) -> void:
-	if tab_name != _tab:
-		_abandon_armed = "" # confirm never survives a tab switch
 	_tab = tab_name
 	for tab_id: StringName in TABS:
 		var button := _tab_row.get_node_or_null(
@@ -398,7 +357,6 @@ func _build_map() -> void:
 	var places := visible_places(_data.get("places", []))
 	var mode := String(_data.get("marker_mode", "Full"))
 	_map = MapCanvas.new()
-	_map.per_dp = _per_dp()
 	_map.places = places
 	_map.player_pos = _data.get("player_pos", Vector2(0.5, 0.5))
 	_map.objective_pos = _data.get("objective_pos", Vector2(-1, -1)) \
@@ -441,8 +399,6 @@ func _build_map() -> void:
 	if places.is_empty():
 		var empty := Label.new()
 		empty.text = "Nothing discovered yet. Walk, and the map learns."
-		empty.add_theme_font_size_override("font_size",
-				SafeAreaLayout.font_size(18, ui_scale, _per_dp()))
 		empty.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 		list.add_child(empty)
 	for place: Dictionary in places:
@@ -492,28 +448,6 @@ func _build_objectives() -> void:
 			_row_button("Tracked" if tracked else "Track: " + id,
 				func() -> void: objective_track_requested.emit(id),
 				not tracked)
-	# Abandon initiation (Second Bowl only, once per quest however
-	# many of its objectives are listed). Two taps: arm, then
-	# confirm -- a stray tap in a pocket must not drop the quest.
-	# Main-quest objectives never get this button.
-	var abandon_seen: Dictionary = {}
-	for objective_v: Variant in objectives:
-		if typeof(objective_v) != TYPE_DICTIONARY:
-			continue
-		var quest_id := abandonable_quest_id(objective_v)
-		if quest_id == "" or abandon_seen.has(quest_id):
-			continue
-		abandon_seen[quest_id] = true
-		var armed := _abandon_armed == quest_id
-		_row_button("Tap again to abandon The Second Bowl" if armed
-				else "Abandon quest: The Second Bowl",
-			func() -> void: _on_abandon_tapped(quest_id))
-		if armed:
-			_label("Alba will keep the pot. You can ask her again "
-				+ "later -- deliveries already made stay made.")
-			_row_button("Keep the quest", func() -> void:
-				_abandon_armed = ""
-				_rebuild())
 
 
 func _build_journal() -> void:
@@ -532,32 +466,7 @@ func _build_journal() -> void:
 	scroll.add_child(label)
 
 
-func _on_abandon_tapped(quest_id: String) -> void:
-	if _abandon_armed != quest_id:
-		_abandon_armed = quest_id # first tap arms, second confirms
-		_rebuild()
-		return
-	_abandon_armed = ""
-	quest_abandon_requested.emit(quest_id)
-	_rebuild()
-
-
 # ---------------------------------------------------------- pure helpers
-## Quest id this objective may abandon, or "" -- Second Bowl only:
-## explicit quest_id, or main's obj_sq_west_second_bowl_* objective
-## ids. Done objectives and abandonable=false never qualify.
-static func abandonable_quest_id(objective: Dictionary) -> String:
-	if bool(objective.get("done", false)) \
-			or not bool(objective.get("abandonable", true)):
-		return ""
-	var quest_id := String(objective.get("quest_id", ""))
-	if quest_id == SECOND_BOWL_QUEST_ID:
-		return quest_id
-	if quest_id == "" and String(objective.get("id", "")) \
-			.begins_with(SECOND_BOWL_OBJECTIVE_PREFIX):
-		return SECOND_BOWL_QUEST_ID
-	return ""
-
 ## Discovered places only, authored order kept. Undiscovered entries
 ## (and their names) never reach the screen (PB46 knowledge states).
 static func visible_places(places: Array) -> Array:
@@ -573,12 +482,9 @@ static func visible_places(places: Array) -> Array:
 
 
 static func can_fast_travel(place: Dictionary) -> bool:
-	# G5: never in combat/boss room. Main sets travel_blocked from
-	# live aggro; main's _on_fast_travel guard is authoritative.
 	return bool(place.get("discovered", false)) \
 		and bool(place.get("sanctuary", false)) \
-		and not bool(place.get("current", false)) \
-		and not bool(place.get("travel_blocked", false))
+		and not bool(place.get("current", false))
 
 
 ## Map-space 0..1 -> canvas point under zoom/pan.
