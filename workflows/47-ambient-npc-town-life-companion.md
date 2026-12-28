@@ -364,7 +364,7 @@ round-robin (a few NPCs re-tiered per frame, never all at once):
 
 | Tier | Who | Brain/schedule | Movement | Animation |
 |---|---|---|---|---|
-| Near | On/near screen | Event-driven + bark checks staggered 0.25 s | Physics frame while walking | Full |
+| Near | On/near screen | Event-driven + staggered checks at 115's ambient rate (10 Hz near / 4 Hz neighbour ring) | Physics frame while walking | Full |
 | Mid | In town, off screen | Resolver on events only | Simplified: move at reduced tick or lerp along path; no avoidance | Frozen/low-rate; resume on approach |
 | Far/absent | Streamed out / interior / night | State only (package id + POI id in save delta) | None; placed on stream-in per resolver | None |
 
@@ -480,7 +480,7 @@ Warping is a feature `[Sourced §19]`; visible popping is the bug.
 Warp when **any** holds `[Proposal]`:
 - Distance > hard leash, or Nia in a streamed-out cell Elyra left.
 - Stuck ladder exhausted (§8.4) while off-screen.
-- Elyra fast-travels, dies → sanctuary `[Canon]`, phase/scene change,
+- Elyra fast-travels (DEFERRED Ch2 — exactly 1 Ch1 sanctuary, 95), dies → sanctuary `[Canon]`, phase/scene change,
   or a dialogue/scene needs Nia at a witness slot *now*.
 - Elyra crosses a one-way drop/gate Nia cannot path (then Nia arrives
   by an authored route or warp — never left behind a gate with a
@@ -614,7 +614,7 @@ Renderer/device truth is `08`/`29`; AI-cost method mirrors `17` §12.
 Ambient life must be provably cheap because it is always on in towns.
 
 - **Frame slice:** ambient logic (resolver, barks, LOD, steering
-  decisions) <0.5 ms/frame average, no ambient-caused frame >2×
+  decisions) ≤0.3 ms/frame (115 owns the ambient tick budget; this file consumes it), no ambient-caused frame >2×
   median, measured in Briarford plaza at density cap on the test
   phone in thermal soak — not editor FPS. Movement physics and
   sprite-frame cost reported separately so costs are attributable.
@@ -730,7 +730,7 @@ the rule broken; fix and re-run, do not relabel.
    §8.3) vs soft push-out. Needs a feel test in plaza crowd.
 4. **Weather scope:** rain stimulus (BotW pattern) in Chapter 1 or
    deferred? Needs weather system existence first.
-5. **Interiors:** which homes/lodging are enterable (`43`) decides
+5. **Interiors:** count is locked at 3 hero interiors (43); *which* three, and night/absent presentation, decides
    night/absent presentation and door-line count.
 6. **Density caps** (§8.1) and perf slice (§13): freeze only after
    device measurement in Briarford plaza at cap.

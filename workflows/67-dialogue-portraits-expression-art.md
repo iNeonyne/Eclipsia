@@ -79,7 +79,7 @@ The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`3
 - **Silhouette inside the bust:** hair/headwear mass + shoulder/ scarf/cloak shape must identify the character in black fill at display size (`31` Read 1 applied to the bust). If two busts black-fill to the same shape, redesign hair/shoulders — do not add detail.
 ### 6.2 Variable / exceptional / prohibited
 
-- **Variable:** hair shape/colour (inside law), skin tone, age marks, motif prop at crop edge, faction trait (`31` §7.1: guard helmet, white/red-cross, healer soft layers, church structure), expression intensity tuned to personality (CrossCode lesson).
+- **Variable:** hair shape/colour (inside law), skin tone, age marks, motif prop at crop edge, faction trait (`31` §7.1: guard helmet, #14101C field + red cross heraldry, healer soft layers, church structure), expression intensity tuned to personality (CrossCode lesson).
 - **Exceptional (named, recorded):** gods/entity-adjacent may break proportion/eye construction for inhuman register; corrupted variants may break symmetry. Each exception is listed on the character sheet (`31` §9) with reason — unlisted exceptions are drift.
 - **Prohibited:** smooth airbrush gradients (C-language), photographic detail, per-character outline styles, baked directional sunset, saturated purple/red/white outside law, placeholder/greybox faces shipped as progress [Canon direction].
 ### 6.3 Production structure that prevents drift
@@ -125,10 +125,10 @@ This section states portrait-side requirements only. Box geometry, typography, t
 
 ## 9. Speaker identification without portraits [Proposal]
 
-Required in **all** options (fallback + T0/T1 + crowd), and the whole system if A+E is chosen permanently. Layers, cheapest first; no single layer carries identity alone, never colour alone:
+Required as the fallback layer (crowd/system/missing frame + T0/T1) under the LOCKED 2D portraits (§0/§4) — not a competing permanent route. Layers, cheapest first; no single layer carries identity alone, never colour alone:
 
 1. **Nameplate always:** speaker name (+ epithet on first meetings, "Maren Holt, travelling healer") in gold on dark (`16` §6), visible for every box including consecutive same-speaker lines. Unknown speaker = "???"-style honest label per `13` reveal rules, never a guessed name. Reveal guards: no Seraphine nameplate/portrait identifies the secret protector before the Ch.10 recognition; Selene is not shown in person before Ch.9; the Aevon-mimic and real Aevon must not share a nameplate that confirms either before the finale reveal; Nia's nameplate/portrait never labels mimicry.
-2. **Motif chip:** small faction/role glyph beside the nameplate (healer bowl, guard red-cross-on-white, sanctuary diamond, corruption shard-break) drawn under `51` icon rules — shape + colour, reads in greyscale, one chip per faction/role, not per person.
+2. **Motif chip:** small faction/role glyph beside the nameplate (healer bowl, guard red cross on #14101C, sanctuary diamond, corruption shard-break) drawn under `51` icon rules — shape + colour, reads in greyscale, one chip per faction/role, not per person.
 3. **Staging agreement (`55` §5):** speaker faces Elyra/camera-cheat, stands in middle band, never behind the box; camera biases to speaker midpoint; shard `attend` state points Elyra's attention at the speaker; non-speakers still, dimmed, or cleared.
 4. **Bubble/box anchoring for T0:** bark bubble tails/offset toward the speaker's head, surviving iso depth sort, max 2 simultaneous (`55` §4.2) — position identifies where nameplate cannot.
 5. **Voice on the page (`13` §3.2):** voice pillars, sentence length, vocabulary in/out; cover-the-names test passes before staging is blamed. Distinct voices are identification that costs no art.
@@ -138,7 +138,7 @@ If playtest still shows who-is-who confusion *with* all seven layers working, th
 
 ## 10. Cost per character and per chapter [Proposal estimates]
 
-Agent-studio hours, maker time only; independent QC + verdict loops add ~30–50% [Proposal]. These are planning estimates to be replaced by timed proof data (§11) — never quote as measured fact. Base+layer structure (§6.3) is assumed for B; freehand-per-frame roughly doubles B and is prohibited by §6 anyway.
+Agent-studio hours, maker time only; maker conformance + Neonyne look-verdict loops add (no independent art-QC gate, PB-D14; independent QC applies to atlas/data code only) ~30–50% [Proposal]. These are planning estimates to be replaced by timed proof data (§11) — never quote as measured fact. Base+layer structure (§6.3) is assumed for B; freehand-per-frame roughly doubles B and is prohibited by §6 anyway.
 
 | Route | First frame (base+neutral) | Each extra expression | Major set (7–8 fr.) | Chapter-named (5 fr.) |
 |---|---|---|---|---|
@@ -211,7 +211,7 @@ Anti-patterns (review flags):
 - [ ] Parade updated (neutral + grid + greyscale + black-fill)
 - [ ] In-box phone capture: text floor held, nameplate visible
 - [ ] Naming/manifest/atlas/import per §7.3; fallback verified
-- [ ] Maker checks recorded; independent QC; Neonyne identity verdict
+- [ ] Maker checks recorded; independent code QC for atlas/data only (PB-D14, no art-QC gate); Neonyne identity verdict
 - [ ] Timings logged; §10 estimates updated with measured cost
 
 ## 16. Sources (verbatim URLs; internal files by number)

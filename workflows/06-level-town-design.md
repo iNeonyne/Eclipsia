@@ -357,7 +357,7 @@ the greybox's readability.
 | Greybox playtesters before art | 3 external (+ self runs) | S |
 | Time-to-complete tolerance at greybox-exit check | ±30% of target | S |
 | Comfortable vs. stretch vs. impossible gap (jump games) | 75% / 90% / 115%+ of max | S — adapt to dash gaps (T) |
-| Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m |
+| Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m | **L** (PB-D7) |
 | Max enemies alive / simultaneous telegraphs | 6 / 3 | **L** |
 | Telegraph floor | 0.45 s | **L** (see workflow 07) |
 | Street/alley/door widths, arena diameters, node spacing | from metrics block | T until controller measured |
@@ -399,7 +399,7 @@ corruption pressing the east edge — safety and threat readable from one screen
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
 | Plaza | Central node, meeting place, quest crossings | Well + banner poles, #14101C banners + small red cross | Market stalls, notice board, NPC crossings, festival state |
-| Shrine terrace | Primary landmark, story/sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance beat staging |
+| Shrine terrace | Primary landmark, vista over town (shrine ≠ sanctuary; identity pending LEDGER D4, 95) | Shrine silhouette above roofs, warm light, steps as leading line | Lore, key dialogue only — rest/sanctuary + Dawnbrand resonance are at the battlefield sanctuary (§7.2, 95), never here |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows (contrast with organic streets), press/barrels | Pickers' routines, side quest, hidden path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion + sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
 | East edge | Threat edge, corruption gradient | Corruption colour/shape language *only* here, dead trees, motes | Warning beats, patrol post, later-state advance |
@@ -436,16 +436,14 @@ superseded):
    sanctuary pool, Ch3 Severance staging, epilogue tending — do not build
    over them in Ch1.
 
-Open decision: which Briarford node is the respawn/fast-travel sanctuary
-(battlefield first sanctuary, Briarford sanctuary pool/register, and Banner
-Road Shrine are three different things; shrine ≠ sanctuary, 21 §9.2). §7.1's
+Sanctuary identity: Ch1 respawn anchor = battlefield sanctuary, exactly 1 in Ch1 (95); Briarford/Banner Road shrine status is a proposal pending LEDGER D4 — shrine ≠ sanctuary, do not seed a Briarford sanctuary/pool/register as a node. §7.1's
 district plan (plaza/shrine terrace/orchard/ford/east edge) is a **proposal
 skeleton (P)**, not canon — ford-as-reason-for-town, market/festival, east
 corruption gradient must be confirmed by writers before hardening.
 
 ### 7.3 Briarford checks
 
-- [ ] From ford arrival, shrine visible; from shrine, plaza + orchard + east
+- [ ] From plaza and from the ford branch (not an arrival route, §7.2), shrine visible; from shrine, plaza + orchard + east
       edge all identifiable (landmark + mental map).
 - [ ] #14101C+red-cross heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
@@ -478,10 +476,10 @@ convert, never copy metres from first-person games.
 **Chapter 1 map inventory (canon-grounded):** Awakening Battlefield
 (tutorial field) · first sanctuary · resonance gate/causeway · Remnant boss
 arena · Briarford (town; plaza/shrine/orchard/ford playable) · 3 hero
-interiors (43 proposal; other houses honest facades) · Millow + herb road ·
+interiors (43; count = 3 hero interiors, other houses honest facades) · Millow + herb road ·
 Veywatch Post (church spur) · Banner Road Shrine · graves + corruption-front
 secrets · ruin pockets + Aldenmere approach (vista/gate) · West field/road
-network · West sanctuary network (spacing owned by 21). P1 greybox is only a
+network. No West sanctuary network in Ch1 — exactly 1 sanctuary (battlefield, 95); later-chapter spacing owned by 21. P1 greybox is only a
 street+plaza fragment; P2 slice is street→plaza→shrine approach — do not
 build Ch1-full scope into P1/P2.
 
@@ -550,7 +548,7 @@ readability, 07/18 combat/boss rules, 61 composition).
 - **Shapes:** circle+centre obstacle (boss/duel, anti-circling) · lane/
   chokepoint widened mid-fight (ambush) · ring (crowd spacing) · open with
   4–6 asymmetric cover clusters (S heuristics, tune in greybox).
-- **Form affinity (P):** Dual Blades = close/centre obstacle; Sword =
+- **Form affinity (P; Ch1 = Dual Blades + Dawnbrand S1 only, 49/70 — Sword Ch2, Scythe Ch4, ultimate Ch8):** Dual Blades = close/centre obstacle; Sword =
   lanes/chokepoint; Scythe = ring/crowd. Same box + different enemies =
   failed arena design.
 - **Ingress:** staged, 2–4 directions rotated vs corner-camping; never spawn
@@ -710,8 +708,8 @@ Neonyne verdict — three separate rungs, never conflated.
   chaining, triangle masses at iso scale (hide/reveal, over/around); reject
   BotW scale/climb/glide freedom, small-key fetch chains.
 
-**Open decisions:** Briarford sanctuary node identity; ford/orchard/market
-invention confirmation (writers); camera pitch phone A/B (−35.264° working);
+**Open decisions:** shrine/sanctuary identity + IDs (LEDGER D4, 95 — Ch1 sanctuary is the battlefield one); ford/orchard/market
+invention confirmation (writers); camera pitch is LOCKED −35.264° (PB-D7, no A/B);
 metrics lock (P0-LVL-01: speed locked 4.5 m/s, street/plaza dimensions);
 occlusion/LightmapGI device A/B; dungeon length/session split; secret count
 per map. **Gates MAP-1…MAP-8: NOT RUN.**
@@ -799,7 +797,7 @@ inset ≥0.35 m from visual walls/props (clipping is a defect, never
 ### 15.2 Level integration: beats, sightlines, loops, pacing
 - Zone beat sheet: arrive → orient → choose → fight/explore → reward →
   NPC/quest change → exit sightline. New enemy/skill: solo-safe → pair
-  → mixed roles → twist; ≤3 melee + 2 ranged simultaneous attackers on
+  → mixed roles → twist; attack-token pool 1 Ch1 / 2 standard / 3 late simultaneous attackers (07/17; ≤3 RED telegraphs) on
   touch until device proof. Never spike combat + navigation together.
 - Quest legs: accept→first objective ≤60 s, leg ≤3 min, return by
   shortcut/state change not identical backtrack; early concurrency

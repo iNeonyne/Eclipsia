@@ -306,7 +306,7 @@ Q = Independent QC/reviewer, W = Writer lead.
 | Device/FPS/touch verdict | **A** | R | C | I | C | I |
 | Playthrough / QA sign-off claim | I | **A** | C | I | R | I |
 | Chapter-ready claim (gate + playthrough + device) | **A** | R | C | I | C | C |
-| Delete non-needed material (hash/ref-verified) | I | **A** | R | R | C | I |
+| Delete asset/material (hash/ref-verified; standing state: NOT approved, BOUNDARIES — needs explicit Neonyne go each time) | **A** | R | R | R | C | I |
 | Delete canon/unique source | **A** | R | C | I | I | C |
 | Publish/send/spend, GitHub push/PR/release/APK | **A** | R | C | I | C | I |
 | Docs Space / roadmap mirror update | I | **A** | R | R | I | C |
@@ -432,7 +432,7 @@ Scaling rules:
 5. **Staff** — assign leads; leads spawn specialists with full briefs
    (§5.4). New/changed role → trial ticket + rubric first (§5.2–5.3).
 6. **Run** — mid-cycle blocker sweep; conflicts up the ladder
-   (file 15 §5); scope changes queued, not injected.
+   (Leading §Feedback and conflict below; ex-role 15 merged here); scope changes queued, not injected.
 7. **Review + integrate** — non-maker QC, capture/playthrough/device
    evidence as the claim requires; coordinator integrates; honest
    PASS/FAIL/BLOCKED/NOT RUN per ticket.
@@ -477,6 +477,8 @@ sender anything. If they must ask, the handoff — not the receiver — failed.
 ---
 
 ## 11. QC gates (team-making)
+
+**Gates: NOT RUN 2026-12-28; owner = role 14; unblock = a staffed cycle run against the table below (independent code/proof QC, PB-D14).**
 
 | Gate | Pass condition | Fail action |
 |---|---|---|

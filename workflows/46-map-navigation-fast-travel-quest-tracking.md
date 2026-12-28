@@ -31,7 +31,7 @@ rule), it says so and lists it as an open decision (§14) instead of deciding si
 
 Testable outcomes:
 
-1. New player reaches Briarford's sanctuary and the first tracked objective with markers **off**, using in-world cues only (§9, §13 Gate N1).
+1. New player reaches Ch1's sole sanctuary (battlefield, 95 — Briarford shrine is not a sanctuary) and the first tracked objective with markers **off**, using in-world cues only (§9, §13 Gate N1).
 2. Returning player after 7 days away re-orients in ≤30 s `[Proposal]`: open map → sees position, tracked objective, nearest sanctuary.
 3. No player is ever soft-locked by navigation: every tracked objective has a journal direction in words, even with markers off (§7.4).
 4. Fast travel never lands Elyra in an unloaded/unsafe cell, and never becomes the fastest way to *explore* — only to *return* (§8).
@@ -222,7 +222,7 @@ dp across zoom (counter-scaled), so zooming reveals *more*, not *bigger*.
 Two classes (BotW-adapted §2.3):
 
 - **Go-pin (1):** "take me there" — compass tick (§4), clears on arrival, placed by long-press or card action. Dark `#14101C` route diamond (§10).
-- **Stamps (≤30):** persistent notes, map-only, 6 types with shape+colour: danger, loot/return-later, locked/blocked, NPC, resource, question. Optional short label from preset list (no free text in Ch.1 — keyboard over map is friction; revisit §14 (46-Q6)). Delete via tap → card → Remove; "clear all stamps" in legend sheet with confirm.
+- **Stamps (≤30):** persistent notes, map-only, 6 types with shape+colour: danger, loot/return-later, locked/blocked, NPC, resource, question. Optional short label from preset list (no free text in Ch.1 — on-screen keyboard over map is friction; Android-only, PB-D12; revisit §14 (46-Q6)). Delete via tap → card → Remove; "clear all stamps" in legend sheet with confirm.
 
 Pins are save data (§11), stored as map-space coordinates + type, never as scene references, so world edits cannot orphan them.
 
@@ -310,7 +310,7 @@ precision is `area` or lower. If the fun verb is *reach/talk/fight*, `exact` is 
 ### 7.4 Journal as guidance (words, not just pins)
 
 Journal detail (16 §7.2 layout) adds a **"How to get there"** line, authored per stage `[Proposal]`: relative direction from a known
-landmark ("North-east of Briarford sanctuary, past the mill ford"), updated if the stage's anchor landmark is undiscovered ("Ask in
+landmark ("North-east of the battlefield sanctuary, past the mill ford"), updated if the stage's anchor landmark is undiscovered ("Ask in
 Briarford" fallback). Writers own the sentence (13); system owns anchor validity check (§13). Completed stages keep their text —
 returning-player recap (16 §7.2).
 
@@ -345,7 +345,7 @@ present as canon.
 Map/List → tap discovered sanctuary → card (name, region, danger band, services,
   "last rested" if respawn point) → [Travel] → confirm only if destination is in a
   higher danger band or story-flagged; else immediate → input lock, shard-white
-  fade (≤600 ms [Proposal]) → loading state with destination name + one lore/tip
+  sanctuary-light dissolve (105 owns presentation: fade ≤0.4 s each way) → loading state with destination name + one lore/tip
   line + real progress (20: threaded-load polling, never fake bar) →
   claim/load/verify (20 §12) → arrive facing sanctuary crystal, camera settled,
   autosave (20 §6) → control returns.
@@ -355,12 +355,12 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
 - Blocked states explain themselves in the card/button, never silent grey: "In combat", "During story moment", "Undiscovered — reach it on foot first". Blocked in: combat aggro, boss, dialogue, cutscene, falling/climbing, interior dungeon unless at its entrance sanctuary.
 - Cancel: during fade before claim, back cancels; after claim, no cancel (state machine integrity, `20` §12) — show progress instead.
 - Failure: abort to origin sanctuary with plain message (`20` §12 verify step); never strand, never duplicate Elyra, never lose quest state.
-- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (dark `#14101C` route, §10) — teaches geography while loading, turning wait into orientation. If load is fast (<800 ms `[Proposal]`), skip straight through; do not pad to show the art.
+- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (dark `#14101C` route, §10) — teaches geography while loading, turning wait into orientation. Loading screen only when a real load exceeds ~1 s (105); never fake-wait or pad to show the art.
 
 ### 8.3 Sanctuary discovery rules
 
 - **Attune by interaction**, not proximity: reach crystal, prompt "Attune", 1.2 s channel `[Proposal]`, interruptible by damage. Proximity alone (within 25 m `[Proposal]`) marks it *seen*: hollow white icon on map, light visible in world, but no travel/respawn until attuned. Seen-but-not-attuned is a deliberate "come back" hook (BotW shrine proximity rule, adapted §2.3).
-- First Briarford sanctuary: scripted teach (§9.4) — attune, pulse reveal (§6.3), map opens once showing what changed, respawn explained in one line. No other forced map opens in the game.
+- Ch1's sole sanctuary (battlefield, 95; Briarford shrine grants no sanctuary services, identity/IDs pending LEDGER D4): scripted teach (§9.4) — attune, pulse reveal (§6.3), map opens once showing what changed, respawn explained in one line. No other forced map opens in the game.
 - Attunement grants: respawn point moves here, fast-travel destination, pulse reveal (first time), autosave (`20` §6), annotation of nearby discovered places. Resting (heal/time) is a separate verb from attuning if design wants it; do not conflate in UI copy.
 - Undiscovered sanctuaries are **not** shown on the map, even as "?". Rumour may name a region ("a sanctuary beyond the ford") without a pin. The crystal light column in-world is the advertisement (L0 layer).
 - Corrupted/disabled sanctuary (story): icon cracks, travel blocked with reason, respawn falls back to previous sanctuary, journal notes it. Never silently remove a travel point the player relies on.
@@ -372,10 +372,9 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
   experienced time). Any main-quest objective ≤90 s pure walk from *some*
   discovered sanctuary once its region is opened; boss runback ≤45 s (21).
   Closer spacing makes walking obsolete; wider makes death a commute.
-- West total: **3 sanctuaries** across chapters (21: Briarford
-  Ch.1, Aldenmere outer Ch.2, Millow/South-road Ch.3–4);
+- West total: **3 sanctuaries** across chapters (21 spacing; Ch.1 = battlefield sanctuary, Aldenmere outer Ch.2, Millow/South-road Ch.3–4);
   **Chapter 1 has exactly 1** (95). Shrines are not sanctuaries
-  — Banner Road demotion. Continent total follows region design, not a quota;
+  — Banner Road/Briarford shrine status pending LEDGER D4, do not seed. Continent total follows region design, not a quota;
   every capital and every region entry gets one. Count is a level-design
   output, QC checks the *times*, not the count (§13 Gate N5).
 
@@ -413,7 +412,7 @@ Teach one verb at a time, in fiction, each immediately used:
 2. Attune sanctuary → pulse reveal → forced map open once (§8.3): "white diamond = sanctuary, arrow = you."
 3. Track first objective; marker modes shown in one card, default Full, player may switch to Direction/Off right there (canon toggle taught, not buried).
 4. Place a go-pin / stamp on a visible place, walk to it, watch it clear.
-5. Fast travel back to Briarford sanctuary from the route sanctuary — **DEFERRED**: Ch.1 has exactly 1 sanctuary (95; identity/IDs pending LEDGER D4 — Briarford naming here is interim), so no pair exists to teach with; teach on first second sanctuary (Ch.2), until then the card explains travel without a live trip.
+5. Fast travel between sanctuaries — **DEFERRED**: Ch.1 has exactly 1 sanctuary (battlefield, 95; identity/IDs pending LEDGER D4 — do not seed a Briarford sanctuary), so no pair exists to teach with; teach on first second sanctuary (Ch.2), until then the card explains travel without a live trip.
 6. Rumoured place: NPC names a place, area circle appears, player finds the exact spot by looking — teaches precision (§7.3) before it matters.
 
 No step may require reading a help page. If a tester asks "how do I…", the teach failed, not the tester (§13 Gate N1).
@@ -447,6 +446,7 @@ Production rules:
 | **Purple** | Corruption, corrupted places/enemies `[Canon]` | Danger (danger is **RED**, PB-D5), quest objective, player pin, "magic" decoration |
 | **Red** | Danger/hostile telegraphs `[Canon PB-D5]` | Corruption, objective, decoration |
 | **Gold** | Tracked objective accent + UI trim only (16) | Currency on map, rarity, sanctuary |
+| **Blue / navy** | Allowed colour (PB-D4): water/terrain and Elyra's small glowing blue chest core where shown | Danger (RED, PB-D5), corruption, objective, sanctuary — blue is never a ban/violation |
 | Region palettes | Terrain/district identity (21 region sheets) | Marker semantics — a green icon must not mean "safe" by accident |
 
 Every icon also differs by **shape** (16 greyscale rule): sanctuary = filled white diamond in ring; objective = gold diamond outline; go-pin
@@ -468,7 +468,7 @@ Plugs into `20-save-streaming.md`: stable string IDs, definitions in `res://`, s
 
 ```text
 PoiDef
-  id            "poi.west.briarford" / "sanctuary.briarford"
+  id            "poi.west.briarford" / "sanctuary.west_ch1" (interim; final IDs pending LEDGER D4, 95)
   kind          sanctuary|capital|town|village|place|service|dungeon_entrance|danger|landmark
   name_key      single name registry (§9.3), signpost+map+journal
   region_id     "region.west"
@@ -499,7 +499,7 @@ gracefully, never points into unloaded void — `20` §10 rule). `area` centre i
 ### 11.3 World → map transform
 
 One affine transform per map canvas, defined by two authored corner anchors (world XZ → map UV), stored in map definition, unit-tested:
-continent corners + Briarford sanctuary + one far POI must round-trip world→map→world within 1 m `[Proposal]`. North = −Z (or as authored,
+continent corners + Ch1 battlefield sanctuary + one far POI must round-trip world→map→world within 1 m `[Proposal]`. North = −Z (or as authored,
 but one convention, documented on the map definition, never per-region). Iso camera yaw does not enter the transform; map is north-up
 (§5.2), compass ticks convert via camera basis separately (§4.3). Any world resize/reposition invalidates anchors → re-capture (§10.1) +
 re-test.
@@ -554,7 +554,7 @@ Until a gate is run, its status is **NOT RUN** — never implied PASS.
 
 | Gate | Test | PASS bar `[Proposal]` |
 |---|---|---|
-| **N1 First navigation** | 5 fresh testers, Ch.1 opening → Briarford sanctuary → first objective, markers Full; then repeat segment markers Off | ≥4/5 complete both without help; zero "how do I open map/travel" questions |
+| **N1 First navigation** | 5 fresh testers, Ch.1 opening → battlefield sanctuary → first objective, markers Full; then repeat segment markers Off | ≥4/5 complete both without help; zero "how do I open map/travel" questions |
 | **N2 No-minimap validation** | Same route, orientation questions at 3 stops ("point toward sanctuary/objective") | ≥4/5 point within 45° using world+compass; else §3 decision reopens with data |
 | **N3 Map usability** | Timed tasks on phone: find sanctuary, place go-pin, track side quest, filter pins (DEFERRED leg: fast-travel task — no Ch1 fast-travel network, 95) | Each ≤15 s, ≤1 mis-tap, one-handed completion possible via list view |
 | **N4 Guidance consistency** | Scripted audit: every main stage has precision, anchor, direction line; HUD/journal/map/compass strings+icon match | 100% stages pass audit; mismatch = FAIL, not warning |
@@ -606,7 +606,7 @@ function; re-fogging on death; discovery lost on patch.
 2. Static West map canvas: pan/pinch/tap, Elyra arrow, sanctuary icons, fog mask reveal (§5–§6) — greybox geography render is fine internally, labelled prototype, replaced before playable claim (16 rule).
 3. Journal tracking + marker modes + precision rendering (§7).
 4. Compass edge ticks (§4); objective chip wiring (16).
-5. Sanctuary attune/seen/pulse + fast-travel flow over `20` pipeline (§8).
+5. Sanctuary attune/seen/pulse (§8); fast-travel flow over `20` pipeline is code-path only in Ch1 — no network/teach until a second sanctuary exists (Ch2, 95).
 6. Pins/stamps + list view + filters/legend (§5.5, §5.7).
 7. Map art paint-over pass + icon atlas final (§10); greyscale review.
 8. Teach sequence (§9.4) with `33`; Gates N1–N10 (§13) by independent QC.

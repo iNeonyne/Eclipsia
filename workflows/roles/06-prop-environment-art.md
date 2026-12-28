@@ -101,7 +101,7 @@ mask convention, lighting method.**
 | Place brief | Level design / writers | Location, chapter, function (hub/combat/sanctuary/route), culture/faction, story state, landmark role |
 | Greybox layout | Workflow 06 | Footprints, streets/alleys/plaza, elevation, door/stair/bridge metrics, encounter space — layout approved before final art (late layout change after final art costs ~10× [S2]) |
 | Player metrics | Gameplay / character art | Elyra height/capsule, door height/width, stair step, jump/dash clearance, camera pitch/zoom |
-| Texel density & palette | Workflow 04 | Locked px/m (64 primary candidate), material ramps, trim/atlas layout, Closest/Nearest chain |
+| Texel density & palette | Workflow 04 | Locked 128 px/m town (PB-D7/BOUNDARIES; 64 px/m superseded), material ramps, trim/atlas layout, Closest/Nearest chain |
 | Budgets | Workflow 08 | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
 | Lighting/occlusion spec | Tech art | Day/night rig, emissive rules, roof/wall fade behaviour, shadow approach |
 | Canon place rules | `gdd-canon.md` / writers | Heraldry, crystal/corruption placement, sanctuary read, regional architecture notes |
@@ -281,7 +281,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 | Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
 
 - **Texel density:** one locked value everywhere (locked town texel density, PB-D7; owner 04/BOUNDARIES;
-  256² then covers 4 m — a house wall). Tested vs 32/128 on well/stairs at
+  256² then covers 2 m). 64 px/m is superseded (BOUNDARIES texel row); verify on well/stairs at
   gameplay zoom (workflow 04). Hero props get stronger silhouette/contrast,
   **not** finer texels.
 - **Cylinders:** 8 sides small/background, 12 standard (barrel, well ring),
@@ -298,8 +298,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 
 ### Chapter 1 / western region first
 Briarford (village), Millow, Veywatch Post, Aldenmere (West capital
-direction) — West is the opening subregion; Banner Road sanctuary was
-demoted to shrine by studio decision. Build the Briarford kit + ground +
+direction) — West is the opening subregion; Banner Road is a shrine, not a sanctuary — demotion/identity still pending LEDGER D4 (95); do not seed either ruling in assets until it closes. Ch1's sole sanctuary is the battlefield one. Build the Briarford kit + ground +
 plaza to final quality before later regions. Existing well + stairs
 (historical Sculta/Blender provenance — Sculta deleted/NOT INSTALLED,
 not a current route; procedural 256 px pixel textures, Closest) are the
@@ -308,7 +307,7 @@ Chapter 1 asset list (116 entries with lore look) is the scope source;
 ask writers when asset details are needed.
 
 ### Canon place rules (hard constraints)
-- **Heraldry:** white banner with small red cross (West/Briarford). Every
+- **Heraldry:** #14101C field with small red cross (West/Briarford, PB-D4). Every
   banner/flag must match — inconsistent heraldry was a named past mistake.
 - **White crystal = Elyra/sanctuary only.** Sanctuary shrines may share
   Elyra's crystal read; ordinary props/enemy places must not.
@@ -431,10 +430,10 @@ production for the 3D town (locked texel density/pitch, PB-D7).
   compression verified; licence recorded; day+night captures inspected.
 - **Reserved signals:** white crystal = Elyra/sanctuary only; purple =
   corruption (+ Elyra scarf); corruption never in Briarford plaza;
-  white banner + small red cross heraldry (West/Briarford) consistent
+  #14101C field + small red cross heraldry (West/Briarford, PB-D4) consistent
   on banners/gate/warden post; regions differ by material culture
   (West timber/stone vs South/East/North/Center), planned as ramp
-  variants before mass production. Pure black/white albedo banned;
+  variants before mass production. Blue/navy allowed (PB-D4); Elyra's small glowing blue chest core is her signal, not a town accent. Pure black/white albedo banned (white-crystal emissive excepted — Elyra/sanctuary only);
   dark fantasy ≠ crushed blacks. Photographic noise at 128–256 px,
   raising resolution instead of fixing value contrast, and one unique
   material per prop are anti-patterns.

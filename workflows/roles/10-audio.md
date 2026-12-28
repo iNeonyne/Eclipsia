@@ -10,7 +10,7 @@ lock; the former "2D isometric pixel art, Android + desktop" text is
 superseded/historical — see §11.1). Audio design below is
 renderer-agnostic; positional-audio deltas are flagged where they
 differ.
-**Identity anchors:** white/gold UI (UI sounds must feel like that
+**Identity anchors:** #14101C dark-token UI with gold/white accents (PB-D4) (UI sounds must feel like that
 world — §11.3), **text dialogue, no voice acting** (L).
 **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
 starting point, **(T)** to-tune placeholder. Never present (S)/(T)
@@ -254,8 +254,9 @@ against personal taste alone.
 ### 5.9 Improve
 Tune (T) values (hold times, duck amounts, variation counts, bus
 levels) from playtest; log changes in audio bible + loudness log.
-Delete replaced/non-needed audio material per studio ruling
-(hash/reference-verified, reported; licence-provenance records kept
+Delete replaced/non-needed audio material only with explicit
+Neonyne go (asset deletion is standing NOT approved, BOUNDARIES;
+hash/reference-verified, reported; licence-provenance records kept
 labelled historical, L).
 
 ---
@@ -301,13 +302,16 @@ Master
   voices cause hitches on low-end phones.
 
 ### 6.3 SFX taxonomy (Eclipsia starting set, T)
+
+Staging: Ch1 = Dual Blades + Dawnbrand (S1) only (49/70); form-switch/Sword Ch2, Scythe Ch4, ultimate Ch8, sanctuary fast-travel Ch2 (1 Ch1 sanctuary, 95) — taxonomy rows for those are DEFERRED legs, not Ch1 scope.
+
 | Category | Events (examples) | Notes |
 |---|---|---|
 | Elyra / shards | shard idle hum (subtle), form-switch assembly (per form), skill casts ×3/form, ultimate charge/release + self-damage sting, dash, hurt, low-HP warning, death | Forms distinguishable by ear; assembly = multiple small chimes converging (§11.2) |
 | Combat feedback | swing whiff, hit flesh/armour/crystal, block/parry, enemy windup/telegraph charge (per class), enemy death, boss phase sting | Telegraph cue starts *with* visual, resolves at active frame |
 | Enemies | idle/aggro barks (non-verbal), attack, hurt, death, corruption effects | ≤6 alive (L) bounds density; cap simultaneous barks |
 | World | footsteps per surface (grass/stone/wood/water…), door, chest, breakable, pickup, sanctuary attune/heal/fast-travel, region transition | Surface via parameter/switch, not separate code paths |
-| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); white/gold palette §11.3 |
+| UI | confirm, cancel, error/disabled, open, close, tab, quest complete, level up, unlock card, save | Short (30–200 ms interactions), quieter than SFX (~−18 to −24 dB relative starting point, S); #14101C + gold/white palette §11.3 |
 | Dialogue | text blip per speaker class (optional, mutable, off-able), choice select, page advance | Blips fatigue fast: very quiet, pitch-varied, setting to disable |
 | Ambience | region beds (West fields, village, interior, cave, sanctuary), weather, water, wildlife spots, corruption zones | Beds loop seamlessly; spots randomised, never metronomic |
 
@@ -403,7 +407,7 @@ Visual > audio > haptic feedback priority; never skip visual (S).
 | In | Writers | Scene/chapter mood briefs, stinger/silence moments, speaker classes for blips | Mood brief (3 adjectives + references) |
 | In | Level/World | Region/interior list, ambience zones, emitter placements, sanctuary locations | Zone map; Audio returns zone/trigger requirements |
 | In | UI/UX | UI trigger list + priorities, slider contract, caption needs | Event-name table (see 09-ui-ux.md §8) |
-| In | Art | Visual identity (white/gold, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
+| In | Art | Visual identity (#14101C + gold/white, crystal, corruption) for sonic palette matching | Style reference; Audio returns palette description |
 | Out | Engineering | Bus layout, `Audio` API, event registry, parameter list, format/budget spec | In-repo docs + implemented singleton |
 | Out | UI/UX | Implemented UI sounds + levels, haptic triggers, caption text for audio cues | Trigger table marked done + capture |
 | Out | QA / independent QC | Test scene, event list, captures, loudness log, known issues | Listening packet; verdict PASS/FAIL/NOT RUN |
@@ -418,6 +422,7 @@ capture — without the maker in the room.
 
 ## 9. QC gates
 
+**Gates: NOT RUN 2026-12-28; owner = role 10; unblock = evidence in the table (listening/device verdict = Neonyne).**
 Makers never self-QC proof claims; listening/device verdicts are
 Neonyne gates (L).
 
@@ -502,7 +507,7 @@ Godot 4.x API parity. (Flagged for parent digest, same as UI file.)
   layer under movement/hurt sounds is available as identity —
   tasteful, optional, Neonyne identity verdict applies.
 
-### 11.3 White/gold UI palette (brief L → design T)
+### 11.3 #14101C + gold/white UI palette (brief L → design T)
 UI sounds: soft gold-metal ticks, muted crystal confirms, deep ink
 "thock" cancels — short, quiet, consistent family (one palette, like
 one button family). Error = dull, low, non-punishing. Quest complete
