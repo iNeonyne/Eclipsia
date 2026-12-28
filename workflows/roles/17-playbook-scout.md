@@ -4,7 +4,7 @@
 > Owner: playbook gaps, overlap audit, index hygiene; coverage 61–121 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120, 121). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
 **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-**HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
+**HD-2D** (2D cast PB-D1, isometric 3D town), **mobile-only Android, no desktop**,
 Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
 Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
 

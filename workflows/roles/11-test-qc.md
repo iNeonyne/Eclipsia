@@ -170,7 +170,7 @@ BLOCKED/NOT RUN for the affected checks and tests what *can* be tested.
 5. **Adversarial pass:** try to break it — boundary values, legacy saves,
    skipped/repeated triggers, death/respawn mid-quest, form-switch
    mid-skill, ultimate self-damage floor (never below 1 HP), input
-   buffering (200 ms), dialogue re-entry. Seek counterexamples, not
+   buffering (PB-D8), dialogue re-entry. Seek counterexamples, not
    confirmation.
 6. **Check the tests themselves:** would removing the core logic turn a
    test red? (removable-handler litmus). Tests asserting private internals,
@@ -301,7 +301,7 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
   weapon/hilt, freeze-frame countable shards); 3 skills + ultimate per
   form; ultimate self-damage never below 1 HP; unlocks Ch1 Dawnbrand /
   Ch2 Cinder Halo / Ch4 Umbral Lance / Ch8 Eclipse Requiem; telegraph
-  floor 0.45 s; ≤6 enemies / ≤3 telegraphs; 200 ms input buffer;
+  floor 0.45 s; ≤6 enemies / ≤3 telegraphs; locked input buffer (PB-D8);
   sanctuary respawn; ordered main-quest chain with diegetic soft gating.
   (Shard count 12 is implementation truth with a Neonyne canon gate open
   per KI-06 — test behaviour, do not cite §32 for the number.)

@@ -6,7 +6,7 @@
 ## 1. Purpose
 
 Own **animation of the 2D cast**: direction sets, clip timing, combat
-animation readability and shard assembly choreography for 256×384
+animation readability and shard assembly choreography for locked-cell (PB-D1)
 sprites in the isometric 3D town. This is a 2D sprite animation role —
 frame-by-frame and/or cutout-assisted (Skeleton2D/mesh-deform where a
 topic owner tickets it, topic 05 §16D–§16E), baked to sprite atlases/
@@ -15,24 +15,22 @@ there is no 3D cast. **Blender is town only** (role 06) — this role
 may request town prop motion (banner sway, waterwheel) from 06, never
 character rigs from Blender.
 
-Success: movement reads at 4.5 m/s in 8 directions, attacks telegraph
-and land inside the 200 ms input buffer, shards assemble countably,
-and no clip hides a RED telegraph or breaks grounding at pitch
-−35.264°.
+Success: movement reads at locked move speed (PB-D8) in guaranteed directions (PB-D1), attacks telegraph
+and land inside the locked input buffer (PB-D8), shards assemble countably,
+and no clip hides a RED telegraph or breaks grounding at locked pitch (PB-D7).
 
 ## 2. Responsibilities
 
 **Owns**
-- Clip set per character: idle, walk/run (8-dir guaranteed, 16
-  stretch), dash, attacks per form, hurt, death, interact, dialogue/
+- Clip set per character: idle, walk/run (directions PB-D1/121), dash, attacks per form, hurt, death, interact, dialogue/
   portrait-adjacent gestures where ticketed; enemy/boss clips;
   NPC ambient loops (with role 03/47 behaviour specs).
 - Timing/frame maths: holds, smears, anticipation/recovery, cancel
   windows aligned to combat frame data (04/topic 25 own feel numbers;
-  this role makes animation honour them, buffer 200 ms).
+  this role makes animation honour them, buffer PB-D8).
 - Direction logic: facing selection, diagonal reads, mirroring rules
-  with role 05, foot-anchor stability (no sliding at 4.5 m/s).
-- Shard choreography: 12 separate shard sprites assembling/dispersing
+  with role 05, foot-anchor stability (no sliding at locked move speed (PB-D8)).
+- Shard choreography: separate shard sprites (PB-D2) assembling/dispersing
   into Dual Blades/Sword/Scythe, ultimate state change; freeze-frame
   countable at every beat.
 - Secondary motion in 2D: cloak/scarf follow-through, hair, halo/ear
@@ -58,7 +56,7 @@ and no clip hides a RED telegraph or breaks grounding at pitch
 | Sprite sets | Role 05 | All directions, anchor, part splits if cutout |
 | Frame data | Role 04 / topic 25 | Startup/active/recovery, cancel windows, buffer |
 | Telegraph spec | Role 04 | Windup duration (≥0.45 s floor), RED marker shape |
-| Behaviour | Roles 03/04, topics 17/47 | States, speeds (move 4.5 m/s), crowd caps |
+| Behaviour | Roles 03/04, topics 17/47 | States, speeds (move PB-D8), crowd caps |
 | Shard forms | Topic 70 / canon | Form silhouettes, skill/ultimate beats |
 | Budgets | Role 12 / topic 41 | Atlas/frame caps, import settings |
 
@@ -86,7 +84,7 @@ cannot fit the buffer/telegraph floor — escalate, don't fake it.
    covers telegraphs, feet, or shard count.
 4. **Shard beats** — assembly/dispersal with countable freeze-frames;
    form silhouette distinct per form (3 skills + ultimate each).
-5. **In-engine proof** — town context, pitch −35.264°, 4.5 m/s
+5. **In-engine proof** — town context, locked pitch/speed (PB-D7/PB-D8)
    locomotion, ≤6 enemies/≤3 telegraphs crowd, day/night; check
    sorting vs props and RED telegraph legibility over all motion.
 6. **Pack + hand off** — spritepacker atlas, SpriteFrames, timing
@@ -99,11 +97,11 @@ role-12 ticket. Blender: town only, via role 06.
 
 ## 6. Checklist (per character/clip set)
 
-- [ ] 8 directions complete per locomotion clip (16 only if ticketed)
-- [ ] Anchor stable; no foot sliding at 4.5 m/s; grounding read intact
-- [ ] Startup/active/recovery + cancels honour frame data, buffer 200 ms
+- [ ] Guaranteed directions complete per locomotion clip (PB-D1/121; stretch only if ticketed)
+- [ ] Anchor stable; no foot sliding at locked speed (PB-D8); grounding read intact
+- [ ] Startup/active/recovery + cancels honour frame data, buffer (PB-D8)
 - [ ] Telegraph windup ≥0.45 s readable; RED marker never occluded
-- [ ] Shards 12, separate, countable freeze-frame in every form/beat
+- [ ] Shards PB-D2 count, separate, countable freeze-frame in every form/beat
 - [ ] Black cloth gloves with gold trim visible in hand poses; torn-glove
       damage robotics stage clips present where locked
 - [ ] Loops seamless; one-shots return to a defined state
@@ -126,10 +124,10 @@ role-12 ticket. Blender: town only, via role 06.
 
 | Gate | Pass condition | Fail example |
 |---|---|---|
-| Direction | 8-dir set coherent, identity marks correct side | Flipped asymmetric mark |
-| Timing | Frame data + 200 ms buffer honoured | Recovery eats the buffer |
+| Direction | Guaranteed-direction set (PB-D1) coherent, identity marks correct side | Flipped asymmetric mark |
+| Timing | Frame data + locked buffer (PB-D8) honoured | Recovery eats the buffer |
 | Telegraph | ≥0.45 s windup, RED marker legible throughout | Cloak/shards cover marker |
-| Shard law | 12 countable, assembly readable, no hilt | Blurred solid blade |
+| Shard law | PB-D2 count countable, assembly readable, no hilt | Blurred solid blade |
 | Grounding | Anchor/feet stable at speed, sorting correct | Sliding, floating, prop clip |
 | Evidence | In-engine capture inspected, NOT RUN honest | Editor playback as device proof |
 
@@ -152,7 +150,7 @@ not asserted.
   trim**; light armour, less arm armour; boots.
   **Damage robotics LOCKED** — damaged-stage clips are production
   scope, not a variant to rig later.
-- **Shards:** Dual Blades/Sword/Scythe from 12 flying white shard
+- **Shards:** Dual Blades/Sword/Scythe from PB-D2 flying white shard
   sprites; ultimate enhances form, damages Elyra (floor 1 HP);
   distinct silhouette per form/skill.
 - **Cast sharing:** shared timing/structure templates across named
@@ -160,10 +158,10 @@ not asserted.
   sets, budgeted separately. Maren's corrupted arm animates as its
   own tell in epilogue variants.
 - **Combat readability:** ≤6 enemies, ≤3 telegraphs, soft auto-aim,
-  buffer 200 ms; RED shape+colour telegraphs, never purple fill (PB-D5); cooking
+  buffer (PB-D8); RED shape+colour telegraphs, never purple fill (PB-D5); cooking
   Ch1 interact clips and sanctuary/draught healing clips are Ch1
   scope, not polish-later.
-- **Mobile:** `gl_compatibility`, mobile-only; performance claims
+- **Mobile:** locked renderer (PB-D6), mobile-only (PB-D12); performance claims
   need device proof (NOT RUN until run).
 
 ## 11. Anti-patterns

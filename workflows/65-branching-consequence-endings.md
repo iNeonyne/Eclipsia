@@ -6,6 +6,8 @@
 
 **65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file owns payoff-ledger **governance** + epilogue staging for 62–66; the ledger rows' single home is canon `story/gdd-canon.md` §36.5 — siblings point there for rows and here for governance, and never keep a second row list.
 
+**Citation status (2026-12-28):** pre-trim source URLs were stripped and not retained. Named claims re-verified and cited in §22 (Short, Disco Elysium, CrossCode, Telltale). Every other `[Sourced]` label in this file is **unverifiable practitioner synthesis** — do not quote it as sourced until re-verified per 44.
+
 ## 1. Verdict in one page
 
 Eclipsia's story is already decided where it matters most, and that is a strength to design *with*, not a problem to branch around. Canon states it twice: "The main story is fixed and authored. There are no player-choice branching storylines" (§1.3) and, after the open-world pivot, "fixed authored main story with no branching endings" (§30) `[Canon]`.
@@ -346,7 +348,11 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 
 ## 15. Reference verdicts — take / adapt / reject
 
-- Sources: 0 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+- **Short, quality/salience-based narrative — ADAPT** (§4): state-selected barks/rumours/epilogue vignettes, not a storylet engine. Citation §22.
+- **Disco Elysium fail-forward checks — ADAPT** (§7): failure as authored content, without dice/skill-check dialogue. Citation §22.
+- **Telltale "will remember that" — REJECT the toast, TAKE the texture** (§12): never promise memory the state does not keep. Citation §22.
+- **CrossCode play-once design — TAKE** (§10): complete story in one playthrough; no NG+ stance input to 94. Citation §22.
+- All other pre-trim references: **unverifiable** (URLs not retained); verdicts depending on them are proposals until re-verified (44).
 
 ## 16. Choice telemetry — interpretation
 
@@ -453,6 +459,12 @@ All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows an
 - **65-Q7 — Telemetry scope:** whether choice telemetry ships at all, and under what consent/privacy terms (23/38 own; §16 assumes only that *if* collected, it is read honestly).
 ---
 
-## 22. Sources (researched 2026-12-27, own-wording synthesis)
+## 22. Sources
 
-- Sources: 25 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+Restored verifiable citations (re-checked 2026-12-28; own-wording synthesis in body):
+- Short, Emily. "Beyond Branching: Quality-Based, Salience-Based, and Waypoint Narrative Structures" (2016): https://emshort.blog/2016/04/12/beyond-branching-quality-based-and-salience-based-narrative-structures/
+- "Why I love failing in Disco Elysium", PC Gamer: https://www.pcgamer.com/why-i-love-failing-in-disco-elysium/
+- "Developer Interview: Radical Fish Games" (CrossCode play-once / feature-first), Game Pilgrim (2018): https://gamepilgrim.com/2018/10/01/developer-interview-radical-fish-games/
+- "Remembering the only choice that mattered in Telltale's Walking Dead", Polygon (2018): https://www.polygon.com/2018/9/20/17881800/walking-dead-telltale-clementine
+
+**Unverifiable remainder:** the other pre-trim sources (25 URLs, 2026-12-27) were stripped and not retained. `[Sourced]` claims not covered above are labelled unverifiable practitioner synthesis (see Citation status, §1) — re-verify before quoting (44).

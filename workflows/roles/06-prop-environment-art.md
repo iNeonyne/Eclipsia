@@ -3,7 +3,7 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-**Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (256×384, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
+**Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
 Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
 `../04-pixel-textures-3d.md` (palette/texel density),
 `../06-level-town-design.md` (Briarford layout/greybox),
@@ -279,7 +279,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 | Tree / large vegetation | 500–2,000 (cards + trunk) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
 | Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
 
-- **Texel density:** one locked value everywhere (128 px/m town lock; owner 04/BOUNDARIES;
+- **Texel density:** one locked value everywhere (locked town texel density, PB-D7; owner 04/BOUNDARIES;
   256² then covers 4 m — a house wall). Tested vs 32/128 on well/stairs at
   gameplay zoom (workflow 04). Hero props get stronger silhouette/contrast,
   **not** finer texels.
@@ -391,11 +391,11 @@ without explicit Neonyne approval.
 Role 07 is merged into this role; this section carries its unique
 content. Topic 04 owns texel/palette numbers, topic 54 paint craft,
 topic 41 import validation; this role owns RACI/handoffs and material
-production for the 3D town (128 px/m, pitch −35.264°).
+production for the 3D town (locked texel density/pitch, PB-D7).
 
 - **Owns:** palette/material ramps (3–5 hue-shifted steps per family;
   adding a colour is a recorded palette decision, not per-texture
-  improvisation); texel-density enforcement at the 128 px/m town lock
+  improvisation); texel-density enforcement at the locked town texel density (PB-D7)
   (checker + side-by-side proof); tileable materials (stone, plaster,
   timber, roof, ground), trim sheets, prop atlases, emissive masks
   (windows, lamps, crystal); UV quality sign-off with the modeller

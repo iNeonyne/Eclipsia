@@ -217,7 +217,7 @@ Order: movement + dash → one form basic combo → soft auto-aim → form switc
   dash-cancel vs. form-switch at defined cancel windows (reference: hold/
   delay branches in Alabaster Dawn hands-on reports, S). Starting template
   startup 80 ms / active 60 ms / recovery 200 ms (S example, T per form).
-- **Input buffering:** press slightly early is remembered, fires on first legal frame; **200 ms LOCKED** for Eclipsia (all actions; per-action overrides need a canon/topic change, not a local tune). Buffer ages in real time and survives hit-stop/slow-mo/pause, or attacks "randomly" vanish (S).
+- **Input buffering:** press slightly early is remembered, fires on first legal frame; **locked buffer (BOUNDARIES PB-D8)** for Eclipsia (all actions; per-action overrides need a canon/topic change, not a local tune). Buffer ages in real time and survives hit-stop/slow-mo/pause, or attacks "randomly" vanish (S).
 - **Hit-stop:** 25 §5 ms tiers (owner; light 25–40 … ultimate 140–180 rare, cumulative ≤120 ms/500 ms) — sourced frame scale is reference only.
 - **Forgiveness:** hurtbox smaller than visual body (~70–85%, S), generous
   attack hitboxes, mercy i-frames 0.5–1.5 s after a hit, visibly shown (S).

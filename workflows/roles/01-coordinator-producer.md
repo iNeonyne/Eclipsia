@@ -438,7 +438,7 @@ false readiness and is prohibited.
   shards visibly assemble into Dual Blades / Sword / Scythe (never solid
   conventional weapons, no hilt, countable-shards freeze-frame test),
   3 skills + ultimate per form, ultimate enhances form and self-damages
-  never below 1 HP, dash, soft auto-aim, input buffer 200 ms, telegraph
+  never below 1 HP, dash, soft auto-aim, input buffer (BOUNDARIES PB-D8), telegraph
   floor 0.45 s, ≤6 enemies / ≤3 telegraphs. Canon §32 wins over general
   descriptions.
 - **World**: one compact connected continent, open-world structure with

@@ -116,7 +116,7 @@ report; never bury it in geometry.
 | Chapter/area brief: story beats, entry/exit, target duration | Planner / writers | Node list of beats, not prose only |
 | Player verbs on entry vs. exit (dash? which shard forms/skills unlocked?) | Gameplay/combat (04) | Verb list + metrics block values |
 | Metrics block: run speed, accel/turn, dash distance/duration/cooldown, capsule, step height, interact radius | 04 | Measured numbers, versioned; a walkable metrics room scene |
-| Camera rig: orthographic size, pitch/yaw, visible ground footprint | Engine/camera owner | Locked rig: pitch **−35.264°**, yaw 45°, ortho ~9 m; 26.57° is screen slope, never a camera pitch |
+| Camera rig: orthographic size, pitch/yaw, visible ground footprint | Engine/camera owner | Locked rig (BOUNDARIES PB-D7; screen slope is never a camera pitch) |
 | Enemy roster + telegraph shapes/radii per archetype | 04 | AttackData radii; ≤6/≤3 caps (L) |
 | Cast/NPC list with homes, jobs, relationships | Writers | Per-NPC function + routine intent |
 | Art direction: district palettes, heraldry, danger language, asset kit list | Art lead / prop role | Visual-language table (what colour/shape means what) |

@@ -127,7 +127,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    is worse than a paced 60).
 2. **Baseline on device, release/profile build** — never editor FPS,
    never debug-build numbers presented as release numbers. Record
-   renderer actually running — **`gl_compatibility` LOCKED**; draw-call counts are renderer-specific, so a draw-call number without the
+   renderer actually running — **locked renderer (BOUNDARIES PB-D6)**; draw-call counts are renderer-specific, so a draw-call number without the
    renderer named is meaningless.
 3. **Split the frame:** CPU process/physics vs GPU render vs present/
    pacing. Resolution-scale A/B (drop to 0.5: if FPS barely moves, the
@@ -201,7 +201,7 @@ authorises an account, upload, or submission.
 - [ ] Texture residency: shipped set vs all-assets, audit vs device PSS distinguished
 - [ ] Memory/PSS, load times, seam hitches measured
 - [ ] Thermal soak (minutes, sustained), battery/heat noted
-- [ ] Touch latency / input buffer behaviour sanity (200 ms buffer intact)
+- [ ] Touch latency / input buffer behaviour sanity (PB-D8 buffer intact)
 - [ ] Budget verdicts PASS/FAIL/NOT RUN per item; breaches ticketed
 - [ ] Independent verification by TEST/QC requested/recorded
 

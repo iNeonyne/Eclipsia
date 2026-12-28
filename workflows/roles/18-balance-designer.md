@@ -108,7 +108,7 @@ CoolGames, Fun Crafters.)
   display truthfully.
 - **Canon, identity, or locked facts.** Telegraph ≥0.45 s, ≤6 enemies,
   ≤3 telegraphs, boss phases 66/33, ultimate 1 HP floor, cap 50, no
-  gear, sanctuary respawn, 200 ms buffer are **inputs**. Changing one is
+  gear, sanctuary respawn, locked buffer (PB-D8) are **inputs**. Changing one is
   a coordinator/Neonyne decision; this role prepares options with
   simulated consequences.
 - **Excluded research:** monetization, localization (accessibility IN scope — owner role 09; balance supplies numbers it needs)
@@ -292,7 +292,7 @@ BLOCKED only, with build/device/preset/band/n evidence.
   (Dual Blades/Sword/Scythe) visibly assembled from shards, 3 skills +
   ultimate per form, ultimate self-damage with 1 HP floor, dash, soft
   auto-aim, telegraph ≥0.45 s, ≤6 enemies / ≤3 telegraphs, boss phases
-  66%/33%, sanctuary respawn + free fast travel, 200 ms input buffer, no
+  66%/33%, sanctuary respawn + free fast travel, locked input buffer (PB-D8), no
   gear, level cap 50, regional bands, ordered main quest in open world,
   no hidden DDA (`34`).
 - Highest-risk coherence points to audit first: ultimate-at-1HP free

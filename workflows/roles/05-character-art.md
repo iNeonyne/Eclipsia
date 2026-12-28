@@ -6,17 +6,16 @@
 ## 1. Purpose
 
 Own production of the **detailed 2D cast**: Elyra, named cast, NPCs and
-enemies as 256×384 gameplay sprites (8 directions guaranteed, 16
+enemies as locked-cell gameplay sprites (PB-D1; directions per 121, 16
 stretch) standing in the isometric 3D town, plus 2D dialogue portraits
-and the 12 white crystal shard sprites. This role is a **2D sprite
+and the shard sprites (PB-D2). This role is a **2D sprite
 production** role. It does not model, sculpt, retopologise or rig a 3D
 character — Blender belongs to the town (role 06); a 3D Elyra/NPC/enemy
 is dead scope, however good the mesh.
 
 Success: at gameplay zoom on a phone, every character reads instantly —
 silhouette, faction, threat, identity — shares one proportion/palette
-family, grounds correctly in the 3D town (pitch −35.264°, 128 px/m
-town), and survives day/night and crowd scenes (≤6 enemies, ≤3
+family, grounds correctly in the 3D town (locked pitch/texel density, PB-D7), and survives day/night and crowd scenes (≤6 enemies, ≤3
 telegraphs).
 
 ## 2. Responsibilities
@@ -26,8 +25,8 @@ telegraphs).
   system, palette ramps, costume construction, per-direction design
   (what changes between 8/16 facings; mirroring rules and what must
   never mirror — asymmetric identity marks, shard side, corrupted arm).
-- The 256×384 canvas contract: anchor/feet point, headroom, safe
-  margins, scale vs town (128 px/m), outline/selout discipline, alpha
+- The locked canvas contract (PB-D1/121): anchor/feet point, headroom, safe
+  margins, scale vs town (PB-D7), outline/selout discipline, alpha
   discipline (clean cut, no fringe/halo pixels), palette discipline.
 - Elyra identity lock (below), cast family consistency, enemy/faction
   tell language, corruption coding on characters.
@@ -36,7 +35,7 @@ telegraphs).
   readability), produced here, triggered by gameplay (role 04).
 - 2D portraits + expression set (topic 67 owns the decision/spec; this
   role produces), text-only dialogue presentation with role 09.
-- The 12 shard sprites: separate 2D sprites, countable in every form
+- The shard sprites (PB-D2): separate 2D sprites, countable in every form
   (Dual Blades/Sword/Scythe), never a solid weapon, never a hilt.
   Assembly choreography is role 08/04; sprite design/countability here.
 - Sprite cleanup route: Unfaker allowed (Track B fake-pixel cleanup,
@@ -76,9 +75,9 @@ trim LOCKED), or a direction count below the
 ## 4. Outputs (definition of a delivery)
 
 - Production sprite set per character: all guaranteed directions,
-  named per manifest convention, 256×384 canvas, consistent anchor.
+  named per manifest convention, locked canvas (PB-D1), consistent anchor.
 - Portrait set (2D) where the character speaks; expression variants.
-- Shard sprite set (12, separate) for Elyra forms.
+- Shard sprite set (PB-D2, separate) for Elyra forms.
 - Damage-stage variants where locked for that character.
 - Palette sheet + identity sheet kept beside the sprites; manifest
   entry (name, canvas, directions, palette version, source/licence).
@@ -102,8 +101,8 @@ trim LOCKED), or a direction count below the
 4. **Cleanup/conformance** — Unfaker (Track B) / Pillow / ImageMagick
    for grid, palette, alpha; verify canvas, anchor, alpha fringe,
    off-palette colours programmatically (maker checks, scripted).
-5. **In-engine proof** — sprite in the 3D town at pitch −35.264°,
-   move 4.5 m/s context, day/night, crowd test; check grounding
+5. **In-engine proof** — sprite in the 3D town at locked pitch (PB-D7),
+   locked move-speed context (PB-D8), day/night, crowd test; check grounding
    (contact shadow read), sorting/occlusion vs props, telegraph
    legibility over the sprite (RED telegraphs never hidden by cloak/
    shards).
@@ -113,8 +112,8 @@ trim LOCKED), or a direction count below the
 
 ## 6. Checklist (per character)
 
-- [ ] 256×384 canvas, anchor/feet identical across directions/clips
-- [ ] 8 directions complete (16 only if ticketed); mirroring rules obeyed
+- [ ] Locked canvas (PB-D1), anchor/feet identical across directions/clips
+- [ ] Guaranteed directions complete (PB-D1/121; stretch only if ticketed); mirroring rules obeyed
 - [ ] Silhouette + faction/threat read at gameplay zoom and 25% shrink
 - [ ] Palette from recorded ramps; white crystal = Elyra/sanctuary only;
       purple = corruption + Elyra scarf/lining only; RED = telegraphs;
@@ -123,7 +122,7 @@ trim LOCKED), or a direction count below the
 - [ ] Alpha clean (no fringe), no off-palette/JPEG artefacts, nearest
       sampling end to end
 - [ ] Portraits match sprite identity; expressions readable at UI size
-- [ ] Shards: 12, separate, countable freeze-frame, no hilt/solid form
+- [ ] Shards: PB-D2 count, separate, countable freeze-frame, no hilt/solid form
 - [ ] Day + night in-engine captures inspected; crowd/telegraph test
 - [ ] Manifest + licence/source recorded; candidate labelled candidate
 
@@ -150,8 +149,8 @@ trim LOCKED), or a direction count below the
 | Identity | Locked traits present in every direction | Hood up, missing blue chest core, uncovered/mechanical-shell hands, missing gold glove trim |
 | Readability | Role/faction/threat read at gameplay size | Detail mush, value merge with ground |
 | Family | Same proportion/palette system as cast lineup | One-off density/style hero |
-| Canvas/alpha | 256×384, anchor stable, clean alpha | Anchor drift = foot sliding |
-| Shard law | 12 separate, countable, no hilt | Solid sword sprite |
+| Canvas/alpha | Locked cell (PB-D1), anchor stable, clean alpha | Anchor drift = foot sliding |
+| Shard law | Separate (PB-D2), countable, no hilt | Solid sword sprite |
 | Evidence | In-engine day/night capture inspected | Close-up only, no town context |
 
 Maker conformance is the gate for art (no art-QC gate); Neonyne's look
@@ -182,7 +181,7 @@ damages Elyra, floor 1 HP — visual state change is a deliverable to
 combat's spec.
 
 ### Crystal shards (LOCKED)
-12 white shards as **separate 2D sprites**, visibly assembling into
+Shards as **separate 2D sprites** (PB-D2), visibly assembling into
 Dual Blades/Sword/Scythe; never solid/conventional, no hilt;
 freeze-frame countable in every form. White crystal = Elyra/sanctuary
 only; enemies/props never reuse that read.
@@ -211,7 +210,7 @@ placeholder shipped as final; blockouts labelled blockouts.
 ## 11. Anti-patterns
 
 - Modelling/rigging a 3D character "for reference" that becomes scope.
-- Close-up hero, gameplay mush: detail that vanishes at 256×384 in town.
+- Close-up hero, gameplay mush: detail that vanishes at locked cell size (PB-D1) in town.
 - Direction sets that are one facing flipped eight ways; identity marks
   mirroring to the wrong side.
 - Uncovered/mechanical-shell hands or missing gold glove trim, hood-up,

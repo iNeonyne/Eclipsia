@@ -6,6 +6,8 @@
 
 **66 resolution:** Setup/payoff rows live in canon §36.5, governance in [65](65-branching-consequence-endings.md) §5, epilogue staging in 65 §§8/9; §6.3 sanctuary cleansing ledger is state data only, not the payoff ledger. Corvin lives (canon §14.2/§25.5/§36.1) — flags must encode alive/waystation, never dead. Canon §36.4/§36.6 state law governs where this file's earlier audit wording differs.
 
+**Citation status (2026-12-28):** pre-trim source URLs were stripped and not retained. The named Horizon claim is re-verified and cited in §20. Every other `[Sourced, §20]` label in this file is **unverifiable practitioner synthesis** — do not quote it as sourced until re-verified per 44.
+
 ## 1. Verdict in one page
 
 Eclipsia's Chapter 1 narrative *data* is unusually disciplined for its stage — trigger contract with requires/forbids/sets, early-visit variants, a voice/knowledge ledger with a forbidden-terms list, a quest state machine with either-order objectives, save-side mirrors and retirement rules.
@@ -378,6 +380,9 @@ Each decided via ticket + recorded in matrix/registry, not filled by drift. Cano
 - Random-walk adoption point (§13.7) and coverage floor per chapter.
 - Debug overlay scope vs 40/57 tooling; never in release builds.
 
-## 20. Sources (researched 2026-12-27, own-wording synthesis)
+## 20. Sources
 
-- Sources: 19 pre-trim URL(s) (2026-12-27), not retained — re-verify before quoting (44).
+Restored verifiable citation (re-checked 2026-12-28; own-wording synthesis in body):
+- Szczepański, Leszek (Guerrilla Games). "Building Non-linear Narratives in Horizon: Zero Dawn", GDC 2017 — quest graph of verb-driven steps, opening/closing graph parts, undo/time-travel problem: https://www.guerrilla-games.com/media/News/Files/GDC2017_Szczepanski_BuildingNonLinearNarrativesInHorizonZeroDawn.pdf
+
+**Unverifiable remainder:** the other pre-trim sources (19 URLs, 2026-12-27) were stripped and not retained. `[Sourced, §20]` claims not covered above are labelled unverifiable practitioner synthesis (see Citation status, §1) — re-verify before quoting (44).

@@ -4,7 +4,22 @@
 > Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/06 (102 render, 24 light); unblock = body evidence.
 
-## 0. Verdict
+## 0. Verdict — decision record (thin file, labelled per BOUNDARIES thin-file rule)
+
+This file is a **decision record + gate list**, not a production
+playbook: celestial *state* decisions are few and authored, while all
+rendering/light/lore production lives in 102/24/59 (pointers below).
+Expand it only when a chapter authors an eclipse/moon beat beyond
+Ch1's fixed sky; until then a longer file would restate its neighbours.
+
+**Decision:** authored celestial states, no simulation. **Rejected:**
+real-time moon-phase cycle (plot hostage to a timer; unreadable at iso
+pitch in normal play), random eclipse events (dilutes identity beat),
+phase-driven stats (unpriced by 48). **Consequences:** state table is
+the only artefact (§3); 102/24 cards per state; CE2/CE3 deferred until
+an eclipse beat exists. **Revisit trigger:** first authored
+eclipse/moonlit chapter beat, or 102 vista work needing a state not
+in §1 — then expand with state cards + capture evidence, same change.
 [Proposal] The sky is Eclipsia's clock and omen, authored by
 story state — never a random timer the plot must obey.
 

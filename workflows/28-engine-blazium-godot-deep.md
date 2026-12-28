@@ -607,15 +607,11 @@ frame time sustained, not 100% burst (thermals). POCO X6 Pro: Dimensity
 native res 3.31 Mpx, ~397 Mpx/s shading at 120 FPS before overdraw, the
 single biggest cost. Render scale 0.75 → 1.86 Mpx (−44%); 0.66 → ~1.44 Mpx.
 
-| Worst-case view (town/combat) | 60 FPS mode | 120 FPS mode |
-|---|---|---|
-| Draw calls/frame incl. shadow/UI/VFX | (BOUNDARIES pointer) | (BOUNDARIES pointer) |
-| Visible triangles pre-shadow/prepass | ≤ 250k (BOUNDARIES/41) | ≤ 250k, tighter only on device proof |
-| `RENDER_TOTAL_PRIMITIVES_IN_FRAME` | ≤ 750k design; >750k review, >1.2M ship-block unproven (BOUNDARIES/41) | ≤ 750k |
-| 2D cast sprites on screen | ≤ 12 | ≤ 8 |
-| Shadow-casting dynamic lights | 1 dir + ≤2 local | 1 dir only |
-| 3D render scale | 52 §9.1 presets (Medium 0.67, design range 0.67–0.85) | 0.67–0.8 experimental |
-| Resident texture VRAM (streamed set) | ≤ 350 MB | same |
+Scene/perf budget numbers (draw calls PB-D15, tris, primitives,
+lights, render scale, VRAM) live in **BOUNDARIES.md "Single-source
+provisional numbers"** — pointer only, no second table here; presets
+52 §9.1, device-proof method 08. 120 FPS mode tightens only on device
+proof, never by a second authored column.
 
 Cast has no triangle budget (256×384 sprites; atlas budget in 41).
 3D per-asset triangles: 41 §5.1 is the only per-asset table

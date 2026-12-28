@@ -3,7 +3,7 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-**Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
+**Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast PB-D1, isometric 3D town, renderer PB-D6).
 **Identity anchors given in the brief:** ink / gold UI, text dialogue
 (no voice acting).
 **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
@@ -72,7 +72,7 @@ how numbers are shown).
 
 - **With Combat:** skill/ultimate/dash affordances, cooldown language,
   telegraph-vs-HUD layering, damage-number and hit-feedback policy,
-  input buffer feel (200 ms, L) as *perceived* responsiveness.
+  input buffer feel (PB-D8, L) as *perceived* responsiveness.
 - **With Audio:** every UI sound trigger list (confirm/cancel/error/
   open/close/quest-complete…), haptics policy, ducking during dialogue.
 - **With Writers:** dialogue line-length budget, choice wording length,
@@ -252,7 +252,7 @@ its states, strings, sounds, and accessibility pass are in.
 Numeric UI standards (touch sizes, text floors, contrast, token
 values) are owned by `../16-ui-ux.md` — this section is the role
 summary only; on any conflict 16 wins and this copy is the defect.
-Dark tokens are the purple-black **#14101C** family (PB-D4, chosen
+Dark tokens are the purple-black family (PB-D4 token, chosen
 token; blue/navy allowed elsewhere).
 
 ### 6.1 Touch & thumbs (S)
@@ -572,7 +572,7 @@ identical under either; the deltas if/when 3D iso is confirmed:
 - ≤6 enemies / ≤3 telegraphs / 0.45 s telegraph floor (L) bounds HUD
   load: boss bar + objective + HP is the worst case; design for that,
   not for empty-field screenshots.
-- Input buffer 200 ms (L): button press feedback must be instant even
+- Input buffer (PB-D8, L): button press feedback must be instant even
   when the action queues — perceived responsiveness is UI's half of
   game feel.
 

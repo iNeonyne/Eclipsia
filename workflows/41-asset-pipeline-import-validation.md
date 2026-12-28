@@ -207,17 +207,13 @@ Sourced calibration: mobile guides put small props at 100–300 tris (mid-range)
 §14.6]`. Iso camera + pixel textures argue for the low end; exceeding a row needs a written reason
 in the brief, not silent drift.
 
-### 5.2 Scene budgets (worst-case view: Briarford plaza combat)
+### 5.2 Scene budgets (worst-case view: Briarford plaza combat) — pointer only
 
-| Metric | Design target `[Proposal]` | Hard review | Source of tension |
-|---|---:|---:|---|
-| Draw calls incl. shadow/UI/VFX | **BOUNDARIES PB-D15 (pointer only)** | **BOUNDARIES.md (single source)** | Numbers live in BOUNDARIES PB-D15 only; never restate them here |
-| Visible tris pre-shadow | ≤250k | >500k | `28` ≤500k/300k by mode; sourced scene 100–250k |
-| Rendered primitives/frame | **≤750k** (60) | **>750k review; >1.2M ship-block unproven** | 250k visible × ≤3 shadow/prepass redraw; BOUNDARIES table |
-| Sprite actors on screen | counted in §17.8 cast allocation | — | BOUNDARIES budget |
-| Shadow-casting dynamic lights | 1 dir + ≤2 local (60); 1 dir (120) | — | Lamps mostly emissive/fake `[local 08]` |
-| Resident texture VRAM (streamed set) | ≤350 MB | — | `28`; pixel textures should land far below |
-| 3D render scale | **0.67 Medium preset @60** (design range 0.67–0.85; Low 0.50 / High 0.85 presets) | — | 52 §9.1 owns presets; UI native res |
+Scene/perf numbers live in **BOUNDARIES.md "Single-source provisional
+numbers"** (the only scene budget to quote; draw calls PB-D15) — no
+second table here. This file owns per-asset budgets (§5.1) and cast
+draw allocation (§17.8); render-scale presets are 52 §9.1. Quote the
+BOUNDARIES row, never a copy.
 
 - Count UI draw calls (busy HUD can eat 30–60) `[local 28]`. Automatic instancing of identical
   `MeshInstance3D` is Forward+-only — under locked **gl_compatibility** do not assume batching; use
@@ -234,7 +230,7 @@ highlights** (1–2 segment bevels, hero edges only), **5 interior detail** (tex
 only if it changes silhouette/light at gameplay size).
 
 Screen-size test `[Proposal]`: at ortho ~9 m on a 1080 px-high render, 1 m ≈ 120 px vertical (1080÷9; ≈80 px at Medium render scale 0.67), Elyra's 1.7 m capsule ≈ 204 px native (≈137 px at 0.67). Tri screen area < ~4 px² or feature < ~2 px = texture territory; sub-pixel tris also
-waste fragment lanes (2×2 quad shading), so dense AI/external meshes hurt twice `[Sourced §14.15]`.
+waste fragment lanes (2×2 quad shading), so dense AI/external meshes hurt twice `[Sourced §14.9]`.
 Judge at gameplay camera, never beauty zoom. Calibration (candidate): our well 596 tris reads
 correctly; a free 19.7k-tri well is ~33× that for close-up detail the iso camera cannot show —
 external detail is salvage/reference, not a swap reason.
@@ -260,7 +256,7 @@ where separable parts needed, triangulated soup with no joint loops on a deformi
 density clumps beside bare patches, slivers/zero-area tris, non-manifold edges, interior/hidden
 geometry, >3× class budget with close-up-only detail.
 
-Route `[Sourced §14.15]`: **static prop, healthy, too dense** → Decimate Collapse in steps
+Route `[Sourced §14.9]`: **static prop, healthy, too dense** → Decimate Collapse in steps
 (0.5→0.2→0.1), Delimit UV, protect silhouette tips, check each step (Planar for coplanar
 hard-surface). **Deforming character/face/joints** → retopology (manual or quad remesh + hand-fix
 joints); decimation creates no deformation loops; bake detail to texture. **Fused sculpt/scan** →
@@ -269,7 +265,7 @@ before any reduction; re-check non-manifold/slivers after.
 
 ### 5.6 Wireframe review pass (one sitting, six signs)
 
-Every hero/external asset; static props signs 1/4/6, deforming characters all six `[Sourced §14.15,
+Every hero/external asset; static props signs 1/4/6, deforming characters all six `[Sourced §14.9,
 adapted]`: **1 flow follows form** (edges along folds/limbs/ridges); **2 loops ring the bends**
 (joints, mouth/eyes, cloak/skirt, `02` minimums); **3 poles off bend/silhouette** (flat/hidden
 only); **4 density even for the role** (no clumps beside bare patches); **5 seams agree with
@@ -285,7 +281,7 @@ external prop (silhouette, counts, time).
 ### 5.7 Polygon distribution — where density lives `[Proposal]`
 
 Density follows **screen area × curvature × deformation × focal importance × time visible ÷ copies
-on screen** `[Sourced §14.16]`; uniform subdivision (blanket Subsurf) is the classic failure — add
+on screen** `[Sourced §14.10]`; uniform subdivision (blanket Subsurf) is the classic failure — add
 targeted loops/clumps/folds. Gradients: adjacent zones step edge length ≤~2× per ring, transition
 rings, poles flat/hidden (§5.6); a clump beside a bare patch is a defect even inside budget.
 
@@ -654,10 +650,10 @@ Own wording; sourced claims cite subsection, proposals labelled/not attributed. 
 - **14.4 gltfpack / glTF Transform behaviour and limits:** https://meshoptimizer.org/gltf/ · https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md Local: `~/workspace/tools/bin/gltfpack -h` (v1.3, `-noq`), `~/workspace/tools/bin/gltf-transform --help` (v4.5.1), workflow `22` well-v2 measurements.
 - **14.5 Validation / CI gates (Khronos validator, budgets, fixtures):** https://raw.githubusercontent.com/emackey/glTF-Validator/main/README.md · https://docs.mint.gg/guides/automated-3d-asset-qa-pipelines-gltf-transform-cli-budgets-and-ci-guide · https://www.3d-geospatial.com/digital-twin-troubleshooting-and-reliability/data-validation-and-qa-gates/validating-gltf-assets-with-the-khronos-validator/
 - **14.6 Mobile budgets, LOD, atlases (calibration, not targets):** https://gen3dly.com/blogs/mobile-game-asset-optimization · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ · https://wandy3d.ai/blog/optimize-3d-models-for-mobile-games · https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://appliedmanifold.com/mesh/lod-godot/
-- **14.15 Tris/wireframe/triage (2026-12-28 expansion):** (bitsoulhosting/bevelfish topology+tri calibration; Mint LOD/draw-call; meshy.cn six-sign wireframe, vendor pitch ignored; 3dgene.ai/voyager.so/creatuneagency decimate-vs-retopo; Godot internal rendering + appliedmanifold polycount — calibration only, §5.1 governs.)
-- **14.16 Polygon distribution (2026-12-28 expansion):** https://truetech.dev/games-development/services/3d-modeling · https://raw.githubusercontent.com/scenario-labs/skills/HEAD/skills/dcc/blender/scenario-blender-retopology/SKILL.md · https://academy.aukimi.com/courses/2-rebuild-clean-topology-with-retopo · https://www.lowpoly3d.com/en/blog/low-poly-polygon-budgets-mobile-webgl-console · https://www.messypoly.com/learn/polygon-budgets-mobile-games · https://github.com/ryanjbrant/xrai/blob/HEAD/KnowledgeBase/_UNITY_3D_ART_OPTIMIZATION_MOBILE.md · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ (§5.7 percentages are Eclipsia proposals from these + iso maths, not quoted standards.)
 - **14.7 Texture import: ETC2/ASTC, mipmaps, Detect 3D:** https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt · https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
 - **14.8 Naming / modular kit / manifest practice (adapted, own wording):** https://santantonio.sytes.net/davide/blender-stack/src/commit/3708cc1da42bec211e411077bb19f8eeb0ad431a/.claude/skills/blender-image-to-3d/references/delivery-and-acceptance.md · https://bitsoulhosting.com/marketplace/blog/modular-prop-kit-design-blender-game-environment-assets
+- **14.9 Tris/wireframe/triage (2026-12-28 expansion):** (bitsoulhosting/bevelfish topology+tri calibration; Mint LOD/draw-call; meshy.cn six-sign wireframe, vendor pitch ignored; 3dgene.ai/voyager.so/creatuneagency decimate-vs-retopo; Godot internal rendering + appliedmanifold polycount — calibration only, §5.1 governs.)
+- **14.10 Polygon distribution (2026-12-28 expansion):** https://truetech.dev/games-development/services/3d-modeling · https://raw.githubusercontent.com/scenario-labs/skills/HEAD/skills/dcc/blender/scenario-blender-retopology/SKILL.md · https://academy.aukimi.com/courses/2-rebuild-clean-topology-with-retopo · https://www.lowpoly3d.com/en/blog/low-poly-polygon-budgets-mobile-webgl-console · https://www.messypoly.com/learn/polygon-budgets-mobile-games · https://github.com/ryanjbrant/xrai/blob/HEAD/KnowledgeBase/_UNITY_3D_ART_OPTIMIZATION_MOBILE.md · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ (§5.7 percentages are Eclipsia proposals from these + iso maths, not quoted standards.)
 
 ## 15. Open decisions / verifications (do not assume)
 
@@ -1025,14 +1021,11 @@ mips** (BOUNDARIES texture row; `asset_validator.py` cast rule via 57). Producti
 + residency pack-splitting + mirror/trim where 121 allows. ASTC only large tiling town/environment.
 Monolith atlas per character FAILs review; quoting ASTC cast memory math FAILs.
 
-### 17.2 Frame economy — 121 owns the numbers (pointer)
+### 17.2 Frame economy — 121 owns the numbers (pointer only)
 
-Frame/state counts are **121 §3/§8 only** — no second economy table here. Aligned summary (121
-governs): Elyra idle 4, walk 6, run 6, attack-light 5, attack-heavy 6, cast/form-swap 6, hurt 2,
-death/down 4 (s only + fade), interact 3 (s/se/sw), plus DMG1–DMG3 overlay parts (71; DMG4 pulse-only) — 293 body frames + 71 overlays = 364 production drawings at 8-dir; named NPC ~120; background NPC ~48; standard enemy ~168; small enemy (192×288)
-~112; elite = standard +24; boss (384×512, huge 512×640) 368 base + 224 overlay (121 §8); shard set 12 at 64×96. 8 guaranteed,
-16 stretch **uniform per character** (121 §2); locomotion-only-16 forbidden. Mirroring only per 121
-§2 asymmetry log. Exceeding a 121 row needs written reason + residency re-sum (§17.3) same ticket.
+Frame/state counts, direction uniformity and mirroring rules are
+**121 §2/§3/§8 only** — no restated economy here. Exceeding a 121 row
+needs a written reason + residency re-sum (§17.3) in the same ticket.
 
 ### 17.3 Worked memory math — lossless cast, no mips `[arithmetic]`
 

@@ -265,7 +265,7 @@ Design rules that apply to every spec:
    time-to-kill, deaths per encounter, form usage split) — not vibes.
 2. Difficulty lives in readability, thumb reach, visual noise and
    cognitive load on mobile, not only enemy HP. Relax precision demands,
-   bias hitboxes toward the player, keep input buffer (200 ms locked).
+   bias hitboxes toward the player, keep input buffer (BOUNDARIES PB-D8).
 3. Polish is budgeted, not discovered: juice/feedback/bug-fixing takes a
    disproportionate share. A feature not worth polishing is cut — a
    half-polished feature is worse than none.
@@ -417,7 +417,7 @@ Owner:             Dependencies in/out:
   3 skills + ultimate per form, skills carry their element, form change
   is part of skill execution/combination; ultimate enhances form and
   self-damages Elyra, never below 1 HP; dash; soft auto-aim; input
-  buffer 200 ms; telegraph floor 0.45 s; ≤6 enemies, ≤3 simultaneous
+  buffer (PB-D8); telegraph floor 0.45 s; ≤6 enemies, ≤3 simultaneous
   telegraphs; unlocks Ch1 Dawnbrand, Ch2 Cinder Halo, Ch4 Umbral Lance,
   Ch8 Eclipse Requiem. No conventional gear — levels + crystal
   progression. Death returns to last sanctuary (gameplay only, not lore).
