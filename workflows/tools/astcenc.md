@@ -108,7 +108,7 @@ understate achievable quality and must not lock a class decision.
   the cutout boundary; check fringe at gameplay zoom, not just
   global error. Foliage/banner cards are the usual casualty.
 - Palette shift is the pixel-art failure: mean error can look tiny
-  while reserved colours (white banner, crystal white, corruption
+  while reserved colours (#14101C heraldry field, crystal white, corruption
   purple) move. Diff must report worst-case + reserved-colour check.
 - Mips: astcenc QA on base level only; mip levels blend 2^k blocks
   and bleed atlas neighbours. Padding/dilation (playbook 41 §4.3)

@@ -288,7 +288,7 @@ in wind-up, what poise threshold, what the player sees when it happens.
   within 100 ms — click/icon shake, rate-limited against mashing (S).
 - Accessibility options: RED telegraph high-contrast edge/pattern choices (hue stays locked red, PB-D5),
   shake reduction, buffer/dash leniency sliders where feasible (S principle:
-  no cue by colour alone; player-configurable colours, S).
+  no cue by colour alone; shape/pattern/edge/contrast options, hue locked RED PB-D5, S).
 
 ### Step 8 — Playtest, log, tune
 

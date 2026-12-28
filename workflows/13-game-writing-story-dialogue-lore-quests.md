@@ -947,8 +947,8 @@ IDs, missing targets, unknown speaker, empty text — add):
    without choice/flag change.
 4. **Flag registry cross-check:** every flag defined once (writer/
    reader/default); set-never-read and read-never-set both reported.
-5. **Budgets:** line ≤90 chars hard fail, choice 3–8 words, bark ≤9
-   words, objective ≤9, journal ≤25, codex 40–150 words; per-speaker
+5. **Budgets:** line ≤90 chars hard fail, choice 3–8 words, bark <8
+   words (§3.3 owner value; 47 cites the same), objective ≤9, journal ≤25, codex 40–150 words; per-speaker
    avg words/line vs voice sheet — drift = voice-collapse signal.
 6. **Name-register lint** (§5.7) + placeholder tokens all defined.
 7. **Headless dialogue walk:** every sequence × every choice branch,
@@ -1011,9 +1011,7 @@ journal opens >3/stage = objective line failing; p90 dwell >3× median =
 guidance failure. Quantitative says what, think-aloud says why.
 
 ## 9. QC checklist (maker never self-QCs substantial writing)
-> Gate status 2026-12-28: NOT RUN until run; owner: 13 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
-
-> Gate owner: 13 (writing, dialogue, quests, lore registers). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
+> Gate status 2026-12-28: NOT RUN until run (not a pass); owner: 13 (writing, dialogue, quests, lore registers); unblock: run the named proof below and record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — Neonyne look verdict decides art.
 - [ ] Beat sheet approved before dialogue; turn written first
 - [ ] Four quest questions answered; primary function named
 - [ ] Voice sheets exist; name-cover test passes

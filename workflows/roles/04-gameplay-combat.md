@@ -4,18 +4,22 @@
 > Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
-Blazium/Godot (GDScript), Blender-authored assets, mobile-only Android, built by an
-agent team.
+**Project frame (brief):** Eclipsia — HD-2D dark-fantasy action RPG:
+detailed 2D sprite cast (256×384, PB-D1; never a 3D cast) in a 3D
+isometric town (Blender-authored town/props), Blazium/Godot (GDScript),
+mobile-only Android, built by an agent team.
 **Topic workflows:** `../07-combat-design.md` (combat craft detail),
 `../06-level-town-design.md` (arenas), `../01-godot-3d-isometric.md`,
 `../08-mobile-performance-godot.md`, `03-level-town-design.md` (sister role).
 **Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
 point to tune, **(T)** to-tune placeholder. Locked: telegraph floor
 **0.45 s**, **≤6 enemies alive / ≤3 simultaneous telegraphs**, boss phases
-**66% / 33% HP**, shard forms **Dual Blades / Sword / Scythe**, each
-**3 skills + 1 ultimate**, dash + soft auto-aim (L, studio contract /
-workflow 07). Canon §32 shard law wins over generalities: weapons are
+**66% / 33% HP**, shard forms **Dual Blades / Sword / Scythe** at full
+kit, each **3 skills + 1 ultimate** at full kit — **Ch1 player kit =
+Dual Blades + Dawnbrand (S1) only** (no form switch, Sword Ch2, Scythe
+Ch4, ultimate Ch8; 49/70), dash + soft auto-aim (L, studio contract /
+workflow 07). Full-kit rows below are production staging, never Ch1
+availability. Canon §32 shard law wins over generalities: weapons are
 Elyra's flying white shards visibly assembling — never solid/conventional,
 no hilt, freeze-frame countable-shards test (L).
 **Maker ≠ QC.** The agent who implements combat never passes its own gate.
@@ -74,8 +78,8 @@ Eclipsia, success is four contracts:
 |---|---|
 | Player controller | Movement, turning, collision behaviour (slide, no corner snag), step/ramp handling, camera-follow interface |
 | Dash | Distance/duration/i-frames/cooldown-or-charges/cancel rules — all in config |
-| Input layer | Abstract actions over touch (mobile-only); buffering; rebindable; touch layout behaviour |
-| Shard forms | Dual Blades / Sword / Scythe combo chains, branch inputs, form switch, 3 skills + ultimate per form (L structure) |
+| Input layer | Abstract actions over touch (mobile-only Android; no keyboard/gamepad rebinding surface, PB-D12); buffering; touch layout behaviour |
+| Shard forms | Dual Blades / Sword / Scythe combo chains, branch inputs, form switch, 3 skills + ultimate per form (L full-kit structure; Ch1 = Dual + Dawnbrand S1 only, 49/70) |
 | Soft auto-aim | Deterministic target selection, steering limits, stickiness, release rules |
 | Enemy AI | State machines (idle/patrol/chase/windup/active/recovery/stagger/dead), perception, navigation use, archetype behaviours |
 | Telegraph system | Marker scenes/shaders, pose/audio cue hooks, exact-shape guarantee, accessibility options |
@@ -136,7 +140,7 @@ arena; never hardcode an assumption into shipped data without flagging it.
 |---|---|---|---|
 | O1 | **Data model + resources** | AttackData, EnemyData, FormData, EncounterData, BossData as Godot Resources with `@export` fields + validation (e.g. windup < 0.45 s rejected, L) | Designer tunes a fight with zero code edits |
 | O2 | **Metrics block** (versioned) | Run speed, dash distance/duration/cooldown, capsule, reach per form, skill/telegraph radii, step height | Role 03 can size geometry from it; version named in level docs |
-| O3 | **Player kit** | Controller, dash, input buffer, soft auto-aim, 3 forms × (combo + 3 skills + ultimate), form switch | Full loop playable in metrics arena + one real area |
+| O3 | **Player kit** | Controller, dash, input buffer, soft auto-aim; Ch1: Dual Blades + Dawnbrand S1 (full-kit staging: 3 forms × (combo + 3 skills + ultimate) + form switch, unlocked by chapter 49/70) | Ch1 loop playable in metrics arena + one real area; full-kit legs DEFERRED to their unlock chapters |
 | O4 | **Enemy kit** | One enemy per archetype question first, then variants; FSM + navigation + telegraphs | Each attack teachable alone; silhouette/sound distinct |
 | O5 | **Encounter director** | Token pool, alive cap, ingress queue, pressure-curve data, anti-starvation priority | Caps (L) hold under stress test, incl. summons |
 | O6 | **Boss framework** | Phase FSM (66/33, L), attack pools, transition beats, debug phase-start | Each phase playable alone; transitions recognisable unprompted |
@@ -209,8 +213,10 @@ an unfair enemy. Recovery 0.5–1 s after an attack so a good dodge earns a
 punish hit (S).
 
 ### Step 3 — Elyra's kit, form by form
-Order: movement + dash → one form basic combo → soft auto-aim → form switch
-→ skills → ultimate.
+Order: movement + dash → Dual Blades basic combo → soft auto-aim →
+Dawnbrand S1 (the whole Ch1 kit) → form switch / further skills /
+ultimate only as their chapters unlock them (Sword Ch2, Scythe Ch4,
+ultimate Ch8; staging a system never grants it early, 49/70).
 - **Dash:** answers ≤~100 ms input→response, no startup delay (S); i-frame
   window, charges/cooldown, cancel rules (which animations, from which
   frame), direction rule (stick vs. facing), wall-slide — all config (T).
@@ -230,7 +236,7 @@ Order: movement + dash → one form basic combo → soft auto-aim → form switc
   UI before activation (canon check, T until confirmed).
 - **Shard law in code:** form switch visibly assembles shards; freeze-frame
   countable-shards test passes; no solid weapon mesh, no hilt (L). Assembly
-  must read at iso distance and never use the danger colour.
+  must read at iso distance and never use RED (danger/telegraph colour, PB-D5).
 
 ### Step 4 — Soft auto-aim
 Assist orientation, not decisions (S). Target selection is a pure,
@@ -279,8 +285,10 @@ maximised — everything loud = nothing readable (S). Refusal feedback:
 impossible action (cooldown/no resource) answers quietly ≤100 ms, rate-limited
 against mashing (S). Telegraphs through ≥2 channels, never colour or sound
 alone (Xbox Accessibility Guideline 103, S); shape carries meaning in
-greyscale; player-configurable telegraph colours / high-contrast markers /
-shake reduction where feasible (S). Test worst case: night, corruption tint,
+greyscale; high-contrast RED markers /
+shake reduction where feasible (S). Telegraph hue stays locked RED
+(PB-D5, 07): accessibility varies shape/pattern/edge/motion/contrast,
+never hue away from red — no player-configurable telegraph colours. Test worst case: night, corruption tint,
 orchard shade, bright room, muted phone.
 
 ### Step 8 — Playtest, log, tune
@@ -321,8 +329,8 @@ PASS/FAIL/BLOCKED/NOT RUN honestly; touch/device verdict NOT RUN until run.
 - [ ] Dash i-frames/distance/cooldown/cancels in config; wall-slide, no snag
 - [ ] Hurtbox < visual; mercy i-frames shown (S)
 - [ ] Soft-aim: cone excludes behind, stickiness, capped steering, stop distance (S)
-- [ ] Each form: combo branches discoverable + in move list; 3 skills answer
-      different questions; ultimate feedback reserved-tier (S)
+- [ ] Each unlocked form: combo branches discoverable + in move list; skills answer
+      different questions; ultimate feedback reserved-tier (S) (Ch1 leg = Dual + Dawnbrand only; full-kit leg DEFERRED to unlock chapters)
 - [ ] Shard assembly readable, countable freeze-frame, no hilt/solid weapon (L)
 
 **Encounter / boss**
@@ -380,7 +388,7 @@ logs, frame-count captures, debug-command reproduction — not "felt good".
 | B2 | Token fairness | No same-frame unavoidable double-hit; no starvation/monopoly in log | Overlap hits in hit log |
 | B3 | Input integrity | Buffered inputs fire through hit-stop; dash ≤~100 ms response (S) | Eaten inputs reproduced |
 | B4 | Auto-aim | Never targets behind/off-screen; no flicker; steering capped (S) | Snap-to-wrong-target reproduced |
-| B5 | Form viability | Each form ≥15% usage share in mixed encounters (T) or rebalance ticket filed | A form is a trap choice |
+| B5 | Form viability | Each *unlocked* form ≥15% usage share in mixed encounters (T) or rebalance ticket filed (Ch1 leg: Dual/Dawnbrand usage only — single-form chapter, ≥15%-per-form leg DEFERRED until ≥2 forms are unlocked) | An unlocked form is a trap choice |
 | B6 | Boss structure | 66/33 transitions (L) recognised unprompted; one new mechanic each; phases escapable solo | Phase = stat bump; unreadable transition |
 | B7 | Hit-log fairness | 0 player hits with warning-visible <0.45 s (L) in playtest log | Any sub-floor hit |
 | B8 | Mobile | Touch layout usable one full encounter; multitouch clean; device perf in budget | Editor/keyboard-only proof |
@@ -443,20 +451,20 @@ reference games (Alabaster Dawn: combo trees, quickly switched weapons, S):
 switch inside a cancel window keeps combo flow (T), outside it is a neutral
 reset. Shards visibly assemble, countable in freeze-frame, no hilt, never
 solid/conventional weapons (L, canon §32). Elyra's own effects use the
-crystal/white-gold family, never the danger colour; enemy damage uses the
-reserved danger colour + filled ground shape + class sound + rear/coil pose
+crystal/white-gold family, never RED; enemy damage uses reserved
+RED (PB-D5) + filled ground shape + class sound + rear/coil pose
 (≥2 channels, S).
 
 ### Telegraph language (fix up front, never break)
 | Meaning | Colour | Shape | Sound | Pose |
 |---|---|---|---|---|
-| Incoming damage | Danger colour, reserved | Filled ground shape = exact hit area, filling to impact | Charge/rise per enemy class | Rears/coils toward target |
+| Incoming damage | RED, reserved (PB-D5) | Filled ground shape = exact hit area, filling to impact | Charge/rise per enemy class | Rears/coils toward target |
 | Active now | Brighter flash + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
-| Safe/recovery | Desaturated, no danger colour | Marker gone | Falling cue / silence | Off-balance slump |
+| Safe/recovery | Desaturated, no RED | Marker gone | Falling cue / silence | Off-balance slump |
 | Elyra's skills | Crystal/white-gold | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
 
 ### Briarford combat staging (with role 03)
-- **Plaza:** no combat normally; scripted variant only, exit lanes clear.
+- **Plaza:** no combat (07/17 safe node; corruption never in plaza) — scripted threats stage outside it; a plaza-combat capture is a perf benchmark fiction only, never gameplay.
 - **Ford (first combat):** teach alone — one archetype, wind-up ≥0.45 s (L),
   start ~0.8 s (T), safe pocket on town bank → two of same → +ranged far
   bank → mixed pair at east-edge approach (introduce → develop → twist →
@@ -465,7 +473,7 @@ reserved danger colour + filled ground shape + class sound + rear/coil pose
   from hidden positions; canopy occlusion test with markers live.
 - **East edge:** corruption archetypes debut one question at a time along the
   gradient; exploder/support first appear here, alone first (S).
-- **Shrine terrace:** boss/mini-boss candidate; markers verified on terrace
+- **Shrine terrace:** boss/mini-boss candidate (shrine ≠ sanctuary; sole Ch1 sanctuary is the battlefield wake, 95 — no sanctuary services staged here); markers verified on terrace
   stone in shrine light; phases 66/33 (L), segmented bar, arena layers
   visible one at a time, caps hold with any summons.
 
@@ -474,8 +482,8 @@ reserved danger colour + filled ground shape + class sound + rear/coil pose
 - [ ] First-ford fight: naive tester wins without healing, can describe the
       tell afterwards
 - [ ] Dash-through and dash-away both viable vs. the basic attack
-- [ ] Each form ≥15% usage share in mixed encounters (else rebalance
-      questions, not only damage)
+- [ ] Each unlocked form ≥15% usage share in mixed encounters (else rebalance
+      questions, not only damage; Ch1 = Dual/Dawnbrand only, per-form leg DEFERRED)
 - [ ] Boss transitions recognised unprompted; token wait times show no
       starvation; time-to-kill per archetype within brief band
 

@@ -128,7 +128,7 @@ Canon/13 rule, restated as scene law: **joke before danger, silence after grief;
 
 ### 10.1 Numbers (proposals inside 13's budgets)
 
-13 owns: line ≤90 chars, choice 3–8 words, bark ≤9 words, chapter word budgets, input every 6–8 boxes. 64 proposes scene-internal economy to validate on device `[Proposal, not standards]`:
+13 owns: line ≤90 chars, choice 3–8 words, bark <8 words, chapter word budgets, input every 6–8 boxes. 64 proposes scene-internal economy to validate on device `[Proposal, not standards]`:
 
 | Knob | Proposal | Why / test |
 |---|---|---|
@@ -145,7 +145,7 @@ Canon/13 rule, restated as scene law: **joke before danger, silence after grief;
 | New terms | ≤2 (§9) | Each tied to visible thing |
 | Ellipsis/silence boxes | ≤1 each type (§7) | Silence authored, not sprinkled |
 | Reading time | record on beat sheet (13) | Box count passing at 4 min = fail |
-| Bark vs scene | bark <8–9 words, no turn | If it turns, it is a scene; if not, bark/hub |
+| Bark vs scene | bark <8 words, no turn | If it turns, it is a scene; if not, bark/hub |
 
 Reading-speed sanity `[Sourced, low certainty]`: comfortable reading ≈15–20 chars/s, slower while watching a scene; typewriter defaults in the wild ≈30–60 chars/s with tap-complete.
 

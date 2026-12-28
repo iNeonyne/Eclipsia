@@ -10,7 +10,7 @@ director Neonyne (does not code, directs from mobile) + coordinator +
 leads + maker/QC subagents, Blazium/GDScript, Android mobile-only (no desktop),
 Chapter 1 first.
 
-**Authority:** workflow reference, not canon. Precedence: `../../studio/OPERATING-CONTRACT.md` §1. the 2026-12-28 HD-2D lock (header) is the current direction every brief states explicitly.
+**Authority:** workflow reference, not canon. Precedence: `../../studio/OPERATING-CONTRACT.md` §1. The 2026-12-28 HD-2D lock (header) is the current direction every brief states explicitly.
 
 **Evidence labels:** `[S#]` = external source in §18. Numbers from
 vendor posts and preprints are labelled as such. Budgets/thresholds
@@ -128,7 +128,9 @@ QC agent per lead pack, all spawned the same turn makers land.
 ## 3. The ticket lifecycle (workflow + gates)
 
 Core loop per studio contract: Inspect → Research → Design → Prototype
-→ Implement → Test → Capture → Review → Improve. As gates:
+→ Implement → Test → Capture → Review → Improve. As gates (cite
+qualified outside this file — `role 16 G0`–`role 16 G9`; bare G-numbers
+collide across topics, BOUNDARIES tie-break rule 8):
 
 | Gate | Entry | Exit (all must be true) | Owner |
 |---|---|---|---|
@@ -323,9 +325,10 @@ identity/look verdict govern. The checks below are the maker's.)
   corner, icon) at final quality, in engine, real camera/zoom, judged
   before 50 variants exist. Concepts must be genuinely different options,
   not one idea recoloured.
-- **Style bible as numbers:** pixel density/sprite scale or texel
-  density, palette, outline treatment, light direction (neutral midday
-  upper-left per current 2D rules), material families, proportion
+- **Style bible as numbers:** sprite scale (256×384 cast, PB-D1) and
+  town texel density (128 px/m, PB-D7/04 — cast authored finer, 04 EF1
+  ratio; never one density for both), palette, outline treatment,
+  light direction (neutral midday upper-left reference), material families, proportion
   references. "Match the style" is not a spec; a reference sheet + values
   is.
 - **One asset = one file, stable ID, manifest row:** id, path, variant,
@@ -342,10 +345,9 @@ identity/look verdict govern. The checks below are the maker's.)
   and style-family check. An asset that only looks good alone on white
   is not done. No baked light/shadow/base where runtime lighting owns it.
 - **Provenance + disclosure readiness:** record tool/model/source and
-  licence per shipped asset. Platform rules evolve (e.g. Steam requires
-  disclosure of shipped pre-generated AI content, dev-tool code help
-  treated differently in its 2026 wording) — verify current policy per
-  store before launch; this file is not legal advice [S12]. Keeping the
+  licence per shipped asset. Platform rules evolve — verify current
+  Google Play policy before launch (Android-only, PB-D12; no Steam/
+  desktop store surface); this file is not legal advice [S12]. Keeping the
   manifest now is what makes any future disclosure/attestation possible.
 - **Batch discipline:** same descriptor template, same references, same
   checks for every maker in a batch; integrator compares the batch
@@ -484,11 +486,14 @@ gate evidence, labelled estimate with basis — never a guess as fact.
 
 ## 13. Worked example (one Chapter 1 ticket, end to end)
 
-**Goal:** Briarford market fight readable on phone: Elyra + shard form vs
-3 enemies, telegraphs clear at gameplay zoom.
+**Goal:** Briarford east-edge fight readable on phone (plaza/market
+core is a no-combat safe node, 07/17): Elyra (Ch1 kit Dual Blades +
+Dawnbrand S1 only, 49/70) vs 3 enemies, attack-token pool 1 in Ch1
+(07/17), RED telegraphs clear at gameplay zoom.
 
 1. **G0/G1:** Coordinator tickets under Combat lead. Acceptance: ≤6
-   enemies/≤3 telegraphs (canon), telegraph ≥0.45 s, dash i-frames per
+   enemies, token pool 1 in Ch1 (≤3 telegraphs is the separate late-game
+   ceiling, never the Ch1 pool), RED telegraph ≥0.45 s, dash i-frames per
    spec, shards visibly assemble (freeze-frame countable), capture at
    phone aspect. Out of scope: new enemy type, balance pass, UI redo.
    Files owned: encounter scene + combat tuning resource. Budget M.
@@ -591,8 +596,9 @@ in parallel after freeze. Writers never parallel on the encounter.
 
 ## 17. Open questions for coordinator/Neonyne (not decided here)
 
-- [O] Reconcile art direction conflict (master 2D vs workflows README
-  3D) in canon/master so briefs stop carrying the workaround.
+- [x] Art direction conflict (master 2D vs workflows README 3D) —
+  RESOLVED 2026-12-28 by the HD-2D lock (PB-D1: 2D cast, 3D town);
+  briefs state the lock, no workaround carried.
 - [O] Token/time budget ceiling per cycle Neonyne is comfortable with —
   sets L-tier size and swarm justification.
 - [O] Which playtest layer first: scripted replay traces vs GUI-agent

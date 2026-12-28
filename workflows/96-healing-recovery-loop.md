@@ -11,12 +11,13 @@ inside a RED telegraph (07).
 
 ## 1. Rules
 - Closed source list (exactly 2): sanctuary rest (95, full heal) and
-  limited draughts [Proposal flask charge cap 3; 71 item, 48 numbers;
+  limited draughts [48 owns cap numbers (Ch1 2–3 charges there); 71 item;
   refill at sanctuary/table/vendor (82) or by alchemy (93) — same
   charges, no stockpile]. Meals/inn food = buff only, 0 HP (78/82).
   Maren refills/authorises draughts (93) — not a third heal source. New source = scope
   decision (48).
-- Ultimate self-damage [Canon] must not be trivially refunded by
+- Ultimate self-damage [Canon; ultimate itself DEFERRED to Ch8,
+  49/70 — no Ch1 ultimate] must not be trivially refunded by
   the next heal; cost/cadence maths stay in 48, this file owns
   which sources may repay it and when.
 - Field healing has a cost beyond the item: time, position or
@@ -44,4 +45,4 @@ Source matrix (2 sources) · ultimate-refund audit (48) · interrupt rule ·
 
 ## 4. Gates (NOT RUN)
 Owner: 96 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-HL1 exactly 2 sources in data audit · HL2 draught cannot erase committed telegraph (07 log) · HL3 ultimate cost not refunded by next heal (48) · HL4 1-HP no-draught route to sanctuary survivable · HL5 flask charge cap/refill points agree across 71/82/93/96 · HL6 draught interrupt/cost logged in combat test.
+HL1 exactly 2 sources in data audit · HL2 draught cannot erase committed telegraph (07 log) · HL3 (DEFERRED to Ch8 ultimate unlock; no Ch1 leg) ultimate cost not refunded by next heal (48) · HL4 1-HP no-draught route to sanctuary survivable · HL5 flask charge cap/refill points agree across 71/82/93/96 · HL6 draught interrupt/cost logged in combat test.

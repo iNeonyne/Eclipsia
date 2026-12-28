@@ -4,7 +4,7 @@
 > Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/05; unblock = body evidence.
 
-**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
+**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. #14101C + small red-cross heraldry (PB-D4). Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
 
 ## 0. Decision question and core verdict
 
@@ -149,7 +149,7 @@ Audit rule `[Proposal]`: if telemetry or playtest shows one form above ~70% usag
 | Creature | natural wildlife, not corrupted | field beasts, orchard pests (non-hostile variants exist) | regional natural palette; no purple; readable as animal |
 | Corrupted | once-living, overwritten | remnant soldiers, thorn beasts, dragon-like | corruption stage language (§8); purple budget by stage |
 | Artificial | made beings / constructs | sanctuary wardens gone wrong, forge constructs (later arcs) | crafted materials, seams/joints; never Elyra's white-crystal language; artificial *people* are free people `[Canon]` and are never roster fodder |
-| Church / human | organised people hunting Elyra | scout-hunters (Ch.3+) `[P]` | white/red-cross heraldry budget; human silhouettes; writers own who and why |
+| Church / human | organised people hunting Elyra | scout-hunters (Ch.3+) `[P]` | #14101C/red-cross heraldry budget; human silhouettes; writers own who and why |
 | God-touched / god | divine remnant or corrupted god | retinues (Arc 2), corrupted gods, Aevon corpse finale | unique silhouette, boss/mini-boss handling via [18](18-boss-design.md); never a regular pack member |
 
 Ethical/story guardrail `[Canon + Proposal]`: artificial beings and named peoples are people. Roster entries may include hostile constructs and hostile organised hunters as writers approve, but never "artificial-being fodder" or a species-as-enemy shortcut; species concentrations are non-exclusive `[Canon]`, so habitat text must never imply "this species = enemy".
@@ -229,7 +229,7 @@ All names are working names `[P]` for writers to approve/replace ([13](13-game-w
 ### 6.4 Banner Warden — shield `[P]`
 
 - **Question:** Can you stop hitting the front and take the angle?
-- **Silhouette:** broad rectangle, tower shield with torn white banner cloth (white/red-cross budget: route/church `[Canon]` — writers confirm heraldry use), helm crest horizontal. Widest Chapter 1 silhouette. Size 1.1×, wide.
+- **Silhouette:** broad rectangle, tower shield with torn #14101C banner cloth (#14101C/red-cross budget: route/church `[Canon]` — writers confirm heraldry use), helm crest horizontal. Widest Chapter 1 silhouette. Size 1.1×, wide.
 - **Telegraph:** short wide frontal arc (shield slam) + shield-raise pose; frontal hits spark/clang with a distinct sound family so "wrong side" is audible ([14](14-audio-music.md) owns craft).
 - **Corruption:** stage 2; the banner is the tragedy — a soldier still holding a position nobody ordered. Writers own that read.
 - **Habitat:** ruin pockets, gate/bridge chokepoints on the Millow road, Aldenmere outer streets. Placement needs flank space; a Warden in a corridor with no angle is a wall, not a question ([06](06-level-town-design.md) owns the space).

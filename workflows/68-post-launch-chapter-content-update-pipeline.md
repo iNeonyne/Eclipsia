@@ -149,11 +149,11 @@ Additive content (new quest, new flag, new item) bumps **none** of the schema ax
 
 `[Proposal]` extending 20 §5 / 57 §8 (goldens committed, reviewed, never auto-updated; maker never self-approves a golden change):
 
-- **Capture points per chapter:** fresh start, mid-chapter (each main-quest stage boundary at least once), chapter-end boundary save, 100%-side-content save, death/respawn state, every difficulty preset, each weapon form unlocked/equipped.
+- **Capture points per chapter:** fresh start, mid-chapter (each main-quest stage boundary at least once), chapter-end boundary save, 100%-side-content save, death/respawn state, every difficulty preset, each weapon form unlocked/equipped *in that chapter* (Ch1 goldens cover Dual Blades + Dawnbrand S1 only — no Sword/Scythe/ultimate states exist to capture, 49/70).
 - **Corpus is append-only.** Goldens from shipped chapters are never edited or deleted (deletion rules [Canon] do not apply to compatibility evidence; they are small JSON). A golden that no longer loads is a failing test, not a stale fixture.
 - **CI assertion per golden** (57 stage 6): load → migrate → validate invariants (quest states legal, sanctuary known, inventory non-negative, flags typed, position resolvable or sanctuary fallback — 20 §3) → re-save → reload → state equal.
 - **Count floor** (57 §8): golden count is a floored metric; a chapter release that adds no goldens fails review, and lowering the floor needs the named-deletion ticket 57 requires.
-- **Real-save intake:** with player consent via 36 support flow, anonymised real saves that exposed bugs join the corpus (scrubbed, renamed). Synthetic goldens prove the paths we imagined; real saves prove the paths players took.
+- **Real-save intake:** with player consent via the 27 support/playtest intake flow (topic 36 is cut), anonymised real saves that exposed bugs join the corpus (scrubbed, renamed). Synthetic goldens prove the paths we imagined; real saves prove the paths players took.
 ### 5.4 Mid-quest and world-state hazards
 
 Chapter content lands in a world the player may be standing in. `[Proposal]` Per chapter, explicitly review:
@@ -297,6 +297,7 @@ Rules `[Proposal]`: versionCode strictly increases, never reused, one code per A
 35 owns release wording, 27 support/playtest wording (topic 36 cut); `[Proposal]` obligations: halt/hotfix announced promptly with version numbers, who is affected, save safety statement ("your save is safe / do not delete the app" as applicable — uninstall deletes local saves; never advise reinstall as a first resort for a save bug), and next update timing. Silent replacement of a build destroys repro trust (35/27). ---
 
 ## 11. Release cadence gates
+Gate IDs below are cited qualified outside this file (`68 G0`–`68 G6`, BOUNDARIES tie-break rule 8); bare G-numbers collide across topics.
 **Gates (2026-12-28): NOT RUN;** owner = roles/01 + roles/12; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 10 owns roadmap/milestones; 35 owns Play steps. `[Proposal]` Chapter release = milestone with state + evidence + decision (10 §1), passing these gates in order. No gate is waived by schedule pressure; a failed gate moves the chapter, not the bar.

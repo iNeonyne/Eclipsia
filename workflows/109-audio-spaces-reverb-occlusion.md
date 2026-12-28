@@ -40,8 +40,10 @@ Few zones, authored, crossfaded — no per-wall simulation.
 
 ## 2. Chapter 1 slice
 Plaza, street, orchard, ford, shrine terrace (open structure,
-43 — not an interior), sanctuary:
-six signatures, one walk demonstrates all.
+43 — not an interior), battlefield sanctuary (the sole Ch1
+sanctuary, 95), and one hero-interior signature reused across the
+3 Ch1 hero interiors (43; every other house is a facade with no
+interior zone): seven signatures, one walk demonstrates all.
 
 ## 3. Ticket checklist
 Zone map + presets · budget profiler run · boundary crossfade

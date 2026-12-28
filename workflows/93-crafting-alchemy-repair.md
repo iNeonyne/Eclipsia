@@ -26,9 +26,12 @@ known sources, made at places with people. No gear crafting
 - UI: one screen, make-max, undo before leaving (16/82 pattern).
 
 ## 2. Chapter 1 slice
-No crafting menu, 0 alchemy items. Exactly: Alba soup recipe learned
-(player cooks it at the Second Bowl hearth; sanctuary hearth is the second Ch1 hearth, 78) + 1 repairer job
-(79). System opens Ch2+ only by scope decision.
+No crafting menu, 0 alchemy items. Crafting-adjacent Ch1 content is
+exactly: Alba soup recipe learned as the teach beat (cooking itself is
+78/71 scope: 7 Ch1 recipes at exactly two hearths — Second Bowl +
+battlefield-sanctuary hearth; soup is 1 of the 7, not the only recipe)
++ 1 repairer job (79). Crafting/alchemy system opens Ch2+ only by
+scope decision.
 
 ## 3. Ticket checklist
 Recipe/teacher table · source audit · no-grind check · alchemy
@@ -36,4 +39,4 @@ effects vs 76 · repair state deltas · UI flow.
 
 ## 4. Gates (NOT RUN)
 Owner: 93 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-CR1 (DEFERRED beyond Ch1 — no crafting menu/alchemy in Ch1, system opens Ch2+ by scope decision, §2) 0 gear outputs, 0 random quality rolls · CR2 (DEFERRED with CR1; Ch1 leg = soup ingredients + repair job in CR6) every ingredient source named in data · CR3 (DEFERRED with CR1; Ch1 leg = Alba soup teacher in CR6) every recipe names teacher · CR4 (DEFERRED with CR1) costs within 19/48 sheet (signed) · CR5 (DEFERRED with CR1 — no Ch1 crafting UI) UI one screen, make-max+undo · CR6 Ch1 soup + 1 repair job completable, flask-charge refill respects 71/48 cap, 96 pool.
+CR1 (DEFERRED beyond Ch1 — no crafting menu/alchemy in Ch1, system opens Ch2+ by scope decision, §2) 0 gear outputs, 0 random quality rolls · CR2 (DEFERRED with CR1; Ch1 leg = soup ingredients + repair job in CR6) every ingredient source named in data · CR3 (DEFERRED with CR1; Ch1 leg = Alba soup teacher in CR6) every recipe names teacher · CR4 (DEFERRED with CR1) costs within 19/48 sheet (signed) · CR5 (DEFERRED with CR1 — no Ch1 crafting UI) UI one screen, make-max+undo · CR6 Ch1 soup teach beat + 1 repair job completable; flask-charge refill in Ch1 is sanctuary/table/vendor only (alchemy refill leg DEFERRED with CR1) and respects 71/48 cap, 96 pool.

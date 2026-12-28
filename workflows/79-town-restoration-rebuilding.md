@@ -1,7 +1,7 @@
 # 79 — Town Restoration & Rebuilding Progression
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: restoration projects, town-state progression, before/after world dressing, repair costs/verbs. 47 owns town life/routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20 save/streaming, 66 flags. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: restoration projects, town-state progression, before/after world dressing, project costs/verbs (repair rules/outputs = 93). 47 owns town life/routines, 32 dressing grammar, 69 kit pieces, 13 quests, 19 costs, 20 save/streaming, 66 flags. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 **79 resolution:** Restoration materials exist Ch1, used at the sanctuary workbench/hearths only (71 §8/78); town heraldry is the chosen #14101C + red cross (PB-D4 — blue/navy allowed elsewhere, not a ban).
@@ -25,7 +25,7 @@ Every project is one authored unit with five visible deltas:
 |---|---|
 | Look | broken well mesh → repaired variant (69 kit swap), rubble gone |
 | Life | NPC routine gains well stop; queue vignette (47) |
-| Service | water/healing-adjacent interactable or vendor unlock (82) |
+| Service | water interactable (never a heal source — 96 closed list) or vendor unlock (82) |
 | Words | barks + one short scene; journal entry (13) |
 | World | route/shortcut opens, corruption cleared, sanctuary link |
 

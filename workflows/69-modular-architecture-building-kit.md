@@ -4,7 +4,7 @@
 > Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/03 + roles/06; unblock = body evidence.
 
-**69 resolution:** White/red-cross heraldry only (no former banner colour); pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
+**69 resolution:** #14101C field + small red-cross heraldry (PB-D4; blue allowed, field is chosen not banned) only; pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
 
 ## 0. Verdict in one page
 
@@ -28,8 +28,8 @@
 
 - **White crystal = Elyra/sanctuary only.** No white-crystal trim, finials, or window glass on ordinary buildings. Sanctuary/shrine pieces are a separate, named sub-kit (§6.8) so the material cannot leak into houses by kitbash.
 - **Purple = corruption + Elyra's scarf.** No purple roofs, doors, shutters, or banners in the West kit. Corruption variants of kit pieces exist only as a labelled overlay set (§8.4) and **never in Briarford plaza**.
-- **Red = eyes/gems/danger/small heraldic cross.** The only red on a Briarford building is the small cross inside the white/red-cross heraldry cell (54 §12.3), at most **one small-red-cross banner per prop/building** [Canon, brief]. No red roofs/doors as "variety".
-- **White banners** are Briarford civic identity (06); every banner maps to the same atlas heraldry cell — consistency made physical (54 §12.3). The kit provides banner *mounts*; it never provides a second cross.
+- **Red = eyes/gems/danger/small heraldic cross.** The only red on a Briarford building is the small cross inside the #14101C/red-cross heraldry cell (54 §12.3), at most **one small-red-cross banner per prop/building** [Canon, brief]. No red roofs/doors as "variety".
+- **#14101C banners with small red cross** are Briarford civic identity (06); every banner maps to the same atlas heraldry cell — consistency made physical (54 §12.3). The kit provides banner *mounts*; it never provides a second cross.
 - **Distinct culture architecture per region** — West humans/battlefield, South beastfolk, East dwarves/dragons, North elves, Center mixed/ruined capital — with species concentrations **non-exclusive** [Canon]. §9 turns this into parameters; a building must not require a species to make sense.
 - **No placeholders shipped as final; quality and consistency are hard rules** [Canon]. A kit piece is blockout / candidate / production (41 vocabulary); "snaps together" is not "finished".
 
@@ -274,7 +274,7 @@ All culture kits share: 2 m module, socket types/positions, door clear width, st
 | Roof | Steep gable/hip, shingle | Broad low slope, deep eaves | Shallow stone/tile, parapet options | Very steep, tall gable/dormer | Broken vaults, patched slopes |
 | Wall | Stone plinth + plaster/timber | Timber/woven screen + clay | Dressed stone, metal trim | Pale timber/stone, tall openings | Marble ruin + brick/timber repair |
 | Openings | Rect., shuttered, aligned heads | Wide, screened, low sill | Small, deep-set, arched | Tall, narrow, pointed option | Grand ruined + small domestic |
-| Motif/trim | White/red-cross heraldry, beam ends | Carved post, woven band | Geometric stone/metal band | Leaf/branch carve, finial | Divine geometry, re-cut by hand |
+| Motif/trim | #14101C/red-cross heraldry, beam ends | Carved post, woven band | Geometric stone/metal band | Leaf/branch carve, finial | Divine geometry, re-cut by hand |
 | Identity risk | Generic medieval | "Tribal hut" cliché | "Dwarf fortress" cliché | "Elf spire" cliché | Ruin = empty set |
 
 The right column is the point: each parameter set names its own cliché failure so QC can reject it. A parameter is derived from climate/material/livelihood/history (59/32 method) or it is a hat.

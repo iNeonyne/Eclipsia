@@ -100,7 +100,7 @@ mask convention, lighting method.**
 |---|---|---|
 | Place brief | Level design / writers | Location, chapter, function (hub/combat/sanctuary/route), culture/faction, story state, landmark role |
 | Greybox layout | Workflow 06 | Footprints, streets/alleys/plaza, elevation, door/stair/bridge metrics, encounter space — layout approved before final art (late layout change after final art costs ~10× [S2]) |
-| Player metrics | Gameplay / character art | Elyra height/capsule, door height/width, stair step, jump/dash clearance, camera pitch/zoom |
+| Player metrics | Gameplay / character art | Elyra drawn height/capsule, door height/width, stair step, dash clearance (no jump verb in Ch1, 60/85), camera pitch/zoom |
 | Texel density & palette | Workflow 04 | Locked 128 px/m town (PB-D7/BOUNDARIES; 64 px/m superseded), material ramps, trim/atlas layout, Closest/Nearest chain |
 | Budgets | Workflow 08 | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
 | Lighting/occlusion spec | Tech art | Day/night rig, emissive rules, roof/wall fade behaviour, shadow approach |
@@ -121,7 +121,7 @@ mask convention, lighting method.**
    mip bleed; no JPEG.
 4. **LODs / visibility ranges** per class, or documented decision that
    auto-LOD + range is sufficient at fixed iso distance.
-5. **Assembled proof scene:** test street/plaza/interior corner built only
+5. **Assembled proof scene:** test street/plaza/hero-interior corner (Ch1: 3 hero in-place interiors, shrine open, other houses honest facades, 43) built only
    from the kit, Elyra-scale reference in frame, day + night, occlusion
    behaviour demonstrated, crowd/combat space readable.
 6. **Kit catalogue + handoff note:** every piece, footprint, pivot, tris,
@@ -155,7 +155,10 @@ Capture → Review → Improve. Environment translation:
    dozens of objects share one material/texture — cutting memory and draw
    calls [S1][S3]. Tiling materials cover large ground/wall areas at full
    density without unique textures [S1]. Verify with texel checker: same
-   texel size on well, house, ground, and Elyra [S4][S5].
+   texel size on well, house, and ground (town 128 px/m, PB-D7) [S4][S5].
+   Elyra is a 256×384 sprite authored finer than town (04 EF1 ratio
+   1.25–1.75:1) — she is the scale reference in frame, never a texel-
+   density match target.
 6. **Pixel-texture painting.** Final-resolution painting, hard edges,
    palette ramps (3–5 hue-shifted steps), Closest in Blender / Nearest in
    engine, PNG only [S5]. Albedo mostly flat: dirt/wear/moss/edge highlight
@@ -187,7 +190,9 @@ Capture → Review → Improve. Environment translation:
     kit pieces), merge static same-material geometry where streaming allows,
     LOD/visibility ranges set, material count audited per scene [S13][S14].
 12. **In-engine review & iterate.** Gameplay camera, day/night, phone
-    resolution, combat crowd in the plaza. Grayscale + squint test: path,
+    resolution, combat crowd in a combat pocket (plaza itself is a
+   no-combat safe node, 07/17; plaza-combat captures are perf-benchmark
+   fiction only). Grayscale + squint test: path,
     interactables, threats, landmark still read [S7]. Record
     PASS/FAIL/BLOCKED/NOT RUN honestly.
 
@@ -230,6 +235,7 @@ snap, pivot, scale, collision, and material all correct on import
 piece is pretty alone.
 
 ## 8. QC gates
+Cite qualified outside this file (`role 06 G0`–`role 06 G5`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
 
 > Standing art-QC ruling (master reconciliation #5): no separate independent
 > art-QC verdict is required for art; candidate art passing maker quality/
@@ -266,8 +272,11 @@ interactable props ~500–2,000, environment pieces ~500–2,000, buildings
 ~3,000–10,000 (modular), visible scene ~100,000–250,000 tris, with draw
 calls/material sharing usually hurting before raw triangles do
 [S13][S14][S15]. Pixel texturing moves texture budgets down: density and
-palette, not texture size, define the look [S5][S6]. Aligned with
-`../03-prop-modeling.md` proposals:
+palette, not texture size, define the look [S5][S6]. Per-asset
+budget truth is `../41-asset-pipeline-import-validation.md` §5.1 (the
+only per-asset table, BOUNDARIES); the rows below are this role's
+working summary of it — where they differ, 41 wins and the row here is
+a defect. Aligned with `../03-prop-modeling.md` proposals:
 
 | Asset class | Tris LOD0 (proposal) | Materials | Texture | Notes |
 |---|---:|---:|---|---|
@@ -277,7 +286,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 | Stair module (one flight + landing) | 200–600 | 1 shared | Trim/atlas | Repeatable segment + railing variants. |
 | Modular wall/floor/roof piece | 100–500 each | 1 shared kit | Trim sheet | Kit economics: shared material is the point [S1][S3]. |
 | House shell (assembled kit) | 1,500–4,000 total | 1–2 | Trim + atlas | Exterior + fade-ready roof/front split; interior only if gameplay space. |
-| Tree / large vegetation | 500–2,000 (cards + trunk) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
+| Tree / large vegetation | ≤1,000 (cards + trunk; 41 §5.1 vegetation row) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
 | Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
 
 - **Texel density:** one locked value everywhere (locked town texel density, PB-D7; owner 04/BOUNDARIES;
@@ -309,8 +318,10 @@ ask writers when asset details are needed.
 ### Canon place rules (hard constraints)
 - **Heraldry:** #14101C field with small red cross (West/Briarford, PB-D4). Every
   banner/flag must match — inconsistent heraldry was a named past mistake.
-- **White crystal = Elyra/sanctuary only.** Sanctuary shrines may share
-  Elyra's crystal read; ordinary props/enemy places must not.
+- **White crystal = Elyra/sanctuary only.** A sanctuary may share
+  Elyra's crystal read; a shrine (open structure, not a sanctuary —
+  sole Ch1 sanctuary is the battlefield wake, 95) and ordinary
+  props/enemy places must not borrow sanctuary services or reads.
 - **Corruption never in Briarford plaza.** Corruption dressing belongs to
   corrupted places/story states, with a consistent reserved visual language.
 - **Sanctuaries** are respawn/save places (death returns to last sanctuary):
@@ -325,7 +336,8 @@ ask writers when asset details are needed.
   palette discipline.
 - **Open world:** one dense compact continent, ordered main-quest chain,
   diegetic/soft gating (danger/terrain/story, not invisible walls),
-  sanctuary-to-sanctuary fast travel, streaming as a core system — kits and
+  sanctuary-to-sanctuary fast travel (later chapters; no fast-travel
+  network in Ch1, 95), streaming as a core system — kits and
   ground must chunk/stream cleanly and landmarks must navigate without
   relying on quest markers (marker toggle is optional for the player).
 
