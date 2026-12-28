@@ -323,6 +323,152 @@ class StaleCheckTests(unittest.TestCase):
         self.assertEqual(self.handoff_statuses(self.root / "gone"),
                          ["FAIL"])
 
+    # --- fence length / indented code / reference definitions ---
+
+    def test_fence_length_and_closing_rules(self):
+        # A 4-backtick fence contains 3-backtick lines; a shorter
+        # closing fence, or one carrying an info string, does not
+        # close. Examples inside index/link nothing.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n````\n```\n| `a.md` | [x](gone.md)\n```\n````\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        make_repo(self.root / "short", handoffs=("a.md",), index_text=(
+            "## Index\n\n`````\n| `a.md` |\n```\n[x](gone.md)\n`````\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "short"),
+                         ["WARN"])
+        make_repo(self.root / "info", handoffs=("a.md",), index_text=(
+            "## Index\n\n```\n| `a.md` |\n``` python\n[x](gone.md)\n```\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "info"),
+                         ["WARN"])
+        # A longer closing fence does close; entries after it count.
+        make_repo(self.root / "long", handoffs=("a.md",), index_text=(
+            "## Index\n\n```\n[x](gone.md)\n`````\n\n| `a.md` |\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "long"),
+                         ["PASS"])
+        # Tilde fence containing backticks; backtick info string
+        # containing backticks is a code span, not a fence.
+        make_repo(self.root / "tilde", handoffs=("a.md",), index_text=(
+            "## Index\n\n~~~\n```\n| `a.md` |\n~~~\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "tilde"),
+                         ["WARN"])
+        make_repo(self.root / "span", handoffs=("a.md",), index_text=(
+            "## Index\n\n``` [x](gone.md) ```\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "span"),
+                         ["WARN"])
+
+    def test_indented_code_indexes_and_links_nothing(self):
+        # 4-space and tab indented blocks are code examples.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n    | `a.md` | [x](gone.md)\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        make_repo(self.root / "tab", handoffs=("a.md",), index_text=(
+            "## Index\n\n\t| `a.md` | [x](gone.md)\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "tab"),
+                         ["WARN"])
+        # An indented fence line is indented code, not a fence: the
+        # unindented entry after it still counts.
+        make_repo(self.root / "fence", handoffs=("a.md",), index_text=(
+            "## Index\n\n    ```\n    [x](gone.md)\n    ```\n"
+            "\n| `a.md` |\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "fence"),
+                         ["PASS"])
+
+    def test_indented_paragraph_continuation_is_prose(self):
+        # Indented code cannot interrupt a paragraph, including a
+        # list item's paragraph (below list-indent + 4); deeper
+        # indentation inside the item is code again.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\nentry:\n    a.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+        make_repo(self.root / "list", handoffs=("a.md",), index_text=(
+            "## Index\n\n- entry\n\n    a.md\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "list"),
+                         ["PASS"])
+        make_repo(self.root / "listcode", handoffs=("a.md",), index_text=(
+            "## Index\n\n- entry\n\n        a.md [x](gone.md)\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "listcode"),
+                         ["WARN"])
+
+    def test_unused_reference_definition_renders_nothing(self):
+        # A definition alone neither indexes its target nor fails
+        # as a dead link; only a usage links.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n[a]: a.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        make_repo(self.root / "dead", handoffs=("a.md",), index_text=(
+            "## Index\n\n| `a.md` |\n\n[x]: gone.md\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "dead"),
+                         ["PASS"])
+        make_repo(self.root / "used", handoffs=("a.md",), index_text=(
+            "## Index\n\n[a][r]\n\n[r]: gone.md\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "used"),
+                         ["FAIL", "WARN"])
+
+    def test_reference_definition_is_document_global(self):
+        # Definition outside the Index section, usage inside: the
+        # rendered index entry links a.md, so it indexes. The
+        # reverse (definition inside, usage outside) does not.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n[a][r]\n\n## Archive\n\n[r]: a.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+        make_repo(self.root / "rev", handoffs=("a.md",), index_text=(
+            "## Index\n\n(no entries)\n\n[r]: a.md\n"
+            "\n## Archive\n\n[a][r]\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "rev"),
+                         ["WARN"])
+
+    def test_reference_definition_forms(self):
+        # Destination/title on following lines, angle destination,
+        # label case/whitespace normalisation, collapsed and
+        # shortcut usages.
+        make_repo(self.root, handoffs=("a.md", "b.md", "c.md", "d.md"),
+                  index_text=(
+                      "## Index\n\n[a][r1] [My  Ref][] [r3] [d][r4]\n"
+                      "\n[r1]:\n  a.md\n[my ref]: <b.md> 'title'\n"
+                      "[r3]: c.md\n  \"title on next line\"\n"
+                      "[r4]: d.md (title)\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+
+    def test_reference_definition_first_wins_and_junk_invalid(self):
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\n[a][r]\n\n[r]: a.md\n[r]: gone.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["PASS"])
+        make_repo(self.root / "firstdead", handoffs=("a.md",),
+                  index_text=(
+                      "## Index\n\n[a][r]\n\n[r]: gone.md\n[r]: a.md\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "firstdead"),
+                         ["FAIL", "WARN"])
+        # Trailing junk: not a definition, so no dead-link FAIL and
+        # the usage it would have served stays unresolved.
+        make_repo(self.root / "junk", handoffs=("a.md",), index_text=(
+            "## Index\n\n| `a.md` |\n\n[x]: gone.md junk\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "junk"),
+                         ["PASS"])
+        make_repo(self.root / "junkuse", handoffs=("a.md",),
+                  index_text="## Index\n\n[a][r]\n\n[r]: sub/a.md junk\n")
+        self.assertEqual(self.handoff_statuses(self.root / "junkuse"),
+                         ["WARN"])
+        # Indented definition is code; undefined label is literal.
+        make_repo(self.root / "code", handoffs=("a.md",), index_text=(
+            "## Index\n\n[a][r]\n\n    [r]: a.md\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "code"),
+                         ["WARN"])
+        make_repo(self.root / "undef", handoffs=("a.md",), index_text=(
+            "## Index\n\n[a][nope]\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "undef"),
+                         ["WARN"])
+
+    def test_footnote_definition_is_not_a_link_definition(self):
+        # Footnote bodies render at the document end: they do not
+        # index, but a dead link inside one still FAILs.
+        make_repo(self.root, handoffs=("a.md",), index_text=(
+            "## Index\n\nnote[^r]\n\n[^r]: a.md\n"))
+        self.assertEqual(self.handoff_statuses(), ["WARN"])
+        make_repo(self.root / "dead", handoffs=("a.md",), index_text=(
+            "## Index\n\n| `a.md` | note[^r]\n\n[^r]: [x](gone.md)\n"))
+        self.assertEqual(self.handoff_statuses(self.root / "dead"),
+                         ["FAIL"])
+
     def test_main_nonzero_only_on_fail(self):
         # WARN-only repo (old state files, counts correct): exit 0.
         make_repo(self.root, state_age_h=10000.0)

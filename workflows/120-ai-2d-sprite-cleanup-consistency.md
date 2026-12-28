@@ -57,7 +57,7 @@ route and conformance metrics below.
   tears reveal more robotic parts when damaged — full-health version first.
 - **Normal palette / reserved colours (30 §4):** normal palette is allowed — do not force a restricted palette or posterise Track A; white = sanctuary/Elyra hair/dagger crystal;
   saturated purple = corruption + Elyra **scarf + inside lining (<15%)**; red =
-  danger/eyes/gems; blue = Elyra's short spine core (back only) where identity is concerned. **Blue/navy
+  danger/eyes/gems; blue = Elyra's segmented spine core (upper-back→waist, 8 orbs as drawn) (back only) where identity is concerned. **Blue/navy
   allowed** on every tier (§9 M15 / 121 §9); blue alone is never a violation;
   any validator navy/blue FAIL is superseded/stale (studio-owned
   update pending — it will false-FAIL blue until then).
@@ -324,7 +324,7 @@ implies gameplay PASS; separate gates.
 **No floating crystals** — idle shows none. Weapon = **short dual
 crystal daggers** (exactly the pair, combat layer only), consistent
 facet/value language (one light direction, dagger crystal white-family,
-never purple; blue is Elyra's short spine core on the back only, not
+never purple; blue is Elyra's segmented spine core (upper-back→waist, 8 orbs as drawn) on the back only, not
 dagger tint); clean points (alpha contraction must not blunt tips —
 §5 step 1 warning); separate sprites/layer, never baked into the body.
 Glow/aura on a separate blended layer; dagger body alpha follows §8.

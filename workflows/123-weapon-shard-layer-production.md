@@ -71,8 +71,8 @@ Production rule:
 `121` §5 locks no floating crystals + short dual crystal daggers,
 separate combat layer, authored/mirrored anchors and behind→body→front
 order, but does not say how a maker authors, names, packs or validates
-that layer. Identity locks (no ear units, no chest core, short blue
-spine core back only, purple scarf + inside lining (<15%), gloves kept, halo)
+that layer. Identity locks (no ear units, no chest core, blue segmented
+spine core (upper-back→waist, 8 orbs as drawn) back only, purple scarf + inside lining (<15%), gloves kept, halo)
 need a production route. `15` builds trails,
 arcs and glow around daggers it does not produce. Nobody owned:
 the dagger sheet itself, variant/identity mapping, the anchor
@@ -470,10 +470,9 @@ Construction and budgets are 15 §6/§11/§16; tiers are
 Colour law pointer: BOUNDARIES PB-D4/PB-D5, 31 §6, 15 §16.4.
 The production separation this layer must enforce:
 
-- **Blue identity belongs to Elyra's short spine core (back only)
+- **Blue identity belongs to Elyra's segmented spine core (upper-back→waist, 8 orbs as drawn) (back only)
   and damage seams, never to dagger crystals; no chest core, no ear
-  units.** (PB-D4 chest-core wording is the paused/spec-ready side,
-  123-Q1 reconciled cycle 19.) Blue core pixels live on the **body layer**
+  units.** (123-Q1 reconciled cycle 19; PB-D4 now records no chest core.) Blue core pixels live on the **body layer**
   (back-view spine drawing + DMG seam overlays, 121 §4) and the
   dagger layer carries **zero blue-dominant pixels** — albedo,
   emissive mask, glow and trails included. A blue-tinted

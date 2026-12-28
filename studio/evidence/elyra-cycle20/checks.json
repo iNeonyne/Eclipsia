@@ -1,0 +1,66 @@
+{
+ "palette_colours": 128,
+ "states": {
+  "idle": {
+   "frames": 32,
+   "feet_bottom_master": [
+    736
+   ],
+   "max_detached_idle": 2150,
+   "blue_frontside_max": 0,
+   "blue_back_min": 1390,
+   "purple_pct_max": 2.32,
+   "off_palette_px": 0,
+   "semi_alpha_px": 0,
+   "layer_files": 320,
+   "core_px_frontside": 0,
+   "weapon_px_idle_walk_hurt": 0
+  },
+  "walk": {
+   "frames": 64,
+   "feet_bottom_master": [
+    736
+   ],
+   "max_detached_idle": 0,
+   "blue_frontside_max": 0,
+   "blue_back_min": 943,
+   "purple_pct_max": 1.92,
+   "off_palette_px": 0,
+   "semi_alpha_px": 0,
+   "layer_files": 640,
+   "core_px_frontside": 0,
+   "weapon_px_idle_walk_hurt": 0
+  },
+  "attack": {
+   "frames": 48,
+   "feet_bottom_master": [
+    736
+   ],
+   "max_detached_idle": 0,
+   "blue_frontside_max": 0,
+   "blue_back_min": 1364,
+   "purple_pct_max": 2.26,
+   "off_palette_px": 0,
+   "semi_alpha_px": 0,
+   "layer_files": 480,
+   "core_px_frontside": 0,
+   "weapon_px_idle_walk_hurt": 0
+  },
+  "hurt": {
+   "frames": 32,
+   "feet_bottom_master": [
+    736
+   ],
+   "max_detached_idle": 0,
+   "blue_frontside_max": 185,
+   "blue_back_min": 1643,
+   "purple_pct_max": 2.22,
+   "off_palette_px": 0,
+   "semi_alpha_px": 0,
+   "layer_files": 320,
+   "core_px_frontside": 0,
+   "weapon_px_idle_walk_hurt": 0
+  }
+ },
+ "failures": []
+}

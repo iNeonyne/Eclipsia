@@ -56,7 +56,7 @@ first, not a one-off script.
 | Class | Verb label `[Proposal]` | Activation | In combat? | Repeatable | Persists |
 |---|---|---|---|---|---|
 | NPC talk | `Talk · Maren` | Press | No — barks only | Yes, state-aware | Quest/dialogue flags |
-| Door / gate / portal | `Open`, `Enter`, `Locked` | Press (auto-open §9.2) | Yes if unlocked | Yes | Open/locked delta by id |
+| Door / physical gate / portal (never a region/border gate, D28) | `Open`, `Enter`, `Locked` | Press (auto-open §9.2) | Yes if unlocked | Yes | Open/locked delta by id |
 | Pickup (press) | `Take · Emberroot` | Press | Yes | No (consumed) | Taken-id set |
 | Pickup (auto) | — no prompt | Walk-over / magnet | Yes | No | Taken-id set |
 | Sanctuary | `Rest`, then menu | Press → menu | No (safe zone) | Yes | Attuned, checkpoint, save |
@@ -115,7 +115,7 @@ PromptPresenter (HUD Control)              button label, marker, highlight
   state (opened, taken, stage) in the owning subsystem's save slice,
   keyed by stable authored `id: StringName`. Never save node paths, never
   mutate the `.tres` at runtime.
-- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house` (sanctuary IDs pending LEDGER D4 — do not seed, 95) (dotted forms superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
+- **IDs are forever:** 56 grammar `<kind>_<scope>_<name>` snake_case, e.g. `door_briarford_well_house` (sanctuary IDs pending LEDGER D4 — do not seed, 95) (dotted variants superseded, cf. 20 §3). Renaming an id after saves exist orphans its delta;
   validate uniqueness headless over all shipped definitions (`40` §4.5).
 - **Signal tiers (`40` §4.3):** local signals for prompt/execute;
   director signal `current_target_changed(id)` for HUD; `Events` bus only
@@ -279,7 +279,7 @@ between director and presenter.
   Banner Road shrine status = proposal pending LEDGER D4, 95). Verb alone (`Interact`) forces guessing
   in overlaps; object alone hides the action. ≤4 words where possible
   (`33` prompt tier a); writers own the words, checked against canon
-  terms (sanctuary, form names).
+  terms (sanctuary, Dual/Dawnbrand names).
 - **World marker:** small diamond glyph anchored above the current
   target, clamped inside safe area, plus a soft outline/rim on the object
   itself. Marker + outline + label are redundant cues — never colour
@@ -406,7 +406,7 @@ any ──mode change/death/teleport──▶ IDLE (candidates rebuilt, intent d
 
 | Class | States |
 |---|---|
-| Door | `CLOSED ⇄ OPENING ⇄ OPEN ⇄ CLOSING`, plus `LOCKED`, `SEALED_QUEST` |
+| Door | `CLOSED ⇄ OPENING ⇄ OPEN ⇄ CLOSING`, plus `LOCKED`, `sealed_by_story` (D28) |
 | NPC talk | `IDLE/BARK → TURNING → DIALOGUE → RETURNING → IDLE` (+`UNAVAILABLE` in combat/cutscene) |
 | Sanctuary | `UNATTUNED → ATTUNING → ATTUNED ⇄ MENU_OPEN`, rest/travel as transactions |
 | Pickup | `PRESENT → MAGNETISED → COLLECTED` (auto) / `PRESENT → TAKEN` (press) |
@@ -446,11 +446,11 @@ mid-swing (§11).
   stage definition names his location/schedule override; director debug
   (§15) lists quest-critical interactables not currently reachable.
 
-### 9.2 Doors, gates, portals
+### 9.2 Doors, physical gates, portals (no region gates, D28)
 
 - **Press vs auto:** interior doors in safe areas may auto-open on
-  approach (no prompt, §2) `[Proposal]`; doors that change area, lock,
-  seal, or start streaming are press-to-open so the player chooses the
+  approach (no prompt, §2) `[Proposal]`; doors that change interior, lock,
+  seal (`sealed_by_story`), or start interior streaming are press-to-open so the player chooses the
   transition. Never auto-open a door into a combat arena.
 - **Locked/sealed:** BLOCKED prompt with reason (`Locked · Mill key`,
   `Sealed · Corruption`); tap = shake + reason + optional objective hint.
@@ -471,9 +471,11 @@ mid-swing (§11).
   on Elyra pushes her to the authored side, never traps her in the frame;
   test standing in the doorway (§15).
 - **One-way shortcuts** (drop/ledge/unlock-from-behind): return path must
-  exist using only abilities obtainable beyond it, or the shortcut is
+  exist using only guaranteed verbs (Dual/Dawnbrand, PB-D2) and key
+  items obtainable beyond it — paused Sword/Scythe are never the
+  return path — or the shortcut is
   clearly one-way with a sanctuary/fast-travel escape `[Sourced §18.8
-  softlock audit]`. Gate graph before geometry for `sealed_by_story`
+  softlock audit]`. Lock graph before geometry for `sealed_by_story`
   interactable locks (D28 soft gating only — never a border/wall ring
   or story-flag load gate; paused Sword/Scythe, PB-D2, gate nothing).
 
@@ -494,7 +496,7 @@ Otherwise examine/lore item ─────────────────�
   definition system (`40` §4.5) — a pickup grants via the owning
   subsystem (economy/progression `19`), interaction only delivers intent.
 - **Magnet (auto):** attract radius ~2.5 m, collect ~0.9 m `[Proposal]`,
-  currency/consumables fly to Elyra (no floating crystals form around
+  currency/consumables fly to Elyra (no floating crystals gather around
   her — idle is 0 crystals, D24), toast aggregates
   (`+3 Emberroot` once, not three toasts; `16` toast queue max 2).
 - **Duplicate guard:** collected flag set *before* granting, area
@@ -601,7 +603,7 @@ steps** `[Sourced §18.9 success definition]`.
 | Steps done out of order / early | Funnels to valid state or object is HIDDEN until its stage; never consumes the reward early |
 | Quest enemy/NPC killed, absent, moved | Essential NPCs unkillable/absent-proof (§9.1); quest enemy respawns or stage auto-advances |
 | Key/consumable spent, sold, dropped | Quest-critical items unsellable/undroppable, or reissue/alternate route exists `[Sourced §18.9]` |
-| Door closes / one-way drop behind player | Return path or sanctuary escape (§9.2); gate-graph audit `[Sourced §18.8]` |
+| Door closes / one-way drop behind player | Return path or sanctuary escape (§9.2); lock-graph audit `[Sourced §18.8]` |
 | Double execute (mash, buffered intent, duplicate area signal) | Idempotent by id; second execute is a no-op with feedback |
 | Dialogue skipped / choice refused | Refusal is a designed branch (`13` harness covers refusal paths); quest re-offerable |
 | Prompt target freed while focused | Director drops to IDLE same frame; button hides; no call on freed node |
@@ -621,8 +623,9 @@ Design rules behind the matrix:
   cannot observe a state change, you cannot validate it `[Sourced §18.9]`.
 - **Reachability pass** for `sealed_by_story`-locked areas (D28: the
   only gating; open traversal/loading is never reachability-gated):
-  start with no abilities at the
-  entry region, mark reachable, collect grants, repeat; anything
+  start with the guaranteed kit only (Dual/Dawnbrand, PB-D2;
+  no paused Sword/Scythe) at the entry region, mark reachable,
+  collect keys/flags, repeat; anything
   unmarked is unreachable from cold start `[Sourced §18.8]`. Run on paper
   before geometry, in harness after.
 

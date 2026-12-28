@@ -157,7 +157,7 @@ deliberately **not** tested and why `[Eclipsia canon/local]`.
 4. **Deterministic gates first:** import → parse → Autowork → autotest/
    smoke → world checks. Count tests/asserts/failures/orphans; scan logs.
 5. **Adversarial pass:** boundary values, legacy saves, skipped/repeated
-   triggers, death/respawn mid-quest, form-switch mid-skill, ultimate at
+   triggers, death/respawn mid-quest, dagger-layer show/hide mid-skill, ultimate at
    low HP, dialogue re-entry, pause/suspend mid-anything. Seek
    counterexamples, not confirmation `[Eclipsia canon/local]`.
 6. **Check the tests themselves** (litmus, §2).
@@ -199,7 +199,7 @@ are standard practice `[Sourced]`; exact minute budgets below are
 |---|---|---|
 | Smoke (~5 min) | Every build | Launches, new game reaches gameplay, move/interact/combat core, save+load, pause/resume, no `SCRIPT ERROR` |
 | Core regression (~30 min) | Daily / per integration | Smoke + Chapter 1 main path bot, all menus, sanctuary loop, dialogue sample, audio present, key-area captures |
-| Full regression (hours) | Weekly / per milestone/gate | Core + full chapter playthrough, all forms/skills, save-fixture corpus, device matrix, soak, accessibility pass |
+| Full regression (hours) | Weekly / per milestone/gate | Core + full chapter playthrough, Dual/Dawnbrand skills, save-fixture corpus, device matrix, soak, accessibility pass |
 
 Every escaped bug becomes a regression test **before** the fix is called
 done; retesting checks the exact defect, regression checks nearby
@@ -215,7 +215,7 @@ risk-based, not memory-based `[Sourced]`.
 - [ ] Interact prompt fires; one dialogue opens, advances, exits cleanly
 - [ ] First fight: attack, dash, take damage, enemy dies, loot/flag result
 - [ ] Sanctuary: activate, die or fast-travel, respawn at sanctuary
-- [ ] Save → quit → load → same place/flags/forms; autosave slot intact
+- [ ] Save → quit → load → same place/flags/Dual-Dawnbrand skills; autosave slot intact
 - [ ] Pause/resume; settings open/close; quit to title and back in
 - [ ] Build identity read back (version, package id, hash) matches tree
 
@@ -245,7 +245,7 @@ within the dark-fantasy vision, recorded in canon/docs.
       before it), Ch.2 Cinder Halo, Ch.4 Umbral Lance, Ch.8 Eclipse
       Requiem — later unlocks unreachable early via sequence break, save
       edit aside; earlier unlocks never revoked by later chapters.
-      Skill unlocks never imply a Sword/Scythe form unlock (paused,
+      Skill unlocks never imply a Sword/Scythe unlock (paused,
       PB-D2).
 - [ ] **Telegraphs/encounter caps:** telegraph floor **0.45 s**; ≤6 enemies
       active, ≤3 simultaneous telegraphs; caps hold under streaming
@@ -283,7 +283,7 @@ within the dark-fantasy vision, recorded in canon/docs.
       in idle, D24/D26), on bright and
       dark ground, amid VFX; Elyra never hidden by her own effects
 - [ ] Hit feedback: damage numbers/feedback, enemy reaction, hit-stop/
-      shake if designed — present, not excessive, consistent per form
+      shake if designed — present, not excessive, consistent per skill
 - [ ] Enemy telegraphs visible in iso view (not occluded by walls/props/
       tall enemies), ≥0.45 s, distinct per attack, colour not sole channel
 - [ ] Soft auto-aim: correct target among mixed enemies, no snap to
@@ -294,7 +294,7 @@ within the dark-fantasy vision, recorded in canon/docs.
 - [ ] Boss/elite (when in chapter scope): phase transitions, arena bounds,
       death/retry loop, reward idempotence, no soft-lock on phase skip
 - [ ] Balance probes (§9): time-to-kill, damage taken, deaths per encounter
-      recorded per form/level — data for design, not QA sign-off
+      recorded per skill/level — data for design, not QA sign-off
 
 ### 7.2 Story, quests, dialogue
 
@@ -452,7 +452,7 @@ is difficulty fair, is the core loop enjoyable, can players find the exit
 | FTUE | Can a fresh player move, fight, understand Dual daggers? | Start → first fight won | Time to first action, control confusion, Dual/Dawnbrand comprehension |
 | Chapter 1 story | Does the opening land, is the goal clear? | Start → first sanctuary + meal/quest gate beat (verify current canon beats) | Dialogue skip/read, goal recall in debrief, where they think they are going |
 | Navigation | Can they navigate without markers? | Markers off: town → sanctuary → quest objective | Landmark use, wrong turns, map opening frequency |
-| Combat feel | Are telegraphs/forms readable and fair? | Scripted encounter set, each form | Deaths per encounter, dash/buffer use, form switching, "unfair" moments with timestamps |
+| Combat feel | Are telegraphs/Dual-Dawnbrand readable and fair? | Scripted encounter set, Dual + Dawnbrand | Deaths per encounter, dash/buffer use, dagger-layer show/hide, "unfair" moments with timestamps |
 | Session length | Where do they stop, and why? | Free play, no stop point | Drop-off point, fatigue, save/quit comprehension |
 | Device/touch | Does it work in real hands on phone? | Chapter 1 path on named Android device | Thumb reach, occlusion by fingers, heat, interruptions |
 
@@ -499,7 +499,7 @@ whether help was given, or the numbers are not comparable between rounds
   encounter always advances or ends, Elyra HP never below 1 from ultimate
   self-damage, enemy/telegraph caps never exceeded. Report seed of every
   failure so it reproduces exactly.
-- **Balance data, not vibes:** per encounter/form/level record TTK, damage
+- **Balance data, not vibes:** per encounter/skill/level record TTK, damage
   dealt/taken, deaths, skill/ultimate usage, resource economy in/out.
   A balance change in the early game ripples through later encounters
   where the player has fewer resources/upgrades `[Sourced]` — regression-
@@ -583,7 +583,7 @@ minimal repro steps, expected vs actual, environment/build, evidence
 Title: [system] specific failure in one line
 Severity: blocker / major / minor / cosmetic   Priority: now / gate / later
 Build/tree: commit or hash, engine 0.9.149, platform/device
-Starting state: save/flags/quest stage/forms (attach fixture if possible)
+Starting state: save/flags/quest stage/Dual-Dawnbrand skills (attach fixture if possible)
 Steps to reproduce: numbered, minimal
 Expected (cite ticket/canon): …   Actual: …
 Frequency: always / x of y attempts / seed if simulated
@@ -625,7 +625,7 @@ per cycle, 45–90 min each:
   fixtures, fill storage — hunt data loss.
 - "Break the phone session": calls, lock, rotation/resize, Bluetooth
   audio, low battery/storage mid-combat — hunt lifecycle failures.
-- "Play it wrong": ignore tutorial, never use a form, run past every
+- "Play it wrong": ignore tutorial, never use Dawnbrand, run past every
   fight, read nothing — hunt comprehension and gating failures.
 
 Charter output is findings + new scripted/regression cases for anything
@@ -666,7 +666,7 @@ must be a counted checklist fraction with its denominator, or omitted.
 
 Pre-launch testing reaches few players; telemetry scales playtest metrics
 to consenting live sessions and is only useful when it drives action
-(drop-off cliff → pacing fix, outlier form win-rate → balance check,
+(drop-off cliff → pacing fix, outlier skill win-rate → balance check,
 crash spike on one device → hotfix) `[Sourced]`. For Eclipsia this is
 `[Eclipsia proposal / undecided]`: no analytics, accounts, cloud saves, or
 crash-reporting service is assumed. If ever adopted it needs a Neonyne

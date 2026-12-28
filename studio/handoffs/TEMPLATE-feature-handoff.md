@@ -15,7 +15,7 @@ no restated locks (point to `workflows/BOUNDARIES.md`).
   "done", until QC + integration)
 - Supersedes / superseded by: <handoff path or none>
 
-## Freshness stamp — required, update every cycle
+## Freshness stamp (stale after 48h / next cycle / state change, 136 §6) — required, update every cycle
 
 | Field | Value |
 |---|---|
