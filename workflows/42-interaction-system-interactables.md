@@ -84,8 +84,8 @@ Rules that fall out of the table:
 
 ## 3. Architecture (Blazium/GDScript, per `40`)
 
-Composition, scene-local director, no new autoload (`40` §4.2 allowlist,
-§4.3 signal tiers, §4.7 groups/layers). Four pieces, each replaceable:
+Composition, scene-local director, no new autoload (40 §4.2 allowlist,
+40 §4.3 signal tiers, 40 §4.7 groups/layers). Four pieces, each replaceable:
 
 ```text
 InteractableComponent (Area3D, layer 9 `interactable`)   on the object/NPC

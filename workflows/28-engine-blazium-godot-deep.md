@@ -956,4 +956,4 @@ https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html
 Local: `tools/APPS.md` (Blazium section),
 `game/project.godot`,
 `game/export_presets.cfg`,
-workflows `01`, `08`, `11`, `20`, `24`, `27`.
+workflows `01`, `08`, `20`, `24`, `27` (topic 11 cut 2026-12-28).

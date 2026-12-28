@@ -234,7 +234,7 @@ Nothing in this section is adopted. Each item is a separately priced coupling Ne
 | Coupling `[Proposal]` | Player read | Cost / risk |
 |---|---|---|
 | Night patrol/spawn variant (one authored encounter) | "This road is different at night" | enemy authoring + night telegraph capture; discoverability — must be hinted, never required |
-| Rain/fog reduces enemy aggro *range* slightly (17 perception) | approach in weather feels safer | perception tuning × states; invisible numbers risk (§2.5.2) — only if visibly taught |
+| Rain/fog reduces enemy aggro *range* slightly (17 perception) | approach in weather feels safer | perception tuning × states; invisible numbers risk (§2.5) — only if visibly taught |
 | Corrupted enemies stronger/more present at night or in ash-fall | corruption owns the dark | balance (48) + colour-law care; never in Briarford plaza `[Canon]` |
 | Weather-reactive enemy behaviour (shelter, dormant in day) | world logic, BotW-like | AI states (17) + animation; expensive per enemy type |
 

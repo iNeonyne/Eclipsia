@@ -124,7 +124,7 @@ Full audit trail: canon §§ cited.
 
 - **Authority tiers** `[Canon]`: Confirmed (Q1–Q200, World Q1–Q50,
   Neonyne decisions) → Working-canon proposal (§22, buildable,
-  revisable) → Unresolved (§19, do not invent; §20 ideas non-canon).
+  revisable) → Unresolved [Canon §19, do not invent; Canon §20 ideas non-canon].
   Writers may revise canon within dark-fantasy vision only by
   recording in canon/docs + digest; identity/publish/spend gates
   need Neonyne go. Fixed authored story, no branching endings;
@@ -193,7 +193,7 @@ BOUNDARIES: 3D iso, mobile-only, 60 FPS design); Corvin "killed"
 (pre-war Threnos households vs post-Exodus human-built Q27) needs
 an explicit ruling before new artificial-being lore `[Unknown]`.
 
-**Deliberately open (§19 — keep open or route to decision, never
+**Deliberately open [Canon §19 — keep open or route to decision, never
 silently fill):** continent name, region names beyond compass
 points, inland geography names, exact map/borders/distances,
 political detail, species lifespans/languages/cultural practices,
@@ -294,7 +294,7 @@ material/building · food · death rite · god emphasised · taboo ·
 greeting/hospitality rule · view of Elyra/crystals · corruption
 manifestation · enemy ecology · trade goods · **internal
 disagreement** (never one voice per region). Canon region sketches
-(§7.3.1) are strong on look/food/theme/corruption, thin on law,
+[Canon §7.3.1] are strong on look/food/theme/corruption, thin on law,
 economy, clothing, family, ritual, heraldry beyond West — the
 matrix is where those get decided, West/Briarford first:
 battlefield salvage economy, war graves, church presence vs
@@ -681,7 +681,7 @@ ledger updated same change · continuity QC requested (not self).
 ## 17. Open decisions
 
 Calendar/eras + dating conventions · per-region naming systems
-reverse-fitted to existing names · continent/region names (§19,
+reverse-fitted to existing names · continent/region names [Canon §19,
 Neonyne/delegated) · Alba vs pantheon practice · artificial-being
 timing ruling + biology sheet · species lifespans/languages ·
 codex author identity for Ch.1 (church chronicler proposal) ·

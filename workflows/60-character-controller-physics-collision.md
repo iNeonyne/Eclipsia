@@ -47,7 +47,7 @@ signup/spend/publish.
    quarantined to a short list of pushable props/debris (§9.3). This is the single decision that
    makes dash, knockback, separation and streaming deterministic enough to test headless.
 2. **Grounded motion mode, always** `[Proposal]`: `MOTION_MODE_GROUNDED`, `up_direction =
-   Vector3.UP`, for every walker including flying-ish enemies (they fake hover in the visual, §2.3).
+   Vector3.UP`, for every walker including flying-ish enemies (they fake hover in the visual, §3.3).
    Floating mode is banned for actors — it deletes floor/slope/snap semantics the whole height-band
    design (50/53) depends on.
 3. **Stairs are ramps, not steps** `[Proposal]`: visual steps + one invisible ramp collider is the

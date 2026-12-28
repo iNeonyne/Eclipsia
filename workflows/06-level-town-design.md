@@ -750,7 +750,7 @@ per map. **Gates MAP-1…MAP-8: NOT RUN.**
 ## 15. City/town morphology + level integration (2026-12-28)
 
 Ownership: 06 town morphology + single-map level integration; 21 macro
-size/spacing (§20), 53 terrain production (§18), 47 NPC behaviour,
+size/spacing (21 §20), 53 terrain production (53 §18), 47 NPC behaviour,
 69 building kit, 43 occlusion. Numbers = Eclipsia proposals, gates NOT RUN.
 
 ### 15.1 Morphology before placement (why placement felt weird)

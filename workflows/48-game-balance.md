@@ -4,9 +4,6 @@
 > Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
-**Gate ownership:** owner = 48 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
----
-
 ## 0. Pointers (duplication trim)
 
 Numbers owned elsewhere are pointers here, never second tables:
@@ -31,28 +28,7 @@ level band, difficulty preset, and player-skill tier:
 4. progression, economy, encounter, and pacing curves stay inside their
    agreed bands **at the same time**.
 
-Why this shape:
-
-- **[S]** Sirlin: balance = "a reasonably large number of options
-  available to the player are viable — especially during high-level
-  play," split into viable options during play and fairness of starting
-  options. Viable options must be meaningful, materially different, and
-  not dominated; they need not be exactly equal. (Definitions 2001–02,
-  article 2014; GDC 2009.)
-- **[S]** Becker & Görlich (2020), reviewing 14 practitioner
-  publications, found **no single consensus definition**; the Adams
-  formulation they cite — fair, neither too easy nor too hard, player
-  skill the most important factor, chance must not make skill
-  irrelevant, avoid dominant strategies — is the closest fit for a
-  single-player action RPG.
-- **[S]** Schreiber (GDC 2016): balance is creating the **appearance of
-  fairness** — part math, part systems, part psychology. A mathematically
-  fair death the player cannot explain still fails.
-- **[Synthesis]** Balance is therefore a property of **relationships**,
-  not of a number in isolation: damage vs HP vs telegraph time vs
-  dash/buffer vs reward vs respawn cost vs next-region band. A "correct
-  DPS" can still be incoherent if it makes ultimates free, farming
-  optimal, or a boss phase skippable.
+Why: **[S]** Sirlin — many viable, meaningful, non-dominated options (not exactly equal); **[S]** Becker & Görlich (2020, 14 publications) — no consensus definition, Adams fit: fair, neither too easy/hard, skill most important, chance must not make skill irrelevant, no dominant strategies; **[S]** Schreiber (GDC 2016) — appearance of fairness (math+systems+psychology; unexplained death fails even if mathematically fair). **[Synthesis]** Balance = relationships (damage vs HP vs telegraph vs dash/buffer vs reward vs respawn vs next band), never a number alone.
 
 ### 1.1 Single-player fairness ≠ PvP fairness
 
@@ -71,41 +47,20 @@ risk/time, (4) present power vs future band.
 
 ### 1.2 Vocabulary — use these words exactly
 
-- **Meaningful choice:** options differ materially, the player has the
-  information to choose, outcomes differ, and the best choice changes
-  with situation. Options that do the same thing, lose to one move, or
-  do nothing add learning cost without depth **[S, Sirlin]**.
-- **Dominant strategy:** strictly better than alternatives regardless of
-  state; "its very existence reduces the strategy of the game"
-  **[S, Sirlin]**. *Near-dominant* = best in almost all relevant states,
-  even if a theoretical counter exists that is impractical on touch.
-- **Degenerate strategy / cheese:** a repeatable pattern that wins while
-  rendering intended mechanics irrelevant (corner-camping, infinite
-  stunlock, safe-spot sniping, grind-to-trivialise, ultimate-at-1HP
-  loop). Legal but collapses the possibility space to one efficient —
-  often boring — line. Fix by redesigning incentives, not by punishing
-  optimisation **[S/Synthesis]**.
-- **Exploit/bug:** unintended rule interaction. Fix the bug; only keep a
-  degenerate-but-legal line if it is skill-expressive, bounded, and not
-  the default route for normal players.
-- **Solved:** a recognisable best action for every situation. Eclipsia
-  should be *learnable* (telegraph → response) but not *solved* at form
-  level ("always Scythe, always ultimate at X%").
-- **Trap/chaff options:** useless options are cut or buffed, not kept
-  for count **[S, Sirlin]**. Eclipsia has 3 forms × (3 skills +
-  ultimate) = 12 named combat options — small enough that **zero chaff**
-  is a realistic gate. Every one needs a job.
-- **Boring optimal:** safety pays more than risk, time is free
-  (waiting/grinding = pure upside), the flashy tool is strictly worse
-  than the safe poke. Fixes: pay out the fun/expressive line, tax the
-  degenerate one, diminishing returns on grind, cost the clock
-  **[S, practitioner]**.
+- **Meaningful choice:** options differ materially, the player has the information to choose, outcomes differ, and the best choice changes with situation. Options that do the same thing, lose to one move, or do nothing add learning cost without depth **[S, Sirlin]**.
+- **Dominant strategy:** strictly better than alternatives regardless of state; "its very existence reduces the strategy of the game" **[S, Sirlin]**. *Near-dominant* = best in almost all relevant states, even if a theoretical counter exists that is impractical on touch.
+- **Degenerate strategy / cheese:** a repeatable pattern that wins while rendering intended mechanics irrelevant (corner-camping, infinite stunlock, safe-spot sniping, grind-to-trivialise, ultimate-at-1HP loop). Legal but collapses the possibility space to one efficient — often boring — line. Fix by redesigning incentives, not by punishing optimisation **[S/Synthesis]**.
+- **Exploit/bug:** unintended rule interaction. Fix the bug; only keep a degenerate-but-legal line if it is skill-expressive, bounded, and not the default route for normal players.
+- **Solved:** a recognisable best action for every situation. Eclipsia should be *learnable* (telegraph → response) but not *solved* at form level ("always Scythe, always ultimate at X%").
+- **Trap/chaff options:** useless options are cut or buffed, not kept for count **[S, Sirlin]**. Eclipsia has 3 forms × (3 skills + ultimate) = 12 named combat options — small enough that **zero chaff** is a realistic gate. Every one needs a job.
+- **Boring optimal:** safety pays more than risk, time is free (waiting/grinding = pure upside), the flashy tool is strictly worse than the safe poke. Fixes: pay out the fun/expressive line, tax the degenerate one, diminishing returns on grind, cost the clock **[S, practitioner]**.
 
 **Dominance test [P] — flag an option if it is simultaneously**
 (1) highest effective DPS/TTK, (2) safest (range/AoE/control/i-frame/
 uptime), (3) cheapest (cooldown/self-damage/opportunity), and
 (4) best reward-per-minute, across most encounter archetypes. Winning on
 one axis is identity; winning on all axes is dominance.
+
 
 ### 1.3 Transitive, intransitive, orthogonal, situational
 
@@ -273,48 +228,21 @@ Monetisation/gacha excluded by direction; combat systems only.
 
 ## 4. Principles (the short list every ticket is judged against)
 
-1. **Viability over equality.** Every option has a job, a best situation,
-   a worst situation, and a counter. Equal numbers with different skins
-   is failure. **[S/P]**
-2. **Design the gap, not the curves.** Felt challenge ≈ content
-   difficulty ÷ player power; plot the ratio across the chapter and
-   require a sawtooth (spike, dip after unlock), not a trend to trivial
-   or brutal. **[S/P]**
-3. **Price the total cost.** Resource + time + expected HP + opportunity
-   + shadow cost (recovery, switch lock, touch-input difficulty). A
-   DPS-neutral skill that is safer is dominant; a DPS-positive skill
-   that is input-hard on mobile may be chaff. **[S/P]**
-4. **Different verbs, different limiters.** Cooldowns, charges, energy,
-   health cost, commitment, condition/uptime — mixing limiters creates
-   timing decisions; one limiter for everything creates press-when-lit.
-   **[S]**
-5. **Counters open play, not just HP bars.** Break, expose, interrupt,
-   displace, change behaviour — before reaching for a bigger multiplier.
-   **[S/P]**
-6. **No mandatory answers.** Any form can solve any normal encounter —
-   slower and riskier with the wrong form. Hard immunity is at most a
-   telegraphed boss-phase mechanic. **[P, consistent with `34`]**
-7. **Err weak with new options.** Too-weak is ignored; too-strong deletes
-   every other option. Buff the floor before raising the ceiling;
-   nerf the outlier's dominant axis, preserving identity. **[S]**
-8. **One knob per iteration, hypothesis first.** Predicted metric move
-   written before the change; side-effects traced (§11–12). **[S/P]**
-9. **Distributions, not means; context, not raw rates.** Median + p90,
-   segmented by band × preset × skill cohort. Raw usage/win-rate without
-   context lies (§10). **[S]**
-10. **Numbers live in one governed table set.** If a balance number
-    exists only in a scene/script, it does not exist for balancing
-    (§8). **[P]**
+1. **Viability over equality.** Every option has a job, a best situation, a worst situation, and a counter. Equal numbers with different skins is failure. **[S/P]**
+2. **Design the gap, not the curves.** Felt challenge ≈ content difficulty ÷ player power; plot the ratio across the chapter and require a sawtooth (spike, dip after unlock), not a trend to trivial or brutal. **[S/P]**
+3. **Price the total cost.** Resource + time + expected HP + opportunity + shadow cost (recovery, switch lock, touch-input difficulty). A DPS-neutral skill that is safer is dominant; a DPS-positive skill that is input-hard on mobile may be chaff. **[S/P]**
+4. **Different verbs, different limiters.** Cooldowns, charges, energy, health cost, commitment, condition/uptime — mixing limiters creates timing decisions; one limiter for everything creates press-when-lit. **[S]**
+5. **Counters open play, not just HP bars.** Break, expose, interrupt, displace, change behaviour — before reaching for a bigger multiplier. **[S/P]**
+6. **No mandatory answers.** Any form can solve any normal encounter — slower and riskier with the wrong form. Hard immunity is at most a telegraphed boss-phase mechanic. **[P, consistent with `34`]**
+7. **Err weak with new options.** Too-weak is ignored; too-strong deletes every other option. Buff the floor before raising the ceiling; nerf the outlier's dominant axis, preserving identity. **[S]**
+8. **One knob per iteration, hypothesis first.** Predicted metric move written before the change; side-effects traced (§11–12). **[S/P]**
+9. **Distributions, not means; context, not raw rates.** Median + p90, segmented by band × preset × skill cohort. Raw usage/win-rate without context lies (§10). **[S]**
+10. **Numbers live in one governed table set.** If a balance number exists only in a scene/script, it does not exist for balancing (§8). **[P]**
+
 
 ## 5. Combat/build balance across options
 
-Locked frame **[L]**: Dual Blades / Sword / Scythe, shards visibly
-assemble (never a solid standalone weapon), 3 skills + ultimate per
-form, ultimate enhances the form and damages Elyra (floor 1 HP), dash,
-soft auto-aim, telegraph ≥0.45 s, ≤6 enemies / ≤3 telegraphs, boss
-phases 66%/33%, input buffer 200 ms, no gear. Frame data/feel: `25`.
-TTK/hits-to-die bands: `34` §6.1. This section balances the options
-*against each other* inside that frame.
+Locked frame **[L]** (owners `07`/`25`/`34` §6.1): Dual Blades/Sword/Scythe, shards assemble (never solid standalone), 3 skills+ultimate/form, ultimate damages Elyra (floor 1 HP), dash, soft auto-aim, telegraph ≥0.45 s, ≤6 enemies/≤3 telegraphs, boss 66%/33%, buffer 200 ms, no gear. This section balances options against each other inside that frame.
 
 ### 5.1 Form identity — a Pareto profile, not a ranking [P]
 
@@ -1065,11 +993,11 @@ invalidates every TTK until re-checked) or `07`/`25` timing change
 - [ ] Preset reward rates unchanged (§6.5)
 
 **Per tuning change:**
-- [ ] Change packet (§8.5): hypothesis, diff, sim before/after, flips,
-      affected encounters, risk, rollback
+- [ ] Change packet (§8.5): hypothesis, diff, sim before/after, flips, affected encounters, risk, rollback
 - [ ] Validation + golden tests pass or diff explained + QC-approved
 - [ ] Played on device; n, preset/assist, band, build reported
 - [ ] Changelog rationale + keep/revert metric and date
+
 
 ## 14. QC gates
 **Gates status (2026-12-28):** owner = 48 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
@@ -1095,102 +1023,50 @@ boss unbuilt, no device build. Name blocker/owner. NOT RUN blocks any
 ## 15. Anti-patterns and open decisions
 
 **Anti-patterns:**
-- Equalising instead of viabilising — identical DPS, 33/33/33 usage,
-  forms feel the same.
+- Equalising instead of viabilising — identical DPS, 33/33/33 usage, forms feel the same.
 - Scalar ranking — DPS only, ignoring safety/AoE/control/input.
 - Dummy DPS — ignoring uptime/misses/overkill/targets.
 - Breakpoint blindness — silent HTK/phase flips; dead-feeling levels.
 - Multiplicative stacking exploding late game; flat-subtraction defence.
-- Positive loop without brake; punishment spiral; grind as the optimal
-  solution; free ultimate at 1 HP; checkmate/lame-duck encounters.
-- Hidden shadow costs; telemetry without context (Madness trap);
-  mean-only analysis; tuning to experts only or novices only.
-- Power creep by chapter; balancing in vacuum without dependency trace;
-  over-tuning to small-n noise; fixing feel with numbers or numbers
-  with feel.
-- Nine-skill dump; mandatory counter; double/triple counter stacking;
-  passive CDR collapse; status-by-hit-count; permanent crowd control;
-  boss CC immunity with no break conversion; free-cooldown healing;
-  infinite-support sustain; colour-only weakness communication; hidden
-  energy rules; build traps with no respec; phase invulnerability
-  wasting a self-damaging ultimate.
+- Positive loop without brake; punishment spiral; grind as the optimal solution; free ultimate at 1 HP; checkmate/lame-duck encounters.
+- Hidden shadow costs; telemetry without context (Madness trap); mean-only analysis; tuning to experts only or novices only.
+- Power creep by chapter; balancing in vacuum without dependency trace; over-tuning to small-n noise; fixing feel with numbers or numbers with feel.
+- Nine-skill dump; mandatory counter; double/triple counter stacking; passive CDR collapse; status-by-hit-count; permanent crowd control; boss CC immunity with no break conversion; free-cooldown healing; infinite-support sustain; colour-only weakness communication; hidden energy rules; build traps with no respec; phase invulnerability wasting a self-damaging ultimate.
 - Difficulty-switch farming; preset reward taxes; secret DDA/A/B.
 
 **Open decisions (flagged, not assumed):**
-1. Shared slot cooldowns (§5.2) vs independent cooldowns + swap penalty
-   — Lead B decision in `07`; telemetry model depends on it.
-2. Ultimate unpaid-cost mechanism: power scaling vs healing debt vs
-   other (§5.5); exact self-cost % and energy cadence.
-3. Weakness/resistance default values and combined-vulnerability cap
-   (§5.4) once enemy families exist.
-4. Form job assignment final (which form leads break/AoE/mobility) and
-   whether break/stagger is a core axis or boss-only.
-5. Healing model: draught-only vs draught + limited Rally recovery; whether
-   self-damage is ever recoverable.
+1. Shared slot cooldowns (§5.2) vs independent cooldowns + swap penalty — Lead B decision in `07`; telemetry model depends on it.
+2. Ultimate unpaid-cost mechanism: power scaling vs healing debt vs other (§5.5); exact self-cost % and energy cadence.
+3. Weakness/resistance default values and combined-vulnerability cap (§5.4) once enemy families exist.
+4. Form job assignment final (which form leads break/AoE/mobility) and whether break/stagger is a core axis or boss-only.
+5. Healing model: draught-only vs draught + limited Rally recovery; whether self-damage is ever recoverable.
 6. Respec cost (free vs flat coin) and catch-up multiplier visibility.
-7. Canonical table format/location and generation route to `.tres`
-   (with `40` coding architecture); golden-test tolerance values.
-8. Telemetry consent/default and event schema freeze (with `23`/`38`);
-   balance claims before telemetry exist rest on sim + playtest only.
+7. Canonical table format/location and generation route to `.tres` (with `40` coding architecture); golden-test tolerance values.
+8. Telemetry consent/default and event schema freeze (with `23`/`38`); balance claims before telemetry exist rest on sim + playtest only.
+
 
 ## 16. Sources (accessed 2026-12-27)
 
 Theory/methods:
-- Sirlin, *Balancing Multiplayer Games* Pt.1 Definitions / Pt.2 Viable
-  Options (2014; definitions 2001–02); GDC 2009 handout.
-  https://www.sirlin.net/articles/balancing-multiplayer-games-part-1-definitions ·
-  https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options
-- Becker & Görlich, *What is Game Balancing?* ParadigmPlus, 2020-04-21.
-  https://paradigmplus.itiud.org/volume1/number1/becker/
-- Schreiber, *A Course About Game Balance*, GDC 2016; transitive/
-  situational course notes (2010 course, secondary notes 2011).
-  https://www.youtube.com/watch?v=tR-9oXiytsk ·
-  https://bowling-bash.blogspot.com/2011/03/literature-game-balance-ch3-transitive.html ·
-  https://bowling-bash.blogspot.com/2011/04/literature-game-balance-ch6-situational.html
-- Dormans/Adams, Machinations & internal economies (2012), summarised:
-  https://www.gamedeveloper.com/design/emergent-mechanic-design-for-video-games-with-procedural-content
-- Giovannetti (MegaCrit), *Slay the Spire: Metrics Driven Design and
-  Balance*, GDC 2019 (secondary summary).
-  https://nick-vas.github.io/hyperdot/docs/gdc/slay-the-spire-metrics-driven-balance.html
-- Riot, */dev: Life of a Patch* (2019) and balance framework summary
-  (2020-06). https://www.leagueoflegends.com/en-gb/news/dev/dev-life-of-a-patch/ ·
-  https://www.surrenderat20.net/2020/06/red-post-collection-dev-balance.html?m=1
-- Practitioner math/sim (undated unless noted; synthesis, not authority):
-  https://mythstead.com/game-balancing ·
-  https://gamedesignerx.com/blog/damage-formulas-that-keep-every-stat-worth-taking ·
-  https://marcindudek.dev/blog/balancing-games-with-monte-carlo/ ·
-  https://datafield.dev/video-game-design/part-07/chapter-32/ ·
-  https://gdad.wiki/wiki/game-design/systems-design/probability-for-designers
+- Sirlin, *Balancing Multiplayer Games* Pt.1 Definitions / Pt.2 Viable Options (2014; definitions 2001–02); GDC 2009 handout. https://www.sirlin.net/articles/balancing-multiplayer-games-part-1-definitions · https://www.sirlin.net/articles/balancing-multiplayer-games-part-2-viable-options
+- Becker & Görlich, *What is Game Balancing?* ParadigmPlus, 2020-04-21. https://paradigmplus.itiud.org/volume1/number1/becker/
+- Schreiber, *A Course About Game Balance*, GDC 2016; transitive/ situational course notes (2010 course, secondary notes 2011). https://www.youtube.com/watch?v=tR-9oXiytsk · https://bowling-bash.blogspot.com/2011/03/literature-game-balance-ch3-transitive.html · https://bowling-bash.blogspot.com/2011/04/literature-game-balance-ch6-situational.html
+- Dormans/Adams, Machinations & internal economies (2012), summarised: https://www.gamedeveloper.com/design/emergent-mechanic-design-for-video-games-with-procedural-content
+- Giovannetti (MegaCrit), *Slay the Spire: Metrics Driven Design and Balance*, GDC 2019 (secondary summary). https://nick-vas.github.io/hyperdot/docs/gdc/slay-the-spire-metrics-driven-balance.html
+- Riot, */dev: Life of a Patch* (2019) and balance framework summary (2020-06). https://www.leagueoflegends.com/en-gb/news/dev/dev-life-of-a-patch/ · https://www.surrenderat20.net/2020/06/red-post-collection-dev-balance.html?m=1
+- Practitioner math/sim (undated unless noted; synthesis, not authority): https://mythstead.com/game-balancing · https://gamedesignerx.com/blog/damage-formulas-that-keep-every-stat-worth-taking · https://marcindudek.dev/blog/balancing-games-with-monte-carlo/ · https://datafield.dev/video-game-design/part-07/chapter-32/ · https://gdad.wiki/wiki/game-design/systems-design/probability-for-designers
 
 Reference games:
-- Alabaster Dawn (Steam store page, Radical Fish); CrossCode official
-  wiki Combat Arts / Elements. https://store.steampowered.com/app/3110760/ ·
-  https://crosscode.fandom.com/wiki/Combat_Arts · https://bw.hanabi.so/crosscode/wiki/Heat
-- Hades systems references (weapons/aspects, slots, God Mode).
-  https://teemo.dev/game-design/hades/systems/weapons-and-aspects-reference/ ·
-  https://teemo.dev/game-design/hades/systems/difficulty-heat-and-god-mode/
-- Genshin Impact combat/resistance/energy guides (systems only).
-  https://ntgame.com/en/genshin/combat/ · https://genshin-impact.fandom.com/wiki/RES
-- Dead Cells build/mechanics references; Hollow Knight combat reference.
-  https://teemo.dev/game-design/dead-cells/systems/how-a-build-fits-together/ ·
-  https://deadcells.fandom.com/wiki/Mechanics ·
-  https://teemo.dev/game-design/hollow-knight/systems/combat-and-movement-abilities/
+- Alabaster Dawn (Steam store page, Radical Fish); CrossCode official wiki Combat Arts / Elements. https://store.steampowered.com/app/3110760/ · https://crosscode.fandom.com/wiki/Combat_Arts · https://bw.hanabi.so/crosscode/wiki/Heat
+- Hades systems references (weapons/aspects, slots, God Mode). https://teemo.dev/game-design/hades/systems/weapons-and-aspects-reference/ · https://teemo.dev/game-design/hades/systems/difficulty-heat-and-god-mode/
+- Genshin Impact combat/resistance/energy guides (systems only). https://ntgame.com/en/genshin/combat/ · https://genshin-impact.fandom.com/wiki/RES
+- Dead Cells build/mechanics references; Hollow Knight combat reference. https://teemo.dev/game-design/dead-cells/systems/how-a-build-fits-together/ · https://deadcells.fandom.com/wiki/Mechanics · https://teemo.dev/game-design/hollow-knight/systems/combat-and-movement-abilities/
 
 Progression/role/process:
-- Power curves, banded scaling, sources/sinks (practitioner synthesis).
-  https://gamedesignerx.com/blog/power-curves-and-unlock-gates-how-to-pace-progression-without-grind ·
-  http://teemo.dev/game-design/concepts/progression-curves/systems/power-vs-difficulty-scaling/ ·
-  https://www.cloudspress.com/level-scaling-vs-fixed-level-enemies-which-rpg-system-is-better/ ·
-  https://machinations.io/selected-models/game-economy
-- Respec/catch-up precedents; Hades God Mode / Celeste Assist summaries.
-  https://fuxology.com/rpgs-with-the-best-respec-systems/ ·
-  https://www.marty64.net/vg101/pages/case-studies/hades-god-mode.html
-- A/B limits: AAAI 2017 Cox-model paper; small-studio power maths.
-  https://cdn.aaai.org/ojs/12941/12941-52-16458-1-2-20201228.pdf ·
-  https://hyperstone.ai/blog/ab-testing-small-studios/
-- Studio job specs (balance/systems/economy designer responsibilities):
-  Larian, CD Projekt RED, Techland, MobilityWare, CoolGames, Fun Crafters
-  — URLs in `roles/18-balance-designer.md` §11.
+- Power curves, banded scaling, sources/sinks (practitioner synthesis). https://gamedesignerx.com/blog/power-curves-and-unlock-gates-how-to-pace-progression-without-grind · http://teemo.dev/game-design/concepts/progression-curves/systems/power-vs-difficulty-scaling/ · https://www.cloudspress.com/level-scaling-vs-fixed-level-enemies-which-rpg-system-is-better/ · https://machinations.io/selected-models/game-economy
+- Respec/catch-up precedents; Hades God Mode / Celeste Assist summaries. https://fuxology.com/rpgs-with-the-best-respec-systems/ · https://www.marty64.net/vg101/pages/case-studies/hades-god-mode.html
+- A/B limits: AAAI 2017 Cox-model paper; small-studio power maths. https://cdn.aaai.org/ojs/12941/12941-52-16458-1-2-20201228.pdf · https://hyperstone.ai/blog/ab-testing-small-studios/
+- Studio job specs (balance/systems/economy designer responsibilities): Larian, CD Projekt RED, Techland, MobilityWare, CoolGames, Fun Crafters — URLs in `roles/18-balance-designer.md` §11.
 
 *Source-quality note:* Sirlin/Schreiber/Becker & Görlich, GDC talks, Riot
 framework, and studio job specs are the strongest sources. Reference-game

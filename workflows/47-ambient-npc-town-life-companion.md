@@ -774,9 +774,9 @@ the rule broken; fix and re-run, do not relabel.
 ### 19.3 Internal cross-references
 
 `06` level/town (districts, Briarford nodes, variants) · `13` writing
-(voice, barks §3.4, quest anatomy) · `17` enemy AI (nav contract §6,
-tick tiers/perf §12 — enemy-focused, not duplicated here) · `42`
+(voice, barks 13 §3.4, quest anatomy) · `17` enemy AI (nav contract 17 §6,
+tick tiers/perf 17 §12 — enemy-focused, not duplicated here) · `42`
 interaction (one-target invariant, talk contract, soft-lock matrix
-§11) · `40` coding (architecture, Resources, testing) · `08`/`29`
+42 §11) · `40` coding (architecture, Resources, testing) · `08`/`29`
 mobile perf/touch · `20` save/streaming · `43` interiors/occlusion ·
 `05`/`25` rig/animation · `24` lighting/day-night look.

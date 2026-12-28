@@ -29,7 +29,7 @@ story state — never a random timer the plot must obey.
   Neonyne gates.
 
 ## 2. Chapter 1 slice
-Fixed daytime sky; one sanctuary-light trace beat (§36) is the
+Fixed daytime sky; one sanctuary-light trace beat [Canon §36] is the
 only celestial-adjacent moment. No cycle simulation.
 
 ## 3. Ticket checklist

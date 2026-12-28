@@ -193,7 +193,7 @@ Yes — a 2D design can be rigged like a puppet. Bones move layered art
 pieces; optional mesh vertices + weights bend soft pieces (cloak, scarf,
 hair, skirt) instead of rotating them as stiff cards `[Sourced S68][S72]`.
 The catch: **one flattened PNG is not a rig-ready character.** The current
-2D Elyra (`your_files/elyra-2d-mc/char_elyra_mc_2d.png`, 877×1446) is a
+2D Elyra (877×1446 single pose, not a repo path — see 02/31) is a
 look target / single pose. Full motion needs the same design re-authored
 as separated layers with hidden overlap painted under joints; weights
 cannot separate pixels that overlap in one flat image (arm over chest,
@@ -282,9 +282,9 @@ with no shadow floats no matter how good the rig is.
   modification classes are **experimental** in Godot docs — spike in
   Blazium 0.9.149 before depending on them `[Sourced S69]`. FK clips
   must read correctly with IK off (low tier / fallback), same rule as
-  §16C.2. Procedural layer after clips: breathing, turn lean, dash
-  squash, cloak/scarf spring lag (code springs on tip bones, §8A tuning
-  spirit), hurt flash via modulate/material zone.
+  §16D.3. Procedural layer after clips: breathing, turn lean, dash
+  squash, cloak/scarf spring lag (code springs on tip bones; secondary-motion
+  tuning spirit: 25), hurt flash via modulate/material zone.
 - Face: swap sprites (eyes/mouth/brows) on head bone, dialogue set
   larger; never mesh-deform the face at gameplay size.
 

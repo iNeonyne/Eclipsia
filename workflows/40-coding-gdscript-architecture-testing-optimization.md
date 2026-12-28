@@ -4,64 +4,23 @@
 > Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
-## 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use
-
-- Project `game/`: 87 `.gd` files;
-  `scenes/{world,combat,ui,vfx}`, `scripts/{world,combat,ui,audio,demo}`,
-  `data/{dialogue,quests}`, `tests/gdscript/test_*.gd`,
-  playthrough harness.
-- Prior proof on record: Autowork 215 tests / 6,110 asserts PASS,
-  playthrough 52 checks. Treat as historical until re-run at a freeze.
-- **No `gdscript/warnings/*` settings in `project.godot`, no
-  `gdlintrc`/`.gdlintrc`** — strict typing and lint are currently
-  unenforced by configuration, whatever the code style happens to be.
-- Current gameplay code is still the **2D slice** (e.g. `Vector2` movement
-  in playthrough). The 3D-iso direction (Neonyne, 2026-12-27) supersedes it:
-  this playbook is written for the 3D target; 2D code is migration input,
-  not a pattern to copy. Renderer is still `gl_compatibility` (flip ticket
-  flagged in 24/28/29), physics 60 TPS.
-- GitHub `iNeonyne/Eclipsia` is milestone mirror only; every push needs
-  explicit Neonyne approval. Therefore **local verify is the real CI** (§6).
+## 0. Current state (2026-12-27 snapshot — HISTORICAL, re-verify before use)
+87 `.gd` files (`scenes/{world,combat,ui,vfx}`, `scripts/{world,combat,ui,audio,demo}`, `data/{dialogue,quests}`, `tests/gdscript/test_*.gd`, playthrough harness); prior proof Autowork 215 tests/6,110 asserts PASS, playthrough 52 checks (historical until re-run at freeze). No `gdscript/warnings/*` in `project.godot`, no `gdlintrc`/`.gdlintrc` — strict typing/lint unenforced by config. Gameplay code then 2D slice; 3D-iso direction supersedes it (2D = migration input, not pattern); renderer `gl_compatibility`, physics 60 TPS. GitHub `iNeonyne/Eclipsia` = milestone mirror, push needs explicit Neonyne approval — local verify is real CI (§6).
 
 ## 1. Executive coding rules
 
-1. **Typed GDScript only.** C# banned (Android export experimental, GC,
-   marshalling, .NET build complexity). GDExtension is the only escape
-   hatch, profiler-proven kernels only (§3).
-2. **Composition root, not god-objects.** One persistent `Main` owns
-   `WorldRoot` (streamed cells), Elyra, `CameraRig`, HUD/UI, scene-local
-   directors. Autoloads are few cross-scene services (§4.2). Everything
-   else is instanced, wired by its owner, freeable.
-3. **Signals up/out, calls down.** Children emit; owners call child methods
-   and wire siblings. No sibling-to-sibling references, no
-   `get_parent().get_parent()`, no `../../HUD`.
-4. **Dependency direction one-way:**
-   `data definitions (.tres/JSON) → components → actors → directors → Main`.
-   Presentation (`ui/`, `vfx/`, `audio/`) listens to gameplay; gameplay
-   never references presentation. Cycles are architecture bugs.
-5. **Canon caps are systems, not conventions.** Telegraph ≥0.45 s,
-   ≤6 enemies / ≤3 telegraphs, 200 ms input buffer, shard assembly
-   (3 skills + ultimate per form), sanctuary save/fast travel, no gear —
-   each has exactly one enforcing owner and one automated test (§4.9).
-6. **Rules in tree-free classes, Nodes as adapters.** Damage, progression,
-   quest/dialogue logic, save serialization live in `RefCounted`/`Resource`
-   with injected RNG/clock/config, so they are unit-testable headless.
-   Maths buried in `_physics_process` is untestable by construction and is
-   rejected in review, not compensated with more playthrough tests.
-7. **Autowork + custom harness; no second framework.** Autowork (native,
-   already proven) for unit/scene tests; playthrough harness (`game/tools/run_blazium.sh playthrough`)
-   for the assembled game. Do not add GUT/GdUnit4 (§5.1).
-8. **Exit code is never proof.** Runners can exit 0 with zero tests run.
-   Every gate asserts counts (tests ≥ floor, asserts > 0, checks ≥ floor)
-   and greps logs for `SCRIPT ERROR:` / `Parse Error` / `ERROR:`.
-9. **Measure before optimizing.** No profile, no optimization merge.
-   Classify the bottleneck first (script / physics / nav+anim /
-   render-CPU / GPU / spike), fix that, re-measure same scene/device (§7).
-10. **Globals are the scarce resource.** New autoload, group, physics
-    layer, bus signal, or `class_name` = architecture change needing
-    explicit justification in the ticket. Makers never self-QC code.
+1. **Typed GDScript only.** C# banned (Android export experimental, GC, marshalling, .NET build complexity). GDExtension is the only escape hatch, profiler-proven kernels only (§3).
+2. **Composition root, not god-objects.** One persistent `Main` owns `WorldRoot` (streamed cells), Elyra, `CameraRig`, HUD/UI, scene-local directors. Autoloads are few cross-scene services (§4.2). Everything else is instanced, wired by its owner, freeable.
+3. **Signals up/out, calls down.** Children emit; owners call child methods and wire siblings. No sibling-to-sibling references, no `get_parent().get_parent()`, no `../../HUD`.
+4. **Dependency direction one-way:** `data definitions (.tres/JSON) → components → actors → directors → Main`. Presentation (`ui/`, `vfx/`, `audio/`) listens to gameplay; gameplay never references presentation. Cycles are architecture bugs.
+5. **Canon caps are systems, not conventions.** Telegraph ≥0.45 s, ≤6 enemies / ≤3 telegraphs, 200 ms input buffer, shard assembly (3 skills + ultimate per form), sanctuary save/fast travel, no gear — each has exactly one enforcing owner and one automated test (§4.9).
+6. **Rules in tree-free classes, Nodes as adapters.** Damage, progression, quest/dialogue logic, save serialization live in `RefCounted`/`Resource` with injected RNG/clock/config, so they are unit-testable headless. Maths buried in `_physics_process` is untestable by construction and is rejected in review, not compensated with more playthrough tests.
+7. **Autowork + custom harness; no second framework.** Autowork (native, already proven) for unit/scene tests; playthrough harness (`game/tools/run_blazium.sh playthrough`) for the assembled game. Do not add GUT/GdUnit4 (§5.1).
+8. **Exit code is never proof.** Runners can exit 0 with zero tests run. Every gate asserts counts (tests ≥ floor, asserts > 0, checks ≥ floor) and greps logs for `SCRIPT ERROR:` / `Parse Error` / `ERROR:`.
+9. **Measure before optimizing.** No profile, no optimization merge. Classify the bottleneck first (script / physics / nav+anim / render-CPU / GPU / spike), fix that, re-measure same scene/device (§7).
+10. **Globals are the scarce resource.** New autoload, group, physics layer, bus signal, or `class_name` = architecture change needing explicit justification in the ticket. Makers never self-QC code.
 
----
+
 
 ## 2. GDScript craft
 
@@ -306,7 +265,6 @@
   `_ready` runs once, children first — wrong-callback placement is a top
   agent error. Per-frame allocations (§7.2).
 
----
 
 ## 3. Language boundaries
 
@@ -332,7 +290,6 @@
 - `[Sourced]` The cheapest optimization is usually calling one C++ engine
   function instead of looping in GDScript (§7).
 
----
 
 ## 4. Godot architecture
 
@@ -555,91 +512,24 @@
 
 ### 4.9 UI decoupling, folders, ECS verdict, determinism, canon map
 
-- UI `[Proposal]`: scenes expose `show_*()/set_*()` view methods, emit
-  intent signals (`fast_travel_chosen(id)`); never import combat/world
-  scripts or read Elyra/enemy nodes. `Main`/`HUDPresenter` subscribes to
-  Tier 2/3 signals **plus an initial state snapshot** (signals only reach
-  already-connected listeners). Touch controls produce the same intents
-  as any input device into `InputBuffer`; gameplay consumes intents,
-  never widgets. CanvasLayers HUD 10 / menus 20 / dialogue 25 /
-  fade-loading 30 / modal 40; pause via `SceneTree.paused` +
-  `process_mode` per layer.
-- Folders `[Sourced/Proposal]`: keep the existing top-level split
-  (migration churn not worth it); mirror feature names across
-  `scenes/`+`scripts/`+`data/` so one name finds everything; new
-  self-contained features may co-locate scene+script+data. Add
-  `autoload/`, `core/` (`physics_layers.gd`, `groups.gd`, `ids.gd`,
-  `rng_streams.gd`, `input_buffer.gd`), `components/` (`.gd`+`.tscn`
-  together), `scripts/directors/`, `data/definitions/`,
-  (no `data/localization/` — localisation excluded, BOUNDARIES rule 6). Lowercase `snake_case` files (PCK is
-  case-sensitive), root node `PascalCase` matching file, IDs `StringName`.
-  `scripts/demo/` quarantined: shipped code never references demo; demo
-  deleted before milestone builds, not archived in-project.
-- ECS `[Sourced/Proposal]`: Godot deliberately isn't ECS (nodes =
-  data+logic, composition above component level). **No ECS framework/
-  addon for Eclipsia:** ≤6 active enemies + authored story is orders of
-  magnitude below ECS payoff; it would fight editor/instancing/
-  AnimationTree/agent testability. Node composition + data-oriented
-  pockets only where counts are high (MultiMesh dressing, GPU particles,
-  shard transforms in plain arrays). A future swarm feature is one
-  isolated data-oriented subsystem behind a director, not a re-architecture.
-- Determinism `[Sourced/Proposal]`: fixed physics tick (60 TPS) +
-  interpolation; gameplay logic/input/AI in `_physics_process`; don't set
-  interpolated transforms outside the tick; `reset_physics_interpolation()`
-  on teleport. **Deterministic-enough single-player, not lockstep:** all
-  gameplay timing on physics ticks (FSMs, telegraphs, hit windows,
-  cooldowns, buffer expiry, AI); `_process` presentation only. Don't chase
-  120 Hz physics on mobile — interpolation covers high-refresh displays.
-  Seeded RNG streams per system (`combat_rng`, `loot_rng`, `ambient_rng`)
-  in `Session`, seeded from save; never global `randf()` in gameplay.
-  Hit resolution from authored shapes/timings, `CharacterBody3D` + Areas +
-  queries; no gameplay-critical `RigidBody3D` stacks. Physics results may
-  vary by device — never promise cross-device bit determinism; design so
-  small variance can't change outcomes.
+- UI `[Proposal]`: scenes expose `show_*()/set_*()` view methods, emit intent signals (`fast_travel_chosen(id)`); never import combat/world scripts or read Elyra/enemy nodes. `Main`/`HUDPresenter` subscribes to Tier 2/3 signals **plus an initial state snapshot** (signals only reach already-connected listeners). Touch controls produce the same intents as any input device into `InputBuffer`; gameplay consumes intents, never widgets. CanvasLayers HUD 10 / menus 20 / dialogue 25 / fade-loading 30 / modal 40; pause via `SceneTree.paused` + `process_mode` per layer.
+- Folders `[Sourced/Proposal]`: keep the existing top-level split (migration churn not worth it); mirror feature names across `scenes/`+`scripts/`+`data/` so one name finds everything; new self-contained features may co-locate scene+script+data. Add `autoload/`, `core/` (`physics_layers.gd`, `groups.gd`, `ids.gd`, `rng_streams.gd`, `input_buffer.gd`), `components/` (`.gd`+`.tscn` together), `scripts/directors/`, `data/definitions/`, (no `data/localization/` — localisation excluded, BOUNDARIES rule 6). Lowercase `snake_case` files (PCK is case-sensitive), root node `PascalCase` matching file, IDs `StringName`. `scripts/demo/` quarantined: shipped code never references demo; demo deleted before milestone builds, not archived in-project.
+- ECS `[Sourced/Proposal]`: Godot deliberately isn't ECS (nodes = data+logic, composition above component level). **No ECS framework/ addon for Eclipsia:** ≤6 active enemies + authored story is orders of magnitude below ECS payoff; it would fight editor/instancing/ AnimationTree/agent testability. Node composition + data-oriented pockets only where counts are high (MultiMesh dressing, GPU particles, shard transforms in plain arrays). A future swarm feature is one isolated data-oriented subsystem behind a director, not a re-architecture.
+- Determinism `[Sourced/Proposal]`: fixed physics tick (60 TPS) + interpolation; gameplay logic/input/AI in `_physics_process`; don't set interpolated transforms outside the tick; `reset_physics_interpolation()` on teleport. **Deterministic-enough single-player, not lockstep:** all gameplay timing on physics ticks (FSMs, telegraphs, hit windows, cooldowns, buffer expiry, AI); `_process` presentation only. Don't chase 120 Hz physics on mobile — interpolation covers high-refresh displays. Seeded RNG streams per system (`combat_rng`, `loot_rng`, `ambient_rng`) in `Session`, seeded from save; never global `randf()` in gameplay. Hit resolution from authored shapes/timings, `CharacterBody3D` + Areas + queries; no gameplay-critical `RigidBody3D` stacks. Physics results may vary by device — never promise cross-device bit determinism; design so small variance can't change outcomes.
 
-  | Canon rule | Owner | Test |
-  |---|---|---|
-  | Telegraph ≥0.45 s | `AttackDefinition.validate()` + FSM clamp | Data validation, all attacks |
-  | ≤6 enemies / ≤3 telegraphs | `EncounterDirector` + telegraph token pool (3) | Simulated encounter asserts caps |
-  | 200 ms input buffer | `game/scripts/combat3d/input_buffer.gd` timestamped intents | Unit: valid ≤200 ms, expired after |
-  | Shard forms, 3 skills + ultimate | `ShardFormController` + `FormDefinition.validate()` | Data validation + switch smoke |
-  | Sanctuary save/fast travel/death | `SceneFlow` + `SaveService` + `Session` | Checkpoint/restore integration |
-  | No gear | No equipment types/folders/UI | Audit grep |
+  | Canon rule | Owner | Test | |---|---|---| | Telegraph ≥0.45 s | `AttackDefinition.validate()` + FSM clamp | Data validation, all attacks | | ≤6 enemies / ≤3 telegraphs | `EncounterDirector` + telegraph token pool (3) | Simulated encounter asserts caps | | 200 ms input buffer | `game/scripts/combat3d/input_buffer.gd` timestamped intents | Unit: valid ≤200 ms, expired after | | Shard forms, 3 skills + ultimate | `ShardFormController` + `FormDefinition.validate()` | Data validation + switch smoke | | Sanctuary save/fast travel/death | `SceneFlow` + `SaveService` + `Session` | Checkpoint/restore integration | | No gear | No equipment types/folders/UI | Audit grep |
 
----
+
 
 ## 5. Testing strategy
 
 ### 5.1 Framework verdict: Autowork + harness, nothing else
 
-- `[Sourced]` Godot ships no built-in unit runner; community options are
-  GUT (GDScript-first, xUnit asserts, `GutTest`, `test_*.gd`, doubles,
-  `gut_cmdln.gd` CLI) and GdUnit4 (fluent asserts, GDScript+C#, scene
-  runner with input simulation, refuses headless without
-  `--ignoreHeadlessMode` because simulated input needs a display/Xvfb).
-  Rule of thumb: GUT for pure GDScript, GdUnit4 for C#/heavy scene-input.
-- `[Sourced]` **Both can exit 0 when zero tests ran** (missing import/
-  class_name cache, wrong dir) — hence count floors (§6).
-- `[Sourced]` Autowork (Blazium-native, GUT-inspired, zero deps):
-  `AutoworkTest`, discovery via `.autoworkconfig.json`, 30+ assertions,
-  `watch_signals` + `assert_signal_emitted`, `stub().to_return()` /
-  `spy()` / `assert_called`, parameterized `use_parameters([...])`,
-  engine/input simulation, frame/time manipulation, orphan detection,
-  headless CLI with exit code, JUnit (`--aw-junit=<path>`) + JSON results
-  (default `user://autowork_results.json`). API marked **Experimental**.
-  https://docs.blazium.app/classes/class_autowork.html
-- `[Proposal]` **Keep Autowork (L1–L2) + custom harness (L3). Do not add
-  GUT/GdUnit4** — already proven at 215 tests here; a second framework
-  means two discovery conventions, two mocking APIs, version-pinning
-  against a 4.8 fork, for no capability Eclipsia lacks. Adopt one only for
-  a named blocking gap proven in a spike, for that gap only, with a
-  removal plan. Pin engine version + `.autoworkconfig.json` + exact
-  invocation in the repo; re-verify on every Blazium bump (Experimental).
-  `[Verify]` full Autowork CLI flag spelling on 0.9.149 from `--help` +
-  the repo's proven invocation; never invent flags from GUT habits
-  (`-gdir` etc. are GUT-only). Unknown CLI args are silently ignored by
-  Godot — flags fail *open*, so prove each flag took effect (JUnit file
-  exists with count > 0).
+- `[Sourced]` Godot ships no built-in unit runner; community options are GUT (GDScript-first, xUnit asserts, `GutTest`, `test_*.gd`, doubles, `gut_cmdln.gd` CLI) and GdUnit4 (fluent asserts, GDScript+C#, scene runner with input simulation, refuses headless without `--ignoreHeadlessMode` because simulated input needs a display/Xvfb). Rule of thumb: GUT for pure GDScript, GdUnit4 for C#/heavy scene-input.
+- `[Sourced]` **Both can exit 0 when zero tests ran** (missing import/ class_name cache, wrong dir) — hence count floors (§6).
+- `[Sourced]` Autowork (Blazium-native, GUT-inspired, zero deps): `AutoworkTest`, discovery via `.autoworkconfig.json`, 30+ assertions, `watch_signals` + `assert_signal_emitted`, `stub().to_return()` / `spy()` / `assert_called`, parameterized `use_parameters([...])`, engine/input simulation, frame/time manipulation, orphan detection, headless CLI with exit code, JUnit (`--aw-junit=<path>`) + JSON results (default `user://autowork_results.json`). API marked **Experimental**. https://docs.blazium.app/classes/class_autowork.html
+- `[Proposal]` **Keep Autowork (L1–L2) + custom harness (L3). Do not add GUT/GdUnit4** — already proven at 215 tests here; a second framework means two discovery conventions, two mocking APIs, version-pinning against a 4.8 fork, for no capability Eclipsia lacks. Adopt one only for a named blocking gap proven in a spike, for that gap only, with a removal plan. Pin engine version + `.autoworkconfig.json` + exact invocation in the repo; re-verify on every Blazium bump (Experimental). `[Verify]` full Autowork CLI flag spelling on 0.9.149 from `--help` + the repo's proven invocation; never invent flags from GUT habits (`-gdir` etc. are GUT-only). Unknown CLI args are silently ignored by Godot — flags fail *open*, so prove each flag took effect (JUnit file exists with count > 0).
+
 
 ### 5.2 Test pyramid
 
@@ -765,7 +655,6 @@ exact pixels/frame-perfect timing.
   directive). Catches "scene broke/material missing/UI overlapped", not
   art quality (independent QC + Neonyne identity verdicts).
 
----
 
 ## 6. Headless checks and local-first CI
 
@@ -803,7 +692,6 @@ Android gates: preset audit (package `com.eclipsia.game` from
 APK size budget + delta; export success ≠ device proof.
 
 ### 6.2 Verification gate — real entry points only
-> Gate status 2026-12-28: NOT RUN until run; owner: 40 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 There is no `tools/verify.sh`, `validate_content.py`, or
 `scripts/autotest.gd` — do not write commands for them. The gate is:
@@ -853,7 +741,6 @@ default verify; "tests pass" claims include counts + engine version + log
 path. Headless import is not rendering proof; desktop/Xvfb is not device
 proof.
 
----
 
 ## 7. Code optimization (CPU/script only; art/asset budgets in 04/08/22)
 
@@ -1105,7 +992,6 @@ proof.
 - Copying blog budget numbers (draw calls, pool thresholds, typing
   percentages) as facts — starting hypotheses for device tests only.
 
----
 
 ## 8. Checklists
 
@@ -1150,38 +1036,14 @@ as device proof.
 
 ## 9. Open verifications before freeze
 
-1. Blazium 0.9.149 parity: typed dictionaries, warning names/defaults
-   (canary script per warning), `@export_tool_button`, `--check-only` /
-   `--import` / `--export-pack` / `--main-pack` / `--fixed-fps` /
-   `--write-movie`, AnimationMixer/NavigationAgent3D/Area3D/MultiMesh APIs.
-2. Autowork CLI: exact run-all/config/filter flags, exit codes for
-   fail vs zero-tests vs pending (assume exit-0-on-zero until disproven).
-3. Fix-up cost of §2.7 warnings across the current 87 files; pin gdtoolkit
-   version and test against Blazium syntax actually used (traits/structs
-   may break its parser — engine wins).
-4. Input simulation under Xvfb via Autowork/harness: which touch/action
-   paths drive headless, which stay device-only (P7).
-5. Physics determinism spot-check on VM: same L2 physics test 20×,
-   insertion-order sensitivity in streaming spawn code.
-6. All numeric budgets (frame sub-budgets, query counts, cell size, nav
-   values, screenshot tolerance) validated on POCO + weaker device.
+1. Blazium 0.9.149 parity: typed dictionaries, warning names/defaults (canary script per warning), `@export_tool_button`, `--check-only` / `--import` / `--export-pack` / `--main-pack` / `--fixed-fps` / `--write-movie`, AnimationMixer/NavigationAgent3D/Area3D/MultiMesh APIs.
+2. Autowork CLI: exact run-all/config/filter flags, exit codes for fail vs zero-tests vs pending (assume exit-0-on-zero until disproven).
+3. Fix-up cost of §2.7 warnings across the current 87 files; pin gdtoolkit version and test against Blazium syntax actually used (traits/structs may break its parser — engine wins).
+4. Input simulation under Xvfb via Autowork/harness: which touch/action paths drive headless, which stay device-only (P7).
+5. Physics determinism spot-check on VM: same L2 physics test 20×, insertion-order sensitivity in streaming spawn code.
+6. All numeric budgets (frame sub-budgets, query counts, cell size, nav values, screenshot tolerance) validated on POCO + weaker device.
+
 
 ## 10. Sources
 
-Godot official: static typing, style guide, warning system, scene
-organization, autoloads vs regular nodes, singletons, resources, groups,
-physics introduction/interpolation, background loading, project
-organization, scripting languages, command line tutorial, general + CPU
-optimization, profiler/debugger panel, Performance + custom monitors,
-AnimationMixer, NavigationAgent3D/NavigationServer, Area3D,
-PhysicsDirectSpaceState3D, WorkerThreadPool/multiple threads, MultiMesh,
-Engine (time_scale/ticks) — docs.godotengine.org (URLs inline above).
-Blazium: Autowork class docs + announcement (docs.blazium.app,
-blazium.app). gdtoolkit: github.com/Scony/godot-gdscript-toolkit.
-Practitioner/secondary (labelled in research): Allen Pestaluky strict
-typing, GDQuest GDScript optimization (3.2-era, principles only), GUT
-command-line docs, GUT/GdUnit4 headless comparison + zero-test trap
-(openredsoftware), determinism research (clarob/hyperdot), screenshot
-regression + Movie Maker determinism (bugnet/linuxgpu), flaky-test
-quarantine policy, golden/snapshot patterns. Exact percentages/thresholds
-from secondary sources are hypotheses, not Eclipsia facts.
+Godot official: static typing, style guide, warning system, scene organization, autoloads vs regular nodes, singletons, resources, groups, physics introduction/interpolation, background loading, project organization, scripting languages, command line tutorial, general + CPU optimization, profiler/debugger panel, Performance + custom monitors, AnimationMixer, NavigationAgent3D/NavigationServer, Area3D, PhysicsDirectSpaceState3D, WorkerThreadPool/multiple threads, MultiMesh, Engine (time_scale/ticks) — docs.godotengine.org (URLs inline above). Blazium: Autowork class docs + announcement (docs.blazium.app, blazium.app). gdtoolkit: github.com/Scony/godot-gdscript-toolkit. Practitioner/secondary (labelled in research): Allen Pestaluky strict typing, GDQuest GDScript optimization (3.2-era, principles only), GUT command-line docs, GUT/GdUnit4 headless comparison + zero-test trap (openredsoftware), determinism research (clarob/hyperdot), screenshot regression + Movie Maker determinism (bugnet/linuxgpu), flaky-test quarantine policy, golden/snapshot patterns. Exact percentages/thresholds from secondary sources are hypotheses, not Eclipsia facts.

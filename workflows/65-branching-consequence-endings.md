@@ -22,7 +22,7 @@ Eclipsia's story is already decided where it matters most, and that is a strengt
 Summary only — `gdd-canon.md` wins; do not re-table beyond this.
 
 - **Fixed spine, no branching storylines/endings** `[Canon §1.3, §30]`. Ordered main-quest chain in a freely explored open world; exploration order/route/pace are the player's, story order is not. Chapter count is a working outline (12 chapters, 3 arcs), not a hard limit — budgets in §14 are per-chapter shapes that survive chapters merging or splitting.
-- **Nia dies at the end of Chapter 3**, shielding Elyra from a corrupted dragon-like monster (Ashwing, §25.8), because Elyra has not regained all her power; the entity first notices Elyra then `[Canon]`. **Not branchable, not preventable, not softened by optional play.** Optional scenes deepen grief;
+- **Nia dies at the end of Chapter 3**, shielding Elyra from a corrupted dragon-like monster (Ashwing [Canon §25.8]), because Elyra has not regained all her power; the entity first notices Elyra then `[Canon]`. **Not branchable, not preventable, not softened by optional play.** Optional scenes deepen grief;
 - **Corvin lives** `[Canon §25.5]`. Elyra defeats Father Corvin in Ch.9 and does not kill him; Selene strips his office and confines him to a road waystation. No player option kills, spares-as-mercy- menu, or redeems him;
 - **Ending order is fixed** `[Canon §15.3–15.5]`: Elyra kills/frees Aevon (already dead, consciousness trapped in the entity-controlled corpse;
 - **Maren lives into the epilogue** with a corrupted arm/hand and lost healing magic, learning plant/herbal healing `[Canon]`. Permanent visible cost; no choice cures him.
@@ -108,7 +108,7 @@ The table's logic: the closer a choice sits to a canon lock, the more its conseq
 
 ### 4.3 Enacted choice — Eclipsia's signature form
 
-Canon already chose this at the hinge (Ch.11 serve-then-open) and at the naming (acceptance as verb, §25.7). Generalise it `[Proposal]`:
+Canon already chose this at the hinge (Ch.11 serve-then-open) and at the naming (acceptance as verb [Canon §25.7]). Generalise it `[Proposal]`:
 
 - A big decision is staged as **sustained ordinary verbs** — carry, serve, sit, eat, mend, stay, walk away, lower shards — performed by the player in the world, not picked from a menu. The choice is legible because the alternative (not doing it, doing it in the other order, leaving) is physically available.
 - Enacted choices need a **refusal path that is also enacted**: the player can set the bowl down and leave, and the scene notices. If the verb is mandatory and uninterruptible, it is a cutscene with extra input — honest as a cutscene, dishonest as a choice (§13).

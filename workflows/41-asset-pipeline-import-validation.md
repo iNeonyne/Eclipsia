@@ -4,49 +4,19 @@
 > Owner: 41 — Asset Production Pipeline + Import Validation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
-**Gate ownership:** owner = 41 playbook maker; checker = independent agent for code/technical proof
-(maker ≠ checker), user look verdict for art (no art-QC gate, PB-D14); every gate measurable
-(count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition.
-Budgets = BOUNDARIES.md pointer.
-
 ## 0. Verdict in one page
 
-**Two pipelines, never mixed (HD-2D lock; BOUNDARIES PB-D1–PB-D15):**
-
-1. **Cast = 2D sprite-atlas pipeline (§17).** Elyra/NPC/enemy/boss/companion are detailed **256×384
-   sprites, 8-dir guaranteed / 16 stretch**, packed into residency atlases (spritepacker /
-   Python+Pillow), imported as `SpriteFrames`/`AtlasTexture` or one layered quad per actor,
-   validated by manifest + frame-economy + memory math (§17.2–17.9). **No cast GLB, T-pose,
-   skeleton, skinning, or cast LOD mesh** — any such instruction is dead scope. Elyra: black cloth
-   gloves with gold trim intact at full health; damage tears gloves, revealing robotic internals
-   (LOCKED) as sprite variants, never a 3D damage mesh. Portraits are 2D.
-2. **Town = 3D GLB pipeline (§2–§16).** Buildings/kit/props/terrain dressing only: `.blend` → `.glb`
-   → validated → imported scene + `.import` → wrapper if gameplay nodes needed → manifest entry. GLB
-   is a deliverable, not source of truth; never edit imported scenes (reimport overwrites).
-3. **12 shards = 12 separate LOCKED 2D sprites** (§17.6/§17.8): 12 `Sprite3D`/`AnimatedSprite3D`
-   nodes, worst case 12 draws, one shared atlas + material (cuts binds/state changes, not draws;
-   **no 1-draw claim** — that would need an evidenced MultiMesh/quad-mesh route, not the chosen
-   route, PB-D2/121). Never a solid/hilt mesh, never baked into body frames; separateness is never
-   traded for draws. Budget: BOUNDARIES PB-D15 pointer only.
-4. **Compression extensions banned for engine-bound GLBs** (`KHR_draco_mesh_compression`,
-   `EXT_meshopt_compression`, required `KHR_mesh_quantization` refused `[Sourced §14]`): gltfpack
-   defaults unsafe; only `-noq`, no-`-c` route (§7.2), after one-asset import proof in Blazium
-   0.9.149.
-5. **Validation:** source audit → file audit (GLB town / atlas cast) → headless Blazium import +
-   scene walk → gameplay-camera capture (ortho yaw 45°, pitch −35.264°, ~9 m) → Android device
-   proof. Lower-layer PASS never substitutes for higher. Report PASS/FAIL/NOT RUN/BLOCKED with owner
-   + evidence (§11).
-6. **QC:** independent code/technical QC (maker never self-QCs proof claims: counts, import,
-   budgets, device); **no art-QC gate** — user look verdict decides art and can reopen anything.
+Two pipelines, never mixed (locks: header/BOUNDARIES):
+1. **Cast = 2D sprite-atlas (§17):** Elyra/NPC/enemy/boss/companion detailed 256×384, 8-dir guaranteed/16 stretch, residency atlases (spritepacker/Python+Pillow), `SpriteFrames`/`AtlasTexture` or one layered quad/actor; manifest + frame-economy + memory math (§17.2–17.9). No cast GLB/T-pose/skeleton/skinning/LOD mesh (dead scope); Elyra gloves/damage = sprite variants per 31 §6/6A, never 3D damage mesh; portraits 2D.
+2. **Town = 3D GLB (§2–§16):** buildings/kit/props/terrain dressing only: `.blend` → `.glb` → validated → imported scene + `.import` → wrapper if needed → manifest. GLB is deliverable, not source; never edit imported scenes (reimport overwrites).
+3. **12 shards = 12 separate LOCKED 2D sprites** (§17.6/§17.8): 12 `Sprite3D`/`AnimatedSprite3D`, worst case 12 draws, shared atlas+material cuts binds not draws (no 1-draw claim without evidenced MultiMesh/quad route, PB-D2/121); never solid/hilt mesh or baked into body; separateness never traded for draws; budget BOUNDARIES PB-D15 pointer only.
+4. **Compression extensions banned** for engine GLBs (`KHR_draco_mesh_compression`, `EXT_meshopt_compression`, required `KHR_mesh_quantization` refused [Sourced §14]): gltfpack only `-noq`, no-`-c` (§7.2), after one-asset Blazium 0.9.149 import proof.
+5. **Validation:** source audit → file audit (GLB town/atlas cast) → headless import + scene walk → gameplay-camera capture (ortho yaw 45°, pitch −35.264°, ~9 m) → Android device proof; lower PASS never substitutes higher; PASS/FAIL/NOT RUN/BLOCKED with owner+evidence (§11).
+6. **QC:** independent code/technical QC (maker never self-QCs counts/import/budgets/device); no art-QC gate — user look verdict decides art, can reopen anything.
 
 ## 1. Scope, inputs, outputs
 
-**Use for:** (a) cast sprite-atlas production/import (§17: Elyra/NPC/enemy/boss/shards/portraits),
-and (b) every new/changed **town** 3D asset (prop, kit piece, house, vegetation, scatter set) plus
-batch import/kit assembly. Cast is never a 3D asset. **Not for:** modelling craft (`12`), character
-topology (`02`), texture painting (`04`), art direction/palette law (`30`), level layout (`06`),
-shader/lighting design (`24`), scene perf tuning beyond asset budgets (`08/28/29`), publishing
-(owner gate).
+**Use for:** (a) cast sprite-atlas production/import (§17), (b) every new/changed town 3D asset + batch import/kit assembly. Cast is never 3D. **Not for:** modelling craft (`12`), character topology (`02`), texture painting (`04`), art direction/palette (`30`), level layout (`06`), shader/lighting (`24`), scene perf beyond asset budgets (`08/28/29`), publishing (owner gate).
 
 | Stage | Input (must exist first) | Output (done =) |
 |---|---|---|
@@ -578,37 +548,13 @@ ownership/status: header + §11; not restated per section.)
 ## 9. Worked examples
 
 ### 9.1 Well (hero prop, reference piece) `[local 03/22]`
-
-Brief: `prop_briar_well`, hero, 800–2,000 tris, 1–2 materials, 256² unique/atlas, 128 px/m town
-lock, footprint ~1.6 m, pivot base centre, convex collision proxy, import LODs ON. Recipe: 12-sided
-stone ring (delete unseen bottom), two posts, 8-sided crank, pitched roof two slabs + ridge, rope
-cylinder, tapered 8-sided bucket; stone courses from texture + protruding rim stones; interior dark
-disc, not modelled depth. Lesson from well v2 `[local 22]`: 1.41 MB / 276 meshes / 28k upload verts
-— draw calls, not tris, were the cost; gltfpack `-kn -km` → 919 KB and quantize+512 → 879 KB were
-**size proofs only** (quantized output engine-unsafe §7.2; neither proves import/look/FPS). Correct
-route: merge static parts by material (or `-noq -kn -km`), one shared `mat_briar_stone_wood` +
-optional second material, `well_collision-convcolonly` proxy, re-run Layers A–C, capture beside
-Elyra day/night. Until rerun: import/look/device = `NOT RUN`.
+Brief `prop_briar_well`: hero, 800–2,000 tris, 1–2 materials, 256² unique/atlas, 128 px/m, footprint ~1.6 m, pivot base centre, convex collision proxy, import LODs ON. Recipe: 12-sided stone ring (delete unseen bottom), two posts, 8-sided crank, pitched roof two slabs+ridge, rope cylinder, tapered 8-sided bucket; stone courses texture + protruding rim stones; interior dark disc. Well v2 lesson `[local 22]`: 1.41 MB/276 meshes/28k upload verts — draw calls, not tris, were cost; gltfpack `-kn -km` → 919 KB, quantize+512 → 879 KB were **size proofs only** (quantized engine-unsafe §7.2; neither proves import/look/FPS). Route: merge static parts by material (or `-noq -kn -km`), shared `mat_briar_stone_wood` + optional second, `well_collision-convcolonly`, re-run Layers A–C, capture beside Elyra day/night; until rerun import/look/device = `NOT RUN`.
 
 ### 9.2 House (kit-assembled) `[local 01/03, proposal numbers]`
-
-Pieces `kit_briar_wall_plain_2m`, `…_wall_window_2m`, `…_wall_door_2m`, `…_corner_1m`,
-`…_roof_straight_2m`, `…_roof_gable_2m`, `…_floor_2m`, chimney/porch/trim; each 100–500 tris, 1
-shared trim material, 256² trim at locked density, 2 m module / 3 m storey / door ≥1.2 m, one roof
-pitch/wall thickness; assembled 1,500–4,000 tris, 1–2 materials. Roof + front-wall stub are separate
-fade-ready pieces (occlusion `01` §7) — **never join whole house into one mesh** unless fade
-redesigned. Collision: `-colonly` proxies or GridMap collision; doorway tested with Elyra capsule;
-navmesh rebaked after layout change. Anti-grid: rotate/flip variants, roof height/colour within
-heraldry palette, functional prop clusters, focal plaza `[Canon]`. Validator extras: kit snap
-assembly (no gaps/overlaps/manual offsets), trim-strip UV alignment, variants share
-footprint/pivot/UV with base.
+Pieces `kit_briar_wall_plain_2m`, `…_wall_window_2m`, `…_wall_door_2m`, `…_corner_1m`, `…_roof_straight_2m`, `…_roof_gable_2m`, `…_floor_2m`, chimney/porch/trim; each 100–500 tris, 1 shared trim material, 256² trim at locked density, 2 m module/3 m storey/door ≥1.2 m, one roof pitch/wall thickness; assembled 1,500–4,000 tris, 1–2 materials. Roof + front-wall stub separate fade-ready pieces (occlusion `01` §7) — never join whole house into one mesh unless fade redesigned. Collision `-colonly`/GridMap; doorway tested with Elyra capsule; navmesh rebaked after layout change. Anti-grid: rotate/flip variants, roof height/colour within heraldry palette, functional prop clusters, focal plaza `[Canon]`. Validator: kit snap (no gaps/overlaps/manual offsets), trim-strip UV alignment, variants share footprint/pivot/UV.
 
 ### 9.3 Character (Elyra) — sprite pipeline only
-
-Craft/identity `02/05/31` (2D); pipeline contract §17 (256×384 packs, 8/16, layered quad, wrapper
-`CharacterBody3D` + capsule (60), 12 separate shard sprites §17.6, black cloth gloves with gold trim + robotic damage
-variants, 2D portraits). No GLB/T-pose/rig/skin/LOD-mesh step. Identity changes are an owner gate;
-pipeline never "fixes" identity.
+Craft/identity `02/05/31`; contract §17 (256×384 packs, 8/16, layered quad, wrapper `CharacterBody3D`+capsule (60), 12 separate shard sprites §17.6, gloves/damage variants per 31 §6/6A, 2D portraits). No GLB/T-pose/rig/skin/LOD-mesh. Identity changes = owner gate; pipeline never "fixes" identity.
 
 ## 10. Manifest, provenance, versioning
 
@@ -637,6 +583,8 @@ master ruling]`.
 
 ## 11. QA gates PASS / FAIL / NOT RUN / BLOCKED
 
+Owner = 41 maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (PB-D14); every gate measurable (count/threshold/capture/device rung) with evidence path, else NOT RUN + unblock. Budgets = BOUNDARIES pointer.
+
 - **PASS** — ran on current files, evidence recorded (report/capture/counts); old PASS on old files
   = NOT RUN.
 - **FAIL** — ran and breached; no level entry until fixed or coordinator-waived in writing
@@ -662,37 +610,27 @@ Batch rule: gates per asset; batch report lists every asset's table — one gree
 ## 12. Checklists (copy into tickets)
 
 ### 12.1 Maker — per asset
-- [ ] Brief G0: budget row + pivot + density + collision/LOD decided; model clean (§4.2), silhouette
-  beside Elyra + well at gameplay zoom
-- [ ] UV checker/density/padding/dilation; palette pixel texture, Closest; shared `mat_…`, culling
-  on/whitelisted, no stray maps, alpha deliberate
-- [ ] Collision proxy/suffix or wrapper shapes; LOD route; named §3; preset export (§7.1); source +
-  textures kept
-- [ ] Optimiser only if inspect shows a problem, allowed commands only (§7.2); Layers A/B run,
-  actuals in manifest
-- [ ] Import preset + `.import` + wrapper if needed; capture day/night/phone; collision walked;
-  gates table honest
+- [ ] Brief G0: budget row + pivot + density + collision/LOD decided; model clean (§4.2), silhouette beside Elyra + well at gameplay zoom
+- [ ] UV checker/density/padding/dilation; palette pixel texture, Closest; shared `mat_…`, culling on/whitelisted, no stray maps, alpha deliberate
+- [ ] Collision proxy/suffix or wrapper shapes; LOD route; named §3; preset export (§7.1); source + textures kept
+- [ ] Optimiser only if inspect shows a problem, allowed commands only (§7.2); Layers A/B run, actuals in manifest
+- [ ] Import preset + `.import` + wrapper if needed; capture day/night/phone; collision walked; gates table honest
 
 ### 12.2 Independent checker — per asset/batch
-- [ ] Rerun Layer B + C clean (no `.godot/` trust); counts match manifest; extensions ban verified
-  in file, not maker's claim
-- [ ] Spot-check scale/pivot/facing/filter/collision in-engine; capture vs references
-  (texel/value/palette)
+- [ ] Rerun Layer B + C clean (no `.godot/` trust); counts match manifest; extensions ban verified in file, not maker's claim
+- [ ] Spot-check scale/pivot/facing/filter/collision in-engine; capture vs references (texel/value/palette)
 - [ ] Waivers explicit; NOT RUN/BLOCKED in digest; known-bad fixtures still FAIL validator
 
 ### 12.3 Kit / batch intake
-- [ ] One-asset proof PASS first; kit snap assembly; one trim/atlas + shared material; locked
-  density every piece
-- [ ] Variants share footprint/pivot/UV; repetition breakers; test street/plaza counters;
-  MultiMesh/GridMap for repeats
+- [ ] One-asset proof PASS first; kit snap assembly; one trim/atlas + shared material; locked density every piece
+- [ ] Variants share footprint/pivot/UV; repetition breakers; test street/plaza counters; MultiMesh/GridMap for repeats
 - [ ] Manifest + provenance complete every piece; no placeholders shipped
 
 ### 12.4 Release/milestone asset audit
-- [ ] Clean-room (fresh worktree, no `.godot/`) import + validator + count floors (`40`); worst-view
-  device proof current, thermal soak recorded
-- [ ] Compression actually reimported (`.import` + VRAM spot-check); no banned extensions in any
-  shipped GLB (full-tree Layer B)
+- [ ] Clean-room (fresh worktree, no `.godot/`) import + validator + count floors (`40`); worst-view device proof current, thermal soak recorded
+- [ ] Compression actually reimported (`.import` + VRAM spot-check); no banned extensions in any shipped GLB (full-tree Layer B)
 - [ ] APK/AAB + asset size deltas reported; publish still needs Neonyne go
+
 
 ## 13. Anti-patterns (instant review flags)
 
@@ -708,57 +646,28 @@ never reimported · shared-material mutation for fades/flashes (unique instance/
 
 ## 14. Sources
 
-Own wording throughout; sourced claims cite the subsection, proposals labelled and not attributed to
-sources. Playbooks consulted: `README, 01, 02, 03, 04, 12, 22, 28, 30, 40`, roles `05, 06, 07, 11,
-12, 17` (Scout gap: this file). Compact list; URLs unchanged.
+Own wording; sourced claims cite subsection, proposals labelled/not attributed. Playbooks: `README, 01, 02, 03, 04, 12, 22, 28, 30, 40`, roles `05, 06, 11, 12, 17`. URLs unchanged.
 
-### 14.1 Godot import contract, suffixes, inherited scenes, post-import
-https://www.zachsimms.com/3d/export/godot/ · https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html · https://propsmith.app/guides/import-glb-godot · https://app.cinevva.com/guides/blender-to-godot-export-checklist
-
-### 14.2 Blender glTF exporter (Principled, culling, apply modifiers)
-https://docs.blender.org/manual/fr/2.80/addons/io_scene_gltf2.html · https://aztech3d.com/en/guides/blender-to-godot-gltf/
-
-### 14.3 Banned extensions: Draco / meshopt / quantization refused by Godot
-https://www.zachsimms.com/3d/export/godot/ · https://games.geo.bg/assets/guides/godot-import-glb · https://games.geo.bg/assets/questions/godot-glb-required-extension-not-supported Counter-claim rejected: marketplace guide claiming native Godot Draco support contradicts above + `22`; do not follow.
-
-### 14.4 gltfpack / glTF Transform behaviour and limits
-https://meshoptimizer.org/gltf/ · https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md Local: `~/workspace/tools/bin/gltfpack -h` (v1.3, `-noq`), `~/workspace/tools/bin/gltf-transform --help` (v4.5.1), workflow `22` well-v2 measurements.
-
-### 14.5 Validation / CI gates (Khronos validator, budgets, fixtures)
-https://raw.githubusercontent.com/emackey/glTF-Validator/main/README.md · https://docs.mint.gg/guides/automated-3d-asset-qa-pipelines-gltf-transform-cli-budgets-and-ci-guide · https://www.3d-geospatial.com/digital-twin-troubleshooting-and-reliability/data-validation-and-qa-gates/validating-gltf-assets-with-the-khronos-validator/
-
-### 14.6 Mobile budgets, LOD, atlases (calibration, not targets)
-https://gen3dly.com/blogs/mobile-game-asset-optimization · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ · https://wandy3d.ai/blog/optimize-3d-models-for-mobile-games · https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://appliedmanifold.com/mesh/lod-godot/
-
-### 14.15 Tris/wireframe/triage (2026-12-28 expansion)
-(bitsoulhosting/bevelfish topology+tri calibration; Mint LOD/draw-call; meshy.cn six-sign wireframe,
-vendor pitch ignored; 3dgene.ai/voyager.so/creatuneagency decimate-vs-retopo; Godot internal
-rendering + appliedmanifold polycount — calibration only, §5.1 governs.)
-
-### 14.16 Polygon distribution (2026-12-28 expansion)
-https://truetech.dev/games-development/services/3d-modeling · https://raw.githubusercontent.com/scenario-labs/skills/HEAD/skills/dcc/blender/scenario-blender-retopology/SKILL.md · https://academy.aukimi.com/courses/2-rebuild-clean-topology-with-retopo · https://www.lowpoly3d.com/en/blog/low-poly-polygon-budgets-mobile-webgl-console · https://www.messypoly.com/learn/polygon-budgets-mobile-games · https://github.com/ryanjbrant/xrai/blob/HEAD/KnowledgeBase/_UNITY_3D_ART_OPTIMIZATION_MOBILE.md · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ (§5.7 percentages are Eclipsia proposals from these + iso maths, not quoted standards.)
-
-### 14.7 Texture import: ETC2/ASTC, mipmaps, Detect 3D
-https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt · https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
-
-### 14.8 Naming / modular kit / manifest practice (adapted, own wording)
-https://santantonio.sytes.net/davide/blender-stack/src/commit/3708cc1da42bec211e411077bb19f8eeb0ad431a/.claude/skills/blender-image-to-3d/references/delivery-and-acceptance.md · https://bitsoulhosting.com/marketplace/blog/modular-prop-kit-design-blender-game-environment-assets
+- **14.1 Godot import contract, suffixes, inherited scenes, post-import:** https://www.zachsimms.com/3d/export/godot/ · https://docs.godotengine.org/en/4.2/tutorials/assets_pipeline/importing_3d_scenes/import_configuration.html · https://propsmith.app/guides/import-glb-godot · https://app.cinevva.com/guides/blender-to-godot-export-checklist
+- **14.2 Blender glTF exporter (Principled, culling, apply modifiers):** https://docs.blender.org/manual/fr/2.80/addons/io_scene_gltf2.html · https://aztech3d.com/en/guides/blender-to-godot-gltf/
+- **14.3 Banned extensions: Draco / meshopt / quantization refused by Godot:** https://www.zachsimms.com/3d/export/godot/ · https://games.geo.bg/assets/guides/godot-import-glb · https://games.geo.bg/assets/questions/godot-glb-required-extension-not-supported Counter-claim rejected: marketplace guide claiming native Godot Draco support contradicts above + `22`; do not follow.
+- **14.4 gltfpack / glTF Transform behaviour and limits:** https://meshoptimizer.org/gltf/ · https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md Local: `~/workspace/tools/bin/gltfpack -h` (v1.3, `-noq`), `~/workspace/tools/bin/gltf-transform --help` (v4.5.1), workflow `22` well-v2 measurements.
+- **14.5 Validation / CI gates (Khronos validator, budgets, fixtures):** https://raw.githubusercontent.com/emackey/glTF-Validator/main/README.md · https://docs.mint.gg/guides/automated-3d-asset-qa-pipelines-gltf-transform-cli-budgets-and-ci-guide · https://www.3d-geospatial.com/digital-twin-troubleshooting-and-reliability/data-validation-and-qa-gates/validating-gltf-assets-with-the-khronos-validator/
+- **14.6 Mobile budgets, LOD, atlases (calibration, not targets):** https://gen3dly.com/blogs/mobile-game-asset-optimization · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ · https://wandy3d.ai/blog/optimize-3d-models-for-mobile-games · https://docs.godotengine.org/en/4.3/tutorials/3d/mesh_lod.html · https://appliedmanifold.com/mesh/lod-godot/
+- **14.15 Tris/wireframe/triage (2026-12-28 expansion):** (bitsoulhosting/bevelfish topology+tri calibration; Mint LOD/draw-call; meshy.cn six-sign wireframe, vendor pitch ignored; 3dgene.ai/voyager.so/creatuneagency decimate-vs-retopo; Godot internal rendering + appliedmanifold polycount — calibration only, §5.1 governs.)
+- **14.16 Polygon distribution (2026-12-28 expansion):** https://truetech.dev/games-development/services/3d-modeling · https://raw.githubusercontent.com/scenario-labs/skills/HEAD/skills/dcc/blender/scenario-blender-retopology/SKILL.md · https://academy.aukimi.com/courses/2-rebuild-clean-topology-with-retopo · https://www.lowpoly3d.com/en/blog/low-poly-polygon-budgets-mobile-webgl-console · https://www.messypoly.com/learn/polygon-budgets-mobile-games · https://github.com/ryanjbrant/xrai/blob/HEAD/KnowledgeBase/_UNITY_3D_ART_OPTIMIZATION_MOBILE.md · https://gameassetly.com/optimize-3d-assets-for-mobile-games/ (§5.7 percentages are Eclipsia proposals from these + iso maths, not quoted standards.)
+- **14.7 Texture import: ETC2/ASTC, mipmaps, Detect 3D:** https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt · https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
+- **14.8 Naming / modular kit / manifest practice (adapted, own wording):** https://santantonio.sytes.net/davide/blender-stack/src/commit/3708cc1da42bec211e411077bb19f8eeb0ad431a/.claude/skills/blender-image-to-3d/references/delivery-and-acceptance.md · https://bitsoulhosting.com/marketplace/blog/modular-prop-kit-design-blender-game-environment-assets
 
 ## 15. Open decisions / verifications (do not assume)
 
-1. Nearest vs Nearest-with-mipmaps single standard (§7.3) — decider: moving-camera capture. (Town
-   density is locked 128 px/m §4.3; capture proof NOT RUN G4/G7 — not re-opened here.)
+1. Nearest vs Nearest-with-mipmaps single standard (§7.3) — decider: moving-camera capture. (Town density is locked 128 px/m §4.3; capture proof NOT RUN G4/G7 — not re-opened here.)
 2. Material name case `mat_…` vs `MAT_…` (§3.1) + external-material override proof in Blazium.
-3. Blazium 0.9.149 smoke tests: banned-extension refusal, `-noq` gltfpack import, KTX2/Basis import,
-   suffix handling, cast-as-GLB regression — record PASS/FAIL here before any ban/allowance changes.
-4. Draw-call/primitives device proof vs BOUNDARIES table (pointer only) from Briarford plaza
-   counters (§5.2) — reconciliation done 2026-12-28, proof NOT RUN.
-5. Validator implementation: Layer A `bpy` + Layer B JSON checker + Layer C scene-walk + known-bad
-   fixtures, wired into `game/tools/run_blazium.sh` + `game/tools/asset_validator.py --self-test`
-   (verify.sh does not exist) (`40`). Until built, Layers A–C are checklists, automated-validation
-   status `NOT RUN`.
-6. Camera pitch −35.264°/yaw 45° (50 §2) recorded — capture gates use it; not open.
-   Lossless-cast/ASTC-town split is locked (§7.3/§17.5), not open.
+3. Blazium 0.9.149 smoke tests: banned-extension refusal, `-noq` gltfpack import, KTX2/Basis import, suffix handling, cast-as-GLB regression — record PASS/FAIL here before any ban/allowance changes.
+4. Draw-call/primitives device proof vs BOUNDARIES table (pointer only) from Briarford plaza counters (§5.2) — reconciliation done 2026-12-28, proof NOT RUN.
+5. Validator implementation: Layer A `bpy` + Layer B JSON checker + Layer C scene-walk + known-bad fixtures, wired into `game/tools/run_blazium.sh` + `game/tools/asset_validator.py --self-test` (verify.sh does not exist) (`40`). Until built, Layers A–C are checklists, automated-validation status `NOT RUN`.
+6. Camera pitch −35.264°/yaw 45° (50 §2) recorded — capture gates use it; not open. Lossless-cast/ASTC-town split is locked (§7.3/§17.5), not open.
+
 
 ## 16. Model QC deep dive (expanded 2026-12-27)
 
@@ -790,6 +699,7 @@ degenerates inside a closed rock). Declared intent downgrades to Info, never del
 
 **Check the export, not only source** (triangulation, Z-up→Y-up, tangents, LODs happen after
 Blender); every check states artefact: source / GLB / imported scene / capture.
+
 
 ### 16.2 Geometry defect catalogue (GEO)
 
@@ -1098,12 +1008,7 @@ Visual/contextual/process (practitioner; calibration, not authority): https://me
 
 ## 17. 256×384 character atlas, memory + streaming production (2026-12-28)
 
-> **121 wins:** `121-hd2d-sprite-cast-contract.md` owns the sprite-cast contract
-> (cell/pivot/directions/state sets/damage variants/shard anchors/sorting/atlas packing/validator).
-> This section is a pointer plus the import/residency application of 121 — it never re-decides 121
-> numbers. On any conflict below, 121 governs and this text is the defect. Draw budget: BOUNDARIES
-> PB-D15 pointer only (§5.2). Every number below is `[Proposal]` or labelled arithmetic until the
-> §17.9 gates run — **all NOT RUN**.
+**121 wins:** `121-hd2d-sprite-cast-contract.md` owns sprite-cast contract (cell/pivot/directions/state sets/damage variants/shard anchors/sorting/atlas packing/validator); §17 is pointer + import/residency application, never re-decides 121 numbers (conflict = this text is defect). Draw budget BOUNDARIES PB-D15 pointer only (§5.2); numbers `[Proposal]`/labelled arithmetic until §17.9 gates run — all NOT RUN.
 
 ### 17.1 Ownership — what this section does not re-decide
 
@@ -1182,23 +1087,12 @@ mipmaps OFF; no blanket mips; ASTC only for large tiling town/environment textur
 
 ### 17.6 SpriteFrames, layered quad, rig layers, portraits
 
-- **Single-layer actors** (NPC/enemy/portrait/VFX): generated `SpriteFrames` (`.tres`) of
-  `AtlasTexture` frames (region + margin trim restoration + `filter_clip`), script-built from pack
-  manifest, never hand-clicked `[Sourced §17.10]`. Animation `<action>_<dir>` (`walk_se`), one speed
-  + per-frame relative duration, loop from manifest. `AnimatedSprite3D`; pivot/offset on node
-  (AtlasTexture/SpriteFrames carry no pivot `[Sourced]`).
-- **Layered actors** (Elyra/boss albedo + normal + mask + shard layer): one custom quad + spatial
-  shader (`04` stack), **one frame-index uniform drives every layer's UV**. Three frame-synced
-  `AnimatedSprite3D` = 3 draws + desync = reject. Mirroring flips quad UV, inverts normal.x via
-  uniform.
-- **Rig layers** (Skeleton2D/SubViewport, hero/named only, `04`): trimmed parts atlas at authored
-  size, not full cells; rig = 16-dir/idle-breathing route, frame atlas = combat route — one per
-  action class, recorded in manifest, never both same action.
-- **Crystals/shards:** 12 separate `Sprite3D` nodes, shared atlas/material, 12 draws worst case, no
-  1-draw claim (§0.3/§17.8). Never baked into body frames.
-- **Portraits:** separate pack per speaking character, expressions trimmed, load on dialogue entry,
-  unload after (§17.8); e.g. 8 expressions 512×768 lossless no-mips = 12 MiB `[Proposal]`, so trim
-  to face/bust bbox, load per dialogue. Lossless/no-mips, never ASTC; size is `67`'s call.
+- **Single-layer actors** (NPC/enemy/portrait/VFX): generated `SpriteFrames` (`.tres`) of `AtlasTexture` frames (region + margin trim restoration + `filter_clip`), script-built from pack manifest, never hand-clicked `[Sourced §17.10]`. Animation `<action>_<dir>` (`walk_se`), one speed + per-frame relative duration, loop from manifest. `AnimatedSprite3D`; pivot/offset on node (AtlasTexture/SpriteFrames carry no pivot `[Sourced]`).
+- **Layered actors** (Elyra/boss albedo + normal + mask + shard layer): one custom quad + spatial shader (`04` stack), **one frame-index uniform drives every layer's UV**. Three frame-synced `AnimatedSprite3D` = 3 draws + desync = reject. Mirroring flips quad UV, inverts normal.x via uniform.
+- **Rig layers** (Skeleton2D/SubViewport, hero/named only, `04`): trimmed parts atlas at authored size, not full cells; rig = 16-dir/idle-breathing route, frame atlas = combat route — one per action class, recorded in manifest, never both same action.
+- **Crystals/shards:** 12 separate `Sprite3D` nodes, shared atlas/material, 12 draws worst case, no 1-draw claim (§0.3/§17.8). Never baked into body frames.
+- **Portraits:** separate pack per speaking character, expressions trimmed, load on dialogue entry, unload after (§17.8); e.g. 8 expressions 512×768 lossless no-mips = 12 MiB `[Proposal]`, so trim to face/bust bbox, load per dialogue. Lossless/no-mips, never ASTC; size is `67`'s call.
+
 
 ### 17.7 Naming + manifest `[Proposal, extends §3]`
 

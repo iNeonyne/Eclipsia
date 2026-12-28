@@ -16,7 +16,7 @@
   process death. Save/pause/resume must survive all of them.
 - Screen variety is the variety: 16:9 → 20:9+, notches/cutouts, rounded
   corners, gesture vs 3-button nav, 60/90/120 Hz, small vs large phones,
-  tablets only if deliberately supported (see §7 decision).
+  tablets only if deliberately supported (tablet support undecided; phone-first, §1).
 
 ## 2. Touch controls — layout to build first
 

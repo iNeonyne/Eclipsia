@@ -624,7 +624,7 @@ Assumption by repetition is drift; surface it.
 
 Ownership: **32 owns placement craft** (why an asset is here, composition,
 lived-in logic, placement validation contract); 21 macro world/variety/
-verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
+verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
 53 ground, 45 vegetation, 69 kit, 41 import budgets. Numbers are
 `[Proposal]` until Briarford capture + device proof; gates NOT RUN.
 

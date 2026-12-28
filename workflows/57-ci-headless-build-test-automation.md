@@ -263,7 +263,7 @@ Notes that are rules, not commentary:
 - **Log discipline (all engine stages):** tee to
   `build/verify/<run-id>/<stage>.log`; grep
   `SCRIPT ERROR:|Parse Error|ERROR:|WARNING:` minus a reviewed
-  allowlist file (`tools/verify_log_allowlist.txt`, one pattern +
+  allowlist file (`tools/verify_log_allowlist.txt` [Proposal — does not exist yet], one pattern +
   justification + ticket per line). Unexpected line = stage FAIL
   even on exit 0. Allowlist growth without review note = FAIL
   (mirrors 40's `@warning_ignore` rule).
@@ -480,7 +480,7 @@ is a defect in the test or the code, never "rerun until green":
 1. First flake: rerun that single test/file once, record both logs.
    Pass-on-rerun still files a flake ticket with both artefacts.
 2. Quarantine: flaky test is marked, excluded from the gate **only**
-   via `tools/verify_quarantine.json` entry {test, ticket, date,
+   via `tools/verify_quarantine.json` [Proposal — does not exist yet] entry {test, ticket, date,
    owner, expiry ≤ 14 days}; report prints `quarantined: n` every
    run. Expired quarantine = stage FAIL until fixed or re-approved
    by lead. Floor counts exclude quarantined tests explicitly —

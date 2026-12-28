@@ -885,9 +885,9 @@ additionally needs Neonyne's look verdict and the device/playtest gates owned el
 | CA5 AI provenance | §8A.6 manifest (tool/prompt/refs/edits) | Manifest entry | `NOT RUN` |
 | CA6 Handoff | §8A.8 package + unknowns list to production | Handoff in ticket | `NOT RUN` |
 | CA7 Sprite sheet | §8B.2 sheet class correct; §8B.3 guides/dimensions/separate layers | Sheet + gameplay-zoom capture; user look verdict | `NOT RUN` |
-| CA8 Construction | §8B.4 primary forms, parts list, layer/exploded, symmetry, depth decided or unknown-listed | Sheet callouts | `NOT RUN` |
-| CA9 Material split | §8B.5 callouts + geometry/texture/cut per detail vs budget | Callout table | `NOT RUN` |
-| CA10 AI view audit | §8B.7 alignment audit passed or contradictions listed; §8B.9 blockout silhouette vs sheet | Audit + blockout capture | `NOT RUN` |
+| CA8 Construction | §8A.5/§8B.2 primary forms, parts list, layer/exploded, symmetry, depth decided or unknown-listed | Sheet callouts | `NOT RUN` |
+| CA9 Material split | §8A.5 callouts + geometry/texture/cut per detail vs budget | Callout table | `NOT RUN` |
+| CA10 AI view audit | §8B.3 alignment audit passed or contradictions listed; blockout silhouette vs sheet | Audit + blockout capture | `NOT RUN` |
 
 A gate may move to PASS only with its evidence attached or linked. "Looks fine to me" from the maker
 is a claim, not evidence.
@@ -928,9 +928,9 @@ is a claim, not evidence.
 16. **Hero image as blueprint.** Production builds from one dramatic 3/4 AI painting; back/depth/
     construction invented per-agent. Fix: §8B.1 appeal vs model sheet separation.
 17. **Drifting turnaround.** Views at mismatched scale/height, asymmetry flipped in back view,
-    counts changing between views. Fix: §8B.3 guides + §8B.7 audit before handoff.
+    counts changing between views. Fix: §8B.3 guides + alignment audit before handoff.
 18. **Detail-first sheet.** Filigree/stitching specified, primary forms/parts/depth undecided;
-    geometry-vs-texture discovered after modelling (house 63k-tri lesson). Fix: §8B.4–8B.6.
+    geometry-vs-texture discovered after modelling (house 63k-tri lesson). Fix: §8B.2–§8B.3.
 
 ---
 

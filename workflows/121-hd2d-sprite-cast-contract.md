@@ -128,7 +128,7 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
   part drawings composited over the DMG0 base frames in every
   state (idle/walk/run/attack/cast/hurt/interact) where the part
   is visible; there is no idle/walk/hurt set per stage and no
-  baked stage frames (31 §6A.7, anti-pattern §11.17). A pose
+  baked stage frames (31 §6A.7; §4 above). A pose
   where an overlay cannot register is a rig/anchor defect to fix
   (`05`), not a licence for a full stage set. Damage side is
   logged asymmetry; never mixed by accident, never mirrored away

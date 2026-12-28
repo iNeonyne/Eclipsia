@@ -60,7 +60,7 @@ Plus two non-kinds that must never leak into save: **session state** (bark coold
 
 ### 4.1 Naming grammar `[Proposal]`
 
-Existing names are mostly good; the grammar ratifies them and bans the drift found in §2.6.
+Existing names are mostly good; the grammar ratifies them and bans naming drift (§2 current-state audit).
 
 ```
 flag_<scope>_<subject>_<event>     story/world/knowledge flags
@@ -220,7 +220,7 @@ Dialogue data is a graph: sequences, lines, `next` edges, choice options, condit
 
 The witness rule `[Proposal, enforcing 13 §4.6 + 59 rationing]`: **no surface may state a fact whose witness flag is unset.** Each objective/journal/marker/bark text declares (in data or matrix) the witness it depends on; validator cross-checks text against the knowledge ledger, humans check implication.
 
-- **Names:** before `flag_elyra_named`, surfaces do not call her Elyra as known fact; before meeting Alba, no objective names Alba. (Audit §2.7: `main_quest()` violates both patterns — fix by deriving from witness flags, adding the missing stage rows for wake/first-fight/ sanctuary/naming instead of collapsing them.)
+- **Names:** before `flag_elyra_named`, surfaces do not call her Elyra as known fact; before meeting Alba, no objective names Alba. (§9 witness rule: `main_quest()` violates both patterns — fix by deriving from witness flags, adding the missing stage rows for wake/first-fight/ sanctuary/naming instead of collapsing them.)
 - **Places:** an objective may name a place Elyra has been told of or seen; otherwise it describes direction/landmark ("the shrine light, east road" — existing early line is the model). Marker precision is 46's; marker *existence* before witness is 66's refusal.
 - **Motives and mechanisms:** journal never explains corruption, shards, sanctuaries or people beyond witnessed evidence. "Something there knows your shards" before the sanctuary beat is a leak, however atmospheric. Suspicions are labelled as whose suspicion (Maren's), never promoted to journal fact (59 truth tiers, enforced).
 - **Stage rewriting:** every stage change rewrites objective + journal in the same pass (13 four-surface rule). Stale objective pointing at a completed delivery is a truthfulness defect, severity equal to a broken trigger. Derived display (§7) makes staleness structurally hard; hand-edited surface text per state makes it inevitable.
@@ -261,7 +261,7 @@ Barks are state-triggered, non-blocking, interruptible lines `[Sourced, §20]`. 
 | V6 | Guard consistency: requires∩forbids, contradictory selector guards, equality on never-set value | L2 | content that can never appear |
 | V7 | Forbidden-terms lint per chapter/play window over **all** player text (dialogue, barks, journal, objectives, codex, reward) | L2 | Ch1 list exists unused; Alba leak guard becomes mechanical |
 | V8 | Speaker/knowledge lint: speaker in ledger; per-speaker must-not-know terms; speaker alive + stageable where eligible | L2 | dead/absent speaker lines; knowledge leaks |
-| V9 | Witness lint: objective/journal/marker/codex witness flags declared and set no later than the surface's earliest state; name-use before naming/meeting flags | L2 + human | §2.7 journal leaks |
+| V9 | Witness lint: objective/journal/marker/codex witness flags declared and set no later than the surface's earliest state; name-use before naming/meeting flags | L2 + human | §9 journal leaks |
 | V10 | Quest machine audit: transition table total (every state×event = transition or explicit refuse), reward-once guard, retirement closure, derived index = derived value | L2 | stuck states, double rewards |
 | V11 | Budget lint (13 §7 numbers): line/choice/bark/objective/journal/codex lengths, per-speaker avg words drift | L0 warn / L2 fail | voice collapse, mobile overflow |
 | V12 | Save-compat audit: pinned IDs unchanged, new flags default false, retired IDs not reused, mirror fields not authored | L2 | §14 breaks |

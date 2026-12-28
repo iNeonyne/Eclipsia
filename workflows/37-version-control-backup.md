@@ -480,7 +480,7 @@ and regular integrity testing [§15].
 | Game repo (full history) | `.git` + working tree + LFS objects if any | Project loss |
 | Source art | `.blend`, layered, DAW, prompts/provenance | Cannot revise assets |
 | Canon/docs/playbooks | gdd-canon, handoff docs, workflows | Story/decision loss |
-| Signing/secrets vault | Keystore + alias/passwords (encrypted, §38) | Cannot update app |
+| Signing/secrets vault | Keystore + alias/passwords (encrypted; 38 owns policy) | Cannot update app |
 | Milestone builds | APK/AAB + hash + patch notes + tag | Cannot reproduce test |
 | Tester/community records | Triage decisions, mod log (minimised) | Decision/trust loss |
 | Toolchain record | Blazium version, export templates, SDK versions | Cannot rebuild same |

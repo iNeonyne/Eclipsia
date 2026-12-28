@@ -393,7 +393,7 @@ Risks are fork churn and docs lag, controlled by pinning, matched
 templates, artefact-asserting commands, and re-earned device proof per
 milestone. Demote trigger: a Blazium-specific breakage with no fix path
 that stock Godot 4.8-line does not have — that is a coordinator/Neonyne
-decision with playbook 11/28 evidence, not an agent swap.
+decision with playbook 28 evidence (topic 11 cut), not an agent swap.
 
 ## 11. Sources
 
