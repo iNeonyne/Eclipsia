@@ -26,7 +26,7 @@ code exists, **unproven** behaviour, **NOT RUN** proof.
 
 **What exists at HEAD:**
 
-- `data/dialogue_ch1_main.json` — 15 sequences; `data/dialogue_sq_west_second_bowl.json` — 7 sequences, 5 objectives, 8 barks, 9 journal entries, 3 reward strings; `data/quests/sq_west_second_bowl.json` state machine; `data/dialogue/triggers_ch1.json` per-sequence requires/forbids/sets contract; `data/dialogue/voice_knowledge_ch1.json` speaker ledger + forbidden-terms list.
+- `game/data/dialogue_ch1_main.json` (paths in this bullet are `game/`-relative) — 15 sequences; `data/dialogue_sq_west_second_bowl.json` — 7 sequences, 5 objectives, 8 barks, 9 journal entries, 3 reward strings; `data/quests/sq_west_second_bowl.json` state machine; `data/dialogue/triggers_ch1.json` per-sequence requires/forbids/sets contract; `data/dialogue/voice_knowledge_ch1.json` speaker ledger + forbidden-terms list.
 - `scripts/dialogue.gd` (`DialogueBox`, 998 lines at HEAD), `scripts/ui/dialogue_trigger_registry.gd` (341), `scripts/quest_second_bowl.gd` (705), `scripts/save_game.gd` (1038), `scripts/ui/journal_codex.gd` (123).
 - **Wired, not unreachable:** `scenes/main.tscn` is a real 3D main scene (`scripts/main_3d.gd`, 2510 lines) whose `_wire_systems()` instantiates SaveGame, SecondBowlQuest and DialogueBox and connects dialogue signals. The old "empty Node3D, nothing instantiates anything" audit is superseded.
 - `flag_region_west_open`: canon requires it written **atomically with the first meal** (boss/outro never sets it) `[Canon §36.6]`, and §5.2/§15.1 below encode that writer. Any other writer (e.g. in Second Bowl quest code) is a divergence for the game integrator to remove, not a supersession — this Playbook does not verify game code, and route order remains a reachability-gate question, NOT RUN here.
@@ -172,12 +172,12 @@ sanctuary_id -> { discovered, cleansed, cleansed_chapter, threatened }
 ```
 
 - `discovered` gates fast-travel destination (existing save set); `cleansed` gates functions (rest/heal/save/skill reset/fast travel origin — exact function list is 20/46 territory; 66 owns that the ledger is the single source each function checks).
-- A corrupted/sealed sanctuary visited early: discoverable as a *place*, not usable as a function and **not a fast-travel destination until cleansed**, with early-variant text that does not explain cleansing before Elyra could know it; early visits set only `flag_early_*_seen`. Threatened-by-story sanctuaries (canon allows story events to threaten them) flip `threatened` by main-beat writer only, and every surface (map icon truthfulness is 46's;
+- A corrupted/sealed sanctuary visited early: discoverable as a *place*, not usable as a function and **not a fast-travel destination until cleansed**, with early-variant text that does not explain cleansing before Elyra could know it; early visits set only `flag_early_*_seen`. Threatened-by-story sanctuaries (canon allows story events to threaten them) flip `threatened` by main-beat writer only, and every surface (map icon truthfulness is 46's; objective/journal/bark follow §9) reflects the threatened state until the authored resolution beat.
 - Cleansing is monotonic: never un-cleansed by death, travel or update. If canon ever wants re-corruption, that is a new ledger field and a matrix revision, not a flag flip.
 - Respawn target must always be a discovered, cleansed sanctuary; load-time reconciliation (§14) repairs a save that violates this rather than spawning Elyra inside corruption.
 ### 6.4 Fast-travel bypass — travel is not a story skip
 
-Fast travel is sanctuary→sanctuary, free, discovered-only, until Neonyne signs a change `[Canon/BOUNDARIES]`. Order-protection rules `[Proposal]` (46 owns UX, 20 owns pipeline):
+Fast travel is free and discovered-only; origin rule (strict sanctuary→sanctuary vs anywhere-safe→sanctuary) is **BLOCKED on 46-Q1** (Neonyne) — interim build assumes strict sanctuary→sanctuary, flag-supported for (B) per 46 §8.1. Order-protection rules `[Proposal]` (46 owns UX, 20 owns pipeline):
 
 - Travel changes position only. It sets no story flag, witnesses nothing, discovers nothing en route, and cannot satisfy an escort, delivery or "walk the road" objective (pot/cart rules already imply this: carried quest items and staging travel by their own rules or the objective stays truthfully pending).
 - Arrival re-evaluates state exactly like walking in: early variant, bark eligibility, reaction table, objective truthfulness. There is no "arrived by menu" state where NPCs know more or less.
@@ -232,7 +232,7 @@ The witness rule `[Proposal, enforcing 13 §4.6 + 59 rationing]`: **no surface m
 Barks are state-triggered, non-blocking, interruptible lines `[Sourced, §20]`. Ch1 has 8 Alba/Elyra barks with prose gates and no runtime. The mechanism to wire `[Proposal, numbers to tune on device]`:
 
 - **Eligibility as data:** each bark declares `speaker`, guard (flags + quest state + place + play window, machine-readable), `priority` tier (critical info > reactive character > social texture > idle flavour), `pool` id, `cooldown_scope`, `expiry`. Prose `gate` strings are migrated to guards or the bark fails L2 (§8).
-- **Selector:** on trigger (zone entry, proximity, state change — 47 owns when NPCs attempt), collect eligible barks for present speakers, drop suppressed contexts (dialogue open, choice pending, combat telegraph active, grief beat — 13), pick highest priority, then least-recently-heard from a **shuffle bag** per pool (never pure random;
+- **Selector:** on trigger (zone entry, proximity, state change — 47 owns when NPCs attempt), collect eligible barks for present speakers, drop suppressed contexts (dialogue open, choice pending, combat telegraph active, grief beat — 13), pick highest priority, then least-recently-heard from a **shuffle bag** per pool (never pure random; bag refills only when exhausted or eligibility changes).
 - **Cooldowns at three scopes** `[Sourced, §20]`: global floor between any two barks, per-trigger/per-speaker cooldown, per-line lockout. Text-only display duration scales with characters; ≤1 ordinary bark bubble at a time (13).
 - **Memory:** session-only heard-set + last-heard timestamps; not saved (§3). On load, pools reshuffle; a bark repeating after reload is acceptable, a bark contradicting state is not.
 - **Truthfulness:** barks obey §9 and speaker knowledge (Alba never references shards — existing leak guard). Bark eligibility is part of reachability (§8): a bark whose guard is unsatisfiable in its play window fails L2 exactly like an orphaned line.
@@ -289,7 +289,7 @@ Static checks prove the graph; the walk proves the runtime honours it `[Sourced:
 
 20 owns format/migration mechanism; these are the narrative rules the mechanism must preserve `[Proposal, Sourced save patterns §20]`:
 
-- **Save authoritative state only:** flags, quest machines, ledgers, chapter, staging. Derived values (mirrors, objectives, recap, marker) recompute on load. Stored derived state that disagrees with its source is repaired toward the source, never trusted (existing completion-mirror sync is the model;
+- **Save authoritative state only:** flags, quest machines, ledgers, chapter, staging. Derived values (mirrors, objectives, recap, marker) recompute on load. Stored derived state that disagrees with its source is repaired toward the source, never trusted (existing completion-mirror sync is the model).
 - **IDs forever:** flag/sequence/quest/journal/codex/sanctuary IDs in a shipped save are pinned (existing `PINNED_IDS`); text edits under the same ID are always safe; rename/reuse is a migration with a corpus test, never an edit.
 - **Additive by default:** new flag = false ("not yet happened"), new quest = undiscovered, new ledger = empty. A player mid-chapter when an update lands must not gain witnessed knowledge, lose progress, or find a retired quest resurrected.
 - **Unknown IDs tolerated:** future/removed IDs in ledgers and quest dicts are preserved sanitised, never crash, never silently drop (existing behaviour, ratified). Newer-schema saves refused whole, never half-loaded (existing).
@@ -372,7 +372,7 @@ Each decided via ticket + recorded in matrix/registry, not filled by drift. Cano
 - Flag registry file format/location with 56 (JSON vs generated index); whether `triggers_ch1.json` folds into the matrix or stays separate.
 - Resolved by canon §36.6, not open: dead `flag_sq_second_bowl_offered` removed (quest state is the one home); `npc_trader/repairer_at_briarford` belong in quest schema, save defaults and validator whitelist with cart-home backfill. Remaining work is integrator implementation + proof, owned outside this file.
 - Bark numbers (cooldowns, pool sizes, display duration) — tune from telemetry on device `[Unknown]`; Ch1 pool of 8 may need variants or lower trigger frequency (13 §3.10).
-- Fast-travel origin rule (46 §8.1 anywhere-safe vs sanctuary-only) — Neonyne decision already open in 20/46; 66 works under either.
+- Fast-travel origin rule: BLOCKED on 46-Q1 (Neonyne, 46 §8.1); §6.4 interim = strict sanctuary→sanctuary. 66 state rules hold under either origin.
 - Sanctuary function list per cleansing state (with 20/46/21) and threatened-sanctuary narrative beats per chapter.
 - Which key deaths get full pre/post surface pairs vs speaker-retirement only (cost call per chapter, with 13/59).
 - Random-walk adoption point (§13.7) and coverage floor per chapter.

@@ -24,7 +24,7 @@ PB-D = playbook locks.
 | PB-D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
 | PB-D7 | **Camera:** orthographic, yaw 45°, pitch **−35.264°** (true iso), ~9 m, **128 px/m**. (−30° dimetric and −26.57° screen-slope-as-pitch are superseded.) |
 | PB-D8 | **Streaming cell 64 m. Elyra move speed 4.5 m/s. Input buffer 200 ms.** |
-| PB-D9 | **Cooking/rest EXISTS in Ch1** (Second Bowl + sanctuary hearths only, "Second Bowl"); materials exist. **Healing = sanctuary + limited non-farmable draughts;** cooking buffs are separate from healing. |
+| PB-D9 | **Cooking/rest EXISTS in Ch1** (Second Bowl + sanctuary hearths only); materials exist. **Healing = sanctuary + limited non-farmable draughts;** cooking buffs are separate from healing. |
 | PB-D10 | **Portraits = detailed 2D** (never 3D-render). |
 | PB-D11 | **Accessibility IN SCOPE (baseline):** text scale, telegraph shape+colour, reduce flash/shake, touch-zone size. Owner: **role 09** (UI/UX); topic 16 implements. |
 | PB-D12 | **Mobile-only Android:** no desktop, WASD/keyboard, gamepad or ultrawide. **Blazium 0.9.149 + GDScript.** |
@@ -51,7 +51,7 @@ need `export PATH="$HOME/workspace/tools/bin:$PATH"`.
 
 | Status | Tools |
 |---|---|
-| **INSTALLED** | Blazium 0.9.149 · Blender (+addons/config) · Git LFS 3.8.1 · JDK 17 · Android SDK + adb · ImageMagick 7.1.2 · gitleaks 8.30.1 · Unfaker (unfake-cli 1.4.0) · Tiled 1.12.2 · Python + Pillow (+fontTools) · ffmpeg · ripgrep · Node · `~/workspace/tools/bin`: gdtoolkit, godot-universal-spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint, shellcheck, pre-commit |
+| **INSTALLED** | Blazium 0.9.149 · Blender (+addons/config) · Git LFS 3.8.1 · JDK 17 · Android SDK + adb · ImageMagick 7.1.2 · gitleaks 8.30.1 · Unfaker (unfake-cli 1.4.0) · Tiled 1.12.2 · Python + Pillow (+fontTools) · ffmpeg · ripgrep · Node · `~/workspace/tools/bin`: gdtoolkit, godot_universal_spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint, shellcheck, pre-commit |
 | **NOT INSTALLED** | Krita · Inkscape · Audacity · LMMS · Material Maker · LibreSprite · **Aseprite** (paid; trial cannot save — separate entry, not LibreSprite) · laigter · sox · astcenc (also: Sculta, pixfix, spright, jsfxr, scrcpy, inklecate, uv — historical records only; do not run their commands) |
 | **BANNED** | Pixel Snapper (PB-D13) — never install/build/run; mention only as banned |
 | **CAVEAT** | Android: build-tools **36.1.0** (+34.0.0) and platform **android-36** (+android-34) installed 2026-12-28 (official archives, SHA1-verified vs Google manifest, per `~/workspace/tools/ENV.md` update + disk check); `android-sdk/licenses/` holds the 6 standard published licence-hash files (offline equivalent of `sdkmanager --licenses`; Java TCP still blocked, so first-party sdkmanager acceptance is **not** proven — rerun it once Java networking works). **Proven:** headless Blazium debug APK export PASS 2026-12-28 (attempt 5, EXIT=0; aapt2 badging + apksigner verify v2/v3 + zipalign read-back PASS; evidence `studio/evidence/apk-cycle3/`). **Not proven / NOT RUN:** device install + on-device run, release AAB + release signing, Play upload. Publish/send still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp and set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`. |
@@ -84,7 +84,7 @@ This is the **single** header spec — other files point here, never
 restate a variant. Owner info must not be lost in the shrink (roles
 keep coverage ownership in line 2). A summary/intro after the header
 is plain text, not a second blockquote (summary card only if >800
-lines). Validator enforces this for `roles/` + `tools/` + READMEs.
+lines). No header validator exists yet (NOT RUN, owner role 17; unblock = script + known-bad fixture) — check headers by grep/review until then.
 
 ## Merges/cuts end state (2026-12-28; counts reconciled)
 

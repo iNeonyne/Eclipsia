@@ -18,7 +18,7 @@ Two pipelines, never mixed (locks: header/BOUNDARIES):
 
 ## 1. Scope, inputs, outputs
 
-**Use for:** (a) cast sprite-atlas production/import (§17), (b) every new/changed town 3D asset + batch import/kit assembly. Cast is never 3D. **Not for:** modelling craft (`12`), character topology (`02`), texture painting (`04`), art direction/palette (`30`), level layout (`06`), shader/lighting (`24`), scene perf beyond asset budgets (`08/28/29`), publishing (owner gate).
+**Use for:** (a) cast sprite-atlas production/import (§17), (b) every new/changed town 3D asset + batch import/kit assembly. Cast is never 3D. **Not for:** modelling craft (`12`), sprite-cast production route (`02`, contract `121`), texture painting (`04`), art direction/palette (`30`), level layout (`06`), shader/lighting (`24`), scene perf beyond asset budgets (`08/28/29`), publishing (owner gate).
 
 | Stage | Input (must exist first) | Output (done =) |
 |---|---|---|
@@ -70,7 +70,7 @@ placement breaks inherited-scene overrides and material links `[Sourced]`.
 
 Lowercase `snake_case`, no spaces, no `.001` suffixes, no version in the name (version in
 git/manifest): `<class>_<region-or-owner>_<name>[_<variant>][_<size>]` — e.g. `prop_briar_well`,
-`kit_briar_wall_window_2m`, `tex_char_elyra_loco_a`, `shard_blade`, `env_briar_oak_large`,
+`kit_briar_wall_window_2m`, `tex_char_elyra_loco_a`, `shard_01`…`shard_12` (separate, PB-D2), `env_briar_oak_large`,
 `tex_briar_stone_wall_256`, `mat_briar_stone_wall`.
 
 - Classes: `char_ enemy_ npc_ prop_ kit_ env_ shard_ tex_ mat_`. `01` examples already fit; `03`
@@ -279,7 +279,7 @@ reason + device proof).
 Evidence: wireframe screenshot at gameplay distance + tri/vert/surface counts + acceptance poses for
 deforming meshes. Pretty render + bad wireframe = candidate, never final. Gates (all NOT RUN):
 **TB1** screen-size tri audit, Briarford plaza worst view (primitives + draw calls on device);
-**TB2** six-sign pass for Elyra + well + one external salvage; **TB3** decimate-vs-retopo A/B on one
+**TB2** six-sign pass for well + one external salvage (cast is 2D sprites — no Elyra wireframe gate); **TB3** decimate-vs-retopo A/B on one
 external prop (silhouette, counts, time).
 
 ### 5.7 Polygon distribution — where density lives `[Proposal]`
@@ -302,8 +302,7 @@ LOD redistribution: cut interior/flat first, then secondary folds, preserve silh
 hero/external asset: per-part tri table with % share, wireframe heat view at gameplay distance,
 gradient/pole check, acceptance poses; zone >1.5× share needs written reason, identity zone under
 share fixed before adding detail elsewhere. Gates (NOT RUN): **PD1** Elyra frame-economy audit vs
-§17.2; **PD2** plaza scene-share audit on device; **PD3** LOD redistribution check on one character
-+ one building.
+§17.2; **PD2** plaza scene-share audit on device; **PD3** LOD redistribution check on one building + one hero prop (cast has no mesh LOD, §17).
 
 ## 6. LOD and collision decisions
 
@@ -436,7 +435,7 @@ assets `[Sourced]`.
 | Materials | External shared (`mat_…`), Extract once | External shared | External shared | External shared |
 | Embedded textures | Extract (shared atlas) over embedded copies | Extract | Extract | Extract |
 | Name/node-type suffixes | ON | ON | ON | ON |
-| Animation | — | — | FPS 30, loop flags, trim, remove immutable tracks | — |
+| Animation | — | — | n/a cast sprites (§17 SpriteFrames; town animated props only: FPS 30, loop flags) | — |
 | Wrapper scene | If script/light/interaction | If occlusion fade/interior | Always (body, capsule, sockets) | MultiMesh scene per chunk |
 
 Texture import (extracted PNGs) `[Sourced + local 04/08]`:
@@ -1097,12 +1096,12 @@ mipmaps OFF; no blanket mips; ASTC only for large tiling town/environment textur
 ### 17.7 Naming + manifest `[Proposal, extends §3]`
 
 ```text
-tex_char_elyra_loco_a_2048x3072.png      (albedo pack)
-tex_char_elyra_loco_n_1024x1536.png      (normal, half-res)
-tex_char_elyra_loco_m_1024x1536.png      (mask, half-res)
-tex_char_elyra_combat_a_2048x3072.png
-tex_npc_briarford_roster_a_2048x4096.png (area roster pack)
-tex_enemy_briar_wolf_a_2048x3072.png
+tex_char_elyra_loco_a_2048x2048.png      (albedo pack, ≤2048² per §17.4)
+tex_char_elyra_loco_n_1024x1024.png      (normal, half-res)
+tex_char_elyra_loco_m_1024x1024.png      (mask, half-res)
+tex_char_elyra_combat_a_2048x2048.png
+tex_npc_briarford_roster_a_2048x2048.png (area roster pack; split, never 2048×4096)
+tex_enemy_briar_wolf_a_2048x2048.png
 tex_char_elyra_portrait_a_2048x2048.png
 frames: elyra_walk_se_03  npc_alba_idle_s_01  wolf_attack_e_04
 anims:  walk_se  run_nw  attack1_e  ult_s
@@ -1138,10 +1137,10 @@ Residency classes `[Proposal]`; rings/threading stay `20`, warm-up/hitch stay `1
   pinned/active encounter.
 - Fast travel/sanctuary: preload destination roster+context during transition; origin unloads after
   arrival proof (failed travel must not strand Elyra textureless).
-- **Draw allocation `[Proposal, inside BOUNDARIES PB-D15]`:** cast ≤30 draws worst view — body quad
+- **Draw allocation `[Proposal, inside BOUNDARIES PB-D15]`:** cast ≤42 draws worst view — body quad
   1/actor + shadow 1/actor (alpha-scissor casters, `04`), **12 shards = 12 draws**, blob shadows
-  instanced/merged, portrait/UI in UI count. 12 actors ≈25 cast + 12 shard draws re-summed against
-  PB-D15 (pointer only) in worst view. Atlas sharing cuts binds/state, **not** actor draws (`52`
+  instanced/merged, portrait/UI in UI count. 12 actors = 24 body/shadow + 12 shard + ≤6 blob/misc ≈42, re-summed against
+  PB-D15 (pointer only) in worst view; exceeding 42 needs a written re-sum, not silent growth. Atlas sharing cuts binds/state, **not** actor draws (`52`
   §4). Tight quad to frame bbox (UV sub-rect) cuts transparent overdraw (`52` §7).
 
 ### 17.9 Validation gates — all NOT RUN (owner/checker: header + §11)

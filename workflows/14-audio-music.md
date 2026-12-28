@@ -175,7 +175,7 @@ proposal), and must survive being heard 500 times.
   3 variants + pitch/volume randomisation; no immediate repeats.
 - Pitch jitter small: ±1–1.5 semitones with variants, up to ±2 for a
   single file. Volume jitter ±1.5–2 dB. Bigger reads as comedy.
-- Per-family cooldown + max simultaneous voices (§6.3): the 6th
+- Per-family cooldown + max simultaneous voices (§5.4): the 6th
   simultaneous hit sound adds noise, not information — steal/skip
   lowest priority.
 - Every loop checked for clicks, phasey chorus and audible loop
@@ -313,8 +313,8 @@ Elyra. Spatial rules must serve readability on a phone, not realism.
 6. **Height:** iso screens compress verticality; do not encode
    critical info in "above/below" audio cues. Left/right + distance
    + timbre only.
-7. **2D fallback:** if a scene is ever pure 2D, same rules with
-   `AudioStreamPlayer2D`; bus/taxonomy/manifest unchanged.
+7. **No pure-2D fallback:** cast is 2D sprites in the 3D town (PB-D1);
+   positional audio stays `AudioStreamPlayer3D` (UI/dialogue non-positional).
 
 ## 7. Formats & compression for mobile
 
@@ -322,7 +322,7 @@ Godot/Blazium imports WAV, Ogg Vorbis and MP3. Sourced trade-offs:
 WAV = cheapest CPU, largest; Ogg Vorbis = smallest, more decode CPU;
 MP3 = middle size, less decode CPU than Ogg, but encoder padding
 makes seamless loops unreliable — **no MP3 loops** (standing pipeline
-rule in `tools/APPS.md`).
+rule in `../tools/APPS.md`).
 
 | Content | Format proposal | Settings proposal |
 |---|---|---|
@@ -646,5 +646,5 @@ NOT RUN until a human listened; meter items need the measured number.
   https://gamedevguide.top/guides/adaptive-game-audio-middleware-guide/
 - Free tools comparison (LMMS/Audacity/Ardour):
   https://www.gappsy.com/compare/ardour-vs-audacity-vs-lmms/
-- Local: `tools/APPS.md` (ffmpeg/Python/rfxgen pipeline rules; LMMS/Audacity/sox NOT INSTALLED), workflows 07 (combat telegraphs) and 08 (mobile
+- Local: `../tools/APPS.md` (ffmpeg/Python/rfxgen pipeline rules; LMMS/Audacity/sox NOT INSTALLED), workflows 07 (combat telegraphs) and 08 (mobile
   performance), master directive + canon (gates, shard identity).

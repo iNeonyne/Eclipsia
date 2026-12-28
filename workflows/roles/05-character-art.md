@@ -33,7 +33,7 @@ telegraphs).
   tell language, corruption coding on characters.
 - Damage-state sprite variants: damage robotics is LOCKED — staged
   robotic damage reveal as sprite variants per topic 31 §6A (stages,
-  readability), produced here, triggered by gameplay (04).
+  readability), produced here, triggered by gameplay (role 04).
 - 2D portraits + expression set (topic 67 owns the decision/spec; this
   role produces), text-only dialogue presentation with role 09.
 - The 12 shard sprites: separate 2D sprites, countable in every form
@@ -117,7 +117,8 @@ trim LOCKED), or a direction count below the
 - [ ] 8 directions complete (16 only if ticketed); mirroring rules obeyed
 - [ ] Silhouette + faction/threat read at gameplay zoom and 25% shrink
 - [ ] Palette from recorded ramps; white crystal = Elyra/sanctuary only;
-      purple = corruption + Elyra scarf/lining only; RED = telegraphs
+      purple = corruption + Elyra scarf/lining only; RED = telegraphs;
+      blue chest core present (blue/navy allowed elsewhere, PB-D4)
 - [ ] Black cloth gloves with gold trim intact (DMG0); torn-glove damage robotics stages present if locked
 - [ ] Alpha clean (no fringe), no off-palette/JPEG artefacts, nearest
       sampling end to end
@@ -141,6 +142,8 @@ trim LOCKED), or a direction count below the
   asks batched, screenshots only on ask.
 
 ## 8. QC gates
+
+> Gate status 2026-12-28: NOT RUN until run; owner: role 05; unblock: in-engine capture + Neonyne look verdict (no art-QC gate, PB-D14).
 
 | Gate | Pass condition | Fail example |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: celestial state decision (eclipse/moon/stars/story sky) ONLY. Rendering sky/horizon/fog = 102 (pointer). Neighbours: 72 day/night+weather, 24 lighting, 59 lore. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 108 maker; unblock = body evidence.
+> Gates: NOT RUN 2026-12-28; owner = roles/06 (102 render, 24 light); unblock = body evidence.
 
 ## 0. Verdict
 [Proposal] The sky is Eclipsia's clock and omen, authored by
@@ -33,9 +33,8 @@ Fixed daytime sky; one sanctuary-light trace beat [Canon §36] is the
 only celestial-adjacent moment. No cycle simulation.
 
 ## 3. Ticket checklist
-State table by chapter/region · transition triggers · telegraph
-readability at darkest state · lore name audit · 102 handoff.
+State table (columns: chapter/region · state · trigger · duration/exit · 102 render card · 24 light card · lore names) · transition triggers · telegraph readability at darkest state · lore name audit · 102 handoff.
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 (DEFERRED with CE3 — fixed daytime sky in Ch1, no darkest/eclipse state, §2) darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: 108 maker; checker 102/24 for CE2. NOT RUN.
+CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 (DEFERRED with CE3 — fixed daytime sky in Ch1, no darkest/eclipse state, §2) darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: roles/06; checker 102/24 for CE2, roles/10 for audio-space knock-ons (109). NOT RUN.

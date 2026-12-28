@@ -3,10 +3,8 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-**Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
-Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
-(canon §35). Roadmap/acceptance: `studio/03-ROADMAP-P0-P1.md`. This file defines a
+HD-2D cast in 3D isometric town (locks/precedence: header + BOUNDARIES).
+Roadmap/acceptance: `../../studio/03-ROADMAP-P0-P1.md`. This file defines a
 **role**; it authorises no publish, push, spend, or signup.
 
 **Release rule that overrides all generic release advice:**
@@ -109,7 +107,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    actually used, scene, duration, frame-time distribution (not just avg
    FPS), draw calls, residency/memory, thermal behaviour, budget verdict
    per item PASS/FAIL/NOT RUN, top bottleneck + next fix.
-2. **Budget table** (living): tier × metric × budget × measured × date/tree.
+2. **Budget measurements** against the BOUNDARIES budget table (pointer only, no second table here): tier × metric × measured × date/tree.
 3. **Prepared build artifact** (local): APK/AAB as appropriate, hash,
    size, version, signing/read-back record, install/launch smoke result.
 4. **Release pack draft:** notes/changelog, known issues, evidence links,
@@ -138,11 +136,11 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
    mismatch, or Android game-mode intervention — not raw cost.
 4. **Rank bottlenecks** by measured ms: draw calls/batching breaks
    (unique materials, texture swaps, CanvasItem variety), overdraw/
-   transparency, 2D lights/shadows, particles, shaders/screen-texture
-   passes, TileMapLayer/ground cost, script `_process` load, physics/
+   transparency, shadow-casting lights, particles, shaders/screen-texture
+   passes, ground/kit cost, script `_process` load, physics/
    navigation, streaming hitches, texture residency/bandwidth.
-   For a 2D pixel-art game the usual suspects are overdraw, lights,
-   unbatched sprites, and residency — not triangle count.
+   For HD-2D the usual suspects are draw calls, overdraw, shadow pass,
+   sprite-atlas residency and town tris (BOUNDARIES budget table).
 5. **Fix one category**, bounded, with look-risk stated. Re-measure same
    scene/device/build type. Report delta; if no delta, say so and revert
    or keep with reason — do not stack speculative optimisations.
@@ -152,7 +150,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 7. **Hand to TEST/QC** for independent verification of the claim on the
    frozen tree; update budget table + known issues via DOCS/CONTINUITY.
 
-Frame budgets for reference: 120 FPS = 8.3 ms, 60 = 16.6 ms, 30 = 33.3 ms
+Frame budgets for reference: 120 FPS = 8.33 ms, 60 = 16.67 ms (BOUNDARIES p95 ≤16.7 ms)
 total frame. Budgets are Eclipsia decisions validated on device, not web
 facts; generic "≤100 draw calls" rules of thumb are starting hypotheses
 to measure, not gates, until Eclipsia data sets its own.
@@ -230,6 +228,8 @@ authorises an account, upload, or submission.
 | PERF/RELEASE → Coordinator/Neonyne | Release pack + approvals needed | Decision is Neonyne's; silence ≠ go |
 
 ## 8. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+
+> Gate status 2026-12-28: NOT RUN until run (debug APK export proven per BOUNDARIES Tool Status; device/release NOT RUN); owner: role 12; checker: role 11; unblock: named-device evidence.
 
 | Gate | PASS requires | FAIL / NOT RUN examples |
 |---|---|---|

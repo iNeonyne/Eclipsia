@@ -34,7 +34,7 @@ executes them repeatably.
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
   scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only;
-  blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4).
+  blue = Elyra's small glowing chest core; blue/navy allowed elsewhere too (PB-D4), never as a reserved-meaning substitute.
   Dark UI/world cloth is purple-black (`#14101C` family, chosen token).
   Heraldic cloth is #14101C purple-black field + small red cross only (chosen heraldry, single spec, 30 §4.1).
 - **Portraits are 2D** (67 owns portrait art; 16 owns dialogue layout).
@@ -91,7 +91,7 @@ Do not start 16 until the 8-dir set is in-engine and user-approved.
 Author and keep these layers separate in source; flatten only at export,
 and never flatten shards or damage state into the body:
 
-1. **Body/outfit** — light-armour fighting outfit (less arm armour), boots
+1. **Body/outfit** — light-armour fighting outfit (less arm armour) with small glowing blue chest core, boots
    (mechanical boots are fine), cloak base.
 2. **Cloak/scarf** — tattered black cloak, purple lining/scarf (purple's
    only friendly use). Separate layer so 05 can lag/swap it per direction.
@@ -178,7 +178,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 - [ ] Canvas 256×384, feet origin identical, 8 directions present
       (16 only if stretch approved), naming per contract.
 - [ ] 12 shards separate layer/sheet, countable in capture, own origins.
-- [ ] Black cloth gloves with gold trim visible; damage robotics layer present and swappable.
+- [ ] Black cloth gloves with gold trim + small glowing blue chest core visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
 - [ ] Palette JSON + swatch committed with source layers; atlas padding
       and dilation checked; lossless export.

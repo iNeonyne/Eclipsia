@@ -10,8 +10,7 @@
 
 Numbers owned elsewhere are pointers here, never second tables:
 combat rules/telegraphs `07`, feel/buffer 200 ms `25`, difficulty
-`34`, economy `19`, skills/tree `49`, cooking `78` (**Ch.1 cooking
-at sanctuary only**), healing `96` (**sanctuary + draughts** —
+`34`, economy `19`, skills/tree `49`, cooking `78` (**Ch.1 cooking at Second Bowl + sanctuary hearths only, PB-D9**), healing `96` (**sanctuary + draughts** —
 flask wording below = draught charges, refilled at sanctuary;
 no free/cooldown healing, no enemy-drop healing economy),
 budgets BOUNDARIES.md. This file owns coherence/dominance math.

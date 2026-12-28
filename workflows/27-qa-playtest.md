@@ -229,8 +229,7 @@ within the dark-fantasy vision, recorded in canon/docs.
 - [ ] **Shard identity (`story/gdd-canon.md` §32 law):** weapons are Elyra's flying white shards
       visibly assembling into forms — never a solid/conventional weapon,
       no hilt; freeze-frame test: shards remain countable mid-assembly.
-      (Shard count 12 is implementation truth with a Neonyne canon gate
-      open — test behaviour, do not cite canon §32 for the number.)
+      (Shard count 12 is LOCKED, BOUNDARIES PB-D2 — test count + separateness.)
 - [ ] **Forms:** Dual Blades / Sword / Scythe first; each form 3 skills +
       ultimate; ultimate enhances the form and damages Elyra herself,
       **never below 1 HP**; form-switch mid-skill, mid-dash, mid-ultimate
@@ -504,7 +503,7 @@ whether help was given, or the numbers are not comparable between rounds
 
 ## 10. Performance + device QA (with workflow 08)
 
-Performance budgets are owned by PERFORMANCE/RELEASE; QA tests against
+Performance budgets are single-sourced in BOUNDARIES (52 frame cost, 41 per-asset, 08 device proof; role 12 owns RACI only); QA tests against
 them and reports breaches `[Eclipsia canon/local]`. Principles:
 
 - **Measure frame time, not only FPS:** averages hide spikes; record
@@ -686,7 +685,7 @@ and QA must not add network reporting as a side effect of testing.
 
 ## 16. Sources
 
-Local authority (read before acting; these win on conflict):
+Local pointers (precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order)):
 `game/docs/MASTER_AGENT_INSTRUCTIONS.md` (process,
 gates, no-art-QC ruling); `story/gdd-canon.md`
 (story/design, §32 shard law); `studio/03-ROADMAP-P0-P1.md` + `studio/04-GATES-AND-QC.md`

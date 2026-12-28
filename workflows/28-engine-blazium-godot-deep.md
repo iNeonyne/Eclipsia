@@ -184,7 +184,7 @@ separate optional platform, not required by the engine.
 | Particle trails / SDF collision / sub-emitters | ✗ | ✓ | ✓ |
 | Compute / RenderingDevice / Compositor | ✗ | ✓ (penalty on old devices) | ✓ |
 | Colour/depth | LDR sRGB, 24-bit, no reverse-Z | RGB10A2, 24-bit reverse-Z | RGBA16F, 32-bit reverse-Z |
-| Texture compression | ETC2 only | **ASTC** high-quality | ASTC/BPTC |
+| Texture compression | Per BOUNDARIES texture row: lossless cast/hero/UI, ASTC large tiling town (verify in-build, 41 CA1; ETC2-only is superseded) | **ASTC** high-quality | ASTC/BPTC |
 | Adaptive/Mailbox VSync | ✗ | ✓ | ✓ |
 | Shader warm-up | Manual (show each material ≥1 frame) | Ubershaders + pipeline precompile (4.4+) | ✓ |
 
@@ -227,7 +227,7 @@ the re-light cost later.
 ### 3.3 Recommendation — LOCKED
 
 **gl_compatibility only.** Widest Android reach, lowest base cost,
-simplified glow, ETC2 textures, manual shader warm-up duty. The
+simplified glow, BOUNDARIES texture row, manual shader warm-up duty. The
 Mobile/Forward+ columns in §3.1 are a do-not-design-around list,
 not options. Any proposal to change renderer is a user decision
 with a full re-light + re-proof, not an agent ticket.
@@ -306,9 +306,8 @@ it. Reported Jolt strengths: stacking stability, reliable
 
 `[Eclipsia]` Default to **Jolt** for a 4.8-line project, lock before tuning
 movement/combat, run a physics regression scene (slopes, stairs, capsule
-pushing, Area3D vs static, shard raycasts, ragdoll/physical bones,
-destructibles). Eclipsia is not a rigid-body game: minimise `RigidBody3D`
-to props/debris/ragdoll moments; gameplay motion stays kinematic for
+pushing, Area3D vs static, shard raycasts, destructibles; no ragdoll/physical-bone cast — cast is 2D sprites). Eclipsia is not a rigid-body game: minimise `RigidBody3D`
+to props/debris moments; gameplay motion stays kinematic for
 determinism and feel — which also de-risks the engine choice. Simple
 primitives (capsule/box/sphere/cylinder) for actors/most props; concave
 trimesh only for static terrain/architecture, never moving bodies.
@@ -468,8 +467,7 @@ Sub-threads can speed loading but slow the main thread. Resources cached;
 cache mode controls reuse. Ubershader precompilation (4.4+ Forward+/
 Mobile) reduces but does not eliminate first-use hitches.
 
-`[Eclipsia]` Cell manager (autoload or Main-owned): cells **64 m LOCKED** starting
-proposal tuned by view distance; load ring = visible + 1 margin, unload
+`[Eclipsia]` Cell manager (autoload or Main-owned): cells **64 m LOCKED (PB-D8)**; load ring = visible + 1 margin, unload
 ring larger with hysteresis; threaded requests queued by priority/
 distance; instantiate + `add_child` on main thread budgeted per frame
 (max N cells or max ms) because instantiation is not threaded. Persistent
@@ -667,12 +665,12 @@ supported apps") — verify actual frame times on device, not settings.
 
 ### 11.5 Modes and thermal policy `[Eclipsia]`
 
-Player modes **Battery 30 / Balanced 60 (default) / High 90 / Ultra 120**,
+Player modes per BOUNDARIES/29/52: **60 design (default) / 90 optional / 120 gated opt-in** (no Battery-30 mode is owned anywhere — do not ship one without a 29/52 decision),
 each pairing `max_fps` with render-scale + shadow/MSAA preset. Never ship
 uncapped. Dynamic resolution: rolling frame-time window steps
-`scaling_3d_scale` 1.0/0.85/0.75/0.66 with hysteresis — cheapest thermal
+`scaling_3d_scale` through the 52 §9.1 preset ladder only (no second ladder here) with hysteresis — cheapest thermal
 lever, near-invisible in iso vs frame drops. Acceptance: 30 min continuous
-play on POCO at Balanced and Ultra, logged; pass = no degradation beyond
+play on POCO at 60 design and 120 opt-in, logged; pass = no degradation beyond
 one resolution step, no thermal warnings, device holdable. Burst
 benchmarks lie; Dimensity 8300-class throttles after minutes at full
 GPU+120 Hz+native res. Android Thermal API (`getCurrentThermalStatus`,
@@ -783,7 +781,7 @@ one project, read-only first, time-boxed, security review + go first.
   (fix in Blender); front = Blender −Y; scripted export preset (`.glb`,
   +Y Up, Apply Modifiers, Materials Export, Compression off, Actions mode,
   deformation bones only) versioned, artists don't hand-tweak; shared
-  material library names (`MAT_Stone_Wall`) enabling external-material
+  material library names (case convention undecided — 41 §3.1/§15.2 owns the call; do not mint `MAT_…` and `mat_…` in parallel) enabling external-material
   override = draw-call strategy; no cast rigging/retargeting (2D sprites); simplified
   `-colonly`/`-convcolonly` collision proxies, never trimesh render
   geometry for dynamic objects; import presets per class (prop/kit/vegetation; cast sprites via 41) + post-import script enforcing LODs/shadow meshes/
@@ -872,6 +870,8 @@ explicit decision, not agent drift). Fallback rules:
 
 ### 15.2 Proof gates `[Eclipsia]`
 
+> Gate status 2026-12-28: NOT RUN until run; owner: 28 (this file); unblock: named evidence per gate (independent code QC; device verdict Neonyne).
+
 - **G-Engine:** `--version` matches pin; import PASS; Autowork PASS;
   settings grep clean (analytics/crash/MCP/store off).
 - **G-Renderer:** §3.4 benchmark recorded, floor device named, renderer
@@ -955,7 +955,7 @@ https://developer.android.com/guide/practices/page-sizes ·
 https://www.mi.com/my/product/poco-x6-pro/specs/ ·
 https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html
 
-Local: `tools/APPS.md` (Blazium section),
+Local: `../tools/APPS.md` (Blazium section),
 `game/project.godot`,
 `game/export_presets.cfg`,
 workflows `01`, `08`, `20`, `24`, `27` (topic 11 cut 2026-12-28).

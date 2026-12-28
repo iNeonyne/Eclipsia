@@ -119,7 +119,7 @@ Canon varies the boss verb — protect, sever, hold, endure/refuse, kill-where-a
 - Failure in a boss fight is death-to-sanctuary (gameplay only, never story-referenced `[Canon]`) — it must not branch the story, lock a payoff, or be read by NPCs. Retry is the consequence.
 ### 4.5 Information choice
 
-Asking, inspecting, and reading are choices with consequence disguised as free content `[Proposal]`: what Elyra knows changes what she can say (hub topics unlock), and 59's who-knows-what ledger is the constraint. Rules: informational options always pay immediately (new info or changed topic state, per 13);
+Asking, inspecting, and reading are choices with consequence disguised as free content `[Proposal]`: what Elyra knows changes what she can say (hub topics unlock), and 59's who-knows-what ledger is the constraint. Rules: informational options always pay immediately (new info or changed topic state, per 13); asking is never punished with a worse outcome for having asked, and unasked information is never required to parse a later mandatory beat.
 
 ## 5. The payoff ledger — governance
 
@@ -224,11 +224,13 @@ Three jobs endings do — resolution, reflection, replay — pull in different d
 
 `[Proposal within Canon]`
 
-**May vary (epilogue composition):** the form of regional acknowledgements (letter, visit, empty seat kept for Nia) — not the canon presence measure itself (Maren, Alba, Selene, Jun/Sol at the table; Vey on the road; Corvin absent at his waystation); which optional accounts were closed (Ashwing, optional authored sanctuary cleansings/bosses) and how they are acknowledged — cleansing lowers finale mechanical load only, never story outcome `[Canon §28.9]`; regional vignettes reflecting side-quest outcomes and god-death aftermaths; beat variants by relationship stage reached;
+**May vary (epilogue composition):** the form of regional acknowledgements (letter, visit, empty seat kept for Nia) — not the canon presence measure itself (Maren, Alba, Selene, Jun/Sol at the table; Vey on the road; Corvin absent at his waystation); which optional accounts were closed (Ashwing, optional authored sanctuary cleansings/bosses) and how they are acknowledged — cleansing lowers finale mechanical load only, never story outcome `[Canon §28.9]`; regional vignettes reflecting side-quest outcomes and god-death aftermaths; beat variants by relationship stage reached.
+
+**May not vary:** ending order, Elyra/Aevon/entity/crystal fates, Nia's death, Corvin living, Maren's cost, Garden Rows home, name kept, no post-credits scene (§2). No variant is labelled or structured as the true/better ending.
 
 ### 8.3 Point of no return
 
-`[Sourced; Proposal]` The Ch.11 heart-gate opening — after Vexara is refused and corrupted Thalor is killed, in serve-then-open order — is the natural point of no return and is already an enacted choice `[Canon]`. Note the earlier soft lock: no new quest starts after Vexara's offer `[Canon §28.10]`, and the two Center side quests are completable before the free-choice beat, so the optional-content readout belongs before Vexara, not only at the gate. Treat it as a UX feature: plain warning in Elyra's terms (what will be left undone), autosave before the threshold in a findable slot (20 implements), optional-content readout that informs without shaming, and a declared answer to "can I return after…
+`[Sourced; Proposal]` The Ch.11 heart-gate opening — after Vexara is refused and corrupted Thalor is killed, in serve-then-open order — is the natural point of no return and is already an enacted choice `[Canon]`. Note the earlier soft lock: no new quest starts after Vexara's offer `[Canon §28.10]`, and the two Center side quests are completable before the free-choice beat, so the optional-content readout belongs before Vexara, not only at the gate. Treat it as a UX feature: plain warning in Elyra's terms (what will be left undone), autosave before the threshold in a findable slot (20 implements), optional-content readout that informs without shaming, and a declared answer to "can I return after this?" (65-Q4/20) shown before the threshold, not discovered after it.
 
 ## 9. Quiet-life epilogue staging
 
@@ -236,7 +238,7 @@ Beat proposal `[Proposal]` inside canon locks; geography is settled (§2.1). Sta
 
 1. **Powerlessness, played.** After absorption and loss, the player tries the crystal verb and nothing happens `[Canon §15.4: she instinctively tries; nothing happens]` — make it input, not cutscene: same button, no shards, a beat of quiet, then ordinary movement. Relief, not grief, is the authored read; do not score it as loss.
 2. **Ordinary work verbs.** Carry, mend, serve, sit, eat — the Ch.11 verb set returned without urgency. The epilogue is playable at walking pace, no combat, no timer, no objective marker more specific than people. Duration proposal: 8–15 minutes playable + credits; long enough to inhabit, short enough that nobody is trapped in it.
-3. **The table.** Shared meal echoing Alba's first meal `[Canon]`. Composition varies (§8.2); the meal does not. Elyra eats, enjoys it, and is *seen* enjoying it — the arc's proof is social, not narrated. Maren present with corrupted hand, learning plant healing in practice (a scene, not a line about a scene). Corvin absent;
+3. **The table.** Shared meal echoing Alba's first meal `[Canon]`. Composition varies (§8.2); the meal does not. Elyra eats, enjoys it, and is *seen* enjoying it — the arc's proof is social, not narrated. Maren present with corrupted hand, learning plant healing in practice (a scene, not a line about a scene). Corvin absent (bowl left for him by others, §2.1).
 4. **The grave / memorial.** Nia acknowledged at the memorial garden, with the Briarford grave visited/tended by Alba and Elyra — not duplicated as a second home. No voice, no shape, no message from her. The refusal of mimicry earlier is what makes this silence clean.
 5. **The name, last.** Someone calls her Elyra in an ordinary context — needed for ordinary work — and she answers. Final playable beat or final line; then credits. No post-credits scene `[Canon]`.
 6. **Remaining, not departing `[Canon §36.1.5]`.** Final staging is the Garden Rows home: shared table, garden work tomorrow, journeys only with/for people. No departure-on-the-road ending.
@@ -244,7 +246,7 @@ Anti-staging rules: no cast parade (canon already forbids it — regional faces 
 
 ## 10. New-game+ and replay stance
 
-`[Proposal]` **No NG+ with carried power.** It contradicts the ending's meaning (powers lost, weaponhood ended), canon's no-post-credits finality, and the one-ending reflection design. CrossCode's developers designed for players who play an RPG story once and want the complete game that once `[Sourced]`; Eclipsia adopts that assumption explicitly.
+`[Proposal]` **No NG+ with carried power** (94 owns NG+/replay rules; its NG+ variant is a DEFERRED decision — this is 65's stance input to 94, not a second decision). It contradicts the ending's meaning (powers lost, weaponhood ended), canon's no-post-credits finality, and the one-ending reflection design. CrossCode's developers designed for players who play an RPG story once and want the complete game that once `[Sourced]`; Eclipsia adopts that assumption explicitly.
 
 - **Post-ending save state, declared:** either return to the pre-gate autosave (optional content still completable, ending re-earnable) or a peaceful post-epilogue world state with no combat progression. Pick one (open decision 65-Q4); the worst option is discovering the behaviour at ship time.
 - **Chapter/scene replay for story** (55 owns skip/replay mechanics): re-watching is not re-deciding; replayed scenes do not rewrite flags.
@@ -277,7 +279,7 @@ cost = lines (all options + reactions + payoff + fallback)
      + ledger debt (payoff owed, echo owed, epilogue slot claimed)
 ```
 
-The two terms agents habitually forget are `states_checked` and `QA permutations`. A T2 choice forcing five later quests to branch-check is really T3 (13). QA cost is multiplicative across *interacting* flags: three independent binary flags read by one scene = eight walks of that scene, or a harness that proves the combinations compose (13 §7 headless dialogue walk;
+The two terms agents habitually forget are `states_checked` and `QA permutations`. A T2 choice forcing five later quests to branch-check is really T3 (13). QA cost is multiplicative across *interacting* flags: three independent binary flags read by one scene = eight walks of that scene, or a harness that proves the combinations compose (66 §13 headless dialogue walk).
 
 ### 12.2 Unit costs (starting estimates, validate in Ch.1)
 
@@ -295,7 +297,7 @@ The two terms agents habitually forget are `states_checked` and `QA permutations
 | Enacted hinge beat | 10–20 | Staging/animation, not writing |
 | New art state for a branch | 5–15 | Model/dressing variant + QC |
 
-Decision rule: a branch is approved when its **expected audience** (fraction of players who will see each side) × payoff strength justifies the units against the chapter budget (§14). Content 2% of players see needs a producer-grade argument `[Sourced]`;
+Decision rule: a branch is approved when its **expected audience** (fraction of players who will see each side) × payoff strength justifies the units against the chapter budget (§14). Content 2% of players see needs a producer-grade argument `[Sourced]`.
 
 ### 12.3 Cut order when over budget
 

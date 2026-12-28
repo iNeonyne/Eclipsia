@@ -3,10 +3,7 @@
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 
-**Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-**HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
-Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
-Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
+Publish/spend/signup, or MCP/network service — Neonyne gates (locks/precedence: header + BOUNDARIES).
 
 **Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
 add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,
@@ -242,7 +239,7 @@ coordinator with simulated options.
 | Form/skill/ultimate numbers, TTK matrix | R | A | I | C (UI truth) | QC | I |
 | Encounter budget & reward placement | R/C | C | A (placement) | I | QC | I |
 | Crystal/coin sources-sinks audit, respec/catch-up | R | A | C | C | QC | I |
-| Difficulty preset/assist values | R | A | I | R (UI copy) | QC | C (A only via escalation if a lock is affected — then Lead B becomes C) |
+| Difficulty preset/assist values | R | A | I | R (UI copy) | QC | C (escalation to coordinator if a lock is affected; A stays Lead B unless coordinator reassigns in writing) |
 | Telemetry event spec & funnel report | R | C | I | I | A (integrity/privacy) | I |
 | Canonical tables, validation, golden tests | R | C | I | I | A (gate) | I |
 | Balance patch notes / version bump | R | A | I | C | QC | I (publish itself is Neonyne's gate, separate item) |
@@ -251,7 +248,7 @@ coordinator with simulated options.
 R = Responsible (does), A = Accountable (owns verdict), C = Consulted,
 I = Informed. Exactly one A per item.
 
-**QC gates** (detail playbook 48 §14): **B1** option viability ·
+**QC gates** (detail playbook 48 §14; status 2026-12-28: NOT RUN, owner role 18, checker Lead E, unblock = 48 §14 evidence): **B1** option viability ·
 **B2** encounter coherence · **B3** progression/economy coherence ·
 **B4** ultimate risk/reward · **B5** data governance · **B6** tuning
 change · **B7** chapter acceptance. Verdicts PASS / FAIL / NOT RUN /
