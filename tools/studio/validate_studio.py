@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check Eclipsia's studio contract, playbook finder targets and workflow pointers."""
 import ast
+import re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 W=ROOT/"workflows"
@@ -33,8 +34,9 @@ if f.is_file():
    print(f"finder routes: {len(routes)}; missing targets: {len(set(missing))}")
  except Exception as exc: errors.append(f"finder parse failed: {exc}")
 else: errors.append("missing workflows/find_playbook.py")
-topics=list(W.glob("[0-9][0-9]-*.md")); roles=list((W/"roles").glob("[0-9][0-9]-*.md"))
-tools=[p for p in (W/"tools").iterdir() if p.is_file()] if (W/"tools").is_dir() else []
+topics=[p for p in W.iterdir() if p.is_file() and re.match(r"^\d+-.*\.md$",p.name)]
+roles=[p for p in (W/"roles").iterdir() if p.is_file() and re.match(r"^\d+-.*\.md$",p.name)]
+tools=[p for p in (W/"tools").iterdir() if p.is_file() and p.name != "README.md"] if (W/"tools").is_dir() else []
 print(f"inventory: {len(topics)} topics, {len(roles)} roles, {len(tools)} tool references")
 for e in errors: print("FAIL:",e)
 if errors: raise SystemExit(1)
