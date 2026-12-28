@@ -259,3 +259,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
    studio `00`/`01`/`02` headers, lead ownership/RACI, `STATUS.md`,
    and affected roadmap/tickets. Scout owns, Lead E checks; not
    synced = not done.
+
+## Studio operating contract (2026-12-28)
+
+Lifecycle, authority and approval rules live in `../studio/OPERATING-CONTRACT.md`. This file remains authoritative for specialist subject ownership and playbook overlap, but cannot override canon, the contract or Neonyne's latest explicit direction.

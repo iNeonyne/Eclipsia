@@ -253,3 +253,7 @@ Unchanged: gates, proof ladder, token reserve, no art-QC gate, MCP off,
 no publish/GitHub/APK, parts-only parallelism. Gates VB1–VB5 NOT RUN. NOT-RUN aging (`04` §4) and GiantWaffle
 discipline (`07-BEHAVIOUR-TOUCH-MAP.md`: design-doc pointer, CHANGELOG,
 touch map, quick playable turnaround) apply every cycle of the pilot.
+
+## Contract pointer (2026-12-28)
+
+[OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) is the canonical lifecycle and precedence contract. This file remains supporting process history; follow the contract where older instructions differ.

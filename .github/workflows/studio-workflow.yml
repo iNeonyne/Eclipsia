@@ -1,0 +1,47 @@
+name: Studio workflow validation
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/studio/**"
+      - ".agents/skills/**"
+      - ".github/workflows/studio-workflow.yml"
+  push:
+    paths:
+      - "AGENTS.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/studio/**"
+      - ".agents/skills/**"
+      - ".github/workflows/studio-workflow.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            AGENTS.md
+            studio
+            workflows
+            tools/studio
+            .agents
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile studio scripts
+        run: python -m compileall -q tools/studio
+      - name: Validate playbook routes and contract
+        run: python tools/studio/validate_studio.py
+      - name: Test ticket generator
+        run: python -m unittest discover -s tools/studio/tests -v

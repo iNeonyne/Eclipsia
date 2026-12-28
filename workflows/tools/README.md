@@ -91,3 +91,7 @@ Stack/gaps/install policy: [../22-tools-needed-3d-iso.md](../22-tools-needed-3d-
 Asset route: [../41-asset-pipeline-import-validation.md](../41-asset-pipeline-import-validation.md) ·
 Engine deep: [../28-engine-blazium-godot-deep.md](../28-engine-blazium-godot-deep.md) ·
 Find any Playbook: `../ROUTER.md` or `python3 ../find_playbook.py "<task>"`.
+
+## Repository workflow automation
+
+Repository-local studio automation lives in `tools/studio/` (not in this reference index): `validate_studio.py` validates the operating contract and playbook finder targets; `new_ticket.py` creates a complete ticket skeleton without overwriting existing files. See `studio/OPERATING-CONTRACT.md`.

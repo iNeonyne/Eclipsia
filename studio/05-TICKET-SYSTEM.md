@@ -317,3 +317,7 @@ Digest honesty checklist (coordinator, before sending):
 - [ ] Roadmap/docs updated before the digest claims they are; deletions
   reported; cut list / risk changes noted
 - [ ] Chapter 1 called "ready" only on gate + playthrough + device proof
+
+## Contract pointer (2026-12-28)
+
+Mandatory ticket fields and Done criteria are consolidated in [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) §4. This file remains the detailed legacy ticket reference; the contract wins on conflicts. Scaffold tickets with `python3 tools/studio/new_ticket.py` and complete all placeholders before assignment.
