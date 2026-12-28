@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Gates: WLD1–WLD5/WLD7/WLD8 NOT RUN, WLD6/WLD9/WLD10 future legs DEFERRED (2026-12-28); owner = this file; unblock = §14 evidence.
 
 > Summary: 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications; 11. Worked example: Briarford and the West; 12. World-state change across chapters; 13. Metrics and playtest (world level); 14. QC gates WLD1–WLD10 (all NOT RUN); 15. Anti-pattern ban list; 16. Open decisions; 17. Sources (link list; URLs preserved, fetched 2026-12-27); 18. Checklist (macro world review); 19. Variety + natural-looking worlds + verticality (2026-12-27); 20. Map size — minutes, not km² (2026-12-28).
 
@@ -768,14 +768,14 @@ has walked this continent.
 | Session fit | 10/15/25 min sessions: beats completed, sanctuary reached | A satisfying stopping point inside every band (§2.3) |
 | Worst-view performance | Declared worst views (§10) on device, 08 gate | PASS per 08/52 budgets or density cut — never waived by design |
 
-## 14. QC gates WLD1–WLD10 (all NOT RUN)
+## 14. QC gates WLD1–WLD10 (Ch1 legs NOT RUN; future legs DEFERRED)
 > Gate status 2026-12-28: NOT RUN until run; owner: 21 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Independent QC decides (58); makers never self-QC. Each gate: PASS / FAIL / BLOCKED / NOT
 RUN, honestly, per master directive.
 
 - **WLD1 Scale lock** — Elyra travel speed measured in greybox; §2.2 metres re-derived from
-  minutes; continent bounding box signed by coordinator. NOT RUN (speed `[Unknown]`).
+  minutes; continent bounding box signed by coordinator. NOT RUN (greybox measurement owed; the 4.5 m/s lock itself is closed, PB-D8/D-W1).
 - **WLD2 Route timing** — every §6.2 edge walked/timed in greybox; bands met or graph
   amended. NOT RUN.
 - **WLD3 Beat cadence** — time-to-next-interesting-thing per §13 on West main routes. NOT
@@ -786,16 +786,15 @@ RUN, honestly, per master directive.
   build. NOT RUN.
 - **WLD6 Region identity** — five region sheets each pass Lynch/ identity test in greybox
   screenshots (internal real-renderer capture per master directive; sent to Neonyne only on
-  ask). NOT RUN (only West greybox is even in scope first).
+  ask). West leg NOT RUN; other-region legs DEFERRED (only West greybox is even in scope first).
 - **WLD7 Gating audit** — every gate diegetic, legible, far side visible/rumoured; zero
   invisible walls in collision audit. NOT RUN.
 - **WLD8 Streaming/density proof** — worst views (§10) on real Android device at 60 FPS
   design target, no pop-in/hitch at cell boundaries, deterministic return identical
   (20/08/52 gates). NOT RUN — device proof NOT RUN project-wide.
-- **WLD9 Backtracking audit** — §6.4 budget checked against chapter quest routes Ch.1–3. NOT
-  RUN.
+- **WLD9 Backtracking audit** — §6.4 budget checked against chapter quest routes Ch.1–3. Ch1 leg NOT RUN; Ch2–Ch3 legs DEFERRED.
 - **WLD10 World-state pipeline** — one chapter state change (§12) applied via save deltas
-  and re-walked markers-off. NOT RUN (no chapter transition exists yet).
+  and re-walked markers-off. DEFERRED (no chapter transition exists yet).
 
 Chapter 1 readiness is never claimed from these gates alone: Gate 1A, playtest and device
 proof govern (master directive).

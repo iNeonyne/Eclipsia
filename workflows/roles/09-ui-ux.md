@@ -4,6 +4,8 @@
 > Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: Ch1 legs NOT RUN; full-kit/release legs DEFERRED (2026-12-28); owner = this role; unblock = §9 evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core) and §11.3 presentation below. Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast PB-D1, isometric 3D town, renderer PB-D6).
 **Identity anchors given in the brief:** ink / gold UI, text dialogue
 (no voice acting).

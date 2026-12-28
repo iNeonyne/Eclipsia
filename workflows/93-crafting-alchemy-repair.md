@@ -37,6 +37,6 @@ scope decision.
 Recipe/teacher table · source audit · no-grind check · alchemy
 effects vs 76 · repair state deltas · UI flow.
 
-## 4. Gates (NOT RUN)
+## 4. Gates (CR6 NOT RUN; CR1–CR5 DEFERRED beyond Ch1)
 Owner: 93 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 CR1 (DEFERRED beyond Ch1 — no crafting menu/alchemy in Ch1, system opens Ch2+ by scope decision, §2) 0 gear outputs, 0 random quality rolls · CR2 (DEFERRED with CR1; Ch1 leg = soup ingredients + repair job in CR6) every ingredient source named in data · CR3 (DEFERRED with CR1; Ch1 leg = Alba soup teacher in CR6) every recipe names teacher · CR4 (DEFERRED with CR1) costs within 19/48 sheet (signed) · CR5 (DEFERRED with CR1 — no Ch1 crafting UI) UI one screen, make-max+undo · CR6 Ch1 soup teach beat + 1 repair job completable; flask-charge refill in Ch1 is sanctuary/table/vendor only (alchemy refill leg DEFERRED with CR1) and respects 71/48 cap, 96 pool.

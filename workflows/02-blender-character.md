@@ -182,7 +182,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 - [ ] 12 shards separate layer/sheet, countable in capture, own origins.
 - [ ] Black cloth gloves with gold trim + small glowing blue chest core visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
-- [ ] Palette JSON + swatch committed with source layers; atlas padding
+- [ ] Palette JSON + swatch kept with source layers (commit/push of art/source assets only with Neonyne asset approval); atlas padding
       and dilation checked; lossless export.
 - [ ] In-engine captures: plaza day/night, interior, occlusion, combat
       with RED telegraphs; phone aspects.

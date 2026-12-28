@@ -113,7 +113,7 @@ Reputation bars/hearts · faction grind quests · both-sides farming ·
 attack-on-sight towns · standing-gated endings/power · decay timers ·
 secret deeds instantly known · named NPCs as respawning fodder.
 
-## 9. Gates (all NOT RUN)
+## 9. Gates (FA1/FA5/FA6 NOT RUN; FA2–FA4 DEFERRED)
 Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.

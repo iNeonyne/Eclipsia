@@ -18,9 +18,13 @@ unnecessary. Revisit only with a chapter whose identity needs it.
 - Traversal never skips story gating (21/66): marked crossings are
   authored nodes with state, not physics exploits; dash distance is
   fixed and cannot cross designed gaps unless marked.
-- Heights are authored in tiers (06 metrics gym): step ≤0.45 m auto,
-  vault 0.45–0.9 m, ladder above; drops >3 m blocked/returned to
-  ledge (sanctuary return is death-only, 92), no fall-damage stat.
+- Heights are authored in tiers (06 metrics gym) within 60's collision
+  mechanics (60 wins on mechanics): curbs ≤0.09 m roll-over, 0.10–0.25 m
+  micro-ramp or guarded step-up (60 §5.4/60-Q2), vault only as an
+  authored context verb where 60 collision support is proven in the gym
+  (no free mantle/climb, 60 §5.4.5), ladder above; drops >3 m
+  blocked/returned to ledge (sanctuary return is death-only, 92), no
+  fall-damage stat. Vault height band is `[Proposal]` until TV1 proves it.
 - Water: wade to knee depth slows 30%; deeper = blocked edge with
   visible reason (current, depth colour), never invisible wall.
 - Iso readability: landing zone visible before committing; no blind

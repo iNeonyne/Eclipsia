@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = roles/03 + roles/04; unblock = body evidence.
+> Gates: W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED on Neonyne A/B/C decision (2026-12-28); owner = roles/03 + roles/04; unblock = §15 evidence.
 
 **72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
 
@@ -49,7 +49,7 @@ Seasons as a calendar system; temperature/survival meters; farming or crop weath
 ## 2. Reference games — take / adapt / reject
 
 - Take/adapt/reject verdicts retained as headings; research essay trimmed: 2.1 Breath of the Wild — weather as traversal + NPC stimulus `[Sourced §19]`; 2.2 Genshin Impact — mobile proof that time/weather can be light `[Sourced §19]`; 2.3 Stardew Valley — forecast + schedule variants, day granularity `[Sourced §19]`; 2.4 Elden Ring — rest-point time control + night content `[Sourced §19]`; 2.5 Cross-cutting lessons `[Proposal synthesis]`.
-- Sources: 0 pre-trim URL(s) retained (2026-12-27) — §2/§19 reference claims are unverifiable from this file; re-verify before quoting (44).
+- Sources: pre-trim URLs not retained (2026-12-27; count in §19) — §2/§19 reference claims are unverifiable from this file; re-verify before quoting (44).
 
 ## 3. Decision options for Neonyne — with costs
 
@@ -365,8 +365,8 @@ Build in this order; stop at the tier Neonyne's §3 decision funds. Tiers 0–1 
 
 9. Only the couplings Neonyne picks from §8, each with forecast/ legibility, balance note, worst-state capture, plain-words in-game explanation. Rest choices (§9.3) only if a coupling needs night access.
 
-## 15. QC gates — all NOT RUN
-**Gates (2026-12-28): NOT RUN;** owner = roles/03 + roles/04; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
+## 15. QC gates — W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED
+**Gates (2026-12-28): W-Q1–W-Q12 NOT RUN, W-Q13 BLOCKED on the §0/§3 Neonyne decision;** owner = roles/03 + roles/04; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Independent code QC (58): maker never self-QCs code; no independent art-QC gate (Neonyne look verdict decides art); visual evidence uses real Blazium-renderer captures at gameplay zoom, phone aspect (15 §13, 24 G4). Verdicts: PASS / FAIL / BLOCKED / **NOT RUN** (current).
 

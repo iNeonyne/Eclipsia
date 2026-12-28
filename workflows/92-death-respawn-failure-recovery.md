@@ -11,7 +11,7 @@ they learned. Failure teaches; it never deletes progress or story.
 
 ## 1. Rules
 - Respawn: last sanctuary [Canon] (95 services, 96 healing — pointers);
-  full HP, 12 shards restored; current-pocket enemies reset, cleared
+  full HP, shards restored per PB-D2 (identity conflict D24/D25 vs PB-D2, 123-Q1 — see flag in 02; do not pin idle count from this file); current-pocket enemies reset, cleared
   story beats never do. This file owns death loop only.
 - No corpse run, no currency loss, no durability — no gear [Canon].
   Optional stakes live in difficulty presets (34), never default.
