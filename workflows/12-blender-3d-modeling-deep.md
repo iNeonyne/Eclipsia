@@ -4,6 +4,8 @@
 > Owner: deep Blender technique + 3D-model layers (town/props only; no 3D cast). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**D24–D27 audit sync (2026-12-28):** Elyra and her weapons are 2D cast, never Blender models — idle **0 floating crystals** (D24), Dual pure-crystal daggers are a separate 2D combat layer, Sword/Scythe paused (D26); 'shards' below means rock/crystal props only, and 'shard emissive' is a prop/material override, not an Elyra idle element. Per-asset budgets stay 41/BOUNDARIES under the D27 guides (no hard RAM cap).
+
 > Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender); Materials for glTF/Godot; Modular kits deep dive; Geometry Nodes scatter; Optimization deep dive; Export checklist (GLB → Godot/Blazium); Agent workflow: headless Blender Python (this machine); Layers in 3D models — deep dive (2026-12-27); Common mistakes (field guide); Practice exercises (learning path); QC checklist with measurable gates; Professional workflow + tricks (2026-12-28); Sources.
 
 ## Purpose and scope
@@ -261,7 +263,7 @@ and vertices very close to edges. Cleanup rules:
 
 | | Hard surface | Soft/organic surface |
 |---|---|---|
-| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/shards — 2D cast) | Rocks, trees, terrain, statue/organic props (never body/face/hair/cloak — 2D cast) |
+| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/Dual daggers — 2D cast, D26) | Rocks, trees, terrain, statue/organic props (never body/face/hair/cloak — 2D cast) |
 | Forms | Planes, cylinders, crisp intersections, repeated modules | Tapered, asymmetric, flowing masses |
 | Topology | Quads + deliberate tris; n-gons cleaned; loops support edges | Quad flow follows anatomy/form; poles hidden |
 | Edges | Bevelled (1–3 segments) + sharp marking | Smooth; silhouette loops matter more than edge loops |

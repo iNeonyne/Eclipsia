@@ -273,7 +273,7 @@ needs a stat to justify it, it does not belong in Eclipsia.
 - **Press / Present** [Sourced: Ace Attorney separates Talk/Examine/
   Present; Press asks for detail, Present contradicts with evidence].
   Adapted out of court: Press = "what does that word mean / why?"
-  (Elyra's literalism as a verb); Present = show object/shard/food/
+  (Elyra's literalism as a verb); Present = show object/food (never a floating shard — 0 idle crystals, PB-D2)
   letter/remembered detail. Wrong Present = characterful
   misunderstanding, never a health/penalty meter.
 - **NPC priority queue** [Sourced: Hades selects conversations from
@@ -466,8 +466,8 @@ state required), pursuit/tracking (staged clues), investigation
 negotiation/social (every option costs), accompany/escort-lite
 (scripted route + combat stops, walk-and-talk), delivery with
 complication, exploration/discovery (no giver), collection/set (each
-item a mini-narrative or it's errands), puzzle/trial (shard-form in
-world), avoidance (detection → combat, never instant fail), dilemma
+item a mini-narrative or it's errands), puzzle/trial (Dual-dagger verb in
+world; paused Sword/Scythe gate nothing, PB-D2), avoidance (detection → combat, never instant fail), dilemma
 (reserve, §2.3 T2/T3), **care/restoration** (cook/repair/tend, and
 carry/deliver/listen/push/sit — the Second Bowl verbs `[Canon §31]`;
 bury/replant belong to other care quests; must change town state
@@ -497,7 +497,7 @@ what it turns out to be about). Same task + human cause = story.
 
 ### 4.2 Four questions (answer all, in the doc)
 1. Why does this need doing?
-2. Why is this person asking *Elyra*? (capability, desperation, shards)
+2. Why is this person asking *Elyra*? (capability, desperation, Dual daggers)
 3. Why now? (what changed)
 4. What does the asker want that they aren't saying? (= the turn)
 
@@ -512,9 +512,12 @@ food/rest/shared-table theme does this naturally (Second Bowl).
 ### 4.4 Objective design
 Objectives use verbs the player already has, or the quest teaches the
 verb first (33 owns method). Verb inventory/chapter (42 owns verbs):
-move/dash, fight per form, talk/choose, inspect, carry, accompany,
-rest/eat, cleanse/restore if canon allows. New shard form: unlock quest
-teaches it in a low-stakes objective first. Structures: linear;
+move/dash, fight (Dual live; Sword/Scythe paused, PB-D2), talk/choose,
+inspect, carry, accompany, rest/eat, cleanse/restore if canon allows.
+No quest teaches or requires a paused form; if a later decision unpauses
+one, its unlock quest teaches it in a low-stakes objective first. Traversal
+stays open (D28): early arrival is exploration, quest refusal is the soft
+gate — never a border/wall ring or story-flag load gate. Structures: linear;
 **parallel** (2–3 leads any-order, convergence reads which were found —
 cheapest feeling of a plan); **multi-solution** (one objective, two
 supported approaches already feel open; don't build every path);
@@ -652,7 +655,7 @@ is scheduled into a later main scene (§4.0) — and even then the
 | The Witcher 3 | Every quest, even fetching a pan, tells a small complete story with a turn; mundane task + human cause + sincere treatment characterises the hero | Reject volume and grimdark default; Eclipsia's sincerity is warmth/rest, not cynicism. Geralt's profession justifies contracts — Elyra has no such job, so givers need desperation, witness, or table-bond (§4.2 Q2) |
 | Yakuza / Like a Dragon substories | Tone counterweight: light side stories against heavy main, serious ones against light main; helped people join a visible support network; simple mechanics, strong writing | Reject absurd-comedy register and minigame sprawl; adapt the *network*: helped Briarford people reappear at the table, in barks, and in town state (hub ledger §4.7), so kindness accumulates visibly |
 | NieR: Automata | Side quests carry philosophy/theme the main plot cannot pause for; small requests recontextualise the world | Reject hiding essential comprehension in optional content; theme may deepen optionally, facts needed later may not |
-| CrossCode / Alabaster Dawn | Escalating chains that teach systems inside fiction; opening quests must not teach "side = chores" (§4.0) | Adapt chain escalation to shard-form and town verbs; reject grind-gated chain links |
+| CrossCode / Alabaster Dawn | Escalating chains that teach systems inside fiction; opening quests must not teach "side = chores" (§4.0) | Adapt chain escalation to Dual-dagger and town verbs (paused forms gate nothing, PB-D2); reject grind-gated chain links |
 | Hades | Relationship progress through repeated small encounters and gifts, recognised in dialogue | Adapt to no-meter stages (§3.7): witnessed acts and rituals, never gift-grind or affection points |
 | Daily commissions / radiant boards (genre pattern) | A readable board can signpost work in fiction | **Reject** for Eclipsia: repeatable chores invert the care theme, train skipping dialogue, and compete with authored waves. See §4.8.7 |
 
@@ -824,8 +827,10 @@ Lore always optional; never gate comprehension or progress on tier 3.
 
 ### 5.4 Consistency law
 World bible: rules (corruption = outside entity overwriting, never an
-element; white crystal = Elyra/sanctuary only; purple = corruption +
-Elyra scarf/lining; #14101C banner + small red cross = guidance),
+element; white crystal = sanctuary + Elyra's Dual daggers (combat layer
+only, 0 floating idle crystals, PB-D2) only; purple = corruption +
+Elyra scarf/lining (D25 locked refs: no ear units, no chest/side core,
+blue segmented spine core on the back — BOUNDARIES PB-D4 pointer); #14101C banner + small red cross = guidance),
 names/spelling, timeline, who-knows-what, region culture/architecture,
 food/language details. Continuity editor checks every batch against
 canon + reveal ledger; writers may revise canon within dark-fantasy
@@ -847,7 +852,8 @@ vision only by recording change in canon/docs + digest (Neonyne rule).
 - **Places:** descriptor + place-word (ford/mill/watch/hollow/mere/
   gate), descriptor geographically/historically true. Ruins/sacred may
   be opaque (age signal); living towns understandable at phone-map
-  glance. Region reuses 2–3 endings; border audible before explained.
+  glance. Region reuses 2–3 endings; regional transition audible before explained
+(a naming cue, never a world border — D28 open soft gating).
 - **Quests:** main 2–4 words grave concrete noun; side = person/object/
   domestic detail. Name the hook, not the task; title may change meaning
   after turn, must not spoil it; no puns on main/grief quests. Player
@@ -862,7 +868,8 @@ in-world record, named biased author required field (Alba's register,
 church marginalium, repairer's note), never wiki voice; archive, not
 delivery — nothing load-bearing lives only in optional lore
 (delete-all-optional-text test). Entry: title, category (small fixed
-set, proposal People/Places/The West/Shards & Sanctuaries/Corruption),
+set, proposal People/Places/The West/Crystals & Sanctuaries/Corruption —
+no floating-shard companion category, PB-D2),
 one-sentence teaser, body 40–150 words (proposal), author tag,
 `reveal_tier`. Spoiler control: locked entries show **nothing** (titles
 spoil — current id-only behaviour kept); text written to knowledge at
@@ -940,7 +947,7 @@ code, scales poorly past Ch.1; no hub-topic concept.
 Validation, priority order (existing `validate_data()` covers duplicate
 IDs, missing targets, unknown speaker, empty text — add):
 1. **Forbidden-terms lint** vs chapter list from who-knows matrix —
-   prevents costliest leak class (Ch.1 naming entity/shards early).
+   prevents costliest leak class (Ch.1 naming entity/crystal origin early).
 2. **Reachability:** every line/sequence reachable or marked
    start-only; orphans reported.
 3. **Cycle/dead-end:** every path ends or choices; no `next` cycle

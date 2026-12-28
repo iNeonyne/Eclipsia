@@ -10,8 +10,11 @@ A repeatable workflow to design, implement and tune combat that is:
 
 1. **Fair:** every damaging threat is readable before it can hurt — the player
    who gets hit can name the moment they could have answered differently.
-2. **Fast and expressive:** dash, soft auto-aim, and three crystal-shard forms
-   (Dual Blades / Sword / Scythe), each with 3 skills + an ultimate (L).
+2. **Fast and expressive:** dash, soft auto-aim, and Dual = short
+   pure-crystal daggers with glowing white cracks, separate combat-only
+   layer, idle hidden — 0 floating idle crystals (PB-D2; LEDGER D24/D26).
+   Sword/Scythe are PAUSED, spec-ready only, no chapter schedule; their
+   3-skills + ultimate rows below are paused design, not a live kit (L).
 3. **Bounded:** max **6 enemies alive**, max **3 simultaneous telegraphs**,
    telegraph **floor 0.45 s**, boss phases at **66% / 33% HP** (all L).
 4. **Data-driven:** every timing/radius in exported config/resources, tunable
@@ -56,7 +59,7 @@ Eclipsia telegraph language (fix up front, never break it, S):
 | Incoming damage area | **RED, locked (PB-D5)** — reserved for this only; never purple/blue/white fill | Filled ground shape = exact hit area, filling as impact nears | Charge/rise cue per enemy class | Enemy rears/coils toward target |
 | Active now | Brighter RED/flash variant + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
 | Safe / recovery | Desaturated, no red | Marker gone | Falling cue / silence | Off-balance slump |
-| Elyra's own skills | Crystal/white-gold family, never red | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
+| Elyra's own skills | Crystal/white-gold family, never red | Dual dagger geometry, arcs/rings (combat layer only; idle hidden, PB-D2) | Crystal chime family | Dagger draw/strike motion — never floating-shard assembly |
 
 Rules: **telegraph colour is locked RED (PB-D5)** — accessibility varies shape/pattern/edge/motion/contrast, never hue away from red. One colour per meaning, one shape per threat type, one sound family per
 enemy class, and a defined look for "active" so warning→real is unmistakable
@@ -138,14 +141,17 @@ the finisher and **delaying inputs** to change later hits, with mashing working
 early but forced learning later (RPGFan, S). Eclipsia translation (L structure,
 T details):
 
-- 3 shard forms — **Dual Blades** (fast, close, many hits), **Sword**
-  (balanced, arcs, control), **Scythe** (slow, wide, reach) — shards visibly
-  assemble into the form; form switch is itself a readable animation, usable
-  mid-combo as a branch (T).
-- Each form: basic combo chain + **3 skills + 1 ultimate** (L). Skills differ
+- Live form: **Dual** (fast, close, many hits) — pure-crystal daggers on a
+  separate combat-only layer, idle hidden, 0 floating crystals (PB-D2).
+  **Sword** (balanced, arcs, control) and **Scythe** (slow, wide, reach) are
+  PAUSED/spec-ready only (D26): no shard-assembly animation, no form-switch
+  branch, and no encounter may require them until a later decision unpauses
+  them. Existing 12-shard code is non-conforming prototype material.
+- Dual: basic combo chain + **3 skills + 1 ultimate** (L); paused forms keep
+  the same row shape on paper only. Skills differ
   by question (gap-close, AoE clear, single-target punish, defensive), not
   only by damage number.
-- Branch inputs: tap vs. hold vs. delayed press vs. dash-cancel vs. form-switch
+- Branch inputs: tap vs. hold vs. delayed press vs. dash-cancel (form-switch only if a paused form is later unpaused, PB-D2)
   at defined cancel windows. Every branch must be discoverable in a safe
   training space and shown in the move list.
 - **Input buffering makes combos feel responsive:** a press slightly early is
@@ -179,11 +185,11 @@ T details):
 
 ## 3. Step-by-step workflow
 
-### Step 0 — Combat brief per enemy/boss/form
+### Step 0 — Combat brief per enemy/boss/live form (Dual; paused forms spec-only, PB-D2)
 
 One page each: fantasy/identity, the question it asks (§2.4), attack list with
 phase timings, telegraph channels per attack, counters available to Elyra
-(dash through? dash away? interrupt? form-switch punish?), teach→test plan,
+(dash through? dash away? interrupt? Dual punish?), teach→test plan,
 arena needs. No numbers in code before this page exists.
 
 ### Step 1 — Data model first (Godot/Blazium)
@@ -223,7 +229,7 @@ Implementation rules:
 
 ### Step 2 — Prototype one enemy, one attack, grey arena
 
-- Metrics arena: floor rings at dash distance, melee reach per form,
+- Metrics arena: floor rings at dash distance, melee reach per live form (Dual),
   telegraph radii; walls at arena height (greybox method, workflow 06).
 - Implement the full loop: pose + marker + sound → active → recovery → punish.
 - Record at 60 fps, count frames from first tell to hit: verify real telegraph
@@ -232,18 +238,18 @@ Implementation rules:
   and sometimes punish? If escape requires pre-positioning, wind-up or radius
   is wrong (time needed = reaction + escape distance ÷ speed, S formula).
 
-### Step 3 — Build Elyra's kit form by form
+### Step 3 — Build Elyra's kit (Dual live; Sword/Scythe paused, PB-D2)
 
-Order: movement + dash → one form basic combo → soft auto-aim → form switch →
-skills → ultimate. Per form:
+Order: movement + dash → Dual basic combo → soft auto-aim → skills →
+ultimate. No form-switch step until a paused form is unpaused. Per live form:
 
 1. Combo chain with cancel windows marked on the timeline (startup/active/
    recovery per step, all in config; sourced shape example: startup 80 ms /
    active 60 ms / recovery 200 ms as a starting template, S/T).
-2. Branch inputs (hold/delay/dash-cancel/switch) at defined windows.
+2. Branch inputs (hold/delay/dash-cancel) at defined windows.
 3. 3 skills, each answering a different question; cooldown/resource cost in
    data; telegraphs *for the player* (aim indicator) where area-targeted.
-4. Ultimate: enhanced form state + big payoff; maximal feedback reserved here
+4. Ultimate: enhanced Dual state + big payoff; maximal feedback reserved here
    and for boss kills (S). Self-damage/risk element if canon requires it must
    be telegraphed to the player in UI before activation (T — confirm canon).
 5. Whiff behaviour: attacking air still moves/turns predictably; soft-aim
@@ -295,7 +301,7 @@ in wind-up, what poise threshold, what the player sees when it happens.
 Log every player hit with: attack id, telegraph visible duration before hit,
 channels active, player state (dashing? locked in recovery?), position vs.
 marker. Sort by warning-visible time — hits under the floor are unfair by
-construction (S). Also log: dash usage/success, form/skill usage share,
+construction (S). Also log: dash usage/success, Dual skill usage share (paused-form share only if unpaused),
 time-to-kill per archetype, deaths per encounter/phase, token wait times.
 
 Tuning order (cheapest, most honest first): telegraph duration/clarity →
@@ -346,7 +352,7 @@ easy telegraph ×1.5 / damage ×0.6, S/T).
 | Telegraph floor (any damaging attack) | **0.45 s** | **L** |
 | Max enemies alive / simultaneous telegraphs | **6 / 3** | **L** |
 | Boss phase thresholds | **66% / 33% HP** | **L** |
-| Shard forms / skills per form / ultimate | **3 / 3 / 1** | **L** |
+| Live forms / skills per live form / ultimate | **1 (Dual) / 3 / 1**; Sword/Scythe paused spec-ready (PB-D2) | **L** |
 | Light-attack wind-up | 0.3–0.6 s → Eclipsia uses ≥0.45 s of this range | S, clipped by L |
 | Heavy-attack wind-up | ~1.0–1.5 s; past ~2 s players count, not react | S |
 | Boss telegraphs: light / moderate / lethal | 25 §9 classes govern (light 0.45–0.60 … boss lethal 1.40–2.20 s; >2.2 review) | 25 owner; sourced 0.4–0.6/1.5–2.5 clipped by canon floor + 25 ceiling |
@@ -358,7 +364,7 @@ easy telegraph ×1.5 / damage ×0.6, S/T).
 | Player hurtbox vs. visual | ~70–85% | S |
 | Soft-lock cone / approach / stop (example) | 70° each way / within 4 m / stop 1.2 m, turn cap ~720°/s | S example, tune (T) |
 | Lock acquire / break / LOS drop (example) | ~15 m / 1.5× acquire / 1.0 s | S example; Eclipsia acquire < 1 screen (T) |
-| Attack timing template | startup 80 ms / active 60 ms / recovery 200 ms | S example (T per form) |
+| Attack timing template | startup 80 ms / active 60 ms / recovery 200 ms | S example (T per live form) |
 | Dash distance/duration/cooldown, skill cooldowns, damage/HP | — | T: set in metrics block, tune from logs |
 
 ## 6. Pitfalls
@@ -388,18 +394,18 @@ easy telegraph ×1.5 / damage ×0.6, S/T).
 
 ## 7. Eclipsia / Briarford application
 
-### 7.1 Form identities (structure L, details T)
+### 7.1 Form identities (Dual live L; Sword/Scythe paused/spec-ready, PB-D2)
 
 | Form | Fantasy | Combo character | Skill questions (examples, T) | Ultimate (T) |
 |---|---|---|---|---|
-| Dual Blades | Shards split into twin short blades | Fastest chain, hold/delay branches, dash-cancel friendly | Gap-close flurry / cross-slash AoE / counter-step | Overdrive: faster chain + shard echoes |
-| Sword | Shards assemble into one balanced blade | Medium arcs, form-switch hub | Arc wave / guard-break thrust / rising launch | Radiant edge: extended reach + wave finishers |
-| Scythe | Shards assemble into a wide reaping arc | Slow, wide, reach, delayed-input branches | Sweep clear / pull-in / ground ring | Eclipse reap: huge ring + lingering shard field |
+| Dual (LIVE) | Short pure-crystal daggers, glowing white cracks, separate combat-only layer, idle hidden | Fastest chain, hold/delay branches, dash-cancel friendly | Gap-close flurry / cross-slash AoE / counter-step | Overdrive: faster chain + dagger echoes |
+| Sword (PAUSED) | Spec-ready only — no shard assembly, no schedule | Medium arcs | Arc wave / guard-break thrust / rising launch | Radiant edge: extended reach + wave finishers |
+| Scythe (PAUSED) | Spec-ready only — no shard assembly, no schedule | Slow, wide, reach, delayed-input branches | Sweep clear / pull-in / ground ring | Eclipse reap: huge ring + lingering field |
 
-Form switch mid-combo is the branch that replaces weapon-swap in the reference
-games (S): switch during a cancel window keeps combo count/flow (T), switch
-outside it is a neutral reset. Shard assembly animation must read at iso
-distance and never use the danger colour.
+Form-switch mid-combo (the reference games' weapon-swap branch, S) is
+paused with Sword/Scythe (PB-D2) — do not build, teach, or gate on it.
+Dual dagger draw/strike must read at iso distance and never use the danger
+colour; idle shows 0 floating crystals.
 
 ### 7.2 Briarford combat staging
 
@@ -428,8 +434,9 @@ distance and never use the danger colour.
 - [ ] First-ford fight: naive tester wins without healing, can describe the
       tell afterwards
 - [ ] Dash-through and dash-away both viable answers to the basic attack
-- [ ] Each form ≥15% usage share in mixed encounters (else a form is a trap
-      choice — rebalance questions, not only damage)
+- [ ] Each Dual skill ≥15% usage share in mixed encounters (else a skill is
+      a trap choice — rebalance questions, not only damage); paused forms
+      have no usage target until unpaused
 - [ ] Boss phase transitions recognised by testers unprompted (signature
       works, S)
 

@@ -44,8 +44,9 @@ Every icon must pass three different tests:
 1. **Object recognition** — "that is a crystal / sword / droplet."
 2. **Function inference** — "tapping that probably dashes / heals /
    opens the sanctuary menu."
-3. **Learned association** — "in Eclipsia that exact mark is the Scythe
-   ultimate and it will hurt Elyra."
+3. **Learned association** — "in Eclipsia that exact mark is the
+   ultimate and it will hurt Elyra." (Sword/Scythe marks are paused/
+   spec-ready only, PB-D2 — not live associations to teach.)
 
 NN/g's classic failure: users recognised a clock perfectly, nobody
 understood it meant history. Understanding depends on previous
@@ -65,7 +66,7 @@ overly literal **[S]**.
 | **Hybrid: literal anchor + action cue** | Strongest for games | Two ideas compete if both detailed | Most skills: weapon = family, one arc/impact = verb |
 
 **Rule [P]:** every skill icon answers in order — *what family?*
-(Dual/Sword/Scythe/dash/sanctuary/corruption) then *what verb?*
+(Dual/dash/sanctuary/corruption; Sword/Scythe paused, PB-D2) then *what verb?*
 (strike/sweep/thrust/pull/guard/burst/execute/heal/cleanse). If the
 verb needs small particles or background scenery, redraw.
 
@@ -105,28 +106,28 @@ label = teaching. Never bake state, rarity or duration into the glyph.
 
 | Mark | Primary silhouette | Secondary cue | Avoid |
 |---|---|---|---|
-| Dual Blades | Two opposed diagonals / X / paired chevrons | Mirrored rhythm, two shard points | Single sword; red accent |
-| Sword | One upright blade / single decisive diagonal | Crossguard horizontal stabiliser | Cross/plus reading as heal/quest |
-| Scythe | Large crescent on long diagonal handle | Hook/pull curve | Moon without handle; purple fill |
-| Dash | Shard-head chevron + two trailing cuts | Directional asymmetry | Wind swirl; Dual Blades X |
-| Ultimate | Eclipse ring broken by white shard | Red cost notch/crack (self-damage [L]) | Generic sun/gear/AoE ring |
+| Dual Blades (daggers) | Two opposed diagonals / X / paired chevrons | Mirrored rhythm, two dagger points | Single sword; red accent |
+| Sword (PAUSED, spec-ready — do not produce) | One upright blade / single decisive diagonal | Crossguard horizontal stabiliser | Cross/plus reading as heal/quest |
+| Scythe (PAUSED, spec-ready — do not produce) | Large crescent on long diagonal handle | Hook/pull curve | Moon without handle; purple fill |
+| Dash | Crystal chevron + two trailing cuts | Directional asymmetry | Wind swirl; Dual Blades X |
+| Ultimate | Eclipse ring broken by white crystal | Red cost notch/crack (self-damage [L]) | Generic sun/gear/AoE ring |
 | Sanctuary | White crystal inside gold arch/ring | Only white mark family | Reusing for currency/heal |
 | Corruption | Purple irregular growth breaking regular geometry | Crack/fractured diamond | Purple as magic/Scythe/rarity colour |
 
-Reusable verb cues across forms: strike = weapon + impact wedge ·
-sweep = broad arc/ring segment · thrust = narrow forward triangle ·
-shard throw = separated shard head + short trail · pull = hook/inward
-chevrons · push = outward chevrons · guard = arch/shield segment ·
-execute = blade over broken ring · buff = gold notch integrated in
-frame · cleanse = gold wedge splitting a purple crack · heal/restore =
-bowl/arch/returning shard (no medical cross unless lore establishes
-it) · orbit shards = centre + 3–5 large shard points, not many tiny
-crystals.
+Reusable verb cues: strike = weapon + impact wedge · sweep = broad
+arc/ring segment · thrust = narrow forward triangle · pull = hook/
+inward chevrons · push = outward chevrons · guard = arch/shield
+segment · execute = blade over broken ring · buff = gold notch
+integrated in frame · cleanse = gold wedge splitting a purple crack ·
+heal/restore = bowl/arch (no medical cross unless lore establishes
+it). Paused-form cues retained spec-ready only (PB-D2, do not
+produce): shard throw, orbit shards, Sword/Scythe verb sets.
 
-Each form's three skills differ by **verb silhouette**, not particle
-count: Dual = crossing strike / twin orbit arcs / dash-through X;
-Sword = vertical cleave / thrust line / guard arc; Scythe = crescent
-sweep / hook pull / full spin ring. (Skill identities themselves: `49`.)
+Dual's three skills differ by **verb silhouette**, not particle
+count: crossing strike / twin arcs / dash-through X. Sword =
+vertical cleave / thrust line / guard arc and Scythe = crescent
+sweep / hook pull / full spin ring stay paused/spec-ready (PB-D2).
+(Skill identities themselves: `49`.)
 
 ### 3.2 Status, items, map, system
 
@@ -154,11 +155,11 @@ sweep / hook pull / full spin ring. (Skill identities themselves: `49`.)
 
 Conventions, not laws **[S as convention]**: circle = safe/complete/
 area, square/arch = stable/built/defensive, triangle/shard = dynamic/
-sharp/danger, crescent/hook = Scythe/pull/eclipse, broken/asymmetric =
+sharp/danger, crescent/hook = pull/eclipse (Scythe paused, PB-D2), broken/asymmetric =
 corruption/damage, diagonal = motion, vertical = formal, horizontal =
-rest. Danger: Elyra, crystals, danger, dash and all forms are naturally
+rest. Danger: Elyra, Dual dagger crystals, danger and dash are naturally
 sharp — if everything is a shard, "shard" identifies nothing. Reserve
-the pure white shard for Elyra/sanctuary/ultimate identity **[L colour
+the pure white crystal for Elyra/sanctuary/Dual/ultimate identity **[L colour
 law, `30`]**.
 
 Colour roles **[L/P]**: dark `#14101C` = field/negative space · gold = interface
@@ -216,14 +217,14 @@ at same bounds):
 | Dash | 64–72dp | 36–44dp | 32–39dp |
 | Skill | 56–64dp | 32–40dp | 28–35dp |
 | Ultimate | 64–72dp | 36–44dp | 32–39dp |
-| Form swap / interact | ≥48, prefer 52–56dp | 28–34dp | 24–30dp |
+| Interact (form swap paused, PB-D2 — no Ch1 selector) | ≥48, prefer 52–56dp | 28–34dp | 24–30dp |
 | Menu/HUD utility | ≥48dp target | 24dp | ~20dp |
 | Status pip (non-touch) | — | 16–20dp test size | must survive 16dp |
 
 Record four measurements separately in the manifest: hit area, visible
 disc, glyph box, live silhouette. Glow/particles/cooldown never define
 glyph bounds. Hit areas never overlap; resolve by priority
-attack > dash > ultimate > skills > swap/interact, thumb-roll tested.
+attack > dash > ultimate > skills > interact, thumb-roll tested.
 
 ### 5.2 Detail budget by display size [P]
 
@@ -235,7 +236,7 @@ at 16×16 some lines are removed entirely **[S]**.
 | 16–20dp | Status pips, mini-markers | 1 silhouette + 1 counter/accent; no interior linework/runes |
 | 24dp | System/list | Silhouette + 1 secondary mark; min gap ≈ stroke |
 | 32–40dp | Inventory/map/status inspect | Primary + secondary + 1 accent; one material cue |
-| 48–64dp | Combat buttons/form selector | Family + verb + state frame; no scenery |
+| 48–64dp | Combat buttons (no form selector while Sword/Scythe paused) | Family + verb + state frame; no scenery |
 | 72–96dp+ | Unlock/codex detail | Extra facet only if removal leaves same silhouette |
 
 No identity-bearing line or gap thinner than standard stroke at final
@@ -407,7 +408,7 @@ only where readability fails. Hover is not a mobile state.
 ## 9. Naming, manifest, licences, AI
 
 Naming **[P]**: lowercase snake_case stable IDs, function not colour/
-appearance, no `_final_v3`: `icon_skill_dualblade_01`, `icon_form_scythe`,
+appearance, no `_final_v3`: `icon_skill_dualblade_01`, `icon_form_dual`,
 `icon_status_corruption`, `icon_ui_journal`, `frame_skill_normal`.
 State suffixes only for real separate art. Renames need project-wide
 reference search; deprecated IDs stay mapped until removed safely.
@@ -563,8 +564,8 @@ in a playable build presented as progress.
 - **Alabaster Dawn:** 8 quickly-switched weapons, 4 elements, combo
   trees **[S presskit]**; no primary icon-construction source found.
   Inference only: rapid switching ⇒ identity from silhouette/position
-  before detail — Dual/Sword/Scythe as three outer shapes, not three
-  similar crystal clusters.
+  before detail. Eclipsia adaptation is paused (PB-D2): Dual is the
+  only live outer shape; Sword/Scythe grammar above is spec-ready.
 
 **Anti-patterns (ban list):** thin gold line-art everything · glow as
 identity · colour-only differences · same swirl for every skill ·

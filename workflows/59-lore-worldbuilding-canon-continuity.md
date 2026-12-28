@@ -187,9 +187,14 @@ Full audit trail: canon §§ cited.
   a person; **never in Briarford plaza**; cleansed sanctuaries
   permanent, scars remain; regions visibly change after cleansing/
   god deaths — never static.
-- **Shards/gear** `[Canon]`: exactly 12 shards internal truth (no
+- **Shards/gear** `[Canon, ⚠️ D24 conflict flagged]`: exactly 12 shards internal truth (no
   player-facing count), assemble Dual Blades/Sword/Scythe, never
-  solid weapons/hilts, never looted/forged/equipped; no
+  solid weapons/hilts — **but presentation lock D24/D26 wins for
+  production: idle 0 floating crystals, Dual crystal daggers
+  combat-only, Sword/Scythe paused; lore/canon reconciliation
+  (crystal-body truth) is an OPEN Neonyne decision, not settled
+  here. Do not author idle orbit/12-shard presentation from this
+  canon line.** Never looted/forged/equipped; no
   conventional gear anywhere; ultimate damages Elyra, floor 1 HP;
   no god grants power (Ember Sword burns after Ashkar dies).
   Forms/skills unlock in story order and are never god-granted

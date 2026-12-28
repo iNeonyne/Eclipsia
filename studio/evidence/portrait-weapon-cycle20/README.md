@@ -32,7 +32,7 @@ fixes the structural limits recorded in cycle16/cycle15.
   the contact sheet (cold face + H4, human smile + H0, gentle + H0/H4,
   wonder + H1 on checkerboard).
 - Recomposite check: base+halo vs reframed source differs only at halo/hair
-  hole-fill pixels (max 89 px/expression, `manifest.json`). Purple share of
+  hole-fill pixels (max 102 px/expression, `manifest.json`). Purple share of
   opaque pixels measured per expression in `manifest.json`.
 - GIF crossfades are preview-only transitions, not production frames.
 
@@ -91,3 +91,9 @@ Known limits:
 Pick portrait framing/halo thickness; hand-fit canonical halo offsets per
 expression; blink/talk frames; 8-dir dagger derivation from idle/walk hand
 anchors; in-engine layer-order + timing assembly capture.
+
+Framing flag: the 512×720 crop reduces the purple scarf to a bottom band
+(measured purple 1.2–2.2% of opaque px, strict purple mask in builder) —
+face readability is maximal, scarf identity is minimal. If Neonyne wants
+shoulders/scarf in dialogue, re-crop taller from the same layered sources;
+no repaint needed.

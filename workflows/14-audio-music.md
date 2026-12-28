@@ -49,7 +49,7 @@
 
 | Layer | Palette proposal | Avoid |
 |---|---|---|
-| Elyra / shards | Glass/crystal pings, bowed metal, soft sine sub, airy whoosh; pitched to the current music key where practical | Laser/sci-fi zaps, solid sword "shing" (shards assemble, no hilt — canon `story/gdd-canon.md` §32) |
+| Elyra / Dual daggers (PB-D2) | Glass/crystal pings, bowed metal, soft sine sub, airy whoosh; pitched to the current music key where practical | Laser/sci-fi zaps, solid sword "shing"; no idle-crystal chime loop (0 floating idle crystals, PB-D2) — crystal sound is combat-layer Dual only |
 | Sanctuary | Warm low pad, single crystal chime motif, room tone drops, heartbeat-slow pulse | Generic "heal harp gliss" cliché every time |
 | Briarford | Wood knock, cloth, distant market murmur (non-verbal), birds sparse, hearth crackle indoors, mill/water if placed | Church bells, crowd walla with recognisable words, modern traffic |
 | Corruption | Detuned crystal (same motif, wrong), reversed swells, granular grit, sub pulse irregular | Jump-scare stingers for ordinary corruption |
@@ -135,8 +135,8 @@ with a bus, a variation count, a polyphony cap and a priority.
 
 | Family | Examples | Notes |
 |---|---|---|
-| `shard_form` | Assemble/disassemble per form (Dual Blades / Sword / Scythe), form switch | Crystal pieces converging; distinct rhythm per form; never a solid weapon draw |
-| `shard_attack` | Light combo 1/2/3, heavy, skill 1–3 per form, ultimate charge/release | Whoosh pitch rises through combo; ultimate = motif + sub + self-damage cost cue (canon: ultimate also damages Elyra) |
+| `shard_form` | Dual dagger draw/hide only (PB-D2; Sword/Scythe paused, no form-switch cue to author) | Short crystal-dagger materialise/hide; never a solid weapon draw, never an idle-crystal loop |
+| `shard_attack` | Light combo 1/2/3, heavy, Dual skills/ultimate only while Sword/Scythe paused (PB-D2) | Whoosh pitch rises through combo; ultimate = motif + sub + self-damage cost cue (canon: ultimate also damages Elyra) |
 | `hit_confirm` | Flesh, armour, crystal/corrupted, shield/block, crit | Player must hear *what* they hit and whether it worked; crit = pitched ping, not just louder |
 | `elyra_hurt` | Light hurt, heavy hurt, low-HP heartbeat, death | Non-verbal (no VA): breath/cloth/crystal crack; low-HP cue throttled, mutable in accessibility |
 | `dash` | Dash whoosh, perfect-dodge cue if designed | Short, dry, no reverb tail masking next telegraph |

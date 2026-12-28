@@ -242,7 +242,7 @@ cost. No second perf table in this file.
 
 `[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps live in
 41 §5.1 (vegetation shares in 45 §9) — no second per-asset table here.
-Shards are separate sprites, not instanced meshes.
+Dual daggers are a separate combat-only sprite layer, not instanced meshes (PB-D2: 0 floating idle crystals, Sword/Scythe paused).
 LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 - `[S]` MultiMesh = thousands of instances, one draw; no per-instance
@@ -280,7 +280,7 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 - `[P]` PSS outer ceilings steady open world: Low (4 GB) ≤900 MB, Mid (6–8 GB)
   ≤1.4 GB, High (8–12 GB) ≤2.0 GB — 20's stricter streaming-design PSS ceilings (900 MB / 1.2 GB / 1.6 GB) bind until device proof (BOUNDARIES stricter-wins). Streaming cache hard cap + LRU; never
   whole Ch.1 resident; music streamed Ogg, short SFX RAM; pools for
-  shards/projectiles/VFX/enemies, zero per-frame combat allocation;
+  Dual/projectiles/VFX/enemies, zero per-frame combat allocation;
   low-memory trim drops caches/mip bias. Measure `dumpsys meminfo` PSS.
 - `[P]` Size budgets are 68 §4.1's (owner; summary only): Ch1 compressed download
   ≤200 MB target (>350 ship-block), installed ≤900 MB after Ch6 / ≤1.6 GB after

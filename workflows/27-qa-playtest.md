@@ -103,7 +103,7 @@ Layered testing so most checks run headlessly in seconds: pure logic tests
 
 | Layer | Catches | Eclipsia examples |
 |---|---|---|
-| 1. Logic (no Nodes where possible) | Rules, maths, state machines | Damage/HP floors, shard-form state, cooldown/energy, quest-flag set/consume, save round-trip + migration, streaming decisions, telegraph timing maths |
+| 1. Logic (no Nodes where possible) | Rules, maths, state machines | Damage/HP floors, Dual/Dawnbrand state, cooldown/energy, quest-flag set/consume, save round-trip + migration, streaming decisions, telegraph timing maths |
 | 2. Scene/integration (Autowork) | Wiring, signals, triggers | Scene loads, dialogue trigger gating, sanctuary respawn wiring, enemy spawn caps, UI binds to state |
 | 3. Smoke / bot playthrough | Main path alive end-to-end | Boot → new game → move/interact → first fight → sanctuary resonance → quest gate opens |
 | 4. Soak / simulation batches | Rare deadlocks, leaks, balance drift | Seeded combat/quest simulations, scene-transition leak slope, traversal stuck-geometry probes |
@@ -134,7 +134,8 @@ Prioritise by risk × frequency × criticality × defect history
    canonical example `[Eclipsia canon/local]`.)
 2. **Crash / ANR / hang** — especially on Android, during load/save/stream.
 3. **Canon-identity violation in shipped behaviour** — solid weapon instead
-   of assembling shards, wrong unlock order, corruption where canon forbids.
+   of Dual crystal daggers (or daggers/idle crystals shown in idle,
+   D24/D26), wrong unlock order, corruption where canon forbids.
 4. **Combat unreadability** — telegraphs too short/hidden, iso occlusion
    hiding Elyra or enemies, input dropped outside the buffer window.
 5. **Performance collapse on target-tier device** — worst scene, thermal
@@ -226,18 +227,26 @@ implementation `[Eclipsia canon/local]`. Verify each against current
 `gdd-canon.md` before pinning; canon can be revised by writers/continuity
 within the dark-fantasy vision, recorded in canon/docs.
 
-- [ ] **Shard identity (`story/gdd-canon.md` §32 law):** weapons are Elyra's flying white shards
-      visibly assembling into forms — never a solid/conventional weapon,
-      no hilt; freeze-frame test: shards remain countable mid-assembly.
-      (Shard count 12 is LOCKED, BOUNDARIES PB-D2 — test count + separateness.)
-- [ ] **Forms:** Dual Blades / Sword / Scythe first; each form 3 skills +
-      ultimate; ultimate enhances the form and damages Elyra herself,
-      **never below 1 HP**; form-switch mid-skill, mid-dash, mid-ultimate
-      cannot strand shards or duplicate/lose them.
+- [ ] **Elyra identity (D24–D26, BOUNDARIES PB-D2/D4/D5 — supersedes the
+      12-shard lock):** idle = **0 floating crystals**, no ear units, no
+      chest/side core; blue segmented spine core on the back only
+      (8 orbs as drawn, D25), purple scarf + inside lining (<15%),
+      gloves kept. Weapon = Dual short pure-crystal daggers, separate
+      combat-only layer, idle hidden; freeze-frame test: daggers
+      countable in combat, absent in idle. A test pinning 12 shards,
+      idle crystals, ear/chest core is a stale-oracle defect.
+- [ ] **Kit:** Dual daggers + Dawnbrand (S1) only; Sword/Scythe are
+      PAUSED (PB-D2, no chapter schedule) — no test may require,
+      unlock, or tune against them. Ultimate (DEFERRED, no Ch1 leg)
+      damages Elyra herself, **never below 1 HP**; dagger-layer
+      show/hide mid-skill/mid-dash cannot duplicate/lose daggers or
+      leave them visible in idle.
 - [ ] **Unlock order:** Ch.1 Dawnbrand (sanctuary/relic resonance, locked
       before it), Ch.2 Cinder Halo, Ch.4 Umbral Lance, Ch.8 Eclipse
       Requiem — later unlocks unreachable early via sequence break, save
       edit aside; earlier unlocks never revoked by later chapters.
+      Skill unlocks never imply a Sword/Scythe form unlock (paused,
+      PB-D2).
 - [ ] **Telegraphs/encounter caps:** telegraph floor **0.45 s**; ≤6 enemies
       active, ≤3 simultaneous telegraphs; caps hold under streaming
       spawn-in, respawn, and fast-travel arrival.
@@ -248,24 +257,30 @@ within the dark-fantasy vision, recorded in canon/docs.
       sanctuary-to-sanctuary, discovered only; arrival only into fully
       loaded, collision-ready space (workflow 20).
 - [ ] **Progression:** ordered main-quest chain inside free traversal;
-      diegetic soft gating (danger/terrain/story), no invisible-wall
-      gating; regional-band scaling does not make Chapter 1 areas
+      diegetic soft gating only (D28: danger/terrain/band scaling,
+      quest refusal, `sealed_by_story` interactable locks), no
+      border/wall ring, no invisible-wall gating, no story-flag
+      region-load gate — proximity load 155 m / unload 225 m
+      (BOUNDARIES pointer), every non-dormant region eligible
+      regardless of story flags; regional-band scaling does not make Chapter 1 areas
       impossible on return or trivial on first entry beyond design intent.
 - [ ] **Story flags:** choices/flags set once, consumed correctly,
       idempotent rewards (crash/reload cannot double-grant or lose);
       dialogue re-entry, skipped dialogue, and death mid-dialogue leave
       quest state legal.
 - [ ] **World law examples:** corruption never in Briarford plaza;
-      white crystal is Elyra/sanctuary only — verify current canon list
+      white crystal is sanctuary/Elyra/Dual dagger only (PB-D5) —
+      verify current canon list
       per area before testing placement.
 
 ## 7. Functional test areas — checklists
 
-### 7.1 Combat (Elyra shard forms)
+### 7.1 Combat (Dual daggers + Dawnbrand; Sword/Scythe paused, PB-D2)
 
-- [ ] Every form × skill × ultimate: cast, hit, whiff, interrupted,
+- [ ] Dual/Dawnbrand skill × ultimate (when in scope): cast, hit, whiff, interrupted,
       cancelled by dash/death/pause; cooldown + energy costs exact
-- [ ] Shard assembly readable at gameplay camera distance, on bright and
+- [ ] Dual dagger layer readable at gameplay camera distance (and absent
+      in idle, D24/D26), on bright and
       dark ground, amid VFX; Elyra never hidden by her own effects
 - [ ] Hit feedback: damage numbers/feedback, enemy reaction, hit-stop/
       shake if designed — present, not excessive, consistent per form
@@ -325,7 +340,7 @@ within the dark-fantasy vision, recorded in canon/docs.
 
 ### 7.4 Save, load, suspend (with workflow 20)
 
-- [ ] Save/load round-trip: position, flags, quests, forms/skills,
+- [ ] Save/load round-trip: position, flags, quests, Dual/Dawnbrand skills,
       inventory/currency, discovered sanctuaries, world deltas exact
 - [ ] Golden fixtures: every shipped schema version loads, migrates,
       validates invariants, re-saves; newer-schema save refused cleanly
@@ -360,7 +375,7 @@ for design, labelled by tier, not silent passes.
       ≥4.5:1 normal text / 3:1 large UI as a floor `[Sourced]`, dialogue
       + HUD + objective text all scale, not dialogue only
 - [ ] Colour never sole channel: telegraphs, enemy states, quest markers,
-      shard-form identity also differ by shape/icon/pattern/position
+      Dual/Dawnbrand identity also differ by shape/icon/pattern/position
       `[Sourced]`
 - [ ] Subtitles/captions: dialogue text is core (text-dialogue game);
       speaker identified, lines fit, background/opacity option if
@@ -434,7 +449,7 @@ is difficulty fair, is the core loop enjoyable, can players find the exit
 
 | Round | Question | Task / stop point | Watch for |
 |---|---|---|---|
-| FTUE | Can a fresh player move, fight, understand shards? | Start → first fight won | Time to first action, control confusion, shard-form comprehension |
+| FTUE | Can a fresh player move, fight, understand Dual daggers? | Start → first fight won | Time to first action, control confusion, Dual/Dawnbrand comprehension |
 | Chapter 1 story | Does the opening land, is the goal clear? | Start → first sanctuary + meal/quest gate beat (verify current canon beats) | Dialogue skip/read, goal recall in debrief, where they think they are going |
 | Navigation | Can they navigate without markers? | Markers off: town → sanctuary → quest objective | Landmark use, wrong turns, map opening frequency |
 | Combat feel | Are telegraphs/forms readable and fair? | Scripted encounter set, each form | Deaths per encounter, dash/buffer use, form switching, "unfair" moments with timestamps |
@@ -467,7 +482,7 @@ whether help was given, or the numbers are not comparable between rounds
 - [ ] Timestamped notes: behaviour column separate from quotes column
 - [ ] Help/nudges logged as findings, not hidden
 - [ ] Debrief after play only: goal recall, hardest/confusing moment,
-      what they think shards/forms do, would they continue and why
+      what they think Dual/Dawnbrand do, would they continue and why
 - [ ] Findings triaged within the cycle: fix, retest next round with new
       players, or explicitly accept with owner + reason
 - [ ] No finding closed on opinion alone — retest behaviour after fix
@@ -504,7 +519,12 @@ whether help was given, or the numbers are not comparable between rounds
 ## 10. Performance + device QA (with workflow 08)
 
 Performance budgets are single-sourced in BOUNDARIES (52 frame cost, 41 per-asset, 08 device proof; role 12 owns RACI only); QA tests against
-them and reports breaches `[Eclipsia canon/local]`. Principles:
+them and reports breaches `[Eclipsia canon/local]`. Memory has **no
+hard RAM cap** (D27: ~512 MiB sprite / ~1.5–2 GB game are guides,
+12 GB class first, leave headroom — BOUNDARIES pointer): a guide
+breach is a WARN to report honestly (residency audit currently FAIL,
+G6 NOT PASS — `studio/CURRENT.md`), never a hard-cap FAIL invented
+here and never rounded up to PASS. Principles:
 
 - **Measure frame time, not only FPS:** averages hide spikes; record
   frame-pacing distribution (p50/p95/p99), longest stalls, and what caused
@@ -523,7 +543,7 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
   Emulators give breadth but cannot replace real-device thermal, suspend/
   resume, sensor, audio-routing, or storage checks
   `[Sourced]`. `[Proposal]` minimum matrix until min-spec is
-  decided: current POCO X6 Pro + one lower-tier/older Android + one
+  decided: current POCO X6 Pro (12 GB class first, D27) + one lower-tier/older Android (breadth only, not a hard-cap gate) + one
   editor host for breadth only; every result names its device,
   and "Android PASS" without a device name is NOT RUN.
 - **Stability thresholds are product decisions:** no universal frame-rate
@@ -596,8 +616,9 @@ per cycle, 45–90 min each:
 
 - "Break Chapter 1 progression": sequence-break, skip triggers, leave
   mid-dialogue/quest, die at every beat — hunt soft-locks.
-- "Break Elyra": form-switch/ultimate/dash/pause/death in every
-  combination and order — hunt stranded shards, HP-floor violations.
+- "Break Elyra": dagger-layer show/hide/ultimate/dash/pause/death in
+  every combination and order — hunt daggers stranded visible in
+  idle, HP-floor violations.
 - "Break the world": climb, wedge, clip, kite enemies across cells,
   fast-travel under attack — hunt stuck geometry and streaming holes.
 - "Break the save": kill during save/load, corrupt copies, load legacy
@@ -688,7 +709,7 @@ and QA must not add network reporting as a side effect of testing.
 Local pointers (precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order)):
 `game/docs/MASTER_AGENT_INSTRUCTIONS.md` (process,
 gates, no-art-QC ruling); `story/gdd-canon.md`
-(story/design, §32 shard law); `studio/03-ROADMAP-P0-P1.md` + `studio/04-GATES-AND-QC.md`
+(story/design; §32 shard law superseded by D24–D26/PB-D2, BOUNDARIES); `studio/03-ROADMAP-P0-P1.md` + `studio/04-GATES-AND-QC.md`
 (gate counting); `workflows/roles/11-test-qc.md` (role, proof ladder);
 sibling workflows 07 combat, 08 mobile performance, 16 UI/UX, 20
 save/streaming, 21 open world.

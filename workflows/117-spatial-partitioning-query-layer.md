@@ -37,6 +37,13 @@ Broadphase first, exact check second, budget always.
   replay (119) must see identical candidate lists.
 - Memory: pooled query-cell lists (118), no per-query allocation;
   index rebuilt per chunk ring, evicted with the 64 m streaming cell.
+  No hard RAM cap applies to the index (D27: guides in BOUNDARIES,
+  not restated here; allocation-free is a hitch rule, not a cap).
+- The index never gates traversal or loading (D28): streaming
+  load/unload is proximity-only (155 m / 225 m, BOUNDARIES
+  pointer), every non-dormant region eligible regardless of story
+  flags or query results; "query-cell border" below is an index
+  edge, never a world border.
 
 ## 2. Chapter 1 slice
 Briarford grid over plaza/street, targeting + interact +

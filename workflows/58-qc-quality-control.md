@@ -4,6 +4,8 @@
 > Owner: 58 — QC: Quality Control. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+**D24–D28 audit sync (2026-12-28):** QC criteria must encode current locks, not superseded ones — idle **0 floating crystals** (D24, validators enforce idle-0), Dual pure-crystal daggers separate combat layer / Sword+Scythe paused (D26), D25 identity (no ear/chest/side core, 8-orb spine core, purple scarf); residency over the D27 ~512 MiB guide is **WARN debt, not a budget FAIL gate** (no hard RAM cap); border/wall-ring absence is D28 design, never a FAIL leg (vista fallback = G3 collision debt). 'Form swap'/'max shards' text below is paused-form material, not a Ch1 gate.
+
 > Summary: 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling; 11. Game-specific QC gates (NOT RUN until run); 11A. Art QC: maker conformance, proof-claim QC, Neonyne look verdict; 12. Flaky tests, invariants, fuzzing; 13. Verdict taxonomy, waivers, debt register; 14. Independent QC agent brief (copy-paste); 15. Metrics, escapes, process improvement without tampering; 16. QC gates QC1–QC8 (checklist; NOT RUN until run); 17. Anti-patterns / banned claims; 18. Open decisions; 19. Sources.
 
 **Gate ownership:** owner = 58 playbook maker; checker = independent agent for code/technical proof
@@ -279,7 +281,7 @@ integrity/core/stability/testability) `[Sourced]`; even Xbox cert runs BVTs firs
 growth — keep small, **identical every build**; hunts broken *build*, not *feature*.
 
 `[Proposal]` **Eclipsia BVT** (automated where possible, 57 mechanics): import/parse clean →
-headless boot + scene smoke → new game → core loop minutes (move, fight, dash, form swap) →
+headless boot + scene smoke → new game → core loop minutes (move, fight, dash; Dual dagger layer only, D26 — no form-swap leg while Sword/Scythe paused) →
 save/load round-trip → sanctuary respawn → no script errors in log (scrape stderr; never trust
 single exit code) → no visible blockers in fixed captures. Manual guidance ≤20–45 min; automated
 core minutes.
@@ -656,11 +658,11 @@ never receive unlabelled flaky reds. Small suites: fix flakes immediately, no ma
 
 **Property/invariant testing** `[Sourced]`: invariants over generated sequences, shrink to minimal
 cases; open-world fuzzing needs state-aware generation (valid actions/keypoints), not byte mutation.
-`[Proposal]` Invariants per system: HP/shard/energy in bounds; damage never negative/heals
+`[Proposal]` Invariants per system: HP/energy in bounds, idle crystal count = 0 (D24); damage never negative/heals
 unintentionally; quest FSM never illegal; save/load round-trip preserves state; counts conserved;
 enemy never stuck (no progress N seconds); player never leaves playable bounds under random inputs;
 same seed+inputs = same outcome hash. Seeded soak in fixed arena at milestones; every fuzz failure
-becomes regression test with seed. **Boundary/destructive per system:** 0 HP, max shards, full
+becomes regression test with seed. **Boundary/destructive per system:** 0 HP, idle crystals >0 must FAIL validation (D24), full
 inventory, spam during dialogue/cutscene, force-quit mid-save, illegal transitions,
 at-and-just-beyond edges `[Sourced]`.
 

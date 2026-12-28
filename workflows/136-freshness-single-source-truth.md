@@ -65,7 +65,18 @@ files; topic-count mentions in BOUNDARIES vs actual; mtime age of
 CURRENT / STATUS / LEDGER / BOUNDARIES (age or skew = WARN,
 missing = FAIL; `--max-age-hours`, default 48); `studio/handoffs/`
 index vs handoff files (unindexed = WARN, indexed-but-missing =
-FAIL).
+FAIL). Handoff "indexed" is exact, not substring: an exact filename
+token, backticked path, or link resolving to the file, inside the
+index's Index section when it has one (prose mentions above it and
+fenced-code examples do not count; a longer name containing the
+filename does not count). Index links resolve exactly as written
+relative to `studio/handoffs/` — no basename fallback, so
+`sub/<name>.md` is dead even if `<name>.md` exists — and dead local
+links (including reference-style and non-`.md` targets, and
+backticked paths listed in the Index section whose file is gone)
+FAIL even when no handoff files remain; external/anchor links are
+ignored. Multiple index files, nested `.md` under `handoffs/`, and
+an empty index WARN; dotfiles/non-`.md` files are not handoffs.
 
 Reading the result honestly:
 
@@ -179,9 +190,9 @@ snapshot for a named receiver — it starts expiring immediately.
   BOUNDARIES/canon, however recent it feels.
 - The index (`studio/handoffs/README.md` or `INDEX.md`) lists every
   handoff with date + status (live / superseded / expired). The
-  stale check WARNs on unindexed files and FAILs on dead links;
-  an empty handoffs dir with no index is PASS, not a gap to fill
-  with ceremony.
+  stale check WARNs on unindexed files and FAILs on dead links
+  (§3, exact-token/Index-section semantics); an empty handoffs dir
+  with no index is PASS, not a gap to fill with ceremony.
 
 ## 7. Count, metric, date, and commit verification
 

@@ -10,7 +10,7 @@ Write these on the one-page boss brief before any numbers exist. A boss that
 breaks a pillar is redesigned, not rebalanced.
 
 1. **A boss is an exam, not a wall.** It tests verbs the chapter already
-   taught — dash timing, form switching, reading ground shapes, punishing
+   taught — dash timing, Dual-dagger punish, reading ground shapes, punishing
    recovery. It must never be the first place a required verb appears.
    Reference guides converge on this: list what the player should already own
    and where they learned it; if an attack demands something absent from that
@@ -19,7 +19,7 @@ breaks a pillar is redesigned, not rebalanced.
    spacing and tempo — never from hiding information. A player who dies
    should be able to say what they will do differently next attempt.
 3. **Every attack is a question with a known answer.** Dash through, dash
-   away, walk out, interrupt, switch form and punish — each move in the pool
+   away, walk out, interrupt, punish with the kit owned — each move in the pool
    names its intended answers on the brief. An attack with no answer the
    player owns yet does not ship.
 4. **Phases change the fight, not just the numbers.** 66% adds exactly
@@ -43,7 +43,7 @@ Before designing attacks, fill in the ledger for the chapter the boss closes:
 |---|---|---|---|
 | Dash through a line/cone | first telegraphed enemy | mixed encounters | phase 1 core answer |
 | Walk out of a ground circle | hazard / AoE enemy | arena-style fights | punish positioning |
-| Form switch mid-combo (DEFERRED Ch2 Sword; not a Ch1 boss verb) | form unlock beat | elite fights | punish windows, barrier |
+| Form switch mid-combo (PAUSED, PB-D2 Sword/Scythe — not a boss verb, no chapter schedule) | only if a later decision unpauses | — | — |
 | Skill / ultimate timing (Ch1: Dawnbrand S1 only; ultimate DEFERRED Ch8) | skill unlock | mini-boss | stagger & phase burst |
 | Reading two telegraphs at once | token-capped packs | pre-boss gauntlet | phase 2–3 layering |
 
@@ -138,29 +138,30 @@ so the fight feels authored rather than random (S pattern):
 
 ## 4. Crystal forms vs the boss
 
-**Chapter scope first:** Ch1 kit = Dual Blades + Dawnbrand (S1) only
+**Chapter scope first:** Ch1 kit = Dual daggers + Dawnbrand (S1) only
 (49/70) — a Ch1 boss examines dash, telegraph reading and Dawnbrand
-punish, never form-switch or ultimate. The three-form table below is
-the full-kit (post-Ch4) design; apply it only to forms the player
-owns in that chapter. There, the boss is where the forms prove they
-are three playstyles, not three skins: design each phase so every
-owned form has a job, and no form is mandatory.
+punish, never form-switch or ultimate. Sword/Scythe are **paused**
+(PB-D2: 0 floating idle crystals, Dual separate combat layer), not a
+post-Ch4 schedule; the table below is spec-ready only if a later
+decision unpauses them. Until then every phase gives Dual a job and
+no paused form is mandatory or favoured.
 
 | Form | Boss job (P) | Risk it carries |
 |---|---|---|
 | Dual Blades | Fast punish in short recoveries; builds stagger quickly | Must stay close; greedy strings eat the next wind-up |
-| Sword | Balanced punish + skill answers to space-claims | Medium commitment on skill animations |
-| Scythe | Wide arcs clear adds / hit through barrier gaps; reach vs large boss | Slowest recovery; whiffing is expensive |
+| Sword (PAUSED) | Balanced punish + skill answers to space-claims | Medium commitment on skill animations |
+| Scythe (PAUSED) | Wide arcs clear adds / hit through barrier gaps; reach vs large boss | Slowest recovery; whiffing is expensive |
 
 Rules:
 
-- **No hard form lock on a main boss.** A phase may *favour* a form (barrier
-  that Scythe arcs chew faster, adds that Dual Blades delete), but every form
-  must be able to finish the fight. Hard locks belong, if anywhere, to
-  optional bosses with environmental warnings beforehand.
-- **Form switching is a punish verb.** At least one recovery window per phase
-  should be long enough to switch form *and* land a skill — that is the
-  moment the exam rewards the chapter's core lesson.
+- **No hard form lock on a main boss.** Dual must be able to finish
+  every fight; paused Sword/Scythe (PB-D2) are never favoured, required
+  or teased as the answer. (Spec-ready only: if unpaused, a phase may
+  favour a form, never lock to it on a main boss.)
+- **Punish windows are the verb.** At least one recovery window per
+  phase is long enough to land a Dual skill — that is the moment the
+  exam rewards the chapter's core lesson. Form switching joins this
+  rule only if unpaused.
 - **Ultimates are phase tools.** The ultimate enhances the form and damages
   Elyra herself (canon; amount/lethality is combat-lead tuning). Boss design
   must therefore offer *safe* ultimate windows (long recoveries, stagger,
@@ -230,6 +231,8 @@ fade-to-black (workflow 07). The transition must:
 - **Seal the fight visibly.** When the boss triggers, exits close with a
   diegetic barrier (crystal/corruption wall, portcullis, collapsed rubble) so
   the player understands the contract: this space, this boss, no leaving.
+  This is an encounter-local seal only, never a world border (D28: no
+  border/wall ring, no story-flag load gate; it drops on defeat/reset).
   The seal must read as a wall, not decoration, and must never trap Elyra in
   a telegraph with no escape lane.
 - **Size from the moveset.** Derive arena radius from the largest telegraph
@@ -471,7 +474,7 @@ data, never present as proven):
 | Deaths by attack | spread across pool, moving later | one attack >40% of deaths after attempt 3 |
 | Hits taken with <0.45 s visible tell | zero — impossible by construction | any occurrence = bug, stop and fix |
 | Fairness rating | ≥4/5 median | "random", "couldn't see it", "unavoidable" in words |
-| Form usage | all forms owned that chapter appear across testers (Ch1: Dual/Dawnbrand only) | one owned form >80% (others have no job) |
+| Kit usage | Dual/Dawnbrand both used across testers (Sword/Scythe paused, PB-D2) | one kit piece >80% (the other has no job) |
 | Fight length, first clear | 2–4 min | >5 min (HP sponge) or <60 s (no phases felt) |
 | Retry friction | death → control <10 s non-gameplay | unskippable intro, long runback |
 
@@ -491,7 +494,7 @@ together by corruption — it fights like the war it died in: charges, banner
 plants that claim ground, and a crystal-corruption barrier it hides behind
 while it gathers itself. It examines dash-through, ground-shape reading,
 Dawnbrand punishing, and (at 66%) breaking a barrier under time pressure —
-all ledger verbs from Chapter 1 (no form-switch/ultimate: Ch2/Ch8).
+all ledger verbs from Chapter 1 (no form-switch: Sword/Scythe paused, PB-D2; no ultimate).
 
 | Phase | Pool (P) | New idea |
 |---|---|---|
@@ -500,8 +503,8 @@ all ledger verbs from Chapter 1 (no form-switch/ultimate: Ch2/Ch8).
 | 3 (33–0%) | Same pool, chained charge→arc, banner zones linger, tempo up, tells clamp at floor | Nothing new — exam |
 
 Barrier rules (P): barrier HP ≈ 6–10 s of focused damage (§9.3); cracks show
-progress; Dual Blades + Dawnbrand break it in Ch1 (later forms may
-chew faster once owned, §4); if the charge completes, the ring-wave is a signature-tier
+progress; Dual daggers + Dawnbrand break it in Ch1 (paused forms
+never chew it faster, §4); if the charge completes, the ring-wave is a signature-tier
 telegraph (≥1.2 s) with a marked safe pocket — failing the interrupt is a
 lesson, not a wipe. Arena: a battlefield clearing / shrine terrace sealed by
 corruption walls when the remnant wakes; broken banners and rubble at the
@@ -542,7 +545,7 @@ Independent QC (maker never self-QCs); record PASS / FAIL / NOT RUN / BLOCKED.
 - [ ] Segmented HP bar at 66/33; start-at-phase debug works
 - [ ] Arena seal readable; no occlusion of Elyra/boss/markers; safe pocket
       reachable from anywhere; adds inside ≤6 alive / ≤3 telegraphs L ceiling (staged pool 1 Ch1/2/3 late, 07/17)
-- [ ] All forms owned that chapter viable (Ch1: Dual + Dawnbrand); no mandatory form/ultimate; stagger readable
+- [ ] Dual + Dawnbrand viable; no mandatory/paused form or ultimate (PB-D2); stagger readable
 - [ ] HP derived from fight-length math; damage in hits-to-kill bands (P/T)
 - [ ] Music layers at seal/66/33/defeat; intro skippable; retry <10 s (P)
 - [ ] Device proof: frame rate + readability at gameplay zoom on phone

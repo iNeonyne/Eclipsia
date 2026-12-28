@@ -39,6 +39,8 @@ story state — never a random timer the plot must obey.
 - Stars/constellations: fixed authored set per region (102
   renders/budgets); named only where lore uses them (59),
   no collectible star hunt without 80 design.
+- Celestial state is authored story state only: it never gates traversal
+  or region loading (D28 open soft gating, proximity-only load).
 - Readability floor: night/eclipse never hides telegraphs,
   paths, or interactables (24/07); listening/look verdicts are
   Neonyne gates.

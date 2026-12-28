@@ -80,8 +80,9 @@ Rules that fall out of the table:
 - **One verb per object per state.** A door is `Open` *or* `Locked`, never
   a menu of verbs on the button. Multi-verb NPCs (talk/shop/quest) resolve
   inside dialogue choices (`13`/`16`), not as three prompts.
-- `[Canon]` White crystal = Elyra/sanctuary only; sanctuary prompts and
-  markers may use crystal-white/gold, generic pickups must not borrow that
+- `[Canon]` White crystal = sanctuary/Elyra/Dual dagger crystal only
+  (PB-D5; daggers combat-only, idle hidden, PB-D2/D26); sanctuary prompts
+  and markers may use crystal-white/gold, generic pickups must not borrow that
   language or players will read every pickup as a checkpoint.
 
 ## 3. Architecture (Blazium/GDScript, per `40`)
@@ -279,7 +280,7 @@ between director and presenter.
   in overlaps; object alone hides the action. ≤4 words where possible
   (`33` prompt tier a); writers own the words, checked against canon
   terms (sanctuary, form names).
-- **World marker:** small diamond/shard glyph anchored above the current
+- **World marker:** small diamond glyph anchored above the current
   target, clamped inside safe area, plus a soft outline/rim on the object
   itself. Marker + outline + label are redundant cues — never colour
   alone (`16` §10). Quest-available marker follows the optional-marker
@@ -455,9 +456,12 @@ mid-swing (§11).
   `Sealed · Corruption`); tap = shake + reason + optional objective hint.
   The reason is written by writers (`13`), names the key/condition, and
   updates when the condition is met — a stale reason is a bug.
-- **Transition doors** (interior/exterior, region gates): press →
-  `TRANSITION` mode → fade → force-load destination ring (`40` §4.8
-  streamer) → place Elyra at authored spawn marker facing into the room
+- **Transition doors** (interior/exterior only — there are no region
+  gates, D28): press → `TRANSITION` mode → fade → destination interior
+  ready (`40` §4.8 streamer; open-world region load/unload stays
+  proximity-only, 155 m / 225 m, regardless of story flags — a door
+  never force-loads or story-gates a region) → place Elyra at authored
+  spawn marker facing into the room
   → reset physics interpolation → fade in → EXPLORE. Spawn marker must
   not overlap another interactable's radius or the first prompt in the
   new room is an accident.
@@ -469,7 +473,9 @@ mid-swing (§11).
 - **One-way shortcuts** (drop/ledge/unlock-from-behind): return path must
   exist using only abilities obtainable beyond it, or the shortcut is
   clearly one-way with a sanctuary/fast-travel escape `[Sourced §18.8
-  softlock audit]`. Gate graph before geometry for ability-gated areas.
+  softlock audit]`. Gate graph before geometry for `sealed_by_story`
+  interactable locks (D28 soft gating only — never a border/wall ring
+  or story-flag load gate; paused Sword/Scythe, PB-D2, gate nothing).
 
 ### 9.3 Pickups
 
@@ -482,12 +488,14 @@ Is inventory-full / carry-limit possible?   ──yes──▶ press (refusal ne
 Otherwise examine/lore item ──────────────────────▶ press `Examine/Take`
 ```
 
-- `[Canon]` No conventional gear: pickups are consumables, crystal
-  progression material, coin, key items, lore objects. No equipment
+- `[Canon]` No conventional gear: pickups are consumables, coin, key
+  items, lore objects (never crystal/dagger material — Dual daggers
+  are Elyra's combat-only layer, PB-D2/D26, not a pickup economy). No equipment
   definition system (`40` §4.5) — a pickup grants via the owning
   subsystem (economy/progression `19`), interaction only delivers intent.
 - **Magnet (auto):** attract radius ~2.5 m, collect ~0.9 m `[Proposal]`,
-  shards/currency fly to Elyra (crystal language, §2), toast aggregates
+  currency/consumables fly to Elyra (no floating crystals form around
+  her — idle is 0 crystals, D24), toast aggregates
   (`+3 Emberroot` once, not three toasts; `16` toast queue max 2).
 - **Duplicate guard:** collected flag set *before* granting, area
   monitoring disabled deferred (`set_deferred`) — overlap signals fire
@@ -508,8 +516,9 @@ sanctuary; rest = checkpoint + heal + fast-travel unlock; free
 sanctuary-to-sanctuary fast travel (Ch1 has exactly 1 sanctuary, 95 —
 live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interaction spec:
 
-- **First attune is a beat, not a menu:** press `Attune` → short shard/
-  crystal sequence (skippable, state commits even if skipped — `33` skip
+- **First attune is a beat, not a menu:** press `Attune` → short
+  sanctuary-crystal sequence (Elyra idle stays 0 floating crystals,
+  D24; skippable, state commits even if skipped — `33` skip
   rule) → attuned state, marker/label becomes `Rest`. Tutorial teaches
   Interact here or earlier (`33` first-5-minutes); never teach sanctuary
   and a new combat verb in the same beat.
@@ -549,8 +558,9 @@ live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interacti
   must be perceivable or players re-pull forever. Chain state (both
   levers pulled) is quest/object data with a debug view, not two bools
   in two scenes.
-- **Carry objects** (if adopted): press to lift (shards carry? Elyra's
-  hands are weapons — design decision §17), movement/dash rules while
+- **Carry objects** (if adopted): press to lift (Elyra carries —
+  Dual daggers are hidden outside combat, PB-D2/D26, so her gloved
+  hands are free; §17), movement/dash rules while
   carrying stated on the prompt, drop is same button, death/fast-travel
   returns the object to its authored home (§11).
 
@@ -568,7 +578,7 @@ live pair DEFERRED Ch2, 46). Death-rollback scope is unresolved 20-Q2. Interacti
   per object (§7.2); it never interrupts a press already executed.
 - Interact and Attack are different buttons in different slots (`29`
   cluster); no context button ever *becomes* Attack. The classic
-  one-button context scheme is rejected for Eclipsia: shard combat is too
+  one-button context scheme is rejected for Eclipsia: Dual combat is too
   fast for verb ambiguity.
 
 ## 11. Soft-lock checks — the matrix
@@ -609,7 +619,9 @@ Design rules behind the matrix:
 - **Observable state:** debug overlay shows current target id, band/score,
   mode, FSM state, quest stage, last transition + guard results. If you
   cannot observe a state change, you cannot validate it `[Sourced §18.9]`.
-- **Reachability pass** for gated areas: start with no abilities at the
+- **Reachability pass** for `sealed_by_story`-locked areas (D28: the
+  only gating; open traversal/loading is never reachability-gated):
+  start with no abilities at the
   entry region, mark reachable, collect grants, repeat; anything
   unmarked is unreachable from cold start `[Sourced §18.8]`. Run on paper
   before geometry, in harness after.
@@ -772,7 +784,8 @@ verb (`33`). Instrument before playtest, not after.
 3. Direct world-tap as secondary Interact (§7.4): ship or button-only.
 4. Secondary chips for stacked interactables (§5.2) if mis-interact data
    demands; otherwise placement discipline only.
-5. Carry objects (§9.5): do shards carry, does Elyra, or no carry verb?
+5. Carry objects (§9.5): Elyra carries (daggers hidden idle, PB-D2)
+   or no carry verb?
 6. Buffer length A/B (200 ms canon vs sourced 83–133 ms) is combat's
    call (`29`); interaction intent rules (§7.3) adapt to either.
 7. Enemy-drop / gathering-node respawn on rest (§9.3) with economy (`19`).
@@ -803,7 +816,8 @@ verb (`33`). Instrument before playtest, not after.
 7. Control-spec timing numbers — input buffer 200 ms (LOCKED), hold threshold
    350–450 ms, cancel windows, greybox input test level:
    https://gamedesignerx.com/blog/coyote-time-and-the-input-buffer-writing-a-control-spec-instead-of-guessing
-8. Ability-gated map softlock audit — gate graph, reachability pass,
+8. Locked-map softlock audit (applied here to `sealed_by_story` locks
+   only, D28) — gate graph, reachability pass,
    one-way geometry return paths, consumable reissue:
    https://gamedesignerx.com/blog/locks-keys-and-shortcuts-designing-an-ability-gated-map-that-never-softlocks
 9. Branch-safe quest design — explicit states/guards, recovery paths,

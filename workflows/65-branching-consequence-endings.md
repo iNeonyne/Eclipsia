@@ -4,6 +4,8 @@
 > Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: Ch1 legs NOT RUN, later-chapter/epilogue legs DEFERRED, telemetry BLOCKED on 65-Q7 (2026-12-28); owner = roles/02 + roles/13; unblock = §19 evidence.
 
+**D24–D28 audit sync (2026-12-28):** finale crystal/shard beats below are story canon, not idle design — idle is **0 floating crystals** (D24), Dual = short pure-crystal daggers on a separate combat layer, Sword/Scythe paused (D26), Elyra identity per D25 locked refs (no ear units, no chest/side core, blue 8-orb spine core, purple scarf kept). Route/order freedom below is D28 open soft gating: no borders, quest refusal + band scaling only, early arrival sets no flag.
+
 **65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file owns payoff-ledger **governance** + epilogue staging for 62–66; the ledger rows' single home is canon `story/gdd-canon.md` §36.5 — siblings point there for rows and here for governance, and never keep a second row list.
 
 **Citation status (2026-12-28):** pre-trim source URLs were stripped and not retained. Named claims re-verified and cited in §22 (Short, Disco Elysium, CrossCode, Telltale). Every other `[Sourced]` label in this file is **unverifiable practitioner synthesis** — do not quote it as sourced until re-verified per 44.

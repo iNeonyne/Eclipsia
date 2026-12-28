@@ -15,8 +15,7 @@ missable forces a replay (80).
 - Replay eligibility (rules here, screen in 83): chapter replay
   unlocks per completed chapter, separate save slot, replay choices
   never overwrite main save (20).
-- Carry-over: codex/journal knowledge + cosmetics only; shard
-  forms re-earned by story beats (70) unless NG+ variant chosen.
+- Carry-over: codex/journal knowledge + cosmetics only; Dual daggers re-earned by story beats (70/123, PB-D2: Sword/Scythe paused) unless NG+ variant chosen.
 - NG+ variant (deferred decision): earlier dialogue options from
   knowledge, harder enemy mixes (61/34), no new ending gate —
   true ending reachable first run [Canon ending order fixed].

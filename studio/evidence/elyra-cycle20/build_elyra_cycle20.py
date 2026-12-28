@@ -180,16 +180,15 @@ def weapon_layer(d, f):
     """Dual daggers, 6-frame attack. Hands at body sides (registered)."""
     im = Image.new("RGBA", (512, 768), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
     side = d in ("e", "w"); sgn = -1 if d in ("w", "sw", "nw") else 1
-    hx = 52 if side else 72
-    L, R = (256 - hx, 435), (256 + hx, 435)
-    if side: L, R = (256 - 18, 435), (256 + 30, 445)
-    poses = [  # (L grip, L ang, R grip, R ang)
-        (L, -25 * sgn, R, 25 * sgn),
-        ((L[0] - 18 * sgn, 380), -120 * sgn, (R[0] + 18 * sgn, 380), 120 * sgn),
-        ((L[0] - 8, 445), -20, (300, 360), -105 * sgn),
-        ((212, 360), 105 * sgn, (R[0] + 8, 445), 20),
-        ((225, 400), 55, (287, 400), -55),
-        ((L[0], 455), -15 * sgn, (R[0], 455), 15 * sgn),
+    L, R = (185, 470), (327, 470)          # gloved hands, registered
+    if side: L, R = (238, 470), (274, 482)
+    poses = [  # (L grip, L ang, R grip, R ang); 0=blade down
+        (L, -30 * sgn, R, 30 * sgn),
+        ((172, 405), -140 * sgn, (340, 405), 140 * sgn),
+        (L, -25, (332, 425), -95 * sgn),
+        ((180, 425), 95 * sgn, R, 25),
+        ((202, 458), 62, (310, 458), -62),
+        (L, -18 * sgn, R, 18 * sgn),
     ]
     lg, la, rg, ra = poses[f]
     # slash arcs on strike frames, touching blade path
@@ -199,7 +198,7 @@ def weapon_layer(d, f):
                end=60 if f == 2 else 240, fill=(240, 244, 250, 255), width=10)
         dr.arc([cx - 128, 272, cx + 128, 498], start=310 if f == 2 else 130,
                end=50 if f == 2 else 230, fill=(210, 218, 230, 255), width=5)
-    dagger(dr, lg, la); dagger(dr, rg, ra)
+    dagger(dr, lg, la, 168); dagger(dr, rg, ra, 168)
     a = np.array(im); a[a[..., 3] < 128] = 0; a[a[..., 3] >= 128, 3] = 255
     return snap(a)
 
@@ -293,24 +292,25 @@ def emit(state, d, f, comp, weapon):
 empty_weapon = np.zeros((768, 512, 4), np.uint8)
 def build_dir(d):
     stats["frames"] = {}; stats["scarf_px_removed"] = 0
+    only = os.environ.get("ONLY", "")
     probe = clean_register(load(src_idle(d, 0)))
-    for f in range(4):
+    for f in range(4) if only in ("", "idle") else []:
         a, rm = shorten_scarf(clean_register(load(src_idle(d, f))), d)
         stats["scarf_px_removed"] += rm
         emit("idle", d, f, grade(a, d), empty_weapon)
-    for f in range(8):
+    for f in range(8) if only in ("", "walk") else []:
         a, rm = shorten_scarf(clean_register(load(src_walk(d, f))), d)
         stats["scarf_px_removed"] += rm
         emit("walk", d, f, grade(a, d), empty_weapon)
     base, rm = shorten_scarf(probe, d); stats["scarf_px_removed"] += rm
     base = grade(base, d)
     sgn = -1 if d in ("w", "sw", "nw") else 1
-    for f, lean in enumerate([0, -8, 12, -12, 16, 2]):
+    for f, lean in enumerate([0, -8, 12, -12, 16, 2]) if only in ("", "attack") else []:
         body = shear(base, lean * sgn)
         w = weapon_layer(d, f)
         comp = body.copy(); m = w[..., 3] > 0; comp[m] = w[m]
         emit("attack", d, f, comp, w)
-    for f, lean in enumerate([-14, -22, -16, -6]):
+    for f, lean in enumerate([-14, -22, -16, -6]) if only in ("", "hurt") else []:
         body = shear(base, lean * sgn)
         if f in (1, 2):
             body = body.copy(); body[180:FEET] = np.roll(body[180:FEET], 6, axis=0)
@@ -328,5 +328,6 @@ if __name__ == "__main__":
     for d, st in results:
         merged["frames"].update(st["frames"])
         merged["scarf_px_removed"] += st["scarf_px_removed"]
-    json.dump(merged, open(os.path.join(ROOT, "build_stats.json"), "w"), indent=1)
+    if not os.environ.get("ONLY"):
+        json.dump(merged, open(os.path.join(ROOT, "build_stats.json"), "w"), indent=1)
     print("frames", len(merged["frames"]), "scarf removed", merged["scarf_px_removed"])

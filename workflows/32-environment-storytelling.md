@@ -136,7 +136,7 @@ to ignore the environment, which destroys this whole system.
 | Story cluster | Tableau/juxtaposition/absence | Interrupted meal, mended fence + tools, empty stall | 2–3 props, removal test (§2.1), framed, clutter-free halo (§8) |
 | Lived-in dressing | Life layer, believability | Crates, barrels, firewood, laundry, herb bundles, buckets | Clustered by use, wear level correct, quiet palette |
 | Ground story | Paths, wear, traces | Worn path, mud, scorch, footprints, spilled grain | Large soft shapes; never noisy texture detail (§8) |
-| Boundary/warning | Danger/safety signalling | Purple creep edge, barricade, broken fence, banner line | Colour-law strict; readable before danger is reached |
+| Boundary/warning | Danger/safety signalling | Purple creep edge, local barricade, broken fence, banner line | Colour-law strict; readable before danger is reached. Local dressing only — never a world border/wall ring or story-flag load gate (D28 open soft gating; sealed gates are walk-around-able, soft gating = story lock/quest refusal/band scaling) |
 
 ### 3.2 Placement rules `[Proposal]`
 
@@ -646,7 +646,8 @@ verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
 
 ### 13.2 Composition at the locked iso camera
 - Landmark hierarchy per area: 1 primary (Briarford: sanctuary white
-  crystal — colour law, sanctuary/Elyra only), secondaries (well,
+  crystal — colour law, sanctuary + Elyra's Dual daggers in combat only,
+  0 floating idle crystals, PB-D2), secondaries (well,
   shrine, chimney, canopy, gate), tertiaries (dark #14101C banners, lamps,
   signposts). Purple = corruption only, never Briarford decoration;
   plaza ban absolute `[Canon]`.
@@ -703,14 +704,14 @@ verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
   ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
   large scatter. Device profiling decides (52 owns cost proof).
 - Placement sub-chunks 32×32 m (2×2 per locked 64 m streaming cell, PB-D8/20 — not a second streaming cell), 3×3 load + hysteresis; ownership by asset origin
-  (no border duplicates); border-crossers hand-placed persistent or
+  (no chunk-edge duplicates); chunk-edge crossers hand-placed persistent or
   clipped by design; deterministic seeds, rebake diffable; nav seams
   overlap + connectivity lint.
 
 ### 13.5 Validation + golden captures
 - Headless per-chunk lint fails build on: floating/sunk, slope, OBB
   overlap with clearance zones, missing collider/LOD/shadow settings,
-  scale/rotation outliers, budget overruns, unreachable POIs, border
+  scale/rotation outliers, budget overruns, unreachable POIs, chunk-edge
   duplicates, non-deterministic rebake.
 - Golden captures: 4–8 marked viewpoints at gameplay ortho pose +
   nav/collision debug variants, fixed time/seed/resolution;
@@ -767,8 +768,8 @@ until Briarford capture + device proof; gates NOT RUN.
   work/faith/poverty/season/routine; must not imitate hero silhouettes
   or reserved colours. Variation via material/tint/rotation/cluster/
   decal before any new mesh (21 §19, 12 layers L6–L8).
-- Colour law is narrative law `[Canon]`: white crystal sanctuary/Elyra
-  only, purple corruption only (never pretty ambient, never Briarford
+- Colour law is narrative law `[Canon]`: white crystal sanctuary + Elyra's
+  Dual daggers (combat layer only, PB-D2) only, purple corruption only (never pretty ambient, never Briarford
   plaza), red danger, dark #14101C church/route. Ambient West props: wood,
   stone, cloth, food, muted local colours.
 

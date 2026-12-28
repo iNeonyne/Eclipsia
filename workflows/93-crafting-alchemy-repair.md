@@ -11,7 +11,9 @@ known sources, made at places with people. No gear crafting
 
 ## 1. Rules
 - Outputs: consumables (71), restoration materials (79), gifts/
-  quest items (13), repair of town things — never weapons/armour.
+  quest items (13), repair of town things — never weapons/armour,
+  and never Elyra's Dual crystal daggers (D26/PB-D2: combat-only
+  layer, idle hidden; not a craft/repair output or ingredient).
 - Recipes learned from people/places (like Alba's soup, 78), not
   bought in bulk; each recipe names its teacher in data (56).
 - Ingredients: gathered/bought/grown with visible sources (45/82);
@@ -21,7 +23,8 @@ known sources, made at places with people. No gear crafting
   no second healing pool, no draught stockpile); status
   effects per 76, taught over chapters.
 - Repair rules/outputs owned HERE; 82 owns stall presentation only.
-  Elyra helps repairers — shard precision as verb, town improves (79);
+  Elyra helps repairers — hands-on precision as verb (gloves kept,
+  PB-D3; daggers stay hidden outside combat), town improves (79);
   her own recovery = sanctuary+draughts (95/96), never a repair bill.
 - UI: one screen, make-max, undo before leaving (16/82 pattern).
 
