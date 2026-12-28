@@ -613,7 +613,7 @@ is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (sanctuary-o
 anchor (20), story weight. A **shrine** is a minor POI — resonance, lore, map annotation — **no healing** (healing = sanctuary + limited draughts only) — with **no respawn, no fast travel**. Shrines fill micro/minor cadence
 between sanctuaries without diluting sanctuary meaning; if every white light teleports, none
 of them feel like arrival (46 §2.1 adapt). Colour law holds: both may use white crystal
-grammar, sanctuary at landmark scale, shrine at human scale `[Inference — art gate 30]`.
+grammar, sanctuary at landmark scale, shrine at human scale `[Inference — 30 art direction; look verdict Neonyne, no art-QC gate, PB-D14]`.
 
 ### 9.3 Death-run budget
 

@@ -421,7 +421,7 @@ Quality scaling order `[Sourced, 15 §11]`: spark counts → trail points → ar
 
 ## 15. Chapter 1 / vertical-slice scope
 
-How many forms/skills Ch1 contains is an open 49 decision; canon Ch1 story beats include Dawnbrand waking in Ch1 `[Canon, 49 §2]`. Staging order `[Proposal]` — each stage shippable-looking, no placeholder solid weapon at any stage (Q5):
+Ch1 player availability is **not** an open decision: Dual Blades + Dawnbrand (S1) in Ch1, Sword/Cinder Halo Ch2, Scythe/Umbral Lance Ch4, ultimate/Eclipse Requiem Ch8 `[Canon, 49 §2; 62]`. S2/S3 milestone source is DECIDED (studio LEDGER D12, BOUNDARIES approvals record), but the canon nodes/beats that grant S2/S3 are still unnamed and no Ch1 grant exists — S2/S3 stay locked throughout Ch1 in current data. The table below is therefore **production staging order** (vertical-slice/dev builds) `[Proposal]`, not Ch1 player availability — staging a form/skill never grants it early. Each stage shippable-looking, no placeholder solid weapon at any stage (Q5):
 
 | Stage | Build | Proves |
 |---|---|---|
@@ -429,7 +429,7 @@ How many forms/skills Ch1 contains is an open 49 decision; canon Ch1 story beats
 | VS-B | Dual Blades Ready/basic + Switch Sword↔Dual + dash tuck | Switch staging, assignment, cancel integration (25) |
 | VS-C | Scythe Ready/basic + S1 skills all forms | Third silhouette, gather grammar, telegraph coexistence |
 | VS-D | S2/S3 skills all forms + Sword ultimate (cost beat) | Full beat catalogue, ultimate staging, worst-case frame |
-| Ch1 final | All 3 forms, 3 skills + ultimate each, sanctuary/death/dialogue orbit states | Chapter-complete kit; remaining ultimates reuse §10.1 pattern |
+| Full-kit staging complete | All 3 forms, 3 skills + ultimate each staged, sanctuary/death/dialogue orbit states (player unlocks still follow canon chapters above) | Complete staged kit; remaining ultimates reuse §10.1 pattern |
 
 Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpler allocation, same job), then ultimate variant beats — never cut a form's basic silhouette, switch, or the count discipline. A form that exists only as a menu icon with no Ready staging is not "in" — say so in the digest instead of implying coverage.
 
@@ -472,7 +472,7 @@ Independent QC decides final status; makers never self-QC `[Canon master ruling]
 |---|---|---|
 | 70-Q1 | Ultimate cost-beat colour: RESOLVED dark-red (RED danger language); purple = corruption/scarf only | 15/25/30 |
 | 70-Q2 | Camera pitch: RESOLVED −35.264° locked | 50/01 |
-| 70-Q3 | Ch1 form/skill availability vs full kit (§15 stages assume full kit by Ch1 final) | 49/Lead B; before Ch1 scope lock |
+| 70-Q3 | RESOLVED: Ch1 = Dual + Dawnbrand only, full kit staged per §15 but unlocked by canon chapter; remaining open = which canon nodes/beats grant S2/S3 (LEDGER D12 source decided, nodes unnamed) | 49/progression; before S2/S3 data authoring |
 | 70-Q4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
 | 70-Q5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
 | 70-Q6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |

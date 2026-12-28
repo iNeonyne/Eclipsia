@@ -80,7 +80,10 @@ level", it belongs to level growth, not the tree.
 - Exact tree size/point income (this file §7 proposes a counted candidate;
   `19` §4.2 proposes 75–85 nodes / 49 points — reconcile in one ticket).
 - Respec cost: free at sanctuary [P, `19`] vs cheap coin — decide by playtest.
-- How many forms/skills are actually available in Chapter 1 vs later chapters.
+- Which canon crystal/tree nodes grant S2/S3 (studio LEDGER D12 source
+  DECIDED 2026-12-28, BOUNDARIES approvals record; nodes/beats unnamed,
+  no Ch1 grant — Ch1 availability itself is canon-locked above:
+  Dual + Dawnbrand only, Sword Ch2, Scythe Ch4, ultimate Ch8).
 - Whether capstone attunement is per-form or one global attunement (§7.3).
 
 ## 3. Reference games: take / adapt / reject
@@ -496,10 +499,13 @@ Budget by type before authoring; verb/fork nodes are the expensive ones:
 Cut order when scope bites (`10` MoSCoW): magnitude nodes first, then
 shared-trunk breadth, then second capstone per form. **Never** cut fork
 animation/VFX reads to save cost — an invisible choice is a trap node.
-Chapter 1 / vertical-slice scope [P]: 1–2 forms, their 3 skills each,
-one fork per skill, shared trunk tier 1–2, no capstones — prove the loop
-(spend → feel difference → respec → try other side) before authoring 78
-positions. Full tree is Chapter 2+ production, sized after slice verdict.
+Chapter 1 player scope [Canon]: Dual Blades + Dawnbrand (S1) only;
+S2/S3 locked throughout Ch1 (LEDGER D12 source decided, granting nodes unnamed).
+Vertical-slice staging [P] may stage a second form / S2/S3 beats in dev
+builds — one fork per staged skill, shared trunk tier 1–2, no capstones —
+to prove the loop (spend → feel difference → respec → try other side)
+before authoring 78 positions, without granting them in Ch1. Full tree is
+Chapter 2+ production, sized after slice verdict.
 
 ## 15. Testing and QC gates
 **Gates status (2026-12-28):** owner = 49 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.

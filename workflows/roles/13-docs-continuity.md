@@ -100,7 +100,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
 | Master directive | `../../studio/OPERATING-CONTRACT.md` + rulings | Process, gates, reporting format |
 | Roadmap | Doc 06 | STATE, queue, gate checklists, Q-items |
 | Work outputs | Makers, TEST/QC, PERF/RELEASE | Verdicts quoted verbatim with tree/date; counts; NOT RUNs |
-| Known issues/backlog/log | `docs/` (repo-relative) | KI items, B-items, research findings, tech debt |
+| Known issues/backlog/log | `game/docs/` (repo-relative) | KI items, B-items, research findings, tech debt |
 | Spaces copy | Docs / Studio Live / Final Assets | Neonyne-facing wording to verify against canonical docs |
 
 ## 4. Outputs
@@ -289,7 +289,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
 ## 11. Sources
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§4, 10, 14, 17–19 +
-rulings 3, 5; doc 06; `docs/KNOWN_ISSUES.md` KI-06, KI-07, KI-10;
+rulings 3, 5; doc 06; `game/docs/KNOWN_ISSUES.md` KI-06, KI-07, KI-10;
 canon + studio docs index.
 
 Web (accessed 2026-12-27; reference only):

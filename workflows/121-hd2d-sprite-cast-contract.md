@@ -95,7 +95,8 @@ not a direction failure. Elyra damage stages DMG0–DMG4 are not
 states in this table (§4): DMG0 is this base set, DMG1–DMG3 are
 overlay parts over it, DMG4 is pulse-only. Any other short set
 = missing content, not a fallback to `s` from all angles. Validator grouping
-implements exactly this exception (§9 check 5).
+implements the §3 subset exception; the DMG overlay grouping in
+§9 check 5 is **not yet implemented** (see §9 check 5 status).
 
 ## 4. Damage-state variants (LOCKED)
 Authority split (one model, reconciled 2026-12-28): **31 §6A is
@@ -311,8 +312,14 @@ Checks (FAIL blocks handoff, WARN = maker fixes or records waiver):
    records part bounds/anchor) but not from alpha/colour-law checks;
    no idle/walk/hurt × stage completeness is demanded, and any
    DMG4 sprite file is a FAIL (DMG4 is pulse-only, zero
-   drawings). Validator implementation must match this before it
-   gates an overlay batch (independent code QC, §10 SC3).
+   drawings). **Status (verified 2026-12-28, Playbook cycle 4):
+   NOT YET IMPLEMENTED** — `tools/studio/sprite_validator.py` has no
+   DMG/overlay handling at all, so overlay parts currently FAIL the
+   cell/direction checks, a DMG4 file is not FAILed, and the
+   10/28/33 counts are unchecked. The text above is the target
+   spec; implementation must match it before it gates an overlay
+   batch (independent code QC, §10 SC3). Do not cite the validator
+   as DMG-aware until then.
 6. Shard set: `--expect-shards 12` counts shard/crystal files,
    exactly 12, white-family dominant, no navy.
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error. JSON mode

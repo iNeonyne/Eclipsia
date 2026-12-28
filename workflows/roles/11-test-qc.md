@@ -99,7 +99,7 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
 | Roadmap gates | Doc 06 (Gate 1A-Greybox → 1A-Production → C1…) | Gate checklist items, Q-10–Q-14 proof items, what counts as exit evidence |
 | Maker handoff | Maker agent | Diff/file list, maker's own test results (treated as *claims*, not proof), known limitations |
 | Frozen tree identity | Local workspace | Commit/hash or file-hash manifest; proof on a moving tree is point-in-time only |
-| Known issues / backlog | `docs/KNOWN_ISSUES.md`, `IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
+| Known issues / backlog | `game/docs/KNOWN_ISSUES.md`, `game/docs/IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
 | Build/device state | PERFORMANCE/RELEASE | Which APK/build, which device (POCO X6 Pro is current test target, not min spec), renderer actually used |
 | Prior QC verdicts | QC records / improvement log | What was FAIL/NOT RUN last cycle; nothing is upgraded by optimism |
 
@@ -329,7 +329,7 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§9, 12, 18–19 + ruling 5
 (no art QC); studio roadmap/gates docs (PASS/FAIL/NOT RUN counting);
-`docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
+`game/docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
 
 Web (accessed 2026-12-27; reference only, Eclipsia rules win on conflict):
 - Independent verification / maker≠checker for agent teams:

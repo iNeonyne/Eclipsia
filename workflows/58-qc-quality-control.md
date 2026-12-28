@@ -12,7 +12,7 @@ practice · automated/agent/visual QC). Direction per header locks (HD-2D, BOUND
 supersedes the pre-lock "3D isometric" wording) — Blazium 0.9.149 (Godot 4.8 line), agent studio,
 **makers never self-QC substantial work**, verdicts **PASS / FAIL / NOT RUN / BLOCKED**, Neonyne
 gates publish/identity/device/listening. Accessibility IN SCOPE (2026-12-28 lock); see header.
-monetization.
+Excluded: localization, marketing, monetization.
 
 **Labels:** `[Sourced]` cited in §19 · `[Proposal]` Eclipsia recommendation/starting threshold,
 **not measured** · `[Verify]` confirm in Blazium 0.9.149 / on device before claiming. Several
