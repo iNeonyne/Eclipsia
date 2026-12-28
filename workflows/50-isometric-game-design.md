@@ -63,8 +63,8 @@ right, because this exact confusion was already in Playbook 01 (fixed
 - `[Sourced]` Why 2:1 existed: a 30° line steps irregularly on square pixels;
   2:1 steps exactly 2px across / 1px down, giving clean 64×32 tiles.
 - `[Proposal]` **Key consequence for Eclipsia:** with real 3D geometry, the
-  pixel-tile reason for 2:1 largely evaporates. Pitch is recorded −35.264° (below); vocabulary only:
-  inheritance. 2:1 still matters only if billboard sprites / diamond ground
+  pixel-tile reason for 2:1 largely evaporates. Pitch is recorded −35.264° (below, PB-D7); the 2:1 form is
+  vocabulary/history only. 2:1 still matters only if billboard sprites / diamond ground
   art / texel snapping depend on it.
 
 ### Pitch trade-offs `[derived]` (yaw 45°, orthographic)
@@ -209,8 +209,9 @@ outside combat, costed for all four façades before approval.
 1. **Input magnitude** `[Sourced]`: unnormalised (1,1) input is √2 ≈ 41%
    faster. Clamp magnitude >1, preserve analogue <1.
 2. **Projection anisotropy** `[derived]`: even with perfect world-speed
-   normalisation, screen speed at pitch 30° is 1.00v screen-left/right,
-   ≈0.79v world-axis diagonals, 0.577v screen-up/down at locked pitch.
+   normalisation, screen speed at locked pitch −35.264° is 1.00v
+   screen-left/right, ≈0.82v world-axis diagonals, 0.577v
+   screen-up/down. (0.79v is the superseded 30° value.)
 - `[Proposal]` Do **not** "fix" feel with faster northward world speed —
   AoE escape, dash distance, and pursuit become direction-dependent hidden
   unfairness. Mitigate with pitch choice, stride tuning, dust/shard trails,
@@ -237,7 +238,8 @@ outside combat, costed for all four façades before approval.
 ### "North, or up?" — the core ambiguity
 - `[derived]` Raising an object by h moves it up-screen h·cos(pitch);
   moving it away on the ground by h·cot(pitch) gives the same displacement.
-  At 30°, a shard 1 m up looks like a ground object 1.73 m farther north.
+  At locked −35.264°, a shard 1 m up looks like a ground
+  object 1.41 m farther north (1.73 m was the 30° value).
 - Highest-risk reads: projectiles, flying shards, leaping enemies, falling
   debris, raised platforms, cliff-edge vs north-of-cliff characters.
 - `[Sourced]` Blob shadows communicate height: shadow stays on the ground,
@@ -481,7 +483,7 @@ the visual match the class:
 
 Waist-high crate silently blocking a high shard, or a banner blocking
 movement, both feel broken. Decide which prop heights block shards before
-building arenas (open decision §12).
+building arenas (open decision, §14).
 
 ### Enemy placement by screen depth `[Proposal]`
 Far-side enemies read easily but projectiles travel toward camera and appear
@@ -533,8 +535,10 @@ enemy projectiles differ from shards by shape/motion/sound/shadow, not
 colour alone. Form-switch = distinct silhouette + sound + floor-ring shape
 per form, not colour alone.
 - `[Sourced]` Flat AoE projectors clip on ramps/stairs/uneven terrain; Godot
-  Decal needs Mobile/Forward+ — unavailable under locked gl_compatibility; use ground quad/mesh instead. It would suit
-  blob shadows. `[Proposal]` World-space decal/mesh conforming to target
+  Decals do run under locked `gl_compatibility` (≤8/surface,
+  24/28) but are rationed (≤4/ground mesh, 24); ground
+  quad/mesh is the default, Decal only where projection over
+  steps/slopes earns its cost (blob shadows included). `[Proposal]` World-space decal/mesh conforming to target
   floor, cull layers so telegraphs don't paint characters/roofs/props. AoE
   crossing a height edge: clip visibly at edge + damage that band only, or
   project both bands with connecting edge. Never draw one band, damage
@@ -643,11 +647,11 @@ walk-through, collision-free where it looks open).
   fraction = more warning, detail stops reading. Rough bands 8–15% screen
   height top-down action, 4–8% tactics tokens. Specify smallest on-screen
   size first; silhouette + dominant value + signature accent must survive.
-- `[Proposal]` **Elyra 10–14% of landscape screen height** (feet-to-head,
-  excluding shards/FX) as starting band; normal enemies 8–13%, elites
-  14–20%, bosses larger with feet/shadow always on screen during attacks.
-  (Track B suggested testing 12–18%; reconcile in the pitch/framing test —
-  the band is a hypothesis, reaction distance arbitrates.) Express
+- `[Proposal]` **Elyra 18–22% of landscape screen height** at
+  ortho ~9 m (04 owner band; the older 10–14% band belonged to
+  superseded ortho 12 m). Enemies/elites/bosses scale by ratio
+  to Elyra height H (below), feet/shadow always on screen
+  during attacks; reaction distance arbitrates any change. Express
   everything as ratios to Elyra height H (door ≈1.3H, normal enemy
   0.9–1.1H, corridor clear ≥2.2H) and never re-derive scale per asset
   `[Sourced principle]`.
@@ -741,11 +745,12 @@ walk-through, collision-free where it looks open).
   (16–64 range), nearest filtering; general non-pixel mobile guidance
   256–512 px/m with consistency at same camera distance. These describe
   different looks — reconcile via `04`.
-- `[Proposal]` Governing metric: **screen pixels per texel at reference
-  framing** (≈2–3 screen px per texel at 1080p-class landscape), identical
-  on ground/walls/props/characters — no "mixels". Derive px/m from Elyra
-  height. Character texture at 4× ground density looks pasted; ground at
-  character density becomes noise.
+- `[Proposal]` Governing numbers are **04's, not this file's**:
+  town 128 px/m locked (≈0.94 screen px per town texel at
+  1080p/ortho ~9 m), cast authored finer at EF1 ratio
+  1.25–1.75:1 — densities are deliberately *not* identical
+  ground-vs-cast. This file's rule is only: no accidental
+  "mixels" within a surface class; check against 04 EF1.
 - `[Sourced]` Sub-pixel positions shimmer even with nearest filtering;
   integer snapping fixes most wobble; non-integer scaling = uneven pixels;
   pad atlases ~2px extrusion against neighbour bleed in camera movement.

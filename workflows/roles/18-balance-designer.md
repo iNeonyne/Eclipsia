@@ -50,7 +50,7 @@ through patches. Balancers model progression/economy in spreadsheets,
 simulate changes before shipping, hunt dominant exploits, document
 formulas, partner analytics/QA, and work cross-functionally inside
 design — not QA alone, not analytics alone, not monetisation. (Studio
-job specs §11: Larian, CD Projekt RED, Techland, MobilityWare,
+job specs, §11 below: Larian, CD Projekt RED, Techland, MobilityWare,
 CoolGames, Fun Crafters.)
 
 ## 2. Responsibilities
@@ -292,7 +292,8 @@ BLOCKED only, with build/device/preset/band/n evidence.
   (Dual Blades/Sword/Scythe) visibly assembled from shards, 3 skills +
   ultimate per form, ultimate self-damage with 1 HP floor, dash, soft
   auto-aim, telegraph ≥0.45 s, ≤6 enemies / ≤3 telegraphs, boss phases
-  66%/33%, sanctuary respawn + free fast travel, locked input buffer (PB-D8), no
+  66%/33%, sanctuary respawn + free sanctuary travel (origin rule
+  undecided, 46-Q1), locked input buffer (PB-D8), no
   gear, level cap 50, regional bands, ordered main quest in open world,
   no hidden DDA (`34`).
 - Highest-risk coherence points to audit first: ultimate-at-1HP free

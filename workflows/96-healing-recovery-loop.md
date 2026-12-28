@@ -14,14 +14,16 @@ inside a RED telegraph (07).
   limited draughts [Proposal flask charge cap 3; 71 item, 48 numbers;
   refill at sanctuary/table/vendor (82) or by alchemy (93) — same
   charges, no stockpile]. Meals/inn food = buff only, 0 HP (78/82).
-  Maren refills/authorises draughts (93); he is not a third heal source. New source = scope
+  Maren refills/authorises draughts (93) — not a third heal source. New source = scope
   decision (48).
 - Ultimate self-damage [Canon] must not be trivially refunded by
   the next heal; cost/cadence maths stay in 48, this file owns
   which sources may repay it and when.
 - Field healing has a cost beyond the item: time, position or
   interrupt risk [Proposal]; never usable to erase a telegraph
-  already committed (07 floor 0.45 s).
+  already committed (07 floor 0.45 s). Dash-cancel, if adopted
+  (48 §5.6), = partial heal or refund + lockout, never silent
+  full consumption for zero healing.
 - Anti-softlock: at 1 HP with no consumables, a survivable route
   back to a sanctuary always exists; death (92) is the floor,
   never a stuck save.

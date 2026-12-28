@@ -10,7 +10,7 @@ brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
 isometric 3D town, mobile-only Android, Neonyne as director,
 execution by parallel AI agents.
 
-**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer per BOUNDARIES. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
 
 Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
 `../10-roadmap-studio-process.md` (milestones/gates/estimation),
@@ -124,7 +124,7 @@ asking Neonyne to control agents is itself a process failure.
 | Input | Source | What the coordinator extracts |
 |---|---|---|
 | Director direction (often 1 line) | Neonyne | Intent, constraints, what changed vs last instruction — latest word wins, name the change |
-| Canon + studio contract | `gdd-canon.md`, `../../studio/OPERATING-CONTRACT.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
+| Canon + studio contract | `../../story/gdd-canon.md`, `../../studio/OPERATING-CONTRACT.md` | Non-negotiables, gates, shard law (§32), priorities Foundation > Core > World > Ch1 > Polish |
 | Canonical roadmap + acceptance | `../../studio/03-ROADMAP-P0-P1.md` | Current queue, Gate 1A state, content caps, cut triggers |
 | Design specs / feature proposals | Design/roadmap role (02) | Player promise, systems touched, content counts, open questions |
 | Specialist estimates & spikes | Leads/agents | Cost ranges with assumptions, dependency needs, risk flags |
@@ -245,7 +245,7 @@ findable file, the next agent doesn't have it.
 4. Batch Neonyne decisions (identity/look, canon, publish/spend, device/
    listening verdicts) into one evidence-backed ask with clear options
    and a "you decide" route where appropriate.
-5. Update roadmap (doc 06 first, mirror second), Docs Space, backlog,
+5. Update roadmap (studio roadmap first, mirror second), Docs Space, backlog,
    risk register, decision log. Delete superseded material per ruling 3;
    label historical records.
 
@@ -429,8 +429,10 @@ false readiness and is prohibited.
   terse; big decisions one by one with options + "you decide" route;
   small details delegated within dark fantasy. Latest instruction wins;
   name superseded rules when they change.
-- **Chapter 1 first**: Briarford/West, cast Nia/Maren/Alba, boss; Gate 1A
-  currently 0/2 not passed; Chapter 1 not ready. Later chapters/regions
+- **Chapter 1 first**: Briarford/West, cast Nia/Maren/Alba, boss; Gate 1A state is
+  volatile — read it from the studio roadmap/ledger at cycle
+  start, never from this file; Chapter 1 not ready until gate +
+  playthrough + device proof. Later chapters/regions
   (12-chapter outline, 5 regions) stay outline/design-exploration until
   Ch1 gate + playthrough + device proof. Ch2 parallel work only if
   waiting on art and it doesn't steal Ch1 critical capacity.

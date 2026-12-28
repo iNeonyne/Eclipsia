@@ -18,7 +18,7 @@
 | Tutorial/onboarding beats | `33-tutorial-onboarding.md` | Which navigation verbs Ch.1 must teach, and in what order (§9.4). |
 | QA/playtest method | `27-qa-playtest.md` | Navigation-specific gates and metrics (§13). |
 
-**Authority:** Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order). Where this file proposes resolving an ambiguity in canon wording (notably §8.1 origin
+**Authority:** Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer per BOUNDARIES. Where this file proposes resolving an ambiguity in canon wording (notably §8.1 origin
 rule), it says so and lists it as an open decision (§14) instead of deciding silently.
 
 ## 1. Charter
@@ -122,7 +122,7 @@ if Gate N2 (§13) fails with data, not on preference.
 
 1. **Screen budget:** landscape phone HUD already carries left stick, right skill cluster, HP/form, objective (16 §4–§5, 29). A minimap big enough to read roads/POIs (≥22% of short edge `[Proposal]`) covers threats in the corner it sits in; smaller is decoration that still costs a render.
 2. **Iso readability:** a top-down minimap of an iso world is a *different projection* — north-up squares vs diamond ground. Players must mentally rotate; a rotated (iso-aligned) minimap makes "up" ambiguous. Either way it teaches map-reading instead of landmark-reading, against canon preference and `21` attractor design.
-3. **Perf:** a live minimap is a second render pass (SubViewport + overhead camera, `UPDATE_ALWAYS`) `[Sourced: Godot SubViewport guidance, §15]`. On a thermally limited phone (29) that pass competes with combat VFX exactly when orientation matters least. A static-texture map (§5) costs ~nothing per frame (§12).
+3. **Perf:** a live minimap is a second render pass (SubViewport + overhead camera, `UPDATE_ALWAYS`) `[Sourced: Godot SubViewport guidance, §17]`. On a thermally limited phone (29) that pass competes with combat VFX exactly when orientation matters least. A static-texture map (§5) costs ~nothing per frame (§12).
 4. **Behaviour:** always-on minimaps train corner-staring and marker- chasing (anti-pattern, `21`); Eclipsia's compact scale + beat cadence (micro-beat 30–45 s `[Proposal, 21]`) means the next attractor is usually on-screen or one bend away — the minimap solves a problem the world design already solves, if we hold `21` to its QC.
 5. **Combat clarity:** telegraphs and shard forms own the periphery in fights (16 Tier 0/1). Orientation is Tier 2 — occasional, not continuous.
 
@@ -372,8 +372,10 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
   experienced time). Any main-quest objective ≤90 s pure walk from *some*
   discovered sanctuary once its region is opened; boss runback ≤45 s (21).
   Closer spacing makes walking obsolete; wider makes death a commute.
-- Chapter 1 / West: **3 sanctuaries** (21; shrines are not sanctuaries —
-  Banner Road demotion). Continent total follows region design, not a quota;
+- West total: **3 sanctuaries** across chapters (21: Briarford
+  Ch.1, Aldenmere outer Ch.2, Millow/South-road Ch.3–4);
+  **Chapter 1 has exactly 1** (95). Shrines are not sanctuaries
+  — Banner Road demotion. Continent total follows region design, not a quota;
   every capital and every region entry gets one. Count is a level-design
   output, QC checks the *times*, not the count (§13 Gate N5).
 
@@ -411,7 +413,7 @@ Teach one verb at a time, in fiction, each immediately used:
 2. Attune sanctuary → pulse reveal → forced map open once (§8.3): "white diamond = sanctuary, arrow = you."
 3. Track first objective; marker modes shown in one card, default Full, player may switch to Direction/Off right there (canon toggle taught, not buried).
 4. Place a go-pin / stamp on a visible place, walk to it, watch it clear.
-5. Fast travel back to Briarford sanctuary from the route sanctuary (proves return loop before the world widens).
+5. Fast travel back to Briarford sanctuary from the route sanctuary — **DEFERRED**: Ch.1 has exactly 1 sanctuary (95; identity/IDs pending LEDGER D4 — Briarford naming here is interim), so no pair exists to teach with; teach on first second sanctuary (Ch.2), until then the card explains travel without a live trip.
 6. Rumoured place: NPC names a place, area circle appears, player finds the exact spot by looking — teaches precision (§7.3) before it matters.
 
 No step may require reading a help page. If a tester asks "how do I…", the teach failed, not the tester (§13 Gate N1).
@@ -579,7 +581,7 @@ without device access — report BLOCKED/NOT RUN honestly in the digest (approve
 | 46-Q5 | Rest vs attune as separate sanctuary verbs (§8.3) | Separate copy, maybe same interaction | Game design + writing |
 | 46-Q6 | Stamp free-text labels (§5.5) | Preset labels Ch.1 | Coordinator |
 | 46-Q7 | Recent-trail on map (§2.3) | Not in Ch.1 | Coordinator, only on tester demand |
-| 46-Q8 | Sanctuary count/spacing West (§8.4) | 3–4, time-banded | Level design, Gate N5 |
+| 46-Q8 | Sanctuary count/spacing, West total (§8.4; Ch.1 = 1, 95) | 3 total, time-banded | Level design, Gate N5 |
 | 46-Q9 | Map art paint-over style sign-off (§10.1) | Hybrid pipeline, style sample first | Art lead; identity-level sample to Neonyne if it changes look |
 | 46-Q10 | Danger band shown on travel card (§8.2) | Show band word, not level number | Coordinator |
 

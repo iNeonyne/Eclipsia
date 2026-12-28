@@ -118,7 +118,7 @@ Version pinning is not pedantry:
   not proof. Load-bearing claims state Blazium version, Godot base,
   renderer, Android API, device. Fork divergence is a named risk in
   every brief. "Godot can do X" is incomplete; the research statement
-  is "Blazium 0.9.149, Mobile renderer, on device Y, did X in build Z."
+  is "Blazium 0.9.149, `gl_compatibility` (PB-D6), on device Y, did X in build Z."
 - `[Sourced]` Postmortems are a real corpus, not just anecdotes:
   Washburn et al. analysed 155 Gamasutra postmortems over 16 years for
   recurring practices and pitfalls (ICSE 2016,
@@ -561,7 +561,8 @@ budgets" covers). Default game-dev split `[Proposal]`:
   be wrong for Eclipsia. Explicit, or every track confirms the framing.
 
 Coordinator checklist: decision/artifact changed · in/out of scope
-(including the four excluded topics) · known facts and ruled-out
+(including the three excluded topics;
+accessibility is IN SCOPE, PB-D11) · known facts and ruled-out
 options (tracks must not rediscover them) · disjoint sub-questions ·
 dependencies marked (only independent tracks run in parallel) · source
 hierarchy per track · effort tier and budget per track · stopping rule
@@ -827,7 +828,10 @@ short enough to load whole; deterministic checks (URL liveness, link
 extraction, format validation) belong in scripts, not prose each agent
 interprets differently.
 
-Header metadata `[Proposal]` (adopt gradually; new playbooks first):
+Header metadata `[Proposal]` — **not** a second header: the
+BOUNDARIES header spec (title + ≤3 blockquote lines) is the
+single header; the fields below live in the index/router entry
+or a body status line, never as YAML front-matter above it:
 
 ```yaml
 name: / description:        # what it does + when to use it (the trigger)
@@ -1019,6 +1023,9 @@ prose each agent re-interprets (§16.3).
 
 ```
 # NN — Title
+> Locks: BOUNDARIES PB-D1–PB-D15 (…header spec in BOUNDARIES…)
+> Owner: … Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Gates: NOT RUN <date>; owner = …; unblock = body evidence.
 Trigger: <task words an agent would type> · Not this: <sibling → NN>
 Owner role / status candidate|active|deprecated / last_verified
 Freedom: LOW|MED|HIGH · Volatility: fast|medium|slow

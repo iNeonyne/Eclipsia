@@ -11,7 +11,8 @@
 Numbers owned elsewhere are pointers here, never second tables:
 combat rules/telegraphs `07`, feel/buffer 200 ms `25`, difficulty
 `34`, economy `19`, skills/tree `49`, cooking `78` (**Ch.1 cooking at Second Bowl + sanctuary hearths only, PB-D9**), healing `96` (**sanctuary + draughts** —
-flask wording below = draught charges, refilled at sanctuary;
+flask wording below = draught charges, refilled at sanctuary/
+table/vendor or by alchemy (96/82/93 — same charges, no stockpile);
 no free/cooldown healing, no enemy-drop healing economy),
 budgets BOUNDARIES.md. This file owns coherence/dominance math.
 
@@ -319,8 +320,8 @@ the primary energy generator; Skill 1 short cooldown **4–6 s** (reliable
 form expression); Skill 2 **8–12 s** (utility/break/mobility/AoE);
 Skill 3 **14–20 s** (form-defining); dash **2 charges**, sequential
 refill; ultimate = shared energy + self-damage + minimum internal
-cooldown; healing = draught charges refilled at sanctuary, not a cooldown
-skill. Passive cooldown reduction capped at **20–25%** total; active
+cooldown; healing = draught charges refilled per 96 (sanctuary/table/
+vendor/alchemy), not a cooldown skill. Passive cooldown reduction capped at **20–25%** total; active
 refunds capped per second and never refunding their own generator
 indefinitely **[S pattern, Dead Cells]**.
 
@@ -339,7 +340,7 @@ Rules **[P]**:
 - Ordinary preference: weakness **1.15–1.25×**, resistance **0.80–0.90×**.
 - Major shield/core/break interaction may raise **break damage**
   1.5–2.0× while HP damage stays 1.15–1.35× — the counter opens play
-  (§4.5) instead of only shortening the bar.
+  (§4 principle 5) instead of only shortening the bar.
 - Cap combined vulnerability (weakness + break + status) at roughly
   **1.75–2.0×** before crit/ultimate, unless the encounter is explicitly
   a short punish phase. Never let form counter + element + broken state
@@ -420,7 +421,7 @@ contracts:
 - **Healing/attrition:** draught 2–3 charges in Chapter 1, 35–45% max HP
   each, 0.8–1.2 s use, movable at reduced speed or dash-cancellable
   (early cancel = partial heal or refund + lockout, never silent full
-  consumption for zero healing); refilled at sanctuary. A normal
+  consumption for zero healing); refilled per 96. A normal
   sanctuary-to-sanctuary route consumes 0–2 charges for an average
   player. Returning after every encounter = healing too scarce or travel
   too safe/profitable; ignoring sanctuaries = healing too plentiful or
@@ -1040,7 +1041,10 @@ boss unbuilt, no device build. Name blocker/owner. NOT RUN blocks any
 2. Ultimate unpaid-cost mechanism: power scaling vs healing debt vs other (§5.5); exact self-cost % and energy cadence.
 3. Weakness/resistance default values and combined-vulnerability cap (§5.4) once enemy families exist.
 4. Form job assignment final (which form leads break/AoE/mobility) and whether break/stagger is a core axis or boss-only.
-5. Healing model: draught-only vs draught + limited Rally recovery; whether self-damage is ever recoverable.
+5. Healing model is LOCKED closed-2-source (96: sanctuary +
+   draughts); Rally recovery would be a third source = scope
+   decision contradicting 96, not an open balance knob.
+   Whether ultimate self-damage is ever recoverable stays open.
 6. Respec cost (free vs flat coin) and catch-up multiplier visibility.
 7. Canonical table format/location and generation route to `.tres` (with `40` coding architecture); golden-test tolerance values.
 8. Telemetry consent/default and event schema freeze (with `23`/`38`); balance claims before telemetry exist rest on sim + playtest only.

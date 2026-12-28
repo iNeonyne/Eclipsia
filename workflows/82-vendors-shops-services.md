@@ -63,7 +63,8 @@ tap and returns control at the stall (42 interaction contract).
 
 - Chapter coin income vs vendor prices vs restoration costs (79)
   are one budget sheet; vendors are the main coin sink alongside
-  projects and inn rest. No infinite money loop: buy/sell spread,
+  projects and inn meals (buff only, 0 HP — 96; rest/heal is
+  sanctuary, not a paid inn service). No infinite money loop: buy/sell spread,
   gather-node respawn caps, trader rotation limits (48 degenerate
   audit covers shop exploits).
 - Prices never scale with player level silently; story-state price

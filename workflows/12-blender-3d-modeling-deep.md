@@ -119,7 +119,9 @@ Routes through stages 2–3 (choose per asset, record the choice):
 
 - **1 unit = 1 metre**, Metric, unit scale 1.0. Doors, stairs and props
   share one scale reference set: 1×1×1 m cube, Elyra sprite-height
-  reference (256×384 at 128 px/m), doorway block (file 03 §2).
+  reference (H = 1.7–1.8 m world height, 04; the 256×384 cell
+  is authored finer than town 128 px/m — never derive H as
+  384/128 = 3 m), doorway block (file 03 §2).
 - **Proportions are a style decision, made once per asset class.**
   Cast proportions live in the 2D sprite spec (31/121), never a 3D model;
   architecture exaggerates roof mass, post thickness, and overhang [S1].
@@ -215,7 +217,7 @@ texels. Starting proposal (validate at gameplay size; file 03 agrees):
 | Large hero curve seen close (shrine arch, big bell) | 16, rarely 24 |
 | Tiny accents (nail, knob) | 6 or a box; often texture instead |
 
-Cap cylinders with an n-gon fan only if the cap is flat and static —
+Cap cylinders with a triangle fan (never a shipped n-gon) only if the cap is flat and static —
 otherwise inset + quad ring. Delete caps/undersides the iso camera can
 never see (but keep them if the asset can topple, be carried, or be seen
 from below in a cutscene — decide in the brief).
@@ -493,7 +495,7 @@ palette; this section is the geometry side.
 ### Texel density, measured
 
 ```text
-texel_density_px_per_m = texture_size_px × sqrt(uv_area_fraction) / surface_area_m²  (per island, approx)
+texel_density_px_per_m = texture_size_px × sqrt(uv_area_fraction / surface_area_m²)  (per island, approx)
 simpler per-island check: island_px_width / island_world_width_m
 ```
 
@@ -505,9 +507,11 @@ simpler per-island check: island_px_width / island_world_width_m
   pieces sharing a sheet, documented exceptions for face/hands) [S10].
 - Deliberate exceptions are fine (face +25–50%, soles/undersides −50%)
   if written in the brief [S10]; accidental drift is the defect.
-- Pixel-look twist: density is *low* (128 px/m town locked, PB-D7/file 04; 32/64 superseded)
-  and identical across the whole game. Hero assets get contrast, not
-  extra density.
+- Pixel-look twist: town/prop density is *low* (128 px/m town
+  locked, PB-D7/file 04; 32/64 superseded) and identical across
+  town/props. The 2D cast is authored finer (04 EF1 ratio) —
+  that exception is the cast's, never a hero prop's. Hero props
+  get contrast, not extra density.
 
 ### Packing, padding, mirroring
 
@@ -766,10 +770,12 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   factory-startup for pure-bpy build/audit/export scripts; **without** it
   (env vars above) when a script needs PolyQuilt/Mio3 UV/Print3D/TexTools,
   and enable add-ons explicitly in the script with an assertion.
-- Blender add-ons (historical/research list — NOT INSTALLED locally beyond Blender itself; re-verify before use):
-  `PolyQuilt_Fork`, `mio3_uv`, `print3d_toolbox`, `textools`; Rigify is
-  bundled with Blender. Enable-check verified headless 2026-12-27 for the
-  four project add-ons via `addon_utils.enable(...)`. A script that needs
+- Blender add-ons INSTALLED (tools/blender.md, verified
+  2026-12-28): TexTools 1.6.2, PolyQuilt Fork 1.46.8, Mio3 UV
+  2.2.0, 3D Print Toolbox 1.5.0 (`textools`, `PolyQuilt_Fork`,
+  `mio3_uv`, `print3d_toolbox`); Rigify is bundled with Blender.
+  Enable-check verified headless 2026-12-27 via
+  `addon_utils.enable(...)`. A script that needs
   an add-on must fail loudly if enabling fails — never silently continue
   with a different method.
 - Auto-run scripts inside .blend files: leave disabled (`-Y`) for
@@ -781,7 +787,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 |---|---|---|
 | PolyQuilt (fork) | Fast manual retopo quad drawing | GUI-oriented; agents use it via saved topology, not simulated clicks |
 | Mio3 UV | UV align/straighten, island tools | Operators need context override headless (below) |
-| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | TexTools NOT INSTALLED locally — verify/re-install before scripting |
+| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | Installed 1.6.2 (tools/blender.md); enable + assert headless before scripting |
 | Print3D Toolbox | Manifold/volume checks | Useful audit inspiration; agents usually audit via bmesh directly |
 | Rigify (bundled) | NOT a cast route (cast is 2D, 05 Skeleton2D); animated-prop rigs only if briefed | Do not enable for cast work |
 
@@ -1101,7 +1107,7 @@ need eyes (independent code/proof QC; art look/final = user's verdict, no indepe
 - [ ] Palette-locked; value read at 25% shrink; accents rare and saturated (file 04)
 - [ ] Collision walked/tested; stairs ramp climbable; no invisible walls
 - [ ] Animation/deformation pose tests pass for animated props/cloth only (cast animation = 05)
-- [ ] Status labelled blockout / candidate / final; final only via independent QC
+- [ ] Status labelled blockout / candidate / production (58 §11A.1); production = maker checks + technical validation, look verdict = Neonyne (no independent art-QC gate, PB-D14)
 
 ## Professional workflow + tricks (2026-12-28)
 
@@ -1126,8 +1132,8 @@ Same stage gates as §Pipeline stages and gates (brief+reference → blockout �
 - **Budget by screen, not ego:** spend tris where outline/deformation/ focal time demand (file 41 §5.7 shares); delete covered/hidden geometry; interior detail is texture territory at iso distance.
 - **Early engine test:** import the blockout, not the finished model — scale, pivot, facing, material count and draw calls fail cheap there.
 
-Gates PW1–PW3 NOT RUN: one asset taken brief→engine proof through all (2026-12-28; owner: 12)
-10 gates with numbers recorded; trim-sheet kit piece sharing one
+Gates PW1–PW3 NOT RUN (2026-12-28; owner: 12): one asset taken
+brief→engine proof through all 10 pipeline gates with numbers recorded; trim-sheet kit piece sharing one
 material across ≥10 props; prop beside Elyra sprite at gameplay scale capture.
 
 ## Sources

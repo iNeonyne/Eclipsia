@@ -611,7 +611,7 @@ it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 ### 9.2 Shrine vs sanctuary
 
 `[Proposal on Canon demotion]` Banner Road's demotion sets the vocabulary: a **sanctuary**
-is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (sanctuary-only)**, fast-travel endpoint, save/autosave
+is a full node — white crystal, respawn, rest/heal, **Ch1 cooking (Second Bowl + sanctuary hearths, PB-D9)**, fast-travel endpoint, save/autosave
 anchor (20), story weight. A **shrine** is a minor POI — resonance, lore, map annotation — **no healing** (healing = sanctuary + limited draughts only) — with **no respawn, no fast travel**. Shrines fill micro/minor cadence
 between sanctuaries without diluting sanctuary meaning; if every white light teleports, none
 of them feel like arrival (46 §2.1 adapt). Colour law holds: both may use white crystal

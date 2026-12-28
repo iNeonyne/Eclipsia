@@ -23,8 +23,11 @@ Broadphase first, exact check second, budget always.
   pickups (101), hazards (90). Static scenery never
   registers; physics bodies stay 60's collision layers —
   this index is for gameplay queries, not collision.
-- Query API: radius + kind mask + cap, returns nearest-first
-  up to cap; uncapped queries are a lint error (114).
+- Query API: radius + kind mask + cap; collect broadphase
+  candidates, exact-filter, sort nearest-first (stable-id
+  tie-break), *then* truncate to cap — truncating before the
+  sort silently drops nearer entities. Uncapped queries are
+  a lint error (114).
   Callers never iterate raw cells.
 - Update discipline: insert/remove on spawn/despawn (103),
   cell move only on cell change; staggered movers (115)
@@ -45,4 +48,6 @@ spawn/despawn hooks · staleness rules · tie-break test.
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-QP1 no scene-tree/group scans for proximity (code audit); queries capped + allocation-free · QP2 targeting exact, ambient ≤1-slot stale; tie-break by stable id (119) · QP3 streaming-cell (64 m) eviction clean, worst-view query cost inside 08/115 budget (no ms budget is stated in §1 here). Owner: 117 maker, independent code QC. NOT RUN.
+QP1 no scene-tree/group scans for proximity (code audit); queries capped + allocation-free · QP2 targeting exact, ambient ≤1-slot stale; tie-break by stable id (119) · QP3 streaming-cell (64 m) eviction clean, worst-view query cost inside the 08/115 budget — the numeric
+threshold must be named from 08/115 in the ticket before QP3
+can PASS (no ms budget is stated in §1 here). Owner: 117 maker, independent code QC. NOT RUN.

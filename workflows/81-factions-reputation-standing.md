@@ -119,14 +119,13 @@ Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look
 - FA1 faction cards + deed sets authored; no numeric rep in save.
 - FA2 (DEFERRED — no faction quests/standing UI in Ch1, §10; runs with first split-faction choice) split-faction choice: ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27) state who gains/loses standing; witness deed logged (66).
 - FA3 (DEFERRED with FA2 — no hostile faction state in Ch1) hostile state leaves main path; telegraph before combat.
-- FA4 capture shows all 3 feedback channels changed: bark + journal entry + service line.
+- FA4 (DEFERRED with FA2 — no standing change to capture in Ch.1) capture shows all 3 feedback channels changed: bark + journal entry + service line.
 - FA5 Ch1 canon cap: church traces only, no faction management UI.
 - FA6 save/migration rehearsal (66); identity-reveal state flip DEFERRED to Ch3 reveal (§10).
 
 ## 10. Worked Chapter 1 slice [Proposal]
 
-Church = traces only, exactly: 1 plain undyed banner (
-white/purple/red reserved by colour law), 1 Veywatch scout rumour,
+Church = traces only, exactly: 1 plain undyed banner (white/purple/red reserved by colour law), 1 Veywatch scout rumour,
 1 hardliner bark, 1 Selene letter seed. No standing UI, no faction
 quests. Deeds seeded: helped Briarford (town), witnessed at
 sanctuary (keepers), trader helped (merchants). Ch3 identity reveal

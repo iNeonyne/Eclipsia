@@ -15,8 +15,8 @@ Ch1's fixed sky; until then a longer file would restate its neighbours.
 **Decision:** authored celestial states, no simulation. **Rejected:**
 real-time moon-phase cycle (plot hostage to a timer; unreadable at iso
 pitch in normal play), random eclipse events (dilutes identity beat),
-phase-driven stats (unpriced by 48). **Consequences:** state table is
-the only artefact (§3); 102/24 cards per state; CE2/CE3 deferred until
+phase-driven stats (unpriced by 48). **Consequences:** state table (checklist §3) is
+the only artefact; 102/24 cards per state; CE2/CE3 deferred until
 an eclipse beat exists. **Revisit trigger:** first authored
 eclipse/moonlit chapter beat, or 102 vista work needing a state not
 in §1 — then expand with state cards + capture evidence, same change.
@@ -52,4 +52,5 @@ State table (columns: chapter/region · state · trigger · duration/exit · 102
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 (DEFERRED with CE3 — fixed daytime sky in Ch1, no darkest/eclipse state, §2) darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: roles/06; checker 102/24 for CE2, roles/10 for audio-space knock-ons (109). NOT RUN.
+CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 (DEFERRED with CE3 — fixed daytime sky in Ch1, no darkest/eclipse state, §2) darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: roles/06; checker = independent agent (not the 102/24
+maker) for CE2, roles/10 consulted for audio-space knock-ons (109). NOT RUN.

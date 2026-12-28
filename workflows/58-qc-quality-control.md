@@ -4,7 +4,7 @@
 > Owner: 58 — QC: Quality Control. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-> Summary: 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling; 11. Game-specific QC gates (owner/checker: header; NOT RUN until run…; 11A. Art QC: maker conformance, proof-claim QC, Neonyne look verdict; 12. Flaky tests, invariants, fuzzing; 13. Verdict taxonomy, waivers, debt register; 14. Independent QC agent brief (copy-paste); 15. Metrics, escapes, process improvement without tampering; 16. QC gates QC1–QC8 (checklist; owner/checker: header; NOT RUN…; 17. Anti-patterns / banned claims; 18. Open decisions; 19. Sources.
+> Summary: 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling; 11. Game-specific QC gates (NOT RUN until run); 11A. Art QC: maker conformance, proof-claim QC, Neonyne look verdict; 12. Flaky tests, invariants, fuzzing; 13. Verdict taxonomy, waivers, debt register; 14. Independent QC agent brief (copy-paste); 15. Metrics, escapes, process improvement without tampering; 16. QC gates QC1–QC8 (checklist; NOT RUN until run); 17. Anti-patterns / banned claims; 18. Open decisions; 19. Sources.
 
 **Gate ownership:** owner = 58 playbook maker; checker = independent agent for code/technical proof
 (maker ≠ checker), user look verdict for art (no art-QC gate, PB-D14); every gate measurable
@@ -432,7 +432,7 @@ automation (57).
 
 ### 11A.1 Authority: there is no art-QC gate — and that is not "no QC"
 
-Standing ruling, canonical in studio `04-GATES-AND-QC.md` §5: **"there is no independent QC gate for
+Standing ruling, canonical in `../studio/04-GATES-AND-QC.md` §5: **"there is no independent QC gate for
 art.** Candidate art passing the *maker's* quality/consistency/scale/budget checks is usable without
 an art-QC verdict; Neonyne's identity/look verdict can reject/reopen any asset. QC must not
 re-impose a 'strictly-final by independent QC' art gate — and must not skip testing **code** that
@@ -459,10 +459,10 @@ into art.
 **Status vocabulary** `[Proposal]`: 41's `blockout / candidate / production` is the single art
 status system; `production` = maker checks + technical validation passed, placeable. Retire
 "final/strictly-final" for art, or redefine as Neonyne-look-approved — never
-independent-QC-approved. Known contradictions to reconcile in a sync change (Scout/Lead E own; not
-silently edited here): 54 §17/§21.2 and 51 §11.3 impose independent art verdicts under no-gate
-headers; studio `STATUS.md` headline says final-asset status is independent QC. Until reconciled,
-ruling above wins. Status **expires** `[Proposal]` on
+independent-QC-approved. Former contradictions in 54/51 are reconciled (both now state
+no independent art-QC gate, PB-D14; re-verified cycle 14).
+Any studio-side headline wording is the studio coordinator's
+to sync; until then the ruling above wins in `workflows/`. Status **expires** `[Proposal]` on
 palette/texel-density/camera-pitch/renderer/lighting/family-invariant change (re-open to `candidate`
 until maker checks re-run, §11.1 logic); status without spec/palette/density version is not a
 status.
@@ -801,7 +801,7 @@ ceremony for trivial work).
 - Device tiers + unsupported floor (with 29/08) before Chapter 1 acceptance (§11).
 - Debt-register home/format in ticket system; bug-curve cadence per gate (§13).
 - Golden-capture set: views/regions, thresholds, `gl_compatibility` baselines per preset (with 27/52/57) (§7).
-- Art QC (§11A): reconcile 54 §17/§21.2, 51 §11.3, STATUS headline with no-art-QC-gate ruling;
+- Art QC (§11A): studio-side headline sync with no-art-QC-gate ruling (54/51 reconciled, cycle 14);
   retire/redefine art "final"; first gold standards per class (Neonyne calibration verdict);
   colour-law cut-offs + ΔE enforcement; five-second/readability bars + viewer; density
   world-vs-screen-space + lock; vision-judge calibration ownership + κ/false-pass bars; FLIP phone

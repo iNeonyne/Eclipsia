@@ -46,14 +46,14 @@ rejected: Dawnbrand/boss beats need composition talk-in-place
 cannot guarantee. The interesting work is not cinematics; it is
 *repeatable, interruptible staging*.
 
-## 1. Snapshot (HEAD 6dff073, verified read-only 2026-12-28; re-verify before quoting)
+## 1. Snapshot (historical HEAD 6dff073, verified read-only 2026-12-28; baseline has moved — re-verify before quoting)
 
 Facts below were read from HEAD files (dirty worktree ignored);
 nothing was run, so no staging PASS is claimed — gates stay NOT RUN.
 
-- `scripts/dialogue.gd` (998 lines at HEAD): `DialogueBox extends CanvasLayer`, data in `data/dialogue_ch1_main.json` (15 sequences) and `data/dialogue_sq_west_second_bowl.json` (7 sequences, objectives/barks/journal/reward). Signals include `dialogue_started`, `line_shown`, `choice_made`, `dialogue_finished`. `pause_game := true` freezes the tree and restores prior pause state. Portrait slot exists, shown only if a portrait resolves (no placeholder box).
-- `scripts/quest_second_bowl.gd` (705), `scripts/ui/portrait_dialogue_overlay.gd` (231), `scripts/ui/npc_dialogue_trigger.gd` (239), `scripts/ui/dialogue_trigger_registry.gd` (341), `scripts/ui/journal_codex.gd` (123) exist at HEAD.
-- **Wired:** `scenes/main.tscn` + `scripts/main_3d.gd` instantiate DialogueBox/SecondBowlQuest/SaveGame and connect dialogue signals — dialogue is not unwired greenfield. Wiring existence is not staging proof.
+- `game/scripts/dialogue.gd` (998 lines at that HEAD): `DialogueBox extends CanvasLayer`, data in `game/data/dialogue_ch1_main.json` (15 sequences) and `game/data/dialogue_sq_west_second_bowl.json` (7 sequences, objectives/barks/journal/reward). Signals include `dialogue_started`, `line_shown`, `choice_made`, `dialogue_finished`. `pause_game := true` freezes the tree and restores prior pause state. Portrait slot exists, shown only if a portrait resolves (no placeholder box).
+- `game/scripts/quest_second_bowl.gd` (705), `game/scripts/ui/portrait_dialogue_overlay.gd` (231), `game/scripts/ui/npc_dialogue_trigger.gd` (239), `game/scripts/ui/dialogue_trigger_registry.gd` (341), `game/scripts/ui/journal_codex.gd` (123) existed at that HEAD.
+- **Wired:** `game/scenes/main.tscn` + `game/scripts/main_3d.gd` instantiate DialogueBox/SecondBowlQuest/SaveGame and connect dialogue signals — dialogue is not unwired greenfield. Wiring existence is not staging proof.
 - Dialogue Manager addon: no autoload/integration evidenced in HEAD `project.godot` grep for this update; any earlier "smoke PASS" claim is **unverified here — treat as NOT RUN** until re-proven. Do not silently adopt or discard it (§13).
 - `inklecate` NOT INSTALLED (BOUNDARIES Tool Status). Ink is a writer format, not a staging system (§13.3).
 - **Gaps this playbook must close:** scene director/marks, camera staging states, skip-to-state transaction, interruption matrix, `pause_game` freeze vs staged movement/animation (§9.2) — all NOT RUN until §17 gates run.
@@ -327,8 +327,8 @@ dialogue-data hack.
   has no FOV zoom, `50`), camera collision solving, shake during
   dialogue (shake is combat feedback, `25`), framing that requires
   the widest aspect ratio to see a speaker (balance narrowest,
-  `50`). Pitch RECORDED −35.264° (50 §2) — staging uses it.
-  metres, not screen pixels, so the verdict does not restage Ch.1.
+  `50`). Pitch RECORDED −35.264° (50 §2) — staging uses it;
+  framing is specified in metres, not screen pixels.
 
 ### 6.3 Letterbox [Proposal — open decision §19]
 - Letterbox bars signal "control taken" honestly, but on landscape
@@ -609,7 +609,7 @@ continuity decide, staging follows.
 | `ch1_wake` | T3-lite / T2 | Elyra alone; shards/halo acting carries; camera close dialogue zoom; skip = awake end-state + recap. No companion to place — do not fake one. |
 | `ch1_first_fight` | T1→gameplay | Pre-fight lines talk-in-place, then handover with fall-through guard; never lock during telegraph. Tutorial verbs by doing (`33`). |
 | `ch1_found` | T2 | First meeting composition: who approaches whom is character. Nia/Maren placement per canon beat; bystander clear zone. |
-| Second Bowl offer (`sq_..._offer`) | T2 | Shared-table staging: sit/eat emotes, bowl as centre object, camera framing includes table + speakers. Opens Ch.1 [Canon] — warmth is the hook, stage it like it matters. |
+| Second Bowl offer (`sq_..._offer`) | T2 | Shared-table staging: sit/eat emotes, bowl as centre object, camera framing includes table + speakers. Opens after the naming beat [Canon §36 via 62] — warmth is the hook, stage it like it matters. |
 | Second Bowl progress/Millow/ford/cart | T1 (+T0 barks) | Talk-in-place at each stop; conditional bundles via `start_line`; cart beat may walk-to-mark ≤4 s or fade-cut. |
 | Second Bowl complete | T2 | Return to table framing (visual rhyme with offer), town-state change: people return to table in ambient life (`47`). Recap + journal. |
 | Abandon/reaccept | T1 | No punishment staging, no guilt camera. Exit always honest. |
@@ -645,19 +645,18 @@ tickets; replace this table with measured costs after Ch.1.
 **Gates (2026-12-28): NOT RUN;** owner = 55 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 ### 17.1 Gates
-**Gates (2026-12-28): NOT RUN;** owner = 55 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 | Gate | Pass condition | Status |
 |---|---|---|
-| G1 Tier discipline | Every Ch.1 sequence tiered; T3/T4 count within §3 budget | NOT RUN |
-| G2 Blocking capture | Real-renderer captures at locked pitch −35.264° only, phone size, speakers middle-band, halo readable | NOT RUN |
-| G3 Skip equivalence | Watched vs skipped vs fast-forwarded: flags/quest/rewards/journal identical | NOT RUN |
-| G4 Fall-through | Exit/skip/choice-reveal taps never attack/dash/move; fingers-lift rule held | NOT RUN |
-| G5 Interruption | §9.4 matrix executed per T2+ scene incl. app-kill/load | NOT RUN |
-| G6 Companion | Nia placed/reacting or authored-absent in every T2+; no visible spawn/despawn | NOT RUN |
-| G7 Readability | ≤90 chars/box, nameplate, contrast on real backdrops, narrowest aspect | NOT RUN |
-| G8 Retry | Boss death → collapsed intro; sanctuary return oriented, no auto-replay | NOT RUN |
-| G9 Validator | Marks/lines/emotes/recaps resolve; chapter gating (Tomas/church) checked | NOT RUN |
-| G10 Device | POCO-class + low-end floor: typewriter, camera ease, no hitches at scene entry | NOT RUN |
+| CS1 Tier discipline | Every Ch.1 sequence tiered; T3/T4 count within §3 budget | NOT RUN |
+| CS2 Blocking capture | Real-renderer captures at locked pitch −35.264° only, phone size, speakers middle-band, halo readable | NOT RUN |
+| CS3 Skip equivalence | Watched vs skipped vs fast-forwarded: flags/quest/rewards/journal identical | NOT RUN |
+| CS4 Fall-through | Exit/skip/choice-reveal taps never attack/dash/move; fingers-lift rule held | NOT RUN |
+| CS5 Interruption | §9.4 matrix executed per T2+ scene incl. app-kill/load | NOT RUN |
+| CS6 Companion | Nia placed/reacting or authored-absent in every T2+; no visible spawn/despawn | NOT RUN |
+| CS7 Readability | ≤90 chars/box, nameplate, contrast on real backdrops, narrowest aspect | NOT RUN |
+| CS8 Retry | Boss death → collapsed intro; sanctuary return oriented, no auto-replay | NOT RUN |
+| CS9 Validator | Marks/lines/emotes/recaps resolve; chapter gating (Tomas/church) checked | NOT RUN |
+| CS10 Device | POCO-class + low-end floor: typewriter, camera ease, no hitches at scene entry | NOT RUN |
 
 Device/listening/visual verdicts need Neonyne gates where canon
 requires; internal PASS never becomes "Chapter 1 ready" [Canon].
@@ -688,8 +687,8 @@ requires; internal PASS never becomes "Chapter 1 ready" [Canon].
 - [ ] Speakers middle-band, cheat facing, halo/backdrop checked
 - [ ] Nia placed/reacting or authored-absent; bystanders cleared
 - [ ] Commit point, end-state, recap, journal entry authored
-- [ ] Skip/fast-forward/replay verified equivalent (G3)
-- [ ] Fall-through taps tested (G4); prompt honest on exit
+- [ ] Skip/fast-forward/replay verified equivalent (CS3)
+- [ ] Fall-through taps tested (CS4); prompt honest on exit
 - [ ] Interruption rows for this tier executed (§9.4)
 - [ ] Audio cues emitted; muted play still reads
 - [ ] Validator green; chapter gating checked; independent QC
