@@ -79,6 +79,7 @@ added 2026-12-28. Counts verified 2026-12-28 (cycle2 docs sync: 120 topics 01–
 | [tickets/P0-P1-TICKETS.md](tickets/P0-P1-TICKETS.md) | Concrete P0/P1 tickets by lead, parallel batches |
 | [07-BEHAVIOUR-TOUCH-MAP.md](07-BEHAVIOUR-TOUCH-MAP.md) | GiantWaffle discipline: design-doc pointer, CHANGELOG, touch/don't-touch map, playable turnaround |
 | [CURRENT.md](CURRENT.md) | **Current state (1 page, overwritten each cycle) — read this first** |
+| [CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md](CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md) | Approved high-level visual direction, audio direction and narrative/worldbuilding mandate (2026-12-28) |
 | [CHANGELOG.md](CHANGELOG.md) | Append-only history (newest on top; never current truth) |
 | [GATE-MAP.md](GATE-MAP.md) | Gate 1A ↔ P0–P6 phase mapping |
 | [LEDGER.md](LEDGER.md) | Metrics per cycle + decision queue + machinery honesty |
