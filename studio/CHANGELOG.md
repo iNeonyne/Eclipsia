@@ -7,6 +7,16 @@
 > is a pointer to it). Gate words PASS/FAIL/NOT RUN/BLOCKED only; an entry
 > here never upgrades a gate by itself.
 
+## 2026-12-28 — Creative direction consolidation
+- Added `CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`: user-approved
+  HD-2D visual direction, delegated audio direction, and approved
+  narrative/worldbuilding mandate. Explicitly preserves existing
+  text-only dialogue, canon hierarchy, first-area production priority,
+  camera constraints, Android validation and no-standing-PR permission.
+  No implementation, asset, listening, device or readiness gate was
+  upgraded by this documentation change.
+
+
 ## 2026-12-28 — DOCS cycle4 workflows/studio validate
 - PASS: counts 120 topics 01–120 (no gaps/dupes) / 18 roles / 31 tool
   files / 120 finder routes; 0 bad route file refs, ROUTER.md 120/120
