@@ -1,5 +1,8 @@
 # Playbook: scrcpy + adb — POCO device proof for Eclipsia
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: Eclipsia is 3D isometric, pixel-texture, **mobile-only Android**,
 > Blazium/Godot, agents headless on the VM. Device proof means a real phone
 > (POCO X6 Pro 5G, Neonyne's test target), never an emulator claim dressed
@@ -10,10 +13,10 @@
 | Item | Value |
 |---|---|
 | scrcpy | **5.2** (verified `--version` 2026-12-27), Apache-2.0 |
-| Binary | `~/workspace/tools/bin/scrcpy/scrcpy` (+ `scrcpy-server`, `LICENSE`) |
-| Bundled adb | `~/workspace/tools/bin/scrcpy/adb` — Android Debug Bridge 1.0.41, Version 37.0.4-17106620 |
-| SDK adb (alternative) | `~/workspace/android-toolchain/sdk/platform-tools/adb` (Pkg.Revision 37.0.4) |
-| Source of truth | `~/workspace/tools/APPS.md` (SHA-256 verified at install) |
+| Binary | `tools/bin/scrcpy/scrcpy (machine-local, wiped)` (+ `scrcpy-server`, `LICENSE`) |
+| Bundled adb | `tools/bin/scrcpy/adb (machine-local, wiped)` — Android Debug Bridge 1.0.41, Version 37.0.4-17106620 |
+| SDK adb (alternative) | `android-toolchain/sdk/platform-tools/adb (machine-local, wiped)` (Pkg.Revision 37.0.4) |
+| Source of truth | `tools/APPS.md (machine-local record, wiped/not in repo)` (SHA-256 verified at install) |
 
 Use the **bundled** adb with scrcpy so client/server protocol versions match.
 Do not mix a random system adb (none is installed system-wide anyway).
@@ -161,12 +164,12 @@ USB is the proof-grade route (stable, charges phone, no LAN dependency).
 
 ## Verdict
 
-**KEEP — the device-proof route.** scrcpy 5.2 + bundled adb is how agents
+~~**KEEP — the device-proof route.** scrcpy 5.2 + bundled adb is how agents~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 capture POCO evidence headlessly; USB first, Wi-Fi for convenience,
 `--no-control` by default. It produces evidence, not verdicts.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md`; `--version`/`--help` of the pinned binaries (2026-12-27).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; `--version`/`--help` of the pinned binaries (2026-12-27).
 - scrcpy project: https://github.com/Genymobile/scrcpy
 - Android adb docs: https://developer.android.com/tools/adb

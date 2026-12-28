@@ -1,5 +1,31 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > Workflow reference for the agent(s) who design the game and shape its
 > roadmap. Research synthesis of big-studio design practice, scaled to
 > Eclipsia: story-driven dark-fantasy action RPG, 3D isometric per the
@@ -8,8 +34,8 @@
 > AI agents.
 >
 > **Authority note — read first.** Canon/story truth
-> (`~/workspace/ruinlight-design/gdd-canon.md`) and the master directive
-> (`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`, canon
+> (`../../story/gdd-canon.md`) and the master directive
+> (`../../studio/OPERATING-CONTRACT.md`, canon
 > §35) win on conflict with this file. Live conflict: master directive §2
 > says pure 2D isometric pixel art, "do not convert the game to 3D"; this
 > workflow library records a later 2026-12-27 pivot to 3D isometric +
@@ -446,7 +472,7 @@ Owner:             Dependencies in/out:
   Studio choices already made: "Second Bowl" opens Ch1, Tomas quarantined
   to Ch2+. Nia dies end of Ch3; Maren Holt lives to epilogue — design
   pacing must protect these beats, not spend them early.
-- **Current honest state**: Gate 1A 0/2, Chapter 1 not ready; for the 3D
+- **Current honest state**: Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready; for the 3D
   direction, late-concept/early-preproduction (Elyra/well/stairs
   prototypes, no rig yet, pipeline unproven) regardless of 2D-era work.
   Design priority order: Foundation > Core gameplay > World > Chapter 1
@@ -510,4 +536,4 @@ replace with measured Eclipsia data.
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
 - Internal canon/process (govern on conflict): master directive, canon,
   handoff doc 06 paths in the header; sibling workflow files 06/07/09/10
-  and `eclipsia-roadmap-draft.md` in `~/workspace/workflows/`.
+  and `eclipsia-roadmap-draft.md` in `../`.

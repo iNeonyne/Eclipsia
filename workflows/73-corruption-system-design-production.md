@@ -1,5 +1,32 @@
 # 73 — Corruption System: Design, Production, and Chapter 1 Scope
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); narrative → 13 words/system, 59 truth/reveal, 62–66 structure/arcs/scene/branching/state (roles/02+13).
+> **Summary card:** Corruption system: stage ladder, spread/cleanse/sever/absorb rules. 59 owns truth/reveal, 70 shard/absorb presentation.
+> **NOT RUN owner:** roles/02 + roles/04 + roles/13. **Unblock:** ladder adopted and owner files (45/61) migrated by integrator sync.
+
 > **Project lock:** Eclipsia — dark-fantasy action RPG, **3D isometric**, pixel-texture style, **mobile-only
 > Android**, Blazium 0.9.149 / GDScript. Chapter 1 first (Briarford / West). Canon (`gdd-canon.md`) + master
 > directive + Neonyne's latest direction win over this file on any conflict. Publish / spend / identity / device
@@ -13,15 +40,16 @@
 > gates. **Does not own:** lore truth, reveal order, and what corruption *is* (59); vegetation execution,
 > scatter, and grass states (45); which enemies exist, their jobs, and roster composition (61); colour law
 > itself (30); combat rules, telegraph timing, and encounter caps (07); numeric balance (48); environment
-> storytelling and dressing grammar (32); shard/absorb presentation craft (Playbook 70, referenced by the brief
-> — not present in `workflows/` at writing time `[Verify]`; this file states only the corruption-side contract
-> 63 must satisfy, and invents no filename). **Supersedes:** nothing. Where 45 §12.3 and 61 §8.1 number stages
+> storytelling and dressing grammar (32); shard/absorb presentation craft
+> ([70](70-elyra-shard-forms-production.md) — 12 separate 2D crystal sprites;
+> this file states only the corruption-side contract 70 must satisfy). **Supersedes:** nothing. Where 45 §12.3 and 61 §8.1 number stages
 > differently, §3 below proposes one ladder and a migration mapping; until the studio adopts it and Scout syncs
 > the owners, 45 and 61 keep their local numbering inside their own execution sections and this file is the
-> translation table, not a silent override. **Status:** candidate, researched 2026-12-27. Every gate in §14 is
-> **NOT RUN**. Nothing here is verified in-engine or on device. **Sync owed (not done by this file):**
-> README/ROUTER/BOUNDARIES/studio/finder sync is Scout's same-change job per the standing rule; this Playbook
-> was written standalone by instruction and must not be treated as indexed until that sync lands.
+> translation table, not a silent override. **Status:** researched 2026-12-27;
+> BOUNDARIES ownership row present (integrated as topic owner). Every gate
+> in §14 is **NOT RUN**. Nothing here is verified in-engine or on device.
+> README/ROUTER/studio/finder sync is integrator-owned — verify there;
+> content remains proposal until adopted.
 
 Labels used throughout, per 44: `[Canon]` = locked in canon or restated from the owner Playbook that carries the
 lock; `[Sourced]` = external evidence with verbatim URL in §17; `[Proposal]` = this file's recommendation,
@@ -155,7 +183,6 @@ never expands in gameplay despite lore saying it recurs.
 - **Reject:** the Decay gauge itself for Chapter 1 (same reasoning as Gloom, §6.4), party-wide stat shaving as
   the corruption feel, and red as corruption colour — red is danger/eyes/heraldic cross in Eclipsia `[Canon]`,
   so a red corruption would collide with telegraphs.
-
 
 ---
 
@@ -423,7 +450,6 @@ rationing).
 Revisit trigger: if playtest shows pool hazard reads as ordinary lava with purple paint — i.e. difference-in-
 kind (§2.3) failed — the fix order is presentation first, rules second, meter last, and a meter proposal must
 come with 48 numbers and a canon ruling on Elyra's nature.
-
 
 ---
 

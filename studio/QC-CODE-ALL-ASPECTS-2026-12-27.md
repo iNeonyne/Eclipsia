@@ -1,5 +1,8 @@
 # QC — Code All-Aspects Integration (independent, not maker)
-Date: 2026-12-27 · Project: `~/workspace/Eclipsia-Godot` · Blazium 0.9.149 · Verify-only; no code edits.
+
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+Date: 2026-12-27 · Project: `game/ (historical name Eclipsia-Godot)` · Blazium 0.9.149 · Verify-only; no code edits.
 
 ## Re-run proof (this QC)
 | Aspect | Verdict | Evidence |

@@ -1,5 +1,8 @@
 # Eclipsia Ch1 — Models Needed (3D iso, pixel-texture, mobile)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Status: report only, no modelling done. Date: 2026-12-27.
 Sources (section-grep only): `your_files/ch1-assets/ASSET_LIST_CH1.md`
 (116 entries: Ground 20, Buildings 16, Props 26, Vegetation 11,

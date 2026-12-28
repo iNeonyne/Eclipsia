@@ -1,18 +1,27 @@
 # 22 — Tools Needed: 3D Isometric Game (free stack)
 
-Researched 2026-12-27 for Eclipsia: Blazium 0.9.149/GDScript, 3D iso,
-Android+desktop, agent/headless development, free only unless Neonyne
-explicitly approves exception. Canon/master win on conflict; note master
-still contains older pure-2D wording — reconcile before mass production.
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
+Researched 2026-12-27, direction updated 2026-12-28: HD-2D detailed 2D
+cast in isometric 3D town, Blazium 0.9.149/GDScript, **mobile-only
+Android** (Android+desktop wording superseded), free only unless the user
+explicitly approves exception. **Tool-status truth: local tools present
+are Blazium + Blender + Git LFS only; every other tool below is NOT
+INSTALLED locally** (historical/research record) until re-verified.
+**Pixel Snapper is banned — do not use. Track B fake-pixel cleanup =
+Unfaker only (allowed).**
 
 ## Verdict
 
 Stack is mostly complete. Real gaps were GLB optimisation/validation
-(deleted in 2D era, now reinstalled), PBR bake automation, layered 3D
+(deleted in 2D era; historical reinstall claim — NOT INSTALLED locally), PBR bake automation, layered 3D
 paint, auto-retopo, level scatter, weight/retarget help. Do not bloat:
 native engine first, one tool per job, install on ticket need.
 
-## Installed / have
+## Historical/research tool list — NOT INSTALLED locally except Blazium + Blender + Git LFS
 
 | Job | Tool | Licence | Notes |
 |---|---|---|---|
@@ -20,7 +29,7 @@ native engine first, one tool per job, install on ticket need.
 | Model/sculpt/rig | Blender 5.2.4, Rigify, Node Wrangler, glTF exporter | GPL | deform-bones-only export, scriptable bpy |
 | Retopo/UV/check | PolyQuilt, TexTools, Mio3 UV, 3D Print Toolbox | GPL | PolyQuilt GUI-only; others headless-ok |
 | Blockout | Sculta 0.5.1 | GPL | primitive reference, not final art |
-| Texture | Krita, Material Maker, LibreSprite, Inkscape | GPL/MIT | pixel Closest/Nearest; CC0 only if theme-fit + logged |
+| Texture | Krita, Material Maker, LibreSprite, Inkscape — all NOT INSTALLED locally | GPL/MIT | historical/research mention; pixel Closest/Nearest; CC0 only if theme-fit + logged |
 | Audio | LMMS, Audacity, SoX, ffmpeg, jsfxr | GPL etc | OGG music, WAV SFX |
 | Dialogue | inklecate (Ink) | MIT | compile-check; custom runner currently |
 | QA/device | scrcpy, gitleaks, git-lfs, uv, PIL, oxipng, astcenc | MIT/Apache/GPL | astcenc QA only, engine ETC2/ASTC import is production |
@@ -28,7 +37,7 @@ native engine first, one tool per job, install on ticket need.
 
 ## Optimization tools (added 2026-12-27)
 
-| Tool | Licence | Installed | Use |
+| Tool | Licence | Installed? (NOT INSTALLED locally unless Blazium/Blender/Git LFS) | Use |
 |---|---|---|---|
 | gltfpack 1.3 (meshoptimizer) | MIT | `tools/bin/gltfpack` 4.0MB, sha verified by installer | **engine GLBs: only `-noq -kn -km`** (41); Draco/meshopt/quantize/KTX2 banned for Godot import |
 | glTF Transform CLI 4.5.1 | MIT | `tools/gltf/node_modules/.bin/gltf-transform` (66MB with deps, `--ignore-scripts`) | inspect/validate/dedupe/prune/weld/simplify/texture resize (never default optimize=meshopt; never join rigged) |
@@ -105,16 +114,16 @@ Tabler MIT/Kenney CC0 icons, Inter/Noto OFL fonts subset fontTools.
 Skip opus (no engine route), Dialogic/Yarn C# stack, Maestro, mergiraf,
 AGI until GPU-bound proof, second texture encoder.
 
-## Update 2026-12-27 (new-tools scan, installed + blocked)
+## Update 2026-12-27 (new-tools scan, historical installed claims + blocked) — NOT INSTALLED locally now
 
-Installed/smoke-tested (record: tools/APPS.md): gdtoolkit 4.8.0
+Historical claim installed/smoke-tested (record: tools/APPS.md) — NOT INSTALLED locally: gdtoolkit 4.8.0
 (gdformat/gdlint/gdparse), ruff, Lefthook, ShellCheck, SVGO,
 glTF-Validator (npm JS). Deferred: KTX-Software (Blazium basisu proof
 first), bundletool (AAB stage), Perfetto (device stage), shfmt.
 Corrections: Bake Wrangler is paid ($25-40) — skip; free bake route =
 PAWS Bakery. Extensions download still 403 (clone route used).
 
-## Update 2026-12-27 (Neonyne approved: addons installed + smoke PASS)
+## Update 2026-12-27 (historical: addons installed + smoke PASS) — NOT INSTALLED locally now
 
 Blender (5.2.4, enabled in saved prefs, record: tools/APPS.md):
 Ucupaint 3.0.2 PASS headless layer setup (painting GUI, NOT RUN;
@@ -138,7 +147,7 @@ Direction: HD-2D liked, bigger/better 2D characters than Octopath,
 04 pixel density, 41 atlas/import. Native Skeleton2D stays production
 runtime; no GDExtension skeletal runtime (Android arm64 unproven).
 
-Installed + smoke PASS 2026-12-28 (record: tools/APPS.md):
+Historical claim (installed + smoke PASS 2026-12-28, record: tools/APPS.md) — **NOT INSTALLED locally now** except Blazium/Blender/Git LFS:
 - **COA Tools 2 2.2.1** (GPL-3.0-or-later, Blender addon) in
   `tools/blender-config/scripts/addons/coa_tools2`, source
   `tools/hd2d/coa_tools2` @ a7f2634. Authoring aid only: cutout
@@ -152,8 +161,7 @@ Installed + smoke PASS 2026-12-28 (record: tools/APPS.md):
 - **LibreSprite 1.3** (GPL-2.0) `tools/apps/LibreSprite.AppImage`
   94 MB sha256 fd90bdd…f30. **Revived** after 2026-12-27 deletion:
   HD-2D reopens indexed/palette/tag/.ase + batch CLI need.
-  `--version` PASS. Krita stays primary painting for bigger
-  painted characters; these are frame/palette/cluster tools.
+  `--version` PASS. Krita is NOT INSTALLED locally (historical primary-painting claim superseded); these are frame/palette/cluster tools (also NOT INSTALLED locally).
 - **Importality 0.4.0 tag** (MIT, plugin.cfg still says 0.3.0)
   `tools/hd2d/importality` — editor-only GDScript importer
   Pixelorama/LibreSprite/Krita/Piskel → SpriteFrames/AnimatedSprite3D.
@@ -179,8 +187,8 @@ NoClipSprite3D (MIT) spike for billboard clipping vs native Fixed-Y.
 ## Update 2026-12-28 (more HD-2D cleanup/atlas/lighting tools)
 Topic already existed (22 tools, 120 cleanup, 04 lighting maps,
 41 atlas/memory) — expanded owners, no new Playbook, counts
-120 topics / 120 routes / 31 tool files (env-fit route added 2026-12-28).
-Installed + smoke PASS on Elyra 256×384 sprite:
+120 topics / 120 routes / 32 tool files (env-fit route added 2026-12-28).
+Historical claim (installed + smoke PASS on Elyra 256×384 sprite) — **NOT INSTALLED locally now**:
 - **Laigter 1.13.1 REVIVED** (GPL-3.0-or-later) `tools/laigter/laigter`
   AppImage sha256 775572e0…a7c verified vs GitHub digest (1.14.0
   still no Linux asset). Normal/spec/occlusion maps PASS same size,
@@ -196,10 +204,11 @@ Installed + smoke PASS on Elyra 256×384 sprite:
 - **colorgram.py 1.2.0** (MIT) in `tools/hd2d/rectpack-venv` —
   palette extraction/proportions for 120/04 audits. Smoke PASS;
   mask transparent pixels first or transparent-black dominates.
-Not installed: Unfaker/Pixel Snapper clones in `tools/hd2d/` failed
-an execution-risk check 2026-12-28 — do not build/run them without
-Neonyne explicit go despite the check (120 verdicts stand as
-research). rembg/BiRefNet (heavy models), waifu2x/Real-ESRGAN
+**Unfaker: allowed** — Track B fake-pixel cleanup = **Unfaker only**.
+**Pixel Snapper: BANNED by the user — do not use/build/run it** (strike
+any keep/use instruction). Neither is installed locally by default;
+Unfaker use still follows the normal licence/hash/smoke-test install
+policy above. rembg/BiRefNet (heavy models), waifu2x/Real-ESRGAN
 (upscale ≠ cleanup), Lit 2D (Forward+ only, mobile/Compatibility
 unsupported), GameAssetStudio/GameForge MCP (GPU/MCP, security
 review gate), Aseprite/TexturePacker/SpriteIlluminator (paid).

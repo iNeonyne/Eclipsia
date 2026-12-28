@@ -1,11 +1,16 @@
 # 59 — Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 Researched 2026-12-27, three parallel tracks (worldbuilding
 theory/methods · reference-game lore systems · Eclipsia canon grounding),
 synthesised by one writer. Direction: Eclipsia is a **3D isometric,
 pixel-textured, dark-fantasy action RPG, mobile-only Android**
 (Neonyne locks 2026-12-27), Blazium 0.9.149, agent studio, Chapter 1
-(Briarford/West) first. Canon (`~/workspace/ruinlight-design/gdd-canon.md`)
+(Briarford/West) first. Canon (`story/gdd-canon.md`)
 is story/design truth, the master directive is process authority,
 Neonyne's latest direction wins over both. **This Playbook invents no
 canon** — it is the system for generating, governing, rationing and

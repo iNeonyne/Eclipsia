@@ -1,5 +1,8 @@
 # P0 Batch 1 Digest — 2026-12-27 (coordinator integration)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Gate 1A **0/2**, Chapter 1 **not ready**, device/playtest/listening **NOT RUN**. Nothing published/spent/sent. Screenshots internal only.
 
 ## Locks recommended by leads (coordinator adopts as working locks; device/QC proof still owed)

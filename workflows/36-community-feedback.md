@@ -1,4 +1,9 @@
 # 36 — Community & Feedback Playbook (Eclipsia)
+
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
 > Status: Proposal playbook. Not a marketing plan.
 > Scope: playtester recruitment/management, feedback intake/triage,
 > Discord/social basics, patch notes, spoiler/leak handling,
@@ -37,7 +42,7 @@ These override every workflow below. If a step conflicts, stop.
 ### How to read sourced vs proposal
 - **[Sourced]** = claim backed by a cited source in §14. Check the date;
   platform rules change, re-verify before acting.
-- **[Eclipsia proposal]** = our recommended way to apply it here.
+- **[Proposal]** = our recommended way to apply it here.
   It is not canon and not Neonyne-approved until Neonyne says so.
 - **[Gate]** = needs Neonyne explicit go before execution.
 
@@ -45,7 +50,7 @@ These override every workflow below. If a step conflicts, stop.
 
 ## 1. Purpose
 ### 1.1 Why a community playbook for a pre-release game
-[Eclipsia proposal] Eclipsia is story-heavy, combat-feel-heavy, and
+[Proposal] Eclipsia is story-heavy, combat-feel-heavy, and
 mobile-only. Internal agents cannot fully judge:
 
 - whether touch controls feel fair on varied Android phones;
@@ -78,7 +83,7 @@ creates moderation debt, and produces noisy, unusable feedback.
 ---
 
 ## 2. Principles
-1. **Small and real beats large and noisy.** [Eclipsia proposal]
+1. **Small and real beats large and noisy.** [Proposal]
    12–30 engaged testers beat 500 silent installs for Chapter 1.
 2. **Consent and clarity first.** Testers know what build they get,
    what data is collected, spoiler level, and how to leave.
@@ -116,7 +121,7 @@ creates moderation debt, and produces noisy, unusable feedback.
 | Public followers | Anyone | Public posts only | Patch notes, devlogs if approved | Spoiler demand, hype |
 | Lapsed testers | Left/inactive | None (revoked) | — | Stale access if not removed |
 
-[Eclipsia proposal] Keep segments separate in permissions. A public
+[Proposal] Keep segments separate in permissions. A public
 follower must never inherit tester channels by accident. Review
 membership at every milestone and when someone leaves.
 
@@ -155,7 +160,7 @@ location — ever, for community purposes.
 If any box is unchecked, recruitment is BLOCKED, not "mostly ready".
 
 ### 4.2 Where to recruit (no marketing campaign)
-[Eclipsia proposal] In order of trust:
+[Proposal] In order of trust:
 
 1. People Neonyne already knows and trusts.
 2. Small, relevant communities where self-promotion rules allow it,
@@ -186,7 +191,7 @@ decision (§13) — do not assume.
 > - Be kind: critique the game freely; no harassment, hate, doxxing.
 > - Leaving: opt out any time via [link]; no penalty.
 
-[Eclipsia proposal] Keep it one screen. If testers will not read it,
+[Proposal] Keep it one screen. If testers will not read it,
 it is too long. Store the agreed version with date; changes need
 re-consent for existing testers if data/spoiler terms change.
 
@@ -232,7 +237,7 @@ do not assume the rule does or does not apply.
 
 ### 5.2 Eclipsia application
 
-- [Eclipsia proposal] Recruit 18–25 for a 12-tester requirement to
+- [Proposal] Recruit 18–25 for a 12-tester requirement to
   survive dropouts without restarting the clock for everyone.
 - Start the 14-day clock only when the build is stable enough that
   testers will actually engage; Google's production application asks
@@ -267,7 +272,7 @@ even if no data collected [Sourced, §14]. Internal-only is exempt.
 
 ### 6.1 Channels
 
-[Eclipsia proposal] One primary form + one discussion channel.
+[Proposal] One primary form + one discussion channel.
 
 - **Form** (structured): bugs, balance, story, performance.
   Free tool only; check where responses are stored, who can access,
@@ -304,7 +309,7 @@ Story clarity: what you understood, where confused (spoiler-tag)
 One change you would make:
 ```
 
-[Eclipsia proposal] Ask "what happened" before "what should we do".
+[Proposal] Ask "what happened" before "what should we do".
 Solutions from testers are input, not instructions; underlying problem
 is the valuable part.
 
@@ -324,7 +329,7 @@ is the valuable part.
 
 ### 7.1 Cadence
 
-[Eclipsia proposal] During active test: triage twice weekly;
+[Proposal] During active test: triage twice weekly;
 blockers daily. Outside test windows: weekly or pause intake honestly
 ("intake paused until next build") rather than ignoring reports.
 
@@ -372,7 +377,7 @@ If telemetry exists, it must match Data safety/privacy declarations.
 
 ### 8.1 Whether to have a Discord at all
 
-[Eclipsia proposal] Only when there are testers to serve and a moderator
+[Proposal] Only when there are testers to serve and a moderator
 to run it. An empty public server is a moderation liability and a
 spoiler/leak surface. Start private/tester-only; open public channels
 later only with Neonyne go. [Gate: creating server/accounts.]
@@ -403,7 +408,7 @@ and more; they apply platform-wide and are incorporated into its ToS.
 Discord's own server-rules guidance says server rules should build on
 those guidelines plus community-specific norms [§14].
 
-[Eclipsia proposal] Eclipsia rules, short form:
+[Proposal] Eclipsia rules, short form:
 
 1. Critique the game, not people. No harassment, hate, threats.
 2. No doxxing / personal info — yours or anyone else's.
@@ -467,7 +472,7 @@ Stay opted in reminder (closed test): [if applicable]
 
 ### 9.3 Cadence and versioning
 
-[Eclipsia proposal] Patch notes per tester build, archived with build
+[Proposal] Patch notes per tester build, archived with build
 hash/version in project docs. Version scheme must match §37 tags.
 If a build is pulled, say so promptly with reason and next step;
 silent replacement destroys repro trust ("which build did you test?").
@@ -553,7 +558,7 @@ Restoring tester access after spoiler/leak breach needs Neonyne go.
 | Tester story | Chapter plot, boss identity | Spoiler opt-in only |
 | Canon future | Later chapters, ending, twists | Never in community |
 
-[Eclipsia proposal] Future-canon material must not be in tester builds
+[Proposal] Future-canon material must not be in tester builds
 or channels at all. The best leak control is not shipping secrets.
 Strip debug menus, unused dialogue, and future assets from tester
 builds where feasible; assume datamining of distributed builds.
@@ -692,5 +697,5 @@ Sourced claims above; re-verify before acting (rules change).
 - Google Play Console Help — User data (third-party/SDK responsibility):
   https://support.google.com/googleplay/android-developer/answer/10144311?hl=en-GB
 
-Everything else labelled [Eclipsia proposal] is our application for
+Everything else labelled [Proposal] is our application for
 Eclipsia's scale and gates, not a platform rule or Neonyne decision.

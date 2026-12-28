@@ -1,12 +1,19 @@
 # 32 — Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Prop system; 4. Ruin and decay language; 5. Lived-in detail; 6. Lore delivery tiers; 7. Briarford / West application; 8. Anti-clutter and mobile readability budget; 9. Step workflow (per location); 10. Checklists and QC gates. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 > pixel-texture style locked for now, **mobile-only Android (no desktop)**,
 > Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
 > red eyes, gold halo/ear units, purple scarf/lining, black armour
 > dress/cloak, mechanical gloves/boots, white crystal shards separate.
 > Briarford / West is Chapter 1; **corruption never in Briarford plaza**
-> `[canon]`. Colour law: white = crystal/sanctuary only, purple =
+> `[Canon]`. Colour law: white = crystal/sanctuary only, purple =
 > corruption + Elyra's scarf, red = danger/eyes/small heraldic cross,
 > navy = banners (file 30 §4.1). Canon + master directive win on conflict.
 > Publish / spend / identity / device / listening gates need Neonyne's go.
@@ -16,9 +23,9 @@
 > `31-character-design.md` (cast), plus existing level/town, writing/lore
 > and shader/lighting playbooks in this folder.
 
-> **Labels:** `[sourced]` = documented/measured externally, cited in §12.
-> `[Eclipsia proposal]` = our starting choice, prove it in a real Blazium
-> capture at gameplay zoom on a phone-sized frame. `[canon]` = locked as
+> **Labels:** `[Sourced]` = documented/measured externally, cited in §12.
+> `[Proposal]` = our starting choice, prove it in a real Blazium
+> capture at gameplay zoom on a phone-sized frame. `[Canon]` = locked as
 > briefed. `[gate]` = PASS / FAIL / NOT RUN / BLOCKED. Unlabelled numbers
 > are mistakes.
 
@@ -28,12 +35,12 @@
 
 Environment storytelling is staging player space with environmental
 properties that can be interpreted as a meaningful whole, furthering the
-narrative `[sourced]` (§12.2) — the definition from Harvey Smith and
+narrative `[Sourced]` (§12.2) — the definition from Harvey Smith and
 Matthias Worch's GDC talk "What Happened Here?", about spaces that invite
-the player's mind to piece together implied events `[sourced]` (§12.1).
+the player's mind to piece together implied events `[Sourced]` (§12.1).
 The designer places the *effects*; the player works out the *cause*.
 That deduction loop — evidence → notice → infer → question → look closer
-→ more evidence — is play, because looking is the verb `[sourced]` (§12.3).
+→ more evidence — is play, because looking is the verb `[Sourced]` (§12.3).
 
 For Eclipsia this file exists to make Briarford and the West feel
 *inhabited before Elyra arrived and continuing after she leaves*, to
@@ -64,15 +71,15 @@ Stage two or three props whose arrangement only makes sense if something
 happened: knocked-over stool, half-eaten loaf, spilled mug, muddy
 footprints to an open window. The test for each prop: does it help answer
 "what happened here?" If you can remove one and the story stays the same,
-it isn't doing any work `[sourced]` (§12.1). Apply the removal test to
+it isn't doing any work `[Sourced]` (§12.1). Apply the removal test to
 every storytelling cluster in Eclipsia. Props that fail are deleted, not
 kept "for richness" — richness comes from clusters that pass.
 
 ### 2.2 Four layers of place-story
 
-A place can tell its story in four layers `[sourced]` (§12.3):
+A place can tell its story in four layers `[Sourced]` (§12.3):
 
-| Layer | Question | Eclipsia example `[Eclipsia proposal]` |
+| Layer | Question | Eclipsia example `[Proposal]` |
 |---|---|---|
 | History | Who built this, for what? | Old stone shrine base under newer timber chapel; worn banner poles |
 | Past event | What happened here? | Barricaded gate, scorch marks outside the wall, abandoned cart |
@@ -80,51 +87,51 @@ A place can tell its story in four layers `[sourced]` (§12.3):
 | Present | What is happening now? | Stall half-packed, lamp lit, laundry out, soup pot steaming |
 
 Every major Briarford location should carry at least two layers
-`[Eclipsia proposal]`, and the plaza must carry *life + present* strongly
+`[Proposal]`, and the plaza must carry *life + present* strongly
 (it is safe, maintained, inhabited) with history present but corruption
-absent `[canon]`. A location with only "past event" reads as a diorama;
+absent `[Canon]`. A location with only "past event" reads as a diorama;
 only "life" reads as a dollhouse with no story pressure.
 
 ### 2.3 Techniques
 
 - **Tableau:** objects arranged as a frozen moment (chair, plates,
-  drawing) `[sourced]` (§12.3). Eclipsia: meal interrupted, tools laid
+  drawing) `[Sourced]` (§12.3). Eclipsia: meal interrupted, tools laid
   down mid-repair, prayer candles before a shrine.
 - **Juxtaposition:** two things together say a third (wedding photo face
-  down beside a packed suitcase) `[sourced]` (§12.3). Eclipsia: navy
+  down beside a packed suitcase) `[Sourced]` (§12.3). Eclipsia: navy
   banner fresh-painted beside a faded older banner; child's toy beside
   a guard's spear rack.
 - **Cause and effect in space:** show effect first, player follows to
-  cause; scorch marks darken toward the burnt door `[sourced]` (§12.3).
+  cause; scorch marks darken toward the burnt door `[Sourced]` (§12.3).
   Eclipsia: purple creep thickens toward its source — outside the plaza,
-  always `[canon]`; worn path deepens toward the well.
+  always `[Canon]`; worn path deepens toward the well.
 - **Absence:** what is missing — empty hook, cleaner rectangle where a
-  picture hung, place laid for someone who isn't there `[sourced]`
+  picture hung, place laid for someone who isn't there `[Sourced]`
   (§12.3). Eclipsia: empty stall with awning folded, missing bell,
   unoccupied guard post with spear still racked. Absence is cheap
   (few props) and mobile-readable (large shapes).
 - **Before/after:** same place in two states; the change tells the story
-  `[sourced]` (§12.1). Eclipsia: Briarford revisited after a story beat —
+  `[Sourced]` (§12.1). Eclipsia: Briarford revisited after a story beat —
   banners changed, stall reopened, barricade built/removed. Requires
   state planning (§7.4), not just prop placement.
 - **Words in the world:** signs, notices, graffiti, carved names
-  `[sourced]` (§12.3). Eclipsia: heraldic signboards (icon + few words),
+  `[Sourced]` (§12.3). Eclipsia: heraldic signboards (icon + few words),
   notice board, gravestones, shrine inscriptions. Text must obey lore
   tiers (§6) and never carry main-quest-critical information alone.
 - **Signs with a purpose:** markers that do a job in-world and tell story
-  (resistance lambda marking caches in *Half-Life 2*) `[sourced]` (§12.3).
+  (resistance lambda marking caches in *Half-Life 2*) `[Sourced]` (§12.3).
   Eclipsia: navy banner = West authority/safety; white crystal = sanctuary;
   purple creep = corruption boundary. These are colour-law signs (§5).
 
 ### 2.4 Let them find it; lead the eye
 
-Don't narrate what the scene already shows `[sourced]` (§12.1): if the
+Don't narrate what the scene already shows `[Sourced]` (§12.1): if the
 tableau says "meal interrupted", no dialogue line explains the meal.
 But a story spot only works if the player looks at it: make it brighter
 than surroundings, frame it with a doorway or path, keep clutter away
-from it `[sourced]` (§12.1). A clue the player doesn't see isn't a clue:
+from it `[Sourced]` (§12.1). A clue the player doesn't see isn't a clue:
 key objects go on the path and in the sight line, framed by the entry
-`[sourced]` (§12.3). In isometric view, "sight line" means: visible in
+`[Sourced]` (§12.3). In isometric view, "sight line" means: visible in
 the default camera framing when entering the area, not hidden behind a
 roof, tree or tall prop, and separated by value/accent from its ground.
 
@@ -132,8 +139,8 @@ roof, tree or tall prop, and separated by value/accent from its ground.
 
 Environmental storytelling also teaches: a sawblade stuck in a zombie
 suggests using saws; a fried enemy on a fence warns about the fence;
-props suggest puzzle hints non-intrusively `[sourced]` (§12.2).
-Eclipsia version `[Eclipsia proposal]`: corruption props near a path
+props suggest puzzle hints non-intrusively `[Sourced]` (§12.2).
+Eclipsia version `[Proposal]`: corruption props near a path
 warn before enemies appear; a broken bridge with planks nearby suggests
 the crossing; sanctuary white visible from a dangerous area promises
 safety and direction. Story props must never lie about gameplay: a
@@ -156,7 +163,7 @@ to ignore the environment, which destroys this whole system.
 | Ground story | Paths, wear, traces | Worn path, mud, scorch, footprints, spilled grain | Large soft shapes; never noisy texture detail (§8) |
 | Boundary/warning | Danger/safety signalling | Purple creep edge, barricade, broken fence, banner line | Colour-law strict; readable before danger is reached |
 
-### 3.2 Placement rules `[Eclipsia proposal]`
+### 3.2 Placement rules `[Proposal]`
 
 1. **Cluster by use, not by scatter.** Props group where the activity
    happens: buckets + rope + trough at the well; crates + sacks + scale
@@ -214,7 +221,7 @@ not exempt from it.
 
 Wear levels (file 30 §5.3): 0 pristine (sanctuary/crystal), 1 maintained
 (Briarford), 2 frontier/battlefield, 3 ruin/corruption. Each level has a
-visible grammar `[Eclipsia proposal]`:
+visible grammar `[Proposal]`:
 
 | Signal | L1 maintained | L2 frontier | L3 ruin/corruption |
 |---|---|---|---|
@@ -238,7 +245,7 @@ visible grammar `[Eclipsia proposal]`:
   battlefield/frontier (L2) → corruption edge (L3) should transition
   over distance, so the player feels leaving safety before being told.
   The one hard boundary is canon: corruption purple stops before the
-  plaza, absolutely `[canon]` — the gradient approaches Briarford, it
+  plaza, absolutely `[Canon]` — the gradient approaches Briarford, it
   does not enter its heart in Chapter 1.
 - **Ancient ≠ corrupted.** Old Center/divine ruins decay by time (stone,
   moss, collapse, white crystal remnants where canon allows); corruption
@@ -250,7 +257,7 @@ visible grammar `[Eclipsia proposal]`:
   the entry capture. If a "safe" village and a "dangerous" ruin need
   dialogue to distinguish, the environment has failed.
 
-### 4.3 Battlefield/West application `[Eclipsia proposal]`
+### 4.3 Battlefield/West application `[Proposal]`
 
 West is the human/battlefield region; Briarford sits inside that history.
 Battlefield traces belong *outside* the maintained core: old earthworks
@@ -274,12 +281,12 @@ they stand? Firewood stacked far from any door, buckets with no well,
 stall goods with no storage: dressing that fails the use test is
 deleted or moved. Believable placement lets players use real-world
 knowledge to orient themselves — gold in the lord's chambers, little in
-servants' quarters is the classic level-design form `[sourced]` (§12.2).
+servants' quarters is the classic level-design form `[Sourced]` (§12.2).
 Briarford form: best goods near the stall front, storage behind; tools
 by the workshop door; washing near water; shrine offerings fresh, not
 dusty, if the shrine is tended.
 
-### 5.2 Daily-life vocabulary (Briarford kit) `[Eclipsia proposal]`
+### 5.2 Daily-life vocabulary (Briarford kit) `[Proposal]`
 
 - **Food/home:** soup pot, bowls, bread board, herb bundles, firewood,
   water buckets, laundry line (ordinary cloth colours only — no navy
@@ -304,7 +311,7 @@ Props imply people; NPC placement and idle behaviour confirm them
 and no one ever drawing water, reads as a stage set. Scene briefs pair
 each lived-in cluster with its person or routine, or record deliberate
 absence as the story (§2.3). Overheard conversation and level animation
-are part of environmental storytelling's wider toolkit `[sourced]`
+are part of environmental storytelling's wider toolkit `[Sourced]`
 (§12.2) — budgeted like props, never as exposition dumps.
 
 ### 5.4 Interiors
@@ -326,13 +333,13 @@ frame is smaller and actors fill more of it.
 flavour texts), cryptic NPC dialogue and environmental composition, with
 virtually no explanatory cutscenes; the world is excavated rather than
 consumed, and the studio accepted most players would not reconstruct the
-full lore `[sourced]` (§12.4). Narrative access there runs through NPC
+full lore `[Sourced]` (§12.4). Narrative access there runs through NPC
 dialogue, item descriptions and visual design, and the player chooses
-how deeply to engage without the game breaking flow `[sourced]` (§12.5).
+how deeply to engage without the game breaking flow `[Sourced]` (§12.5).
 Eclipsia is a story RPG with authored dialogue, not a Souls clone — but
 the tiering principle transfers: depth is opt-in, surface is clear.
 
-### 6.2 The tiers `[Eclipsia proposal]`
+### 6.2 The tiers `[Proposal]`
 
 | Tier | Channel | Player effort | May carry |
 |---|---|---|---|
@@ -353,16 +360,16 @@ Rules:
    echo is trivia.
 4. **Placement is meaning.** Where an item/cluster is found is part of
    its story — a bow on a corpse in a ruin is loot or tragedy depending
-   on context the environment supplies `[sourced]` (§12.5). Briefs state
+   on context the environment supplies `[Sourced]` (§12.5). Briefs state
    why *here*.
 5. **Text length discipline:** tier 1 proposal 1–3 short lines; tier 2
-   item text proposal 2–5 sentences after the Souls form `[sourced]`
+   item text proposal 2–5 sentences after the Souls form `[Sourced]`
    (§12.4). Longer belongs in dialogue/docs, not inspect prompts on a
    phone.
 6. **No lore walls.** Notice boards, bookshelves and graveyards are
    tiered clusters with one hero text, not ten simultaneous reads.
 
-### 6.3 Briarford lore map (Chapter 1) `[Eclipsia proposal]`
+### 6.3 Briarford lore map (Chapter 1) `[Proposal]`
 
 - Tier 0: maintained village, navy banners, shrine tended, guard
   prepared, corruption absent from plaza → "safe home, war remembered,
@@ -386,7 +393,7 @@ the same change.
 ### 7.1 Plaza (the Chapter 1 thesis statement)
 
 The plaza must read, in one phone-frame capture: safe, inhabited,
-West-heraldic, worth protecting. Composition `[Eclipsia proposal]`:
+West-heraldic, worth protecting. Composition `[Proposal]`:
 
 - Landmarks: well or shrine as centre, navy banner poles as verticals,
   market stalls at margins, sanctuary direction signposted by white
@@ -426,7 +433,7 @@ aftermath — exact beats from story) each get a prop-state list: banners,
 stalls open/closed, barricade deployed, lamps, notice board content,
 memorial additions. State changes are large-shape changes readable at
 iso zoom, not texture swaps. A returning player should feel the change
-before reading any text `[sourced form]` (§12.1).
+before reading any text `[Sourced form]` (§12.1).
 
 ### 7.5 West beyond Briarford
 
@@ -448,21 +455,21 @@ colour asks for attention; when the whole screen shouts at one volume,
 key, enemy and path blend into noise. Readable games separate gameplay
 from decoration: background detail grouped with calm rest areas, and
 anything the player must act on gets contrast/shape/colour the
-background does not use `[sourced]` (§12.6). Visual clutter is detail
-all equally loud, so things that matter disappear `[sourced]` (§12.6).
+background does not use `[Sourced]` (§12.6). Visual clutter is detail
+all equally loud, so things that matter disappear `[Sourced]` (§12.6).
 
 ### 8.2 The budget `[Eclipsia proposal, after sourced forms]`
 
 - **Quiet frame:** roughly a third of the frame visually quiet (calm
-  ground, wall, sky/roof) `[sourced]` (§12.6); dense and sparse areas
-  alternate in rhythm rather than uniform density `[sourced]` (§12.7).
+  ground, wall, sky/roof) `[Sourced]` (§12.6); dense and sparse areas
+  alternate in rhythm rather than uniform density `[Sourced]` (§12.7).
 - **Cluster, don't scatter:** dressing in use-clusters (§3.2) with calm
   ground between clusters. Proposal starting cap: one story cluster +
   two dressing clusters per screen-width of street/plaza edge, proven or
   revised by capture.
 - **Background muting:** scenery lower contrast/saturation than actors
   and interactables; fog/aerial perspective may help distance
-  `[sourced]` (§12.6) — in iso view, far-edge muting must not wash out
+  `[Sourced]` (§12.6) — in iso view, far-edge muting must not wash out
   landmarks.
 - **Ground calm:** ground texture low internal contrast, no dark internal
   outlines, worn-path story in large soft shapes (file 30 §4.2). Noisy
@@ -473,13 +480,13 @@ all equally loud, so things that matter disappear `[sourced]` (§12.6).
   split focus, fix by muting one.
 - **Motion rationing:** moving/glowing elements draw the eye; if
   everything moves, nothing does. Ambient motion (laundry, lamp flicker,
-  birds) stays subtle and away from combat/story focus `[Eclipsia proposal]`.
+  birds) stays subtle and away from combat/story focus `[Proposal]`.
 
 ### 8.3 Review method
 
 Greyscale + small-size screenshot review; five-second test (point to
 key/enemy/path — here: Elyra, threat/exit, interactable/story cluster);
-strip or tone down detail until the test passes `[sourced]` (§12.6).
+strip or tone down detail until the test passes `[Sourced]` (§12.6).
 Squint test: key elements stand out, decoration blends into background
 = correct hierarchy. Run on phone-width frame, in motion where possible,
 with UI present. A scene that passes as a still and fails in motion has
@@ -528,7 +535,7 @@ test because it is "only decoration".
 - [ ] Tier 0 read: safe/danger, faction, function from entry capture.
 - [ ] Every story cluster briefed + removal test passed (§3.3).
 - [ ] Dressing clustered by use; use test passed (§5.1); clutter budget held (§8.2).
-- [ ] Colour law sampled; corruption absent from Briarford plaza `[canon]`.
+- [ ] Colour law sampled; corruption absent from Briarford plaza `[Canon]`.
 - [ ] Paths quiet/clear; tall props do not occlude actors (§3.2).
 - [ ] Lore tiers assigned; nothing main-critical in tier 1/2 only (§6.2).
 - [ ] NPC/routine pairing or deliberate absence recorded (§5.3).
@@ -714,7 +721,7 @@ verticality §19, 06 map layout, 26 scatter generation, 59 lore truth,
   MultiMesh doesn't feed baking); frustum culling per chunk +
   visibility ranges. Lint camera→Elyra rays at POIs, flag occluders
   covering >30% character height.
-- Per-12 m-view budget `[Proposal]`: ≤120 draw calls incl. shadow,
+- Per-12 m-view [superseded → ortho ~9 m] budget `[Proposal]`: ≤120 draw calls incl. shadow,
   ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
   ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
   large scatter. Device profiling decides (52 owns cost proof).
@@ -792,7 +799,7 @@ until Briarford capture + device proof; gates NOT RUN.
 - Same recognisable prop, large readable change: shuttered→reopened
   stall, intact→torn→repaired navy banner, dry→filled communal bowl.
   Change silhouette, occupancy, light, or colour block — texture
-  scratches alone don't read at 12 m ortho.
+  scratches alone don't read at 12 m ortho [superseded → ortho ~9 m].
 - One base mesh + swappable sub-mesh/material/decal set per state
   (`intact/damaged/restored`), identical pivot/footprint/collision
   unless gameplay changes; **restored ≠ intact** (repair marks, new
@@ -832,7 +839,7 @@ in reusable `.tscn` with collision/interaction.
 - Maker check (scriptable): id/name/hash unique, no near-duplicate
   without `variant_of`, scale/pivot/axis, budgets, UVs, collision if
   blocking, states share pivot, text keys exist, canon fields filled,
-  12 m ortho in-scene screenshot for Neonyne look verdict. No art-QC
+  12 m ortho [superseded → ortho ~9 m] in-scene screenshot for Neonyne look verdict. No art-QC
   gate `[Canon ruling]`: maker check + owner verdict; candidate until
   then. Reject per-prop 2K PBR and authored LOD chains at fixed ortho
   unless profiling proves need (41/52).

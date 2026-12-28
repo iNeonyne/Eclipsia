@@ -1,5 +1,7 @@
 # Tool Playbook — Blazium Engine 0.9.149 (tool-operation reference)
 
+> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
+
 > **Scope:** how agents *operate* Blazium headlessly on this VM — import,
 > run, test (Autowork), capture, export Android, and avoid its traps.
 > **Not** game/engine design: that lives in
@@ -30,12 +32,12 @@
 | Version string `[local]` | `0.9.149.release (4.8.dev.blazium).60a2daaec` |
 | Binary `[local]` | `~/workspace/tools/blazium/blazium` → `BlaziumEditor_v0.9.149_linux.x86_64` (symlink, same dir) |
 | Export templates `[local]` | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (`android_debug.apk`, `android_release.apk`, `version.txt` = `0.9.149.release`) |
-| Project `[local]` | `~/workspace/Eclipsia-Godot/` (legacy dir name; contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
+| Project `[local]` | `game (historical name Eclipsia-Godot; machine-local, not a current repo path)/` (legacy dir name; contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
 | Android preset `[local]` | name `Android`, platform Android, package `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
 | Renderer `[local]` | `gl_compatibility` (desktop + mobile keys in `project.godot`) — changing it is a coordinator decision per playbook 28 §3, not an agent whim |
-| JDK / SDK | Temurin JDK **17** at `~/workspace/android-toolchain/jdk/bin/java`; SDK at `~/workspace/android-toolchain/sdk/` (platforms 34/35/36) — per `~/workspace/tools/APPS.md` |
+| JDK / SDK | Temurin JDK **17** at `android-toolchain/jdk/bin/java` (machine-local, wiped/NOT INSTALLED 2026-12-28); SDK likewise not installed — Android export needs an approved toolchain ticket |
 | Licence | MIT (Blazium and Godot upstream). No account, no seat fee, no royalty, no licence gate — that is precisely why headless agent operation is viable |
-| Local record | `~/workspace/tools/APPS.md` § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
+| Local record | `tools/APPS.md` (machine-local record, wiped/not in repo) § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
 
 Pinning rule: editor, export templates and (if ever used) the in-project
 Android build template are **one matched set**. Upgrading any one without
@@ -143,7 +145,7 @@ All commands assume:
 
 ```bash
 BLAZIUM=~/workspace/tools/blazium/blazium
-PROJ=~/workspace/Eclipsia-Godot
+PROJ=game (historical name Eclipsia-Godot; machine-local, not a current repo path)
 ```
 
 ### 6.1 Version and help (always first on a fresh VM/session)
@@ -281,10 +283,10 @@ settings, preset `Android` present `[local]`. Headless export requires
 `export_presets.cfg` exactly.
 
 ```bash
-mkdir -p ~/workspace/builds
+mkdir -p builds  # repo-relative output dir
 timeout 900 $BLAZIUM --headless --path $PROJ \
-  --export-debug "Android" ~/workspace/builds/eclipsia-debug.apk
-echo "exit=$?"; ls -lh ~/workspace/builds/eclipsia-debug.apk
+  --export-debug "Android" builds/eclipsia-debug.apk
+echo "exit=$?"; ls -lh builds/eclipsia-debug.apk
 ```
 
 - `--export-release "Android" <path>.apk` for release APK; AAB for Play
@@ -415,7 +417,7 @@ decision with playbook 11/28 evidence, not an agent swap.
 
 ## 11. Sources
 
-- Local: `~/workspace/tools/APPS.md` (Blazium pin, Android trap,
+- Local: `tools/APPS.md` (machine-local record, wiped/not in repo) (Blazium pin, Android trap,
   Autowork route, JDK/SDK, modules off); pinned binary `--version` /
   `--help` output, 2026-12-27; `Eclipsia-Godot/project.godot`,
   `export_presets.cfg`.

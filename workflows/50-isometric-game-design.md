@@ -1,5 +1,12 @@
 # 50 — Isometric Game Design
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. The one-sentence contract; 2. Terminology correction — read before touching any camera; 3. History in one page — why iso keeps returning; 4. Reference teardown — adopt / adapt / reject; 5. Camera contract — lock before asset production; 6. Movement, aim, and the depth ambiguity; 7. Level grammar for a locked iso camera; 8. Arenas and encounter space; 9. Telegraphs, AoE, projectiles, feedback; 10. Mobile iso: scale, thumbs, value, texels. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric,
 > orthographic, locked camera**, Blazium/Godot, Blender models with
 > pixel-style textures, **mobile-only Android, no desktop**, Elyra
@@ -7,8 +14,8 @@
 > Briarford town in Chapter 1. Canon and the master directive win on any
 > conflict with this file; flag the conflict instead of silently following it.
 >
-> **Labels:** `[sourced]` = supported by a cited source. `[derived]` =
-> geometry/math consequence. `[proposal]` = Eclipsia starting rule or number
+> **Labels:** `[Sourced]` = supported by a cited source. `[derived]` =
+> geometry/math consequence. `[Proposal]` = Eclipsia starting rule or number
 > to validate in greybox / on device — never quote it to Neonyne as proven.
 > Several iso-specific web sources are practitioner guides, not studies;
 > their numeric bands are hypotheses until Eclipsia playtests confirm them.
@@ -43,22 +50,22 @@ content failures second.**
 
 | Dimension | Gives | Takes / risk |
 |---|---|---|
-| Overview | Whole encounter, exits, hazards, formations readable with no camera control. Hades: iso "keeps even the busiest fights legible" as projectiles fill the room `[sourced]` | Player sees more than Elyra should know — ambush/horror/discovery must be faked (fog, darkness, off-screen spawns, occlusion). Diablo I used light radius for this `[sourced]` |
-| Tactical readability | Positioning, AoE shapes, facing, cover, height legible at once | Diagonal distance is misread; screen-up ≠ world-north; depth cues ambiguous; tall objects hide characters `[sourced]` |
-| Diorama feel | Town/room as miniature stage; building faces visible; strong screenshot identity. Supergiant frames each room "as a composed illustration" `[sourced]` | North/east façades privileged, south/west are backs; buildings become stage flats unless interiors/occlusion are solved (`43`) |
+| Overview | Whole encounter, exits, hazards, formations readable with no camera control. Hades: iso "keeps even the busiest fights legible" as projectiles fill the room `[Sourced]` | Player sees more than Elyra should know — ambush/horror/discovery must be faked (fog, darkness, off-screen spawns, occlusion). Diablo I used light radius for this `[Sourced]` |
+| Tactical readability | Positioning, AoE shapes, facing, cover, height legible at once | Diagonal distance is misread; screen-up ≠ world-north; depth cues ambiguous; tall objects hide characters `[Sourced]` |
+| Diorama feel | Town/room as miniature stage; building faces visible; strong screenshot identity. Supergiant frames each room "as a composed illustration" `[Sourced]` | North/east façades privileged, south/west are backs; buildings become stage flats unless interiors/occlusion are solved (`43`) |
 | Exploration | Landmarks, layered routes, see a reward before you can reach it — desire before access | Secrets can't hide *behind* the camera; they hide *in* occlusion, height, or knowledge. Seeing over an unclimbable wall = invisible-wall frustration |
-| Combat space | 360° movement, surround threat, dash any direction, floor-plane telegraphs | No vertical aim; ranged aim is floor-plane aim. Flying shards at head height visually miss/hit confusingly without ground markers `[proposal]` |
-| Height | Elevation as vertical screen displacement; terraces, stairs, rooftops, multi-level towns. Death's Door devs chose iso for "detailed areas with verticality" `[sourced]` | Same screen position can mean *farther* or *higher* — the core iso ambiguity (§6). CrossCode reviewers: "hard to tell how high or low platforms are" `[sourced]` |
-| Secrets | Occlusion secrets: rear lane, shrouded ladder, under-bridge route. Tunic's camera hides "secrets in plain sight" `[sourced]` | Same occlusion causes unfair combat hiding and corner-sticking while enemies attack (also Tunic) `[sourced]` |
-| Character intimacy | Elyra always visible; outfit/shards read as silhouette; NPCs visible as a community | Faces/emotion are small. Story rides on dialogue UI/portraits, body language, staging — Supergiant compensates with large portraits `[sourced]` |
-| Mobile fit `[proposal]` | No camera stick needed — huge touch win. One thumb move + buttons is viable | Thumbs occlude the bottom corners where iso threats enter; small screen + enemies + shard VFX collapses readability faster than PC references. Their enemy counts do **not** transfer untested |
+| Combat space | 360° movement, surround threat, dash any direction, floor-plane telegraphs | No vertical aim; ranged aim is floor-plane aim. Flying shards at head height visually miss/hit confusingly without ground markers `[Proposal]` |
+| Height | Elevation as vertical screen displacement; terraces, stairs, rooftops, multi-level towns. Death's Door devs chose iso for "detailed areas with verticality" `[Sourced]` | Same screen position can mean *farther* or *higher* — the core iso ambiguity (§6). CrossCode reviewers: "hard to tell how high or low platforms are" `[Sourced]` |
+| Secrets | Occlusion secrets: rear lane, shrouded ladder, under-bridge route. Tunic's camera hides "secrets in plain sight" `[Sourced]` | Same occlusion causes unfair combat hiding and corner-sticking while enemies attack (also Tunic) `[Sourced]` |
+| Character intimacy | Elyra always visible; outfit/shards read as silhouette; NPCs visible as a community | Faces/emotion are small. Story rides on dialogue UI/portraits, body language, staging — Supergiant compensates with large portraits `[Sourced]` |
+| Mobile fit `[Proposal]` | No camera stick needed — huge touch win. One thumb move + buttons is viable | Thumbs occlude the bottom corners where iso threats enter; small screen + enemies + shard VFX collapses readability faster than PC references. Their enemy counts do **not** transfer untested |
 
 ---
 
 ## 2. Terminology correction — read before touching any camera
 
 Almost no famous "isometric" game is mathematically true isometric. Diablo
-I/II and Fallout are trimetric; most 2:1 tile games are dimetric `[sourced]`.
+I/II and Fallout are trimetric; most 2:1 tile games are dimetric `[Sourced]`.
 Chase a readable locked angle, not mathematical purity. But get the words
 right, because this exact confusion was already in Playbook 01 (fixed
 2026-12-27 alongside this file):
@@ -70,15 +77,15 @@ right, because this exact confusion was already in Playbook 01 (fixed
 | 45° | −26.565° | ≈24.09° | ≈2.236:1 | Neither — a mistake if chosen by accident |
 | ≠45° | various | asymmetric | asymmetric | Trimetric / general axonometric |
 
-- `[sourced]` True isometric: three axes equally foreshortened, 120° apart,
+- `[Sourced]` True isometric: three axes equally foreshortened, 120° apart,
   ground axes at 30°, camera yaw 45° / tilt ≈35.26°. The 2:1 game form has
   ground lines at ≈26.565° and camera tilt 30°.
 - `[derived]` A square tile's diamond height = width × sin(pitch). Half-height
   (2:1) needs sin = 0.5 → pitch 30°. **26.57° is the slope of the resulting
   screen line, not a camera pitch.** Never write "−26.57° camera".
-- `[sourced]` Why 2:1 existed: a 30° line steps irregularly on square pixels;
+- `[Sourced]` Why 2:1 existed: a 30° line steps irregularly on square pixels;
   2:1 steps exactly 2px across / 1px down, giving clean 64×32 tiles.
-- `[proposal]` **Key consequence for Eclipsia:** with real 3D geometry, the
+- `[Proposal]` **Key consequence for Eclipsia:** with real 3D geometry, the
   pixel-tile reason for 2:1 largely evaporates. Choose pitch for character
   readability, combat readability, occlusion, and phone framing — not 1990s
   inheritance. 2:1 still matters only if billboard sprites / diamond ground
@@ -101,19 +108,19 @@ right, because this exact confusion was already in Playbook 01 (fixed
   flatter, north–south distance heavily compressed, more vertical overlap
   (walls/trees hide more), northward movement looks slowest. A direct
   30°/35.3°/45° test found 30° best for character readability/personality,
-  worst for occlusion, recommended where faces/outfits matter `[sourced]`.
+  worst for occlusion, recommended where faces/outfits matter `[Sourced]`.
 - **−35.264° (true iso):** more architectural/diorama/tactical; foot
   placement, ground position, AoE extent read cleaner; roofs/ground more
   prominent, façades less; south objects hide a shorter strip. Same test
-  called 35.3° the balance point `[sourced]`.
+  called 35.3° the balance point `[Sourced]`.
 - **−45° (high iso):** cleanest ground/hitbox reading, minimal occlusion,
-  but vertical height ≈71% and slim characters look stubby `[sourced]`.
+  but vertical height ≈71% and slim characters look stubby `[Sourced]`.
 - **Trimetric (yaw ≠45°):** can favour a hero façade and break the "Diablo
   clone" diamond, but movement/aim/range become directionally asymmetric —
-  identical world ranges look different by direction. `[proposal]` Not for
+  identical world ranges look different by direction. `[Proposal]` Not for
   Eclipsia's main combat camera; symmetry is a gameplay feature in a fast
   shard ARPG. A small authored yaw offset for a cutscene vista is safer.
-- `[proposal]` **Decision procedure, not a coin flip:** A/B **−30° vs
+- `[Proposal]` **Decision procedure, not a coin flip:** A/B **−30° vs
   −35.264°** in one town screen + one combat arena + one boss-telegraph
   scene, same ortho size, on a phone. Judge Elyra identity, foot placement,
   north-movement feel, occlusion strip, façade-vs-roof emphasis. A custom
@@ -122,17 +129,17 @@ right, because this exact confusion was already in Playbook 01 (fixed
 
 ### Orthographic vs perspective
 
-- `[sourced]` Ortho keeps parallel lines parallel and size constant with
+- `[Sourced]` Ortho keeps parallel lines parallel and size constant with
   distance; no vanishing point. Constant scale is why it suits iso RPGs —
   distant units don't shrink and break spatial judgement.
-- Gains `[proposal]`: enemy/telegraph/shard size identical top and bottom of
+- Gains `[Proposal]`: enemy/telegraph/shard size identical top and bottom of
   screen; authored composition stable; texel density can stay constant
-  (what makes 3D read as pixel art `[sourced]`); culling footprint is a
+  (what makes 3D read as pixel art `[Sourced]`); culling footprint is a
   predictable rectangle.
-- Costs `[proposal]`: no size cue for distance (depth must ride on overlap,
+- Costs `[Proposal]`: no size cue for distance (depth must ride on overlap,
   shadow, value, fog, ground contact, motion); no horizon drama; height vs
   north ambiguity (§6).
-- `[proposal]` Ortho is locked for Eclipsia. Do **not** fake perspective by
+- `[Proposal]` Ortho is locked for Eclipsia. Do **not** fake perspective by
   scaling models by depth — that reintroduces the readability costs without
   parallax and breaks hitbox/telegraph trust.
 
@@ -141,25 +148,25 @@ right, because this exact confusion was already in Playbook 01 (fixed
 ## 3. History in one page — why iso keeps returning
 
 1. **1980s, fake 3D:** Zaxxon (1982), Knight Lore — parallel projection
-   revealed floor + two walls + height without 3D hardware `[sourced]`. Iso
+   revealed floor + two walls + height without 3D hardware `[Sourced]`. Iso
    was born as a *readability compromise*, never just a style.
 2. **1990s, PC RPG/tactics/sim camera:** SimCity 2000, X-COM, Diablo,
    Civilization II, Fallout, Baldur's Gate; Japanese tactics (Front Mission,
    Tactics Ogre, Final Fantasy Tactics) made iso + grid + height a language
-   `[sourced]`.
+   `[Sourced]`.
 3. **2000s decline:** successors went true-3D perspective (XCOM, Diablo III,
-   SimCity, Civ VI) but kept the high angled framing `[sourced]`. Lesson:
+   SimCity, Civ VI) but kept the high angled framing `[Sourced]`. Lesson:
    modern "iso" success is usually **3D geometry + locked high camera** —
    exactly Eclipsia's plan. The camera contract survived; sprites didn't
    need to.
 4. **2010s–now revival:** Shadowrun Returns, Pillars of Eternity, Tyranny,
    Supergiant's Bastion → Transistor → Hades — overview, composed scenes,
-   controllable art cost `[sourced]`.
+   controllable art cost `[Sourced]`.
 
 Terminology honesty for benchmarks: CrossCode and Hyper Light Drifter are
 3/4 top-down, not iso. Tunic / Death's Door are perspective 3D framed to
 feel iso. Alabaster Dawn is officially "2.5D art style combining pixelart
-with a subtle 3D perspective" `[sourced]` (Radical Fish presskit). Eclipsia's
+with a subtle 3D perspective" `[Sourced]` (Radical Fish presskit). Eclipsia's
 locked ortho iso is *more* constrained than its combat inspiration — design
 for that constraint, don't wish it away.
 
@@ -169,76 +176,76 @@ for that constraint, don't wish it away.
 
 ### Diablo (1996) → Hades (2020): the action-iso lineage
 Diablo: town hub → descent → loot; iso overview + light radius = dread
-despite seeing the room; position-and-click combat `[sourced]`. Hades:
+despite seeing the room; position-and-click combat `[Sourced]`. Hades:
 direct movement/dash, authored arena rooms, build synergies, reserved-colour
-readability (region palette vs god palette kept separate) `[sourced]`.
+readability (region palette vs god palette kept separate) `[Sourced]`.
 - **Adopt:** arena legibility; reserved colour for Elyra/shards vs region
   palette; dash as primary defence; town/sanctuary as emotional reset.
 - **Adapt:** Diablo darkness/light-radius for corrupted areas, sparingly —
-  small screen + darkness = unreadable `[proposal]`.
+  small screen + darkness = unreadable `[Proposal]`.
 - **Reject:** click-to-move, loot-affix grind, roguelike run structure,
   Hades enemy density on touch without testing.
 
 ### Bastion (2011) / Transistor (2014): authored stage
 Bastion's art direction explicitly fought the "distractingly angular"
-iso-grid feeling with organic shapes `[sourced]`; story delivered while
+iso-grid feeling with organic shapes `[Sourced]`; story delivered while
 moving. Transistor tried other views, returned to iso; "we didn't want to
-make Diablo" `[sourced]`.
+make Diablo" `[Sourced]`.
 - **Adopt:** organic non-grid Briarford (curved streets, clustered
   buildings — the grid is the enemy); composed vista on entering
   plaza/shrine; story while moving, not only cutscenes.
 - **Adapt:** world-assembling → shard world-repair as authored beats only
-  `[proposal]`.
+  `[Proposal]`.
 - **Reject:** freeze-planning core loop; floating-void levels for a grounded
   connected town.
 
 ### CrossCode (3/4) → Alabaster Dawn: fluid combat + height
 Combo depth, form/element switching mid-combo, enemies as mini-puzzles,
-visible-but-unreachable chests, multi-height routes `[sourced]`. Transfer
+visible-but-unreachable chests, multi-height routes `[Sourced]`. Transfer
 problem: their fluidity assumes free aim, precise height reading, many
 simultaneous enemies. Locked iso + mobile makes height reading *harder* and
 forces soft-aim + lower counts.
 - **Adopt:** combo branching by hold/delay/timing on few touch inputs
-  `[proposal]`; mid-combo form switching (maps to shard forms); specific-form
+  `[Proposal]`; mid-combo form switching (maps to shard forms); specific-form
   enemy puzzles; unreachable-until-route rewards.
 - **Adapt:** ricochet aim → shard throw with soft lock + floor trajectory;
-  auto-jump → auto-step/vault low ledges, no jump button `[proposal]`.
+  auto-jump → auto-step/vault low ledges, no jump button `[Proposal]`.
 - **Reject:** dungeon puzzle density in the Ch1 town; precision landing
   judgement in iso.
 
 ### Children of Morta (2019): home as heart
-Family progression, no permadeath, home scenes between runs `[sourced]`.
+Family progression, no permadeath, home scenes between runs `[Sourced]`.
 - **Adopt:** Briarford/sanctuary as a home that visibly changes after
   quests; progression shared across shard forms so switching never feels
-  like starting over `[proposal]`; corruption as domestic threat.
+  like starting over `[Proposal]`; corruption as domestic threat.
 - **Reject:** procedural repetition, playable roster, grind pacing in Ch1.
 
 ### Tunic (2022) / Death's Door (2021): secrets & shortcuts
 Occlusion secrets, interconnected shortcuts, melee-recharges-ranged,
-compact structure `[sourced]`.
+compact structure `[Sourced]`.
 - **Adopt:** shortcut loops (gate opened from far side, ladder from shrine
-  hill); melee builds shard-throw resource (prevents kiting) `[proposal]`;
+  hill); melee builds shard-throw resource (prevents kiting) `[Proposal]`;
   occlusion secrets for optional rewards only, never main path.
 - **Adapt:** one Ch1 knowledge "aha" (a form reveals a crystal path that was
-  always visible), not whole-game opacity `[proposal]`.
+  always visible), not whole-game opacity `[Proposal]`.
 - **Reject:** no-map purity for open-world mobile; punishment density.
 
 ### Hyper Light Drifter (2016): top-down contrast
 Dash-chaining, sword recharges gun, region palettes, symbol-language secrets
-`[sourced]`.
+`[Sourced]`.
 - **Adopt:** dash as traversal + combat + expression; region palette
   identity; consistent secret glyph language (crystal glyph = secret near)
-  `[proposal]`.
+  `[Proposal]`.
 - **Reject:** wordlessness (Eclipsia is dialogue story); few-hit death in
   Ch1; top-down flatness — iso must show faces/height HLD cannot.
 
 ### Baldur's Gate / Fallout / XCOM: world lessons, not combat
-Party/RTwP, AP choice-RPG, grid/LoS/height tactics `[sourced]`.
+Party/RTwP, AP choice-RPG, grid/LoS/height tactics `[Sourced]`.
 - **Adopt:** town as choice/dialogue space with visible consequences; height
   as sightline (archer on shrine steps sees over fence); cover breaking
   enemy line-of-sight; facing matters for tells.
-- **Adapt:** slow-mo only on form-switch/ultimate `[proposal]`; height bonus
-  small and icon-shown, not hidden % `[proposal]`.
+- **Adapt:** slow-mo only on form-switch/ultimate `[Proposal]`; height bonus
+  small and icon-shown, not hidden % `[Proposal]`.
 - **Reject:** party control, AP/turn combat, grid movement, roof-peeling
   complexity, CRPG systems density on mobile.
 
@@ -251,7 +258,7 @@ translated to soft-aim touch.
 
 ## 5. Camera contract — lock before asset production
 
-`[sourced]` Changing camera later can invalidate floor geometry, walls,
+`[Sourced]` Changing camera later can invalidate floor geometry, walls,
 doors, roofs, shadows, and character proportions. Record the contract in the
 area ticket; every asset obeys it. Implementation: `01` §2.
 
@@ -261,24 +268,24 @@ Elyra screen anchor · look-ahead/deadzone · occlusion policy · behaviour at
 each aspect ratio · near/far.
 
 ### Framing is metres, not FOV
-- `[sourced]` Ortho has no FOV zoom; Godot zoom is Camera3D `size` (metres);
+- `[Sourced]` Ortho has no FOV zoom; Godot zoom is Camera3D `size` (metres);
   moving the camera closer does not change framing. Specify **world metres
   visible**, never "FOV 45" or camera distance.
 - `[derived]` With KEEP_HEIGHT, `size = S` = S metres vertical screen span;
   horizontal = S × aspect. Ground depth covered vertically ≈ S / sin(pitch)
   (2S at 30°, 1.73S at 35.264°) — tall objects eat part of that span.
-- `[proposal]` Frame by three simultaneous constraints, tested on a phone:
+- `[Proposal]` Frame by three simultaneous constraints, tested on a phone:
   1. **Character presence** — Elyra height as % of screen height (§10).
   2. **Reaction distance** — metres visible each direction, especially
      south/foreground (thumbs/HUD) and north (occlusion).
   3. **Encounter legibility** — largest normal AoE + escape margin fits
      without the rim leaving the screen.
-- `[sourced]` Fixed framing lets every system be crafted around exact
+- `[Sourced]` Fixed framing lets every system be crafted around exact
   parameters; Diablo IV's tighter zoom was criticised because awareness was
   designed around a narrow view. Hades keeps fixed pitch, no rotation/zoom
-  state change; arenas fit the framing `[sourced]`.
+  state change; arenas fit the framing `[Sourced]`.
 
-### Authored zoom states `[proposal]`
+### Authored zoom states `[Proposal]`
 Smoothly lerp `size`; never change pitch/yaw in normal play.
 - Dialogue / sanctuary / town close: zoom in (faces, outfits, architecture).
 - Exploration/combat: default.
@@ -291,10 +298,10 @@ Smoothly lerp `size`; never change pitch/yaw in normal play.
   widest setting; HUD never zooms with the world.
 
 ### Aspect ratios (landscape phones)
-- `[sourced]` Android spans 19.5:9 / 20:9 / 21:9, tablets 16:10 / 4:3;
+- `[Sourced]` Android spans 19.5:9 / 20:9 / 21:9, tablets 16:10 / 4:3;
   world renders edge-to-edge, UI inside notch/gesture safe areas.
-  Godot KEEP_HEIGHT (Hor+) is usually best for landscape `[sourced]`.
-- `[proposal]` KEEP_HEIGHT start: vertical framing + character size constant,
+  Godot KEEP_HEIGHT (Hor+) is usually best for landscape `[Sourced]`.
+- `[Proposal]` KEEP_HEIGHT start: vertical framing + character size constant,
   wider phones see more east/west. **Balance for the narrowest supported
   ratio** (decide 16:9 floor and tablet support explicitly). Extra width is
   bonus scenery/awareness, never required to see a telegraph/door/add. Cap
@@ -304,11 +311,11 @@ Smoothly lerp `size`; never change pitch/yaw in normal play.
   telegraph fit, HUD occlusion.
 
 ### Follow, look-ahead, deadzone
-- `[sourced]` Deadzone prevents micro-jitter; look-ahead anticipates travel;
+- `[Sourced]` Deadzone prevents micro-jitter; look-ahead anticipates travel;
   smoothing avoids jerky follow; generic starts ≈0.3–0.6 m deadzone,
   0.3–0.8 m look-ahead ramped 0.2–0.4 s, velocity-driven — general values,
   not ARPG measurements.
-- `[proposal]` Small deadzone (small combat adjustments don't slide the
+- `[Proposal]` Small deadzone (small combat adjustments don't slide the
   world; define in screen terms, playtest north movement — its screen speed
   is half of east/west at 30°). Capped velocity look-ahead (buys reaction
   time, costs behind-view — cap hard in combat). Boss/aim bias toward
@@ -327,9 +334,9 @@ Smoothly lerp `size`; never change pitch/yaw in normal play.
 | Occlusion | Solved by level rules/fade | Reveals one side, hides another | Best inspection |
 | Combat | Aim reference never changes | Lock or remap instantly | Moving aim reference |
 
-`[sourced]` Fixed orientation gives predictable composition; rotation adds
+`[Sourced]` Fixed orientation gives predictable composition; rotation adds
 directional art + input/navigation/aim complexity and reveals one side
-while hiding another. `[proposal]` **Fixed yaw/pitch for gameplay.** Solve
+while hiding another. `[Proposal]` **Fixed yaw/pitch for gameplay.** Solve
 occlusion with §7, not rotation. Any future inspection mode = 90° snap
 outside combat, costed for all four façades before approval.
 
@@ -341,19 +348,19 @@ outside combat, costed for all four façades before approval.
 - `[derived]` With yaw 45°, world axes run diagonally on screen. Mapping
   joystick-up to world −Z makes Elyra run up-right. Players expect stick
   direction = screen direction.
-- `[proposal]` Rotate stick vector by camera yaw into the ground plane,
+- `[Proposal]` Rotate stick vector by camera yaw into the ground plane,
   flatten Y. Same transform for dash, knockback readability, aim. Never
   rotate input to world axes (Q*bert's 45°-rotated stick confused players
-  and developers `[sourced]`). Facing/animation must cover screen diagonals
+  and developers `[Sourced]`). Facing/animation must cover screen diagonals
   smoothly (8 directions minimum) or movement reads as sliding.
 
 ### Diagonal speed — two different problems
-1. **Input magnitude** `[sourced]`: unnormalised (1,1) input is √2 ≈ 41%
+1. **Input magnitude** `[Sourced]`: unnormalised (1,1) input is √2 ≈ 41%
    faster. Clamp magnitude >1, preserve analogue <1.
 2. **Projection anisotropy** `[derived]`: even with perfect world-speed
    normalisation, screen speed at pitch 30° is 1.00v screen-left/right,
    ≈0.79v world-axis diagonals, 0.50v screen-up/down (0.577v at 35.264°).
-- `[proposal]` Do **not** "fix" feel with faster northward world speed —
+- `[Proposal]` Do **not** "fix" feel with faster northward world speed —
   AoE escape, dash distance, and pursuit become direction-dependent hidden
   unfairness. Mitigate with pitch choice, stride tuning, dust/shard trails,
   look-ahead. Dash travels equal **world** distance every direction; teach
@@ -364,17 +371,17 @@ outside combat, costed for all four façades before approval.
 - `[derived]` Screen aim angle ≠ world angle; a cone pointing north looks
   shorter/narrower than the same cone east. Convert aim through the inverse
   camera-ground transform; never aim by raw screen vector in world XZ.
-- `[sourced]` Ground telegraphs drawn flat on the floor, rim at exactly the
+- `[Sourced]` Ground telegraphs drawn flat on the floor, rim at exactly the
   hit radius; a world circle becomes a wide flat ellipse — that ellipse is
   the true tested area. Never draw a screen circle and test a world circle.
-- `[sourced]` Iso aim breaks when projectile spawn height differs from the
+- `[Sourced]` Iso aim breaks when projectile spawn height differs from the
   ground aim point; project aim onto a horizontal plane at feet/pelvis
   height. Soft-aim selects by world angle/distance/LoS/height-band with
   target stickiness hysteresis; show selection by ground ring / shard
-  orientation, not a tiny head icon `[proposal]`.
+  orientation, not a tiny head icon `[Proposal]`.
 - Test soft-aim tolerance north vs east (visual cone differs), in doorways,
   alleys, terrace edges, behind faded occluders. Never let it prefer a
-  behind-wall target while a nearer enemy attacks `[proposal]`.
+  behind-wall target while a nearer enemy attacks `[Proposal]`.
 
 ### "North, or up?" — the core ambiguity
 - `[derived]` Raising an object by h moves it up-screen h·cos(pitch);
@@ -382,10 +389,10 @@ outside combat, costed for all four façades before approval.
   At 30°, a shard 1 m up looks like a ground object 1.73 m farther north.
 - Highest-risk reads: projectiles, flying shards, leaping enemies, falling
   debris, raised platforms, cliff-edge vs north-of-cliff characters.
-- `[sourced]` Blob shadows communicate height: shadow stays on the ground,
+- `[Sourced]` Blob shadows communicate height: shadow stays on the ground,
   body rises, shadow shrinks/fades with height; hitbox can stay at ground
   position while art floats.
-- **Readability kit (non-negotiable) `[proposal]`:**
+- **Readability kit (non-negotiable) `[Proposal]`:**
   - Ground-contact shadow under every actor/projectile that can leave the
     ground, at true XZ; size/opacity encodes height.
   - Landing/target ring for leaps, meteors, shard strikes; vertical tether
@@ -402,7 +409,7 @@ outside combat, costed for all four façades before approval.
 
 Detail: `06` town, `21` world, `43` interiors. Iso-specific rules here.
 
-### Three simultaneous readings `[proposal]`
+### Three simultaneous readings `[Proposal]`
 Every area must pass **plan** (routes/loops/districts/pockets), **camera**
 (visible/hidden/framed/ambiguous from locked angle), and **combat** (Elyra +
 6 enemies + telegraphs + projectiles + escapes on one phone screen). A
@@ -413,23 +420,23 @@ shadow. Design from the gameplay camera, never only plan view.
 `[derived]` Hidden ground depth behind height h ≈ **h·cot(pitch)**:
 1 m fence hides 1.73 m (30°) / 1.41 m (35.264°); 3 m wall hides 5.20 / 4.24 m;
 6 m house hides 10.39 / 8.49 m — an entire street or fight.
-- `[proposal]` Greybox includes an **occlusion-shadow overlay**: project
+- `[Proposal]` Greybox includes an **occlusion-shadow overlay**: project
   each tall mass away from camera by h·cot(pitch). If that zone holds a
   required path, interactable, spawn, telegraph, secret entrance, or NPC
   staging point, layout fails unless a proven fade/cutaway covers it.
-- `[proposal]` **Mass on the far side, play on the near side:** tall
+- `[Proposal]` **Mass on the far side, play on the near side:** tall
   buildings/cliffs/trees on the far/north edge of streets/arenas; camera-near
   edge low (fences, hedges, low stalls, carts, ditches). Tall camera-side
   mass needs no-required-gameplay behind it, a wide bypass, fade, cutaway,
   or x-ray. Never place first-time enemy/quest NPC/door prompt/secret
   entrance in unmarked occlusion shadow.
-- Solve occlusion in order `[proposal]`: design it away → scoped cutaway
+- Solve occlusion in order `[Proposal]`: design it away → scoped cutaway
   (building/room/tree group) → stub front walls (footprint still reads) →
   x-ray safety net → camera change last. Prefer scoped region cutaway
-  (Fallout/Zomboid-style `[sourced]`) over global height cut (Ultima VII) so
+  (Fallout/Zomboid-style `[Sourced]`) over global height cut (Ultima VII) so
   neighbouring roofs keep town silhouette/landmarks.
-- `[sourced]` Godot alpha-scissor is faster than blending with no sorting
-  issues; alpha-hash dithers and can cast shadows. `[proposal]` Dither/
+- `[Sourced]` Godot alpha-scissor is faster than blending with no sorting
+  issues; alpha-hash dithers and can cast shadows. `[Proposal]` Dither/
   alpha-hash for roofs/canopies/large occluders; smooth alpha only for small
   VFX. Fade by group, hysteresis on thresholds (no doorway flicker), test
   shadow behaviour separately (checkerboard roof shadow kills ground
@@ -437,12 +444,12 @@ shadow. Design from the gameplay camera, never only plan view.
   silhouette even when occluded; never spawn active enemies in occlusion
   shadow without ingress cue. Established patterns: Diablo II transparent
   front walls, Fallout translucent "egg", Sims stub walls, x-ray silhouette
-  `[sourced]`.
+  `[Sourced]`.
 - Trees: split trunk/canopy/shadow fade groups; camera-near trees smaller
   canopy / higher clearance / canopy fade; orchard rows make lanes and
-  sightline gaps, not a green wall `[proposal]`.
+  sightline gaps, not a green wall `[Proposal]`.
 
-### Streets, loops, negative space `[proposal]`
+### Streets, loops, negative space `[Proposal]`
 - Main street bends/offsets so each screen reveals one new node (plaza,
   shrine terrace, ford, workshop), not one repetitive corridor. Alleys
   shorter/narrower but Elyra+NPC clear. Every junction a different
@@ -465,27 +472,27 @@ shadow. Design from the gameplay camera, never only plan view.
   approached from the south.
 
 ### Height bands, stairs, bridges
-- `[proposal]` Ch1: **three playable height bands** per area (low ford/ditch,
+- `[Proposal]` Ch1: **three playable height bands** per area (low ford/ditch,
   main street/plaza/arena, raised terrace/porch/bridge). Each extra band
   multiplies aim/telegraph/nav/camera/occlusion questions. Exactly-3-tier
   Briarford (street/terrace/shrine) with distinct ground + edge trim per
   tier, stairs visible from below; never require judging a half-tier.
-- `[sourced]` Elevation must live in world data (level/height/collision),
+- `[Sourced]` Elevation must live in world data (level/height/collision),
   with visible side faces/supports, consistent vertical lighting, distinct
-  walkable surfaces and transitions. `[proposal]` A height change reads
+  walkable surfaces and transitions. `[Proposal]` A height change reads
   only when ≥3 cues agree: riser, top edge/trim, transition, contact cue,
   supporting material change. Colour alone never proves height.
-- **Combat height rule (decide before arenas) `[proposal]`:** fight on one
+- **Combat height rule (decide before arenas) `[Proposal]`:** fight on one
   band at a time; raised edges = entry/escape/perch, not half-height
   fighting; telegraphs never silently jump bands (indicator on target band
   + visible arc/beam from source); soft-aim doesn't target other bands
   unless LoS/height explicitly allowed; dash doesn't cross height breaks
   unless taught. Avoids "hit by a circle drawn on the floor behind me?"
 - Stairs: model visible steps, smooth invisible ramp collider (no capsule
-  catching/camera bob/nav fragmentation) `[proposal]`. Godot nav defaults
-  (max climb 0.25, max slope 45° `[sourced]`) are not design targets —
+  catching/camera bob/nav fragmentation) `[Proposal]`. Godot nav defaults
+  (max climb 0.25, max slope 45° `[Sourced]`) are not design targets —
   starting test range town ramps 15–25°, short terrace ramps ≤~30° wide and
-  framed `[proposal]`. Stairs toward/away show treads but hide landing;
+  framed `[Proposal]`. Stairs toward/away show treads but hide landing;
   across-screen show profile but entrance can read as wall base. Landing at
   top where NPC/combat/door happens; no telegraph fight half on stairs.
   Curbs flush, clearly stepped, or blocked — never an accidental lip.
@@ -495,13 +502,13 @@ shadow. Design from the gameplay camera, never only plan view.
   blocked/intentional secret, both ends visible/signposted, no simultaneous
   deck+underneath combat, strong deck silhouette, blob shadows disambiguate.
   Briarford ford: stepping stones / low causeway usually beat a tall bridge
-  in Ch1 `[proposal]`.
-- Elevation language, one everywhere `[proposal]`: cliff face + edge
+  in Ch1 `[Proposal]`.
+- Elevation language, one everywhere `[Proposal]`: cliff face + edge
   highlight = cannot walk; ramp/stair texture + rails = can walk; bridge
   deck + underside shadow = over/under. Stacked walkable levels in Ch1
   combat spaces: avoid unless explicitly tested.
 
-### Depth layers and feet-truth `[proposal]`
+### Depth layers and feet-truth `[Proposal]`
 Compose each screen in three layers: **background/far** (cliffs, roofs,
 shrine, treeline — silhouette/landmark, little interaction), **play**
 (Elyra/enemies/NPCs/doors/telegraphs — highest clarity), **foreground/near**
@@ -517,7 +524,7 @@ for every actor/prop/telegraph; QC overlay vs rendered feet in every
 animation/direction.
 
 ### Landmarks and wayfinding
-- `[sourced]` Lynch paths/edges/districts/nodes/landmarks transfer to game
+- `[Sourced]` Lynch paths/edges/districts/nodes/landmarks transfer to game
   wayfinding. Briarford: paths (main street, ford/orchard lanes — distinct
   ground, visible continuation at bends), edges (ford, fence, terrace wall,
   palisade — crisp, no invisible wall in open-looking space), districts
@@ -525,21 +532,21 @@ animation/direction.
   prop/roof/NPC differences), nodes (well, gate, shrine steps, ford — room
   to stop/orient/talk/fight), landmarks (shrine/banner tower, orchard tree,
   ford posts — unique silhouette over roofs).
-- `[sourced]` Every large space needs a landmark visible from most of it,
-  mutually distinguishable. `[proposal]` Rank primary (shrine — visible
+- `[Sourced]` Every large space needs a landmark visible from most of it,
+  mutually distinguishable. `[Proposal]` Rank primary (shrine — visible
   from gate/plaza/ford), secondary (well/banner, ford marker, chimney),
   tertiary (stall, arch, old tree, coloured door). Must work on the return
   trip. Ordinary buildings stay a lower quieter field or height stops
   meaning anything.
-- `[proposal]` Layer ≥3 guidance cues at important turns: light, motion
+- `[Proposal]` Layer ≥3 guidance cues at important turns: light, motion
   (banner/water/NPC/leaves), leading lines, framing arch, ground wear,
   sound (ford water, market, shrine bell). One cue is missable on a phone;
   three agreeing rarely are. Briarford-scale spaces navigable without a
   minimap (`46` for map UX); map north = stated world direction, markers to
   nodes/doors not through roofs, secrets vague/player-placed if marked.
 
-### Secrets `[proposal]`
-Hide the reward, hint the route. `[sourced]` Secrets work as clue →
+### Secrets `[Proposal]`
+Hide the reward, hint the route. `[Sourced]` Secrets work as clue →
 curiosity → investigation → payoff; no clue = arbitrary, no payoff =
 players ignore anomalies. Good tells: fence gap + worn path, roofline
 implying rear yard, reward edge over low wall with entrance around the side,
@@ -560,7 +567,7 @@ glyph = danger; teach once in Ch1, reuse forever.
 
 ## 8. Arenas and encounter space
 
-Size arenas from verbs, not realism `[proposal]`. Lock first: run speed,
+Size arenas from verbs, not realism `[Proposal]`. Lock first: run speed,
 dash distance/duration/cooldown, capsule radius, melee reach per form,
 skill radii/cones, enemy radius/separation, largest telegraph, projectile
 speed, camera visible ground footprint on narrowest aspect. Express arena
@@ -571,7 +578,7 @@ minimum clear depth  ≥ largest telegraph diameter + 1.5 dash lengths
 safe pocket          ≥ 1 dash length from telegraph edge to wall/edge
 cover spacing        ≈ 1 dash length for mobile fights
 ```
-`[sourced]` Engagement distance, cover density/type/spacing are encounter
+`[Sourced]` Engagement distance, cover density/type/spacing are encounter
 geometry variables; cover ~one dash apart supports movement over static play.
 
 | Shape | Best use | Iso risk → fix |
@@ -586,7 +593,7 @@ geometry variables; cover ~one dash apart supports movement over static play.
 | Orchard lanes | Flankers, reveal, secrets | Tree occlusion, repeated rows → lane landmarks, canopy fade, row breaks |
 | Courtyard | Town fight, doors/NPCs | Façade doors imply fake exits → honest doors, visible gates, NPC clear-out |
 
-Encounter rules (≤6 enemies canon) `[proposal]`:
+Encounter rules (≤6 enemies canon) `[Proposal]`:
 - Active **telegraph** count matters more than roster: start ≤3 simultaneous
   major telegraphs in normal encounters (canon cap); boss/add exceptions
   explicitly tested. Ch1 start 3–5 simultaneous active attackers on mobile;
@@ -595,7 +602,7 @@ Encounter rules (≤6 enemies canon) `[proposal]`:
   striking range; staging buffer on entry to read shape/types/exits.
 - ≥1 safe pocket that isn't spawn/door-trigger/NPC spot. No far-ranged +
   near-melee sandwich hiding telegraphs; stagger depth bands so silhouettes
-  don't merge. `[sourced]` Enemies visible from entrance, deliberate clump
+  don't merge. `[Sourced]` Enemies visible from entrance, deliberate clump
   vs spacing, placement related to gaps/ledges/cover.
 - Spawn points are design objects (facing, height band, ingress path,
   first-attack delay). Waves rotate ingress with cues (gate, rift, sound,
@@ -607,7 +614,7 @@ Encounter rules (≤6 enemies canon) `[proposal]`:
   occluders at edges. Test: name every enemy position from a screenshot in
   2 seconds.
 
-### Cover is not shooter cover `[proposal]`
+### Cover is not shooter cover `[Proposal]`
 Cover breaks projectile lines, interrupts charges, creates dash-around
 decisions, separates groups, protects NPC/objective, buys a heal/skill
 moment. It must not become crate-hiding. Classify every arena prop and make
@@ -625,7 +632,7 @@ Waist-high crate silently blocking a high shard, or a banner blocking
 movement, both feel broken. Decide which prop heights block shards before
 building arenas (open decision §12).
 
-### Enemy placement by screen depth `[proposal]`
+### Enemy placement by screen depth `[Proposal]`
 Far-side enemies read easily but projectiles travel toward camera and appear
 to accelerate; near-side enemies hide Elyra/telegraphs and are hardest to
 judge; side enemies make readable crossing lines. Prefer initial far/side
@@ -638,32 +645,32 @@ rings, never doorways/narrow alleys unless the street is their arena.
 
 ## 9. Telegraphs, AoE, projectiles, feedback
 
-### Ground-truth shapes `[proposal]`
+### Ground-truth shapes `[Proposal]`
 Every damaging area has a world-space ground shape: circle/ring (radius),
 cone (angle+length from enemy feet), line/charge (rectangle matching hit
 test), donut (both radii drawn; safe centre visibly safe, not less-red),
 delayed blast (fixed marker + timing ring), moving hazard (footprint +
 direction trail). Enemy animation sells the attack; ground shape states the
-rule; neither alone suffices on mobile. `[sourced]` Diablo IV animated
+rule; neither alone suffices on mobile. `[Sourced]` Diablo IV animated
 target areas/payloads so damage areas line up with VFX, including expanding
 AoEs and melee swings matching weapon motion.
 Visual stack: **edge** (strongest contrast, exact boundary) → **fill**
 (translucent/dithered, feet visible) → **timing** (grow/contract/segment/
 pulse) → **source link** (windup pose, glow, beam, shadow, arc) →
 **activation flash** (brief, bounded, doesn't cover next telegraph) →
-**lingering hazard** (different pattern from pre-hit). `[sourced]` Separate
+**lingering hazard** (different pattern from pre-hit). `[Sourced]` Separate
 threat/impact/status/ambient into lanes that don't compete for one contrast
 peak; threat telegraphs get strongest edge + clean shape language.
 Overlap: separable by edge/pattern/timing; exact overlap = union is danger;
 player vs enemy AoE differ by hue + edge style + motion, not hue alone;
 healing/sanctuary never resembles delayed-blast; telegraphs render above
 ground clutter, below feet markers, never hidden by grass/rugs/cloth/props.
-`[sourced]` A Hades readability study proposes ≥500 ms telegraph windows,
+`[Sourced]` A Hades readability study proposes ≥500 ms telegraph windows,
 ≥3:1 bullet/background contrast, limited HUD/VFX occlusion, and flags
 overlapping telegraphs + celebratory VFX masking hazards — useful audit
 start, not proof for Eclipsia dash/input latency (canon floor 0.45 s, `07`).
 
-### AoE vocabulary — small and consistent `[proposal]`
+### AoE vocabulary — small and consistent `[Proposal]`
 Circle (dash out/in), ring/donut (positioning), cone (circle behind), line
 (divides arena), cross/X (diagonal safe lanes, boss), expanding wave
 (timing/dash-through), persistent pool (area denial), targeted marker
@@ -674,19 +681,19 @@ the strike; returning shards trail/ring so return-damage rule is legible;
 enemy projectiles differ from shards by shape/motion/sound/shadow, not
 colour alone. Form-switch = distinct silhouette + sound + floor-ring shape
 per form, not colour alone.
-- `[sourced]` Flat AoE projectors clip on ramps/stairs/uneven terrain; Godot
+- `[Sourced]` Flat AoE projectors clip on ramps/stairs/uneven terrain; Godot
   Decal projects in an AABB (Mobile/Forward+, not Compatibility) and suits
-  blob shadows. `[proposal]` World-space decal/mesh conforming to target
+  blob shadows. `[Proposal]` World-space decal/mesh conforming to target
   floor, cull layers so telegraphs don't paint characters/roofs/props. AoE
   crossing a height edge: clip visibly at edge + damage that band only, or
   project both bands with connecting edge. Never draw one band, damage
   another.
-- **Hitbox honesty `[proposal]`:** telegraph edge = damage edge within a
-  small player-favouring margin. `[sourced]` Deliberate indicator skew for
+- **Hitbox honesty `[Proposal]`:** telegraph edge = damage edge within a
+  small player-favouring margin. `[Sourced]` Deliberate indicator skew for
   rewarding near-misses is a fairness choice, not a mismatch excuse. Test
   capsule centre, feet point, dash i-frames, height edge, cover edge.
 
-### Projectiles and shards `[proposal]`
+### Projectiles and shards `[Proposal]`
 Consistent height per enemy type; blob shadow directly below; ground target
 marker for lobbed/delayed; trail connecting source → projectile → predicted
 impact where needed; clear rule for low cover / tall cover / stairs /
@@ -694,11 +701,11 @@ height-edge collision. Shard orbit formation silhouette readable; individual
 shards never resemble enemy projectiles; orbit height consistent with floor
 shadow dots showing true position.
 
-### Hit feedback and depth cues `[proposal]`
+### Hit feedback and depth cues `[Proposal]`
 Stack short cues: flash/material pulse, impact spark at contact, world-
 direction knockback/stagger, heavy-hit hitstop, distinct sound, ground
 scuff/dust at feet; damage numbers only if they don't cover telegraphs.
-`[sourced]` Feedback stacks (sound/particles/shake/hitstop/flash/knockback)
+`[Sourced]` Feedback stacks (sound/particles/shake/hitstop/flash/knockback)
 must not change outcomes or destroy readability. Mobile/iso cautions: shake
 small/fast-decay (it moves ground truth), hitstop freezes simulation
 consistently or not at all, flash colour ≠ telegraph colour, knockback never
@@ -713,10 +720,10 @@ outline only where needed, far background desaturated / foreground cooler
 (art choice in ortho, not physics). No fake layer-sliding parallax — it
 breaks ground truth. Dust/leaves/banners show wind, never imitate projectiles.
 
-### Sorting (true 3D) `[proposal]`
+### Sorting (true 3D) `[Proposal]`
 Opaque sorting is depth-buffer first, not 2D y-sort. Problems come from
 transparency: telegraph fills, fades, particles, water/glass, trails,
-numbers, x-ray, decals. `[sourced]` Alpha blending sorts poorly and costs;
+numbers, x-ray, decals. `[Sourced]` Alpha blending sorts poorly and costs;
 alpha-scissor avoids sorting; alpha-hash dithers. Document a render order
 (opaque world → ground decals/contact shadows → telegraph fills → edges →
 characters → projectile shadows → projectiles/shards → impact VFX → x-ray →
@@ -726,7 +733,7 @@ fill, body not hidden by transparent banner/particle, x-ray through
 occluder not UI, faded roof sorts vs trees/banners/VFX. Permanent sorting
 test scene (§11), captured real-renderer at phone aspect.
 
-### Props and clutter `[proposal]`
+### Props and clutter `[Proposal]`
 Budgets by zone: arena centre near-zero tall clutter (classified cover/
 hazards only); arena edge functional, low near / taller far; street props
 against façades, clear lane; plaza clustered at stalls/edges, open centre;
@@ -744,12 +751,12 @@ and routes (shutters, torn banners, barricade, offerings), not only dialogue.
 Reserved language: danger colour = telegraph/damage only; crystal/white glow
 = Elyra/sanctuary only per canon (major interactables use gold/navy, not white); navy/red = Briarford civic
 identity; background never borrows enemy/telegraph saturation+value.
-`[sourced]` Diablo IV VFX philosophy weighs player skills, telegraphs,
+`[Sourced]` Diablo IV VFX philosophy weighs player skills, telegraphs,
 traps, damage areas, character states together across areas/lighting.
 
-### Navigation and staging `[proposal]`
+### Navigation and staging `[Proposal]`
 Navmesh is a design artifact baked from the same collision truth Elyra uses
-(`[sourced]` Godot agent radius/height/climb/slope define walkability).
+(`[Sourced]` Godot agent radius/height/climb/slope define walkability).
 Inspect visually after every layout change: disconnected plaza/terrace/ford,
 doorway nav bridges, leaks behind façades, arena pockets enemies can't
 enter/leave, secret lanes becoming enemy shortcuts. Open-arena enemies:
@@ -762,7 +769,7 @@ combat start → flee/shelter points crossing no telegraphs/dash lanes; quest
 NPCs staged where silhouette separates (doorway light, plaza edge, shrine
 steps, banner backdrop); no key dialogue where roof/tree fade toggles.
 
-### Interiors (summary; `43` governs) `[proposal]`
+### Interiors (summary; `43` governs) `[Proposal]`
 Facade (most houses, honest no-entry) / in-place cutaway (hero shop/healer/
 workshop) / separate scene (hall/dungeon/indoor arena). Ch1: one storey
 enterable, roof + camera-side walls cut/fade, front wall stub, interior
@@ -780,32 +787,32 @@ walk-through, collision-free where it looks open).
 ## 10. Mobile iso: scale, thumbs, value, texels
 
 ### Character size is the master scale decision
-- `[sourced]` Character-to-camera fraction is gameplay: large fraction =
+- `[Sourced]` Character-to-camera fraction is gameplay: large fraction =
   small visible world, less warning, slower/more-telegraphed combat; small
   fraction = more warning, detail stops reading. Rough bands 8–15% screen
   height top-down action, 4–8% tactics tokens. Specify smallest on-screen
   size first; silhouette + dominant value + signature accent must survive.
-- `[proposal]` **Elyra 10–14% of landscape screen height** (feet-to-head,
+- `[Proposal]` **Elyra 10–14% of landscape screen height** (feet-to-head,
   excluding shards/FX) as starting band; normal enemies 8–13%, elites
   14–20%, bosses larger with feet/shadow always on screen during attacks.
   (Track B suggested testing 12–18%; reconcile in the pitch/framing test —
   the band is a hypothesis, reaction distance arbitrates.) Express
   everything as ratios to Elyra height H (door ≈1.3H, normal enemy
   0.9–1.1H, corridor clear ≥2.2H) and never re-derive scale per asset
-  `[sourced principle]`.
-- `[proposal]` Reaction-distance check: enemy entering at screen edge
+  `[Sourced principle]`.
+- `[Proposal]` Reaction-distance check: enemy entering at screen edge
   (especially bottom, under thumbs) gives ≥~1.0–1.5 s before contact, or
   spawns/telegraphs off-screen with edge indicator. If framing fails, slow
   approach / add telegraphs / zoom out — never shrink Elyra below
   readability to fix pacing.
 
 ### Thumbs are a second occlusion system
-- `[sourced]` Touch aiming blocks the thing pressed; no hover preview.
+- `[Sourced]` Touch aiming blocks the thing pressed; no hover preview.
   Android 48dp minimum target is a floor, not a goal; primary actions
   deserve visibly more; hit area larger than icon; keep information out
   from under thumbs; floating joystick + recentering + dead zone beats
   fixed (thumbs drift). Detail in `29`.
-- `[proposal]` **Bottom corners are blind zones.** No spawn, telegraph
+- `[Proposal]` **Bottom corners are blind zones.** No spawn, telegraph
   origin, interactable, loot, or doorway decision readable *only* there.
   Elyra anchored slightly above vertical centre (feet ≈42–46% screen height)
   + movement look-ahead, so dangerous foreground shows above thumbs.
@@ -814,22 +821,22 @@ walk-through, collision-free where it looks open).
   critical state (ultimate ready) off-button (edge flash / ring on Elyra).
   No critical telegraph/spawn exclusively in bottom corners; spawns cued by
   sound + edge indicator before entering.
-- `[sourced]` Android edge-to-edge draws under bars/cutouts; use live window
-  insets. `[proposal]` Three nested frames: **render** (full display),
+- `[Sourced]` Android edge-to-edge draws under bars/cutouts; use live window
+  insets. `[Proposal]` Three nested frames: **render** (full display),
   **safe UI** (insets/cutout/gestures/corners; landscape punch-hole sits on a
   short edge where thumbs want to be), **safe gameplay** (minus thumbs/HUD —
   threats/telegraphs/prompts/player readable here). Validate design against
   the gameplay frame, not the render frame. Top = read-only info, bottom
-  corners = inputs, top-centre nothing interactive `[sourced pattern]`.
-- Interaction is joystick-first `[proposal]`: proximity + context button
+  corners = inputs, top-centre nothing interactive `[Sourced pattern]`.
+- Interaction is joystick-first `[Proposal]`: proximity + context button
   (`42`), target highlighted by ground ring + outline. No required tapping
   of world objects for core actions. Optional tap: pick volume > visual,
   priority to nearest valid interactable to Elyra among overlaps, ground
-  marker before committing. `[sourced]` Picking hard cases: behind tree,
+  marker before committing. `[Sourced]` Picking hard cases: behind tree,
   beside wall, tall-prop top edge, higher level, empty cell before occupied.
 
 ### Value budget — highest-leverage art rule
-- `[sourced]` Shared brightness/outlines across grass/cobble/walls/characters
+- `[Sourced]` Shared brightness/outlines across grass/cobble/walls/characters
   = visual static; walkable tiles, hazards, hitboxes lost in motion. Strict
   bands: **walkable ground 35–60% value, low–moderate saturation, no dark
   internal outlines; elevation/walls 20–70% with consistent darker shadow
@@ -838,74 +845,74 @@ walk-through, collision-free where it looks open).
   + contact shadow.** Flatten ground to 3–4 close values (calm surface, not
   checkerboard). Grayscale test: if ground/walls/characters don't separate
   in grayscale, colour won't save it.
-- `[sourced]` One light, whole scene, three values (upper-left; top lightest,
+- `[Sourced]` One light, whole scene, three values (upper-left; top lightest,
   one face middle, other darkest; never flip per object; warm top, cool dark
   face). Stable directional key; too much ambient fill kills form; group
   masses dark/middle/light before detail.
-- `[proposal]` Eclipsia contract: ground quietest layer in every biome
+- `[Proposal]` Eclipsia contract: ground quietest layer in every biome
   (cap pale ground value, separate by saturation/temperature instead);
   darkest darks + brightest brights reserved for actors/telegraphs/
   interactables; corruption/enemy reserved hue+value never in Briarford
   ground/props; day/night/weather preserve band *ordering*, re-run grayscale
   per lighting state; ground detail frequency clearly larger or smaller than
   character features, never same frequency (noise swallows feet/shadows).
-- Colour separation `[proposal]`: per-biome palette audit — ground hues
+- Colour separation `[Proposal]`: per-biome palette audit — ground hues
   listed, actor/telegraph hues outside that set or clearly more saturated.
   Elyra (white/black/purple/red) separates standing still on every Ch1
   ground (field, dirt, plaza stone, wood interior, dark battlefield) at
   phone size; motion hides failures that dialogue/exploration exposes.
   Hierarchy from brightness + saturation + outline + contrast + scale +
-  motion together, never hue alone `[sourced]`.
+  motion together, never hue alone `[Sourced]`.
 
 ### Silhouette and outline
-- `[sourced]` Size for smallest feature that must read; clear silhouette,
+- `[Sourced]` Size for smallest feature that must read; clear silhouette,
   one main + one contrasting sub-colour, no tangents; test 1×, blurred, on
   real background, uninformed viewer; iso unit silhouette alone identifies
   class/role.
-- `[proposal]` Enemy roles get distinct phone-size outlines (low/wide
+- `[Proposal]` Enemy roles get distinct phone-size outlines (low/wide
   rusher, tall/thin caster, bulky brute, winged flyer). Black-fill sort test:
   Elyra + all Ch1 enemies at final size, fresh tester sorts by threat; shared
   silhouette → change proportions/props, not just colour. Elyra read = white
   hair mass + dark cloak triangle + purple accent + bright shard halo,
   protected every direction/animation; shards never merge with hair into a
   white blob on pale ground.
-- `[sourced]` Outline last and selective (convex outer edges lighter inside
+- `[Sourced]` Outline last and selective (convex outer edges lighter inside
   line, concave darker; units black/shaded contour, no black internal lines
-  on small units). `[proposal]` 3D outline is a shader cost (inverted hull =
+  on small units). `[Proposal]` 3D outline is a shader cost (inverted hull =
   extra draw/overdraw; post edge-detect = fullscreen pass): full outline
   Elyra + enemies + interactables, none on ground/large architecture;
   thickness in screen pixels at reference resolution, constant across
   aspects; dark tinted local colour, not pure black everywhere.
 
 ### Pixel textures and texel density
-- `[sourced]` Ortho keeps texel density constant; perspective texels change
+- `[Sourced]` Ortho keeps texel density constant; perspective texels change
   size and shimmer ("pixel crawl"). One iso-pixel reference ≈32 px/m
   (16–64 range), nearest filtering; general non-pixel mobile guidance
   256–512 px/m with consistency at same camera distance. These describe
   different looks — reconcile via `04`.
-- `[proposal]` Governing metric: **screen pixels per texel at reference
+- `[Proposal]` Governing metric: **screen pixels per texel at reference
   framing** (≈2–3 screen px per texel at 1080p-class landscape), identical
   on ground/walls/props/characters — no "mixels". Derive px/m from Elyra
   height. Character texture at 4× ground density looks pasted; ground at
   character density becomes noise.
-- `[sourced]` Sub-pixel positions shimmer even with nearest filtering;
+- `[Sourced]` Sub-pixel positions shimmer even with nearest filtering;
   integer snapping fixes most wobble; non-integer scaling = uneven pixels;
   pad atlases ~2px extrusion against neighbour bleed in camera movement.
-- `[proposal]` 3D nuance: grazing-angle surfaces minify, so 2D "no mipmaps"
+- `[Proposal]` 3D nuance: grazing-angle surfaces minify, so 2D "no mipmaps"
   advice doesn't transfer — no mipmaps = shimmer/alias in motion, mipmaps +
   linear = blur. Test on device: nearest magnification + mipmapped
   minification, anisotropic ground filtering, camera snapping to texel
   increments. Judge in diagonal pan at combat speed, not stills.
 
-### Ortho performance costs `[proposal]`
+### Ortho performance costs `[Proposal]`
 Ortho isn't cheaper per-pixel than perspective. Iso's real mobile costs: no
 distance shrinkage = no free LOD/fill saving (everything in the box full
 size; culling/streaming radius tuned to ortho frustum + tall-object
 overhang); shadow-map dilution over the whole visible slab + long shadows
-confusing tile boundaries (`[sourced]` test direction/length/opacity/contact
+confusing tile boundaries (`[Sourced]` test direction/length/opacity/contact
 darkness) — prefer baked static + blob/contact shadows, tight shadow camera,
 capped casters if dynamic; transparency overdraw is the main fill risk
-(`[sourced]` no early depth rejection, back-to-front blending, cost scales
+(`[Sourced]` no early depth rejection, back-to-front blending, cost scales
 with screen area; keep average overdraw ~<2–3, hot spots <8; alpha-test/
 cutout over blending where acceptable; tile-based GPUs are fill-limited).
 Occlusion fades: alpha-scissor/dither or cut-to-stub over true blending for
@@ -918,26 +925,26 @@ hardware, never an empty level. Budgets: `08`/`29`.
 
 | Pitfall | Mechanism | Mitigation |
 |---|---|---|
-| North-or-up depth misjudgement | `[sourced]` Iso depth up-screen looks like altitude; classic platforming/height confusion, items hidden behind trees/walls (Landstalker) | §6 kit: contact shadows, landing rings, side faces, sparing height gameplay |
-| Hidden enemies/player | `[sourced]` Tall objects/roofs hide units; visual order ≠ interpreted order | §7 fade/stub/x-ray; no occluded attacks without telegraph/indicator; invisible damage is a bug, ambush is a choice |
-| Confusing elevation | `[sourced]` Height added vertically, no horizon; bridges/stairs/multi-level ambiguous without rules | §7 bands, riser+edge+transition cues, one elevation language |
+| North-or-up depth misjudgement | `[Sourced]` Iso depth up-screen looks like altitude; classic platforming/height confusion, items hidden behind trees/walls (Landstalker) | §6 kit: contact shadows, landing rings, side faces, sparing height gameplay |
+| Hidden enemies/player | `[Sourced]` Tall objects/roofs hide units; visual order ≠ interpreted order | §7 fade/stub/x-ray; no occluded attacks without telegraph/indicator; invisible damage is a bug, ambush is a choice |
+| Confusing elevation | `[Sourced]` Height added vertically, no horizon; bridges/stairs/multi-level ambiguous without rules | §7 bands, riser+edge+transition cues, one elevation language |
 | Diagonal corridors/doorways | `[derived]` Axis corridors run diagonal, width compresses, south doorways edge-on | §7 width in H, stub south walls, threshold/light/prompt, south-approach test |
-| Diagonal movement mapping | `[sourced]` Rotated input confused Q*bert players | Screen-relative stick always (§6) |
+| Diagonal movement mapping | `[Sourced]` Rotated input confused Q*bert players | Screen-relative stick always (§6) |
 | North movement feels slow | `[derived]` 0.50v screen speed at 30° | Pitch test, stride/trails/look-ahead; never world-speed cheat (§6) |
-| Tap precision | `[sourced]` Decorative geometry vs gameplay boundaries; overlapping picks | Joystick-first + context button; enlarged pick + ground marker if tap exists (§10) |
-| Foot/pivot drift, floating | `[sourced]` Tall art extends behind logical cell; feet/tile mismatch floats/slides | Feet = logical position; QC overlay all directions (§7) |
-| Shadow/telegraph confusion | `[sourced]` Decorative shadows resembling gameplay, low-contrast selection on busy floors, fades revealing behind closed walls | Reserved languages: soft ellipse shadow / saturated hard-edge telegraph / ring selection; nothing decorative borrows them |
-| Static mockup trap | `[sourced]` Pretty still, broken collisions/hidden characters/unreadable elevation in play | No area/asset final from a still; in-motion in-combat on-device proof (§12) |
+| Tap precision | `[Sourced]` Decorative geometry vs gameplay boundaries; overlapping picks | Joystick-first + context button; enlarged pick + ground marker if tap exists (§10) |
+| Foot/pivot drift, floating | `[Sourced]` Tall art extends behind logical cell; feet/tile mismatch floats/slides | Feet = logical position; QC overlay all directions (§7) |
+| Shadow/telegraph confusion | `[Sourced]` Decorative shadows resembling gameplay, low-contrast selection on busy floors, fades revealing behind closed walls | Reserved languages: soft ellipse shadow / saturated hard-edge telegraph / ring selection; nothing decorative borrows them |
+| Static mockup trap | `[Sourced]` Pretty still, broken collisions/hidden characters/unreadable elevation in play | No area/asset final from a still; in-motion in-combat on-device proof (§12) |
 | Grid town | Iso diamond invites repetitive grid layout; Neonyne already rejected flat/grid/random | Organic streets, clustered varied buildings, Bastion lesson (§4, `06`) |
 | Facade backs / stage flats | Locked camera privileges two façades | North-side hero architecture, honest facades, interiors policy (`43`) |
 | Invisible-wall frustration | Player sees over walls Elyra can't climb; open-looking space blocked | Crisp explainable edges; geometry promises match traversal (§7) |
-| VFX masking hazards | `[sourced]` Overlapping telegraphs + celebratory VFX hide danger | Contrast lanes, bounded activation flash, telegraph caps (§9) |
-| Zoom scouting / cramped camera | `[sourced]` Diablo IV narrow-view criticism; unbounded zoom breaks staging | Authored zoom states, narrow player range, balance narrowest aspect (§5) |
+| VFX masking hazards | `[Sourced]` Overlapping telegraphs + celebratory VFX hide danger | Contrast lanes, bounded activation flash, telegraph caps (§9) |
+| Zoom scouting / cramped camera | `[Sourced]` Diablo IV narrow-view criticism; unbounded zoom breaks staging | Authored zoom states, narrow player range, balance narrowest aspect (§5) |
 | Pitch-word corruption | 26.57° screen slope copied as camera pitch | §2 vocabulary lock; ban "−26.57° camera" |
 
 ---
 
-## 12. Briarford reference application `[proposal]`
+## 12. Briarford reference application `[Proposal]`
 
 ```text
                          [Shrine terrace — raised]
@@ -975,7 +982,7 @@ occlusion/enemy density before adding content.
 
 ## 13. QC gates and playtest metrics
 
-Method `[sourced]`: staged density prototype (flat grid + character → walls/
+Method `[Sourced]`: staged density prototype (flat grid + character → walls/
 corners/stairs/passages → overlapping silhouettes/heights → lighting/
 particles/UI/animation → max entities), fresh testers doing specific tasks
 without design explanations (find Elyra, select object, locate exit,
@@ -985,10 +992,10 @@ participants expose repeated confusion early; metrics say where, observation
 says why. Automated tests validate projection/snapping/bounds, never
 readability — pair with captures + tasks.
 
-### Metric table `[proposal]` thresholds, revise after first round
+### Metric table `[Proposal]` thresholds, revise after first round
 | Metric | Measure | Proposed pass |
 |---|---|---|
-| Find Elyra after chaos | Freeze/look-away → point; after dash/ult VFX | `[sourced]` find character within 2 s benchmark; median ≤0.5 s, p90 ≤2 s |
+| Find Elyra after chaos | Freeze/look-away → point; after dash/ult VFX | `[Sourced]` find character within 2 s benchmark; median ≤0.5 s, p90 ≤2 s |
 | Enemy identification | Each role among props/grounds, phone size in motion | ≥90% correct ≤1 s |
 | Telegraph read | "Where is safe?" incl. partly under thumb/buttons | ≥90% reach genuinely safe ground; zero unreadable-boundary deaths |
 | Elevation reading | "Can you walk there? How up?" cliffs/ramps/bridges/doors | ≥90% correct first attempt; no wall-humping >3 s |
@@ -998,7 +1005,7 @@ readability — pair with captures + tasks.
 | Touch occlusion cost | Errors/deaths bottom blind zones vs centre | No significant excess; excess = layout/camera fix |
 | Diagonal movement | Slalom diagonal corridor/doorways; collisions/reversals | No systematic confusion after 60 s |
 | Grayscale/value | Each biome/lighting state → grayscale, blur, phone size | Ground/walls/actors/telegraphs separable without colour |
-| Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
+| Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
 - **ISO-1 Camera contract:** pitch A/B (−30° vs −35.264°) same scene/size/

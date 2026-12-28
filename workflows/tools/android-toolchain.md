@@ -1,5 +1,8 @@
 # Playbook: Android toolchain — JDK 17 + SDK, Gradle AAB/APK for Eclipsia
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: Eclipsia, 3D isometric pixel-texture, **mobile-only Android**,
 > Blazium 0.9.149/GDScript, agents headless. Package id **`com.eclipsia.game`**
 > (confirmed; present in `export_presets.cfg`). No Play publish, no signing
@@ -9,8 +12,8 @@
 
 | Item | Value |
 |---|---|
-| JDK | **Temurin 17.0.21.1+2** at `~/workspace/android-toolchain/jdk/` (`bin/java -version` verified 2026-12-27). No system Java. Licence: GPL-2.0 + Classpath Exception (OpenJDK). |
-| Android SDK | `~/workspace/android-toolchain/sdk/` |
+| JDK | **Temurin 17.0.21.1+2** at `android-toolchain/jdk/ (machine-local, wiped)` (`bin/java -version` verified 2026-12-27). No system Java. Licence: GPL-2.0 + Classpath Exception (OpenJDK). |
+| Android SDK | `android-toolchain/sdk/ (machine-local, wiped)` |
 | Platforms | `platforms/android-34`, `android-35`, `android-36` |
 | Build-Tools | `build-tools/34.0.0`, `35.0.0`, `36.0.0`, `36.1.0` (aapt/aapt2, apksigner, zipalign, d8, dexdump) |
 | Cmdline-tools | `cmdline-tools/16.0` + `latest` (apkanalyzer, lint, sdkmanager, avdmanager, retrace) |
@@ -18,8 +21,8 @@
 | Licence | Android SDK terms (accept via sdkmanager; already accepted locally) |
 
 Blazium editor settings must point at exactly these: Java SDK Path =
-`~/workspace/android-toolchain/jdk`, Android SDK Path =
-`~/workspace/android-toolchain/sdk`. JDK 17 is the Blazium/Godot-required
+`android-toolchain/jdk (machine-local, wiped)`, Android SDK Path =
+`android-toolchain/sdk (machine-local, wiped)`. JDK 17 is the Blazium/Godot-required
 major — do not "upgrade" to 21+ or use a distro JDK.
 
 ```bash
@@ -79,22 +82,22 @@ ADB=$HOME/workspace/tools/bin/scrcpy/adb   # bundled adb for device work
 
 # --- Blazium headless export (binary path per APPS.md pin) ---
 BLAZIUM=$HOME/workspace/tools/blazium/blazium   # verify exists; do not guess
-$BLAZIUM --headless --path ~/workspace/Eclipsia-Godot --install-android-build-template
-$BLAZIUM --headless --path ~/workspace/Eclipsia-Godot \
-  --export-debug "Android" ~/workspace/.qc/builds/eclipsia-debug.apk
+$BLAZIUM --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) --install-android-build-template
+$BLAZIUM --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) \
+  --export-debug "Android" .qc (machine-local, wiped)/builds/eclipsia-debug.apk
 # Release AAB (approved tickets only; preset must be Gradle + AAB):
-# $BLAZIUM --headless --path ~/workspace/Eclipsia-Godot \
-#   --export-release "Android" ~/workspace/.qc/builds/eclipsia-release.aab
+# $BLAZIUM --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) \
+#   --export-release "Android" .qc (machine-local, wiped)/builds/eclipsia-release.aab
 
 # --- Gradle direct (inside generated android/build, when debugging export) ---
-cd ~/workspace/Eclipsia-Godot/android/build
+cd game (historical name Eclipsia-Godot; machine-local, not a current repo path)/android/build
 ./gradlew assembleDebug            # APK
 ./gradlew bundleRelease            # AAB (signing config must already exist)
 ./gradlew lint                     # Android Lint on the generated project
 ./gradlew :app:dependencies --configuration releaseRuntimeClasspath | head -50
 
 # --- artifact inspection (APK) ---
-APK=~/workspace/.qc/builds/eclipsia-debug.apk
+APK=.qc (machine-local, wiped)/builds/eclipsia-debug.apk
 sha256sum $APK; ls -lh $APK
 apkanalyzer manifest application-id $APK          # expect com.eclipsia.game
 apkanalyzer manifest version-name $APK; apkanalyzer manifest version-code $APK
@@ -192,13 +195,13 @@ tools) de-obfuscates stack traces with that mapping file.
 
 ## Verdict
 
-**KEEP — pinned and sufficient.** Temurin 17 + SDK 34/35/36 + build-tools
+~~**KEEP — pinned and sufficient.** Temurin 17 + SDK 34/35/36 + build-tools~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 to 36.1.0 cover Blazium export, Gradle AAB/APK, inspection and 16 KB
 checks headlessly. Release signing stays behind the Secure Vault gate.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md` (Blazium/Android sections); local `--version` checks 2026-12-27.
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (Blazium/Android sections); local `--version` checks 2026-12-27.
 - Blazium Android export: https://docs.blazium.app/tutorials/export/exporting_for_android.html
 - Android 16 KB pages: https://developer.android.google.cn/guide/practices/page-sizes?hl=en
 - apkanalyzer: https://developer.android.com/tools/apkanalyzer

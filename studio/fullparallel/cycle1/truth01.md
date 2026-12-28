@@ -1,5 +1,8 @@
 # TRUTH-01 — senses proof packet (Lane 1/6, Studio Production)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Maker proof only; independent QC owed. Chapter 1 NOT ready, Gate 1A 0/2.
 Playbooks: 39 §19 (B-pilot senses/frozen proof), 52 (worst-view),
 57 (headless ladder), 27 (QA). Read-only on game/studio; this file only.

@@ -1,5 +1,8 @@
 # Town capture + placement visual check — cycle2
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 **Capture PASS / Visual FAIL.** Real Blazium 0.9.149 renderer, Xvfb +
 Mesa llvmpipe (OpenGL Compatibility), 1280x720, UI hidden, camera
 rot (-35.264, 45, 0) verified in log. Stock `tools/capture_town.gd`

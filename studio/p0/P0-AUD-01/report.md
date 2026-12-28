@@ -1,5 +1,8 @@
 # P0-AUD-01 — Reuse audit of 2D-era systems (verified)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Lead: Coordinator/Audit (role 01). Playbooks: 09, 10, 40 (§0, §1, §4.8–4.9,
 §5–6 proof ladder), roadmap `03-ROADMAP-P0-P1.md` §2.2, ticket P0-AUD-01.
 Lock: 3D isometric, pixel textures, mobile-only Android, Blazium

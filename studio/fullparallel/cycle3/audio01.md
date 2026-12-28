@@ -1,5 +1,8 @@
 # AUDIO-01 — audio wiring proof (cycle3)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Listening verdict: **NOT RUN** (Neonyne gate; no listening/mix claim).
 Playbooks: 14 §5/§10, 109 (via find_playbook.py). Touch: `scripts/audio/*`,
 new test, this report + boot log. No new music/SFX generated.

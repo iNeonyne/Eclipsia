@@ -1,6 +1,6 @@
 # Eclipsia Studio — Autonomous Studio
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 Built 2026-12-27 at Neonyne's direction: *"use what you learn to make a full
 game studio that doesn't need me"* / *"Build the studio"*.
@@ -11,17 +11,17 @@ and traditional detailed 2D pixel-art characters. **Mobile-only Android**,
 Blazium/GDScript + Blender. Elyra's crystal shards assemble into Dual Blades /
 Sword / Scythe. Chapter 1: Briarford.
 
-**Knowledge base:** Eclipsia Studio Playbooks — `~/workspace/workflows/`
-(120 topic playbooks, 01–120) + `~/workspace/workflows/roles/` (18 role playbooks,
-01–18) + `~/workspace/workflows/tools/` (31 tool files),
+**Knowledge base:** Eclipsia Studio Playbooks — `workflows/`
+(120 topic playbooks, 01–120) + `workflows/roles/` (18 role playbooks,
+01–18) + `workflows/tools/` (32 tool files),
 including the Playbook Scout, role 17, who researches missing/useful
 playbooks and guards the library).
 Every ticket brief names its playbook + role; checklists become ticket items.
-**Find the right playbook before a task:** `~/workspace/workflows/ROUTER.md`
+**Find the right playbook before a task:** `workflows/ROUTER.md`
 (task → read-first/also/role) or
-`python3 ~/workspace/workflows/find_playbook.py "<task>"` (120 task routes;
+`python3 workflows/find_playbook.py "<task>"` (120 task routes;
 `--list` shows all, `--grep "<term>"` searches inside). Conflict or overlap?
-Read `~/workspace/workflows/BOUNDARIES.md` first — one owner per subject,
+Read `workflows/BOUNDARIES.md` first — one owner per subject,
 no duplicate numbers. Newest additions: 41 asset pipeline, 42 interaction,
 43 interiors/occlusion, 44 how-to-research, 45 vegetation, 46 map/navigation,
 47 ambient NPC, 48 balance, 49 skills/skill trees, 50 isometric design,
@@ -53,7 +53,7 @@ allocation, 119 deterministic fixed-tick/replay, 120 AI 2D sprite cleanup/consis
 03 props/reuse, 05 rig/animation, 06 game maps/map-making, 13 writing/quests,
 20 save/streaming and 21 world design expanded; 02 human-model deep dive
 (image-to-3D/prompt/Blender) and 39 §18 autonomous workflow + 09 §13B
-added 2026-12-28. Counts verified 2026-12-28 (cycle2 docs sync: 120 topics 01–120 no gaps, 18 roles, 31 tool files, 120 finder routes). Tools reconciled BOUNDARIES rule 7: LibreSprite/Laigter REVIVED + Pixelorama/COA/Importality/rectpack/free-tex-packer/colorgram installed (owner 22, no new tool files); Tiled/pixfix/spritefusion-normals/SpriteTerrain/spright/pngquant still DELETED; Unfaker/Pixel-Snapper clones BLOCKED; Rust toolchain present on disk unrecorded — not a route, coordinator decision owed.
+added 2026-12-28. Counts verified 2026-12-28 (cycle2 docs sync: 120 topics 01–120 no gaps, 18 roles, 32 tool files (incl. unfaker.md added 2026-12-28), 120 finder routes). Tool status (lock 2026-12-28): local tools Blazium + Blender + Git LFS only; Pixel Snapper banned, Unfaker allowed; earlier installed/revived/deleted tool lists are historical, not approved routes.
 
 > **Standing rule (Neonyne, 2026-12-27): always update the studio as we
 > add Playbooks.** A new, expanded, merged or retired Playbook (topic, role

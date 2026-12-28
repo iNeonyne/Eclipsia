@@ -1,13 +1,16 @@
 # gltfpack — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Companion contract: `~/workspace/workflows/41-asset-pipeline-import-validation.md`
+> Companion contract: `workflows/41-asset-pipeline-import-validation.md`
 > §7.2 (allowed/banned optimiser flags) — that file wins on conflict.
-> Local record: `~/workspace/tools/APPS.md`.
+> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 ## Version / path / licence
-- **gltfpack 1.3** (meshoptimizer, zeux), `~/workspace/tools/bin/gltfpack`
+- **gltfpack 1.3** (meshoptimizer, zeux), `tools/bin/gltfpack (machine-local, wiped)`
   (4.0 MB native binary, reinstalled 2026-12-27 for the 3D iso pivot;
   ubuntu zip SHA-256 matched GitHub release digest per APPS.md).
   **MIT.** Verified locally: `tools/bin/gltfpack -h` prints `gltfpack 1.3`.
@@ -74,7 +77,7 @@ Also NOT for:
 
 ## Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 GT=tools/gltf/node_modules/.bin/gltf-transform
 $GT inspect  asset.glb
 $GT validate asset.glb
@@ -135,7 +138,7 @@ reorders/prunes — verify clip names, loop flags, length after import.
 | Device FPS/thermal claim | measured on POCO X6 Pro | regression | **default: NOT RUN** |
 
 ## Verdict
-**KEEP — restricted.** Keep the binary for `-noq -kn -km` static
+~~**KEEP — restricted.** Keep the binary for `-noq -kn -km` static~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 merge/prune and LOD-copy simplification with the audit chain above.
 Demote/ban every compression/quantization/texture-encode mode for
 engine-bound GLBs until a recorded Blazium 0.9.149 smoke test (one
@@ -145,6 +148,6 @@ playbook 41 §7.2 first, this file second.
 ## Sources
 - https://meshoptimizer.org/gltf/
 - https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md
-- Local: `~/workspace/tools/APPS.md` (1.3 pin, path, caution),
-  `~/workspace/workflows/41-asset-pipeline-import-validation.md` §7.2/§8/§13,
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (1.3 pin, path, caution),
+  `workflows/41-asset-pipeline-import-validation.md` §7.2/§8/§13,
   `tools/bin/gltfpack -h` (flag wording verified 2026-12-27).

@@ -1,5 +1,12 @@
 # 44 — How to Research Game Dev (in depth)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. The one-paragraph version; 1. Frame the question before searching; 2. Source hierarchy — by question, not prestige; 3. Certainty grading; 4. Triangulation; 5. Game-dev research methods; 6. Numbers and benchmark validity; 7. Replication and prototyping as research; 8. Licence and legal research; 9. Leaks and rumours. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 Eclipsia Studio Playbook. Researched 2026-12-27 in three parallel tracks
 (methodology/evidence quality · game-dev sources & methods · agent/LLM
 research workflow), synthesised by one writer. Neonyne's brief, verbatim
@@ -728,7 +735,7 @@ included works until none are new; record the process.
    cannot reproduce the search, it was browsing, not research.**
 
 Search existing playbooks first — the cheapest research is verified
-research already stored. Check `~/workspace/workflows/` and the index
+research already stored. Check `workflows/` and the index
 before spawning any track; the Playbook Scout owns the gap backlog so
 topics are not re-researched under new names.
 

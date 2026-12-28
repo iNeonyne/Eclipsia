@@ -2,7 +2,7 @@
 
 Status: **planning inventory only. No modelling done, nothing final.**
 Date: 2026-12-27. All existing and future items below are **candidates**
-until independent QC; look/identity choices remain Neonyne's.
+candidate only; **no independent art-QC gate** — maker checks + Neonyne look/identity verdict (code that loads/places them gets independent code QC).
 Scope: buildings, props, vegetation, ground/terrain materials, arenas,
 landmarks, backdrops, dungeon/architecture kits for Ch.1–12.
 **Excluded entirely:** characters, enemies, bosses (incl. Gate-Widow,
@@ -323,7 +323,7 @@ pairs the story shows changing, ground transition sets.
 
 1. **Anchor verdicts first:** tree A/B/C pick, house-as-Cottage-A look,
    pixel-texture density on a decimated house + one tree, in-engine at
-   iso on device. No kit production before this passes independent QC
+   iso on device. No kit production before maker checks + Neonyne look verdict
    — every later region inherits these two anchors.
 2. **Kits in West skin:** K-CORE, K-SANCT, K-VEG, K-GROUND → P0 slice
    street → K-RUIN/K-CORR/K-BACK → Ch.1 rest. Gate 1A/Ch.1 denominator
@@ -350,4 +350,4 @@ house anchor verdicts; interior scope; Banner Road sanctuary
 demote-vs-grandfather (affects Ch.2 sanctuary dressing count);
 Aldenmere inner city playable vs permanent backdrop; dungeon first
 profile timing; terrain/streaming mesh budget (sets ground geometry
-caps). Final/production status of any model remains independent QC.
+caps). Final/production status: maker checks + Neonyne look verdict; no art-QC gate.

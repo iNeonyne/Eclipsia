@@ -1,5 +1,10 @@
 # 38 — Security & Privacy Playbook (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > Status: Proposal playbook. Not legal advice.
 > Scope: secrets/keystore handling, save tampering/cheating stance
 > (single-player), minimal permissions, analytics/privacy/Data safety
@@ -33,7 +38,7 @@
 ### How to read sourced vs proposal
 
 - **[Sourced]** = backed by cited source in §15; re-verify, policy changes.
-- **[Eclipsia proposal]** = recommended stance/application here;
+- **[Proposal]** = recommended stance/application here;
   not canon, not legal advice, not Neonyne-approved until stated.
 - **[Gate]** = explicit Neonyne go required.
 
@@ -65,7 +70,7 @@
 - Not in scope initially: nation-state, anti-cheat arms race,
   DRM, server security (no server assumed; adding one reopens review).
 
-[Eclipsia proposal] Single-player, offline-first design is the
+[Proposal] Single-player, offline-first design is the
 strongest security/privacy feature: no account, no server, no
 analytics, minimal permissions = small attack surface. Every network
 feature must earn its risk.
@@ -115,7 +120,7 @@ updated. Key validity should be ≥25 years; Play requires validity
 ending after 22 Oct 2033. Back up keystore file, alias, both passwords;
 keep out of Git; signing config in separate ignored file.
 
-[Eclipsia proposal] Verify Eclipsia's actual Play status (app created?
+[Proposal] Verify Eclipsia's actual Play status (app created?
 Play App Signing enrolled? Who holds what?) as open decision §14.
 Do not generate production keystore casually in chat/agent session;
 key creation is a gated, witnessed, backed-up ceremony (§2.4).
@@ -176,7 +181,7 @@ key creation is a gated, witnessed, backed-up ceremony (§2.4).
 
 ### 3.1 Stance (proposal)
 
-[Eclipsia proposal] Eclipsia is single-player story RPG. Player
+[Proposal] Eclipsia is single-player story RPG. Player
 modifying own save harms no other player, economy, or leaderboard
 (none assumed). Therefore:
 
@@ -200,7 +205,7 @@ modifying own save harms no other player, economy, or leaderboard
   slot. Never overwrite only save in place.
 - Versioned save schema + migration tests old→new; refuse/downgrade
   gracefully, never silently wipe.
-- Checksum/HMAC for corruption detection. [Eclipsia proposal]
+- Checksum/HMAC for corruption detection. [Proposal]
   Plain checksum suffices for corruption; HMAC with embedded key is
   tamper-evidence only (key extractable from APK) — do not claim
   cryptographic security against device owner.
@@ -288,7 +293,7 @@ addons/plugins can add permissions.
 
 ### 5.1 Default: no analytics
 
-[Eclipsia proposal] Chapter 1 / closed test default is **no analytics
+[Proposal] Chapter 1 / closed test default is **no analytics
 SDK, no ads SDK, no crash SDK, no account, no cloud save**.
 Feedback comes from consented forms/testers (§36). This keeps Data
 safety simple ("no data collected/shared" if true) and avoids SDK
@@ -609,7 +614,7 @@ path, who has access (agents/humans), last access review.
 | Incident readiness | Contacts, revoke steps, templates ready | No owner/process | Tabletop not run | Legal/platform advice needed |
 | Release security | §10 checklist + independent QC | Any S0/S1 open | No release candidate | Awaiting Neonyne go |
 
-Tabletop exercise [Eclipsia proposal]: once per milestone, simulate
+Tabletop exercise [Proposal]: once per milestone, simulate
 leaked key / lost keystore / doxxing in Discord. Record NOT RUN
 honestly until done; do not claim readiness from this document alone.
 
@@ -693,6 +698,6 @@ Sourced claims; re-verify before acting (policy/tooling changes).
 Keystore/Play App Signing details in §2.2 summarise Android/Play
 documentation as reported in secondary sources found in research;
 verify on official Android/Play Console help before key ceremony.
-Everything labelled [Eclipsia proposal] is our proportionate stance
+Everything labelled [Proposal] is our proportionate stance
 for a single-player, offline-first, mobile-only game — not a platform
 rule, legal advice, or Neonyne decision.

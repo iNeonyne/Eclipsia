@@ -2,11 +2,11 @@
 """Find the Eclipsia Studio Playbook(s) for a task — run BEFORE starting work.
 
 Usage:
-  python3 ~/workspace/workflows/find_playbook.py "make a house model"
-  python3 ~/workspace/workflows/find_playbook.py boss fight telegraphs
-  python3 ~/workspace/workflows/find_playbook.py --grep "texel density"   # search inside playbooks
-  python3 ~/workspace/workflows/find_playbook.py --list                    # all routes
-  python3 ~/workspace/workflows/find_playbook.py --write-router            # regenerate ROUTER.md
+  python3 workflows/find_playbook.py "make a house model"
+  python3 workflows/find_playbook.py boss fight telegraphs
+  python3 workflows/find_playbook.py --grep "texel density"   # search inside playbooks
+  python3 workflows/find_playbook.py --list                    # all routes
+  python3 workflows/find_playbook.py --write-router            # regenerate ROUTER.md
 
 Output: primary playbook(s) to read first, supporting ones, owning role(s).
 Canon/master directive win on conflict. Excluded topics (localization,
@@ -15,7 +15,8 @@ accessibility, marketing, monetization) are never routed to dedicated research.
 import re, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent  # workflows/
+REPO_ROOT = ROOT.parent  # repo root; printed paths are repo-relative
 
 # (task label, keywords, primary, also, roles)
 ROUTES = [
@@ -25,17 +26,17 @@ ROUTES = [
   ["41-asset-pipeline-import-validation.md", "04-pixel-textures-3d.md", "30-art-direction-bible.md", "43-interiors-roof-occlusion-transitions.md"],
   ["roles/06-prop-environment-art.md", "roles/07-texture-material.md"]),
  ("Make / fix Elyra or a character model",
-  "elyra character hero cast npc townsfolk villager design identity card want verb motif voice modular kit clone diversity registry naming model body face hair cloak outfit silhouette proportions human anatomy proportions head units base mesh body variants morph shape keys outfit layering clipping skin hands feet image-to-3d image to 3d prompt making turnaround character sheet concept prompt blender workflow reference study benchmark rough model value masses velvet cloth dress flare hem panels cloak panels hair locks hairstyle fringe bangs side locks bob ponytail braid beard scalp cap solid locks hair cards flyaway ahoge parting hair colour highlight band vroid hair spring hair normal editing semi-realistic anime heroine vroid vrm avatar sample base female male hair sample mtoon springbone godot-vrm licence cc0 template cast archetype volumetric clothing clothes clothing volume flat clothing folds fold geometry ease thickness rim hem cuff collar drape garment sculpt cloth brush layer separation 2d-character-design hd2d-cast bigger-characters eight-direction-sheet turnaround anti-clone cast-matrix proportion-bands mirror-asymmetry design-for-rig damage-state robotic-damage injured-elyra hp-stage portrait-damage",
+  "elyra character sprite sprites hd-2d hd2d hero cast npc townsfolk villager design identity card want verb motif voice modular kit clone diversity registry naming model body face hair cloak outfit silhouette proportions human anatomy proportions head units base mesh body variants morph shape keys outfit layering clipping skin hands feet image-to-3d image to 3d prompt making turnaround character sheet concept prompt blender workflow reference study benchmark rough model value masses velvet cloth dress flare hem panels cloak panels hair locks hairstyle fringe bangs side locks bob ponytail braid beard scalp cap solid locks hair cards flyaway ahoge parting hair colour highlight band vroid hair spring hair normal editing semi-realistic anime heroine vroid vrm avatar sample base female male hair sample mtoon springbone godot-vrm licence cc0 template cast archetype volumetric clothing clothes clothing volume flat clothing folds fold geometry ease thickness rim hem cuff collar drape garment sculpt cloth brush layer separation 2d-character-design hd2d-cast bigger-characters eight-direction-sheet turnaround anti-clone cast-matrix proportion-bands mirror-asymmetry design-for-rig damage-state robotic-damage injured-elyra hp-stage portrait-damage",
   ["02-blender-character.md", "31-character-design.md"],
   ["12-blender-3d-modeling-deep.md", "05-rig-animation.md", "30-art-direction-bible.md", "41-asset-pipeline-import-validation.md"],
   ["roles/05-character-art.md", "roles/08-rig-animation.md"]),
  ("Rig / animate a character, walk run dash attack animation, 2D rig cutout mesh deform HD2D frame-by-frame combat animation",
-  "rig rigify animate animation walk run dash idle attack hurt weights bones skeleton cloak locomotion blend additive ik look-at procedural mocap keyframe principles silhouette damage-state injured limp transition oneshot control-rig ik-fk pole space-switching twist corrective blendshape morph deformation creature quadruped prop-rig pivot rigify-versioning migration springbone jiggle secondary-motion squash stretch twoboneik fabrik ccdik playable-character player-character control-return cancel-window input-buffer foot-skate dialogue-swap density-swap deformation-extremes skeleton2d bone2d polygon2d 2d-rig cutout mesh-deform hd2d sprite-rig layered-parts hidden-caps subviewport-sprite3d directions-16 frame-by-frame cel-animation smear-frame contact-pose part-swap redrawn-poses 2d-animation hd2d-animation spriteframes animatedsprite3d uneven-holds on-twos attack-poses ultimate-pose",
+  "rig rigify animate character sprite hd-2d animation walk run dash idle attack hurt weights bones skeleton cloak locomotion blend additive ik look-at procedural mocap keyframe principles silhouette damage-state injured limp transition oneshot control-rig ik-fk pole space-switching twist corrective blendshape morph deformation creature quadruped prop-rig pivot rigify-versioning migration springbone jiggle secondary-motion squash stretch twoboneik fabrik ccdik playable-character player-character control-return cancel-window input-buffer foot-skate dialogue-swap density-swap deformation-extremes skeleton2d bone2d polygon2d 2d-rig cutout mesh-deform hd2d sprite-rig layered-parts hidden-caps subviewport-sprite3d directions-16 frame-by-frame cel-animation smear-frame contact-pose part-swap redrawn-poses 2d-animation hd2d-animation spriteframes animatedsprite3d uneven-holds on-twos attack-poses ultimate-pose",
   ["05-rig-animation.md", "25-animation-combat-feel.md"],
   ["02-blender-character.md", "07-combat-design.md", "41-asset-pipeline-import-validation.md"],
   ["roles/08-rig-animation.md"]),
  ("Texture / material / pixel look on 3D, colours, palette, pixel design bigger HD2D characters",
-  "texture material pixel palette colour color ramp oklch swatch governance skin hair clothing dye day night fog ui tokens delta uv texel paint closest nearest emissive normal map atlas pixelart 3d style valheim eastward hd2d octopath alabaster texel snapping camera snap subviewport shimmer mipmap bias posterize toon outline alpha scissor pixel design bigger characters pixeldesign sprite design character sprite canvas size cluster selout palette ramp eight direction hd2d character sprite lighting normal map specular mask emissive mask rim ao clamped lighting maps",
+  "texture material pixel palette colour color ramp oklch swatch governance skin hair clothing dye day night fog ui tokens delta uv texel paint closest nearest emissive normal map atlas pixelart 3d style valheim eastward hd2d octopath alabaster texel snapping camera snap subviewport shimmer mipmap bias posterize toon outline alpha scissor pixel design bigger characters pixeldesign sprite design character sprite hd-2d canvas size cluster selout palette ramp eight direction hd2d character sprite lighting normal map specular mask emissive mask rim ao clamped lighting maps",
   ["04-pixel-textures-3d.md", "30-art-direction-bible.md"],
   ["54-hand-painted-pixel-texture-production.md", "12-blender-3d-modeling-deep.md", "24-shader-lighting-3d-iso.md", "41-asset-pipeline-import-validation.md"],
   ["roles/07-texture-material.md"]),
@@ -89,8 +90,8 @@ ROUTES = [
   ["60-character-controller-physics-collision.md"],
   ["01-godot-3d-isometric.md", "07-combat-design.md", "25-animation-combat-feel.md", "53-terrain-ground-roads-water.md", "40-coding-gdscript-architecture-testing-optimization.md"],
   ["roles/04-gameplay-combat.md"]),
- ("Enemy roster / creature types / encounter composition / corruption stages",
-  "roster enemy types creature composition swarm shield caster rusher bruiser elite variant corruption stages which enemies chapter",
+ ("Enemy roster / creature types / encounter composition",
+  "roster enemy types creature composition swarm shield caster rusher bruiser elite variant which enemies chapter",
   ["61-enemy-creature-roster-design.md"],
   ["17-enemy-ai.md", "07-combat-design.md", "18-boss-design.md", "31-character-design.md", "48-game-balance.md"],
   ["roles/04-gameplay-combat.md", "roles/05-character-art.md"]),
@@ -114,8 +115,8 @@ ROUTES = [
   ["49-skills-and-skill-trees.md"],
   ["07-combat-design.md", "19-economy-progression.md", "48-game-balance.md", "25-animation-combat-feel.md"],
   ["roles/04-gameplay-combat.md", "roles/18-balance-designer.md"]),
- ("Interaction: talk, doors, pickup, sanctuary, prompts",
-  "interact interaction talk door pickup sanctuary prompt button touch target npc quest object",
+ ("Interaction: talk, doors, pickup, prompts",
+  "interact interaction talk door pickup prompt button touch target npc quest object",
   ["42-interaction-system-interactables.md"],
   ["16-ui-ux.md", "29-mobile-only-android.md", "13-game-writing-story-dialogue-lore-quests.md"],
   ["roles/04-gameplay-combat.md", "roles/09-ui-ux.md"]),
@@ -159,8 +160,8 @@ ROUTES = [
   ["14-audio-music.md"],
   ["15-vfx.md", "29-mobile-only-android.md"],
   ["roles/10-audio.md"]),
- ("VFX / particles / shaders effects / corruption / weather effects",
-  "vfx particles effects corruption sanctuary glow bloom emissive halo trails weather rain fog shader effect",
+ ("VFX / particles / shaders effects",
+  "vfx particles effects glow bloom emissive halo trails shader effect",
   ["15-vfx.md", "24-shader-lighting-3d-iso.md"],
   ["25-animation-combat-feel.md", "08-mobile-performance-godot.md"],
   ["roles/04-gameplay-combat.md", "roles/07-texture-material.md"]),
@@ -205,7 +206,7 @@ ROUTES = [
   ["52-rendering-godot-mobile.md", "40-coding-gdscript-architecture-testing-optimization.md", "41-asset-pipeline-import-validation.md", "45-vegetation-nature-foliage-performance.md"],
   ["roles/12-performance-release.md"]),
  ("Save / load / streaming / sanctuary respawn",
-  "save load streaming respawn sanctuary checkpoint slots migration persistence",
+  "save load streaming respawn sanctuary checkpoint slots migration persistence corruption corrupt recovery",
   ["20-save-streaming.md"],
   ["42-interaction-system-interactables.md", "21-world-design-open-world.md", "38-security-privacy.md"],
   ["roles/04-gameplay-combat.md", "roles/12-performance-release.md"]),
@@ -387,7 +388,7 @@ ROUTES = [
   ["17-enemy-ai.md","07-combat-design.md","87-dynamic-world-events.md","95-sanctuary-system-services.md"],
   ["roles/04-gameplay-combat.md"]),
  ("Fault recovery / crash / corrupt save / safe fallback / stuck",
-  "fault recovery crash corrupt save fallback stuck watchdog error safe state",
+  "fault recovery crash corrupt corrupted corruption save fix fallback stuck watchdog error safe state",
   ["104-fault-recovery-safe-fallback.md"],
   ["20-save-streaming.md","27-qa-playtest.md","83-front-end-game-flow-screens.md","84-dev-tools-debug-gyms.md"],
   ["roles/13-docs-continuity.md"]),
@@ -466,9 +467,9 @@ ROUTES = [
   ["119-deterministic-fixed-tick-replay.md"],
   ["27-qa-playtest.md", "57-ci-headless-build-test-automation.md", "40-coding-gdscript-architecture-testing-optimization.md"],
   ["roles/11-test-qc.md", "roles/12-performance-release.md"]),
- ("AI 2D sprite cleanup / consistency / Unfaker / Pixel Snapper",
-  "ai sprite cleanup clean generated sprite consistency unfaker unfake pixel-snapper pixelsnapper palette-lock alpha-cleanup identity-drift direction-consistency batch naming rejection fake-pixel grid-snap despill matte",
-  ["120-ai-2d-sprite-cleanup-consistency.md"],
+ ("Make HD-2D character sprite / AI 2D sprite cleanup / consistency / Unfaker (Track B only)",
+  "make hd-2d hd2d character sprite sprites 256x384 eight-direction 8-dir ai cleanup clean generated consistency unfaker unfake palette-lock alpha-cleanup identity-drift direction-consistency batch naming rejection fake-pixel grid-snap despill matte",
+  ["120-ai-2d-sprite-cleanup-consistency.md", "tools/unfaker.md"],
   ["04-pixel-textures-3d.md","31-character-design.md","41-asset-pipeline-import-validation.md","30-art-direction-bible.md"],
   ["roles/05-character-art.md","roles/07-texture-material.md"]),
  ("Token cost / lean briefs / context budget / cheaper agents",
@@ -487,7 +488,7 @@ ROUTES = [
   [],
   ["roles/17-playbook-scout.md"]),
  ("Tools: what to install / free tools / addons",
-  "tools install addon plugin software free blender krita material maker pipeline tool",
+  "tools install addon plugin software free blender krita material maker pipeline tool sculta tiled pixfix spright spritefusion spriteterrain laigter libresprite unfaker",
   ["22-tools-needed-3d-iso.md"],
   ["41-asset-pipeline-import-validation.md", "38-security-privacy.md"],
   ["roles/12-performance-release.md", "roles/17-playbook-scout.md"]),
@@ -531,10 +532,10 @@ ROUTES = [
   ["tools/blazium.md", "tools/scrcpy-adb.md"],
   ["tools/android-toolchain.md", "tools/gitleaks.md", "tools/uv.md", "tools/inklecate.md", "35-release-google-play.md"],
   ["roles/12-performance-release.md"]),
- ("Tool: texture/icon/optimize CLI (Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools)",
-  "krita inkscape gltfpack gltf-transform oxipng astcenc pil pillow fonttools svgo shellcheck gdtoolkit gdlint ruff lefthook",
-  ["tools/gltfpack.md", "tools/gltf-transform.md"],
-  ["tools/krita.md", "tools/inkscape.md", "tools/oxipng-pngquant.md", "tools/astcenc.md", "tools/pil-fonttools.md", "41-asset-pipeline-import-validation.md"],
+ ("Tool: HD-2D sprite tools + texture/icon/optimize CLI (LibreSprite Laigter Unfaker Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools)",
+  "libresprite laigter unfaker krita inkscape gltfpack gltf-transform oxipng pngquant astcenc pil pillow fonttools svgo shellcheck gdtoolkit gdlint ruff lefthook pixfix tiled spright spritefusion spriteterrain sprite-terrain pixellight pixelorama",
+  ["tools/libresprite.md", "tools/laigter.md", "tools/unfaker.md"],
+  ["tools/gltfpack.md", "tools/gltf-transform.md", "tools/krita.md", "tools/inkscape.md", "tools/oxipng-pngquant.md", "tools/astcenc.md", "tools/pil-fonttools.md", "41-asset-pipeline-import-validation.md"],
   ["roles/12-performance-release.md", "roles/07-texture-material.md"]),
  ("Terrain / ground / roads / paths / cliffs / water / river / water physics",
   "terrain ground road roads path paths cliff cliffs elevation height slope aspect landform erosion drainage valley ridge saddle terrace talus biome ecotone water river ford bridge splat vertex colour color diorama chunk navmesh buoyancy floating current wading splash waterfall depth swim swimming physics",
@@ -623,58 +624,183 @@ ROUTES = [
   ["roles/13-docs-continuity.md", "roles/11-test-qc.md"]),
 ]
 
+# --- negative routing fences (2026-12-28 lock) ---------------------------
+EXCLUDED = {
+    "localization", "localisation", "l10n", "i18n", "accessibility",
+    "a11y", "marketing", "monetization", "monetisation",
+}
+# Tools whose playbooks are historical records: NOT INSTALLED locally.
+# Installed locally (machine-local): Blazium, Blender, Git LFS only.
+NOT_INSTALLED = {
+    "sculta": "tools/sculta.md", "material maker": "tools/material-maker.md",
+    "material-maker": "tools/material-maker.md", "krita": "tools/krita.md",
+    "libresprite": "tools/libresprite.md", "inkscape": "tools/inkscape.md",
+    "tiled": "tools/tiled.md", "pixfix": "tools/pixfix.md",
+    "spritefusion": "tools/spritefusion-normals.md",
+    "laigter": "tools/laigter.md", "pixellight": "tools/pixellight-2d.md",
+    "spriteterrain": "tools/spriteterrain.md",
+    "sprite terrain": "tools/spriteterrain.md",
+    "gltfpack": "tools/gltfpack.md", "gltf-transform": "tools/gltf-transform.md",
+    "spright": "tools/spright.md", "oxipng": "tools/oxipng-pngquant.md",
+    "pngquant": "tools/oxipng-pngquant.md", "astcenc": "tools/astcenc.md",
+    "pillow": "tools/pil-fonttools.md", "fonttools": "tools/pil-fonttools.md",
+    "lmms": "tools/lmms.md", "audacity": "tools/audacity.md",
+    "sox": "tools/sox.md", "jsfxr": "tools/jsfxr.md",
+    "ffmpeg": "tools/ffmpeg.md", "scrcpy": "tools/scrcpy-adb.md",
+    "inklecate": "tools/inklecate.md", "gitleaks": "tools/gitleaks.md",
+    "uvx": "tools/uv.md", "android toolchain": "tools/android-toolchain.md",
+    "unfaker": "tools/unfaker.md", "unfake": "tools/unfaker.md",
+    "pixelorama": "tools/libresprite.md",
+}
+BANNED = ("pixel snapper", "pixel-snapper", "pixelsnapper",
+          "spritefusion-pixel-snapper")
+
+def _singular(w):
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"          # enemies -> enemy
+    if w.endswith("sses"):
+        return w[:-2]                # bosses -> boss
+    if re.search(r"(ches|shes|xes|zes)$", w):
+        return w[:-2]
+    if len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        return w[:-1]                # sprites -> sprite
+    return w
+
+def _norm(text):
+    """Lowercase, punctuation to spaces, singularise each token."""
+    return " ".join(_singular(t) for t in re.findall(r"[a-z0-9]+", text.lower()))
+
+def _fence(query):
+    """Return (kind, message) if the query hits a negative-routing fence."""
+    q = " " + query.lower().replace("-", " ") + " "
+    qn = " " + _norm(query) + " "
+    if any(b.replace("-", " ") in q for b in BANNED):
+        return ("banned",
+                "⛔ FENCE — Pixel Snapper is BANNED by the user (2026-12-28). "
+                "Do not install, build or run it, and do not route work to it.\n"
+                "  Allowed alternative (Track B fake-pixel cleanup only): "
+                "Unfaker — workflows/tools/unfaker.md + "
+                "workflows/120-ai-2d-sprite-cleanup-consistency.md")
+    hit = sorted(t for t in EXCLUDED if f" {_singular(t)} " in qn)
+    if hit:
+        return ("excluded",
+                f"⛔ FENCE — excluded topic(s): {', '.join(hit)}. Localization, "
+                "accessibility, marketing and monetization are excluded by "
+                "the user: no dedicated research, no playbook, and NOT routed "
+                "to Playbook Scout. Drop the topic or get explicit user go.")
+    return None
+
+def _not_installed_notes(query):
+    q = " " + query.lower().replace("-", " ") + " "
+    notes = []
+    for name, path in sorted(NOT_INSTALLED.items()):
+        if f" {name.replace('-', ' ')} " in q or f" {name} " in q:
+            extra = (" Unfaker is ALLOWED (Track B only) but not installed/"
+                     "verified locally." if name in ("unfaker", "unfake") else "")
+            notes.append(
+                f"⚠️ NOT INSTALLED (2026-12-28): {name} is not on this "
+                f"machine (installed locally: Blazium, Blender, Git LFS "
+                f"only). workflows/{path} is a historical reference — do "
+                f"not run its commands or assume its paths exist; reinstall "
+                f"only via an approved ticket.{extra}")
+    return notes
+
+# Intent boosts: (regex on normalised query, {route-label prefix: boost}).
+# Keeps known golden/misrouted queries on their owning playbooks.
+INTENT_BOOSTS = [
+    (r"\bsave\b.*\bcorrupt|\bcorrupt\w*\b.*\bsave\b",
+     {"Save / load": 40, "Fault recovery": 36}),
+    (r"\b(hd 2d|hd2d)\b.*\bcharacter\b.*\bsprite\b|\bcharacter sprite\b",
+     {"Make HD-2D character sprite": 44, "Make / fix Elyra": 38,
+      "Rig / animate": 34, "Texture / material": 30}),
+    (r"^weather\b|\bweather\b(?!.*\b(vfx|effect|particle))",
+     {"Weather / rain": 24}),
+    (r"^corruption$|\bcorruption system\b|\bcleanse\b.*\bcorruption\b",
+     {"Corruption system": 24}),
+    (r"^sanctuary$|\bsanctuary (system|service|shrine)\b",
+     {"Sanctuary / shrine": 24}),
+]
+
 def score(route, query):
-    q = " " + re.sub(r"[^a-z0-9 ]", " ", query.lower()) + " "
+    q = " " + _norm(query) + " "
     s = 0
     seen = set()
     for kw in route[1].split():
-        # Normalise keywords like the query: hyphenated/underscored
-        # keywords (e.g. eight-direction-sheet) must match as phrases,
-        # otherwise they can never score (query hyphens become spaces).
-        # Dedupe after normalising: repeated keywords in a route string
-        # (e.g. "hair" x7, "icon" x6) must score once, not inflate rank.
-        kw = re.sub(r"[^a-z0-9 ]", " ", kw.lower()).strip()
-        kw = re.sub(r" +", " ", kw)
-        if kw and kw not in seen and (f" {kw} " in q or f" {kw}s " in q):
+        # Normalise keywords like the query (hyphens, plurals) and dedupe:
+        # repeated keywords must score once, not inflate rank.
+        kw = _norm(kw)
+        if kw and kw not in seen and f" {kw} " in q:
             seen.add(kw)
             s += 3
-    label_words = set(re.findall(r"[a-z]+", route[0].lower()))
+    label_words = set(_norm(route[0]).split())
     s += len(label_words & set(q.split())) * 2
+    for pattern, boosts in INTENT_BOOSTS:
+        if re.search(pattern, q.strip()):
+            for prefix, boost in boosts.items():
+                if route[0].startswith(prefix):
+                    s += boost
     return s
+
+def ranked_routes(query):
+    """[(score, route)] best first; ties keep ROUTES order (deterministic)."""
+    scored = [(score(r, query), i, r) for i, r in enumerate(ROUTES)]
+    scored = [x for x in scored if x[0] > 0]
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    return [(s, r) for s, _, r in scored]
 
 def show(route):
     label, _, primary, also, roles = route
     print(f"\n▶ {label}")
     print("  READ FIRST:")
-    for f in primary: print(f"    ~/workspace/workflows/{f}")
+    for f in primary: print(f"    workflows/{f}")
     if also:
         print("  ALSO:")
-        for f in also: print(f"    ~/workspace/workflows/{f}")
+        for f in also: print(f"    workflows/{f}")
     if roles:
         print("  ROLE(S):")
-        for f in roles: print(f"    ~/workspace/workflows/{f}")
+        for f in roles: print(f"    workflows/{f}")
     print("  Then: name these in the ticket/brief; turn checklists into ticket items.")
 
 def grep(term):
-    term_l = term.lower(); hits = []
+    term_l = term.lower(); hits = []; total = 0
     for p in sorted(ROOT.rglob("*.md")):
         if p.name in ("ROUTER.md",): continue
         for i, line in enumerate(p.read_text(errors="ignore").splitlines(), 1):
             if term_l in line.lower():
-                hits.append((p, i, line.strip()[:160]))
-                if len(hits) >= 40: break
-        if len(hits) >= 40: break
-    if not hits: print(f"No hits for {term!r}"); return
+                total += 1
+                if len(hits) < 40:
+                    hits.append((p, i, line.strip()[:160]))
+    if not hits:
+        print(f"No hits for {term!r}"); return 1
     for p, i, line in hits:
-        print(f"{p.relative_to(ROOT)}:{i}: {line}")
+        print(f"workflows/{p.relative_to(ROOT)}:{i}: {line}")
+    if total > len(hits):
+        print(f"… truncated: showing {len(hits)} of {total} hits "
+              f"(narrow the --grep term to see the rest)")
+    return 0
 
-def write_router():
+APPENDIX_MARKER = "## Studio operating contract"
+DEFAULT_APPENDIX = (
+    f"{APPENDIX_MARKER} (2026-12-28)\n\n"
+    "Read `../studio/OPERATING-CONTRACT.md` before routing. This router "
+    "selects specialist domain references; it does not define studio "
+    "authority, lifecycle or approval rules. Finder targets are checked by "
+    "`python3 tools/studio/validate_studio.py`.\n")
+
+def render_router(existing=""):
+    """ROUTER.md text generated from ROUTES, preserving any appendix
+    (from APPENDIX_MARKER to EOF) already present in `existing`."""
     out = ["# Playbook Router — task → playbooks (read this FIRST)\n",
      "Before any Eclipsia task: find your task below, read **READ FIRST**,",
      "skim **ALSO**, name them + role(s) in the ticket/brief, turn checklists",
-     "into ticket items. Faster: `python3 ~/workspace/workflows/find_playbook.py \"<task>\"`",
-     "Search inside playbooks: `python3 ~/workspace/workflows/find_playbook.py --grep \"<term>\"`\n",
+     "into ticket items. Faster: `python3 workflows/find_playbook.py \"<task>\"`",
+     "Search inside playbooks: `python3 workflows/find_playbook.py --grep \"<term>\"`\n",
      "**Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**\n",
+     "**Fences (2026-12-28): excluded topics (localization, accessibility,",
+     "marketing, monetization) are never routed — not even to Playbook Scout.",
+     "Pixel Snapper is BANNED (Unfaker allowed, Track B only). Local tools:",
+     "Blazium + Blender + Git LFS only; every other tool playbook is a",
+     "NOT INSTALLED historical record.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",
@@ -683,31 +809,65 @@ def write_router():
         fmt = lambda fs: "<br>".join(f"`{f}`" for f in fs) or "—"
         out.append(f"| {label} | {fmt(primary)} | {fmt(also)} | {fmt(roles)} |")
     out += ["", "_Generated by `find_playbook.py --write-router`; edit ROUTES there, not this file._"]
-    (ROOT / "ROUTER.md").write_text("\n".join(out) + "\n")
-    print(f"Wrote {ROOT/'ROUTER.md'} ({len(ROUTES)} routes)")
+    appendix = DEFAULT_APPENDIX
+    if existing and APPENDIX_MARKER in existing:
+        appendix = existing[existing.index(APPENDIX_MARKER):].rstrip() + "\n"
+    return "\n".join(out) + "\n\n" + appendix
+
+def write_router():
+    target = ROOT / "ROUTER.md"
+    existing = target.read_text(encoding="utf-8") if target.is_file() else ""
+    target.write_text(render_router(existing), encoding="utf-8")
+    print(f"Wrote workflows/ROUTER.md ({len(ROUTES)} routes, appendix preserved)")
+    return 0
+
+def main(argv):
+    args = argv[1:]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__); return 0
+    if args[0] == "--list":
+        if len(args) > 1:
+            print("usage: --list takes no arguments", file=sys.stderr); return 2
+        for r in ROUTES: print("•", r[0])
+        return 0
+    if args[0] == "--grep":
+        term = " ".join(args[1:]).strip()
+        if not term:
+            print('usage: find_playbook.py --grep "<term>"', file=sys.stderr)
+            return 2
+        return grep(term)
+    if args[0] == "--write-router":
+        if len(args) > 1:
+            print("usage: --write-router takes no arguments", file=sys.stderr)
+            return 2
+        return write_router()
+    if any(a.startswith("-") for a in args):
+        print(f"unknown flag: {next(a for a in args if a.startswith('-'))}\n"
+              "usage: find_playbook.py \"<task>\" | --grep \"<term>\" | "
+              "--list | --write-router", file=sys.stderr)
+        return 2
+    query = " ".join(args).strip()
+    if not query:
+        print('usage: find_playbook.py "<task>" (empty query)', file=sys.stderr)
+        return 2
+    fence = _fence(query)
+    if fence:
+        print(fence[1]); return 0
+    for note in _not_installed_notes(query):
+        print(note)
+    ranked = ranked_routes(query)
+    if not ranked:
+        print("No route matched. Try --grep, or Playbook Scout:")
+        print("  workflows/roles/17-playbook-scout.md")
+        print("  workflows/44-how-to-research-game-dev.md")
+        print("\nClosest by content search:")
+        grep(query.split()[0])
+        return 1
+    for s, r in ranked[:3]: show(r)
+    if len(ranked) > 3:
+        print("\nOther possible routes:")
+        for s, r in ranked[3:8]: print("  •", r[0])
+    return 0
 
 if __name__ == "__main__":
-    args = sys.argv[1:]
-    if not args or args[0] in ("-h", "--help"):
-        print(__doc__); sys.exit(0)
-    if args[0] == "--list":
-        for r in ROUTES: print("•", r[0])
-    elif args[0] == "--grep":
-        grep(" ".join(args[1:]))
-    elif args[0] == "--write-router":
-        write_router()
-    else:
-        query = " ".join(args)
-        ranked = sorted(((score(r, query), r) for r in ROUTES), key=lambda x: -x[0])
-        ranked = [(s, r) for s, r in ranked if s > 0]
-        if not ranked:
-            print("No route matched. Try --grep, or Playbook Scout:")
-            print("  ~/workspace/workflows/roles/17-playbook-scout.md")
-            print("  ~/workspace/workflows/44-how-to-research-game-dev.md")
-            print("\nClosest by content search:")
-            grep(query.split()[0])
-        else:
-            for s, r in ranked[:3]: show(r)
-            if len(ranked) > 3:
-                print("\nOther possible routes:")
-                for s, r in ranked[3:8]: print("  •", r[0])
+    sys.exit(main(sys.argv))

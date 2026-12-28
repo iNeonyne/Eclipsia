@@ -1,5 +1,12 @@
 # 55 — Cutscene & Dialogue Staging (in-engine cinematics)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Decision question (per `44`, written before the answer); 1. Where Eclipsia actually is [Verify before building]; 2. Scene taxonomy — five tiers, pick the cheapest that lands; 3. When NOT to cutscene [Proposal — review flags]; 4. Reference games — take / adapt / reject; 5. Iso blocking grammar; 6. Camera during scenes (within the `50`/`01` contract); 7. Dialogue presentation timing (staging slice; `16` owns layout); 8. Skip, fast-forward, replay, recap [Proposal — non-negotiable set]; 9. Scene state machine, transitions, interruption. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Boundary header.** **Owns:** staging only — scene taxonomy, iso
 > blocking/marks/facing/eyelines, camera behaviour during scenes,
 > letterbox/prompt timing, typewriter/advance timing as staged,
@@ -100,7 +107,7 @@ not trust this file over the tree.
   integrated**, autoload is manual `[per brief; Verify]`. It is
   not in `project.godot` as read here. §13 decides its role;
   do not silently adopt or discard it.
-- `inklecate` installed `[per brief]`. Ink is a writer format,
+- `inklecate` NOT INSTALLED locally (historical `[per brief]` claim). Ink is a writer format,
   not a staging system (§13.3).
 - **Gaps this playbook must close:** no scene director/marks, no
   camera staging states, no skip-to-state transaction, no
@@ -629,7 +636,7 @@ proves replacement cheaper.
 
 ### 13.3 Ink / inklecate
 - `[Sourced]` Ink is prose-first interactive script: knots,
-  choices, diverts, tags (§20). Installed compiler is a tool,
+  choices, diverts, tags (§20). A compiler (NOT INSTALLED locally) would be a tool,
   not a decision. [Proposal] Ink suits branching prose; Eclipsia
   Ch.1 is linear-with-flavour choices, so Ink adds a compile
   step without buying staging. Keep as chapter-boundary option

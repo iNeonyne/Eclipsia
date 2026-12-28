@@ -1,10 +1,37 @@
 # 61 — Enemy & Creature Roster Design
 
-> **Status:** candidate Playbook, researched and written 2026-12-27.
-> Not yet integrated into the studio index/router/boundaries; the
-> coordinator syncs those in the same change that adopts this file.
-> Chapter 1 is not ready, Gate 1A is 0/2, and every device, playtest,
-> and visual verdict named here is **NOT RUN** until proved otherwise.
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch).
+> **Summary card:** Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse.
+> **NOT RUN owner:** roles/04 + roles/05. **Unblock:** in-engine captures at gameplay zoom + Neonyne look verdict; device proof for swarm cost.
+
+> **Status:** researched and written 2026-12-27; BOUNDARIES ownership
+> row present (integrated as topic owner). Index/router/count sync is
+> integrator-owned — verify there, do not re-claim candidate status.
+> Content below remains proposal until its gates pass.
+> Every device, playtest and visual verdict named here is **NOT RUN** until proved otherwise.
 >
 > **Scope:** Eclipsia — mobile-only Android, landscape, 3D isometric
 > dark-fantasy action RPG in Blazium 0.9.149 (Godot 4.8-line fork) +
@@ -74,7 +101,7 @@ Why seven and not fewer `[Inference]`:
 - With ≤6 bodies and ≤3 telegraphs `[Canon]`, variety cannot come
   from crowd size. It must come from composition: which 2–3 jobs are combined. Seven jobs give 21 pairs and 35 triples before terrain, ingress order, and elite/rare modifiers — more distinct fights than Chapter 1 has encounters `[Inference]`.
 - Each enemy is a full production unit (model, rig, animation set,
-  VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to final quality for Chapter 1 without placeholders, given strictly-final art is currently zero and Gate 1A is 0/2 `[Observed: project status as briefed 2026-12-27]`. A twelfth enemy type bought with a palette-swap shortcut costs more trust than it buys variety (§3.4).
+  VFX, audio, AI hookup, QC — §9). Seven is already the largest roster the studio can plausibly finish to final quality for Chapter 1 without placeholders, given strictly-final art is currently zero and Gate 1A was 0/2 [historical snapshot 2026-12-27 — verify current state in studio/STATUS.md] `[Observed: project status as briefed 2026-12-27]`. A twelfth enemy type bought with a palette-swap shortcut costs more trust than it buys variety (§3.4).
 
 Why not more `[Inference]`: the three deferred canon roles — **sniper, summoner, and a true splitter** — each add a second-order problem (off-screen threat, spawn economy, body-count economy) that Chapter 1's single attack token and tutorial load cannot absorb. They are Chapter 2–3 introductions (§2.3), where they arrive as the new idea of their chapter instead of noise in Chapter 1.
 
@@ -703,7 +730,7 @@ Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdic
 
 ## 12. QC gates — all NOT RUN
 
-`[Proposal]` Independent QC only; makers never self-QC. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2, device NOT RUN). A gate passes on evidence — real Blazium capture at gameplay zoom, named build, named device where relevant — never on intention.
+`[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], device NOT RUN). A gate passes on evidence — real Blazium capture at gameplay zoom, named build, named device where relevant — never on intention.
 
 | Gate | Check | Evidence |
 |---|---|---|

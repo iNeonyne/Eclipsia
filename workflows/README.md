@@ -1,25 +1,37 @@
 # Eclipsia Studio Playbooks
 
-Researched guides stored for agent learning and reuse. Direction at creation
-(2026-12-27, Neonyne): **3D isometric** story action RPG, Godot/Blazium,
-Blender models, pixel-style textures, **mobile-only Android, no desktop**
-(Neonyne lock 2026-12-27; see 29 — supersedes desktop mentions in older files).
+Researched guides stored for agent learning and reuse. **Current direction
+lock (2026-12-28, supersedes the 2026-12-27 creation header): HD-2D
+detailed 2D cast** — Elyra/NPC gameplay sprite **256×384**, **8 directions
+guaranteed / 16 stretch**, isometric **3D town** (ortho **~9 m**,
+**128 px/m**), **mobile-only Android**, **Blazium 0.9.149 + GDScript**,
+**12 white crystal shards as separate 2D sprites**. **Pixel Snapper is
+banned — do not use; Track B fake-pixel cleanup = Unfaker only.** Local
+tools present: **Blazium + Blender + Git LFS only** (other tools named
+below are NOT INSTALLED locally / historical-research mentions).
 
-> Canon/story truth and the master directive win on any conflict with these
-> workflow files. Numbers labelled sourced vs Eclipsia budget/proposal must
-> not be quoted as proven facts; validate on device at gameplay zoom.
-> Publish/send/spend and identity gates still need explicit Neonyne go.
+> Precedence: user's latest direction > canon/story truth >
+> `studio/OPERATING-CONTRACT.md` (**process authority**) >
+> `workflows/BOUNDARIES.md` (**playbook ownership/tie-breaker**, incl.
+> draw-call tiers design ≤120 / target ≤150 / ship-block >300) > topic
+> files. QC: independent code QC; **no independent art-QC gate** — the
+> user's look verdict decides art. Numbers labelled [Sourced] vs
+> [Proposal] must not be quoted as proven facts; validate on device at
+> gameplay zoom. Publish/send/spend and identity gates still need
+> explicit user go.
 
 ## How to use
 
 0. **Find the right playbook first:** open [ROUTER.md](ROUTER.md)
    (task → read-first / also / role) or run
-   `python3 ~/workspace/workflows/find_playbook.py "<your task>"`.
+   `python3 workflows/find_playbook.py "<your task>"` (repo-relative).
    Search inside playbooks with `--grep "<term>"`; `--list` shows all 120 routes.
 1. Before a task, read the matching workflow file (and its checklists).
 2. Name the workflow in the agent brief; turn its checklist into ticket items.
-3. Record PASS / FAIL / NOT RUN / BLOCKED honestly; makers never self-QC
-   substantial work.
+3. Record PASS / FAIL / NOT RUN / BLOCKED honestly (NOT RUN needs owner +
+   unblock condition). Code QC is independent (maker does not self-QC
+   code); there is **no independent art-QC gate** — the user's look
+   verdict decides art.
 4. Update the file when a step proves wrong in practice; keep sources.
 5. Missing or weak coverage is the **Playbook Scout's** job
    (`roles/17-playbook-scout.md`): it keeps the scored gap backlog,
@@ -29,12 +41,12 @@ Blender models, pixel-style textures, **mobile-only Android, no desktop**
 6. **Standing rule (Neonyne, 2026-12-27): always update the studio as we
    add Playbooks.** Any Playbook added/expanded/merged/retired updates, in
    the same change: this index (and roles/tools indexes), ROUTER +
-   `find_playbook.py`, BOUNDARIES ownership, `~/workspace/studio/` README
+   `find_playbook.py`, BOUNDARIES ownership, `studio/` README
    counts/newest line, studio `00`/`01`/`02` headers, lead ownership/RACI
    when it changes, `studio/STATUS.md`, and affected roadmap/tickets.
    Not synced = not done.
 
-## Index — 120 topic playbooks + 18 roles + 31 tool files + 120 finder routes
+## Index — 120 topic playbooks + 18 roles + 32 tool files + 120 finder routes
 
 > **Conflict? Read [BOUNDARIES.md](BOUNDARIES.md) first** — one owner
 > per subject, precedence rules, single-source provisional numbers.
@@ -45,8 +57,8 @@ Blender models, pixel-style textures, **mobile-only Android, no desktop**
 | 01 | [01-godot-3d-isometric.md](01-godot-3d-isometric.md) | Ortho iso camera, GLB pipeline, GridMap kit, occlusion, movement/nav; **§11 HD-2D sprite characters in 3D iso world 2026-12-28** (hybrid verdict, AnimatedSprite3D FIXED_Y/alpha-discard/shadow+blob, 8-dir Elyra, frame maths, gates HD1–HD5 NOT RUN); **§12 HD-2D depth/sorting/occlusion contract 2026-12-28 Scout5 (328→539): alpha scissor vs blend, render-priority bands, feet-origin FIXED_Y, entity rules incl. 12 separate 2D crystals, tests DS-1…9, gates DS-G1…G4 NOT RUN** |
 | 02 | [02-blender-character.md](02-blender-character.md) | Elyra/cast modelling, topology, retopo, UV, budgets; human models deep dive 2026-12-28: proportions/iso readability, anatomy landmarks, face/hands density, joint deformation, base-mesh/cast variants, outfit layering/clipping, skin/hair/eyes, LOD/damage state, Blender workflow, image-to-3D (free only, reference/blockout verdict), prompt making (concept/turnaround/image-to-3D + Elyra template), semi-realistic anime reference study (general craft only, no copied design), VRoid cast templates 2026-12-28 (licence law CC0 named-only, VRM intake, volumetric clothing, plain-GLB route), clothing 3D volume 2026-12-28 (ease/thickness/rims, fold geometry, layer separation, flatness QC), hair deep dive 2026-12-28 (solid-lock construction, lock counts/budgets, fringe/side/back/parting, 3-value colour, cast hair anti-clone matrix, Elyra bob spec, VRoid hair rebuild, spring/LOD/export), gates HM1–HM13 NOT RUN |
 | 03 | [03-prop-modeling.md](03-prop-modeling.md) | **Prop craft & reuse library (expanded 2026-12-27, 228→998):** reuse ladder R0–R5, find-before-make, parts library/join contract, 3-variants rule, Ch1 bill 91 deliverables, gates G03-1…11 NOT RUN |
-| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) | **Pixel-art style for 3D + pixel textures (expanded 2026-12-27, 235→408):** style pillars, reference adopt/adapt/reject (Valheim/Eastward/HD-2D/Alabaster), texel-vs-screen maths (64px/m=1px @768p), camera snapping vs SubViewport A/B, shimmer/mip-bias, alpha-scissor erosion, toon/quantised lighting, posterize caution, vertex-snapping rejected, gates PX1–PX6 NOT RUN; **pixel design for bigger HD-2D characters 2026-12-28 (408→551):** bigger-on-screen (ortho 8.5–9.5m A/B, Elyra 18–22% screen) vs better canvas (128×160 hero cell, one grid with 64px/m env — superseded for Elyra/town by environment-fit below), silhouette/cluster/selout/palette-ramp craft, 8-dir first + mirror-asymmetry verdict, 2D crystals separate layer, gates PX7–PX11 NOT RUN; **environment fit detailed 2D cast 2026-12-28 (551→763):** why Elyra flat/pasted, deform town toward sprite, 128px/m town vs 256×384 Elyra ratio 1.25–1.75:1, painted-town route, value/saturation/selout/H-scale/grounding/shared-light gates EF1–EF9 NOT RUN; **sprite lighting maps anti-flat 2026-12-28 Scout5 (763→1112): clamped-not-relit, normal+packed mask, facet normals, QuadMesh shader contract, per-area presets, gates SL1–SL8 NOT RUN** |
-| 05 | [05-rig-animation.md](05-rig-animation.md) | **Rig & animation (expanded 2026-12-27, 1422→1491):** §8A jiggle physics (spring tuning/world shader wind/stability, gates JG1–JG4 NOT RUN), two-skeleton contract, bone budgets, shared families/retarget, AnimationTree, code motion, secondary motion, §16A animation deep dive, §16B rig deep dive (control rig IK/FK/space/stretch, twist/roll, LBS-only + correctives/morphs, deformation metrics, creature/prop pivot rigs, free-tool verdicts, runtime IK caps, modular rig semver/migration), Ch1 107-clip floor, gates R1–R17 NOT RUN; **§16C playable character focus 2026-12-28:** control/display decoupling, buffer/cancel/control-return, code motion/foot-skate, rig-for-play cap, deformation extremes, Elyra set priority, gameplay↔dialogue swap contract + measured v4 audit (149 joints/79 meshes = not playable-ready), gates PC1–PC5 NOT RUN; **§16D 2D rigging 2026-12-28:** skeletal cutout + mesh deform hybrid (rigid armour/face, deformed cloak/scarf/hair), native Skeleton2D/Polygon2D default, SubViewport→Sprite3D live hero vs baked atlas crowds, 8/16/32-direction facing law, COA Tools spike-only, gates R2D1–R2D6 NOT RUN; **§16E 2D animation HD-2D 2026-12-28:** reference games redraw (no bone rigs), hybrid rig body + redrawn extremes (ultimate/death/contact smears), ms timeline uneven holds (flat fps can't do 60–90ms startup), Elyra lean 224 poses/dir = 1,120 paintings 8-dir mirrored vs ~200 redrawn partials, cell size decides baked memory, gates A2D1–A2D6 NOT RUN |
+| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) | **Pixel-art style for 3D + pixel textures (expanded 2026-12-27, 235→408):** style pillars, reference adopt/adapt/reject (Valheim/Eastward/HD-2D/Alabaster), texel-vs-screen maths (64px/m=1px @768p [superseded → 128 px/m town]), camera snapping vs SubViewport A/B, shimmer/mip-bias, alpha-scissor erosion, toon/quantised lighting, posterize caution, vertex-snapping rejected, gates PX1–PX6 NOT RUN; **pixel design for bigger HD-2D characters 2026-12-28 (408→551):** bigger-on-screen (ortho 8.5–9.5m A/B, Elyra 18–22% screen) vs better canvas (128×160 hero cell, one grid with 64px/m env — superseded for Elyra/town by environment-fit below), silhouette/cluster/selout/palette-ramp craft, 8-dir first + mirror-asymmetry verdict, 2D crystals separate layer, gates PX7–PX11 NOT RUN; **environment fit detailed 2D cast 2026-12-28 (551→763):** why Elyra flat/pasted, deform town toward sprite, 128px/m town vs 256×384 Elyra ratio 1.25–1.75:1, painted-town route, value/saturation/selout/H-scale/grounding/shared-light gates EF1–EF9 NOT RUN; **sprite lighting maps anti-flat 2026-12-28 Scout5 (763→1112): clamped-not-relit, normal+packed mask, facet normals, QuadMesh shader contract, per-area presets, gates SL1–SL8 NOT RUN** |
+| 05 | [05-rig-animation.md](05-rig-animation.md) | **Rig & animation (expanded 2026-12-27, 1422→1491):** §8A jiggle physics (spring tuning/world shader wind/stability, gates JG1–JG4 NOT RUN), two-skeleton contract, bone budgets, shared families/retarget, AnimationTree, code motion, secondary motion, §16A animation deep dive, §16B rig deep dive (control rig IK/FK/space/stretch, twist/roll, LBS-only + correctives/morphs, deformation metrics, creature/prop pivot rigs, free-tool verdicts, runtime IK caps, modular rig semver/migration), Ch1 107-clip floor, gates R1–R17 NOT RUN; **§16C playable character focus 2026-12-28:** control/display decoupling, buffer/cancel/control-return, code motion/foot-skate, rig-for-play cap, deformation extremes, Elyra set priority, gameplay↔dialogue swap contract + measured v4 audit (149 joints/79 meshes = not playable-ready), gates PC1–PC5 NOT RUN; **§16D 2D rigging 2026-12-28:** skeletal cutout + mesh deform hybrid (rigid armour/face, deformed cloak/scarf/hair), native Skeleton2D/Polygon2D default, SubViewport→Sprite3D live hero vs baked atlas crowds, 8 guaranteed / 16 stretch direction facing law (32 superseded), COA Tools spike-only, gates R2D1–R2D6 NOT RUN; **§16E 2D animation HD-2D 2026-12-28:** reference games redraw (no bone rigs), hybrid rig body + redrawn extremes (ultimate/death/contact smears), ms timeline uneven holds (flat fps can't do 60–90ms startup), Elyra lean 224 poses/dir = 1,120 paintings 8-dir mirrored vs ~200 redrawn partials, cell size decides baked memory, gates A2D1–A2D6 NOT RUN |
 | 06 | [06-level-town-design.md](06-level-town-design.md) | **Game maps & map making (expanded 2026-12-27, 472→792 lines):** single-map design+production owner — map-type contracts (town/field/dungeon/arena/sanctuary/secret/vista), topology catalogue T1–T12, Briarford canon-spine correction, production pipeline gates MAP-1…MAP-8, metrics gym, Blender/Blazium authoring split, tool verdicts, automated map validation (endpoint-tolerance nav checks), playtest telemetry, reference adopt/adapt/reject, gates NOT RUN, §15 morphology/frontage/level-integration CT1–CT4 |
 | 07 | [07-combat-design.md](07-combat-design.md) | Telegraphs, dash, shard forms, encounters, boss |
 | 08 | [08-mobile-performance-godot.md](08-mobile-performance-godot.md) | Mobile renderer, budgets, profiling, thermal/device proof |
@@ -98,7 +110,7 @@ Blender models, pixel-style textures, **mobile-only Android, no desktop**
 | 54 | [54-hand-painted-pixel-texture-production.md](54-hand-painted-pixel-texture-production.md) | **Hand-painted pixel-texture production (craft):** paint flat albedo/runtime light (weak directionless AO only, baked sun/shadow banned), consistency by sharing (palette file/trim sheet/prop atlas/named Ucupaint layers/style proof sheet, heraldry one shared cell), Briarford trim-sheet layout, cluster craft at 128px/m town proposal (04 EF1/EF2, A/B NOT RUN), PAWS Bakery Xvfb-only bake recipe, Ucupaint/Krita recipes, house worked example + phone-zoom proof set, gates NOT RUN |
 | 55 | [55-cutscene-dialogue-staging.md](55-cutscene-dialogue-staging.md) | **Cutscene/dialogue staging:** tiered T0 bark→T4 boss, cheapest-tier-first, one scene director, iso blocking (named marks/cheat facing/shard-halo acting), fixed-rotation camera moves, skip≡watched end-state transaction, boss retry collapse, Nia placed-or-authored-absent, interruption/soft-lock matrix, staging-cue JSON + validator, Dialogue Manager deferred to chapter-boundary spike, Ch1 scene tier map, gates G1–G12 NOT RUN |
 | 56 | [56-content-authoring-tools-data-design.md](56-content-authoring-tools-data-design.md) | **Content authoring/data design:** one authored source per field, format matrix (.tres definitions/JSON graphs/CSV post bulk-flip), stable IDs + schema migration, validation L0–L5 + agent-fixable errors, canon locks as machine validators, merge-by-layout, editor-tooling ladder gated on pain, addon verdicts (ProtonScatter adopt editor-only; Dialogue Manager/State Charts defer; Beehave reject Ch1), gates G1–G12 NOT RUN |
-| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) | **CI/headless automation (local-first):** one `tools/verify.sh` (fast/default/visual/milestone/gated device), 12 stages with timeouts + positive-artefact assertions, exit codes 0–5, phone-readable PASS/FAIL/NOT RUN/BLOCKED + NOT PROVEN report, lefthook staged check-only, flaky quarantine, goldens never auto-update, debug-signing only (release structurally gated), sabotage-suite QC, pipeline NOT RUN as built software |
+| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) | **CI/headless automation (local-first):** one `tools/verify.sh` (**proposal, not yet built** — real entry points: `game/tools/run_blazium.sh`, `game/tools/proof_ladder.sh`, `game/.autoworkconfig.json`; fast/default/visual/milestone/gated device), 12 stages with timeouts + positive-artefact assertions, exit codes 0–5, phone-readable PASS/FAIL/NOT RUN/BLOCKED + NOT PROVEN report, lefthook staged check-only, flaky quarantine, goldens never auto-update, debug-signing only (release structurally gated), sabotage-suite QC, pipeline NOT RUN as built software |
 | 58 | [58-qc-quality-control.md](58-qc-quality-control.md) | **QC (quality control):** QA vs QC vs testing, FQA/CQA, maker–checker independence + LLM-judge biases (position/verbosity/self-preference), seeded-defect calibration, frozen-subject entry criteria, Fagan inspection/size caps/perspectives/checklists, deterministic validators first, golden-image/capture-matrix visual QC, BVT + last-known-good, severity≠priority/triage/verified fixes, sampling vs 100%, asset/audio/mobile-interruption/compliance gates, fake-slice failure cases, flaky quarantine, invariants/fuzz/mutation, PASS/FAIL/NOT RUN/BLOCKED + pass-with-required-fix/waivers/debt register, QC agent brief template, escape metrics/SPC anti-tampering, gates QC1–QC8; **§11A art QC** (no art-QC gate: maker conformance + proof-claim QC + Neonyne look verdict, decision-rights matrix, gold-standard/calibration batch, set evidence pack, colour/value/density/readability measurement, FLIP/pixel-diff, AI-art provenance, vision-judge limits, feedback format, art defects/owner escapes) |
 | 59 | [59-lore-worldbuilding-canon-continuity.md](59-lore-worldbuilding-canon-continuity.md) | **Lore & worldbuilding:** what is true/when known (13 words it, 32 places it, 21 walks it), inner consistency, connection rule, hard shard/soft god magic, hollow iceberg, rings/iceberg/tiers axes, culture chain + regional matrix, faction cards, religion ritual-first, history/timeline, naming rationale (13 owns conventions/registers), mystery/wonder/secret + narrative debt, truth tiers/who-knows-what, channel costs + Ch1 12–18k-word budget, journal know/claim/unknown, world bible as query system, retcon taxonomy, contradiction pass, gates L1–L8 NOT RUN |
 | 60 | [60-character-controller-physics-collision.md](60-character-controller-physics-collision.md) | **Character controller, physics & collision:** one kinematic family (CharacterBody3D+capsule, grounded, one velocity writer), 16-layer law + mask matrix + validator (extends 40 §4.7), stairs = ramp colliders not step-up, dash swept/no wall tunnelling (maths), hitbox/hurtbox + timed/swept shape queries, Elyra never blocked by mask exclusion, 60 TPS + interpolation, Jolt vs GodotPhysics PHY1 spike, greybox arena, gates PHY1–PHY16 NOT RUN |
@@ -161,24 +173,23 @@ Blender models, pixel-style textures, **mobile-only Android, no desktop**
 | 117 | [117-spatial-partitioning-query-layer.md](117-spatial-partitioning-query-layer.md) | **Spatial queries:** grid/hash broadphase, capped query API, gates QP1–QP6 NOT RUN |
 | 118 | [118-pooling-allocation-discipline.md](118-pooling-allocation-discipline.md) | **Pooling:** warm-up, reset contracts, caps, zero-alloc, gates PO1–PO6 NOT RUN |
 | 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) | **Determinism/replay:** fixed tick, seeds, golden replays, gates DT1–DT6 NOT RUN |
-| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | **AI 2D sprite cleanup/consistency (Scout5, 2026-12-28):** Track A detailed 256×384 no grid-snap, Track B fake-pixel Unfaker/Pixel Snapper, palette/alpha/identity metrics M1–M20, rejection codes, gates C1–C10 NOT RUN |
-| tools/ | [tools/README.md](tools/README.md) | **Per-tool Playbooks (31 files):** installed tools (Blazium, Blender+addons, Sculta, Material Maker, Krita, Inkscape, gltfpack/glTF Transform, oxipng, astcenc, PIL/fontTools, LMMS/Audacity/SoX/jsfxr/ffmpeg, scrcpy/Android toolchain/inklecate/gitleaks/Git LFS/uv) + REVIVED 2026-12-28 HD-2D (LibreSprite indexed/batch, Laigter hero-exception normals; Pixelorama/COA/Importality/rectpack/free-tex-packer/colorgram installed, owned by 22, no per-tool file) + DELETED-tool historical records (Tiled/pixfix/spritefusion-normals/SpriteTerrain/spright/pngquant — do not run; Unfaker/Pixel-Snapper clones BLOCKED) |
+| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | **AI 2D sprite cleanup/consistency (Scout5, 2026-12-28):** Track A detailed 256×384 no grid-snap, Track B fake-pixel **Unfaker only (Pixel Snapper banned — do not use)**, palette/alpha/identity metrics M1–M20, rejection codes, gates C1–C10 NOT RUN |
+| tools/ | [tools/README.md](tools/README.md) | **Per-tool Playbooks (32 files):** **local tools present = Blazium + Blender + Git LFS only**; all other named tools (Sculta, Material Maker, Krita, Inkscape, gltfpack/glTF Transform, oxipng, astcenc, PIL/fontTools, LMMS/Audacity/SoX/jsfxr/ffmpeg, scrcpy/Android toolchain/inklecate/gitleaks/uv, LibreSprite, Laigter, Pixelorama, COA Tools, Importality, rectpack, free-tex-packer-core, colorgram.py) are **NOT INSTALLED locally** / historical-research records. **DELETED, do not run/re-download without user go (complete list):** Tiled, pixfix, spritefusion-normals, SpriteTerrain, spright, pngquant, PixelLight zip (project addon copy only, verify before use), OpenCode, cosprite, sprite-gen, rembg. **Pixel Snapper: BANNED — do not use. Unfaker: allowed, Track B cleanup = Unfaker only** (not installed locally by default) |
 | roles/ | [roles/README.md](roles/README.md) | **18 studio roles** (RACI/handoffs; topics own rules/numbers — BOUNDARIES.md) |
 | — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) | HISTORICAL/SUPERSEDED roadmap draft — working roadmap is `studio/03-ROADMAP-P0-P1.md`, process is 10 |
 
 ## Suggested order for Chapter 1
 
 09 pillars/GDD → 10 roadmap gates → 01 camera/pipeline lock →
-02+05 Elyra rig prototype → 03+04 town kit → 06 Briarford greybox →
+31+04+05 §16D/§16E Elyra 2D sprite/rig prototype (02 = Blender town/props only, superseded for Elyra) → 03+04 town kit → 06 Briarford greybox →
 07 combat prototype → vertical slice verdict → 52/08 device proof early,
 not at the end.
 
 ## Open decisions flagged by research
 
 - Camera pitch lock: −30°/45° (2:1 dimetric) vs −35.264°/45° (true isometric) — 26.57° is the screen ground-line slope, not a camera pitch (50 §2, corrected in 01).
-- Elyra height/proportions, finger bones, eye geometry (02/05);
-  atlas 256² candidate, 512 only on proof (04/BOUNDARIES).
-- Texel density lock via in-engine well/stairs test, 64 px/m candidate (04).
+- Elyra sprite 256×384, 8 guaranteed / 16 stretch (31/04/05 §16D–§16E; 3D-Elyra height/finger/eye questions superseded); atlas 256² candidate, 512 only on proof (04/BOUNDARIES).
+- Texel density: 128 px/m town, ortho ~9 m (64 px/m + ortho 12 m superseded) (04).
 - Design pillars candidates need Neonyne approval, not canon (09).
 - Roadmap has no dates: velocity unknown until vertical slice (10/studio 03).
 - Renderer fallback scope: conditional flavour (29) vs equally-tested (52) — interim conditional, BOUNDARIES.md.
@@ -186,4 +197,4 @@ not at the end.
 
 ## Operating contract (2026-12-28)
 
-Before using this specialist library, read [studio/OPERATING-CONTRACT.md](../studio/OPERATING-CONTRACT.md). This contract governs studio lifecycle, authority, tickets, QA/evidence and approval gates; this library remains the detailed domain knowledge source. Route through [ROUTER.md](ROUTER.md), resolve ownership through [BOUNDARIES.md](BOUNDARIES.md), then run `python3 tools/studio/validate_studio.py`.
+Before using this specialist library, read [studio/OPERATING-CONTRACT.md](../studio/OPERATING-CONTRACT.md) — **contract = process authority**; [BOUNDARIES.md](BOUNDARIES.md) = **playbook ownership/tie-breaker**. QC: independent code QC, no independent art-QC gate, user's look verdict decides art. Route through [ROUTER.md](ROUTER.md), resolve ownership through BOUNDARIES, then run `python3 tools/studio/validate_studio.py` (verify-current / not-yet-built if absent).

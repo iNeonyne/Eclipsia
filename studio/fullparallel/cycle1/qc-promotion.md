@@ -1,5 +1,8 @@
 # Lane 7 — Independent QC: candidate→final promotion contract + claim audit (2026-12-28)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Verifier made none of this. Read-only audit; no gate/final status upgraded.
 Sources: studio CURRENT/LEDGER/GATE-MAP/04/07, Playbooks 39 §19, 41 §11–12,
 58 §11A, 27 (proof ladder). State: Ch1 NOT ready, Gate 1A 0/2

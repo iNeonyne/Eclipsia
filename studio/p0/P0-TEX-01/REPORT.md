@@ -1,5 +1,8 @@
 # P0-TEX-01 — Texel density + sampling lock (Lead: Texture/Material, role 07)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks: 04-pixel-textures-3d, 30-art-direction-bible (§3.2, §9.2),
 41-asset-pipeline-import-validation (§7.3), 52-rendering-godot-mobile (§8.1).
 Status context: Chapter 1 not ready, Gate 1A 0/2. Test cards only — **not final art**.
@@ -104,9 +107,9 @@ named constant/type does not parse in this build's GDScript; integer `1` works.
 
 ```
 python3 gen_textures.py
-~/workspace/tools/blazium/blazium --headless --path project --import
+(historical, outside repo) tools/blazium (machine-local)/blazium --headless --path project --import
 # set mipmaps/generate=true in project/textures/*.import, re-import
-xvfb-run -a ~/workspace/tools/blazium/blazium --path project \
+xvfb-run -a (historical, outside repo) tools/blazium (machine-local)/blazium --path project \
   --resolution 2340x1080 -- --outdir=$PWD/captures
 python3 analyze.py
 ```

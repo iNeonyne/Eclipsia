@@ -1,10 +1,13 @@
 # Tiled — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 
 ## Version / path / licence
-- **1.12.2**, `~/workspace/tools/apps/Tiled.AppImage` (46 MB, SHA-256 matched GitHub digest), **GPL-2.0 / BSD-family per component** (free/open-source). Local record: `~/workspace/tools/APPS.md`.
+- **1.12.2**, `tools/apps/Tiled.AppImage (machine-local, wiped)` (46 MB, SHA-256 matched GitHub digest), **GPL-2.0 / BSD-family per component** (free/open-source). Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. Tiled is a 2D tile-map editor; Eclipsia's world is 3D. That mismatch decides this playbook.
 
 ## Eclipsia use (demoted: greybox/reference only)
@@ -39,7 +42,7 @@ Tiled does have a Godot 4 exporter and `--export-map` automation upstream — ir
 Tiled ships **only the xcb Qt plugin**: `QT_QPA_PLATFORM=offscreen` fails; upstream docs likewise require an X server on Linux CLI → `xvfb-run -a`. Workspace TMPDIR/HOME mandatory (`/tmp` 512 MB), `libs/` libEGL via LD_LIBRARY_PATH:
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 run_tiled() { TMPDIR=$PWD/.tmp HOME=$PWD/.home \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -71,8 +74,8 @@ rm -rf .tmp .home
 - [ ] NOT RUN (state it): any production-level claim from Tiled alone — always NOT RUN until 3D proof.
 
 ## Verdict
-**DEMOTE — greybox/reference only, binary kept.** Production = Blazium GridMap/meshes (3D) / TileMapLayer (only ticketed 2D). Revisit only if Neonyne directs a 2D mode.
+~~**DEMOTE — greybox/reference only, binary kept.** Production = Blazium GridMap/meshes (3D) / TileMapLayer (only ticketed 2D). Revisit only if Neonyne directs a 2D mode.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version, xcb/xvfb, demote verdicts 2026-12-27).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version, xcb/xvfb, demote verdicts 2026-12-27).
 - https://doc.mapeditor.org/en/latest/manual/export/

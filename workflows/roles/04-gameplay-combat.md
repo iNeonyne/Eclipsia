@@ -1,5 +1,31 @@
 # Role 04 — Gameplay / Combat Programming (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
 > Blazium/Godot (GDScript), Blender-authored assets, mobile-first, built by an
 > agent team.
@@ -518,7 +544,7 @@ reserved danger colour + filled ground shape + class sound + rear/coil pose
 - Alabaster Dawn hands-on (RPGFan) — hold/delay combo branches:
   https://www.rpgfan.com/2026/05/04/alabaster-dawn-hands-on-preview/
 - Internal: `../07-combat-design.md`, `../06-level-town-design.md`,
-  `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (locked
+  `../../studio/OPERATING-CONTRACT.md` (locked
   numbers, shard law, maker≠QC, publish gates).
 
 *Research note: web sources above were consulted for this role definition;

@@ -1,5 +1,8 @@
 # Lane 6/6 — dialogue/HUD/touch proof+fix (2026-12-28)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks: 16 UI, 29 mobile touch, 55 dialogue staging, 13 (sections).
 No device/touch-feel/visual-verdict claim. Chapter 1 not ready.
 

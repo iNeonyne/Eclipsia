@@ -1,5 +1,8 @@
 # Workspace optimization scout — 2026-12-27
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Disk: 150 GB total, 11 GB used (8%), 139 GB free. Workspace 7.3 GB, 92,931 files.
 No urgency — optimizations are about agent speed/clarity, not space pressure.
 Playbooks used: 22 tools, 41 asset pipeline, 08 performance (via find_playbook.py).

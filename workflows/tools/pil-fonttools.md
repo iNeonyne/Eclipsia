@@ -1,8 +1,11 @@
 # PIL (Pillow) + fontTools — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `~/workspace/tools/APPS.md` (both KEEP).
+> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (both KEEP).
 > Texture contract: playbook `41-asset-pipeline-import-validation.md`
 > §4.3–4.4. Two independent tools, two sections.
 
@@ -63,7 +66,7 @@
 
 ### Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 python3 -c "import PIL; print(PIL.__version__)"
 # Validate one texture (size/mode/alpha/colours):
 python3 - <<'PY'
@@ -132,7 +135,7 @@ atlas.png well=prop_briar_well.png lamp=prop_briar_lamp.png
 | Master untouched, output new file | hash of master unchanged | in-place overwrite | not hashed |
 
 ### Verdict (PIL)
-**KEEP — validator/packer.** The agent pipeline's measuring
+~~**KEEP — validator/packer.** The agent pipeline's measuring~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 instrument and production atlas packer. Demote only authoring/
 quantizing misuse; validation use is mandatory, not optional.
 
@@ -191,7 +194,7 @@ quantizing misuse; validation use is mandatory, not optional.
 
 ### Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 python3 -c "import fontTools; print(fontTools.version)"
 # Inspect: names + coverage summary
 python3 - <<'PY'
@@ -257,14 +260,14 @@ at small UI sizes; dropping it is a size/look trade, capture-proof).
 | Inventory file versioned/regenerable | chars file in repo | one-off shell string | not kept |
 
 ### Verdict (fontTools)
-**KEEP — inspect/subset only.** Narrow, essential, headless.
+~~**KEEP — inspect/subset only.** Narrow, essential, headless.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 No FontForge, no font authoring; subset late from a versioned
 inventory with licence + capture proof.
 
 ## Sources
 - https://pillow.readthedocs.io/en/latest/reference/Image.html#PIL.Image.Image.load
 - https://fonttools--3396.org.readthedocs.build/en/3396/subset/index.html
-- Local: `~/workspace/tools/APPS.md` (PIL 10.2.0 / fontTools 4.46.0
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (PIL 10.2.0 / fontTools 4.46.0
   pins, KEEP verdicts, pixfix/normal defaults),
   `python3 -m fontTools.subset --help` (options verified 2026-12-27),
-  `~/workspace/workflows/41-asset-pipeline-import-validation.md` §4.3–4.4/§8.
+  `workflows/41-asset-pipeline-import-validation.md` §4.3–4.4/§8.

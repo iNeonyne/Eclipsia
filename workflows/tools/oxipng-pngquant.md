@@ -1,11 +1,14 @@
 # oxipng + pngquant — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > ⚠️ **pngquant DELETED 2026-12-27; oxipng kept.** See BOUNDARIES.md rule 7.
 
 
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `~/workspace/tools/APPS.md` (demote/remove verdicts).
+> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (demote/remove verdicts).
 > Texture import contract: playbook `41-asset-pipeline-import-validation.md` §7.3.
 >
 > **Headline rule for both:** Blazium re-encodes PNG → `.ctex` on
@@ -19,7 +22,7 @@
 ## Section 1 — oxipng (lossless)
 
 ### Version / path / licence
-- **oxipng 10.2.1**, `~/workspace/tools/bin/oxipng` (1.1 MB). **MIT.**
+- **oxipng 10.2.1**, `tools/bin/oxipng (machine-local, wiped)` (1.1 MB). **MIT.**
   Verified locally: `--version` → `oxipng 10.2.1`.
 - Multithreaded lossless PNG/APNG optimiser: refilter + recompress +
   bit-depth/colour-type reductions that don't change pixels.
@@ -57,7 +60,7 @@
 
 ### Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 tools/bin/oxipng --version
 # Measure first (writes nothing):
 tools/bin/oxipng -o 4 --strip safe --dry-run image.png
@@ -95,7 +98,7 @@ image.png image.opt.png
 | Metadata/provenance loss accepted | manifest holds provenance | stripped master, no record | not checked |
 
 ### Verdict (oxipng)
-**DEMOTE — repo/web only.** Keep for docs/web PNGs with pixel-diff
+~~**DEMOTE — repo/web only.** Keep for docs/web PNGs with pixel-diff~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 proof. Removed from the game pipeline: engine re-encode makes it
 dead weight there.
 
@@ -105,7 +108,7 @@ dead weight there.
 
 ### Version / path / licence
 - **pngquant pkg 2.18.0-1build3** (binary prints libimagequant
-  `4.0.3`), `~/workspace/tools/bin/pngquant` wrapper →
+  `4.0.3`), `tools/bin/pngquant (machine-local, wiped)` wrapper →
   `tools/pngquant/rootfs/` (Ubuntu noble deb extracted user-local,
   no colour-profile support compiled in). **GPL-3.0.**
   Verified locally: `--version`/`--help`.
@@ -145,7 +148,7 @@ dead weight there.
 
 ### Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 tools/bin/pngquant --version
 # Web thumbnail copy with quality floor (never overwrite master):
 tools/bin/pngquant --quality 80-95 --speed 1 --strip \
@@ -182,7 +185,7 @@ python3 -c "from PIL import Image;import sys;im=Image.open(sys.argv[1]).convert(
 | No APK/VRAM claim | bytes = web bytes only | game-size claim | — |
 
 ### Verdict (pngquant)
-**DEMOTE to web/docs only; REMOVE from game pipeline.** Binary kept
+~~**DEMOTE to web/docs only; REMOVE from game pipeline.** Binary kept~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 for thumbnails/screenshots with quality floor + visual check.
 Never sprites — no exceptions without Neonyne explicitly reopening
 the APPS.md verdict.
@@ -191,7 +194,7 @@ the APPS.md verdict.
 - https://github.com/oxipng/oxipng
 - https://github.com/oxipng/oxipng/blob/master/MANUAL.txt
 - https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_images.html
-- Local: `~/workspace/tools/APPS.md` (versions/paths, demote/remove
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (versions/paths, demote/remove
   verdicts, engine re-encode rationale), `tools/bin/oxipng --help`,
   `tools/bin/pngquant --help` (flags/exit behaviour verified 2026-12-27),
-  `~/workspace/workflows/41-asset-pipeline-import-validation.md` §7.3.
+  `workflows/41-asset-pipeline-import-validation.md` §7.3.

@@ -1,5 +1,8 @@
 # Eclipsia Ch.2+Ch.3 Story Production Pack
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Status: **paper pack, no models, no full dialogue drafted.** Sources: canon §36 (wins on conflict) + §24/§25/§28 via story bible, Playbooks 13/62/64, roadmap doc 06 §2/§6/§7/§8. No canon identity/reveal changed.
 
 ## 0. Authorisation & sequencing (doc 06 aligned)

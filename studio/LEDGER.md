@@ -29,12 +29,16 @@ log 37.15 MiB (QC owed). Autowork: cycle6 296/11,124 PASS; cycle7
 | D8 | Q-10 compression per page class | studio + device | uncompressed/lossless; ASTC not locked | P5* |
 | D9 | Q-13 lower-tier device | Neonyne/hardware | BLOCKED; claim POCO-class-only | P6* |
 | D10 | Publish/send/APK/GitHub push | Neonyne, each time | not authorised | G7 send, P7* |
-| D11 | Rust toolchain anomaly (`tools/rust/` 1.1 GB, back after 2026-12-27 deletion) | coordinator; Neonyne go if unblocking clones | quarantined, not a route, not deleted — `RUST-ANOMALY-DECISION-2026-12-28.md` | Unfaker/Snapper build only |
+| D11 | Rust toolchain / clone tools | coordinator | not an approved local route; local tools = Blazium+Blender+Git LFS only; **Pixel Snapper banned, Unfaker allowed** | none |
 
 ## 3. Machinery honesty (downgraded claims)
-Described in 02/05/39 but **not built**: `state.json` checkpoint,
-per-run JSONL trace, senses packets, per-ticket files (tickets live in
-one file, `tickets/P0-P1-TICKETS.md`). Until those files exist, treat
-those passages as *proposal*, not operating machinery. What exists:
-this ledger, CURRENT/CHANGELOG, GATE-MAP, ticket file, QC reports.
-Building the machinery is a ticket, not a doc claim.
+**Ticket model (binding, 2026-12-28): single legacy file**
+`studio/tickets/P0-P1-TICKETS.md` with the mandatory fields listed in
+`05-TICKET-SYSTEM.md` (incl. `Lane`, `Budget`, `Touch map`); validator
+enforces those exact labels for new/Ready tickets. Per-ticket files /
+`new_ticket.py` scaffolding are proposal-only until the tool fixer updates
+the template. Described in 02/05/39 but **not built**: `state.json`
+checkpoint, per-run JSONL trace, senses packets — proposal, not operating
+machinery. What exists: this ledger, CURRENT/CHANGELOG, GATE-MAP, the
+single ticket file, QC reports, `game/tools/run_blazium.sh`,
+`game/tools/proof_ladder.sh`, `game/.autoworkconfig.json`.

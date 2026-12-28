@@ -1,5 +1,8 @@
 # Rust toolchain anomaly — decision pack (2026-12-28, cycle3 docs)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 > Status: **QUARANTINED, NOT A ROUTE, NOT DELETED** (this cycle: no
 > delete). Owner of decision: coordinator (BOUNDARIES rule 7);
 > Neonyne go additionally required only if the decision is to
@@ -8,7 +11,7 @@
 ## Verified facts (on disk, 2026-12-28)
 - Deleted 2026-12-27 with the 2D-sprite-era tools (~813 MB then;
   APPS.md: "rust toolchain … only built deleted Rust tools").
-- Present again: `~/workspace/tools/rust/` = **1.1 GB**
+- Present again: `tools/rust/ (machine-local, not approved)` = **1.1 GB**
   (`cargo/` + `rustup/`, `stable-x86_64-unknown-linux-gnu`,
   minimal profile per `rustup/settings.toml`), plus empty
   `tools/rust-tools/` (0 B, empty `.crates.toml`/`.crates2.json`).
@@ -44,3 +47,6 @@ clone, adopt via C in the same change that names the ticket;
 if not, delete via B after checking active lanes. Default until
 decided: **do not route work to it, do not build the blocked
 clones, do not delete** (recent activity may be a live lane).
+
+
+> Correction 2026-12-28: Pixel Snapper is **banned**, Unfaker is **allowed**; local tools are Blazium+Blender+Git LFS only, Rust is not an approved route. Supersedes BLOCKED-clone wording above.

@@ -1,5 +1,31 @@
 # 09 — UI/UX Role: Eclipsia
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107.
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project:** Eclipsia — mobile-first isometric action RPG (brief for this
 > role file: "mobile 3D iso"; canonical master directive on disk says
 > Blazium 0.9.149 / GDScript, 3D isometric pixel-texture, Android mobile-only (no desktop) —
@@ -11,7 +37,7 @@
 > **(S)** sourced starting point from a cited guide, **(T)** to-tune
 > placeholder to be replaced by playtest/device data. Never present
 > (S)/(T) as locked canon.
-> **Process authority:** `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> **Process authority:** `../../studio/OPERATING-CONTRACT.md`
 > (canon §35) governs process; `gdd-canon.md` governs story/design facts.
 > Core loop: Inspect → Research → Design → Prototype → Implement → Test →
 > Capture → Review → Improve. Makers never self-QC proof claims.
@@ -248,7 +274,6 @@ the player — a feature designed without its screen arrives as a
 retrofit and always costs more. UI is "done" per feature only when
 its states, strings, sounds, and accessibility pass are in.
 
-
 ---
 
 ## 6. Design standards (the numbers)
@@ -454,7 +479,6 @@ Rules:
 - [ ] Sound/haptic trigger list handed to Audio; settings contract honoured
 - [ ] Open (T) assumptions + questions listed in handoff
 
-
 ---
 
 ## 8. Handoffs
@@ -615,11 +639,10 @@ Foundation > Core gameplay > World > Chapter 1 > Polish (L). UI order:
 Gate 1A / Chapter 1 readiness claims follow master directive —
 UI internal pass ≠ chapter ready (L).
 
-### 11.6 Tools (existing studio set, L)
+### 11.6 Tools (NOT INSTALLED locally except Blazium/Blender/Git LFS, L)
 Blazium editor (headless CLI + Autowork is the proven route; MCP/
 network editor services off without security review + explicit go),
-Inkscape for icons, LibreSprite/Pixelorama/Krita for pixel UI if 2D
-reading holds, PIL validator/packer only. Free tools/assets only
+Inkscape/LibreSprite/Pixelorama/Krita/PIL are NOT INSTALLED locally — candidate tools only, install via 22 policy. Free tools/assets only
 unless Neonyne approves an exception (L). No signup/spend for this
 role's research or production without explicit go.
 
@@ -667,5 +690,5 @@ locking.
   https://aigamedev.ai/tutorials/game-dialogue-box-design/
 
 Project-internal sources: master directive + reconciliation rulings
-(`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`),
+(`../../studio/OPERATING-CONTRACT.md`),
 `gdd-canon.md` via AGENTS.md/MEMORY.md summaries (canon facts marked L).

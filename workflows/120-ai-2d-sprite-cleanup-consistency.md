@@ -1,5 +1,32 @@
 # 120 — AI 2D Sprite Cleanup & Consistency (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch); renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
+> **Summary card:** AI 2D sprite cleanup + batch consistency conformance for the detailed HD-2D cast. Track A detailed cleanup is default; Track B fake-pixel via Unfaker only (Pixel Snapper BANNED).
+> **NOT RUN owner:** roles/05 + roles/08 + roles/16. **Unblock:** Unfaker obtained under 22 install policy (NOT INSTALLED locally) + C1–C10 evidence + Neonyne look verdict.
+
 > **Status:** NEW Playbook, Playbook Scout approved topic 1 (2026-12-28),
 > synced same change: README index, ROUTER/finder route, BOUNDARIES
 > ownership, studio counts/STATUS/CHANGELOG. Gates C1–C10 NOT RUN.
@@ -63,8 +90,7 @@ without the pipeline, metrics, or rejection system. That is the gap.
   isometric HD-2D (2D cast in 3D world), POCO X6 Pro 5G test target.
   60 FPS design target. Device proof is NOT RUN until run on device.
 - **Elyra gameplay:** detailed **256×384 cell** (04, supersedes the
-  128×160 hero proposal for Elyra), visible body ≈300–368 px, 8
-  directions first (more later), crystals are **12 separate white 2D
+  128×160 hero proposal for Elyra [superseded — current cell 256×384]), visible body ≈300–368 px, 8 directions guaranteed / 16 stretch, crystals are **12 separate white 2D
   sprites**, never baked into the body (04/31/70).
 - **Portrait:** detailed v3 portrait is a separate, larger asset
   (67 owns the system); never upscale the field head, never downscale
@@ -111,7 +137,7 @@ cells — e.g. small icons (51), retro-style props, or a deliberately
 pixel-grid crystal/enemy variant **if** 04/30 choose that medium.
 Cleanup = scale detection → grid snap → dominant/median downscale to
 native 1× → palette quantization → alpha binarization. Tools:
-Unfake/Unfaker, Pixel Snapper (§4). Output resolution is a property
+Unfaker only (§4) — Pixel Snapper is BANNED. Output resolution is a property
 of the source grid, not a free parameter — fighting it produces
 mixels (mixed pixel sizes), the named failure of this track.
 
@@ -124,29 +150,30 @@ reversible error; Track B quantization is destructive.
 
 ## 4. Tool verdicts — licence-checked, nothing installed by this file
 
-Local state verified 2026-12-28: `tools/hd2d/unfake.js` and
-`tools/hd2d/spritefusion-pixel-snapper` are already cloned locally
-(source only); Pixelorama 1.2.5 + LibreSprite 1.3 + Krita 5.3.5 +
-rectpack/Pillow + Importality are present per `tools/APPS.md` / 22.
-An earlier Pixel Snapper binary was deleted in the 2D-era purge and
-its test verdict stands (below). **This Playbook installs, builds,
-and spends nothing** — first build/run of any tool is a 22-governed
-ticket with hash/version recorded in `tools/APPS.md`.
+Local tool status (2026-12-28 lock): only Blazium + Blender + Git LFS
+are local. Unfaker is **allowed** as the Track B tool but **NOT
+INSTALLED** locally; Pixelorama/LibreSprite/Krita/rectpack/Importality
+are likewise **NOT INSTALLED** unless a dated record proves otherwise
+(earlier cloned/present claims are superseded). **Pixel Snapper is
+BANNED** — do not install, run, keep as cross-check, or gate on it;
+its row below is a historical record only. **This Playbook installs,
+builds, and spends nothing** — first install/run of Unfaker (or any
+tool) is a 22-governed ticket with hash/version recorded.
 
 | Tool | Licence `[Sourced]` | Verdict for Eclipsia | Use / do not use |
 |---|---|---|---|
-| **Unfake.js / Unfaker** (jenissimo; browser tool + Rust/WASM core + native CLI `unfake detect/snap/downscale/quantize`, JSON manifest) | **MIT** (local `LICENSE`, © 2024 unfake.js team). Bundled quantization via imagequant — see libimagequant row for the copyleft boundary | **ADOPT as Track B primary candidate** — richest pipeline: runs-based + edge-aware scale detection incl. fractional/elastic grids, dominant/median/mode/mean/qvote/content-adaptive downscale, grid snap, fixed custom palettes, reserved chroma colour, morph + jaggy cleanup, alpha binarization, manifest output | Track B only. Morph/jaggy OFF by default on faces/eyes/highlights (they eat 1-px identity detail). Browser demo (itch.io) is for evaluation only — never upload unreleased cast art to a hosted tool; run local |
-| **Sprite Fusion Pixel Snapper** (Hugo Duprez, Rust CLI/WASM) | **MIT** (local `LICENSE`, © 2025 Hugo Duprez). Paid Desktop Edition exists — **do not buy**; CLI/WASM free | **KEEP as Track B cross-check / batch snapper** — k-means colour reduction, edge-profile grid cuts, per-cell colour vote, `--pixel-size` override, `--palette hex,...`, directory batch, preserves dithering comparatively well | Track B only, and **never default for detailed cast**: local test (APPS.md) auto-detected ~5 px cells, shrinking 640-tall sprites to ~137 px native — too coarse, high detail lost; `--pixel-size 2` + 128 colours stayed close. One image at a time semantically: no background removal, no sheet slicing, no frame alignment — sheet frames can change width independently, so slice first, snap per frame, verify widths |
-| **Pixelorama 1.2.5** (Orama Interactive) | **MIT** | **ADOPT — primary hand-fix editor** (already present): indexed mode, palettes (`.gpl`/`.pal`/PNG/JSON), Palettize effect, onion skin/tags, headless CLI export | Track A hand-fix + Track B finishing. Palette files: `.gpl` yes, `.hex` not listed — convert Resurrect-64 `.gpl` is already in `tools/palettes/` |
-| **LibreSprite 1.3** | **GPL-2.0** (fork of last GPL Aseprite) — output art is yours; copyleft triggers on linking/incorporating code, not arm's-length use | **KEEP — secondary editor / batch CLI** (already present, revived for HD-2D) | Indexed conversion snaps each colour to nearest palette entry; JS scripting + CLI batch export. Never link its code into the game |
-| **Krita 5.3.5** | **GPL-3.0** | **KEEP — concept/paintover/portrait paint only**, never production sprite finishing (standing rule, APPS.md) | Portrait Track A paint fixes under 67; palette management, tiling checks for textures (04) |
+| **Unfake.js / Unfaker** (jenissimo; browser tool + Rust/WASM core + native CLI `unfake detect/snap/downscale/quantize`, JSON manifest) | **MIT** (local `LICENSE`, © 2024 unfake.js team). Bundled quantization via imagequant — see libimagequant row for the copyleft boundary | **ALLOWED — Track B tool (NOT INSTALLED locally)** — richest pipeline: runs-based + edge-aware scale detection incl. fractional/elastic grids, dominant/median/mode/mean/qvote/content-adaptive downscale, grid snap, fixed custom palettes, reserved chroma colour, morph + jaggy cleanup, alpha binarization, manifest output | Track B only. Morph/jaggy OFF by default on faces/eyes/highlights (they eat 1-px identity detail). Browser demo (itch.io) is for evaluation only — never upload unreleased cast art to a hosted tool; run local |
+| **Sprite Fusion Pixel Snapper** (Hugo Duprez, Rust CLI/WASM) | **MIT** (local `LICENSE`, © 2025 Hugo Duprez). Paid Desktop Edition exists — **do not buy**; CLI/WASM free | **BANNED (2026-12-28) — historical record only, never run/keep/gate** — k-means colour reduction, edge-profile grid cuts, per-cell colour vote, `--pixel-size` override, `--palette hex,...`, directory batch, preserves dithering comparatively well | BANNED: do not use for any track. Historical local test auto-detected ~5 px cells, shrinking 640-tall sprites to ~137 px native — too coarse, high detail lost; `--pixel-size 2` + 128 colours stayed close. One image at a time semantically: no background removal, no sheet slicing, no frame alignment — sheet frames can change width independently, so slice first, snap per frame, verify widths |
+| **Pixelorama 1.2.5** (Orama Interactive) | **MIT** | **Candidate hand-fix editor — NOT INSTALLED locally**: indexed mode, palettes (`.gpl`/`.pal`/PNG/JSON), Palettize effect, onion skin/tags, headless CLI export | Track A hand-fix + Track B finishing. Palette files: `.gpl` yes, `.hex` not listed — convert Resurrect-64 `.gpl` is already in `tools/palettes/` |
+| **LibreSprite 1.3** | **GPL-2.0** (fork of last GPL Aseprite) — output art is yours; copyleft triggers on linking/incorporating code, not arm's-length use | **Candidate secondary editor / batch CLI — NOT INSTALLED locally** | Indexed conversion snaps each colour to nearest palette entry; JS scripting + CLI batch export. Never link its code into the game |
+| **Krita 5.3.5** | **GPL-3.0** | **Candidate — concept/paintover/portrait paint only, NOT INSTALLED locally**, never production sprite finishing (standing rule, APPS.md) | Portrait Track A paint fixes under 67; palette management, tiling checks for textures (04) |
 | **Pillow + NumPy (Python, in rectpack venv)** | Pillow HPND-style permissive; NumPy BSD — verify exact texts at first production use (41 provenance) | **ADOPT — metrics/audit + deterministic batch ops** (alpha stats, palette distance, fringe/despill, dilation, registration) | The §9 metrics must be scriptable and repeatable (04 PX10); hand-waving is not a gate. No new dependency without 22 |
 | **rembg** (danielgatis) + models | Tool **MIT**, but **model weights carry separate licences**; default `bria-rmbg` weights require a paid commercial agreement — **blocked**; only MIT/Apache-weight models (e.g. BiRefNet MIT, u2net/isnet Apache-2.0) could ever be candidates | **REJECT for now / spike only with explicit go** — Eclipsia sources should be generated/painted on flat matte or real alpha (§5); segmentation matting is a rescue for bad sources, and bad sources should be rejected/regenerated cheaper | If ever spiked: `-dc` decontaminate (colour-only, cannot fail) preferred over `-a` alpha matting (slow, can fail to converge) for batches; record model + weight licence in manifest (41). No download by this file |
-| **pngquant / libimagequant** | **GPL-3.0-or-later or paid commercial licence** (dual) | **DO NOT SHIP / do not embed**; arm's-length local use only where 22/41 already allow, and standing rule: **pngquant never on sprites/tiles/UI** (lossy, engine re-encodes anyway — APPS.md). Note Unfake's quantization path uses imagequant: using Unfake as a local tool is arm's-length; embedding its core/libimagequant into a distributed tool/game needs a licence decision first | Palette *reduction* for Track B via Unfake/Pixel Snapper fixed-palette mode instead; final PNG shrink is oxipng (MIT, lossless) for repo/web only |
-| **oxipng** | MIT | KEEP — lossless PNG shrink, repo/web/QA only (engine re-encodes on import) | Never as a quality step |
-| **Importality 0.4.0** (nklbdev) | MIT (local `LICENSE`) | KEEP — editor-only importer Pixelorama/LibreSprite/Krita/Piskel → SpriteFrames/AnimatedSprite3D (22) | Handoff point §5 step 9; verify in installed Blazium build |
-| **rectpack 0.2.2** | Apache-2.0 | KEEP — deterministic atlas packing core (22/41) | Atlas step owned by 41; padding/dilation numbers from 41/04 |
-| **Aseprite / TexturePacker / PixelLab paid tiers / Sprite Fusion generator+API+MCP** | Paid / EULA / service terms | **REJECT — no spend.** PixelLab free generations on hold, do not spend without fresh go (standing rule). MCP/network services off without security review + explicit go (master directive) | LibreSprite/Pixelorama cover the editor need free |
+| **pngquant / libimagequant** | **GPL-3.0-or-later or paid commercial licence** (dual) | **DO NOT SHIP / do not embed**; arm's-length local use only where 22/41 already allow, and standing rule: **pngquant never on sprites/tiles/UI** (lossy, engine re-encodes anyway — APPS.md). Note Unfake's quantization path uses imagequant: using Unfake as a local tool is arm's-length; embedding its core/libimagequant into a distributed tool/game needs a licence decision first | Palette *reduction* for Track B via Unfaker fixed-palette mode only (Pixel Snapper BANNED); oxipng is NOT INSTALLED locally |
+| **oxipng** | MIT | Candidate — NOT INSTALLED locally; lossless PNG shrink, repo/web/QA only | Never as a quality step |
+| **Importality 0.4.0** (nklbdev) | MIT | Candidate — NOT INSTALLED locally; editor-only importer Pixelorama/LibreSprite/Krita/Piskel → SpriteFrames/AnimatedSprite3D (22) | Handoff point §5 step 9; verify in installed Blazium build |
+| **rectpack 0.2.2** | Apache-2.0 | Candidate — NOT INSTALLED locally; deterministic atlas packing core (22/41) | Atlas step owned by 41; padding/dilation numbers from 41/04 |
+| **Aseprite / TexturePacker / PixelLab paid tiers / Sprite Fusion generator+API+MCP** | Paid / EULA / service terms | **REJECT — no spend.** PixelLab free generations on hold, do not spend without fresh go (standing rule). MCP/network services off without security review + explicit go (master directive) | LibreSprite/Pixelorama would cover the editor need free (both NOT INSTALLED locally) |
 | **Resurrect 64 palette** (Kerrie Lake via Lospec) | Credit author; **not relicensed** (APPS.md) | **Reference/generation palette only — NO hard lock** (local test: 197,517 colours → 55/64 used, mean ΔE76 11.42, posterises/saturates; sampled mean nearest RGB distance 28.9–36.4) | §7 soft-lock reference until 30 approves a cast palette |
 
 **Tool honesty rule:** a snapper/quantizer cleans grid and colour; it
@@ -221,7 +248,7 @@ grid beside Elyra (line-up, 04 PX8 / 31 G31-10).
 
 ### Step 3 — Track B only: grid snap + native downscale
 
-Detect scale (Unfake runs+edge, or Pixel Snapper auto), sanity-check
+Detect scale (Unfaker runs+edge only — Pixel Snapper BANNED), sanity-check
 against the §3 cell test, override manually when detection disagrees
 with the visible grid. Downscale dominant/median (mode for clean
 sources; mean/content-adaptive only with before/after proof — they
@@ -346,7 +373,7 @@ follows §8.
 
 **Hard lock** = every opaque pixel is exactly a palette entry.
 Correct for Track B / true pixel art / icons. Tools: Unfake fixed
-palette, Pixel Snapper `--palette`, Pixelorama Palettize / indexed
+palette, Unfaker fixed-palette mode, Pixelorama Palettize / indexed (NOT INSTALLED)
 mode, LibreSprite indexed conversion (nearest-entry snap).
 **Soft lock** = colours are *governed* by approved ramps: hue family,
 value steps, saturation ceiling, reserved-colour rules — exact hex
@@ -532,7 +559,7 @@ visual work, sent to Neonyne only on ask — master ruling 1).
 | Gate | Proof | PASS condition | Status |
 |---|---|---|---|
 | C1 Track classification | Elyra + 1 NPC + 1 icon source classified §3 with zoom evidence | Track A/B calls agree maker + 04 owner | `NOT RUN` |
-| C2 Track B tool bake-off | same fake-pixel source through Unfake + Pixel Snapper, fixed palette, per-frame widths | one primary chosen with numbers; detail loss documented | `NOT RUN` |
+| C2 Track B tool proof | same fake-pixel source through Unfaker only (Pixel Snapper BANNED), fixed palette, per-frame widths | Unfaker result documented with numbers; detail loss recorded. Owner: roles/05+16; unblock: Unfaker installed under 22 policy | `NOT RUN` |
 | C3 Alpha contract | Elyra direction set on black/white/checker/Briarford, 100% + phone size + turn motion | no fringe, no vanishing selout (M7–M11) | `NOT RUN` |
 | C4 Palette calibration | measure approved Elyra detail reference; lock Track A colour band + ΔE budgets († metrics) | 30 approves band/ramps; Resurrect-64 stays reference-only unless 30 says otherwise | `NOT RUN` |
 | C5 Identity/direction set | Elyra 8-dir idle+walk contact sheet, silhouette + greyscale rows, asymmetry log | §6 checklist all directions; Neonyne look verdict | `NOT RUN` |
@@ -570,9 +597,9 @@ Local (read 2026-12-28): `workflows/04-pixel-textures-3d.md`
 (colour law, §8A/§8B), `31-character-design.md` §7.12,
 `41-asset-pipeline-import-validation.md` (§3 naming, §10 manifest),
 `22-tools-needed-3d-iso.md`, `BOUNDARIES.md`, `tools/APPS.md`
-(Pixel Snapper + Resurrect-64 local tests, pngquant rule),
+(Pixel Snapper historical test — tool now BANNED; Resurrect-64 local test, pngquant rule),
 `tools/hd2d/unfake.js/README.md` + `LICENSE` (MIT),
-`tools/hd2d/spritefusion-pixel-snapper/README.md` + `LICENSE` (MIT),
+(Pixel Snapper local clone claim superseded — BANNED, NOT INSTALLED),
 `tools/hd2d/importality/LICENSE` (MIT).
 
 Web (researched 2026-12-28; tool facts/licences, not instructions):
@@ -582,7 +609,7 @@ Web (researched 2026-12-28; tool facts/licences, not instructions):
   https://jenissimo.itch.io/unfaker ·
   https://pypi.org/project/unfake/1.0.0/ ·
   https://ai-tldr.dev/tools/unfake-js/
-- Pixel Snapper grid/palette method, CLI, limits, MIT:
+- Pixel Snapper (BANNED — historical source only, never run):
   https://spritefusion.com/pixel-snapper ·
   https://grafixerscrew.com/spritefusion-pixel-snapper/ ·
   https://www.ithub.directory/image-graphic-design/spritefusion-pixel-snapper

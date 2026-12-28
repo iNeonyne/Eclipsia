@@ -1,10 +1,37 @@
 # 10 — Audio Role: Eclipsia
 
-> **Project:** Eclipsia — mobile-first isometric action RPG (brief for
-> this role file: "mobile 3D iso"; canonical master directive on disk
-> says Blazium 0.9.149 / GDScript, 2D isometric pixel art, Android +
-> desktop — see §11.1. Audio design below is renderer-agnostic;
-> positional-audio deltas are flagged where they differ).
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109.
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
+> **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
+> town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
+> lock; the former "2D isometric pixel art, Android + desktop" text is
+> superseded/historical — see §11.1). Audio design below is
+> renderer-agnostic; positional-audio deltas are flagged where they
+> differ.
 > **Identity anchors:** navy/gold UI (UI sounds must feel like that
 > world — §11.3), **text dialogue, no voice acting** (L).
 > **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
@@ -128,8 +155,7 @@ larger team these split, but the deliverables and gates stay the same.
    attack class).
 5. **Technical constraints:** target devices (POCO X6 Pro 5G current
    test target, L; 60 FPS design target (120 gated opt-in) ⇒ audio CPU
-   budget is small), APK size budget, free-tools-only rule (LMMS,
-   Audacity, ffmpeg in the existing studio set, L), no paid APIs/
+   budget is small), APK size budget, free-tools-only rule (LMMS/Audacity/ffmpeg are NOT INSTALLED locally — local: Blazium + Blender + Git LFS only), no paid APIs/
    libraries without explicit go (L).
 6. **Benchmarks:** ≥3 reference games for substantial work (L) —
    listen specifically for adaptive structure, UI sound palette,
@@ -210,7 +236,7 @@ temp music in a build that leaves the studio.
   timing) + **body** (100–400 ms, material) + **tail** (300 ms–2 s,
   size/space) (S). Trim leading silence to zero — 25 ms of dead air
   makes actions feel sluggish (S).
-- Clean in Audacity, compose/sequence in LMMS (existing set, L);
+- Clean in Audacity, compose/sequence in LMMS [both NOT INSTALLED locally — install is a 22-governed ticket];
   masters archived as WAV; engine imports compressed (Ogg Vorbis
   starting point for music/ambience, short SFX kept light — §6.4).
 
@@ -247,7 +273,6 @@ levels) from playtest; log changes in audio bible + loudness log.
 Delete replaced/non-needed audio material per master ruling
 (hash/reference-verified, reported; licence-provenance records kept
 labelled historical, L).
-
 
 ---
 
@@ -467,8 +492,9 @@ as NOT RUN — a headphone mix check is never presented as device proof.
 ## 11. Eclipsia specifics
 
 ### 11.1 Engine/renderer note (flagged discrepancy)
-Brief says "mobile 3D iso"; canonical master directive says Blazium
-0.9.149/GDScript, 2D isometric pixel art. Audio impact is small:
+Current lock (2026-12-28): HD-2D detailed 2D cast in an isometric 3D
+town, mobile-only Android, Blazium 0.9.149/GDScript; former 2D-pixel /
+Android+desktop text is superseded. Audio impact is small:
 positional audio in 3D iso vs screen-space pan in 2D iso, and reverb
 zone implementation. Event/bus/music design is identical. Confirm
 reading with coordinator before positional implementation; verify
@@ -528,8 +554,7 @@ Chapter readiness follows master directive gates — audio internal
 pass ≠ chapter ready, listening verdict still required (L).
 
 ### 11.6 Tools & constraints (L)
-LMMS (music), Audacity (clean/edit), ffmpeg (capture/loudness
-measurement) — existing studio set. Free assets/tools only, CC0 only
+LMMS (music), Audacity (clean/edit), ffmpeg (capture/loudness) — all NOT INSTALLED locally (local: Blazium + Blender + Git LFS only); install via 22 policy. Free assets/tools only, CC0 only
 if it fits theme and is reworked, no paid APIs, no signup/spend
 without explicit Neonyne go. Headless CLI route for engine work;
 network editor services off without security review + go.
@@ -566,5 +591,5 @@ Web research for this file (accessed 2026-12-27; no signup/spend).
   https://satyajiit.dev/writing/accessible-mobile-games/
 
 Project-internal sources: master directive + reconciliation rulings
-(`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`),
+(`../../studio/OPERATING-CONTRACT.md`),
 canon facts via AGENTS.md/MEMORY.md summaries (marked L).

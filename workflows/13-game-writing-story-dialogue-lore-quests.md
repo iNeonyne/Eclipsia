@@ -1,10 +1,17 @@
 # 13 — Game Writing: Story, Dialogue, Lore, Quests
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Writing vs narrative design; 2. Story architecture; 3. Characters and voice; 4. Quest writing; 5. Lore and worldbuilding; 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit); 7. ID law, save compatibility, automated validation; 8. Production workflow (agent team); 9. QC checklist (maker never self-QCs substantial writing); 10. Common failures. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > Researched workflow reference for Eclipsia (2026-12-27): story-driven
 > dark-fantasy action RPG, 3D isometric, Godot/Blazium, Android mobile-only (no desktop),
 > text dialogue only, Elyra crystal-shard combat, Briarford Chapter 1,
 > 12-chapter outline, Neonyne directs, agents write.
-> Canon (`~/workspace/ruinlight-design/gdd-canon.md`) wins on conflict.
+> Canon (`story/gdd-canon.md`) wins on conflict.
 > This file is *how to write*, never new canon. Numbers marked
 > **proposal** are Eclipsia budgets to validate, not proven facts.
 > Expanded 2026-12-27 (Scout writing/quest sweep, 3 research tracks);
@@ -896,7 +903,7 @@ defect; deliberate canon change without register diff = batch defect.
 ## 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit)
 
 Author in engine-ready text from day one, no screenplay middleman.
-Current state (candidate data, QC owed): custom JSON runner
+Current state (candidate data, QC owed) — HISTORICAL snapshot, re-verify before use: custom JSON runner
 (`scripts/dialogue.gd`) + Ch.1 main/side dialogue, triggers,
 voice/knowledge, Second Bowl quest JSON; measured Ch.1 ≈1,300 spoken
 words, max line 81 chars (≤90 budget met with headroom). Runner limit:
@@ -920,7 +927,7 @@ code, scales poorly past Ch.1; no hub-topic concept.
   Ink needs .NET Godot build (language-strategy change, mobile export
   risk) or immature GDScript port, and its save blob is valid only for
   the story version that produced it — bad for patched dialogue.
-  inklecate installed = compile-gate discipline only, no runtime.
+  inklecate NOT INSTALLED locally (historical compile-gate discipline only, no runtime).
 - Every line: stable ID, speaker, text, context, conditions, flags,
   surface, char count. Schemas/tooling generally = 56; this file owns
   writing-side rules those must honour.

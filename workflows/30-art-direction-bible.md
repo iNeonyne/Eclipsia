@@ -1,5 +1,12 @@
 # 30 — Art Direction Bible: Pillars, Style Lock, Palette, Reference Governance, Concept Art Production (§8A), Concept Art for 3D Models (§8B)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Purpose — what this bible is for, and what it is not; 2. Pillars; 3. The style lock — what "pixel-texture 3D isometric" means here; 4. Palette; 5. Materials; 6. Light; 7. Shape, scale and camera relationship; 8. Reference board governance; 8A. Concept art production — from brief to buildable sheet; 8B. Concept art for 3D models — the easy-to-model sheet. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 > pixel-texture style locked for now, **mobile-only Android (no desktop)**,
 > Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
@@ -13,10 +20,10 @@
 > Companion files: `31-character-design.md`, `32-environment-storytelling.md`,
 > plus the existing shader/lighting, pixel-texture, level and performance
 > playbooks in this folder. This file governs *look*; those govern *how*.
-> **Labels used everywhere:** `[sourced]` = documented or measured in an
-> external source cited in §14. `[Eclipsia proposal]` = our starting choice,
+> **Labels used everywhere:** `[Sourced]` = documented or measured in an
+> external source cited in §14. `[Proposal]` = our starting choice,
 > not proven — validate in a real Blazium capture at gameplay zoom on a
-> phone-sized frame. `[canon]` = locked by Neonyne / canon / master
+> phone-sized frame. `[Canon]` = locked by Neonyne / canon / master
 > directive as given in the brief. `[gate]` = a PASS / FAIL / NOT RUN /
 > BLOCKED checkpoint. A number with no label is a mistake: fix the label,
 > do not quote the number.
@@ -39,22 +46,22 @@ with a different cross, texel density jumps 4× between a crate and the wall beh
 reads as a collage even when every single asset is fine on its own. That failure mode —
 inconsistency, not ugliness — is the one art-direction guides name first: mismatched rendering
 styles, texel density and material response make a scene read as assembled from packs, and no amount
-of post-processing reconciles five art styles after the fact `[sourced]` (§14.2). This bible exists
+of post-processing reconciles five art styles after the fact `[Sourced]` (§14.2). This bible exists
 so that:
 1. Any agent, starting cold, can make an asset that belongs in Eclipsia without asking what Eclipsia
    looks like.
 2. Any reviewer — the maker first, then Neonyne for the look verdict — can hold a finished asset or
    screenshot against a rule and get a yes or a no, not a taste argument. A style guide is judged by
-   exactly that test: can you hold a finished asset up against it and get a yes or a no `[sourced]`
+   exactly that test: can you hold a finished asset up against it and get a yes or a no `[Sourced]`
    (§14.1).
 3. Disagreements are settled by a pre-agreed tie-breaker (§2.3), not re-argued on every asset. Two
    good rules will eventually contradict each other; if nobody decided in advance which wins, the
-   argument happens again on every asset `[sourced]` (§14.1).
+   argument happens again on every asset `[Sourced]` (§14.1).
 
 ### 1.2 Three documents, three questions — do not merge them
 
 Art-direction writing separates three documents that teams habitually merge into one unreadable file
-`[sourced]` (§14.1):
+`[Sourced]` (§14.1):
 
 | Document | Question it answers | Contents | Changes |
 |---|---|---|---|
@@ -72,9 +79,9 @@ regardless of how it was achieved.
 - Not a mood board. Pictures without captions are decoration (§8).
 - Not a canon document. Story, identity and colour-law *meanings* come from canon; this file turns
   them into visible, checkable rules. If this file and canon disagree, canon wins and this file gets
-  fixed `[canon]`.
+  fixed `[Canon]`.
 - Not permission to publish, spend, or change identity. Those gates need Neonyne's explicit go,
-  every time `[canon]`.
+  every time `[Canon]`.
 - Not a substitute for looking. Every rule below ends in a capture at real gameplay zoom, in the
   real Blazium renderer, on a phone-sized frame. A Blender viewport render is evidence about the
   model, not about the game.
@@ -89,17 +96,17 @@ A pillar is a short, opinionated statement that can *reject* work. "Dark, beauti
 rejects nothing. "Readable at gameplay zoom: every prop identifiable by silhouette alone in a black
 fill" rejects a great deal. Mood-board guidance makes the same point: write pillars with a test
 attached, and keep the count low — three is usually the ceiling, five is a wish list, and wish lists
-don't reject anything `[sourced]` (§14.7). Eclipsia carries five below only because two of them
+don't reject anything `[Sourced]` (§14.7). Eclipsia carries five below only because two of them
 (colour law, mobile readability) are canon/platform locks rather than taste; if a sixth is ever
 proposed, one of these must merge or retire. Each pillar below is written as: **statement →
 mechanism → test**. Adjectives are translated into shape, value, material, light or motion —
-"mechanisms before adjectives" — because an adjective cannot be checked in a screenshot `[sourced]`
+"mechanisms before adjectives" — because an adjective cannot be checked in a screenshot `[Sourced]`
 (§14.8).
 
 ### 2.2 The five pillars `[Eclipsia proposal, within canon locks]`
 
 **P1 — Readability outranks beauty.** The player must find Elyra, the enemy, the path and the
-interactable before anyone notices the palette `[sourced]` (§14.2). Mechanism: value separation
+interactable before anyone notices the palette `[Sourced]` (§14.2). Mechanism: value separation
 first, hue second, detail last (§5, §6). Test: greyscale capture at gameplay zoom — Elyra, enemies
 and interactables still separate from ground and walls by value alone. If colour is carrying a
 distinction that value is not, the asset fails P1 even if it is pretty. **P2 — One world, one
@@ -114,19 +121,19 @@ hue for scenery. Test: sample the capture — any large white mass that is not
 crystal/sanctuary/Elyra's hair, any saturated purple that is not corruption or Elyra's scarf/lining,
 any red mass that is not danger/eyes/heraldic cross, fails. Reserved-colour discipline is how
 *Hades* keeps its region palettes and god palettes from colliding: the two systems are assigned to
-different screen regions and a god colour is never a region colour `[sourced]` (§14.5). **P4 — Dark
+different screen regions and a god colour is never a region colour `[Sourced]` (§14.5). **P4 — Dark
 fantasy with volume, never flat, never muddy.** Neonyne has repeatedly rejected flat, grid-like,
 blending work. Mechanism: chunky bevelled forms, clear top/side value split under one key light,
 contact grounding, strong contrast between touching surfaces (§6, §7). Test: squint test +
 black-fill silhouette at gameplay zoom; forms still read as solid objects with a lit top and a
 darker side, and no two touching surfaces share the same value. **P5 — Built for a phone screen at
-isometric distance.** Mobile-only Android `[canon]`. Mechanism: enlarged heads/shoulders/ weapons on
+isometric distance.** Mobile-only Android `[Canon]`. Mechanism: enlarged heads/shoulders/ weapons on
 characters, detail concentrated where the eye rests, quiet ground, capped detail hierarchy (§6.3,
 file 31 §5). Isometric/top-down cameras make characters small and seen from above, so head,
-shoulders and weapon are designed bigger and detail is reduced `[sourced]` (§14.4). Test: capture
+shoulders and weapon are designed bigger and detail is reduced `[Sourced]` (§14.4). Test: capture
 shrunk to phone width, viewed at arm's length — the five-second test (§10.3) still passes.
 
-### 2.3 Tie-breaker `[Eclipsia proposal]`
+### 2.3 Tie-breaker `[Proposal]`
 
 When pillars conflict, in this order:
 1. **Canon / colour law / identity** (P3's reserved meanings, Elyra's locked identity) — never
@@ -145,26 +152,26 @@ When pillars conflict, in this order:
 
 ## 3. The style lock — what "pixel-texture 3D isometric" means here
 
-"Pixel-texture style locked for now" `[canon]` is a direction, not yet a specification. This section
+"Pixel-texture style locked for now" `[Canon]` is a direction, not yet a specification. This section
 turns it into checkable terms. Anything here marked proposal must be proven by a Briarford capture
 and Neonyne's look verdict before it hardens into lock; until then, treat deviations as experiments
 to report, not drift to hide.
 
 ### 3.1 Form language
 
-- **Chunky, bevelled, readable masses** `[Eclipsia proposal]`. Props and architecture are built from
+- **Chunky, bevelled, readable masses** `[Proposal]`. Props and architecture are built from
   a small set of large forms with softened edges; thin spikes, hairline trim and needle detail are
   prohibited on ordinary props because they vanish or shimmer at isometric distance. The general
   rule — dominant shapes and proportions stated as a checkable rule, e.g. "chunky, rounded, thick
-  trims; no thin spikes on props" — is the standard form for such a lock `[sourced]` (§14.2).
+  trims; no thin spikes on props" — is the standard form for such a lock `[Sourced]` (§14.2).
 - **Top / side / front value split.** Every solid object must show at least two, preferably three,
   distinct value planes under the key light (lit top, mid side, darker front/shadow side). This is
   what gives 3D volume in an orthographic view; a single-value object reads as a flat cut-out
-  regardless of texture detail `[Eclipsia proposal]`.
+  regardless of texture detail `[Proposal]`.
 - **Silhouette before surface.** If the black fill does not say what the object is, texture detail
   is not allowed to rescue it. Detail is added only after silhouette, value grouping and colour
   blocking pass — the same order character design uses (§14.3, file 31 §2).
-- **Proportions are stylised, not realistic** `[Eclipsia proposal]`: doors, windows, roofs, tools
+- **Proportions are stylised, not realistic** `[Proposal]`: doors, windows, roofs, tools
   and weapons are enlarged relative to real-world scale where the player must read or use them;
   background architecture may sit closer to real proportion. Exact ratios live in file 31
   (characters) and the level playbook (architecture); this file owns the principle that *readability
@@ -172,26 +179,26 @@ to report, not drift to hide.
 
 ### 3.2 Texture language
 
-- **Pixel textures on 3D forms** `[canon direction]`: low-resolution albedo textures with visible,
+- **Pixel textures on 3D forms** `[Canon direction]`: low-resolution albedo textures with visible,
   deliberate texels, nearest-neighbour sampling, no photographic detail, no smooth gradients
   pretending to be pixel art. In Godot/Blazium this means the material's own texture filter must be
   set (the project-level default texture filter is a 2D canvas setting and does not govern 3D
   materials), and mipmaps matter: plain Nearest flickers at distance, Nearest Mipmap is calm far
-  away and identical up close in measured tests `[sourced]` (§14.10). Which of the two Eclipsia
+  away and identical up close in measured tests `[Sourced]` (§14.10). Which of the two Eclipsia
   ships is an open decision (§13) — but it must be *one* choice, applied everywhere, because mixing
   filters is a consistency break visible in a single screenshot.
-- **Limited palette per texture** `[Eclipsia proposal]`: each material texture uses a small set of
+- **Limited palette per texture** `[Proposal]`: each material texture uses a small set of
   flat colour steps (proposal: 3–5 values per material ramp) with hue-shifted shadows rather than
   black shading. Small hue-shifted palettes — lights toward warm, darks toward cool, shared ramp
-  colours — are the classic pixel-art discipline `[sourced]` (§14.11). Count unique colours in the
+  colours — are the classic pixel-art discipline `[Sourced]` (§14.11). Count unique colours in the
   texture as the test; a texture with photographic colour counts fails the lock.
-- **No baked directional light in albedo** `[Eclipsia proposal]`: albedo carries local colour and
+- **No baked directional light in albedo** `[Proposal]`: albedo carries local colour and
   gentle ambient occlusion in crevices, never a painted sun from one side. Baked light fights the
   real key light, breaks day/night, and makes rotated instances disagree with each other. One light
   source per scene, and any asset with baked shading from a second angle is rejected, is the
-  standard pillar-test form of this rule `[sourced]` (§14.7).
+  standard pillar-test form of this rule `[Sourced]` (§14.7).
 - **Texel density tiers** — see §9.2. Density consistency is part of the style lock, not a technical
-  nicety: players notice when density jumps, a sharp crate beside a blurry wall `[sourced]` (§14.6).
+  nicety: players notice when density jumps, a sharp crate beside a blurry wall `[Sourced]` (§14.6).
 
 ### 3.3 Edge and outline language `[Eclipsia proposal — needs verdict]`
 
@@ -216,13 +223,13 @@ Decide once, apply everywhere, and write the decision here when made:
   chosen and proven.
 - Per-asset invented palettes. Colour comes from §4 or it does not ship.
 - Placeholder/greybox art left in a scene presented as progress. A blockout is a tool; it is
-  labelled blockout, and it is deleted or replaced, never quietly promoted `[canon direction]`.
+  labelled blockout, and it is deleted or replaced, never quietly promoted `[Canon direction]`.
 
 ---
 
 ## 4. Palette
 
-### 4.1 Colour law `[canon]`
+### 4.1 Colour law `[Canon]`
 
 | Colour | Reserved meaning | Allowed elsewhere? |
 |---|---|---|
@@ -234,7 +241,7 @@ Decide once, apply everywhere, and write the decision here when made:
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
 colliding; where a region colour and a signal colour do collide (red boon glow in crimson Asphodel)
-it is the known weak point `[sourced]` (§14.5). Eclipsia's version: scenery palettes (§4.3) must be
+it is the known weak point `[Sourced]` (§14.5). Eclipsia's version: scenery palettes (§4.3) must be
 built *around* the four reserved colours, leaving them free to mean something. Elyra is the
 deliberate exception that proves the law: she carries white (hair/shards), purple (scarf/lining),
 red (eyes) and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
@@ -242,36 +249,36 @@ borrow that combination (file 31 §6).
 
 ### 4.2 Value structure before hue
 
-- **Ground is compressed and quiet** `[Eclipsia proposal]`: walkable ground sits in a mid-value band
+- **Ground is compressed and quiet** `[Proposal]`: walkable ground sits in a mid-value band
   with low internal contrast, so actors and props — which use the full value range — pop against it.
   The isometric-tileset version of this budget puts walkable ground at roughly 35–60% value with
   low-to-moderate saturation and no dark internal outlines, while characters/projectiles use 10–95%
-  with high accent saturation `[sourced]` (§14.12). Those percentages are a starting budget to test
+  with high accent saturation `[Sourced]` (§14.12). Those percentages are a starting budget to test
   in Briarford captures, not a law; the law is the *separation*: if greyscale cannot separate ground
-  / wall / actor, colour adjustments will not save it `[sourced]` (§14.12).
+  / wall / actor, colour adjustments will not save it `[Sourced]` (§14.12).
 - **Walls and elevation** sit outside the ground band on at least one face (darker shadow face,
   consistent side), so height reads in greyscale `[Eclipsia proposal, after §14.12]`.
 - **Interactables and actors** own the extremes: darkest darks and brightest brights in frame belong
-  to things the player acts on, not to decoration `[Eclipsia proposal]`. Detail hierarchy follows
-  the same logic: detail concentrates at eye height and interaction points, plain above `[sourced]`
+  to things the player acts on, not to decoration `[Proposal]`. Detail hierarchy follows
+  the same logic: detail concentrates at eye height and interaction points, plain above `[Sourced]`
   (§14.2) — translated to isometric: detail concentrates at ground-contact, door, stall-counter and
   actor height; rooftops and far walls stay calmer.
-- **One accent per scene focus** `[Eclipsia proposal]`: a composition gets one dominant saturated
+- **One accent per scene focus** `[Proposal]`: a composition gets one dominant saturated
   accent (the sanctuary crystal, the banner, the corruption source); everything else supports.
   Colour-script practice uses few colours per scene — four to six — with one accent saved for the
-  focus `[sourced]` (§14.9). Briarford plaza's accent is heraldic navy + small red cross; corruption
-  purple must never appear there at all `[canon]`.
+  focus `[Sourced]` (§14.9). Briarford plaza's accent is heraldic navy + small red cross; corruption
+  purple must never appear there at all `[Canon]`.
 
 ### 4.3 Regional palettes
 
 Each region gets a palette *family* (dominant materials, vegetation, roof/cloth colours, light
-temperature) built inside §4.1–§4.2. West / Briarford (Chapter 1) `[Eclipsia proposal]`:
+temperature) built inside §4.1–§4.2. West / Briarford (Chapter 1) `[Proposal]`:
 - Stone: warm grey, mid value, low saturation.
 - Timber: mid brown, darker than stone's lit face, lighter than Elyra's cloak.
 - Roofs: desaturated slate / weathered thatch — never red, never saturated purple, never white.
 - Ground: muted green-brown, compressed band (§4.2), worn paths lighter and warmer where feet
   actually go (file 32).
-- Heraldry: navy field, small red cross `[canon]` — the plaza's one saturated statement.
+- Heraldry: navy field, small red cross `[Canon]` — the plaza's one saturated statement.
 - Vegetation: desaturated greens; saturated green is not reserved, but candy green breaks P4 and
   fights the reserved accents. Other regions (South, East, North, Center) get their own families
   when their chapters approach; each must differ from West in at least two of: dominant material,
@@ -281,10 +288,10 @@ temperature) built inside §4.1–§4.2. West / Briarford (Chapter 1) `[Eclipsia
   was promised. Record each region palette as swatches with hex values in this section when
   approved; a palette that exists only in someone's head does not exist.
 
-### 4.4 Colour script per chapter `[Eclipsia proposal]`
+### 4.4 Colour script per chapter `[Proposal]`
 
 Borrow the film colour script: a strip of small colour keys, one per major beat/place, laid out in
-story order, showing dominant hue, value and saturation before production `[sourced]` (§14.9). For
+story order, showing dominant hue, value and saturation before production `[Sourced]` (§14.9). For
 Chapter 1 the strip might run: battlefield grey-brown → Briarford warm stone/navy → interior amber
 lamplight → corruption edge desaturated + purple → sanctuary white/gold. Tests: (a) greyscale strip
 still separates the beats by value; (b) no two adjacent beats share the same temperature unless the
@@ -294,23 +301,23 @@ capture disagrees with its key.
 
 ### 4.5 Saturation and temperature discipline
 
-- Scenery saturation stays below actor/accent saturation in the same frame `[Eclipsia proposal]`. If
+- Scenery saturation stays below actor/accent saturation in the same frame `[Proposal]`. If
   a bush is more saturated than Elyra's scarf, the bush is wrong.
 - Warm/cool: lit faces warm, shadow faces cool, consistently across the whole game `[Eclipsia
   proposal]`. Hue-shifted ramps (lights toward yellow, darks toward purple-blue, tinted darks
-  instead of pure black) are the pixel-art form of this rule `[sourced]` (§14.11) — with the
+  instead of pure black) are the pixel-art form of this rule `[Sourced]` (§14.11) — with the
   Eclipsia caveat that shadow violet must stay desaturated so it never reads as corruption purple
   (§4.1).
 - Night / interior variants are *lighting* states over the same albedo, not repainted textures
-  `[Eclipsia proposal]`, unless a capture proves lighting alone cannot hold readability — in which
+  `[Proposal]`, unless a capture proves lighting alone cannot hold readability — in which
   case the variant is recorded as a deliberate exception with its own palette entry.
 
-### 4.6 Palette construction — ramps, not swatch piles `[Eclipsia proposal]`
+### 4.6 Palette construction — ramps, not swatch piles `[Proposal]`
 
 A palette is a set of **ramps with jobs**, not a mood board of favourite hexes. Build each
 material ramp in OKLCH (equal lightness steps read as equal across hues; HSV "value" does not),
 export sRGB, and judge the **lit result in-engine** — sun, ambient, fog and grade are a second
-palette transform applied after the texture `[sourced]` (§14.17). Consequences:
+palette transform applied after the texture `[Sourced]` (§14.17). Consequences:
 
 - **One reference lighting rig** for asset approval (neutral midday, file 24 owns the rig). An
   asset approved under a different light has not been approved; it has been re-paletted.
@@ -318,20 +325,20 @@ palette transform applied after the texture `[sourced]` (§14.17). Consequences:
   accent — so stone, cloth, skin and foliage share value grammar while differing in hue, chroma
   and texture. Ramp length 4–5 steps (3 minimum, 5 for hero detail); saturation peaks mid-ramp;
   ends are tinted, never pure black/white; chroma tapers at both ends or sRGB gamut clipping
-  collapses adjacent steps into one `[sourced]` (§14.17).
+  collapses adjacent steps into one `[Sourced]` (§14.17).
 - **Hue drift is small and directional:** lights toward yellow, darks toward blue-violet
   (desaturated — §4.1 forbids reading as corruption purple); yellows/oranges darken toward red.
   Neutrals keep a slight temperature; pure grey reads as unfinished next to warm stone.
 - **Skin is several ramps, not one darkened:** undertone families (warm / neutral / olive /
   cool-deep), each 4–5 steps. Light skin travels toward yellow-peach; deep skin travels little in
   hue and needs a long value range; the first shadow (terminator) is redder and more saturated
-  before deeper shadow cools — blue skin shadow reads dead `[sourced]` (§14.19). Hair is a 3–4
+  before deeper shadow cools — blue skin shadow reads dead `[Sourced]` (§14.19). Hair is a 3–4
   step mass with a curved highlight band; even black hair needs blue-black form shading.
 - **Clothing variation is not recolouring:** culture/wealth/occupation vary value pattern,
   saturation ceiling and finish (patch, fade, repair) while preserving the value ladder and the
   reserved-colour law. A dye variant that changes the ladder is a new design, not a variant.
 
-### 4.7 Palette budgets and governance `[Eclipsia proposal]`
+### 4.7 Palette budgets and governance `[Proposal]`
 
 Drift ("every banner different") is a governance failure, so budgets are countable:
 
@@ -339,12 +346,12 @@ Drift ("every banner different") is a governance failure, so budgets are countab
 |---|---|
 | Master library (all regions, all materials) | ~96–128 approved entries |
 | One region active set | ~48–64 |
-| One character/prop texture | ≤24 colours (character: skin ramp + hair ramp + 2–3 outfit hues + outline ≈ 12–16 `[sourced]` §14.18) |
+| One character/prop texture | ≤24 colours (character: skin ramp + hair ramp + 2–3 outfit hues + outline ≈ 12–16 `[Sourced]` §14.18) |
 | One material ramp | 4–5 steps |
 
 - **Three layers, referenced downward only:** primitive ramps → semantic roles
   (`west/stone/base`, `corruption/emissive`, `ui/text`) → asset use. Assets reference roles,
-  never raw hexes, so one ruling propagates everywhere `[sourced]` (§14.18).
+  never raw hexes, so one ruling propagates everywhere `[Sourced]` (§14.18).
 - Every entry carries `region/material/role/step`, a reserved-colour flag (§4.1) and permitted
   contexts. **New colour = replace/merge a near-duplicate or write an exception** with the
   capture that proves the need. Silent additions are how a 64-colour region becomes 300.
@@ -353,7 +360,7 @@ Drift ("every banner different") is a governance failure, so budgets are countab
   The audit is a validator (file 41), not a taste gate — maker checks + Neonyne look verdict
   remain the art decision (file 58 §11A).
 
-### 4.8 Day/night, fog and grade — one transform, not four `[Eclipsia proposal]`
+### 4.8 Day/night, fog and grade — one transform, not four `[Proposal]`
 
 Night variants are lighting states over the same albedo (§4.5). The failure mode is stacking a
 full LUT + coloured lights + fog + grade at full strength until everything is mud. Rules:
@@ -362,7 +369,7 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
   phases (file 72 owns the clock/phases; file 24 owns implementation); grade is final trim only.
   A dark overlay alone greys pixel art and dims lamps — per-colour time-of-day rows (shadows go
   blue, lamps stay warm, blue-hour intermediate) are the 2D form of the same rule, and emissives
-  are exempt `[sourced]` (§14.20).
+  are exempt `[Sourced]` (§14.20).
 - Night **compresses world value range and cools neutrals**; crystal/emissive white and danger
   telegraphs keep their value separation. If night makes the sanctuary crystal merely "a bright
   thing among bright things", night is wrong, not the crystal.
@@ -373,11 +380,11 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
   first at screen edges. Cap density/distance inside gameplay space; fog colour follows phase
   (cold blue-grey night, amber dusk) but never lifts the ground into the actor value band (§4.2).
 
-### 4.9 UI palette is a separate system `[Eclipsia proposal]`
+### 4.9 UI palette is a separate system `[Proposal]`
 
 World tokens and UI tokens do not mix. UI gets 6–10 tokens with clear luminance spacing, a
 dedicated text token, and contrast measured against the **actual background behind each label**,
-not frame average; critical text targets ≥4.5:1, large/secondary ≥3:1 `[sourced]` (§14.21).
+not frame average; critical text targets ≥4.5:1, large/secondary ≥3:1 `[Sourced]` (§14.21).
 
 - UI is **exempt from day/night/fog grading** — a HUD that dims at night is a bug with lore.
 - Panels: dark desaturated neutrals derived from world materials; text off-white, **not crystal
@@ -388,10 +395,10 @@ not frame average; critical text targets ≥4.5:1, large/secondary ≥3:1 `[sour
 - Test HUD over four worst backgrounds: brightest sanctuary, darkest night, purple corruption,
   red telegraph field.
 
-### 4.10 Palette testing and metrics `[Eclipsia proposal]`
+### 4.10 Palette testing and metrics `[Proposal]`
 
 ΔE2000 measures difference, not legibility: <1 imperceptible, 1–2 barely, 2–3.5 noticeable
-side-by-side, >5 clearly different `[sourced]` (§14.22). Working gates, to calibrate on the
+side-by-side, >5 clearly different `[Sourced]` (§14.22). Working gates, to calibrate on the
 first Briarford set (all `NOT RUN` until then):
 
 - Adjacent ramp steps ΔE2000 ≥6 (steps that merge on a phone are one step with extra cost);
@@ -402,12 +409,12 @@ first Briarford set (all `NOT RUN` until then):
   honest test in this file — if it fails, hue work is decoration on a broken value structure.
 - Phone conditions: low/medium/high brightness, vivid vs natural display mode, bright ambient.
   Sunlight collapses mid-luminance distinctions; wide-gamut/OLED oversaturates sRGB and crushes
-  near-blacks `[sourced]` (§14.22). Author to sRGB as the floor; a palette that only works on
+  near-blacks `[Sourced]` (§14.22). Author to sRGB as the floor; a palette that only works on
   the VM monitor does not work.
 - Reference discipline: Hades separates region palettes from per-god signal palettes by screen
   region so they cannot collide; Diablo IV carries regional identity largely by light
   temperature under tonal restraint; Genshin keeps each element's colour consistent across hair,
-  cloth, abilities and effects so the system is learnable `[sourced]` (§14.23). Eclipsia borrows
+  cloth, abilities and effects so the system is learnable `[Sourced]` (§14.23). Eclipsia borrows
   the separation and consistency — **not** rainbow-coding: Elyra's shard forms differ by
   silhouette, motion and value (file 70), never by giving each form a saturated hue that spends
   the reserved vocabulary.
@@ -421,10 +428,10 @@ first Briarford set (all `NOT RUN` until then):
 Define a short list of material families — stone, timber, plaster, thatch/slate, cloth (heraldic /
 ordinary), leather, iron/steel, gold, crystal, corruption, skin, hair — each with: albedo ramp (3–5
 steps), roughness range, metallic on/off, emissive on/off, and which reserved colours it may carry
-`[Eclipsia proposal]`. New assets pick a family; they do not invent a response. The general
+`[Proposal]`. New assets pick a family; they do not invent a response. The general
 mechanism is material normalisation: clamp roughness and albedo into the bible's ranges via shared
 master materials so one parameter change propagates everywhere, instead of fixing assets one by one
-`[sourced]` (§14.2). Starting ranges `[Eclipsia proposal — prove in capture]`:
+`[Sourced]` (§14.2). Starting ranges `[Eclipsia proposal — prove in capture]`:
 
 | Family | Roughness | Metallic | Emissive | Notes |
 |---|---|---|---|---|
@@ -433,11 +440,11 @@ master materials so one parameter change propagates everywhere, instead of fixin
 | Iron / steel (mech gloves/boots, tools) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
 | Gold (halo, ear units, trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
 | White crystal / sanctuary | Low | 0 | Yes, white | The brightest emissive in frame; nothing else may out-glow it |
-| Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[canon]` |
+| Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[Canon]` |
 | Skin / hair | High | 0 | None | Hair ramps per character sheet (file 31) |
 
 "No roughness below a floor except water/glass; metals only on trims" is the checkable form of this
-table in other bibles `[sourced]` (§14.2); Eclipsia's floor values get written here once the first
+table in other bibles `[Sourced]` (§14.2); Eclipsia's floor values get written here once the first
 Briarford material pass is captured and judged. Until then the table is a proposal with `NOT RUN`
 status (§11), and no agent may quote its ranges as locked.
 
@@ -446,7 +453,7 @@ status (§11), and no agent may quote its ranges as locked.
 - `StandardMaterial3D` covers the ordinary cases; custom shaders are for where they earn it (actors,
   crystal, corruption, occluders) — every custom feature must be re-tested against fog, light and
   day/night. Godot's PBR setup uses albedo + OpenGL (Y+) normal maps, with roughness/metallic/AO
-  optionally packed as ORM (R=AO, G=roughness, B=metallic) `[sourced]` (§14.13). Whether Eclipsia's
+  optionally packed as ORM (R=AO, G=roughness, B=metallic) `[Sourced]` (§14.13). Whether Eclipsia's
   pixel style uses normal maps at all is an open decision (§13): chunky forms + flat ramps may read
   cleaner without them, and a normal map that fights the texel grid is a consistency break.
 - Shared master materials per family (§5.1) beat per-asset material copies. A copied material is a
@@ -459,7 +466,7 @@ status (§11), and no agent may quote its ranges as locked.
 
 Wear belongs to storytelling (file 32), but its *amount* is art direction: Briarford is lived-in and
 maintained, not ruined; corruption edges are decayed; ancient Center ruins are decayed differently.
-Proposal scale `[Eclipsia proposal]`: 0 = sanctuary/crystal (pristine), 1 = maintained village
+Proposal scale `[Proposal]`: 0 = sanctuary/crystal (pristine), 1 = maintained village
 (scuffs, worn paths, patched cloth), 2 = frontier/ battlefield (damage, repairs, scavenging), 3 =
 ruin/corruption (collapse, overgrowth, purple creep). Every asset brief states its wear level; an
 asset at the wrong level fails even if beautifully made, because it tells the wrong story about the
@@ -472,9 +479,9 @@ place.
 ### 6.1 One key light logic
 
 - One directional key (sun) with a consistent direction relative to the isometric camera, one
-  ambient/sky fill, one fog colour, one tonemap/ grade per lighting state `[Eclipsia proposal]`.
+  ambient/sky fill, one fog colour, one tonemap/ grade per lighting state `[Proposal]`.
   Shared light alone pulls a surprising amount of disparate assets together, and it is the cheapest
-  unification step, before palette remaps or remodels `[sourced]` (§14.2).
+  unification step, before palette remaps or remodels `[Sourced]` (§14.2).
 - Neutral midday upper-left key for the default Briarford state `[Eclipsia proposal, consistent with
   prior direction]`; sunset/golden grades are *states* for specific beats, never baked into albedo
   (§3.2).
@@ -500,14 +507,14 @@ hierarchy is inverted and the scene fails P1/P5 however rich it looks in a still
 
 ## 7. Shape, scale and camera relationship
 
-- The camera is isometric and the screen is a phone `[canon]`; every proportion decision is judged
+- The camera is isometric and the screen is a phone `[Canon]`; every proportion decision is judged
   at that zoom on that frame. Work that only reads in a Blender close-up does not read.
-- Scale anchors `[Eclipsia proposal]`: Elyra's height = 1.0 unit of judgement. Door height, stall
+- Scale anchors `[Proposal]`: Elyra's height = 1.0 unit of judgement. Door height, stall
   counter, fence, well, banner pole and cottage storey are all specified *relative to Elyra* in
   their briefs, and the family line-up capture (§9.3) includes Elyra standing beside the asset. An
   asset that is "realistic" but makes Elyra look like a child or a giant fails.
 - Verticality matters: roofs, poles, trees and towers must create a varied skyline against the
-  ground plane, not a flat field of same-height boxes `[Eclipsia proposal]`. Test: silhouette strip
+  ground plane, not a flat field of same-height boxes `[Proposal]`. Test: silhouette strip
   of the Briarford skyline at gameplay zoom shows at least three height bands (proposal) with the
   sanctuary/banner landmark tallest in its area.
 - Occlusion honesty: tall assets near paths must not hide Elyra or enemies at gameplay zoom. If an
@@ -523,31 +530,31 @@ hierarchy is inverted and the scene fails P1/P5 however rich it looks in a still
 A mood/reference board is not a collection; it is a set of constraints with pictures attached. If
 someone can look at the board and produce work you reject, the board was decoration. Every reference
 gets a reason, every board gets a rule, and every rule gets a test you can run on a finished asset
-`[sourced]` (§14.7). Eclipsia boards therefore obey:
+`[Sourced]` (§14.7). Eclipsia boards therefore obey:
 1. **No uncaptioned image.** Each reference carries one line: *Take:* (the mechanism to transfer) /
    *Ignore:* (what must not come with it). Example form: "Tavern interior — Take: beams cutting the
-   frame into thirds. Ignore: photoreal soot and bloom; we do not use bloom" `[sourced]` (§14.7).
+   frame into thirds. Ignore: photoreal soot and bloom; we do not use bloom" `[Sourced]` (§14.7).
 2. **Reference-grounded, not reference-copied.** Assign each reference a role (silhouette, palette,
    material, composition, light) and transfer the *mechanism* without reproducing protected identity
-   or accidental artifacts `[sourced]` (§14.8). A reference for "chunky roof massing" does not
+   or accidental artifacts `[Sourced]` (§14.8). A reference for "chunky roof massing" does not
    license copying that game's cottage, colours and sign.
 3. **Source + exclusion fields.** Each board entry records source, observed quality, the experiment
    it suggests, and the exclusion (what is outside the idea — silhouette, lettering, palette).
    Keeping source notes does not grant permission to reuse artwork; rights are checked separately
-   for anything reproduced `[sourced]` (§14.14). Free/CC0 material only, recoloured/reworked to fit,
+   for anything reproduced `[Sourced]` (§14.14). Free/CC0 material only, recoloured/reworked to fit,
    per standing direction.
 4. **Do / don't pairs beat walls of "do".** For the five most-likely-to- be-misread traits, show a
    matching negative example; one contrasting pair communicates more than ten aspirational pins
-   `[sourced]` (§14.7). Eclipsia's five proposal pairs: banner heraldry, roof colour, ground noise,
+   `[Sourced]` (§14.7). Eclipsia's five proposal pairs: banner heraldry, roof colour, ground noise,
    cloak-vs-interior separation, corruption purple vs shadow violet.
 5. **Duplicates are deleted.** If six images share a caption, one stays. Board size proposal: 12–20
-   captioned references per board `[Eclipsia proposal]`; a board nobody can re-read in five minutes
+   captioned references per board `[Proposal]`; a board nobody can re-read in five minutes
    will not be re-read.
 6. **Boards are versioned.** When a pillar, palette or style-lock item changes, affected boards are
    updated in the same change, with the date and reason. A stale board is worse than none: it
    confidently teaches the old game.
 
-### 8.2 Board set `[Eclipsia proposal]`
+### 8.2 Board set `[Proposal]`
 
 | Board | Governs | Must contain |
 |---|---|---|
@@ -573,26 +580,26 @@ Override the colour law, import another game's identity, justify a placeholder, 
 > verdict system (no art-QC gate); 74 owns token cost. Expanded
 > 2026-12-27.
 
-### 8A.1 Two jobs, never confused `[sourced]` (§14.24)
+### 8A.1 Two jobs, never confused `[Sourced]` (§14.24)
 
 Concept art does two different jobs: **(1) design exploration** —
 generating and evaluating options before committing; **(2) production
 reference** — the approved sheet a modeller builds from. A polished
 illustration can be poor concept art if construction is unclear; a rough
 greyscale silhouette sheet can be excellent concept art if it resolves
-the decision `[sourced]` (§14.24). Three separations are law here:
+the decision `[Sourced]` (§14.24). Three separations are law here:
 
 - **Concept ≠ key art.** Key art sells tone in one frame; concept answers
   build questions (silhouette, proportions, layers, materials, scale,
   function). Never approve a design from a dramatic pose/lighting alone.
 - **Concept ≠ proof.** A concept (drawn or AI-generated) is never a
-  screenshot substitute `[canon]`. Only the real Blazium capture proves
+  screenshot substitute `[Canon]`. Only the real Blazium capture proves
   the built asset (§8.3, §9.3).
 - **Concept ≠ canon until selected.** Unselected variants are options,
   not lore. Selection + recorded ruling (§8A.7) is what makes a concept
-  the reference; identity selections are Neonyne's gate `[canon]`.
+  the reference; identity selections are Neonyne's gate `[Canon]`.
 
-### 8A.2 Stage pipeline — cheap to expensive, kill early `[sourced]` (§14.24)
+### 8A.2 Stage pipeline — cheap to expensive, kill early `[Sourced]` (§14.24)
 
 | Stage | Artefact | Decision it enables | Kill/freeze rule |
 |---|---|---|---|
@@ -606,12 +613,12 @@ the decision `[sourced]` (§14.24). Three separations are law here:
 | 7 Handoff | §8A.8 package | Build ticket with budgets + unknowns | Unknowns listed, not hidden in paint |
 | 8 In-engine check | Line-up capture (§9.3) | Does the built asset match intent at phone zoom? | Mismatch → fix asset or amend sheet, record which |
 
-Most thumbnails dying is normal and healthy `[sourced]` (§14.24); the
+Most thumbnails dying is normal and healthy `[Sourced]` (§14.24); the
 failure mode is polishing one option before alternatives existed.
 Reopening a frozen sheet is allowed only as a recorded change with cost
 stated (what built work it invalidates), never as silent drift (§10.4).
 
-### 8A.3 The concept brief (one page, before any image) `[Eclipsia proposal]`
+### 8A.3 The concept brief (one page, before any image) `[Proposal]`
 
 Every concept ticket carries: **decision question** (one sentence) ·
 subject + gameplay/narrative job · family + invariant/variable/
@@ -646,14 +653,14 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
   roof, A's door") — each borrowing is written into the ruling; the
   production sheet, not memory, carries the combination.
 
-### 8A.5 Production sheets by subject `[sourced]` (§14.24) `[Eclipsia proposal]`
+### 8A.5 Production sheets by subject `[Sourced]` (§14.24) `[Proposal]`
 
 - **Character:** front / 3-4 / side / back at matched scale with
   proportion guides; face + hands detail; costume layer order (what sits
   over what, where it bends for rig); material + palette-role callouts;
   3–6 action/personality poses; expression range only if portraits/
   dialogue framing need it (67). **Elyra sheet must show both states**
-  `[canon, Neonyne 2026-12-27]`: human-looking body with skin hands at
+  `[Canon, Neonyne 2026-12-27]`: human-looking body with skin hands at
   full health; damaged/low-health state revealing robotic internals
   (cracked skin/armour, metal joints/fingers, red core cracks). Shards
   drawn as separate layer, never a solid weapon (70).
@@ -673,8 +680,8 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
 AI image generation is our fastest thumbnail/variant engine and our
 fastest drift engine. Sourced failure modes: style/identity drift per
 generation, approved details lost on regenerate, baked lighting/fused
-forms unusable downstream, unknown provenance `[sourced]` (§14.25).
-Rules `[Eclipsia proposal]`:
+forms unusable downstream, unknown provenance `[Sourced]` (§14.25).
+Rules `[Proposal]`:
 
 1. **Prompt stack, four locked layers:** identity (canon facts verbatim)
    / style (this bible's lock) / composition (view, background, scale) /
@@ -683,19 +690,19 @@ Rules `[Eclipsia proposal]`:
 2. **Reference-anchored:** once a direction is selected, later batches
    condition on the approved sheet, not on adjectives. A prompt is an
    instruction for one image; the bible + approved sheet are the system
-   `[sourced]` (§14.25).
+   `[Sourced]` (§14.25).
 3. **Batch cap:** one contact sheet per decision (≤12 images); pick a
    lead before generating more. Forty unreviewed variants is a decision
-   debt, not progress `[sourced]` (§14.25).
+   debt, not progress `[Sourced]` (§14.25).
 4. **Edit, don't regenerate,** when one detail is wrong — regeneration
    re-rolls approved parts. Local edits preserve the ruling.
 5. **Maker inspection before showing Neonyne:** anatomy/hands, fused
    objects, fake text/heraldry, colour-law violations, extra limbs/
    shards count, background contamination. AI output is a candidate
-   sketch, never a final asset, texture, or screenshot `[canon]`.
+   sketch, never a final asset, texture, or screenshot `[Canon]`.
 6. **Provenance:** tool, date, prompt, references, and human edits
    recorded per selected sheet (58 §11A); no manifest = not production.
-   Free tools only unless Neonyne approves spend `[canon]`.
+   Free tools only unless Neonyne approves spend `[Canon]`.
 
 ### 8A.7 Selection — scorecard, then Neonyne's look verdict
 
@@ -740,19 +747,19 @@ brief/axes, not the render count.
 > §11A, cost 74. Expanded 2026-12-27 at Neonyne's ask ("make the concept
 > art easy to model" / "research how to make concept arts for 3d models").
 
-### 8B.1 Verdict — boring beats beautiful `[sourced]` (§14.26)
+### 8B.1 Verdict — boring beats beautiful `[Sourced]` (§14.26)
 
 A concept is easy to model when the modeller never has to guess. That
 means the production sheet is deliberately **boring**: flat colour,
 neutral even light, plain background, no perspective, no dramatic pose,
 no fog/depth-of-field/rim light hiding form. Heavy rendering hides
-shape; strong shadows get misread as surface depth `[sourced]` (§14.26).
+shape; strong shadows get misread as surface depth `[Sourced]` (§14.26).
 Keep two artefacts separate: the **appeal image** (3/4 hero view — sells
 identity, Neonyne's look verdict) and the **model sheet** (orthographic
 views + callouts — the build contract). Approving the first never
 approves the second; building from the first alone is anti-pattern 16.
 
-### 8B.2 Which sheet — match cost to asset class `[sourced]` (§14.26) `[Eclipsia proposal]`
+### 8B.2 Which sheet — match cost to asset class `[Sourced]` (§14.26) `[Proposal]`
 
 | Sheet | Contents | Use for |
 |---|---|---|
@@ -760,12 +767,12 @@ approves the second; building from the first alone is anti-pattern 16.
 | Orthographic turnaround | Front / side / back (+ top for props/buildings), aligned, neutral pose | Anything rigged, hero, named, asymmetric, or reused many times |
 | Construction pack | Turnaround + parts breakdown/exploded view + cross-sections + material callouts | Hero (Elyra), bosses, modular kit masters, buildings |
 
-Rule of thumb `[sourced]`: if someone builds a 3D model from it, the
+Rule of thumb `[Sourced]`: if someone builds a 3D model from it, the
 turnaround is the default; callout-only is the exception for simple,
 symmetric, already-familied pieces. Buildings/props get sheets too —
-reuse multiplies both value and error `[sourced]` (§14.26).
+reuse multiplies both value and error `[Sourced]` (§14.26).
 
-### 8B.3 Orthographic rules — alignment is the whole point `[sourced]` (§14.26)
+### 8B.3 Orthographic rules — alignment is the whole point `[Sourced]` (§14.26)
 
 1. **True orthographic, no perspective** in turnaround views. Feet/base
    on one shared ground line; head/top at one shared height line; every
@@ -786,7 +793,7 @@ reuse multiplies both value and error `[sourced]` (§14.26).
 6. **Real dimensions on the sheet:** height/width/depth in metres +
    Elyra scale figure; proportion units for characters (heads tall,
    shoulder width vs head). One believable anchor measurement minimum —
-   AI sheets rarely carry dependable scale `[sourced]` (§14.26).
+   AI sheets rarely carry dependable scale `[Sourced]` (§14.26).
 7. **Deliver views as separate aligned crops** as well as the composed
    sheet, so the modeller can drop front/side in as Blender image
    planes at matched pixel height. Composed sheet alone forces re-crop
@@ -801,7 +808,7 @@ reuse multiplies both value and error `[sourced]` (§14.26).
 - **Parts list:** every part named, counted, and classed — unique /
   mirrored / repeated-module / shared-kit (03/69). Part count is a cost
   decision: repeatable props stay low-part with shared hardware; hero
-  pieces may carry asymmetry and unique parts `[sourced]` (§14.26).
+  pieces may carry asymmetry and unique parts `[Sourced]` (§14.26).
 - **Layer order + exploded view** where things stack (costume over body,
   roof over walls, shards around Elyra as separate layer — never fused
   into a solid weapon, 70). Exploded view answers "what sits over what"
@@ -820,8 +827,8 @@ reuse multiplies both value and error `[sourced]` (§14.26).
 
 Each material callout: name · palette role · finish (matte/satin/gloss/
 metal/emissive) · wear placement (contact points, edges, ground line —
-wear where hands/ground actually touch `[sourced]` §14.26). Then the
-split decision, per detail `[Eclipsia proposal]`:
+wear where hands/ground actually touch `[Sourced]` §14.26). Then the
+split decision, per detail `[Proposal]`:
 
 | Detail kind | Route |
 |---|---|
@@ -834,7 +841,7 @@ The house lesson stands: tiles/stones/ivy as geometry cost 63k tris;
 the sheet must say which details are geometry *before* modelling, with
 the tri budget pointer, not discover it after.
 
-### 8B.6 Easy-to-model design rules `[Eclipsia proposal]`
+### 8B.6 Easy-to-model design rules `[Proposal]`
 
 Design for the modeller from thumbnail stage: chunky primary shapes
 with clear gaps between limbs/parts (fused forms are unmodellable and
@@ -844,14 +851,14 @@ pieces without a stated support/attachment · no paper-thin elements
 that vanish edge-on in iso · straps/belts/cords thick enough to read at
 phone size or removed · back view designed with the same care as front
 (iso camera sees backs constantly). A design needing filigree to read
-is the wrong design for 64 px/m pixel texture on a phone.
+is the wrong design for 64 px/m [superseded → 128 px/m town] pixel texture on a phone.
 
-### 8B.7 AI-generated views — expect drift, audit before handoff `[sourced]` (§14.26)
+### 8B.7 AI-generated views — expect drift, audit before handoff `[Sourced]` (§14.26)
 
 AI turnarounds routinely redesign the object between views: leg
 thickness changes, seams multiply, rear construction becomes a
 different object, asymmetry mirrors, counts (buttons, shards, fingers)
-wander `[sourced]` (§14.26). Workflow:
+wander `[Sourced]` (§14.26). Workflow:
 
 1. Generate/approve the **appeal 3/4** first (§8A.6 stack, reference-
    anchored). Extract the 3–4 decisions that make it worth modelling;
@@ -870,11 +877,11 @@ wander `[sourced]` (§14.26). Workflow:
    amended to match the built asset (§8A.8 loop).
 5. Single-image-to-3D tools, if ever used, get the audited multi-view
    set, never one hero image: unseen sides are invented (flattened
-   backs, fused limbs, mirrored asymmetry) `[sourced]` (§14.26). Output
+   backs, fused limbs, mirrored asymmetry) `[Sourced]` (§14.26). Output
    is a base mesh for cleanup, never a production asset; free tools
-   only without Neonyne spend approval `[canon]`.
+   only without Neonyne spend approval `[Canon]`.
 
-### 8B.8 Sheet layout template `[Eclipsia proposal]`
+### 8B.8 Sheet layout template `[Proposal]`
 
 One landscape sheet per asset: left = appeal 3/4 (small, labelled
 "appeal — not build reference"); centre = orthographic front/side/back
@@ -883,7 +890,7 @@ callouts with leader lines + palette-role swatches; bottom strip =
 detail close-ups (face/hands/fastenings or hinge/seam/edge), state
 variants (Elyra damaged, building intact/broken), unknowns box,
 version/date/ruling pointer. Same layout every asset — a consistent set
-is faster to read than a beautiful one-off `[sourced]` (§14.26).
+is faster to read than a beautiful one-off `[Sourced]` (§14.26).
 
 ### 8B.9 Blockout check — sheet vs first model
 
@@ -901,7 +908,7 @@ This is the concept-to-model equivalent of silhouette-first (§8A.2).
 
 Assets are approved as families, not isolated heroes: rules are proven only after representative
 assets show coherent variation across a family, with invariant / variable / exceptional / prohibited
-stated explicitly `[sourced]` (§14.8). For each asset family (cottages, banners, fences, stalls,
+stated explicitly `[Sourced]` (§14.8). For each asset family (cottages, banners, fences, stalls,
 trees, NPC clothing…) the brief states:
 - **Invariant:** what every member shares (palette family, texel tier, bevel language, heraldry,
   wear level).
@@ -912,17 +919,17 @@ trees, NPC clothing…) the brief states:
 - **Prohibited:** what no member may do (red roof, saturated purple cloth, photographic texture,
   baked sunset). The banner failure Neonyne called out — every banner/flag looking different — is
   exactly a missing invariant list. Heraldry is invariant: navy field, small red cross, same
-  proportions, same pole/finial family; only size and wear may vary `[canon + Eclipsia proposal]`.
+  proportions, same pole/finial family; only size and wear may vary `[Canon + Eclipsia proposal]`.
 
 ### 9.2 Texel density tiers
 
 Texel density is texture pixels per metre of surface; keeping it about the same across a scene stops
-anything looking blurrier than its neighbours, and players notice jumps immediately `[sourced]`
+anything looking blurrier than its neighbours, and players notice jumps immediately `[Sourced]`
 (§14.6). Sourced starting ranges: mobile/top-down/strategy roughly 256–512 px/m in one guide
-`[sourced]` (§14.6), stylised/mobile 128–256 px/m in another `[sourced]` (§14.15) — the guides
+`[Sourced]` (§14.6), stylised/mobile 128–256 px/m in another `[Sourced]` (§14.15) — the guides
 disagree on the number and agree on the principle: no engine sets a standard, pick one for the
 project and keep everything at the same camera distance close to it; consistency matters more than
-the exact value `[sourced]` (§14.6, §14.15). Eclipsia proposal tiers, to be proven by capture:
+the exact value `[Sourced]` (§14.6, §14.15). Eclipsia proposal tiers, to be proven by capture:
 
 | Tier | Assets | Proposal density |
 |---|---|---|
@@ -932,7 +939,7 @@ the exact value `[sourced]` (§14.6, §14.15). Eclipsia proposal tiers, to be pr
 
 Rules: texture size follows object size (a coin and a house never share a texture size by default);
 UV islands are scaled to the tier, not by eye; hidden faces may be shrunk to give visible faces more
-pixels `[sourced]` (§14.15). A density checker/report per asset family is a maker check (§10), not
+pixels `[Sourced]` (§14.15). A density checker/report per asset family is a maker check (§10), not
 an optional extra.
 
 ### 9.3 The line-up capture
@@ -945,7 +952,7 @@ verdict is spent on work that has already passed maker checks, not used as the f
 ### 9.4 Unification pass — cheapest first
 
 When a scene reads as a collage, fix in this order and stop as soon as the checks pass, because each
-step costs more than the last `[sourced]` (§14.2):
+step costs more than the last `[Sourced]` (§14.2):
 1. Global light and grade (one sun, sky, tonemap, fog).
 2. Palette remap of outliers toward palette roles.
 3. Material normalisation via shared master materials.
@@ -989,11 +996,11 @@ step costs more than the last `[sourced]` (§14.2):
 - [ ] Five-second test: a viewer who has not seen the scene can point to Elyra, nearest
   enemy/threat, path/exit and interactable within five seconds `[Eclipsia proposal, after §14.16]`.
   Reviewing screenshots in greyscale and at small size, and stripping detail until the
-  key/enemy/path can be pointed at, is the standard form `[sourced]` (§14.16).
+  key/enemy/path can be pointed at, is the standard form `[Sourced]` (§14.16).
 - [ ] Quiet-frame check: roughly a third of the frame is visually quiet (ground/sky/calm wall)
-  `[sourced]` (§14.16); dense and sparse areas alternate rather than uniform noise.
+  `[Sourced]` (§14.16); dense and sparse areas alternate rather than uniform noise.
 - [ ] One accent focus per composition (§4.2); reserved colours only where law allows; corruption
-  absent from Briarford plaza `[canon]`.
+  absent from Briarford plaza `[Canon]`.
 - [ ] Lighting state is a named preset (§6.2), not hand-tuned drift.
 - [ ] Skyline/height bands present; no occlusion trap on paths (§7).
 
@@ -1002,7 +1009,7 @@ step costs more than the last `[sourced]` (§14.2):
 Every verdict, tie-breaker invocation and exception is written back into this file or the asset
 brief with date and reason. A ruling that lives only in chat will be re-litigated by the next agent.
 Changelog entries for §3–§7 are mandatory; pillar changes (§2) additionally need Neonyne's go
-because they change what "Eclipsia look" means (identity gate) `[canon]`.
+because they change what "Eclipsia look" means (identity gate) `[Canon]`.
 
 ---
 
@@ -1086,7 +1093,7 @@ is a claim, not evidence.
 1. **Outline treatment** (§3.3): none / selective on actors / full. Proposal B (selective). Decider:
    Neonyne look verdict on A/B captures.
 2. **Texture filter**: Nearest vs Nearest Mipmap (§3.2). Sourced tests favour Nearest Mipmap for
-   calm distance read `[sourced]` (§14.10); plain Nearest is a deliberate retro-flicker choice.
+   calm distance read `[Sourced]` (§14.10); plain Nearest is a deliberate retro-flicker choice.
    Decider: capture comparison + verdict. Must be one setting game-wide.
 3. **Normal maps**: used or not in the pixel style (§5.2). Decider: Briarford material capture
    with/without.

@@ -1,4 +1,7 @@
 # Trick stack adoption audit — 2026-12-28
+
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
 Owner Playbook 52 §17; cross 41/54/24/43/69/102/115/117/118/21/15.
 ## Already using (verified in tree)
 - MultiMesh: 23 refs in scripts/scenes. Visibility ranges: region_models,

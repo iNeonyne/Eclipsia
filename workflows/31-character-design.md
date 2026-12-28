@@ -1,5 +1,12 @@
 # 31 — Character Design: Silhouette, Shape Language, Cast Family, Mobile Iso Read
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules `[Canon]`; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 > pixel-texture style locked for now, **mobile-only Android (no desktop)**,
 > Blazium **0.9.149** / Godot + GDScript, Blender models. Elyra: white bob,
@@ -15,9 +22,9 @@
 > `32-environment-storytelling.md` (props/places), plus existing Blender
 > character, rig/animation and combat playbooks in this folder.
 
-> **Labels:** `[sourced]` = documented/measured externally, cited in §13.
-> `[Eclipsia proposal]` = our starting choice, prove it in a real Blazium
-> capture at gameplay zoom on a phone-sized frame. `[canon]` = locked by
+> **Labels:** `[Sourced]` = documented/measured externally, cited in §13.
+> `[Proposal]` = our starting choice, prove it in a real Blazium
+> capture at gameplay zoom on a phone-sized frame. `[Canon]` = locked by
 > Neonyne/canon/master directive as briefed. `[gate]` = PASS / FAIL /
 > NOT RUN / BLOCKED checkpoint. Unlabelled numbers are mistakes.
 
@@ -25,7 +32,7 @@
 
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
 > fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
-> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns cast identity/proportions; cast-vs-town detail, selout and H-scale cohesion are 04 EF2/EF5/EF6, and the 256×384 Elyra cell supersedes the 128×160 hero proposal.
+> all NOT RUN, proposals until A/B + Neonyne verdict). This file owns cast identity/proportions; cast-vs-town detail, selout and H-scale cohesion are 04 EF2/EF5/EF6, and the 256×384 Elyra cell supersedes the 128×160 [superseded → 256×384] hero proposal.
 
 
 ## 1. Purpose
@@ -44,7 +51,7 @@ on a phone, in motion, often in a crowd or a fight:
 This file is the method for achieving all four, in the order that works:
 silhouette first, colour blocking second, detail last. That order is the
 discipline: a gorgeous face on a same-shaped body loses; a crude shape
-that reads at thumbnail size wins `[sourced]` (§13.3). Detail added
+that reads at thumbnail size wins `[Sourced]` (§13.3). Detail added
 before silhouette and colour pass is detail that will be deleted.
 
 Out of scope here: rigging/animation technique, combat numbers, dialogue
@@ -60,16 +67,16 @@ animation production is in the rig/animation playbooks.
 
 If a character can be identified from outline alone, the design works at
 any size and distance; hats, hair, ears and tails do most of this work
-`[sourced]` (§13.1). In games especially, silhouette is gameplay:
+`[Sourced]` (§13.1). In games especially, silhouette is gameplay:
 players must tell who is attacking from a few pixels of outline
-`[sourced]` (§13.1). The black-shape test: fill the design solid black,
+`[Sourced]` (§13.1). The black-shape test: fill the design solid black,
 remove interior lines, line it up against the rest of the cast (distinct
 alone may blur beside similar characters), find the one or two shapes
 that identify them, push those shapes outward, and test again in a
 typical action pose — characters spend most of their time moving, not
-in neutral pose `[sourced]` (§13.1).
+in neutral pose `[Sourced]` (§13.1).
 
-Eclipsia additions `[Eclipsia proposal]`:
+Eclipsia additions `[Proposal]`:
 
 - Test silhouette from the **isometric camera**, not front view. A design
   that reads front-on but collapses from above-behind (the actual game
@@ -78,38 +85,38 @@ Eclipsia additions `[Eclipsia proposal]`:
 - Test silhouette **in a crowd**: Elyra + 6 NPCs + 3 enemies in one
   capture. The player character must be findable instantly; a reserved
   colour/silhouette for the player is the standard crowd solution
-  `[sourced]` (§13.4) — Elyra's reservation is white hair + shards +
+  `[Sourced]` (§13.4) — Elyra's reservation is white hair + shards +
   purple scarf (§6).
 - Asymmetry helps orientation: a weapon, satchel, scarf tail or pauldron
-  on one side makes left/right facing readable `[sourced]` (§13.4).
+  on one side makes left/right facing readable `[Sourced]` (§13.4).
   Negative space (gaps between arm/torso, between legs, under a raised
-  weapon) stops the figure becoming a solid blob `[sourced]` (§13.4).
+  weapon) stops the figure becoming a solid blob `[Sourced]` (§13.4).
 
 ### 2.2 Shape language
 
 Simple shapes carry emotional meaning, and a character built mostly from
-one shape sends one clear message `[sourced]` (§13.1):
+one shape sends one clear message `[Sourced]` (§13.1):
 
-| Shape | Reads as | Eclipsia use `[Eclipsia proposal]` |
+| Shape | Reads as | Eclipsia use `[Proposal]` |
 |---|---|---|
 | Circle / curve | Friendly, soft, young, safe | Villagers, children, healers, sanctuary keepers; rounded hats, soft shoulders, curved hems |
 | Square / rectangle | Stable, strong, dependable, stubborn | Guards, smiths, elders, protectors; broad shoulders, boxy armour, flat-topped headwear |
 | Triangle / point | Dynamic, sharp, aggressive, dangerous | Enemies, corrupted, rivals, bosses; pointed hoods/helms, angular limbs, shard-like spikes (but see §6: white shards are Elyra's) |
 
 Most good designs mix shapes, one dominant and one as accent
-`[sourced]` (§13.1). Elyra is the worked example: triangle accents
+`[Sourced]` (§13.1). Elyra is the worked example: triangle accents
 (shards, cloak points, armour edges) over a mostly vertical, narrow
 silhouette, softened by the round bob and scarf curve — dangerous and
 strange, but not a monster. A corrupted enemy inverts the ratio:
 triangle dominant, no softening curve, posture wrong. Record each
 character's dominant + accent shape on their sheet (§9); two adjacent
 cast members must not share dominant shape *and* palette slot
-`[sourced]` (§13.3).
+`[Sourced]` (§13.3).
 
 ### 2.3 The three reads
 
 Characters must communicate at three levels of visual distance
-`[sourced]` (§13.2):
+`[Sourced]` (§13.2):
 
 1. **Read 1 — Silhouette (thumbnail):** solid black at tiny size; who is
    this, what is the stance, could it be confused with another character?
@@ -119,9 +126,9 @@ Characters must communicate at three levels of visual distance
    details reward close looking (dialogue framing, character screen).
 
 Rule: if removing a detail does not hurt Reads 1 and 2, question whether
-it is needed `[sourced]` (§13.2). Design at gameplay camera distance
+it is needed `[Sourced]` (§13.2). Design at gameplay camera distance
 first; create any icon/portrait version by simplifying, not by scaling
-`[sourced]` (§13.2). For Eclipsia, Read 1 and 2 are judged at iso
+`[Sourced]` (§13.2). For Eclipsia, Read 1 and 2 are judged at iso
 gameplay zoom on a phone frame; Read 3 is judged in dialogue/close
 framing *if* such framing exists (open decision, file 30 §13).
 
@@ -129,12 +136,12 @@ framing *if* such framing exists (open decision, file 30 §13).
 
 One main colour (~60%), one secondary (~30%), one accent (~10%), with
 the accent where the player should look: face, weapon, weak point
-`[sourced]` (§13.5). Two or three colours plus an accent is the
-character-design form of the same rule `[sourced]` (§13.1). Value
+`[Sourced]` (§13.5). Two or three colours plus an accent is the
+character-design form of the same rule `[Sourced]` (§13.1). Value
 grouping matters as much as hue: in greyscale, light and dark should
 gather into large groups, with face and signature piece holding the
 highest contrast; equal contrast everywhere means nothing stands out
-`[sourced]` (§13.5).
+`[Sourced]` (§13.5).
 
 Eclipsia constraint: colour hierarchy operates *inside* the colour law
 (file 30 §4.1). A character's main colour may not be saturated purple,
@@ -144,25 +151,25 @@ a villager's dress spends the danger vocabulary.
 
 ### 2.5 Exaggeration with a budget
 
-Push the traits that matter `[sourced]` (§13.1): the hat brim wider, the
+Push the traits that matter `[Sourced]` (§13.1): the hat brim wider, the
 hair mass bigger, the weapon longer, the posture more open. But
 exaggeration is budgeted per character — one or two pushed traits, the
 rest quiet — because detail grouped around the focal point (usually the
 face) with quiet areas elsewhere is what makes a design readable in
-under a second `[sourced]` (§13.1). Over-design — adding detail until
+under a second `[Sourced]` (§13.1). Over-design — adding detail until
 the character becomes visual noise, failing silhouette and muddying at
-distance — is the named anti-pattern `[sourced]` (§13.2).
+distance — is the named anti-pattern `[Sourced]` (§13.2).
 
 ### 2.6 Role tell: the look promises the verb
 
 Before any look, write what the character *does* in one sentence; look
 serves verb, not the reverse, and if two characters share a verb one is
-redundant or must be differentiated `[sourced]` (§13.3). Attacker looks
-sharp, defender looks solid, support looks soft `[sourced]` (§13.3).
+redundant or must be differentiated `[Sourced]` (§13.3). Attacker looks
+sharp, defender looks solid, support looks soft `[Sourced]` (§13.3).
 One carried motif/prop does the work of a paragraph of lore; resist the
 second motif — detail is not identity, a *distinct* detail is
-`[sourced]` (§13.3). Posture and gait read before the model does
-`[sourced]` (§13.3): a healer's unhurried walk and a guard's planted
+`[Sourced]` (§13.3). Posture and gait read before the model does
+`[Sourced]` (§13.3): a healer's unhurried walk and a guard's planted
 stance are design deliverables, handed to animation as intent.
 
 ---
@@ -181,7 +188,7 @@ on paper/blockout; modelling is where unmade decisions become expensive.
    secondary/accent colours inside colour law (§2.4), one motif prop.
    Check against cast matrix (§7.3): no collision with adjacent cast.
 3. **Silhouette thumbnails.** At least three genuinely different
-   silhouettes `[Eclipsia proposal]`, black fill, iso-ish angle, neutral
+   silhouettes `[Proposal]`, black fill, iso-ish angle, neutral
    + one action pose. Variants that differ only in trim/colour are one
    variant. Pick by Read 1 test against the cast line-up, not by
    prettiness.
@@ -191,7 +198,7 @@ on paper/blockout; modelling is where unmade decisions become expensive.
 5. **Production sheet.** Complete §9 sheet: front/side/back, iso view,
    proportions, palette swatches, costume layers, motif, do/don't.
    Named-cast sheets go to Neonyne for look/identity verdict before
-   modelling investment `[canon gate]`.
+   modelling investment `[Canon gate]`.
 6. **Blockout model.** Primitives/broad forms in Blender at correct
    scale vs Elyra; silhouette, proportions and costume masses only.
    Capture in Blazium at gameplay zoom beside Elyra + cast. Black-fill
@@ -208,7 +215,7 @@ on paper/blockout; modelling is where unmade decisions become expensive.
     cast matrix updated. Maker checklist (§10) signed with evidence.
 
 Skipping steps 3–4 to "just model it" is the most common cause of the
-same-shaped cast with different hats `[sourced]` (§13.3).
+same-shaped cast with different hats `[Sourced]` (§13.3).
 
 ---
 
@@ -219,7 +226,7 @@ same-shaped cast with different hats `[sourced]` (§13.3).
 Artists measure figure height in head heights: a real adult is about
 7–7.5 heads, stylised game characters often 4–6, with larger heads,
 hands and feet because those carry expression and stay readable at
-distance `[sourced]` (§13.6). Eclipsia proposal, to be proven in the
+distance `[Sourced]` (§13.6). Eclipsia proposal, to be proven in the
 cast line-up capture:
 
 | Class | Proposal heads | Notes |
@@ -239,9 +246,9 @@ either a named exception or a mistake.
 ### 4.2 Iso-specific enlargement
 
 Isometric/top-down: character small, seen from above — enlarge head,
-shoulders and weapon, reduce detail `[sourced]` (§13.5). Mobile small
-screen: silhouette and colour are everything `[sourced]` (§13.5).
-Practical consequences `[Eclipsia proposal]`:
+shoulders and weapon, reduce detail `[Sourced]` (§13.5). Mobile small
+screen: silhouette and colour are everything `[Sourced]` (§13.5).
+Practical consequences `[Proposal]`:
 
 - Hair/headwear mass is a primary identifier; design it from above.
   Elyra's white bob is a white cap in iso view — the single fastest
@@ -263,26 +270,26 @@ Practical consequences `[Eclipsia proposal]`:
 
 - Block from primitives, silhouette first, broad geometry for equipment
   that changes the outline (helmet brim, shoulder plates, backpack,
-  oversized weapon) `[sourced]` (§13.7).
+  oversized weapon) `[Sourced]` (§13.7).
 - Topology for motion: edge loops where the character bends —
   shoulders, elbows, wrists, hips, knees, ankles — clean quads through
   deformation zones; triangles/poles in high-bend areas cause pinching
-  and ugly shading `[sourced]` (§13.7).
-- Model in a consistent pose (A-pose proposal `[Eclipsia proposal]`,
+  and ugly shading `[Sourced]` (§13.7).
+- Model in a consistent pose (A-pose proposal `[Proposal]`,
   elbows/knees slightly bent so bend direction is unambiguous
-  `[sourced]` (§13.6)), origin between feet, scale locked to Elyra
+  `[Sourced]` (§13.6)), origin between feet, scale locked to Elyra
   anchor (file 30 §7).
 - Separate pieces where they help: hair, scarf, cloak, halo, shards,
   motif prop as distinct meshes/objects with clear ownership, so
   animation, variants and removal (hood down, scarf physics, shard
-  forms) do not require remodels `[Eclipsia proposal]`.
+  forms) do not require remodels `[Proposal]`.
 - Triangle/texture budgets: sourced mobile guidance ranges widely —
   roughly 3,000–10,000 triangles per character with textures up to
-  1024×1024 in one guide `[sourced]` (§13.7); tiered tables in another
-  put crowd NPCs far lower and heroes higher `[sourced]` (§13.8).
+  1024×1024 in one guide `[Sourced]` (§13.7); tiered tables in another
+  put crowd NPCs far lower and heroes higher `[Sourced]` (§13.8).
   Eclipsia budgets are set in the performance playbook and proven on
   device; this file's rule is *spend order*: outline → joints → face/
-  detail, and detail proportional to screen size `[sourced]` (§13.6, §13.8).
+  detail, and detail proportional to screen size `[Sourced]` (§13.6, §13.8).
 
 ### 4.4 Costume construction
 
@@ -293,7 +300,7 @@ Practical consequences `[Eclipsia proposal]`:
 - Layers read by value steps: each costume layer differs from the layer
   beneath by a clear value or hue step, so iso top view separates
   hair / scarf / cloak / dress / gloves as stacked shapes
-  `[Eclipsia proposal]`.
+  `[Proposal]`.
 - Fasteners, trim, embroidery, patches: Read 3 detail, budgeted (§2.5),
   placed at focal areas (chest, hem, cuff), never uniform noise.
 - Wear level per file 30 §5.3 stated on the sheet: Briarford villagers
@@ -325,14 +332,14 @@ Run all of these; record PASS/FAIL/NOT RUN per character (§10).
    a blob, telegraphs read (§8).
 8. **Parade/line-up test.** Whole cast side by side at gameplay zoom:
    no two adjacent members share shape + palette; family resemblance
-   obvious; Elyra unmistakable `[sourced form]` (§13.2, §13.3).
+   obvious; Elyra unmistakable `[Sourced form]` (§13.2, §13.3).
 
 A character that passes in Blender close-up and fails tests 1–6 is not
 "nearly done"; it is designed for the wrong camera.
 
 ---
 
-## 6. Elyra — locked identity and protection rules `[canon]`
+## 6. Elyra — locked identity and protection rules `[Canon]`
 
 Locked elements: short white bob, red eyes, thin gold halo + gold ear
 units, purple scarf/lining, black armour dress + tattered black cloak
@@ -341,7 +348,7 @@ separate layer/system (assembling into weapon forms), no blue outfit.
 
 Design consequences:
 
-- **Iso signature stack** `[Eclipsia proposal]`: white bob cap (top) →
+- **Iso signature stack** `[Proposal]`: white bob cap (top) →
   gold halo ring above/around head → purple scarf band at neck/shoulders
   → black cloak/dress mass → dark mech gloves/boots with steel/gold
   separation → white shards orbiting/assembled. Each layer must separate
@@ -364,7 +371,7 @@ Design consequences:
   saturated purple clothing is corruption or Elyra, nobody else; gold
   halo/ear-unit shapes are Elyra/divine vocabulary. An enemy may *mock*
   one element (a corrupted white mask, a stolen purple cloth) only as a
-  named story exception approved by Neonyne — identity gate `[canon]`.
+  named story exception approved by Neonyne — identity gate `[Canon]`.
 - **Variants** (damage state, hood, later-chapter changes) are identity
   decisions: proposed with sheets/captures, decided by Neonyne, recorded
   here. Agents do not drift Elyra by increments.
@@ -386,7 +393,7 @@ file supplies the damage layer that sits on top of its expressions),
 Where this section and a neighbour both mention a cue, the neighbour's
 numbers/technique govern; this section governs stage design and read.
 
-**Canon `[canon]`:** Elyra is more human, with skin hands, at full
+**Canon `[Canon]`:** Elyra is more human, with skin hands, at full
 health; more robotic parts show when damaged. Identity (§6): short
 white bob, red eyes, thin gold halo + gold ear units, purple
 scarf/lining only, black armour dress/cloak, white crystal shards
@@ -402,7 +409,7 @@ Header correction is a coordinator sync item, not a design choice here.
   state on the model (stance/idle/walk swaps for injury, wounds on the
   body) communicates without garish bars, but diegetic-only health is
   slower to read and camera-dependent; urgent body state is served best
-  by a persistent overlay *or redundant signals* `[sourced]` (§13.19).
+  by a persistent overlay *or redundant signals* `[Sourced]` (§13.19).
   Eclipsia consequence: Elyra's body shows *stage* (how hurt, in story
   terms), the HUD (`16`) shows *amount* (exact HP, heal decisions).
   Neither replaces the other; a player who never looks at the bar still
@@ -411,7 +418,7 @@ Header correction is a coordinator sync item, not a design choice here.
 - **Thresholds, not per-hit accumulation.** Injury stance in the
   sourced example triggers at a critical-health threshold, not on every
   scratch, and behaviour must agree with the visual (a limping
-  character with chipper dialogue breaks immersion) `[sourced]`
+  character with chipper dialogue breaks immersion) `[Sourced]`
   (§13.19). Eclipsia: discrete stages (§6A.3), and portrait expression
   stays independent of stage (§6A.5) so a warm line at critical HP
   reads as character, not a bug.
@@ -419,20 +426,20 @@ Header correction is a coordinator sync item, not a design choice here.
   in ~20-point health bands (healthy → mussed → grimacing → dirty →
   near-death) is a decades-old readable system; fighting-game damage
   (bruising/swelling) likewise reads best in close-up, barely at
-  gameplay distance `[sourced]` (§13.19). Eclipsia: portrait carries
+  gameplay distance `[Sourced]` (§13.19). Eclipsia: portrait carries
   the fine detail, gameplay sprite carries big part/posture changes —
   never ask the small sprite to show what only the portrait can.
 - **Layered skins, only changed slots.** Damage states as a skin over
   one rig — author only the slots that differ, unmatched slots fall
   back to base — avoids duplicating the whole character per state
-  `[sourced]` (§13.19). This is the budget rule for §6A.7: overlays and
+  `[Sourced]` (§13.19). This is the budget rule for §6A.7: overlays and
   part swaps, never a second Elyra.
 - **Not colour alone.** Low-health warnings that rely only on a colour
   change are easy to miss; pair colour with shape/motion/label
-  `[sourced]` (§13.19, via §13.9 discipline). Every Elyra stage below
+  `[Sourced]` (§13.19, via §13.9 discipline). Every Elyra stage below
   changes at least two of: part shape, posture, value pattern, motion.
 
-### 6A.2 Design principles `[Eclipsia proposal]`
+### 6A.2 Design principles `[Proposal]`
 
 1. **Reveal, not replacement.** Damage uncovers what was always under
    the human surface — clean panel seams, pale warm steel, gold joint
@@ -489,10 +496,10 @@ numbers, but stages must stay synchronised across files.
 | D4 | Brink | exactly 1 HP | >5% or any heal above 1 HP, whichever `48` proves |
 
 - **Hysteresis (+5 points)** stops stage flicker when HP hovers on a
-  boundary under chip damage/small heals `[sourced]` (§13.19): enter
+  boundary under chip damage/small heals `[Sourced]` (§13.19): enter
   and exit use different limits, the gap holds the state.
 - **D4 is D3 plus urgency cues, not a fifth body** (§6A.4): it exists
-  because ultimate self-damage floors at 1 HP `[canon]`, and "one hit
+  because ultimate self-damage floors at 1 HP `[Canon]`, and "one hit
   from death because I chose the ultimate" must read differently from
   ordinary critical. Enemy damage leaving her at 1 HP shows the same
   D4 — the body does not know who hurt her.
@@ -500,7 +507,7 @@ numbers, but stages must stay synchronised across files.
   damage memory across sanctuary rest (story-authored injury, if ever,
   is a separate flag with Neonyne approval, §6 variants rule).
 
-### 6A.4 Parts progression — what shows, stage by stage `[Eclipsia proposal]`
+### 6A.4 Parts progression — what shows, stage by stage `[Proposal]`
 
 Gameplay sprite = §7.12 detailed 2D, 8 directions (5 authored).
 Portrait = `67` bust, expression layer underneath (§6A.5).
@@ -525,7 +532,7 @@ drooping shards (Read 1: silhouette/posture change in a crowd). D4 =
 pulse sync only. If D2 cannot be told from D0 at phone size in the
 §6A.8 test, enlarge exposed value area before adding detail.
 
-### 6A.5 Portrait sync (`67` interface) `[Eclipsia proposal]`
+### 6A.5 Portrait sync (`67` interface) `[Proposal]`
 
 - Damage is **one overlay layer above the expression layer**: cheek
   plate, neck/shoulder seam, hair-muss at D3, scarf/armour edge as in
@@ -548,7 +555,7 @@ pulse sync only. If D2 cannot be told from D0 at phone size in the
 
 ### 6A.6 Transitions, healing reversal, ultimate
 
-- **Stage-up beat** `[Eclipsia proposal]`: swap parts during the hit
+- **Stage-up beat** `[Proposal]`: swap parts during the hit
   flash (`15`) so the pop is masked (`02` precedent), with a brief
   120–200 ms seam-light travel along the new opening. No interrupt,
   no input lock, no camera move. Crossing two stages in one hit shows
@@ -562,7 +569,7 @@ pulse sync only. If D2 cannot be told from D0 at phone size in the
   crossing; the part swap itself waits for the hysteresis exit
   (§6A.3) so she does not flicker whole/broken at a boundary.
   Sanctuary rest / respawn (`92`/`95`) always returns D0.
-- **Ultimate self-damage** `[canon floor 1 HP]`: stage update lands on
+- **Ultimate self-damage** `[Canon floor 1 HP]`: stage update lands on
   the cost-paid frame synchronised with `70` §10.3 (HP drain frame =
   cost pulse frame = stage-swap frame). If the ultimate crosses a
   threshold, the new stage is part of the cost read; if it lands her
@@ -573,7 +580,7 @@ pulse sync only. If D2 cannot be told from D0 at phone size in the
 - **Death** is not D5: D3/D4 is the most damaged living read; death
   presentation and sanctuary return are `92`'s, and she respawns D0.
 
-### 6A.7 Asset-count budget `[Eclipsia proposal]`
+### 6A.7 Asset-count budget `[Proposal]`
 
 Rule: overlays/part-swaps on the §7.12 rig only. No stage redraws a
 clip, a direction set, or an expression set. D4 adds zero drawings.
@@ -631,7 +638,7 @@ different game. Family resemblance should be visible in the parade test
 Faction/role visual language helps players learn fast: consistent codes
 — silhouette traits shared by a faction (all guards helmeted, all
 healers soft/round), class colour coding, threat encoded by size
-`[sourced]` (§13.4). Eclipsia factions `[Eclipsia proposal]`:
+`[Sourced]` (§13.4). Eclipsia factions `[Proposal]`:
 
 | Group | Silhouette trait | Palette slot | Shape |
 |---|---|---|---|
@@ -669,14 +676,14 @@ Before designing a new character, check the matrix for collisions
 parade test in text form; if the matrix shows a collision, the capture
 will too. Update the matrix in the same change as the character.
 
-### 7.4 NPC identity card — want / verb / motif / voice `[Eclipsia proposal]`
+### 7.4 NPC identity card — want / verb / motif / voice `[Proposal]`
 
 §7.2 tiers decide production spend; the identity card decides whether the spend reads as a
 person. Character-bible practice separates public want, hidden need, fear, relationships, voice
 samples and gameplay function so an ensemble does not sound like one writer; Stardew encodes
 cheap identity axes (age, manners, social anxiety, relationships) in data to drive dialogue
 variants; Hades makes gods identifiable from one line via verbal tic — copy the tic, not the
-22,000-line volume `[sourced]` (§13.13). One line per named/functional NPC, **no card = no
+22,000-line volume `[Sourced]` (§13.13). One line per named/functional NPC, **no card = no
 production**:
 
 `Want (visible today) | Verb (what they repeatedly DO) | Motif (prop/colour/shape) | Voice (sentence length + tic + forbidden phrase) | Wound/Lie (arc tier only)`
@@ -690,16 +697,16 @@ production**:
   reach is authoring spend with zero player return.
 - Card lives in the registry (§7.8); writers, art and quest scripts read the same card.
 
-### 7.5 Modular kit math — clones are a salient-tuple problem `[Eclipsia proposal]`
+### 7.5 Modular kit math — clones are a salient-tuple problem `[Proposal]`
 
 Raw combination counts are meaningless (a modular townsfolk pack advertises 4,680 combos from
-6 skin tones × 30 hairstyles × 26 outfits `[sourced]` §13.14); players clone-detect on the
+6 skin tones × 30 hairstyles × 26 outfits `[Sourced]` §13.14); players clone-detect on the
 **salient tuple: body base + head/hair shape + torso colour-block**. Genshin's criticised ~5
-recycled NPC bodies show body count, not outfit count, is the bottleneck `[sourced]` (§13.14).
+recycled NPC bodies show body count, not outfit count, is the bottleneck `[Sourced]` (§13.14).
 Briarford kit proposal (counts align with file 47 tiers, 24–44 townsfolk + Nia):
 
 - **5 body bases** (child, slim teen, average adult, broad adult, stooped elder — 3 rigs +
-  posture/scale variants; height variance ±10–15% `[sourced]` §13.14) × ~12 hair/head shapes ×
+  posture/scale variants; height variance ±10–15% `[Sourced]` §13.14) × ~12 hair/head shapes ×
   ~8 hair colours × 6 skin tones (file 30 §4.6 ramps) × ~10 torsos × ~6 leg/skirt shapes × ~8
   headwear/accessories. Unique meshes ≈ kit parts (~45), not 44 characters.
 - **No duplicate salient tuple in the village; no shared torso+hair within one screen/zone**
@@ -707,11 +714,11 @@ Briarford kit proposal (counts align with file 47 tiers, 24–44 townsfolk + Nia
   at one stall is the screenshot players post.
 - **Named NPCs reserve one exclusive motif item/colour**; the ambient kit may not roll it.
   Role lanes lock one slot (smith = apron + hammer, guard = helm + spear); other slots free;
-  exclusion rules prevent lane bleed (no guard helm on the baker) `[sourced]` (§13.14).
+  exclusion rules prevent lane bleed (no guard helm on the baker) `[Sourced]` (§13.14).
 - If budget cuts: cut ambient count before named motif/voice. A smaller remembered village
   beats 44 clones.
 
-### 7.6 Diversity inside one style family `[Eclipsia proposal]`
+### 7.6 Diversity inside one style family `[Proposal]`
 
 Quota the **cast matrix** (§7.3), not individuals — gaps and stereotypes are visible only in
 aggregate, on a contact sheet sorted by body/skin/age:
@@ -729,12 +736,12 @@ aggregate, on a contact sheet sorted by body/skin/age:
   material families for everyone. Diversity in parameters, unity in rendering — that is the
   family rule (§7.1) stated as a production method.
 
-### 7.7 Role readability gate at phone iso zoom `[Eclipsia proposal]`
+### 7.7 Role readability gate at phone iso zoom `[Proposal]`
 
 At Briarford zoom the character is small and seen from above: enlarge head/shoulders/prop, cut
 detail, let silhouette and colour carry identity, test solid-black and greyscale at game
-camera `[sourced]` (§13.15). CrossCode's NPCs — even shopkeepers — are recognisable by
-appearance/dialect so players track who sells what `[sourced]` (§13.15); that tracking is the
+camera `[Sourced]` (§13.15). CrossCode's NPCs — even shopkeepers — are recognisable by
+appearance/dialect so players track who sells what `[Sourced]` (§13.15); that tracking is the
 functional point, not charm. Gate, at real zoom on phone width (`NOT RUN` until populated
 Briarford capture exists):
 
@@ -747,7 +754,7 @@ colour-block > legs. Props must exit the body outline (spear vertical, basket on
 diagonal). Face detail is close-framing spend only (§12 open decision) — do not spend the
 budget where the camera cannot see it.
 
-### 7.8 NPC registry and naming `[Eclipsia proposal]`
+### 7.8 NPC registry and naming `[Proposal]`
 
 One registry is the single source writers/art/quests read (file 56 owns data design; this file
 owns the fields that make an NPC a person):
@@ -760,11 +767,11 @@ owns the fields that make an NPC a person):
   Name must be shoutable across a plaza in-world.
 - Registry update is part of the same change as the character (§7.3 matrix rule, extended).
 
-### 7.9 Relationships and memory — bits, not hearts `[Eclipsia proposal]`
+### 7.9 Relationships and memory — bits, not hearts `[Proposal]`
 
 Stardew's one integer per villager (250 pts/heart) is cheap and legible but grindy; Yakuza
 builds attachment through repeated brief encounters and callbacks, not one big scene
-`[sourced]` (§13.16). Eclipsia has no romance/meter canon, so:
+`[Sourced]` (§13.16). Eclipsia has no romance/meter canon, so:
 
 - **Three memory bits per named NPC:** met / helped-or-harmed / witnessed-event — plus one
   household gossip hop (kin gets a variant line). Ambient NPCs remember nothing individually;
@@ -774,11 +781,11 @@ builds attachment through repeated brief encounters and callbacks, not one big s
 - Repeated brief encounters over one long scene for attachment (Second Bowl table is the
   Chapter 1 engine for this, file 13 §4.8).
 
-### 7.10 Quest-giver signalling without "!" flood `[Eclipsia proposal]`
+### 7.10 Quest-giver signalling without "!" flood `[Proposal]`
 
 Yakuza: Like a Dragon uses grey bubbles for new substories, blue for continuation —
 discoverable without exclamation spam; CrossCode signals talkable NPCs by proximity icon and
-overheard conversation, some interruptible into real dialogue `[sourced]` (§13.17). Three
+overheard conversation, some interruptible into real dialogue `[Sourced]` (§13.17). Three
 layers, **max 2 active signals in Briarford at once** (aligns with file 13 discovery budget):
 
 1. **Diegetic:** distress verb/pose, arguing pair, broken cart, a queue where none belongs.
@@ -802,7 +809,7 @@ file 13's to lock — do not quote line counts from here as canon.
 
 ---
 
-### 7.12 2D character design for bigger HD-2D cast (2026-12-28) `[Eclipsia proposal]`
+### 7.12 2D character design for bigger HD-2D cast (2026-12-28) `[Proposal]`
 
 Neonyne direction 2026-12-28: HD-2D liked, **better and bigger 2D
 characters**, MC is 2D, crystals are 2D, start with **8 directions**
@@ -816,10 +823,10 @@ A/B + Neonyne look verdict (gates below NOT RUN).
 sprites are ~8–11% of screen height at ~3 heads (visual estimate, not a
 publisher spec); Sea of Stars/CrossCode sit ~11–16% with 8 angles and
 denser animation; Hades ~17–23% at 5.5–6.5 heads via pre-rendered 3D
-frames — a production scale not to copy `[sourced]` (§13.18). Extra size
+frames — a production scale not to copy `[Sourced]` (§13.18). Extra size
 only pays if it buys expression/gesture (Live A Live's larger redraws)
 and if world scale, texel density, animation density and occlusion move
-with it (DQIII retuned map scale with proportions) `[sourced]` (§13.18).
+with it (DQIII retuned map scale with proportions) `[Sourced]` (§13.18).
 Enlarging Elyra into an Octopath-proportioned town is the named failure.
 
 **Size/proportion proposal (A/B, not lock).** Reconciles 04's
@@ -833,7 +840,7 @@ become legible: Elyra/heroic adult **4.3–5.0 heads**, named adult
 4.3–4.8, teen 3.9–4.3, child 3.0–3.5, elder 4.0–4.6 effective (stoop),
 elf 4.8–5.3, dwarf 3.2–3.7 (adult face/beard/broad hands — never a
 child), beastfolk 3.8–5.0 by species, brute 3.5–4.5, elegant
-villain/boss 4.8–5.5 `[Eclipsia proposal]`. One shared landmark grid
+villain/boss 4.8–5.5 `[Proposal]`. One shared landmark grid
 (head top/chin/shoulder/waist/hip/knee/ankle/sole) across the cast;
 height alone never defines age or species.
 
@@ -858,7 +865,7 @@ are part of the head silhouette. Costume = one dominant garment, one
 waist break, one chest/shoulder feature, large sleeves/skirt/coat-tails/
 apron/armour masses, boots/gloves as value blocks; pattern only at
 surviving scale (2–3 large marks), trim rationed to focal areas.
-Detail/contrast concentrate face–chest–weapon–hands `[sourced]` (§13.18).
+Detail/contrast concentrate face–chest–weapon–hands `[Sourced]` (§13.18).
 
 **Family + anti-clone.** Shared: eye method, outline weight/selout
 logic (04), cluster scale, shading steps per material (shadow/base/
@@ -886,7 +893,7 @@ strap, parting, damaged side; mirroring allowed/forbidden) →
 canvas/baseline/pivot/bounds. Approve cardinals, then diagonals;
 diagonals get hero attention (iso screen time). Identical height,
 baseline, pivot, head size, centre of mass every direction or she bobs
-and changes identity turning `[sourced]` (§13.18). No named character
+and changes identity turning `[Sourced]` (§13.18). No named character
 approved from one front illustration.
 
 **Mirroring + tiers.** 8 directions = 5 unique drawings (S/SE/E/NE/N)
@@ -934,20 +941,20 @@ no art-QC gate re-imposed.
 
 - Each enemy type: unique silhouette readable by type at mid-range,
   composed by combat role (grunt/tank/skirmisher/artillery/swarm/
-  leader/controller) `[sourced]` (§13.9). Recolours/scale-swaps that
+  leader/controller) `[Sourced]` (§13.9). Recolours/scale-swaps that
   read identically in a crowd — silhouette soup — are prohibited
-  `[sourced]` (§13.9). A stronger variant must change silhouette or
+  `[Sourced]` (§13.9). A stronger variant must change silhouette or
   motif, not only hue, and never into reserved-colour confusion.
 - Threat encoding: size, shape sharpness, accent placement and posture
-  scale with danger `[Eclipsia proposal]`. The player should rank three
+  scale with danger `[Proposal]`. The player should rank three
   enemies by threat from a still capture; if they cannot, redesign
   before balancing numbers.
 - Corruption read: dark mass + saturated purple growth/cracks/emissive,
   asymmetry, torn former-identity (a guard's navy tabard ripped, helmet
   split) so the story "this was a person" reads in silhouette. Purple
-  amount scales with corruption tier `[Eclipsia proposal]`; a fully
+  amount scales with corruption tier `[Proposal]`; a fully
   purple enemy is a late-game statement, not a Chapter 1 default.
-  Corruption never appears in Briarford plaza `[canon]` — enemy
+  Corruption never appears in Briarford plaza `[Canon]` — enemy
   placement obeys file 32.
 - Weak points / interactable parts get the accent colour and highest
   local contrast (§2.4); decoration on enemies stays quiet so telegraphs
@@ -958,36 +965,36 @@ no art-QC gate re-imposed.
 - One closed, documented danger vocabulary: every enemy attack maps onto
   existing cue types; telegraph salience grows with damage; no novel
   per-enemy symbol, no cue that occludes the animation it warns about
-  `[sourced]` (§13.9).
+  `[Sourced]` (§13.9).
 - Shape grammar for danger zones: lane = directional strike, cone/fan =
   spread, circle = radial, point pulse = delayed burst, trail = moving
   hazard; consistent mapping between shape, timing and consequence is
-  what makes failure feel fair `[sourced]` (§13.10).
+  what makes failure feel fair `[Sourced]` (§13.10).
 - Red owns danger (colour law): telegraph fills/edges in the danger red
   family, never purple (corruption ≠ immediate danger zone) and never
   white (crystal/sanctuary). Timing bands per punishment tier are
   combat-design numbers; the design rule here is monotonicity — bigger
-  punishment, bigger/longer/multi-channel warning `[sourced]` (§13.9).
+  punishment, bigger/longer/multi-channel warning `[Sourced]` (§13.9).
 - Review telegraphs at real gameplay zoom with minions, VFX overlap,
   environment contrast and UI present; if edges disappear there, it is a
-  gameplay bug, not an art tweak `[sourced]` (§13.10).
+  gameplay bug, not an art tweak `[Sourced]` (§13.10).
 
 ### 8.3 Bosses
 
 - A boss is a concentrated test of the combat language; narrative meaning
   and mechanical challenge point the same direction, and body shape,
   equipment and movement predict the fight's rules (armoured = slow
-  committed attacks, frontal defence) `[sourced]` (§13.11).
+  committed attacks, frontal defence) `[Sourced]` (§13.11).
 - Separate visual layers: primary silhouette identifiable at distance,
   attack indicators (weapon angle, limb position, glowing marks, posture
   change), environmental effects that support mood without hiding the
   threat, damage feedback that shows connect/block/invulnerable
-  `[sourced]` (§13.11).
+  `[Sourced]` (§13.11).
 - Choose one or two dominant fears, not every threat at once
-  `[sourced]` (§13.11). Boss sheet (§9) states the fears, the silhouette
+  `[Sourced]` (§13.11). Boss sheet (§9) states the fears, the silhouette
   promise, phase-change silhouette/colour changes (within colour law),
   and arena contrast plan (boss vs arena ground/walls in greyscale).
-- Scale: boss larger than Elyra by a clear factor `[Eclipsia proposal]`,
+- Scale: boss larger than Elyra by a clear factor `[Proposal]`,
   but proportion distortion and motif do the identity work; a merely
   enlarged grunt fails the parade test beside its own minions.
 - Phase changes must be readable in silhouette or reserved-colour amount

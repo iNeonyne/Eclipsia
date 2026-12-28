@@ -2,12 +2,21 @@
 
 > Prep only (2026-12-27). No ticket here authorises publish/spend/send,
 > canon/identity change, or mass production/integration beyond its own
-> scope. **Maker ≠ QC on every ticket** (roles/11 Test/QC owns proof
-> claims; art final = independent QC, identity/look verdict = Neonyne,
-> listening/device verdicts = Neonyne). Sizes S/M/L are relative planning
+> scope. **Maker ≠ QC for code/proof on every ticket** (independent code QC;
+> **no independent art-QC gate** — art = maker checks + Neonyne look/
+> identity verdict; listening/device verdicts = Neonyne). **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Sizes S/M/L are relative planning
 > guesses, replaced by measured slice velocity. Playbooks in
-> `~/workspace/workflows/`; roles in `~/workspace/workflows/roles/`.
+> `workflows/`; roles in `workflows/roles/`.
 > Slice scope/bounds/budgets: `../06-VERTICAL-SLICE-PREP.md`.
+
+> **Mandatory fields (binding 2026-12-28, see `../05-TICKET-SYSTEM.md`):**
+> every new/Ready ticket below must add verbatim labels `Lane`, `Status`,
+> `Priority`, `Owner`, `Reviewer`, `Outcome`, `Why`, `Scope IN`, `Scope OUT`,
+> `Dependencies`, `Affected paths`, `Touch map` (allowed|forbidden|escalation),
+> `Canon/creative constraints`, `Risks`, `Playbooks/roles/skills`,
+> `Acceptance criteria`, `Test-first plan`, `Verification commands`,
+> `Evidence`, `Budget`, `Rollback/checkpoint`, `Independent review verdict`,
+> `Final status`. Legacy prep tickets lacking them are historical/not Ready.
 
 ## Order + parallel batches
 
@@ -29,7 +38,7 @@ A ticket whose dependency FAILs does not start — rework the dependency.
 - **Work:** Per system (dialogue, UI/HUD, touch, audio, save, combat,
   sanctuary, streaming logic) verdict Keep / Adapt / Rewrite / Drop **with
   run evidence** in current Blazium build; note 2D-node/coordinate coupling.
-  Project checked read-only first; do not break `~/workspace/Eclipsia-Godot`.
+  Project checked read-only first; do not break `game/ (historical name Eclipsia-Godot)`.
 - **Acceptance:** Audit table complete, every verdict backed by a run/capture
   or marked NOT RUN; no "reuse assumed" rows.
 - **QC:** Test/QC (roles/11), not the auditor. **Deps:** none. **Batch 1.**
@@ -46,7 +55,7 @@ A ticket whose dependency FAILs does not start — rework the dependency.
 
 ### P0-REN-01 · Renderer bake-off Compatibility vs Mobile (gate G0) · S
 - **Lead:** Performance/Release (roles/12) · **Playbooks:** 24 (G0, §1–2), 29 §3, 28
-- **Work:** Current project is `gl_compatibility` (desktop+mobile, verified
+- **Work:** Current project is `gl_compatibility` (historical note; target mobile-only Android, verified
   2026-12-27). Compare vs Mobile renderer on identical greybox+well/stairs
   scene: hybrid toon-pixel look, ortho shadows, emissive glow, particles
   (absent on Compatibility), draw calls/tris. **Proposal only in prep**;
@@ -91,7 +100,7 @@ A ticket whose dependency FAILs does not start — rework the dependency.
   atlas test plan, UV margins. Prototype `elyra-blender/` = reference only.
 - **Acceptance:** Spec + blockout silhouette judged at iso gameplay camera
   (not close-up); identity checklist vs canon C hood-off, item by item.
-- **QC:** Rig/Animation (roles/08) deformability + independent art QC;
+- **QC:** Rig/Animation (roles/08) deformability + maker art checks (no art-QC gate);
   identity verdict Neonyne. **Deps:** P0-CAM-01. **Batch 2.**
 
 ### P0-CMB-01 · Combat data + telegraph spec · S

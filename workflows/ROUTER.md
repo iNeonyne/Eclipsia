@@ -2,10 +2,16 @@
 
 Before any Eclipsia task: find your task below, read **READ FIRST**,
 skim **ALSO**, name them + role(s) in the ticket/brief, turn checklists
-into ticket items. Faster: `python3 ~/workspace/workflows/find_playbook.py "<task>"`
-Search inside playbooks: `python3 ~/workspace/workflows/find_playbook.py --grep "<term>"`
+into ticket items. Faster: `python3 workflows/find_playbook.py "<task>"`
+Search inside playbooks: `python3 workflows/find_playbook.py --grep "<term>"`
 
 **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+
+**Fences (2026-12-28): excluded topics (localization, accessibility,
+marketing, monetization) are never routed — not even to Playbook Scout.
+Pixel Snapper is BANNED (Unfaker allowed, Track B only). Local tools:
+Blazium + Blender + Git LFS only; every other tool playbook is a
+NOT INSTALLED historical record.**
 
 No match? Playbook Scout
 (`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.
@@ -26,12 +32,12 @@ No match? Playbook Scout
 | Combat: attacks, dash, shard forms, skills, encounters | `07-combat-design.md`<br>`25-animation-combat-feel.md` | `15-vfx.md`<br>`17-enemy-ai.md`<br>`48-game-balance.md`<br>`34-difficulty-balancing.md` | `roles/04-gameplay-combat.md` |
 | Enemy AI / behaviour / navigation / steering | `17-enemy-ai.md` | `07-combat-design.md`<br>`18-boss-design.md`<br>`61-enemy-creature-roster-design.md`<br>`60-character-controller-physics-collision.md` | `roles/04-gameplay-combat.md` |
 | Character controller / physics / collision / movement / dash collision / hitbox | `60-character-controller-physics-collision.md` | `01-godot-3d-isometric.md`<br>`07-combat-design.md`<br>`25-animation-combat-feel.md`<br>`53-terrain-ground-roads-water.md`<br>`40-coding-gdscript-architecture-testing-optimization.md` | `roles/04-gameplay-combat.md` |
-| Enemy roster / creature types / encounter composition / corruption stages | `61-enemy-creature-roster-design.md` | `17-enemy-ai.md`<br>`07-combat-design.md`<br>`18-boss-design.md`<br>`31-character-design.md`<br>`48-game-balance.md` | `roles/04-gameplay-combat.md`<br>`roles/05-character-art.md` |
+| Enemy roster / creature types / encounter composition | `61-enemy-creature-roster-design.md` | `17-enemy-ai.md`<br>`07-combat-design.md`<br>`18-boss-design.md`<br>`31-character-design.md`<br>`48-game-balance.md` | `roles/04-gameplay-combat.md`<br>`roles/05-character-art.md` |
 | Boss design / boss fight / phases | `18-boss-design.md` | `07-combat-design.md`<br>`17-enemy-ai.md`<br>`25-animation-combat-feel.md`<br>`34-difficulty-balancing.md` | `roles/04-gameplay-combat.md` |
 | Game balance / numbers / TTK / difficulty / progression tuning | `48-game-balance.md`<br>`34-difficulty-balancing.md` | `19-economy-progression.md`<br>`07-combat-design.md`<br>`18-boss-design.md` | `roles/18-balance-designer.md`<br>`roles/04-gameplay-combat.md` |
 | Economy / XP / crystal / coins / skill tree | `19-economy-progression.md` | `49-skills-and-skill-trees.md`<br>`48-game-balance.md`<br>`34-difficulty-balancing.md` | `roles/02-design-roadmap.md` |
 | Skills / skill tree / builds / talents / respec / capstones | `49-skills-and-skill-trees.md` | `07-combat-design.md`<br>`19-economy-progression.md`<br>`48-game-balance.md`<br>`25-animation-combat-feel.md` | `roles/04-gameplay-combat.md`<br>`roles/18-balance-designer.md` |
-| Interaction: talk, doors, pickup, sanctuary, prompts | `42-interaction-system-interactables.md` | `16-ui-ux.md`<br>`29-mobile-only-android.md`<br>`13-game-writing-story-dialogue-lore-quests.md` | `roles/04-gameplay-combat.md`<br>`roles/09-ui-ux.md` |
+| Interaction: talk, doors, pickup, prompts | `42-interaction-system-interactables.md` | `16-ui-ux.md`<br>`29-mobile-only-android.md`<br>`13-game-writing-story-dialogue-lore-quests.md` | `roles/04-gameplay-combat.md`<br>`roles/09-ui-ux.md` |
 | NPC town life / ambient people / companion follower | `47-ambient-npc-town-life-companion.md` | `42-interaction-system-interactables.md`<br>`17-enemy-ai.md`<br>`13-game-writing-story-dialogue-lore-quests.md` | `roles/03-level-town-design.md`<br>`roles/04-gameplay-combat.md` |
 | Map / minimap / navigation UX / fast travel / quest tracking | `46-map-navigation-fast-travel-quest-tracking.md` | `16-ui-ux.md`<br>`21-world-design-open-world.md`<br>`20-save-streaming.md` | `roles/09-ui-ux.md`<br>`roles/03-level-town-design.md` |
 | Lore / worldbuilding / canon continuity / cultures / factions / religion | `59-lore-worldbuilding-canon-continuity.md` | `13-game-writing-story-dialogue-lore-quests.md`<br>`21-world-design-open-world.md`<br>`32-environment-storytelling.md`<br>`30-art-direction-bible.md` | `roles/13-docs-continuity.md`<br>`roles/02-design-roadmap.md` |
@@ -40,7 +46,7 @@ No match? Playbook Scout
 | UI / HUD / menus / touch controls | `16-ui-ux.md`<br>`29-mobile-only-android.md` | `42-interaction-system-interactables.md`<br>`46-map-navigation-fast-travel-quest-tracking.md`<br>`51-icon-making-game-ui.md` | `roles/09-ui-ux.md` |
 | Icons / glyphs / skill icons / launcher icon | `51-icon-making-game-ui.md` | `16-ui-ux.md`<br>`30-art-direction-bible.md`<br>`49-skills-and-skill-trees.md` | `roles/09-ui-ux.md` |
 | Audio / music / SFX / soundtrack / sound | `14-audio-music.md` | `15-vfx.md`<br>`29-mobile-only-android.md` | `roles/10-audio.md` |
-| VFX / particles / shaders effects / corruption / weather effects | `15-vfx.md`<br>`24-shader-lighting-3d-iso.md` | `25-animation-combat-feel.md`<br>`08-mobile-performance-godot.md` | `roles/04-gameplay-combat.md`<br>`roles/07-texture-material.md` |
+| VFX / particles / shaders effects | `15-vfx.md`<br>`24-shader-lighting-3d-iso.md` | `25-animation-combat-feel.md`<br>`08-mobile-performance-godot.md` | `roles/04-gameplay-combat.md`<br>`roles/07-texture-material.md` |
 | Lighting / shader / day night / shadows / look | `24-shader-lighting-3d-iso.md` | `52-rendering-godot-mobile.md`<br>`30-art-direction-bible.md`<br>`28-engine-blazium-godot-deep.md`<br>`08-mobile-performance-godot.md` | `roles/07-texture-material.md`<br>`roles/12-performance-release.md` |
 | Rendering / renderer / Vulkan / resolution scale / MSAA / draw calls / overdraw / presets | `52-rendering-godot-mobile.md` | `24-shader-lighting-3d-iso.md`<br>`08-mobile-performance-godot.md`<br>`28-engine-blazium-godot-deep.md`<br>`29-mobile-only-android.md` | `roles/12-performance-release.md`<br>`roles/07-texture-material.md` |
 | Art direction / concept art / style consistency / reference board | `30-art-direction-bible.md` | `31-character-design.md`<br>`04-pixel-textures-3d.md`<br>`32-environment-storytelling.md` | `roles/05-character-art.md`<br>`roles/06-prop-environment-art.md` |
@@ -101,7 +107,7 @@ No match? Playbook Scout
 | Spatial partitioning / broadphase / proximity query | `117-spatial-partitioning-query-layer.md` | `08-mobile-performance-godot.md`<br>`77-targeting-soft-lock-aim.md`<br>`42-interaction-system-interactables.md` | `roles/12-performance-release.md` |
 | Pooling / allocation discipline / object pool | `118-pooling-allocation-discipline.md` | `15-vfx.md`<br>`113-memory-shader-compile-stutter.md`<br>`40-coding-gdscript-architecture-testing-optimization.md` | `roles/12-performance-release.md`<br>`roles/04-gameplay-combat.md` |
 | Deterministic fixed tick / input replay / golden replay | `119-deterministic-fixed-tick-replay.md` | `27-qa-playtest.md`<br>`57-ci-headless-build-test-automation.md`<br>`40-coding-gdscript-architecture-testing-optimization.md` | `roles/11-test-qc.md`<br>`roles/12-performance-release.md` |
-| AI 2D sprite cleanup / consistency / Unfaker / Pixel Snapper | `120-ai-2d-sprite-cleanup-consistency.md` | `04-pixel-textures-3d.md`<br>`31-character-design.md`<br>`41-asset-pipeline-import-validation.md`<br>`30-art-direction-bible.md` | `roles/05-character-art.md`<br>`roles/07-texture-material.md` |
+| Make HD-2D character sprite / AI 2D sprite cleanup / consistency / Unfaker (Track B only) | `120-ai-2d-sprite-cleanup-consistency.md`<br>`tools/unfaker.md` | `04-pixel-textures-3d.md`<br>`31-character-design.md`<br>`41-asset-pipeline-import-validation.md`<br>`30-art-direction-bible.md` | `roles/05-character-art.md`<br>`roles/07-texture-material.md` |
 | Token cost / lean briefs / context budget / cheaper agents | `74-token-economy-lean-briefs.md` | `39-agents-parallel-work.md`<br>`44-how-to-research-game-dev.md` | `roles/01-coordinator-producer.md`<br>`roles/15-team-leading.md` |
 | Research a topic / find guides / benchmark games | `44-how-to-research-game-dev.md` | `roles/17-playbook-scout.md` | `roles/17-playbook-scout.md` |
 | Missing playbook? / what should we research next | `roles/17-playbook-scout.md`<br>`44-how-to-research-game-dev.md` | — | `roles/17-playbook-scout.md` |
@@ -114,7 +120,7 @@ No match? Playbook Scout
 | Tool: Blender / Sculta / Material Maker (commands, gotchas) | `tools/blender.md`<br>`tools/blender-addons.md` | `tools/sculta.md`<br>`tools/material-maker.md`<br>`12-blender-3d-modeling-deep.md` | `roles/06-prop-environment-art.md` |
 | Tool: audio/video CLI (LMMS Audacity SoX jsfxr ffmpeg) | `tools/lmms.md`<br>`tools/audacity.md` | `tools/sox.md`<br>`tools/jsfxr.md`<br>`tools/ffmpeg.md`<br>`14-audio-music.md` | `roles/10-audio.md` |
 | Tool: engine/device/release CLI (Blazium scrcpy adb gitleaks uv inklecate) | `tools/blazium.md`<br>`tools/scrcpy-adb.md` | `tools/android-toolchain.md`<br>`tools/gitleaks.md`<br>`tools/uv.md`<br>`tools/inklecate.md`<br>`35-release-google-play.md` | `roles/12-performance-release.md` |
-| Tool: texture/icon/optimize CLI (Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools) | `tools/gltfpack.md`<br>`tools/gltf-transform.md` | `tools/krita.md`<br>`tools/inkscape.md`<br>`tools/oxipng-pngquant.md`<br>`tools/astcenc.md`<br>`tools/pil-fonttools.md`<br>`41-asset-pipeline-import-validation.md` | `roles/12-performance-release.md`<br>`roles/07-texture-material.md` |
+| Tool: HD-2D sprite tools + texture/icon/optimize CLI (LibreSprite Laigter Unfaker Krita Inkscape gltfpack gltf-transform oxipng astcenc pil fonttools) | `tools/libresprite.md`<br>`tools/laigter.md`<br>`tools/unfaker.md` | `tools/gltfpack.md`<br>`tools/gltf-transform.md`<br>`tools/krita.md`<br>`tools/inkscape.md`<br>`tools/oxipng-pngquant.md`<br>`tools/astcenc.md`<br>`tools/pil-fonttools.md`<br>`41-asset-pipeline-import-validation.md` | `roles/12-performance-release.md`<br>`roles/07-texture-material.md` |
 | Terrain / ground / roads / paths / cliffs / water / river / water physics | `53-terrain-ground-roads-water.md` | `06-level-town-design.md`<br>`45-vegetation-nature-foliage-performance.md`<br>`26-procedural-generation.md`<br>`50-isometric-game-design.md`<br>`85-traversal-movement-verbs.md`<br>`60-character-controller-physics-collision.md` | `roles/03-level-town-design.md`<br>`roles/06-prop-environment-art.md` |
 | Paint / texture a model by hand, Ucupaint, bake AO, trim sheet | `54-hand-painted-pixel-texture-production.md` | `04-pixel-textures-3d.md`<br>`30-art-direction-bible.md`<br>`41-asset-pipeline-import-validation.md` | `roles/07-texture-material.md` |
 | Cutscene / cinematic / dialogue staging / scene blocking / skip | `55-cutscene-dialogue-staging.md` | `13-game-writing-story-dialogue-lore-quests.md`<br>`42-interaction-system-interactables.md`<br>`16-ui-ux.md`<br>`47-ambient-npc-town-life-companion.md` | `roles/13-docs-continuity.md`<br>`roles/09-ui-ux.md` |

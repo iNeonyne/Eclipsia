@@ -1,5 +1,12 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 ## Purpose and scope
 
 A deep, practical reference for learning and doing 3D modeling in Blender for
@@ -803,7 +810,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   factory-startup for pure-bpy build/audit/export scripts; **without** it
   (env vars above) when a script needs PolyQuilt/Mio3 UV/Print3D/TexTools,
   and enable add-ons explicitly in the script with an assertion.
-- Installed add-ons (on disk under `blender-config/scripts/addons/`):
+- Blender add-ons (historical/research list — NOT INSTALLED locally beyond Blender itself; re-verify before use):
   `PolyQuilt_Fork`, `mio3_uv`, `print3d_toolbox`, `textools`; Rigify is
   bundled with Blender. Enable-check verified headless 2026-12-27 for the
   four project add-ons via `addon_utils.enable(...)`. A script that needs
@@ -818,7 +825,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 |---|---|---|
 | PolyQuilt (fork) | Fast manual retopo quad drawing | GUI-oriented; agents use it via saved topology, not simulated clicks |
 | Mio3 UV | UV align/straighten, island tools | Operators need context override headless (below) |
-| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | Verify operator names against installed version before scripting |
+| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | TexTools NOT INSTALLED locally — verify/re-install before scripting |
 | Print3D Toolbox | Manifold/volume checks | Useful audit inspiration; agents usually audit via bmesh directly |
 | Rigify (bundled) | Character rig generation (file 05) | Enable explicitly; metarig workflow in file 05 |
 
@@ -1154,8 +1161,7 @@ the learning order; later exercises assume earlier gates.
 ## QC checklist with measurable gates
 
 Per asset. **Computed** gates run in the audit script; **judged** gates
-need eyes (independent QC for final status; makers never self-QC
-substantial work).
+need eyes (independent code/proof QC; art look/final = user's verdict, no independent art-QC gate).
 
 ### Computed gates
 
@@ -1214,7 +1220,7 @@ Routes differ by asset: crate = blockout→tiling texture; hero character
 
 - **Greybox from the kit itself:** lock grid module, pivot convention,
   texel density first; block out with kit proxies so final pieces swap
-  in without rebuilding the level [S41]. Eclipsia: 64 px/m lock.
+  in without rebuilding the level [S41]. Eclipsia: 64 px/m [superseded → 128 px/m town] lock.
 - **Trim sheets + tiling + decals + vertex paint:** one shared sheet
   mapped by UV bands gives dozens of objects one material/draw call;
   tiling carries large flats, decals/vertex colour break repetition

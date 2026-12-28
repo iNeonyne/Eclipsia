@@ -1,5 +1,8 @@
 # Audacity Playbook — Edit, Clean & Loop-Fix (Single Files)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
 > Blazium/Godot + GDScript, agents headless. Design authority:
 > [../14-audio-music.md](../14-audio-music.md). Siblings:
@@ -13,10 +16,10 @@
 
 ## Version / path / licence
 
-| Item | Value (local, `~/workspace/tools/APPS.md`) |
+| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
 |---|---|
 | Version | **4.0.2** (Qt rebuild; `.aup4` project format, one-way from `.aup3`) |
-| Path | `~/workspace/tools/apps/Audacity.AppImage` (71 MB, portable) |
+| Path | `tools/apps/Audacity.AppImage (machine-local, wiped)` (71 MB, portable) |
 | Licence | GPL-3.0 (output is ours; plugin/sample licences logged separately) |
 | Missing in 4.0.x | **Macro Manager, scripting pipe (`mod-script-pipe`), Mixer, Time Tracks, Note/MIDI tracks, VAMP/LADSPA hosting, Play-at-speed** |
 | Verified | `--version` headless per APPS.md (needs `libs/` libEGL via `LD_LIBRARY_PATH`) |
@@ -79,7 +82,7 @@ Launch / version (AppImage recipe from APPS.md; Audacity needs the
 portable `libEGL` in `apps/libs/`):
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
 LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -91,7 +94,7 @@ GUI session for surgical edit (agent-driven, screenshot proof required;
 offscreen cannot be screenshotted usefully — use Xvfb):
 
 ```bash
-cd ~/workspace/tools/apps && mkdir -p .tmp .home
+cd tools/apps (machine-local, wiped) && mkdir -p .tmp .home
 TMPDIR=$PWD/.tmp HOME=$PWD/.home \
 LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
   xvfb-run -a ./Audacity.AppImage --appimage-extract-and-run input.wav
@@ -102,7 +105,7 @@ There is **no** supported `audacity --batch/--macro/--script` route in
 4.0.2 — the agent equivalents for the same operations:
 
 ```bash
-SOX=~/workspace/tools/bin/sox
+SOX=tools/bin/sox (machine-local, wiped)
 $SOX in.wav out.wav trim 0.05 -0.02 fade 0.005 -0 0.01   # trim+fades
 $SOX in.wav out.wav highpass 40 dcshift 0 norm -1        # clean+headroom
 ffmpeg -i in.wav -af loudnorm=I=-18:TP=-1:LRA=11:print_format=json -f null -
@@ -141,7 +144,7 @@ ffmpeg -i in.wav -af loudnorm=I=-18:TP=-1:LRA=11:print_format=json -f null -
 
 ## Verdict
 
-**KEEP — surgical edit/clean/loop-fix only.** Valuable waveform editor,
+~~**KEEP — surgical edit/clean/loop-fix only.** Valuable waveform editor,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 but 4.0.2 is **not** a batch/headless tool: no macros, no scripting
 pipe, no edit CLI. Pipeline rule: Audacity fixes one file by hand;
 SoX/ffmpeg do everything repeatable. Revisit if a future pinned
@@ -149,7 +152,7 @@ Audacity restores macros — verify in that build, don't assume.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md`, `~/workspace/workflows/14-audio-music.md` §§5, 7–9
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`, `workflows/14-audio-music.md` §§5, 7–9
 - Audacity 4.0.0 release notes (Macro Manager/scripting pipe not
   available, `.aup4`): https://www.audacityteam.org/changelog/4.0.0/
 - Audacity manual, Macros (Audacity 3 feature, for contrast):

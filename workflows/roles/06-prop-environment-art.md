@@ -1,14 +1,40 @@
-# Role 06 — Prop & Environment Art (Eclipsia, 3D Isometric / Blender / Pixel Textures)
+# Role 06 — Prop & Environment Art (Eclipsia, Isometric 3D Town / Blender / 128 px/m)
+
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
 
 > **Status / authority warning.** This role brief is written for the
 > **3D-isometric, Blender-modelled, pixel-textured** direction recorded in
-> `~/workspace/workflows/README.md` (2026-12-27). It does **not** override
+> `../README.md` (2026-12-27). It does **not** override
 > canon or process authority: `gdd-canon.md` governs story/design facts and
-> `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` governs
+> `../../studio/OPERATING-CONTRACT.md` governs
 > process — and that master directive still says *pure 2D, do not convert to
-> 3D*. Until Neonyne explicitly reconciles that conflict (a canon/identity
-> gate), treat everything here as a **proposed pipeline / role definition**,
-> not permission to silently replace the canonical art direction.
+> 3D*. That conflict is resolved by the 2026-12-28 HD-2D lock in the header
+> above; body text below that assumes a fully 3D-modelled cast is
+> superseded/historical for Elyra/NPCs (detailed 2D sprites, 256×384).
 > Companion workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
 > `../04-pixel-textures-3d.md` (palette/texel density),
 > `../06-level-town-design.md` (Briarford layout/greybox),
@@ -284,7 +310,7 @@ palette, not texture size, define the look [S5][S6]. Aligned with
 | Tree / large vegetation | 500–2,000 (cards + trunk) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
 | Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
 
-- **Texel density:** one locked value everywhere (64 px/m primary candidate;
+- **Texel density:** one locked value everywhere (64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] primary candidate;
   256² then covers 4 m — a house wall). Tested vs 32/128 on well/stairs at
   gameplay zoom (workflow 04). Hero props get stronger silhouette/contrast,
   **not** finer texels.

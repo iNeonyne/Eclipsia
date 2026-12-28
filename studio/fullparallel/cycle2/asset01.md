@@ -1,5 +1,8 @@
 # ASSET-01 — duplicate shipped waste (Studio Production, cycle2)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Maker only; independent QC owed. Ch1 NOT ready, Gate 1A 0/2.
 Playbook 41 §7.3 (mipmaps ON for 3D, extract shared over embedded
 copies), §13 (unique texture per prop anti-pattern). Touch map obeyed.

@@ -1,9 +1,15 @@
 # 57 — CI / Headless Build & Test Automation (local-first)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
+
+
 Researched/written 2026-12-27. Eclipsia: **3D isometric, mobile-only
 Android**, Blazium **0.9.149** + GDScript, agents-only development,
 Neonyne directs from mobile and does not code. Canon + master directive
-(`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`) +
+(`game/docs/MASTER_AGENT_INSTRUCTIONS.md`) +
 Neonyne's latest direction win on any conflict with this file.
 
 **Labels:** `[Canon]` locked direction/master directive · `[Sourced]`
@@ -71,7 +77,7 @@ out; and who triages which red stage.
   future hosted CI is a thin wrapper that calls the identical script
   at an approved milestone — YAML contains no logic (40 §6.2).
 - `[Proposal]` **One entry point: `tools/verify.sh`** in
-  `~/workspace/Eclipsia-Godot/`, with modes `--fast` (ticket inner
+  `game/`, with modes `--fast` (ticket inner
   loop), default (integration), `--milestone` (adds debug APK +
   clean-room + visual), `--visual`, `--device` (gated, §11),
   `--update-goldens` (explicit, reviewed diff). It absorbs — does not
@@ -109,25 +115,25 @@ out; and who triages which red stage.
   *incapable* of release-signing by accident: no release env vars
   read, no release preset invoked, in any default/milestone mode.
 
-## 3. Current state — verified read-only 2026-12-27 `[Local]`
+## 3. Current state — verified read-only 2026-12-27 — HISTORICAL snapshot, re-verify before use `[Local]`
 
 Inspected, not modified; nothing built, no APK produced, no push.
 
 | Fact | Evidence |
 |---|---|
-| `tools/verify.sh` **does not exist** | listing of `Eclipsia-Godot/tools/`: `asset_validator.py`, `capture_ui.gd`, `proof_ladder.sh`, `residency_audit.py`, `resource_streamer.gd`, `run_blazium.sh`, allowlist |
+| `tools/verify.sh` **does not exist** | listing of `game/tools/`: `asset_validator.py`, `capture_ui.gd`, `proof_ladder.sh`, `residency_audit.py`, `resource_streamer.gd`, `run_blazium.sh`, allowlist |
 | `tools/proof_ladder.sh` exists (Cycle 8) | rungs STATIC→IMPORTED→AUTOTEST→RUNTIME→BUILT→DEVICE; `timeout 600` per rung; logs `/tmp/eclipsia-ladder-<rung>.log`; optional `--with-apk` (debug export + `sha256sum` + `aapt2 dump badging` head); DEVICE always NOT RUN; exit 1 if any run rung FAILs; optional flat JSON |
 | `tools/run_blazium.sh` exists | subcommands `import|autowork|autotest|playthrough|run|all`, `timeout 300` each, `set -euo pipefail` |
 | Autowork config present | `.autoworkconfig.json` = `{"include_subdirectories":true,"test_directories":["res://tests/gdscript"]}`; 19 `test_*.gd` files under `tests/gdscript/` |
 | Playthrough harness present | `scripts/autotest.gd` (+ `.uid`); invoked via `-- --autotest` / `-- --playthrough-check` per `run_blazium.sh` |
 | No `lefthook.yml`, no `gdlintrc`/`.gdlintrc` in project | absent from project root listing — lint/format/hook config is unadopted, not merely unwired |
 | Preset `Android` | `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
-| Renderer still `gl_compatibility` | `project.godot` both keys; BOUNDARIES: Mobile (Vulkan) primary, flip + re-capture owed (52 owns) — pipeline records, never flips |
+| Renderer still `gl_compatibility` | `project.godot` both keys; BOUNDARIES: Mobile (Vulkan) primary, flip + re-capture owed (52 owns) — pipeline records, never flips | [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
 | Main scene | `res://scenes/main.tscn`; features `4.8, GL Compatibility` |
 | `.godot/` cache exists | `imported/`, uid/class caches present — warm-cache timings will flatter; clean-room mode must delete/ignore it (§6) |
-| Project dir is **not itself a git repo root** | `git -C ~/workspace/Eclipsia-Godot status` → not a git repository `[Verify]` where the repo root actually is before wiring lefthook/gitleaks-staged; hooks installed at the wrong root silently never fire |
-| Tools installed, **not on PATH** | gdtoolkit 4.8.0 + ruff 0.17.8 + lefthook 2.3.3 in `~/workspace/tools/uv-tools/bin/`; shellcheck 0.12.0, gitleaks, uv/uvx, gltfpack, scrcpy in `~/workspace/tools/bin/` (APPS.md) — `verify.sh` must resolve absolute paths or prepend these dirs, never assume PATH |
-| Export templates pinned | `~/workspace/tools/blazium/export_templates/0.9.149.release/` |
+| Project dir is **not itself a git repo root** | `git -C game/ status` → not a git repository `[Verify]` where the repo root actually is before wiring lefthook/gitleaks-staged; hooks installed at the wrong root silently never fire |
+| Tools installed, **not on PATH** | gdtoolkit 4.8.0 + ruff 0.17.8 + lefthook 2.3.3 in `tools/uv-tools/bin/ (NOT INSTALLED locally) `; shellcheck 0.12.0, gitleaks, uv/uvx, gltfpack, scrcpy in `tools/bin/ (NOT INSTALLED locally) ` (APPS.md) — `verify.sh` must resolve absolute paths or prepend these dirs, never assume PATH |
+| Export templates pinned | `~/workspace/tools/blazium/export_templates/0.9.149.release/` (machine-local) |
 | `asset_validator.py` is **2D-era** | docstring: "pure 2D pixel art", FAILs PNGs unless lossless + `mipmaps/generate=false` — that contradicts 3D pixel-texture import policy (tools/blazium.md §6.4: mipmaps on for world textures). Wiring it in unchanged would FAIL correct 3D assets. It needs the reuse audit (keep/adapt/delete) before it can be a gate (§5 stage 5, §13 P0) |
 
 Prior proof on record (40): old 2D slice Autowork **215 tests / 6,110
@@ -241,11 +247,11 @@ that cannot produce its artefact is FAIL, never PASS-by-exit-0.
 
 ## 5. The one-command pipeline `[Proposal]`
 
-Entry point: `Eclipsia-Godot/tools/verify.sh`. Bash,
+Entry point: `game/tools/verify.sh`. Bash,
 `set -uo pipefail` (**not** `-e` globally: the script must collect
 stage verdicts and always print the report; `-e` inside stage
 functions only). Resolves tool paths absolutely (`BLAZIUM`,
-`~/workspace/tools/uv-tools/bin`, `~/workspace/tools/bin`), records
+`tools/uv-tools/bin (NOT INSTALLED locally)`, `tools/bin (NOT INSTALLED locally)`), records
 every tool version in the report header, stdin `< /dev/null`
 everywhere, `timeout` on every external command.
 
@@ -332,7 +338,7 @@ QC. Contract:
   inspected by independent QC.
 - Captures prove layout/occlusion/material/animation state under
   software GL. They do **not** prove mobile GPU behaviour, Vulkan
-  (Mobile renderer) output while project is `gl_compatibility`, or
+  (Mobile renderer) output while project is `gl_compatibility`, or [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
   POCO colour. Report line says so verbatim (§6.2).
 
 ### 5.4 Android debug APK stage (stage 10)
@@ -440,7 +446,7 @@ the *evidence* under Proof, not a replacement digest.
 
 `[Proposal]` `lefthook.yml` at the **actual repo root** (`[Verify]`
 §3 — resolve before installing; a hook in a non-repo directory is
-decoration). Installed via `~/workspace/tools/uv-tools/bin/lefthook
+decoration). Installed via `tools/uv-tools/bin/ (NOT INSTALLED locally) lefthook
 install`. Jobs, parallel, staged-files only, check-only:
 
 ```yaml
@@ -449,18 +455,18 @@ pre-commit:
   jobs:
     - name: gdlint
       glob: "*.gd"
-      run: ~/workspace/tools/uv-tools/bin/gdlint {staged_files}
+      run: tools/uv-tools/bin/ (NOT INSTALLED locally) gdlint {staged_files}
     - name: gdformat-check
       glob: "*.gd"
-      run: ~/workspace/tools/uv-tools/bin/gdformat --check {staged_files}
+      run: tools/uv-tools/bin/ (NOT INSTALLED locally) gdformat --check {staged_files}
     - name: ruff
       glob: "*.py"
-      run: ~/workspace/tools/uv-tools/bin/ruff check {staged_files}
+      run: tools/uv-tools/bin/ (NOT INSTALLED locally) ruff check {staged_files}
     - name: shellcheck
       glob: "*.sh"
-      run: ~/workspace/tools/bin/shellcheck {staged_files}
+      run: tools/bin/ (NOT INSTALLED locally) shellcheck {staged_files}
     - name: gitleaks-staged
-      run: ~/workspace/tools/bin/gitleaks git --staged --no-banner
+      run: tools/bin/ (NOT INSTALLED locally) gitleaks git --staged --no-banner
 ```
 
 Discipline: total hook budget **< 10 s** on a typical commit; no
@@ -520,7 +526,7 @@ design smell to ticket, not a storage problem to absorb (§9).
 
 | Artifact | Location | Retention `[Proposal]` |
 |---|---|---|
-| Run reports + logs + JUnit/JSON + diffs | `Eclipsia-Godot/build/verify/<run-id>/` | last 20 runs or 14 days, whichever larger; milestone runs kept until next milestone |
+| Run reports + logs + JUnit/JSON + diffs | `game/build/verify/<run-id>/` | last 20 runs or 14 days, whichever larger; milestone runs kept until next milestone |
 | Debug APKs | `build/verify/<run-id>/eclipsia-debug.apk` (+ sha256 file) | last 3 milestone APKs; ticket APKs deleted with run dir |
 | Visual captures (non-golden) | run dir `visual/` | with run dir; goldens live in `tests/goldens/`, committed |
 | `.godot/` import cache | project | engine-managed; clean-room copies deleted after run; never committed as truth (tools/blazium.md) |
@@ -551,7 +557,7 @@ presents as engine flakiness.
   presence = exit 5 gate refusal. This closes the "someone exported
   a var in the shell" accident path.
 - Keystore files live outside the repo (`~/workspace/tools/blazium/
-  keystores/` per tools/blazium.md), never committed, never copied
+  keystores/` (machine-local) per tools/blazium.md), never committed, never copied
   into `build/`, passwords never printed/logged/echoed — log
   redaction grep for `keystore.*pass|password` in stage logs as
   belt-and-braces, FAIL if matched with a value.
@@ -763,11 +769,11 @@ Tested comparisons (secondary, methods + versions stated in §4.2):
 - Fastlane Godot Android shape (debug APK vs release AAB, env secrets) —
   https://github.com/mad-science-software/fastlane-plugin-godot/blob/HEAD/examples/android-play/README.md
 
-Local (read-only, 2026-12-27): `Eclipsia-Godot/tools/proof_ladder.sh`,
+Local (read-only, 2026-12-27): `game/tools/proof_ladder.sh`,
 `run_blazium.sh`, `asset_validator.py`, `.autoworkconfig.json`,
 `export_presets.cfg`, `project.godot`; `workflows/BOUNDARIES.md`,
 `40-…md` §5–§6, `27-qa-playtest.md`, `41-…md` §8,
-`tools/blazium.md`; `~/workspace/tools/APPS.md` (tool versions/paths).
+`tools/blazium.md`; `tools/APPS.md` (tool versions/paths).
 
 **NOT RUN:** everything in §5–§11 as a built pipeline — `verify.sh`,
 lefthook config, floors, visual rigs, milestone/device modes do not

@@ -1,13 +1,16 @@
 # astcenc — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `~/workspace/tools/APPS.md` (demote verdict).
+> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (demote verdict).
 > Texture import contract: playbook `41-asset-pipeline-import-validation.md` §7.3.
 
 ## Version / path / licence
 - **astcenc 5.7.1** (Arm ASTC Encoder, AVX2 build),
-  `~/workspace/tools/bin/astcenc` (3.9 MB, SHA-256 verified at
+  `tools/bin/astcenc (machine-local, wiped)` (3.9 MB, SHA-256 verified at
   install per APPS.md). **Apache-2.0.**
   Verified locally: `tools/bin/astcenc -help` →
   `astcenc v5.7.1, 64-bit avx2+popcnt+f16c`.
@@ -76,7 +79,7 @@ QA at 4x4 proves nothing about shipping 8x8.
 
 ## Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 tools/bin/astcenc -version
 tools/bin/astcenc -help | head -n 40
 # QA round-trip, sRGB albedo, 4x4, thorough (offline QA: quality > speed):
@@ -134,7 +137,7 @@ understate achievable quality and must not lock a class decision.
 | Device VRAM/FPS claim | measured on device | regression | **default: NOT RUN** |
 
 ## Verdict
-**DEMOTE — QA/budget only.** Keep for encode/decode error evidence
+~~**DEMOTE — QA/budget only.** Keep for encode/decode error evidence~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 behind per-class import decisions. Production compression is
 Blazium VRAM import (ETC2/ASTC) or lossless, proven in-engine and
 on device; astcenc output never ships.
@@ -143,6 +146,6 @@ on device; astcenc output never ships.
 - https://developer.arm.com/documentation/102162/0430/About-Arm-ASTC-Encoder
 - https://developer.arm.com/Tools and Software/ASTC Encoder
 - https://docs.godotengine.org/en/4.0/tutorials/assets_pipeline/importing_images.html
-- Local: `~/workspace/tools/APPS.md` (5.7.1 pin, demote verdict),
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (5.7.1 pin, demote verdict),
   `tools/bin/astcenc -help` (profiles/block sizes/presets verified
-  2026-12-27), `~/workspace/workflows/41-asset-pipeline-import-validation.md` §7.3.
+  2026-12-27), `workflows/41-asset-pipeline-import-validation.md` §7.3.

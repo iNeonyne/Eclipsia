@@ -1,5 +1,8 @@
 # SLICE-02 — Placeholder inventory + Q-8 border register (2026-12-28, read-only)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Scope/method: Ch1 slice path = `scenes/main.tscn`→`scripts/main_3d.gd`
 runtime composition (greybox, Briarford models, ModelStreaming,
 NpcStaging, AuthoredDressing, WorldSystems, HUD/front-end/dialogue/

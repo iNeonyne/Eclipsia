@@ -1,5 +1,8 @@
 # PERF-05 main draws ≤150 (Studio Production) — 2026-12-28
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Maker proof only; independent QC owed. Ch1 NOT ready, Gate 1A 0/2.
 Budget: draws ≤120 design / >150 review / >300 ship-block incl.
 shadow/UI. Device/FPS/touch NOT RUN (llvmpipe counts only).

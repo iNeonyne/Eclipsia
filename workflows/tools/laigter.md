@@ -1,14 +1,17 @@
 # Laigter — Playbook (Eclipsia)
 
-> **REVIVED 2026-12-28** for HD-2D (Neonyne directed more tools): AppImage re-downloaded, sha256 verified, Elyra map smoke PASS. Hero-exception rules below still apply.
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+~~> **REVIVED 2026-12-28** for HD-2D (Neonyne directed more tools): AppImage re-downloaded, sha256 verified, Elyra map smoke PASS. Hero-exception rules below still apply.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 
 ## Version / path / licence
-- **1.13.1 AppImage** (binary prints **1.12.0**; 1.14.0 has no Linux asset), wrapper `~/workspace/tools/laigter/laigter` → extracted `squashfs-root/usr/bin/laigter` (129 MB with AppImage, SHA-256 `775572e0…a7c` verified), **GPL-3.0-or-later**. Local record: `~/workspace/tools/APPS.md`.
+- **1.13.1 AppImage** (binary prints **1.12.0**; 1.14.0 has no Linux asset), wrapper `tools/laigter/laigter (machine-local, wiped)` → extracted `squashfs-root/usr/bin/laigter` (129 MB with AppImage, SHA-256 `775572e0…a7c` verified), **GPL-3.0-or-later**. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**.
 
 ## Eclipsia use (hero exception only)
-- **Recorded-exception hero normals**: a single hero card/sprite/prop where the 04 sprite-lighting route needs generated normal/spec/occlusion maps (spritefusion-normals is DELETED 2026-12-27, so there is no default generator) — proven by lit side-by-side vs hand/facet normals, approved in the ticket.
+~~- **Recorded-exception hero normals**: a single hero card/sprite/prop where the 04 sprite-lighting route needs generated normal/spec/occlusion maps (spritefusion-normals is DELETED 2026-12-27, so there is no default generator) — proven by lit side-by-side vs hand/facet normals, approved in the ticket.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 - Preset-driven repeatability for that hero set (`-r preset.ini` exported from Laigter GUI settings, kept with the asset).
 - Specular/occlusion/parallax generation only if that same hero ticket adopts them (local test: occlusion near-all-white at default = weak, specular = blurry luminance — assume unusable until proven).
 
@@ -30,13 +33,13 @@ Wrapper already sets libEGL `LD_LIBRARY_PATH` (`tools/apps/libs`), `HOME` under 
 
 ```bash
 # Hero normal only (default preset)
-~/workspace/tools/laigter/laigter --no-gui -d /abs/path/hero.png -n -l /abs/path/outdir
+tools/laigter/laigter (machine-local, wiped) --no-gui -d /abs/path/hero.png -n -l /abs/path/outdir
 # With recorded preset (preferred for hero work)
-~/workspace/tools/laigter/laigter --no-gui -d /abs/path/hero.png -n \
+tools/laigter/laigter (machine-local, wiped) --no-gui -d /abs/path/hero.png -n \
   -r /abs/path/hero-preset.ini -l /abs/path/outdir
 # All maps (only if ticket adopts them): -n normal, -c specular, -o occlusion, -p parallax
-~/workspace/tools/laigter/laigter --no-gui -d /abs/path/hero.png -n -c -o -p -l /abs/path/outdir
-~/workspace/tools/laigter/laigter --help
+tools/laigter/laigter (machine-local, wiped) --no-gui -d /abs/path/hero.png -n -c -o -p -l /abs/path/outdir
+tools/laigter/laigter (machine-local, wiped) --help
 ```
 - Outputs: `<stem>_n.png`, `_s`, `_o`, `_p` in location dir. Note upstream typo `--paralax-suffix` (one l) if suffix options are ever used — prefer defaults + rename in PIL step.
 - `-d` accepts file, directory, or comma list upstream — Eclipsia rule: **explicit single files / explicit list only**, never a directory that may contain prior outputs.
@@ -58,9 +61,9 @@ Wrapper already sets libEGL `LD_LIBRARY_PATH` (`tools/apps/libs`), `HOME` under 
 - [ ] NOT RUN (state it): specular/occlusion/parallax value, device perf, until separately proven.
 
 ## Verdict
-**REVIVED 2026-12-28, DEMOTE scope — hero-exception only, never default/batch, never mixed.** No default generator (spritefusion-normals deleted); 04 SL rules govern.
+~~**REVIVED 2026-12-28, DEMOTE scope — hero-exception only, never default/batch, never mixed.** No default generator (spritefusion-normals deleted); 04 SL rules govern.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version/path/wrapper, tests, integrator verdict 2026-12-27).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path/wrapper, tests, integrator verdict 2026-12-27).
 - https://github.com/azagaya/laigter
 - https://deepwiki.com/azagaya/laigter/6-cli-mode

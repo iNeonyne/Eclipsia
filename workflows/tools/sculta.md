@@ -1,5 +1,8 @@
 # Tool Playbook — Sculta 0.5.1 (CLI primitive modelling)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > **Scope:** operating Sculta as an agent tool for Eclipsia (3D
 > isometric, pixel textures, mobile-only Android, headless agents):
 > declarative primitive/CSG modelling, previews, GLB export, limits.
@@ -17,7 +20,7 @@
 | Item | Value |
 |---|---|
 | Version | Sculta **0.5.1** `[local: --help / doctor]` |
-| Binary | `~/workspace/tools/sculta/sculta` (~7.3 MB); `sculta-mcp` sits beside it — **do not run it** (MCP off) |
+| Binary | `tools/sculta/sculta (machine-local, wiped)` (~7.3 MB); `sculta-mcp` sits beside it — **do not run it** (MCP off) |
 | Provenance | Official wrong-nebula/sculta release v0.5.1 linux-x86_64-musl, SHA-256 verified vs release digest (APPS.md) |
 | Licence | GPL-3.0-or-later. Output meshes are ours to use in the game |
 | Runtime | Pure Rust, no GPU, no GUI, deterministic CLI; `sculta doctor --json` reports `ok:true` locally `[local]` |
@@ -118,7 +121,7 @@
 ## 6. Headless / agent commands (exact)
 
 ```bash
-SCULTA=~/workspace/tools/sculta/sculta
+SCULTA=tools/sculta/sculta (machine-local, wiped)
 
 $SCULTA --version                 # sculta 0.5.1
 $SCULTA doctor --json             # environment self-check
@@ -204,7 +207,7 @@ surface for no Eclipsia benefit.
 
 ## 9. Verdict
 
-**KEEP — demoted scope: blockout/primitive-prop/reference tool.**
+~~**KEEP — demoted scope: blockout/primitive-prop/reference tool.**~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 Fast, deterministic, scriptable, zero-GPU: ideal for agent massing
 and hard-surface candidates. Never hero/organic/rig/texture work,
 never MCP. Demote-to-delete trigger: Blender scripted blockouts
@@ -214,7 +217,7 @@ reported per delete rules.
 
 ## 10. Sources
 
-- Local: `~/workspace/tools/APPS.md` (0.5.1 provenance, CLI-only/
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (0.5.1 provenance, CLI-only/
   MCP-off rule); pinned binary `--help`, `doctor --json`, 2026-12-27.
 - Sculta upstream README (pipe language, strict CSG, exports):
   https://raw.githubusercontent.com/wrong-nebula/sculta/main/README.md

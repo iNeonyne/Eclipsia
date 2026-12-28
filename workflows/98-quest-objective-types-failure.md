@@ -1,5 +1,30 @@
 # 98 — Quest Objective Types & Objective Failure
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); narrative → 13 words/system, 59 truth/reveal, 62–66 structure/arcs/scene/branching/state (roles/02+13).
+
 > Owner (BOUNDARIES): objective-type contracts (protect/defend/
 > survive/cleanse…) and what objective failure does. 13 quest
 > writing/taxonomy, 66 flags/reachability, 87 dynamic events,

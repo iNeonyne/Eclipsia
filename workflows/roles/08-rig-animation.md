@@ -1,7 +1,34 @@
 # 08 — Rig / Animation Artist (Eclipsia)
 
-> Role definition for the 3D isometric Blender (Rigify) → Godot/Blazium
-> pipeline. Companion workflow: `~/workspace/workflows/05-rig-animation.md`
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 61, 67, 70, 86, 100, 106, 110, 120 (HD-2D sprite directions/animation; 3D rig only where a topic owner requires it).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
+> Role definition for HD-2D cast sprite animation (256×384, 8-dir
+> guaranteed / 16 stretch) plus 3D isometric Blender (Rigify) →
+> Godot/Blazium rig work only where a topic owner requires it. Companion workflow: `../05-rig-animation.md`
 > (Elyra numbers/export steps live there; this file defines *who owns what*).
 > **Canon flag:** the master directive (`MASTER_AGENT_INSTRUCTIONS.md`, canon
 > §35) still says pure 2D isometric pixel art and "do not convert to 3D".
@@ -183,10 +210,14 @@ intersecting parts), or missing joint loops — rigging cannot fix topology.
 - Root motion fighting code-driven movement (rubber-banding), or in-place
   clips run at unmatched speed (skating).
 - Renaming bones/actions casually after gameplay code references them.
-- One clip per direction (8/16-direction sprite thinking) in a 3D pipeline —
-  the mesh turns; direction count is a camera/aim question, not a clip count.
-  (If a sprite-render route were ever chosen instead: orthographic camera,
-  rotate model not camera so lighting stays fixed, feet on one anchor point.)
+- ~~One clip per direction (8/16-direction sprite thinking)~~
+  [SUPERSEDED anti-pattern — removed for the HD-2D cast 2026-12-28]:
+  Elyra/NPCs are detailed 2D sprites (256×384) and direction sets are
+  required work — 8 directions guaranteed / 16 stretch, one consistent
+  cell/baseline/pivot per direction (05/120). This anti-pattern survives
+  only for genuinely 3D-rigged town/creature assets where a topic owner
+  requires a rig; there the mesh turns and direction is a camera/aim
+  question.
 - Paid auto-riggers/Mixamo dependency as the pipeline foundation (free-only
   rule; account/service risk) — reference study is fine, dependency is not.
 - Cloth simulation shipped as simulation on mobile instead of baked to bones.
@@ -228,4 +259,4 @@ intersecting parts), or missing joint loops — rigging cannot fix topology.
 - Animation systems checklist (IK/FK layering, blending, budgets): https://github.com/rondorkerin/gamestack/blob/HEAD/plugins/gamestack/skills/animation-systems/CHECKLIST.md
 - Studio animation pipeline (clip map, transitions, validation): https://kelvarisstudios.com/studio-animation-3d/
 - Isometric direction/readability notes (silhouette at small size, anchor point): https://gridwright.store/blog/isometric-character-animation-pixel-art
-- Internal: `~/workspace/workflows/05-rig-animation.md`, master directive canon §32/§35.
+- Internal: `../05-rig-animation.md`, master directive canon §32/§35.

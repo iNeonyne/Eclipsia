@@ -1,5 +1,8 @@
 # SAVE-02 main death hook (2026-12-28)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 ## Verdict: PASS (code+tests) / device+full suite NOT RUN
 Pre-fix probe (new test): 12 pass / 7 failing asserts.
 Post-fix subset, exit 0: **62 tests, 464 asserts, 0 failing** —

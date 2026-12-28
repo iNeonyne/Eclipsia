@@ -1,5 +1,13 @@
 # 41 — Asset Production Pipeline + Import Validation (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Scope, inputs, outputs; 2. Folder layout and file ownership `[Proposal]`; 3. Naming contract; 4. Blender stage: model → UV → texture → material; 5. Budgets (mobile-only Android); 6. LOD and collision decisions; 7. Export → optimise → import; 8. Automated validation; 9. Worked examples. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
 
 > **Project lock:** Eclipsia — 3D isometric story action RPG, Blazium
@@ -10,11 +18,11 @@
 > no signup, spend, publish, or external upload without explicit
 > Neonyne go. Canon + master directive win on any conflict.
 >
-> **How to read labels:** `[sourced]` = cited external source (§14).
-> `[canon]` = Neonyne/canon direction. `[local]` = verified on this
-> machine / in existing playbooks. `[proposal]` = Eclipsia starting
+> **How to read labels:** `[Sourced]` = cited external source (§14).
+> `[Canon]` = Neonyne/canon direction. `[local]` = verified on this
+> machine / in existing playbooks. `[Proposal]` = Eclipsia starting
 > rule that must be proven in-engine/on-device before anyone quotes it
-> as fact. `[verify]` = open check, status `NOT RUN` until run.
+> as fact. `[Verify]` = open check, status `NOT RUN` until run.
 >
 > **Why this file exists:** Playbook Scout gap audit (role 17,
 > Priority 1): the Blender → GLB → Godot route was scattered across
@@ -36,17 +44,17 @@
    GLB → imported scene + `.import` sidecar → inherited/wrapper scene
    if gameplay needs nodes → manifest entry with budgets actually hit
    and licence provenance. No side routes (direct `.blend` import,
-   OBJ, hand-copied meshes) for production assets `[proposal, after
+   OBJ, hand-copied meshes) for production assets `[Proposal, after
    sourced Godot guidance §14.1]`.
 2. **GLB is a deliverable, not the source of truth.** The `.blend`,
    texture sources (`.kra`/`.ptex`/PNG), and manifest are truth;
    GLB and `.godot/imported/` are regenerated outputs. Never edit an
-   imported scene directly — reimport overwrites it `[sourced]`.
+   imported scene directly — reimport overwrites it `[Sourced]`.
 3. **Compression extensions are banned for engine-bound GLBs.**
    Godot 4 refuses `KHR_draco_mesh_compression` and
-   `EXT_meshopt_compression` `[sourced, local 22]`, and — the trap
+   `EXT_meshopt_compression` `[Sourced, local 22]`, and — the trap
    older files understate — also refuses required
-   `KHR_mesh_quantization` `[sourced §14.3]`. Therefore gltfpack
+   `KHR_mesh_quantization` `[Sourced §14.3]`. Therefore gltfpack
    **defaults are unsafe** (quantization on); only the `-noq`,
    no-`-c` route in §7 may touch engine-bound files, and only after
    a one-asset import proof. Assume Blazium = stock Godot here until
@@ -62,7 +70,7 @@
    never substitutes for a higher one. Report each gate
    `PASS / FAIL / NOT RUN / BLOCKED` honestly (§11).
 6. **No art-QC gate, but proof claims are independently checked**
-   `[canon 2026-12-27, roles 05/06/11]`: candidate art passing maker
+   `[Canon 2026-12-27, roles 05/06/11]`: candidate art passing maker
    checks may proceed; Neonyne's identity/look verdict still wins
    and can reopen anything. Technical validation results (counts,
    import, budgets, device) are proof claims — makers never
@@ -97,11 +105,11 @@ beyond asset budgets (`08/28/29`), publishing (owner gate).
 at 1× next to Elyra capsule → capture. Batch-importing 40 unproven
 assets multiplies one scale/pivot/material error by 40.
 
-## 2. Folder layout and file ownership `[proposal]`
+## 2. Folder layout and file ownership `[Proposal]`
 
 Adapt to the live tree; do not reorganise production folders as a
 side effect of an asset ticket. Current project root is
-`~/workspace/Eclipsia-Godot/` with `assets/`, `scenes/`, `scripts/`,
+`game/` with `assets/`, `scenes/`, `scripts/`,
 `tools/` `[local]`.
 
 ```text
@@ -122,16 +130,16 @@ Rules:
 - Source `.blend` + texture sources live **beside or mirrored to**
   the GLB (same basename), never only on one agent's scratch path.
   If sources must stay outside the Godot project (size), the
-  manifest records the exact source path + hash `[proposal]`.
+  manifest records the exact source path + hash `[Proposal]`.
 - `.import` sidecars are committed; `.godot/` is regenerated cache,
-  never committed, never hand-edited `[sourced]`.
+  never committed, never hand-edited `[Sourced]`.
 - One GLB per prop / kit piece / character. A whole house may be
   kit-assembled in-engine (preferred during layout) or one merged
   shell at polish **only if profiling demands it**, keeping the
   piece version as source `[local 03]`.
 - No placeholder/greybox file in a production folder presented as
   progress; blockouts are labelled `blockout_` and deleted/replaced
-  before QC `[canon, local 30]`.
+  before QC `[Canon, local 30]`.
 - Binary discipline: GLB/PNG changes are reviewed by manifest diff +
   capture, not by eyeballing binary diffs. Git/LFS and locking
   rules live in file `37`; licence provenance in §10 here.
@@ -141,9 +149,9 @@ Rules:
 Names are API: scripts, MeshLibrary items, import suffixes, external
 material overrides, and tickets reference them. Renaming after
 placement breaks inherited-scene overrides and material links
-`[sourced]`.
+`[Sourced]`.
 
-### 3.1 Canonical form `[proposal — reconciles 01/03/28]`
+### 3.1 Canonical form `[Proposal — reconciles 01/03/28]`
 
 Lowercase `snake_case`, no spaces, no `.001` Blender suffixes, no
 version numbers in the asset name (version lives in git/manifest):
@@ -162,14 +170,14 @@ tex_briar_stone_wall_256   mat_briar_stone_wall
   `char_elyra`, `shard_blade`) already fit; `03` examples
   (`mod_wall_window_2m`, `house_briarford_a_shell`) should migrate
   to `kit_briar_…` / `prop_briar_house_a_shell` on next touch, not
-  in a mass rename `[proposal]`.
+  in a mass rename `[Proposal]`.
 - Materials: `28` proposes shared names like `MAT_Stone_Wall` for
   external-material override. Pick **one** case convention before
   mass production; this file proposes lowercase `mat_<family>_<use>`
   to match files, with the Blender material name identical to the
   Godot external material basename (override matching is by name).
   Whichever wins, record it here and in the manifest — mixed case
-  is a validator FAIL `[proposal, verify in Blazium]`.
+  is a validator FAIL `[Proposal, verify in Blazium]`.
 - Node names inside the GLB: same convention for meaningful nodes
   (`prop_briar_well_roof`, `…_crank`); collision proxies carry the
   Godot suffix (§6.2): `prop_briar_well_col-convcolonly` style is
@@ -177,13 +185,13 @@ tex_briar_stone_wall_256   mat_briar_stone_wall
   Suffixes are case-sensitive in `28`'s account; other guides report
   case/separator tolerance — write exactly `-col`, `-convcol`,
   `-colonly`, `-convcolonly`, `-noimp`, `-navmesh`, `-occ`,
-  `-occonly` and never rely on tolerance `[sourced, local 28]`.
+  `-occonly` and never rely on tolerance `[Sourced, local 28]`.
 - Animation clips: `<Clip>` / `<Clip>_loop` (loop/cycle token sets
-  Godot loop flag; `-loop` ending is stripped) `[sourced]`. One
+  Godot loop flag; `-loop` ending is stripped) `[Sourced]`. One
   Action per clip, stashed to NLA `[local 28]`.
 - Bones: humanoid names matching the retarget profile, T-pose rest,
   ≤4 influences `[local 28]`; detail in `02/05`.
-- Validator regex `[proposal]`:
+- Validator regex `[Proposal]`:
   `^(char|enemy|npc|prop|kit|env|shard|tex|mat)_[a-z0-9]+(_[a-z0-9]+)*$`
   for files (extension excluded), plus suffix whitelist for nodes.
 
@@ -193,7 +201,7 @@ tex_briar_stone_wall_256   mat_briar_stone_wall
   Root Scale on import; no per-asset scale fudges in scenes — fix
   in Blender.
 - Character front faces Blender **−Y** → Godot **+Z** model front;
-  Godot is right-handed, Y-up, camera forward −Z `[sourced]`.
+  Godot is right-handed, Y-up, camera forward −Z `[Sourced]`.
 - Pivots: props/buildings at ground-contact centre of footprint;
   kit wall/floor pieces at the grid snap point the kit contract
   states (centre-base or corner — one rule per kit, written in the
@@ -221,7 +229,7 @@ families). This section is the contract those stages must satisfy.
       well/stairs reference pieces for scale + texel comparison.
 - [ ] Saved isometric preview camera at the locked game angle/zoom
       (pitch decision in `01`/`50`: −30°/45° dimetric vs −35.264°/45° true iso — pick
-      one, record it, never mix per area `[verify]`).
+      one, record it, never mix per area `[Verify]`).
 - [ ] Collections: `EXPORT` (ships), `REF`/`HIGH`/sculpt/cutters
       (never ships). Export is Selected Objects / EXPORT only.
 
@@ -229,7 +237,7 @@ families). This section is the contract those stages must satisfy.
 
 - [ ] Transforms applied on meshes **and** armatures (scale 1,
       rotation 0); unapplied scale breaks skinning, collision,
-      retargeting, and texel density `[sourced]`.
+      retargeting, and texel density `[Sourced]`.
 - [ ] Quads where practical, tris where they save geometry; **0
       n-gons** in export copy; triangulate deliberately (modifier +
       Apply Modifiers) so Godot does not re-triangulate differently
@@ -251,7 +259,7 @@ same-size texels on every surface + limited palette + Nearest
 sampling `[local 04]`. Density drift is the fastest way to make
 neighbouring props look like different games.
 
-- Candidate lock `[local 03/04, NOT RUN]`: **64 px/m** primary
+- Candidate lock `[local 03/04, NOT RUN]`: **64 px/m [superseded → 128 px/m town]** primary
   (256 px texture covers 4 m — one house wall), tested against
   32 px/m (chunkier, 256 px = 8 m) and 128 px/m (finer, 256 px =
   2 m) on well/stairs at gameplay zoom, day + night, phone
@@ -264,7 +272,7 @@ neighbouring props look like different games.
   the line-up capture (Elyra beside well/house) decides whether
   characters share the world tier or carry a documented hero tier
   (`30` §9.2). Do not mass-produce cast textures before this
-  `[verify]`.
+  `[Verify]`.
 - [ ] Seams on hard edges / hidden sides / real joins, never across
       the most-viewed face; checker test: squares square, same size
       everywhere, no streak stretching.
@@ -284,7 +292,7 @@ neighbouring props look like different games.
 - [ ] UVs in 0–1 except deliberate tiling; one UV set unless
       lightmap baking is adopted, in which case plan non-overlapping
       UV2 from the start (Godot can generate UV2 on import for
-      static lightmaps `[sourced]`, but retrofitting density/UV2
+      static lightmaps `[Sourced]`, but retrofitting density/UV2
       after placement is rework).
 
 ### 4.4 Pixel texture and material contract
@@ -293,25 +301,25 @@ neighbouring props look like different games.
       of 3–5 hue-shifted steps, reserved accents first (navy banner
       + small red cross; white crystal = Elyra/sanctuary only;
       saturated purple = corruption/Elyra scarf only; corruption
-      never in Briarford plaza) `[canon, local 04/30]`.
+      never in Briarford plaza) `[Canon, local 04/30]`.
 - [ ] Power-of-two sizes: 64/128/256/512 (rectangular POT fine for
       trim). Standard: hero prop unique 256² or atlas equivalent;
       clutter atlas cell 64–128 px worth; kit trim/atlas 256²;
-      tiling wall/ground 256² tileable (4 m tile at 64 px/m)
+      tiling wall/ground 256² tileable (4 m tile at 64 px/m [superseded → 128 px/m town])
       `[local 04, proposal]`.
 - [ ] PNG only, never JPEG (invented colours break palette).
       Crisp chain: Blender Image Texture **Closest** → PNG → Godot
       **Nearest / Nearest-with-mipmaps** (one standard, §7.3). One
       Linear step anywhere blurs the look `[local 04]`.
 - [ ] Principled BSDF + image textures only; procedural nodes do
-      not export — bake to textures first `[sourced]`. Roughness
+      not export — bake to textures first `[Sourced]`. Roughness
       high (~0.8–1.0 stone/wood/cloth), metallic 0 except true
       metal/crystal accents; material families per `30` §5, shared
       master materials, no per-asset copies.
 - [ ] **Backface culling ON** per material unless double-sided is
       whitelisted (foliage cards, cloak, hair cards). Blender
       default is culling off → `doubleSided: true` → double-sided
-      cost everywhere `[sourced]`.
+      cost everywhere `[Sourced]`.
 - [ ] No normal/roughness/ORM maps by default in the pixel look
       (they fight the texel read and bloat the GLB); add only with
       recorded reason + before/after capture `[local 03/04]`.
@@ -330,12 +338,12 @@ neighbouring props look like different games.
 
 Sources disagree because platform/camera differ; Eclipsia columns
 are starting proposals to validate on device, then tighten — never
-quote them as measured facts. Frame maths `[sourced]`: 60 FPS =
+quote them as measured facts. Frame maths `[Sourced]`: 60 FPS =
 16.67 ms, 120 FPS = 8.33 ms; design to ~70–80% sustained, not 100%
 burst (thermals) `[local 28]`. POCO X6 Pro is the current test
 target, **not** the minimum spec `[canon/local 08]`.
 
-### 5.1 Per-asset budgets `[proposal, reconciling 02/03/28]`
+### 5.1 Per-asset budgets `[Proposal, reconciling 02/03/28]`
 
 | Class | Tris LOD0 | Materials / surfaces | Texture | Notes |
 |---|---:|---:|---|---|
@@ -349,20 +357,20 @@ target, **not** the minimum spec `[canon/local 08]`.
 | Vegetation (card-based) | ≤1,000 | 1 | atlas | Alpha-scissor; chunked MultiMesh |
 | Shard forms (total) | ≤2,000 | 1 shared | small/plain | Shared mesh+material, pooled |
 | Common enemy / NPC | 5,000–10,000 / 8,000–12,000 | 1–2 | 512–1024² atlas | `28` caps; iso distance argues low half |
-| Elyra / hero / boss | 8,000–12,000 (boss to 15,000) | 1–3 | 1024–2048² atlas test | `02` decision; density tier `[verify]` §4.3 |
+| Elyra / hero / boss | 8,000–12,000 (boss to 15,000) | 1–3 | 1024–2048² atlas test | `02` decision; density tier `[Verify]` §4.3 |
 
 Sourced calibration: mobile guides put small props at 100–300 tris
 (mid-range) to 300–2,000 (general), hero props 500–2,000, visible
-scene 100k–250k tris, LOD1 ≈40–50%, LOD2 ≈15–25% `[sourced
+scene 100k–250k tris, LOD1 ≈40–50%, LOD2 ≈15–25% `[Sourced
 §14.6]`. Eclipsia's iso camera + pixel textures argue for the low
 end; exceeding a row needs a written reason in the brief, not
 silent drift.
 
 ### 5.2 Scene budgets (worst-case view: Briarford plaza combat)
 
-| Metric | Design target `[proposal]` | Hard review | Source of tension |
+| Metric | Design target `[Proposal]` | Hard review | Source of tension |
 |---|---:|---:|---|
-| Draw calls incl. shadow/UI/VFX | **≤120** | **>150 review; >300 ship-block** | BOUNDARIES authoritative table (52/41/29); 150/180/350/500 superseded |
+| Draw calls incl. shadow/UI/VFX | **design ≤120** | **target ≤150; ship-block >300** (BOUNDARIES single source) | BOUNDARIES authoritative table (52/41/29); 150/180/350/500 superseded |
 | Visible tris pre-shadow | ≤250k | >500k | `28` ≤500k/300k by mode; sourced scene 100–250k |
 | Rendered primitives/frame | **≤750k** (60) | **>750k review; >1.2M ship-block unproven** | 250k visible × ≤3 shadow/prepass redraw; BOUNDARIES table |
 | Skinned characters on screen | ≤12 (60) / ≤8 (120) | — | `28` |
@@ -374,11 +382,11 @@ silent drift.
   Automatic instancing of identical `MeshInstance3D` is Forward+-
   only — on Mobile/Android do not assume batching; use shared
   materials, merged static geometry, and MultiMesh deliberately
-  `[sourced, local 08]`.
+  `[Sourced, local 08]`.
 - File size ≠ FPS. A 900 KB GLB with 276 meshes can cost more than
   a 1.4 MB GLB with 6 meshes. Optimise node/surface count first.
 
-### 5.3 Where the tris go inside one asset `[proposal]`
+### 5.3 Where the tris go inside one asset `[Proposal]`
 
 A budget is an allocation, not a total to fill. Spend in this order;
 cut from the bottom up:
@@ -396,13 +404,13 @@ cut from the bottom up:
 5. **Interior detail** — last; texture/normal/paint first, geometry
    only if it changes silhouette or catches light at gameplay size.
 
-Screen-size test `[proposal]`: at ortho 12 m on a ~1080p phone,
+Screen-size test `[Proposal]`: at ortho 12 m [superseded → ortho ~9 m] on a ~1080p phone,
 1 m ≈ 90 px vertical, Elyra ≈ 160 px, her head ≈ 25 px. Any tri
 whose screen area is < ~4 px², or feature < ~2 px, is texture
 territory — geometry there is waste and can shimmer. Sub-pixel tris
 also waste fragment lanes (GPUs shade 2×2 quads), so dense
 AI/external meshes hurt twice: vertex cost + quad overdraw
-`[sourced §14.15]`. Judge at gameplay camera, never beauty zoom.
+`[Sourced §14.15]`. Judge at gameplay camera, never beauty zoom.
 
 Worked calibration (ours, candidate): well 596 tris reads correctly
 (bucket, water, roof, collision); a free 19.7k-tri well is ~33×
@@ -436,7 +444,7 @@ deforming character, density clumps beside bare patches, slivers/
 zero-area tris, non-manifold edges, interior/hidden geometry,
 >3× our class budget with detail only visible in close-up.
 
-Route by job `[sourced §14.15]`:
+Route by job `[Sourced §14.15]`:
 - **Static prop, healthy mesh, too dense** → Decimate Collapse in
   steps (0.5→0.2→0.1), Delimit UV, protect silhouette tips,
   silhouette-check each step. Planar for coplanar hard-surface.
@@ -451,7 +459,7 @@ Route by job `[sourced §14.15]`:
 ### 5.6 Wireframe review pass (one sitting, six signs)
 
 Run on every hero/external asset; static props need signs 1/4/6,
-deforming characters all six `[sourced §14.15, adapted]`:
+deforming characters all six `[Sourced §14.15, adapted]`:
 
 1. **Flow follows form** — edges stream along folds/limbs/ridges,
    not across them; tris sit on flat stretches.
@@ -476,13 +484,13 @@ wireframe six-sign pass recorded for Elyra + well + one external
 salvage; **TB3** decimate-vs-retopo A/B on one external prop
 (silhouette at gameplay camera, counts, time).
 
-### 5.7 Polygon distribution — where density lives `[proposal]`
+### 5.7 Polygon distribution — where density lives `[Proposal]`
 
 Distribution is not uniform. Density follows, in order: **screen
 area × curvature × deformation × focal importance × time visible**,
 divided by **copies on screen**. Flat, hidden, covered, or
 texture-readable areas get the least; silhouette curves, bends,
-layer rims, and identity features get the most `[sourced §14.16]`.
+layer rims, and identity features get the most `[Sourced §14.16]`.
 Uniform subdivision is the classic failure: it multiplies flat
 areas exactly as much as folds/face/hair, so a 100k-tri model can
 still look plain where it matters and wasteful where it does not.
@@ -508,7 +516,7 @@ scale to any total — 12k runtime or Neonyne's 100k quality master):
 NPC/enemy: shift ~5% from face/hair to clothing silhouette.
 Child/elder/species variants keep the same shares; proportions
 change, distribution logic does not. Face ≈3× body *density*
-(tris per area) is a close-up calibration `[sourced §14.16]` —
+(tris per area) is a close-up calibration `[Sourced §14.16]` —
 at iso distance cap it by the screen-size test (§5.3).
 
 Prop/building allocation: silhouette rim/curves/roof 35–50%,
@@ -525,7 +533,7 @@ target: quality master ≠ shipped density until device proof.
 
 LOD redistribution: cut interior/flat first, then secondary folds,
 preserve silhouette + deformation loops last. LOD1 ≈40–50%,
-LOD2 ≈15–25% of LOD0 `[sourced §14.6]`; shares shift toward
+LOD2 ≈15–25% of LOD0 `[Sourced §14.6]`; shares shift toward
 silhouette as total falls. Never concentrate a dense cluster in
 a low LOD.
 
@@ -544,33 +552,33 @@ interior cut first) on one character + one building.
 Decide both in the brief. "Add LOD/collision later" means the asset
 is not done.
 
-### 6.1 LOD route by class `[sourced + proposal]`
+### 6.1 LOD route by class `[Sourced + proposal]`
 
 Godot generates automatic mesh LODs on import for glTF scenes
 (meshoptimizer, screen-coverage metric, default threshold 1 px,
-per-node `lod_bias`) `[sourced]`. Hand-made `_LOD1` meshes inside a
+per-node `lod_bias`) `[Sourced]`. Hand-made `_LOD1` meshes inside a
 GLB are **not** treated as LODs — they arrive as extra stacked
 nodes; artist LODs use visibility ranges (HLOD) instead
-`[sourced]`.
+`[Sourced]`.
 
 | Class | Route |
 |---|---|
 | Clutter / small props | No LOD meshes; `visibility_range` hide beyond gameplay distance, hard switch (fade off) on mobile |
 | Standard/hero props, kit, houses | Import Generate LODs ON; verify no silhouette break/pop at gameplay zoom (iso distance is fairly constant — popping means threshold wrong, not model wrong) |
-| Characters/enemies | Generate LODs only after skinned-mesh proof (auto-LOD can break skinned meshes `[sourced]`); else hand LOD1 ≈50%, LOD2 ≈25% via visibility ranges. Build LODs only after LOD0 is final |
-| Repeated scatter (trees/rocks/fence/crystals) | Chunked MultiMesh per area/LOD band + tight AABB; MultiMesh draws all instances at one LOD and culls as a whole, so chunk spatially `[sourced, local 28]` |
+| Characters/enemies | Generate LODs only after skinned-mesh proof (auto-LOD can break skinned meshes `[Sourced]`); else hand LOD1 ≈50%, LOD2 ≈25% via visibility ranges. Build LODs only after LOD0 is final |
+| Repeated scatter (trees/rocks/fence/crystals) | Chunked MultiMesh per area/LOD band + tight AABB; MultiMesh draws all instances at one LOD and culls as a whole, so chunk spatially `[Sourced, local 28]` |
 | Distant clusters / HLOD | Near detailed → far merged proxy → culled, visibility begin/end + margins, fade Disabled (alpha fade forces transparent cost) `[local 28]` |
-| GridMap kit | Materials in mesh slots (node materials ignored); cell size + lightmap settings set **before** MeshLibrary conversion `[sourced, local 01]` |
+| GridMap kit | Materials in mesh slots (node materials ignored); cell size + lightmap settings set **before** MeshLibrary conversion `[Sourced, local 01]` |
 
 Tuning knobs: project `mesh_lod_threshold` (higher = lower detail
 sooner; 0 = off), per-node `lod_bias` (>1 keeps detail longer)
-`[sourced]`. Record non-default values in the manifest.
+`[Sourced]`. Record non-default values in the manifest.
 
 ### 6.2 Collision route by class
 
 Prefer simple authored shapes (box/capsule/cylinder/convex/ramp)
 over trimesh for anything Elyra/enemies touch repeatedly; trimesh
-is accurate but slow and snag-prone `[sourced, local 01]`.
+is accurate but slow and snag-prone `[Sourced, local 01]`.
 
 | Need | Route |
 |---|---|
@@ -584,7 +592,7 @@ is accurate but slow and snag-prone `[sourced, local 01]`.
 | Navmesh / occluder helpers | `-navmesh`, `-occ`/`-occonly` only where profiled useful; occlusion culling pays mainly in dense town/interiors, per-area toggle `[local 28]` |
 | Dynamic/rigid props | `-rigid` (convex) only if physics gameplay needs it; dynamic trimesh is banned |
 
-Suffix mechanics `[sourced]`: suffix on the Blender **object/node
+Suffix mechanics `[Sourced]`: suffix on the Blender **object/node
 name**; importer strips it (body may share the visual name — name
 proxies distinctly, e.g. `well_collision-convcolonly`);
 `-colonly` with Blender empties does not work for glTF — use
@@ -611,12 +619,11 @@ What does not survive glTF — bake/convert first: procedural
 textures/node graphs, Geometry Nodes, curves/text/metaballs as-is,
 physics, drivers/constraints as-is, layered materials
 `[local 12]`. Remember Export Settings in the `.blend` so the
-preset travels with the source `[sourced]`.
+preset travels with the source `[Sourced]`.
 
 ### 7.2 Optimisation tools: allowed / banned (the gltfpack limits)
 
-Installed `[local 22]`: gltfpack 1.3 (`tools/bin/gltfpack`),
-glTF Transform CLI 4.5.1 (`tools/gltf/…/gltf-transform`). Both are
+NOT INSTALLED locally (historical claim `[local 22]`): gltfpack 1.3, glTF Transform CLI 4.5.1. Both are
 web-first tools whose defaults produce files Godot refuses. The
 rules below override any generic "optimize" advice.
 
@@ -625,9 +632,9 @@ proves otherwise, recorded here):
 
 | Banned | Why |
 |---|---|
-| Blender Draco compression ON | `KHR_draco_mesh_compression` refused `[sourced]` |
-| gltfpack `-c` / `-cc` / `-cz` / `-cf` | `EXT_`/`KHR_meshopt_compression` refused `[sourced]` |
-| gltfpack default quantization; glTF Transform `quantize`, `optimize --compress quantize/draco/meshopt` | Required `KHR_mesh_quantization` refused `[sourced §14.3]` — this corrects `22`'s "quantize-only is safest fallback" |
+| Blender Draco compression ON | `KHR_draco_mesh_compression` refused `[Sourced]` |
+| gltfpack `-c` / `-cc` / `-cz` / `-cf` | `EXT_`/`KHR_meshopt_compression` refused `[Sourced]` |
+| gltfpack default quantization; glTF Transform `quantize`, `optimize --compress quantize/draco/meshopt` | Required `KHR_mesh_quantization` refused `[Sourced §14.3]` — this corrects `22`'s "quantize-only is safest fallback" |
 | gltfpack `-tc`/`-tu` (KTX2/Basis), `-tw` (WebP); glTF Transform `etc1s/uastc/webp/avif` | KTX2/Basis import is claimed `[local 22]` but unproven in Blazium + palette-shift risk for pixel art; WebP/AVIF texture extensions unproven. Status `NOT RUN`, not assumed |
 | gltfpack `-mi` / glTF Transform `instance` (GPU instancing extension) | Unproven in Blazium; use Godot MultiMesh instead |
 | `gltf-transform optimize` with defaults | Default `--compress meshopt` + join/flatten/simplify chain destroys names/suffixes/skeletons silently |
@@ -658,7 +665,7 @@ Warnings that bite:
 - `-noq` "produces much larger glTF files with no extensions"
   `[local: gltfpack -h]` — that is the point. Size win then comes
   from merging/pruning/cache optimisation, not compression. Godot
-  compresses meshes itself on import `[sourced]`.
+  compresses meshes itself on import `[Sourced]`.
 - Merging/joining/flattening **destroys**: collision suffix nodes,
   named sockets/parts scripts look up, per-part fade splits
   (roof/wall occlusion), animation targets, skeleton structure.
@@ -675,14 +682,14 @@ Warnings that bite:
   validator + headless import + capture. An optimiser output that
   has not re-imported is `NOT RUN`, however small it is.
 
-### 7.3 Godot/Blazium import presets per class `[proposal]`
+### 7.3 Godot/Blazium import presets per class `[Proposal]`
 
 Set in Import dock / Advanced Import Settings; stored in `.import`
 sidecar (commit it). Prefer fixing source data over post-import
-configuration `[sourced]`. Use an `EditorScenePostImport` script
+configuration `[Sourced]`. Use an `EditorScenePostImport` script
 for repeatable enforcement (shared materials, Nearest filter,
 visibility ranges) rather than hand-clicking 40 assets
-`[sourced]` — and version that script in `tools/asset_pipeline/`.
+`[Sourced]` — and version that script in `tools/asset_pipeline/`.
 
 | Setting | Prop/kit | House/architecture | Character/enemy | Scatter/vegetation |
 |---|---|---|---|---|
@@ -698,7 +705,7 @@ visibility ranges) rather than hand-clicking 40 assets
 | Animation | — | — | FPS 30, loop flags, trim, remove immutable tracks | — |
 | Wrapper scene | If script/light/interaction | If occlusion fade/interior | Always (body, capsule, sockets) | MultiMesh scene per chunk |
 
-Texture import (extracted PNGs) `[sourced + local 04/08]`:
+Texture import (extracted PNGs) `[Sourced + local 04/08]`:
 
 - Project: `rendering/textures/vram_compression/import_etc2_astc=true`,
   `import_s3tc_bptc=false` (mobile-only). **Reimport after
@@ -706,7 +713,7 @@ Texture import (extracted PNGs) `[sourced + local 04/08]`:
   is the most common false "we enabled compression" claim
   `[local 08]`.
 - Per texture: mipmaps ON for 3D (distance shimmer control; +~33%
-  memory `[sourced]`), POT size, repeat only for tiling, clamp for
+  memory `[Sourced]`), POT size, repeat only for tiling, clamp for
   atlas/unique.
 - Compression per class `[local 04, proposal]`: test **Lossless**
   first for small palette/atlas textures (256² RGBA8 = 256 KB,
@@ -715,7 +722,7 @@ Texture import (extracted PNGs) `[sourced + local 04/08]`:
   ground/wall and character atlases. Compare side-by-side for
   colour shift; lock per class, not per whim. Detect-3D auto-
   switching to VRAM Compressed must not silently override the
-  pixel-atlas decision `[sourced]`.
+  pixel-atlas decision `[Sourced]`.
 - Material filter: **Nearest-with-mipmaps** starting proposal vs
   plain Nearest, decided once by moving-camera phone capture, then
   one standard for all pixel materials `[local 04, verify]`.
@@ -727,12 +734,12 @@ Texture import (extracted PNGs) `[sourced + local 04/08]`:
 Imported GLB is read-only; customise via (in preference order):
 fix in Blender → import options/suffixes → inherited scene (added
 nodes/property overrides survive reimport; overrides on renamed/
-deleted nodes are lost) → post-import script `[sourced]`. Gameplay
+deleted nodes are lost) → post-import script `[Sourced]`. Gameplay
 nodes (collision shapes beyond suffixes, scripts, lights, shard
 sockets, occlusion triggers, Area3D) live in the wrapper, never in
 the imported scene. GridMap/MeshLibrary items: material in mesh
 slot, ≤1 StaticBody3D, ≤1 NavigationRegion3D per item
-`[sourced, local 01]`.
+`[Sourced, local 01]`.
 
 ## 8. Automated validation
 
@@ -751,8 +758,8 @@ same report). Skeleton pattern lives in `12` (headless rules:
 | ID | Check | Severity |
 |---|---|---|
 | A01 | Object/node names match §3 regex; no `.001`; suffix whitelist | FAIL |
-| A02 | Scale (1,1,1), rotation 0 on export objects; dimensions vs brief ±1 mm `[proposal]` | FAIL |
-| A03 | Pivot at contracted location ±1 mm `[proposal]` | FAIL |
+| A02 | Scale (1,1,1), rotation 0 on export objects; dimensions vs brief ±1 mm `[Proposal]` | FAIL |
+| A03 | Pivot at contracted location ±1 mm `[Proposal]` | FAIL |
 | A04 | Triangulated, modifier-applied tris ≤ class budget; actual recorded | FAIL |
 | A05 | Materials ≤ budget; names `mat_…`; backface culling set or whitelisted | FAIL |
 | A06 | 0 n-gons, 0 loose verts/edges, duplicate verts 0 @0.0001 m, non-manifold 0 (or documented cloth exception), normals outward | FAIL |
@@ -766,7 +773,7 @@ same report). Skeleton pattern lives in `12` (headless rules:
 ### 8.2 Layer B — GLB file audit (no engine)
 
 Tools: `gltf-transform inspect/validate` (validate runs the
-official Khronos validator; exits nonzero on errors `[sourced]`),
+official Khronos validator; exits nonzero on errors `[Sourced]`),
 plus a small own script parsing the GLB JSON chunk for Eclipsia
 rules the spec validator cannot know. Khronos glTF-Validator CLI
 is an optional cross-check (not installed; install on ticket per
@@ -781,12 +788,12 @@ is an optional cross-check (not installed; install on ticket per
 | B05 | Embedded images: count, format PNG, POT, max size per class; no duplicate embedded atlas copies | FAIL/WARN |
 | B06 | Material flags: `doubleSided` only whitelisted; alphaMode deliberate; emissive only reserved | FAIL |
 | B07 | Suffix nodes present as authored (`-colonly` etc.); no `_LOD<n>` stacked meshes unless HLOD-by-visibility design | FAIL |
-| B08 | File size recorded; size jump >25% vs previous manifest entry flagged `[proposal]` | WARN |
+| B08 | File size recorded; size jump >25% vs previous manifest entry flagged `[Proposal]` | WARN |
 | B09 | Re-import into Blender (round-trip): dims/pivot/facing within tolerance, counts match report | WARN (FAIL for hero/character) |
 
 Known-bad fixtures: keep 3 tiny GLBs (Draco-compressed, quantized,
 over-budget) and assert the validator FAILs them; a validator that
-has never failed anything is unproven `[proposal, after sourced
+has never failed anything is unproven `[Proposal, after sourced
 CI practice §14.5]`.
 
 ### 8.3 Layer C — Headless Blazium import + scene walk
@@ -834,7 +841,7 @@ on work that already passed maker checks `[local 30]`.
 ### 9.1 Well (hero prop, reference piece) `[local 03/22]`
 
 Brief: `prop_briar_well`, hero class, 800–2,000 tris, 1–2
-materials, 256² unique/atlas, 64 px/m candidate, footprint ~1.6 m,
+materials, 256² unique/atlas, 64 px/m [superseded → 128 px/m town] candidate, footprint ~1.6 m,
 pivot base centre, collision convex proxy, import LODs ON.
 Recipe: 12-sided stone ring (outer/inner wall, rim annulus, delete
 unseen bottom), two posts, 8-sided crank cylinder, pitched roof
@@ -872,7 +879,7 @@ Elyra capsule; navmesh rebaked after layout change. Anti-grid:
 rotate/flip variants, roof height/colour variation within
 heraldry palette, functional prop clusters, focal plaza — a town
 of identical GridMap houses is the rejected flat/grid look
-`[canon]`. Validator extras: kit snap test assembly (no
+`[Canon]`. Validator extras: kit snap test assembly (no
 gaps/overlaps/manual offsets), trim-strip UV alignment, variant
 pieces share footprint/pivot/UV layout with base piece.
 
@@ -883,9 +890,9 @@ tris, deform-bones-only export, ≤4 influences, T-pose rest,
 `<Clip>_loop` naming, wrapper `CharacterBody3D` + capsule +
 shard sockets, shards separate shared mesh/material pooled (never
 instantiate/free per attack `[local 01]`), identity lock C
-Battlefield Wanderer hood-off `[canon]` — identity changes are an
+Battlefield Wanderer hood-off `[Canon]` — identity changes are an
 owner gate, pipeline never "fixes" identity. Auto-LOD on skinned
-mesh and texture density tier are `[verify]` (§4.3/§6.1) before
+mesh and texture density tier are `[Verify]` (§4.3/§6.1) before
 cast-wide production.
 
 ## 10. Manifest, provenance, versioning
@@ -894,7 +901,7 @@ Every production asset gets a manifest entry (JSON, schema in
 `tools/asset_pipeline/`); the validator checks manifest ↔ files
 both ways (no orphan GLB, no missing source). Licence provenance
 records are kept labelled historical and never deleted in cleanups
-`[canon master ruling]`.
+`[Canon master ruling]`.
 
 ```json
 {
@@ -922,14 +929,14 @@ records are kept labelled historical and never deleted in cleanups
 
 - CC0/free material only if theme-fit, recoloured/reworked, and
   logged with source URL + licence per asset; "free" ≠ CC0
-  `[canon, local 03/04]`. Paid/signup assets/tools need explicit
+  `[Canon, local 03/04]`. Paid/signup assets/tools need explicit
   Neonyne exception.
 - Record budgets **actually hit**, tool versions (Blender, gltfpack,
   glTF Transform, Blazium), export preset version, and optimiser
   command line if any. Reproducibility = same source + same preset
   → same counts.
 - Status vocabulary: `blockout / candidate / production`. No
-  separate art-QC "final" gate `[canon]`; `production` means maker
+  separate art-QC "final" gate `[Canon]`; `production` means maker
   checks + technical validation passed and the asset is placeable.
   Neonyne look verdict can demote any asset back to candidate.
 
@@ -958,7 +965,7 @@ Definitions (honest reporting, roles 11/12):
 | G4 Capture/look | Gameplay camera day/night, phone aspect, line-up vs Elyra/well, greyscale/25% tests | Maker captures; Neonyne look verdict where identity/appeal is in question |
 | G5 Collision/nav walk | Walk around/into, stairs climb, doorway, nav route, occlusion behind/inside | Maker + independent spot-check |
 | G6 Scene budget | Worst-view counters in test scene (§5.2) | Performance role; TEST/QC verifies claim |
-| G7 Device proof | Android build on POCO X6 Pro (+ weaker device when available): FPS/frame time, draw calls, VRAM, thermal soak, touch | Performance prepares; Neonyne device/listening verdict gate where it applies `[canon]` |
+| G7 Device proof | Android build on POCO X6 Pro (+ weaker device when available): FPS/frame time, draw calls, VRAM, thermal soak, touch | Performance prepares; Neonyne device/listening verdict gate where it applies `[Canon]` |
 
 Batch rule: gates are per asset; a batch report lists every asset's
 gate table. One green asset does not green its 39 siblings.
@@ -1011,7 +1018,7 @@ gate table. One green asset does not green its 39 siblings.
 - **"Quantize-only is safe"** — false for Godot; required
   `KHR_mesh_quantization` is refused. Corrects `22`.
 - **Direct `.blend` as team pipeline** — every machine/CI needs
-  Blender; slower, unreproducible. Ship GLB. `[sourced]`
+  Blender; slower, unreproducible. Ship GLB. `[Sourced]`
 - **Editing the imported scene** — reimport wipes it. Wrapper/
   inherited/post-import script instead.
 - **Node materials on MeshLibrary items** — ignored; material in
@@ -1162,15 +1169,15 @@ rendering budgets, `43` occlusion, `60` collision behaviour.
 This section is the **defect catalogue + detection method +
 evidence** for models. It does not restate budgets (§5) or
 gates G0–G7 (§11); it deepens what each gate actually checks.
-All thresholds are `[proposal]` starting values to calibrate on
+All thresholds are `[Proposal]` starting values to calibrate on
 the first real Briarford assets — none is a measured Eclipsia
 result yet, and every gate below is `NOT RUN` until the
 validator/harness exists (§15.7).
 
 ### 16.1 Three kinds of model QC (reconciles no-art-QC-gate)
 
-`[canon]` No art-QC gate: maker checks + Neonyne look verdict.
-`[canon]` Code makers never self-QC. Both hold if QC is split:
+`[Canon]` No art-QC gate: maker checks + Neonyne look verdict.
+`[Canon]` Code makers never self-QC. Both hold if QC is split:
 
 1. **Objective correctness (automated, deterministic)** — spec
    violations, NaN, unweighted verts, negative scale, illegal
@@ -1193,9 +1200,9 @@ applies to it, and its known-bad fixtures (§8.2) plus the
 seeded-defect set (§16.10) prove it can fail. The model is
 art; the checker is code. A valid file can still look wrong —
 Khronos validation reports Errors/Warnings/Info/Hints about
-spec conformance, never intent `[sourced §16.12]`.
+spec conformance, never intent `[Sourced §16.12]`.
 
-**Severity mapping `[proposal, 58 adopts/amends]`:** S0
+**Severity mapping `[Proposal, 58 adopts/amends]`:** S0
 blocker (crash, invisible mesh, fall-through, unweighted
 verts, NaN, wrong bounds/culling, illegal collision, broken
 import — fix before scene entry); S1 major (visible/gameplay
@@ -1221,16 +1228,16 @@ source / GLB / imported scene / in-engine capture.
 Blender's 3D Print Toolbox + Mesh Analysis define the core
 set: non-manifold edges (edge must connect exactly 2 faces),
 bad contiguous edges, intersections, degenerate faces/edges,
-distorted (non-flat) faces, thin geometry `[sourced]`. Those
+distorted (non-flat) faces, thin geometry `[Sourced]`. Those
 modes target 3D printing — adopt selectively, never
 "watertight or fail" (see modular exception below).
 
-| ID | Check | Detection | Severity `[proposal]` |
+| ID | Check | Detection | Severity `[Proposal]` |
 |---|---|---|---|
 | GEO-01 | Non-manifold edge (>2 faces) | Edge→face incidence, position-welded graph | S1; S0 on collision/LOD-source/skinned |
 | GEO-02 | Bow-tie vertex (multiple face fans at one vertex) | Incident-face fan count | S1 — invisible in viewport, breaks simplification/normals |
 | GEO-03 | Open boundary / hole | 1-face edges; loop count, length, hole-area % | Warn; S1 if hole area large or asset class is "closed". Intentional: foliage/cloth/hair cards, open containers, terrain skirts — class must declare `open_ok` |
-| GEO-04 | Degenerate / zero-area triangle | Area < scale-aware epsilon, repeated index | Warn; S1 above ~1% or any on skinned/collision. glTF: geometry SHOULD NOT contain degenerates `[sourced]` |
+| GEO-04 | Degenerate / zero-area triangle | Area < scale-aware epsilon, repeated index | Warn; S1 above ~1% or any on skinned/collision. glTF: geometry SHOULD NOT contain degenerates `[Sourced]` |
 | GEO-05 | Duplicate vertices (position) | Spatial hash, weld tol 0.1–1 mm | Info; warn >10%. **Not auto-defect**: split normals/UV seams legitimately duplicate. Defect = unwelded where smooth intended → judged via shading capture |
 | GEO-06 | Duplicate / coincident opposite faces | Same vertex set, winding-aware | S1 — z-fight flicker + wasted tris |
 | GEO-07 | Loose geometry / debris components | No-face verts/edges; tiny disconnected shells vs model diagonal | S1 loose; warn debris. Floating parts may be intentional (crystal shards) — declare intent |
@@ -1256,14 +1263,14 @@ material budget waste; **collision, LOD-source, skinned and
 bake-target meshes** — full severity, because downstream
 algorithms actually break. **Z-fighting is never
 intentional:** coincident same-facing surfaces are deleted or
-offset ≥5 mm at iso view distance `[proposal]` and verified
+offset ≥5 mm at iso view distance `[Proposal]` and verified
 in-engine (mobile depth precision), not just in Blender.
 
 **N-gons/triangulation:** engines draw triangles; a flat
 convex n-gon on a static prop is harmless, concave can
 fan-triangulate outside the face, non-planar shades by
 whichever diagonal the importer picked, deforming n-gons
-stretch unevenly `[sourced]`. Rule: source may keep quads;
+stretch unevenly `[Sourced]`. Rule: source may keep quads;
 n-gons only flat/static/convex; export copy triangulated
 with a fixed method (Beauty), and **that triangulated mesh**
 is what gets validated, LOD'd and baked — editor, baker and
@@ -1284,18 +1291,18 @@ by class; post-export tri count = expectation (n-gon → n−2).
 
 glTF requires normalized normals/tangents; absent tangents
 are MikkTSpace-generated and can differ from authoring
-intent, causing seam shading differences `[sourced]`.
+intent, causing seam shading differences `[Sourced]`.
 **Evidence standard:** hero/character assets get a neutral-
 grey, single-key-light in-engine capture at gameplay iso
 angle + one 3/4 view. Normal problems hide under textured
 multi-light beauty shots; they show immediately on grey.
-At 64 px/m one texel ≈ 1.56 cm — shading detail finer than
+At 64 px/m [superseded → 128 px/m town] one texel ≈ 1.56 cm — shading detail finer than
 ~1 texel fights the pixel texture and shimmers; prefer
 form-level shading (bevels, weighted normals on large
-faces) over micro normal detail `[proposal]`.
+faces) over micro normal detail `[Proposal]`.
 
 **Bevel/silhouette:** real edges catch highlights; razor
-edges read as fake `[sourced]`. Proposed tiers at 64 px/m:
+edges read as fake `[Sourced]`. Proposed tiers at 64 px/m [superseded → 128 px/m town]:
 primary 20–40 mm, secondary 10–20 mm, micro 5–10 mm hero
 only (narrower than ~8 mm is sub-texel and mostly aliases).
 QC points: ≤3 tiers per asset; **same family = same tiers**
@@ -1311,24 +1318,24 @@ intentionally sharp stylised forms.
 
 | ID | Check | Severity |
 |---|---|---|
-| XFM-01 | Dimensions (m) match brief AABB ±1–2% `[proposal]` | S1 — wrong scale breaks clearances |
+| XFM-01 | Dimensions (m) match brief AABB ±1–2% `[Proposal]` | S1 — wrong scale breaks clearances |
 | XFM-02 | Scale (1,1,1), rotation applied or declared, **no negative scale** anywhere (flips winding/normals) | S1; negative S0/S1 |
 | XFM-03 | Pivot class declared + verified vs AABB: `ground` bottom-centre / `hinge` / `centre` / `grip` / `grid-corner` / `root` | S1 |
 | XFM-04 | Forward/up correct after export; base/feet at y=0 | S1 |
 | XFM-05 | Origin not absurdly offset (precision, culling bounds) | Warn |
-| XFM-06 | Declared POSITION bounds = actual data (validator min/max mismatch) | S0 — wrong bounds = wrong frustum culling = vanishing meshes `[sourced]` |
+| XFM-06 | Declared POSITION bounds = actual data (validator min/max mismatch) | S0 — wrong bounds = wrong frustum culling = vanishing meshes `[Sourced]` |
 
 Run XFM on the **exported file in engine space**, not only
 Blender — axis conversion is where sign/forward errors
 enter. One harness ("spawn at origin, measure AABB,
 screenshot") covers XFM-01/03/04/06 for every asset.
 Unapplied scale also distorts bevel/solidify (local-space
-modifiers) `[sourced]` — another reason XFM-02 blocks.
+modifiers) `[Sourced]` — another reason XFM-02 blocks.
 
 ### 16.5 UV, texture, material QC (UV/TEX/MAT)
 
-Derived screen maths `[proposal, from P0 locks]`: 12 m
-ortho on 1080 px-high display ≈ 90 screen px/m; 64 px/m
+Derived screen maths `[Proposal, from P0 locks]`: 12 m
+ortho on 1080 px-high display ≈ 90 screen px/m; 64 px/m [superseded → 128 px/m town]
 texture magnifies ~1.4× on vertical surfaces (mip 0, chunky
 Nearest — intended pixel look; QC must not flag
 "magnified"). Ground receding axis foreshortens ~0.577×
@@ -1337,7 +1344,7 @@ ground → ground shimmer/softening along receding axis
 during pan even when walls are crisp. **Capture must
 include a slow diagonal pan over ground**, not only statics.
 Nearest-with-mipmaps blends nearest 2 mips; nearest-mip
-filtering pops bands on ground `[sourced]` — project
+filtering pops bands on ground `[Sourced]` — project
 decision (52), tested once, not per asset.
 
 **UV checks:**
@@ -1352,13 +1359,13 @@ decision (52), tested once, not per asset.
   is gameable). Declared exceptions: poles, caps, undersides.
 - **Texel density:** per-triangle px/m vs 64 target; hero/
   character visible area ±10% (58–70), props/buildings ±20%
-  (51–77) `[proposal]`; report median/p10/p90 + % area
+  (51–77) `[Proposal]`; report median/p10/p90 + % area
   outside band, and compare against **kit median** —
   variance between neighbouring props is what players see.
   Industry hero densities (~1024 px/m) do not apply; the QC
   value is consistency, not sharpness.
 - **Seams:** every hard edge needs a UV seam or bakers blend
-  opposing normals across border texels `[sourced]`. Auto:
+  opposing normals across border texels `[Sourced]`. Auto:
   hard edges without UV split (warn list); seam colour
   discontinuity sampled both sides after dilation+compression
   at mip 0 and mip 2; seam length on iso-visible surfaces.
@@ -1367,7 +1374,7 @@ decision (52), tested once, not per asset.
   the nose."
 - **Mirrored UV + normal maps:** mirroring flips winding;
   tangent.w must flip sign and seam verts split, or w
-  interpolates through 0 → dark centreline `[sourced]`.
+  interpolates through 0 → dark centreline `[Sourced]`.
   Baker/engine same tangent basis (MikkTSpace); normal map
   OpenGL +Y (DirectX −Y inverts bevels in Godot). Capture:
   symmetric asset, raking light, iso camera — inverted
@@ -1376,14 +1383,14 @@ decision (52), tested once, not per asset.
   those classes, flag stray TANGENT attributes.
 - **UDIM = FAIL.** glTF 2.0 has no UDIM; Blender exporter
   splits tiles into multiple images/materials, silently
-  multiplying draw calls `[sourced]`. UV outside 0–1 only
+  multiplying draw calls `[Sourced]`. UV outside 0–1 only
   for declared tiling materials (also: Godot mesh
   compression only compresses UVs inside 0–1). Atlas
-  utilization ≥60% props / ≥50% characters `[proposal]`,
+  utilization ≥60% props / ≥50% characters `[Proposal]`,
   else texture is a size class too big.
 - **Padding/bleed:** gutter sized for deepest mip sampled
   and **filled by dilation**; empty/black gutters bleed as
-  dark seams `[sourced]`. Eclipsia: Nearest has no bilinear
+  dark seams `[Sourced]`. Eclipsia: Nearest has no bilinear
   tap at mip 0 — bleed comes from mip averaging + ASTC 4×4
   blocks straddling islands. Proposed: island separation
   ≥8 px, dilation ≥4 px/side, border ≥4 px, island origins
@@ -1396,16 +1403,16 @@ decision (52), tested once, not per asset.
 - **Compression trap:** Godot VRAM Compressed + High Quality
   = ASTC mobile; without High Quality = ETC2 — silent worst
   option for pixel art. QC reads `.import` and asserts the
-  **pair**, not just the mode `[sourced]`. Measured pixel-art
+  **pair**, not just the mode `[Sourced]`. Measured pixel-art
   damage: ETC2 changed 44.2% pixels by ≥16 levels, ASTC 4×4
   3.9% but still shifted palette + alpha fringe risk
-  `[sourced]`. Proposal: palette albedo ≤512 px → Lossless
+  `[Sourced]`. Proposal: palette albedo ≤512 px → Lossless
   (512²+mips 1.33 MiB, palette-exact); ASTC HQ only large
   atlases >1024/terrain/non-palette maps; ETC2 never.
   Palette-exact assets: 0 changed pixels vs source. ASTC
   assets: report % pixels Δ>8/>16, max Δ, palette count
   before/after, alpha-threshold flips (FAIL >0.1% cutout
-  edge pixels `[proposal]`).
+  edge pixels `[Proposal]`).
 - **Mipmaps required** for all 3D textures (import flag
   assert); material filter = Nearest-with-mipmaps asserted
   on the material (project default Linear silently blurs
@@ -1437,11 +1444,11 @@ visible surfaces and monitor count; ratio exposes shadow/
 prepass multiplication. Transparency: cutout = alpha
 scissor never blend (blend slowest, no shadow casting,
 unsortable; discard/alpha-test defeats tile-GPU early-Z —
-minimise, split blend into own surface) `[sourced]`.
+minimise, split blend into own surface) `[Sourced]`.
 Overdraw metrics: transparent screen-coverage ≤0.5× total,
 no single transparent surface >10% screen unless VFX,
 alpha-scissor card waste (transparent texel fraction) warn
->50% — fix with tighter card geometry `[proposal]`.
+>50% — fix with tighter card geometry `[Proposal]`.
 Repeated identical props instanced/MultiMesh; >8 identical
 non-instanced in worst view = warn.
 
@@ -1450,7 +1457,7 @@ non-instanced in worst view = warn.
 **LOD:** Godot auto-LOD (meshoptimizer, screen-coverage,
 default 1 px threshold "perceptually lossless") "may
 occasionally introduce rendering issues (especially in
-skinned meshes)" `[sourced]`. Ortho iso: distance doesn't
+skinned meshes)" `[Sourced]`. Ortho iso: distance doesn't
 change screen size, only zoom does — most props sit at LOD0
 permanently at fixed 12 m, so generation can cost import
 time/size for little gain. Proposal: LODs ON large
@@ -1469,7 +1476,7 @@ non-zero. Collision never LODs with visuals unless designed.
 multi-hull > static trimesh in cost; concave trimesh
 static-only, hollow-shell tunnelling risk; separate
 collision from visual (`-colonly`/`-convcolonly`)
-`[sourced]`; sizing heuristic ~5–15% render tris.
+`[Sourced]`; sizing heuristic ~5–15% render tris.
 Checks: COL-01 exists iff gameplay requires (S0/S1);
 COL-02 shape type legal for body (no concave dynamic, S0);
 COL-03 collision vs visual AABB delta (invisible walls /
@@ -1489,7 +1496,7 @@ ownership: `60`; this is asset-side acceptance.)
 **Rig/skin (RIG):** ≤4 influences, weights sum 1, joints at
 rotation pivots, consistent/mirrored bone roll, deform
 bones only exported, transforms applied before binding
-`[sourced]`. Checks: RIG-01 every vert weighted, normalised
+`[Sourced]`. Checks: RIG-01 every vert weighted, normalised
 ±ε, ≤4 influences, stray <0.01 pruned (zero-weight S0);
 RIG-02 no control-bone weights, bone count budget; RIG-03
 naming/.L/.R/hierarchy vs skeleton template, root at floor;
@@ -1530,7 +1537,7 @@ pass). Shadow: casting surfaces/tris, double-sided casters
 declared only, alpha-scissor casters pay fragment cost in
 shadow pass, blend materials cannot cast (cross-check
 material mode vs cast intent = defect), small props
-(<~16 px screen / <0.15 m) cast off by default `[proposal]`.
+(<~16 px screen / <0.15 m) cast off by default `[Proposal]`.
 Memory: ASTC bytes = blocks×16 B, ×4/3 mips; lossless
 RGBA8 W×H×4×4/3 (512² 1.33 MiB vs ASTC 4×4 0.33 MiB;
 1024² 5.33 vs 1.33 MiB); mesh estimate verts×attributes +
@@ -1545,7 +1552,7 @@ vs empty scene (draw calls, primitives incl. shadow/depth
 -colonly/-convcolonly`, `-occ/-occonly`, `-navmesh`,
 `-rigid`, `-noimp` (deleted at import), material `-alpha`
 (forces slowest blend, no shadows), `-vcol`, animation
-loop token `[sourced]`. QC scans every node/material/
+loop token `[Sourced]`. QC scans every node/material/
 animation name against suffix list; every hit intentional +
 manifest-declared. Assert suffix import flags match standard
 (partial opt-out surprises: `-noimp/-vcol/-loop` stay active).
@@ -1554,9 +1561,9 @@ shadow mesh, mesh compression, texture mode/HQ/mips) = FAIL
 — this single check catches half of §16.5–16.6. Mesh
 compression quantizes within surface AABB: close-zoom
 capture on large-AABB assets for vertex wobble/blocky
-normals `[verify in Blazium]`. Shader/pipeline: new material
+normals `[Verify in Blazium]`. Shader/pipeline: new material
 signature not in warmup/preload list = FAIL; cold-cache
-first-entry frame-spike test `[verify renderer/Blazium
+first-entry frame-spike test `[Verify renderer/Blazium
 pipeline-precompile status — 52 owns]`.
 
 **glTF validator triage:** Error = spec violation, viewers
@@ -1569,7 +1576,7 @@ tangent space with normal maps is effectively FAIL here
 Info → still act: unused objects, production target 0.
 **Blind spots QC covers elsewhere:** wrong scale/orientation,
 holes, muddy/inverted maps, texel density, draw-call
-budget — validator checks conformance, not intent `[sourced]`.
+budget — validator checks conformance, not intent `[Sourced]`.
 
 ### 16.8 Visual / contextual QC (capture evidence)
 
@@ -1577,7 +1584,7 @@ budget — validator checks conformance, not intent `[sourced]`.
 true scale beside reference figure (scale errors cannot
 hide); sort by category; silhouette sheet black-on-white at
 ~64 px tile — unidentifiable there won't read in game
-`[sourced]`. Proposed capture matrix per model (same
+`[Sourced]`. Proposed capture matrix per model (same
 scene/lighting, labelled model version/hash + camera/lighting
 preset or it is not comparable evidence): 8 azimuths at
 shipped pitch/zoom + front/side/top ortho; diagnostic
@@ -1599,12 +1606,12 @@ consistent? footprint/pivot snaps without nudging at all
 four rotations? Modular kits fail assembled, not part-by-
 part: test building from snap/sockets only, no nudging; joint
 leaks daylight → fix asset, not instance; mixed pivot
-conventions are the top seam cause `[sourced]`.
+conventions are the top seam cause `[Sourced]`.
 
 **Phone readability:** recognisable as solid black shape
 before detail; one dominant + 1–2 secondary masses;
 silhouette parts exaggerated because true proportions vanish
-on phone `[sourced]`. Compute px/metre from locked camera,
+on phone `[Sourced]`. Compute px/metre from locked camera,
 publish **minimum readable feature** (identity-carrying
 detail thinner than X screen px = defect). Battery:
 look-away/look-back naming ≤2 s, silhouette, grayscale/
@@ -1616,14 +1623,14 @@ never "add texture detail."
 Elyra behind/in-front/crossing doorway both ways/inside
 roof-faded/on stairs under eave/behind two overlapping
 faded/transparent elements. Pass: player never fully lost
->0.5 s `[proposal]`; fade no pop/flicker (hysteresis);
+>0.5 s `[Proposal]`; fade no pop/flicker (hysteresis);
 boundary-hover jitter does not oscillate; faded roof still
 reads as roof; no transparency sorting inversion vs canopy/
 water/windows (Godot sorts transparents by node position,
-not per-vertex `[sourced]`); collision unchanged in all
+not per-vertex `[Sourced]`); collision unchanged in all
 states. **Grounding:** pivot/bbox-min exactly on ground at
 every rotation; contact band all sides (missing contact
-darkening = hovering tell `[sourced]`); cast direction =
+darkening = hovering tell `[Sourced]`); cast direction =
 scene sun/neighbours; no baked texture shadow fighting
 runtime light (double shadow = defect); slope/step/wall-base
 seating; night still grounded; one grazing-angle capture
@@ -1632,7 +1639,7 @@ for contact line — iso alone hides float.
 **Kit style consistency:** inconsistency, not individual
 quality, breaks a set — texel density varying, mixed
 material response/shape language read as collage; rules must
-be checkable numbers, measured not eyeballed `[sourced]`.
+be checkable numbers, measured not eyeballed `[Sourced]`.
 One-page numeric Briarford style sheet: palette roles +
 saturation/value bands, texel target ± tolerance measured
 on screen, filtering rule, bevel/edge tiers, detail-density
@@ -1670,8 +1677,8 @@ sorting/trunk float/player hidden (→ occlusion walk → S1).
 ### 16.9 Sampling, regression, acceptance workflow
 
 **Sampling:** 100% manual inspection is not zero-escape
-(fatigue ~80–90% detection) `[sourced]`; choose by missed-
-defect cost + process stability. Eclipsia rule `[proposal]`:
+(fatigue ~80–90% detection) `[Sourced]`; choose by missed-
+defect cost + process stability. Eclipsia rule `[Proposal]`:
 automated checks 100% always; **visual QC 100%** for every
 unique model, hero/interactable, first-of-family, after any
 process/tool change, any interior/occlusion behaviour
@@ -1688,7 +1695,7 @@ auditable, not cherry-picked.
 occlusion marks, interior, night) rendered deterministically
 (fixed seed/time/frame/resolution, particles paused),
 perceptual diff with tolerance, reference+new+diff stored
-`[sourced]`. On revision: full capture matrix + containing
+`[Sourced]`. On revision: full capture matrix + containing
 scenes re-rendered; checker classifies intended vs
 unintended change; **golden re-baselining requires checker
 approval with recorded reason** — maker cannot silently move
@@ -1704,7 +1711,7 @@ Independent checker for **technical proof claims** (counts,
 import, budgets, validator rerun, golden re-baseline, batch
 sampling draw) working from brief/style sheet/reference/
 captures, not maker summary first — a checker reading only
-the cover note adds a name, not a control `[sourced]`;
+the cover note adds a name, not a control `[Sourced]`;
 verdict PASS/FAIL/NOT RUN/BLOCKED with defect codes +
 capture evidence. Look/appeal remains maker → Neonyne
 (§16.1), checked at identity/style milestones (assembled
@@ -1719,8 +1726,8 @@ rotating maker/checker pairs.
 Fault seeding calibrates detection: seeded faults unknown to
 checker, catch rate per family + false-alarm rate on clean
 controls; a pass is evidence only once the same suite failed
-on a planted fault `[sourced]`. **Eclipsia calibration set
-`[proposal]`:** mutated copies of approved house/tree/well/
+on a planted fault `[Sourced]`. **Eclipsia calibration set
+`[Proposal]`:** mutated copies of approved house/tree/well/
 stairs, one defect each — float 5 cm, shifted pivot,
 coplanar z-fight overlay, swapped render priority, removed
 contact shadow, texel ×2, palette saturation outlier, shrunk
@@ -1735,7 +1742,7 @@ production assets, namespaced + hash-listed, post-run sweep
 verifies none leaked into game; rotate seeds, hold some out
 from checklist authors.
 
-**Evidence pack per asset `[proposal, sized by class]`:**
+**Evidence pack per asset `[Proposal, sized by class]`:**
 validator report (Khronos + GEO/NRM/XFM/UV/COL/RIG/ANM auto
 rows, zero S0, S1 fix-or-declare) · grey-shading + silhouette
 captures · capture matrix/contact sheets · lineup/street
@@ -1829,9 +1836,8 @@ https://testmuai-qa.com/blog/llm-evaluation-framework/
 > Scout approved topic 4. Context `[canon/local 04]`: detailed 2D
 > cast in the 3D iso world, Elyra gameplay cell **256×384**,
 > detailed v3 portrait, crystals 2D; NPC/enemy same cell is the
-> working context for this section. **8 directions = core,
-> 16 = stretch.** Draw budget unchanged: **≤120 design /
-> >150 review** (§5.2). Every number below is `[proposal]` or
+> working context for this section. **8 directions guaranteed, 16 = stretch.** Draw budget: **design ≤120 /
+> target ≤150 / ship-block >300** (BOUNDARIES single source) (§5.2). Every number below is `[Proposal]` or
 > labelled arithmetic until the §17.9 gates run — **all NOT RUN**.
 
 ### 17.1 Ownership — what this section does not re-decide
@@ -1853,7 +1859,7 @@ Uncompressed full-set residency is arithmetically impossible
 residency + mirror/trim for non-hero cast. A single monolith
 atlas per character, or lossless gameplay atlases, FAIL review.
 
-### 17.2 Frame economy — lean core sets `[proposal]`
+### 17.2 Frame economy — lean core sets `[Proposal]`
 
 Authored frames, 8-dir, before mirroring. Counts are starting
 budgets to A/B in-engine (feel owners: `25/47/61`), not canon;
@@ -1895,7 +1901,7 @@ Rules that keep the table true:
 ### 17.3 Worked memory math — raw vs compressed `[arithmetic]`
 
 One frame = 256×384 = **98,304 px**. Mip chain ≈ ×4/3 (+33%)
-`[sourced §17.10]`. MiB = 1,048,576 B. Estimates exclude
+`[Sourced §17.10]`. MiB = 1,048,576 B. Estimates exclude
 driver alignment, SpriteFrames/AtlasTexture resources, and
 CPU-side copies — measure, don't quote (§17.9 CA2).
 
@@ -1921,7 +1927,7 @@ Read the table as the design constraint:
   context, not by default.
 - Distinct-type residency is the town/encounter killer:
   3 NPC types + 4 enemy types unmirrored/untrimmed ASTC 4×4
-  albedo = 3×11 + 4×15 = **93 MiB**. Lever stack `[proposal,
+  albedo = 3×11 + 4×15 = **93 MiB**. Lever stack `[Proposal,
   multiplicative estimate]`: mirror ×0.625 × trim-to-bbox
   ×~0.6 (avg bbox ≈160×340 = 55% of cell; measure per set)
   × ASTC 6×6 ×0.444 ≈ **×0.17** → ≈16 MiB for the same roster.
@@ -1930,15 +1936,15 @@ Read the table as the design constraint:
   residency. Budget from format bpp × atlas px × 4/3, verify
   against `Performance` VRAM monitors on device (`52/113`).
 
-**Cast sub-budgets `[proposal, inside 20 ceilings]`:**
+**Cast sub-budgets `[Proposal, inside 20 ceilings]`:**
 Elyra always-resident ≤24 MiB all layers; NPC+enemy resident
 pool ≤32 MiB mid / ≤16 MiB low (distinct types, after levers);
 portraits ≤8 MiB; **total cast ≤64 MiB mid / ≤32 MiB low**.
-POCO X6 Pro (8/12 GB, Mali-G615 `[sourced §17.10]`) is the
+POCO X6 Pro (8/12 GB, Mali-G615 `[Sourced §17.10]`) is the
 proof device, **not** the floor — budgets are set POCO-class
 and below, per `20` tier table.
 
-### 17.4 Atlas sizes + packing `[proposal]`
+### 17.4 Atlas sizes + packing `[Proposal]`
 
 Pack unit = residency unit. Prefer 2048-wide packs: fine
 streaming granularity, fast threaded load, no all-or-nothing
@@ -1956,7 +1962,7 @@ to show one frame).
 Packing rules:
 
 - **Cap 4096 per side** until floor-device max-texture proof;
-  never 8192 character atlases `[proposal]`.
+  never 8192 character atlases `[Proposal]`.
 - Untrimmed grid for Elyra locomotion/combat (pivot stability,
   trivial frame-index UV maths §17.6). Trimmed MaxRects +
   recorded margin/offset for NPC/enemy/portrait/rig parts,
@@ -1979,21 +1985,21 @@ Packing rules:
   (lossless, no mips) into a gameplay pack forces the worst
   preset on both.
 
-### 17.5 Compression, mipmaps, import presets `[sourced + proposal]`
+### 17.5 Compression, mipmaps, import presets `[Sourced + proposal]`
 
-Engine facts `[sourced §17.10]`: Godot VRAM Compressed +
+Engine facts `[Sourced §17.10]`: Godot VRAM Compressed +
 `compress/high_quality=true` → ASTC on mobile; `false` → ETC2.
 Project `rendering/textures/vram_compression/import_etc2_astc
 =true` + **reimport** (§7.3 trap). ASTC is the preferred
 primary on modern Android, ETC2 the fallback; ASTC support
->80% of Play devices, ETC2 >95% `[sourced]`. Newer Godot
+>80% of Play devices, ETC2 >95% `[Sourced]`. Newer Godot
 lines expose `compress/high_quality_mode` (ASTC 4×4 max
 quality / 6×6 compressed / 8×8 max compression, automatic by
 channel count) — **verify it exists in Blazium 0.9.149**
 before any preset below relies on 6×6/8×8 (§17.9 CA1); if
 absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
 
-| Pack class | Preset `[proposal]` | Mips | Why |
+| Pack class | Preset `[Proposal]` | Mips | Why |
 |---|---|---|---|
 | Elyra/boss albedo | VRAM Compressed, HQ, ASTC 4×4 | ON | Detailed painterly cell, alpha edge quality; ETC2 alpha damage §16.5 |
 | NPC/enemy albedo | VRAM Compressed, HQ, ASTC 6×6 test (4×4 if look fails) | ON | Roster residency lever; smaller on screen, crowd distance |
@@ -2007,11 +2013,11 @@ absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
   behaviour (§16.5 measured damage). Open decision: ASTC-
   required minimum spec vs ETC2 build variant vs dual-format
   shipping — Godot export/Play texture-targeting support for
-  dual variants is `[verify]`, do not assume it (`52` §8.1).
+  dual variants is `[Verify]`, do not assume it (`52` §8.1).
 - Mipmaps ON for every in-world pack (bandwidth/cache/shimmer
-  `[sourced]`); alpha-coverage preservation on import
+  `[Sourced]`); alpha-coverage preservation on import
   (`mipmaps/preserve_alpha_test_coverage` where available)
-  `[verify in Blazium]` — alpha-scissor cast thinning at
+  `[Verify in Blazium]` — alpha-scissor cast thinning at
   zoom-out is the failure it prevents.
 - Filter per class is asserted from the `52/04` decision
   (detailed ≠ chunky pixel: nearest is not assumed); the
@@ -2025,11 +2031,11 @@ absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
   `SpriteFrames` (`.tres`) of `AtlasTexture` frames — region +
   margin (trim restoration) + `filter_clip` — built by script
   from the pack manifest, never hand-clicked per frame
-  `[sourced §17.10]`. Animation name = `<action>_<dir>`
+  `[Sourced §17.10]`. Animation name = `<action>_<dir>`
   (`walk_se`), one speed per animation + per-frame relative
   duration for held poses, loop flags from the manifest.
   `AnimatedSprite3D` playback; pivot/offset on the node, since
-  AtlasTexture/SpriteFrames carry no pivot `[sourced]`.
+  AtlasTexture/SpriteFrames carry no pivot `[Sourced]`.
 - **Layered actors** (Elyra/boss: albedo + normal + mask +
   shard layer): one custom quad + spatial shader (`04` stack),
   **one frame-index uniform drives every layer's UV** from the
@@ -2047,13 +2053,13 @@ absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
   frames (form swap would re-bake the body set, §17.2).
 - **Portraits:** separate pack per speaking character,
   expressions trimmed, loaded on dialogue entry (§17.8),
-  unloaded after; example arithmetic `[proposal]`: 8
+  unloaded after; example arithmetic `[Proposal]`: 8
   expressions at 512×768 lossless no-mips = 8×1.5 = 12 MiB —
   over the 8 MiB portrait sub-budget, so trim expressions to
   face/bust bbox or ASTC 4×4 test (8×0.375 = 3.0 MiB) with a
   face-quality gate. Portrait size itself is `67`'s call.
 
-### 17.7 Naming + manifest `[proposal, extends §3]`
+### 17.7 Naming + manifest `[Proposal, extends §3]`
 
 ```text
 tex_char_elyra_loco_a_2048x3072.png      (albedo pack)
@@ -2078,7 +2084,7 @@ get fixed in tooling (`20` rule).
 
 ### 17.8 Streaming residency, load/unload, draw allocation
 
-Residency classes `[proposal]`; rings/threading stay `20`,
+Residency classes `[Proposal]`; rings/threading stay `20`,
 warm-up/hitch stay `113`:
 
 | Class | Packs | Load trigger | Unload |
@@ -2091,7 +2097,7 @@ warm-up/hitch stay `113`:
 
 - Load via `ResourceLoader.load_threaded_request` from one
   manager; `load_threaded_get` only at `THREAD_LOAD_LOADED`
-  (early get blocks like `load()`) `[sourced, local 20]`.
+  (early get blocks like `load()`) `[Sourced, local 20]`.
   First draw of every pack is warmed behind a transition/
   fade (`113`) — **never load on first attack, telegraph, or
   dialogue line**; that hitch is a FAIL, not a tuning note.
@@ -2108,7 +2114,7 @@ warm-up/hitch stay `113`:
   during the transition; origin packs unload after arrival
   proof, not before (failed travel must not strand Elyra
   textureless).
-- **Draw allocation `[proposal, inside ≤120 design]`:** cast
+- **Draw allocation `[Proposal, inside ≤120 design]`:** cast
   ≤30 draws worst view — body quad 1/actor + shadow pass
   1/actor (alpha-scissor casters only, `04`), crystals 1
   MultiMesh total, blob shadows instanced/merged, portrait/UI

@@ -1,5 +1,12 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Scope, inputs, canon constraints; 2. Reference games — take / adapt / reject; 3. Terrain technology options — decision with alternatives rejected; 4. Ground design system — macro / medium / micro; 5. Elevation, cliffs, terraces, stairs-as-terrain; 6. Roads and paths — organic, terrain-integrated; 7. Ground materials and transitions (pixel-texture compatible); 8. Object–ground contact; 9. Water — rivers, ford, ponds (Ch1 scope). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Boundary header**
 > **Owns:** terrain/ground/roads/water *production* — elevation, cliffs, terraces and stairs-as-terrain; organic road/path construction; ground
 > material transitions at macro/medium/micro scale; object–ground contact; rivers/fords/ponds as built surfaces **and water physics (§9.5–9.10: depth/current/wading forces, buoyancy, splash interaction, simulation tiers)**; collision + navigation behaviour *on*
@@ -33,7 +40,7 @@ before it is believed). Untagged numbers in prose are counts of list items, not 
 
 **Decision question (44, decision-first):** *How do we build ground for a compact open-world isometric ARPG on Android-only Blazium 0.9.149 + GDScript
 [Canon] so Briarford never again reads "flat and mish-mash", roads feel walked-into-the-land rather than decals on a plane, height is legible at both
-candidate camera pitches (−30° dimetric vs −35.264° true iso, UNDECIDED [Canon]), and the ground stays inside ≤120 draw calls target / >150 review /
+candidate camera pitches (−30° dimetric vs −35.264° true iso, UNDECIDED [Canon]), and the ground stays inside ≤120 design / ≤150 target draw calls (BOUNDARIES single source) /
 >300 block and ≤250k visible tris [Canon, provisional via BOUNDARIES] at a 60 FPS design target [Canon]?*
 
 **Recommended Ch1 route [Proposal]: hand-modelled terrain meshes, authored in Blender as chunked diorama ground, one shared ground shader,
@@ -100,8 +107,8 @@ LibreSprite, pixfix, Pixelorama and the rest of the BOUNDARIES deletion list do 
   gradient lives at the east edge only (06 §7.1), and road/plaza palettes must not drift purple-grey by accident.
 - Fast travel sanctuary→sanctuary [Canon]. Ground implication: roads are for walking, reading and fighting on, not for skipping; they must be
   interesting at walking speed and must not need vehicle-grade width or signage.
-- Budgets provisional [Canon via BOUNDARIES]: 60 FPS design target, draw calls ≤120 target / >150 review / >300 ship-block, ≤250k visible tris
-  pre-shadow, texel density 64 px/m candidate (32/128 px/m in test), GLB optimisation only `gltfpack -noq -kn -km`, no
+- Budgets provisional [Canon via BOUNDARIES]: 60 FPS design target, draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), ≤250k visible tris
+  pre-shadow, texel density 128 px/m town (64 px/m candidate superseded), GLB optimisation only `gltfpack -noq -kn -km`, no
   Draco/meshopt/quantization/KTX2. Owners: 52/29 (frame), 41 (per-asset), 04 (texel). This file spends *within* those numbers; it does not restate
   their tables.
 - Chapter 1 first, open-world compact continent, ordered main quest, diegetic gating [Canon]. Ground implication: Ch1 ground is the recipe proof;
@@ -233,7 +240,7 @@ Ch1 bet for Eclipsia:
    under-route, no shrine terrace edge with a modelled face — each needs mesh patches, at which point we run two ground systems and two material
    regimes.
 3. **Texture-array regime vs pixel textures.** Terrain3D texture sets are channel-packed albedo+height / normal+roughness pairs at uniform size/format
-   [Sourced, §17.1], designed for tiling photographic PBR. Our ground is pixel-style textures at a 64 px/m candidate density [Canon] with authored
+   [Sourced, §17.1], designed for tiling photographic PBR. Our ground is pixel-style textures at a 64 px/m [superseded → 128 px/m town] candidate density [Canon] with authored
    breaks; forcing it through a splat texture-array pipeline fights the art direction and the texel test (04).
 4. **Scale mismatch.** Clipmap LOD over kilometres solves a problem a compact continent viewed from a fixed iso camera does not have. Our visible
    ground footprint is one screen; LOD is chunk visibility + backdrop simplification (§11), not clipmaps.
@@ -351,7 +358,7 @@ same review as a new enemy telegraph.
 ### 5.2 Cliffs and retaining walls
 
 - Cliff faces are modelled geometry with strata/ledge breakup in texture + vertex colour, never a stretched ground texture smeared down a slope.
-  Slope-based material switching (§7.3) handles the top lip blend; the face itself is its own UV field at candidate texel density [Canon 64 px/m
+  Slope-based material switching (§7.3) handles the top lip blend; the face itself is its own UV field at candidate texel density [Canon 64 px/m [superseded → 128 px/m town]
   candidate].
 - Retaining walls (terrace, plaza edge, road cut) are built things: stone/timber face, cap stones, drainage stain, slight batter (lean). They are
   where town meets landform, so they carry civic identity (navy banner poles mount here, not on raw cliff).
@@ -572,7 +579,7 @@ fails gate G4 (§14). Scatter (26/45) inherits this: a scattered rock/plant with
   not through them.
 - **No depth-texture dependency in Ch1** [Proposal]. Depth-based shoreline foam/colour is the standard modern Godot water trick [Sourced, §17.11], but
   depth texture availability and semantics differ by renderer (Compatibility lacks it in the cited implementation [Sourced, §17.11]; Mobile/Forward+
-  changed depth convention at Godot 4.3+ [Sourced, §17.11]), and our renderer flip is still owed (BOUNDARIES: project still `gl_compatibility`, Mobile
+  changed depth convention at Godot 4.3+ [Sourced, §17.11]), and our renderer flip is still owed (BOUNDARIES: project still `gl_compatibility`, Mobile [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
   primary). Authored foam masks + height-rule wet band (§7.3) give the same read with zero renderer risk. Revisit depth-based water only after the
   renderer decision is proven on device (52) — gate G8 (§14).
 - **Transparency discipline:** water is transparent and therefore overdraw + sorting risk on tile GPUs (52). Keep water area small on screen, one
@@ -980,12 +987,12 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 | # | Decision | Owner / gate | Default until decided |
 |---|---|---|---|
 | D1 | Camera pitch −30° vs −35.264° [Canon UNDECIDED] | 50/01 phone A/B | Pass every ground test at both |
-| D2 | Texel density lock (64 px/m candidate, 32/128 test) [Canon] | 04 well/stairs/house test | Author at candidate, keep UVs rescalable |
+| D2 | Texel density lock (64 px/m [superseded → 128 px/m town] candidate, 32/128 test) [Canon] | 04 well/stairs/house test | Author at candidate, keep UVs rescalable |
 | D3 | Ground shader layer count + normal maps yes/no | This file + 52 cost, G7 | 4 layers, no ground normals [Proposal] |
 | D4 | Chunk size in metres vs camera footprint | 01/50 + G7 [Verify] | District-scale chunks, worst-view rule (§11.1) |
 | D5 | Nav cell size / agent params lock | 17 | Dimensions as clean multiples once locked (§10.3) |
 | D6 | Smooth trimesh collision setting need | G5 spike [Verify] | Seamless authored collision regardless |
-| D7 | Renderer flip `gl_compatibility` → Mobile + re-capture | 52/29 (BOUNDARIES) | No depth-texture water (§9.2) |
+| D7 | Renderer flip `gl_compatibility` → Mobile + re-capture | 52/29 (BOUNDARIES) | No depth-texture water (§9.2) | [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
 | D8 | Ford form: stepping stones vs low causeway | 06/50 + G8 capture | Stones preferred [Proposal, 50] |
 | D9 | Drop damage / deep-water consequence | 34/48 + canon | Prevent by geometry; no kill plane |
 | D10 | Terrain3D wilderness revisit trigger | §3.2 + G9 spike | Rejected; hand-modelled everywhere |

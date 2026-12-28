@@ -1,5 +1,32 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
+> **Summary card:** Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look.
+> **NOT RUN owner:** roles/03 + roles/04. **Unblock:** Neonyne adopt/reject decision, then capture + device cost proof.
+
 > **Boundary header**
 > **Owns:** weather and time-of-day *as a system* — clock model, state
 > machine, transition/lock rules, and the gameplay couplings (NPC
@@ -24,10 +51,8 @@
 > **Supersedes:** nothing. `24` §7 (one clock, keyframed states) and
 > `47` §5.1/§10/§18 (phase-based routines, clock model open) remain
 > the owners of look and routines; this file is the missing system
-> layer between them. Coordinator/Scout: ownership row + router entry
-> are owed in the same-change sync (BOUNDARIES standing rule); this
-> file deliberately did not edit README/ROUTER/BOUNDARIES/studio/
-> `find_playbook.py`.
+> layer between them. BOUNDARIES ownership row present;
+> README/ROUTER/studio/finder sync is integrator-owned — verify there.
 > **Status:** conditional research + decision proposal, 2026-12-27.
 > **No weather/time system has been built, measured, or adopted.**
 > Every gate in §15 is **NOT RUN**.
@@ -44,7 +69,7 @@ measured in Blazium 0.9.149 / on device before it is believed. Untagged numbers 
 rain, lamps, sound, no gameplay consequence; (b) mood plus town-life consequence — phases move NPCs and open/close the
 town's day, but combat/quests never depend on the sky; or (c) a real gameplay system — weather/time change enemies,
 quests, combat, travel, or resources — and what does each choice cost a Chapter-1-first, Android-only, 3D-isometric
-ARPG [Canon] that must hold ≤120 draw calls design target / >150 review / >300 ship-block, ≤250k visible tris, 1
+ARPG [Canon] that must hold ≤120 draw calls design target / target ≤150 (BOUNDARIES tiers) / >300 ship-block, ≤250k visible tris, 1
 shadow-casting directional + ≤2 dynamic lights, 60 FPS design target [Canon, provisional via BOUNDARIES]?*
 
 > ⚠️ **OPEN DECISION — Neonyne has NOT decided gameplay weather vs
@@ -100,7 +125,7 @@ designing the seam now is cheap, retrofitting it after quests/NPCs/saves hard-co
 
 - Blazium 0.9.149 / GDScript, 3D isometric, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford)
   first.
-- Budgets via BOUNDARIES win over any number here: draw calls ≤120 design / >150 review / >300 block; ≤250k visible
+- Budgets via BOUNDARIES win over any number here: draw calls ≤120 design / target ≤150 (BOUNDARIES tiers) / >300 block; ≤250k visible
   tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in,
   never design around 120).
 - Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer
@@ -750,7 +775,7 @@ not a feature.
 
 ## 15. QC gates — all NOT RUN
 
-Independent QC (58): maker never self-QCs; visual gates use real Blazium-renderer captures at gameplay zoom, phone
+Independent code QC (58): maker never self-QCs code; no independent art-QC gate (Neonyne look verdict decides art); visual evidence uses real Blazium-renderer captures at gameplay zoom, phone
 aspect (15 §13, 24 G4). Verdicts: PASS / FAIL / BLOCKED / **NOT RUN** (current).
 
 | # | Gate | Pass condition |

@@ -1,5 +1,31 @@
 # 16 — AI Agents Making Games: Orchestration, Coding, Assets, QC
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 66, 68, 70, 74, 84, 104, 112, 114–120 (agent pipeline incl. sprite cleanup).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > How to run a multi-agent studio that actually ships a game — and how it
 > fails when it doesn't. Written for the Eclipsia agent studio: solo
 > director Neonyne (does not code, directs from mobile) + coordinator +
@@ -7,12 +33,12 @@
 > Chapter 1 first.
 >
 > **Authority:** this file is a workflow reference, not canon. The master
-> directive `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> directive `../../studio/OPERATING-CONTRACT.md`
 > (canon §35) governs process; `gdd-canon.md` governs story/design facts.
 > On conflict they win over this file. Note a live conflict the
 > coordinator must resolve in every brief, not leave to agents to guess:
 > the master directive says pure 2D isometric pixel art, while
-> `~/workspace/workflows/README.md` records a 2026-12-27 direction of 3D
+> `../README.md` records a 2026-12-27 direction of 3D
 > isometric / Blender / pixel-style textures. This document is deliberately
 > art-pipeline-agnostic; **the brief must state the current direction
 > explicitly** until canon/master are reconciled. An agent that guesses
@@ -650,10 +676,10 @@ details at launch.
   focused prompts): https://upsolve.ai/blog/context-rot
 
 Internal Eclipsia sources: master directive
-`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`;
-orchestration `~/workspace/eclipsia-upload/skills/game_making_workflow/agent-orchestration.md`
+`../../studio/OPERATING-CONTRACT.md`;
+orchestration `(historical orchestration note — dead path removed)`
 (note: its GitHub auto-upload line is superseded by master ruling 2 —
 explicit approval per push); autonomous-studio skill
-`~/workspace/.eclipsia-github-stage/skills/eclipsia-autonomous-studio/SKILL.md`
+`(historical studio skill — dead path removed)`
 (flat dispatch, batch QC, validator template, no prep-only cycles);
 workflows 09/10 for GDD/roadmap gates.

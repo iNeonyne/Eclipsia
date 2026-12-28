@@ -1,5 +1,12 @@
 # 20 — Save System + World Streaming (in depth)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — Purpose; When to use / when not; 0. Decision questions (44: decision-first); 1. Reference games — take / adapt / reject; Tools; Part A — Save system; Part B — World streaming; Part C — Transitions and loading UX; Part D — Scope, workflow, testing, gates; Anti-patterns (ban list). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Boundary header (BOUNDARIES.md).** **Owns:** save/streaming implementation — save format, slots,
 > autosave/checkpoint semantics, versioning/migration, corruption recovery, world partitioning into cells, residency
 > rings, threaded loading, activation budgets, transition transaction (claim→load→verify→move→release), and the
@@ -599,7 +606,7 @@ beyond their cell's near ring or the skyline pops. Lights/decals get distance fa
 privilege (shadow lights: 1 directional + ≤2 dynamic, BOUNDARIES).
 
 **Budgets `[Proposal — validate on device; BOUNDARIES stricter wins]`.** BOUNDARIES provisional worst-view caps bind
-every view: draw calls ≤120 design / >150 review / >300 ship-block, visible tris ≤250k pre-shadow, skinned ≤12, 60 FPS
+every view: draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), visible tris ≤250k pre-shadow, skinned ≤12, 60 FPS
 design target. Streaming residency starting points, replaced by Briarford measurements before the continent scales:
 
 | Budget | Low (2–3 GB RAM) | Mid (4–6 GB) | High (8 GB+) |
@@ -931,4 +938,4 @@ Reference games (§1):
 
 *All prose above is written for Eclipsia in this project's own wording; sources informed the engine facts, reference-
 game behaviour, and starting budgets. Numbers marked `[Proposal]` are unvalidated until device proof replaces them;
-gates in §18 are NOT RUN as of 2026-12-27.*
+gates in §18 are NOT RUN as of 2026-12-27 — HISTORICAL snapshot.*

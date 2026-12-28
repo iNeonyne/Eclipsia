@@ -1,17 +1,20 @@
 # spright — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Local record: `~/workspace/tools/APPS.md` (demote verdicts +
+> Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (demote verdicts +
 > integrator atlas test). Texture/atlas contract: playbook
 > `41-asset-pipeline-import-validation.md` §4.3–4.4, §7.3.
 
 ## Version / path / licence
 - **spright 4.0.0** (houmain / Albert Kalchmair),
-  `~/workspace/tools/bin/spright` (1.4 MB). **GPL-3.0.**
+  `tools/bin/spright (machine-local, wiped)` (1.4 MB). **GPL-3.0.**
   Verified locally: `--help` prints `spright 4.0.0`.
 - Config-driven CLI: input definition `spright.conf` (plain text,
   diffable — agent-friendly), output sheet PNG(s) + JSON description,
@@ -73,7 +76,7 @@
 
 ## Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 tools/bin/spright --help
 # Default: reads ./spright.conf, writes sheet(s) + spright.json
 tools/bin/spright
@@ -137,14 +140,14 @@ before a batch.
 | Blazium import/capture (if production claimed) | import + capture pass | import/look fail | **default: NOT RUN** |
 
 ## Verdict
-**DEMOTE — QA/external only.** Keep the binary for atlas feasibility,
+~~**DEMOTE — QA/external only.** Keep the binary for atlas feasibility,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 external/web sheets and review contact sheets. Production atlasing
 stays PIL → Blazium `AtlasTexture`/`SpriteFrames`; promoting spright
 needs a metadata-consumer ticket + in-engine proof, not enthusiasm.
 
 ## Sources
 - https://github.com/houmain/spright
-- Local: `~/workspace/tools/APPS.md` (4.0.0 pin, demote verdict,
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (4.0.0 pin, demote verdict,
   integrator atlas test numbers), `tools/bin/spright --help`
   (modes/flags verified 2026-12-27),
-  `~/workspace/workflows/41-asset-pipeline-import-validation.md` §4.3–4.4.
+  `workflows/41-asset-pipeline-import-validation.md` §4.3–4.4.

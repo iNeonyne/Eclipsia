@@ -1,14 +1,40 @@
 # 11 — TEST / QC Role — Eclipsia
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
 > open-world compact continent, Chapter 1 / western region first.
-> Process authority: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> Process authority: `../../studio/OPERATING-CONTRACT.md`
 > (canon §35, adopted by Neonyne 2026-12-27). Story/design truth:
-> `~/workspace/ruinlight-design/gdd-canon.md`. Roadmap/acceptance:
+> `../../story/gdd-canon.md`. Roadmap/acceptance:
 > handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md` (canonical; mirror second).
 > This file defines a **role**, it does not change canon, gates, or status.
-> At writing: Gate 1A **0/2**, Chapter 1 **not ready**, device proof
+> At writing: Gate 1A **0/2** [historical snapshot — verify in studio/STATUS.md], Chapter 1 **not ready**, device proof
 > **NOT RUN** — TEST/QC must never report otherwise on internal checks alone.
 
 > **Two non-negotiable Eclipsia rules shape this whole role:**
@@ -258,7 +284,7 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 | Playthrough | Chapter path completable, no soft-lock, flags set/consume proven | Meal/west-open class soft-locks | Agent playthrough ≠ Neonyne verdict (separate gate) |
 | BUILT | Export from current tree + read-back (package id, version, size/hash) | Stale APK predating tree | Stale build = NOT RUN, however good it looks |
 | DEVICE | Named physical device, touch/UI/perf/thermal recorded | Touch dead zones, thermal collapse | Desktop/emulator never relabelled as device |
-| Gate 1A / chapter | Every required item PASS, counted, frozen tree | Any required FAIL | Any required NOT RUN/BLOCKED ⇒ gate not passed (today: 0/2) |
+| Gate 1A / chapter | Every required item PASS, counted, frozen tree | Any required FAIL | Any required NOT RUN/BLOCKED ⇒ gate not passed (0/2 at writing — historical snapshot, verify current) |
 | Art promotion | **No TEST/QC gate** — maker checks pass | n/a (Neonyne look verdict may reject) | TEST/QC must not invent an art gate to fill this row |
 
 ## 9. Anti-patterns

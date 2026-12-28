@@ -1,10 +1,13 @@
 # PixelLight 2D — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > ⚠️ **PixelLight zip DELETED 2026-12-27; only project addon copy may remain — verify before use.** See BOUNDARIES.md rule 7.
 
 
 ## Version / path / licence
-- **1.1.0**, addon at `~/workspace/Eclipsia-Godot/addons/pixel_light_2d/` (addon-only zip `tools/pixellight-2d/pixellight-2d-addon-only.zip`, 19,154 B, SHA-256 `7b800706…34bc51`), **MIT (Antahonist)**, GDScript, Godot 4.3+ (tested upstream 4.7). Enabled in `project.godot [editor_plugins]`. Local record: `~/workspace/tools/APPS.md`.
+- **1.1.0**, addon at `game (historical name Eclipsia-Godot; machine-local, not a current repo path)/addons/pixel_light_2d/` (addon-only zip `tools/pixellight-2d/pixellight-2d-addon-only.zip`, 19,154 B, SHA-256 `7b800706…34bc51`), **MIT (Antahonist)**, GDScript, Godot 4.3+ (tested upstream 4.7). Enabled in `project.godot [editor_plugins]`. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - **Licence trap:** demo town art is paid-pack material, **not licensed** — addon-only zip only; never download/use demo art.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. This is a **2D-era addon**; its relevance shrinks sharply in 3D (verdict below).
 
@@ -36,12 +39,12 @@ No CLI — it's an in-project addon. Agent route is GDScript/scene files + headl
 
 ```bash
 # Verify addon present/enabled (read-only checks)
-ls ~/workspace/Eclipsia-Godot/addons/pixel_light_2d/
-grep -A2 editor_plugins ~/workspace/Eclipsia-Godot/project.godot
-grep -rn "PLAuto\|pl_auto" ~/workspace/Eclipsia-Godot --include=*.tscn --include=*.gd | head
+ls game (historical name Eclipsia-Godot; machine-local, not a current repo path)/addons/pixel_light_2d/
+grep -A2 editor_plugins game (historical name Eclipsia-Godot; machine-local, not a current repo path)/project.godot
+grep -rn "PLAuto\|pl_auto" game (historical name Eclipsia-Godot; machine-local, not a current repo path) --include=*.tscn --include=*.gd | head
 # Headless import + test scene run/capture via pinned Blazium (see engine playbook for binary path)
-# <blazium> --headless --path ~/workspace/Eclipsia-Godot --import
-# <blazium> --headless --path ~/workspace/Eclipsia-Godot --aw-dir=res://tests/gdscript
+# <blazium> --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) --import
+# <blazium> --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) --aw-dir=res://tests/gdscript
 ```
 - Local proof scene: `Eclipsia-Godot/tests/pixellight/shrine_night_test.tscn` (PLDayNight 21:00 + 5 hand PLLights = good; PLAuto variant = 103 lights warning capture).
 - Light-count audit in GDScript: recursively count `PointLight2D` in the live scene and fail the test over budget — do not eyeball.
@@ -62,9 +65,9 @@ grep -rn "PLAuto\|pl_auto" ~/workspace/Eclipsia-Godot --include=*.tscn --include
 - [ ] NOT RUN (state it): Android FPS/thermal with lights until device build; 3D relevance = none claimed.
 
 ## Verdict
-**DEMOTE for 3D iso — keep only for ticketed 2D elements, few hand lights, PLAuto lights off.** 3D world lighting is native Blazium 3D. Remove/disable if unused at Chapter 1 lock.
+~~**DEMOTE for 3D iso — keep only for ticketed 2D elements, few hand lights, PLAuto lights off.** 3D world lighting is native Blazium 3D. Remove/disable if unused at Chapter 1 lock.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (install, shrine test, 103-lights warning, integrator verdict).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (install, shrine test, 103-lights warning, integrator verdict).
 - https://antahonist.itch.io/pixellight-2d-normal-maps-lights-for-godot
 - https://itch.io/devlog/1766763/pixellight-2d-11-pllight-8-ready-lights-for-pixel-art.amp

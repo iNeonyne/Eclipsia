@@ -1,5 +1,12 @@
 # 28 — Engine Deep Dive: Blazium / Godot for 3D Isometric Mobile
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. What Blazium is, and the fork risk; 2. Engine architecture agents must internalise; 3. Rendering: the three renderers and the decision; 4. Movement and physics; 5. Navigation `[Sourced]`; 6. Animation and skinning `[Sourced]`; 7. Instancing, LOD, culling `[Sourced]`; 8. Streaming and loading `[Sourced]`; 9. Language: GDScript vs C# vs GDExtension `[Sourced]`. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**
 > (Neonyne, 2026-12-27), **Blazium 0.9.149 + GDScript**, Android mobile-only (no desktop),
 > Blender models, pixel-style textures, agents-only development on a headless
@@ -9,9 +16,9 @@
 > shader/lighting, `27` QA/playtest. This file is the engine itself: what it
 > is, how its systems behave, where it bites, and the rules agents follow.
 >
-> **Labels:** `[sourced]` documented fact with source in §16 · `[local]`
+> **Labels:** `[Sourced]` documented fact with source in §16 · `[local]`
 > verified in this workspace 2026-12-27 · `[Eclipsia]` proposal/budget to
-> validate in-engine/on-device, never quote as proven · `[verify]` must be
+> validate in-engine/on-device, never quote as proven · `[Verify]` must be
 > smoke-tested in the pinned Blazium binary before designing around it,
 > because Blazium docs lag the pin (see §1.3).
 
@@ -25,7 +32,7 @@
    discipline, device proof, Godot-compatible core code (§1, §13, §14).
 2. **Renderer: Mobile (Vulkan) primary `[Eclipsia]`, Compatibility as
    automatic fallback/low tier, Forward+ rejected for Android.** Current
-   project is `gl_compatibility` `[local]` — switching now is cheap,
+   project is `gl_compatibility` `[local]` — switching now is cheap, [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
    switching after Chapter 1 lighting/VFX lock is a re-light. Decide by the
    benchmark gate in §3.4, not by debate. Do not change the project setting
    without that gate + coordinator decision.
@@ -47,7 +54,7 @@
 
 ## 1. What Blazium is, and the fork risk
 
-### 1.1 Identity and versioning `[sourced]`
+### 1.1 Identity and versioning `[Sourced]`
 
 - Free open-source 2D/3D engine built on Godot, first commit Oct 2024, MIT,
   no royalty/seat fee/revenue threshold/account. Young, small fork
@@ -58,7 +65,7 @@
   the other; moving to an older Godot base is unsupported.
 - Eclipsia pin **0.9.149** `[local]`: binary verified
   `0.9.149.release (4.8.dev.blazium).60a2daaec` at
-  `~/workspace/tools/blazium/blazium`, matching export templates
+  `~/workspace/tools/blazium/blazium` (machine-local), matching export templates
   `0.9.149.release` present. Release cadence is commit-level fast
   (0.9.155 already existed at research time) — **newer existing is not a
   reason to upgrade** (§14).
@@ -67,7 +74,7 @@
   input map carry over; C# uses the same Godot.NET.Sdk; GDExtensions are
   checked against the Godot base version.
 
-### 1.2 What Blazium adds `[sourced]`
+### 1.2 What Blazium adds `[Sourced]`
 
 First-party modules Godot does not ship, incl.: JustAMCP (editor MCP
 server), Autowork test framework, real-time multi-user editing, Steam,
@@ -86,15 +93,15 @@ analytics/Steam/Discord and experimental traits/structs/Luau are **off by
 default, ticket-adoption only**. `[Eclipsia]` Use only **Autowork**
 (non-shipping tests) from the extras. Every other module in gameplay code
 is fork lock-in + binary/attack surface + something stock Godot cannot run
-(§14.2 fallback). Steam/Discord are plausible *later desktop* tickets,
+(§14.2 fallback). Steam/Discord desktop tickets are dead scope (mobile-only Android; historical mention),
 isolated behind a platform-services interface with a no-op implementation.
 Analytics/crash modules sit **inside official export templates since
-0.9.125** but stay off until enabled/consent-gated `[sourced]` — so every
+0.9.125** but stay off until enabled/consent-gated `[Sourced]` — so every
 export ticket greps project settings for `application/analytics/*`,
 `application/crash_reporter/*`, `blazium/justamcp/*` and store keys.
 Never trust defaults across upgrades.
 
-### 1.3 Docs lag — ground truth hierarchy `[sourced]`
+### 1.3 Docs lag — ground truth hierarchy `[Sourced]`
 
 Public Blazium docs still serve 0.6.x/4.3-line pages while Eclipsia runs
 0.9.149 (4.8 line). Therefore:
@@ -104,9 +111,9 @@ Public Blazium docs still serve 0.6.x/4.3-line pages while Eclipsia runs
 3. Blazium web docs as indicative only, esp. version numbers (SDK levels).
 4. A headless smoke run / device launch for anything version-sensitive.
 
-Anything marked `[verify]` in this file follows that ladder before use.
+Anything marked `[Verify]` in this file follows that ladder before use.
 
-### 1.4 Licence `[sourced]`
+### 1.4 Licence `[Sourced]`
 
 MIT like Godot; shipped game can be any licence/commercial; include
 Godot + Blazium MIT notices in credits/legal screen, plus third-party
@@ -119,10 +126,10 @@ separate optional platform, not required by the engine.
 
 | Risk | Evidence | Control |
 |---|---|---|
-| Small community/bus factor, two lines to maintain | 444 stars, forked Oct 2024 `[sourced]` | Pin + Godot-compatible core + fallback plan §14.2 |
-| Fast cadence ≠ stability; upstream fixes late/different | Android start-class bug shipped 0.9.83–142 `[sourced]` | §14.1 upgrade ticket + full re-proof, never mid-milestone |
-| Module sprawl in templates | Analytics/crash in templates since 0.9.125 `[sourced]` | Export-ticket settings grep (§1.2) |
-| Addon/GDExtension compat not guaranteed | Checked vs Godot base only `[sourced]` | Free-only rule; prefer readable GDScript addons over binary GDExtensions `[local]` |
+| Small community/bus factor, two lines to maintain | 444 stars, forked Oct 2024 `[Sourced]` | Pin + Godot-compatible core + fallback plan §14.2 |
+| Fast cadence ≠ stability; upstream fixes late/different | Android start-class bug shipped 0.9.83–142 `[Sourced]` | §14.1 upgrade ticket + full re-proof, never mid-milestone |
+| Module sprawl in templates | Analytics/crash in templates since 0.9.125 `[Sourced]` | Export-ticket settings grep (§1.2) |
+| Addon/GDExtension compat not guaranteed | Checked vs Godot base only `[Sourced]` | Free-only rule; prefer readable GDScript addons over binary GDExtensions `[local]` |
 | Docs lag pin | §1.3 | Ground-truth ladder |
 
 ---
@@ -130,7 +137,7 @@ separate optional platform, not required by the engine.
 ## 2. Engine architecture agents must internalise
 
 - **Scene = reusable tree of nodes; instanced scene = component.**
-  Resources are separate shared/ref-counted data, not nodes `[sourced]`.
+  Resources are separate shared/ref-counted data, not nodes `[Sourced]`.
   Design scenes with minimal external dependencies; inject from parent to
   child; siblings never know each other directly — a common ancestor
   mediates. "Call down, signal up": root calls children, children emit
@@ -157,7 +164,7 @@ separate optional platform, not required by the engine.
   (player died, quest completed, sanctuary reached). No autoload holds
   references to level nodes. Alternatives first: `class_name` + static
   funcs, shared Resources, `static var`. Autoloads instantiate in list
-  order before the main scene and survive scene changes `[sourced]` —
+  order before the main scene and survive scene changes `[Sourced]` —
   that persistence is exactly why they must stay narrow.
 - **Text formats are the agent superpower.** Scenes (`.tscn`), project
   settings, import files and GDScript are diffable text; agents edit files
@@ -168,7 +175,7 @@ separate optional platform, not required by the engine.
 
 ## 3. Rendering: the three renderers and the decision
 
-### 3.1 Facts `[sourced]`
+### 3.1 Facts `[Sourced]`
 
 | | Compatibility | Mobile | Forward+ |
 |---|---|---|---|
@@ -181,7 +188,7 @@ separate optional platform, not required by the engine.
 | ReflectionProbe | ✓ 2/mesh | ✓ 8/mesh | ✓ ≤256 scene |
 | LightmapGI | Render ✓, bake needs RenderingDevice HW | ✓ | ✓ |
 | VoxelGI/SDFGI/SSIL/SSR/volumetric fog | ✗ | ✗ | ✓ |
-| SSAO | ✓ simplified (4.6+) `[verify]` | ✗ | ✓ |
+| SSAO | ✓ simplified (4.6+) `[Verify]` | ✗ | ✓ |
 | Glow/bloom | ✓ simplified | ✓ full controls | ✓ |
 | MSAA 3D | ✓, **no alpha-to-coverage** | ✓ + alpha-to-coverage | ✓ |
 | FXAA/SMAA | ✗ | ✓ | ✓ |
@@ -207,7 +214,7 @@ separate optional platform, not required by the engine.
   docs). Mobile/Vulkan excludes roughly the oldest ~15%.
 - GPUParticles3D *does* run in Compatibility (transform-feedback path);
   what it lacks is trails, SDF collision, sub-emitters, `emit_particle()`
-  `[verify in Blazium]`. CPUParticles3D works wider, fewer particles.
+  `[Verify in Blazium]`. CPUParticles3D works wider, fewer particles.
 - LightmapGI is near-zero runtime cost, best for static scenes, but fully
   static, needs UV2, slow bakes, no reflections. SDFGI/VoxelGI are
   Forward+-only — **unavailable on Android in any renderer choice**.
@@ -280,7 +287,7 @@ static interiors/towns (open-world day/night makes full lightmapping a
 poor fit); fake contact grounding (blob decals/AO) under characters;
 depth+height fog; fake volumetrics (fog planes/additive particles), never
 volumetric fog. Mobile glow breaks sub-pass efficiency ("notable
-performance penalty" `[sourced]`) — budget it as measured cost, additive
+performance penalty" `[Sourced]`) — budget it as measured cost, additive
 sprites for small shard glints, Environment glow for hero moments.
 AA tiers: MSAA 2× default (iso edges are long straight diagonals; blur-free,
 tile GPUs handle it relatively well), SMAA cheaper tier on Mobile, FXAA
@@ -292,7 +299,7 @@ Android renderers — never plan on them.
 
 ## 4. Movement and physics
 
-### 4.1 CharacterBody3D `[sourced]`
+### 4.1 CharacterBody3D `[Sourced]`
 
 Script-moved kinematic body: unaffected by physics forces, affects bodies
 in its path. `move_and_slide()` = wall/slope handling; `move_and_collide()`
@@ -322,7 +329,7 @@ world/actor blocking. **Layer/mask matrix documented before content
 production** (world / player body / enemy body / player hitbox / enemy
 hitbox / interactable / projectile / trigger / camera-occlusion ray).
 
-### 4.2 GodotPhysics vs Jolt `[sourced]` + `[verify]`
+### 4.2 GodotPhysics vs Jolt `[Sourced]` + `[Verify]`
 
 Jolt built-in since Godot 4.4 as alternative; marked experimental then,
 later docs say new projects use it by default (4.6+ per secondary sources).
@@ -332,7 +339,7 @@ API/node code unchanged; **behaviour changes**: `Area3D` does not detect
 several joint soft-limit properties unsupported; single-body joint frame
 differs; Jolt uses shape `margin` as convex radius, GodotPhysics ignores
 it. Reported Jolt strengths: stacking stability, reliable
-`CylinderShape3D`, ghost-collision fixes `[verify]`.
+`CylinderShape3D`, ghost-collision fixes `[Verify]`.
 
 `[Eclipsia]` Default to **Jolt** for a 4.8-line project, lock before tuning
 movement/combat, run a physics regression scene (slopes, stairs, capsule
@@ -342,9 +349,9 @@ to props/debris/ragdoll moments; gameplay motion stays kinematic for
 determinism and feel — which also de-risks the engine choice. Simple
 primitives (capsule/box/sphere/cylinder) for actors/most props; concave
 trimesh only for static terrain/architecture, never moving bodies.
-Profile trimesh cost on Android in a dense town cell `[verify]`.
+Profile trimesh cost on Android in a dense town cell `[Verify]`.
 
-### 4.3 Tick rate and interpolation `[sourced]`
+### 4.3 Tick rate and interpolation `[Sourced]`
 
 Physics default 60 TPS; `_physics_process` per tick, `_process` per frame;
 `max_physics_steps_per_frame` default 8. Physics interpolation (3D since
@@ -371,7 +378,7 @@ swims relative to her at 120 Hz.
 
 ---
 
-## 5. Navigation `[sourced]`
+## 5. Navigation `[Sourced]`
 
 `NavigationServer3D` holds maps of regions holding navmesh data.
 `NavigationRegion3D` (mesh), `NavigationLink3D` (connections),
@@ -407,7 +414,7 @@ strafe/lunge/knockback/shard attacks.
 
 ---
 
-## 6. Animation and skinning `[sourced]`
+## 6. Animation and skinning `[Sourced]`
 
 `AnimationPlayer` holds clips, animates almost any property (transform,
 bezier, method-call, audio, sub-animation tracks), blending = fixed
@@ -444,11 +451,11 @@ particles driven by code/shader, never bones** — cheaper, matches
 shard-assembly design. `BoneAttachment3D` only for held props/sockets.
 Distant animation LOD: lower update rate, disable IK/look-at, simpler
 clips, cull with streaming; measure Skeleton3D pose cost with many active
-characters on device `[verify]`.
+characters on device `[Verify]`.
 
 ---
 
-## 7. Instancing, LOD, culling `[sourced]`
+## 7. Instancing, LOD, culling `[Sourced]`
 
 - **MultiMesh**: GPU instancing, thousands of instances in one draw call
   (per surface). No per-instance frustum culling — all-or-none, supply
@@ -457,7 +464,7 @@ characters on device `[verify]`.
   per-instance colour/custom data, `visible_instance_count`, shader
   `INSTANCE_ID`/`INSTANCE_CUSTOM`. GDScript fine for a few thousand;
   millions/constant updates → servers/GDExtension. Automatic instancing of
-  identical MeshInstance3D exists only in Forward+ `[verify]` — on Mobile,
+  identical MeshInstance3D exists only in Forward+ `[Verify]` — on Mobile,
   manual MultiMesh matters more.
 - **GridMap**: MeshLibrary items on a 3D grid, strict format (root Node3D,
   MeshInstance3D children, material in mesh slot not node slot, ≤1
@@ -504,7 +511,7 @@ everywhere — material/shader count drives state cost as much as mesh count.
 
 ---
 
-## 8. Streaming and loading `[sourced]`
+## 8. Streaming and loading `[Sourced]`
 
 `load()` blocks the calling thread. `load_threaded_request(path, hint,
 use_sub_threads, cache_mode)` loads in background; poll
@@ -529,7 +536,7 @@ progress, resets interpolation/nav cleanly. Details: `20`, `21`.
 
 ---
 
-## 9. Language: GDScript vs C# vs GDExtension `[sourced]`
+## 9. Language: GDScript vs C# vs GDExtension `[Sourced]`
 
 Official FAQ: in most games scripting language is not the bottleneck —
 algorithms, GPU, or C++ engine code (physics/rendering) are. C# and
@@ -537,7 +544,7 @@ GDScript same order of magnitude; C++ faster than both. C# faster with few
 engine calls, can be slower with many API calls (marshalling), GC pauses
 unpredictable; GDScript reference-counted. Languages mixable. GDScript is
 the native/recommended language. C# needs .NET editor build + SDK; Android/
-iOS experimental since 4.2, web unsupported in Godot 4 `[verify Blazium
+iOS experimental since 4.2, web unsupported in Godot 4 `[Verify Blazium
 Mono]`. Typed GDScript measurably faster than untyped in tight code
 (secondary claims ~2–3×, workload-dependent).
 
@@ -557,7 +564,7 @@ shadow/light counts.
 
 ---
 
-## 10. Android export pipeline `[sourced]`
+## 10. Android export pipeline `[Sourced]`
 
 - Two routes: **pre-built template APK** (editor injects project data) vs
   **Gradle build** (Android project in `res://android/build`, built fresh
@@ -576,7 +583,7 @@ shadow/light counts.
   cmdline-tools/latest, NDK 29, cmake 3.22.1; Linux: no distro-packaged
   SDK. Editor Settings (per-user) needs Java + Android SDK paths. Godot
   4.8 adds in-editor Android SDK Manager + auto-managed Gradle dir
-  `[verify in Blazium 0.9.149]`. Local: JDK 17 + SDK, package
+  `[Verify in Blazium 0.9.149]`. Local: JDK 17 + SDK, package
   `com.eclipsia.game` `[local]`.
 - **Signing:** release keystore via `keytool` (RSA, validity 10000);
   **keystore password = key password** currently required; avoid special
@@ -591,7 +598,7 @@ shadow/light counts.
   safe zone = centred 66 dp circle.
 - **Gradle gotcha:** assets in folders starting with `_` are excluded from
   the APK (file names fine) — silently missing content.
-- **Blazium trap `[sourced]`:** 0.9.83–0.9.142 exports install then close
+- **Blazium trap `[Sourced]`:** 0.9.83–0.9.142 exports install then close
   on launch (wrong start class); **0.9.149 fixes it**. Procedure: update
   editor **and** templates, delete in-project `android/build` (preserve/
   re-apply custom changes), delete any `BlaziumApp.java` shim, re-export.
@@ -612,7 +619,7 @@ gameplay, survives background/foreground, save persists.
 
 ## 11. Mobile budgets, profiling, display, thermal
 
-### 11.1 Textures ETC2/ASTC `[sourced]`
+### 11.1 Textures ETC2/ASTC `[Sourced]`
 
 Android export **requires** `textures/vram_compression/import_etc2_astc=
 true` (already set `[local]`) — export fails without it, even with zero
@@ -620,14 +627,14 @@ textures. Per-texture: Compress Mode = VRAM Compressed for 3D (not 2D/UI);
 High Quality off = ETC2 mobile, **on = ASTC mobile** (BPTC desktop);
 honoured only in Forward+/Mobile, Compatibility always ETC2. ASTC supports
 HDR VRAM compression, ETC2 does not. 4.8-line ASTC quality modes
-(Automatic/Max Quality 4×4/Compressed 6×6/Max Compression 8×8) `[verify]`.
+(Automatic/Max Quality 4×4/Compressed 6×6/Max Compression 8×8) `[Verify]`.
 Detect 3D auto-switches mipmaps+VRAM — don't rely silently, set import
 presets per asset class. Mipmaps +~33% memory, required for 3D.
 Alpha-coverage-preserving mipmaps for alpha-tested foliage (4.8)
-`[verify]`. Enabling ETC2/ASTC may not retroactively reimport — force
+`[Verify]`. Enabling ETC2/ASTC may not retroactively reimport — force
 reimport if bloated. Basis Universal = lowest disk, load-time transcode
 spike. Texture streaming (4.8 Forward+/Mobile, mip levels by distance vs
-budget) potentially big for open world `[verify before designing around]`.
+budget) potentially big for open world `[Verify before designing around]`.
 Math: ASTC 4×4 = 8 bpp, 6×6 ≈ 3.56 bpp, 8×8 = 2 bpp; ETC2 RGB = 4 bpp,
 RGBA = 8 bpp; mipmaps ×1.33. 2048² albedo ≈ 2.5 MB ASTC 6×6 resident vs
 5.3 MB ETC2 RGBA vs 21 MB uncompressed.
@@ -643,16 +650,16 @@ shared materials across kit. glTF textures: **Extract Textures** on import
 
 ### 11.2 Budgets `[Eclipsia]` — validate, then tighten (see `08`)
 
-No official Godot numeric budget exists `[sourced]`. Frame: 120 FPS =
+No official Godot numeric budget exists `[Sourced]`. Frame: 120 FPS =
 8.33 ms, 60 FPS = 16.67 ms; budget CPU/GPU separately; target ~70–80% of
 frame time sustained, not 100% burst (thermals). POCO X6 Pro: Dimensity
-8300-Ultra, Mali-G615, 2712×1220 AMOLED 120 Hz, 8/12 GB `[sourced]` —
+8300-Ultra, Mali-G615, 2712×1220 AMOLED 120 Hz, 8/12 GB `[Sourced]` —
 native res 3.31 Mpx, ~397 Mpx/s shading at 120 FPS before overdraw, the
 single biggest cost. Render scale 0.75 → 1.86 Mpx (−44%); 0.66 → ~1.44 Mpx.
 
 | Worst-case view (town/combat) | 60 FPS mode | 120 FPS mode |
 |---|---|---|
-| Draw calls/frame incl. shadow/UI/VFX | ≤ 350 | ≤ 200 |
+| Draw calls/frame incl. shadow/UI/VFX | [superseded — BOUNDARIES single source: design ≤120 / target ≤150 / ship-block >300] | [superseded] |
 | Visible triangles pre-shadow/prepass | ≤ 500k | ≤ 300k |
 | `RENDER_TOTAL_PRIMITIVES_IN_FRAME` | ≤ 1.2M | ≤ 750k |
 | Skinned characters on screen | ≤ 12 | ≤ 8 |
@@ -669,7 +676,7 @@ ranges on small props, few surfaces per character (each = draw call
 ×shadow), few pooled transparent VFX. Count UI draw calls (busy HUD can
 eat 30–60).
 
-### 11.3 Profiling `[sourced]`
+### 11.3 Profiling `[Sourced]`
 
 Debugger: Profiler (CPU per-function, GDScript only, off by default —
 profiling costs), Visual Profiler (CPU+GPU rendering, excludes scripting/
@@ -688,13 +695,13 @@ chunks, active enemies, pooled VFX. Fixed benchmark scenes (town plaza
 worst view, combat arena max enemies+VFX, open vista) recorded per build;
 budgets enforced against these + 20–30 min soak, logged to file on device.
 
-### 11.4 Touch, display, VSync `[sourced]`
+### 11.4 Touch, display, VSync `[Sourced]`
 
 Native `InputEventScreenTouch` (multi-touch `index`) /
 `InputEventScreenDrag`. Emulate Mouse From Touch defaults ON, Emulate
 Touch From Mouse OFF (enable for desktop touch-UI testing; Eclipsia
 currently emulate_touch_from_mouse=true, mouse_from_touch=false `[local]`
-— decide explicitly, §11.5). Long-press on touch (4.8) `[verify]`. Safe
+— decide explicitly, §11.5). Long-press on touch (4.8) `[Verify]`. Safe
 area/cutouts: `DisplayServer.get_display_safe_area()` /
 `get_display_cutouts()`; export `screen/edge_to_edge` (inset UI yourself),
 `screen/immersive_mode`. Stretch: base 1280×720, `canvas_items` +
@@ -721,7 +728,7 @@ one resolution step, no thermal warnings, device holdable. Burst
 benchmarks lie; Dimensity 8300-class throttles after minutes at full
 GPU+120 Hz+native res. Android Thermal API (`getCurrentThermalStatus`,
 `getThermalHeadroom`, poll ≤ ~10 s) has no documented Godot exposure —
-needs Gradle plugin/GDExtension `[verify]`; until then frame-time dynamic
+needs Gradle plugin/GDExtension `[Verify]`; until then frame-time dynamic
 resolution covers most benefit. Touch: track by `index` (joystick thumb
 never steals ability thumb), floating-origin joystick + deadzone, ability
 targets ≥ ~56 dp inside safe area clear of punch-hole corner, 200 ms
@@ -736,7 +743,7 @@ interpolation, never simulate the gap. Test HyperOS battery restrictions.
 
 ## 12. Agent workflow: headless CLI, Autowork, MCP off
 
-### 12.1 CLI `[sourced]`
+### 12.1 CLI `[Sourced]`
 
 Godot CLI inherited: `--headless` (headless display + Dummy audio),
 `--import` (implies `--editor --quit`), `--export-release/--export-debug
@@ -748,7 +755,7 @@ typo'd flag looks like success. Every headless gate checks exit code
 **and** expected artifact/output (import cache, APK + size, results JSON,
 log grep `ERROR`/`SCRIPT ERROR`), never exit code alone `[Eclipsia]`.
 
-### 12.2 Tests `[sourced]` + `[local]`
+### 12.2 Tests `[Sourced]` + `[local]`
 
 Autowork: built-in unit/integration/simulation framework, assertions/
 mocks/spies/doublers, directory discovery, JSON/JUnit export, editor/CLI/
@@ -769,7 +776,7 @@ Headless import is not rendering proof; desktop is not Android proof
 (master directive). Internal screenshots mandatory for visual work, sent
 to Neonyne only on ask, never mock/PIL/concept substitutes.
 
-### 12.4 MCP / network services OFF `[sourced]` + `[local]`
+### 12.4 MCP / network services OFF `[Sourced]` + `[local]`
 
 JustAMCP: editor MCP server, default `http://127.0.0.1:6506/mcp`, token
 via `BLAZIUM_MCP_TOKEN`, localhost-only default, docs warn never expose,
@@ -785,7 +792,7 @@ one project, read-only first, time-boxed, security review + go first.
 
 ---
 
-## 13. glTF asset contract: Blender → Blazium `[sourced]` (see `01`–`05`)
+## 13. glTF asset contract: Blender → Blazium `[Sourced]` (see `01`–`05`)
 
 - **Conventions:** Godot right-handed, Y-up, camera forward −Z; **model
   front = +Z**, +X = model's left. In Blender character front faces **−Y**,
@@ -803,7 +810,7 @@ one project, read-only first, time-boxed, security review + go first.
   Triangulate in Blender (Godot re-triangulates n-gons unpredictably);
   apply transforms on meshes **and** armatures; export skinned in rest
   pose. **Draco/meshopt compression OFF** — Godot refuses it, compresses
-  itself on import `[verify with test asset]`.
+  itself on import `[Verify with test asset]`.
 - **Import settings:** Root Type/Name, Apply Root Scale (bake scale, root
   1,1,1 preferred); Ensure Tangents (normal maps; prefer Blender
   tangents), Generate LODs, Create Shadow Meshes, Light Baking + texel
@@ -859,7 +866,7 @@ Never upgrade mid-milestone or to chase a feature without need.
 `project.blazium` preferred, `project.godot` still accepted; converting
 renames file, keeps `project.godot.bak`, reuses `.godot/` cache; after
 conversion Godot/Redot won't find the project, rename `.bak` back to
-return `[sourced]`. Keeping `project.godot` live allows dual-engine work
+return `[Sourced]`. Keeping `project.godot` live allows dual-engine work
 if only shared features used — coordinator decision worth taking
 explicitly (local rule currently `project.blazium` first; change needs
 explicit decision, not agent drift). Fallback rules:
@@ -881,7 +888,7 @@ explicit decision, not agent drift). Fallback rules:
 
 ## 15. Pitfalls checklist + proof gates
 
-### 15.1 Android/engine sharp edges `[sourced]`
+### 15.1 Android/engine sharp edges `[Sourced]`
 
 1. Template/editor mismatch → broken exports/launch crashes (§10).
 2. Wrong JDK (Gradle "Unsupported class file major version"), wrong SDK
@@ -934,7 +941,7 @@ explicit decision, not agent drift). Fallback rules:
   Balanced + Ultra; actual refresh/frame times recorded.
 - **G-Asset:** per-asset validation gate §13 before level entry.
 
-### 15.3 Open verifications — do not assume `[verify]`
+### 15.3 Open verifications — do not assume `[Verify]`
 
 1. Blazium 0.9.149: Android SDK Manager present? Template target/min SDK?
    16 KB alignment? ASTC quality modes, texture streaming, touch
@@ -1003,7 +1010,7 @@ https://developer.android.com/guide/practices/page-sizes ·
 https://www.mi.com/my/product/poco-x6-pro/specs/ ·
 https://docs.blender.org/manual/en/4.4/addons/import_export/scene_gltf2.html
 
-Local: `~/workspace/tools/APPS.md` (Blazium section),
-`~/workspace/Eclipsia-Godot/project.godot`,
-`~/workspace/Eclipsia-Godot/export_presets.cfg`,
+Local: `tools/APPS.md` (Blazium section),
+`game/project.godot`,
+`game/export_presets.cfg`,
 workflows `01`, `08`, `11`, `20`, `24`, `27`.

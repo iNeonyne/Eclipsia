@@ -1,6 +1,6 @@
 # 07 — Behavioural Touch Map (GiantWaffle discipline)
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 One page every ticket obeys. Purpose: stop research/content running ahead
 of proof, stop agents touching systems they don't own, and keep a playable
@@ -13,10 +13,10 @@ Behaviour is implemented from a named design source, never invented in code:
 
 | Question | Source of truth |
 |---|---|
-| Story/design/canon | `~/workspace/ruinlight-design/gdd-canon.md` (§36 settlements, §32 shards win) |
-| Process | `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §35) |
-| Full design docs | `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/` 00 Master GDD, 01 Lore, 02 Story, 03 Gameplay, 04 Art, 06 Roadmap/Acceptance, 07 Decisions (05 Unity = historical, dead scope) |
-| Rule/number owner | `~/workspace/workflows/BOUNDARIES.md` ownership table + authoritative perf table |
+| Story/design/canon | `story/gdd-canon.md` (§36 settlements, §32 shards win) |
+| Process | `docs/ (historical master directive; see OPERATING-CONTRACT.md)` (canon §35) |
+| Full design docs | `docs/` 00 Master GDD, 01 Lore, 02 Story, 03 Gameplay, 04 Art, 06 Roadmap/Acceptance, 07 Decisions (05 Unity = historical, dead scope) |
+| Rule/number owner | `workflows/BOUNDARIES.md` ownership table + authoritative perf table |
 | Cycle/gates/tickets | studio `02` / `04` / `05`; current state `STATUS.md` |
 
 Every ticket names its design-doc pointer (canon § / spec / Playbook §).
@@ -45,7 +45,7 @@ ticket; never silently match whichever is easier.
 ## 3. CHANGELOG discipline
 
 - Canon/design behaviour changes: line in
-  `~/workspace/ruinlight-design/CHANGELOG.md` in the same change.
+  `story/CHANGELOG.md (historical ruinlight-design)` in the same change.
 - Game behaviour changes: CHANGELOG line in the ticket + cycle digest
   (and docs at source, mirror second): `date · ticket · system ·
   behaviour before → after · proof PASS/FAIL/NOT RUN · rollback`.

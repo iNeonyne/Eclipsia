@@ -1,11 +1,14 @@
 # pixfix — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 
 ## Version / path / licence
-- **0.2.0** (HEAD `73ffde4`, lovelaced/pixfix), binary `~/workspace/tools/bin/pixfix` (5.8 MB, built `cargo build --release --locked -p pixfix`), **MIT**. Local record: `~/workspace/tools/APPS.md` (built 2026-12-27 after explicit approval despite execution-risk check).
-- Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. pixfix is the **default cut route** for generated/painted assets needing transparency.
+- **0.2.0** (HEAD `73ffde4`, lovelaced/pixfix), binary `tools/bin/pixfix (machine-local, wiped)` (5.8 MB, built `cargo build --release --locked -p pixfix`), **MIT**. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (built 2026-12-27 after explicit approval despite execution-risk check).
+~~- Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. pixfix is the **default cut route** for generated/painted assets needing transparency.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Eclipsia use
 - **Default asset cut: pixfix chroma-key (per-asset key colour) + despill/choke.** Generate/paint the subject on a flat key colour opposite/absent from the subject, cut to transparent PNG, clean the edge, trim, binary alpha.
@@ -34,13 +37,13 @@ Choose key **opposite/absent from subject**, record `key_colour` in the asset ma
 ## Exact headless / agent commands
 ```bash
 # Default cut (per-asset key, e.g. magenta FF00FF — substitute recorded key)
-~/workspace/tools/bin/pixfix --no-config process in.png out.png \
+tools/bin/pixfix (machine-local, wiped) --no-config process in.png out.png \
   --chroma-key FF00FF --chroma-tolerance 0.25 \
   --no-quantize --grid-size 2 --overwrite
 # Inspect first if unsure (no writes)
-~/workspace/tools/bin/pixfix --no-config analyze in.png
-~/workspace/tools/bin/pixfix --version
-~/workspace/tools/bin/pixfix process --help   # full flag list for pinned build
+tools/bin/pixfix (machine-local, wiped) --no-config analyze in.png
+tools/bin/pixfix (machine-local, wiped) --version
+tools/bin/pixfix (machine-local, wiped) process --help   # full flag list for pinned build
 ```
 
 - `--no-config`: ignore any `.pixfix.toml` in cwd — pipeline must be reproducible from the command alone.
@@ -65,8 +68,8 @@ Choose key **opposite/absent from subject**, record `key_colour` in the asset ma
 - [ ] NOT RUN (state it): in-engine cutout sorting/alpha-test look until Blazium capture; device until built.
 
 ## Verdict
-**KEEP — default cut route** (pixfix chroma + despill/choke). Alternatives need ticketed evidence beating 0-fringe/0-interior at ~1.4 s.
+~~**KEEP — default cut route** (pixfix chroma + despill/choke). Alternatives need ticketed evidence beating 0-fringe/0-interior at ~1.4 s.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (build, cut tests, combined-route adoption 2026-12-27).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (build, cut tests, combined-route adoption 2026-12-27).
 - https://github.com/lovelaced/pixfix

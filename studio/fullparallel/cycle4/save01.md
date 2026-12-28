@@ -1,5 +1,8 @@
 # SAVE-01 slots/recovery proof (2026-12-28)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks 20 save/streaming §5–6 (ticket said 19; 20 is the save
 file), 92 death/respawn. Read cycle1 slice-ui + integrator-main.
 Chapter 1 not ready; no device/visual claim.

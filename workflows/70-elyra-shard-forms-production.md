@@ -1,10 +1,37 @@
 # 70 — Elyra Shard Forms Production (12-Shard Presentation System)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** balance numbers/coherence → 48 + roles/18 (this file summarises + links only); animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch).
+> **Summary card:** Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction.
+> **NOT RUN owner:** roles/04 + roles/08. **Unblock:** in-engine shard prototype capture + Neonyne look verdict; device perf proof.
+
 ```yaml
 name: elyra-shard-forms-production
 description: Produce Elyra's 12 flying shards — accounting, orbit, assembly, silhouettes,
   per-skill/ultimate beats, sync, Blazium architecture, cost, QC. Use for shard tickets.
-status: candidate  # not verified; every gate in §17 is NOT RUN
+status: integrated topic owner (BOUNDARIES)  # content proposal; every gate in §17 is NOT RUN
 owner_role: Combat/VFX lead (presentation) with Cast/Audio/UI for sync
 created: 2026-12-27
 last_verified: 2026-12-27  # sources read this date; nothing run in-engine
@@ -43,8 +70,8 @@ telegraphs**, boss phases **66/33**, input buffer **200 ms**; white crystal = El
 only, purple = corruption + Elyra's scarf, red = eyes/gems/danger. Elyra identity `[Canon, 31
 §6]`: short white bob, red eyes/gems, thin gold halo, gold ear units, tattered black cloak (hood
 off/down), purple scarf/lining, black armour dress, mechanical gloves/boots, shards a separate
-layer, no blue outfit. Budgets `[Sourced, BOUNDARIES]`: Elyra 8–12k tris, ≤12 skinned on screen,
-draw calls ≤120 design target (>150 review, >300 ship-block), ≤250k visible tris worst view, 60
+layer, no blue outfit. Budgets `[Sourced, BOUNDARIES]`: Elyra is a detailed 2D sprite (256×384, 8 dirs guaranteed / 16 stretch — no Elyra mesh/tris budget; 8–12k tris and ≤12 skinned are superseded 3D-cast numbers),
+draw calls ≤120 design target (target ≤150 (BOUNDARIES tiers), >300 ship-block), ≤250k visible tris worst view, 60
 FPS design target. Excluded, never re-propose: localization, accessibility, marketing,
 monetization.
 
@@ -85,11 +112,12 @@ monetization.
    clusters, Sword = one long line, Scythe = one wide crescent with
    empty centre. If a greyscale phone-size capture cannot name the form,
    fix arrangement/arc — never brightness.
-5. **One batched shard draw, one batched trail draw.** `[Proposal]`
-   12 individual `MeshInstance3D` shards + 12 particle trails would spend
-   ~24 draw calls (20% of the ≤120 design budget) on one character's
-   weapon. §13: one `MultiMeshInstance3D` for all shards, one custom
-   ribbon mesh for all trails, authored arc meshes for swings (15 §6).
+5. **12 separate 2D crystal sprites, never MeshInstance3D.** `[2026-12-28
+   lock, per 120]` Each white crystal shard is its own 2D sprite so count,
+   assembly and per-shard identity stay readable; do not merge them into
+   one MultiMesh/mesh or bake them into Elyra's body sprite. Budget their
+   draws inside the BOUNDARIES tiers (design ≤120 / target ≤150 /
+   ship-block >300); trails/arcs are 15's VFX construction, pooled.
 6. **Shards are visual only.** `[Sourced, 60 §7.3]` No shard bodies, no
    per-shard Areas, no collision. One hitbox/query per attack; thrown
    shards strike as one swept group query. Orbiting shards must never
@@ -260,9 +288,9 @@ shuffled:
 | Medium | M1–M4 | 4 | Edge/spine structure; carry the silhouette line |
 | Small | S1–S6 | 6 | Tip, fan and filler; fastest movers, lead thrown/flight beats |
 
-- One shared crystal mesh, three scale bands via per-instance transform
-  scale `[Proposal]`; 2–3 mesh variants are allowed by 15 §8.1 but one
-  mesh + scale keeps the MultiMesh to a single draw (§13). Facet/pixel-
+- One shared crystal sprite family, three scale bands via per-sprite
+  transform scale `[Proposal]`; 2–3 sprite variants maximum, each shard
+  stays a separate 2D sprite (never MeshInstance3D/MultiMesh). Facet/pixel-
   texture treatment is 30/04/54's; this file only requires a dark facet
   plane + pale-gold edge so white reads on white marble (§11.3).
 - Identity is for choreography/debug, never gameplay: no shard has its
@@ -742,27 +770,25 @@ API claims `[Verify]` in Blazium 0.9.149 — docs read are Godot 4.x (Sources).
 `[Proposal]`
 ```text
 Elyra (CharacterBody3D, 60 owns body/capsule)
-├── Visual (Node3D)                  # skinned Elyra mesh + AnimationTree (05/25)
-│   └── Skeleton3D
-│       ├── BoneAttachment3D HandL   # read-only anchor reference (§13.2)
-│       └── BoneAttachment3D HandR
-├── ShardDirector (Node3D)           # UNSKINNED orbit pivot; owns all shard state
-│   ├── ShardMultiMesh (MultiMeshInstance3D, 12 instances, 1 draw)
-│   ├── ShardTrails (MeshInstance3D, ImmediateMesh/ArrayMesh ribbons, 1 draw)
-│   └── ArcPool (2 pooled arc MeshInstance3D, 15 builds meshes)
+├── Visual (Node3D)                  # detailed HD-2D Elyra sprite 256×384, 8-dir (05/25/120)
+│   └── ElyraSprite                  # 2D sprite in 3D town; facing/pivot anchors read-only (§13.2)
+├── ShardDirector (Node3D)           # orbit pivot; owns all shard state
+│   ├── ShardSprites ×12             # 12 separate 2D crystal sprites, never MeshInstance3D
+│   ├── ShardTrails                  # pooled VFX trails (15 builds)
+│   └── ArcPool                      # pooled arc VFX (15 builds)
 ├── HitboxComponent (Area3D, 60 §7)  # one per attack, never per shard
 └── HurtboxComponent (Area3D, 60 §7)
 ```
-- Shards are **not** children of bones and not skinned: the director is
-  an unskinned pivot sibling to the visual, so shard transforms are
-  authored/simulated in Elyra-local space and never inherit skinning
-  cost or bone-scale accidents. ≤12 skinned on screen `[Canon budget]`
-  is spent on characters, not crystals.
-- `BoneAttachment3D` dynamically copies a bone's transform `[Sourced,
-  Godot docs]` — used here only to *read* hand anchor positions for
-  conducting-pose coupling (§7.2). Shards spring toward slots defined
-  relative to anchors/facing; they are never parented to the attachment
-  (parenting would snap shards to hand animation and break transit).
+- Shards are **not** baked into Elyra's sprite and not children of her
+  visual node: the director is a pivot sibling to the visual, so shard
+  transforms are authored/simulated in Elyra-local space and never
+  inherit sprite-frame accidents. Each shard remains a separate 2D
+  sprite at all times (count law).
+- Hand/facing anchors are read from Elyra's current sprite facing +
+  authored anchor offsets (§7.2) — there is no skeleton/bone attachment
+  for the HD-2D cast. Shards spring toward slots defined relative to
+  anchors/facing; they are never parented to the sprite (parenting
+  would snap shards to frame changes and break transit).
 
 ### 13.2 Data model
 `[Proposal]` Resources authored as data (56 schemas/IDs), tuned without code edits `[Sourced, 07
@@ -800,15 +826,15 @@ def with 11 slots fails the build, not playtest.
   stripped in release `[Sourced pattern, 60 §13.1]`.
 
 ### 13.4 Rendering choices
-- **Shards:** `MultiMesh` provides GPU-instanced drawing of one mesh in
-  a single draw call `[Sourced, Godot docs]`; per-instance transform +
-  custom data (emissive) via `set_instance_transform` /
-  `set_instance_custom_data` `[Verify API in Blazium]`. Custom AABB must
-  cover orbit+form extents or shards cull at screen edges `[Sourced,
-  MultiMesh docs: user-provided AABB]` — set generously, test at edges.
-  Shadow casting: off by default `[Proposal]` (12 small crystals, shadow
-  pass cost + noisy shadows); grounding comes from Elyra's contact
-  shadow. Revisit only with capture proof that form height reads wrong.
+- **Shards:** 12 separate 2D sprites `[2026-12-28 lock]`, one node per
+  crystal, transforms/emissive-tier driven by ShardDirector
+  `[Verify sprite node/API in Blazium 0.9.149]`. Never MeshInstance3D,
+  never MultiMesh, never merged into one mesh/sprite. Visibility bounds
+  must cover orbit+form extents or shards cull at screen edges — set
+  generously, test at edges. Shadow casting: off by default
+  `[Proposal]` (12 small crystals, shadow cost + noisy shadows);
+  grounding comes from Elyra's contact shadow. Revisit only with
+  capture proof that form height reads wrong.
 - **Trails:** custom ribbon mesh rebuilt per frame from ring-buffered
   shard positions, all 12 ribbons in one surface/draw. `ImmediateMesh`
   is designed for simple geometry that changes often and is inefficient
@@ -834,7 +860,7 @@ def with 11 slots fails the build, not playtest.
 
 | Item | Draw calls | Tris | Notes |
 |---|---|---|---|
-| Shard MultiMesh | 1 | ≤2k total (mesh ≤160 tris ×12) | Separate from Elyra body 8–12k; combined hero read still small vs ≤250k worst view |
+| 12 shard sprites | 12 sprites (count inside BOUNDARIES draw tiers) | n/a — 2D sprites, no tris | Separate from Elyra's 256×384 body sprite; never merged/baked |
 | Trail ribbons | 1 | ≤1k | Transparent: overdraw-capped by width/lifetime (§11.1) |
 | Swing arc (pooled) | 1 (2 peak) | ≤0.5k | Additive, short-lived |
 | Sparks/flash/ring (pooled, 15) | 1–3 | particle caps 15 §11 | Worst frame = ultimate + 6 enemies + 3 telegraphs |
@@ -858,7 +884,7 @@ Low tier = same game, plainer.
 | Trail line across arena | Teleport/recall without history clear | Respawn/fast-travel test → clear ring buffers (15 §6.2) |
 | All shards flash together | Shared material uniform instead of instance data | Two-shard test → instance custom data (§11.2) |
 | First ultimate hitches | Shader compile / pool instance on first use | First-use profile → prewarm (15 §12) |
-| Shards cull at screen edge | MultiMesh AABB too small | Edge-of-screen capture → custom AABB (§13.4) |
+| Shards cull at screen edge | Sprite visibility bounds too small | Edge-of-screen capture → widen bounds (§13.4) |
 | Ultimate cost invisible / confusing | Cost beat merged with hurt feedback; purple read as corruption | Naive tester: "what did that cost you?" → §10.3/§10.4 |
 | Scythe reads as corruption | Crescent + purple-adjacent staging; ground fill ring | Colour audit: scythe stays white-gold `[Sourced, 15 §8.2]`; ring = discrete shards (§9.3) |
 | Dual clusters merge into one blob | Clusters too close at diagonal facing | Diagonal capture → cluster gap/height asymmetry (§7.1) |
@@ -871,7 +897,7 @@ shippable-looking, no placeholder solid weapon at any stage (Q5):
 
 | Stage | Build | Proves |
 |---|---|---|
-| VS-A | Orbit (all contexts §5.2) + Sword Ready + basic combo + assemble/disperse | Count, silhouette, gap rule, MultiMesh/trail architecture, capture harness |
+| VS-A | Orbit (all contexts §5.2) + Sword Ready + basic combo + assemble/disperse | Count, silhouette, gap rule, 12-separate-2D-sprite architecture, capture harness |
 | VS-B | Dual Blades Ready/basic + Switch Sword↔Dual + dash tuck | Switch staging, assignment, cancel integration (25) |
 | VS-C | Scythe Ready/basic + S1 skills all forms | Third silhouette, gather grammar, telegraph coexistence |
 | VS-D | S2/S3 skills all forms + Sword ultimate (cost beat) | Full beat catalogue, ultimate staging, worst-case frame |
@@ -884,7 +910,7 @@ so in the digest instead of implying coverage.
 
 Production cost honesty `[Proposal]`: per form ≈ allocation/slot authoring + Ready idle + 3–4
 combo beats + 3 skill beats + ultimate beat + audio family + captures. The expensive part is
-iteration at phone zoom, not mesh modelling (one crystal mesh). Budget tickets by beat count (3
+iteration at phone zoom, not mesh modelling (one crystal sprite family, 12 separate sprites). Budget tickets by beat count (3
 forms × ~8 beats = 24 beats + orbit contexts), each beat with capture evidence; makers never
 self-QC (§17).
 
@@ -992,11 +1018,10 @@ Reference games:
 - Formchange (Kingdom Hearts Wiki):
   https://www.khwiki.com/Formchange
 
-Engine (Godot 4.x docs — `[Verify]` each API in Blazium 0.9.149):
-- MultiMesh class: https://docs.godotengine.org/en/4.0/classes/class_multimesh.html
-- 3D particle trails: https://docs.godotengine.org/en/4.1/tutorials/3d/particles/trails.html
-- BoneAttachment3D class: https://docs.godotengine.org/en/stable/classes/class_boneattachment3d.html
-- ImmediateMesh class: https://docs.godotengine.org/en/4.0/classes/class_immediatemesh.html
+Engine: verify sprite/VFX APIs in Blazium 0.9.149 before use.
+(Historical/superseded 2026-12-28: MultiMesh / BoneAttachment3D /
+ImmediateMesh shard architecture is dead scope — shards are 12
+separate 2D sprites, never MeshInstance3D.)
 
 Evidence honesty: reference claims are from the pages above, not from playing the games; no
 in-engine prototype/capture/device run exists yet. Staging numbers are `[Proposal]` seeds inside

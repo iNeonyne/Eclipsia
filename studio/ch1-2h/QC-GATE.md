@@ -1,5 +1,8 @@
 # Lane E — Independent QC / final-candidate gate (Ch1 2h HD-2D cycle)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 > QC, not maker. Audited 2026-12-28 ~07:31–07:35 Asia/Damascus, at cycle
 > start (lanes A–D in flight; their new output is NOT audited here and
 > must be re-QC'd on landing). Scope written: this file +

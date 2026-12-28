@@ -1,5 +1,10 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Direction lock (Neonyne, 2026-12-27): Eclipsia is mobile-only. No desktop.**
 > Android phones first and only. Landscape, two-thumb, 3D isometric action RPG,
 > Blazium/Godot, Elyra crystal-shard combat (dash, soft auto-aim, 3 skills +
@@ -240,7 +245,7 @@ Never design around sustained 120.**
 - `[P]` **Never switch renderer late** — lighting/fog/glow/particles differ.
   Decide by vertical-slice bake-off, same scene both renderers, 20-min soak,
   low/mid/high devices, before Ch.1 content scales. Note: project currently
-  `gl_compatibility` per workflow 24 — flip + re-capture is a known ticket.
+  `gl_compatibility` per workflow 24 — flip + re-capture is a known ticket. [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
 - `[P]` Iso helps: fixed angle, limited view, aggressive far plane, chunk
   culling, baked occlusion. Exploit ruthlessly.
 - **Blazium caveat `[P]`:** all Godot renderer claims re-tested in actual
@@ -259,8 +264,8 @@ Never design around sustained 120.**
 
 | Metric | Low 30/60 | Mid 60 default | High 90 | High 120 |
 |---|---:|---:|---:|---:|
-| Draw calls | ≤80 | **≤120** | ≤150 | ≤120 |
-| Visible tris | ≤150k | **≤350k** | ≤500k | ≤350k |
+| Draw calls (BOUNDARIES: design ≤120 / target ≤150 / ship-block >300) | ≤80 | **≤120 design** | ≤150 target | ≤120 |
+| Visible tris | ≤150k | **≤250k pre-shadow (BOUNDARIES single source; older ≤350k/≤500k tiers superseded)** | ≤250k | ≤250k |
 | Shadow tris | ≤60k | ≤120k | ≤180k | ≤100k |
 | Dynamic lights | 1 dir + ≤2 pt | 1 + ≤4 | 1 + ≤6 | 1 + ≤3 |
 | Transparent layers avg | ≤2 | ≤3 | ≤4 | ≤2–3 |

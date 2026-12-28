@@ -1,7 +1,10 @@
 # LibreSprite — Playbook (Eclipsia)
 
-> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):
-> LibreSprite 1.3 reinstalled `~/workspace/tools/apps/LibreSprite.AppImage`
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+~~> ✅ **REVIVED 2026-12-28 for HD-2D** (Neonyne directed research+install):~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
+> LibreSprite 1.3 reinstalled `tools/apps/LibreSprite.AppImage (machine-local, wiped)`
 > sha256 fd90bdd…f30, `--version` PASS. Job now: indexed/palette/tag/.ase
 > sprite authoring + batch sheet CLI for bigger 2D characters; Krita primary
 > painting, Pixelorama frame management, Importality → SpriteFrames.
@@ -9,7 +12,7 @@
 
 
 ## Version / path / licence
-- **1.3**, `~/workspace/tools/apps/LibreSprite.AppImage` (94 MB), **GPL-2.0** (Aseprite fork). Verified headless `--version` locally. Local record: `~/workspace/tools/APPS.md`.
+- **1.3**, `tools/apps/LibreSprite.AppImage (machine-local, wiped)` (94 MB), **GPL-2.0** (Aseprite fork). Verified headless `--version` locally. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. In 3D iso, LibreSprite's job shifts from "character sprites" to **pixel textures for meshes** plus any true 2D elements (billboards, VFX flipbooks, UI pixel icons, decals).
 
 ## Eclipsia use
@@ -35,7 +38,7 @@
 AppImage recipe (workspace TMPDIR/HOME mandatory; `/tmp` is 512 MB):
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 run_ls() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -73,9 +76,9 @@ rm -rf .tmp .home
 - [ ] NOT RUN (state it): on-device FPS/filtering until a device build proves it.
 
 ## Verdict
-**KEEP — primary pixel authoring/batch tool**, re-scoped from 2D sprites to pixel textures + 2D leftovers. Godot/Blazium has no pixel editor; nothing replaces it.
+~~**KEEP — primary pixel authoring/batch tool**, re-scoped from 2D sprites to pixel textures + 2D leftovers. Godot/Blazium has no pixel editor; nothing replaces it.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version/path, recipe, keep verdict).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path, recipe, keep verdict).
 - https://libresprite.dev/docs/cli/
 - https://libresprite.dev/docs/export/

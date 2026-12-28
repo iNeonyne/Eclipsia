@@ -1,5 +1,8 @@
 # FFmpeg Playbook — Capture, Encode, Loudness, Trailer/GIF
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
 > Blazium/Godot + GDScript, agents headless. Design authority:
 > [../14-audio-music.md](../14-audio-music.md) (loudness §5, formats §7).
@@ -12,7 +15,7 @@
 
 ## Version / path / licence
 
-| Item | Value (local, `~/workspace/tools/APPS.md`) |
+| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
 |---|---|
 | Version | **9.1** (`/usr/bin/ffmpeg` + `/usr/bin/ffprobe`, system present) |
 | Licence | LGPL-2.1-or-later core; this build is `--enable-gpl` (libx264/libx265) — use freely, do not redistribute the binary as part of the game |
@@ -107,7 +110,7 @@ Blazium movie frames → MP4 (deterministic capture route):
 ```bash
 # --write-movie forces fixed-fps; --quit-after = frame count.
 # Verify in pinned Blazium 0.9.149; check for .wav audio sidecar, never assume.
-~/workspace/tools/blazium/blazium --headless --path ~/workspace/Eclipsia-Godot \
+tools/blazium/blazium (machine-local, wiped) --headless --path game (historical name Eclipsia-Godot; machine-local, not a current repo path) \
   --write-movie /tmp/movie/frame.png --fixed-fps 60 --quit-after 600
 ffmpeg -framerate 60 -i /tmp/movie/frame%08d.png -i /tmp/movie/audio.wav \
   -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
@@ -175,15 +178,15 @@ ffmpeg -i trailer_raw.mp4 -af loudnorm=I=-16:TP=-1:LRA=11 \
 
 ## Verdict
 
-**KEEP — encode/loudness/capture/trailer backbone.** The only LUFS-
+~~**KEEP — encode/loudness/capture/trailer backbone.** The only LUFS-~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 honest tool in the set and the route from masters/frames to shippable
 OGG and reviewable MP4/GIF. Discipline required: two-pass loudnorm,
 explicit `-ar`, whole-file loops, no MP3 loops, no publish without gate.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md` (9.1, capture/encode),
-  `~/workspace/workflows/14-audio-music.md` §§5, 7–9;
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (9.1, capture/encode),
+  `workflows/14-audio-music.md` §§5, 7–9;
   `ffmpeg -encoders/-filters` verified locally for this playbook
 - Godot/Blazium command line (`--write-movie/--fixed-fps/--quit-after`):
   https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html

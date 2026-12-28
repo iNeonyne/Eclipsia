@@ -1,5 +1,31 @@
 # 17 — PLAYBOOK SCOUT Role — Eclipsia
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 61–120 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
 > **pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
 > Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
@@ -10,13 +36,13 @@
 > **Added:** 2026-12-27 at Neonyne's direction: *"Make a role that research
 > missing and useful playbooks."* Accountable lead: **Coordinator**
 > (Lead E — Docs/Continuity consulted on index and continuity; the owning
-> lead consulted on the topic). See `~/workspace/studio/01-ORG-AND-LEADS.md`.
+> lead consulted on the topic). See `../../studio/01-ORG-AND-LEADS.md`.
 
 ---
 
 ## 1. Purpose
 
-The Eclipsia Studio Playbooks (`~/workspace/workflows/`, topic playbooks
+The Eclipsia Studio Playbooks (`../`, topic playbooks
 01–39 plus `roles/` 01–17 at founding of this role) are the studio's shared
 memory. Agents rotate and have no shared memory between sessions: work done
 without a playbook gets reinvented, re-litigated, or done to a superseded
@@ -102,7 +128,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
 
 | Input | Source | Extract |
 |---|---|---|
-| Playbook library + indexes | `~/workspace/workflows/` + `roles/` | What exists, numbering, duplicates, stale direction |
+| Playbook library + indexes | `../` + `roles/` | What exists, numbering, duplicates, stale direction |
 | Roadmap / tickets | `studio/03-ROADMAP-P0-P1.md`, `studio/tickets/` | Upcoming work → gaps that will bite soonest |
 | Cycle digests, QC failures | Coordinator, Lead E | Mistakes/improvisation caused by missing or stale guidance |
 | Neonyne direction | Chat / charter | Locked direction, exclusions, gates; latest wins |
@@ -114,7 +140,7 @@ waste; a missing playbook that three tickets improvise around is a defect.
 1. **Gap backlog** (§8 format): prioritised, scored (§5), statused; rejected
    items kept with the reason so they are not re-proposed every cycle.
 2. **Research briefs** for approved gaps (§6 template).
-3. **New or updated playbooks** in `~/workspace/workflows/` (topic) or
+3. **New or updated playbooks** in `../` (topic) or
    `roles/` (role), in depth, indexed in the same change.
 4. **Hygiene fixes:** index corrections, duplicate merges, superseded labels,
    conflict flags routed to the owning lead / coordinator.
@@ -193,7 +219,7 @@ hard blocker beats a high score.
 - [ ] Independently checked by a non-writer; verdict recorded.
 - [ ] Indexed (`workflows/README.md` or `roles/README.md`) in same change.
 - [ ] Routed: added to `ROUTES` in `workflows/find_playbook.py`, then
-      `python3 ~/workspace/workflows/find_playbook.py --write-router`
+      `python3 ../find_playbook.py --write-router`
       regenerates `workflows/ROUTER.md`; verified no missing/unrouted files.
 - [ ] Gap backlog updated; digest note ready.
 - [ ] **Studio synced in the same change (standing rule, Neonyne
@@ -270,9 +296,10 @@ tracks it as in-progress and must not duplicate it.
 
 - `workflows/README.md` listed playbook 28 twice — fixed when this role
   landed.
-- Several role playbooks still carry pre-pivot direction text (pure 2D,
-  Android mobile-only (no desktop)). Scout flags these for owning leads; the charter's
-  3D-isometric, mobile-only lock governs until each file is reconciled.
+- Several role playbooks carried pre-pivot direction text (pure 2D /
+  Android+desktop) [historical founding snapshot]. The 2026-12-28 HD-2D
+  lock header now heads every role file; Scout flags any surviving
+  body text that contradicts it.
 - Studio files still counted "29 topics / 16 roles" after the library grew
   to 39 topics — counts updated when this role landed; scout re-checks
   counts at every deep audit.
@@ -316,7 +343,7 @@ tracks it as in-progress and must not duplicate it.
 
 ## 11. Sources / basis
 
-- Studio charter, org, and operating loop (`~/workspace/studio/00–02`),
+- Studio charter, org, and operating loop (`../../studio/00–02`),
   which this role serves and must not contradict.
 - Playbooks 09 (studio process), 10 (roadmap), 16/39 in `roles/` (agents
   game making / parallel work), 27 (QA proof ladder), 13 in `roles/`

@@ -1,5 +1,8 @@
 # Eclipsia Studio — CHANGELOG (append-only history) 
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 ## 2026-12-28 — Approved creative direction restored and reconciled
 - Restored the approved creative-direction record covering detailed HD-2D visuals, traditional 2D pixel-art character sprites in 3D environments, audio/music direction, text-only dialogue, narrative research and canon safeguards.
 - Reconciled the studio charter, current-state summary, operating contract, master GDD presentation summary and Art & Asset Bible. The Art Bible now distinguishes 3D environment production from 2D character-sprite production; 256 PPU remains scoped to world-space 2D pixel art.
@@ -204,7 +207,7 @@ Device proof [░░░░░░░░░░] NOT RUN
 
 ## Done (evidence on disk)
 
-- **Research done:** `~/workspace/workflows/` playbooks 01–104 (incl.
+- **Research done:** `workflows/` playbooks 01–104 (incl.
   01 iso camera, 02 character, 03 props, 04 pixel textures, 05 rig,
   06 town, 07 combat, 24 shader/lighting, 25 combat feel, 29 mobile-only)
   + `roles/` 01–18 + `tools/` 31 tool files + roadmap draft (P0 re-baseline
@@ -256,7 +259,7 @@ Device proof [░░░░░░░░░░] NOT RUN
   telegraph, camera/texel/renderer bake-offs, counted 48-deliverable
   asset list, risks) and `tickets/P0-P1-TICKETS.md` (15 tickets, batches,
   QC owner ≠ maker on each).
-- **Project exists, untouched by this prep:** `~/workspace/Eclipsia-Godot`
+- **Project exists, untouched by this prep:** `game/ (historical name Eclipsia-Godot)`
   (Blazium 0.9.149/GDScript, legacy folder name). Verified 2026-12-27:
   `project.godot` renderer = `gl_compatibility` desktop+mobile,
   1280×720, `canvas_items`/`expand`; scenes/scripts/data present from
@@ -268,8 +271,8 @@ Device proof [░░░░░░░░░░] NOT RUN
 
 | Prototype | State | Honest limits |
 |---|---|---|
-| Well v3 + stairs v3 `~/workspace/your_files/blender-practice-v3/` | Blender 5.2.4, GLB verified (well 237 meshes/30,916 tris/1.5 MB; stairs 164/17,296/913 KB), iso+front previews inspected | Practice remake; many separate meshes, bevel-heavy; procedural textures; no join/atlas/LOD/collision; no in-engine import test; no device proof |
-| Elyra `~/workspace/your_files/elyra-blender/` | Procedural model + previews, identity elements present (white bob, red eyes, halo/ear units, purple scarf, cloak, shards) | Not 1:1, simplified face/hair/cloak, **no rig/animation**, no hand-painted UV texture; measuring reference only |
+| Well v3 + stairs v3 `art/ (historical your_files/blender-practice-v3/` | Blender 5.2.4, GLB verified (well 237 meshes/30,916 tris/1.5 MB; stairs 164/17,296/913 KB), iso+front previews inspected | Practice remake; many separate meshes, bevel-heavy; procedural textures; no join/atlas/LOD/collision; no in-engine import test; no device proof |
+| Elyra `art/ (historical your_files/elyra-blender/` | Procedural model + previews, identity elements present (white bob, red eyes, halo/ear units, purple scarf, cloak, shards) | Not 1:1, simplified face/hair/cloak, **no rig/animation**, no hand-painted UV texture; measuring reference only |
 
 ## Proof
 

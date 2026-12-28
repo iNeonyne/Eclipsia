@@ -1,5 +1,13 @@
 # 40 — Coding: GDScript, Godot Architecture, Testing, Code Optimization
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use; 1. Executive coding rules; 2. GDScript craft; 3. Language boundaries; 4. Godot architecture; 5. Testing strategy; 6. Headless checks and local-first CI; 7. Code optimization (CPU/script only; art/asset budgets in 04/08/22); 8. Checklists; 9. Open verifications before freeze. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 Eclipsia Studio Playbook. Researched 2026-12-27 in four parallel tracks
 (GDScript craft / architecture / testing+local CI / code optimization).
 
@@ -21,9 +29,9 @@ treating as law; most public docs are upstream Godot 4.2–4.6 and Blazium is
 a fork (typed dictionaries, warning names, Autowork CLI flags, MultiMesh /
 AnimationMixer / NavigationAgent3D APIs).
 
-## 0. Current state (checked 2026-12-27, read-only)
+## 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use
 
-- Project `~/workspace/Eclipsia-Godot`: 87 `.gd` files;
+- Project `game/`: 87 `.gd` files;
   `scenes/{world,combat,ui,vfx}`, `scripts/{world,combat,ui,audio,demo}`,
   `data/{dialogue,quests}`, `tests/gdscript/test_*.gd`,
   `scripts/autotest.gd` + playthrough harness.
@@ -35,7 +43,7 @@ AnimationMixer / NavigationAgent3D APIs).
 - Current gameplay code is still the **2D slice** (e.g. `Vector2` movement
   in autotest). The 3D-iso direction (Neonyne, 2026-12-27) supersedes it:
   this playbook is written for the 3D target; 2D code is migration input,
-  not a pattern to copy. Renderer is still `gl_compatibility` (flip ticket
+  not a pattern to copy. Renderer is still `gl_compatibility` (flip ticket [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
   flagged in 24/28/29), physics 60 TPS.
 - GitHub `iNeonyne/Eclipsia` is milestone mirror only; every push needs
   explicit Neonyne approval. Therefore **local verify is the real CI** (§6).

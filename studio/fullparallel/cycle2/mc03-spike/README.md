@@ -1,5 +1,8 @@
 # MC-03 Elyra engine import/capture SPIKE (disposable, NOT integration)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Real Blazium 0.9.149 renderer, Xvfb + Mesa llvmpipe (OpenGL Compatibility),
 1280x720. Script: `Eclipsia-Godot/tools/capture_elyra_spike.gd` loads both GLBs
 from external paths via GLTFDocument — nothing copied into the project, main

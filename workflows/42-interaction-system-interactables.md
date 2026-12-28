@@ -1,5 +1,12 @@
 # 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Charter and the one invariant; 2. Taxonomy — every interactable is one of these; 3. Architecture (Blazium/GDScript, per `40`); 4. Proximity detection; 5. Priority and overlap — choosing the one target; 6. Prompt UI; 7. Input: press, hold, buffer, fall-through; 8. State machines; 9. Per-class playbooks; 10. Interaction during combat. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project:** Eclipsia — 3D isometric, mobile-only Android, Blazium/Godot,
 > Elyra + crystal shards, text dialogue, sanctuaries, touch controls.
 > **Companions:** `13` writing/quests, `16` UI/UX, `29` mobile-only touch,

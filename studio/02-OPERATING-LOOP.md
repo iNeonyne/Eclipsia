@@ -1,10 +1,10 @@
 # Eclipsia Studio — Operating Loop
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
 > Companion to `00-CHARTER.md` and `01-ORG-AND-LEADS.md`.
-> Playbooks: `~/workspace/workflows/` (120 topics, 01–120) + `roles/` (18 roles,
-> 01–18) + `tools/` (31 tool files); finder `find_playbook.py` (120 routes) /
+> Playbooks: `workflows/` (120 topics, 01–120) + `roles/` (18 roles,
+> 01–18) + `tools/` (32 tool files); finder `find_playbook.py` (120 routes) /
 > `ROUTER.md`; overlaps resolved by `BOUNDARIES.md`. Counts 2026-12-28.
 > The loop runs itself. Neonyne is needed only at the gates in Charter §4.
 
@@ -64,8 +64,8 @@ has:
   explicitly what it must not touch. No two tickets in a cycle share a
   scope; shared files get one named editor.
 - **Playbooks to read first**, named by file (role + topic). Find them via
-  `~/workspace/workflows/ROUTER.md` or
-  `python3 ~/workspace/workflows/find_playbook.py "<task>"` — never guess
+  `workflows/ROUTER.md` or
+  `python3 workflows/find_playbook.py "<task>"` — never guess
   from memory. The playbook checklist becomes ticket items.
 - **Touch map:** allowed/forbidden files/systems + escalation per
   `07-BEHAVIOUR-TOUCH-MAP.md`; no touch map = not Ready.

@@ -1,5 +1,8 @@
 # PERF-01 visibility/draws (lane 2/6) — 2026-12-28
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks: 52 §17 trick stack, 08 §5, 41 LOD/MultiMesh rows (via
 find_playbook.py). Budget (BOUNDARIES authoritative, one only):
 **draws ≤120 design target, >150 review, >300 ship-block** incl.

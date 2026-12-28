@@ -1,6 +1,11 @@
 # 43 — Interiors, Roof/Wall Occlusion & Transitions
 
-> **Project lock `[canon]`:** Eclipsia — story dark-fantasy action RPG,
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
+> **Project lock `[Canon]`:** Eclipsia — story dark-fantasy action RPG,
 > **3D isometric** (fixed orthographic camera), Blazium **0.9.149**
 > (Godot 4.8 line) / GDScript, Blender GLB models, pixel-style textures,
 > **mobile-only Android, no desktop**, Briarford (Chapter 1) first,
@@ -19,10 +24,10 @@
 > and what the kit must therefore be split into. It does not replace
 > their shader/camera detail.
 >
-> **Labels:** `[sourced]` = documented/measured externally (Sources §16),
-> `[canon]` = Neonyne/canon/master-directive direction,
-> `[proposal]` = Eclipsia starting choice, not proven — validate in
-> greybox and on device at gameplay zoom, `[verify in Blazium]` =
+> **Labels:** `[Sourced]` = documented/measured externally (Sources §16),
+> `[Canon]` = Neonyne/canon/master-directive direction,
+> `[Proposal]` = Eclipsia starting choice, not proven — validate in
+> greybox and on device at gameplay zoom, `[Verify in Blazium]` =
 > check in the actual 0.9.149 build, `[gate]` = pass/fail checkpoint.
 > Canon + master directive win on any conflict. Numbers without a
 > source are proposals, never quote them as facts.
@@ -35,14 +40,14 @@
 ## 0. The one-paragraph answer
 
 Three different problems are routinely conflated; solve them separately
-`[proposal]`: **(A) Elyra walks *behind* a house/tree/stall** — a
+`[Proposal]`: **(A) Elyra walks *behind* a house/tree/stall** — a
 visibility system (design-it-away → occluder dither-fade → X-ray safety
 net, 01 §7 / 24 §10). **(B) Elyra walks *into* a building** — an
 enterable-building system (roof + camera-side walls cut away in place,
 interior revealed where it physically is). **(C) Elyra enters a space
 that cannot fit inside its footprint** (large hall, dungeon, scripted
 story room) — a separate interior scene behind a door warp with a
-fade. Chapter 1 recommendation `[proposal]`: **hybrid, mostly B-lite** —
+fade. Chapter 1 recommendation `[Proposal]`: **hybrid, mostly B-lite** —
 a *small* number of hero enterable buildings done properly in place,
 every other Briarford house an honest non-enterable facade, at most
 one C-type interior if a story beat truly needs it, and system A
@@ -53,12 +58,12 @@ facade (affordance honesty cuts both ways — see §2).
 
 ## 1. Reference families (what shipped games do)
 
-`[sourced]` The classic split, well summarised in the Tycho study
+`[Sourced]` The classic split, well summarised in the Tycho study
 notes (Sources): **separate interior maps** (Stardew Valley, most
 JRPGs — door is a warp, no cutaway problem, inside need not match
 outside) vs **in-place cutaway** (Ultima VII, Fallout 1/2, The Sims,
 Project Zomboid, RimWorld — inside is under the roof, renderer hides
-what is above/in front of the player). In-place sub-rules `[sourced]`:
+what is above/in front of the player). In-place sub-rules `[Sourced]`:
 
 | Rule | Example | Behaviour | Catch |
 |---|---|---|---|
@@ -66,24 +71,24 @@ what is above/in front of the player). In-place sub-rules `[sourced]`:
 | Region flood | Fallout 1/2 | Hide the connected roof region the player stands under | Roofs must be grouped by building |
 | Wall modes | The Sims 4 | Walls up / cutaway (near-camera walls hidden, far walls up, half-walls stay) / walls down; only viewed floor cut | Player-managed mode; per-wall logic |
 | Room cutaway + building hiding | Project Zomboid | Camera-side (S/E) walls of your room drop to stubs; walking behind a building collapses its upper floors/roof; peeking through door/window cuts the room beyond | Needs a real room/building model; a malformed room never cuts away |
-| No roofs drawn | RimWorld | Roofs exist as overlay only | Loses the town-over-roofs silhouette Eclipsia wants `[canon: landmark over roofs, 06]` |
+| No roofs drawn | RimWorld | Roofs exist as overlay only | Loses the town-over-roofs silhouette Eclipsia wants `[Canon: landmark over roofs, 06]` |
 | Egg / hole | Fallout 2, Diablo II | Translucent/dithered hole around the player in the occluder | Keeps building readable; more shader work |
 
-Lessons to steal `[proposal, from sourced patterns]`:
+Lessons to steal `[Proposal, from sourced patterns]`:
 
 1. **Scope the cut to the building/room Elyra is in or behind**, never
    the whole screen (Fallout flood > Ultima height cut; Zomboid moved
    from wholesale screen cutaway to Sims-style per-room cutaway because
-   buildings looked sliced most of the time `[sourced]`).
+   buildings looked sliced most of the time `[Sourced]`).
 2. **Front walls become stubs, they don't vanish** (Sims/Zomboid
-   `[sourced]`): a stub keeps the footprint, doorway and "this is a
+   `[Sourced]`): a stub keeps the footprint, doorway and "this is a
    wall" reading, and still blocks movement/sight logically.
 3. **Behind-building hiding and in-room cutaway are different rules**
-   (Zomboid `[sourced]`) — matching our A/B split in §0. A roof can
+   (Zomboid `[Sourced]`) — matching our A/B split in §0. A roof can
    correctly vanish while the wall in front of Elyra stays up.
 4. **Fade by dither, not alpha**, to stay in palette and out of the
    transparent sort (Tycho notes recommend Bayer screen-door over
-   alpha for a palette-locked look `[sourced pattern]`; 24 §10 already
+   alpha for a palette-locked look `[Sourced pattern]`; 24 §10 already
    adopts this for Eclipsia).
 5. Separate interiors are not a failure mode — they are the right tool
    when inside ≠ footprint, when the interior is a combat arena, or
@@ -92,9 +97,9 @@ Lessons to steal `[proposal, from sourced patterns]`:
 ## 2. The enterable decision (per building, recorded)
 
 Every building in a town gets exactly one class in its data (§7),
-decided at greybox, not after art `[proposal]`:
+decided at greybox, not after art `[Proposal]`:
 
-| Class | Meaning | Player reading | Ch1 use `[proposal]` |
+| Class | Meaning | Player reading | Ch1 use `[Proposal]` |
 |---|---|---|---|
 | `facade` | Not enterable; exterior shell only (03 house recipe) | Door shut/no handle glow, windows dark or warm-lit, no prompt | Most Briarford houses |
 | `enterable_inplace` | Real interior inside the footprint; roof/front-wall cutaway (system B) | Door prompt or walk-in threshold, lit interior visible on entry | 2–4 hero buildings (§14) |
@@ -110,13 +115,13 @@ Decision rules:
 - **Enterable only if it earns it:** quest/dialogue staging, a service
   (healer, workshop, rest), a secret/loot beat, or a routine anchor an
   NPC visibly uses. "Realism" alone does not earn an interior on a
-  phone budget `[proposal]`.
+  phone budget `[Proposal]`.
 - **Combat indoors is a separate decision** (open decision §15):
   shard forms + dash + telegraphs need floor area and camera headroom;
-  default `[proposal]` Ch1 interiors are safe/social, combat stays
+  default `[Proposal]` Ch1 interiors are safe/social, combat stays
   outdoors/arena. If combat indoors is ever allowed, the room is
   designed as an arena first (07) and classed `enterable_scene`.
-- **One storey enterable in Ch1** `[proposal]`: multi-storey cutaway
+- **One storey enterable in Ch1** `[Proposal]`: multi-storey cutaway
   (which floor is cut, stairs, upper-floor NPCs) is Zomboid-grade
   complexity. Two-storey *facades* are fine; their upper floor is
   never entered. Revisit only with a proven one-storey system.
@@ -128,25 +133,25 @@ Decision rules:
 ## 3. System C — separate interior scenes (door warp)
 
 Use when: interior larger than footprint, dungeon/cave, scripted
-set-piece, heavy unique lighting, or a combat arena `[proposal]`.
+set-piece, heavy unique lighting, or a combat arena `[Proposal]`.
 
 - **Transition = workflow 20's machine:** claim → load → verify →
   move → release, input locked, fade with real threaded-load progress
   (`ResourceLoader.load_threaded_request`, poll status, `get` only
-  when loaded `[sourced, 20]`). Exterior cell stays resident at
-  proxy-or-better so exiting is instant `[sourced pattern, 20]`.
+  when loaded `[Sourced, 20]`). Exterior cell stays resident at
+  proxy-or-better so exiting is instant `[Sourced pattern, 20]`.
 - **Preload on approach:** start the threaded load when Elyra enters a
   radius around the door (or the quest pins it), so the fade is short;
   never start loading on the button press and show a spinner for a
-  one-room interior `[proposal]`. Small interiors should feel like a
+  one-room interior `[Proposal]`. Small interiors should feel like a
   breath (fade out/in), not a loading screen.
 - **Door contract:** stable string ID (`door.briarford.workshop`),
   spawn point + facing on both sides, return spawn never inside the
   door swing/trigger (no re-trigger loop), camera snap (no swoop
-  across unloaded space) `[proposal, extends 20]`.
+  across unloaded space) `[Proposal, extends 20]`.
 - **State:** interior deltas (opened chest, quest stage, NPC present)
   in save keyed by stable IDs, applied on activation before input
-  unlocks `[sourced pattern, 20]`. Saving inside an interior must
+  unlocks `[Sourced pattern, 20]`. Saving inside an interior must
   reload inside it (or at its door) — never at a sanctuary by accident.
 - **Lighting/fog/audio are the interior's own** (§9); nothing leaks
   from the plaza through the warp.
@@ -159,7 +164,7 @@ set-piece, heavy unique lighting, or a combat arena `[proposal]`.
 ### 4.1 What gets hidden, in what order
 
 On Elyra crossing the threshold into an `enterable_inplace` building
-`[proposal]`:
+`[Proposal]`:
 
 1. **Roof group** (roof slabs, ridge, gable infill above wall plate,
    chimney above roofline stays or fades with roof — pick per kit,
@@ -169,7 +174,7 @@ On Elyra crossing the threshold into an `enterable_inplace` building
    01) drop to **stubs**: swap full wall mesh → stub mesh (same
    footprint, ~0.3–0.5 m tall, capped top edge) or dither-fade the
    upper portion if the kit is built in two bands (§11). Stub swap
-   reads better than a ghost wall `[proposal, Sims/Zomboid pattern]`.
+   reads better than a ghost wall `[Proposal, Sims/Zomboid pattern]`.
 3. **Interior contents** (furniture, NPCs, interactables) were already
    there but dormant/hidden (§10); they become visible/active. No
    pop-in of furniture after the roof is gone — reveal order is
@@ -185,8 +190,8 @@ does not strobe the roof.
 
 ### 4.2 Peeking
 
-Standing at an open door/window looking in (Zomboid peek `[sourced]`)
-is `[proposal]` **optional polish, not Ch1 core**: it needs
+Standing at an open door/window looking in (Zomboid peek `[Sourced]`)
+is `[Proposal]` **optional polish, not Ch1 core**: it needs
 line-of-sight room detection and reveals interiors the player has not
 entered (spoilers, NPC privacy beats). Ch1 rule: interior reveals on
 entry only; windows are emissive/dark panes (03), not see-through.
@@ -199,7 +204,7 @@ Record peek as a later upgrade if playtests ask for it.
 - Neighbouring buildings keep their roofs (region-flood scoping §1) —
   the town must not look bombed because Elyra entered one house.
 - The cut building's **shadow stays solid** on the ground/street
-  (24 §10: dithered shadow = checkerboard floor `[sourced pattern]`).
+  (24 §10: dithered shadow = checkerboard floor `[Sourced pattern]`).
   Interior floor receiving the roof's shadow is wrong once revealed —
   see §9 for the shadow/lighting hand-off.
 
@@ -207,7 +212,7 @@ Record peek as a later upgrade if playtests ask for it.
 
 Extends 01 §7 / 24 §10; this section adds the *policy* layer.
 
-Layered, cheapest first `[proposal]`:
+Layered, cheapest first `[Proposal]`:
 
 1. **Design it away** `[canon-adjacent, 06]`: tall masses north/west/
    east of play space, low fences/stalls/hedges on the camera side,
@@ -215,30 +220,30 @@ Layered, cheapest first `[proposal]`:
    South-edge walk test for every tall mass (06 checklist).
 2. **Occluder dither-fade:** camera→Elyra rays (feet/chest/head),
    2-of-3 blocked for ~0.2 s before fading, so lamp posts/eaves don't
-   flicker it `[sourced pattern, 01]`. Fade the *occluding group*
+   flicker it `[Sourced pattern, 01]`. Fade the *occluding group*
    (roof first, whole building only if needed), Bayer 4×4 screen-door
    discard via per-instance uniform, opaque pass, depth written, no
-   sorting artefacts `[proposal, 24 §10]`. Alpha-hash is the built-in
-   cousin (dithered, can cast shadows `[sourced]`); alpha *blend* on
-   a house is banned `[proposal]`: slow, sorted, can't cast shadows
-   `[sourced]`, and washes the pixel palette.
+   sorting artefacts `[Proposal, 24 §10]`. Alpha-hash is the built-in
+   cousin (dithered, can cast shadows `[Sourced]`); alpha *blend* on
+   a house is banned `[Proposal]`: slow, sorted, can't cast shadows
+   `[Sourced]`, and washes the pixel palette.
 3. **X-ray safety net:** Elyra silhouette/outline visible through
-   occluders (stencil X-ray `[sourced, verify in Blazium]` or
+   occluders (stencil X-ray `[Sourced, verify in Blazium]` or
    depth-disabled outline pass, 24 §10) — subtle, always on, so
    combat behind a tree never loses her even if fade logic misses.
 4. **Hole/egg alternative:** a dithered circular hole around Elyra in
-   the occluder keeps more building visible `[sourced pattern]`.
+   the occluder keeps more building visible `[Sourced pattern]`.
    Prototype whole-roof fade first; hole only if whole-roof fade
-   reads as "house deleted" in captures `[proposal, 24 §10]`.
+   reads as "house deleted" in captures `[Proposal, 24 §10]`.
 
 Policy rules:
 
 - **Who gets revealed:** Elyra always. Enemies: telegraphs must be
   visible or the enemy may not attack from full occlusion — design
-  rule, not shader rule `[proposal, 24 §10 / 07]`. NPCs/interactables:
+  rule, not shader rule `[Proposal, 24 §10 / 07]`. NPCs/interactables:
   fade occluder if a quest-critical NPC is hidden behind a house
   during dialogue/quest stage; ambient NPCs may stay hidden (they are
-  not gameplay-critical) `[proposal]`.
+  not gameplay-critical) `[Proposal]`.
 - **Trees/stalls/banners** are occluders too: canopy dither-fade or
   canopy raised above sightline (orchard test, 06). A tree that hides
   a telegraph is a level bug.
@@ -253,7 +258,7 @@ Policy rules:
 
 One `Building` node/script owns its state; a single
 `OcclusionService` (autoload or scene-level) owns raycasts and fade
-targets so buildings don't each raycast `[proposal]`.
+targets so buildings don't each raycast `[Proposal]`.
 
 ```
 States per building:  SOLID ──► REVEALING ──► REVEALED ──► RESTORING ──► SOLID
@@ -265,17 +270,17 @@ Triggers:             footprint Area3D enter/exit (system B)
 - **Footprint trigger (B):** `Area3D` matching the interior floor,
   slightly inset from walls so leaning on the outside wall doesn't
   reveal; door lane included so reveal starts as she crosses, not
-  after she's inside a still-roofed box `[proposal]`.
+  after she's inside a still-roofed box `[Proposal]`.
 - **Ray trigger (A):** occlusion ray mask hits only the occluder
   physics layer (01 layer table: layer 7 camera-occlusion ray only).
   Occluder proxy shapes are simple boxes per building group, not
-  trimesh `[proposal]`.
+  trimesh `[Proposal]`.
 - **Hysteresis everywhere:** enter threshold ≠ exit threshold
   (footprint + 0.5–1 m exit margin; ray fade-in ~0.2 s blocked,
-  fade-out after ~0.3–0.5 s clear) `[proposal]`. Roof-edge slow pan
+  fade-out after ~0.3–0.5 s clear) `[Proposal]`. Roof-edge slow pan
   must not strobe (24 gate G5).
 - **Fade curves:** roof 0.25–0.4 s, wall stub swap masked by the roof
-  fade or a 0.15 s dither, restore 0.3–0.5 s `[proposal]` — tune from
+  fade or a 0.15 s dither, restore 0.3–0.5 s `[Proposal]` — tune from
   captures, record final values in the building ticket.
 - **Interruptions:** dash through a doorway, death inside, dialogue
   starting mid-fade, app backgrounding, fast travel from inside —
@@ -289,7 +294,7 @@ Triggers:             footprint Area3D enter/exit (system B)
 ## 7. Building data contract
 
 Authored per building, validated by a checker script before build
-`[proposal, extends 20 manifest idea]`:
+`[Proposal, extends 20 manifest idea]`:
 
 ```
 building_id        "bld.briarford.workshop"   (stable, never reused)
@@ -310,17 +315,17 @@ budgets            tris / draw calls / lights, interior + exterior
   shared-material mutation (mutating a shared material fades the whole
   street — 01/24). Per-instance uniforms require `instance uniform`
   in the shader and `set_instance_shader_parameter` per
-  `GeometryInstance3D` `[sourced]`.
+  `GeometryInstance3D` `[Sourced]`.
 - **GridMap warning:** per-tile fade is not natural in GridMap
   (24 §10); hero/enterable buildings are free-placed scenes (01).
   GridMap remains for streets/floors/fences that never fade.
 - **MultiMesh warning:** instanced copies share one fade state;
   anything that fades individually (roofs, canopies over play space)
-  is not MultiMesh, or the whole set fades together `[proposal]`.
+  is not MultiMesh, or the whole set fades together `[Proposal]`.
 
 ## 8. Camera behaviour
 
-- Fixed iso rig (01) does not rotate for interiors `[proposal]`:
+- Fixed iso rig (01) does not rotate for interiors `[Proposal]`:
   rotating the camera indoors breaks the town mental map and every
   south-edge design decision. Interior readability comes from cutaway,
   not camera moves.
@@ -328,7 +333,7 @@ budgets            tris / draw calls / lights, interior + exterior
   the room + margin so the frame doesn't show void behind far walls;
   optional slight zoom-in indoors (test: zoom change during roof fade
   can feel like a lurch — ease over the fade duration or don't)
-  `[proposal]`.
+  `[Proposal]`.
 - **Lookahead** reduces indoors (small room, walls near) and restores
   outdoors; doorway crossing must not whip the camera.
 - Cutaway + camera bounds together guarantee: Elyra, exit door, and
@@ -339,15 +344,15 @@ budgets            tris / draw calls / lights, interior + exterior
 ## 9. Interior lighting & atmosphere
 
 Extends 24 §3/§7. Interiors get a **separate lighting state** swapped/
-blended on entry; plaza sun settings never leak indoors `[proposal, 24]`.
+blended on entry; plaza sun settings never leak indoors `[Proposal, 24]`.
 
 - **State blend, not snap:** ambient colour/energy, fog (off or local
   indoors — never inherit plaza fog through a doorway, 24), and
   exposure/tonemap offsets ease over the roof-fade duration so entry
-  reads as "stepping inside", not a filter pop `[proposal]`.
+  reads as "stepping inside", not a filter pop `[Proposal]`.
 - **Sun shadow hand-off:** outdoors the one shadowed directional
   (24) casts the roof shadow; once revealed, that shadow would darken
-  the interior floor. Options `[proposal]`: keep roof shadow-casting
+  the interior floor. Options `[Proposal]`: keep roof shadow-casting
   via a shadow-only proxy but exclude interior floor from receiving
   it (layer/material trick — verify), or fade sun contribution
   indoors via the lighting state and let warm omnis carry the room.
@@ -355,15 +360,15 @@ blended on entry; plaza sun settings never leak indoors `[proposal, 24]`.
 - **Interior lights:** warm `OmniLight3D`, shadows off, small range,
   pooled (≤2–3 active near camera, 24/08); emissive + halo + decal
   light pools for the rest. A fireplace/forge is the hero light;
-  candles are emissive sprites, not lights `[proposal]`.
+  candles are emissive sprites, not lights `[Proposal]`.
 - **Windows:** emissive pane material variant (03) — warm at night,
   pale by day; window light shafts are fake (decal/quad), not volumetrics.
 - **LightmapGI** only for fixed-time interiors, and only on the Mobile
   renderer: baked lightmaps are near-free at runtime and suit mobile
-  `[sourced]`, but baking needs Forward+/Mobile (not Compatibility),
-  UV2 on every baked mesh, and re-bakes on layout change `[sourced]`.
+  `[Sourced]`, but baking needs Forward+/Mobile (not Compatibility),
+  UV2 on every baked mesh, and re-bakes on layout change `[Sourced]`.
   Note 24's warning: project renderer state must be settled (gate G0)
-  before any of this is tuned. Default Ch1 `[proposal]`: no lightmaps;
+  before any of this is tuned. Default Ch1 `[Proposal]`: no lightmaps;
   vertex-colour AO + ambient state + omnis. Add LightmapGI only if a
   hero interior capture proves it needs it.
 - **Day/night:** an in-place interior follows world time (window
@@ -379,21 +384,21 @@ blended on entry; plaza sun settings never leak indoors `[proposal, 24]`.
   unless designed), door lane is the only opening. Invisible blockers
   only where visuals imply blocking (01). Door leaf collision must
   not trap Elyra/NPCs mid-swing — leaf is non-colliding or
-  trigger-opened before contact `[proposal]`.
+  trigger-opened before contact `[Proposal]`.
 - **Navmesh includes interiors** for `enterable_inplace`: bake with
   interior floor + door lane; agent radius/height match capsules;
   re-bake after layout change; debug-visible nav in QC (01).
   `NavigationLink3D` connects meshes over arbitrary distance
   (teleporters, gaps) but does not move agents by itself — movement
-  handling is custom code `[sourced]`. Use links for scene-interior
+  handling is custom code `[Sourced]`. Use links for scene-interior
   doors and stairs; use real baked mesh for walk-in doors so NPC
-  routines flow naturally `[proposal]`.
+  routines flow naturally `[Proposal]`.
 - **NPC routines cross thresholds** (06: home → work → plaza):
   an NPC entering a facade despawns at the door (honest: they went
   inside); an NPC in an enterable building is present inside, with
   anchors. Quest-pinned NPCs are never despawned by distance/state
   (20). If Elyra is inside and the NPC's routine says leave, they
-  walk out through the door — no teleporting in view `[proposal]`.
+  walk out through the door — no teleporting in view `[Proposal]`.
 - **Streaming/residency:** in-place interior contents are part of the
   town cell but dormant when SOLID (hidden, no AI ticks, no lights)
   and activated on reveal; scene interiors load on approach (§3).
@@ -407,7 +412,7 @@ blended on entry; plaza sun settings never leak indoors `[proposal, 24]`.
 ## 11. Building-kit implications (feeds 03)
 
 The kit must be authored for cutaway from the first piece; retrofitting
-a merged house shell into fade groups is a remodel `[proposal]`:
+a merged house shell into fade groups is a remodel `[Proposal]`:
 
 - **Split every enterable/hero building into groups:** `roof`,
   `front_wall_full`, `front_wall_stub`, `far_walls`, `floor`,
@@ -418,14 +423,14 @@ a merged house shell into fade groups is a remodel `[proposal]`:
   upper band, same texture/trim, capped top edge on the lower band —
   stub swap then needs no extra mesh, just hiding the upper band.
   Window/door pieces need stub variants (sill remains, opening above
-  stub height goes) `[proposal]`.
+  stub height goes) `[Proposal]`.
 - **Interior faces are real:** far walls need interior material/trim
   (plaster, shelves, hearth), floor is a dressed surface (boards/
   stone, rug, wear path door→hearth), ceiling underside is never seen
   in cutaway — don't model it. Backface culling intentional per piece
   (01): a wall seen from inside must not be invisible.
 - **Grid contract holds:** 2 m planning grid, 3 m storey, door clear
-  width ≥1.2 m, Elyra capsule ~0.35 m radius / 1.7 m `[proposal, 01]`;
+  width ≥1.2 m, Elyra capsule ~0.35 m radius / 1.7 m `[Proposal, 01]`;
   1 m/0.5 m kit grid + locked roof pitch (03). Interior furniture
   keeps door lanes and NPC anchors clear by the same metrics.
 - **Texel density/palette identical inside and out** (04): an interior
@@ -441,21 +446,21 @@ a merged house shell into fade groups is a remodel `[proposal]`:
 ## 12. Mobile performance
 
 - **The fade itself is cheap; the contents are not.** Dither discard
-  can hurt tile-GPU early-z/hidden-surface removal `[sourced pattern,
+  can hurt tile-GPU early-z/hidden-surface removal `[Sourced pattern,
   24/08]` — only occluder-group materials carry the discard shader,
   and only while fading if variant switching proves feasible.
   Alpha-blend houses would be worse: sorted, overdraw, no shadows
-  `[sourced]`.
+  `[Sourced]`.
 - **Occlusion culling** (`OccluderInstance3D`, CPU-rasterised buffer,
-  occludee AABB must be fully hidden `[sourced]`): most effective in
+  occludee AABB must be fully hidden `[Sourced]`): most effective in
   indoor scenes with many small rooms, benefits the Mobile renderer
-  (no depth prepass) `[sourced]` — but an elevated iso camera sees
+  (no depth prepass) `[Sourced]` — but an elevated iso camera sees
   over most walls, so outdoor benefit is limited (20), it costs CPU
   every frame, and **a baked occluder for a roof that fades will cull
-  things that should now be visible** `[proposal warning]`. Rule:
+  things that should now be visible** `[Proposal warning]`. Rule:
   no occluders baked from fade groups; test occlusion culling only
   inside scene interiors/dungeons, keep only on measured win.
-- **Budgets** `[proposal, validate vs 08/29]`: per enterable building
+- **Budgets** `[Proposal, validate vs 08/29]`: per enterable building
   interior ≤ ~15 draw calls, ≤2 real lights, interior tris within the
   03 house-shell envelope (1,500–4,000 exterior) plus a similar
   interior allowance; town worst-view (plaza + revealed interior +
@@ -463,14 +468,14 @@ a merged house shell into fade groups is a remodel `[proposal]`:
 - **No per-frame allocations** in detection: raycasts on a fixed
   cadence (e.g. every physics frame for 3 rays is fine; per-building
   `_process` polling is not), fade updates only for transitioning
-  buildings `[proposal, 40]`.
+  buildings `[Proposal, 40]`.
 - **Thermal/frame proof** on the target phone class (29): enter/exit
   loop + behind-house combat + night interior, sustained, not a
   10-second capture.
 
 ## 13. QA gates
 
-Makers never self-QC `[canon]`; PASS/FAIL/BLOCKED/NOT RUN honest.
+Makers never self-QC `[Canon]`; PASS/FAIL/BLOCKED/NOT RUN honest.
 Extends 24 gate G5.
 
 - **[gate I0] Decision recorded:** every Briarford building classed
@@ -495,7 +500,7 @@ Extends 24 gate G5.
 - **[gate I6] Device:** worst-view FPS/thermal on target phone (08/29
   method), enter/exit loop sustained; numbers recorded, not vibes.
 
-## 14. Recommendation for Chapter 1 `[proposal]`
+## 14. Recommendation for Chapter 1 `[Proposal]`
 
 1. **Briarford enterable (in-place, one storey): 3 hero buildings** —
    the healer/workshop-type service building (quest + service anchor),
@@ -503,7 +508,7 @@ Extends 24 gate G5.
    interior tied to the Ch1 beats (06 districts: plaza/market, shrine
    terrace, orchard, ford, east edge, residential lanes). Exact
    buildings are a writing/level decision (§15), not this file's.
-2. **Shrine = `open_structure`** (terrace, sanctuary `[canon]`): no
+2. **Shrine = `open_structure`** (terrace, sanctuary `[Canon]`): no
    roof cutaway needed; occlusion system A + landmark silhouette.
 3. **All other houses `facade`**, roof/wall split retained for
    behind-house fade; market stalls `open_structure` with canopy fade.
@@ -595,4 +600,4 @@ External (accessed 2026-12-27):
 Internal: workflows 01 §7, 03, 06, 08, 20, 21, 24 §10 (gate G5), 29;
 canon/master directive for project lock, Briarford, sanctuary,
 affordance/consistency rules. Where this file extends 01/24, the
-extension is labelled `[proposal]`.
+extension is labelled `[Proposal]`.

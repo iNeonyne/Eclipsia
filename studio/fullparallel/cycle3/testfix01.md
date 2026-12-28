@@ -1,5 +1,8 @@
 # TESTFIX-01 — legacy combat asserts (maker, not QC)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Chapter 1 NOT READY; device/feel/listening/playtest **NOT RUN**.
 
 ## Oracle verdict: production correct, legacy test wrong

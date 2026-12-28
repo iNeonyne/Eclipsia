@@ -16,8 +16,8 @@
 - **Strictly-final art: 0.** All art candidate. **No art-QC gate**
   (Neonyne 2026-12-27): maker conformance checks + Neonyne look/identity
   verdict. Code makers never self-QC.
-- Library: **120 Playbook topics + 18 roles + 31 tool files, 120 finder
-  routes** (`~/workspace/workflows/`; dedicated environment-fit route
+- Library: **120 Playbook topics + 18 roles + 32 tool files, 120 finder
+  routes** (`workflows/`; dedicated environment-fit route
   added 2026-12-28). B-pilot (39 §19) running, VB1–VB5 NOT RUN;
   keep/tune/drop with Neonyne after one cycle.
 
@@ -26,7 +26,7 @@
 - **Workflow contract:** [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) is now the operational authority for precedence, studio cycles, tickets, research, independent QA, evidence and approvals.
 - **New agent skill:** `.agents/skills/eclipsia-studio/SKILL.md`.
 - **New tooling:** `tools/studio/validate_studio.py` (contract + finder-target integrity) and `tools/studio/new_ticket.py` (safe ticket scaffolding).
-- **Validation state:** PASS for the workflow tooling on commit `a58c59b8d1cd794ef58b7a9a749af9b75b79d6f1`: Python compilation, 120 finder routes / 0 missing targets, inventory 120 topics + 18 roles + 31 tool references, and ticket-scaffold unit tests. This is documentation/tooling validation only; game/engine/device gates are unchanged.
+- **Validation state:** PASS for the workflow tooling on commit `a58c59b8d1cd794ef58b7a9a749af9b75b79d6f1` (**squashed/diverged — not in main / not an ancestor of HEAD `ac3baec`; historical validation evidence only, do not cite as main**): Python compilation, 120 finder routes / 0 missing targets, inventory 120 topics + 18 roles + 31 tool references, and ticket-scaffold unit tests. This is documentation/tooling validation only; game/engine/device gates are unchanged.
 - **Playbook recovery:** restored missing `workflows/80-secrets-collectibles-discovery.md`; its README, BOUNDARIES, ROUTER and finder references already existed. Inventory is now 120 topics / 120 routes.
 - **Legacy cleanup:** no playbooks or historical reports deleted. Older conflicting instructions are explicitly superseded by the contract; candidates for future physical consolidation require reference and ownership audits.
 
@@ -48,14 +48,7 @@
   the target; sprite/rig-assisted animation and shard rendering are technical
   candidates, not alternate art-direction decisions. 3D MC character-model
   work remains stopped by Neonyne. No visual, device or readiness gate passed.
-- HD-2D tools installed 2026-12-28: COA Tools 2 (Blender authoring),
-  Pixelorama, LibreSprite + Laigter revived (Laigter hero-exception
-  normals only), Importality (not integrated), rectpack,
-  free-tex-packer-core, colorgram.py — licence-checked, smoke PASS,
-  Playbooks 22/05 §16D; BOUNDARIES rule 7 reconciled cycle2.
-  Still deleted: Tiled/pixfix/spritefusion-normals/SpriteTerrain/
-  spright/pngquant; Unfaker/Pixel-Snapper clones BLOCKED. Rust
-  toolchain present on disk unrecorded — not a route, decision owed.
+- Tool status (lock 2026-12-28): local tools are **Blazium + Blender + Git LFS only** (machine-local `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). **Pixel Snapper banned; Unfaker allowed.** Earlier installed-tool lists (COA/Pixelorama/LibreSprite/Laigter/etc.) are historical and not approved local routes. Rust toolchain is not an approved route.
 - Environment fit 2026-12-28 (Playbook 04, gates EF1–EF9 + lighting
   maps SL1–SL8, all NOT RUN): Neonyne likes detailed art, iso kept,
   gameplay Elyra **256×384 cell**, crystals 2D, "she looks very flat"

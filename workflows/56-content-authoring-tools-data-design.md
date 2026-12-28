@@ -1,5 +1,13 @@
 # 56 — Content Authoring Tools & Data Design
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+> **Script-status truth:** `verify.sh` / `validate_content.py` / `autotest.gd` below are **proposals / not yet built** as named files — real entry points are `game/tools/run_blazium.sh` (incl. its `autotest` subcommand), `game/tools/proof_ladder.sh`, and `game/.autoworkconfig.json`.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Decision question and verdict in one page; 1. Principles; 2. Reference approaches — take / adapt / reject; 3. Data format decision matrix; 4. Stable IDs, rename & migration policy; 5. Schema versioning; 6. Validation layers & error messages; 7. Referential integrity & canon-lock validators; 8. Generated vs authored; merge strategy; diff-ability; 9. Editor tooling scope discipline. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Boundary header (BOUNDARIES.md rule 3).**
 > **Owns:** how agents safely create/edit game content *as data* —
 > encounters, quests, dialogue, tuning rows, POIs, NPC routines,
@@ -82,8 +90,8 @@ four smoke-tested addons, if any, earn integration now?
    and is run against Ch1 data plus known-bad fixtures. This file is the design for that
    work, not evidence it happened.
 
-**Current state (checked 2026-12-27, read-only):** project
-`~/workspace/Eclipsia-Godot/data/` holds JSON only — `dialogue_ch1_main.json` (15
+**Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use:** project
+`game/data/` holds JSON only — `dialogue_ch1_main.json` (15
 sequences), `dialogue_sq_west_second_bowl.json`, `quests/sq_west_second_bowl.json`,
 `dialogue_index.json`, `dialogue/triggers_ch1.json`, `dialogue/voice_knowledge_ch1.json`,
 `portraits.json` — each already carrying `schema_version: 1`, `kind`, `chapter`,
@@ -890,6 +898,6 @@ Schema validation:
   https://providia.app/learn/structured-outputs/json-schema-essentials
 
 Local (read 2026-12-27): `BOUNDARIES.md`; 40 §2.5–2.7, §4.4–4.5, §5.2, §6; 48 §8, §11; 41
-§0–2, §8, §10; 44 header/labels; `Eclipsia-Godot/data/` file inventory + `data/README.md`.
+§0–2, §8, §10; 44 header/labels; `game/data/` file inventory + `data/README.md`.
 Addon versions/licences/smoke status and reuse audit are from the coordinator brief,
 labelled `[Verify]` where re-check is owed.

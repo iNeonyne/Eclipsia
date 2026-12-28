@@ -1,5 +1,12 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Verdict in one page; 2. Renderer feature matrix (what exists where); 3. How a frame is rendered (and where the money goes); 4. Draw calls, instancing, culling, LOD; 5. Lights, shadows, GI; 6. Resolution, AA, dynamic resolution — the first lever; 7. Transparency, particles, overdraw; 8. Textures, shaders, skinning, UI cost; 9. Presets, fallback flavour, capture regression; 10. Renderer bake-off and acceptance gates. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
 
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
@@ -37,7 +44,7 @@ reconcile in one ticket; do not quote two budgets.
   equally-tested fallback tier, never Forward+ on Android.** This matches
   24/28/29, but it is a *proposal to test*, not a decision: it becomes a
   decision only when the §10 bake-off passes its pre-registered gates on
-  the POCO. The current project setting is `gl_compatibility`
+  the POCO. The current project setting is `gl_compatibility` [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
   (`project.godot`: `renderer/rendering_method="gl_compatibility"`, also
   `.mobile`) — that build is the control arm, not a mistake.
 - `[Sourced]` Godot: Forward+ is desktop; on mobile "supported, but poorly
@@ -198,8 +205,7 @@ Consequences `[Proposal]`:
   hand-made levels. Strip unused vertex attributes (extra UVs, tangents
   without normal maps) — attribute bandwidth is paid per vertex per tile.
 - `[Proposal — starting gate, unmeasured]` Worst view budget is the
-  BOUNDARIES authoritative table: **draw calls ≤120 design / >150 review /
-  >300 ship-block, visible tris ≤250k, primitives ≤750k, p95 ≤16.7 ms @60**
+  BOUNDARIES authoritative table: **draw calls design ≤120 / target ≤150 / ship-block >300 (BOUNDARIES single source), visible tris ≤250k, primitives ≤750k, p95 ≤16.7 ms @60**
   ("few hundred" superseded 2026-12-28). First POCO capture proves or
   revises it via BOUNDARIES, then enforce as content rule (§10 G10).
   Track `raster/total_draw_calls_in_frame`, objects, primitives in

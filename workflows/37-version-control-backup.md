@@ -1,4 +1,9 @@
 # 37 — Version Control & Backup Playbook (Eclipsia)
+
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
 > Status: Proposal playbook.
 > Scope: Git for Blazium/Godot + Blender binary assets, Git LFS
 > pros/cons, branching for agent studio, commit hygiene, large-file
@@ -32,7 +37,7 @@
 
 ### How to read sourced vs proposal
 - **[Sourced]** = backed by cited source in §15; re-verify, limits change.
-- **[Eclipsia proposal]** = recommended application here; not canon,
+- **[Proposal]** = recommended application here; not canon,
   not Neonyne-approved until Neonyne says so.
 - **[Gate]** = explicit Neonyne go required before execution.
 
@@ -85,11 +90,11 @@ CI/CD publishing, paid LFS/storage, marketing release process.
 ---
 
 ## 3. Repository layout (proposal)
-[Eclipsia proposal] Adapt to existing tree; do not reorganise casually.
+[Proposal] Adapt to existing tree; do not reorganise casually.
 Renaming top-level folders breaks references and agent briefs.
 
 ```
-Eclipsia-Godot/            (project root; legacy name retained)
+game/            (project root; legacy name retained)
   project.godot
   export_presets.cfg       (commit; secrets elsewhere, §5)
   .gitignore  .gitattributes
@@ -131,7 +136,7 @@ before trusting this; fork differences are possible.
 
 Source: Godot docs, Version control systems (§15).
 
-[Eclipsia proposal] Treat Blazium as Godot-compatible until proven
+[Proposal] Treat Blazium as Godot-compatible until proven
 otherwise per-feature. Test ignore/credential behaviour on a scratch
 project; record result. Do not assume upstream docs equal fork.
 
@@ -181,7 +186,7 @@ untrack already-committed files; that needs explicit, reviewed removal.
 [Sourced] Godot-generated `.gitattributes` enforces LF; Godot docs
 suggest `core.autocrlf input` on Windows to avoid whole-file diffs.
 
-[Eclipsia proposal]
+[Proposal]
 
 ```gitattributes
 * text=auto eol=lf
@@ -220,7 +225,7 @@ audio WAV masters are large; exported `.glb` duplicates source.
 | Reference/concept | mood, screenshots | Docs store, labelled; delete non-needed verified | Provenance vs bloat |
 | Build artifact | APK/AAB | Archive vault + hash; not Git | Rebuildable, large, gated |
 
-[Eclipsia proposal] Threshold trigger, not vibes: review LFS/split
+[Proposal] Threshold trigger, not vibes: review LFS/split
 when repo `.git` exceeds ~1 GB, clone exceeds agreed time, or single
 asset exceeds 50 MB. GitHub warns >50 MiB and blocks >100 MiB in
 normal Git pushes [Sourced §15] — a mirror must not discover this
@@ -326,7 +331,7 @@ Test: fresh clone + `git lfs pull` + open project + build headless.
 frequently to one shared trunk/main; if branches used, keep them
 short-lived (a day or two) to minimise divergence/conflicts [§15].
 
-[Eclipsia proposal] Adapted for local-first agent studio (no routine
+[Proposal] Adapted for local-first agent studio (no routine
 GitHub PRs):
 
 - `main` = integrated, buildable, local authoritative trunk.
@@ -501,7 +506,7 @@ export credentials only inside encrypted secrets vault, never plain.
   GitHub mirror alone is not full backup: it excludes source store,
   secrets, unmirrored commits, LFS objects if not pushed.
 
-[Eclipsia proposal] Snapshot cadence: daily incremental during active
+[Proposal] Snapshot cadence: daily incremental during active
 studio cycles if tooling allows without network services; full snapshot
 at each milestone and before risky operations (mass delete, migration,
 engine upgrade). Retention: daily 7, weekly 4, milestone permanent
@@ -523,7 +528,7 @@ do not claim cadence not achieved (NOT RUN/BLOCKED honesty).
 
 ### 11.1 Cadence & scope
 
-[Eclipsia proposal] Monthly drill + before/after milestone mirror +
+[Proposal] Monthly drill + before/after milestone mirror +
 after backup tool/format change. Rotate: full restore, partial
 (single asset/canon file), old-milestone restore.
 
@@ -690,4 +695,4 @@ GitHub file-size/LFS quota figures in §5–6 summarise GitHub docs as
 reported in search results (50 MiB warning, 100 MiB block, Free LFS
 2 GB/file, 10 GiB storage/bandwidth). Re-verify on current GitHub
 Docs before mirror/LFS decision; do not spend on quota without go.
-All other workflow detail is [Eclipsia proposal].
+All other workflow detail is [Proposal].

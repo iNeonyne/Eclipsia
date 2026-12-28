@@ -1,5 +1,10 @@
 # 25 — Animation + Combat Feel / Game-Feel Juice (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**
 > (locked ortho camera, not free-orbit), Blazium 0.9.149 (Godot 4.x line) /
 > GDScript, Android mobile-only (no desktop). Elyra fights with **flying white crystal shards
@@ -8,12 +13,12 @@
 > 3 skills + an ultimate that enhances the form and damages Elyra herself
 > (never below 1 HP). Dash + soft auto-aim. Chapter 1 first.
 >
-> **Locked numbers this file must never break `[canon]`:** enemy telegraph
+> **Locked numbers this file must never break `[Canon]`:** enemy telegraph
 > **floor 0.45 s**; **≤6 enemies alive**; **≤3 simultaneous telegraphs**;
 > **input buffer 200 ms**; boss phases **66% / 33% HP** (workflow 18).
 >
-> **How to read numbers:** `[canon]` = locked, do not tune away.
-> `[sourced]` = from a cited source in §17. `[proposal]` = Eclipsia starting
+> **How to read numbers:** `[Canon]` = locked, do not tune away.
+> `[Sourced]` = from a cited source in §17. `[Proposal]` = Eclipsia starting
 > value to validate in-engine + on device; never quote it as proven.
 > If this file conflicts with canon / master directive, canon wins — flag it.
 >
@@ -27,7 +32,7 @@
 >
 > **Known conflict to reconcile (integrator):** workflow 07 §2.7/§5 lists a
 > 150 ms attack / 100 ms dash buffer as a tuning start. The locked buffer is
-> **200 ms `[canon]`** — 07 should be updated to match; until then this file
+> **200 ms `[Canon]`** — 07 should be updated to match; until then this file
 > and canon govern. Do not silently implement 100/150 ms.
 
 ---
@@ -39,12 +44,12 @@ feel arguments:
 
 - **Player attacks get almost no wind-up.** Sourced guidance: player attacks
   get no anticipation or ≤50 ms, or controls feel laggy; the first frame after
-  the press must already be strike/smear/shard-motion `[sourced]`. Elyra's
+  the press must already be strike/smear/shard-motion `[Sourced]`. Elyra's
   anticipation is *visual richness inside an immediate response* — shards
   snap toward the form, cloak/cloth lags, body coils — never a delay before
   something happens. Press → visible answer within ~100 ms total
-  input-to-response `[sourced, 07]`, ideally first motion next rendered frame.
-- **Enemy attacks are mostly wind-up.** Telegraph floor 0.45 s `[canon]`,
+  input-to-response `[Sourced, 07]`, ideally first motion next rendered frame.
+- **Enemy attacks are mostly wind-up.** Telegraph floor 0.45 s `[Canon]`,
   scaled up with punishment (§9). Enemy anticipation is a *gameplay signal*,
   not decoration: silhouette change + ground marker + audio, ≥2 channels,
   never colour alone `[canon/07]`.
@@ -54,9 +59,9 @@ feel arguments:
   to *start* feels broken; a heavy form that is slow to *recover* feels heavy.
 - **Juice is layered, tiered, and capped.** Every meaningful hit stacks
   several channels at once (flash + sparks + hitstop + shake + sound +
-  knockback) `[sourced: Vlambeer]` — but tiers separate routine from rare,
+  knockback) `[Sourced: Vlambeer]` — but tiers separate routine from rare,
   or constant max juice becomes sensory fatigue and hides telegraphs
-  `[sourced]`. Routine Dual Blades hits are *light*; kills, Scythe finishers,
+  `[Sourced]`. Routine Dual Blades hits are *light*; kills, Scythe finishers,
   ultimates, and Elyra being hit are *loud*. If everything screams, nothing does.
 - **Feedback never changes outcomes.** Shake/hitstop/flash are presentation.
   Hitboxes, telegraph timing, and damage are data (§13) and must be identical
@@ -64,11 +69,11 @@ feel arguments:
 
 Benchmarks (≥3, per studio rule): **Hades** (iso action, dash-centric,
 middle-ground juice, directional hit FX, input buffering treated as a feature
-in patches `[sourced]`), **Hollow Knight** (restrained feedback, 100 ms attack
-buffer reference `[sourced, 07]` — Eclipsia's buffer is longer by canon),
+in patches `[Sourced]`), **Hollow Knight** (restrained feedback, 100 ms attack
+buffer reference `[Sourced, 07]` — Eclipsia's buffer is longer by canon),
 **Dead Cells** (upper bound: generous feedback that can overwhelm — the
-ceiling to stay under `[sourced]`), plus Vlambeer's *Art of Screenshake* as
-the technique canon `[sourced]`.
+ceiling to stay under `[Sourced]`), plus Vlambeer's *Art of Screenshake* as
+the technique canon `[Sourced]`.
 
 ## 2. Timing model: author in milliseconds, never frames
 
@@ -100,7 +105,7 @@ between 60 and 120 Hz, so:
   animation may continue past it as pure follow-through (blend out) — the
   player must never wait for cloth to settle before they can act.
 
-## 3. Per-form feel identity + starting frame data `[proposal]`
+## 3. Per-form feel identity + starting frame data `[Proposal]`
 
 Forms must feel different in *rhythm*, not just damage. Starting data below
 is a tuning seed for the metrics arena, not canon. All values ms at any fps.
@@ -130,7 +135,7 @@ Rules that keep the table honest:
 - **Recovery is the price.** Ender recovery is where Elyra is punishable;
   dash-cancel (§7) is the skilled escape, priced per form above.
 - **Form switch is a combat verb, not a menu.** Switch animation: shards
-  burst apart and reassemble, 180–280 ms total `[proposal]`, usable as a
+  burst apart and reassemble, 180–280 ms total `[Proposal]`, usable as a
   cancel from mid/late recovery (§7), brief shard-flash on completion so the
   new form reads at iso zoom. Switching must never be so slow that players
   pick one form forever, nor so free that form identity dissolves. Test:
@@ -142,9 +147,9 @@ Rules that keep the table honest:
   stack (§6/§11 top tier) plus the self-damage beat made readable: a brief
   purple/red pulse on Elyra + distinct audio sting at activation, so the
   player learns "this costs me" from feedback, never from a wiki. Ultimate
-  never drops Elyra below 1 HP `[canon]`.
+  never drops Elyra below 1 HP `[Canon]`.
 - **Shard law in motion:** at any freeze-frame, shards are countable separate
-  crystals assembling the shape — no solid blade, no hilt `[canon]`. Trails
+  crystals assembling the shape — no solid blade, no hilt `[Canon]`. Trails
   (15 §6) may streak between shard positions but must not fuse them into a
   solid weapon silhouette. This is a feel issue too: the *assembly* is
   Elyra's anticipation language, replacing a conventional wind-up.
@@ -155,28 +160,28 @@ Classic principles, translated for small-on-screen 3D:
 
 - **Counter-movement first (enemies + heavy player moves):** anticipation
   goes opposite the strike — pull back before lunging, coil before sweeping.
-  Rule of thumb: anticipation ≈ ⅓ the main action's length `[sourced]`.
+  Rule of thumb: anticipation ≈ ⅓ the main action's length `[Sourced]`.
   For enemies this *is* the telegraph pose; exaggerate silhouette (raised
   weapon, widened stance, lowered centre) because at iso zoom the outline
-  is what reads, not facial detail `[sourced]`.
+  is what reads, not facial detail `[Sourced]`.
 - **Hold the extremes, rush the in-betweens:** timing, not frame count, is
-  the feel `[sourced]`. Ease-out of anticipation (slow build), near-instant
+  the feel `[Sourced]`. Ease-out of anticipation (slow build), near-instant
   strike (smear/trail covers the gap), held impact pose (hitstop lives
   here), ease into recovery with overshoot past neutral, then settle.
   Linear interpolation through a swing = weightless, however good the model.
 - **Power chain:** hips → torso → shoulder → arm → shard tip, each lagging
-  ~1 frame (at 60 fps) behind the previous `[sourced pattern]`. In 3D this
+  ~1 frame (at 60 fps) behind the previous `[Sourced pattern]`. In 3D this
   is keyframed offset, not simulation. Shards lag *most* — they are flying
   crystals, their slight delay behind the hand sells both weight and magic.
 - **Follow-through + secondary motion:** cloak, scarf, hair, and loose
   shards continue 2–4 frames after the body stops, overshoot, settle with
-  diminishing amplitude `[sourced]`. Elyra's tattered cloak is her biggest
+  diminishing amplitude `[Sourced]`. Elyra's tattered cloak is her biggest
   readability asset in motion — it must trail *opposite* dash/attack
   direction so direction reads from silhouette alone.
 - **Squash & stretch: pose, not jelly.** In 3D, do not scale Elyra's mesh
   like a cartoon (breaks the dark-fantasy tone and the shard silhouette).
   Get compression from pose: crouch depth, shoulder drop, root height
-  ±3–6% `[proposal]` on land/impact, stretch from full extension at strike
+  ±3–6% `[Proposal]` on land/impact, stretch from full extension at strike
   apex. Enemies (especially corrupted, non-humanoid) may squash more —
   corruption is allowed to look wrong.
 - **Smear = shard trail + arc mesh, not deformed limbs.** One fast arc
@@ -184,19 +189,19 @@ Classic principles, translated for small-on-screen 3D:
   An arc prettier/wider than the hitbox is a lie that teaches wrong spacing.
 - **Hit reactions:** first frame strongest — target already displaced at
   contact, flash on target, knockback starts *after* hitstop releases
-  `[sourced pattern]`. Light enemies flinch per hit (Dual Blades rhythm);
+  `[Sourced pattern]`. Light enemies flinch per hit (Dual Blades rhythm);
   heavy/boss enemies flinch only on tier thresholds (stagger meter), else
   Elyra's fastest form stun-locks the boss — a feel *and* balance failure.
 - **Deaths:** brief hitstop (kill tier, §5) → dissolve/collapse with
   permanence where cheap (decal residue, dropped shards/corruption stain)
-  `[sourced: Vlambeer permanence]`. Death must never hide a live telegraph
+  `[Sourced: Vlambeer permanence]`. Death must never hide a live telegraph
   underneath it (15 §1.3).
 
 ## 5. Hitstop (freeze frames)
 
 Sourced scale: light hits 2–5 f, kills 6–12 f at 60 fps, hard cap ~20–30 f;
-Hades ≈4 f basic / 7–8 f heavy as a middle-ground reference `[sourced]`.
-Eclipsia tiers `[proposal, inside sourced range]`:
+Hades ≈4 f basic / 7–8 f heavy as a middle-ground reference `[Sourced]`.
+Eclipsia tiers `[Proposal, inside sourced range]`:
 
 | Tier | When | Duration |
 |---|---|---|
@@ -209,23 +214,23 @@ Eclipsia tiers `[proposal, inside sourced range]`:
 
 Hard rules:
 
-- **Local, not global, by default `[proposal]`:** freeze attacker + victim
+- **Local, not global, by default `[Proposal]`:** freeze attacker + victim
   (their animation + movement), let the rest of the world — including other
   enemies' telegraph timers — keep running. Rationale: with ≤6 enemies and
-  ≤3 telegraphs `[canon]`, global freeze on every Dual Blades cut would
+  ≤3 telegraphs `[Canon]`, global freeze on every Dual Blades cut would
   stutter the whole fight and let fast forms stall boss telegraphs.
   Global slow-mo is reserved for ultimate/kill-last-enemy moments.
   *Gate F3 must A/B local vs global in a 6-enemy fight before locking.*
 - **Buffer through the freeze:** inputs pressed during hitstop enter the
   200 ms buffer (§7) and fire on release. Hitstop that eats inputs is the
-  #1 cause of "my dash didn't come out" `[sourced, 07]`.
+  #1 cause of "my dash didn't come out" `[Sourced, 07]`.
 - **Cap the cumulative:** rapid multi-hit (Dual Blades, multi-target Scythe)
   must not chain freezes into a slideshow. Cap total hitstop per rolling
-  500 ms window `[proposal: ≤120 ms]`, and only the highest tier in a
+  500 ms window `[Proposal: ≤120 ms]`, and only the highest tier in a
   simultaneous multi-target hit applies (once, not per enemy).
 - **Never on:** damage-over-time ticks, ambient hazards, or anything the
   player must react to *during* the freeze. Never longer than ~180 ms —
-  past that it reads as a frame drop, not impact `[sourced pattern, 15]`.
+  past that it reads as a frame drop, not impact `[Sourced pattern, 15]`.
 - **Implementation:** one time-scale manager owns all freeze/slow-mo
   requests (priority + duration, always restores, even if attacker dies
   mid-freeze — 15 §1.4). No system writes `Engine.time_scale` directly.
@@ -233,51 +238,51 @@ Hard rules:
 
 ## 6. Screenshake (trauma model)
 
-Use Squirrel Eiserloh's trauma system `[sourced]`, not fixed-duration shake:
+Use Squirrel Eiserloh's trauma system `[Sourced]`, not fixed-duration shake:
 
 - `trauma` ∈ [0,1]; events **add** trauma (table in §3; Elyra hurt
-  +0.35–0.55 `[proposal]`; boss slam nearby +0.4–0.6); trauma decays
-  **linearly** (~1.2–1.8 /s `[proposal]`); visible shake = **trauma²**
+  +0.35–0.55 `[Proposal]`; boss slam nearby +0.4–0.6); trauma decays
+  **linearly** (~1.2–1.8 /s `[Proposal]`); visible shake = **trauma²**
   (small hits barely move the camera, stacked hits escalate perceptibly).
 - Offset sampled from **smooth noise** (Godot `FastNoiseLite`), never
-  per-frame random jitter `[sourced]`. Directional bias: kick opposite/
+  per-frame random jitter `[Sourced]`. Directional bias: kick opposite/
   along the hit direction for melee reads better than omnidirectional
-  `[sourced pattern]`.
+  `[Sourced pattern]`.
 - **3D iso caveat:** Eiserloh's rule is rotation-only shake in 3D
-  (translation parallaxes wrongly) `[sourced]`. Eclipsia's camera is ortho
+  (translation parallaxes wrongly) `[Sourced]`. Eclipsia's camera is ortho
   iso at fixed angle — large rotation breaks the iso read and telegraph
-  geometry. Starting point `[proposal]`: tiny rotation (≤0.6° roll,
+  geometry. Starting point `[Proposal]`: tiny rotation (≤0.6° roll,
   ≤0.4° pitch/yaw at trauma=1) + small camera-plane translation
   (≤0.12 world units), applied to a shake rig *around* the clean base
-  camera, never moving the base camera itself `[sourced]`. Gate F3 judges
+  camera, never moving the base camera itself `[Sourced]`. Gate F3 judges
   whether translation survives at gameplay zoom or rotation-only wins.
 - **Ceilings:** shake must never move a telegraph edge enough to misjudge
   safe/unsafe, and never stack with hitstop into motion sickness.
-  Accessibility: shake intensity slider incl. **off** `[sourced pattern]`;
+  Accessibility: shake intensity slider incl. **off** `[Sourced pattern]`;
   game must remain fully readable at 0 (shake is seasoning, not signal —
   the *only* shake-carried information allowed is "something heavy happened",
   which audio/flash also carry).
 
-## 7. Input buffer (200 ms `[canon]`) + cancel windows
+## 7. Input buffer (200 ms `[Canon]`) + cancel windows
 
 Sourced defaults elsewhere run 80–150 ms (Hollow Knight attack buffer
-100 ms) `[sourced]`; Eclipsia's locked **200 ms** is deliberately forgiving
+100 ms) `[Sourced]`; Eclipsia's locked **200 ms** is deliberately forgiving
 — mobile touch latency + slower Scythe rhythms justify it, but it must be
 *disciplined* or Elyra acts on stale intent:
 
 - **One slot, newest press wins**, timestamped in real time (ages honestly
-  through hitstop/slow-mo/pause) `[sourced pattern, 07]`. A press fires on
+  through hitstop/slow-mo/pause) `[Sourced pattern, 07]`. A press fires on
   the first legal frame inside its window: cancel-window opening, recovery
   end, dash end, landing. Expired presses die silently — never fire late.
-- **Priority when multiple intents compete** `[proposal, lock in config]`:
+- **Priority when multiple intents compete** `[Proposal, lock in config]`:
   dash > skill/ultimate > form switch > basic attack > movement.
   Rationale: defence must win ties; a buffered attack must never override a
   buffered dash pressed after it (newest-wins already handles order; priority
   handles same-frame).
 - **Clear the buffer on:** death, cutscene/dialogue start, pause menu,
   form-lock states. Stale buffered actions firing after a cutscene is a
-  known bug class `[sourced pattern]`.
-- **Every press gets an answer within ~100 ms** `[sourced]`: if the action
+  known bug class `[Sourced pattern]`.
+- **Every press gets an answer within ~100 ms** `[Sourced]`: if the action
   is illegal (cooldown, no resource), quiet refusal feedback — icon pulse /
   soft click, rate-limited against mashing. Silence reads as dropped input.
 - **200 ms risk to watch:** at Dual Blades speed, 200 ms spans a whole hit
@@ -287,9 +292,9 @@ Sourced defaults elsewhere run 80–150 ms (Hollow Knight attack buffer
   If mashing still misfires, the fix is branch/cancel design, **not**
   shrinking the canon buffer without Neonyne's go.
 
-Cancel windows `[proposal]` — commitment with an escape hatch. Sourced
+Cancel windows `[Proposal]` — commitment with an escape hatch. Sourced
 pattern: dodge may cancel the last 30–40% of recovery; startup/active stay
-locked `[sourced]`:
+locked `[Sourced]`:
 
 | From | Into basic (next combo hit) | Into dash | Into form switch | Into skill |
 |---|---|---|---|---|
@@ -302,27 +307,27 @@ locked `[sourced]`:
 | Hit reaction (Elyra) | ✗ | ✓ after mercy window opens | ✗ | ✗ |
 
 - **Dash-attack** is a first-class move (Hades' most-repeated aggressive
-  input `[sourced]`): buffered attack consumed at dash tail, strike starts
+  input `[Sourced]`): buffered attack consumed at dash tail, strike starts
   from dash end position, direction = dash direction or soft-aim target.
   Dash i-frames end the instant Elyra attacks out of it (Hades rule
-  `[sourced]`) — invulnerable aggression must not be free. Whether Eclipsia
+  `[Sourced]`) — invulnerable aggression must not be free. Whether Eclipsia
   adopts that exact rule is a 07 decision; whichever way, it must be
   *consistent and taught*, not discovered by dying.
 - **Enemy cancels/feints:** allowed only if the cancel point is visibly
   distinct from the real commit point (different pose/audio), else it reads
-  as unfair `[sourced]`. Boss feints are a phase-3 spice (§10), never a
+  as unfair `[Sourced]`. Boss feints are a phase-3 spice (§10), never a
   Chapter 1 basic enemy behaviour.
 
 ## 8. Dash feel
 
-- **Instant start, no startup delay** `[sourced, 07]`; acceleration curve is
+- **Instant start, no startup delay** `[Sourced, 07]`; acceleration curve is
   front-loaded (fast in, ease out) so distance is covered early — the player
   feels escaped *now*, not at dash end.
-- Starting seed `[proposal]`: duration 220–280 ms, i-frames covering the
+- Starting seed `[Proposal]`: duration 220–280 ms, i-frames covering the
   middle ~60% (not the tail — tail vulnerability is what makes dash timing
   a skill), cooldown/charges per 07 config. Direction: movement input if
   held, else facing/soft-aim. Generous corner/ledge correction (dash that
-  clips geometry slides along it, never sticks) `[sourced pattern]`.
+  clips geometry slides along it, never sticks) `[Sourced pattern]`.
 - **Feedback:** shard/cloak trail + brief afterimage or streak (white-gold,
   15), whoosh audio with fast attack, tiny FOV/ortho-size punch is *not*
   available in ortho — use trail + dust ring at start point instead.
@@ -330,16 +335,16 @@ locked `[sourced]`:
 - **Refusal + readiness:** dash on cooldown pressed → refusal feedback (§7);
   dash recharge complete → subtle audio/visual tick. Players must be able
   to *feel* dash availability without staring at HUD.
-- Mercy i-frames after Elyra is hit: 0.5–1.5 s sourced range `[sourced, 07]`,
+- Mercy i-frames after Elyra is hit: 0.5–1.5 s sourced range `[Sourced, 07]`,
   shown by blink/tint, movement free. Pick in 07 config; this file only
   requires it be *visible* — invisible mercy reads as enemy misses.
 
 ## 9. Telegraphs: spending the 0.45 s floor well
 
-Floor 0.45 s `[canon]` is a *minimum for the fastest, lightest* enemy hit,
-not a default. Scale with punishment + reposition demand `[sourced]`:
+Floor 0.45 s `[Canon]` is a *minimum for the fastest, lightest* enemy hit,
+not a default. Scale with punishment + reposition demand `[Sourced]`:
 
-| Attack class | Telegraph `[proposal]` | Notes |
+| Attack class | Telegraph `[Proposal]` | Notes |
 |---|---|---|
 | Light melee (small damage, dash escapes) | 0.45–0.60 s | Floor applies; pose + marker |
 | Standard melee / projectile | 0.60–0.90 s | Audio cue joins |
@@ -353,10 +358,10 @@ works for light attacks with an unmistakable cue, and why cue **onset** —
 the first readable change — is what the 0.45 s is measured from, not
 animation start. Frame-step capture proves it (Gate F2): mark cue onset,
 commit point, active frame; if hitbox activates before the pose/marker
-reads, the telegraph is lying `[sourced]`.
+reads, the telegraph is lying `[Sourced]`.
 
-With **≤3 simultaneous telegraphs `[canon]`**, also stagger their *onsets*
-(≥150 ms apart `[proposal]`) so three cues don't land as one unreadable
+With **≤3 simultaneous telegraphs `[Canon]`**, also stagger their *onsets*
+(≥150 ms apart `[Proposal]`) so three cues don't land as one unreadable
 flash, and enforce via encounter tokens (07 §2.4) — the token system, not
 enemy AI goodwill, guarantees the cap. Overlapping markers must remain
 separable: edge lines stay bright where fills overlap; if two markers fully
@@ -367,14 +372,14 @@ cover the safe pocket, the encounter is wrong however legal each attack is.
 (Structure/kit in 18; this section is timing/feel only.)
 
 - **Phase transition = grace point:** brief boss invulnerable/repositioning
-  beat (1.2–2.0 s `[proposal]`), Elyra free to heal/reposition, music/VFX
+  beat (1.2–2.0 s `[Proposal]`), Elyra free to heal/reposition, music/VFX
   shift carries the message. Never transition *into* an instant attack.
 - **Intensify by combination, not by shrinking telegraphs.** Phase 2 adds a
   second attack chained after a known one; phase 3 adds feints (fair per
-  §7), summons (still ≤6/≤3 `[canon]`), arena pressure. Telegraph durations
+  §7), summons (still ≤6/≤3 `[Canon]`), arena pressure. Telegraph durations
   may compress *slightly* only on attacks the player has already learned,
-  and **never below the 0.45 s floor** `[canon]`. Compressing the earliest
-  readable frame of a *new* attack is guesswork design `[sourced]`.
+  and **never below the 0.45 s floor** `[Canon]`. Compressing the earliest
+  readable frame of a *new* attack is guesswork design `[Sourced]`.
 - **Teach → test → combine** (07/18): each phase's new move appears first
   alone, generous telegraph, wide safe zone; only then in combos.
 - **Stagger/break moments** are the player's juice payoff: kill-tier hitstop,
@@ -382,7 +387,7 @@ cover the safe pocket, the encounter is wrong however legal each attack is.
   heaviest Scythe ender during stagger doesn't feel like the best hit in the
   game, the tier table (§5) is miscalibrated.
 - Death attribution test: after a boss death, the player should be able to
-  name the attack and the cue they missed `[sourced]`. "I don't know what
+  name the attack and the cue they missed `[Sourced]`. "I don't know what
   hit me" = telegraph failure, logged as a bug, not a skill issue.
 
 ## 11. VFX + audio sync: one contact moment, many layers
@@ -395,22 +400,22 @@ The hit is a ~250 ms layered event (15 §1.4). Sync rules:
 | t = 0 | **Contact:** damage, hitstop starts, target flash, spark burst at exact contact point, audio transient, shake trauma added |
 | 0–60 ms | Directional sparks along hit vector; slash arc at full brightness |
 | 40–140 ms | Ring/debris/dust; knockback begins as hitstop releases |
-| 80–200 ms | Shake decays; damage number (small, peripheral — Hades reduced theirs `[sourced]`); health-bar ghost drains |
-| 150–250 ms | Audio tail, embers, decal residue; anything *peaking* after ~150 ms reads as a separate event `[sourced pattern]` |
+| 80–200 ms | Shake decays; damage number (small, peripheral — Hades reduced theirs `[Sourced]`); health-bar ghost drains |
+| 150–250 ms | Audio tail, embers, decal residue; anything *peaking* after ~150 ms reads as a separate event `[Sourced pattern]` |
 
 - **Audio anatomy:** transient (sharp crack, marks contact) + body (low-mid
-  thump, weight) + tail (material ring/decay) `[sourced]`. Transient lands
-  on the exact contact frame — a few frames late reads soft `[sourced]`.
+  thump, weight) + tail (material ring/decay) `[Sourced]`. Transient lands
+  on the exact contact frame — a few frames late reads soft `[Sourced]`.
   Body may nudge 5–15 ms after transient for weight; beyond ~50 ms layers
-  separate into two hits `[sourced]`. Keep lows mono (phone speakers)
-  `[sourced]`.
+  separate into two hits `[Sourced]`. Keep lows mono (phone speakers)
+  `[Sourced]`.
 - **Variation:** 2–3 takes per repeated hit + pitch variation ±~5%
-  `[proposal]`; identical samples machine-gun during Dual Blades combos.
+  `[Proposal]`; identical samples machine-gun during Dual Blades combos.
   Voice-limit per family; when many hits stack, scale volume ~1/√n rather
-  than clipping `[sourced pattern]`. Telegraph cues and Elyra-hurt sting
+  than clipping `[Sourced pattern]`. Telegraph cues and Elyra-hurt sting
   have priority and duck music/tails — the cue the player must hear wins.
 - **Telegraph audio** starts at cue onset, timbrally distinct per attack
-  *category* (melee/ranged/AoE/grab) at minimum `[sourced]`; two attacks
+  *category* (melee/ranged/AoE/grab) at minimum `[Sourced]`; two attacks
   sharing a wind-up sound are unreadable by ear. Positional pan for
   off-screen threats.
 - **Form audio identity** (§3 table) must be distinguishable eyes-closed:
@@ -441,11 +446,11 @@ Iso-specific failure modes and their fixes:
   applies to *moving* capture, not just stills.
 - **Facing:** movement/aim is continuous (soft auto-aim, 07), animation
   facing blends smoothly; attack arcs snap to aim direction at startup,
-  then lock at commit. 8/16-direction sprite thinking does not apply to 3D —
+  then lock at commit. 8 guaranteed / 16 stretch direction sprite thinking applies to the HD-2D cast (2026-12-28) —
   but *pose readability* at diagonal facings must be checked, diagonals are
   where iso silhouettes collapse.
 - **Camera:** follow with lookahead toward movement/aim, eased (asymptotic
-  smoothing, frame-rate independent: `1 − exp(−rate·delta)` `[sourced
+  smoothing, frame-rate independent: `1 − exp(−rate·delta)` `[Sourced
   pattern]`); camera must not lag so far that telegraphs at screen edge are
   unreadable, nor lead so far Elyra leaves centre during boss AoEs.
   No camera rotation during combat, ever — telegraph geometry is learned
@@ -460,19 +465,19 @@ Iso-specific failure modes and their fixes:
   they disagree (fix the clip). (Extends 07 Step 1.)
 - **AnimationTree** state machine for locomotion/combat states, BlendSpace
   for locomotion, OneShot overlays only where upper/lower split is proven
-  needed `[sourced pattern]`. Transition crossfades short (0.05–0.12 s
-  combat `[proposal]`; the 0.15–0.25 s locomotion default `[sourced]` is too
+  needed `[Sourced pattern]`. Transition crossfades short (0.05–0.12 s
+  combat `[Proposal]`; the 0.15–0.25 s locomotion default `[Sourced]` is too
   soft for attack starts). Attack states never use AtEnd switch mode where a
   cancel must interrupt — cancels are code-driven from data timers, the tree
   follows.
 - **Code displacement over root motion** for Elyra/enemies in combat:
   in-place clips + GDScript velocity (dash distance, knockback, combo
-  step-in are tunable numbers, not baked curves) `[sourced pattern]`.
+  step-in are tunable numbers, not baked curves) `[Sourced pattern]`.
   Root motion reserved for boss cinematics/phase transitions if ever.
   Combo step-in (small forward move per basic hit, soft-aim assisted) is
   essential feel — whiffing at point-blank because of 10 cm is infuriating;
   step-in + generous player hitboxes, smaller Elyra hurtbox (~70–85% of
-  visual `[sourced pattern]`) is the forgiveness stack.
+  visual `[Sourced pattern]`) is the forgiveness stack.
 - **Events:** contact/VFX/audio triggered from the combat state machine at
   data-defined times, *not* solely from animation method tracks (tracks
   break under blending/timescale). Animation events may add secondary
@@ -493,7 +498,7 @@ Iso-specific failure modes and their fixes:
    against a dummy that flashes/hitstops correctly before any real enemy.
 2. **Juice toggles:** debug switches per layer (hitstop/shake/flash/sparks/
    audio/numbers). Toggle each off in turn; if removing a layer changes
-   nothing anyone can feel, cut or fix that layer `[sourced pattern]`.
+   nothing anyone can feel, cut or fix that layer `[Sourced pattern]`.
    All-off must still be *playable and fair* (§1) — juice adds feel, never
    carries fairness.
 3. **Frame-step capture:** record 60 fps (real Blazium renderer, internal;
@@ -508,7 +513,7 @@ Iso-specific failure modes and their fixes:
    touch latency, 30/60/120 fps feel, muted + bright-sunlight readability,
    thermal after 10 min of 6-enemy fights. Editor feel is not phone feel.
 6. **Blind A/B:** two builds differing in one tier value; tester picks
-   without knowing which. Feel arguments end with data or stay `[proposal]`.
+   without knowing which. Feel arguments end with data or stay `[Proposal]`.
 
 ## 15. Checklists
 
@@ -522,11 +527,11 @@ Iso-specific failure modes and their fixes:
 - [ ] Reads at gameplay zoom, diagonal facing, muted, desaturated
 
 ### Per enemy/boss attack
-- [ ] Telegraph ≥0.45 s from cue onset `[canon]`, scaled to punishment (§9)
+- [ ] Telegraph ≥0.45 s from cue onset `[Canon]`, scaled to punishment (§9)
 - [ ] ≥2 channels, never colour alone; silhouette pose is primary
 - [ ] Marker edge = damage edge (stood-on-it test); commit point visible
 - [ ] Audio cue distinct per category, starts at cue onset
-- [ ] Token-gated: cannot exceed ≤3 telegraphs / ≤6 alive `[canon]`
+- [ ] Token-gated: cannot exceed ≤3 telegraphs / ≤6 alive `[Canon]`
 - [ ] Safe pocket exists and is reachable by the intended verb (walk/dash)
 - [ ] Death attribution: tester can name attack + missed cue
 

@@ -1,7 +1,10 @@
 # Krita — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 ## Version / path / licence
-- **5.3.5** (git `1706bc8`), `~/workspace/tools/apps/Krita.AppImage` (364 MB, sha256 `05bfa8e1…fa8`), **GPL-3.0**. Source: download.kde.org/stable/krita/5.3.5 (chosen over 6.0.5 major). Local record: `~/workspace/tools/APPS.md`.
+- **5.3.5** (git `1706bc8`), `tools/apps/Krita.AppImage (machine-local, wiped)` (364 MB, sha256 `05bfa8e1…fa8`), **GPL-3.0**. Source: download.kde.org/stable/krita/5.3.5 (chosen over 6.0.5 major). Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - Context: Eclipsia = **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. Krita is a paint program, not a 3D or pixel-grid editor.
 
 ## Eclipsia use
@@ -12,7 +15,7 @@
 ## When NOT to use
 - Production pixel textures at final resolution: Krita touch-up/cluster surgery only per 54 (hard brush, palettize); route final pixel work to LibreSprite/Pixelorama (revived/installed 2026-12-28, tools/libresprite + 22).
 - UV unwrapping, baking, sculpting, retopo → Blender. Krita has no mesh/UV-island workflow for agents.
-- Normal-map generation → Laigter hero-exception only (revived 2026-12-28; spritefusion-normals DELETED, no default generator — 04 SL rules govern); do not hand-paint normals.
+~~- Normal-map generation → Laigter hero-exception only (revived 2026-12-28; spritefusion-normals DELETED, no default generator — 04 SL rules govern); do not hand-paint normals.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 - Anything requiring a live GUI session as proof: agents are headless; a `.kra` nobody exported proves nothing.
 
 ## Step workflow
@@ -26,7 +29,7 @@
 Krita AppImage ships **xcb only** (no offscreen Qt plugin) — `QT_QPA_PLATFORM=offscreen` fails. Use xvfb + workspace TMPDIR/HOME (`/tmp` is 512 MB and fills during extraction; extraction cache ~1.3 GB if left):
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 TMPDIR=$PWD/.tmp HOME=$PWD/.home \
 LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -61,9 +64,9 @@ rm -rf .tmp .home   # always clean extraction cache
 - [ ] NOT RUN (state explicitly): device look, FPS, touch — Krita proves none of these.
 
 ## Verdict
-**KEEP — concept/texture-paint only.** Demote any "final pixel asset from Krita" claim on sight; final pixel work is 54 craft + LibreSprite/Pixelorama + in-engine QC (revived/installed 2026-12-28).
+~~**KEEP — concept/texture-paint only.** Demote any "final pixel asset from Krita" claim on sight; final pixel work is 54 craft + LibreSprite/Pixelorama + in-engine QC (revived/installed 2026-12-28).~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version, path, xcb/xvfb gotcha, recipe).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version, path, xcb/xvfb gotcha, recipe).
 - https://docs.krita.org/en/reference_manual/linux_command_line.html
 - https://docs.krita.org/en/reference_manual.html

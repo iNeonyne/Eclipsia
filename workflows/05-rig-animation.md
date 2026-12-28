@@ -1,5 +1,12 @@
 # 05 — Rigging + Animation Craft (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Reference games / pipelines — take / adapt / reject; 2. Rig standards; 3. Skinning / weights craft; 4. Authoring workflow: Blender → GLB → Blazium; 5. Animation sets, counted per class; 6. AnimationTree design in Blazium; 7. Root motion vs code motion — decision; 8. Secondary motion: cloak / scarf / hair / halo; 8A. Jiggle physics (2026-12-27 research). Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Boundary header.** This file **owns** rig/animation craft: skeleton
 > standards, bone naming/budgets, skinning/weights, clip sets, AnimationTree
 > structure, root-vs-code motion, secondary motion, animation LOD/update
@@ -37,6 +44,13 @@
 > proven in Blazium 0.9.149 / on device before reliance. Certainty is
 > moderate at best until the §14 gates run: most engine evidence is upstream
 > Godot 4.x documentation, not Blazium-on-device measurement.
+
+> **SUPERSEDED banner (2026-12-28): §§0–16C 3D-Elyra rig/animation
+> content is superseded for the current HD-2D detailed 2D cast**
+> (Elyra/NPC 256×384 sprites, 8 guaranteed / 16 stretch). Current route:
+> **§16D 2D rig + §16E 2D animation** below (and 31/04 for design/craft).
+> §§0–16C remain historical/reference craft (e.g. any approved 3D town
+> props/creatures) — do not build a 3D Elyra from them.
 
 ## 0. Verdict in one page
 
@@ -1424,7 +1438,7 @@ inside §2.3 caps, props pivot-only unless exception recorded;
 **R17** runtime IK/modifier existence + cost in Blazium 0.9.149, clips
 read with modifiers off. All **NOT RUN**.
 
-## 16C. Playable character focus (2026-12-28 research)
+## 16C. Playable character focus (2026-12-28 research) — SUPERSEDED for 2D Elyra (see banner; §16D/§16E govern)
 
 Owner split: **05** playable rig/deformation/animation contract; 02 mesh/
 identity, 25 feel/timing numbers, 60 controller/collision, 70 shards,
@@ -1657,7 +1671,7 @@ with no shadow floats no matter how good the rig is.
 
 A 2D rig animates **within one facing**; it cannot truly rotate the
 drawing. Smooth facing = more authored/baked facings + transition tricks:
-- **8 directions:** NPC/enemy default. **16:** Elyra hero proposal —
+- **8 directions guaranteed:** Elyra/NPC default. **16 = stretch** (not guaranteed) —
   sector step 22.5°, turn pops mostly hidden by cloak/hair mass + lean.
   **32:** bake-only hero experiment; storage/authoring doubles again for
   small visible gain at iso gameplay size. 64/continuous = 3D model or
@@ -1679,9 +1693,9 @@ drawing. Smooth facing = more authored/baked facings + transition tricks:
 |---|---|
 | **Blazium/Godot native Skeleton2D** | **Default.** Free, no runtime licence/plugin, AnimationTree reuse `[S68]` |
 | Krita (already kept) | Layered part authoring + hidden caps; export layers to atlas |
-| COA Tools 2 (Blender addon, GPL-3.0) | **Installed 2026-12-28** (2.2.1, Blender 5.2.4 enable PASS) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
-| Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0, revived) | **Installed 2026-12-28**: bigger-sprite frame/tag/palette authoring + headless sheet export; Krita stays primary painting |
-| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **Installed 2026-12-28**, not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
+| COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28) (2.2.1, Blender 5.2.4 enable PASS) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
+| Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0) | **NOT INSTALLED locally** (historical/research mention): bigger-sprite frame/tag/palette authoring + headless sheet export; Krita likewise NOT INSTALLED locally (not primary painting locally) |
+| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
 | DragonBones / LoongBones | Legacy editor, runtimes open but Godot path unproven; successor is paid cloud — **not** the free pipeline `[S77]` |
 | Spine | Paid + runtime licence terms — reference craft only, rejected under free-only rule |
 | Rigby2D / OpenBone (new open-source claims) | Watch/spike only: beta, no Android arm64 build — gated on device proof before any production dependence `[S78]` |
@@ -1782,7 +1796,7 @@ Phase order: anticipation → smear → held contact → follow-through →
 recovery → overshoot/settle. Elyra: ≤1 anticipation pose, visible answer
 next rendered frame (25 §1); weight lives in contact hold + recovery.
 Enemies: anticipation is the telegraph — held readable silhouette
-(raised weapon, widened stance, coiled body) ≥0.45 s floor `[canon]`,
+(raised weapon, widened stance, coiled body) ≥0.45 s floor `[Canon]`,
 ground marker/audio only as redundant channels `[S90]`. A smear is a
 distorted **drawing** replacing in-betweens (elongated form, multiples,
 trail/blob), opaque in the object's own bright colours, ~30–60 ms,
@@ -1836,7 +1850,7 @@ area ~140× less (parts atlas vs frame cells) `[S97]`.
 Memory (trimmed ~50% after padding, mips ×4/3): baked lean Elyra
 ASTC 6×6 ≈15.6 MiB at 256-tall cells, 35 MiB at 384, 62 MiB at 512 —
 01 §11's "~4 MiB" does not survive bigger cells. At 04's proposed
-128×160 hero cell it falls to ~6 MiB, so **cell size (04) decides
+128×160 [superseded → 256×384] hero cell it falls to ~6 MiB, so **cell size (04) decides
 whether baked Elyra is resident-viable; authoring volume (1,120
 paintings) is the cost either way**. Rigged parts atlas ≤2 MiB even at
 512 lossless — hero can afford lossless/ASTC 4×4 palette-exact; ASTC

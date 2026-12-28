@@ -1,5 +1,12 @@
 # 58 — QC: Quality Control (Independent Inspection + Acceptance Gates)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 Researched 2026-12-27, three parallel tracks (QC theory/inspection science ·
 game-industry QC practice · automated + agent/AI + visual/asset QC),
 synthesised by one writer. Direction: Eclipsia is a **3D isometric,
@@ -888,14 +895,14 @@ calibrated on real Briarford batches.
   weakest form, so record who viewed it.
 - **Density:** consistency bands in practice ≈ within 15% uniform,
   15–30% moderate, >30% non-uniform `[Sourced]`; proposed Eclipsia rule
-  at the 64 px/m candidate: per-asset median within ±15% PASS, 15–30%
+  at the 64 px/m [superseded → 128 px/m town] candidate: per-asset median within ±15% PASS, 15–30%
   warning with screen-space justification, >30% FAIL — with per-face
   histogram, because a correct median can hide one stretched hero face.
   Density tools do not know screen-space contribution; background vs hero
   legitimately differ, by declared tier (30 §9.2), not by accident.
   Until density/pitch/renderer locks land (P0), density PASS is recorded
-  as "against candidate 64 px/m" and expires on lock change (§11A.1).
-  Record whether 64 px/m is world-space or screen-space; isometric
+  as "against candidate 64 px/m [superseded → 128 px/m town]" and expires on lock change (§11A.1).
+  Record whether 64 px/m [superseded → 128 px/m town] is world-space or screen-space; isometric
   foreshortening makes equal world density read unequal on roofs vs
   walls `[Proposal]`.
 - **Phone-size readability:** judge at phone frame + render scale, never

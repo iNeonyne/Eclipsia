@@ -1,5 +1,12 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 ## Purpose
 
 A repeatable workflow for making **pixel-style textures for 3D props/environment** in **Eclipsia** — 3D isometric dark-fantasy action RPG, Briarford village, Godot/Blazium GLB, mobile. It covers palette/ramps, texel density, procedural generation (Material Maker 1.8), hand-painting (Krita / Blender), licence-checked CC0 recolouring, and the sampling settings that keep texels crisp (**Closest** in Blender, **Nearest** in engine) without shimmering.
@@ -8,7 +15,7 @@ Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, b
 
 **Starting point already in hand:** existing Sculta/Blender well + stairs with procedural **256 px** pixel textures, Closest interpolation; Material Maker 1.8 + Krita available; free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
 
-> **Working locks (P0 Batch 1, 2026-12-27):** **64 px/m + Nearest-with-mipmaps**; lossless atlases/hero/character/UI/alpha, ASTC HQ only large tiling; camera ortho 12 m, pitch −35.264°/yaw 45°. Final lock still needs device proof — proposals below that say "test then lock" are read against these locks, not reopened per asset.
+> **Working locks (updated 2026-12-28):** **128 px/m town + Nearest-with-mipmaps** (64 px/m superseded); lossless atlases/hero/character/UI/alpha, ASTC HQ only large tiling; camera **ortho ~9 m** (ortho 12 m superseded), pitch −35.264°/yaw 45°. Elyra/NPC sprite **256×384** (128×160 superseded), 8 directions guaranteed / 16 stretch. Track B fake-pixel cleanup = **Unfaker only; Pixel Snapper banned — do not use.**
 >
 > Numbers are labelled **Sourced** (from guides/docs in *Sources*) or **Eclipsia starting proposal** (validate in-engine at gameplay zoom, on device, then lock).
 
@@ -53,7 +60,7 @@ Existing textures are 256 px. What they cover depends on density:
 | Locked density | 256 px texture covers | 128 px covers | Feel (to verify at gameplay zoom) |
 |---:|---:|---:|---|
 | 32 px/m | 8 m | 4 m | Very chunky retro; stone course ≈ few texels. |
-| **64 px/m (primary candidate)** | **4 m** | **2 m** | Chunky but detailed enough for stone/wood courses on a house wall / well. |
+| **64 px/m [superseded → 128 px/m town] (primary candidate)** | **4 m** | **2 m** | Chunky but detailed enough for stone/wood courses on a house wall / well. |
 | 128 px/m | 2 m | 1 m | Finer pixel detail; more texture memory, texels may vanish on phone at isometric zoom. |
 
 **Decision test (do once, record result):** apply the existing well/stairs textures at 32 / 64 / 128 px/m equivalents, screenshot in Blazium at gameplay camera on phone resolution, day + night. Pick the density where stone courses/planks read clearly, texels look deliberate (not noisy, not mushy), and Elyra/props/ground share texel size. Then lock it in both workflow files and the kit README. Hero props do **not** get higher density — they get stronger silhouette/value contrast.
@@ -65,7 +72,7 @@ Existing textures are 256 px. What they cover depends on density:
 | Unique hero prop (well, shrine, gate) | 256×256 | Or atlas cell of equivalent texel area. |
 | Standard prop / clutter | Atlas cell (64–128 px worth) | Shared 256×256 prop atlas. |
 | Modular kit trim sheet | 256×256 (or 256×128 strips) | Horizontal strips: stone, plaster, timber, roof edge, trim. |
-| Tiling wall/ground material | 256×256 tileable | Repeat by world size at locked density (e.g. 4 m tile at 64 px/m). |
+| Tiling wall/ground material | 256×256 tileable | Repeat by world size at locked density (e.g. 4 m tile at 64 px/m [superseded → 128 px/m town]). |
 | Palette texture (flat-colour props) | 16×16–64×64 swatches | Faces' UVs collapsed onto swatches; whole kit can share one. |
 | Emissive (window, lamp, crystal) | Same size as albedo cell | Separate small emissive atlas; keep accents rare/saturated. |
 
@@ -93,7 +100,7 @@ Memory is tiny at these sizes (256×256 RGBA8 = 256 KB, ~341 KB with mipmaps, be
 Best for: stone wall, plaster, roof shingles, wood planks, ground, path — surfaces that tile or fill trim strips.
 
 1. Start from a shipped example graph (bricks/wood/etc.) rather than blank; Material Maker graphs are resolution-independent node networks, with filter nodes including pixelize, make-tileable, colorize, blend, normal-map generation.
-2. Build the pattern at large scale logic (courses/planks/shingles sized in *world metres*: e.g. stone course height = texels ÷ density — at 64 px/m a 0.25 m course = 16 texels), then **pixelize/quantize down to final size** so texels are deliberate squares, not downscaled mush.
+2. Build the pattern at large scale logic (courses/planks/shingles sized in *world metres*: e.g. stone course height = texels ÷ density — at 64 px/m [superseded → 128 px/m town] a 0.25 m course = 16 texels), then **pixelize/quantize down to final size** so texels are deliberate squares, not downscaled mush.
 3. Colour only from palette ramps: map pattern value bands to ramp steps (colorize/gradient-map style), hue-shifted shadows/highlights. No continuous photographic gradients in final albedo.
 4. Add breakup sparingly: 1-texel cracks, edge chips, moss/dirt patches in crevices — clustered shapes, not per-texel random noise (noise shimmers under Nearest + camera movement).
 5. Make tileable; test 2×2 / 3×3 tiling for seams and obvious repetition. Vary with a second variant + vertex tint in-engine rather than one huge texture.
@@ -170,7 +177,7 @@ Related import decisions:
 
 ### Per-texture done checklist
 
-- [ ] Final size power-of-two; texel density = locked standard; world coverage recorded (e.g. 256 px = 4 m at 64 px/m)
+- [ ] Final size power-of-two; texel density = locked standard; world coverage recorded (e.g. 256 px = 4 m at 64 px/m [superseded → 128 px/m town])
 - [ ] Palette-locked (~32-colour Briarford palette, ramp steps only); colour count checked
 - [ ] Value read passes at 25% shrink and at gameplay zoom on phone resolution
 - [ ] Tiling tested 2×2/3×3 (if tileable); atlas margins ≥4 px + dilation (if atlas)
@@ -243,7 +250,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
 | HD-2D / Octopath [Sourced] | Miniature-diorama staging, focal lighting | Sprite-in-3D technique, heavy DOF/tilt-shift — blurs telegraphs/enemies, fill-rate cost on mobile |
 | Alabaster Dawn [Sourced] | Closest genre ref: pixel + subtle 3D perspective, silhouette + combat readability in dense effects | — (CrossCode is 2D: animation/telegraph ref only, not a 3D-texture ref) |
 | Prodeus / DUSK [Sourced] | Hard value contrast, emissive accents | Sprite billboards, FPS darkness — iso needs stable ground contact/direction read |
-| Pseudoregalia / Corn Kidz 64 | Proof chunky geometry charms | PS1/N64 smear, vertex wobble, posterised animation — fights crisp 64 px/m + fast combat |
+| Pseudoregalia / Corn Kidz 64 | Proof chunky geometry charms | PS1/N64 smear, vertex wobble, posterised animation — fights crisp 64 px/m [superseded → 128 px/m town] + fast combat |
 | A Short Hike [Sourced] | Flat cohesive shading, soft selective outlines, no AA | Full-screen low-res pixelation — Eclipsia pixelates via textures; a second pass double-pixelates and shimmers |
 
 ### Style pillars
@@ -252,7 +259,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
    edges, thick roofs/branches/shards, clear negative space. Texture features
    span **2–4 texels** [Proposal]; isolated 1-texel noise/thin lines/photographic
    detail = moiré at iso zoom. Detail invisible at phone size is cut (30 §8B).
-2. **One texel density everywhere** — characters, props, terrain (64 px/m
+2. **One texel density everywhere** — characters, props, terrain (64 px/m [superseded → 128 px/m town]
    working lock); exceptions documented, never per-agent taste. Hero assets get
    stronger silhouette/value, not denser texels.
 3. **Limited palette, strong values** (30 owns law): 3–5-step hue-shifted
@@ -277,7 +284,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
 
 ### Screen maths — texel vs render pixel [Sourced/derived]
 
-Ortho size 12 m ⇒ render px/m = viewport_height / 12. A 64 px/m texel is
+Ortho size 12 m [superseded → ortho ~9 m] ⇒ render px/m = viewport_height / 12. A 64 px/m [superseded → 128 px/m town] texel is
 exactly 1 render pixel only at **768 px render height**; at 1080p it is
 ≈1.41 px (crisp, not texel-perfect); at 540p ≈0.70 px (minification shimmer).
 Ground/wall/roof texels cannot all be 1:1 at once at −35.264°/45° — do not
@@ -337,7 +344,7 @@ chase perfect texel alignment per plane.
 
 ### Per-surface rules
 
-- **Characters:** same 64 px/m; face/eyes painted for iso read, not portrait
+- **Characters:** same 64 px/m [superseded → 128 px/m town]; face/eyes painted for iso read, not portrait
   detail; Elyra human body + skin hands undamaged, robotic internals revealed
   damaged — damage read by silhouette/value/emissive cracks, not texture noise.
   Shards separate layer, white crystal, chunky facets, never solid weapon.
@@ -393,7 +400,7 @@ in-engine A/B and Neonyne look verdict.
 ### What "bigger and better" means — two separate axes
 
 1. **Bigger on screen** is a camera/scale decision, not a canvas decision.
-   At ortho 12 m a 1.7 m Elyra is ~14% of screen height (Octopath-like
+   At ortho 12 m [superseded → ortho ~9 m] a 1.7 m Elyra is ~14% of screen height (Octopath-like
    ~15–20% [Sourced/prototype measure]); the 2D-rig prototype at ortho
    3.7 m (~50%) is a close-up, not gameplay. [Proposal] target Elyra
    **18–22% of screen height** via ortho **8.5–9.5 m** A/B, checking
@@ -410,14 +417,14 @@ in-engine A/B and Neonyne look verdict.
 ### Canvas and grid [Proposal, A/B then lock]
 
 One art-pixel grid for cast + environment: sprite texel ≈ environment
-texel (64 px/m working lock ⇒ 1.7 m ≈ 109 art px). Authoring far above
+texel (64 px/m [superseded → 128 px/m town] working lock ⇒ 1.7 m ≈ 109 art px). Authoring far above
 that (e.g. the 877×1446 concept-led 2D MC, ~6× oversampled) is a look
 target only; downscale-quantize-handfix to the locked grid, never ship
 the oversampled image as the sprite.
 
 | Tier | Cell (px) | Body height | Use |
 |---|---:|---:|---|
-| Elyra / named hero | 128×160 | 112–126 px | 8-dir, rig + frame accents |
+| Elyra / named hero | 128×160 [superseded → 256×384] | 112–126 px | 8-dir, rig + frame accents |
 | Named NPC / enemy | 96×128 | 96–112 px | 8-dir hero-adjacent, 4-dir townsfolk |
 | Background NPC | 64×96 | 72–88 px | 4-dir, baked atlas |
 | Child | 64×96 | 64–80 px | proper child proportions, never shrunk adult |
@@ -490,8 +497,7 @@ the oversampled image as the sprite.
   hair); frame accents for attacks/ultimates where poses must snap.
   Frame economy [Sourced ranges]: idle 4–6, walk 8, run 8, dash 4–6,
   attack 4–8 at 8–15 fps feel; fewer well-timed keys beat many weak
-  in-betweens. Onion-skin + tags in Pixelorama/LibreSprite (installed
-  2026-12-28), palette-indexed files, atlas via rectpack/Importality
+  in-betweens. Onion-skin + tags in Pixelorama/LibreSprite (NOT INSTALLED locally; historical 2026-12-28 claim), palette-indexed files, atlas via rectpack/Importality (also NOT INSTALLED locally)
   pipeline (22) — lossless, Nearest, alpha-scissor in engine.
 - Turn read: sector hysteresis + lean/cloak lag hide direction pops
   (05 §16D); held crossfades ghost — rejected.
@@ -519,7 +525,7 @@ detail/value/saturation hierarchy, edge language, A/B gates below).
 law/style lock, 54 paint craft, 06 town layout, 31 cast identity.
 Neonyne direction 2026-12-28: iso kept, detailed art liked, gameplay
 Elyra **256×384 cell**, detailed v3 for portrait, crystals 2D, and
-"she looks very flat" in Briarford. This supersedes the 128×160 hero
+"she looks very flat" in Briarford. This supersedes the 128×160 [superseded → 256×384] hero
 cell proposal above for Elyra gameplay (NPC tiers remain proposals);
 no style lock is claimed — every number is [Proposal] until the A/B
 gates pass in the real Blazium renderer + Neonyne look verdict.
@@ -574,7 +580,7 @@ that blurs/desaturates telegraphs, crystals or Elyra.
 
 Sprite density = visible body px ÷ world height H. Detailed cell
 256×384, visible body ≈300–368 px depending pose/halo/cloak. At
-H=1.7–1.8 m that is ≈167–216 px/m authored. Briarford's 64 px/m
+H=1.7–1.8 m that is ≈167–216 px/m authored. Briarford's 64 px/m [superseded → 128 px/m town]
 working lock is therefore **2.6–3.4× coarser** — town texels read as
 hard blocks beside her fine clusters, and one town edge (≈1.9 screen
 px at 1080p/ortho 9) already competes with her selout. Exact 1:1
@@ -586,7 +592,7 @@ equality is wrong (cast stays highest detail); the target band:
   ratio **1.25–1.75:1, hard cap 2:1**. No adjacent gameplay surfaces
   differ >1.5× without a focal reason. Changing ortho size does not
   fix the ratio — it magnifies/hides both sides together.
-- If 64 px/m must stay, compensate honestly: H≥2.34 m with doors/
+- If 64 px/m [superseded → 128 px/m town] must stay, compensate honestly: H≥2.34 m with doors/
   props rescaled (dollhouse risk), or simplify Elyra's effective
   clusters to ≈90–128 px/m equivalent, or accept diorama mismatch
   proven by A/B. Weakest option for a detailed (non-chibi) cast.
@@ -614,7 +620,7 @@ coherent routes, never mixed by accident:
   craft in 54; density numbers here.
 - **B. Literal pixel town:** only if Elyra's clusters/alpha/selout
   are visibly pixel-grid based, shared 3–5-step ramps cast+town,
-  town raised to 96–128 px/m. Soft detailed heroine + hard 64 px/m
+  town raised to 96–128 px/m. Soft detailed heroine + hard 64 px/m [superseded → 128 px/m town]
   pixel town will not unify by palette alone.
 - DQIII counter-example proves a non-pixel 3D background can fit —
   but only when palette/saturation/effects are re-stylised to the

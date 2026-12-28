@@ -1,8 +1,10 @@
 # Eclipsia Studio — Org and Leads
 
-> Companion to `00-CHARTER.md`. Role playbooks: `~/workspace/workflows/roles/`
-> (18 roles, 01–18). Topic playbooks: `~/workspace/workflows/` (120 topics,
-> 01–120) + `tools/` (31 tool files). Finder: `find_playbook.py` (120 routes)
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
+
+> Companion to `00-CHARTER.md`. Role playbooks: `workflows/roles/`
+> (18 roles, 01–18). Topic playbooks: `workflows/` (120 topics,
+> 01–120) + `tools/` (32 tool files). Finder: `find_playbook.py` (120 routes)
 > / `ROUTER.md`; overlaps: `BOUNDARIES.md` (one owner per subject).
 > Neonyne is director and does not control agents: the coordinator decides
 > count, roles, tickets, and parallelism, and reports one digest.

@@ -2,10 +2,9 @@
 
 > **Status: PREP / PROPOSAL ONLY (2026-12-27).** No integration, no mass
 > production, no publish/spend. Nothing here is final or in-game until its
-> ticket passes independent QC (maker ≠ QC). Canon/master directive win on
-> conflict; 3D-iso + mobile-only-Android direction (Neonyne, 2026-12-27)
+> code passes independent QC (maker ≠ QC); art has no art-QC gate (maker checks + Neonyne look verdict). **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`.
 > still needs canon/master reconciliation before mass production.
-> Playbooks: `~/workspace/workflows/` 01,02,03,04,05,06,07,24,25,29 plus
+> Playbooks: `workflows/` 01,02,03,04,05,06,07,24,25,29 plus
 > 41 (asset pipeline), 42 (interaction), 43 (interiors/occlusion),
 > 45 (vegetation), 50 (iso design), 52 (rendering), 53 (terrain/ground),
 > 54 (texture craft), 55 (staging), 57 (CI), 58 (QC),
@@ -86,8 +85,8 @@ Nearest vs Nearest-with-mipmaps, lossless vs VRAM compression, palette
 mostly flat; engine lighting does day/night — no baked sunset/shadow.
 
 ### 4.2 Renderer
-**Current project state (verified 2026-12-27):** `~/workspace/Eclipsia-Godot`
-exists, `project.godot` = `gl_compatibility` for desktop **and** mobile,
+**Current project state (verified 2026-12-27):** `game/ (historical name Eclipsia-Godot)`
+exists, `project.godot` = `gl_compatibility` (historical renderer note; target is mobile-only Android, no desktop),
 1280×720, `canvas_items`/`expand`. Workflow 24 is written for the **Mobile**
 renderer and warns: GPUParticles3D silently absent on Compatibility, glow/
 colour precision differ, LightmapGI baking needs RenderingDevice.
@@ -116,7 +115,7 @@ Identity locked (canon): C Battlefield Wanderer, hood off/down — short
 white bob, red eyes/gems, thin gold halo + gold ear units, tattered black
 cloak, purple scarf/lining only, black armour dress, mechanical
 gloves/boots, white shards as **separate layer**, no blue outfit.
-Existing `~/workspace/your_files/elyra-blender/` is a **candidate
+Existing `art/ (historical your_files/elyra-blender/` is a **candidate
 prototype**: procedural, not 1:1, no rig/animation, no hand-painted UV
 texture (its own README). It is a measuring reference, not the slice model.
 
@@ -162,7 +161,7 @@ second; safe pocket + exit lanes obstacle-free; no pillar in door lane.
 
 Candidate prototypes on disk (not final, not integrated): well v3
 (237 meshes, 30,916 tris, 1.5 MB GLB) + stairs v3 (164 meshes, 17,296
-tris) in `~/workspace/your_files/blender-practice-v3/` — bevel-heavy,
+tris) in `art/ (historical your_files/blender-practice-v3/` — bevel-heavy,
 many separate meshes; need join/atlas/LOD/collision + in-engine import
 test before game use. Elyra prototype above. Everything else: to make.
 
@@ -187,7 +186,7 @@ rework/QC for 1 building module, 1 prop, 1 NPC, 1 enemy, 1 street segment,
 |---|---|---|
 | Camera pitch undecided → all scale/read verdicts invalid | Rework of kit, telegraphs, occlusion | P0-CAM-01 bake-off before art production |
 | Renderer Compatibility vs Mobile undecided (G0) | Look tuned on wrong renderer; particles/glow silently differ | P0-REN-01 before look work |
-| Elyra prototype not 1:1, no rig; cloak/shard motion unproven | Slice hero fails identity/readability | Rig prototype ticket first; identity verdict = Neonyne, final = independent QC |
+| Elyra prototype not 1:1, no rig; cloak/shard motion unproven | Slice hero fails identity/readability | Rig prototype ticket first; identity/look verdict = Neonyne; no art-QC gate |
 | Well/stairs tri/mesh counts bevel-heavy (31k/17k, 237/164 meshes) | Draw-call/tris budget blown if kit copies pattern | Join/atlas/LOD/collision ticket; per-prop budget in 03 |
 | Texel density unproven at phone zoom | Shimmer or mush; repaint of everything | P0-TEX-01 three-density capture test |
 | 2D-era code reuse assumed (dialogue/UI/audio/combat) | Hidden rewrite cost mid-slice | P0 audit Keep/Adapt/Rewrite/Drop with run evidence |

@@ -1,4 +1,11 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
+
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Verdict in one page; 1. Decision question and research method; 2. Reference games — take / adapt / reject; 3. Before painting: inputs, form check, texture plan; 4. UV layout for painting; 5. The making workflow, end to end; 6. Palette discipline while painting; 7. Pixel-cluster craft at candidate density; 8. Bakes: AO and curvature as painting masks (PAWS Bakery); 9. Painting the stack: wear, grime, story. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
 > **Boundary header — read first.**
 > **Owns:** the practical *making* workflow for hand-painted pixel-style
 > textures on 3D models: UV layout *for painting*, seam/texel-consistency
@@ -37,7 +44,7 @@
 > starting rule, unproven until a real Blazium capture at gameplay zoom on a
 > phone-sized frame (and device proof where stated). `[Verify]` = open
 > check, status `NOT RUN` until run. A number with no label is a defect.
-> Local tool facts from the brief (installed versions, PASS/NOT RUN states)
+> Local tool facts from the brief (historical installed-version claims — NOT INSTALLED locally except Blazium/Blender/Git LFS; PASS/NOT RUN states)
 > are marked `[Canon]`-adjacent as **[local]** in prose where needed; they
 > are brief-given, not re-measured by this file.
 
@@ -63,7 +70,7 @@ textures with per-agent palettes produce by default.
 story marks → emissive) is the source of truth inside the `.blend`; the shipped PNG is a baked flatten. Never paint
 the shipped PNG directly and call it source `[Proposal]`. Krita is touch-up/cluster surgery on exported cells, with
 the `.kra` kept, then re-imported — not a parallel source of truth.
-4. **Clusters, not confetti.** At the candidate density (04: **64 px/m** candidate, 32/128 in test `[Proposal via
+4. **Clusters, not confetti.** At the candidate density (04: **64 px/m [superseded → 128 px/m town]** candidate, 32/128 in test `[Proposal via
 04/BOUNDARIES]`), one texel is ~1.6 cm of world. Detail smaller than a 2–3 texel cluster does not read on a phone; it
 reads as dirt and shimmers. Every mark is designed as a cluster with a shape, or deleted `[Sourced §20.6]`.
 5. **Bakes are masks, not finishes.** PAWS AO/curvature outputs drive *where* grime and edge wear go; a human/agent
@@ -77,7 +84,7 @@ close-ups are work-in-progress evidence only.
 **Decision question (per 44):** *Given a texture-less quality-first house model and a town kit to follow, what
 repeatable hand-painting workflow — UVs, layers, bakes, palette discipline, sharing, proof — produces pixel-style
 textures that (a) read at phone isometric zoom, (b) stay consistent across dozens of assets made by parallel agents,
-(c) survive day/night runtime lighting, and (d) respect canon colour law — using only the installed free tools?*
+(c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (Blazium + Blender + Git LFS)?*
 
 Method `[Sourced method: 44]`: primary tool documentation first (Ucupaint wiki, PAWS Bakery extension page/repo,
 TexTools/Mio3 UV docs, Krita manual, Godot material docs), then ≥3 reference games with explicit take/adapt/reject
@@ -169,7 +176,7 @@ Blender) with silhouette readable untextured at gameplay zoom.
 yes/no (§11).
 - [ ] Palette file version named (04/30 own the palette; §6 is how to
 *use* it without drift).
-- [ ] Density class confirmed from 04 (candidate 64 px/m; hero atlas
+- [ ] Density class confirmed from 04 (candidate 64 px/m [superseded → 128 px/m town]; hero atlas
 256², 512 only on proof `[Proposal via BOUNDARIES]`). This file does not re-decide density; it paints correctly at
 whatever 04 locks.
 - [ ] Proof-sheet reference set open (§13.2): well/stairs/house corner/
@@ -331,7 +338,7 @@ fallback route, not a failure.
   brighten and night can darken without clipping `[Sourced §20.10]`.
 
 ## 7. Pixel-cluster craft at candidate density
-Density numbers: 04. At the 64 px/m candidate `[Proposal via 04]`, a 1 m wall is 64 texels; a door (~1.2 m clear, 41)
+Density numbers: 04. At the 64 px/m [superseded → 128 px/m town] candidate `[Proposal via 04]`, a 1 m wall is 64 texels; a door (~1.2 m clear, 41)
 is ~77 texels wide; a stone course of 0.25 m is 16 texels. If 04 locks 32 or 128 instead, every cluster size below
 scales ×0.5 / ×2 — the *rules* do not change.
 
@@ -339,7 +346,7 @@ scales ×0.5 / ×2 — the *rules* do not change.
 A cluster is touching texels of one colour; design few, large, clean clusters; orphan single texels read as dirt/noise
 and are deleted, merged, or grown into a 2–3 texel shape; allowed orphans (specular glint, eye, spark) are budgeted,
 roughly ≤1 per small object `[Sourced §20.6]`.
-- Minimum readable mark `[Proposal]`: 2×2 or 3-texel L/bar at 64 px/m. Nails, rivets, keyholes below that size are
+- Minimum readable mark `[Proposal]`: 2×2 or 3-texel L/bar at 64 px/m [superseded → 128 px/m town]. Nails, rivets, keyholes below that size are
   omitted or enlarged into deliberate punctuation — never sprinkled.
 - Diagonal-only contact is weak: clusters joined only at corners break up under minification. Overlap by one texel
   `[Sourced §20.6]`.

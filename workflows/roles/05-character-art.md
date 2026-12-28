@@ -1,14 +1,40 @@
-# Role 05 — Character Art (Eclipsia, 3D Isometric / Blender / Pixel Textures)
+# Role 05 — Character Art (Eclipsia, HD-2D Detailed 2D Cast / Isometric 3D Town)
+
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 61, 63, 67, 70, 73, 86, 110, 120 (HD-2D cast, portraits, sprite cleanup).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
 
 > **Status / authority warning.** This role brief is written for the
 > **3D-isometric, Blender-modelled, pixel-textured** direction recorded in
-> `~/workspace/workflows/README.md` (2026-12-27). It does **not** override
+> `../README.md` (2026-12-27). It does **not** override
 > canon or process authority: `gdd-canon.md` governs story/design facts and
-> `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` governs
+> `../../studio/OPERATING-CONTRACT.md` governs
 > process — and that master directive still says *pure 2D, do not convert to
-> 3D*. Until Neonyne explicitly reconciles that conflict (a canon/identity
-> gate), treat everything here as a **proposed pipeline / role definition**,
-> not permission to silently replace the canonical art direction.
+> 3D*. That conflict is resolved by the 2026-12-28 HD-2D lock in the header
+> above; body text below that assumes a fully 3D-modelled cast is
+> superseded/historical for Elyra/NPCs (detailed 2D sprites, 256×384).
 > Companion workflows: `../02-blender-character.md` (modelling detail),
 > `../04-pixel-textures-3d.md` (palette/texel density),
 > `../05-rig-animation.md` (rig/animation), `../01-godot-3d-isometric.md`
@@ -99,7 +125,7 @@ improvisation presented as canon.
 | Character brief | Planner / writers / art direction | Name, role (hero/named/NPC/enemy/boss), faction, story beat, chapter, on-screen count, gameplay function (talks? fights? telegraphs?) |
 | Identity reference | Neonyne-approved concept / canon | Front/side/back or approved description; locked features vs free details explicitly separated |
 | Scale & camera lock | Workflow 01 | Metres (1 unit = 1 m), character height, iso azimuth/pitch, gameplay zoom, phone resolution target |
-| Texel density & palette lock | Workflow 04 | px/m decision (64 px/m primary candidate), palette/ramps, Closest/Nearest chain, texture size standard |
+| Texel density & palette lock | Workflow 04 | px/m decision (64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] primary candidate), palette/ramps, Closest/Nearest chain, texture size standard |
 | Budgets | Workflow 08 / performance | Triangle, texture, material, bone-influence, LOD expectations for the asset class |
 | Rig/animation needs | Rig-animation role | Bind pose (A/T), joint list, facial deformation yes/no, cloak/hair secondary motion plan, shard attachment points |
 | Environment context | Prop/environment role | Ground palette/value range the character must separate from; doorway/stair metrics |
@@ -268,7 +294,7 @@ the style decision [S3][S4].
 
 | Class | Tris LOD0 (proposal) | Texture (proposal) | Materials | Notes |
 |---|---:|---|---:|---|
-| Elyra (hero) | 8,000–12,000 excl. shards | 256² atlas (512² only if face/detail test at gameplay zoom proves 256 insufficient) | 1 body + 1 shard/emissive | Seen constantly; silhouette/hair/cloak get the tris. Reconciles `../02` (8–12k) with pixel route: at 64 px/m a 1.65 m figure is ~106 texels tall, so a 2048 painted atlas would break texel-size consistency — do not carry the painted-atlas number into the pixel pipeline without a recorded density exception. |
+| Elyra (hero) | 8,000–12,000 excl. shards | 256² atlas (512² only if face/detail test at gameplay zoom proves 256 insufficient) | 1 body + 1 shard/emissive | Seen constantly; silhouette/hair/cloak get the tris. Reconciles `../02` (8–12k) with pixel route: at 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] a 1.65 m figure is ~106 texels tall, so a 2048 painted atlas would break texel-size consistency — do not carry the painted-atlas number into the pixel pipeline without a recorded density exception. |
 | Named cast (Maren, Nia, Selene…) | 5,000–8,000 | 256² atlas, shared palette | 1 (+emissive if tell) | Recognisable in dialogue-distance and gameplay; family resemblance, distinct silhouettes. |
 | Standard enemy | 2,500–5,000 | 128–256², shared family atlas | 1 | ≤6 on screen (canon); threat read > detail. Variants via palette/parts. |
 | Boss / corrupted god | 8,000–15,000 | 256–512² | 1–2 | Hero treatment; telegraph tells and weak points get contrast budget. |
@@ -276,7 +302,7 @@ the style decision [S3][S4].
 | Crowd / background figure | 800–2,000 | Shared atlas cell | 1 shared | Silhouette + 2–3 value blocks only. |
 
 - **Texel density:** one locked value for characters *and* environment
-  (64 px/m primary candidate, tested vs 32/128 — workflow 04). Face may get a
+  (64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] primary candidate, tested vs 32/128 — workflow 04). Face may get a
   documented density exception only if eyes/expression are unreadable
   otherwise; undocumented exceptions = inconsistency bug.
 - **Bone influences:** ≤4 per vertex (engine/glTF skinning convention [S7][S8]).

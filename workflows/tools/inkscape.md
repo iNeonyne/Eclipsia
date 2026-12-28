@@ -1,7 +1,10 @@
 # Inkscape — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 ## Version / path / licence
-- **1.4.3**, `~/workspace/tools/apps/Inkscape.AppImage` (115 MB), **GPL-3.0** (verify in-app licence file if redistributing; game use of exported PNG/SVG is unrestricted). Local record: `~/workspace/tools/APPS.md`.
+- **1.4.3**, `tools/apps/Inkscape.AppImage (machine-local, wiped)` (115 MB), **GPL-3.0** (verify in-app licence file if redistributing; game use of exported PNG/SVG is unrestricted). Local record: `tools/APPS.md (machine-local record, wiped/not in repo)`.
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**. Inkscape serves UI/icon/vector-decal work, not world pixel textures.
 
 ## Eclipsia use
@@ -31,7 +34,7 @@
 AppImage recipe (workspace TMPDIR/HOME; `/tmp` 512 MB):
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 run_ink() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
   LD_LIBRARY_PATH=$PWD/libs/usr/lib/x86_64-linux-gnu \
@@ -73,10 +76,10 @@ rm -rf .tmp .home
 - [ ] NOT RUN (state it): DPITexture route, on-device density rendering until proven.
 
 ## Verdict
-**KEEP — icons/vector masters.** Ship PNG (or fixed-scale SVG for simple glyphs); never assume runtime vector.
+~~**KEEP — icons/vector masters.** Ship PNG (or fixed-scale SVG for simple glyphs); never assume runtime vector.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version/path, SVG rasterise verdict).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path, SVG rasterise verdict).
 - https://docs.godotengine.org/cs/4.x/_sources/tutorials/assets_pipeline/importing_images.rst.txt
 - https://perfectvector.com/blog/inkscape-cli-export
 - https://perfectvector.com/blog/godot-svg-import

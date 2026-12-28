@@ -1,5 +1,8 @@
 # P0-CAM-01 — Camera pitch bake-off: −30° vs −35.264° (yaw 45°, ortho)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Lead: Level/Town (role `workflows/roles/03-level-town-design.md`; brief's
 `03-level-town.md` path does not exist). Playbooks: 01 §2, 50 §2/§5/§7/§10,
 29 §2–3, 43 §5/§8. Ticket: `studio/tickets/P0-P1-TICKETS.md` P0-CAM-01,
@@ -44,7 +47,7 @@ isolated greybox in `project/` beside this report. No publish/spend.
   per-run logs with engine `unproject_position` measurements, and
   `captures/measurements.json` (pixel segmentation of the captures).
 - Reproduce one:
-  `xvfb-run -a -s "-screen 0 2560x1440x24" ~/workspace/tools/blazium/blazium --path project --resolution 1920x1080 --rendering-driver opengl3 --audio-driver Dummy -- --pitch=35.264 --variant=street --out=$PWD/captures/pitch35264_street_16x9.png`
+  `xvfb-run -a -s "-screen 0 2560x1440x24" (historical, outside repo) tools/blazium (machine-local)/blazium --path project --resolution 1920x1080 --rendering-driver opengl3 --audio-driver Dummy -- --pitch=35.264 --variant=street --out=$PWD/captures/pitch35264_street_16x9.png`
 
 Benchmarks (Playbook 50 §4 teardown, ≥3): Hades (arena legibility, reserved
 colour — adopt), Diablo lineage (iso overview + town reset — adopt, reject
@@ -152,7 +155,7 @@ input: camera-relative (screen-up = away from camera on ground plane)
 - Chapter 1 ready / Gate 1A: unchanged, **not ready / 0/2**. This ticket
   only removes the camera-angle unknown blocking P0-ELY-01 / P0-LVL-01.
 
-## Files (all under `~/workspace/studio/p0/P0-CAM-01/`)
+## Files (all under `studio/p0/P0-CAM-01/`)
 
 - `report.md` — this report
 - `project/` — isolated greybox (`project.godot`, `main.tscn`, `main.gd`)

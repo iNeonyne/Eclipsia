@@ -1,5 +1,8 @@
 # COMBAT-01 — telegraph/form slice proof (maker, not QC)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Chapter 1 NOT READY; device/feel/listening/playtest **NOT RUN**.
 Playbooks 07/25/70/76 via finder; studio CURRENT + 07 touch map read.
 

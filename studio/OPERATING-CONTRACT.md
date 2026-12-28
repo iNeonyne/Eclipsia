@@ -43,7 +43,7 @@ Use parallel specialists for genuinely independent scopes. Assign one owner per 
 
 Every substantive ticket includes: unique ID; owner and independent reviewer; status/priority; player-visible outcome; why it matters; scope and exclusions; dependencies and affected paths; canon/creative constraints; risks; playbooks/roles/skills; observable acceptance criteria; test-first plan; exact verification commands; engine/device/audio/visual checks where relevant; evidence; rollback/checkpoint plan; independent review verdict; final PASS/FAIL/NOT RUN/BLOCKED and reason.
 
-A ticket is not Done until integrated, criteria verified, evidence attached, required independent review completed and documentation/status synchronized. Scaffold with `python3 tools/studio/new_ticket.py`.
+A ticket is not Done until integrated, criteria verified, evidence attached, required independent review completed and documentation/status synchronized. Scaffold proposals with `python3 tools/studio/new_ticket.py` (25 mandatory fields); the single authoritative ticket file is `studio/tickets/P0-P1-TICKETS.md` per `studio/05-TICKET-SYSTEM.md` binding decision.
 
 ## 5. Playbooks, roles and skills
 

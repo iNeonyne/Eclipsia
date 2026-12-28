@@ -1,5 +1,32 @@
 # 67 — Dialogue Portraits & Expression Art (DECISION-BLOCKED)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** animation craft/feel → 05/25 + roles/08 (HD-2D direction sets: 8 guaranteed / 16 stretch).
+> **Summary card:** Dialogue portraits & expression art — DECISION-BLOCKED: prices options, recommends a Ch1 path, adopts nothing.
+> **NOT RUN owner:** roles/05 + roles/09. **Unblock:** Neonyne portrait decision; until then no mass production.
+
 > **Status: DECISION-BLOCKED — research only, nothing here is adopted.** Neonyne has **not**
 > adopted or rejected dialogue portraits for Eclipsia. This file prices the options,
 > recommends a Chapter 1 path, and names the exact verdict needed. No portrait set,
@@ -16,8 +43,8 @@
 > (`16`); icons/glyphs, speaker motif chips as icons (`51`); modelling craft (`02`/`12`),
 > rig/animation (`05`), asset import validation generally (`41`), QC verdict system (`58`).
 > On conflict: Neonyne's latest direction > canon > master directive > `BOUNDARIES.md` >
-> owner Playbook > this file. Coordinator/Scout to sync BOUNDARIES/ROUTER/index/studio if
-> this file is kept — **not done here, by instruction.**
+> owner Playbook > this file. BOUNDARIES ownership row present; ROUTER/index/studio count sync is
+> integrator-owned — verify there. Decision-blocked status unchanged.
 >
 > **Scope [Canon]:** Eclipsia — dark-fantasy story action RPG, 3D isometric, **mobile-only
 > Android landscape**, Blazium/GDScript, pixel-texture style, phone dialogue readability is
@@ -412,7 +439,7 @@ portrait is approved alone.
 
 ## 7. Production pipeline per option
 
-Tools are the existing free stack [Canon direction]: Krita (painting), Inkscape (vector
+Tools named are proposals, NOT INSTALLED locally (local: Blazium + Blender + Git LFS only): Krita (painting), Inkscape (vector
 masters for frames/chips, per `51`), Blender (models/renders). No paid assets/APIs. Deleted
 tools stay deleted (`BOUNDARIES` rule 7) — no route below needs one.
 
@@ -753,6 +780,5 @@ on conflict.
 *End of Playbook 67 — DECISION-BLOCKED. Next action is the §11
 proof + §14 verdict ask, or a recorded decision to stay A+E. Nothing in this file authorises
 portrait production.*
-
 
 > **Crosslink 2026-12-28 Scout5:** Elyra damage-state stages/read owned by 31 §6A; portrait damage = one overlay layer above expression layer (never baked), expression ≠ stage. Gates G31-14…18 NOT RUN.

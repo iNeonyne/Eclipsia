@@ -1,8 +1,22 @@
 # 02 — Blender Character Modelling: Stylized, Game-Ready (Elyra / Eclipsia)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — Purpose; Tools (free only); Hard numbers (budgets); Step-by-step workflow; Checklists; Pitfalls; Elyra-specific notes; Human models deep dive (2026-12-28); Sources. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
+> **SUPERSEDED-for-Elyra banner (2026-12-28):** Elyra/NPC cast is now
+> detailed 2D sprites (256×384, 8 guaranteed / 16 stretch; owners 31/04,
+> rig 05 §16D). This file's 3D-Elyra modelling route, Elyra tri budgets
+> (8–12k etc.) and ortho-12 m reads are **superseded for the 2D cast** and
+> kept as historical craft reference. **Blender remains current for the
+> isometric 3D town/props** (03/12/69) and any approved 3D set dressing.
+
 ## Purpose
 
-Produce one hero character — Elyra — as a clean, deformable, textured mesh that
+[Historical 3D-Elyra route — superseded, see banner] Produce one hero character — Elyra — as a clean, deformable, textured mesh that
 survives rigging, animation, and GLB export to Godot/Blazium, and that reads
 clearly from a fixed isometric gameplay camera (not just in a Blender close-up).
 
@@ -35,9 +49,9 @@ cause of redoing work.
   Quadriflow Remesh, UV editor, Cycles baking, glTF exporter (built in).
 - **Rigify** (bundled, must be enabled in Preferences > Add-ons): used in file 05,
   but its proportions (1 unit = 1 m) constrain modelling now.
-- **TexTools** (installed, free): UV layout, texel-density get/apply, padding,
+- **TexTools** (NOT INSTALLED locally; historical/research mention): UV layout, texel-density get/apply, padding,
   rectify/straighten, baking helpers [S9].
-- **Krita or GIMP** (free): texture painting touch-ups outside Blender, if needed.
+- **Krita or GIMP** (NOT INSTALLED locally; historical/research mention): texture painting touch-ups outside Blender, if needed.
 - **Godot/Blazium editor**: the real test — import the GLB and judge Elyra at
   gameplay camera distance/angle, in scene lighting.
 - Not allowed by the free-tools rule: RetopoFlow, Quad Remesher, Substance,
@@ -52,7 +66,7 @@ device, then adjust the decision, not the sources.
 
 | Item | Sourced range | Eclipsia decision for Elyra |
 |---|---|---|
-| Hero triangles, mobile | 5,000–15,000 [S1][S5]; another guide says 3,000–10,000 with ≤1024² textures [S4]; stylized mobile can be 1,000–5,000 [S6] | **LOD0 target 8,000–12,000 tris total** (body + outfit + hair + cloak, excluding shards). Isometric camera + many on-screen enemies argues for the low half; hero close-ups argue against going below ~8k. |
+| Hero triangles, mobile [superseded for 2D Elyra cast — no Elyra tris in current direction] | 5,000–15,000 [S1][S5]; another guide says 3,000–10,000 with ≤1024² textures [S4]; stylized mobile can be 1,000–5,000 [S6] | **LOD0 target 8,000–12,000 tris total** (body + outfit + hair + cloak, excluding shards). Isometric camera + many on-screen enemies argues for the low half; hero close-ups argue against going below ~8k. |
 | LODs | LOD1 ≈ 50%, LOD2 ≈ 25% of LOD0 [S5] | LOD1 4,000–6,000; LOD2 2,000–3,000 (only build LODs after LOD0 is final; a decimated LOD must keep silhouette, joints can be cruder). |
 | Texture size | Mobile character 1024², prop 512²; PC/console 2048²–4096² [S5] | Start **one 2048² atlas** for body+outfit+hair+cloak (hero, seen constantly) and test a 1024² downscale at gameplay distance; keep whichever is indistinguishable in scene. Shards share a small 512² (or plain material). |
 | Texel density | Background 256–512 px/m, standard prop ~1024 px/m on 2K, hero 2048+ px/m on 4K [S10]; keep density spread ≤ ~1.3× within an asset [S1] | Pick one density for all characters (start ~1024 px/m at 2048²) and enforce with TexTools Get/Apply Density [S9]; face/hands may deliberately get more — document the exception. |
@@ -405,7 +419,7 @@ Gates HM1–HM6 at end, all NOT RUN.
 ### Proportions & iso readability
 - [S] Realistic adult ≈7.5 heads, heroic ≈8, stylized ≈5–6; fewer heads reads
   younger/cuter regardless of face detail [S17][S18].
-- [P] At ortho 12 m / pitch −35.264°, a 1.70 m human is ~11–12% of screen
+- [P] At ortho 12 m [superseded → ortho ~9 m] / pitch −35.264°, a 1.70 m human is ~11–12% of screen
   height; head ≈17 px at 7.5 heads, ≈21 px at 6 heads (1080p). Face anatomy
   cannot carry identity in gameplay — silhouette, hair mass, palette and
   signature gear do.
@@ -495,7 +509,7 @@ Gates HM1–HM6 at end, all NOT RUN.
   every rib/muscle — tracing skin is the main "painted-on" tell [S47].
 - [S] Thickness: fabric shell ~2–4 mm, leather/armour ~5–10 mm; model
   visible hems/cuffs/collars/open edges, avoid doubling invisible inner
-  shell everywhere [S47][S48]. [P] Iso exaggeration: at ortho 12 m real
+  shell everywhere [S47][S48]. [P] Iso exaggeration: at ortho 12 m [superseded → ortho ~9 m] real
   3 mm is sub-pixel, so visible rims/hems/collar edges get 6–12 mm visual
   thickness, bevelled 1–2 segments to catch a highlight; inner lining
   (Elyra purple) is a real offset surface at hem/front opening, not a
@@ -545,7 +559,7 @@ Gates HM1–HM6 at end, all NOT RUN.
 ### LOD & damage state
 - [S] Godot auto-LOD can round faces/thin parts and glitch skinned meshes;
   manual LODs via Visibility Ranges are the alternative [S27].
-- [P] Ortho 12 m ≈ constant screen size: LOD value is crowd count, not
+- [P] Ortho 12 m [superseded → ortho ~9 m] ≈ constant screen size: LOD value is crowd count, not
   distance. LOD0 hero/named; LOD1 ~50% (fingers→mitten, hair merged,
   face texture-only) background NPCs. Never auto-decimate Elyra.
 - [P] Damage: same topology, shader mask blends skin→robotic (colour/
@@ -634,7 +648,7 @@ weapon, exact hair+dress combination) are never reused — only general craft:
   (white bob, halo, white shards) spaced around the silhouette. Lift blacks
   toward blue/violet; pure black kills fold detail on phone screens.
 - [P] Proportions: console heroines ~7.5 heads with long legs read elegant
-  at close camera; at ortho 12 m that head is ~17 px and legs thin out.
+  at close camera; at ortho 12 m [superseded → ortho ~9 m] that head is ~17 px and legs thin out.
   Keep Elyra ~6.5 heads, but borrow the *ratios*: longer leg share, narrow
   waist placement, sloping shoulders, small ribcage — elegance from ratios,
   readability from head/hair/hand/foot exaggeration. A/B a 6.8-head variant
@@ -787,7 +801,7 @@ away [S53][S54][S26].
 
 #### Lock counts & budgets [Proposal, validate on device]
 Longer hair = more layers, never thinner locks; lock width stays ≥~4 cm
-so it survives a ~35 px head at ortho 12 m. Primary clumps excl. cap:
+so it survives a ~35 px head at ortho 12 m [superseded → ortho ~9 m]. Primary clumps excl. cap:
 buzz/crop 5–9 · short spiky 12–18 · **bob 16–20 (fringe 4, sides 2/side,
 back 6–8)** · shoulder 16–23 · long 20–28 in 2 layers · ponytail/bun/
 braid 12–20 · curly/volume 18–28 bumps · child 9–12 rounder/bigger ·

@@ -1,5 +1,7 @@
 # Tool Playbook — Blender 5.2.4 LTS (tool-operation reference)
 
+> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
+
 > **Scope:** how agents *operate* Blender headlessly on this VM —
 > background Python (`bpy`), procedural modelling, cleanup, UV/bake
 > automation, GLB export to Blazium, and its traps.
@@ -185,12 +187,12 @@ on "it was enabled in my GUI session".
 ```bash
 # from empty scene, args after --
 $BLENDER -b --factory-startup --python-exit-code 1 \
-  -P ~/workspace/tools/scripts/build_cottage.py -- \
-  --out ~/workspace/assets_src/cottage.blend
+  -P tools/scripts/ (machine-local, wiped) build_cottage.py -- \
+  --out assets_src/ (machine-local, wiped) cottage.blend
 
 # operate on an existing file (file BEFORE -P: argument order matters)
-$BLENDER -b ~/workspace/assets_src/cottage.blend \
-  --python-exit-code 1 -P ~/workspace/tools/scripts/cleanup.py -- \
+$BLENDER -b assets_src/ (machine-local, wiped) cottage.blend \
+  --python-exit-code 1 -P tools/scripts/ (machine-local, wiped) cleanup.py -- \
   --report /tmp/cottage_report.json
 ```
 
@@ -210,7 +212,7 @@ fresh. Any one missing = FAIL.
 ### 6.3 GLB export (the deliverable)
 
 ```bash
-$BLENDER -b ~/workspace/assets_src/cottage.blend \
+$BLENDER -b assets_src/ (machine-local, wiped) cottage.blend \
   --python-exit-code 1 --python-expr "
 import bpy
 bpy.ops.export_scene.gltf(
@@ -296,7 +298,7 @@ for this game — flag it instead of burning VM hours.
 ### 6.6 GUI under Xvfb (only when an operator truly needs a viewport)
 
 ```bash
-timeout 600 xvfb-run -a $BLENDER ~/workspace/assets_src/elyra.blend
+timeout 600 xvfb-run -a $BLENDER assets_src/ (machine-local, wiped) elyra.blend
 ```
 
 GUI sessions are for judgement work (sculpt, retopo drawing, weight
@@ -419,7 +421,7 @@ in-engine proof.
 
 ## 11. Sources
 
-- Local: `~/workspace/tools/APPS.md` (5.2.4 provenance, portable
+- Local: `tools/APPS.md` (machine-local record, wiped/not in repo) (5.2.4 provenance, portable
   config env vars, bundled/extra addon verification); pinned binary
   `--version`, 2026-12-27.
 - Blender manual — command line arguments, glTF 2.0 import/export,

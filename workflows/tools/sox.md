@@ -1,5 +1,8 @@
 # SoX Playbook — Batch Trim / Convert / Level / Stat
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
 > Blazium/Godot + GDScript, agents headless. Design authority:
 > [../14-audio-music.md](../14-audio-music.md). Siblings:
@@ -10,10 +13,10 @@
 
 ## Version / path / licence
 
-| Item | Value (local, `~/workspace/tools/APPS.md`) |
+| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
 |---|---|
 | Version | **14.4.2** (`14.4.2+git20190427-5build1`, Ubuntu noble debs extracted user-local; upstream last release 2015 — stable, frozen feature set) |
-| Path | `~/workspace/tools/bin/sox` **wrapper** → `~/workspace/tools/sox/rootfs/` (2.9 MB, no system install) |
+| Path | `tools/bin/sox (machine-local, wiped)` **wrapper** → `tools/sox/rootfs/ (machine-local, wiped)` (2.9 MB, no system install) |
 | Licence | GPL-2.0 / LGPL-2.1 (per APPS.md); output is ours |
 | Plugins | `sox/rootfs/usr/lib/x86_64-linux-gnu/sox/libsox_fmt_*.so`: vorbis, mp3, flac, opus, wavpack, amr, caf, sndfile, … |
 | Verified | synth WAV → `stat`/OGG/MP3/FLAC conversions (APPS.md); `--help` format/effect list re-checked for this playbook |
@@ -70,7 +73,7 @@ Always the wrapper — it recreates the `~/.soxfmt` plugin symlink and
 sets `LD_LIBRARY_PATH` (see Gotchas):
 
 ```bash
-SOX=~/workspace/tools/bin/sox
+SOX=tools/bin/sox (machine-local, wiped)
 $SOX --version
 $SOX --i in.wav                      # header info (soxi equivalent)
 $SOX in.wav -n stat                  # peak/RMS/DC/duration to stderr
@@ -155,18 +158,18 @@ $SOX -R in.wav out.wav synth pinknoise       # -R = deterministic random
 
 ## Verdict
 
-**KEEP — batch trim/convert/stat workhorse.** The only truly
+~~**KEEP — batch trim/convert/stat workhorse.** The only truly~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 agent-native audio tool in the set: scriptable, deterministic (`-R`),
 fast. Limits are clear and routed: LUFS/final encode → ffmpeg,
 surgical edits → Audacity, compose → LMMS, synth SFX → jsfxr.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md` (wrapper/plugin patch, Opus
-  read-only, verified conversions), `~/workspace/workflows/14-audio-music.md` §§5, 7, 9
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (wrapper/plugin patch, Opus
+  read-only, verified conversions), `workflows/14-audio-music.md` §§5, 7, 9
 - SoX 14.4.2 manual (effects, silence/stat/norm/splice):
   https://shellcrate.app/commands/sox/sox/
 - SoX changelog (Opus reading added, 14.4.2 2015):
   https://git.kaki87.net/sox_ng/sox_ng/raw/commit/119872ef0f59fe96c0683acc3846c2593bb88566/ChangeLog
-- Local ground truth: `~/workspace/tools/bin/sox --help`,
+- Local ground truth: `tools/bin/sox (machine-local, wiped) --help`,
   `--help-effect <name>`, `--help-format <name>`

@@ -1,5 +1,8 @@
 # Gate 1A / roadmap audit — 2026-12-28 (lane C, read-mostly)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks (finder): 58-qc-quality-control, 10-roadmap-studio-process;
 roles 11-test-qc, 02-design-roadmap, 01-coordinator. Canonical criteria:
 handoff doc 06 §5 (G1A-G 11 items, G1A-P 7 items); studio P-phases:

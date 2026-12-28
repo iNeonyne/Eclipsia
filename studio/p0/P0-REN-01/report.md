@@ -1,9 +1,12 @@
 # P0-REN-01 — Renderer bake-off Compatibility vs Mobile (gate G0)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Lead: Performance/Release (roles/12). Playbooks: 52, 24, 08, 28, 29.
 Engine: Blazium `0.9.149.release (4.8.dev.blazium).60a2daaec`
-(`~/workspace/tools/blazium/blazium`). Date: 2026-12-27.
-Shared project `~/workspace/Eclipsia-Godot` was **not edited** (still
+(`(historical, outside repo) tools/blazium (machine-local)/blazium`). Date: 2026-12-27.
+Shared project `game/ (historical name Eclipsia-Godot)` was **not edited** (still
 `gl_compatibility` + `.mobile` `gl_compatibility`, read-only check).
 Chapter 1 not ready, Gate 1A 0/2 — unchanged by this ticket.
 
@@ -154,8 +157,8 @@ Next steps for coordinator:
 
 ## Evidence paths
 
-- Report: `~/workspace/studio/p0/P0-REN-01/report.md`
-- Project: `~/workspace/studio/p0/P0-REN-01/project/` (`project.godot`,
+- Report: `studio/p0/P0-REN-01/report.md`
+- Project: `studio/p0/P0-REN-01/project/` (`project.godot`,
   `main.tscn`, `main.gd`)
 - Captures: `captures/compatibility.png` (glow+SSAO+fog),
   `captures/compatibility_glow.png`, `captures/compatibility_none.png`,

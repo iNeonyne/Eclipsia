@@ -1,7 +1,10 @@
 # P0-DOC-01 — Canon/master reconciliation note (3D isometric + mobile-only)
 
-**Lead:** Docs/Continuity (role `~/workspace/workflows/roles/13-docs-continuity.md`)
-**Ticket:** P0-DOC-01 (`~/workspace/studio/tickets/P0-P1-TICKETS.md:69-76`)
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
+**Lead:** Docs/Continuity (role `workflows/roles/13-docs-continuity.md`)
+**Ticket:** P0-DOC-01 (`studio/tickets/P0-P1-TICKETS.md:69-76`)
 **Status of this note:** PROPOSAL ONLY. No governing doc was edited. Canon wins
 until Neonyne/coordinator approve each replacement below. Zero silent edits.
 **Honest state carried through:** Chapter 1 not ready; Gate 1A **0/2**, not
@@ -11,9 +14,9 @@ passed; device/FPS/touch/playtest/visual verdicts for the 3D direction
 ## 0. Locked direction used as the reconciliation target
 
 Per Director Neonyne, 2026-12-27 (brief for this ticket; playbooks
-`~/workspace/workflows/29-mobile-only-android.md` and
-`~/workspace/workflows/50-isometric-game-design.md`;
-`~/workspace/studio/03-ROADMAP-P0-P1.md` §2.1):
+`workflows/29-mobile-only-android.md` and
+`workflows/50-isometric-game-design.md`;
+`studio/03-ROADMAP-P0-P1.md` §2.1):
 
 - **3D isometric** models (supersedes pure 2D / sprites), **pixel-art textures
   for now**, quality-first models.
@@ -22,7 +25,7 @@ Per Director Neonyne, 2026-12-27 (brief for this ticket; playbooks
   player layout.
 - **Blazium Engine 0.9.149 + GDScript** (already correct in governing docs;
   no conflict found on engine/language).
-- Playbooks live in `~/workspace/workflows/` (`ROUTER.md` / `find_playbook.py`).
+- Playbooks live in `workflows/` (`ROUTER.md` / `find_playbook.py`).
 - **Camera vocabulary correction (playbook 50 §2):** 26.57° is the slope of
   the 2:1 ground line on screen, **not** a camera pitch. Never write
   "−26.57° camera". Candidate pitches are **−30°** (2:1 diamond) vs
@@ -78,7 +81,7 @@ Per Director Neonyne, 2026-12-27 (brief for this ticket; playbooks
 
 ## 1. Conflict table — master directive
 
-File: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (360 lines)
+File: `docs/ (historical master directive; see OPERATING-CONTRACT.md)` (360 lines)
 
 | ID | Location | Current text (abridged) | Sev | Disp | Exact proposed replacement |
 |---|---|---|---|---|---|
@@ -92,7 +95,7 @@ File: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (360 lines)
 
 ## 2. Conflict table — canon
 
-File: `~/workspace/ruinlight-design/gdd-canon.md` (3,466 lines; actual path confirmed)
+File: `story/gdd-canon.md` (3,466 lines; actual path confirmed)
 
 | ID | Location | Current text (abridged) | Sev | Disp | Exact proposed replacement |
 |---|---|---|---|---|---|
@@ -108,7 +111,7 @@ File: `~/workspace/ruinlight-design/gdd-canon.md` (3,466 lines; actual path conf
 
 ## 3. Conflict table — handoff docs 00–07
 
-Base: `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/`
+Base: `docs/`
 
 ### Shared blocks (every location listed)
 
@@ -171,7 +174,7 @@ Base: `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/`
 | G5-2 | :100-114 | GDScript conventions "`CharacterBody2D`… foot-Y sorting (`y_sort_enabled`/`z_index`)"; "Maps/sprites/audio native: TileMapLayer + TileSet (isometric shape… Y-sort)… LibreSprite sheet PNG → SpriteFrames/AnimatedSprite2D… pixel art lossless+nearest" | S1 | SUP | "`CharacterBody3D` + velocity + move_and_slide(); real 3D depth/occlusion, no Y-sort contract." + "World/characters native 3D: Blender mesh/rig → Blazium 3D scenes (MeshInstance3D, Skeleton3D, AnimationPlayer/Tree, collision proxies, LOD); ground/terrain per level kit, not TileMapLayer. Texture import policy per P0-TEX-01/P0-REN-01 (measured compression/filtering), not lossless-by-default." Audio sentences unchanged. |
 | G5-3 | :171,188 | "Keyboard is also supported for development/desktop play"; "each gameplay action has touch + keyboard bindings" | S2 | SUP | R4. Binding-audit section retargeted to touch actions + hidden dev bindings; "prompts follow last-used device" deleted for players (touch prompts only). |
 | G5-4 | :207-256 | "Frame model: 120 FPS render + 60 Hz… Render target 120 FPS (8.33 ms)… combat and exploration target 120… If 120 FPS cannot be sustained… that is a gate failure… not a silent retarget"; budgets "draw calls ≤100/≤120… overdraw is main GPU risk: opaque/alpha-clipped pixel sprites" | S2 | DEC (+SUP) | FPS/frame-model held for D2 — note this section explicitly forbids the silent retarget D2 would record, so D2 must amend it by name. Budget sentences → draft 3D budgets (triangles/draw calls/materials/lights/overdraw) locked at P0, validated P1/P2, reported in studio-roadmap §2.3 format; 2D sprite overdraw premise retired. 60 Hz sim/interpolation/buffer mechanics unchanged. |
-| G5-5 | :226-230 | "Camera follow (isometric dimetric)… no 3D orbit/first-person rig… Blazium Camera2D follow rig only… Integer scaling/nearest filtering/no shimmer at 256 PPU still apply"; deadzone/look-ahead in px | S1 | SUP | "Camera follow (locked 3D isometric): orthographic Camera3D follow rig, yaw 45°, pitch per P0-CAM-01 (R3), size-only zoom, occlusion fade, bounds clamp in world units. Smoothing frame-rate-independent; deadzone/look-ahead specified in metres/screen fraction at gameplay size, tuned on device. No orbit/first-person in normal play; side camera parked (D7)." |
+| G5-5 | :226-230 | "Camera follow (isometric dimetric)… no 3D orbit/first-person rig… Blazium Camera2D follow rig only… Integer scaling/nearest filtering/no shimmer at 256 PPU still apply"; deadzone/look-ahead in px | S1 | SUP | "Camera follow (locked 3D isometric) [HISTORICAL wording — superseded 2026-12-28: HD-2D cast, iso 3D town]: orthographic Camera3D follow rig, yaw 45°, pitch per P0-CAM-01 (R3), size-only zoom, occlusion fade, bounds clamp in world units. Smoothing frame-rate-independent; deadzone/look-ahead specified in metres/screen fraction at gameplay size, tuned on device. No orbit/first-person in normal play; side camera parked (D7)." |
 | G5-6 | :268-279 | "Pixel-art rendering and sorting: New world-space production art is pure 2D at 256 PPU… no 3D renders or 3D-to-sprite pipeline… point filtering, no compression, integer scaling… Binary alpha… Isometric sorting via canvas layers/z_index/Y-sort… Facing quantized to 16 directions" | S1 | SUP | Heading → "3D rendering, depth and occlusion". Body → R2 + renderer/light/shadow/LOD/occlusion contract per P0-REN-01; texture policy per G4-6; "Facing is continuous; animation blends by movement/aim state." |
 | G5-7 | :608-610 | "Input lifecycle: touch and keyboard feed the same semantic actions… Device switching (touch ↔ keyboard)…" | S3 | SUP | "Touch feeds semantic actions through the 200 ms buffer; pause/focus-loss clears all touch state and zeroes the stick. Dev keyboard, if present, never reaches player builds' prompts or acceptance." Lifecycle/pause rules unchanged. |
 | G5-8 | :623-705 | "Locked presentation values: 2D isometric dimetric, 256 PPU… foot-centre pivot… 120 FPS… These are settled"; collision table by sprite footprint/foot row; "deterministic 2D/isometric shapes"; sorting/occlusion tests by foot row, "order flips at the foot row, never mid-sprite"; "pixel stability… 256 PPU new art" | S1 | SUP (+DEC D2) | Locked values → R1+R3 (FPS per D2). Collision → 3D proxies/capsule, height/elevation behaviour, navmesh validation separate from colliders. Sorting tests → occlusion-fade/depth/telegraph-readability tests at gameplay camera on device. Traversal-route list carries over in 3D terms. |
@@ -189,7 +192,7 @@ Base: `~/workspace/eclipsia-handoff-review/Eclipsia_Agent_Handoff/docs/`
 | G6-5 | Gate 1A :649-738 | G1A-G criteria incl. "foot-box collision + foot-Y sorting walk-tested"; "touch layout… left-handed mirror"; G1A-P "production art fitted… every shipped set final by independent QC"; "sustained 120 FPS render / 60 Hz sim" device proof | S2 | SUP (+DEC D2/D3/D4) | Criteria mechanics → 3D collision/occlusion/camera contract (R3), touch-only (R4). Scope of G1A-G/P (whole West vs Briarford) held for D4; final-authority for D3; FPS for D2. Mapping to P1/P2 in §7 of this report — no silent redefinition. |
 | G6-6 | §6.1 :804; §6.2 :849 | POI budget rationale "currency at 256 PPU"; asset-cap allocation "cast/enemy/boss sets 12, env prop/tile/ground families 12, VFX 4, UI 20, audio 13, dressing 25, portraits/icon/splash/misc 14 = 100" | S3 | SUP | Rationale → "authored nodes, not map area, are the currency at quality-first 3D model cost (unit cost measured at P2)". Cap allocation kept as proposal denominator (§6 below) with "tile families"→"environment kit families", entries = authored 3D deliverables. |
 | G6-7 | §8 :1145,1149 | Acceptance: Art row "Blazium import settings (256 PPU density intent, filter/mipmaps/compression per Q-10, foot pivot)"; UI row "touch + keyboard routes" | S2 | SUP | Art row → "mesh/LOD/collision/material + texture import settings per P0-TEX-01/P0-REN-01, origin/pivot, in-camera capture". UI row → "touch routes only (R4), safe-area/punch-hole, accessibility, empty/error states". |
-| G6-8 | :1441-1451 | Changelog/apps: "256 PPU restated as visual-density intent"; apps footer (H-3); "48/128 PPU assets are legacy migration inputs" | S3 | SUP | Changelog stays as history. Apps footer → R5. Legacy sentence → "2D/PPU assets are legacy reference only, never production inputs or status claims." Mirror `~/workspace/ruinlight-design/roadmap.md` updated second, same text. |
+| G6-8 | :1441-1451 | Changelog/apps: "256 PPU restated as visual-density intent"; apps footer (H-3); "48/128 PPU assets are legacy migration inputs" | S3 | SUP | Changelog stays as history. Apps footer → R5. Legacy sentence → "2D/PPU assets are legacy reference only, never production inputs or status claims." Mirror `docs/ roadmap mirror (historical ruinlight-design)` updated second, same text. |
 
 ### Doc 07 — DECISIONS_NEEDED
 
@@ -206,7 +209,7 @@ coordinator applies approved text through the normal memory/AGENTS route.
 
 | ID | Location | Current text (abridged) | Sev | Disp | Exact proposed replacement |
 |---|---|---|---|---|---|
-| A-1 | `~/MEMORY.md:8` | "action RPG for Android and desktop in Blazium 0.9.149 + GDScript… pure 2D isometric detailed pixel art (no 3D models in game; 256 PPU is visual-density intent… sprite/camera settings)… 120 FPS support targeted at most mobiles" | S1 | SUP (+DEC D2) | "…action RPG, **3D isometric models with pixel-art textures (for now), mobile-only Android (no desktop)**, Blazium 0.9.149 + GDScript (project `~/workspace/Eclipsia-Godot`, legacy name), open world (canon §30)… FPS target per D2 (playbook 29 tiers proposed). Pure-2D/256-PPU/desktop wording superseded 2026-12-27." Rest of entry (package id, Botobia scrapped) unchanged. |
+| A-1 | `~/MEMORY.md:8` | "action RPG for Android and desktop in Blazium 0.9.149 + GDScript… pure 2D isometric detailed pixel art (no 3D models in game; 256 PPU is visual-density intent… sprite/camera settings)… 120 FPS support targeted at most mobiles" | S1 | SUP (+DEC D2) | "…action RPG, **3D isometric models with pixel-art textures (for now), mobile-only Android (no desktop)**, Blazium 0.9.149 + GDScript (project `game/ (historical name Eclipsia-Godot)`, legacy name), open world (canon §30)… FPS target per D2 (playbook 29 tiers proposed). Pure-2D/256-PPU/desktop wording superseded 2026-12-27." Rest of entry (package id, Botobia scrapped) unchanged. |
 | A-2 | `~/MEMORY.md:10,14` | "strictly-final art is 0… Elyra made ready with 16 directions"; art rules: "each object its own separate transparent PNG, no baked light/shadow… pixfix chroma-key + despill/choke… normal map + emissive mask per asset… PixelLight 2D… Elyra… not ready (16-direction test only)… 116-entry asset list… first batch of 10 test assets (day+normal+emissive, fringe 0) candidates" | S2 | SUP | Status facts (Ch1 not ready, Gate 1A 0/2, NOT RUN verdicts) unchanged. Art-rules entry → "3D modular kit assets (parts assembled in-game), quality-first models with pixel textures, consistent style/scale, neutral lighting look with runtime light/shadow budget (P0-REN-01); manifest per asset (mesh/LOD/collision/material/texture). PNG/pixfix/normal+emissive/16-direction rules are 2D-era history. Elyra C hood-off identity unchanged; her 3D model/rig not ready. 116-entry 2D asset list is a reference inventory, not the Chapter 1 denominator (see P0-DOC-01 §6)." |
 | A-3 | `~/MEMORY.md:15` + Preferences/Commitments | Tools list incl. "Sculta 0.5.1 (Blender deleted; Sculta tree route rejected)… Pixelorama, Krita, LibreSprite, Tiled… pixfix, spritefusion normals, PixelLight 2D"; "sprites must present well on white/light"; "asset-final is independent QC" commitments | S2 | SUP (+DEC D3) | Tools → "Blender (modelling/rigging) + Blazium 3D pipeline; Inkscape/LMMS/Audacity/ffmpeg/PIL-validator as before; LibreSprite/Tiled/Pixelorama/pixfix/spritefusion/PixelLight 2D legacy reference; Sculta out unless reopened." Preference → "models must present well on white/light as well as in scene." QC commitment per D3. |
 | A-4 | `~/AGENTS.md:21-22` | "Eclipsia art is pure 2D isometric pixel art at 256 PPU… [density intent]"; "Apps pipeline: LibreSprite sprites (pure 2D, 256 PPU…), Tiled maps (LDtk cut), Inkscape, LMMS, Audacity, ffmpeg, PIL validator/packer only" | S1 | SUP | "Eclipsia art is 3D isometric quality-first models with pixel-art textures for now (Neonyne, 2026-12-27, superseding pure 2D/256 PPU); texel density per P0-TEX-01." + R5 for apps pipeline. |

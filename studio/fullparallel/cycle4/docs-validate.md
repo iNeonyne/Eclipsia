@@ -1,6 +1,9 @@
 # DOCS cycle4 — workflows/studio validate (2026-12-28)
 
-Scope: `~/workspace/workflows/` + `~/workspace/studio/` docs only.
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
+Scope: `workflows/` + `studio/` docs only.
 No game code/art/canon touched. Gate 1A 0/2, Chapter 1 NOT READY —
 nothing below upgrades a gate.
 

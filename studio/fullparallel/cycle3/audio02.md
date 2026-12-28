@@ -1,5 +1,8 @@
 # AUDIO-02 — emitters (cycle3)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Listening verdict: **NOT RUN** (Neonyne gate; no listening/mix claim).
 Touch: `scripts/main_3d.gd` (audio emission only; slot/load/shadow
 logic untouched), `scripts/ui/pause_settings_panel.gd`,

@@ -1,9 +1,8 @@
 # 04 — Gates & QC
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> **Eclipsia lock:** 3D isometric, pixel-texture, **mobile-only Android**
-> action RPG; Blazium/Godot + GDScript; Blender. Director: Neonyne.
+> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne.
 > This file defines **who may decide what** (Neonyne gates vs internal
 > gates), the **proof ladder** every claim must climb, and how
 > **independent QC** works. Roadmap phases/gates: `03-ROADMAP-P0-P1.md`.
@@ -115,7 +114,8 @@ quality bar) escalates to the §2 canon/identity gate.
 Each rung is reported separately; **no rung implies the next**:
 
 ```text
-import → parse/static → Autowork → autotest/smoke → scene/world checks
+import → parse/static → Autowork → smoke → scene/world checks
+(real entry points: `game/tools/run_blazium.sh`, `game/tools/proof_ladder.sh`, `game/.autoworkconfig.json`; `verify.sh` / `validate_content.py` / `autotest.gd` are proposals/historical only, not current commands)
 → rendered capture inspection → agent playthrough → fresh-player playtest
 → BUILT (export read-back) → DEVICE (named physical phone)
 → Neonyne verdict gates (listening / device / identity / publish)

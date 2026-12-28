@@ -1,5 +1,12 @@
 # 21 — World Design: Open World, Regions, Routes, Gating, Density
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Status:** candidate — expanded in place 2026-12-27 from the 124-line
 > thin version flagged by the audit thin-file rule. Nothing here is
 > device- or playtest-proven: Chapter 1 is not ready, Gate 1A is 0/2,
@@ -708,7 +715,7 @@ never.
 
 This file sets macro density; owners set numbers. Cite, don't re-derive (BOUNDARIES rule 3):
 
-- Per-screen worst view: draw calls ≤120 design / >150 review / >300 ship-block, visible
+- Per-screen worst view: draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), visible
   tris ≤250k pre-shadow, skinned ≤12 — BOUNDARIES provisional table (owners 29/41/52). Macro
   duty: no route node may require exceeding these to read correctly; if a capital vista
   needs more, it is a backdrop/proxy composition (20), not more near geometry.

@@ -1,5 +1,8 @@
 # ROUTE-01 — shrine walk + town placement/clipping (Lane 3/6)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Design pointers: Playbook 06 §15 (morphology, clear path ≥2.2 m,
 clipping is a defect), 43 §5–6 (occlusion), 53 §5.3–5.4 (terrace,
 visible steps over ramp collider, town ramp 15–25°); studio

@@ -1,5 +1,8 @@
 # LMMS Playbook — Compose, Headless Render, Stems & Loops
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Eclipsia: 3D isometric, pixel-texture, **mobile-only Android**,
 > Blazium/Godot + GDScript, agents headless. Design authority:
 > [../14-audio-music.md](../14-audio-music.md) (state table, palette,
@@ -11,10 +14,10 @@
 
 ## Version / path / licence
 
-| Item | Value (local, `~/workspace/tools/APPS.md`) |
+| Item | Value (local, `tools/APPS.md (machine-local record, wiped/not in repo)`) |
 |---|---|
 | Version | **1.2.2** (old stable; do not assume 1.3-alpha features) |
-| Path | `~/workspace/tools/apps/LMMS.AppImage` (92 MB, portable, no sudo) |
+| Path | `tools/apps/LMMS.AppImage (machine-local, wiped)` (92 MB, portable, no sudo) |
 | Licence | GPL-2.0-or-later (free; output/music is ours — check any sample/SoundFont licence separately, log provenance in manifest per playbook 14 §9.3) |
 | Project files | `.mmp` = XML (agent-diffable), `.mmpz` = compressed XML |
 | Verified | `--version` headless per APPS.md; render flags per upstream man page |
@@ -78,7 +81,7 @@ AppImage recipe (APPS.md — `/tmp` is only 512 MB, extraction fills it;
 LMMS refuses root, hence `--allowroot`):
 
 ```bash
-cd ~/workspace/tools/apps
+cd tools/apps (machine-local, wiped)
 mkdir -p .tmp .home
 run_lmms() {
   TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \
@@ -95,7 +98,7 @@ confirm Blazium project rate before locking, playbook 14 §7):
 # -l = loop render (stop exactly at song end), -a = 32-bit float,
 # -i sincbest = best interpolation, -s samplerate (44100–192000)
 run_lmms render project.mmpz -l -a -i sincbest -s 48000 \
-  -f wav -o ~/workspace/.../mus_briarford_explore_bed_96bpm_16bar_master.wav
+  -f wav -o (machine-local, wiped) .../mus_briarford_explore_bed_96bpm_16bar_master.wav
 rm -rf .tmp .home   # extraction cache ~1.3 GB if left
 ```
 
@@ -124,7 +127,7 @@ Verify stems are sample-identical before engine import:
 for f in stems/*.wav; do ffprobe -v error -show_entries \
   stream=sample_rate,channels -show_entries format=duration \
   -of csv=p=0 "$f"; done
-~/workspace/tools/bin/sox stems/bed.wav -n stat   # peak/RMS/DC check
+tools/bin/sox (machine-local, wiped) stems/bed.wav -n stat   # peak/RMS/DC check
 ```
 
 ## Gotchas
@@ -163,7 +166,7 @@ for f in stems/*.wav; do ffprobe -v error -show_entries \
 
 ## Verdict
 
-**KEEP — compose + headless stem/loop render.** Only DAW in the free
+~~**KEEP — compose + headless stem/loop render.** Only DAW in the free~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 pipeline; WAV-master → ffmpeg-OGG route keeps loudness/loop QC honest.
 Adaptive behaviour lives in Blazium, not LMMS. Weaknesses (age,
 recording, plugin reproducibility) are managed by built-in synths,
@@ -171,8 +174,8 @@ template projects, and render-proof after every change.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md` (version/path/recipe/`--allowroot`),
-  `~/workspace/workflows/14-audio-music.md` §§2–3, 5, 7–9
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/path/recipe/`--allowroot`),
+  `workflows/14-audio-music.md` §§2–3, 5, 7–9
 - LMMS man page (render/rendertracks/dump, `-l/-a/-b/-f/-i/-s`,
   `--allowroot`): https://man.archlinux.org/man/lmms.1.en.txt
 - LMMS CLI discussion (render/rendertracks usage):

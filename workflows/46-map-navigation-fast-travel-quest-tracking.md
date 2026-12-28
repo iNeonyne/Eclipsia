@@ -1,5 +1,10 @@
 # 46 — Map / Navigation UX, Fast Travel & Quest Tracking
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Scope:** Eclipsia — story dark-fantasy action RPG, 3D isometric, pixel
 > textures, **mobile-only Android touch, landscape**, Blazium/Godot GDScript.
 > Chapter 1 = Briarford / West first; compact open continent, 5 regions.
@@ -7,8 +12,8 @@
 > sanctuary-to-sanctuary fast travel; optional quest-marker toggle;
 > landmark navigation preferred; diegetic soft gating; ordered main-quest
 > chain inside a freely traversable world.
-> **Number labels:** `[canon]` locked rule · `[sourced]` reference-game or
-> engine fact from §17 sources · `[proposal]` Eclipsia starting value to
+> **Number labels:** `[Canon]` locked rule · `[Sourced]` reference-game or
+> engine fact from §17 sources · `[Proposal]` Eclipsia starting value to
 > validate on device/playtest — never present a proposal as canon.
 > **Excluded by brief:** localization, accessibility programme, marketing,
 > monetization. (Colour-independence of icons is still required here as a
@@ -18,7 +23,7 @@
 
 | Topic | Owner | This file adds |
 |---|---|---|
-| HUD tiers, touch targets, pause IA, journal layout, icon atlas, settings shell | `16-ui-ux.md` §4, §7, §8, §13 | The map screen itself, guidance layers, marker rules. §7.3 of 16 is a 7-line stub; this file supersedes its detail, not its IA (Map stays under Pause, ≤3 taps `[proposal, from 16]`). |
+| HUD tiers, touch targets, pause IA, journal layout, icon atlas, settings shell | `16-ui-ux.md` §4, §7, §8, §13 | The map screen itself, guidance layers, marker rules. §7.3 of 16 is a 7-line stub; this file supersedes its detail, not its IA (Map stays under Pause, ≤3 taps `[Proposal, from 16]`). |
 | World structure, attractor/triangle rule, beat cadence, soft gating, routes | `21-world-design-open-world.md` | How the player *reads* that world: map, fog, compass, guidance. No-marker navigation playtest in 21 becomes a QC gate here (§13). |
 | Save schema, stable IDs, streaming cells, transition pipeline claim→load→verify→move→release | `20-save-streaming.md` §4–§12 | Map/POI/discovery data model (§11) plugs into that schema; fast-travel UX (§8) wraps that pipeline, never replaces it. |
 | Quest structure, journal/objective writing, colour law in lore | `13-game-writing-story-dialogue-lore-quests.md` §4.5 | Marker precision, tracking state machine, objective guidance channels. Writers own words; this file owns where/when a marker may point. |
@@ -41,10 +46,10 @@ rule), it says so and lists it as an open decision (§14) instead of deciding si
 Testable outcomes:
 
 1. New player reaches Briarford's sanctuary and the first tracked objective with markers **off**, using in-world cues only (§9, §13 Gate N1).
-2. Returning player after 7 days away re-orients in ≤30 s `[proposal]`: open map → sees position, tracked objective, nearest sanctuary.
+2. Returning player after 7 days away re-orients in ≤30 s `[Proposal]`: open map → sees position, tracked objective, nearest sanctuary.
 3. No player is ever soft-locked by navigation: every tracked objective has a journal direction in words, even with markers off (§7.4).
 4. Fast travel never lands Elyra in an unloaded/unsafe cell, and never becomes the fastest way to *explore* — only to *return* (§8).
-5. Map screen opens to interactive in ≤100 ms `[proposal, inherited from 16 §13 menu latency]` and pans/zooms at display refresh on the test phone.
+5. Map screen opens to interactive in ≤100 ms `[Proposal, inherited from 16 §13 menu latency]` and pans/zooms at display refresh on the test phone.
 
 Non-goals: route lines / GPS pathfinding to objectives, minimap radar of enemies, collectible checklist map, percentage-complete exploration
 score (reject, §2.5), player-placed travel points.
@@ -55,7 +60,7 @@ Benchmarked ≥3 as required; five used because each isolates one variable.
 
 ### 2.1 Alabaster Dawn / CrossCode (Radical Fish) — closest structural cousin
 
-Facts `[sourced]`: Alabaster Dawn is a 2.5D/isometric action RPG successor to CrossCode; its store copy promises a world map to "place
+Facts `[Sourced]`: Alabaster Dawn is a 2.5D/isometric action RPG successor to CrossCode; its store copy promises a world map to "place
 reminders, fast travel between landmarks/checkpoints and mark objectives" with player-chosen guidance amount. CrossCode fast travel is free,
 to discovered landmarks only, from the map/menu, unavailable mid-battle/story beat; reviewers note the map entry point itself was
 unintuitive when buried in a combat wheel.
@@ -66,7 +71,7 @@ unintuitive when buried in a combat wheel.
 
 ### 2.2 Hollow Knight — earned cartography
 
-Facts `[sourced]`: no map until you find/buy the area map from Cornifer (audible humming + paper trail lead to him); map only redraws at
+Facts `[Sourced]`: no map until you find/buy the area map from Cornifer (audible humming + paper trail lead to him); map only redraws at
 benches with the Quill; player position arrow is a separate charm (Wayward Compass); pins/markers are bought per category and only mark
 already-discovered things.
 
@@ -76,7 +81,7 @@ already-discovered things.
 
 ### 2.3 Zelda: Breath of the Wild — reveal + player authorship
 
-Facts `[sourced]`: map starts blank except region outlines; activating one of 15 Sheikah Towers fills that region and the tower/shrines
+Facts `[Sourced]`: map starts blank except region outlines; activating one of 15 Sheikah Towers fills that region and the tower/shrines
 become travel points; up to 100 stamps (map-only notes) + 5 pins (directional beacons, auto-removed on arrival); landmarks auto-add, some
 only when visited.
 
@@ -86,18 +91,18 @@ only when visited.
 
 ### 2.4 Genshin Impact — mobile map at scale, and its failure modes
 
-Facts `[sourced]`: tap minimap to open full map; teleport waypoints/statues unlocked by interaction, then selectable on map; statue
+Facts `[Sourced]`: tap minimap to open full map; teleport waypoints/statues unlocked by interaction, then selectable on map; statue
 activation reveals surrounding terrain; custom pins up to 350 with names/icons; markers appear by zoom tier; multi-layer maps for
 underground/interior areas with dotted indicators for off-layer targets; locked waypoint direction pointer within ~30 m. Community friction:
 quest triggers placed on top of teleport points hijacking arrival.
 
 - **Take:** zoom-tiered marker visibility (clutter control, §5.4); tap minimap/corner affordance → full map (adapted: tap compass/objective chip, §3.3); off-layer target shown dotted with layer switch (§5.6); activation reveals local terrain (our sanctuary pulse, §6.3).
-- **Adapt:** waypoint density. Genshin's hundreds of waypoints suit a huge live-service map; Eclipsia is compact (`21` beat cadence) and sanctuaries are respawn/story nodes, so far fewer, each meaningful (§8.4 spacing). Pin cap 350 → 30 `[proposal]`; nobody curates 350 pins with thumbs.
+- **Adapt:** waypoint density. Genshin's hundreds of waypoints suit a huge live-service map; Eclipsia is compact (`21` beat cadence) and sanctuaries are respawn/story nodes, so far fewer, each meaningful (§8.4 spacing). Pin cap 350 → 30 `[Proposal]`; nobody curates 350 pins with thumbs.
 - **Reject:** minimap as always-on radar (see §3 decision), exploration- percentage per region (turns dark-fantasy wandering into a checklist; also implies collectible density we will not ship), and **quest triggers on sanctuary arrival points** — arrival radius at a sanctuary is a no-auto-dialogue zone (§8.5), a direct lesson from Genshin friction.
 
 ### 2.5 Elden Ring — guidance without a quest log
 
-Facts `[sourced]`: Guidance of Grace = faint golden trail from key Sites of Grace pointing in a general direction, also drawn on map after
+Facts `[Sourced]`: Guidance of Grace = faint golden trail from key Sites of Grace pointing in a general direction, also drawn on map after
 finding the area map fragment; player beacons appear on compass + as light in world; no quest markers/log; map fragments found in-world
 remove fog.
 
@@ -122,24 +127,24 @@ world/text, do not force the marker back on.
 
 ## 3. Minimap vs no-minimap — decision for iso phone
 
-### 3.1 Decision `[proposal, needs coordinator sign-off §14-D2]`
+### 3.1 Decision `[Proposal, needs coordinator sign-off §14-D2]`
 
 **No live minimap in Chapter 1.** Orientation = objective tracker chip (16 Tier 2) + compass edge ticks (§4) + full map on tap. Revisit only
 if Gate N2 (§13) fails with data, not on preference.
 
 ### 3.2 Why — iso + phone specifics
 
-1. **Screen budget:** landscape phone HUD already carries left stick, right skill cluster, HP/form, objective (16 §4–§5, 29). A minimap big enough to read roads/POIs (≥22% of short edge `[proposal]`) covers threats in the corner it sits in; smaller is decoration that still costs a render.
+1. **Screen budget:** landscape phone HUD already carries left stick, right skill cluster, HP/form, objective (16 §4–§5, 29). A minimap big enough to read roads/POIs (≥22% of short edge `[Proposal]`) covers threats in the corner it sits in; smaller is decoration that still costs a render.
 2. **Iso readability:** a top-down minimap of an iso world is a *different projection* — north-up squares vs diamond ground. Players must mentally rotate; a rotated (iso-aligned) minimap makes "up" ambiguous. Either way it teaches map-reading instead of landmark-reading, against canon preference and `21` attractor design.
-3. **Perf:** a live minimap is a second render pass (SubViewport + overhead camera, `UPDATE_ALWAYS`) `[sourced: Godot SubViewport guidance, §15]`. On a thermally limited phone (29) that pass competes with combat VFX exactly when orientation matters least. A static-texture map (§5) costs ~nothing per frame (§12).
-4. **Behaviour:** always-on minimaps train corner-staring and marker- chasing (anti-pattern, `21`); Eclipsia's compact scale + beat cadence (micro-beat 30–45 s `[proposal, 21]`) means the next attractor is usually on-screen or one bend away — the minimap solves a problem the world design already solves, if we hold `21` to its QC.
+3. **Perf:** a live minimap is a second render pass (SubViewport + overhead camera, `UPDATE_ALWAYS`) `[Sourced: Godot SubViewport guidance, §15]`. On a thermally limited phone (29) that pass competes with combat VFX exactly when orientation matters least. A static-texture map (§5) costs ~nothing per frame (§12).
+4. **Behaviour:** always-on minimaps train corner-staring and marker- chasing (anti-pattern, `21`); Eclipsia's compact scale + beat cadence (micro-beat 30–45 s `[Proposal, 21]`) means the next attractor is usually on-screen or one bend away — the minimap solves a problem the world design already solves, if we hold `21` to its QC.
 5. **Combat clarity:** telegraphs and shard forms own the periphery in fights (16 Tier 0/1). Orientation is Tier 2 — occasional, not continuous.
 
 ### 3.3 What replaces it (so "no minimap" is not "no help")
 
 - **Objective chip** top-centre/left (16): one line, tap → journal; long-press or map icon tap → map centred on objective.
 - **Compass edge ticks** (§4): direction without a map rectangle.
-- **Map button** fixed home top-right (16 §4 sketch), ≥48 dp target `[sourced floor via 16]`, opens map centred on Elyra in ≤100 ms `[proposal]`, world paused (16 pause rule).
+- **Map button** fixed home top-right (16 §4 sketch), ≥48 dp target `[Sourced floor via 16]`, opens map centred on Elyra in ≤100 ms `[Proposal]`, world paused (16 pause rule).
 - **Area name toast** on entering a named district/region (16 Tier 2), which builds the player's mental map in words.
 - **"Nearest sanctuary" affordance:** in map and on death screen (16 §7.6); never a HUD arrow pointing home during exploration (that inverts dread into commuting) — compass tick for sanctuary only when tracked/pinned or HP-critical prompt accepted (§4.3).
 
@@ -151,7 +156,7 @@ evidence.
 
 ## 4. Compass & edge indicators
 
-### 4.1 Form `[proposal]`
+### 4.1 Form `[Proposal]`
 
 No top compass *strip* (Skyrim-style) — in iso, camera yaw is fixed, so screen direction already encodes world direction; a strip adds a
 second frame of reference to learn. Instead: **edge indicators** — small ticks clamped to a safe inset rectangle around the screen edge,
@@ -159,19 +164,19 @@ pointing outward toward off-screen targets, sliding along the edge as Elyra move
 
 - Tick = icon + optional distance band (near/mid/far chevrons, not metres; metres invite HUD-staring and expose world smallness). Exact distance lives on the map/journal only.
 - On-screen target: tick fades out; if markers on, a small in-world diamond floats at the target (§7.3); if markers off, nothing — the landmark itself is the indicator.
-- Edge inset respects notch/safe area (29) and never sits under thumbs: ticks on left/right edges fade to 40% opacity in thumb zones `[proposal]` rather than disappearing (disappearing reads as a bug).
+- Edge inset respects notch/safe area (29) and never sits under thumbs: ticks on left/right edges fade to 40% opacity in thumb zones `[Proposal]` rather than disappearing (disappearing reads as a bug).
 
 ### 4.2 What may tick (hard cap)
 
-At most **3 ticks** `[proposal]`: (1) tracked objective, (2) player go-pin, (3) context tick — nearest discovered sanctuary *only* when
+At most **3 ticks** `[Proposal]`: (1) tracked objective, (2) player go-pin, (3) context tick — nearest discovered sanctuary *only* when
 player pins it or accepts the low-HP prompt. Side quests never tick unless tracked (one tracked objective, 16 §7.2). Undiscovered POIs,
 vendors, collectibles: never. A compass that ticks everything is a minimap with worse graphics.
 
 ### 4.3 Behaviour rules
 
-- Tick direction computed from world XZ delta in camera space; because iso yaw is fixed, no smoothing lag beyond 100 ms `[proposal]` ease on appear/disappear. No tick during dialogue/cutscene/boss (16 HUD states), except boss-arena exit if scripted.
-- Markers-off mode (§7.2): objective tick becomes a **broad arc** (wide, soft, no icon precision) or disappears entirely per sub-setting "Guidance: Full / Direction / None" `[proposal]` — default Direction. This is the Elden Ring layer (§2.5): a bearing, not a destination.
-- Arrival radius: tick/pin clears within 6 m `[proposal]` of target or on objective stage advance, whichever first; go-pin auto-clears (BotW §2.3).
+- Tick direction computed from world XZ delta in camera space; because iso yaw is fixed, no smoothing lag beyond 100 ms `[Proposal]` ease on appear/disappear. No tick during dialogue/cutscene/boss (16 HUD states), except boss-arena exit if scripted.
+- Markers-off mode (§7.2): objective tick becomes a **broad arc** (wide, soft, no icon precision) or disappears entirely per sub-setting "Guidance: Full / Direction / None" `[Proposal]` — default Direction. This is the Elden Ring layer (§2.5): a bearing, not a destination.
+- Arrival radius: tick/pin clears within 6 m `[Proposal]` of target or on objective stage advance, whichever first; go-pin auto-clears (BotW §2.3).
 
 
 ## 5. World map screen — touch design
@@ -190,23 +195,23 @@ vendors, collectibles: never. A compass that ticks everything is a minimap with 
 - Full-screen, world paused (16 §7.1). One primary action at a time: nothing selected → explore map; POI selected → its card is primary.
 - Top bar: region name follows map centre (not Elyra), so panning teaches geography; ◎ button recentres on Elyra; double-tap also recentres (16 §7.3). Legend is a sheet, not a permanent sidebar (phone width).
 - Bottom sheet card only on selection; swipe/tap empty map dismisses. Card content per POI type (§10): name, region, one-line lore/function, danger band if relevant, actions (Travel / Track / Place pin / Close).
-- Filters are *show/hide* toggles, default all on; filter state persists per save `[proposal]`. No search box in Ch.1 (POI count small); add list view (§5.7) instead, which doubles as the fast-travel menu.
+- Filters are *show/hide* toggles, default all on; filter state persists per save `[Proposal]`. No search box in Ch.1 (POI count small); add list view (§5.7) instead, which doubles as the fast-travel menu.
 
-### 5.2 Pan / zoom / tap — gesture contract `[proposal values]`
+### 5.2 Pan / zoom / tap — gesture contract `[Proposal values]`
 
 | Gesture | Action | Guardrail |
 |---|---|---|
 | One-finger drag | Pan, with inertia + edge resistance | Drag threshold 10 dp before pan starts, so taps stay taps |
 | Pinch | Zoom about pinch midpoint, 0.6×–3.0× of region fit | Icons/labels counter-scale (§5.4); no rotation — north stays up, ever |
 | Double-tap | Zoom step in; double-tap again at max → recentre Elyra | Never double-tap-to-travel (mis-tap = unwanted teleport) |
-| Tap POI | Select, show card | Hit area ≥48 dp `[sourced floor via 16]` even if icon is 24 dp; nearest-POI wins within radius, sanctuaries win ties |
+| Tap POI | Select, show card | Hit area ≥48 dp `[Sourced floor via 16]` even if icon is 24 dp; nearest-POI wins within radius, sanctuaries win ties |
 | Tap empty | Deselect; second tap same spot → offer go-pin | Go-pin placement is deliberate, not accidental |
 | Long-press empty | Place/move go-pin directly | Haptic tick if available; pin sheet offers stamp types |
 | Two-finger tap / ＋－ buttons | Zoom out/in step | Buttons exist for one-handed play; gestures are never the only path |
 
 - Zoom is continuous but **label/icon tiers snap** (§5.4) so text never sits at unreadable in-between sizes.
 - Pan bounds: continent bounds + 10% margin; rubber-band at edge, no infinite void, no wrapping. Undiscovered continent still pans (silhouette visible, §6) — forbidding pan into fog teaches players the map is fake.
-- Map opens centred on Elyra at "local" zoom (district readable), unless opened from journal objective → centred on objective with Elyra arrow edge-clamped if off-view. Remember last zoom per session `[proposal]`.
+- Map opens centred on Elyra at "local" zoom (district readable), unless opened from journal objective → centred on objective with Elyra arrow edge-clamped if off-view. Remember last zoom per session `[Proposal]`.
 
 ### 5.3 Player position & facing
 
@@ -214,7 +219,7 @@ Elyra arrow: white shard-diamond with navy outline (§10), always visible, pulse
 facing mapped through the same world→map transform (§11.3); when idle, last facing. Indoors/underground: arrow moves to sub-map (§5.6); on
 continent map it sits at the entrance POI with a "inside" badge — never floating over roofs.
 
-### 5.4 Zoom tiers & declutter `[proposal]`
+### 5.4 Zoom tiers & declutter `[Proposal]`
 
 | Tier | Shows | Hides |
 |---|---|---|
@@ -226,7 +231,7 @@ Rules: tracked objective + sanctuaries + Elyra visible at **every** tier (the th
 collision pass hides lower-priority labels first (priority: sanctuary > objective > capital > town > place > service). Icon size constant in
 dp across zoom (counter-scaled), so zooming reveals *more*, not *bigger*.
 
-### 5.5 Player pins `[proposal]`
+### 5.5 Player pins `[Proposal]`
 
 Two classes (BotW-adapted §2.3):
 
@@ -244,7 +249,7 @@ Pins are save data (§11), stored as map-space coordinates + type, never as scen
 ### 5.7 List view (the non-map path)
 
 Map screen toggle: Map | List. List = discovered sanctuaries (travel), tracked/available quests (track), named places (centre map on it).
-This serves players who think in names, one-handed use, and fast travel without pixel-hunting a small icon. List rows ≥56 dp `[proposal, cf.
+This serves players who think in names, one-handed use, and fast travel without pixel-hunting a small icon. List rows ≥56 dp `[Proposal, cf.
 16 inventory slots]`, sorted: sanctuaries by region then distance.
 
 ## 6. Fog, discovery & reveal
@@ -262,15 +267,15 @@ Discovered ──(rest at sanctuary / talk / read)──────────
 - **Discovered:** full icon + name; services appear when individually found/used, not on town discovery (Hollow Knight pin rule §2.2).
 - **Annotated:** one-line lore/function on card; reward for rest/talk, never required for travel or tracking.
 
-### 6.2 Fog reveal mechanics `[proposal]`
+### 6.2 Fog reveal mechanics `[Proposal]`
 
 - Reveal radius around Elyra while exploring: 60 m world units, soft edge (feathered mask), updated at 4 Hz max, written to a persistent reveal mask texture (§11.4). Roads reveal slightly wider (75 m) — travelling the road literally draws the road, reinforcing route learning.
-- Reveal is **live** (not bench-gated, §2.2 reject) and **never re-fogs**. Death does not roll back discovery (Hollow Knight keeps explored rooms on death `[sourced]`; same here — knowledge is not loot).
+- Reveal is **live** (not bench-gated, §2.2 reject) and **never re-fogs**. Death does not roll back discovery (Hollow Knight keeps explored rooms on death `[Sourced]`; same here — knowledge is not loot).
 - Fog visual: deep navy wash + faint contour/silhouette, **not** black void and not parchment cloud. Discovered land uses the map art (§10.3); the contrast discovered/undiscovered must survive greyscale (16 rule).
 
 ### 6.3 Sanctuary pulse
 
-First attunement at a sanctuary reveals a large radius (250 m `[proposal]`, roughly its district) at lower detail: terrain + roads +
+First attunement at a sanctuary reveals a large radius (250 m `[Proposal]`, roughly its district) at lower detail: terrain + roads +
 named-place silhouettes, but **not** services/secrets. Fiction: white crystal light "remembers" the land. This replaces BotW towers/Genshin
 statues (§2.3–2.4) and makes each sanctuary arrival a map-progress beat. Repeat rests do not re-pulse.
 
@@ -278,7 +283,7 @@ statues (§2.3–2.4) and makes each sanctuary arrival a map-progress beat. Repe
 
 Grants: map icon/name, fast-travel eligibility (sanctuaries), journal place reference, area-name toast on entry. Does **not** grant:
 completion %, collectible counts, enemy intel, or auto-reveal of nearby secrets. Discovery toast: small, bottom-safe-area, name + icon, ≤2.5
-s `[proposal]`, queued never stacked, suppressed in combat (shown after).
+s `[Proposal]`, queued never stacked, suppressed in combat (shown after).
 
 ## 7. Quest markers, tracking & journal integration
 
@@ -288,7 +293,7 @@ s `[proposal]`, queued never stacked, suppressed in combat (shown after).
 - Auto-track: new main-quest stage auto-tracks; new side quest does not steal tracking (toast offers "Track" action). Stage advance keeps tracking; quest completion falls back to main quest, toast says so.
 - Tracked objective surfaces in exactly four places: HUD chip, journal detail, map marker/area, compass tick. Same icon, same words (13 §4.5 objective line) in all four — divergence is a bug class (§13 Gate N4).
 
-### 7.2 Marker modes (canon toggle, specified) `[proposal shape]`
+### 7.2 Marker modes (canon toggle, specified) `[Proposal shape]`
 
 Setting **Quest markers: Full / Direction / Off**, default **Full** for Chapter 1 onboarding, changeable anytime in Settings + journal
 header (one tap, no menu dive), applies immediately, persists per device.
@@ -304,12 +309,12 @@ fresh tester with journal+world cues, that stage fails QC (§13), however good F
 
 ### 7.3 Marker precision — authored per objective stage
 
-Each quest stage declares precision in data (§11.2); writers + level design choose, UI renders. Default by type `[proposal]`:
+Each quest stage declares precision in data (§11.2); writers + level design choose, UI renders. Default by type `[Proposal]`:
 
 | Precision | Use for | Render |
 |---|---|---|
 | `exact` | Talk to named NPC in a town, interact object, boss door | Pin at target; if target moves, pin follows actor (§11.2) |
-| `area` | Search, hunt, find-the-thing, rumoured place | Circle radius 40–120 m `[proposal]` centred near, not on, the answer; shrinks once when player enters and stage allows ("narrowing") |
+| `area` | Search, hunt, find-the-thing, rumoured place | Circle radius 40–120 m `[Proposal]` centred near, not on, the answer; shrinks once when player enters and stage allows ("narrowing") |
 | `region` | Travel to a region/town not yet discovered | Rumoured label at region/town, no circle |
 | `hidden` | Twist, ambush, "follow quietly", discovery beat | No marker in any mode; journal words carry it; stage must be short/local |
 
@@ -318,7 +323,7 @@ precision is `area` or lower. If the fun verb is *reach/talk/fight*, `exact` is 
 
 ### 7.4 Journal as guidance (words, not just pins)
 
-Journal detail (16 §7.2 layout) adds a **"How to get there"** line, authored per stage `[proposal]`: relative direction from a known
+Journal detail (16 §7.2 layout) adds a **"How to get there"** line, authored per stage `[Proposal]`: relative direction from a known
 landmark ("North-east of Briarford sanctuary, past the mill ford"), updated if the stage's anchor landmark is undiscovered ("Ask in
 Briarford" fallback). Writers own the sentence (13); system owns anchor validity check (§13). Completed stages keep their text —
 returning-player recap (16 §7.2).
@@ -338,7 +343,7 @@ Level/writing checklist per main-quest stage (with `21` attractor rule):
 ### 8.1 The origin question — canon ambiguity, flagged
 
 Canon: "free sanctuary-to-sanctuary fast travel." Two readings: **(A) Strict:** travel only *from* a sanctuary *to* a discovered sanctuary.
-**(B) Convenient:** from anywhere safe (out of combat), travel *to* a discovered sanctuary. CrossCode/Genshin use (B) `[sourced §2.1,
+**(B) Convenient:** from anywhere safe (out of combat), travel *to* a discovered sanctuary. CrossCode/Genshin use (B) `[Sourced §2.1,
 §2.4]`; Dark Souls-style bonfire travel is (A).
 
 **Proposal: (B) with fiction cover** — Elyra's shards resonate with a discovered sanctuary's crystal; she travels *to* sanctuary light,
@@ -354,27 +359,27 @@ present as canon.
 Map/List → tap discovered sanctuary → card (name, region, danger band, services,
   "last rested" if respawn point) → [Travel] → confirm only if destination is in a
   higher danger band or story-flagged; else immediate → input lock, shard-white
-  fade (≤600 ms [proposal]) → loading state with destination name + one lore/tip
+  fade (≤600 ms [Proposal]) → loading state with destination name + one lore/tip
   line + real progress (20: threaded-load polling, never fake bar) →
   claim/load/verify (20 §12) → arrive facing sanctuary crystal, camera settled,
   autosave (20 §6) → control returns.
 ```
 
-- No cost, no cooldown, no consumable `[canon: free]`. Cooldowns on free travel are friction theatre.
+- No cost, no cooldown, no consumable `[Canon: free]`. Cooldowns on free travel are friction theatre.
 - Blocked states explain themselves in the card/button, never silent grey: "In combat", "During story moment", "Undiscovered — reach it on foot first". Blocked in: combat aggro, boss, dialogue, cutscene, falling/climbing, interior dungeon unless at its entrance sanctuary.
 - Cancel: during fade before claim, back cancels; after claim, no cancel (state machine integrity, `20` §12) — show progress instead.
 - Failure: abort to origin sanctuary with plain message (`20` §12 verify step); never strand, never duplicate Elyra, never lose quest state.
-- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (navy route, §10) — teaches geography while loading, turning wait into orientation. If load is fast (<800 ms `[proposal]`), skip straight through; do not pad to show the art.
+- Loading screen is map-flavoured: destination region silhouette + route line drawn from origin (navy route, §10) — teaches geography while loading, turning wait into orientation. If load is fast (<800 ms `[Proposal]`), skip straight through; do not pad to show the art.
 
 ### 8.3 Sanctuary discovery rules
 
-- **Attune by interaction**, not proximity: reach crystal, prompt "Attune", 1.2 s channel `[proposal]`, interruptible by damage. Proximity alone (within 25 m `[proposal]`) marks it *seen*: hollow white icon on map, light visible in world, but no travel/respawn until attuned. Seen-but-not-attuned is a deliberate "come back" hook (BotW shrine proximity rule, adapted §2.3).
+- **Attune by interaction**, not proximity: reach crystal, prompt "Attune", 1.2 s channel `[Proposal]`, interruptible by damage. Proximity alone (within 25 m `[Proposal]`) marks it *seen*: hollow white icon on map, light visible in world, but no travel/respawn until attuned. Seen-but-not-attuned is a deliberate "come back" hook (BotW shrine proximity rule, adapted §2.3).
 - First Briarford sanctuary: scripted teach (§9.4) — attune, pulse reveal (§6.3), map opens once showing what changed, respawn explained in one line. No other forced map opens in the game.
 - Attunement grants: respawn point moves here, fast-travel destination, pulse reveal (first time), autosave (`20` §6), annotation of nearby discovered places. Resting (heal/time) is a separate verb from attuning if design wants it; do not conflate in UI copy.
 - Undiscovered sanctuaries are **not** shown on the map, even as "?". Rumour may name a region ("a sanctuary beyond the ford") without a pin. The crystal light column in-world is the advertisement (L0 layer).
 - Corrupted/disabled sanctuary (story): icon cracks, travel blocked with reason, respawn falls back to previous sanctuary, journal notes it. Never silently remove a travel point the player relies on.
 
-### 8.4 Spacing & count guidance `[proposal — spacing owned by 21 §9, synced 2026-12-27]`
+### 8.4 Spacing & count guidance `[Proposal — spacing owned by 21 §9, synced 2026-12-27]`
 
 - Adjacent sanctuaries on the main route: **400–650 m / 80–130 s pure walk /
   3–5 min experienced** (21 §9.1; the earlier "3–6 min" only cohered as
@@ -388,7 +393,7 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
 
 ### 8.5 Arrival safety
 
-- Arrival point: authored spawn at crystal, facing outward landmark, outside NPC dialogue trigger radii — **no auto-dialogue, no quest trigger, no ambush** within 10 m / 5 s of arrival `[proposal]` (Genshin lesson §2.4). Enemies do not aggro during fade-in.
+- Arrival point: authored spawn at crystal, facing outward landmark, outside NPC dialogue trigger radii — **no auto-dialogue, no quest trigger, no ambush** within 10 m / 5 s of arrival `[Proposal]` (Genshin lesson §2.4). Enemies do not aggro during fade-in.
 - Time/weather on arrival: whatever world state says (`20` world deltas); fast travel is not a time-skip unless resting explicitly is.
 - Companions/quest NPCs: pinned actors re-resolve per `20` §11; travel never despawns a quest-critical NPC into an unloaded cell without a journal-visible location update.
 
@@ -402,7 +407,7 @@ icon fails review.
 
 ### 9.2 Sanctuary light & sound
 
-White crystal light column/beam visible over roofs/trees at district scale, gentle pulse; soft chime within ~30 m `[proposal]`, directional
+White crystal light column/beam visible over roofs/trees at district scale, gentle pulse; soft chime within ~30 m `[Proposal]`, directional
 enough to follow around a corner (Hollow Knight Cornifer-hum lesson §2.2). No other white light columns in the world — reserve the signal
 (colour law §10.2). Corruption purple glow is the anti-landmark: visible danger, never a destination the marker would choose.
 
@@ -427,7 +432,7 @@ No step may require reading a help page. If a tester asks "how do I…", the tea
 
 ## 10. Map art production & icon/colour law
 
-### 10.1 Rendered vs hand-drawn — decision `[proposal]`
+### 10.1 Rendered vs hand-drawn — decision `[Proposal]`
 
 **Hybrid: rendered base for truth, hand-painted pixel pass for identity, runtime vector-style overlays for information.**
 
@@ -439,19 +444,19 @@ No step may require reading a help page. If a tester asks "how do I…", the tea
 
 Production rules:
 
-- Capture at 2× final map texture resolution `[proposal]`; final continent texture ≤4096×4096, region tiles 2048×2048 if needed (§12). Pixel-crisp: nearest-neighbour where the art is pixel, linear only on fog feather.
+- Capture at 2× final map texture resolution `[Proposal]`; final continent texture ≤4096×4096, region tiles 2048×2048 if needed (§12). Pixel-crisp: nearest-neighbour where the art is pixel, linear only on fog feather.
 - Paint-over works on a locked render underlay; any geography change (road moved, coast edited) triggers re-render + diff review — paint layer must be re-checked against diff, sign-off recorded.
 - Map art is **not** a screenshot substitute for visual QC of the world (master directive: real renderer captures for world proof). Map capture is a production input, labelled as such.
 - Day/night/weather do not change map art. Corruption spread by story state = separate overlay mask toggled by flag, not repainted base.
 - Interior/dungeon maps: same pipeline, smaller canvas, breadcrumb (§5.6).
 
-### 10.2 Colour law (map) `[canon anchors + proposal assignments]`
+### 10.2 Colour law (map) `[Canon anchors + proposal assignments]`
 
 | Colour | Means | Never means |
 |---|---|---|
-| **White / crystal-white** | Sanctuary, Elyra arrow, attunement light `[canon: white crystal = Elyra/sanctuary only]` | Generic POI, loot, vendor |
+| **White / crystal-white** | Sanctuary, Elyra arrow, attunement light `[Canon: white crystal = Elyra/sanctuary only]` | Generic POI, loot, vendor |
 | **Navy** | Route/go-pin, player authorship, fog wash, UI surfaces (16 identity) | Danger, corruption |
-| **Purple** | Corruption, corrupted places/enemies, danger-by-corruption `[canon]` | Quest objective, player pin, "magic" decoration |
+| **Purple** | Corruption, corrupted places/enemies, danger-by-corruption `[Canon]` | Quest objective, player pin, "magic" decoration |
 | **Gold** | Tracked objective accent + UI trim only (16) | Currency on map, rarity, sanctuary |
 | Region palettes | Terrain/district identity (21 region sheets) | Marker semantics — a green icon must not mean "safe" by accident |
 
@@ -462,7 +467,7 @@ capture is a QC gate (§13), not a nicety.
 
 ### 10.3 Icon & label production
 
-- One icon atlas for map family (16 §13), authored at 96×96, displayed 24–36 dp `[proposal]`, mipmapped; silhouette-first design reviewed at 24 dp on a real phone in sunlight (29), not at 400% in an editor.
+- One icon atlas for map family (16 §13), authored at 96×96, displayed 24–36 dp `[Proposal]`, mipmapped; silhouette-first design reviewed at 24 dp on a real phone in sunlight (29), not at 400% in an editor.
 - Labels: text rendered runtime (never baked), parchment-white with navy halo/shadow, size tiers by place rank, collision pass §5.4. Region names letterspaced caps; place names sentence case; rumoured italic.
 - New POI type = new shape + legend entry + filter decision + data enum (§11) in one ticket; no icon ships without its legend row.
 
@@ -505,7 +510,7 @@ gracefully, never points into unloaded void — `20` §10 rule). `area` centre i
 ### 11.3 World → map transform
 
 One affine transform per map canvas, defined by two authored corner anchors (world XZ → map UV), stored in map definition, unit-tested:
-continent corners + Briarford sanctuary + one far POI must round-trip world→map→world within 1 m `[proposal]`. North = −Z (or as authored,
+continent corners + Briarford sanctuary + one far POI must round-trip world→map→world within 1 m `[Proposal]`. North = −Z (or as authored,
 but one convention, documented on the map definition, never per-region). Iso camera yaw does not enter the transform; map is north-up
 (§5.2), compass ticks convert via camera basis separately (§4.3). Any world resize/reposition invalidates anchors → re-capture (§10.1) +
 re-test.
@@ -550,14 +555,14 @@ precision × marker mode × discovery state) — testable headless.
 
 Memory rule: map textures load on first map open and may stay resident (cheap); dungeon sub-maps unload on exit. No SubViewport for
 map/minimap in Ch.1 — if §3.4 ever triggers, its budget comes from VFX, reviewed explicitly, update mode `WHEN_VISIBLE`/throttled, never
-full-res `UPDATE_ALWAYS` `[sourced engine guidance §17]`.
+full-res `UPDATE_ALWAYS` `[Sourced engine guidance §17]`.
 
 ## 13. QC gates — PASS / FAIL / NOT RUN / BLOCKED
 
 Maker ≠ QC (master directive). Visual proof = real Blazium renderer capture on device, inspected internally, sent to Neonyne only on ask.
 Until a gate is run, its status is **NOT RUN** — never implied PASS.
 
-| Gate | Test | PASS bar `[proposal]` |
+| Gate | Test | PASS bar `[Proposal]` |
 |---|---|---|
 | **N1 First navigation** | 5 fresh testers, Ch.1 opening → Briarford sanctuary → first objective, markers Full; then repeat segment markers Off | ≥4/5 complete both without help; zero "how do I open map/travel" questions |
 | **N2 No-minimap validation** | Same route, orientation questions at 3 stops ("point toward sanctuary/objective") | ≥4/5 point within 45° using world+compass; else §3 decision reopens with data |
@@ -619,7 +624,7 @@ continent-scale map features (region tiles, search, trail) before West passes N1
 
 ## 17. Sources
 
-Reference-game and engine facts `[sourced]` above; design synthesis is Eclipsia's own. Accessed 2026-12-27.
+Reference-game and engine facts `[Sourced]` above; design synthesis is Eclipsia's own. Accessed 2026-12-27.
 
 - Alabaster Dawn (map reminders, landmark/checkpoint fast travel, chosen guidance): https://games.gamingtrend.com/alabaster-dawn · https://www.gamebrief.net/blog/alabaster-dawn-map-guide-2026
 - CrossCode fast travel (free, discovered landmarks, not in battle): https://twinfinite.net/guides/crosscode-fast-travel/ · https://www.switchaboo.com/crosscode-switch-review/ · map-entry friction: https://fingerguns.net/reviews/2020/07/08/crosscode-ps4-review-mmo-memories-mmo-problems/
@@ -629,5 +634,5 @@ Reference-game and engine facts `[sourced]` above; design synthesis is Eclipsia'
 - Elden Ring Guidance of Grace / beacons / map fragments: https://www.bandainamcoent.com/news/elden-ring-introduction-part-3-gameplay-overview · marker-precision framing: https://www.cloudspress.com/do-quest-markers-ruin-exploration-in-rpgs-frequently-asked-questions/
 - Godot SubViewport minimap cost/update modes: https://uhiyama-lab.com/en/notes/godot/subviewport-techniques/
 
-*End of workflow 46. Update `[proposal]` values with device/playtest data as Gates N1–N10 run; record D1–D10 decisions here and in
+*End of workflow 46. Update `[Proposal]` values with device/playtest data as Gates N1–N10 run; record D1–D10 decisions here and in
 canon/docs in the same cycle they are made.*

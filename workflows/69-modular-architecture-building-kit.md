@@ -1,5 +1,32 @@
 # 69 — Modular Architecture & Building Kit (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** renderer cost/budgets → 52 (+41 asset budgets, 08 device proof, 29 tiers; draw tiers in BOUNDARIES).
+> **Summary card:** Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m.
+> **NOT RUN owner:** roles/03 + roles/06. **Unblock:** house/kit test built, snapped and captured in Blazium; device worst-view proof.
+
 > **Boundary header — read first.** **Owns:** the modular building-kit *system* — footprint/grid law,
 > wall/roof/door/window/stair/chimney module contracts, socket/pivot/snap rules, variant and culture-variant rules,
 > kitbash/reuse governance, how kit pieces are assembled into shippable buildings (merge/instancing strategy), the
@@ -14,8 +41,7 @@
 > `50-isometric-game-design.md`; terrain/ground contact → `53-terrain-ground-roads-water.md`; lore/culture generation
 > and continuity → `59-lore-worldbuilding-canon-continuity.md`; research method → `44-how-to-research-game-dev.md`. If
 > this file and an owner disagree, the owner wins (`BOUNDARIES.md`). **Supersedes:** nothing. It is the system layer
-> 03's starter kit list and 41 §9.2's house example point at but do not specify. Coordinator/integrator: add the
-> ownership row + router entry; this file deliberately did not edit them. **Status:** research + production proposal,
+> 03's starter kit list and 41 §9.2's house example point at but do not specify. BOUNDARIES ownership row present; router/index sync is integrator-owned — verify there. **Status:** research + production proposal,
 > 2026-12-27. The house model test is running; no kit piece has been built, snapped, merged, or device-proven under this
 > playbook. Every gate in §17 is **NOT RUN** unless a later dated entry says otherwise.
 
@@ -31,8 +57,8 @@ where stated) · `[Verify]` open check, status `NOT RUN` until run. **Every numb
 [Sourced].** A number with no label is a defect.
 
 **Budgets that bind this file [Canon, provisional via BOUNDARIES.md — it wins over 41's older scene table]:** draw calls
-**≤120 design target / >150 review / >300 ship-block** in the worst view; **≤250k visible tris** pre-shadow; texel
-density **64 px/m candidate** (32/128 in test, owner 04); GLB optimisation only `gltfpack -noq -kn -km` — **no Draco, no
+**≤120 design target / target ≤150 (BOUNDARIES tiers) / >300 ship-block** in the worst view; **≤250k visible tris** pre-shadow; texel
+density **128 px/m current town lock** (64 px/m [superseded] was the earlier candidate; owner 04); GLB optimisation only `gltfpack -noq -kn -km` — **no Draco, no
 meshopt, no quantization, no KTX2** until Blazium smoke proof (owner 41). Camera pitch −30° vs −35.264° is **UNDECIDED**
 [Canon, owner 50]; kit pieces must read at both (§5.4).
 
@@ -40,7 +66,6 @@ meshopt, no quantization, no KTX2** until Blazium smoke proof (owner 41). Camera
 > **Environment-fit pointer (2026-12-28):** 04 §"Making the 3D environment
 > fit the detailed 2D cast" owns environment↔cast cohesion (gates EF1–EF9,
 > all NOT RUN, proposals until A/B + Neonyne verdict). This file owns building-kit construction; kit texel density and door/storey proportions follow 04 EF1/EF6 (128 px/m + H-ratios proposal), sheet layout must be re-cut if EF9 locks otherwise.
-
 
 ## 0. Verdict in one page
 
@@ -180,7 +205,7 @@ expectation once established.
 `[Sourced §19.4]` Independent environment-art guides converge: lock module, pivot convention, and texel density before
 modelling; greybox from the kit's own proxy pieces so layout is never rebuilt; fight repetition cheapest-first — trim
 sheets, vertex paint, decals/dressing, then hero pieces. Numbers in those guides (4 m modules, 512 px/m) are
-first-person/desktop values: **contrast, not targets** — Eclipsia's are 2 m / 64 px/m candidate [Proposal/ Canon via
+first-person/desktop values: **contrast, not targets** — Eclipsia's are 2 m / 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] candidate [Proposal/ Canon via
 03/04/BOUNDARIES].
 
 - **Take:** the three-lock rule; proxy-greybox (our blockout pieces share final footprints/pivots, §13.2);
@@ -495,7 +520,7 @@ house_briar_a (facade)          house_briar_hero (enterable)
 | Anything that fades individually | Own fade-group mesh, never MultiMesh | MultiMesh cannot fade one instance [Sourced §19.5] |
 | Anything animated (door leaf, gate, banner cloth) | Own node/mesh | Merge would freeze it |
 
-Automatic instancing of identical MeshInstance3D is Forward+-only; on Mobile do not assume batching [Sourced via 41
+Automatic instancing of identical MeshInstance3D is Forward+-only; on Mobile/`gl_compatibility` (verify-current renderer) do not assume batching [Sourced via 41
 §5.2]. Shared material alone does not collapse draws — merging/instancing does.
 
 ### 7.4 GridMap verdict
@@ -785,7 +810,7 @@ placements. All counts [Proposal]; tri budgets per 41 §5.1 rows.
   the buildings [Proposal].
 - Hero interior delta (3 buildings): interior trim set (skirting, hearth, interior door frame, fireplace socket) +4
   pieces, shared across heroes; furniture is 03 props, not kit [Proposal].
-- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at 64 px/m candidate
+- Textures: 1 trim sheet 256² + 1 prop/dressing atlas 256² + tiling fields (plaster, stone, roof) at 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES] candidate
   [Proposal via 54 §12.1/04]; emissive pane/lamp cells in atlas.
 
 ### 15.2 Placement estimate (what the BOM buys)
@@ -843,7 +868,7 @@ evidence link.
 | K6 Fade/occlusion | Behind-house fade, hero enter/exit reveal, stub collision, no baked occluder on fade groups, telegraph visibility behind buildings | NOT RUN |
 | K7 Canon seal | No sanctuary/corruption pieces in ordinary recipes; colour-law scan; ≤1 cross banner/building; facade honesty (no ajar/glow tease) | NOT RUN |
 | K8 Pipeline round-trip | Blender→GLB→Blazium 0.9.149: groups/names/collision suffixes survive; gltfpack `-noq -kn -km` only; EXT_mesh_gpu_instancing behaviour recorded either way | NOT RUN |
-| K9 Worst-view budget | Plaza combat view on device: draw calls vs ≤120/>150/>300, visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
+| K9 Worst-view budget | Plaza combat view on device: draw calls vs ≤120/target ≤150 / ship-block >300 (BOUNDARIES tiers), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
 | K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | NOT RUN |
 
 Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; K8 with first bake; K9 at first full street on

@@ -1,5 +1,8 @@
 # PERF-02 + ROUTE-02 (cycle2) — 2026-12-28
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks: 52 §17, 08 §3/§5, 06 §15 (via find_playbook.py).
 Budget BOUNDARIES: draws ≤120 design, >150 review, >300
 ship-block incl. shadow/UI worst view. Ch1 NOT READY, Gate 1A 0/2.

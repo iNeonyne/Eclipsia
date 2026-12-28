@@ -1,11 +1,13 @@
-# Playbook: Git LFS — when Eclipsia adopts it, and when not
+# Playbook: Git LFS — honest current state (2026-12-28), adoption rules
+
+> **Installed locally (2026-12-28), machine-local** (outside this repo; paths below are this machine's, not repo paths). Direction: HD-2D detailed 2D cast 256x384, 8-dir guaranteed/16 stretch, mobile-only Android, Blazium 0.9.149.
 
 > Context: Eclipsia (3D isometric, pixel-texture, mobile-only Android,
 > Blazium/Godot + Blender sources, agents headless). Local-first; GitHub
 > `iNeonyne/Eclipsia` is a public milestone mirror, pushes only with
 > explicit Neonyne approval. **This playbook does not adopt LFS** — it is
 > the decision procedure. Strategy home: playbook
-> `~/workspace/workflows/37-version-control-backup.md` (§6 LFS decision,
+> `workflows/37-version-control-backup.md` (§6 LFS decision,
 > §6.5 starter patterns, locking §7); this file is the per-tool companion.
 
 ## Version / path / licence
@@ -13,8 +15,8 @@
 | Item | Value |
 |---|---|
 | Git LFS | **3.8.1** (`git-lfs/3.8.1 (GitHub; linux amd64; go 1.27.3)`, verified), MIT |
-| Binary | `~/workspace/tools/bin/git-lfs` (14 MB) — use via `PATH=~/workspace/tools/bin:$PATH git lfs …` |
-| State today | Installed, **not adopted** for the game repo (no `.gitattributes` LFS tracking decision recorded). Do not `git lfs install`/track/migrate without the adoption ticket below. |
+| Binary | `~/workspace/tools/git-lfs` (machine-local, outside this repo; Git LFS **3.8.1**) — use via `PATH=~/workspace/tools:$PATH git lfs …` |
+| State today (2026-12-28) | Root `.gitattributes` **does** cover `*.glb`, `*.blend`, `*.fbx` (`filter=lfs diff=lfs merge=lfs -text`), **but** the main GLB/BLEND files already in the repo are plain Git blobs with **~0 LFS objects**, and PNGs (~1.73 GB) are **not** LFS-tracked. So LFS is configured on paper, not actually carrying the assets. **No asset migration** is performed or implied by this file; any migration needs explicit user approval. |
 
 How it works: tracked files become small text pointer files in Git; real
 content lives on an LFS server (or local `.git/lfs` cache), fetched on
@@ -82,7 +84,7 @@ If any box is unchecked: stay on plain Git + size discipline
 ## Exact agent commands
 
 ```bash
-export PATH=$HOME/workspace/tools/bin:$PATH
+export PATH=$HOME/workspace/tools:$PATH  # machine-local git-lfs 3.8.1
 git lfs version                       # expect 3.8.1
 
 # --- inspection (safe any time, read-only) ---
@@ -159,13 +161,14 @@ mergeable; it only prevents simultaneous edits.
 
 ## Verdict
 
-**INSTALLED, NOT ADOPTED — adopt on trigger, not vibes.** git-lfs 3.8.1 is
-ready; plain Git + size discipline serves Eclipsia until playbook 37's
-threshold/boxes are met. Locking policy lives in 37 §7 either way.
+**INSTALLED (machine-local, 3.8.1), `.gitattributes` covers glb/blend/fbx,
+but ~0 LFS objects — main GLB/BLEND are plain blobs and PNGs (~1.73 GB)
+are not LFS-tracked. No migration without explicit user approval.**
+Locking policy lives in 37 §7 either way.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md`; `git lfs version` verified 2026-12-27.
-- Playbook 37: `~/workspace/workflows/37-version-control-backup.md` (§6–§7, §12).
+- Local: machine-local `~/workspace/tools/git-lfs` (3.8.1); root `.gitattributes` in this repo.
+- Playbook 37: `workflows/37-version-control-backup.md` (§6–§7, §12).
 - Git LFS: https://git-lfs.com — docs/man pages in https://github.com/git-lfs/git-lfs
 - GitHub LFS quotas/limits: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage

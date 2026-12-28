@@ -1,5 +1,8 @@
 # Chapter 1 finish — 2h HD-2D cycle (started 2026-12-28 07:31 Asia/Damascus)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Direction (Neonyne, latest): HD-2D style liked, better/bigger 2D
 characters, MC 2D detailed art, crystals 2D, 16 directions, keep iso
 (not 3/4), studio full permission, QC handles candidate->final, don't

@@ -1,5 +1,8 @@
 # Playbook: inklecate — Ink dialogue compiler gate for Eclipsia
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: Eclipsia (3D isometric, pixel-texture, mobile-only Android,
 > Blazium/Godot, agents headless). Dialogue is text-only. **Chapter 1
 > dialogue is authorised; later chapters are not yet** — the compiler gate
@@ -11,7 +14,7 @@
 | Item | Value |
 |---|---|
 | inklecate | **1.2.1**, MIT (inkle) |
-| Binary | `~/workspace/tools/bin/inklecate` (62 MB, self-contained; SHA-256 verified at install per APPS.md) |
+| Binary | `tools/bin/inklecate (machine-local, wiped)` (62 MB, self-contained; SHA-256 verified at install per APPS.md) |
 | Usage line (verified) | `inklecate <options> <ink file>` — no `--help`/`--version` flag; bad flags print usage |
 | Output | compiled story JSON for an Ink runtime (C#/JS ports; Blazium needs a GDScript Ink runtime or a ticketed bridge — see Gotchas) |
 
@@ -70,7 +73,7 @@ authorised files for regression checks is always allowed.
 INK=$HOME/workspace/tools/bin/inklecate
 
 # Compile gate (entry file pulls its INCLUDEs)
-$INK -o /tmp/ch1.json ~/workspace/Eclipsia-Godot/dialogue/ch1/main.ink
+$INK -o /tmp/ch1.json game (historical name Eclipsia-Godot; machine-local, not a current repo path)/dialogue/ch1/main.ink
 echo "exit=$?"        # must be 0; errors print with file:line
 
 # Verbose timings (slow INCLUDE graphs)
@@ -136,12 +139,12 @@ without a ticket — plugin code execution).
 
 ## Verdict
 
-**KEEP — compile gate only.** inklecate 1.2.1 is the fast headless proof
+~~**KEEP — compile gate only.** inklecate 1.2.1 is the fast headless proof~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 that authorised dialogue is syntactically sound. It grants no writing
 authorisation and no in-game claim.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md`; binary usage output verified 2026-12-27.
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; binary usage output verified 2026-12-27.
 - Ink / inklecate: https://github.com/inkle/ink
 - Ink writing docs: https://github.com/inkle/ink/blob/master/Documentation/WritingWithInk.md

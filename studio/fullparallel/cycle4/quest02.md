@@ -1,5 +1,8 @@
 # QUEST-02 — writer + seen fixes (maker, QC owed)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Playbooks 13 §3.3/5.6/7, 64 §10/11/12. Canon §36 close unchanged:
 Nia's want stays witnessed, Maren's silence untouched.
 

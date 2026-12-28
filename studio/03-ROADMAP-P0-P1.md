@@ -1,8 +1,10 @@
-# 03 — Roadmap: P0 Re-baseline + P1 3D Prototype (P2 gate summary)
+# 03 — Roadmap: P0 Re-baseline + P1 HD-2D Prototype (P2 gate summary)
 
-> **Eclipsia lock:** story-driven dark-fantasy action RPG; **3D isometric**
-> models with **pixel-art textures**; **mobile-only Android** (landscape,
-> two-thumb touch); Blazium/Godot + GDScript; Blender for modelling/rigging.
+> **Current direction (lock 2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`.
+> Where body text below says 3D Elyra / 3D character rig / pixel-texture characters / desktop, it is **superseded**: read as detailed 2D cast (256x384, 8-dir guaranteed/16 stretch) in isometric 3D town, 12 white shards as separate 2D sprites, mobile-only Android. Historical phase evidence is preserved, not a current claim.
+
+> **Eclipsia lock:** story-driven dark-fantasy action RPG; **HD-2D**: isometric 3D town + detailed 2D cast 256x384; **mobile-only Android** (landscape,
+> two-thumb touch); Blazium/Godot + GDScript; Blender for 3D town/props only.
 > Director: Neonyne. Execution: parallel AI agents on disjoint scopes,
 > independent QC for code/proof claims (makers never self-QC).
 >
@@ -49,8 +51,8 @@
   finished 2D town demo as layout/dialogue-flow reference. Reuse value is
   **unproven per system** until the P0 audit runs each one in the current
   3D build. 2D art is not a 3D asset source.
-- 3D so far: **Elyra / well / stairs prototypes — not 1:1, no rig yet.**
-  No production 3D pipeline (model → pixel texture → rig → animate →
+- Town/props so far: well/stairs prototypes candidate; **Elyra is 2D cast, not a 3D model** (any 3D Elyra prototype is historical reference only).
+  No proven HD-2D pipeline (2D sprite 256x384, 8/16-dir → import →
   import → light → optimise → capture/QC) is proven end-to-end.
 - **Chapter 1 is not ready. Gate 1A is 0/2, not passed.** Device/FPS/touch,
   playtest, listening and visual-quality verdicts for the 3D direction:
@@ -142,7 +144,7 @@ audio, UI/HUD, save, sanctuary/respawn, streaming logic — one verdict with
 evidence: **Keep as-is / Adapt / Rewrite / Drop**.
 
 - [ ] Evidence means it **runs in the current Blazium 3D build** (import →
-  parse → Autowork/autotest rung named per `04-GATES-AND-QC.md` §4), not
+  parse → Autowork rung via `game/tools/run_blazium.sh` / `game/tools/proof_ladder.sh` + `game/.autoworkconfig.json` (any `verify.sh`/`validate_content.py`/`autotest.gd` mention is a proposal/historical, not a current entry point) named per `04-GATES-AND-QC.md` §4), not
   "it worked in 2D". 2D assumptions baked in (2D nodes/coords, sorting,
   sprite-space UI) are named per system.
 - [ ] A Rewrite verdict on dialogue/quest state or save is a **P1 blocker**
@@ -203,10 +205,10 @@ Lock draft numbers now so P1 can falsify them; label every value
 - [ ] Material/lighting language: how pixel textures sit on 3D forms,
   texel density rule, palette/contrast rules, neutral lighting look,
   day look for Briarford. Strong contrast, elements must not blend.
-- [ ] Elyra identity translation to 3D: approved hood-off identity
+- [ ] Elyra identity as detailed 2D sprite (256x384): approved hood-off identity
   (short white bob, red eyes/gems, thin gold halo + gold ear units,
   tattered black cloak, purple scarf/lining only, black armour dress,
-  mechanical gloves/boots), **shards as a separate flying layer** that
+  mechanical gloves/boots), **12 white shards as separate 2D sprites / flying layer** that
   visibly assembles into forms — never a solid standalone weapon sprite/
   model. Identity/look verdicts are Neonyne's; art has **no independent
   QC gate** (maker checks + Neonyne look verdict; see
@@ -257,8 +259,7 @@ a phone**, and can Elyra move/fight in 3D at all?
 → dash → fight → kill one enemy type in a greybox Briarford street, reading
 every telegraph in time, without losing Elyra to camera occlusion or thumb
 occlusion?*
-**State at exit:** greybox Briarford street fragment; Elyra (prototype
-model, **first rig**) moves, dashes, soft-aims; **one form** (recommend
+**State at exit:** greybox Briarford street fragment; Elyra (2D sprite prototype) moves, dashes, soft-aims; **one form** (recommend
 **Dual Blades** first — fastest read on shard assembly) with basic attack
 + 1 skill; 1 enemy type with ≥0.45 s telegraph; ≤6-enemy / ≤3-telegraph
 caps enforced in data; camera follows without clipping through test
@@ -302,13 +303,12 @@ wrong — stop and reassess, don't silently extend.
   fires. (Listening verdict itself is a Neonyne gate — NOT RUN until he
   listens; see `04-GATES-AND-QC.md` §6.)
 
-**B. Character / rig / animation pipeline (M) — the critical path**
-- **First rig** for Elyra in Blender: bone set, shard attachment points,
-  cloak/hair handling decision recorded (what moves, what is faked).
+**B. Character 2D sprite / animation pipeline (M) — the critical path**
+- **First 2D cast set** for Elyra: 256x384 cell, 8-dir guaranteed (16 stretch), cloak/hair/shard handling recorded.
 - Animation blockouts: idle / run / dash / basic attack / skill / hurt /
   death. Blockout quality is honest: timing and readability judged,
   polish explicitly not claimed.
-- **Blender → Blazium import pipeline v1**, written as repeatable steps:
+- **2D sprite → Blazium import pipeline v1** (Blender only for 3D town/props), written as repeatable steps:
   scale, axis/orientation, naming, pixel-texture assignment + filtering,
   materials, manifest entry, budgets check. The test is a **second agent
   reproducing it from the written steps** — pipeline, not heroics.
@@ -370,7 +370,7 @@ P0 budgets + reuse verdicts
 
 | Dependency | Blocks | Notes |
 |---|---|---|
-| Rig + import pipeline repeatable | Every character/enemy/boss; all combat polish | Biggest unknown today (no rig yet). Risk-first: P1, one character only. |
+| 2D sprite + import pipeline repeatable | Every character/enemy/boss; all combat polish | Biggest unknown today (no rig yet). Risk-first: P1, one character only. |
 | Camera/occlusion solution | Level design, encounter readability, art scale | Prove in greybox before any final street art. |
 | Touch scheme working multi-touch | Every playtest verdict; P2 input lock | Mouse emulation proves nothing about thumbs. |
 | Dialogue/save reuse verdict | NPC beats, respawn loop, alpha playthrough | Rewrite decision is a P1 blocker if Keep fails. |
@@ -393,7 +393,7 @@ store/publish preparation beyond a local smoke build.
 - [ ] No camera clipping / character clipping through test geometry in
   real-renderer capture; Elyra and telegraphs never occluded in the
   recorded route.
-- [ ] Rig + import pipeline repeatable by a second agent from written
+- [ ] 2D sprite + import pipeline repeatable by a second agent from written
   steps alone; scale/texture/budget checks pass on the reproduced import.
 - [ ] Shards visibly assemble into Dual Blades; no solid-weapon read in
   freeze-frame capture.
@@ -476,7 +476,7 @@ exact action (`04-GATES-AND-QC.md` §2).
 ## 5. MoSCoW for Chapter 1 (lock at P0)
 
 **Must** (Chapter 1 fails without): 3D iso movement/camera/dash/soft-aim
-on touch; telegraph system (0.45 s floor, ≤6/≤3); Elyra rigged + animated;
+on touch; telegraph system (0.45 s floor, ≤6/≤3); Elyra 2D sprite animated (8-dir);
 Dual Blades/Sword/Scythe with 3 skills + ultimate each *(by Alpha; slice
 may carry a subset — §4)*; Briarford plaza/shrine/orchard/ford playable;
 Nia/Maren/Alba beats; boss encounter; dialogue system; HUD/save/settings;

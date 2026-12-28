@@ -1,5 +1,10 @@
 # 26 — Procedural Generation (PCG): Authored World, Generated Dressing
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 Researched 2026-12-27 for Eclipsia: open connected continent, 3D isometric
 action RPG (task direction 2026-12-27; note master directive text still says
 pure 2D — flag, do not silently resolve), Blazium 0.9.149/GDScript,
@@ -255,9 +260,9 @@ details; species concentrated, never exclusive, dragons East excepted, L):
 | Region | Identity anchor (L) | Ecotope sketch (P) | Scatter signature | Danger/corruption |
 |---|---|---|---|---|
 | West (humans/battlefield) | Aldenmere, Briarford, Millow, Veywatch | Orchard/hedgerow, wheat stubble, battlefield scar (sparse, ash, broken props) | Orchard trees in rows-gone-wild, fences, carts, banner poles; Briarford dressing only | Low; corruption absent near Briarford, first traces at scar |
-| South (beastfolk) | Capital + villages TBD | Wetland/reed, warm forest, riverine | Dense undergrowth, boardwalk props, hanging charms | Mid; water hazards |
-| East (dwarves/dragons) | Capital + villages TBD | Highland rock, pine, mine spoil, dragon-scorch | Boulders, pines, ore/crystal outcrops, terraced stone | High; scorch + corruption pockets |
-| North (elves) | Capital + villages TBD | Cold forest, snowline, still lakes | Tall conifers, pale stone, sparse elegant props | Mid-high; weather readability |
+| South (beastfolk) | Capital + villages TBD (owner: 21 macro/world + 59 lore; unblock: region naming decision) | Wetland/reed, warm forest, riverine | Dense undergrowth, boardwalk props, hanging charms | Mid; water hazards |
+| East (dwarves/dragons) | Capital + villages TBD (owner: 21 macro/world + 59 lore; unblock: region naming decision) | Highland rock, pine, mine spoil, dragon-scorch | Boulders, pines, ore/crystal outcrops, terraced stone | High; scorch + corruption pockets |
+| North (elves) | Capital + villages TBD (owner: 21 macro/world + 59 lore; unblock: region naming decision) | Cold forest, snowline, still lakes | Tall conifers, pale stone, sparse elegant props | Mid-high; weather readability |
 | Center (mixed/artificial, ruined Threnos) | Ruined divine capital | Marble ruin, crystal growth, ash/corruption gradient | Broken columns, white crystal (Elyra/sanctuary law — careful), rubble fields | Highest; corruption source gradient |
 
 - Transition corridors between regions are authored routes with blended
@@ -670,7 +675,7 @@ resume-after-stop is authorised by this research doc (master gates).
 ## Sources
 
 Internal: workflows 06, 07, 08, 17, 19, 20, 21; master directive
-`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §32/§35
+`game/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §32/§35
 rulings as summarised there); MEMORY/AGENTS direction 2026-12-27.
 
 External (accessed 2026-12-27):

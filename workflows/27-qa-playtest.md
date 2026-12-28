@@ -1,20 +1,25 @@
 # 27 — QA + Playtest
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy **3D isometric** action RPG,
 > Blazium **0.9.149** / GDScript, Android mobile-only (no desktop), Chapter 1 first,
 > Elyra's flying crystal shards assemble into weapon forms. Open connected
 > world, ordered main-quest chain, sanctuaries = respawn / save / fast travel.
 > Free tools only. POCO X6 Pro is the current test phone, **not** minimum spec.
 >
-> **How to read labels:** `[sourced]` = supported by a cited source in §16.
+> **How to read labels:** `[Sourced]` = supported by a cited source in §16.
 > `[Eclipsia canon/local]` = from Eclipsia canon, master directive, role 11,
 > or sibling workflows — verify against current canon before citing as truth.
-> `[Eclipsia proposal]` = a starting threshold/protocol invented here to be
+> `[Proposal]` = a starting threshold/protocol invented here to be
 > validated or replaced by coordinator/Neonyne decision; it is **not** a web
 > fact and **not** canon. Never quote a proposal number as a proven budget.
 >
 > **Authority:** this workflow does not change canon, gates, or status.
-> Process authority is `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`;
+> Process authority is `game/docs/MASTER_AGENT_INSTRUCTIONS.md`;
 > story/design truth is `gdd-canon.md`; roadmap/acceptance is handoff doc 06.
 > Role definition: `roles/11-test-qc.md`. This file is the *how*; role 11 is
 > the *who*. On conflict, master directive + canon win.
@@ -45,9 +50,9 @@ root failure this workflow prevents:
 Games are large, stateful, real-time, often non-deterministic, and judged
 on feel as much as correctness; a regression can be a soft-lock, a collision
 edge that launches the character out of the level, or a leak that crashes
-after hours `[sourced]`. Effective QA is therefore **layered**: cheap
+after hours `[Sourced]`. Effective QA is therefore **layered**: cheap
 automated checks run constantly and catch shallow bugs, expensive human
-play and long soak tests catch the deep ones `[sourced]`. No single layer
+play and long soak tests catch the deep ones `[Sourced]`. No single layer
 — green unit tests, a bot run, an agent playthrough, a desktop run —
 proves the layers above it.
 
@@ -69,20 +74,20 @@ proves the layers above it.
 
 | Tool | Role | Label |
 |---|---|---|
-| Blazium **Autowork** (built-in) | Unit/integration/simulation tests in GDScript: assertions, signal watching, doubles/spies, parameterised tests, input simulation, headless CLI with clean exit code, JSON/JUnit output | `[sourced]` |
-| Headless CLI (`--headless`, `--check-only`, `--import`, `--quit-after`, `--fixed-fps`) | Parse/import/smoke gates without a window; unknown CLI args are silently ignored upstream, so verify flags actually took effect | `[sourced]` |
+| Blazium **Autowork** (built-in) | Unit/integration/simulation tests in GDScript: assertions, signal watching, doubles/spies, parameterised tests, input simulation, headless CLI with clean exit code, JSON/JUnit output | `[Sourced]` |
+| Headless CLI (`--headless`, `--check-only`, `--import`, `--quit-after`, `--fixed-fps`) | Parse/import/smoke gates without a window; unknown CLI args are silently ignored upstream, so verify flags actually took effect | `[Sourced]` |
 | Autotest / smoke scene + scripted bot | Boot → new game → first fight → sanctuary → quest gate, with seeded RNG | `[Eclipsia canon/local]` |
 | Real Blazium renderer capture | Visual/behavioural evidence at gameplay resolution, internal inspection | `[Eclipsia canon/local]` |
-| Debug overlay + event log (dev builds) | Flags/quest state, cell residency, FPS/frame-time, enemy/telegraph counts, save state | `[Eclipsia proposal]` |
+| Debug overlay + event log (dev builds) | Flags/quest state, cell residency, FPS/frame-time, enemy/telegraph counts, save state | `[Proposal]` |
 | Blazium Debugger Monitors + Profiler | Draw calls, primitives, VRAM, frame/physics time (see workflow 08) | `[Eclipsia canon/local]` |
-| Physical Android device(s) + desktop | Only trustworthy touch/thermal/frame-pacing proof; emulator = breadth, never device proof | `[sourced]` |
-| Screen + voice recording (with consent), note sheet | Playtest observation with timestamps | `[sourced]` |
+| Physical Android device(s) + desktop | Only trustworthy touch/thermal/frame-pacing proof; emulator = breadth, never device proof | `[Sourced]` |
+| Screen + voice recording (with consent), note sheet | Playtest observation with timestamps | `[Sourced]` |
 | Golden save fixtures | Every shipped schema version, legacy/corrupt saves, migration proof (workflow 20) | `[Eclipsia canon/local]` |
 
 Do **not** add a second test framework (GUT/gdUnit4) beside Autowork, or
 enable MCP/network editor services, without a coordinator decision plus
 security review and explicit Neonyne go `[Eclipsia canon/local]`. GUT and
-gdUnit4 are the widely used upstream Godot options `[sourced]` — that is
+gdUnit4 are the widely used upstream Godot options `[Sourced]` — that is
 context for reading their docs, not permission to install them here.
 Verify every engine API/flag against the actual Blazium 0.9.149 build;
 Godot documentation describes the upstream line and signatures can drift
@@ -110,9 +115,9 @@ import → parse/static → Autowork → autotest/smoke → scene/world checks
 
 A `SCRIPT ERROR` in a log is a FAIL even if the exit code is 0
 `[Eclipsia canon/local]`. Headless mode uses a dummy renderer/audio driver
-upstream `[sourced]`, so headless PASS proves logic, never pixels, audio,
+upstream `[Sourced]`, so headless PASS proves logic, never pixels, audio,
 touch, or frame pacing. Simulated input may not behave headlessly in
-upstream frameworks `[sourced]` — test input logic at the logic layer or
+upstream frameworks `[Sourced]` — test input logic at the logic layer or
 on a display/device, and say which.
 
 **Tree identity:** every verdict names commit/hash or file-hash manifest,
@@ -125,7 +130,7 @@ tree changes — re-verify, don't inherit a PASS.
 
 Layered testing so most checks run headlessly in seconds: pure logic tests
 (milliseconds), scene tests (seconds), human playtest for feel/balance/fun
-(minutes) `[sourced]`. Eclipsia mapping `[Eclipsia canon/local + proposal]`:
+(minutes) `[Sourced]`. Eclipsia mapping `[Eclipsia canon/local + proposal]`:
 
 | Layer | Catches | Eclipsia examples |
 |---|---|---|
@@ -151,7 +156,7 @@ or fix them; never rerun-until-green.
 ## 3. Risk first — what to test when time is short
 
 Prioritise by risk × frequency × criticality × defect history
-`[sourced]`. For Eclipsia the standing risk order is
+`[Sourced]`. For Eclipsia the standing risk order is
 `[Eclipsia proposal, grounded in canon/local failure history]`:
 
 1. **Progress loss / soft-lock** — quest flag never set/consumed, gate that
@@ -214,13 +219,13 @@ deliberately **not** tested and why `[Eclipsia canon/local]`.
 Smoke = minimal "is the build alive" set; if it fails there is no point
 testing deeper. Sanity = narrow check after a focused fix. Regression =
 old behaviour still works after changes; large, so automate first
-`[sourced]`. Typical order: smoke → sanity of the new feature → regression
-before release `[sourced]`. Suite tiers by cost — smoke on every deploy,
+`[Sourced]`. Typical order: smoke → sanity of the new feature → regression
+before release `[Sourced]`. Suite tiers by cost — smoke on every deploy,
 sanity on every change, broad regression nightly, full before release —
-are standard practice `[sourced]`; exact minute budgets below are
-`[Eclipsia proposal]` to tune once suite runtimes are measured:
+are standard practice `[Sourced]`; exact minute budgets below are
+`[Proposal]` to tune once suite runtimes are measured:
 
-| Suite | When | Contents `[Eclipsia proposal]` |
+| Suite | When | Contents `[Proposal]` |
 |---|---|---|
 | Smoke (~5 min) | Every build | Launches, new game reaches gameplay, move/interact/combat core, save+load, pause/resume, no `SCRIPT ERROR` |
 | Core regression (~30 min) | Daily / per integration | Smoke + Chapter 1 main path bot, all menus, sanctuary loop, dialogue sample, audio present, key-area captures |
@@ -228,9 +233,9 @@ are standard practice `[sourced]`; exact minute budgets below are
 
 Every escaped bug becomes a regression test **before** the fix is called
 done; retesting checks the exact defect, regression checks nearby
-behaviour the change might have broken `[sourced]`. Tag tests
+behaviour the change might have broken `[Sourced]`. Tag tests
 (`smoke`/`regression`/`critical` or Autowork equivalent) so selection is
-risk-based, not memory-based `[sourced]`.
+risk-based, not memory-based `[Sourced]`.
 
 ### Smoke checklist (build not ready for deeper QA if any FAIL)
 
@@ -320,7 +325,7 @@ within the dark-fantasy vision, recorded in canon/docs.
 - [ ] Sequence breaks: arrive early, leave mid-quest, do side content
       first, die at each stage — quest graph still resolves or gates
       diegetically; no branch dead-ends (walk the full flag graph for
-      chapter scope `[sourced pattern: progression validation]`)
+      chapter scope `[Sourced pattern: progression validation]`)
 - [ ] NPC schedules/positions after fast travel, death, chapter beats;
       prompt gating context correct (no talk prompt through walls/in combat
       unless designed)
@@ -362,46 +367,45 @@ within the dark-fantasy vision, recorded in canon/docs.
       slots, never soft-lock on title screen
 - [ ] Interrupt during save/load/streaming (kill app, battery, suspend):
       last good save survives; no half-old/half-new state
-- [ ] Low storage: save fails safely with actionable message `[sourced]`
+- [ ] Low storage: save fails safely with actionable message `[Sourced]`
 - [ ] Android lifecycle: background, incoming call, screen lock, split-
       screen/resize, controller disconnect — session state preserved,
-      audio/input recover `[sourced]`
+      audio/input recover `[Sourced]`
 - [ ] Settings separate from saves: deleting a slot never resets controls/
       audio/display; remaps persist across update
 
 ### 7.5 UI, touch, input, accessibility
 
 Accessibility is a design discipline, not a post-launch checklist
-`[sourced]`. Baseline references: Game Accessibility Guidelines and Xbox
+`[Sourced]`. Baseline references: Game Accessibility Guidelines and Xbox
 Accessibility Guidelines (best-practice prompts, not legal compliance)
-`[sourced]`. QA tests what is implemented; missing features are findings
+`[Sourced]`. QA tests what is implemented; missing features are findings
 for design, labelled by tier, not silent passes.
 
 - [ ] Touch: virtual controls reachable, no dead zones, multi-touch
       (move + dash + skill) simultaneous, UI targets large enough,
       safe areas/notch respected, left-handed layout if offered
-- [ ] Desktop: keyboard/mouse + controller full playthrough path, hot-plug
-      reconnect, remapping every action including menus `[sourced]`
+- [ ] [Superseded — mobile-only Android, no desktop target] Desktop keyboard/mouse + controller playthrough checklist is historical only `[Sourced]`
 - [ ] Hold vs toggle alternatives for sustained inputs; input buffer and
-      remaps survive restart `[sourced]`
+      remaps survive restart `[Sourced]`
 - [ ] Text: scalable, readable at gameplay distance on phone, contrast
-      ≥4.5:1 normal text / 3:1 large UI as a floor `[sourced]`, dialogue
+      ≥4.5:1 normal text / 3:1 large UI as a floor `[Sourced]`, dialogue
       + HUD + objective text all scale, not dialogue only
 - [ ] Colour never sole channel: telegraphs, enemy states, quest markers,
       shard-form identity also differ by shape/icon/pattern/position
-      `[sourced]`
+      `[Sourced]`
 - [ ] Subtitles/captions: dialogue text is core (text-dialogue game);
       speaker identified, lines fit, background/opacity option if
       implemented, significant non-speech cues have visual equivalents
-      `[sourced]`
+      `[Sourced]`
 - [ ] Photosensitivity/motion: no flashing >3 Hz, screen-shake/flash
       reduction option if implemented, genuine pause (timers/enemies/
-      cutscenes actually stop) `[sourced]`
+      cutscenes actually stop) `[Sourced]`
 - [ ] Difficulty/assist options if designed: each selectable, persistent,
       actually changes the stated parameters, changeable mid-chapter
 - [ ] Localisation readiness (if/when in scope): no hard-coded strings in
       UI, text expansion fits, RTL/BiDi shaping checked in engine,
-      numbers/dates formatted — `[Eclipsia proposal]` until a language
+      numbers/dates formatted — `[Proposal]` until a language
       list is decided; do not claim localisation PASS before that
 
 ### 7.6 Audio (evidence for listening gate, not the verdict)
@@ -414,7 +418,7 @@ for design, labelled by tier, not silent passes.
 - [ ] Audio-only information has visual equivalent (§7.5); visual-only
       warnings have audio equivalent where designed
 - [ ] Device switching (Bluetooth/USB unplug) recovers without crash
-      `[sourced]`
+      `[Sourced]`
 - [ ] Listening verdict itself = Neonyne gate; QA records build/device/
       route so the verdict is reproducible `[Eclipsia canon/local]`
 
@@ -422,7 +426,7 @@ for design, labelled by tier, not silent passes.
 
 Playtesting answers what automation cannot: is the tutorial understood,
 is difficulty fair, is the core loop enjoyable, can players find the exit
-`[sourced]`. Kinds, by question `[sourced]`:
+`[Sourced]`. Kinds, by question `[Sourced]`:
 
 | Type | Question | Who | When |
 |---|---|---|---|
@@ -431,7 +435,7 @@ is difficulty fair, is the core loop enjoyable, can players find the exit
 | Balance | Difficulty/economy/power tuned? | Mixed skill levels | Mid–late |
 | Functional QA | Does it work, where are defects? | Testers/agents | Continuously (§7) |
 
-### 8.1 Protocol `[sourced]`
+### 8.1 Protocol `[Sourced]`
 
 - **One question per round**, written at the top of the note sheet, turned
   into one task ("play until you reach the first sanctuary"). A playtest
@@ -446,7 +450,7 @@ is difficulty fair, is the core loop enjoyable, can players find the exit
   problem players will have at home alone.
 - **Watch behaviour, not predictions:** what players do outweighs what
   they say they do or will do; ask open questions only afterwards.
-- **Session shape** `[sourced, exact minutes are proposal]`: ~45–60 min
+- **Session shape** `[Sourced, exact minutes are proposal]`: ~45–60 min
   total, most of it play; brief + consent to record, silent timestamped
   notes (hesitation, death, misread, smile, quit point, exact words),
   short debrief. One host; observers muted/elsewhere.
@@ -455,11 +459,11 @@ is difficulty fair, is the core loop enjoyable, can players find the exit
 - **Rounds, not one big study:** ~5 testers per round find most usability
   problems in Nielsen's model (~85%), but a single group of five can miss
   a lot (Faulkner caveat: as low as ~55%); run several small rounds,
-  fixing between them, with new people each round `[sourced]`.
+  fixing between them, with new people each round `[Sourced]`.
 - **Separate data from interpretation:** notes record what the player did
   (data) vs what they said/meant (interpretation) in different columns.
 
-### 8.2 Eclipsia playtest rounds `[Eclipsia proposal]`
+### 8.2 Eclipsia playtest rounds `[Proposal]`
 
 | Round | Question | Task / stop point | Watch for |
 |---|---|---|---|
@@ -479,12 +483,12 @@ testers exist, label every playtest result with exactly who played —
 ### 8.3 Playtest metrics (even qualitative rounds)
 
 Instrument where cheap; the same events later become telemetry
-`[sourced]`: time to first action, time per objective (spikes =
+`[Sourced]`: time to first action, time per objective (spikes =
 confusion), failure/retry counts per encounter (spikes = difficulty),
 drop-off point (strongest retention signal), path taken vs intended route.
 Record build/tree, device, input method, prior genre experience, and
 whether help was given, or the numbers are not comparable between rounds
-`[Eclipsia proposal]`.
+`[Proposal]`.
 
 ### 8.4 Playtest session checklist
 
@@ -507,8 +511,8 @@ whether help was given, or the numbers are not comparable between rounds
   simulations can run many seeded episodes quickly and catch rare
   deadlocks/soft-locks and win-rate drift that real-time playtests miss;
   they cannot detect shader/visual/VRAM problems, so they complement —
-  never replace — engine runs and captures `[sourced]`.
-  `[Eclipsia proposal]` starting invariants per episode: quest state
+  never replace — engine runs and captures `[Sourced]`.
+  `[Proposal]` starting invariants per episode: quest state
   always legal, progression key/flag always reachable, active turn/
   encounter always advances or ends, Elyra HP never below 1 from ultimate
   self-damage, enemy/telegraph caps never exceeded. Report seed of every
@@ -516,14 +520,14 @@ whether help was given, or the numbers are not comparable between rounds
 - **Balance data, not vibes:** per encounter/form/level record TTK, damage
   dealt/taken, deaths, skill/ultimate usage, resource economy in/out.
   A balance change in the early game ripples through later encounters
-  where the player has fewer resources/upgrades `[sourced]` — regression-
+  where the player has fewer resources/upgrades `[Sourced]` — regression-
   sweep representative encounters after every tuning change, not just the
   tuned one.
 - **Soak/endurance:** extended session long enough to expose memory
   growth, overheating, accumulating timers, input degradation, save bloat
-  `[sourced]`; repeated scene/stream transitions with memory/orphan-node
-  slope checked across cycles, not a single snapshot `[sourced pattern]`.
-  `[Eclipsia proposal]` gate soak: ≥30 min continuous Chapter 1 traversal
+  `[Sourced]`; repeated scene/stream transitions with memory/orphan-node
+  slope checked across cycles, not a single snapshot `[Sourced pattern]`.
+  `[Proposal]` gate soak: ≥30 min continuous Chapter 1 traversal
   + combat on device, plus ≥20 sanctuary fast-travel/death-respawn cycles
   headless/desktop, leak slope flat within noise.
 - **Determinism/replay:** seeded RNG everywhere in tests; a recorded
@@ -537,37 +541,37 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
 
 - **Measure frame time, not only FPS:** averages hide spikes; record
   frame-pacing distribution (p50/p95/p99), longest stalls, and what caused
-  them (streaming, shader compile, GC/allocation, save) `[sourced]`.
+  them (streaming, shader compile, GC/allocation, save) `[Sourced]`.
   Reference arithmetic: 60 FPS = 16.7 ms/frame, 120 FPS = 8.3 ms
-  `[sourced]`; Eclipsia baseline cap and 120 FPS stretch rules live in
+  `[Sourced]`; Eclipsia baseline cap and 120 FPS stretch rules live in
   workflow 08 — QA does not invent a new target here.
 - **Worst case, sustained:** profile scenes with max enemies, particles,
-  physics, NPCs, streaming, simultaneous audio, active save `[sourced]`;
+  physics, NPCs, streaming, simultaneous audio, active save `[Sourced]`;
   a 30-second benchmark misses thermal throttling that a 10–30 minute
-  session exposes `[sourced]`. Record build, settings, battery state,
+  session exposes `[Sourced]`. Record build, settings, battery state,
   device temperature, background apps — compare like with like.
 - **Device matrix:** physical hardware at minimum supported spec and
   representative high-end, across OS versions, CPU/GPU/RAM tiers, display
-  resolution/aspect/refresh, input and audio routes `[sourced]`.
+  resolution/aspect/refresh, input and audio routes `[Sourced]`.
   Emulators give breadth but cannot replace real-device thermal, suspend/
   resume, controller, sensor, audio-routing, or storage checks
-  `[sourced]`. `[Eclipsia proposal]` minimum matrix until min-spec is
+  `[Sourced]`. `[Proposal]` minimum matrix until min-spec is
   decided: current POCO X6 Pro + one lower-tier/older Android + one
   desktop (integrated GPU if available); every result names its device,
   and "Android PASS" without a device name is NOT RUN.
 - **Stability thresholds are product decisions:** no universal frame-rate
   floor, crash-free percentage, or bug count makes every indie game safe
   to release; write thresholds down before the final decision so they are
-  not moved to excuse a late defect `[sourced]`. Platform context only:
+  not moved to excuse a late defect `[Sourced]`. Platform context only:
   Android vitals bad-behaviour thresholds (user-perceived crash/ANR rates)
-  affect Play visibility `[sourced]` — relevant if/when Play distribution
+  affect Play visibility `[Sourced]` — relevant if/when Play distribution
   is decided, not a Chapter 1 gate by itself.
 - **Whole-session checks:** cold start, menu→game, first VFX use, shop/
   inventory open, scene transition, resume after call/lock — stutters
-  live outside the main level too `[sourced]`.
+  live outside the main level too `[Sourced]`.
 - **Battery/thermal honesty:** a game that holds target FPS only while
   heating rapidly is not stable; record drain + thermal behaviour over
-  the soak (§9) `[sourced]`.
+  the soak (§9) `[Sourced]`.
 
 ### Device checklist
 
@@ -576,7 +580,7 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
 - [ ] Cold/warm start times; first-input responsiveness
 - [ ] Worst-case Chapter 1 scene: frame-time distribution, not avg FPS
 - [ ] ≥30 min soak: thermals, battery drain, memory trend, input feel
-- [ ] Touch full path; controller/keyboard path on desktop
+- [ ] Touch full path (mobile-only; controller/keyboard desktop path superseded)
 - [ ] Suspend/resume, call, lock, low-battery, low-storage behaviour
 - [ ] Aspect ratios/safe areas; text/UI readable at arm's length
 - [ ] Result labelled DEVICE only if physical hardware; else NOT RUN
@@ -584,9 +588,9 @@ them and reports breaches `[Eclipsia canon/local]`. Principles:
 ## 11. Bugs — report, severity, lifecycle
 
 Severity = impact; priority = urgency. They do not always match, and
-conflating them corrupts triage `[sourced]`. One defect per report,
+conflating them corrupts triage `[Sourced]`. One defect per report,
 minimal repro steps, expected vs actual, environment/build, evidence
-`[sourced]`.
+`[Sourced]`.
 
 ```
 Title: [system] specific failure in one line
@@ -613,14 +617,14 @@ reopened bugs keep history `[Eclipsia canon/local + sourced]`. A fix
 without a regression pin for a blocker/major is not done. "Cannot
 reproduce" requires the attempts/seeds tried to be recorded, and the bug
 stays open or is explicitly accepted — never silently closed
-`[Eclipsia proposal]`.
+`[Proposal]`.
 
 ## 12. Exploratory testing charters
 
 Exploratory testing = learning, test design, and execution at once, in a
 time-boxed session with a charter (goal) and session notes (tried /
-observed / still to investigate) `[sourced]`. It finds unknown unknowns
-that scripted cases cannot. `[Eclipsia proposal]` charter bank — rotate
+observed / still to investigate) `[Sourced]`. It finds unknown unknowns
+that scripted cases cannot. `[Proposal]` charter bank — rotate
 per cycle, 45–90 min each:
 
 - "Break Chapter 1 progression": sequence-break, skip triggers, leave
@@ -645,7 +649,7 @@ Gate verdicts count items (pass/fail/blocked/not-run); a single NOT RUN on
 a required item downgrades the gate — it is never rounded up
 `[Eclipsia canon/local]`. Entry criteria: identified/frozen tree, smoke
 PASS, test data/fixtures ready. Exit criteria are written before the run
-`[sourced pattern]`.
+`[Sourced pattern]`.
 
 | Gate | PASS requires | FAIL examples | NOT RUN / BLOCKED handling |
 |---|---|---|---|
@@ -674,11 +678,11 @@ must be a counted checklist fraction with its denominator, or omitted.
 Pre-launch testing reaches few players; telemetry scales playtest metrics
 to consenting live sessions and is only useful when it drives action
 (drop-off cliff → pacing fix, outlier form win-rate → balance check,
-crash spike on one device → hotfix) `[sourced]`. For Eclipsia this is
+crash spike on one device → hotfix) `[Sourced]`. For Eclipsia this is
 `[Eclipsia proposal / undecided]`: no analytics, accounts, cloud saves, or
 crash-reporting service is assumed. If ever adopted it needs a Neonyne
 decision, consent, data minimisation (no identifiable player data for
-performance work `[sourced]`), and free-tools compliance. Until then,
+performance work `[Sourced]`), and free-tools compliance. Until then,
 local dev-build event logs + playtest metrics (§8.3) are the whole system,
 and QA must not add network reporting as a side effect of testing.
 
@@ -714,8 +718,8 @@ and QA must not add network reporting as a side effect of testing.
 ## 16. Sources
 
 Local authority (read before acting; these win on conflict):
-`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md` (process,
-gates, no-art-QC ruling); `~/workspace/ruinlight-design/gdd-canon.md`
+`game/docs/MASTER_AGENT_INSTRUCTIONS.md` (process,
+gates, no-art-QC ruling); `story/gdd-canon.md`
 (story/design, §32 shard law); handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md`
 (gate counting); `workflows/roles/11-test-qc.md` (role, proof ladder);
 sibling workflows 07 combat, 08 mobile performance, 16 UI/UX, 20
@@ -757,10 +761,10 @@ Web (accessed 2026-12-27; reference only, Eclipsia rules win on conflict):
 - Combat/progression QA matrix and early-balance ripple (reference game
   analysis, not Eclipsia canon): https://dravionyxstudios.com/lies-of-p/
 
-> Source-quality note `[Eclipsia proposal]`: Blazium/Godot/Android docs are
+> Source-quality note `[Proposal]`: Blazium/Godot/Android docs are
 > primary; playtest method traces to Nielsen Norman Group research via the
 > cited summaries; several QA checklists are practitioner/skill documents,
 > used for structure and cross-checked against each other, not as sole
 > authority for any number. Every numeric threshold not in canon is
-> labelled `[Eclipsia proposal]` above and must be validated on the real
+> labelled `[Proposal]` above and must be validated on the real
 > build/device before it becomes a gate.

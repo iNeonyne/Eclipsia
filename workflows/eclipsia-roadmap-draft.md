@@ -1,6 +1,6 @@
 # Eclipsia Roadmap — DRAFT (applying studio process)
 
-> ⚠️ **HISTORICAL / SUPERSEDED 2026-12-27.** Working roadmap = `~/workspace/studio/03-ROADMAP-P0-P1.md`; process = `10-roadmap-studio-process.md`; canonical roadmap = handoff doc 06. Do not execute from this draft (it carries superseded desktop scope).
+> ⚠️ **HISTORICAL / SUPERSEDED 2026-12-27.** Working roadmap = `studio/03-ROADMAP-P0-P1.md`; process = `10-roadmap-studio-process.md`; canonical roadmap = handoff doc 06. Do not execute from this draft (it carries superseded desktop scope).
 
 
 > **Status: DRAFT for director review. Not canon, not the canonical roadmap.**
@@ -233,4 +233,4 @@ One digest per gate (no per-agent spam): Phase + gate criteria PASS/FAIL/NOT RUN
 
 ## 10. Sources
 
-Process sources are listed in full in `10-roadmap-studio-process.md` §11 (Ubisoft creative process, producer milestone/estimation guides, GDC agile, MoSCoW, critical path, mobile release testing). Eclipsia facts above come from the task context supplied for this draft; where they conflict with older docs/memory (e.g. 2D vs 3D), the locked 3D-isometric pivot in the task context was followed and flagged for director confirmation at P0.
+Process sources are listed in full in `10-roadmap-studio-process.md` §11 (Ubisoft creative process, producer milestone/estimation guides, GDC agile, MoSCoW, critical path, mobile release testing). Eclipsia facts above come from the task context supplied for this draft; where they conflict with older docs/memory (e.g. 2D vs 3D), the then-locked 3D-isometric pivot in the task context was followed [HISTORICAL — superseded 2026-12-28 by HD-2D detailed 2D cast in iso 3D town] and flagged for director confirmation at P0.

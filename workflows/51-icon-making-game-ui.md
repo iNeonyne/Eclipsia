@@ -1,5 +1,10 @@
 # 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric,
 > pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
 > Blazium 0.9.149 / Godot + GDScript, navy/gold UI, Chapter 1 (Briarford)
@@ -43,9 +48,9 @@ optional Krita facet/pixel detail → oxipng → padded atlas →
 icon font as the main system; not runtime SVG for detailed icons; not
 pure low-res pixel icons until a 5-icon proof (§6.3) says otherwise.
 
-**Current state on disk (checked 2026-12-27, not a quality verdict):**
+**Current state on disk (checked 2026-12-27, not a quality verdict) — HISTORICAL snapshot, re-verify before use:**
 
-- 63 icons in `Eclipsia-Godot/assets/ui/icons/`, all 128×128 PNG,
+- 63 icons in `game/assets/ui/icons/`, all 128×128 PNG,
   procedural (`make_ui.py`), status candidate/usable, plus emissive
   variants for a subset; atlas `ui_atlas0.png` (spright, padding 2).
 - Import: Lossless, mipmaps **off**, Fix Alpha Border on.

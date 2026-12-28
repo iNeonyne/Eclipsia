@@ -1,5 +1,8 @@
 # Playbook: gitleaks — secret audit before any Eclipsia push
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: Eclipsia (Blazium/Godot, mobile-only Android, agents headless).
 > GitHub `iNeonyne/Eclipsia` is a **public milestone mirror only**; local
 > checkout is authoritative. **Every push/PR/merge/release/APK needs
@@ -11,7 +14,7 @@
 | Item | Value |
 |---|---|
 | gitleaks | **8.30.1** (verified `gitleaks version`), MIT |
-| Binary | `~/workspace/tools/bin/gitleaks` (21 MB; SHA-256 verified at install per APPS.md) |
+| Binary | `tools/bin/gitleaks (machine-local, wiped)` (21 MB; SHA-256 verified at install per APPS.md) |
 | Modes | `git` (history), `dir` (working tree), `stdin` (pipe); `detect`/`protect` are deprecated pre-8.19 names — do not use in new scripts |
 | Exit codes | 0 = no leaks; 1 = leaks **or** error; 126 = unknown flag (set `--exit-code 2` to tell leaks from crashes) |
 
@@ -146,13 +149,13 @@ if a ticket adds one; never set env config silently in scripts.
 
 ## Verdict
 
-**KEEP — mandatory pre-push gate.** gitleaks 8.30.1 `git`+`dir`, redacted,
+~~**KEEP — mandatory pre-push gate.** gitleaks 8.30.1 `git`+`dir`, redacted,~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 `--exit-code 2`, before every approved mirror push. Clean scan ≠ approval;
 approval ≠ skip scan.
 
 ## Sources
 
-- Local: `~/workspace/tools/APPS.md`; `gitleaks version`/`git --help` verified 2026-12-27.
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)`; `gitleaks version`/`git --help` verified 2026-12-27.
 - gitleaks: https://github.com/gitleaks/gitleaks
-- Cross-link: `~/workspace/workflows/37-version-control-backup.md` (mirror/backup rules),
-  `~/workspace/workflows/tools/git-lfs.md` (public LFS exposure).
+- Cross-link: `workflows/37-version-control-backup.md` (mirror/backup rules),
+  `workflows/tools/git-lfs.md` (public LFS exposure).

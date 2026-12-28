@@ -1,7 +1,33 @@
 # 07 — Texture / Material Artist (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 69, 73, 79, 91, 99, 102, 120 (128 px/m town materials; sprite palette discipline).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > Role definition for the 3D isometric Blender → Godot/Blazium pipeline with
-> pixel-style textures. Companion workflow: `~/workspace/workflows/04-pixel-textures-3d.md`
+> pixel-style textures. Companion workflow: `../04-pixel-textures-3d.md`
 > (density/palette numbers live there; this file defines *who owns what*).
 > **Canon flag:** the master directive (`MASTER_AGENT_INSTRUCTIONS.md`, canon §35)
 > still says pure 2D isometric pixel art and "do not convert to 3D". This role
@@ -27,7 +53,7 @@ plastic defaults, no per-asset colour improvisation.
 - Palette and material ramps (3–5 hue-shifted steps per material family);
   adding a colour is a palette decision recorded in the kit README, not a
   per-texture improvisation.
-- Texel-density standard and its enforcement (candidate 64 px/m, 256 px hero
+- Texel-density standard and its enforcement (candidate 64 px/m [superseded — current town density 128 px/m; owner 04/BOUNDARIES], 256 px hero
   textures — see workflow 04; lock after the in-engine density test).
 - Texture authoring: tileable materials (stone, plaster, timber, roof,
   ground), trim sheets, prop atlases, palette-swatch textures, emissive
@@ -190,7 +216,7 @@ the close-up.
   at most mobiles; texture sizes here are tiny (256² RGBA ≈ 256 KB) — spend
   savings on variants, not resolution. Android compression ETC2/ASTC via
   Godot VRAM-compressed import; cap atlases at 2048, split by region/scene.
-- **Tools already in house:** Material Maker 1.8, Krita, Blender; free/CC0
+- **Tools:** Blender is local (machine-local); Material Maker/Krita are NOT INSTALLED locally (local: Blazium + Blender + Git LFS only); free/CC0
   only, no paid Substance dependency; PIL for validation/packing only.
 - **Regions differ by material culture:** West battlefield timber/stone vs
   South/East/North/Center architecture must read through material families,
@@ -209,4 +235,4 @@ the close-up.
 - Mobile atlases for Godot (padding/extrude, split by scene, 2048 cap): https://ilovesprites.com/blog/texture-atlas-mobile-godot-cocos-guide
 - Texture compression formats (ASTC/ETC2 trade-offs): https://bitsoulhosting.com/marketplace/blog/texture-compression-game-assets-dxt-bc7-astc-etc2-guide
 - Unlit pixel materials in glTF/Godot (nearest, alpha scissor): https://pardalltools.github.io/pixel-art-studio-docs/game-engines.html
-- Internal: `~/workspace/workflows/04-pixel-textures-3d.md`, master directive canon §35.
+- Internal: `../04-pixel-textures-3d.md`, master directive canon §35.

@@ -1,10 +1,15 @@
 # 14 — Audio & Music: Design and Implementation
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > Researched workflow reference for Eclipsia (2026-12-27): story-driven
 > dark-fantasy action RPG, 3D isometric (workflow-library direction),
 > Godot/Blazium 0.9.149 (Godot 4.8 line) + GDScript, Android mobile-only (no desktop),
 > Elyra's flying crystal shards, Briarford Chapter 1, text dialogue only
-> (no voice acting). Canon (`~/workspace/ruinlight-design/gdd-canon.md`)
+> (no voice acting). Canon (`story/gdd-canon.md`)
 > and the master directive win on conflict. This file is *how to make and
 > implement audio*, never new canon. Numbers marked **proposal** are
 > Eclipsia budgets to validate by listening on device, not proven facts.
@@ -207,8 +212,7 @@ Eclipsia proposal (validate by listening, Neonyne gate):
 
 - **One mix, phone-first:** integrated ≈ **−18 LUFS ±2** over a
   representative 10–30 min play capture; true peak ≤ **−1 dBTP**.
-  Desktop uses the same mix (no separate master) until evidence says
-  otherwise — two masters = two QC burdens.
+  Mobile-only Android: one phone-first mix, no desktop master (older desktop wording superseded).
 - Measure the *whole mix in play*, not files in isolation. A music
   file at −18 LUFS plus combat SFX is not a −18 LUFS game.
 - Relative starting points (proposal, adjust by ear): dialogue-period
@@ -333,7 +337,7 @@ Godot/Blazium imports WAV, Ogg Vorbis and MP3. Sourced trade-offs:
 WAV = cheapest CPU, largest; Ogg Vorbis = smallest, more decode CPU;
 MP3 = middle size, less decode CPU than Ogg, but encoder padding
 makes seamless loops unreliable — **no MP3 loops** (standing pipeline
-rule in `~/workspace/tools/APPS.md`).
+rule in `tools/APPS.md`).
 
 | Content | Format proposal | Settings proposal |
 |---|---|---|
@@ -369,7 +373,7 @@ rule in `~/workspace/tools/APPS.md`).
 
 ## 8. Tools (free route)
 
-Installed/verified locally (see `~/workspace/tools/APPS.md`):
+Historical claim — NOT INSTALLED locally (local tools: Blazium + Blender + Git LFS only; record: `tools/APPS.md`):
 **LMMS 1.2.2** (compose, headless render, `--allowroot`), **Audacity
 4.0.2** (edit/clean/loop-fix), **SoX 14.4.2** (batch trim/convert/
 level/stat), **ffmpeg 9.1** (encode, loudness measure, capture),
@@ -664,6 +668,6 @@ NOT RUN until a human listened; meter items need the measured number.
   https://gamedevguide.top/guides/adaptive-game-audio-middleware-guide/
 - Free tools comparison (LMMS/Audacity/Ardour):
   https://www.gappsy.com/compare/ardour-vs-audacity-vs-lmms/
-- Local: `~/workspace/tools/APPS.md` (LMMS/Audacity/SoX/ffmpeg/jsfxr
+- Local: `tools/APPS.md` (LMMS/Audacity/SoX/ffmpeg/jsfxr
   pipeline rules), workflows 07 (combat telegraphs) and 08 (mobile
   performance), master directive + canon (gates, shard identity).

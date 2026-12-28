@@ -1,9 +1,14 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
 
 > How big studios do game design documentation and preproduction, scaled down for Eclipsia.
-> Eclipsia context used here: story-driven dark-fantasy action RPG, locked 3D isometric camera, Godot/Blazium, Android mobile-only (no desktop), Elyra crystal-shard combat (Dual Blades / Sword / Scythe, 3 skills + ultimate each, dash, soft auto-aim), Briarford Chapter 1, 5 regions, 12-chapter outline, solo director Neonyne (does not code) + AI agents.
+> Eclipsia context used here: story-driven dark-fantasy action RPG, HD-2D detailed 2D cast in isometric 3D town (ortho ~9 m), Blazium 0.9.149 + GDScript, Android mobile-only (no desktop), Elyra crystal-shard combat (Dual Blades / Sword / Scythe, 3 skills + ultimate each, dash, soft auto-aim), Briarford Chapter 1, 5 regions, 12-chapter outline, solo director Neonyne (does not code) + AI agents.
 > This file does **not** overwrite canon or existing docs. Canon/story truth and the master process directive in the workspace still win on conflict. This is a workflow reference: how to document, decide, prototype, and prove — before building lots of content.
 
 ---

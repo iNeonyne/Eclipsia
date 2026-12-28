@@ -1,9 +1,8 @@
 # 05 — Ticket System
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence:** see `OPERATING-CONTRACT.md` §1 (process authority; exact order there — do not restate). `workflows/BOUNDARIES.md` = playbook/subject ownership only.
 
-> **Eclipsia lock:** 3D isometric, pixel-texture, **mobile-only Android**
-> action RPG; Blazium/Godot + GDScript; Blender. Director: Neonyne —
+> **Eclipsia lock (2026-12-28):** **HD-2D (direction lock 2026-12-28):** detailed 2D cast 256x384, 8-dir guaranteed / 16-dir stretch, isometric 3D town, mobile-only Android, Blazium 0.9.149/GDScript, 12 white shards as separate 2D sprites. Pixel Snapper banned; Unfaker allowed. QC: independent code QC, **no independent art-QC gate**, user (Neonyne) look verdict. Local tools: Blazium + Blender + Git LFS only (machine-local: `~/workspace/tools/blazium`, `~/workspace/tools/blender`, `~/workspace/tools/git-lfs`). Repo layout: `art/ docs/ game/ story/ studio/ tools/ workflows/`. Director: Neonyne —
 > he directs, decides identity/publish, and playtests; he does not control
 > agents and is never asked to do manual editor/dev steps. The coordinator
 > decides agent count, roles, tickets and parallelism.
@@ -21,19 +20,47 @@
 
 ---
 
+## Binding ticket model — DECISION (2026-12-28)
+
+**Chosen model: single legacy ticket file** `studio/tickets/P0-P1-TICKETS.md`
+(matches existing practice on disk: all tickets live there; no per-ticket
+files exist, `studio/tickets/generated/` does not exist). Per-ticket files
+and the §2 template extras beyond the mandatory fields below are
+**proposal/reference only**, not binding machinery. `tools/studio/new_ticket.py`
+is outside studio docs: integrator/tool fixer must update its template to
+emit exactly the mandatory fields below (incl. `Lane`, `Budget`, `Touch map`)
+or mark it proposal-only; until then do not scaffold per-ticket files as Ready.
+
+**Mandatory fields — every NEW or READY ticket in `P0-P1-TICKETS.md` must
+carry each label verbatim (validator enforces these exact labels; legacy
+prep tickets without them are historical/not Ready until completed):**
+`ID`, `Lane` (Vibe Spike | Studio Production), `Title`, `Status`, `Priority`,
+`Owner`, `Reviewer` (independent code QC; art = maker checks + Neonyne look
+verdict, no art-QC gate), `Outcome` (player-visible), `Why`, `Scope IN`,
+`Scope OUT`, `Dependencies`, `Affected paths`, `Touch map` (allowed |
+forbidden | escalation trigger+owner), `Canon/creative constraints`,
+`Risks`, `Playbooks/roles/skills`, `Acceptance criteria`,
+`Test-first plan`, `Verification commands` (exact; real entry points
+`game/tools/run_blazium.sh`, `game/tools/proof_ladder.sh`,
+`game/.autoworkconfig.json` where relevant), `Evidence`, `Budget`
+(tokens/time/steps cap + reserve for build+independent code QC+digest),
+`Rollback/checkpoint`, `Independent review verdict`,
+`Final status` (PASS/FAIL/NOT RUN/BLOCKED + reason).
+A ticket missing any mandatory field is not Ready and cannot be Done.
+
 ## 1. Principles
 
 1. **One ticket, one player-visible goal**, stated in one sentence from
    the player's side ("a fresh tester can dash out of an attack on
    touch"), not task completion ("combat tasks done").
 2. **Briefs must name playbook + role.** Find them first via
-   `~/workspace/workflows/ROUTER.md` or
-   `python3 ~/workspace/workflows/find_playbook.py "<task>"`
+   `workflows/ROUTER.md` or
+   `python3 workflows/find_playbook.py "<task>"`
    (`--grep "<term>"` searches inside playbooks; 120 routes, `--list` shows
-   all). Overlap/conflict: `~/workspace/workflows/BOUNDARIES.md` decides the
+   all). Overlap/conflict: `workflows/BOUNDARIES.md` decides the
    owner. Every ticket brief names the
-   relevant playbook file(s) in `~/workspace/workflows/` and the owning
-   role file(s) in `~/workspace/workflows/roles/`, and turns their
+   relevant playbook file(s) in `workflows/` and the owning
+   role file(s) in `workflows/roles/`, and turns their
    checklists into ticket items. A brief without playbook + role is not
    Ready (§5). Skills, where relevant, are named the same way.
 3. **Disjoint scopes, one integrator** (§4). Parallelism is cheap;
@@ -68,7 +95,7 @@
    canon-identity/listening/device/resume step without that exact go is
    BLOCKED on that step.
 
-## 2. Ticket template (copy-ready)
+## 2. Ticket template (PROPOSAL/reference — only mandatory fields above are binding)
 
 ```text
 ID:            [phase-track-number, e.g. P1-A-03]
@@ -320,4 +347,4 @@ Digest honesty checklist (coordinator, before sending):
 
 ## Contract pointer (2026-12-28)
 
-Mandatory ticket fields and Done criteria are consolidated in [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) §4. This file remains the detailed legacy ticket reference; the contract wins on conflicts. Scaffold tickets with `python3 tools/studio/new_ticket.py` and complete all placeholders before assignment.
+Mandatory fields: binding decision above + [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) §4 (contract = process authority). `tools/studio/new_ticket.py` now emits the 25 mandatory fields as a proposal scaffold; per-ticket files are still not Ready/authoritative — copy into the single legacy ticket file.

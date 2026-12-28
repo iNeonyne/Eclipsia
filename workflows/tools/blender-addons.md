@@ -1,5 +1,8 @@
 # Tool Playbook — Blender Addons (Rigify, Node Wrangler, glTF, TexTools, PolyQuilt, Mio3 UV, 3D Print Toolbox)
 
+> ⚠️ **NOT VERIFIED INSTALLED (2026-12-28):** Blender is installed locally (machine-local), but these addons are not confirmed present after the toolchain wipe. Verify each addon in the installed Blender before relying on commands below; treat KEEP verdicts as historical until then.
+
+
 > **Scope:** operating the seven addons agents may use in Blender
 > 5.2.4 LTS for Eclipsia (3D isometric, pixel textures, mobile-only
 > Android, headless agents): what each is for, GUI-only limits, exact
@@ -16,7 +19,7 @@
 Common environment (see [`blender.md`](blender.md) §1):
 
 ```bash
-export BLENDER=~/workspace/tools/blender/blender
+export BLENDER=~/workspace/tools/blender/blender (machine-local)
 export BLENDER_USER_CONFIG=$HOME/workspace/tools/blender-config
 export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 ```
@@ -355,7 +358,7 @@ equal — then remove from prefs + playbook together, reported.
 
 ## 13. Sources
 
-- Local: `~/workspace/tools/APPS.md` (install/enable verification,
+- Local: `tools/APPS.md (machine-local record, not in repo)` (install/enable verification,
   PolyQuilt patch, versions, QRemeshify do-not-use); addon manifests
   in `blender-config/scripts/addons/*/blender_manifest.toml`
   (PolyQuilt 1.46.8, Mio3 2.2.0, Print3D 1.5.0), TexTools `bl_info`

@@ -1,5 +1,8 @@
 # QUEST-01 — Ch1 flag/dialogue validation (maker, QC owed)
 
+> **Historical snapshot — not current direction/state.** Current: `studio/CURRENT.md` + direction lock 2026-12-28 (HD-2D, no art-QC gate, Pixel Snapper banned/Unfaker allowed, local tools Blazium+Blender+Git LFS only). Paths/tool/QC claims below may be superseded.
+
+
 Scope: Ch1 only; Ch2 dialogue NOT authorised, none written. Playbooks
 13 §7, 66 §4/6.1/8/12/13, 114. No canon/story outcome, main_3d, or
 quest_second_bowl semantics touched.

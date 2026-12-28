@@ -1,6 +1,6 @@
 # Playbook Boundaries — who owns what (anti-redundancy / anti-conflict)
 
-> **Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**
+> **Precedence (2026-12-28): user's latest direction > canon > `studio/OPERATING-CONTRACT.md` (process authority) > owner Playbook (`workflows/BOUNDARIES.md` = playbook ownership/tie-breaker) > older research-first sections.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Current direction: HD-2D detailed 2D cast, Elyra/NPC 256×384, 8 directions guaranteed / 16 stretch, isometric 3D town (ortho ~9 m, 128 px/m), mobile-only Android, Blazium 0.9.149 + GDScript, 12 shards as separate 2D sprites. Pixel Snapper banned — do not use; Track B = Unfaker only.
 
 Created 2026-12-27 audit. **This file is the tie-breaker when two
 Playbooks say different things.** Canon (`gdd-canon.md`) + master
@@ -8,11 +8,14 @@ directive + Neonyne's latest direction still win over everything here.
 
 ## Precedence rules (in order)
 
-1. **Neonyne latest direction** — 3D isometric, **mobile-only Android,
-   no desktop**, pixel-texture style, quality-first models.
-   Any "Android + desktop", pure-2D, WASD/keyboard/gamepad/ultrawide,
-   or Forward+ instruction anywhere is **dead scope**, even if a
-   checklist still lists it.
+1. **User's latest direction (2026-12-28)** — **HD-2D carve-out:
+   detailed 2D sprite cast (Elyra/NPC 256×384, 8 guaranteed / 16 stretch,
+   12 white crystal shards as separate 2D sprites) in an isometric 3D
+   town** (ortho ~9 m, 128 px/m), **mobile-only Android, no desktop**,
+   Blazium 0.9.149 + GDScript. Any "Android + desktop", 3D-Elyra,
+   pure-2D-world, WASD/keyboard/gamepad/ultrawide, or Forward+
+   instruction anywhere is **dead scope**, even if a checklist still
+   lists it. The HD-2D sprite cast is explicitly **not** dead scope.
 2. **Canon locks** — shards assemble Dual Blades/Sword/Scythe (never
    solid/hilt); ultimate damages Elyra, floor 1 HP; telegraph ≥0.45 s;
    ≤6 enemies / ≤3 telegraphs; boss phases 66/33; **input buffer
@@ -33,29 +36,44 @@ directive + Neonyne's latest direction still win over everything here.
    controller/physics/collision; 61 beats 17/31 on roster composition;
    21 (expanded) beats 46 on sanctuary spacing metres/minutes, 46 keeps
    fast-travel UX).
+   **Enumeration complete to 120:** 61 roster, 62 chapter/arc, 63 arcs,
+   64 scene craft, 65 branching, 66 narrative state, 67 portraits,
+   68 post-launch, 69 building kit, 70 shard forms, 71 inventory,
+   72 weather/clock, 73 corruption, 74 token economy, 75 puzzle,
+   76 status/poise, 77 targeting, 78 cooking/rest, 79 restoration,
+   80 secrets, 81 factions, 82 vendors, 83 front-end, 84 dev tools,
+   85 traversal, 86 wildlife, 87 dynamic events, 88 minigames/trials,
+   89 festivals, 90 traps, 91 breakables, 92 death/respawn, 93 crafting,
+   94 replay/NG+, 95 sanctuary, 96 healing, 97 doors/keys, 98 quest
+   objectives, 99 surface response, 100 projectiles, 101 drops,
+   102 sky/horizon, 103 encounters, 104 fault recovery, 105 transitions,
+   106 floating feedback, 107 map discovery, 108 celestial, 109 audio
+   spaces, 110 enemy variants, 111 navmesh, 112 visual regression,
+   113 memory/stutter, 114 content lint, 115 tick budgets, 116 event bus,
+   117 spatial queries, 118 pooling, 119 determinism/replay,
+   120 AI 2D sprite cleanup — each beats older general files on its
+   subject; the ownership table below is the complete 01–120 list.
 5. **Stricter budget wins interim** until device proof replaces the
    provisional table below. Numbers are proposals, not facts.
 6. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
    `roles/` that differs from its topic is wrong by definition.
-7. **Deleted tools are not routes; revived tools are fenced routes
-   (reconciled 2026-12-28, cycle2 docs sync).**
-   - **REVIVED/installed 2026-12-28 for HD-2D (Neonyne directed):**
-     LibreSprite 1.3 (indexed/palette/tag/batch CLI; Krita primary
-     painting), Laigter 1.13.1 (hero-exception sprite normals only,
-     never mixed generators in a set), Pixelorama 1.2.5 (frame/tag
-     authoring, headless sheet export; no per-tool file — owner 22).
-     Also installed, owned by 22 with no per-tool file (tool-file
-     count stays 31): COA Tools 2 (Blender authoring only),
-     Importality (editor-only, NOT integrated), rectpack,
-     free-tex-packer-core, colorgram.py. Record: `tools/APPS.md`.
-   - **Still DELETED, never run/re-download without Neonyne go:**
+7. **Tool-status truth (2026-12-28): local tools present are Blazium +
+   Blender + Git LFS only.** Every other tool named in any playbook as
+   installed/KEEP/primary/revived (incl. Krita, LibreSprite, Laigter,
+   Pixelorama, COA Tools, Importality, rectpack, free-tex-packer-core,
+   colorgram.py, Sculta, Material Maker, Inkscape, LMMS/Audacity/SoX,
+   gltfpack/glTF Transform, oxipng, astcenc) is **NOT INSTALLED locally**
+   — historical/research mention until re-verified and re-installed
+   under 22's install policy. Record: `tools/APPS.md` (historical).
+   - **Pixel Snapper (spritefusion-pixel-snapper): BANNED by the user —
+     do not use/build/run.** Strike any keep/use instruction.
+   - **Unfaker: allowed** — Track B fake-pixel cleanup = **Unfaker only**
+     (not installed locally by default; install policy in 22 applies).
+   - **Still DELETED, never run/re-download without user go:**
      Tiled, pixfix, spritefusion-normals, SpriteTerrain, spright,
      pngquant, PixelLight zip (project addon copy only, verify
      before use), OpenCode, cosprite, sprite-gen, rembg. Their tool
      files are historical records with a DELETED banner.
-   - **BLOCKED clones, do not build/run:** Unfaker +
-     spritefusion-pixel-snapper in `tools/hd2d/` failed execution-
-     risk check 2026-12-28 (120/22); needs explicit Neonyne go.
    - **Rust toolchain anomaly:** deleted 2026-12-27 but present on
      disk again 2026-12-28 (`tools/rust/`, ~1.1 GB, unrecorded in
      APPS.md) — not an approved route; coordinator to confirm
@@ -207,25 +225,23 @@ directive + Neonyne's latest direction still win over everything here.
 **Authoritative perf budget table (audit order 1, 2026-12-28).** This table is the only
 scene/perf budget to quote. Owners: **52** frame cost/renderer/presets, **41** per-asset
 and scene counts, **29** device tiers, **08** device-proof method; this file tie-breaks
-until device proof (08/52 bake-off, NOT RUN) replaces a row. Superseded for authoring:
-150-as-design-target (08/41), **180** (any STATUS/audit mention — a measured count or
-stale cap, never a budget), 200/350 (28), 500 ship-block (08/41), "few hundred" (52).
+until device proof (08/52 bake-off, NOT RUN) replaces a row. Draw-call tiers are single-source here: **design ≤120 / target ≤150 / ship-block >300**. Superseded for authoring: 150-as-design, **180** (measured count/stale cap, never a budget), 200/350 (28), 500 ship-block (08/41), "few hundred" (52).
 Other Playbooks keep ≤5-line summary + link here, never a second table.
 
 | Knob | Canonical provisional | Source owner |
 |---|---|---|
 | Design FPS | **60** (90 optional, 120 gated opt-in, never design around 120) | 29/52 |
-| Renderer | Mobile (Vulkan) primary; project still `gl_compatibility` — flip + re-capture owed; Forward+ never; Compatibility fallback flavour only if low tier fails (29) — 52's "equally-tested" is an OPEN decision, interim do not build/test two flavours | 52/29 |
-| Draw calls incl. shadow/UI/VFX, worst view | **≤120 design target, >150 review, >300 ship-block** (150/180/200/350/500 mentions superseded, see above) | 52/41/29 via this file |
+| Renderer | Mobile (Vulkan) primary intent; `gl_compatibility` claims are **verify-current** in `game/project.godot` — do not assert a flip has/hasn't happened without checking; Forward+ never; Compatibility fallback flavour only if low tier fails (29) — 52's "equally-tested" is an OPEN decision, interim do not build/test two flavours | 52/29 | [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
+| Draw calls incl. shadow/UI/VFX, worst view | **design ≤120 / target ≤150 / ship-block >300** (single source — other files point here, never restate; 180/200/350/500 mentions superseded, see above) | 52/41/29 via this file |
 | Frame time, worst view @60 | **p95 ≤16.7 ms** sustained (soak last-5-min; device NOT RUN) | 52 |
 | Rendered primitives/frame, worst view | **≤750k design** (=250k visible × ≤3 shadow/prepass redraw), **>750k review, >1.2M ship-block unproven** (41's old ≤1.2M design superseded) | 41/52 via this file |
 | Resident texture VRAM, streamed set | **≤350 MB** | 41/28 |
 | Visible tris, worst view | **≤250k pre-shadow** (41; 28/29 higher caps superseded) | 41 |
-| Elyra tris | **8–12k**; enemy 5–10k (41 §5.1 table is the only per-asset table) | 41 |
+| Elyra tris | **Superseded for the 2D cast** (Elyra is a 256×384 sprite, no tris; old 8–12k is historical); enemy tris only if a 3D enemy is approved (41 §5.1 table is the only per-asset table) | 41 |
 | Skinned on screen | ≤12 at 60 FPS design (≤8 in 120 opt-in; NPC crowds need LOD proof to exceed) | 41/28 |
 | Shadow-casting lights | 1 directional + ≤2 dynamic | 41/52 |
 | Render scale Medium @60 | **0.67** preset (52); design range 0.67–0.85 | 52 |
-| Texel density | **64 px/m candidate** (32/128 in test), hero atlas 256² (512 only on proof); painted 1024 px/m / 2048² superseded; lock via well/stairs/house test | 04 |
+| Texel density | **128 px/m town** (64 px/m superseded), Elyra/NPC sprite 256×384 (128×160 superseded), ortho ~9 m (12 m superseded); hero atlas 256² (512 only on proof); painted 1024 px/m / 2048² superseded | 04 |
 | Texture compression | Per-class: lossless small pixel atlases/UI/hero; ASTC large tiling/environment; never blanket VRAM on pixel atlases | 41/52/04 |
 | GLB optimisation | **Only `gltfpack -noq -kn -km`** may touch engine GLBs. No Draco, no meshopt, no quantization (`KHR_mesh_quantization` refused), no KTX2/WebP until Blazium smoke proof. Never join rigged characters | 41 |
 | Camera pitch | **UNDECIDED**: −30°/45° (2:1 dimetric) vs −35.264°/45° (true iso), phone A/B owed. **−26.57° is screen slope, never a camera pitch** | 50/01 |
@@ -233,7 +249,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 | Ultimate cost | 48 governs: 10–15% max HP test range, HP-actually-paid scaling or healing debt, cadence 45–75 s; 19's ~26% + kill-refund superseded (reopens 1 HP exploit) | 48 |
 | Minimap | No live minimap in Ch1 (proposal, 46): objective chip + compass ticks + full map | 46 |
 | Interiors Ch1 | 3 hero in-place interiors, shrine open, other houses honest facades, one-storey enterable | 43 |
-| Audacity | 4.0.2 has **no macros/scripting/batch**; batch = SoX/ffmpeg | tools/audacity |
+| Audacity | NOT INSTALLED locally (historical: 4.0.2 has **no macros/scripting/batch**; batch = SoX/ffmpeg, also NOT INSTALLED locally) | tools/audacity (historical) |
 
 ## How we keep it clean (the answer to "how make sure")
 
@@ -255,7 +271,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
    (11, 22) or a gap to expand (13 and 21 expanded 2026-12-27) — never silently "done".
 6. **Standing rule (Neonyne, 2026-12-27): always update the studio as
    we add Playbooks.** Same change syncs index, ROUTER/finder, this
-   file's ownership, `~/workspace/studio/` README counts/newest line,
+   file's ownership, `studio/` README counts/newest line,
    studio `00`/`01`/`02` headers, lead ownership/RACI, `STATUS.md`,
    and affected roadmap/tickets. Scout owns, Lead E checks; not
    synced = not done.

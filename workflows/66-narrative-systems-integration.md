@@ -1,11 +1,38 @@
 # 66 — Narrative Systems Integration: Flags, Order Protection, Reachability
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, 120). QC:
+> independent code QC; no independent art-QC gate — Neonyne's look
+> verdict decides art. Draw tiers are single-source in
+> [BOUNDARIES.md](BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this file.
+> Topics own rules/numbers; roles own RACI/handoffs. Older numbers,
+> directions and snapshots below are superseded/historical where
+> they conflict with this header. NOT RUN gates: owner is this
+> topic's owner (BOUNDARIES) with the companion role; unblock =
+> named evidence (in-engine capture / device run / Neonyne verdict
+> as the gate states), never intention.
+> **Overlap-cluster boundary:** narrative → 13 words/system, 59 truth/reveal, 62–66 structure/arcs/scene/branching/state (roles/02+13).
+> **Summary card:** Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft.
+> **NOT RUN owner:** roles/04 + roles/11 + roles/13. **Unblock:** validator + headless dialogue-walk running (real entry: `game/tools/run_blazium.sh`).
+
 Researched and audited 2026-12-27 (narrative-systems/quest-state design · open-world story gating ·
 dialogue validation/testing · read-only audit of the actual Eclipsia data and scripts). Direction:
 Eclipsia is a **3D isometric, pixel-textured, dark-fantasy action RPG, mobile-only Android**
 (Neonyne locks 2026-12-27), Blazium 0.9.149 / GDScript, **open world with an ordered main-quest
 chain**, sanctuary-to-sanctuary fast travel, Chapter 1 (Briarford/West) first. Canon
-(`~/workspace/ruinlight-design/gdd-canon.md`) is story/design truth, the master directive is process
+(`../story/gdd-canon.md`) is story/design truth, the master directive is process
 authority, Neonyne's latest direction wins over both. **This Playbook invents no canon** — it is the
 system that keeps authored story *true* when the player arrives early, late, by fast travel, after a
 death, or not at all. Excluded, never researched here: localization, accessibility, marketing,
@@ -91,7 +118,7 @@ the worked example.
 
 ## 2. Current state — audited, not assumed (2026-12-27, read-only)
 
-Ground truth from `~/workspace/Eclipsia-Godot/`; QC findings from the review are confirmed and
+Ground truth from the repo `game/` tree [historical audit 2026-12-27 — re-verify before quoting]; QC findings from the review are confirmed and
 extended. Status words matter: **candidate** data, **unwired** runtime, **NOT RUN** proof.
 
 **What exists and is good:**
@@ -130,7 +157,7 @@ extended. Status words matter: **candidate** data, **unwired** runtime, **NOT RU
    `SecondBowlQuest`, `SaveGame`, or any NPC/zone trigger. `NpcDialogueTrigger` and `Sanctuary` are
    still 2D (`Area2D`/`Node2D`, `Vector2` positions) — migration inputs, not 3D wiring.
 2. **`flag_region_west_open` has no live writer.** It is required by the Second Bowl offer (data +
-   `can_offer()`), pinned in `SaveGame`, and asserted in `autotest.gd`/`playthrough_check.gd` — but
+   `can_offer()`), pinned in `SaveGame`, and asserted in `autotest.gd`/`playthrough_check.gd` [historical/proposal harnesses — not present as current entry points; real entry is `game/tools/run_blazium.sh`] — but
    those harnesses call methods on a deleted 2D `main.gd` (`_on_dialogue_finished`,
    `_play_main_sequence`, literal call-site greps). In the current tree nothing sets it, so Second
    Bowl can never open. The intended writer is known from the harness assertions: first meal done ⇒
@@ -146,7 +173,7 @@ extended. Status words matter: **candidate** data, **unwired** runtime, **NOT RU
    display surface. `DialogueBox` only validates their speaker/text.
 5. **Validator gaps.** No forbidden-terms lint (list exists, unused), no reachability, no flag
    cross-check (read-never-set / set-never-read), no cycle/dead-end check, no budget lint. There is
-   no `validate_content.py` in `tools/` at all — only `asset_validator.py`. 56's L2 gate therefore
+   no `validate_content.py` in `tools/` at all [proposal name, NOT PRESENT] — only `game/tools/asset_validator.py` exists; run via `game/tools/run_blazium.sh` / `game/tools/proof_ladder.sh`. 56's L2 gate therefore
    has nothing narrative to run.
 6. **Dead and drifting state** (found in this audit): `flag_sq_second_bowl_offered` is forbidden-by
    the offer trigger but set by nothing (offered-ness already lives in the quest machine — a second

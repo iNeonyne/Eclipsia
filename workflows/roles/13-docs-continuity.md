@@ -1,11 +1,37 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
-> Authorities: process = `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
-> (canon §35); story/design truth = `~/workspace/ruinlight-design/gdd-canon.md`;
+> Authorities: process = `../../studio/OPERATING-CONTRACT.md`
+> (canon §35); story/design truth = `../../story/gdd-canon.md`;
 > roadmap/acceptance = handoff `docs/06_ROADMAP_AND_ACCEPTANCE.md` (canonical,
-> mirror `~/workspace/ruinlight-design/roadmap.md` edited second).
+> mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
 > This role keeps those authorities *findable, current, and non-contradictory*.
 > It does not outrank them, and it authorises no publish/spend/signup.
 >
@@ -264,7 +290,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
   Unity→Godot→Blazium 0.9.149 (§§33–34); 256 PPU = density intent, not
   a literal setting; art resets + no-art-QC ruling; GitHub hourly→
   local-first milestone mirror. Each is a trap if read as current.
-- **Live status discipline:** Gate 1A 0/2, Chapter 1 not ready, device
+- **Live status discipline:** Gate 1A 0/2 [historical snapshot — verify in studio/STATUS.md], Chapter 1 not ready, device
   NOT RUN until proof says otherwise; art status words follow the
   no-QC ruling (usable on maker checks; Neonyne look verdict can
   reopen); strictly-final art wording is historical.

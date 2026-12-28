@@ -1,5 +1,12 @@
 # 60 — Character Controller, Physics & Collision (3D Movement System)
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 0. Core verdict (read this first); 1. Where we actually are (ground truth, 2026-12-27); 2. Decision questions + kill thresholds; 3. Controller architecture; 4. Collision layers/masks LAW; 5. Movement; 6. Dash collision; 7. Hitbox / hurtbox separation; 8. Enemy / NPC bodies: separation, stacking, never-block; 9. Doors, platforms, props, drops, volumes. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 **Status:** candidate · **Date:** 2026-12-27 · **Chapter 1 first, not ready, Gate 1A 0/2, device NOT
 RUN.** Nothing in this file is device proof. **Boundary:** 60 **owns** the character controller,
 physics bodies, collision layers/masks, movement collision (slopes/stairs/dash/doors/ platforms),
@@ -80,12 +87,12 @@ arena + gates. It does not tune final speeds (25/48 own feel/balance), does not 
 
 ## 1. Where we actually are (ground truth, 2026-12-27)
 
-`[Observed]` from inspecting `~/workspace/Eclipsia-Godot/`:
+`[Observed]` from inspecting `game/`:
 
 - `scenes/main.tscn` is a bare `Node3D` stub. The 2D slice was deleted 2026-12-27; **there is no 3D
   controller, no 3D collision, no layer names, and no physics-engine selection in the project yet.**
 - `project.godot`: `physics_ticks_per_second=60`, `physics_interpolation=true`,
-  `max_physics_steps_per_frame=8`, `run/max_fps=60`, landscape, `gl_compatibility` renderer (flip
+  `max_physics_steps_per_frame=8`, `run/max_fps=60`, landscape, `gl_compatibility` renderer (flip [verify-current in `game/project.godot`; do not assert a renderer flip without checking]
   owed, owned by 52/29 — not this file). No `[layer_names]`, no `3d/physics_engine` line → engine
   default applies `[Inference: GodotPhysics3D unless Blazium changed the default — Unknown, PHY1]`.
 - ADAPT logic kept from the 2D slice is real and worth porting as *logic*, not as physics:
@@ -759,7 +766,7 @@ bite us: `Area3D` does **not** detect `StaticBody3D`/frozen bodies by default un
 project setting; recommendation: narrow masks so few small Areas can detect statics); joint
 soft-limit properties unsupported; single-body joint frame differs; Jolt uses shape `margin` as
 convex radius, GodotPhysics ignores it (S15). Reported Jolt strengths: stacking stability, cylinder
-reliability, ghost- collision fixes `[verify]`. `[Unknown]` Blazium 0.9.149 parity for any of this,
+reliability, ghost- collision fixes `[Verify]`. `[Unknown]` Blazium 0.9.149 parity for any of this,
 and which engine our unset project actually runs.
 
 **PHY1 spike (before any tuning):** one arena scene (§13) run headless + on Android under both
@@ -971,7 +978,7 @@ carries them. Upstream Godot ≠ Blazium proof (§11.4). Internal files cited by
 - **S16** GDQuest hitbox/hurtbox guide (Godot 4.5+ demo): Area pattern, layer/mask wiring.
   https://www.gdquest.com/library/hitbox_hurtbox_godot4/
 
-Internal ground truth `[Observed]`: `Eclipsia-Godot/project.godot`, `scenes/main.tscn`,
+Internal ground truth `[Observed]`: `game/project.godot`, `scenes/main.tscn`,
 `scripts/elyra.gd`, `scripts/corrupted_remnant.gd`, `scripts/sanctuary.gd`, `scripts/telegraph*.gd`,
 `scripts/combat/telegraph_director.gd` (inspected 2026-12-27); playbooks
 01/07/17/25/28/40/42/47/50/53/56 + BOUNDARIES.md ownership.

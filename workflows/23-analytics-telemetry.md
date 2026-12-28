@@ -1,5 +1,10 @@
 # 23 — Analytics, Telemetry, Privacy & Playtest Metrics
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+
+
 > **Project lock:** Eclipsia — story-driven dark-fantasy isometric action RPG,
 > Blazium 0.9.149 (Godot 4 line) / GDScript, Android mobile-only (no desktop), Chapter 1 first.
 > The brief for this file says **3D isometric**; the master directive's art lock
@@ -12,8 +17,8 @@
 > any SDK is added — that is a spend/publish/identity-adjacent gate, not a
 > telemetry detail.
 >
-> **How to read labels:** `[sourced]` = supported by a source listed at the end.
-> `[Eclipsia proposal]` = a starting choice/budget to validate, not a web fact
+> **How to read labels:** `[Sourced]` = supported by a source listed at the end.
+> `[Proposal]` = a starting choice/budget to validate, not a web fact
 > and not canon. `[assumption]` = stated in the brief or inferred and flagged.
 > Vendor prices/limits are as reported in Dec 2026 sources and **must be
 > re-checked before any signup**; this research did **no signup and no spend**.
@@ -38,7 +43,7 @@ Answer, with evidence instead of vibes, five Chapter 1 questions:
    completion among starters, optional-content uptake)
 
 Telemetry is **not** a substitute for watching a human play. Numbers say *what*
-happened and *where*; observation and interviews say *why* `[sourced]`.
+happened and *where*; observation and interviews say *why* `[Sourced]`.
 A premium story game also must not optimise like a free-to-play retention
 machine: a player who finishes Chapter 1 in two long, satisfied sessions and
 never returns until Chapter 2 is a success, not a D7-retention failure.
@@ -52,7 +57,7 @@ never returns until Chapter 2 is a success, not a D7-retention failure.
 - **Not** for: ad attribution, user acquisition, pricing experiments, or
   anti-cheat. None are assumed; each needs its own decision first.
 
-## 1. Decision summary `[Eclipsia proposal]`
+## 1. Decision summary `[Proposal]`
 
 | Stage | Recommendation | Why |
 |---|---|---|
@@ -67,20 +72,20 @@ never returns until Chapter 2 is a success, not a D7-retention failure.
   signup/spend = Neonyne gate. This file evaluates options; it authorises none.
 - Nothing is sent before consent, including "just a session ping", crash SDK
   auto-init, or a vendor's default device ID. SDKs that cannot be fully dormant
-  pre-consent are disqualified `[Eclipsia proposal]`.
+  pre-consent are disqualified `[Proposal]`.
 - No advertising ID, no `OS.get_unique_id()`, no fingerprinting, no precise
   location, no contacts, no free-text chat/dialogue input, no save-file upload.
 - Gameplay never blocks on telemetry: no awaits, no frame spikes, queue drops
   oldest events rather than growing without bound.
 - Every event must name the decision it informs. "Log everything, decide later"
-  fails data minimisation and creates unanswerable privacy debt `[sourced]`.
+  fails data minimisation and creates unanswerable privacy debt `[Sourced]`.
 
 ## 2. Principles
 
 1. **Questions first, events second.** Write the question, the metric, the
-   denominator, and the action threshold before adding an event `[sourced]`.
+   denominator, and the action threshold before adding an event `[Sourced]`.
 2. **Small taxonomy, stable names.** ~20–35 well-chosen events beat 200 ad-hoc
-   ones `[sourced]`. Parameters carry IDs; event names never embed IDs
+   ones `[Sourced]`. Parameters carry IDs; event names never embed IDs
    (`quest_completed` + `quest_id`, never `quest_second_bowl_completed`).
 3. **Denominators are sacred.** Every rate states its base: installs, first
    launches, consenters, chapter starters, encounter starters. Consenters are a
@@ -89,17 +94,17 @@ never returns until Chapter 2 is a success, not a D7-retention failure.
    boss attempts are skewed; report median + p75/p90.
 5. **Segment before concluding.** Build version, platform, input (touch /
    gamepad / keyboard-mouse), difficulty, device tier, new vs returning.
-   A blended rate can hide a broken version or phone model `[sourced]`.
+   A blended rate can hide a broken version or phone model `[Sourced]`.
 6. **Counts before percentages at small n.** Below ~20 testers report "4 of 6",
-   not "67%" `[sourced]`.
+   not "67%" `[Sourced]`.
 7. **Data-informed, not data-driven.** Beware Goodhart's law (optimising the
    metric instead of the game), survivorship bias (only finishers answer
    surveys), and Simpson's paradox (segment mix flips the conclusion)
-   `[sourced]`.
+   `[Sourced]`.
 8. **Privacy by design and default.** Minimise, pseudonymise, expire, and make
-   "off" a first-class state the game fully respects `[sourced]`.
+   "off" a first-class state the game fully respects `[Sourced]`.
 
-## 3. Architecture `[Eclipsia proposal]`
+## 3. Architecture `[Proposal]`
 
 ### 3.1 One facade, swappable sinks
 
@@ -119,23 +124,23 @@ Gameplay code ──► Analytics.track(event, params)   (autoload, typed helper
   detail behind `RemoteSink`; swapping vendors must not touch gameplay code.
 - Editor/dev builds default to `NullSink` + an on-screen debug log. A separate
   `environment` field (`dev` / `playtest` / `beta` / `production`) prevents
-  developer sessions polluting player data `[sourced practice]`.
+  developer sessions polluting player data `[Sourced practice]`.
 
 ### 3.2 Queue, batching, offline behaviour
 
 Remote analytics in Godot is, under the hood, batched events sent over HTTP;
 a robust client batches, persists the queue to `user://`, retries with backoff,
 and drops server-rejected batches so one bad event cannot block the queue
-forever `[sourced]`. Godot ships no analytics service of its own `[sourced]`.
+forever `[Sourced]`. Godot ships no analytics service of its own `[Sourced]`.
 
 - Batch: flush every 15–30 s, at 20–50 queued events, on session end, and on
-  app pause — whichever comes first `[Eclipsia proposal]`.
+  app pause — whichever comes first `[Proposal]`.
 - One `HTTPRequest` node handles one request at a time (a second call returns
   `ERR_BUSY`); its default `timeout = 0` means *never* — set 5–10 s for
-  telemetry POSTs `[sourced]`. Verify exact behaviour in Blazium 0.9.149.
+  telemetry POSTs `[Sourced]`. Verify exact behaviour in Blazium 0.9.149.
 - Persist queue to `user://analytics_queue.jsonl`, capped (e.g. 1,000 events /
-  512 KB, drop oldest, count drops in a local counter) `[Eclipsia proposal]`.
-  Vendor SDKs use similar caps (e.g. 1,000 queued, 7-day expiry) `[sourced]`.
+  512 KB, drop oldest, count drops in a local counter) `[Proposal]`.
+  Vendor SDKs use similar caps (e.g. 1,000 queued, 7-day expiry) `[Sourced]`.
 - Retry: exponential backoff with jitter (30 s → 5 min → 30 min), stop after
   24–72 h; HTTP 4xx (except 429) = drop batch, do not retry poison events.
 - Never retry during gameplay-critical moments in a way that competes for
@@ -165,25 +170,25 @@ emits one summary event per scene/session — never a stream of frame times.
 - A debug overlay (dev builds) shows last 20 events, queue depth, consent
   state, and drop counter — the fastest way to catch double-firing events.
 
-## 4. Identity model `[Eclipsia proposal]`
+## 4. Identity model `[Proposal]`
 
 | ID | How created | Lifetime | Notes |
 |---|---|---|---|
-| `install_id` | Random UUID v4, generated **only after consent** (remote) or on first local-log enable (playtest) | Until consent withdrawn / data deleted / app data cleared | Pseudonymous, still personal data in the EU `[sourced]`. Never derived from hardware. |
+| `install_id` | Random UUID v4, generated **only after consent** (remote) or on first local-log enable (playtest) | Until consent withdrawn / data deleted / app data cleared | Pseudonymous, still personal data in the EU `[Sourced]`. Never derived from hardware. |
 | `session_id` | Random UUID per session | One session (see definition below) | Links events within a sitting without long-term tracking if `install_id` is absent. |
 | `tester_code` | Assigned by coordinator, e.g. `PT-07` | One playtest round | Joins log ↔ observation notes. No name/email inside the log. |
 
 - **Banned identifiers:** advertising ID (GAID/IDFA), `OS.get_unique_id()`
-  (device-unique on Android/iOS `[sourced]`), IMEI/serial, MAC, IP-derived IDs,
+  (device-unique on Android/iOS `[Sourced]`), IMEI/serial, MAC, IP-derived IDs,
   fingerprint hashes, Steam/Play account IDs, email. If a vendor SDK collects
   any of these by default and cannot disable it, disqualify the vendor.
 - **IP address:** any HTTPS endpoint sees the client IP. Requirement for a
   remote sink: IP not stored, or truncated/hashed with a rotating salt and
   deleted within days; never used for location beyond coarse country, and only
-  if a question needs country (e.g. localisation) `[Eclipsia proposal]`.
+  if a question needs country (e.g. localisation) `[Proposal]`.
 - **Session definition:** starts at first interactive frame after launch; ends
   on quit, or after 30 min backgrounded/inactive (next activity starts a new
-  session) `[sourced pattern]`. Record `end_reason`: `quit`, `background_timeout`,
+  session) `[Sourced pattern]`. Record `end_reason`: `quit`, `background_timeout`,
   `crash_suspected` (previous session had no end event), `unknown`.
 - **No cross-device identity.** No account = no merging a phone and a desktop
   player. Accept it; premium single-player does not need it.
@@ -193,7 +198,7 @@ emits one summary event per scene/session — never a stream of frame times.
 ### 5.1 Naming and envelope
 
 - Names: `snake_case`, `object_action` (`quest_completed`, `boss_attempt_ended`)
-  `[sourced]`. Past tense for completed facts. One style everywhere.
+  `[Sourced]`. Past tense for completed facts. One style everywhere.
 - Every event carries the envelope; gameplay supplies only its parameters.
 
 | Envelope field | Type | Notes |
@@ -216,7 +221,7 @@ emits one summary event per scene/session — never a stream of frame times.
 archetypes, sanctuary IDs). Free-text, exact coordinates, and unbounded numbers
 as *dimensions* are banned; coordinates are bucketed to cell/area IDs.
 High-cardinality event-ID combinations are also a vendor-limit risk (e.g.
-GameAnalytics caps unique design-event combinations per day) `[sourced]`.
+GameAnalytics caps unique design-event combinations per day) `[Sourced]`.
 
 **Forbidden in any event:** player name, email, free text, exact GPS, IP,
 advertising/device IDs, save contents, dialogue choices that reveal… (choices
@@ -224,7 +229,7 @@ are fine as registry IDs; they are gameplay, not personal data beyond the
 pseudonymous profile — still minimise), screenshots, audio, file paths with
 usernames.
 
-### 5.2 Core event registry `[Eclipsia proposal]`
+### 5.2 Core event registry `[Proposal]`
 
 Starter set — add only with a question (§2.1). "When" must be unambiguous
 enough that two implementers fire it at the same moment.
@@ -292,7 +297,7 @@ Purpose: detect grind walls and dead currencies (workflow 19), not monetisation.
 
 Keep a registry table (this file is v1) with one row per event: name, trigger,
 parameters + types, question answered, owner, added-in version, status
-(active/deprecated). Rules `[sourced practice]`:
+(active/deprecated). Rules `[Sourced practice]`:
 
 - Renaming an event or changing a parameter's meaning = new schema version +
   migration note; old data keeps its old meaning forever.
@@ -304,7 +309,7 @@ parameters + types, question answered, owner, added-in version, status
 
 ## 6. Funnels and metrics
 
-### 6.1 Funnel method `[sourced]`
+### 6.1 Funnel method `[Sourced]`
 
 A funnel is an ordered step sequence; count unique players reaching each step,
 report cumulative % of the starting base **and** step-to-step drop-off. The
@@ -313,7 +318,7 @@ normal, especially in a long story game. Always state: base population, time
 window (e.g. within 14 days of first session), build versions included, and
 whether the base is all launchers or only consenters.
 
-### 6.2 Chapter 1 funnels `[Eclipsia proposal]`
+### 6.2 Chapter 1 funnels `[Proposal]`
 
 **F1 — First-session (FTUE) funnel.** Base: first `session_started`.
 
@@ -322,7 +327,7 @@ sanctuary discovered/rested → first quest completed → session 2 started`
 
 Watch: time-to-first-input, time-to-first-meaningful-action (mobile guidance
 often cites <30 s to first meaningful action and >80% tutorial completion as
-healthy, <60% as broken `[sourced]` — treat as *investigation triggers*, not
+healthy, <60% as broken `[Sourced]` — treat as *investigation triggers*, not
 pass/fail for a story RPG whose opening is deliberately atmospheric; a long
 opening dialogue is a design choice whose cost this funnel merely prices).
 
@@ -346,7 +351,7 @@ area visits. Low uptake with high chapter completion may mean poor signposting
 **F5 — Return funnel (premium-adjusted).** Base: first-session players.
 `session 2 within 7 d → session 3 / chapter resumed → chapter completed within
 30/60 d`. Do **not** import free-to-play D1/D7/D30 targets (commonly quoted
-mobile ranges like D1 35–50% `[sourced]`) as goals for a paid story game;
+mobile ranges like D1 35–50% `[Sourced]`) as goals for a paid story game;
 report return behaviour descriptively and judge it against completion and
 satisfaction, not daily habit.
 
@@ -354,7 +359,7 @@ satisfaction, not daily habit.
 
 | Metric | Definition (numerator / denominator) | Read it as |
 |---|---|---|
-| Chapter completion rate | `chapter_completed` players / `chapter_started` players, 60-day window | The premium north-star for Ch1. Context: across 100 selected Steam story games the median finish rate was ~33%, RPGs ~20% in that sample `[sourced]` — a whole-game, all-owners figure; Ch1 completion among starters should be far higher, but set the target from playtests, not this benchmark. |
+| Chapter completion rate | `chapter_completed` players / `chapter_started` players, 60-day window | The premium north-star for Ch1. Context: across 100 selected Steam story games the median finish rate was ~33%, RPGs ~20% in that sample `[Sourced]` — a whole-game, all-owners figure; Ch1 completion among starters should be far higher, but set the target from playtests, not this benchmark. |
 | Stage conversion | players reaching stage n+1 / stage n | Cliff-finder (F2) |
 | Time to first meaningful action | median sec, first launch → `first_meaningful_action` | Opening friction |
 | Tutorial step completion | per `step_id`, completers / players shown the step | Which taught action fails |
@@ -364,7 +369,7 @@ satisfaction, not daily habit.
 | Optional uptake | side-quest completion / chapter starters | Signposting vs focus (§6.2 F4) |
 | Session length | median + p90 minutes, split first vs later sessions | Fit for mobile play contexts; very short first sessions = early exit |
 | Return rate | session 2 within 7 d / first-session players | Descriptive only (F5) |
-| Crash-free sessions / users | 1 − crashed sessions/sessions; 1 − crashed users/users | Denominators differ and tools disagree; always name which `[sourced]` (§6.4) |
+| Crash-free sessions / users | 1 − crashed sessions/sessions; 1 − crashed users/users | Denominators differ and tools disagree; always name which `[Sourced]` (§6.4) |
 | Consent rate | accept / (accept+decline) at first-run prompt | Sizes the bias in every remote metric; a low rate is information, not a problem to dark-pattern away |
 
 **Anti-metrics (do not optimise):** DAU/MAU stickiness, session count per day,
@@ -377,7 +382,7 @@ push a premium story game toward grind, padding, or trivial difficulty.
   median FPS and p95 frame-ms by `device_tier` (low/mid/high, defined by
   GPU/RAM class in workflow 08 — not exact model in gameplay events; exact
   model only in crash reports, §9.3) and by area. Averages hide hitches;
-  count hitches >50 ms and >100 ms separately `[Eclipsia proposal]`.
+  count hitches >50 ms and >100 ms separately `[Proposal]`.
 - **Loads/streaming:** `load_completed` duration buckets, cold vs warm, plus
   hitch count while crossing cell boundaries (workflow 20).
 - **Memory/thermal:** peak memory bucket per session if the engine exposes it;
@@ -385,27 +390,27 @@ push a premium story game toward grind, padding, or trivial difficulty.
   Blazium 0.9.149 actually exposes before promising fields.
 - **Crashes/ANRs:** Google Play Android vitals bad-behaviour thresholds are
   1.09% user-perceived crash rate and 0.47% user-perceived ANR rate overall
-  (8% per phone model), evaluated over 28 days `[sourced]`. These are
+  (8% per phone model), evaluated over 28 days `[Sourced]`. These are
   store-visibility lines, not quality goals — Eclipsia's internal goal should
   be far below them `[Eclipsia proposal: <0.2% crash, <0.1% ANR before launch
   gate]`. Vitals data is OS-collected and free in Play Console; it sees
-  crashes an SDK misses (e.g. before SDK init) `[sourced]`. Desktop has no
+  crashes an SDK misses (e.g. before SDK init) `[Sourced]`. Desktop has no
   equivalent — crash reporting there is opt-in SDK or manual logs.
 - **Slow sessions:** Play also reports slow-session rates for games at 20/30 FPS
-  `[sourced]`; use as a cross-check on `perf_summary`, segmented by model.
+  `[Sourced]`; use as a cross-check on `perf_summary`, segmented by model.
 
 ## 7. Playtest metrics & protocol
 
 Telemetry earns its keep in playtests only when joined to observation.
-Sample-size guidance `[sourced]`: ~5–8 players per round surfaces most
+Sample-size guidance `[Sourced]`: ~5–8 players per round surfaces most
 qualitative usability/comprehension problems for one audience segment; iterate
 between rounds (3 rounds of 6 beats 1 round of 18). Preference/balance/
 completion-rate claims need dozens+; quantitative usability metrics need ≥20,
 and tight margins need far more. Games break the web "5-user rule" for
 long-form progression — use ~10–15 over longer/repeated sessions there, ~20
-for appeal/viability reads `[sourced]`.
+for appeal/viability reads `[Sourced]`.
 
-### 7.1 Round design `[Eclipsia proposal]`
+### 7.1 Round design `[Proposal]`
 
 1. **Write 3–5 observable questions** before recruiting (e.g. "Can a new player
    reach and rest at the first sanctuary unaided?", "Do players understand
@@ -450,55 +455,55 @@ Completion rates, retention, balance across the population, or that a change
 accepting uncertainty. Never A/B test on playtest-sized samples; with premium
 traffic, most A/B tests will be underpowered for months, so prefer sequential
 before/after reads with version segmentation and qualitative confirmation, and
-say so honestly in reports `[Eclipsia proposal]`.
+say so honestly in reports `[Proposal]`.
 
 ## 8. Privacy, consent & player rights
 
 > **Not legal advice.** Rules differ by country and change; the summary below is
 > for design decisions and for asking the right questions. A commercial release
 > needs a proper privacy review for the actual launch regions, entity, and
-> vendor setup `[sourced guidance]`.
+> vendor setup `[Sourced guidance]`.
 
 ### 8.1 The legal shape (EU/UK/US, design-level)
 
 - **Pseudonymous ≠ anonymous.** A random install ID tied to one device's
   gameplay history is personal data under GDPR; per-player event logs are
-  rarely anonymous `[sourced]`. Design as if data-protection law applies,
+  rarely anonymous `[Sourced]`. Design as if data-protection law applies,
   because it does.
 - **Two separate questions in Europe:** (1) GDPR lawful basis for processing
   (consent Art. 6(1)(a) or legitimate interests Art. 6(1)(f) with a documented
   balancing test + right to object); (2) ePrivacy Art. 5(3) consent for
   *storing/reading information on the device* (the analytics ID), unless
   strictly necessary for a service the player requested — saving progress
-  usually fits, an analytics-only ID usually doesn't `[sourced]`. This is why
+  usually fits, an analytics-only ID usually doesn't `[Sourced]`. This is why
   many EU studios ask consent anyway.
 - **UK divergence:** UK PECR now has a narrow statistical-purposes exception
   (in force Feb 2026 per sources): collecting statistics about service use to
   improve it, with clear information and an easy, free opt-out; it does not
-  cover advertising/secondary uses `[sourced]`. Do not build one flow that
+  cover advertising/secondary uses `[Sourced]`. Do not build one flow that
   assumes the UK exception covers the EU.
 - **France/CNIL-style exemptions** for audience measurement exist under strict
-  conditions (own use, anonymous statistics only, retention limits) `[sourced]`
+  conditions (own use, anonymous statistics only, retention limits) `[Sourced]`
   — too narrow and jurisdiction-specific to be Eclipsia's default design.
 - **Children:** COPPA (US) covers services directed to under-13s or with actual
   knowledge of collecting from them; persistent identifiers are personal
   information, with a narrow internal-operations exception (analytics solely
   for internal operations, no profiling/contact) and otherwise verifiable
-  parental consent `[sourced]`. Eclipsia is dark fantasy — set the age rating
+  parental consent `[Sourced]`. Eclipsia is dark fantasy — set the age rating
   honestly, do not market to children, never ask age in-game to "check"
   (that creates data + actual-knowledge problems), and keep analytics
   minimised/opt-in so the residual risk stays low. GDPR child-consent ages
   (13–16 by member state) and the UK Children's Code point the same way:
-  default-off, no profiling, no dark patterns `[sourced]`.
+  default-off, no profiling, no dark patterns `[Sourced]`.
 - **US state laws (e.g. California):** with no sale/sharing, no ads, and opt-in
   analytics, exposure is small; still honour access/deletion requests and a
-  "do not sell/share" statement that is simply true `[Eclipsia proposal]`.
+  "do not sell/share" statement that is simply true `[Proposal]`.
 - **GDPR principles as engineering requirements:** purpose limitation, data
-  minimisation, storage limitation, security, accountability `[sourced]`.
+  minimisation, storage limitation, security, accountability `[Sourced]`.
   Each maps to a concrete feature below — if a principle has no feature, the
   design is unfinished.
 
-### 8.2 Consent UX `[Eclipsia proposal]`
+### 8.2 Consent UX `[Proposal]`
 
 - **When:** after first launch reaches a calm moment (title screen), before any
   remote collection or ID creation. Never mid-dialogue/combat. Declining must
@@ -518,7 +523,7 @@ say so honestly in reports `[Eclipsia proposal]`.
 - **Settings parity:** Settings → Privacy shows current state, both toggles,
   "Delete my analytics data" (local queue + ID erased immediately; remote
   deletion requested and confirmed), and "Export my analytics data" (the local
-  JSONL / a request route). Withdrawing must be as easy as giving `[sourced]`.
+  JSONL / a request route). Withdrawing must be as easy as giving `[Sourced]`.
 - **Proof:** store consent state + version + timestamp locally; send
   `consent_version` in the envelope. Declines are counted in aggregate only
   (a counter with no ID) so consent rate (§6.3) is measurable without tracking
@@ -526,11 +531,11 @@ say so honestly in reports `[Eclipsia proposal]`.
 - **Playtest consent** is separate, explicit, and per-round (§7.1) — a tester
   agreeing to share a log file is not consent to remote analytics.
 
-### 8.3 Retention, rights, security `[Eclipsia proposal]`
+### 8.3 Retention, rights, security `[Proposal]`
 
 | Data | Retention proposal | Notes |
 |---|---|---|
-| Raw remote events | 13 months max, then delete or irreversibly aggregate | Aligns with common tracker-lifetime guidance `[sourced]`; shorter (6 mo) if beta-only |
+| Raw remote events | 13 months max, then delete or irreversibly aggregate | Aligns with common tracker-lifetime guidance `[Sourced]`; shorter (6 mo) if beta-only |
 | Aggregates (funnels by version) | Indefinite | No IDs, small-cell suppression (hide groups <10 players) |
 | Crash reports | 90 days | Stack traces + device model; delete symbols mapping separately |
 | Playtest logs/notes | Delete after round report + fixes verified, ≤6 months | Tester codes, not names, in stored notes |
@@ -542,7 +547,7 @@ say so honestly in reports `[Eclipsia proposal]`.
   player can quote. Deletion must propagate to the vendor (contractual DPA
   requirement, §9) and be verifiable.
 - **Security:** HTTPS/TLS only, no secrets in the client (publishable/write-only
-  keys only; a shipped key must be unable to read data `[sourced pattern]`),
+  keys only; a shipped key must be unable to read data `[Sourced pattern]`),
   least-privilege dashboard access, 2FA on vendor accounts, no player data in
   chat/docs/screenshots. Event payloads are untrusted input server-side:
   validate schema, cap sizes, rate-limit per install ID.
@@ -559,15 +564,15 @@ Dec 2026 source reports, not commitments.
 
 ### 9.1 Options
 
-| Option | Fit for Eclipsia | Reported cost/limits `[sourced]` | Watch-outs |
+| Option | Fit for Eclipsia | Reported cost/limits `[Sourced]` | Watch-outs |
 |---|---|---|---|
 | **Local-only (build)** | Default through Ch1 + playtests (§1) | Free; our code only | No population data; manual export; analysis script is ours to maintain |
 | **Own HTTPS endpoint + storage** | Full control, data stays ours; viable at beta scale | Server/hosting cost + ops time; spend gate | We become the security/retention/deletion operator; dashboard work; abuse/rate-limiting. Only if someone owns ops. |
-| **GameAnalytics** | Game-native funnels/retention/progression dashboards; free tier with no MAU cap, soft limit ~500 events/DAU/day and unique-event-ID caps; raw-data export is a paid tier (PipelineIQ from ~$499/mo) `[sourced]` | Free tier; Pro ~$29–49/mo | Godot SDK reported to need Godot 4.5+ `[sourced]` — **Blazium 0.9.149 compatibility unverified**; consent-off behaviour must be proven (sending on by default in some SDKs `[sourced]`); exit/export on free tier limited |
-| **PostHog** | Product analytics, funnels/cohorts/SQL; generous free cloud tier (~1M events/mo, 1-yr retention); MIT core, self-host officially unsupported and heavy (~4 vCPU/16 GB) `[sourced]` | Free tier; pay-as-you-go above | Godot support reported as beta GDScript SDK (4.5+) or DIY HTTP `[sourced]`; identified vs anonymous event pricing; session-replay features must stay off; self-host is not a free escape hatch |
-| **Sentry** (crash only) | Native crash minidumps + Godot script errors; official Godot SDK `[sourced]` | Free Developer: 1 user, 5K errors/mo, 30-day lookback; Team ~$26–29/mo `[sourced]` | Crash data ≠ gameplay analytics; symbol upload pipeline needed or stacks are unreadable; Android native coverage must be verified in Blazium exports |
+| **GameAnalytics** | Game-native funnels/retention/progression dashboards; free tier with no MAU cap, soft limit ~500 events/DAU/day and unique-event-ID caps; raw-data export is a paid tier (PipelineIQ from ~$499/mo) `[Sourced]` | Free tier; Pro ~$29–49/mo | Godot SDK reported to need Godot 4.5+ `[Sourced]` — **Blazium 0.9.149 compatibility unverified**; consent-off behaviour must be proven (sending on by default in some SDKs `[Sourced]`); exit/export on free tier limited |
+| **PostHog** | Product analytics, funnels/cohorts/SQL; generous free cloud tier (~1M events/mo, 1-yr retention); MIT core, self-host officially unsupported and heavy (~4 vCPU/16 GB) `[Sourced]` | Free tier; pay-as-you-go above | Godot support reported as beta GDScript SDK (4.5+) or DIY HTTP `[Sourced]`; identified vs anonymous event pricing; session-replay features must stay off; self-host is not a free escape hatch |
+| **Sentry** (crash only) | Native crash minidumps + Godot script errors; official Godot SDK `[Sourced]` | Free Developer: 1 user, 5K errors/mo, 30-day lookback; Team ~$26–29/mo `[Sourced]` | Crash data ≠ gameplay analytics; symbol upload pipeline needed or stacks are unreadable; Android native coverage must be verified in Blazium exports |
 | **Firebase Analytics/Crashlytics** | Mature mobile crash + analytics | Free tiers | Google ecosystem data practices + Play declarations; Godot integration is via community plugins (verify maintenance); advertising-ID adjacency — only with explicit decision |
-| **Small Godot-native tools** (e.g. Talo, Quiver, Tweakpanel-class) | Godot-first plugins, some open-source/self-hostable, some EU-hosted `[sourced]` | Varies; some free | Longevity/maintenance risk (one listed plugin last updated 2024 `[sourced]`); audit source before trusting; smaller = easier exit if export is clean |
+| **Small Godot-native tools** (e.g. Talo, Quiver, Tweakpanel-class) | Godot-first plugins, some open-source/self-hostable, some EU-hosted `[Sourced]` | Varies; some free | Longevity/maintenance risk (one listed plugin last updated 2024 `[Sourced]`); audit source before trusting; smaller = easier exit if export is clean |
 
 ### 9.2 Vendor disqualifiers & scorecard
 
@@ -598,32 +603,32 @@ device model, OS build), different consent toggle (§8.2), and possibly
 different vendors. Never put stack traces in gameplay events; never put
 quest/dialogue history in crash breadcrumbs beyond area/build context.
 Symbol/debug-file upload is part of the release checklist if Sentry-class
-tooling is adopted; without symbols, native stacks are near-useless `[sourced]`.
+tooling is adopted; without symbols, native stacks are near-useless `[Sourced]`.
 
 ## 10. Store & platform declarations
 
 - **Google Play Data safety:** every published app completes it, including
   closed/open/production tracks and apps collecting nothing (privacy policy
-  link still required); internal-testing-only is exempt `[sourced]`.
+  link still required); internal-testing-only is exempt `[Sourced]`.
   "Collected" = data transmitted off device, including by SDKs; on-device-only
-  processing is not collection `[sourced]`. Local-only telemetry therefore
+  processing is not collection `[Sourced]`. Local-only telemetry therefore
   declares no collection — one more reason it is the Ch1 default. If remote
   opt-in ships: declare app interactions + device/other IDs (the install ID)
   for analytics, crash logs/diagnostics if crash reporting ships, encryption
-  in transit, deletion route, optional (not required) collection `[sourced
+  in transit, deletion route, optional (not required) collection `[Sourced
   categories]`. The form must cover all versions/countries/ages and match the
-  privacy notice; SDK behaviour is the developer's responsibility `[sourced]`.
+  privacy notice; SDK behaviour is the developer's responsibility `[Sourced]`.
 - **Apple (only if iOS/macOS store release happens):** App Privacy labels
   (data linked/not linked to identity, purposes incl. analytics), privacy
   manifests for SDKs, and ATT permission **only** if tracking as Apple defines
   it (linking with other companies' data for ads/measurement, or data-broker
-  sharing) `[sourced]`. Eclipsia's opt-in first-party analytics with no ads
+  sharing) `[Sourced]`. Eclipsia's opt-in first-party analytics with no ads
   should not need ATT — do not show the prompt "just in case", and ensure no
   SDK triggers it.
-- **Steam/desktop:** disclose telemetry in the store description + privacy
+- **Steam/desktop [superseded — mobile-only Android, dead scope]:** disclose telemetry in the store description + privacy
   notice; Steam achievement stats are a free, aggregate cross-check on
   completion funnels if achievements mirror chapter milestones (mind spoilers
-  in achievement names) `[Eclipsia proposal]`.
+  in achievement names) `[Proposal]`.
 - **Age ratings:** answer content/data questionnaires consistently with §8;
   "collects no data" claims must remain literally true for the shipped build.
 
@@ -677,7 +682,7 @@ store vitals, achievements, support reports) before tuning design on one chart.
 | **G3 Launch** | G2 + crash/ANR below internal goals (§6.4) on beta data, store declarations final and matching build, rights/deletion contact staffed, incident plan (kill switch tested: remote config or build flag that stops collection within one release) | **Neonyne** |
 | **Any change** to monetisation, accounts, ads, or data categories | This file revised + fresh consent design + declaration updates **before** code | **Neonyne** |
 
-Kill switch `[Eclipsia proposal]`: a remotely fetched (or store-update-delivered)
+Kill switch `[Proposal]`: a remotely fetched (or store-update-delivered)
 flag that disables remote collection without a full content update; tested at
 G2, not invented during an incident.
 
@@ -731,7 +736,7 @@ touch dodge-window review, re-measure next build; do not touch boss HP yet.
 | # | Item | Needed from |
 |---|---|---|
 | 1 | Confirm premium/no-ads/no-IAP/no-account assumption, or revise this file | Neonyne |
-| 2 | Launch regions + legal entity → privacy review scope (EU representative question if targeting EU from outside `[sourced]`) | Neonyne + adviser |
+| 2 | Launch regions + legal entity → privacy review scope (EU representative question if targeting EU from outside `[Sourced]`) | Neonyne + adviser |
 | 3 | Age rating target (dark fantasy) → children-privacy posture (§8.1) | Neonyne / design |
 | 4 | Blazium 0.9.149: HTTPRequest, UUID, thermal/memory APIs, SDK compatibility — verify in-engine, Godot docs may drift | Engineering spike (G0) |
 | 5 | Chapter 1 quest-stage registry IDs finalised so F2 steps are stable | Design (workflows 13/19/20) |

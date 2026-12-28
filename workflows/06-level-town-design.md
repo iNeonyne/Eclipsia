@@ -1,5 +1,12 @@
 # 06 — Game Maps & Map Making: Level + Town Design & Production
 
+> **Current direction (2026-12-28, supersedes older wording below):** HD-2D detailed 2D cast; Elyra/NPC gameplay sprite **256×384**; **8 directions guaranteed / 16 stretch**; isometric 3D town (ortho **~9 m**, **128 px/m**); **mobile-only Android**; **Blazium 0.9.149 + GDScript**; **12 white crystal shards as separate 2D sprites**. **Pixel Snapper is banned — do not use; Track B fake-pixel cleanup = Unfaker only.** QC: independent code QC; **no independent art-QC gate** — the user's look verdict decides art. Draw calls: single source in `workflows/BOUNDARIES.md` (design ≤120 / target ≤150 / ship-block >300) — do not restate a second budget.
+>
+> **Owner/precedence:** `studio/OPERATING-CONTRACT.md` = process authority; `workflows/BOUNDARIES.md` = playbook ownership/tie-breaker; this file owns only its BOUNDARIES-assigned subject (restatements are pointers, not second sources). **Tool-status truth:** local tools present are **Blazium + Blender + Git LFS only** — any other tool named below as installed/KEEP/primary (incl. Krita) is **NOT INSTALLED locally** / historical-research mention until re-verified. **NOT RUN default:** owner = this playbook's BOUNDARIES owner; unblock = run the named gate/proof and record evidence (engine/device proof where stated); NOT RUN is never a pass.
+>
+> **Summary card (long file, >800 lines):** covers — 1. Purpose; 2. Principles; 3. Step-by-step workflow; 4. Checklists; 5. Metrics summary (sourced vs. locked vs. to-tune); 6. Pitfalls; 7. Eclipsia / Briarford application; 8. Map types — contracts (what kind of map is this?); 9. Topology catalogue (graph shapes); 10. Arena & encounter-space patterns. Read the BOUNDARIES-owned sections for your ticket first; gates marked NOT RUN: owner = this playbook's BOUNDARIES owner, unblock = run the named proof and record evidence.
+
+
 > **Project:** Eclipsia — 3D isometric story action RPG, **mobile-only
 > Android** (no desktop), Blazium 0.9.149/GDScript, pixel-texture style,
 > Chapter 1 (Briarford/West) first. Expanded 2026-12-27 from town/level
@@ -209,7 +216,7 @@ a fixed set of widths only. Mark anything off-grid in a loud material so it is
 visible in a flythrough.
 
 **Camera note:** working lock from P0 Batch 1 is **pitch −35.264° / yaw 45° /
-orthographic / size 12 m** (true isometric; −30° is 2:1 dimetric, 26.57° is
+orthographic / size 12 m [superseded → ortho ~9 m]** (true isometric; −30° is 2:1 dimetric, 26.57° is
 screen slope, never pitch — 50 §2). Phone A/B vs −30° is still owed, so design
 occlusion/sightlines against the working rig and re-check if it flips. The old
 2D TileMap branch is dead scope (3D lock) and was removed 2026-12-27.
@@ -546,7 +553,7 @@ invisible gating contradicts the open-world lock (L).
 shrine landmark → ford edge → market district → 2 exits from memory. Buildings
 without routes = failed map. Iso note: yaw is locked, so districts need a
 silhouette + palette + ground-material triple; compass words won't save you.
-At 12 m ortho there is no horizon weenie — use **screen-edge pull**: at every
+At 12 m ortho [superseded → ortho ~9 m] there is no horizon weenie — use **screen-edge pull**: at every
 decision node the next goal's cue enters frame within ~1 screen of travel;
 chain partial reveals, never two primaries competing in one screen.
 
@@ -582,8 +589,7 @@ readability, 07/18 combat/boss rules, 61 composition).
 
 Order is fixed; detail last (S: blockout validates scale/layout before art;
 premature art makes layout changes expensive). Each transition is a named
-gate with exit evidence — art cannot start on enthusiasm. Maker never
-self-QCs; captures are real-Blazium-renderer, internal, to Neonyne on ask.
+gate with exit evidence — art cannot start on enthusiasm. Maker never self-QCs code/proof claims; art look = user's verdict (no independent art-QC gate); captures are real-Blazium-renderer, internal, to the user on ask.
 
 **Map contract artefacts (per map/chunk):** `brief.md` (purpose, beats,
 entry/exit, quest deps, budget) · graph data (nodes/edges/locks, 56 format
@@ -656,8 +662,7 @@ instantiate hitch measured on device (verify). State variants (story ×
 time-of-day 72 × corruption 73 × cleansing) as toggled subscenes/data layers,
 validated per state, not just default.
 
-**Per-map budgets (consume, don't re-derive):** draw calls ≤120 design /
->150 review / >300 ship-block, ≤250k tris (BOUNDARIES); worst-view test
+**Per-map budgets (consume, don't re-derive):** draw calls ≤120 design / ≤150 target / >300 ship-block (BOUNDARIES single source), ≤250k tris (BOUNDARIES); worst-view test
 points declared in brief; instancing list per chunk; sanctuary near cell
 centre, boundaries on cell edges + geography (21).
 

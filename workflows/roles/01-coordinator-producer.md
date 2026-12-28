@@ -1,18 +1,45 @@
 # Role 01 — Coordinator / Producer (Eclipsia)
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates).
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > Workflow reference for the agent who runs delivery. Research synthesis of
 > big-studio production practice, scaled to Eclipsia: story-driven
 > dark-fantasy action RPG, 3D isometric per the current workflow-library
-> brief, Blazium/Godot 0.9.149 + GDScript, Blender modelling, Android +
-> desktop, Neonyne as director, execution by parallel AI agents.
+> brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
+> isometric 3D town, mobile-only Android, Neonyne as director,
+> execution by parallel AI agents.
 >
 > **Authority note — read first.** Canon/story truth
-> (`~/workspace/ruinlight-design/gdd-canon.md`) and the master directive
-> (`~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`, canon
+> (`../../story/gdd-canon.md`) and the master directive
+> (`../../studio/OPERATING-CONTRACT.md`, canon
 > §35) win on conflict with this file. There is a live conflict to
 > reconcile: the master directive (§2) says pure 2D isometric pixel art and
 > "do not convert the game to 3D", while this workflow library
-> (`~/workspace/workflows/README.md`, `eclipsia-roadmap-draft.md`) records
+> (`../README.md`, `eclipsia-roadmap-draft.md`) records
 > a later 2026-12-27 pivot to 3D isometric + Blender. The coordinator's
 > first job is to get that pivot recorded in canon/master/roadmap by
 > Neonyne's explicit decision — or reversed — before production scales on
@@ -533,4 +560,4 @@ and used for checklists, not facts.
   https://skilldb.dev/skills/game-production-skills/game-production-management
 - Internal canon/process (govern on conflict): master directive and
   handoff doc 06 paths in the header; sibling workflow files 09/10 and
-  `eclipsia-roadmap-draft.md` in `~/workspace/workflows/`.
+  `eclipsia-roadmap-draft.md` in `../`.

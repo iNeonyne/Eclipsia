@@ -1,5 +1,8 @@
 # Tool Playbook — Material Maker 1.8 (procedural PBR)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > **Scope:** operating Material Maker for Eclipsia (3D isometric,
 > pixel-style textures, mobile-only Android, headless agents):
 > procedural PBR node graphs (`.ptex`), CLI export to Godot/Blazium
@@ -23,7 +26,7 @@
 | Item | Value |
 |---|---|
 | Version | Material Maker **1.8** (built on Godot 4.7.2 `[local: --help banner]`) |
-| Binary | `~/workspace/tools/material-maker/material_maker_1_8_linux/material_maker.x86_64` (~167 MB tree with `doc/ examples/ export/ library/ nodes/`) |
+| Binary | `tools/material-maker/material_maker_1_8_linux/material_maker.x86_64 (machine-local, wiped)` (~167 MB tree with `doc/ examples/ export/ library/ nodes/`) |
 | Provenance | RodZill4 release tarball kept at `tools/blender-addons/material_maker_1_8_linux.tar.gz`, SHA-256 `8e8eb705…13b3` (APPS.md) |
 | Licence | MIT. Exported maps/materials are ours; example graphs' licence = MIT upstream, still record provenance per asset |
 | Project format | `.ptex` — JSON node graph (agent-editable text) `[docs]`; material node inputs: albedo, metallic, roughness, emission, normal, AO, depth/height, opacity, SSS |
@@ -126,11 +129,11 @@
 ## 6. Headless / agent commands (exact; `[verify]` on this VM)
 
 ```bash
-MM=~/workspace/tools/material-maker/material_maker_1_8_linux/material_maker.x86_64
+MM=tools/material-maker/material_maker_1_8_linux/material_maker.x86_64 (machine-local, wiped)
 
 $MM --help        # verified exit 0 [local]; Godot 4.7.2 banner
-ls ~/workspace/tools/material-maker/material_maker_1_8_linux/examples/
-ls ~/workspace/tools/material-maker/material_maker_1_8_linux/doc/
+ls tools/material-maker/material_maker_1_8_linux/examples/ (machine-local, wiped)
+ls tools/material-maker/material_maker_1_8_linux/doc/ (machine-local, wiped)
 # bundled docs: doc/command_line.html, doc/export.html [local tree]
 
 # SMOKE TEST — candidate headless export route (UNVERIFIED here):
@@ -138,7 +141,7 @@ mkdir -p /tmp/mm_smoke
 timeout 300 xvfb-run -a $MM --export-material \
   --target "Godot/Godot 4 ORM" -o /tmp/mm_smoke \
   --size 512 \
-  ~/workspace/tools/material-maker/material_maker_1_8_linux/examples/<example>.ptex
+  tools/material-maker/material_maker_1_8_linux/examples/ (machine-local, wiped)<example>.ptex
 echo "exit=$?"; ls -lh /tmp/mm_smoke
 ```
 
@@ -216,7 +219,7 @@ repeatability.
 
 ## 9. Verdict
 
-**DEMOTE — candidate, pending headless proof.** The value case is
+~~**DEMOTE — candidate, pending headless proof.** The value case is~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 real (tileable kit materials + registered PBR companions, JSON
 graphs agents can edit, MIT), but on this VM the exporter is
 unproven where it matters: no GPU, Vulkan unverified, only
@@ -229,7 +232,7 @@ result.
 
 ## 10. Sources
 
-- Local: `~/workspace/tools/APPS.md` (1.8 provenance, `--help`
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (1.8 provenance, `--help`
   verified, Vulkan headless unverified); install tree `doc/`
   (`command_line.html`, `export.html`), `examples/`, `export/`
   profiles — listed 2026-12-27; binary `--help` banner (Godot

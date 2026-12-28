@@ -1,13 +1,16 @@
 # glTF Transform CLI — Playbook (Eclipsia)
 
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
 > Context: **3D isometric, pixel-texture, mobile-only Android,
 > Blazium 0.9.149 (Godot 4.8 line) / GDScript, agents headless.**
-> Companion contract: `~/workspace/workflows/41-asset-pipeline-import-validation.md`
+> Companion contract: `workflows/41-asset-pipeline-import-validation.md`
 > §7.2/§8.2 — that file wins on conflict. Local record:
-> `~/workspace/tools/APPS.md`.
+> `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 ## Version / path / licence
-- **@gltf-transform/cli 4.5.1**, `~/workspace/tools/gltf/node_modules/.bin/gltf-transform`
+- **@gltf-transform/cli 4.5.1**, `tools/gltf/node_modules/.bin/gltf-transform (machine-local, wiped)`
   (npm local install, `--ignore-scripts`, ~66 MB with deps incl. its
   own gltfpack copy — native `tools/bin/gltfpack` preferred for packing).
   **MIT.** Verified locally: `--version` → `4.5.1`, command list via
@@ -77,7 +80,7 @@
 
 ## Exact agent commands
 ```bash
-cd ~/workspace
+cd <repo-root>  # historical command; tool NOT INSTALLED
 GT=tools/gltf/node_modules/.bin/gltf-transform
 $GT --version
 $GT inspect  asset.glb
@@ -144,7 +147,7 @@ out.glb
 | Device FPS claim | measured on device | regression | **default: NOT RUN** |
 
 ## Verdict
-**KEEP — primary inspector/validator + restricted cleanup.**
+~~**KEEP — primary inspector/validator + restricted cleanup.**~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 `inspect`/`validate`/`dedup`/`prune`/`weld` are the default GLB gate;
 `join`/`simplify`/`resize` are ticket-scoped with proof; `optimize`
 defaults and all compression-extension emitters are demoted/banned
@@ -153,6 +156,6 @@ for engine-bound files until a recorded Blazium smoke test + playbook
 
 ## Sources
 - https://gltf-transform.dev/cli
-- Local: `~/workspace/tools/APPS.md` (4.5.1 pin, well test, bans),
-  `~/workspace/workflows/41-asset-pipeline-import-validation.md` §7.2/§8.2/§13,
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (4.5.1 pin, well test, bans),
+  `workflows/41-asset-pipeline-import-validation.md` §7.2/§8.2/§13,
   `gltf-transform --help` / `help optimize|join|simplify` (verified 2026-12-27).

@@ -1,8 +1,34 @@
 # 12 — PERFORMANCE / RELEASE Role — Eclipsia
 
+> **Current direction (2026-12-28 lock — wins over older text below):**
+> HD-2D detailed 2D cast in an isometric 3D town; Elyra/NPC gameplay
+> sprite 256×384, 8 directions guaranteed / 16 stretch; ortho ~9 m,
+> 128 px/m town; mobile-only Android; Blazium 0.9.149 + GDScript;
+> 12 white crystal shards = separate 2D sprites (not MeshInstance3D).
+> Pixel Snapper BANNED; Unfaker allowed (Track B only, ../120).
+> QC: independent code QC; no independent art-QC gate — Neonyne's
+> look verdict decides art. Draw tiers are single-source in
+> [../BOUNDARIES.md](../BOUNDARIES.md) (design ≤120 / target ≤150 /
+> ship-block >300) — point there, do not restate as new numbers.
+> Renderer: verify-current before quoting (project.godot read
+> `gl_compatibility` on 2026-12-28; BOUNDARIES names Mobile primary).
+> Local tools only: Blazium + Blender + Git LFS (machine-local
+> `~/workspace/tools/blazium|blender`); other tools named below are
+> NOT INSTALLED unless a dated record proves otherwise.
+> **Owner/precedence:** latest Neonyne direction > canon
+> (`../../story/gdd-canon.md`) > BOUNDARIES owner Playbook > this
+> role file. Roles own RACI/handoffs; topics own rules/numbers — a
+> number here that differs from its topic is wrong by definition.
+> Older numbers, directions and snapshots below are
+> superseded/historical where they conflict with this header.
+> NOT RUN gates: owner is this role; unblock = named evidence
+> (in-engine capture / device run / Neonyne verdict as stated).
+> **Companion topics (61–120):** 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118.
+> Topic files own the rules/numbers; this role owns RACI/handoffs for them.
+
 > **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
 > Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
-> Process authority: `~/workspace/Eclipsia-Godot/docs/MASTER_AGENT_INSTRUCTIONS.md`
+> Process authority: `../../studio/OPERATING-CONTRACT.md`
 > (canon §35). Roadmap/acceptance: handoff doc 06. This file defines a
 > **role**; it authorises no publish, push, spend, or signup.
 >
@@ -286,7 +312,7 @@ authorises an account, upload, or submission.
   caps/hysteresis/coordinator logic exist in candidate form; threaded
   load/free of the resident world + seam/device proof are the owed rung.
 - **Toolchain:** Blazium editor + matching templates installed locally
-  (`~/workspace/tools/blazium/` per docs); Android export BUILT and
+  (`~/workspace/tools/blazium/ (machine-local only)` per docs); Android export BUILT and
   device proof NOT RUN until a ticket records them. Free tools only.
 - **GitHub:** milestone mirror only, explicit approval every push/PR/
   merge/release/APK, never force-push, gitleaks/redaction check before

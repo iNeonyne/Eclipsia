@@ -1,10 +1,13 @@
 # SpriteTerrain — Playbook (Eclipsia)
 
-> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `~/workspace/tools/APPS.md`.
+> ⚠️ **NOT INSTALLED (2026-12-28):** this tool is not on the current machine — the earlier toolchain was wiped. Installed locally only: **Blazium, Blender, Git LFS** (machine-local). This file is a historical reference: do **not** run its commands, do not assume its paths/versions exist, and treat every KEEP/REVIVED/default verdict below as superseded unless struck text says otherwise. Reinstall only via an approved ticket with licence/version/hash recorded.
+
+
+> ⚠️ **DELETED 2026-12-27 — historical record only. Do not run, do not re-download without Neonyne go.** See BOUNDARIES.md rule 7 and `tools/APPS.md (machine-local record, wiped/not in repo)`.
 
 
 ## Version / path / licence
-- **0.4.0** (`waterdolphinkiller/sprite-terrain`, HEAD `b702b96`), `~/workspace/tools/sprite-terrain/`, **MIT**. Zero-dependency Node CLI. Local record: `~/workspace/tools/APPS.md` (run 2026-12-27 after explicit approval despite check; tests `verify_core`, `verify_template` PASS).
+- **0.4.0** (`waterdolphinkiller/sprite-terrain`, HEAD `b702b96`), `tools/sprite-terrain/ (machine-local, wiped)`, **MIT**. Zero-dependency Node CLI. Local record: `tools/APPS.md (machine-local record, wiped/not in repo)` (run 2026-12-27 after explicit approval despite check; tests `verify_core`, `verify_template` PASS).
 - Context: **3D isometric, pixel-texture, mobile-only Android, Blazium/Godot, agents headless**.
 
 ## Eclipsia use (seamless material source)
@@ -33,7 +36,7 @@
 
 ## Exact headless / agent commands
 ```bash
-cd ~/workspace/tools/sprite-terrain
+cd tools/sprite-terrain (machine-local, wiped)
 # Seeded generation / preview bundle (reference material)
 node packages/cli/bin/spriteterrain.mjs generate --seed 73104 --size 64x40 --tile 32 --proj topdown --out ./export
 node packages/cli/bin/spriteterrain.mjs generate --seed 73104 --size 64x40 --tile 128 --proj iso --out ./export-iso
@@ -63,9 +66,9 @@ ls tests/   # verify_core / verify_template per APPS.md; run per repo README
 - [ ] NOT RUN (state it): water/SDF/normal-atlas production value, device perf, until ticketed proof.
 
 ## Verdict
-**KEEP (narrow) — seamless material source only. DEMOTE blob autotile/engine exports** for 3D iso; square autotile ≠ diamond ≠ 3D terrain.
+~~**KEEP (narrow) — seamless material source only. DEMOTE blob autotile/engine exports** for 3D iso; square autotile ≠ diamond ≠ 3D terrain.~~ — SUPERSEDED: NOT INSTALLED 2026-12-28 (historical verdict only).
 
 ## Sources
-- Local: `~/workspace/tools/APPS.md` (version/HEAD, seamless integration, square-vs-diamond note).
+- Local: `tools/APPS.md (machine-local record, wiped/not in repo)` (version/HEAD, seamless integration, square-vs-diamond note).
 - https://waterdolphinkiller.github.io/sprite-terrain/
 - https://waterdolphinkiller.github.io/sprite-terrain/apps/template/index.html
