@@ -1,0 +1,52 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_audio03_hardening.gd
+Running Script: res://tests/gdscript/test_audio03_hardening.gd
+	- test_non_finite_volume_inputs_rejected
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_non_finite_volume_inputs_rejected[0m
+	- test_set_bus_volume_db_emits_volume_changed
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_set_bus_volume_db_emits_volume_changed[0m
+	- test_fade_and_duck_seconds_sanitized
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_fade_and_duck_seconds_sanitized[0m
+	- test_priority_duck_timer_runs_in_pause
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_priority_duck_timer_runs_in_pause[0m
+	- test_duck_rejects_nan_and_inf_is_held
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_duck_rejects_nan_and_inf_is_held[0m
+	- test_release_all_uses_slowest_release
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_release_all_uses_slowest_release[0m
+	- test_duck_before_bus_exists_and_recreated_bus_gain
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_duck_before_bus_exists_and_recreated_bus_gain[0m
+	- test_master_limiter_self_heals
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_master_limiter_self_heals[0m
+	- test_bind_dialogue_single_owner
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_bind_dialogue_single_owner[0m
+	- test_one_shot_stream_cache_and_pool_busy_unknown
+
+[1m=== Script: res://tests/gdscript/test_audio03_hardening.gd ===[0m
+  [1mtest_one_shot_stream_cache_and_pool_busy_unknown[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 10
+Passing Asserts: 53
+Failing Asserts: None!
+=================================
+

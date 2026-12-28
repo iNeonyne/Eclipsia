@@ -12,8 +12,8 @@ var _active: Dictionary = {} # id -> {stacks, remaining}
 ## Add buildup; returns true on the frame it triggers.
 func apply_buildup(id: String, amount: float, immune_tags: Array = []) -> bool:
 	var d: Dictionary = SysBalance.STATUSES.get(id, {})
-	if d.is_empty() or amount <= 0.0:
-		return false
+	if d.is_empty() or not is_finite(amount) or amount <= 0.0:
+		return false ## NaN slips past <= and would trigger instantly.
 	for t: Variant in d.get("immune_tags", []):
 		if t in immune_tags:
 			return false
@@ -61,6 +61,8 @@ func buildup_fraction(id: String) -> float:
 ## Advance timers; returns ids that expired this tick.
 func tick(delta: float) -> Array[String]:
 	var expired: Array[String] = []
+	if not is_finite(delta) or delta <= 0.0:
+		return expired ## NaN/negative delta must not wedge/extend.
 	for id: String in _active.keys():
 		_active[id]["remaining"] = float(_active[id]["remaining"]) - delta
 		if float(_active[id]["remaining"]) <= 0.0:

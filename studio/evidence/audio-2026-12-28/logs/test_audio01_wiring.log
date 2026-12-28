@@ -1,0 +1,36 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_audio01_wiring.gd
+Running Script: res://tests/gdscript/test_audio01_wiring.gd
+	- test_registry_covers_emitted_events_and_routing
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_registry_covers_emitted_events_and_routing[0m
+	- test_dispatch_quest_and_interact_events_play
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_dispatch_quest_and_interact_events_play[0m
+	- test_ambience_slider_preserves_audit_bus_gain
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_ambience_slider_preserves_audit_bus_gain[0m
+	- test_pool_priority_stealing_and_ui_pool_separation
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_pool_priority_stealing_and_ui_pool_separation[0m
+	- test_duck_release_timing_external_change_and_stale_base
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_duck_release_timing_external_change_and_stale_base[0m
+	- test_pause_process_modes_and_validate
+
+[1m=== Script: res://tests/gdscript/test_audio01_wiring.gd ===[0m
+  [1mtest_pause_process_modes_and_validate[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 6
+Passing Asserts: 95
+Failing Asserts: None!
+=================================
+

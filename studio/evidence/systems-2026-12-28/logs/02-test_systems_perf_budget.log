@@ -1,0 +1,24 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_systems_perf_budget.gd
+Running Script: res://tests/gdscript/test_systems_perf_budget.gd
+	- test_audit_counts_scene
+
+[1m=== Script: res://tests/gdscript/test_systems_perf_budget.gd ===[0m
+  [1mtest_audit_counts_scene[0m
+	- test_evaluate_flags_over_budget
+
+[1m=== Script: res://tests/gdscript/test_systems_perf_budget.gd ===[0m
+  [1mtest_evaluate_flags_over_budget[0m
+	- test_draw_budget_tiers_boundaries
+
+[1m=== Script: res://tests/gdscript/test_systems_perf_budget.gd ===[0m
+  [1mtest_draw_budget_tiers_boundaries[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 3
+Passing Asserts: 26
+Failing Asserts: None!
+=================================
+

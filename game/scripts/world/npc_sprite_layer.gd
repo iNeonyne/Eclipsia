@@ -35,6 +35,7 @@ extends Node3D
 ## point unchanged), 01 s11 via Elyra controller (FIXED_Y billboard,
 ## alpha-cut discard, cast_shadow on).
 
+const EnvFit := preload("res://scripts/hd2d/env_fit.gd")
 const CELL := Vector2i(256, 384)
 const CELL_W_EXCEPTION := 320 ## cast_ch1 weapon/banner clearance
 const GROUND_Y := 368 ## feet baseline px, frozen rule
@@ -152,6 +153,9 @@ var _hidden_kits: Array[Node3D] = []
 var _plate_orig_y: Dictionary = {}
 var _staging: Node3D = null
 var _talking_id := ""
+var _blobs: Dictionary = {} ## id -> contact ellipse (EF7)
+var _zone_tint := Color.WHITE ## EF8 shared-light tint (neutral)
+var _tint_floor: float = EnvFit.TINT_FLOOR_DEFAULT
 
 
 static func pixel_size_for(display_height_m: float) -> float:
@@ -251,6 +255,10 @@ func _bind_one(id: String, ps: float) -> String:
 	# mipmaps in her viewport); env Linear change must not sweep
 	# this. If the lane locks nearest, change this one line.
 	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	# 01 s12.4/12.5: scissor body, priority 0, feet-origin sorting.
+	spr.render_priority = EnvFit.PRIORITY_BODY
+	spr.sorting_use_aabb_center = false
+	spr.modulate = EnvFit.clamped_tint(_zone_tint, _tint_floor)
 	spr.pixel_size = ps
 	spr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	RegionModels._apply_range(spr, 0.0, NpcStaging.CULL_END)
@@ -269,6 +277,14 @@ func _bind_one(id: String, ps: float) -> String:
 		spr.frame = absi(hash(id)) % n
 		spr.frame_progress = float(absi(hash(id)) % 100) / 100.0
 	_sprites[id] = spr
+	# EF7 grounding: contact ellipse always, sized from this NPC's
+	# figure height (same EnvFit radii as Elyra). NPCs previously
+	# had cast shadow only, so soft/long sun left them floating.
+	var blob := _make_contact_blob(
+			float(spec.get("figure_px", 0)) * ps)
+	blob.position = ground + Vector3(0.0, EnvFit.CONTACT_LIFT_M, 0.0)
+	add_child(blob)
+	_blobs[id] = blob
 	if kit != null:
 		kit.visible = false
 		_hidden_kits.append(kit)
@@ -280,6 +296,42 @@ func _bind_one(id: String, ps: float) -> String:
 				+ float(spec["figure_px"]) * ps + PLATE_LIFT_M
 	_face_home(id)
 	return "bound"
+
+
+static func _make_contact_blob(figure_h_m: float) -> MeshInstance3D:
+	var blob := MeshInstance3D.new()
+	blob.name = "ContactShadow"
+	var disc := CylinderMesh.new()
+	disc.top_radius = 1.0
+	disc.bottom_radius = 1.0
+	disc.height = 0.01
+	disc.radial_segments = 24
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0, 0, 0, EnvFit.CONTACT_CORE_ALPHA)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.render_priority = EnvFit.PRIORITY_BLOB # s12.4 blob band
+	disc.material = mat
+	blob.mesh = disc
+	blob.rotation.y = deg_to_rad(45.0)
+	var radii := EnvFit.contact_radii(figure_h_m)
+	blob.scale = Vector3(radii.x, 1.0, radii.y)
+	blob.sorting_use_aabb_center = false
+	blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return blob
+
+
+## EF8 shared light for every bound NPC (and future binds), clamped
+## to the readability floor. Default neutral = no visual change
+## until the integrator wires per-map presets (04 EF8).
+func set_zone_tint(zone: Color,
+		floor_amount: float = EnvFit.TINT_FLOOR_DEFAULT) -> void:
+	_zone_tint = zone
+	_tint_floor = floor_amount
+	var tint := EnvFit.clamped_tint(zone, floor_amount)
+	for id: String in _sprites:
+		(_sprites[id] as AnimatedSprite3D).modulate = tint
 
 
 ## Kit ids stage in STAGED; detailed ambient in DETAILED_STAGED.
@@ -377,6 +429,9 @@ func unbind_all() -> void:
 	for kit in _hidden_kits:
 		if is_instance_valid(kit):
 			kit.visible = true
+	for id: String in _blobs:
+		(_blobs[id] as Node).queue_free()
+	_blobs.clear()
 	_sprites.clear()
 	_sector.clear()
 	_hidden_kits.clear()
@@ -437,5 +492,11 @@ func _process(_delta: float) -> void:
 	if parent != null:
 		var player := parent.get_node_or_null("ElyraProto") as Node3D
 		if player != null:
-			focus = player.global_position - global_position
+			# tick() compares against staging-local ground points,
+			# so the focus must be staging-local too. Subtracting
+			# this layer's origin only matched when both layer and
+			# staging sat at the world origin.
+			focus = _staging.to_local(player.global_position) \
+					if _staging != null and _staging.is_inside_tree() \
+					else player.global_position
 	tick(focus)

@@ -24,6 +24,8 @@ const Chunks := preload("res://scripts/world/chunk_streaming.gd")
 signal chunk_load_requested(id: String, scene_path: String)
 signal chunk_unload_requested(id: String)
 signal chunk_activate_requested(id: String)
+signal chunk_deactivate_requested(id: String)
+signal chunk_load_cancelled(id: String)
 signal chunk_load_failed(id: String, reason: String)
 
 const TICK_SECONDS := 0.25 ## 4 Hz decision tick; dash crosses a cell in ~1 s.
@@ -61,7 +63,7 @@ func bind(player: Node2D, save: SaveGame) -> void:
 ## marked resident immediately (world already resident, see header);
 ## planned unloads/cancels were already applied by core.update().
 func tick_now() -> Dictionary:
-	if _player == null:
+	if _player == null or not is_instance_valid(_player):
 		return {}
 	var cell := Streaming.cell_for_position(_player.position, core.cell_size)
 	last_plan = core.update(cell.x, cell.y)
@@ -72,6 +74,8 @@ func tick_now() -> Dictionary:
 
 
 func _physics_process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0:
+		return ## NaN delta would wedge the decision tick forever.
 	_accum += delta
 	if _accum >= TICK_SECONDS:
 		_accum = 0.0
@@ -82,14 +86,14 @@ func _physics_process(delta: float) -> void:
 func set_delta(stable_id: String, delta: Dictionary) -> bool:
 	if not core.set_delta(stable_id, delta):
 		return false
-	if _save != null:
+	if _save != null and is_instance_valid(_save):
 		_save.set_world_delta(stable_id, delta)
 	return true
 
 
 ## Mirror all tracked deltas into the save (call before persisting).
 func sync_to_save() -> void:
-	if _save == null:
+	if _save == null or not is_instance_valid(_save):
 		return
 	for stable_id: String in core.export_deltas():
 		_save.set_world_delta(stable_id, core.get_delta(stable_id))
@@ -98,6 +102,9 @@ func sync_to_save() -> void:
 ## --- chunk contract (3D) ---------------------------------------
 
 func set_focus_3d(focus: Vector3) -> void:
+	if not (is_finite(focus.x) and is_finite(focus.y)
+			and is_finite(focus.z)):
+		return ## NaN focus would poison every distance sort/plan.
 	_focus_3d = focus
 
 
@@ -118,6 +125,18 @@ func tick_chunks() -> Dictionary:
 			chunks.complete_unload(id)
 	for id: String in last_chunk_plan.get("activate", []):
 		chunk_activate_requested.emit(id)
+		if auto_threaded_loads:
+			_set_chunk_instance_active(id, true)
+	for id: String in last_chunk_plan.get("deactivate", []):
+		chunk_deactivate_requested.emit(id)
+		if auto_threaded_loads:
+			_set_chunk_instance_active(id, false)
+	for id: String in last_chunk_plan.get("cancel", []):
+		# Queued load cancelled before it started: tell the
+		# integrator, and drop any threaded entry so a later
+		# claim re-queues instead of waiting on a dead request.
+		_threaded.erase(id)
+		chunk_load_cancelled.emit(id)
 	if auto_threaded_loads:
 		poll_threaded()
 	return last_chunk_plan
@@ -126,13 +145,34 @@ func tick_chunks() -> Dictionary:
 ## Fast-travel/interior claim: pin + queue the destination chunk
 ## before teleporting; unpin_chunk() releases it after arrival.
 func claim_chunk(id: String, reason: String = "fast_travel") -> Dictionary:
+	if reason == "":
+		return {"ok": false, "reason": "empty_reason"}
 	if not chunks.pin(id, reason):
 		return {"ok": false, "reason": "unknown_id"}
 	var result := chunks.request_load(id)
-	if bool(result["ok"]) and String(result["reason"]) == "queued":
-		chunk_load_requested.emit(id, chunks.scene_path_of(id))
-		if auto_threaded_loads:
-			_start_threaded(id)
+	if not bool(result["ok"]):
+		# Failed claim (e.g. failure cooldown) must not leak the
+		# pin: a pinned chunk never unloads/deactivates again.
+		chunks.unpin(id, reason)
+		return result
+	match String(result["reason"]):
+		"queued":
+			chunk_load_requested.emit(id, chunks.scene_path_of(id))
+			if auto_threaded_loads:
+				_start_threaded(id)
+		"already_queued", "already_loading":
+			if auto_threaded_loads and not _threaded.has(id) \
+					and chunks.state_of(id) == ChunkStreaming.QUEUED:
+				chunk_load_requested.emit(id,
+						chunks.scene_path_of(id))
+				_start_threaded(id)
+		"cache_hit", "already_loaded", "already_dormant":
+			# Resident already: no load will ever fire, so the
+			# fast-travel caller needs the activation request
+			# now (deltas first, then chunks.activate(id)).
+			chunk_activate_requested.emit(id)
+			if auto_threaded_loads:
+				_set_chunk_instance_active(id, true)
 	return result
 
 
@@ -169,9 +209,18 @@ func poll_threaded() -> int:
 			chunk_load_failed.emit(id, "threaded_status_%d" % status)
 			continue
 		var packed := ResourceLoader.load_threaded_get(path) as PackedScene
+		if packed == null or (chunk_root == null
+				and not bool(chunks._chunks.get(id, {}).get(
+						"dropped", false))):
+			# Nowhere for the instance to land (or not a scene):
+			# marking LOADED would soft-lock fast travel on
+			# "already_loaded" with no instance ever created.
+			chunks.fail_load(id)
+			chunk_load_failed.emit(id, "no_chunk_root"
+					if packed != null else "not_a_packed_scene")
+			continue
 		var result := chunks.complete_load(id)
-		if packed != null and chunk_root != null \
-				and String(result.get("reason", "")) != "dropped_to_cache" \
+		if String(result.get("reason", "")) != "dropped_to_cache" \
 				and chunk_root.get_node_or_null(id) == null:
 			var instance := packed.instantiate() as Node3D
 			instance.name = id
@@ -179,6 +228,16 @@ func poll_threaded() -> int:
 		done += 1
 		break # one instantiation per poll: hitch budget
 	return done
+
+
+func _set_chunk_instance_active(id: String, active: bool) -> void:
+	if chunk_root == null:
+		return
+	var instance := chunk_root.get_node_or_null(id) as Node3D
+	if instance != null:
+		instance.visible = active
+		instance.process_mode = Node.PROCESS_MODE_INHERIT if active \
+				else Node.PROCESS_MODE_DISABLED
 
 
 func _free_chunk_instance(id: String) -> void:

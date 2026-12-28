@@ -1,0 +1,106 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+BALANCE dummy_found PASS
+BALANCE form=dual_blades vs=frontline ttk_s=3.0 hits=5 hp_lost=0.0
+BALANCE form_dual_blades_frontline_kills PASS
+BALANCE form=dual_blades vs=boss ttk_s=23.5 hits=42 hp_lost=66.0
+BALANCE form_dual_blades_boss_kills PASS
+BALANCE boss_ttk_dual_blades_15_90s PASS
+BALANCE form=sword vs=frontline ttk_s=2.9 hits=4 hp_lost=0.0
+BALANCE form_sword_frontline_kills PASS
+BALANCE form=sword vs=boss ttk_s=20.3 hits=27 hp_lost=22.0
+BALANCE form_sword_boss_kills PASS
+BALANCE boss_ttk_sword_15_90s PASS
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1172)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _initialize (res://tools/combat_balance_playthrough.gd:117)
+         [5] _fight (res://tools/combat_balance_playthrough.gd:90)
+BALANCE form=scythe vs=frontline ttk_s=3.1 hits=4 hp_lost=0.0
+BALANCE form_scythe_frontline_kills PASS
+BALANCE form=scythe vs=boss ttk_s=33.6 hits=37 hp_lost=44.0
+BALANCE form_scythe_boss_kills PASS
+BALANCE boss_ttk_scythe_15_90s PASS
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1172)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _initialize (res://tools/combat_balance_playthrough.gd:133)
+         [5] _fight (res://tools/combat_balance_playthrough.gd:90)
+BALANCE enemy=ch1_ford_frontline arch=frontline ttk_s=2.9 hits=5 hp_lost=0.0
+BALANCE kill_ch1_ford_frontline PASS
+BALANCE ttk_ch1_ford_frontline PASS
+BALANCE enemy=ch1_battlefield_rusher arch=rusher ttk_s=2.3 hits=4 hp_lost=0.0
+BALANCE kill_ch1_battlefield_rusher PASS
+BALANCE ttk_ch1_battlefield_rusher PASS
+BALANCE enemy=ch1_veywatch_caster arch=caster ttk_s=3.1 hits=4 hp_lost=0.0
+BALANCE kill_ch1_veywatch_caster PASS
+BALANCE ttk_ch1_veywatch_caster PASS
+REGION_MODELS ch2 placed=0 queued=80 col=0 merged=0->0
+BALANCE enemy=ch2_millow_rusher arch=rusher ttk_s=2.4 hits=4 hp_lost=0.0
+BALANCE kill_ch2_millow_rusher PASS
+BALANCE ttk_ch2_millow_rusher PASS
+BALANCE enemy=ch2_millow_frontline arch=frontline ttk_s=2.9 hits=5 hp_lost=0.0
+BALANCE kill_ch2_millow_frontline PASS
+BALANCE ttk_ch2_millow_frontline PASS
+BALANCE enemy=ch2_ruin_caster arch=caster ttk_s=2.6 hits=4 hp_lost=0.0
+BALANCE kill_ch2_ruin_caster PASS
+BALANCE ttk_ch2_ruin_caster PASS
+BALANCE enemy=ch2_ruin_bruiser arch=bruiser ttk_s=6.4 hits=12 hp_lost=0.0
+BALANCE kill_ch2_ruin_bruiser PASS
+BALANCE ttk_ch2_ruin_bruiser PASS
+BALANCE enemy=ch2_gate_widow arch=boss ttk_s=23.5 hits=42 hp_lost=66.0
+BALANCE kill_ch2_gate_widow PASS
+BALANCE intake_bruiser_passive hp_lost=96.0 ttk_s=40.0
+BALANCE intake_real_not_oneshot PASS
+BALANCE PASS

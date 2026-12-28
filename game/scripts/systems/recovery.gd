@@ -53,7 +53,9 @@ func heal(source: String, hp: float, max_hp: float, ctx: Dictionary = {},
 	var ceiling := max_hp
 	if not bool(d["repays_ult_debt"]):
 		ceiling = maxf(max_hp - ult_debt, 1.0)
-	var new_hp := minf(hp + want, ceiling)
+	# Ceiling (ult debt) may sit below current HP: healing is then
+	# a no-op, never damage disguised as a heal.
+	var new_hp := maxf(hp, minf(hp + want, ceiling))
 	var healed := maxf(new_hp - hp, 0.0)
 	if bool(d["repays_ult_debt"]):
 		ult_debt = maxf(ult_debt - healed, 0.0)

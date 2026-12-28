@@ -85,7 +85,9 @@ var target: Node2D = null ## Elyra, set by Main.
 var bounds := Rect2(40.0, 40.0, 3320.0, 1420.0) ## Safety clamp only; borders are diegetic.
 var home_position := Vector2.ZERO
 var aggro_range := AGGRO_RANGE
-## Main, when set: try_acquire_telegraph(enemy) -> bool / release_telegraph(enemy).
+## Main, when set: try_acquire_telegraph(enemy, token_cost) -> bool
+## (boss major = 2 tokens, normal = 1; TelegraphManager parity) /
+## release_telegraph(enemy).
 var telegraph_coordinator: Node = null
 ## Working-canon data (labelled, integrator-tunable): corruption
 ## remnants are weak to Radiance (Dawnbrand's element). No resistance
@@ -186,7 +188,8 @@ func start_telegraph() -> bool:
 	if state == State.DEAD or state == State.WINDUP:
 		return state == State.WINDUP
 	if telegraph_coordinator != null and not _holds_telegraph_token:
-		if not bool(telegraph_coordinator.call("try_acquire_telegraph", self)):
+		if not bool(telegraph_coordinator.call("try_acquire_telegraph",
+				self, 2 if is_boss else 1)):
 			return false
 		_holds_telegraph_token = true
 	_current_kind = _next_attack_kind()
@@ -219,8 +222,14 @@ func _strike() -> void:
 		if target.has_method("take_damage") \
 				and bool(target.call("take_damage", strike_damage())):
 			strike_landed.emit()
-		elif float(target.get("hp")) > 0.0:
-			strike_evaded.emit() ## In shape, alive, refused: clean dodge.
+		else:
+			# In shape but refused: clean dodge, only when the
+			# target is provably alive. A target without an hp
+			# property must not error or fake an evade.
+			var hp_v: Variant = target.get("hp")
+			if (typeof(hp_v) == TYPE_FLOAT or typeof(hp_v) == TYPE_INT) \
+					and float(hp_v) > 0.0:
+				strike_evaded.emit()
 
 
 ## The one shape definition: drawn polygon == strike polygon.
@@ -387,9 +396,22 @@ func analysis_level() -> int:
 	return level
 
 
+## Boss stats before _ready: spawners/autotests may set is_boss
+## and deal damage on a remnant that has not entered the tree,
+## where max_hp/hp still carry normal-remnant defaults. Rescale
+## preserving the hp fraction; _ready/revive stay authoritative.
+func _ensure_boss_stats() -> void:
+	if is_boss and max_hp < BOSS_MAX_HP:
+		var fraction := hp / max_hp if max_hp > 0.0 else 1.0
+		max_hp = BOSS_MAX_HP
+		hp = max_hp * clampf(fraction, 0.0, 1.0)
+		aggro_range = maxf(aggro_range, 560.0)
+
+
 func take_damage(amount: float, element: StringName = &"neutral") -> bool:
 	if state == State.DEAD or amount <= 0.0 or not is_finite(amount):
 		return false
+	_ensure_boss_stats()
 	var dealt := amount * element_multiplier(element)
 	last_damage_taken = dealt
 	var level_before := analysis_level()
@@ -452,8 +474,10 @@ func mark_dead() -> void:
 func revive(at: Vector2) -> void:
 	position = at
 	home_position = at
-	if is_boss:
-		max_hp = BOSS_MAX_HP
+	# Exact, not sticky: a remnant demoted from boss revives at
+	# normal HP/aggro, never keeps boss stats.
+	max_hp = BOSS_MAX_HP if is_boss else MAX_HP
+	aggro_range = 560.0 if is_boss else AGGRO_RANGE
 	hp = max_hp
 	velocity = Vector2.ZERO
 	last_damage_taken = 0.0 ## analysis_hits persist: player knowledge.

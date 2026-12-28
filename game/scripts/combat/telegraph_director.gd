@@ -1,7 +1,8 @@
 class_name TelegraphDirector
 extends Node2D
 ## Q3/Q9 telegraph fairness (canon §27.4, design-specs): at most 6 live
-## enemies, at most 3 simultaneous telegraphs, windup never below the
+## enemies, at most 3 telegraph TOKENS (main parity: major bruiser/
+## boss windup costs 2, others 1), windup never below the
 ## 0.45 s floor, and DRAWN SHAPE = STRIKE SHAPE by construction — one
 ## PackedVector2Array is stored at telegraph start, drawn verbatim, and
 ## the strike test is point-in-polygon on that same array. No drift, no
@@ -97,11 +98,13 @@ static func _polygon_finite(polygon: PackedVector2Array) -> bool:
 	return true
 
 
-static func _owner_alive(owner: Node2D) -> bool:
+# Variant param: a freed owner cannot convert to Node2D at all.
+static func _owner_alive(owner: Variant) -> bool:
 	if owner == null or not is_instance_valid(owner):
 		return false
-	var hp_value: Variant = owner.get("hp")
-	return hp_value == null or float(hp_value) > 0.0
+	var hp_value: Variant = (owner as Node).get("hp")
+	return hp_value == null or (is_finite(float(hp_value))
+			and float(hp_value) > 0.0)
 
 
 func register_enemy(enemy: Node2D) -> bool:
@@ -121,6 +124,11 @@ func unregister_enemy(enemy: Node2D) -> void:
 
 
 func live_enemy_count() -> int:
+	var kept: Array[Node2D] = []
+	for e: Variant in _enemies:
+		if is_instance_valid(e):
+			kept.append(e)
+	_enemies = kept
 	var count := 0
 	for enemy: Node2D in _enemies:
 		if _owner_alive(enemy):
@@ -128,26 +136,52 @@ func live_enemy_count() -> int:
 	return count
 
 
+## Drop records whose owner died/was freed: their token frees at
+## once, not only when tick() next runs (cap must never wedge).
+func _prune_active() -> void:
+	for id: int in _active.keys():
+		if not _owner_alive(_active[id]["owner"]):
+			_active.erase(id)
+
+
 func active_telegraph_count() -> int:
+	_prune_active()
 	return _active.size()
 
 
-## Start a telegraph. Returns the stored record, or {} if the 3-cap
-## refuses — the caller must wait/retry, never draw an untracked shape.
+## Tokens spent (major=2, minor=1); the 3-token budget main checks.
+func tokens_used() -> int:
+	_prune_active()
+	var total := 0
+	for record: Dictionary in _active.values():
+		total += int(record.get("token_cost", 1))
+	return total
+
+
+## Start a telegraph. Returns the stored record, or {} if the
+## 3-token budget refuses: caller waits/retries, never draws an
+## untracked shape. token_cost: major (bruiser/boss) 2, others 1.
+## An unregistered owner auto-registers, so a 7th live enemy can
+## never bypass the <=6 cap by telegraphing without registering.
 func start_telegraph(owner: Node2D, polygon: PackedVector2Array,
-		windup: float) -> Dictionary:
+		windup: float, token_cost: int = 1) -> Dictionary:
 	if owner == null or polygon.size() < 3 or not is_finite(windup) \
-			or not _polygon_finite(polygon):
+			or not _polygon_finite(polygon) \
+			or token_cost < 1 or token_cost > MAX_TELEGRAPHS:
 		return {}
 	if not _owner_alive(owner):
 		return {} ## Dead enemies never telegraph (cap counts live only).
+	_prune_active()
 	if _active.has(owner.get_instance_id()):
 		return {}
-	if _active.size() >= MAX_TELEGRAPHS:
+	if tokens_used() + token_cost > MAX_TELEGRAPHS:
 		return {}
+	if owner not in _enemies and not register_enemy(owner):
+		return {} ## 7th live enemy: cap is hard, telegraph refused.
 	var record := {"owner": owner, "polygon": polygon,
 		"left": maxf(MIN_WINDUP, windup),
-		"windup": maxf(MIN_WINDUP, windup)}
+		"windup": maxf(MIN_WINDUP, windup),
+		"token_cost": token_cost}
 	_active[owner.get_instance_id()] = record
 	telegraph_started.emit(owner, polygon)
 	queue_redraw()

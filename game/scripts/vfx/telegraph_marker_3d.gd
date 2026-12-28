@@ -148,9 +148,20 @@ func _finish() -> void:
 	finished.emit(self)
 
 
+## Rim thickness (world units): at least 0.10 m so the boundary stays
+## a readable stroke at phone size / ortho 9, scaling with radius.
+## The rim is drawn INSIDE the strike extent, so a thicker rim can
+## never mark safe ground dangerous (drawn extent == strike extent).
+static func rim_thickness(p_radius: float) -> float:
+	return clampf(p_radius * 0.06, 0.10, 0.22)
+
+
 func _build_mesh(edge: bool) -> ArrayMesh:
 	var verts := PackedVector3Array()
-	var rim := 0.06 ## rim thickness in world units at radius scale
+	# Never let the rim invert a small shape or cross its extent.
+	var rim := minf(rim_thickness(radius), radius * 0.45)
+	if shape == Shape.LINE:
+		rim = minf(rim, width * 0.45)
 	match shape:
 		Shape.CIRCLE:
 			if edge:
@@ -167,7 +178,7 @@ func _build_mesh(edge: bool) -> ArrayMesh:
 			if edge:
 				_annulus(verts, radius - rim, radius, 0.0, TAU)
 				_annulus(verts, radius * inner_ratio,
-					radius * inner_ratio + rim, 0.0, TAU)
+					minf(radius, radius * inner_ratio + rim), 0.0, TAU)
 			else:
 				_annulus(verts, radius * inner_ratio, radius, 0.0, TAU)
 		Shape.LINE:

@@ -50,8 +50,20 @@ func register(entry: Dictionary) -> Dictionary:
 func unregister(id: String) -> bool:
 	if not _occluders.has(id):
 		return false
-	_apply(_occluders[id], float(_occluders[id]["base_alpha"]))
+	var base := float(_occluders[id]["base_alpha"])
+	_apply(_occluders[id], base)
+	# Listeners (x-ray, prompt) must hear the restore too, not only
+	# update()-driven changes, or they stick in the faded state.
+	if not is_equal_approx(float(_occluders[id]["alpha"]), base):
+		alpha_changed.emit(id, base)
 	return _occluders.erase(id)
+
+
+## Point the camera->target segment should aim at: feet alone let
+## a roof hide the head/torso while the segment to the feet misses
+## its AABB. 0.75H covers head+torso read (EF3 priority zone).
+static func target_point(feet: Vector3, figure_h_m: float) -> Vector3:
+	return feet + Vector3(0.0, maxf(figure_h_m, 0.0) * 0.75, 0.0)
 
 
 func alpha_of(id: String) -> float:
@@ -116,9 +128,12 @@ func update(camera_pos: Vector3, target_pos: Vector3, delta: float) -> Array[Str
 			else:
 				var inflate := EXIT_INFLATE if bool(entry["fading"]) \
 					else ENTER_INFLATE
-				var t := segment_aabb_t(camera_pos, target_pos,
-					(entry["aabb"] as AABB).grow(inflate))
-				want_fade = t > 0.02 and t < 0.98
+				var grown := (entry["aabb"] as AABB).grow(inflate)
+				var t := segment_aabb_t(camera_pos, target_pos, grown)
+				# t == 0 with the camera inside the grown AABB is
+				# still occlusion (roof around the camera), not a
+				# miss: fade unless the target is inside it too.
+				want_fade = t >= 0.0 and t < 0.98 and (t > 0.02 or (grown.has_point(camera_pos) and not grown.has_point(target_pos)))
 		entry["fading"] = want_fade
 		var goal := float(entry["faded_alpha"]) if want_fade \
 			else float(entry["base_alpha"])

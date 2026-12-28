@@ -41,6 +41,7 @@ var _screen: StringName = &"hidden"
 var _confirm_action: StringName = &"" ## overwrite | delete
 var _confirm_slot := -1
 var _root: Control
+var _outer: VBoxContainer
 var _panel: PanelContainer
 var _title_label: Label
 var _body: VBoxContainer
@@ -64,7 +65,8 @@ func _ready() -> void:
 	_panel.add_theme_stylebox_override("panel",
 		UiKit.panel_style(&"settings", 28.0))
 	_root.add_child(_panel)
-	var outer := VBoxContainer.new()
+	_outer = VBoxContainer.new()
+	var outer := _outer
 	outer.add_theme_constant_override("separation", 12)
 	_panel.add_child(outer)
 	_title_label = Label.new()
@@ -113,18 +115,31 @@ func desired_panel_height() -> float:
 	return height
 
 
+func _per_dp() -> float:
+	return SafeAreaLayout.current_per_dp(self)
+
+
 func _layout() -> void:
 	if _panel == null:
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
 	var rect := SafeAreaLayout.panel_rect(safe,
-		Vector2(620.0 * ui_scale, desired_panel_height()))
+		Vector2(maxf(620.0 * ui_scale, 377.0 * _per_dp()),
+			desired_panel_height()),
+		SafeAreaLayout.target_units(16.0, _per_dp(), 12.0))
 	_panel.position = rect.position
 	_panel.size = rect.size
 	_title_label.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(34, ui_scale))
+		SafeAreaLayout.font_size(34, ui_scale, _per_dp(), 20.0))
 	_status.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(16, ui_scale))
+		SafeAreaLayout.font_size(16, ui_scale, _per_dp()))
+	# >=8dp between menu rows (PB16/29); 10 units is ~6dp on POCO.
+	var gap := int(ceil(SafeAreaLayout.gap_units(_per_dp(), 10.0)))
+	if _body != null:
+		_body.add_theme_constant_override("separation", gap)
+	if _outer != null:
+		_outer.add_theme_constant_override("separation",
+			maxi(gap, 12))
 
 
 # ------------------------------------------------------------------ API
@@ -250,7 +265,7 @@ func _button(text: String, on_pressed: Callable,
 	button.disabled = not enabled
 	button.custom_minimum_size = Vector2(0.0, button_height())
 	button.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(20, ui_scale))
+		SafeAreaLayout.font_size(20, ui_scale, _per_dp(), 14.0))
 	button.clip_text = true
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UiKit.style_button(button)

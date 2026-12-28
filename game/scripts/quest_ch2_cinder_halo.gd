@@ -121,9 +121,12 @@ static func dialogue_beats() -> Array:
 		if json.parse(FileAccess.get_file_as_string(
 				DIALOGUE_DATA_PATH)) == OK \
 				and typeof(json.data) == TYPE_DICTIONARY:
-			var dlg: Dictionary = (json.data as Dictionary).get(
+			var dlg_v: Variant = (json.data as Dictionary).get(
 				"dialogue", {})
-			_dialogue_beats = dlg.get("beats", [])
+			var beats_v: Variant = (dlg_v as Dictionary).get(
+				"beats", []) if typeof(dlg_v) == TYPE_DICTIONARY else []
+			_dialogue_beats = beats_v if typeof(beats_v) == TYPE_ARRAY \
+				else []
 	return _dialogue_beats.duplicate(true)
 
 
@@ -140,8 +143,11 @@ static func can_start_dialogue(state: Dictionary,
 				return {"ok": false,
 					"reason": "ch2_dialogue_missing_not_authorised",
 					"event": event, "sequence_id": ""}
-			return {"ok": int(state.get("chapter", 1)) ==
-				PLAY_WINDOW_CHAPTER, "reason": "", "sequence_id": seq}
+			if int(state.get("chapter", 1)) != PLAY_WINDOW_CHAPTER:
+				return {"ok": false,
+					"reason": "outside_play_window_ch2",
+					"event": event, "sequence_id": seq}
+			return {"ok": true, "reason": "", "sequence_id": seq}
 	return {"ok": false, "reason": "ch2_dialogue_beat_undeclared",
 		"event": event}
 

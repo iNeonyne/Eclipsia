@@ -1,0 +1,17 @@
+CMD: python3 game/tools/residency_audit.py
+PASS imports_found 1806 textures
+PASS pixel_lossless_mode0 non-lossless=[]
+FAIL pixel_mipmaps_off_2d mipmapped2d=['assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png', 'assets/characters/elyra_ch1/atlas/elyra_attack_scythe_body.png', 'assets/characters/elyra_ch1/atlas/elyra_attack_sword_body.png']
+FAIL model_mipmaps_on model_tex=121 unmipmapped=3 ['assets/models/registry/shared/briar_building_atlas_640.png', 'assets/models/registry/shared/briar_building_emission_640.png', 'assets/models/registry/shared/ground_detail_grass_bright_512.png']
+PASS nearest_filter 
+PASS etc2_astc_import_enabled 
+FAIL shipped_page_le_2048 oversize=['assets/characters/cast_ch1/corrupted_remnant_boss_phases_atlas.png', 'assets/characters/elyra_ch1/atlas/elyra_attack_dual_body.png', 'assets/characters/elyra_ch1/atlas/elyra_attack_scythe_body.png']
+PASS atlas_families_byte_identical families=['batchd_atlas_512', 'center_atlas_512', 'ch2_atlas_512', 'ch9_atlas_512', 'crossgame_atlas_512', 'east_atlas_512', 'north_atlas_512', 'south_atlas_512'] multi_hash=[]
+FAIL worst_resident_le_hard always=1361.53 + briarford_registry=4.19 + worst_region west_ch1=2.44 = 1368.15 MiB vs hard 80.0 (target 64.0); all_shipped=1388.71 (APK, streamed, not resident; atlas families shared once)
+FAIL worst_resident_le_target worst=1368.15 vs target 64.0
+FAIL duplicate_shipped_waste_le_2mib dup_groups=93 waste=123.23MiB_rgba waste_bytes=10.32MiB classes={'shared_canonical': 14, 'ui_convention': 177}
+PASS streaming_resident_bounded max_resident=25 unload_ring=25
+PASS streaming_byte_budget_le_target budget_mib=64.0
+{"textures": 1806, "shipped": 850, "all_shipped_mib": 1388.71, "always_mib": 1361.53, "briarford_registry_mib": 4.19, "worst_region": "west_ch1", "worst_region_mib": 2.44, "worst_resident_mib": 1368.15, "all_assets_mib": 2960.61, "target_mib": 64.0, "hard_mib": 80.0, "top_shipped": [["assets/characters/elyra_ch1/elyra_ch1_preview.png", 22.43], ["assets/characters/elyra_hd2d_16dir/preview_cycle4_run_dash.jpg", 20.06], ["assets/characters/elyra_hd2d_16dir/preview_cycle4_run_dash.png", 20.06], ["assets/characters/cast_ch1/corrupted_remnant_boss_phases_atlas.png", 18.0], ["assets/characters/elyra_ch1/atlas/elyra_ultimate_body.png", 18.0]]}
+7/13 PASS
+EXIT_CODE=1

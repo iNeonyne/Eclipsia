@@ -1,0 +1,53 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_enemy01_remnant_boss.gd
+Running Script: res://tests/gdscript/test_enemy01_remnant_boss.gd
+	- test_aggro_chase_attack_recovery_death
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_aggro_chase_attack_recovery_death[0m
+	- test_leash_return_reset_and_damage_reaggro
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_leash_return_reset_and_damage_reaggro[0m
+	- test_poise_decay_break_immunity_hyperarmor
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_poise_decay_break_immunity_hyperarmor[0m
+	- test_boss_phases_exact_double_cross_death
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_boss_phases_exact_double_cross_death[0m
+	- test_boss_phase_hit_during_hyperarmor_windup
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_boss_phase_hit_during_hyperarmor_windup[0m
+	- test_caps_under_load_mixed_roster
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_caps_under_load_mixed_roster[0m
+	- test_spawn_cap_counts_pending_respawn_and_reset
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_spawn_cap_counts_pending_respawn_and_reset[0m
+	- test_status_slow_icons_dot_phase_and_death
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_status_slow_icons_dot_phase_and_death[0m
+	- test_nonfinite_inputs_do_not_poison
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_nonfinite_inputs_do_not_poison[0m
+	- test_corrupted_remnant_2d_phase_token_death
+
+[1m=== Script: res://tests/gdscript/test_enemy01_remnant_boss.gd ===[0m
+  [1mtest_corrupted_remnant_2d_phase_token_death[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 10
+Passing Asserts: 5808
+Failing Asserts: None!
+Orphaned Objects: 1025
+=================================
+

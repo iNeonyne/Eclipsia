@@ -60,6 +60,7 @@ var left_handed := false:
 var hud_scale := 0.92: ## player setting; clamped, never balloons (PB29)
 	set(value):
 		hud_scale = clampf(value, 0.75, 1.1)
+		_layout() # joystick home radius/margin scale too
 		queue_redraw()
 
 var _enabled := true
@@ -99,6 +100,18 @@ func _per_dp() -> float:
 		* maxf(hud_scale, 48.0 / 56.0)
 
 
+## Label font size in viewport units. The 12dp floor is against
+## the TRUE units-per-dp (before hud_scale shrink): flooring at
+## 12 * _per_dp() gave only ~10.3dp at minimum hud_scale. The
+## 30-unit cap must also rise with the floor, or clampf inverts
+## (min > max) above per_dp 2.5. Pure/static for headless QA.
+static func label_font_size(art_radius: float,
+		true_per_dp: float) -> int:
+	var floor_size := 12.0 * maxf(true_per_dp, 0.0)
+	return int(ceil(clampf(art_radius * 0.52, floor_size,
+		maxf(30.0, floor_size))))
+
+
 static func safe_rect_units(view: Vector2, window_px: Vector2,
 		safe_px: Rect2i) -> Rect2:
 	var full := Rect2(Vector2.ZERO, view)
@@ -128,10 +141,12 @@ static func layout_buttons(safe: Rect2, per_dp: float,
 	var edge_x := safe.position.x if mirror else safe.end.x
 	# Column x offsets (dp from edge, centre) and row y offsets (dp
 	# from bottom, centre). Pitches exceed mean diameters + gap.
+	# Edge margins >=14dp (PB29: safe area +12-16dp before any hit
+	# area; dash sat 10dp from the bottom gesture strip).
 	var slots := {
-		&"attack": Vector2(52.0, 56.0),
-		&"dash": Vector2(140.0, 44.0),
-		&"skill_dawnbrand": Vector2(132.0, 122.0),
+		&"attack": Vector2(54.0, 56.0),
+		&"dash": Vector2(140.0, 48.0),
+		&"skill_dawnbrand": Vector2(132.0, 126.0),
 		&"skill_2": Vector2(216.0, 56.0),
 		&"skill_3": Vector2(216.0, 134.0),
 		&"ultimate": Vector2(52.0, 150.0),
@@ -188,7 +203,7 @@ func set_interact_available(available: bool, label: String = "USE") -> void:
 	_interact_available = available
 	_interact_label = label if label != "" else "USE"
 	if not available:
-		_release_action(&"interact")
+		_release_action(&"interact", true)
 	queue_redraw()
 
 
@@ -201,9 +216,13 @@ func set_action_state(action: StringName, locked: bool,
 
 
 func release_all() -> void:
-	for index: int in _button_touches.keys():
-		_release_action(_button_touches[index])
+	var held: Array[StringName] = []
+	for action: StringName in _button_touches.values():
+		if action not in held:
+			held.append(action)
 	_button_touches.clear()
+	for action: StringName in held:
+		_release_action(action, true)
 	_joystick_touch = -1
 	_set_joystick(Vector2.ZERO)
 	_layout()
@@ -242,10 +261,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
-		if touch.pressed:
+		if touch.pressed and not touch.canceled:
 			_on_press(touch.index, touch.position)
 		else:
-			_on_release(touch.index)
+			_on_release(touch.index) # release or OS cancel
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		simulate_drag(drag.index, drag.position)
@@ -267,15 +286,20 @@ func _on_press(index: int, pos: Vector2) -> void:
 				UiKit.play_ui_cue(self, "ui_denied")
 				denied.emit(action)
 				return
+			var already := _pressed.has(action)
 			_button_touches[index] = action
 			_pressed[action] = true
-			action_pressed.emit(action)
-			if action == &"form_switch":
-				form_swap_requested.emit()
-			elif action == &"interact":
-				interact_requested.emit()
-			if route_to_input and InputMap.has_action(action):
-				Input.action_press(action)
+			# Second finger on a held button: refcount only. The
+			# specific signals and Input feed must not double-fire
+			# (form would swap twice, interact would re-trigger).
+			if not already:
+				action_pressed.emit(action)
+				if action == &"form_switch":
+					form_swap_requested.emit()
+				elif action == &"interact":
+					interact_requested.emit()
+				if route_to_input and InputMap.has_action(action):
+					Input.action_press(action)
 			queue_redraw()
 			return
 	# Floating joystick: left 40% (mirrored if left-handed), lower 65%.
@@ -298,12 +322,24 @@ func _on_release(index: int) -> void:
 		_set_joystick(Vector2.ZERO)
 		_layout()
 	if _button_touches.has(index):
-		_release_action(_button_touches[index])
-		_button_touches.erase(index)
+		var action: StringName = _button_touches[index]
+		_button_touches.erase(index) # before refcount check
+		_release_action(action)
 	queue_redraw()
 
 
-func _release_action(action: StringName) -> void:
+func _release_action(action: StringName,
+		force: bool = false) -> void:
+	# Another finger still holds this button: stay pressed
+	# (unless forced: release_all / interact withdrawn).
+	if not force:
+		for held: StringName in _button_touches.values():
+			if held == action:
+				return
+	else:
+		for index: int in _button_touches.keys():
+			if _button_touches[index] == action:
+				_button_touches.erase(index)
 	if _pressed.has(action):
 		_pressed.erase(action)
 		action_released.emit(action)
@@ -332,9 +368,10 @@ func _layout() -> void:
 		return
 	var safe := safe_rect()
 	var r := JOYSTICK_TRAVEL_DP * _per_dp()
-	var x := safe.end.x - r - 28.0 if left_handed \
-		else safe.position.x + r + 28.0
-	_joystick_centre = Vector2(x, safe.end.y - r - 28.0)
+	var margin := maxf(28.0, 16.0 * _per_dp())
+	var x := safe.end.x - r - margin if left_handed \
+		else safe.position.x + r + margin
+	_joystick_centre = Vector2(x, safe.end.y - r - margin)
 	_joystick_knob = _joystick_centre
 
 
@@ -560,7 +597,11 @@ func _build_static() -> void:
 				32, -PI / 2.0, TAU * cooldown)
 		var label := _interact_label if action == &"interact" \
 			else String(BUTTONS[action][0])
-		var font_size := int(clampf(radius * 0.52, 13.0, 26.0))
+		# Undo the hud_scale factor in _per_dp(): the 12dp label
+		# floor is in real dp, not shrunk-visual dp.
+		var true_per_dp := _per_dp() \
+			/ maxf(hud_scale, 48.0 / 56.0)
+		var font_size := label_font_size(radius, true_per_dp)
 		var label_colour := Color(0.55, 0.58, 0.66, alpha) \
 			if locked else Color(1, 1, 1, alpha)
 		var baseline := pos + Vector2(0.0, font_size * 0.36)

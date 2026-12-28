@@ -15,7 +15,11 @@ func push(action: StringName, now_msec: int) -> void:
 func has(action: StringName, now_msec: int) -> bool:
 	if not _entries.has(action):
 		return false
-	if now_msec - int(_entries[action]) > BUFFER_MSEC:
+	var age := now_msec - int(_entries[action])
+	# Negative age = press stamped in the future (clock wrap / bad
+	# injection): never a valid buffered press, and it must not stay
+	# valid forever waiting for time to catch up.
+	if age < 0 or age > BUFFER_MSEC:
 		_entries.erase(action)
 		return false
 	return true

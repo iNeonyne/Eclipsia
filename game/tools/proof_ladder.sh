@@ -13,7 +13,10 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "usage: $0 [--with-apk out.apk] [--json out.json]" >&2; exit 2;; esac; done
 declare -A R
 run() { local rung="$1"; shift; echo "== $rung: $*"
-  if timeout 600 "$@" >"/tmp/eclipsia-ladder-$rung.log" 2>&1; then R[$rung]=PASS
+  # Cold import measured >600s (truth rerun 2026-12-28); IMPORTED
+  # gets 1200s, every other rung keeps 600s.
+  local limit=600; [ "$rung" = IMPORTED ] && limit=1200
+  if timeout "$limit" "$@" >"/tmp/eclipsia-ladder-$rung.log" 2>&1; then R[$rung]=PASS
   else R[$rung]=FAIL; tail -n 20 "/tmp/eclipsia-ladder-$rung.log"; fi
   echo "$rung ${R[$rung]}"; }
 echo "Blazium: $(timeout 30 "$B" --headless --version 2>/dev/null)"

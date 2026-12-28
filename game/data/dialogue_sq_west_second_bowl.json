@@ -540,7 +540,8 @@
    "text": "Knock twice, child. Kettle's on.",
    "play_window": "ch1",
    "requires_flags": [
-    "flag_first_meal_done"
+    "flag_first_meal_done",
+    "flag_region_west_open"
    ],
    "quest_states": [
     "not_offered"
@@ -553,7 +554,8 @@
    "text": "Kettle's on, child. Sit if the road let you.",
    "play_window": "ch1",
    "requires_flags": [
-    "flag_first_meal_done"
+    "flag_first_meal_done",
+    "flag_region_west_open"
    ],
    "quest_states": [
     "not_offered"
@@ -565,6 +567,10 @@
    "gate": "Alba, state=active, ch1",
    "text": "Level pot, warm doors. That's all.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "active"
    ]
@@ -575,6 +581,10 @@
    "gate": "Alba, state=active, ch1",
    "text": "Cart rolls back when it is fed, child.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "active"
    ]
@@ -585,6 +595,10 @@
    "gate": "Alba, active/abandoned, return within ch1",
    "text": "Road kept you, child. Soup kept too.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "active",
     "abandoned"
@@ -596,6 +610,10 @@
    "gate": "Alba, complete, at table, ch1 play only",
    "text": "Table's set for whoever's road-worn.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "complete"
    ]
@@ -606,6 +624,10 @@
    "gate": "Alba, complete, at table, ch1 play only",
    "text": "Bowl's washed, child. It stays where hands find it.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "complete"
    ]
@@ -616,6 +638,10 @@
    "gate": "Elyra, idle, pot=carried, rare, ch1",
    "text": "Warm. Heavy. Do not spill it.",
    "play_window": "ch1",
+   "requires_flags": [
+    "flag_first_meal_done",
+    "flag_region_west_open"
+   ],
    "quest_states": [
     "active"
    ],

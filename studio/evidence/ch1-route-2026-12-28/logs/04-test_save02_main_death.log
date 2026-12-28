@@ -1,0 +1,161 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_save02_main_death.gd
+Running Script: res://tests/gdscript/test_save02_main_death.gd
+	- test_death_ok_clears_ult_debt_and_persists_zero
+
+[1m=== Script: res://tests/gdscript/test_save02_main_death.gd ===[0m
+  [1mtest_death_ok_clears_ult_debt_and_persists_zero[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_death_refused_no_wipe_surfaced_slot_safe
+
+[1m=== Script: res://tests/gdscript/test_save02_main_death.gd ===[0m
+  [1mtest_death_refused_no_wipe_surfaced_slot_safe[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+WARNING: Respawn refused, save untouched: { "slot": 2, "reason": "state_not_validatable", "errors": ["save schema v2 is newer than this build v1; refused"], "cause": "corrupted_remnant" }
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _on_player_died (res://scripts/main_3d.gd:1280)
+         [1] take_damage (res://scripts/combat3d/player_proto.gd:220)
+         [2] test_death_refused_no_wipe_surfaced_slot_safe (res://tests/gdscript/test_save02_main_death.gd:78)
+         [3] __run_tests__ (gdscript://-9223371981238302691.gd:69)
+	- test_death_without_save_still_full_restore
+
+[1m=== Script: res://tests/gdscript/test_save02_main_death.gd ===[0m
+  [1mtest_death_without_save_still_full_restore[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 3
+Passing Asserts: 34
+Failing Asserts: None!
+Orphaned Objects: 1368
+=================================
+
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90

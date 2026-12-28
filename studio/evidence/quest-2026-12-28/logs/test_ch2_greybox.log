@@ -1,0 +1,25 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_ch2_greybox.gd
+Running Script: res://tests/gdscript/test_ch2_greybox.gd
+	- test_ch1_early_visit_fires_nothing
+
+[1m=== Script: res://tests/gdscript/test_ch2_greybox.gd ===[0m
+  [1mtest_ch1_early_visit_fires_nothing[0m
+	- test_order_idempotent_and_unknown_refused
+
+[1m=== Script: res://tests/gdscript/test_ch2_greybox.gd ===[0m
+  [1mtest_order_idempotent_and_unknown_refused[0m
+	- test_greybox_scene_markers_triggers_collision
+
+[1m=== Script: res://tests/gdscript/test_ch2_greybox.gd ===[0m
+  [1mtest_greybox_scene_markers_triggers_collision[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 3
+Passing Asserts: 39
+Failing Asserts: None!
+Orphaned Objects: 182
+=================================
+

@@ -10,8 +10,12 @@ extends Node
 ## dialogue edits are made by this scene.
 ##
 ## Wiring done here: pause button -> pause panel; settings
-## joystick_scale -> HUD + cluster scale; HUD chip/pause/journal/
-## plate rects -> cluster excluded_rects (refreshed on resize and
+## joystick_scale -> HUD + cluster scale, left_handed -> cluster
+## mirror, joystick_opacity -> cluster alpha, marker_mode ->
+## screen data (stored here, main also consumes setting_changed);
+## haptics/text_speed are stored + re-emitted for main (dialogue
+## reveal / vibration live there). HUD chip/pause/journal/plate
+## rects -> cluster excluded_rects (refreshed on resize and
 ## objective change); dialogue context disables the cluster.
 
 signal action_pressed(action: StringName)
@@ -38,6 +42,12 @@ var choice_polish: DialogueChoicePolish
 ## integrator opts into auto_open_screens (pauses gameplay).
 var auto_open_screens := false
 var auto_open_from_pause := true
+## Settings consumers (integrator 2026-12-28): live values mirrored
+## from PauseSettingsPanel so main/screen data never hardcode them.
+var marker_mode := "Full" ## Full | Direction | Off
+var haptics_enabled := true
+var text_speed := 1.0
+var joystick_opacity := 0.75
 
 
 func _ready() -> void:
@@ -102,15 +112,62 @@ func _ready() -> void:
 	pause_panel.save_and_title_requested.connect(
 		func() -> void: save_and_title_requested.emit())
 	pause_panel.setting_changed.connect(_on_setting_changed)
-	_apply_hud_scale(float(pause_panel.get_setting(&"joystick_scale")))
-	get_viewport().size_changed.connect(_refresh_excluded)
+	# Apply persisted settings at boot, not only on later changes:
+	# a left-handed / marker-mode player must not start mirrored
+	# wrong until they reopen settings.
+	for key: StringName in [&"joystick_scale", &"left_handed",
+			&"joystick_opacity", &"marker_mode", &"haptics",
+			&"text_speed"]:
+		_apply_setting(key, pause_panel.get_setting(key))
+	if is_inside_tree(): # off-tree tests build children manually
+		get_viewport().size_changed.connect(_refresh_excluded)
 	_refresh_excluded.call_deferred()
 
 
 func _on_setting_changed(key: StringName, value: Variant) -> void:
-	if key == &"joystick_scale":
-		_apply_hud_scale(float(value))
+	_apply_setting(key, value)
 	setting_changed.emit(key, value)
+
+
+## One settings consumer table, used for boot-apply and live
+## changes alike. Unknown keys are stored nowhere and only
+## re-emitted (main owns graphics/fps/aim-assist consumers).
+func _apply_setting(key: StringName, value: Variant) -> void:
+	match key:
+		&"joystick_scale":
+			_apply_hud_scale(float(value))
+		&"left_handed":
+			if touch != null:
+				touch.left_handed = bool(value)
+			_refresh_excluded()
+		&"joystick_opacity":
+			joystick_opacity = clampf(float(value), 0.3, 1.0)
+			if touch != null:
+				# MobileTouchCluster has no joystick-only opacity
+				# property (its file is outside this lane), so the
+				# setting dims the whole cluster via self_modulate.
+				# Hit areas/positions are untouched.
+				touch.self_modulate = Color(1.0, 1.0, 1.0,
+						joystick_opacity)
+		&"marker_mode":
+			marker_mode = String(value) if String(value) in \
+					["Full", "Direction", "Off"] else "Full"
+		&"haptics":
+			haptics_enabled = bool(value)
+		&"text_speed":
+			text_speed = clampf(float(value), 0.5, 2.0)
+
+
+## Live setting value for the integrator (panel is source of
+## truth; stored mirrors cover the pre-_ready window).
+func get_setting(key: StringName) -> Variant:
+	if pause_panel != null:
+		return pause_panel.get_setting(key)
+	var stored := {&"marker_mode": marker_mode,
+			&"haptics": haptics_enabled, &"text_speed": text_speed,
+			&"joystick_opacity": joystick_opacity,
+			&"left_handed": touch.left_handed if touch != null else false}
+	return stored.get(key)
 
 
 func _apply_hud_scale(value: float) -> void:
@@ -178,7 +235,11 @@ func set_form_state(form: String, next_form: String = "",
 ## Feed the map/objective/journal screen (see its data shape) or a
 ## provider Callable returning that Dictionary, refreshed on open.
 func set_screen_data(data: Dictionary) -> void:
-	screens.set_data(data)
+	# Marker mode always comes from the live setting, never a
+	# caller-side hardcode (integrator 2026-12-28).
+	var bound := data.duplicate()
+	bound["marker_mode"] = marker_mode
+	screens.set_data(bound)
 
 
 func set_screen_data_provider(provider: Callable) -> void:

@@ -78,6 +78,7 @@ var damage: float = 0.0 ## Payload for the strike handler; not applied here.
 var source: Node = null ## Attacker that owns this telegraph.
 var tag: StringName = &"" ## Caller-defined attack id.
 var lock_fraction: float = 0.0 ## 0 = locked from the first tick.
+var token_cost: int = 1 ## Budget cost (major=2, minor=1; manager-owned).
 var is_locked: bool = true
 
 var _direction: Vector2 = Vector2.RIGHT
@@ -299,6 +300,7 @@ func _finish() -> void:
 	source = null
 	tag = &""
 	damage = 0.0
+	token_cost = 1
 	elapsed = 0.0
 	finished.emit(self)
 
@@ -368,6 +370,8 @@ func _point_near_boundary(point: Vector2, polygon: PackedVector2Array) -> bool:
 
 ## Boss phase for an HP fraction: 2 at <= 66%, 3 at <= 33%.
 static func phase_for_hp_fraction(fraction: float) -> int:
+	if not is_finite(fraction):
+		return 1 ## NaN/+-INF is not a phase (director parity).
 	if fraction <= PHASE3_THRESHOLD:
 		return 3
 	if fraction <= PHASE2_THRESHOLD:

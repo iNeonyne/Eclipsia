@@ -28,7 +28,7 @@ signal objective_track_requested(objective_id: String)
 signal place_selected(place_id: String)
 
 const TABS: Array[StringName] = [&"map", &"objectives", &"journal"]
-const BUTTON_H := 56.0
+const BUTTON_H := 56.0 ## design units; button_height() floors at 48dp
 const ZOOM_MIN := 1.0
 const ZOOM_MAX := 3.0
 
@@ -46,6 +46,7 @@ var _root: Control
 var _panel: PanelContainer
 var _tab_row: HBoxContainer
 var _body: VBoxContainer
+var _outer: VBoxContainer
 var _map: MapCanvas
 
 
@@ -168,7 +169,8 @@ func _ready() -> void:
 	_panel.add_theme_stylebox_override("panel",
 		UiKit.panel_style(&"settings", 24.0))
 	_root.add_child(_panel)
-	var outer := VBoxContainer.new()
+	_outer = VBoxContainer.new()
+	var outer := _outer
 	outer.add_theme_constant_override("separation", 10)
 	_panel.add_child(outer)
 	_tab_row = HBoxContainer.new()
@@ -179,16 +181,19 @@ func _ready() -> void:
 		button.name = "Tab_" + String(tab)
 		button.text = String(tab).capitalize()
 		button.toggle_mode = true
-		button.custom_minimum_size = Vector2(0.0, BUTTON_H)
+		button.custom_minimum_size = Vector2(0.0, button_height())
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.add_theme_font_size_override("font_size", 19)
+		button.add_theme_font_size_override("font_size",
+			SafeAreaLayout.font_size(19, ui_scale, _per_dp()))
 		UiKit.style_button(button)
 		button.pressed.connect(func() -> void: show_tab(tab))
 		_tab_row.add_child(button)
 	var close_button := Button.new()
 	close_button.text = "Close"
-	close_button.custom_minimum_size = Vector2(120.0, BUTTON_H)
-	close_button.add_theme_font_size_override("font_size", 19)
+	close_button.custom_minimum_size = Vector2(
+		maxf(120.0, 72.0 * _per_dp()), button_height())
+	close_button.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(19, ui_scale, _per_dp()))
 	UiKit.style_button(close_button)
 	close_button.pressed.connect(close)
 	_tab_row.add_child(close_button)
@@ -200,14 +205,40 @@ func _ready() -> void:
 	_layout()
 
 
+func _per_dp() -> float:
+	return SafeAreaLayout.current_per_dp(self)
+
+
+## Row height: design 56 units is only ~34dp on a POCO-class
+## screen, so floor at 48dp (PB16/29) like FrontEndFlow.
+func button_height() -> float:
+	return SafeAreaLayout.target_units(BUTTON_H * ui_scale, _per_dp())
+
+
 func _layout() -> void:
 	if _panel == null:
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
 	var rect := SafeAreaLayout.panel_rect(safe,
-		Vector2(980.0, 660.0) * ui_scale)
+		Vector2(980.0, 660.0) * ui_scale,
+		SafeAreaLayout.target_units(16.0, _per_dp(), 12.0))
 	_panel.position = rect.position
 	_panel.size = rect.size
+	# >=8dp between targets (PB16/29); 8 units is ~4.9dp on POCO.
+	var gap := int(ceil(SafeAreaLayout.gap_units(_per_dp())))
+	if _tab_row != null:
+		_tab_row.add_theme_constant_override("separation", gap)
+	if _body != null:
+		_body.add_theme_constant_override("separation", gap)
+	if _outer != null:
+		_outer.add_theme_constant_override("separation",
+			maxi(gap, 10))
+	# Tab/close rows were built once; re-floor them on resize.
+	if _tab_row != null:
+		for child: Node in _tab_row.get_children():
+			if child is Button:
+				(child as Button).custom_minimum_size.y = \
+					button_height()
 
 
 # ------------------------------------------------------------------ API
@@ -300,7 +331,7 @@ func _label(text: String, size_px: int = 18) -> Label:
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(size_px, ui_scale))
+		SafeAreaLayout.font_size(size_px, ui_scale, _per_dp()))
 	label.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	_body.add_child(label)
 	return label
@@ -311,9 +342,9 @@ func _row_button(text: String, on_pressed: Callable,
 	var button := Button.new()
 	button.text = text
 	button.disabled = not enabled
-	button.custom_minimum_size = Vector2(0.0, BUTTON_H * ui_scale)
+	button.custom_minimum_size = Vector2(0.0, button_height())
 	button.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(18, ui_scale))
+		SafeAreaLayout.font_size(18, ui_scale, _per_dp()))
 	button.clip_text = true
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UiKit.style_button(button)
@@ -340,13 +371,16 @@ func _build_map() -> void:
 	elif mode == "Off":
 		_label("Quest markers off — the journal has the words.")
 	var zoom_row := HBoxContainer.new()
-	zoom_row.add_theme_constant_override("separation", 8)
+	zoom_row.add_theme_constant_override("separation",
+		int(ceil(SafeAreaLayout.gap_units(_per_dp()))))
 	_body.add_child(zoom_row)
 	for step: float in [-0.5, 0.5]:
 		var button := Button.new()
 		button.text = "Zoom −" if step < 0.0 else "Zoom +"
-		button.custom_minimum_size = Vector2(140.0, BUTTON_H)
-		button.add_theme_font_size_override("font_size", 18)
+		button.custom_minimum_size = Vector2(
+			maxf(140.0, 84.0 * _per_dp()), button_height())
+		button.add_theme_font_size_override("font_size",
+			SafeAreaLayout.font_size(18, ui_scale, _per_dp()))
 		UiKit.style_button(button)
 		button.pressed.connect(func() -> void:
 			_map.zoom = clampf(_map.zoom + step, ZOOM_MIN, ZOOM_MAX)
@@ -359,7 +393,8 @@ func _build_map() -> void:
 	_body.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 6)
+	list.add_theme_constant_override("separation",
+		int(ceil(SafeAreaLayout.gap_units(_per_dp()))))
 	scroll.add_child(list)
 	if places.is_empty():
 		var empty := Label.new()
@@ -374,8 +409,9 @@ func _build_map() -> void:
 		var button := Button.new()
 		button.text = String(place.get("name", id)) + suffix
 		button.disabled = not travel
-		button.custom_minimum_size = Vector2(0.0, BUTTON_H * ui_scale)
-		button.add_theme_font_size_override("font_size", 18)
+		button.custom_minimum_size = Vector2(0.0, button_height())
+		button.add_theme_font_size_override("font_size",
+			SafeAreaLayout.font_size(18, ui_scale, _per_dp()))
 		UiKit.style_button(button)
 		button.pressed.connect(func() -> void:
 			place_selected.emit(id)
@@ -423,7 +459,7 @@ func _build_journal() -> void:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_size_override("font_size",
-		SafeAreaLayout.font_size(18, ui_scale))
+		SafeAreaLayout.font_size(18, ui_scale, _per_dp()))
 	label.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	label.text = JournalCodex.render_text(journal) \
 		if not journal.is_empty() else "Nothing written yet."

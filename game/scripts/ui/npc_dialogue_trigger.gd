@@ -141,7 +141,8 @@ func _build() -> void:
 	_prompt_label = Label.new()
 	var label_name := display_name if display_name != "" \
 		else Catalog.speaker_name(npc_id)
-	_prompt_label.text = "USE / E — " + label_name
+	# Mobile-only (PB29): the verb is the USE touch button, no key.
+	_prompt_label.text = "USE — " + label_name
 	_prompt_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt_label.add_theme_font_size_override("font_size", PROMPT_FONT_SIZE)
 	_prompt_label.add_theme_color_override("font_color",

@@ -141,6 +141,8 @@ func _ensure_initialized() -> void:
 
 
 func _process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0:
+		return ## NaN delta would wedge every emitter in the 300 cap.
 	_time += delta
 	var i: int = _active.size() - 1
 	while i >= 0:

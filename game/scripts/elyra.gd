@@ -15,7 +15,8 @@ extends CharacterBody2D
 ## buffer_action(), set_facing(), take_damage(), heal_full(), respawn(),
 ## cooldown_fraction().
 ##
-## STATUS: candidate. Gate 1A real = Dual Blades + Dawnbrand Arc.
+## STATUS: candidate. Gate 1A combat scope = 3 forms / 9 skills /
+## ultimate; Ch.1 story unlocks reach Dual Blades + Dawnbrand Arc.
 ## Forms run through CombatKit (extends ShardForms): Sword/Scythe/
 ## ultimate behaviours are real logic, unlock-gated to their canon
 ## chapters (Ch.2/Ch.4/Ch.8), not reachable in Chapter 1 play. Dash art is PROCEDURAL candidate (lean/stretch +

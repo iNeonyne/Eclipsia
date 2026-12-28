@@ -1,0 +1,37 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_quest01_lint.gd
+Running Script: res://tests/gdscript/test_quest01_lint.gd
+	- test_registry_lint_passes_on_shipped_ch1_data
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_registry_lint_passes_on_shipped_ch1_data[0m
+	- test_seeded_broken_references_fail_lint
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_seeded_broken_references_fail_lint[0m
+	- test_speakers_lines_and_counts
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_speakers_lines_and_counts[0m
+	- test_dialogue_walk_subset_main_chain_and_early
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_dialogue_walk_subset_main_chain_and_early[0m
+	- test_second_bowl_gate_and_conditional_refusal
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_second_bowl_gate_and_conditional_refusal[0m
+	- test_npc_prompt_disabled_never_fires
+
+[1m=== Script: res://tests/gdscript/test_quest01_lint.gd ===[0m
+  [1mtest_npc_prompt_disabled_never_fires[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 6
+Passing Asserts: 416
+Failing Asserts: None!
+Orphaned Objects: 5
+=================================
+

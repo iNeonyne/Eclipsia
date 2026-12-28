@@ -1,0 +1,40 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_systems_progression.gd
+Running Script: res://tests/gdscript/test_systems_progression.gd
+	- test_balance_tables_validate_clean
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_balance_tables_validate_clean[0m
+	- test_progression_levels_and_crystal
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_progression_levels_and_crystal[0m
+	- test_inventory_vendor_rules
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_inventory_vendor_rules[0m
+	- test_recovery_closed_sources_and_ult_debt
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_recovery_closed_sources_and_ult_debt[0m
+	- test_cooking_rest_one_buff
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_cooking_rest_one_buff[0m
+	- test_crafting_care_not_grind
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_crafting_care_not_grind[0m
+	- test_status_buildup_stack_cleanse
+
+[1m=== Script: res://tests/gdscript/test_systems_progression.gd ===[0m
+  [1mtest_status_buildup_stack_cleanse[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 7
+Passing Asserts: 78
+Failing Asserts: None!
+=================================
+

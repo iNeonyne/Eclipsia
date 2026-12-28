@@ -1,0 +1,56 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_second_bowl_quest.gd
+Running Script: res://tests/gdscript/test_second_bowl_quest.gd
+	- test_meal_flag_set_on_finish_not_on_first_skip
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_meal_flag_set_on_finish_not_on_first_skip[0m
+	- test_offer_skip_defers_never_strands
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_offer_skip_defers_never_strands[0m
+	- test_either_order_deliveries_both_displayed
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_either_order_deliveries_both_displayed[0m
+	- test_reward_and_codex_once_only
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_reward_and_codex_once_only[0m
+	- test_conditional_bundles_refused_selector_picks_one
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_conditional_bundles_refused_selector_picks_one[0m
+	- test_retirement_ch2_no_late_unlock_unlocked_persists
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_retirement_ch2_no_late_unlock_unlocked_persists[0m
+	- test_accept_and_offer_finish_require_both_open_flags
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_accept_and_offer_finish_require_both_open_flags[0m
+	- test_sequence_order_gates_and_unknown_ids_refused
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_sequence_order_gates_and_unknown_ids_refused[0m
+	- test_meal_flag_consumed_by_offer_gate_no_soft_lock
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_meal_flag_consumed_by_offer_gate_no_soft_lock[0m
+	- test_unknown_and_line_ids_refused_seen_not_polluted
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_unknown_and_line_ids_refused_seen_not_polluted[0m
+	- test_main_chain_finish_passes_through_seen_only
+
+[1m=== Script: res://tests/gdscript/test_second_bowl_quest.gd ===[0m
+  [1mtest_main_chain_finish_passes_through_seen_only[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 11
+Passing Asserts: 190
+Failing Asserts: None!
+=================================
+

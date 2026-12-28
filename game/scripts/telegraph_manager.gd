@@ -3,9 +3,13 @@ extends Node2D
 ## Owns every live telegraph: canon cap, pooling, strike routing.
 ##
 ## Canon caps enforced here (design-specs):
-## - At most MAX_SIMULTANEOUS_TELEGRAPHS (3) simultaneous telegraphs.
+## - At most MAX_SIMULTANEOUS_TELEGRAPHS (3) telegraph TOKENS, main
+##   parity: a major (bruiser/boss) windup costs 2 tokens, others 1,
+##   so major+minor fills the budget (never 3 majors = 6 tokens).
 ##   spawn_* returns null and emits spawn_refused(&"cap") instead of
 ##   queueing or shrinking a warning; the caller staggers/retries.
+##   active_telegraph_count() counts shapes+holders;
+##   telegraph_tokens_used() counts the budget actually spent.
 ## - At most MAX_LIVE_ENEMIES (6) registered live normal enemies via
 ##   register_enemy(); registration is refused beyond the cap.
 ## - Windup floor 0.45 s and drawn-shape = strike-shape are enforced by
@@ -49,6 +53,7 @@ const TelegraphType: GDScript = preload("res://scripts/telegraph.gd")
 var _pool: Array[TelegraphType] = []
 var _active: Array[TelegraphType] = []
 var _token_holders: Array[Node] = []
+var _token_costs: Dictionary = {} ## holder instance_id -> cost
 var _enemies: Array[Node] = []
 
 
@@ -65,8 +70,9 @@ func _ready() -> void:
 func spawn_circle(origin: Vector2, radius: float,
 		windup: float = TelegraphType.WINDUP_STANDARD, source: Node = null,
 		damage: float = 0.0, tag: StringName = &"",
-		lock_fraction: float = 0.0) -> TelegraphType:
-	var telegraph: TelegraphType = _obtain()
+		lock_fraction: float = 0.0,
+		token_cost: int = 1) -> TelegraphType:
+	var telegraph: TelegraphType = _obtain(token_cost)
 	if telegraph == null:
 		return null
 	if not telegraph.configure_circle(origin, radius, windup, source,
@@ -78,8 +84,9 @@ func spawn_circle(origin: Vector2, radius: float,
 func spawn_cone(origin: Vector2, direction: Vector2, radius: float,
 		half_angle: float, windup: float = TelegraphType.WINDUP_STANDARD,
 		source: Node = null, damage: float = 0.0, tag: StringName = &"",
-		lock_fraction: float = 0.0) -> TelegraphType:
-	var telegraph: TelegraphType = _obtain()
+		lock_fraction: float = 0.0,
+		token_cost: int = 1) -> TelegraphType:
+	var telegraph: TelegraphType = _obtain(token_cost)
 	if telegraph == null:
 		return null
 	if not telegraph.configure_cone(origin, direction, radius, half_angle,
@@ -91,8 +98,9 @@ func spawn_cone(origin: Vector2, direction: Vector2, radius: float,
 func spawn_line(origin: Vector2, direction: Vector2, length: float,
 		half_width: float, windup: float = TelegraphType.WINDUP_STANDARD,
 		source: Node = null, damage: float = 0.0, tag: StringName = &"",
-		lock_fraction: float = 0.0) -> TelegraphType:
-	var telegraph: TelegraphType = _obtain()
+		lock_fraction: float = 0.0,
+		token_cost: int = 1) -> TelegraphType:
+	var telegraph: TelegraphType = _obtain(token_cost)
 	if telegraph == null:
 		return null
 	if not telegraph.configure_line(origin, direction, length, half_width,
@@ -104,8 +112,9 @@ func spawn_line(origin: Vector2, direction: Vector2, length: float,
 func spawn_ring(origin: Vector2, inner_radius: float, outer_radius: float,
 		windup: float = TelegraphType.WINDUP_STANDARD, source: Node = null,
 		damage: float = 0.0, tag: StringName = &"",
-		lock_fraction: float = 0.0) -> TelegraphType:
-	var telegraph: TelegraphType = _obtain()
+		lock_fraction: float = 0.0,
+		token_cost: int = 1) -> TelegraphType:
+	var telegraph: TelegraphType = _obtain(token_cost)
 	if telegraph == null:
 		return null
 	if not telegraph.configure_ring(origin, inner_radius, outer_radius,
@@ -114,14 +123,18 @@ func spawn_ring(origin: Vector2, inner_radius: float, outer_radius: float,
 	return _activate(telegraph)
 
 
-func _obtain() -> TelegraphType:
-	if not telegraph_slot_available():
+func _obtain(token_cost: int = 1) -> TelegraphType:
+	if token_cost < 1 or token_cost > MAX_SIMULTANEOUS_TELEGRAPHS:
+		spawn_refused.emit(&"invalid_cost")
+		return null
+	if not telegraph_slot_available(token_cost):
 		spawn_refused.emit(&"cap")
 		return null
 	var telegraph: TelegraphType = _pool.pop_back() if not _pool.is_empty() \
 			else _make_telegraph()
 	# Counted against the cap before configure() emits `started`, so a
 	# started-handler spawning recursively cannot breach the cap.
+	telegraph.token_cost = token_cost
 	_active.append(telegraph)
 	return telegraph
 
@@ -131,6 +144,7 @@ func _activate(telegraph: TelegraphType) -> TelegraphType:
 
 
 func _refuse(telegraph: TelegraphType, reason: StringName) -> TelegraphType:
+	telegraph.token_cost = 1
 	_active.erase(telegraph)
 	_pool.append(telegraph)
 	spawn_refused.emit(reason)
@@ -152,26 +166,50 @@ func _make_telegraph() -> TelegraphType:
 
 # --- Cap / queries ----------------------------------------------------------
 
-## Spawned telegraphs + legacy token holders share the cap of 3.
+## Spawned telegraphs + legacy token holders share the 3-token cap.
 func active_telegraph_count() -> int:
-	_prune_token_holders()
-	# A telegraph freed externally must not hold a cap slot forever.
-	_active = _active.filter(
-			func(t: TelegraphType) -> bool: return is_instance_valid(t))
+	_prune_active()
 	return _active.size() + _token_holders.size()
 
 
-func telegraph_slot_available() -> bool:
-	return active_telegraph_count() < MAX_SIMULTANEOUS_TELEGRAPHS
+## Tokens spent: spawned shapes at their token_cost (major=2) plus
+## legacy holders at theirs. This is the number main's budget checks.
+func telegraph_tokens_used() -> int:
+	_prune_active()
+	var total := 0
+	for telegraph: TelegraphType in _active:
+		total += clampi(telegraph.token_cost, 1,
+				MAX_SIMULTANEOUS_TELEGRAPHS)
+	for holder: Node in _token_holders:
+		total += int(_token_costs.get(holder.get_instance_id(), 1))
+	return total
+
+
+func telegraph_slot_available(token_cost: int = 1) -> bool:
+	return token_cost >= 1 \
+			and telegraph_tokens_used() + token_cost \
+			<= MAX_SIMULTANEOUS_TELEGRAPHS
 
 
 func active_telegraphs() -> Array[TelegraphType]:
+	_prune_active()
 	return _active.duplicate()
+
+
+func _prune_active() -> void:
+	_prune_token_holders()
+	# A telegraph freed externally must not hold a cap slot forever.
+	var kept_active: Array[TelegraphType] = []
+	for t: Variant in _active:
+		if is_instance_valid(t):
+			kept_active.append(t)
+	_active = kept_active
 
 
 ## Every active telegraph whose drawn (= strike) shape contains the point.
 func telegraphs_containing(world_point: Vector2) -> Array[TelegraphType]:
 	var hits: Array[TelegraphType] = []
+	_prune_active()
 	for telegraph: TelegraphType in _active:
 		if telegraph.contains_world_point(world_point):
 			hits.append(telegraph)
@@ -186,6 +224,7 @@ func cancel_all_for_source(source: Node, immediate: bool = false) -> int:
 	if source == null:
 		return 0 ## Null is not an owner; never cancel ownerless shapes.
 	var count: int = 0
+	_prune_active()
 	for telegraph: TelegraphType in _active.duplicate():
 		if telegraph.source == source and telegraph.cancel(immediate):
 			count += 1
@@ -194,6 +233,7 @@ func cancel_all_for_source(source: Node, immediate: bool = false) -> int:
 
 func cancel_all(immediate: bool = false) -> int:
 	var count: int = 0
+	_prune_active()
 	for telegraph: TelegraphType in _active.duplicate():
 		if telegraph.cancel(immediate):
 			count += 1
@@ -220,26 +260,51 @@ static func windup_for_boss_phase(phase: int) -> float:
 
 # --- Legacy token pool (Main-compatible coordinator interface) ---------------
 
-func try_acquire_telegraph(requester: Node) -> bool:
+func try_acquire_telegraph(requester: Node,
+		token_cost: int = 1) -> bool:
 	_prune_token_holders()
-	if requester == null:
+	if requester == null or token_cost < 1 \
+			or token_cost > MAX_SIMULTANEOUS_TELEGRAPHS:
 		return false
 	if requester in _token_holders:
+		# Idempotent at same/lower cost; minor->major upgrade must
+		# re-check the shared budget (main parity), never overshoot.
+		var held := int(_token_costs.get(
+				requester.get_instance_id(), 1))
+		if token_cost <= held:
+			return true
+		if telegraph_tokens_used() - held + token_cost \
+				> MAX_SIMULTANEOUS_TELEGRAPHS:
+			spawn_refused.emit(&"cap")
+			return false
+		_token_costs[requester.get_instance_id()] = token_cost
 		return true
-	if not telegraph_slot_available():
+	if not telegraph_slot_available(token_cost):
 		spawn_refused.emit(&"cap")
 		return false
 	_token_holders.append(requester)
+	_token_costs[requester.get_instance_id()] = token_cost
 	return true
 
 
 func release_telegraph(requester: Node) -> void:
+	if requester == null:
+		return
 	_token_holders.erase(requester)
+	_token_costs.erase(requester.get_instance_id())
 
 
 func _prune_token_holders() -> void:
-	_token_holders = _token_holders.filter(
-			func(holder: Node) -> bool: return is_instance_valid(holder))
+	var kept_holders: Array[Node] = []
+	for holder: Variant in _token_holders:
+		if is_instance_valid(holder):
+			kept_holders.append(holder)
+	_token_holders = kept_holders
+	var live: Dictionary = {}
+	for holder: Node in _token_holders:
+		var id := holder.get_instance_id()
+		live[id] = int(_token_costs.get(id, 1))
+	_token_costs = live
 
 
 # --- Live-enemy cap (<= 6 normal enemies) ------------------------------------
@@ -247,13 +312,23 @@ func _prune_token_holders() -> void:
 # death/despawn (tree exit also auto-unregisters). Boss + adds are the
 # encounter's own budget (<= 1 boss + <= 4 adds) and are not registered.
 
+# Variant param: a freed enemy cannot convert to Node at all.
+static func _enemy_alive(enemy: Variant) -> bool:
+	if enemy == null or not is_instance_valid(enemy):
+		return false
+	var hp_value: Variant = (enemy as Node).get("hp")
+	# No hp property = plain registrant; NaN hp is not alive.
+	return hp_value == null or (is_finite(float(hp_value))
+			and float(hp_value) > 0.0)
+
+
 func register_enemy(enemy: Node) -> bool:
 	_prune_enemies()
-	if enemy == null:
-		return false
+	if not _enemy_alive(enemy):
+		return false ## Dead enemies never register (cap is live-only).
 	if enemy in _enemies:
 		return true
-	if _enemies.size() >= MAX_LIVE_ENEMIES:
+	if live_enemy_count() >= MAX_LIVE_ENEMIES:
 		return false
 	_enemies.append(enemy)
 	var on_exit: Callable = _on_enemy_tree_exiting.bind(enemy)
@@ -268,7 +343,11 @@ func unregister_enemy(enemy: Node) -> void:
 
 func live_enemy_count() -> int:
 	_prune_enemies()
-	return _enemies.size()
+	var count := 0
+	for enemy: Node in _enemies:
+		if _enemy_alive(enemy):
+			count += 1
+	return count
 
 
 func can_register_enemy() -> bool:
@@ -280,8 +359,11 @@ func _on_enemy_tree_exiting(enemy: Node) -> void:
 
 
 func _prune_enemies() -> void:
-	_enemies = _enemies.filter(
-			func(enemy: Node) -> bool: return is_instance_valid(enemy))
+	var kept_enemies: Array[Node] = []
+	for enemy: Variant in _enemies:
+		if is_instance_valid(enemy):
+			kept_enemies.append(enemy)
+	_enemies = kept_enemies
 
 
 # --- Signal forwarding / pool return -----------------------------------------

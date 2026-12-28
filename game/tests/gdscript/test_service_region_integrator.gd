@@ -156,6 +156,8 @@ func test_main_service_and_region_wiring() -> void:
 	assert_not_null(main._dummy)
 	# Market interact opens the vendor screen through the registry.
 	main.front_end.emit_signal("new_game_requested", 0)
+	# Wake is a first viewing (skip guard): finish, then skip closes.
+	main.dialogue.emit_signal("dialogue_finished", "ch1_wake", false)
 	main.dialogue.call("skip")
 	main.player.global_position = Vector3(3.4, 0.1, -1.6)
 	main._tick_world(0.3)

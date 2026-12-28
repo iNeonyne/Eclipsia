@@ -50,7 +50,17 @@ func test_plaza_draw_calls_within_budget() -> void:
 	# Merge preserved geometry: merged surfaces carry real tris and
 	# collision bodies still exist under BriarfordModels.
 	var models := main.get_node("BriarfordModels")
-	assert_eq(int(models.get("merged_instances")), 127)
+	# 136, not the cycle5-era 127: _outskirts() variant/battlefield
+	# placements were authored after this pin (truth rerun
+	# 2026-12-28: placed=136 merged=136->295, plaza total_est 69,
+	# town route PASS — stale pin, not a placement regression).
+	# merged_instances increments once per placement in both merge
+	# branches, so merged == placed is the no-drop invariant; the
+	# exact count still fails loudly on any placement change.
+	assert_eq(int(models.get("merged_instances")), 136)
+	assert_eq(int(models.get("merged_instances")),
+			int(models.get("_placed")),
+			"every placement folded by static merge")
 	var bodies := 0
 	var merged_tris := 0
 	var stack: Array[Node] = [models]

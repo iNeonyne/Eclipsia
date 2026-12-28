@@ -209,6 +209,12 @@ var last_service_result: Dictionary = {}
 var last_zone_result: Dictionary = {}
 var last_authored_result: Dictionary = {}
 var last_swap_errors: Array = []
+## Settings consumers (PauseSettingsPanel via MobileHud): live
+## values, applied at boot and on setting_changed. Defaults match
+## PauseSettingsPanel.DEFAULTS until the panel exists.
+var marker_mode := "Full" ## Full | Direction | Off (screen data)
+var haptics_enabled := true
+var text_speed := 1.0 ## dialogue reveal multiplier (see apply)
 
 var _alba_door := ALBA_DOOR_FALLBACK
 var _dummy: Combat3DRemnantDummy = null
@@ -221,8 +227,14 @@ var _step_accum := 0.0
 var _telegraph_left := 0.0
 var _telegraph_marker: Node = null
 var _enemy_cooldown := 0.0
+var _telegraph_grant_left := 0.0 ## spacing between windup grants
 var _last_death_cause := "corrupted_remnant"
 var _last_form := -1 ## transform VFX only on a real form change
+## Alba talk session routing: reoffer/abandon line shows on the
+## first talk in offered/abandoned, the offer/reaccept beat on the
+## next, so both authored lines and the accept path stay reachable.
+var _alba_reoffer_shown := false
+var _alba_abandon_shown := false
 
 var elyra_hd2d: Node3D = null ## ElyraHd2dController, guarded.
 var _npc_sprites: NpcSpriteLayer = null ## detailed NPC sprites, guarded.
@@ -566,6 +578,12 @@ func _wire_systems() -> void:
 
 	dialogue = _instantiate_script(DIALOGUE_PATH, "DialogueBox")
 	if dialogue != null:
+		# Trigger-contract skip policy is allowed_after_first_
+		# viewing: enable the guard and feed the save's seen list
+		# so a first viewing can never be skipped (meal retry in
+		# SecondBowlQuest stays the second line of defence).
+		dialogue.set("first_viewing_skip_guard", true)
+		_sync_dialogue_seen()
 		# The owed wiring (dialogue.gd / quest_second_bowl.gd headers).
 		if dialogue.has_signal("dialogue_finished"):
 			dialogue.connect("dialogue_finished", _on_dialogue_finished)
@@ -589,6 +607,8 @@ func _wire_systems() -> void:
 		mobile_hud.connect("fast_travel_requested", _on_fast_travel)
 		mobile_hud.connect("objective_track_requested",
 				_on_objective_track)
+		mobile_hud.connect("setting_changed", _on_setting_changed)
+		_apply_initial_settings()
 		# screens/choice_polish exist only after MobileHud._ready
 		# (in-tree); off-tree tests wire signals only.
 		if mobile_hud.get("screens") != null:
@@ -955,7 +975,13 @@ func _apply_loaded_state(place_player: bool) -> void:
 	player.hp = clampf(float(state.get("hp", player.hp)), 1.0,
 			Combat3DPlayerProto.MAX_HP)
 	var form_index := FORM_IDS.find(String(state.get("form", "dual_blades")))
-	player.set_form(form_index if form_index >= 0 else 0)
+	# Story unlocks govern restore too: a save naming Sword in
+	# Ch.1 (or Scythe before Ch.4) wakes as Dual, and the state
+	# is corrected so the next persist cannot resurrect it.
+	if form_index < 0 or not _can_use_form_id(FORM_IDS[form_index]):
+		form_index = 0
+		state["form"] = FORM_IDS[0]
+	player.set_form(form_index)
 	var deltas: Dictionary = state.get("world_deltas", {})
 	var sys: Dictionary = deltas.get("systems", {})
 	for key: String in ["progression", "inventory", "cooking", "crafting"]:
@@ -985,7 +1011,106 @@ func _apply_loaded_state(place_player: bool) -> void:
 			player.global_position = SANCTUARY_POS[sid] + Vector3.UP
 			_rig.global_position = player.global_position
 	_apply_state_swaps()
+	_sync_dialogue_seen()
+	_alba_reoffer_shown = false
+	_alba_abandon_shown = false
 	_sync_hud_combat()
+
+
+## Feed DialogueBox the save's seen_dialogue (authoritative for
+## the first-viewing skip guard). Called on wire, on load/new
+## game (via _apply_loaded_state) and after every dialogue finish.
+func _sync_dialogue_seen() -> void:
+	if dialogue == null or save == null \
+			or not dialogue.has_method("set_seen_sequences"):
+		return
+	var seen: Variant = (save.get("state") as Dictionary).get(
+			"seen_dialogue", [])
+	dialogue.call("set_seen_sequences",
+			(seen as Array).duplicate() if typeof(seen) == TYPE_ARRAY
+			else [])
+
+
+# ------------------------------------------------- story unlock gates
+## SecondBowlQuest.can_use_* is the single unlock truth (Dual at
+## spawn, Dawnbrand Arc at resonance, Sword Ch.2, Scythe Ch.4,
+## ultimate Ch.8). Missing quest/save fails closed except Dual,
+## the spawn form, so a wiring gap can never grant late forms.
+func _can_use_form_id(form_id: String) -> bool:
+	if quest == null or save == null \
+			or not quest.has_method("can_use_form"):
+		return form_id == "dual_blades"
+	return bool(quest.call("can_use_form", save.get("state"), form_id))
+
+
+func _can_use_skill_slot(slot: int) -> bool:
+	if quest == null or save == null or player == null \
+			or not quest.has_method("can_use_skill"):
+		return false
+	return bool(quest.call("can_use_skill", save.get("state"),
+			FORM_IDS[clampi(player.form, 0, 2)], slot))
+
+
+func _can_use_ultimate() -> bool:
+	if quest == null or save == null \
+			or not quest.has_method("can_use_ultimate"):
+		return false
+	return bool(quest.call("can_use_ultimate", save.get("state")))
+
+
+## Next form a swap would actually reach ("" when only the
+## current form is unlocked, so the HUD shows no swap arrow).
+func _next_unlocked_form_id() -> String:
+	for step in range(1, 4):
+		var candidate := FORM_IDS[(player.form + step) % 3]
+		if _can_use_form_id(candidate):
+			return candidate if candidate != FORM_IDS[player.form] \
+					else ""
+	return ""
+
+
+# ---------------------------------------------------- settings wiring
+func _apply_initial_settings() -> void:
+	if mobile_hud == null or not mobile_hud.has_method("get_setting"):
+		return
+	for key: StringName in [&"marker_mode", &"haptics", &"text_speed"]:
+		var value: Variant = mobile_hud.call("get_setting", key)
+		if value != null:
+			_on_setting_changed(key, value)
+
+
+func _on_setting_changed(key: StringName, value: Variant) -> void:
+	match key:
+		&"marker_mode":
+			marker_mode = String(value) if String(value) in \
+					["Full", "Direction", "Off"] else "Full"
+		&"haptics":
+			haptics_enabled = bool(value)
+		&"text_speed":
+			text_speed = clampf(float(value), 0.5, 2.0)
+			_apply_text_speed()
+
+
+## DialogueBox currently reveals at a const CHARS_PER_SECOND and
+## exposes no text_speed property/setter (dialogue.gd is outside
+## this lane), so this applies the moment that interface lands
+## and stores the value meanwhile; reveal speed is unchanged
+## until then (reported, not faked).
+func _apply_text_speed() -> void:
+	if dialogue == null:
+		return
+	if dialogue.has_method("set_text_speed"):
+		dialogue.call("set_text_speed", text_speed)
+		return
+	for prop: Dictionary in dialogue.get_property_list():
+		if String(prop.get("name", "")) == "text_speed":
+			dialogue.set("text_speed", text_speed)
+			return
+
+
+func _vibrate(duration_ms: int) -> void:
+	if haptics_enabled:
+		Input.vibrate_handheld(duration_ms)
 
 
 func _sync_hud_combat() -> void:
@@ -993,8 +1118,8 @@ func _sync_hud_combat() -> void:
 		return
 	_bind_hud()
 	if mobile_hud.has_method("set_form_state"):
-		var next := FORM_IDS[(player.form + 1) % 3]
-		mobile_hud.call("set_form_state", FORM_IDS[player.form], next)
+		mobile_hud.call("set_form_state", FORM_IDS[player.form],
+				_next_unlocked_form_id())
 	if mobile_hud.has_method("set_shards"):
 		mobile_hud.call("set_shards", 12, 12)
 	_refresh_cooldown_hud()
@@ -1009,10 +1134,15 @@ func _refresh_cooldown_hud() -> void:
 		var total := float(Combat3DFormKit.skill(player.form, slot) \
 				.get("cooldown", 1.0))
 		var left := player.skill_cooldown_left(slot)
-		mobile_hud.call("set_action_state", actions[slot], left > 0.0,
+		# Story-locked skills read locked (denied cue on press),
+		# not merely on cooldown: Dawnbrand before resonance,
+		# S2/S3 until their crystal milestones exist in save.
+		mobile_hud.call("set_action_state", actions[slot],
+				left > 0.0 or not _can_use_skill_slot(slot),
 				1.0 - clampf(left / maxf(total, 0.01), 0.0, 1.0))
 	mobile_hud.call("set_action_state", &"ultimate",
-			player.ult_cooldown_left > 0.0 or player.hp <= 1.0,
+			player.ult_cooldown_left > 0.0 or player.hp <= 1.0
+					or not _can_use_ultimate(),
 			1.0 if player.ult_cooldown_left <= 0.0 else 0.0)
 
 
@@ -1177,6 +1307,7 @@ func _on_player_form_changed(form: int) -> void:
 
 
 func _on_player_ultimate(cost_paid: float, _mult: float) -> void:
+	_vibrate(60)
 	_pulse_hd2d_crystals(1.5)
 	var recovery: RefCounted = systems.get("recovery")
 	if recovery != null:
@@ -1257,7 +1388,8 @@ func _on_player_died() -> void:
 		player.velocity = Vector3.ZERO
 		return
 	last_respawn = SaveGame.respawn_at_sanctuary(
-			save.get("state"), _last_death_cause)
+			save.get("state"), _last_death_cause,
+			SANCTUARY_POS.keys())
 	player.hp = float(last_respawn.get("hp", Combat3DPlayerProto.MAX_HP))
 	player.velocity = Vector3.ZERO
 	_cancel_telegraph()
@@ -1721,7 +1853,7 @@ func _screen_data() -> Dictionary:
 			"player_pos": Vector2(
 				clampf((player.global_position.x + 30.0) / 70.0, 0.0, 1.0),
 				clampf((player.global_position.z + 25.0) / 55.0, 0.0, 1.0)),
-			"marker_mode": "Full"}
+			"marker_mode": marker_mode}
 
 
 # ---------------------------------------------------- dialogue / quest
@@ -1762,6 +1894,11 @@ func _on_dialogue_finished(sequence_id: String, skipped: bool) -> void:
 		# seen; the Alba interact re-offers the meal.
 		if bool(last_dialogue_result.get("ok", false)):
 			_persist()
+	# Seen list may have grown (or not, on meal retry): re-feed
+	# the skip guard from the authoritative save either way.
+	_sync_dialogue_seen()
+	if sequence_id == "sq_second_bowl_offer" and skipped:
+		_alba_reoffer_shown = false # skip-as-defer re-offers afresh
 	_set_hud_context(&"town")
 	_refresh_objective()
 	# Staging chain (cast/world lane places the bodies): found follows
@@ -1787,6 +1924,7 @@ func _on_choice_made(_choice_id: String, _option_id: String,
 				save.get("state"), sets)
 		if bool(last_choice_result.get("ok", false)):
 			_persist()
+			_alba_reoffer_shown = false # accept/defer restarts talk
 	_refresh_objective()
 
 
@@ -1834,44 +1972,75 @@ func try_alba_interact() -> String:
 	if _registry_gate_open("ch1_briarford"):
 		return "ch1_briarford" if _start_sequence("ch1_briarford") \
 				else "start_failed"
-	# 2. Second Bowl offer, gated by can_start_sequence.
+	var quest_state: Dictionary = quest.call("quest", state)
+	var qstate := String(quest_state.get("state", ""))
+	# 2. Deferred offer: the authored reoffer line plays on the
+	# first talk back ("offered, talk again"); the next talk
+	# re-runs the full offer so accept/defer stays reachable.
+	# (can_offer is also true while offered, so this must precede
+	# the offer gate or the reoffer line is unreachable.)
+	if qstate == "offered" and not _alba_reoffer_shown:
+		var reoffer := String(quest.call("select_progress_line", state))
+		if reoffer != "" and dialogue.has_method("start_line") \
+				and bool(dialogue.call("start_line", reoffer)):
+			_alba_reoffer_shown = true
+			return "reoffer_line"
+	# 3. Second Bowl offer, gated by can_start_sequence.
 	var offer_gate: Dictionary = quest.call(
 			"can_start_sequence", state, "sq_second_bowl_offer")
 	if bool(offer_gate.get("ok", false)):
 		return "sq_second_bowl_offer" \
 				if _start_sequence("sq_second_bowl_offer") \
 				else "start_failed"
-	var quest_state: Dictionary = quest.call("quest", state)
-	if String(quest_state.get("state", "")) == "active":
-		# 3. Complete scene once the cart is home.
+	if qstate == "active":
+		# 4. Complete scene once the cart is home.
 		var complete_gate: Dictionary = quest.call(
 				"can_start_sequence", state, "sq_second_bowl_complete")
 		if bool(complete_gate.get("ok", false)):
 			return "sq_second_bowl_complete" \
 					if _start_sequence("sq_second_bowl_complete") \
 					else "start_failed"
-		# 4. Take the pot from Alba's kitchen.
+		# 5. Take the pot from Alba's kitchen.
 		if String(quest_state.get("pot", "")) == "kitchen":
 			var took: Dictionary = quest.call("take_pot", state)
 			if bool(took.get("ok", false)):
 				_persist()
 				_refresh_objective()
 				return "take_pot"
-		# 5. Otherwise Alba's progress line for the current beat.
+		# 6. Otherwise Alba's progress line for the current beat.
 		var line_id := String(quest.call("select_progress_line", state))
 		if line_id != "" and dialogue.has_method("start_line") \
 				and bool(dialogue.call("start_line", line_id)):
 			return "progress_line"
 		return "no_progress_line"
-	if String(quest_state.get("state", "")) == "complete":
+	if qstate == "complete":
 		# Close only once Second Bowl is done, so Alba talk can never
 		# retire it early (canon s31.3); advances chapter to 2.
 		return try_story_trigger("ch1_close")
-	if String(quest_state.get("state", "")) == "abandoned":
-		var reoffer := String(quest.call("select_progress_line", state))
-		if reoffer != "" and dialogue.has_method("start_line") \
-				and bool(dialogue.call("start_line", reoffer)):
-			return "reoffer_line"
+	if qstate == "abandoned":
+		# 7. Abandoned: first talk plays the authored abandon
+		# line for the delivery count; the next talk reaccepts
+		# (quest gate re-checked inside reaccept) and plays the
+		# matching reaccept line. Deliveries/cart persist.
+		if not _alba_abandon_shown:
+			var abandon_line := String(quest.call(
+					"select_abandon_line", state))
+			if abandon_line != "" and dialogue.has_method("start_line") \
+					and bool(dialogue.call("start_line", abandon_line)):
+				_alba_abandon_shown = true
+				return "abandon_line"
+			return "gate_closed"
+		var reaccepted: Dictionary = quest.call("reaccept", state)
+		if not bool(reaccepted.get("ok", false)):
+			return "blocked:" + String(reaccepted.get("reason", "refused"))
+		_alba_abandon_shown = false
+		_persist()
+		_refresh_objective()
+		var reaccept_line := String(reaccepted.get("line_id", ""))
+		if reaccept_line != "" and dialogue.has_method("start_line") \
+				and bool(dialogue.call("start_line", reaccept_line)):
+			return "reaccept_line"
+		return "reaccepted"
 	return "gate_closed"
 
 
@@ -1940,15 +2109,31 @@ func _on_interact_requested() -> void:
 # ------------------------------------------------------------ combat
 func _on_touch_action(action: StringName) -> void:
 	# Touch buttons feed the same 200 ms buffer as keyboard input.
+	# Story-locked skill/ultimate presses never enter the buffer
+	# (the cluster also shows them locked and denies with a cue);
+	# the consume site in _physics_process re-checks for keyboard.
+	var skill_actions: Array[StringName] = [&"skill_dawnbrand",
+			&"skill_2", &"skill_3"]
+	if action in skill_actions \
+			and not _can_use_skill_slot(skill_actions.find(action)):
+		return
+	if action == &"ultimate" and not _can_use_ultimate():
+		return
 	if action in [&"attack", &"dash", &"skill_dawnbrand", &"skill_2",
 			&"skill_3", &"ultimate"]:
 		player.buffer.push(action, Time.get_ticks_msec())
 
 
-func _on_form_swap() -> void:
-	# Three shard forms (Dual/Sword/Scythe); form_changed dispatch
+func _on_form_swap() -> bool:
+	# Story-gated cycle: swap only to the next UNLOCKED form
+	# (Ch.1 Dual-only = no-op, Ch.2 Dual<->Sword skipping the
+	# locked Scythe, Ch.4+ full cycle). form_changed dispatch
 	# plays transform VFX/audio and rebinds the HUD form row.
-	player.cycle_form()
+	var next := _next_unlocked_form_id()
+	if next == "":
+		_sync_hud_combat() # HUD next-form stays truthful (none)
+		return false
+	return player.set_form(FORM_IDS.find(next))
 
 
 func _cancel_telegraph(entry: Dictionary = {}) -> void:
@@ -1966,21 +2151,35 @@ func _cancel_telegraph(entry: Dictionary = {}) -> void:
 	_telegraph_marker = null
 
 
+## Telegraph tokens in use (bruiser/boss major = 2, others = 1;
+## arena parity). Recomputed, never cached across a tick: a strike
+## resolving or a windup starting mid-loop changes the budget the
+## next enemy sees, so same-tick starts cannot overshoot the cap.
+func _telegraph_tokens_used() -> int:
+	var tokens := 0
+	for entry: Dictionary in region_enemies:
+		if float(entry.get("telegraph_left", 0.0)) > 0.0:
+			var enemy: Combat3DRemnantDummy = entry.get("node")
+			tokens += int(enemy.attack_params()["token_cost"]) \
+					if enemy != null else 1
+	return tokens
+
+
 ## Authored-enemy telegraph cycle in main (arena owns its own multi
-## budget; canon: <=6 aggro, <=3 telegraphs, floor 0.45 s in data,
+## budget; canon: <=6 aggro, <=3 telegraph tokens, floor 0.45 s,
 ## marker = exact damage area). Dummy tick runs without a target:
 ## its chase clamps to the arena +/-11 m box, which would teleport
 ## region enemies; main moves them toward the player instead.
 func _tick_enemy(delta: float) -> void:
 	_update_aggro_leash(delta)
-	var windups := 0
+	_telegraph_grant_left = maxf(_telegraph_grant_left - delta, 0.0)
 	for entry: Dictionary in region_enemies:
-		if float(entry["telegraph_left"]) > 0.0:
-			windups += 1
-	for entry: Dictionary in region_enemies:
-		_tick_one_enemy(entry, delta, windups)
-		if float(entry["telegraph_left"]) > 0.0:
-			windups = maxi(windups, 1)
+		var was_winding := float(entry["telegraph_left"]) > 0.0
+		_tick_one_enemy(entry, delta, _telegraph_tokens_used())
+		if float(entry["telegraph_left"]) > 0.0 and not was_winding:
+			# Grants answer sequentially (17 §8.1, arena parity):
+			# next windup waits GRANT_SPACING, impacts never stack.
+			_telegraph_grant_left = Combat3DArena.GRANT_SPACING
 	# Mirror primary state for legacy readers/tests.
 	for entry: Dictionary in region_enemies:
 		if entry["node"] == _dummy:
@@ -2073,7 +2272,7 @@ static func _strike_contains(strike: Dictionary,
 
 
 func _tick_one_enemy(entry: Dictionary, delta: float,
-		active_windups: int) -> void:
+		active_tokens: int) -> void:
 	var enemy: Combat3DRemnantDummy = entry["node"]
 	if enemy == null or not enemy.alive:
 		return
@@ -2112,6 +2311,7 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 				_last_death_cause = "corrupted_remnant"
 				var damage := float(params["damage"])
 				if player.take_damage(damage):
+					_vibrate(80 if damage >= HEAVY_HURT_DAMAGE else 40)
 					_dispatch_audio(&"elyra_heavy_hurt"
 						if damage >= HEAVY_HURT_DAMAGE
 						else &"elyra_hurt")
@@ -2133,9 +2333,13 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 		enemy.rotation.y = atan2(-to_player.x, -to_player.z)
 	elif float(entry["cooldown"]) <= 0.0 and enemy.can_windup() \
 			and dist <= float(params2["range"]) \
-			and active_windups < RegionAuthoring.MAX_TELEGRAPHS:
+			and _telegraph_grant_left <= 0.0 \
+			and active_tokens + int(params2["token_cost"]) \
+				<= RegionAuthoring.MAX_TELEGRAPHS:
 		enemy.begin_windup()
-		entry["telegraph_left"] = float(params2["telegraph"])
+		# Floor is law at the grant site too, not only in archetype
+		# data: no future data edit can shorten a windup under 0.45 s.
+		entry["telegraph_left"] = maxf(0.45, float(params2["telegraph"]))
 		_dispatch_audio(&"telegraph_boss" if enemy.is_boss
 				else &"telegraph_enemy")
 		# Lane shape on the main path (rusher, boss P2): arena lane
@@ -2151,7 +2355,7 @@ func _tick_one_enemy(entry: Dictionary, delta: float,
 		entry["strike"] = {"shape": String(params2["shape"]),
 				"radius": radius2, "damage": float(params2["damage"]),
 				"cooldown": float(params2["cooldown"]),
-				"telegraph": float(params2["telegraph"]),
+				"telegraph": maxf(0.45, float(params2["telegraph"])),
 				"origin": enemy.global_position, "dir": dir}
 		if vfx != null:
 			if is_lane:
@@ -2238,13 +2442,18 @@ func _physics_process(delta: float) -> void:
 		if talking:
 			player.buffer.clear() # no combat input through dialogue
 		if player.buffer.consume(&"form_switch", now):
-			_on_form_swap()
-		if player.buffer.consume(&"ultimate", now):
+			_on_form_swap() # story-gated inside
+		if player.buffer.consume(&"ultimate", now) \
+				and _can_use_ultimate():
 			player.try_ultimate()
 		var skill_actions: Array[StringName] = [&"skill_dawnbrand",
 				&"skill_2", &"skill_3"]
 		for slot in 3:
-			if player.skill_cooldown_left(slot) <= 0.0 \
+			if not _can_use_skill_slot(slot):
+				# Drain a locked press so it cannot fire late
+				# if an unlock lands inside the buffer window.
+				player.buffer.consume(skill_actions[slot], now)
+			elif player.skill_cooldown_left(slot) <= 0.0 \
 					and player.buffer.consume(skill_actions[slot], now):
 				player.try_skill(slot, _attack_candidates())
 		# Buffered dash: carrying Alba's pot disables dash (quest data).

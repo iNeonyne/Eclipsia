@@ -6,20 +6,21 @@ extends CanvasLayer
 ## dialogue_finished(...) (DialogueBox today) WITHOUT editing
 ## dialogue.gd. When a choice line shows, the existing choice
 ## buttons are polished in place:
-##   numbered labels ("1. …") + keys 1-9 pick directly (desktop
-##   parity, PB16 §5.4), focus neighbours up/down wired, minimum
-##   64-unit target height enforced, focused option gets a "▸"
+##   numbered labels ("1. …"), focus neighbours up/down wired,
+##   minimum 56dp target height enforced (PB29), focused option
+##   gets a "▸"
 ##   prefix + gold tint (never colour alone, PB51), and the first
 ##   press disables every option so a double-tap cannot double-fire
-##   choice_made. A hint line ("Tap an answer · keys 1–4") shows
-##   only while choices are up.
+##   choice_made. A hint line ("Tap an answer", see HINT) shows
+##   only while choices are up; keys 1-9 also pick (key_index).
 ## Signals: choice_highlighted(index), choice_confirmed(index).
 
 signal choice_highlighted(index: int)
 signal choice_confirmed(index: int)
 
-const MIN_CHOICE_H := 64.0
-const HINT := "Tap an answer  ·  keys 1–9  ·  ↑↓ + Enter"
+const MIN_CHOICE_H := 64.0 ## design units; see MIN_CHOICE_DP
+const MIN_CHOICE_DP := 56.0 ## PB29 dialogue choice rows >=56dp
+const HINT := "Tap an answer"
 
 var _dialogue: Node = null
 var _buttons: Array[Button] = []
@@ -46,13 +47,29 @@ func _ready() -> void:
 	_layout_hint()
 
 
+func _per_dp() -> float:
+	return SafeAreaLayout.current_per_dp(self)
+
+
+## Choice-row height floor in units: 64 design units is only
+## ~39dp on a POCO-class screen, under the 56dp PB29 floor.
+func min_choice_height() -> float:
+	return SafeAreaLayout.target_units(MIN_CHOICE_H, _per_dp(),
+		MIN_CHOICE_DP)
+
+
 func _layout_hint() -> void:
 	if _hint == null:
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
+	var per_dp := _per_dp()
+	var hint_h := SafeAreaLayout.target_units(32.0, per_dp, 24.0)
+	_hint.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(16, 1.0, per_dp))
 	_hint.position = Vector2(safe.position.x,
-		safe.end.y - 40.0)
-	_hint.size = Vector2(safe.size.x, 32.0)
+		safe.end.y - hint_h
+			- SafeAreaLayout.target_units(8.0, per_dp, 8.0))
+	_hint.size = Vector2(safe.size.x, hint_h)
 
 
 ## Duck-typed bind; safe to rebind or pass null.
@@ -124,7 +141,7 @@ func _polish() -> void:
 		_labels.append(button.text)
 		button.text = numbered_label(index, button.text)
 		button.custom_minimum_size.y = maxf(
-			button.custom_minimum_size.y, MIN_CHOICE_H)
+			button.custom_minimum_size.y, min_choice_height())
 		button.focus_mode = Control.FOCUS_ALL
 		var prev := _buttons[(index - 1 + _buttons.size())
 			% _buttons.size()]
@@ -212,9 +229,13 @@ static func key_index(keycode: int) -> int:
 	return -1
 
 
-## True when every choice target meets the height floor.
-static func targets_ok(heights: Array) -> bool:
+## True when every choice target meets the height floor. With
+## per_dp > 0 the floor is 56dp on the real screen; without it,
+## design units only (not a phone pass).
+static func targets_ok(heights: Array, per_dp: float = 0.0) -> bool:
+	var floor_h := SafeAreaLayout.target_units(MIN_CHOICE_H, per_dp,
+		MIN_CHOICE_DP)
 	for height_v: Variant in heights:
-		if float(height_v) < MIN_CHOICE_H - 0.5:
+		if float(height_v) < floor_h - 0.5:
 			return false
 	return true

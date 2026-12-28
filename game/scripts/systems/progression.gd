@@ -18,6 +18,8 @@ static func xp_to_next(level: int) -> float:
 
 static func level_for_xp(total_xp: float) -> int:
 	var level := 1
+	if not is_finite(total_xp):
+		return level
 	var remaining := maxf(total_xp, 0.0)
 	while remaining >= xp_to_next(level):
 		remaining -= xp_to_next(level)
@@ -32,6 +34,8 @@ func level() -> int:
 ## Returns levels gained (0+). XP never negative, cap is hard.
 func gain_xp(amount: float) -> int:
 	var before := level()
+	if not is_finite(amount):
+		return 0 ## NaN/INF XP must not poison the save value.
 	xp = maxf(xp + amount, 0.0)
 	return level() - before
 
@@ -80,8 +84,10 @@ func gain_resonance(amount: int) -> Array[String]:
 ## scales toward player level inside the band, clamps outside it.
 static func band_scale(player_level: int, band_min: int, band_max: int) -> float:
 	var p: Dictionary = SysBalance.PROGRESSION
-	var effective := clampi(player_level, band_min, band_max)
-	var delta := effective - band_min
+	var lo := mini(band_min, band_max)
+	var hi := maxi(band_min, band_max)
+	var effective := clampi(player_level, lo, hi)
+	var delta := effective - lo
 	return clampf(1.0 + float(p["band_scale_per_level"]) * delta,
 		float(p["band_scale_min"]), float(p["band_scale_max"]))
 
@@ -91,5 +97,6 @@ func to_dict() -> Dictionary:
 
 
 func from_dict(d: Dictionary) -> void:
-	xp = maxf(float(d.get("xp", 0.0)), 0.0)
+	var raw_xp := float(d.get("xp", 0.0))
+	xp = maxf(raw_xp, 0.0) if is_finite(raw_xp) else 0.0
 	resonance = maxi(int(d.get("resonance", 0)), 0)

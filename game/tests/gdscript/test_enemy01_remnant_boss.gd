@@ -10,13 +10,16 @@ const St := Combat3DRemnantDummy.State
 class FakeCoordinator:
 	extends Node
 	var held := 0
-	func try_acquire_telegraph(_e: Node) -> bool:
-		if held >= 3:
+	var _costs := {}
+	func try_acquire_telegraph(_e: Node, token_cost: int = 1) -> bool:
+		if held + token_cost > 3:
 			return false
-		held += 1
+		held += token_cost
+		_costs[_e] = token_cost
 		return true
 	func release_telegraph(_e: Node) -> void:
-		held = maxi(held - 1, 0)
+		held = maxi(held - int(_costs.get(_e, 1)), 0)
+		_costs.erase(_e)
 
 func _dummy(arch: String, pos: Vector3) -> Combat3DRemnantDummy:
 	var d := Combat3DRemnantDummy.new()
@@ -424,7 +427,7 @@ func test_corrupted_remnant_2d_phase_token_death() -> void:
 	add_child(target)
 	boss.target = target
 	assert_true(boss.start_telegraph())
-	assert_eq(coord.held, 1)
+	assert_eq(coord.held, 2, "boss major costs 2 telegraph tokens")
 	var phases: Array[int] = []
 	boss.phase_changed.connect(func(p: int) -> void: phases.append(p))
 	boss.take_damage(300.0) # 120/420 = 28.6%: crosses 66 and 33
@@ -434,7 +437,7 @@ func test_corrupted_remnant_2d_phase_token_death() -> void:
 	assert_almost_eq(boss.windup_time(), 0.45, 0.001,
 			"phase 3 sits on the floor, never below")
 	assert_true(boss.start_telegraph())
-	assert_eq(coord.held, 1)
+	assert_eq(coord.held, 2, "boss major costs 2 telegraph tokens")
 	boss.take_damage(9999.0)
 	assert_eq(boss.state, CorruptedRemnant.State.DEAD)
 	assert_eq(coord.held, 0, "death releases token")

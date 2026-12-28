@@ -30,9 +30,13 @@ extends Node2D
 ## No shard is created, destroyed, duplicated or resized by any form,
 ## skill or ultimate. pool_is_valid() proves these invariants headlessly.
 ##
-## STATUS (honest): Gate 1A real = Dual Blades basic chain + Dawnbrand Arc
-## (Ch.1). Everything else (Dual S2/S3, Sword Ch.2, Scythe Ch.4, ultimates
-## Ch.8) is a canon-locked SPEC-STUB labelled CANDIDATE: data, cooldowns,
+## STATUS (honest, reconciled 2026-12-28): Gate 1A combat scope is
+## 3 forms / 9 skills / ultimate integrated and testable (direction
+## lock; supersedes the old CF-1 Dual-Blades-only slice wording).
+## Story unlock order is separate: Ch.1 play reaches Dual Blades +
+## Dawnbrand Arc; Dual S2/S3, Sword Ch.2, Scythe Ch.4, ultimates
+## Ch.8 stay unlock-gated here. Per-skill status below is still
+## labelled CANDIDATE where behaviour is a SPEC-STUB: data, cooldowns,
 ## shard layouts and generic strike emission exist so the kit can be
 ## exercised, but unlocks stay gated to their canon chapters and per-skill
 ## behaviour beyond damage/cooldown (shield, mark, pull-in, dash-through,
@@ -189,7 +193,8 @@ const FORMS: Array = [
 ]
 
 var current_form: int = Form.DUAL
-## Canon unlocks: Gate 1A has Dual only; Form button hidden until Ch.2.
+## Canon story unlocks: Ch.1 play starts Dual only (scope is still
+## 3 forms/9 skills, see header); Sword unlocks Ch.2, Scythe Ch.4.
 var unlocked_forms: Array[int] = [Form.DUAL]
 ## Skills unlocked per form. Dual starts at ZERO: Dawnbrand Arc (Dual
 ## S1) is locked from spawn and unlocks only at the Chapter 1 sanctuary

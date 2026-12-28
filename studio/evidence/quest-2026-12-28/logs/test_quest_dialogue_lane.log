@@ -1,0 +1,55 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_quest_dialogue_lane.gd
+Running Script: res://tests/gdscript/test_quest_dialogue_lane.gd
+	- test_boss_intro_is_once_only
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_boss_intro_is_once_only[0m
+	- test_delivery_and_cart_scenes_are_once_only
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_delivery_and_cart_scenes_are_once_only[0m
+	- test_second_bowl_gate_hardening
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_second_bowl_gate_hardening[0m
+	- test_barks_require_opens_after_flags
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_barks_require_opens_after_flags[0m
+	- test_story_unlock_derivation
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_story_unlock_derivation[0m
+	- test_dialogue_fail_closed_and_skip_guard
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_dialogue_fail_closed_and_skip_guard[0m
+WARNING: DialogueBox: unknown start line no_such_line in ch1_wake
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _start (res://scripts/dialogue.gd:666)
+         [1] start_sequence (res://scripts/dialogue.gd:614)
+         [2] test_dialogue_fail_closed_and_skip_guard (res://tests/gdscript/test_quest_dialogue_lane.gd:133)
+         [3] __run_tests__ (gdscript://-9223371991589844963.gd:69)
+	- test_sanctuary_services_fail_closed
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_sanctuary_services_fail_closed[0m
+	- test_remnant_pre_tree_boss_stats_and_revive
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_remnant_pre_tree_boss_stats_and_revive[0m
+	- test_ch2_dialogue_gap_stays_flagged
+
+[1m=== Script: res://tests/gdscript/test_quest_dialogue_lane.gd ===[0m
+  [1mtest_ch2_dialogue_gap_stays_flagged[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 9
+Passing Asserts: 89
+Failing Asserts: None!
+=================================
+

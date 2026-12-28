@@ -83,7 +83,9 @@ static func cell_of(pos: Vector3) -> Vector2i:
 			floori(pos.z / CHUNK_CELL))
 
 
-static var _tri_cache: Dictionary = {} # mesh instance id -> triangles
+static var _tri_cache: Dictionary = {} # mesh instance id -> [WeakRef, tris]
+## WeakRef guard: a freed mesh's instance id can be reused by a
+## different mesh; id alone would return the dead mesh's count.
 
 
 static func mesh_triangles(mesh: Mesh) -> int:
@@ -91,7 +93,10 @@ static func mesh_triangles(mesh: Mesh) -> int:
 		return 0
 	var key := mesh.get_instance_id()
 	if _tri_cache.has(key):
-		return int(_tri_cache[key])
+		var entry: Array = _tri_cache[key]
+		if (entry[0] as WeakRef).get_ref() == mesh:
+			return int(entry[1])
+		_tri_cache.erase(key)
 	var tris := 0
 	for s in mesh.get_surface_count():
 		if mesh is ArrayMesh:
@@ -106,7 +111,7 @@ static func mesh_triangles(mesh: Mesh) -> int:
 			tris += ((idx as PackedInt32Array).size()
 					if idx is PackedInt32Array
 					else (verts as PackedVector3Array).size()) / 3
-	_tri_cache[key] = tris
+	_tri_cache[key] = [weakref(mesh), tris]
 	return tris
 
 
@@ -124,8 +129,8 @@ static func _hidden(node: Node) -> bool:
 		return not (node as Node3D).visible
 	if node is CanvasLayer:
 		return not (node as CanvasLayer).visible
-	if node is Control:
-		return not (node as Control).visible
+	if node is CanvasItem: # Node2D/Control/Sprite2D subtrees too
+		return not (node as CanvasItem).visible
 	return false
 
 

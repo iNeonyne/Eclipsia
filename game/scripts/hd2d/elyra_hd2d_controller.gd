@@ -24,6 +24,7 @@ extends Node3D
 ## attack_pulse(strength): form attack, >=1.4 ultimate.
 
 const Facing16 := preload("res://scripts/hd2d/facing16.gd")
+const EnvFit := preload("res://scripts/hd2d/env_fit.gd")
 const BODY_FRAMES := "res://assets/characters/elyra_ch1/elyra_body_spriteframes.tres"
 const SHARD_FRAMES := "res://assets/characters/elyra_ch1/elyra_shards_spriteframes.tres"
 
@@ -45,8 +46,16 @@ const ACTIONS: Array[String] = [
 	set(value):
 		display_height_m = value
 		_apply_scale()
-@export var alpha_threshold: float = 0.5
-@export var shadow_radius_m: float = 0.34 ## blob, scaled to 1.88 m figure
+@export var alpha_threshold: float = 0.5:
+	set(value):
+		alpha_threshold = value
+		for spr in [_body, _shards]:
+			if spr != null:
+				spr.alpha_scissor_threshold = value
+## Contact-blob radius override, m; <= 0 = derive from figure
+## height (EnvFit.CONTACT_RADIUS_PER_H) so EF9 scale arms rescale
+## the blob with the body instead of leaving it stale.
+@export var shadow_radius_m: float = 0.0
 @export var run_speed_mps: float = 4.5 ## walk -> run anim threshold
 
 var facing := Facing16.new()
@@ -67,6 +76,8 @@ var _loaded_anim: String = ""
 var _player: Node3D = null
 var _prev_player_pos := Vector3.ZERO
 var _hidden: Array[Node3D] = []
+var _zone_tint := Color.WHITE ## EF8 shared-light tint (neutral)
+var _tint_floor: float = EnvFit.TINT_FLOOR_DEFAULT
 
 
 func _ready() -> void:
@@ -79,20 +90,30 @@ func build() -> void:
 	_body = _make_layer("ElyraBillboard", BODY_FRAMES, 0)
 	_shards = _make_layer("ElyraShards", SHARD_FRAMES, 1)
 	# Contact blob: sells exact feet for telegraphs/dodging.
+	# EF7 contact ellipse: always present, even with the real cast
+	# shadow. Unit cylinder scaled to EnvFit radii in _apply_scale;
+	# yawed 45 deg so local x/z align with screen-right/camera-depth
+	# and the depth squash reads as the EF7 0.28-0.38 screen ratio.
 	_blob = MeshInstance3D.new()
 	_blob.name = "ContactShadow"
 	var disc := CylinderMesh.new()
-	disc.top_radius = shadow_radius_m
-	disc.bottom_radius = shadow_radius_m
-	disc.height = 0.02
+	disc.top_radius = 1.0
+	disc.bottom_radius = 1.0
+	disc.height = 0.01
 	disc.radial_segments = 28
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0, 0, 0, 0.38)
+	mat.albedo_color = Color(0, 0, 0, EnvFit.CONTACT_CORE_ALPHA)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.render_priority = EnvFit.PRIORITY_BLOB # s12.4 blob band
 	disc.material = mat
 	_blob.mesh = disc
-	_blob.position.y = 0.05
+	_blob.position.y = EnvFit.CONTACT_LIFT_M
+	_blob.rotation.y = deg_to_rad(45.0)
+	# 01 s12.4 blob band: after telegraph fill (-10), before default
+	# blend; depth test stays on so walls still occlude it.
+	_blob.sorting_use_aabb_center = false
 	_blob.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_blob)
 	_apply_scale()
@@ -110,7 +131,18 @@ func _make_layer(layer_name: String, frames_path: String,
 	spr.alpha_scissor_threshold = alpha_threshold
 	spr.shaded = false
 	spr.double_sided = false
-	spr.render_priority = order
+	# Same filter family as NpcSpriteLayer (linear + mipmaps);
+	# EF9 A/B may lock nearest, then change both in one place each.
+	spr.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	# 01 s12.4 rule 1: scissor layers are opaque-queue, priority is
+	# ignored there and setting it hides bugs. Body and the merged
+	# shard sheet are coplanar, so the shard layer takes the s12.4
+	# same-spot sorting_offset tie-break instead. Per-crystal nodes
+	# (s12.5, needs per-crystal art metadata) retire this offset.
+	spr.render_priority = EnvFit.PRIORITY_BODY
+	spr.sorting_use_aabb_center = false
+	spr.sorting_offset = EnvFit.SHARD_SORTING_OFFSET_M if order > 0 else 0.0
+	spr.modulate = EnvFit.clamped_tint(_zone_tint, _tint_floor)
 	# Feet pivot on origin: cell centre is (128,192), feet (128,368),
 	# so shift the quad up 176 px. Offset y is up-positive in 3D.
 	spr.offset = Vector2(0.0, FEET_PIVOT.y - CELL.y * 0.5)
@@ -125,6 +157,50 @@ func _apply_scale() -> void:
 	for spr in [_body, _shards]:
 		if spr != null:
 			spr.pixel_size = px
+	_apply_blob_scale()
+
+
+func _blob_radii() -> Vector2:
+	var radii := EnvFit.contact_radii(figure_height_m())
+	if shadow_radius_m > 0.0:
+		radii = Vector2(shadow_radius_m,
+				shadow_radius_m * radii.y / maxf(radii.x, 0.001))
+	return radii
+
+
+func _apply_blob_scale(pulse: float = 1.0) -> void:
+	if _blob != null:
+		var radii := _blob_radii()
+		_blob.scale = Vector3(radii.x * pulse, 1.0, radii.y * pulse)
+
+
+## EF8 shared light: zone tint/ambient, clamped to the readability
+## floor so shade/night never silhouettes her and daylight (white)
+## is unchanged. Default neutral = no visual change until the
+## integrator wires per-map presets (04 EF8). Blob hue follows
+## the zone (EF7: shadow tinted to scene shadow hue).
+func set_zone_tint(zone: Color,
+		floor_amount: float = EnvFit.TINT_FLOOR_DEFAULT) -> void:
+	_zone_tint = zone
+	_tint_floor = floor_amount
+	var tint := EnvFit.clamped_tint(zone, floor_amount)
+	for spr in [_body, _shards]:
+		if spr != null:
+			spr.modulate = tint
+	if _blob != null and _blob.mesh != null:
+		var mat := (_blob.mesh as CylinderMesh).material as StandardMaterial3D
+		if mat != null:
+			var hue := Color(zone.r, zone.g, zone.b).darkened(0.85)
+			mat.albedo_color = Color(hue.r, hue.g, hue.b,
+					EnvFit.CONTACT_CORE_ALPHA)
+
+
+## EF9 lighting arm hook: shaded=true A/B vs unshaded + zone tint
+## (01 s11). Code prep only; the arm verdict is NOT RUN.
+func set_shaded(on: bool) -> void:
+	for spr in [_body, _shards]:
+		if spr != null:
+			spr.shaded = on
 
 
 ## Figure height in metres at current display height (1.88 @ 2.07).
@@ -166,7 +242,10 @@ func unbind_player() -> void:
 
 func set_state(next: int) -> void:
 	next = clampi(next, 0, State.ACTION)
-	if next == state and next != State.DASH:
+	# Re-entering the current state never restarts its clip: a
+	# caller ticking State.DASH every frame would otherwise freeze
+	# the dash on frame 0. Chained dash restarts via play_action.
+	if next == state:
 		return
 	state = next
 	match state:
@@ -278,7 +357,7 @@ func advance(delta: float) -> void:
 	# One-shot end: dash/attacks/hurt/ultimate fall back to locomotion;
 	# death/kneel hold. Talk loops in the baked set, ends via set_state.
 	var frames := _body.sprite_frames
-	if frames != null and not frames.get_animation_loop(_loaded_anim):
+	if frames != null and frames.has_animation(_loaded_anim) and not frames.get_animation_loop(_loaded_anim):
 		var dur := float(frames.get_frame_count(_loaded_anim)) \
 			/ maxf(frames.get_animation_speed(_loaded_anim), 0.01)
 		if _anim_t >= dur and current_action not in ["death", "kneel"]:
@@ -294,9 +373,10 @@ func advance(delta: float) -> void:
 	var squash := 0.965 if facing.is_odd_sector() else 1.0
 	_body.scale.x = squash
 	_shards.scale.x = squash
-	var blob_s := 0.82 if state == State.DASH else \
-		1.0 + sin(_time * 1.4) * 0.03 if state == State.IDLE else 1.0
-	_blob.scale = Vector3(blob_s, 1.0, blob_s)
+	var blob_s := 0.82 if state == State.DASH else 1.0 + sin(_time * 1.4) * 0.03 if state == State.IDLE else 1.0
+	# Pulse multiplies the ellipse radii, never replaces them with
+	# a unit circle (that would undo the EF7 squash every frame).
+	_apply_blob_scale(blob_s)
 
 
 func _on_form_changed(next: int) -> void:
@@ -334,4 +414,8 @@ func _apply_frame() -> void:
 	idx = idx % count if frames.get_animation_loop(_loaded_anim) \
 		else mini(idx, count - 1)
 	_body.frame = idx
-	_shards.frame = idx
+	# Shard sheet may carry fewer frames than the body for an
+	# action; clamp instead of erroring out of range every frame.
+	var shard_frames := _shards.sprite_frames
+	if shard_frames != null and shard_frames.has_animation(_loaded_anim):
+		_shards.frame = mini(idx, shard_frames.get_frame_count(_loaded_anim) - 1)

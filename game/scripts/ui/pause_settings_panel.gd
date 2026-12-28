@@ -37,6 +37,7 @@ const DEFAULTS := {
 	&"volume_ambience": 1.0,
 	&"joystick_scale": 0.92,
 	&"joystick_opacity": 0.75,
+	&"left_handed": false, ## mirror touch cluster (PB16/29, G8)
 	&"haptics": true,
 	&"aim_assist": 0.5,
 	&"marker_mode": "Full", ## Full | Direction | Off
@@ -57,6 +58,7 @@ var audio_manager: Node = null ## AudioWiring, guarded
 var duck_controller: Node = null ## AudioDuckController, guarded
 var _settings: Dictionary = {}
 var _root: Control
+var _panel: PanelContainer
 var _dim: ColorRect
 var _pause_box: VBoxContainer
 var _settings_box: VBoxContainer
@@ -81,12 +83,13 @@ func _ready() -> void:
 	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.add_child(_dim)
 
-	var panel := PanelContainer.new()
+	_panel = PanelContainer.new()
+	var panel := _panel
 	panel.add_theme_stylebox_override("panel",
 		UiKit.panel_style(&"settings", 28.0))
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	# Safe-area laid out in _layout() (notch/gesture insets, G8);
+	# a centre preset centres on the full view, not the safe rect,
+	# and a fixed height can clip Back under a gesture inset.
 	panel.custom_minimum_size = Vector2(560.0, 0.0)
 	_root.add_child(panel)
 	var outer := VBoxContainer.new()
@@ -95,7 +98,8 @@ func _ready() -> void:
 	_title = Label.new()
 	_title.text = "Paused"
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_font_size_override("font_size", 28)
+	_title.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(28, 1.0, _per_dp(), 18.0))
 	_title.add_theme_color_override("font_color", UiKit.GOLD)
 	outer.add_child(_title)
 
@@ -116,6 +120,8 @@ func _ready() -> void:
 
 	_scroll = ScrollContainer.new()
 	_scroll.custom_minimum_size = Vector2(0.0, 420.0)
+	_scroll.horizontal_scroll_mode = \
+		ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.visible = false
 	outer.add_child(_scroll)
 	_settings_box = VBoxContainer.new()
@@ -127,28 +133,59 @@ func _ready() -> void:
 	back.visible = false
 	back.name = "SettingsBack"
 	outer.add_child(back)
+	if is_inside_tree():
+		get_viewport().size_changed.connect(_layout)
+	_layout()
 	# This panel can be built before AudioWiring creates its buses
 	# (MobileHud precedes the audio lane in main); re-apply persisted
 	# volumes once the tree is up so they are not silently dropped.
 	apply_volumes.call_deferred()
 
 
+func _per_dp() -> float:
+	return SafeAreaLayout.current_per_dp(self)
+
+
+## Panel inside the display safe area, re-laid-out on resize.
+## Height is capped to the safe rect; the settings scroll absorbs
+## the difference so Back/resume rows never clip off-screen.
+func _layout() -> void:
+	if _panel == null or not is_inside_tree():
+		return
+	var safe := SafeAreaLayout.current_safe_rect(self)
+	var rect := SafeAreaLayout.panel_rect(safe,
+		Vector2(maxf(560.0, 340.0 * _per_dp()), safe.size.y),
+		SafeAreaLayout.target_units(16.0, _per_dp(), 12.0))
+	_panel.position = rect.position
+	_panel.size = Vector2(rect.size.x,
+		minf(_panel.get_combined_minimum_size().y, rect.size.y))
+	_panel.position.y = safe.position.y \
+		+ (safe.size.y - _panel.size.y) * 0.5
+	var gap := int(ceil(SafeAreaLayout.gap_units(_per_dp())))
+	if _settings_box != null:
+		_settings_box.add_theme_constant_override("separation", gap)
+	if _pause_box != null:
+		_pause_box.add_theme_constant_override("separation",
+			maxi(gap, 10))
+	if _scroll != null:
+		# Title + Back + margins/separations around the scroll.
+		var chrome := _target_h(60.0) + 140.0
+		_scroll.custom_minimum_size.y = clampf(
+			safe.size.y - chrome, 160.0, 420.0)
+
+
 ## Row height: design units, never under 48dp (PB16/29; 56-60
 ## units is only ~34-36dp on a POCO-class screen).
 func _target_h(design: float) -> float:
-	var view := get_viewport().get_visible_rect().size \
-		if is_inside_tree() else Vector2(1280.0, 720.0)
-	var per_dp := MobileTouchCluster.units_per_dp(
-		float(DisplayServer.screen_get_dpi()),
-		Vector2(DisplayServer.window_get_size()), view)
-	return maxf(design, 48.0 * per_dp)
+	return SafeAreaLayout.target_units(design, _per_dp())
 
 
 func _menu_button(text: String, on_pressed: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(0.0, _target_h(60.0))
-	button.add_theme_font_size_override("font_size", 20)
+	button.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(20, 1.0, _per_dp(), 14.0))
 	UiKit.style_button(button)
 	button.pressed.connect(func() -> void:
 		UiKit.play_ui_cue(self, "ui_tap")
@@ -167,6 +204,7 @@ func _build_settings_rows() -> void:
 	_slider_row(&"volume_ambience", "Ambience volume", 0.0, 1.0)
 	_slider_row(&"joystick_scale", "Joystick / HUD size", 0.86, 1.1) # <0.86 would break 48dp floor
 	_slider_row(&"joystick_opacity", "Joystick opacity", 0.3, 1.0)
+	_check_row(&"left_handed", "Left-handed controls")
 	_check_row(&"haptics", "Haptics")
 	_slider_row(&"aim_assist", "Aim assist", 0.0, 1.0)
 	_option_row(&"marker_mode", "Quest markers",
@@ -184,8 +222,9 @@ func _row(label_text: String) -> HBoxContainer:
 	row.custom_minimum_size.y = _target_h(56.0)
 	var label := Label.new()
 	label.text = label_text
-	label.custom_minimum_size.x = 220.0
-	label.add_theme_font_size_override("font_size", 18)
+	label.custom_minimum_size.x = maxf(220.0, 132.0 * _per_dp())
+	label.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(18, 1.0, _per_dp()))
 	label.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	row.add_child(label)
 	_settings_box.add_child(row)
@@ -211,8 +250,10 @@ func _slider_row(key: StringName, label_text: String,
 func _option_row(key: StringName, label_text: String,
 		options: Array) -> void:
 	var option := OptionButton.new()
-	option.custom_minimum_size = Vector2(180.0, _target_h(56.0))
-	option.add_theme_font_size_override("font_size", 18)
+	option.custom_minimum_size = Vector2(
+		maxf(180.0, 108.0 * _per_dp()), _target_h(56.0))
+	option.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(18, 1.0, _per_dp()))
 	for item: String in options:
 		option.add_item(item)
 	var current := str(_settings[key])
@@ -256,6 +297,7 @@ func open_pause() -> void:
 		get_tree().paused = true
 	if _root != null:
 		_root.visible = true
+	_layout()
 	_show(&"pause")
 	_set_pause_duck(true)
 	opened.emit()
@@ -274,6 +316,7 @@ func open_settings() -> void:
 		get_tree().paused = true
 	if _root != null:
 		_root.visible = true
+	_layout()
 	_show(&"settings")
 	_set_pause_duck(true)
 	opened.emit()
@@ -327,6 +370,11 @@ func _show(screen_name: StringName) -> void:
 	var back := _root.find_child("SettingsBack", true, false) as Control
 	if back != null:
 		back.visible = screen_name == &"settings"
+	# Panel height differs per screen (settings scroll+Back vs
+	# pause rows): re-centre/cap inside the safe rect on every
+	# transition, or pause->settings grows downward from the
+	# pause-centred position and clips Back off a 720-high view.
+	_layout()
 
 
 func get_setting(key: StringName) -> Variant:

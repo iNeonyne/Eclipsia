@@ -118,11 +118,12 @@ func using_fallback_art() -> bool:
 ## Procedural lean (rad) toward true facing; odd sectors on 8-dir art
 ## lean harder because their row sits 22.5 deg off.
 func lean_rad() -> float:
-	var base := residual
-	if using_fallback_art():
-		base = clampf(angle_diff(_angle, sector_center(sector - 1)) - step(),
-				-step(), step())
-	return clampf(base, -step(), step()) * 0.38
+	# Residual from the logic sector centre, gain raised on
+	# fallback art (odd sector sits 22.5 deg off its row; squash
+	# sells the centre, lean sells travel through it). Identical
+	# maths to Hd2dFacing16.lean_rad(true) so cores cannot drift.
+	var gain := 0.55 if using_fallback_art() else 0.38
+	return clampf(residual, -step(), step()) * gain
 
 
 func screen_dir() -> Vector2:

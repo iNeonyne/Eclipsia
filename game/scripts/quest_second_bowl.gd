@@ -138,6 +138,14 @@ static func can_start_main_sequence(state: Dictionary,
 	if is_retired(state):
 		return {"ok": false, "reason": "play_window_retired_ch1",
 			"missing": [], "forbidden": []}
+	# Every main-chain beat is repeat=once in the trigger contract.
+	# Flags alone cannot enforce that for ch1_boss_intro (it sets no
+	# flag of its own, so its gate re-opened on every arena entry
+	# until the boss died); the seen list is the once-only record.
+	var seen: Variant = state.get("seen_dialogue", [])
+	if typeof(seen) == TYPE_ARRAY and (seen as Array).has(sequence_id):
+		return {"ok": false, "reason": "already_seen",
+			"missing": [], "forbidden": []}
 	var rule: Dictionary = trigger_rules().get(sequence_id, {})
 	if rule.is_empty():
 		return {"ok": false, "reason": "trigger_rule_missing",
@@ -163,6 +171,57 @@ static func can_start_main_sequence(state: Dictionary,
 
 static func is_retired(state: Dictionary) -> bool:
 	return int(state.get("chapter", 1)) != PLAY_WINDOW_CHAPTER
+
+
+## Story unlock derivation (canon unlock order, inventory PH-CODE-06):
+## Dual Blades from spawn, Dawnbrand Arc (Dual S1) only at the
+## sanctuary resonance flag, Sword Ch.2, Scythe Ch.4, ultimates
+## Ch.8. Pure over save state so any combat path (2D ShardForms
+## gates already enforce this; the 3D proto does not yet) can gate
+## form/skill/ultimate input on the same truth. S2/S3 crystal
+## milestones are NOT in save state yet, so slots 1/2 report locked
+## here rather than inventing a milestone source.
+const FORM_IDS: Array[String] = ["dual_blades", "sword", "scythe"]
+const FORM_UNLOCK_CHAPTER := {"dual_blades": 1, "sword": 2, "scythe": 4}
+const ULTIMATE_UNLOCK_CHAPTER := 8
+
+
+static func story_unlocks(state: Dictionary) -> Dictionary:
+	var chapter := int(state.get("chapter", 1))
+	var resonance := bool(_flags(state).get(
+		"flag_dawnbrand_resonance_done", false))
+	var forms: Array[String] = []
+	for form_id: String in FORM_IDS:
+		if chapter >= int(FORM_UNLOCK_CHAPTER[form_id]):
+			forms.append(form_id)
+	return {
+		"chapter": chapter,
+		"forms": forms,
+		"dawnbrand_arc": resonance,
+		# Skill slots usable per form (S1 only; see header note).
+		"skill_slots": {
+			"dual_blades": 1 if resonance else 0,
+			"sword": 1 if chapter >= 2 else 0,
+			"scythe": 1 if chapter >= 4 else 0,
+		},
+		"ultimate": chapter >= ULTIMATE_UNLOCK_CHAPTER,
+	}
+
+
+static func can_use_form(state: Dictionary, form_id: String) -> bool:
+	return form_id in (story_unlocks(state)["forms"] as Array)
+
+
+static func can_use_skill(state: Dictionary, form_id: String,
+		slot: int) -> bool:
+	if slot < 0 or slot > 2 or not can_use_form(state, form_id):
+		return false
+	var slots: Dictionary = story_unlocks(state)["skill_slots"]
+	return slot < int(slots.get(form_id, 0))
+
+
+static func can_use_ultimate(state: Dictionary) -> bool:
+	return bool(story_unlocks(state)["ultimate"])
 
 
 static func quest(state: Dictionary) -> Dictionary:
@@ -219,10 +278,19 @@ static func can_start_sequence(state: Dictionary, sequence_id: String) -> Dictio
 		"sq_second_bowl_millow", "sq_second_bowl_ford":
 			if qstate != "active" or String(q.get("pot", "")) != "carried":
 				return {"ok": false, "reason": "delivery_requires_active_carried_pot"}
+			# repeat=once (trigger contract): a fed door never
+			# replays its delivery scene while the pot is carried
+			# on to the other door.
+			var delivered_key := "delivered_millow" \
+				if sequence_id.ends_with("millow") else "delivered_ford"
+			if bool(q.get(delivered_key, false)):
+				return {"ok": false, "reason": "already_delivered"}
 		"sq_second_bowl_cart":
 			if qstate != "active" or not bool(q.get("delivered_millow", false)) \
 					or not bool(q.get("delivered_ford", false)):
 				return {"ok": false, "reason": "cart_requires_both_deliveries"}
+			if bool(q.get("cart_home", false)):
+				return {"ok": false, "reason": "cart_already_home"}
 		"sq_second_bowl_complete":
 			if qstate == "complete":
 				return {"ok": false, "reason": "already_complete"}
@@ -278,6 +346,10 @@ static func take_pot(state: Dictionary) -> Dictionary:
 ## Leaving/dropping returns the pot to the kitchen, never deletes
 ## it (deliveries persist). No-op refusal when not carried.
 static func return_pot(state: Dictionary) -> Dictionary:
+	if is_retired(state):
+		# Retirement (s31.3): quest/table/cart state persists
+		# untouched in ch2+, pot included.
+		return {"ok": false, "reason": "play_window_retired_ch1"}
 	var q := quest(state).duplicate()
 	if String(q.get("pot", "")) != "carried" \
 			or String(q.get("state", "")) == "complete":
@@ -297,6 +369,14 @@ static func apply_choice_sets(state: Dictionary, sets: Dictionary) -> Dictionary
 	for key: String in sets:
 		if key not in ["quest_state", "objective_index"]:
 			return {"ok": false, "reason": "unknown_choice_set_" + key}
+	# The only authored objective_index set is 0 (offer accept).
+	# Anything else is data drift: refuse instead of silently
+	# ignoring it while applying the quest_state half.
+	if sets.has("objective_index"):
+		var oi: Variant = sets["objective_index"]
+		if (typeof(oi) != TYPE_INT and typeof(oi) != TYPE_FLOAT) \
+				or float(oi) != 0.0:
+			return {"ok": false, "reason": "unknown_objective_index_set"}
 	match String(sets.get("quest_state", "")):
 		"active":
 			return accept(state)
@@ -384,6 +464,12 @@ static func reaccept(state: Dictionary) -> Dictionary:
 	var q := quest(state).duplicate()
 	if String(q.get("state", "")) != "abandoned":
 		return {"ok": false, "reason": "not_abandoned"}
+	# Same opens-after gate as accept(): a raw abandoned state
+	# must never activate the quest before meal + west-open.
+	var flags := _flags(state)
+	if not bool(flags.get("flag_first_meal_done", false)) \
+			or not bool(flags.get("flag_region_west_open", false)):
+		return {"ok": false, "reason": "offer_gate_closed"}
 	q["state"] = "active"
 	_write_quest(state, q)
 	return {"ok": true, "reason": "", "line_id": select_reaccept_line(state)}
@@ -427,6 +513,10 @@ static func select_reaccept_line(state: Dictionary) -> String:
 	if is_retired(state):
 		return ""
 	var q := quest(state)
+	# Preview while abandoned, line to play once reaccept() has
+	# flipped the quest active; never for not-offered/complete.
+	if String(q.get("state", "")) not in ["abandoned", "active"]:
+		return ""
 	if bool(q.get("cart_home", false)):
 		return "dlg_sq_west_second_bowl_reaccept_03"
 	var delivered := int(bool(q.get("delivered_millow", false))) \

@@ -251,12 +251,13 @@ static func plate_layout(safe: Rect2) -> Dictionary:
 ## the safe area is too narrow for both; journal/volume panels hang
 ## below the buttons and never cover the plate (the old centred
 ## journal hid the objective + cooldowns). All rects stay in safe.
-static func top_controls_layout(safe: Rect2, target: float) -> Dictionary:
+static func top_controls_layout(safe: Rect2, target: float,
+		gap: float = 12.0) -> Dictionary:
 	var plate: Rect2 = plate_layout(safe)["plate"]
 	var vol_size := Vector2(target + 32.0, target)
 	var journal_size := Vector2(target + 80.0, target)
-	var vol_x := safe.end.x - 12.0 - vol_size.x
-	var journal_x := vol_x - 12.0 - journal_size.x
+	var vol_x := safe.end.x - gap - vol_size.x
+	var journal_x := vol_x - gap - journal_size.x
 	var buttons_y := safe.position.y + 12.0
 	if journal_x < plate.end.x + 12.0:
 		buttons_y = plate.end.y + 12.0 # narrow: stack below the plate
@@ -353,7 +354,27 @@ func _layout() -> void:
 	# JOURNAL/VOL + panels: top-right inside the safe area, clear of
 	# the plate and of the touch button arc (bottom-right).
 	var target := maxf(72.0, _dp_units(MIN_TARGET_DP))
-	var top := top_controls_layout(safe, target)
+	# >=8dp between top targets; 12 units is ~7.3dp on POCO.
+	var top := top_controls_layout(safe, target,
+		maxf(12.0, _dp_units(8.0)))
+	# Font floors in dp (fixed 16-20 units = 9.7-12dp on POCO).
+	_portrait_label.add_theme_font_size_override("font_size",
+		int(ceil(maxf(16.0, _dp_units(12.0)))))
+	_hp_label.add_theme_font_size_override("font_size",
+		int(ceil(maxf(20.0, _dp_units(13.0)))))
+	_form_label.add_theme_font_size_override("font_size",
+		int(ceil(maxf(20.0, _dp_units(13.0)))))
+	_objective_label.add_theme_font_size_override("font_size",
+		int(ceil(maxf(19.0, _dp_units(13.0)))))
+	_message_label.add_theme_font_size_override("font_size",
+		int(ceil(maxf(26.0, _dp_units(15.0)))))
+	_journal_button.add_theme_font_size_override("font_size",
+		int(ceil(maxf(20.0, _dp_units(14.0)))))
+	_volume_button.add_theme_font_size_override("font_size",
+		int(ceil(maxf(20.0, _dp_units(14.0)))))
+	for action: StringName in _cd_labels:
+		(_cd_labels[action] as Label).add_theme_font_size_override(
+			"font_size", int(ceil(maxf(17.0, _dp_units(12.0)))))
 	var vol_btn: Rect2 = top["volume_button"]
 	_volume_button.position = vol_btn.position
 	_volume_button.size = vol_btn.size

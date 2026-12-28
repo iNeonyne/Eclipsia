@@ -1,0 +1,16 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_streaming_coordinator.gd
+Running Script: res://tests/gdscript/test_streaming_coordinator.gd
+	- test_coordinator_tracks_cells_and_mirrors_deltas
+
+[1m=== Script: res://tests/gdscript/test_streaming_coordinator.gd ===[0m
+  [1mtest_coordinator_tracks_cells_and_mirrors_deltas[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 1
+Passing Asserts: 6
+Failing Asserts: None!
+=================================
+

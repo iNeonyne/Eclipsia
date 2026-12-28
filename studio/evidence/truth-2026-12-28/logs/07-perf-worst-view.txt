@@ -1,0 +1,65 @@
+CMD: timeout 600 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path /home/hatch/workspace/.truth-frozen/game -s tools/perf_worst_view.gd
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+PERF all_resident(not_worst_view) { "draw_calls": 365, "triangles": 281122, "lights": 1, "shadow_lights": 1, "particles": 0, "nodes": 2321, "mesh_instances": 305, "shadow_draw_calls": 78 } over=["draw_calls 365>120"]
+PERF static spawn main=54 shadow_est=26 total_est=80 tris=40792 culled=241
+PERF static plaza main=42 shadow_est=27 total_est=69 tris=77568 culled=249
+PERF static_subtree BriarfordModels main=1 shadow_est=21 tris=15600
+PERF static_subtree BriarfordModels/Merged_ main=16 shadow_est=0 tris=29204
+PERF static_subtree AuthoredDressing/Dressing_ main=12 shadow_est=0 tris=4010
+PERF static_subtree NpcStaging main=6 shadow_est=5 tris=6528
+PERF static_subtree BriarfordModels/MergedStatic main=3 shadow_est=0 tris=8632
+PERF static_subtree AuthoredDressing main=2 shadow_est=0 tris=12746
+PERF static_subtree BriarfordModels/ChunkStatic main=1 shadow_est=0 tris=836
+PERF static_subtree ModelStreaming main=1 shadow_est=0 tris=12
+PERF static_subtree Enemy_ch1_ford_frontline main=0 shadow_est=1 tris=0
+PERF static shrine main=37 shadow_est=24 total_est=61 tris=58242 culled=254
+PERF static ford main=51 shadow_est=26 total_est=77 tris=48162 culled=245
+PERF static alba_door main=38 shadow_est=27 total_est=65 tris=69901 culled=251
+PERF static_worst_total_est=80 draw_tier=design design<=120 review>150 ship_block>300
+PERF renderer NOT RUN (headless dummy renderer)
+PERF verdict worst=80 draw_tier=design PASS source=static(headless,excl.UI)
+EXIT_CODE=0

@@ -13,7 +13,7 @@ signal duck_changed(active_profiles: Array)
 var _active: Dictionary = {} ## profile -> seconds left (-1 = held)
 var _base_db: Dictionary = {} ## bus -> captured base dB
 var _current_db: Dictionary = {} ## bus -> current applied offset
-var _last_release_s := 0.8 ## release timing of last released/expired profile
+var _last_release_s := 0.0 ## slowest release of profiles let go this fade
 
 
 func _init() -> void:
@@ -31,7 +31,9 @@ func acquire(profile: StringName, seconds: float = -1.0) -> bool:
 	var p: Dictionary = AudioEventRegistry.DUCK_PROFILES.get(profile, {})
 	if p.is_empty() or bool(p.get("wiring_owned", false)):
 		return false
-	_active[profile] = seconds
+	if is_nan(seconds):
+		return false ## NaN countdown never expires: duck held forever
+	_active[profile] = -1.0 if is_inf(seconds) else seconds
 	_capture_bases(p)
 	duck_changed.emit(_active.keys())
 	return true
@@ -52,10 +54,11 @@ func release_all() -> void:
 
 
 func _note_release(profile: StringName) -> void:
-	# The released profile's own release_s governs the fade back;
-	# previously an empty active set fell back to a fixed 0.8 s.
-	_last_release_s = float((AudioEventRegistry.DUCK_PROFILES.get(
-		profile, {}) as Dictionary).get("release_s", 0.8))
+	# Slowest released profile governs the fade back. Taking the last
+	# one let release_all(death 1.5 s + pause 0.4 s) release at 0.4 s.
+	_last_release_s = maxf(_last_release_s,
+		float((AudioEventRegistry.DUCK_PROFILES.get(
+			profile, {}) as Dictionary).get("release_s", 0.8)))
 
 
 func is_active(profile: StringName) -> bool:
@@ -76,6 +79,14 @@ func target_offset_db(bus: String) -> float:
 
 
 func update(delta: float) -> void:
+	if is_nan(delta) or delta <= 0.0:
+		return ## NaN delta would poison every bus offset
+	delta = minf(delta, 10.0)
+	# Lazy capture: a profile acquired before its bus existed (pause
+	# panel before AudioWiring) must apply once the bus appears,
+	# not silently no-op for its whole hold.
+	for profile: StringName in _active:
+		_capture_bases(AudioEventRegistry.DUCK_PROFILES[profile])
 	for profile: StringName in _active.keys():
 		var left := float(_active[profile])
 		if left >= 0.0:
@@ -113,6 +124,8 @@ func update(delta: float) -> void:
 		if is_equal_approx(next, 0.0) and target == 0.0:
 			_base_db.erase(bus) ## next acquire re-captures (HUD may have moved it)
 			_current_db.erase(bus)
+	if _active.is_empty() and _base_db.is_empty():
+		_last_release_s = 0.0 ## fade settled; next release starts fresh
 
 
 func _rate_seconds(attacking: bool) -> float:
@@ -150,7 +163,8 @@ func _capture_bases(profile: Dictionary) -> void:
 		var idx := AudioServer.get_bus_index(bus)
 		if idx >= 0:
 			_base_db[bus] = AudioServer.get_bus_volume_db(idx)
-			_current_db[bus] = 0.0
+			if not _current_db.has(bus):
+				_current_db[bus] = 0.0
 
 
 func _apply(bus: String, offset: float) -> void:

@@ -65,8 +65,12 @@ func set_enabled(value: bool) -> void:
 
 
 func release_all() -> void:
-	for index: int in _button_touches.keys():
-		action_released.emit(_button_touches[index])
+	var held: Array[StringName] = []
+	for action: StringName in _button_touches.values():
+		if action not in held:
+			held.append(action)
+	for action: StringName in held:
+		action_released.emit(action)
 	_button_touches.clear()
 	_pressed_visual.clear()
 	set_process(false)
@@ -216,10 +220,10 @@ func _input(event: InputEvent) -> void:
 		return # hidden under title/dialogue: _input ignores visibility
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
-		if touch.pressed:
+		if touch.pressed and not touch.canceled:
 			_on_press(touch.index, touch.position)
 		else:
-			_on_release(touch.index)
+			_on_release(touch.index) # release or OS cancel
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		if drag.index == _joystick_touch:
@@ -230,14 +234,18 @@ func _on_press(index: int, pos: Vector2) -> void:
 	for rect: Rect2 in excluded_rects:
 		if rect.has_point(pos):
 			return ## HUD tap: never a button, never the joystick.
-	var hit := button_radius() + 10.0 # small slop; visual already >=64dp
+	# Slop capped at 4dp: a fixed +10 units bridges the gap to the
+	# neighbouring button on dense screens (first-match mis-tap).
+	var hit := button_radius() + minf(10.0, _units(4.0))
 	for button: Dictionary in _buttons():
 		if pos.distance_to(button["pos"]) <= hit:
 			var action: StringName = button["action"]
+			var already := action in _button_touches.values()
 			_button_touches[index] = action
 			_pressed_visual[action] = 0.18
 			set_process(true)
-			action_pressed.emit(action)
+			if not already:
+				action_pressed.emit(action)
 			queue_redraw()
 			return
 	# Anything on the joystick half becomes the (floating) joystick.
@@ -263,8 +271,10 @@ func _on_release(index: int) -> void:
 		_layout()
 		queue_redraw()
 	if _button_touches.has(index):
-		action_released.emit(_button_touches[index])
+		var action: StringName = _button_touches[index]
 		_button_touches.erase(index)
+		if action not in _button_touches.values():
+			action_released.emit(action)
 
 
 func _update_joystick(pos: Vector2) -> void:

@@ -190,6 +190,8 @@ var _music_cue := ""
 var _ambience_cue := ""
 var _tweens: Dictionary = {} ## channel name -> Array[Tween]
 var _looped_streams: Dictionary = {} ## path -> loop-enabled duplicate
+var _stream_cache: Dictionary = {} ## path -> one-shot stream (load once;
+## ResourceLoader already retains it, this skips per-play path lookup)
 var _variant_index: Dictionary = {}
 var _volumes: Dictionary = {} ## bus StringName -> linear 0..1 last set
 var _music_base_db := 0.0
@@ -256,6 +258,9 @@ func _ensure_players() -> void:
 	if _priority_timer == null:
 		_priority_timer = Timer.new()
 		_priority_timer.one_shot = true
+		# Music players run in pause, so the duck expiry must too:
+		# a pausable timer left music ducked for the whole pause.
+		_priority_timer.process_mode = Node.PROCESS_MODE_ALWAYS
 		_priority_timer.timeout.connect(_on_priority_duck_timeout)
 		add_child(_priority_timer)
 
@@ -278,6 +283,8 @@ func pool_sizes() -> Dictionary:
 
 func pool_busy_count(bus: String) -> int:
 	_ensure_players()
+	if bus != "UI" and bus != "SFX":
+		return -1 ## unknown pool, never silently report the SFX pool
 	var pool := _ui_pool if bus == "UI" else _pool
 	var busy := 0
 	for player: AudioStreamPlayer in pool:
@@ -295,11 +302,17 @@ func ensure_buses() -> void:
 			var idx := AudioServer.bus_count
 			AudioServer.add_bus(idx)
 			AudioServer.set_bus_name(idx, bus_name)
+			# A bus created after the one-time mix apply (e.g. removed
+			# and recreated) still gets its audit gain, not 0 dB.
+			AudioServer.set_bus_volume_db(idx,
+				float(BUS_GAIN_DB.get(bus_name, 0.0)))
 		# A pre-defined bus sending elsewhere would bypass the limiter.
 		var bus_idx := AudioServer.get_bus_index(bus_name)
 		if bus_idx >= 0 and String(AudioServer.get_bus_send(bus_idx)) != "Master":
 			AudioServer.set_bus_send(bus_idx, "Master")
 	if _mix_applied:
+		if not has_master_limiter():
+			_ensure_master_limiter() ## self-heal a removed limiter
 		return
 	_mix_applied = true
 	for bus_name: String in BUS_GAIN_DB:
@@ -421,13 +434,16 @@ func play_cue(cue: String) -> bool:
 	var now_ms := Time.get_ticks_msec()
 	if now_ms - int(_last_cue_ms.get(cue, -100000)) < STACK_GUARD_MS:
 		return false ## identical retrigger collapsed (14 §5.4)
-	var stream := _load_cue_stream(cue)
-	if stream == null:
-		return false
 	ensure_buses()
 	_ensure_players()
 	var bus := bus_for_cue(cue)
-	var player := _free_player(_ui_pool if bus == "UI" else _pool, cue)
+	var pool := _ui_pool if bus == "UI" else _pool
+	if not _has_voice(pool, cue):
+		return false ## refused before loading: variant not consumed
+	var stream := _load_cue_stream(cue)
+	if stream == null:
+		return false
+	var player := _free_player(pool, cue)
 	if player == null:
 		return false ## pool full of higher-priority voices; never steal up
 	player.bus = bus
@@ -450,7 +466,23 @@ func play_cue(cue: String) -> bool:
 ## Crossfade the music channel to a looping music cue. Re-requesting
 ## the cue already playing is a no-op (no restart). fade_seconds <= 0
 ## switches instantly.
+## Non-finite fades must never reach a tween (NaN duration = stuck
+## silent channel in-tree). NaN falls back, +/-inf clamps.
+static func sanitize_fade_seconds(fade_seconds: float,
+		fallback: float = DEFAULT_FADE_SECONDS) -> float:
+	if is_nan(fade_seconds):
+		return fallback
+	return clampf(fade_seconds, 0.0, 30.0)
+
+
+static func sanitize_duck_seconds(seconds: float) -> float:
+	if is_nan(seconds):
+		return PRIORITY_DUCK_SECONDS
+	return clampf(seconds, 0.05, 30.0)
+
+
 func play_music(cue: String, fade_seconds: float = DEFAULT_FADE_SECONDS) -> bool:
+	fade_seconds = sanitize_fade_seconds(fade_seconds)
 	if not MUSIC_CUES.has(cue):
 		cue_missing.emit(cue, "")
 		return false
@@ -472,6 +504,7 @@ func play_music(cue: String, fade_seconds: float = DEFAULT_FADE_SECONDS) -> bool
 ## Crossfade the ambience channel to a looping ambience cue.
 func play_ambience(cue: String,
 		fade_seconds: float = DEFAULT_FADE_SECONDS) -> bool:
+	fade_seconds = sanitize_fade_seconds(fade_seconds)
 	if not AMBIENCE_CUES.has(cue):
 		cue_missing.emit(cue, "")
 		return false
@@ -492,12 +525,14 @@ func play_ambience(cue: String,
 
 
 func stop_music(fade_seconds: float = DEFAULT_FADE_SECONDS) -> void:
-	_stop_channel("music", _music_players, fade_seconds)
+	_stop_channel("music", _music_players,
+		sanitize_fade_seconds(fade_seconds, 0.0))
 	_music_cue = ""
 
 
 func stop_ambience(fade_seconds: float = DEFAULT_FADE_SECONDS) -> void:
-	_stop_channel("ambience", _ambience_players, fade_seconds)
+	_stop_channel("ambience", _ambience_players,
+		sanitize_fade_seconds(fade_seconds, 0.0))
 	_ambience_cue = ""
 
 
@@ -586,15 +621,22 @@ func _load_cue_stream(cue: String) -> AudioStream:
 		cue_missing.emit(cue, "")
 		return null
 	var paths := cue_paths(cue)
+	if paths.is_empty():
+		cue_missing.emit(cue, "")
+		return null
 	var idx := int(_variant_index.get(cue, 0)) % paths.size()
 	_variant_index[cue] = idx + 1
 	var path := String(paths[idx])
+	if _stream_cache.has(path):
+		return _stream_cache[path] as AudioStream
 	if not ResourceLoader.exists(path):
 		cue_missing.emit(cue, path)
 		return null
 	var stream := load(path) as AudioStream
 	if stream == null:
 		cue_missing.emit(cue, path)
+	else:
+		_stream_cache[path] = stream
 	return stream
 
 
@@ -621,6 +663,21 @@ func _load_looping_cue_stream(cue: String) -> AudioStream:
 		(looped as AudioStreamWAV).loop_end = -1
 	_looped_streams[path] = looped
 	return looped
+
+
+## Voice availability without stealing (play_cue checks this before
+## loading so a refused cue consumes no variant rotation).
+func _has_voice(pool: Array[AudioStreamPlayer], cue: String) -> bool:
+	for player: AudioStreamPlayer in pool:
+		if not player.playing:
+			return true
+	var priorities: Array = []
+	var seqs: Array = []
+	for player: AudioStreamPlayer in pool:
+		var meta: Dictionary = _pool_meta.get(player, {})
+		priorities.append(int(meta.get("priority", 4)))
+		seqs.append(int(meta.get("seq", 0)))
+	return steal_index(priorities, seqs, cue_priority(cue)) >= 0
 
 
 ## Free slot, else steal the oldest lowest-priority voice. Returns
@@ -690,7 +747,8 @@ func duck_priority(seconds: float = PRIORITY_DUCK_SECONDS) -> void:
 	_priority_ducked = true
 	_apply_music_volume()
 	if _priority_timer != null and is_inside_tree():
-		_priority_timer.start(maxf(seconds, 0.05))
+		# NaN seconds previously left the timer stopped = duck stuck on.
+		_priority_timer.start(sanitize_duck_seconds(seconds))
 
 
 func is_priority_ducked() -> bool:
@@ -711,8 +769,11 @@ func _apply_music_volume() -> void:
 ## Integrator hookup: dialogue open/close + advance cue. Binding the
 ## same dialogue twice to this instance is a no-op.
 func bind_dialogue(dialogue: Node) -> void:
-	if int(dialogue.get_meta("audio_wiring_bound_by", 0)) == get_instance_id():
+	var bound_by := int(dialogue.get_meta("audio_wiring_bound_by", 0))
+	if bound_by == get_instance_id():
 		return
+	if bound_by != 0 and is_instance_id_valid(bound_by):
+		return ## another live wiring owns it; binding both doubles cues
 	dialogue.set_meta("audio_wiring_bound_by", get_instance_id())
 	if dialogue.has_signal("dialogue_started"):
 		dialogue.connect("dialogue_started",
@@ -731,6 +792,8 @@ func bind_dialogue(dialogue: Node) -> void:
 ## (squared) mapping matching the HUD's AudioServer fallback. Accepts
 ## Master plus the wiring buses; unknown bus returns false.
 func set_volume(bus: StringName, linear: float) -> bool:
+	if is_nan(linear):
+		return false ## NaN would poison _volumes/get_volume/persistence
 	ensure_buses()
 	var idx := AudioServer.get_bus_index(bus)
 	if idx == -1:
@@ -759,10 +822,13 @@ func get_volume(bus: StringName) -> float:
 		return 0.0
 	var relative_db := AudioServer.get_bus_volume_db(idx) \
 		- float(BUS_GAIN_DB.get(String(bus), 0.0))
-	return clampf(sqrt(db_to_linear(relative_db)), 0.0, 1.0)
+	var derived := clampf(sqrt(db_to_linear(relative_db)), 0.0, 1.0)
+	return 1.0 if is_nan(derived) else derived ## externally poisoned bus
 
 
 func set_bus_volume_db(bus_name: String, db: float) -> bool:
+	if is_nan(db):
+		return false ## clampf(NaN) is NaN: bus volume became NaN
 	ensure_buses()
 	var idx := AudioServer.get_bus_index(bus_name)
 	if idx == -1:
@@ -770,8 +836,10 @@ func set_bus_volume_db(bus_name: String, db: float) -> bool:
 	var clamped := clampf(db, SILENT_DB, 6.0)
 	AudioServer.set_bus_volume_db(idx, clamped)
 	AudioServer.set_bus_mute(idx, clamped <= SILENT_DB)
-	_volumes[StringName(bus_name)] = clampf(sqrt(db_to_linear(
+	var linear := clampf(sqrt(db_to_linear(
 		clamped - float(BUS_GAIN_DB.get(bus_name, 0.0)))), 0.0, 1.0)
+	_volumes[StringName(bus_name)] = linear
+	volume_changed.emit(StringName(bus_name), linear)
 	return true
 
 
@@ -807,6 +875,8 @@ func validate() -> Dictionary:
 			failures.append("bus does not send to Master: " + bus_name)
 	var wired_files := {}
 	for cue: String in CUES:
+		if (CUES[cue] as Array).is_empty():
+			failures.append("cue has no variants: " + cue)
 		for rel_path: String in CUES[cue]:
 			wired_files[rel_path] = true
 	return {"ok": failures.is_empty(), "failures": failures,

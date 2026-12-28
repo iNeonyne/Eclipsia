@@ -62,6 +62,13 @@ const CONDITIONAL_SEQUENCES: Array[String] = [
 
 var pause_game := true ## Freeze gameplay while talking (restores prior state).
 var allow_skip := true
+## Trigger-contract skip policy is allowed_after_first_viewing for
+## main-chain beats. Opt-in guard: integrator enables it and feeds
+## the save's seen_dialogue via set_seen_sequences(); sequences
+## finished in this session are recorded automatically. Default
+## off preserves capture/autotest skip behaviour.
+var first_viewing_skip_guard := false
+var _seen_sequences: Dictionary = {} ## sequence/line id -> true
 
 var _sequences: Dictionary = {} ## id -> {id, trigger, lines:[...]}
 var _lines_by_id: Dictionary = {} ## line id -> line dict (all sequences)
@@ -342,7 +349,10 @@ func validate_data() -> Dictionary:
 					line_count += 1
 					if not SPEAKER_NAMES.has(String(opt.get("speaker", ""))):
 						failures.append("speaker outside ledger 2/2: " + String(opt.get("id", "")))
-					if not ids.has(String(opt.get("next", ""))):
+					if String(opt.get("text", "")).strip_edges() == "":
+						failures.append("empty choice text: " + String(opt.get("id", "")))
+					var opt_next := String(opt.get("next", ""))
+					if opt_next != END and not ids.has(opt_next):
 						failures.append("choice target missing: " + String(opt.get("id", "")))
 				continue
 			line_count += 1
@@ -411,6 +421,10 @@ func validate_data() -> Dictionary:
 				if String(item.get("text", "")).to_lower().contains(term):
 					failures.append("forbidden term '%s' in %s" % [term,
 						String(item.get("id", key))])
+		# Quest titles are player text too.
+		for key: String in ["title_accept", "title_complete"]:
+			if String(_side.get(key, "")).to_lower().contains(term):
+				failures.append("forbidden term '%s' in %s" % [term, key])
 	return {"ok": failures.is_empty(), "failures": failures,
 		"counts": {"sequences": _sequences.size(), "lines": line_count,
 			"reachable_lines": reachable},
@@ -645,10 +659,17 @@ func _start(lines: Array, sequence_id: String, start_line_id: String) -> bool:
 	for i: int in _lines.size():
 		_index_by_id[String((_lines[i] as Dictionary).get("id", ""))] = i
 	var start := 0
-	if start_line_id != "" and _index_by_id.has(start_line_id):
+	if start_line_id != "":
+		# Fail closed: an unknown start line must never silently
+		# replay the whole sequence from its first line.
+		if not _index_by_id.has(start_line_id):
+			push_warning("DialogueBox: unknown start line "
+				+ start_line_id + " in " + sequence_id)
+			return false
 		start = int(_index_by_id[start_line_id])
 	_active = true
 	_panel.visible = true
+	_refresh_skip_visibility()
 	if pause_game and is_inside_tree():
 		_was_paused = get_tree().paused
 		get_tree().paused = true
@@ -669,8 +690,30 @@ func advance() -> void:
 	_go_next(String(_current.get("next", "")))
 
 
+## Feed the save's seen_dialogue list (integrator, on load and
+## after each finish) so the first-viewing skip guard knows what
+## has already been watched in earlier sessions.
+func set_seen_sequences(ids: Array) -> void:
+	_seen_sequences.clear()
+	for id_v: Variant in ids:
+		_seen_sequences[String(id_v)] = true
+	_refresh_skip_visibility()
+
+
+func can_skip_current() -> bool:
+	if not _active or not allow_skip:
+		return false
+	return not first_viewing_skip_guard \
+		or bool(_seen_sequences.get(_sequence_id, false))
+
+
+func _refresh_skip_visibility() -> void:
+	if _skip_button != null:
+		_skip_button.visible = can_skip_current()
+
+
 func skip() -> void:
-	if _active and allow_skip:
+	if can_skip_current():
 		_finish(true)
 
 
@@ -678,8 +721,15 @@ func _go_next(next_id: String) -> void:
 	if next_id == END:
 		_finish(false)
 		return
-	if next_id != "" and _index_by_id.has(next_id):
-		_show(_lines[int(_index_by_id[next_id])])
+	if next_id != "":
+		if _index_by_id.has(next_id):
+			_show(_lines[int(_index_by_id[next_id])])
+		else:
+			# Authored target missing (data typo): end rather
+			# than fall through into the next authored line,
+			# which may be the other choice branch.
+			push_warning("DialogueBox: missing next target " + next_id)
+			_finish(false)
 		return
 	var idx := int(_index_by_id.get(current_line_id(), -1)) + 1
 	if idx < 0 or idx >= _lines.size():
@@ -741,6 +791,11 @@ func _on_choice(choice: Dictionary, option: Dictionary) -> void:
 
 func _finish(skipped: bool) -> void:
 	set_process(false)
+	# Only a watched-to-the-end sequence counts as seen for the
+	# skip guard: a skipped first viewing (meal retry) must not
+	# unlock skipping its own re-offer.
+	if not skipped:
+		_seen_sequences[_sequence_id] = true
 	_active = false
 	_panel.visible = false
 	_current = {}

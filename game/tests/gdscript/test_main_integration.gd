@@ -101,11 +101,15 @@ func test_alba_interact_second_bowl_chain() -> void:
 	state["quest_flags"] = {"flag_remnant_boss_outro_done": true}
 	assert_eq(_main.try_alba_interact(), "ch1_briarford")
 	assert_true(bool(_main.dialogue.call("is_active")))
-	_main.dialogue.call("skip") # first viewing: skip asks retry
-	assert_true(bool(_main.last_dialogue_result.get("retry", false)))
+	# First-viewing skip guard (integrator 2026-12-28): skip is
+	# refused and the meal flag is never faked.
+	assert_true(bool(_main.dialogue.get("first_viewing_skip_guard")))
+	assert_false(bool(_main.dialogue.call("can_skip_current")))
+	_main.dialogue.call("skip")
+	assert_true(bool(_main.dialogue.call("is_active")))
 	assert_false(_main._flag("flag_first_meal_done"))
-	# Watch it through via the finish signal path main connected.
-	assert_eq(_main.try_alba_interact(), "ch1_briarford")
+	# Watch it through via the finish signal path main connected;
+	# seen sync then allows skip to close the box.
 	_main.dialogue.emit_signal("dialogue_finished", "ch1_briarford", false)
 	_main.dialogue.call("skip")
 	assert_true(_main._flag("flag_first_meal_done"))
@@ -203,7 +207,9 @@ func test_death_respawns_at_sanctuary_and_objective_fail_retries() -> void:
 func test_world_focus_interact_and_enemy_telegraph() -> void:
 	_main = _make_main()
 	_main.front_end.emit_signal("new_game_requested", 0)
-	_main.dialogue.call("skip") # wake dialogue gates combat input
+	# Wake is a first viewing: finish it, then skip closes (seen).
+	_main.dialogue.emit_signal("dialogue_finished", "ch1_wake", false)
+	_main.dialogue.call("skip")
 	# WorldSystems focus/camera wired; sanctuary rest via registry.
 	assert_eq(String(_main.world_systems.get("focus_path")),
 			"../ElyraProto")
@@ -224,11 +230,19 @@ func test_world_focus_interact_and_enemy_telegraph() -> void:
 	for i in 60:
 		_main._tick_enemy(0.016)
 	assert_true(_main.player.hp < hp_before)
-	# Form swap cycles three forms; skill + ult dispatch without error.
-	_main._on_form_swap()
-	assert_eq(_main.player.form, Combat3DFormKit.Form.SWORD)
+	# Story unlock gates (integrator 2026-12-28): Ch.1 swap/ult
+	# are locked; Ch.8 swap + ult dispatch without error.
 	_main.player.global_position = Vector3(4.0, 0.1, 22.0) # away
 	# from dummy: proximity starts first-fight dialogue, gating ult
+	assert_false(_main._on_form_swap())
+	assert_eq(_main.player.form, Combat3DFormKit.Form.DUAL)
+	_main.mobile_hud.emit_signal("action_pressed", &"ultimate")
+	_main._physics_process(0.016)
+	assert_false(_main.player.ult_active())
+	var unlock_state: Dictionary = _main.save.get("state")
+	unlock_state["chapter"] = 8
+	assert_true(_main._on_form_swap())
+	assert_eq(_main.player.form, Combat3DFormKit.Form.SWORD)
 	_main.mobile_hud.emit_signal("action_pressed", &"ultimate")
 	_main._physics_process(0.016)
 	assert_true(_main.player.ult_active())

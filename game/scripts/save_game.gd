@@ -683,8 +683,16 @@ static func slot_summary(slot: int) -> Dictionary:
 ## the integrator's hint/rest suggestion; difficulty never changes
 ## silently. Non-combat failure recovers in place (quest fail_*),
 ## never through here. Mutates and returns the respawn contract.
+## known_sanctuary_ids (optional, main passes its teleportable set):
+## an anchor outside it (stale/corpus id, e.g. sanctuary_banner_road)
+## cannot be woken at — the caller would heal in place where Elyra
+## died. Fall back to the first known id, re-anchor the state, drop
+## unknown ids from the discovered set, and report the fallback.
+## validate() still preserves unknown ids verbatim (Q-14 corpus pin);
+## only the respawn act resolves them. Empty list = legacy behaviour.
 static func respawn_at_sanctuary(state: Dictionary,
-		cause: String = "unknown") -> Dictionary:
+		cause: String = "unknown",
+		known_sanctuary_ids: Array = []) -> Dictionary:
 	var checked := validate(state)
 	if not bool(checked["ok"]):
 		# Unvalidatable state (e.g. newer schema): leave the caller's
@@ -705,10 +713,25 @@ static func respawn_at_sanctuary(state: Dictionary,
 	var s: Dictionary = checked["state"]
 	s["hp"] = s["max_hp"]
 	var sid := String(s.get("sanctuary_id", "western_awakening"))
+	var sanctuary_fallback := false
+	var original_sid := sid
 	var discovered: Array = s.get("discovered_sanctuaries", [])
+	if not known_sanctuary_ids.is_empty():
+		var known: Array[String] = []
+		for id_v: Variant in known_sanctuary_ids:
+			if _as_string(id_v) != "":
+				known.append(String(id_v))
+		if not known.is_empty():
+			if sid not in known:
+				sid = known[0]
+				sanctuary_fallback = true
+				s["sanctuary_id"] = sid
+			discovered = discovered.filter(
+					func(id_v: Variant) -> bool:
+						return String(id_v) in known)
 	if not discovered.has(sid):
 		discovered.append(sid) # respawn anchor is a discovered node
-		s["discovered_sanctuaries"] = discovered
+	s["discovered_sanctuaries"] = discovered
 	var clean_cause := cause.strip_edges().substr(0, 64)
 	if clean_cause == "":
 		clean_cause = "unknown"
@@ -726,6 +749,8 @@ static func respawn_at_sanctuary(state: Dictionary,
 	for key: Variant in s:
 		state[key] = s[key]
 	return {"ok": true, "sanctuary_id": sid,
+		"sanctuary_fallback": sanctuary_fallback,
+		"original_sanctuary_id": original_sid,
 		"sanctuary_pos": (s.get("sanctuary_pos", []) as Array).duplicate(),
 		"hp": float(s["hp"]), "cause": clean_cause,
 		"death_count_same_cause": same, "hint": same >= 3,

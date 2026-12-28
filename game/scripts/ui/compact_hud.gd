@@ -71,6 +71,7 @@ var _cooldowns: Dictionary = {} ## action -> {ready, locked}
 ## PERF-06 batch state (see _setup_batch/_draw_hud).
 var _canvas: Control
 var _chip_text := ""
+var _fonts := {} ## layout_for font sizes, used by the batch draw
 var _btn_hover := {}
 var _btn_down := {}
 var _btn_focus := {}
@@ -204,61 +205,97 @@ func _top_button(text: String, on_pressed: Callable) -> Button:
 
 
 # ---------------------------------------------------------------- layout
+## Font size in units: design size, floored in dp on dense phones.
+## Fixed 11-16 unit fonts are 6.7-9.7dp on POCO-class screens,
+## under the PB16 >=11dp text floor (2026-12-28 UI/touch audit).
+static func font_units(design: int, per_dp: float,
+		min_dp: float) -> int:
+	return SafeAreaLayout.font_size(design, 1.0, per_dp, min_dp)
+
+
 ## Pure geometry for a safe rect. Keys: plate, portrait, hp_bar,
-## hp_label, form_label, chip, pause, journal, message.
-## per_dp = viewport units per dp on the real screen (0 = legacy
-## design geometry for off-device callers; _layout always passes
-## the real value, POCO-class ~1.65).
+## hp_label, form_label, chip, pause, journal, message, fonts,
+## margin, gap. per_dp = viewport units per dp on the real screen
+## (0 = legacy design geometry for off-device callers; _layout
+## always passes the real value, POCO-class ~1.65). With per_dp
+## the plate/strip/chip grow so floored fonts fit, margins are
+## >=12dp and target gaps >=8dp (PB16/29).
 static func layout_for(safe: Rect2, scale: float = 0.92,
 		per_dp: float = 0.0) -> Dictionary:
 	var s := clampf(scale, 0.75, 1.1)
+	var dp := maxf(per_dp, 0.0)
 	# Interactive targets never below 48dp (PB16/29) whatever the
 	# HUD scale / phone density.
-	var target := maxf(TOP_BUTTON * s, 48.0 * maxf(per_dp, 0.0))
-	var plate_w := minf(PLATE_MAX.x * s,
+	var target := maxf(TOP_BUTTON * s, 48.0 * dp)
+	var margin := maxf(MARGIN, 12.0 * dp)
+	var gap := maxf(8.0, 8.0 * dp)
+	var fonts := {
+		"hp": font_units(15, dp, 13.0),
+		"form": font_units(13, dp, 12.0),
+		"shard": font_units(11, dp, 11.0),
+		"cooldown": font_units(14, dp, 12.0),
+		"chip": font_units(16, dp, 14.0),
+		"top": font_units(20, dp, 14.0),
+		"message": font_units(20, dp, 14.0),
+	}
+	var pad := maxf(8.0 * s, 6.0 * dp)
+	var row_h := maxf(24.0 * s, float(fonts["hp"]) * 1.35)
+	var plate_h := maxf(PLATE_MAX.y * s,
+		pad * 2.0 + row_h + maxf(16.0 * s,
+			float(fonts["shard"]) * 1.2))
+	var plate_w := minf(maxf(PLATE_MAX.x * s, 205.0 * dp),
 		maxf(safe.size.x * 0.34, 220.0))
-	var plate := Rect2(safe.position + Vector2(MARGIN, MARGIN),
-		Vector2(plate_w, PLATE_MAX.y * s))
-	var portrait := Rect2(plate.position + Vector2(8, 8) * s,
-		Vector2(48, 48) * s)
-	var content_x := portrait.end.x + 10.0 * s
-	var content_w := plate.end.x - 12.0 * s - content_x
-	var chip_w := minf(CHIP_MAX.x * s, safe.size.x * 0.42)
+	plate_w = minf(plate_w, safe.size.x - margin * 2.0)
+	var plate := Rect2(safe.position + Vector2(margin, margin),
+		Vector2(plate_w, plate_h))
+	var portrait_side := maxf(48.0 * s, plate_h - pad * 2.0)
+	var portrait := Rect2(plate.position + Vector2(pad, pad),
+		Vector2(portrait_side, portrait_side))
+	var content_x := portrait.end.x + maxf(10.0 * s, 6.0 * dp)
+	var content_w := maxf(plate.end.x - pad - content_x, 40.0)
+	var chip_w := minf(maxf(CHIP_MAX.x * s, 255.0 * dp),
+		safe.size.x * 0.42)
 	var chip := Rect2(Vector2(
 		safe.position.x + (safe.size.x - chip_w) * 0.5,
-		safe.position.y + MARGIN),
-		Vector2(chip_w, maxf(CHIP_MAX.y * s,
-			48.0 * maxf(per_dp, 0.0))))
-	var strip := Rect2(Vector2(plate.position.x, plate.end.y + 6.0),
-		Vector2(plate.size.x, 26.0 * s))
+		safe.position.y + margin),
+		Vector2(chip_w, maxf(maxf(CHIP_MAX.y * s, 48.0 * dp),
+			float(fonts["chip"]) * 1.9)))
+	var strip := Rect2(Vector2(plate.position.x, plate.end.y + gap),
+		Vector2(plate.size.x, maxf(26.0 * s,
+			float(fonts["cooldown"]) * 1.5)))
 	# Never let the chip slide under the plate/strip on narrow screens.
-	if chip.position.x < plate.end.x + 8.0:
-		chip.position.y = strip.end.y + 8.0
+	if chip.position.x < plate.end.x + gap:
+		chip.position.y = strip.end.y + gap
 	var btn := target
-	var pause := Rect2(Vector2(safe.end.x - MARGIN - btn,
-		safe.position.y + MARGIN), Vector2(btn, btn))
-	var journal := Rect2(Vector2(pause.position.x - 8.0 - btn,
+	var pause := Rect2(Vector2(safe.end.x - margin - btn,
+		safe.position.y + margin), Vector2(btn, btn))
+	var journal := Rect2(Vector2(pause.position.x - gap - btn,
 		pause.position.y), Vector2(btn, btn))
 	var msg_w := clampf(safe.size.x - 96.0, 200.0, 720.0)
+	var top_row_h := maxf(22.0 * s, float(fonts["shard"]) * 1.2)
 	return {
 		"plate": plate, "portrait": portrait,
-		"hp_bar": Rect2(Vector2(content_x, plate.position.y + 10.0 * s),
-			Vector2(content_w * 0.52, 16.0 * s)),
+		"hp_bar": Rect2(Vector2(content_x, plate.position.y + pad),
+			Vector2(content_w * 0.52,
+				maxf(16.0 * s, float(fonts["hp"]) * 0.8))),
 		"shard_label": Rect2(Vector2(
-			content_x + content_w * 0.54, plate.position.y + 6.0 * s),
-			Vector2(content_w * 0.46, 22.0 * s)),
+			content_x + content_w * 0.54, plate.position.y + pad),
+			Vector2(content_w * 0.46, top_row_h)),
 		"cooldown_strip": strip,
-		"hp_label": Rect2(Vector2(content_x, plate.position.y + 30.0 * s),
-			Vector2(content_w * 0.30, 24.0 * s)),
+		"hp_label": Rect2(Vector2(content_x,
+			plate.end.y - pad - row_h),
+			Vector2(content_w * 0.30, row_h)),
 		"form_label": Rect2(Vector2(content_x + content_w * 0.32,
-			plate.position.y + 30.0 * s),
-			Vector2(content_w * 0.68, 24.0 * s)),
+			plate.end.y - pad - row_h),
+			Vector2(content_w * 0.68, row_h)),
 		"chip": chip, "pause": pause, "journal": journal,
 		"message": Rect2(Vector2(
 			safe.position.x + (safe.size.x - msg_w) * 0.5,
-			chip.end.y + 10.0), Vector2(msg_w, 56.0)),
+			chip.end.y + gap),
+			Vector2(msg_w, maxf(56.0,
+				float(fonts["message"]) * 2.4))),
+		"fonts": fonts, "margin": margin, "gap": gap,
 	}
-
 
 func _safe_rect() -> Rect2:
 	if not is_inside_tree():
@@ -278,6 +315,19 @@ func _layout() -> void:
 		float(DisplayServer.screen_get_dpi()),
 		Vector2(DisplayServer.window_get_size()), view)
 	var geo := layout_for(_safe_rect(), hud_scale, per_dp)
+	_fonts = geo["fonts"]
+	# Node font sizes track the batch-drawn sizes (accessibility /
+	# fallback rendering); message is a real Label. Null-guarded:
+	# _layout runs mid-_ready (set_objective) before every node
+	# exists, same as _place below.
+	for pair: Array in [[_hp_label, "hp"], [_form_label, "form"],
+			[_shard_label, "shard"],
+			[_cooldown_label, "cooldown"], [_chip, "chip"],
+			[_pause_btn, "top"], [_journal_btn, "top"],
+			[_message, "message"]]:
+		if pair[0] != null:
+			(pair[0] as Control).add_theme_font_size_override(
+				"font_size", _fonts[pair[1]])
 	_place(_plate, geo["plate"])
 	_place(_portrait, geo["portrait"])
 	_place(_hp_bar, geo["hp_bar"])
@@ -746,27 +796,32 @@ func _draw_hud(canvas: Control) -> void:
 	var fallbacks: Array[Dictionary] = []
 	var font := canvas.get_theme_default_font()
 	_glyph_text(canvas, font, glyphs, fallbacks, _hp_label.text,
-			Rect2(_hp_label.position, _hp_label.size), 15,
+			Rect2(_hp_label.position, _hp_label.size),
+			int(_fonts.get("hp", 15)),
 			_hp_label.get_theme_color("font_color"),
 			HORIZONTAL_ALIGNMENT_LEFT)
 	_glyph_text(canvas, font, glyphs, fallbacks, _form_label.text,
-			Rect2(_form_label.position, _form_label.size), 13,
+			Rect2(_form_label.position, _form_label.size),
+			int(_fonts.get("form", 13)),
 			_form_label.get_theme_color("font_color"),
 			HORIZONTAL_ALIGNMENT_RIGHT)
 	_glyph_text(canvas, font, glyphs, fallbacks,
 			_cooldown_label.text,
 			Rect2(_cooldown_label.position + Vector2(12, 0),
 					_cooldown_label.size - Vector2(24, 0)),
-			14, _cooldown_label.get_theme_color("font_color"),
+			int(_fonts.get("cooldown", 14)),
+			_cooldown_label.get_theme_color("font_color"),
 			HORIZONTAL_ALIGNMENT_LEFT)
 	if _chip.visible:
 		_glyph_text(canvas, font, glyphs, fallbacks, _chip_text,
 				Rect2(_chip.position + Vector2(24, 0),
-						_chip.size - Vector2(48, 0)), 16,
+						_chip.size - Vector2(48, 0)),
+				int(_fonts.get("chip", 16)),
 				_button_text_colour(_chip),
 				HORIZONTAL_ALIGNMENT_CENTER)
 	_glyph_text(canvas, font, glyphs, fallbacks, "II",
-			Rect2(_pause_btn.position, _pause_btn.size), 20,
+			Rect2(_pause_btn.position, _pause_btn.size),
+			int(_fonts.get("top", 20)),
 			_button_text_colour(_pause_btn),
 			HORIZONTAL_ALIGNMENT_CENTER)
 	for tex_rid: RID in glyphs:

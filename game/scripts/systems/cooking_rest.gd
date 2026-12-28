@@ -54,8 +54,9 @@ func buff_effects() -> Dictionary:
 ## in_boss_phase extends instead of expiring mid-phase.
 func tick(delta: float, paused: bool = false,
 		in_boss_phase: bool = false) -> void:
-	if active_buff == "" or paused or in_boss_phase:
-		return
+	if active_buff == "" or paused or in_boss_phase \
+			or not is_finite(delta) or delta <= 0.0:
+		return ## NaN/negative delta must not wedge/extend the buff.
 	buff_remaining -= delta
 	if buff_remaining <= 0.0:
 		active_buff = ""
@@ -67,6 +68,10 @@ func tick(delta: float, paused: bool = false,
 ## vendors. Returns recovery result + {restocked:true}.
 func rest(kind: String, hp: float, max_hp: float, recovery: SysRecovery,
 		inv: SysInventory, status: SysStatus = null) -> Dictionary:
+	if kind not in ["sanctuary", "meal", "hearth", "inn", "camp"]:
+		# Unknown kind must not forge at_hearth meal healing anywhere.
+		return {"ok": false, "reason": "unknown_rest_kind",
+				"healed": 0.0, "new_hp": hp, "cleansed": []}
 	var source := "sanctuary_rest" if kind == "sanctuary" else "meal_rest"
 	var ctx := {"at_sanctuary": kind == "sanctuary", "at_hearth": true}
 	var r := recovery.heal(source, hp, max_hp, ctx, status)
@@ -93,5 +98,8 @@ func from_dict(d: Dictionary) -> void:
 	active_buff = String(d.get("active_buff", ""))
 	if active_buff not in SysBalance.MEAL_BUFF_CLASSES:
 		active_buff = ""
-	buff_remaining = maxf(float(d.get("buff_remaining", 0.0)), 0.0)
+	var raw_left := float(d.get("buff_remaining", 0.0))
+	buff_remaining = maxf(raw_left, 0.0) if is_finite(raw_left) else 0.0
+	if buff_remaining <= 0.0:
+		active_buff = "" ## Expired/NaN-duration buff must not persist.
 	shared_meals = maxi(int(d.get("shared_meals", 0)), 0)

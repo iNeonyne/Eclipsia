@@ -1,0 +1,20 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_integrator_main_lane.gd
+Running Script: res://tests/gdscript/test_integrator_main_lane.gd
+	- test_corrupt_and_recovered_summaries_survive_main
+
+[1m=== Script: res://tests/gdscript/test_integrator_main_lane.gd ===[0m
+  [1mtest_corrupt_and_recovered_summaries_survive_main[0m
+	- test_front_load_refuses_damaged_slot_honestly
+
+[1m=== Script: res://tests/gdscript/test_integrator_main_lane.gd ===[0m
+  [1mtest_front_load_refuses_damaged_slot_honestly[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 2
+Passing Asserts: 17
+Failing Asserts: None!
+=================================
+

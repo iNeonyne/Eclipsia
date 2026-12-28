@@ -1,0 +1,29 @@
+CMD: timeout 1200 /home/hatch/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64 --headless --path ~/workspace/.truth-frozen/game --import (resume; frozen HEAD ead539c snapshot)
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+WARNING: Missing .uid file for path "res://tests/gdscript/test_gameplay_cycle7_lane.gd". The file was re-created from cache.
+     at: _process_file_system (editor/file_system/editor_file_system.cpp:1392)
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (6 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Combat3DInputBuffer[39m[0m
+[  14% ] [90m[1mupdate_scripts_classes[22m | TelegraphMarker3D[39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | Elyra[39m[0m
+[  42% ] [90m[1mupdate_scripts_classes[22m | Main3D[39m[0m
+[  57% ] [90m[1mupdate_scripts_classes[22m | SaveGame[39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | ShardForms[39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+EXIT_CODE=0

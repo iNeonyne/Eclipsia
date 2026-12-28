@@ -1,0 +1,81 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_combat3d.gd
+Running Script: res://tests/gdscript/test_combat3d.gd
+	- test_input_buffer_200ms
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_input_buffer_200ms[0m
+	- test_soft_target_priority
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_soft_target_priority[0m
+	- test_shard_rig_12_orbit_to_dual
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_shard_rig_12_orbit_to_dual[0m
+	- test_telegraph_floor_and_fire
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_telegraph_floor_and_fire[0m
+	- test_remnant_hp_hurt_death_revive
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_remnant_hp_hurt_death_revive[0m
+	- test_player_dash_iframes_and_attack
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_player_dash_iframes_and_attack[0m
+	- test_arena_telegraph_strike_and_dodge
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_arena_telegraph_strike_and_dodge[0m
+	- test_arena_scene_loads
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_arena_scene_loads[0m
+	- test_form_kit_structure
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_form_kit_structure[0m
+	- test_shard_sword_scythe_allocations
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_shard_sword_scythe_allocations[0m
+	- test_forms_attack_and_switch
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_forms_attack_and_switch[0m
+	- test_skills_per_form
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_skills_per_form[0m
+	- test_ultimate_self_damage_floor
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_ultimate_self_damage_floor[0m
+	- test_status_buildup_trigger_decay
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_status_buildup_trigger_decay[0m
+	- test_poise_break_interrupt_and_hyperarmor
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_poise_break_interrupt_and_hyperarmor[0m
+	- test_enemy_ai_chase_and_caps
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_enemy_ai_chase_and_caps[0m
+	- test_boss_phases_66_33
+
+[1m=== Script: res://tests/gdscript/test_combat3d.gd ===[0m
+  [1mtest_boss_phases_66_33[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 17
+Passing Asserts: 186
+Failing Asserts: None!
+Orphaned Objects: 1076
+=================================
+

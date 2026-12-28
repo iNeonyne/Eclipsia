@@ -16,7 +16,7 @@ signal closed
 signal changed(mode: String) ## a transaction succeeded; persist me
 signal service_requested(vendor_id: String, service: String)
 
-const BUTTON_H := 56.0
+const BUTTON_H := 56.0 ## design units; button_height() floors at 48dp
 const TITLES := {"vendor": "Trade", "cooking": "Cook at the hearth",
 	"crafting": "Workbench"}
 const REASONS := {
@@ -48,6 +48,7 @@ var _panel: PanelContainer
 var _title: Label
 var _status: Label
 var _body: VBoxContainer
+var _close_button: Button
 
 
 static func pretty(id: String) -> String:
@@ -94,9 +95,12 @@ func _build() -> void:
 	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_title)
 	var close_button := Button.new()
+	_close_button = close_button
 	close_button.text = "Close"
-	close_button.custom_minimum_size = Vector2(120.0, BUTTON_H)
-	close_button.add_theme_font_size_override("font_size", 19)
+	close_button.custom_minimum_size = Vector2(
+		maxf(120.0, 72.0 * _per_dp()), button_height())
+	close_button.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(19, 1.0, _per_dp()))
 	UiKit.style_button(close_button)
 	close_button.pressed.connect(close)
 	head.add_child(close_button)
@@ -115,13 +119,29 @@ func _build() -> void:
 	scroll.add_child(_body)
 
 
+func _per_dp() -> float:
+	return SafeAreaLayout.current_per_dp(self)
+
+
+## Row height: 56 design units is only ~34dp on a POCO-class
+## screen, so floor at 48dp (PB16/29).
+func button_height() -> float:
+	return SafeAreaLayout.target_units(BUTTON_H, _per_dp())
+
+
 func _layout() -> void:
 	if _panel == null or not is_inside_tree():
 		return
 	var safe := SafeAreaLayout.current_safe_rect(self)
-	var rect := SafeAreaLayout.panel_rect(safe, Vector2(860.0, 700.0))
+	var rect := SafeAreaLayout.panel_rect(safe, Vector2(860.0, 700.0),
+		SafeAreaLayout.target_units(16.0, _per_dp(), 12.0))
 	_panel.position = rect.position
 	_panel.size = rect.size
+	if _body != null:
+		_body.add_theme_constant_override("separation",
+			int(ceil(SafeAreaLayout.gap_units(_per_dp()))))
+	if _close_button != null:
+		_close_button.custom_minimum_size.y = button_height()
 
 
 # ------------------------------------------------------------------ API
@@ -281,7 +301,8 @@ func _label(text: String) -> void:
 	var label := Label.new()
 	label.text = text
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(17, 1.0, _per_dp()))
 	label.add_theme_color_override("font_color", UiKit.PAPER_TEXT)
 	_body.add_child(label)
 
@@ -290,8 +311,9 @@ func _row(text: String, on_pressed: Callable, enabled: bool) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.disabled = not enabled
-	button.custom_minimum_size = Vector2(0.0, BUTTON_H)
-	button.add_theme_font_size_override("font_size", 18)
+	button.custom_minimum_size = Vector2(0.0, button_height())
+	button.add_theme_font_size_override("font_size",
+		SafeAreaLayout.font_size(18, 1.0, _per_dp()))
 	button.clip_text = true
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	UiKit.style_button(button)

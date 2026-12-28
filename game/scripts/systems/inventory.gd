@@ -37,7 +37,10 @@ func remove(id: String, amount: int) -> bool:
 
 func has_all(ingredients: Dictionary) -> bool:
 	for id: String in ingredients:
-		if count(id) < int(ingredients[id]):
+		# Negative/zero ingredient counts are invalid recipes, not
+		# free passes (consume_all would silently no-op them).
+		if int(ingredients[id]) < 1 \
+				or count(id) < int(ingredients[id]):
 			return false
 	return true
 
@@ -47,7 +50,8 @@ func consume_all(ingredients: Dictionary) -> bool:
 	if not has_all(ingredients):
 		return false
 	for id: String in ingredients:
-		remove(id, int(ingredients[id]))
+		if not remove(id, int(ingredients[id])):
+			return false
 	return true
 
 

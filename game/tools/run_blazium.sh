@@ -6,7 +6,10 @@ B="${BLAZIUM:-$HOME/workspace/tools/blazium/BlaziumEditor_v0.9.149_linux.x86_64}
 CMD="${1:-all}"
 echo "Blazium: $(timeout 30 "$B" --headless --version)"
 case "$CMD" in
-  import)   timeout 300 "$B" --headless --path "$PROJECT" --import ;;
+  # Cold import measured >600s at ~94% (truth rerun 2026-12-28,
+  # resume then finished in ~16s): 300s could never pass cold.
+  # 1200s = ~2x measured cold time; warm imports exit in seconds.
+  import)   timeout 1200 "$B" --headless --path "$PROJECT" --import ;;
   autowork) timeout 300 "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript ;;
   autotest) timeout 600 "$B" --headless --path "$PROJECT" --aw-dir=res://tests/gdscript ;;
   playthrough) timeout 300 "$B" --headless --path "$PROJECT" -s tools/playthrough_ch1_3d.gd ;;

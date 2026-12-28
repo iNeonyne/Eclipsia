@@ -1,0 +1,395 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_integrator_wiring_20261228.gd
+Running Script: res://tests/gdscript/test_integrator_wiring_20261228.gd
+	- test_ch1_unlock_gates_input_and_hud
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_ch1_unlock_gates_input_and_hud[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_resonance_unlocks_dawnbrand_only
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_resonance_unlocks_dawnbrand_only[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_form_unlock_chapters_and_loaded_restore
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_form_unlock_chapters_and_loaded_restore[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1302)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _on_form_swap (res://scripts/main_3d.gd:2136)
+         [5] test_form_unlock_chapters_and_loaded_restore (res://tests/gdscript/test_integrator_wiring_20261228.gd:131)
+         [6] __run_tests__ (gdscript://-9223371980282001379.gd:69)
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1302)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _on_form_swap (res://scripts/main_3d.gd:2136)
+         [5] test_form_unlock_chapters_and_loaded_restore (res://tests/gdscript/test_integrator_wiring_20261228.gd:135)
+         [6] __run_tests__ (gdscript://-9223371980282001379.gd:69)
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1302)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _on_form_swap (res://scripts/main_3d.gd:2136)
+         [5] test_form_unlock_chapters_and_loaded_restore (res://tests/gdscript/test_integrator_wiring_20261228.gd:136)
+         [6] __run_tests__ (gdscript://-9223371980282001379.gd:69)
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1302)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] test_form_unlock_chapters_and_loaded_restore (res://tests/gdscript/test_integrator_wiring_20261228.gd:138)
+         [5] __run_tests__ (gdscript://-9223371980282001379.gd:69)
+WARNING: VfxManager pool exhausted: shard_transform
+     at: push_warning (core/variant/variant_utility.cpp:1034)
+     GDScript backtrace (most recent call first):
+         [0] _checkout (res://scripts/vfx/vfx_manager.gd:108)
+         [1] spawn_shard_transform (res://scripts/vfx/vfx_manager.gd:171)
+         [2] _on_player_form_changed (res://scripts/main_3d.gd:1302)
+         [3] set_form (res://scripts/combat3d/player_proto.gd:251)
+         [4] _apply_loaded_state (res://scripts/main_3d.gd:984)
+         [5] test_form_unlock_chapters_and_loaded_restore (res://tests/gdscript/test_integrator_wiring_20261228.gd:140)
+         [6] __run_tests__ (gdscript://-9223371980282001379.gd:69)
+	- test_dialogue_skip_guard_and_seen_sync
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_dialogue_skip_guard_and_seen_sync[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_alba_reoffer_line_then_offer
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_alba_reoffer_line_then_offer[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_alba_abandon_line_then_reaccept
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_alba_abandon_line_then_reaccept[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_settings_consumers
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_settings_consumers[0m
+NpcSpriteLayer: { "alba": "bound", "nia": "bound", "maren": "bound", "millow_repairer": "kit_fallback:no_detailed_sprite", "ford_trader": "kit_fallback:no_detailed_sprite", "villager_woman": "kit_fallback:no_detailed_sprite", "villager_man": "kit_fallback:no_detailed_sprite", "villager_child": "kit_fallback:no_detailed_sprite", "shrine_keeper": "bound", "guard_captain": "bound", "innkeeper": "bound", "scout_cartographer": "bound", "smith": "bound", "messenger_boy": "bound" }
+	- test_corrupted_remnant_token_cost
+
+[1m=== Script: res://tests/gdscript/test_integrator_wiring_20261228.gd ===[0m
+  [1mtest_corrupted_remnant_token_cost[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 8
+Passing Asserts: 77
+Failing Asserts: None!
+Orphaned Objects: 3287
+=================================
+
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90
+BRIARFORD_MODELS fallback_collision=west_aldenmere_vista_82
+PERF05 atlas_repack MergedStatic_prop_briar_cottage_alba 11->2
+PERF05 atlas_repack MergedStatic_prop_briar_inn 13->2
+PERF05 atlas_repack MergedStatic_prop_briar_shrine 11->4
+PERF05 atlas_repack MergedStatic_var_inn_sign-rose_lantern-warm 13->3
+PERF05 atlas_repack MergedStatic_var_shrine_banner 11->4
+PERF05 atlas_repack MergedStatic_west_battle_shrine_b1_LOD1 10->4
+PERF06 fold MergedStatic_prop_briar_cottage_alba 2->1
+PERF06 fold MergedStatic_prop_briar_inn 2->1
+PERF06 fold MergedStatic_prop_briar_shrine 4->2
+PERF06 fold MergedStatic_var_inn_sign-rose_lantern-warm 3->2
+PERF06 fold MergedStatic_var_shrine_banner 4->2
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-slate_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-terracotta_wall-rose 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-cream 9->5
+PERF06 fold MergedStatic_var_cottage_roof-thatch_wall-rose 9->5
+PERF06 fold MergedStatic_var_tree-a_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-a_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-a_v3-tall-warm 2->1
+PERF06 fold MergedStatic_var_tree-b_v1-small-deep 2->1
+PERF06 fold MergedStatic_var_tree-b_v2-large-light 2->1
+PERF06 fold MergedStatic_var_tree-b_v3-tall-warm 2->1
+PERF06 fold MergedStatic_west_battle_shrine_b1 11->9
+PERF06 fold MergedStatic_west_battle_shrine_b1_LOD1 4->2
+PERF06 fold Merged_cottage_a_LOD0_c0_0 9->6
+PERF06 fold Merged_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c0_0 9->6
+PERF06 fold MergedLOD1_cottage_a_LOD0_c-1_1 9->6
+PERF06 fold Merged_tree_a_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c-1_0 2->1
+PERF06 fold Merged_tree_a_LOD0_c1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c-1_0 2->1
+PERF06 fold MergedLOD1_tree_a_LOD0_c1_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_0 2->1
+PERF06 fold Merged_tree_b_LOD0_c0_1 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_0 2->1
+PERF06 fold MergedLOD1_tree_b_LOD0_c0_1 2->1
+PERF05 atlas_repack ChunkStatic_1_-1_p 5->2
+BRIARFORD_MODELS placed=136 col_converted=104 merged=136->295 occluders=90

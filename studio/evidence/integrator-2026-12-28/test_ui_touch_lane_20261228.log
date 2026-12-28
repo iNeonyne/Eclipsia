@@ -1,0 +1,45 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd
+Running Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd
+	- test_safe_area_density_floors
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_safe_area_density_floors[0m
+	- test_compact_hud_readability_metrics_poco
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_compact_hud_readability_metrics_poco[0m
+	- test_cluster_gaps_margins_and_mirror_poco
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_cluster_gaps_margins_and_mirror_poco[0m
+	- test_cluster_multitouch_same_button_and_buffer
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_cluster_multitouch_same_button_and_buffer[0m
+	- test_legacy_touch_controls_same_button_refcount
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_legacy_touch_controls_same_button_refcount[0m
+	- test_dialogue_choice_polish_wiring
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_dialogue_choice_polish_wiring[0m
+	- test_quest_marker_modes_and_screen_button_floors
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_quest_marker_modes_and_screen_button_floors[0m
+	- test_pause_settings_left_handed_and_marker_toggle
+
+[1m=== Script: res://tests/gdscript/test_ui_touch_lane_20261228.gd ===[0m
+  [1mtest_pause_settings_left_handed_and_marker_toggle[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 8
+Passing Asserts: 185
+Failing Asserts: None!
+Orphaned Objects: 2
+=================================
+

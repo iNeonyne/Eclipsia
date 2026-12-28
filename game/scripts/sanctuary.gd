@@ -90,11 +90,11 @@ func respawn_point() -> Vector2:
 func mark_discovered() -> bool:
 	if node_kind == KIND_SHRINE:
 		return false # shrines are seen, never discovered as travel nodes
-	if _ledger != null:
-		_ledger.call("discover", String(sanctuary_id))
 	if is_discovered:
 		return false
 	is_discovered = true
+	if _ledger != null:
+		_ledger.call("discover", String(sanctuary_id))
 	discovered.emit(self)
 	queue_redraw()
 	return true
@@ -114,8 +114,13 @@ func restore_discovered(saved_ids: Array) -> bool:
 
 
 static func services_for(kind: StringName) -> Array[String]:
-	return SHRINE_SERVICES.duplicate() if kind == KIND_SHRINE \
-		else SERVICES.duplicate()
+	# Fail closed: an unknown/corrupt kind grants no services,
+	# never the full sanctuary list.
+	if kind == KIND_SHRINE:
+		return SHRINE_SERVICES.duplicate()
+	if kind == KIND_SANCTUARY:
+		return SERVICES.duplicate()
+	return []
 
 
 static func is_service_allowed(kind: StringName, service: String) -> bool:
@@ -233,7 +238,11 @@ func _draw() -> void:
 
 	if player_near:
 		var font := ThemeDB.fallback_font
-		var text := "E / USE — rest at %s" % display_name
+		# Shrines are examine/resonance only (95 §1): the prompt
+		# must never promise rest/respawn/fast-travel there.
+		var text := ("E / USE — examine %s" % display_name) \
+			if node_kind == KIND_SHRINE \
+			else ("E / USE — rest at %s" % display_name)
 		var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 19)
 		draw_string(font, Vector2(-text_size.x * 0.5, -SPRITE_TARGET_HEIGHT - 18.0),
 			text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 19, Color(1.0, 0.9, 0.55))

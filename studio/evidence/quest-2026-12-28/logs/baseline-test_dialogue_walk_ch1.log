@@ -1,0 +1,345 @@
+Blazium Engine v0.9.149.release (4.8.dev.blazium).60a2daaec (2026-12-26 12:11:49 UTC) - https://blazium.app
+
+Running Script: res://tests/gdscript/test_dialogue_walk_ch1.gd
+Running Script: res://tests/gdscript/test_dialogue_walk_ch1.gd
+	- test_loader_is_index_driven_and_data_validates
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_loader_is_index_driven_and_data_validates[0m
+	- test_walk_every_sequence_and_choice_branch
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_walk_every_sequence_and_choice_branch[0m
+	- test_conditional_selector_lines_all_exist_and_play
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_conditional_selector_lines_all_exist_and_play[0m
+ERROR: Unable to open file: res://.godot/imported/dialogue_box.png-05dd5e50d20eb8c3fff0732540e1bbf3.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:785)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/dialogue_box.png-05dd5e50d20eb8c3fff0732540e1bbf3.ctex.
+ERROR: Failed loading resource: res://.godot/imported/dialogue_box.png-05dd5e50d20eb8c3fff0732540e1bbf3.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:785)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/dialogue_box.png-05dd5e50d20eb8c3fff0732540e1bbf3.ctex.
+ERROR: Failed loading resource: res://assets/ui/panels/dialogue_box.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:785)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/panels/dialogue_box.png.
+ERROR: Unable to open file: res://.godot/imported/panel_dark.png-4cdf79fe3e5673a24ff60a7a8ed9eb39.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:794)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/panel_dark.png-4cdf79fe3e5673a24ff60a7a8ed9eb39.ctex.
+ERROR: Failed loading resource: res://.godot/imported/panel_dark.png-4cdf79fe3e5673a24ff60a7a8ed9eb39.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:794)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/panel_dark.png-4cdf79fe3e5673a24ff60a7a8ed9eb39.ctex.
+ERROR: Failed loading resource: res://assets/ui/panels/panel_dark.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] panel_style (res://scripts/ui/ui_kit.gd:59)
+       [2] _build_ui (res://scripts/dialogue.gd:794)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/panels/panel_dark.png.
+ERROR: Unable to open file: res://.godot/imported/nameplate.png-01845a6aa58f7a9b9c45f1eaa787e054.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] style_nameplate (res://scripts/ui/ui_kit.gd:144)
+       [2] _build_ui (res://scripts/dialogue.gd:815)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/nameplate.png-01845a6aa58f7a9b9c45f1eaa787e054.ctex.
+ERROR: Failed loading resource: res://.godot/imported/nameplate.png-01845a6aa58f7a9b9c45f1eaa787e054.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] style_nameplate (res://scripts/ui/ui_kit.gd:144)
+       [2] _build_ui (res://scripts/dialogue.gd:815)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/nameplate.png-01845a6aa58f7a9b9c45f1eaa787e054.ctex.
+ERROR: Failed loading resource: res://assets/ui/panels/nameplate.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] style_nameplate (res://scripts/ui/ui_kit.gd:144)
+       [2] _build_ui (res://scripts/dialogue.gd:815)
+       [3] _start (res://scripts/dialogue.gd:637)
+       [4] start_line (res://scripts/dialogue.gd:615)
+       [5] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [6] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/panels/nameplate.png.
+ERROR: Unable to open file: res://.godot/imported/button_secondary_normal.png-a84519cf5d8c804b4077cccb21b84ab7.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/button_secondary_normal.png-a84519cf5d8c804b4077cccb21b84ab7.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_secondary_normal.png-a84519cf5d8c804b4077cccb21b84ab7.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/button_secondary_normal.png-a84519cf5d8c804b4077cccb21b84ab7.ctex.
+ERROR: Failed loading resource: res://assets/ui/buttons/button_secondary_normal.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/buttons/button_secondary_normal.png.
+ERROR: Unable to open file: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+ERROR: Failed loading resource: res://assets/ui/buttons/button_secondary_hover.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/buttons/button_secondary_hover.png.
+ERROR: Unable to open file: res://.godot/imported/button_secondary_pressed.png-ac73784157d20e159e91a0ab82583d84.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/button_secondary_pressed.png-ac73784157d20e159e91a0ab82583d84.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_secondary_pressed.png-ac73784157d20e159e91a0ab82583d84.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/button_secondary_pressed.png-ac73784157d20e159e91a0ab82583d84.ctex.
+ERROR: Failed loading resource: res://assets/ui/buttons/button_secondary_pressed.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/buttons/button_secondary_pressed.png.
+ERROR: Unable to open file: res://.godot/imported/button_secondary_disabled.png-9f53d6fcb605d855e88d04de8937979b.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/button_secondary_disabled.png-9f53d6fcb605d855e88d04de8937979b.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_secondary_disabled.png-9f53d6fcb605d855e88d04de8937979b.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/button_secondary_disabled.png-9f53d6fcb605d855e88d04de8937979b.ctex.
+ERROR: Failed loading resource: res://assets/ui/buttons/button_secondary_disabled.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:65)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/buttons/button_secondary_disabled.png.
+ERROR: Unable to open file: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:67)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+ERROR: Failed loading resource: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:67)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/button_secondary_hover.png-98a6e77a8b2a29108026fbb42b866c3c.ctex.
+ERROR: Failed loading resource: res://assets/ui/buttons/button_secondary_hover.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] texture_style (res://scripts/ui/ui_kit.gd:44)
+       [1] _button_box (res://scripts/ui/ui_kit.gd:83)
+       [2] style_button (res://scripts/ui/ui_kit.gd:67)
+       [3] _build_ui (res://scripts/dialogue.gd:827)
+       [4] _start (res://scripts/dialogue.gd:637)
+       [5] start_line (res://scripts/dialogue.gd:615)
+       [6] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [7] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/buttons/button_secondary_hover.png.
+ERROR: Unable to open file: res://.godot/imported/portrait_alba.png-353cf4b202b3ba01f22b6876f1365538.ctex.
+   at: _load_data (scene/resources/compressed_texture.cpp:45)
+   GDScript backtrace (most recent call first):
+       [0] _apply_portrait (res://scripts/dialogue.gd:247)
+       [1] _show (res://scripts/dialogue.gd:719)
+       [2] _start (res://scripts/dialogue.gd:656)
+       [3] start_line (res://scripts/dialogue.gd:615)
+       [4] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [5] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] scene/resources/compressed_texture.cpp:45 Condition "f.is_null()" is true. Returning: ERR_CANT_OPEN Unable to open file: res://.godot/imported/portrait_alba.png-353cf4b202b3ba01f22b6876f1365538.ctex.
+ERROR: Failed loading resource: res://.godot/imported/portrait_alba.png-353cf4b202b3ba01f22b6876f1365538.ctex.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _apply_portrait (res://scripts/dialogue.gd:247)
+       [1] _show (res://scripts/dialogue.gd:719)
+       [2] _start (res://scripts/dialogue.gd:656)
+       [3] start_line (res://scripts/dialogue.gd:615)
+       [4] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [5] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://.godot/imported/portrait_alba.png-353cf4b202b3ba01f22b6876f1365538.ctex.
+ERROR: Failed loading resource: res://assets/ui/portraits/portrait_alba.png.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _apply_portrait (res://scripts/dialogue.gd:247)
+       [1] _show (res://scripts/dialogue.gd:719)
+       [2] _start (res://scripts/dialogue.gd:656)
+       [3] start_line (res://scripts/dialogue.gd:615)
+       [4] test_conditional_selector_lines_all_exist_and_play (res://tests/gdscript/test_dialogue_walk_ch1.gd:106)
+       [5] __run_tests__ (gdscript://-9223371991908612067.gd:69)
+		[FAIL] core/io/resource_loader.cpp:317 Condition "found" is true. Returning: Ref<Resource>() Failed loading resource: res://assets/ui/portraits/portrait_alba.png.
+	- test_full_ch1_chain_flags_quest_and_save_roundtrip
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_full_ch1_chain_flags_quest_and_save_roundtrip[0m
+	- test_pot_choice_bark_and_staging_gates
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_pot_choice_bark_and_staging_gates[0m
+	- test_save_rehydrates_unlocks_and_mirrors
+
+[1m=== Script: res://tests/gdscript/test_dialogue_walk_ch1.gd ===[0m
+  [1mtest_save_rehydrates_unlocks_and_mirrors[0m
+
+=================================
+AUTOWORK TEST SUMMARY
+Tests Run: 6
+Passing Asserts: 459
+Failing Asserts: 27
+=================================
+

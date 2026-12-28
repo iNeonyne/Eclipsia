@@ -64,7 +64,10 @@ def run(mutate=None):
     # 2D pixel pages must not. Split the old blanket check.
     bad = [r["path"] for r in rows if r["mips"]
            and not r["path"].startswith("assets/models/")]
-    check("pixel_mipmaps_off_2d", not bad, f"mipmapped2d={bad[:3]}")
+    # Count first: the [:3] sample alone read as "3 files" when the
+    # truth rerun (2026-12-28) had 49 mipmapped 2D pages.
+    check("pixel_mipmaps_off_2d", not bad,
+          f"mipmapped2d_count={len(bad)} mipmapped2d={bad[:3]}")
     model_tex = [r for r in rows
                  if r["path"].startswith("assets/models/")]
     _unmip = [r["path"] for r in model_tex if not r["mips"]]
@@ -78,7 +81,40 @@ def run(mutate=None):
           "textures/vram_compression/import_etc2_astc=true" in proj)
     big = [r["path"] for r in shipped if max(r["w"], r["h"]) > 2048
            and not r["path"].startswith("assets/models/")]
-    check("shipped_page_le_2048", not big, f"oversize={big[:3]}")
+    check("shipped_page_le_2048", not big,
+          f"oversize_count={len(big)} oversize={big[:3]}")
+    # Preview/capture sheets are never runtime textures; shipping
+    # them is pure APK + residency-model waste (74.55 MiB at the
+    # 2026-12-28 truth rerun). Fix is an export exclude_filter
+    # entry (config, owner approval), not deleting the sheets.
+    previews = [r for r in shipped if "preview" in r["path"]
+                or "engine_capture" in r["path"]]
+    check("no_preview_capture_shipped", not previews,
+          f"count={len(previews)} "
+          f"rgba_mib={sum(r['rgba_mib'] for r in previews):.2f} "
+          f"{[r['path'] for r in previews[:3]]}")
+    # Images with no .import are invisible to collect() above, but
+    # a cold import/export generates .import for them and they
+    # then count as shipped (truth rerun: 63 files, worst resident
+    # 1368 -> 2064 MiB, incl. 4x 72 MiB cast core8dir atlases
+    # referenced by .tres SpriteFrames). FAIL so the pre-import
+    # number can never again read as the shipped truth.
+    missing = []
+    for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp"):
+        for p in sorted((ROOT / "assets").glob(f"**/{ext}")):
+            if not pathlib.Path(str(p) + ".import").exists():
+                try:
+                    with Image.open(p) as img:
+                        w, h = img.size
+                except Exception:
+                    continue
+                missing.append((str(p.relative_to(ROOT)),
+                                w * h * 4 / 1048576))
+    missing.sort(key=lambda x: -x[1])
+    check("no_missing_import_images", not missing,
+          f"count={len(missing)} "
+          f"rgba_mib={sum(m for _, m in missing):.2f} "
+          f"top={[(p, round(m, 2)) for p, m in missing[:3]]}")
     # Cycle5/6 residency truth: registry models stream per region,
     # so all-shipped is APK size, not residency. NOTE (ASSET-01,
     # cycle2): the claimed cycle6/7 dedupe to shared/ uri refs is
@@ -260,7 +296,13 @@ def run(mutate=None):
                       "all_assets_mib": round(sum(r['rgba_mib'] for r in rows), 2),
                       "target_mib": TARGET_MIB, "hard_mib": HARD_MIB,
                       "top_shipped": [(r["path"], round(r["rgba_mib"], 2))
-                                      for r in sorted(shipped, key=lambda r: -r["rgba_mib"])[:5]]}))
+                                      for r in sorted(shipped, key=lambda r: -r["rgba_mib"])[:5]],
+                      "top_always": [(p, round(m, 2)) for p, m in
+                                     sorted(always_map.items(),
+                                            key=lambda kv: -kv[1])[:5]],
+                      "missing_import_count": len(missing),
+                      "missing_import_mib": round(
+                          sum(m for _, m in missing), 2)}))
     print(f"{sum(checks)}/{len(checks)} PASS")
     return 0 if all(checks) else 1
 
