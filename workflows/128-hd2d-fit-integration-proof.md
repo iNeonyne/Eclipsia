@@ -44,7 +44,7 @@ from locked numbers, checkable by hand.
 | Roof/wall occlusion, interiors, reveal state machine (systems A/B/C) | 43 | Capture sprite behaviour across 43's states |
 | HD-2D presentation mechanics, depth/sorting engine contract | 01 (§11/§12) | Verify behaviour in frame; never re-spec the mechanism |
 | Lighting rig, presets, shadow rig | 24 | Capture under named presets; report mismatch |
-| Palette/colour law | 30 + latest locks (normal palette, blue allowed) | Check reserved-colour read in frame; PB-D2/PB-D4 identity wording flagged |
+| Palette/colour law | 30 + latest locks (normal palette, blue allowed) | Check reserved-colour read in frame |
 | Renderer cost, draw calls, device budgets | 52 / BOUNDARIES | Record worst-view counts; budgets stay pointers |
 | **Integrated fit proof: capture set, measurement method, pass proposal, verdict packet** | **128** | — |
 

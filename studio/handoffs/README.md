@@ -93,7 +93,7 @@ NOT RUN in the cycle digest — never silently carried.
 
 ## Freshness rule — handoffs go stale
 
-- **A handoff is stale after the next studio cycle or any state
+- **A handoff is stale after 48h, the next studio cycle or any state
   change** (new Neonyne decision, gate/verdict change,
   integration, push, tree freeze/thaw) that touches its subject,
   whichever comes first. Stale = history, not current truth. The
@@ -121,7 +121,6 @@ each handoff — not only when integrating.
 | Date | Lane | Task | Status | Data as of (last cycle update) | Superseded by | Path |
 |---|---|---|---|---|---|---|
 | 2026-12-28 | mr-mak adoption (lane A) | First handoff: honest studio state, decisions, mr-mak items being added, dirty-tree/behind-origin warning | DONE_WITH_CONCERNS (maker-reported; QC/integration NOT RUN) | 2026-12-28 as filed; cycle update NOT RUN — integrator to stamp next cycle | — | `2026-12-28-mr-mak-adoption.md` |
-
 | 2026-12-28 | mr-mak adopt (129 completion) | 129 completion: manifest registry created empty, §1.2 three-layer index, path fixes | DONE_WITH_CONCERNS (maker-reported; QC/integration NOT RUN) | 2026-12-28 as filed; cycle update NOT RUN | — | `2026-12-28-129-completion-manifest-index.md` |
 
 Template (not a handoff): `TEMPLATE-feature-handoff.md`.

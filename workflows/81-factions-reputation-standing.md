@@ -53,10 +53,10 @@ travellers, corrupted-god cult remnants. Writers own the roster
 
 | Channel | Example |
 |---|---|
-| Access | church archive door, clan camp inner circle, shortcut gate |
+| Access | `sealed_by_story` interactable locks only (D28): church archive door, clan camp inner circle, shortcut door — never region/border traversal |
 | Services | vendor stock depth/prices (82), inn/hearth welcome (78) |
 | Information | rumours, map pins, lore tiers (59/13) |
-| Safety | patrols warn vs attack; safe passage through checkpoints |
+| Safety | patrols warn vs attack; kinder road — traversal/loading never closed by standing (D28) |
 | Scenes | table invitations, festival roles, confrontation scenes |
 | Restoration | faction co-funds/blocks projects (79) |
 
@@ -82,7 +82,7 @@ journal records the road not taken without punishment (65).
 ## 5. Hostility & combat rules
 
 - Hostile ≠ attack-on-sight everywhere: hostility is placed
-  (checkpoint, camp, authored ambush) and telegraphed (banner,
+  (camp, authored ambush point) and telegraphed (banner,
   warning bark, drawn weapons) before combat (07 fairness).
 - Faction NPCs who turn hostile use enemy roster entries (61) with
   humanoid 2D sprite sets (121 cast contract; cast medium is

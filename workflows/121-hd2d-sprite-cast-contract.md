@@ -178,14 +178,14 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
 - **No floating crystals** in idle (0 shown). Weapon = **short dual
   crystal daggers, separate combat-layer 2D sprites, never baked**
   into body/cloak. Each dagger: own pivot, white-family crystal,
-  never purple (blue belongs to Elyra's short spine core on the back
+  never purple (blue belongs to Elyra's segmented spine core (upper-back→waist, 8 orbs as drawn) on the back
   only, not dagger tint), clean points; **gloves kept** on the hands.
 - Anchor table per direction for the dagger pair (x,y in cell px,
   relative to feet origin) + depth class (behind body / beside /
   front), authored for `s`/`se`/`e`/`ne`, mirrored partner derived by
   negating x about the feet origin with left/right dagger order
-  reversed, authored for `n` (back view also carries the short blue
-  spine core; front views carry no chest core). 16-dir stretch
+  reversed, authored for `n` (back view also carries the blue segmented
+  spine core (upper-back→waist, 8 orbs as drawn); front views carry no chest core). 16-dir stretch
   interpolates anchors; depth class flips only at `e/w`.
 - Layer order within character: behind-body dagger → body →
   front dagger → glow/aura (separate blended layer). Production
@@ -340,8 +340,8 @@ Checks (FAIL blocks handoff, WARN = maker fixes or records waiver):
    as DMG-aware until then.
 6. Weapon set: idle files/captures show **0 floating crystals**;
    combat dagger set = exactly **short dual crystal daggers**,
-   white-family dominant, never purple (blue is Elyra's short spine
-   core, back only, not dagger tint). Legacy `--expect-shards 12`
+   white-family dominant, never purple (blue is Elyra's segmented spine
+   core (upper-back→waist, 8 orbs as drawn), back only, not dagger tint). Legacy `--expect-shards 12`
    behaviour, if still in the script, is stale and must be updated/
    independently code-QC'd before it gates a batch — status NOT RUN.
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error. JSON mode

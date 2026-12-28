@@ -14,14 +14,22 @@ Stdlib only. Checks, without modifying anything:
      path, or link resolving to the file inside the index's Index
      section (whole file if it has no Index heading) — a substring of
      a longer name, a mention in prose before that section, or a
-     fenced-code example does not count. ATX, setext and HTML
-     headings all count as headings; HTML <a href>/<img src> links
-     and <code> paths count like their Markdown forms, while HTML
-     comments and <pre> examples index/link nothing. Links are
-     resolved exactly
-     as written relative to studio/handoffs/ (no basename fallback);
-     external/anchor links are ignored, local non-.md links and
-     reference-style links are checked too.
+     code example does not count: fenced code (a closing fence must
+     use the same character, be at least as long as the opener, and
+     carry no info string) and indented code (4+ columns, tab counts
+     as 4; an indented paragraph continuation is not code) both
+     index/link nothing. ATX, setext and HTML headings all count as
+     headings; HTML <a href>/<img src> links and <code> paths count
+     like their Markdown forms, while HTML comments and <pre>
+     examples index/link nothing. Reference-style links resolve
+     through their definitions wherever in the document the
+     definition sits (first definition of a label wins); an unused
+     definition renders nothing, so it neither indexes a file nor
+     fails as a dead link, and a definition with trailing junk is
+     not a definition at all. Links are resolved exactly as written
+     relative to studio/handoffs/ (no basename fallback);
+     external/anchor links are ignored, local non-.md links are
+     checked too.
 
 Prints one PASS/WARN/FAIL line per check plus a summary.
 Exit code is nonzero only when at least one check FAILs.
@@ -136,16 +144,37 @@ def check_state_age(root, now=None, max_age_hours=48.0):
     return results
 
 
-_FENCE_RE = re.compile(r"^\s*(```|~~~)")
 _INLINE_LINK_RE = re.compile(
     r"\]\(\s*(?:<([^>\n]+)>|([^\s)]+))"
     r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)")
-_REF_DEF_RE = re.compile(
-    r"^\s{0,3}\[(?!\^)[^\]]+\]:\s*(?:<([^>\n]+)>|(\S+))", re.M)
-_CODE_SPAN_RE = re.compile(r"``([^`]+)``|`([^`\n]+)`")
+_INLINE_FULL_RE = re.compile(
+    r"!?\[[^\]]*\]\(\s*(?:<[^>\n]+>|[^\s)]+)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)")
+# Reference usage: [text][label], [label][], ![alt][label], or the
+# shortcut form [label] (validated against the definitions later).
+_REF_USE_RE = re.compile(
+    r"(?<!\\)!?\[(?P<text>(?:\\.|[^\]\\])+)\]"
+    r"(?:\[(?P<label>(?:\\.|[^\]\\])*)\])?")
+_FENCE_OPEN_RE = re.compile(r"^( {0,3})(`{3,}|~{3,})(.*)$")
+_LIST_MARKER_RE = re.compile(r"^( {0,3})([-*+]|\d{1,9}[.)])([ \t]+)(.*)$")
+_QUOTE_RE = re.compile(r"^ {0,3}>[ \t]?")
+
+
+def _unquote(line):
+    """(line without blockquote markers, was_quoted)."""
+    quoted = False
+    while True:
+        m = _QUOTE_RE.match(line)
+        if not m:
+            return line, quoted
+        line, quoted = line[m.end():], True
+
+
+def _indent_cols(line):
+    expanded = line.expandtabs(4)
+    return len(expanded) - len(expanded.lstrip(" "))
 _BACKTICK_MD_RE = re.compile(
-    r"(?<![\w.\-/])((?:studio/handoffs/|\./)?[^\s`'\"|<>*{}/]+\.md)"
-    r"(?![\w.\-])")
+    r"(?:studio/handoffs/|\./)?[^\s`'\"|<>*{}/]+\.md")
 _SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 _HTML_LINK_RE = re.compile(
     r"<(?:a|img|link)\b[^>]*?\b(?:href|src)\s*=\s*"
@@ -160,22 +189,101 @@ _HTML_HEADING_RE = re.compile(
 _SETEXT_RE = re.compile(r"^ {0,3}(=+|-+)[ \t]*$")
 
 
-def _strip_fenced(text):
-    """Drop fenced code blocks: examples there index/link nothing."""
-    out, fence = [], None
+def _fence_open(view):
+    """(char, length) if the (unquoted) line opens a fenced block.
+
+    At most 3 columns of indent (4+ is indented code, not a fence);
+    a backtick fence's info string may not contain backticks (that
+    line is a paragraph holding a code span). A fence may also open
+    as a list item's first content: "- ```".
+    """
+    m = _FENCE_OPEN_RE.match(view.expandtabs(4))
+    if not m:
+        lm = _LIST_MARKER_RE.match(view.expandtabs(4))
+        if lm:
+            m = _FENCE_OPEN_RE.match(lm.group(4))
+    if not m:
+        return None
+    run, info = m.group(2), m.group(3)
+    if run[0] == "`" and "`" in info:
+        return None
+    return run[0], len(run)
+
+
+def _fence_close(view, fence):
+    """Closing fence: same char, at least as long, no info string."""
+    m = _FENCE_OPEN_RE.match(view.expandtabs(4))
+    return bool(m and m.group(2)[0] == fence[0]
+                and len(m.group(2)) >= fence[1]
+                and not m.group(3).strip())
+
+
+def _strip_code_blocks(text):
+    """Drop fenced and indented code blocks: examples index/link nothing.
+
+    Indented code needs 4+ columns (a tab is 4) and cannot interrupt
+    a paragraph — an indented line continuing a paragraph (or a list
+    item's paragraph, below list-indent + 4) is prose and is kept.
+    Blank lines may occur inside an indented block. Fences follow
+    _fence_open/_fence_close; an unclosed fence runs to EOF.
+    """
+    out, fence = [], None  # fence = (char, length, quoted)
+    in_indented = False
+    prev = "start"  # start | blank | para | block
+    list_indent = None  # content column of the current list item
     for line in text.splitlines():
-        m = _FENCE_RE.match(line)
-        if m:
-            fence = None if fence == m.group(1) else (fence or m.group(1))
+        view, quoted = _unquote(line)
+        if fence is not None:
+            if quoted == fence[2] and _fence_close(view, fence):
+                fence, prev = None, "block"
+                continue
+            if fence[2] and not quoted:
+                fence = None  # dedent ends the quoted fence; reprocess
+            else:
+                continue
+        if not view.strip():
+            out.append("")
+            prev = "blank"
             continue
-        if fence is None:
-            out.append(line)
+        opened = _fence_open(view)
+        if opened:
+            fence = (opened[0], opened[1], quoted)
+            in_indented, prev = False, "block"
+            continue
+        indent = _indent_cols(view)
+        threshold = 4
+        if list_indent is not None and indent >= list_indent:
+            threshold = list_indent + 4
+        if indent >= threshold and (in_indented
+                                    or prev in ("start", "blank", "block")):
+            in_indented, prev = True, "block"
+            continue
+        # Kept line: classify it for the next line's code decision.
+        in_indented = False
+        out.append(line)
+        if prev == "blank" and list_indent is not None \
+                and indent < list_indent:
+            list_indent = None
+        lm = _LIST_MARKER_RE.match(view.expandtabs(4))
+        if lm and indent <= 3:
+            spaces = len(lm.group(3).expandtabs(4))
+            list_indent = indent + len(lm.group(2)) + (spaces if spaces <= 4
+                                                       else 1)
+            prev = "para"
+        elif _ATX_RE.match(view) or re.match(
+                r"^ {0,3}([-*_])(?:[ \t]*\1){2,}[ \t]*$", view) or (
+                prev == "para" and re.match(r"^ {0,3}=+[ \t]*$", view)):
+            prev = "block"
+        else:
+            # Paragraph, table row, HTML, quote prose: an indented
+            # next line continues it rather than starting code.
+            prev = "para"
     return "\n".join(out)
 
 
 def _strip_noncontent(text):
-    """Fenced code, HTML comments and <pre> examples index/link nothing."""
-    text = _strip_fenced(text)
+    """Code blocks, HTML comments and <pre> examples index/link nothing."""
+    text = _strip_code_blocks(text)
     text = _HTML_COMMENT_RE.sub(" ", text)
     return _HTML_PRE_RE.sub(" ", text)
 
@@ -264,16 +372,211 @@ def _index_section(text):
     return "\n".join(kept), True
 
 
-def _link_targets(text):
+def _code_spans(text):
+    """(contents, text with code spans blanked) for backtick spans.
+
+    A span opens with a run of backticks and closes with a run of
+    exactly the same length; an unmatched run is literal text.
+    """
+    contents, out, i = [], [], 0
+    while i < len(text):
+        if text[i] != "`":
+            out.append(text[i])
+            i += 1
+            continue
+        j = i
+        while j < len(text) and text[j] == "`":
+            j += 1
+        run = text[i:j]
+        close = re.search(r"(?<!`)" + re.escape(run) + r"(?!`)",
+                          text[j:])
+        if not close:
+            out.append(run)
+            i = j
+            continue
+        contents.append(text[j:j + close.start()])
+        out.append(" ")
+        i = j + close.end()
+    return contents, "".join(out)
+
+
+def _norm_label(label):
+    label = re.sub(r"\\(.)", r"\1", label, flags=re.S)
+    return re.sub(r"\s+", " ", label).strip().casefold()
+
+
+def _scan_title(text, i):
+    """End offset of a link title at i, or None. May span lines."""
+    pairs = {'"': '"', "'": "'", "(": ")"}
+    if i >= len(text) or text[i] not in pairs:
+        return None
+    close, j = pairs[text[i]], i + 1
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == close:
+            return j + 1
+        if c == "\n" and text[j + 1:j + 2] == "\n":
+            return None  # blank line ends the block, title included
+        if close == ")" and c == "(":
+            return None
+        j += 1
+    return None
+
+
+def _scan_ref_def(text, i):
+    """Parse a link reference definition starting at offset i.
+
+    i is at a line start. Returns (label, target, end_offset) or
+    None if the line is not a definition: label, colon, optional
+    whitespace (up to one line ending), destination (<...> or bare
+    with balanced parens), optional title (same line, or alone on
+    the next), then nothing but whitespace to end of line. Trailing
+    junk makes the whole thing paragraph text, not a definition.
+    Footnote definitions ([^x]: ...) are not link definitions.
+    """
+    m = re.match(r" {0,3}(?:>[ \t]?)?"
+                 r"(?:[-*+] +|\d{1,9}[.)] +)?\[", text[i:])
+    if not m:
+        return None
+    j = i + m.end()
+    label_start = j
+    while j < len(text):
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == "]" or c == "[":
+            break
+        if c == "\n" and text[j + 1:j + 2] == "\n":
+            return None
+        j += 1
+    label = text[label_start:j]
+    if j >= len(text) or text[j] != "]" or not label.strip() \
+            or len(label) > 999 or label.lstrip().startswith("^"):
+        return None
+    if text[j + 1:j + 2] != ":":
+        return None
+    j += 2
+    # Optional whitespace, at most one line ending, before destination.
+    k = j
+    while k < len(text) and text[k] in " \t":
+        k += 1
+    if text[k:k + 1] == "\n":
+        k += 1
+        while k < len(text) and text[k] in " \t":
+            k += 1
+    j = k
+    if text[j:j + 1] == "<":
+        end = j + 1
+        while end < len(text) and text[end] not in ">\n":
+            end += 2 if text[end] == "\\" else 1
+        if text[end:end + 1] != ">":
+            return None
+        target, j = text[j + 1:end], end + 1
+    else:
+        depth, end = 0, j
+        while end < len(text) and not text[end].isspace():
+            c = text[end]
+            if c == "\\":
+                end += 2
+                continue
+            if c == "(":
+                depth += 1
+            elif c == ")":
+                if depth == 0:
+                    break
+                depth -= 1
+            end += 1
+        if end == j or depth:
+            return None
+        target, j = text[j:end], end
+    target = re.sub(r"\\(.)", r"\1", target, flags=re.S)
+    # Optional title: separated by whitespace, same line or alone on
+    # the next. A next-line title followed by junk is not consumed
+    # (the definition ends at the destination); a same-line title
+    # followed by junk invalidates the definition via the EOL check.
+    k = j
+    while k < len(text) and text[k] in " \t":
+        k += 1
+    if k > j:
+        end = _scan_title(text, k)
+        if end is not None:
+            j = end
+    else:
+        nl = re.match(r"\n[ \t]*", text[j:])
+        if nl:
+            end = _scan_title(text, j + nl.end())
+            if end is not None and re.match(r"[ \t]*(\n|$)",
+                                            text[end:]):
+                j = end
+    tail = re.match(r"[ \t]*(\n|$)", text[j:])
+    if not tail:
+        return None
+    return label, target, j + tail.end()
+
+
+_FOOTNOTE_DEF_RE = re.compile(
+    r" {0,3}(?:>[ \t]?)?\[\^[^\]\n]+\]:[^\n]*(?:\n|$)"
+    r"(?:(?:[ \t]*\n)?(?: {2,}|\t)[^\n]*(?:\n|$))*")
+
+
+def _parse_ref_defs(text):
+    """(definitions, text without them, footnote bodies).
+
+    Definitions are document-global and render nothing, so they are
+    lifted out of the text entirely: only a usage of the label
+    links/indexes anything, wherever the definition itself sits.
+    First definition of a label wins. Footnote definitions render
+    at the document end, outside any Index section, so they are
+    lifted out too; their bodies are returned separately so links
+    inside them still get dead-checked.
+    """
+    defs, out, footnotes, pos = {}, [], [], 0
+    for m in re.finditer(r"(?m)^", text):
+        if m.start() < pos:
+            continue
+        parsed = _scan_ref_def(text, m.start())
+        if parsed:
+            label, target, end = parsed
+            out.append(text[pos:m.start()])
+            pos = end
+            defs.setdefault(_norm_label(label), target)
+            continue
+        fm = _FOOTNOTE_DEF_RE.match(text, m.start())
+        if fm:
+            out.append(text[pos:m.start()])
+            footnotes.append(fm.group(0))
+            pos = fm.end()
+    out.append(text[pos:])
+    return defs, "".join(out), "\n".join(footnotes)
+
+
+def _link_targets(text, defs):
     """Raw link targets: Markdown inline/reference + HTML href/src.
 
-    Code spans (Markdown or <code>) are excluded: a link shown as
-    code is an example, not a link.
+    Reference usages ([text][label], [label][], shortcut [label])
+    resolve through defs; an undefined label is literal text and
+    links nothing. Code spans (Markdown or <code>) are excluded:
+    a link shown as code is an example, not a link.
     """
-    text = _CODE_SPAN_RE.sub(" ", text)
+    _contents, text = _code_spans(text)
     text = _HTML_CODE_RE.sub(" ", text)
     targets = [a or b for a, b in _INLINE_LINK_RE.findall(text)]
-    targets += [a or b for a, b in _REF_DEF_RE.findall(text)]
+    text = _INLINE_FULL_RE.sub(" ", text)
+    for m in _REF_USE_RE.finditer(text):
+        label = m.group("label")
+        if label is None:
+            # Shortcut form: not when followed by ( or : (inline
+            # link remnant / literal definition-like text).
+            if text[m.end():m.end() + 1] in ("(", ":"):
+                continue
+            label = m.group("text")
+        target = defs.get(_norm_label(label or m.group("text")))
+        if target is not None:
+            targets.append(target)
     targets += [a or b or c for a, b, c in _HTML_LINK_RE.findall(text)]
     return targets
 
@@ -295,13 +598,21 @@ def _resolve_link(root, d, raw):
 
 
 def _backtick_refs(section):
-    """Bare / studio/handoffs/ *.md paths in code spans / <code>."""
+    """Bare / studio/handoffs/ *.md paths in code spans / <code>.
+
+    A path must be a whole whitespace-separated token of the span:
+    a span showing link syntax (`[x](gone.md)`) is an example, not
+    an index entry, and neither indexes nor fails as missing.
+    """
     refs = []
-    for double, single in _CODE_SPAN_RE.findall(section):
-        refs += _BACKTICK_MD_RE.findall(double or single)
-    for inner in _HTML_CODE_RE.findall(section):
-        refs += _BACKTICK_MD_RE.findall(
-            html.unescape(_HTML_TAG_RE.sub("", inner)))
+    contents = _code_spans(section)[0] + [
+        html.unescape(_HTML_TAG_RE.sub("", inner))
+        for inner in _HTML_CODE_RE.findall(section)]
+    for content in contents:
+        for token in content.split():
+            token = token.strip(",;|")
+            if _BACKTICK_MD_RE.fullmatch(token):
+                refs.append(token)
     return refs
 
 
@@ -344,7 +655,10 @@ def check_handoffs(root):
         elif not results:
             results.append(("PASS", "handoffs-index", "no handoff files"))
         return results
-    text = _strip_noncontent(_read(d / index) or "")
+    # Reference definitions are document-global and render nothing:
+    # lift them out before sectioning, resolve usages against them.
+    defs, text, _footnotes = _parse_ref_defs(
+        _strip_noncontent(_read(d / index) or ""))
     if not text.strip() and not handoffs:
         results.append(("WARN", "handoffs-index",
                         f"index {index} is empty"))
@@ -354,7 +668,7 @@ def check_handoffs(root):
     # Inline-link syntax is removed before the token search so link
     # text alone cannot index a file its target does not point at.
     indexed = set()
-    for raw in _link_targets(section):
+    for raw in _link_targets(section, defs):
         path = _resolve_link(root, d, raw)
         if path is not None and path.parent == Path(os.path.normpath(d)):
             indexed.add(path.name)
@@ -380,8 +694,9 @@ def check_handoffs(root):
     # there are no handoff files left for them to point at.
     missing = set()
     for name in indexes:
-        body = _strip_noncontent(_read(d / name) or "")
-        for raw in _link_targets(body):
+        body_defs, body, footnotes = _parse_ref_defs(
+            _strip_noncontent(_read(d / name) or ""))
+        for raw in _link_targets(body + "\n" + footnotes, body_defs):
             path = _resolve_link(root, d, raw)
             if path is not None and not path.exists():
                 missing.add(raw)

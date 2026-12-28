@@ -582,7 +582,7 @@ Poise threshold per archetype; player hits accumulate stagger damage
 (decaying over time, T); break → Stagger state, token released,
 brief stagger immunity after so Dual daggers cannot stun-lock. Which
 wind-ups are interruptible is per-attack data with a visible tell
-(poise flash vs. armour flash). Elyra's form identity matters:
+(poise flash vs. armour flash). Elyra's kit identity matters:
 Dual daggers build stagger fast (T, workflow 07) — enemy poise
 values are tuned against Dual + Dawnbrand only; paused Sword/Scythe
 (PB-D2, no chapter schedule) tune nothing until unpaused.

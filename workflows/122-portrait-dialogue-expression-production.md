@@ -65,8 +65,8 @@ prettier stranger, not the sprite enlarged.
   gold-trim scraps remaining. A crop that excludes hands is legal
   (67 §11 proof decides crop); a crop that includes hands and
   omits gloves is an identity defect.
-- **Blue core:** **no chest core** in any portrait. Elyra's **short
-  blue spine core is on the back only**, so a front/three-quarter bust
+- **Blue core:** **no chest core** in any portrait. Elyra's **blue segmented
+  spine core (upper-back→waist, 8 orbs as drawn) is on the back only**, so a front/three-quarter bust
   shows no core at the sternum; only a genuine back view (not a dialogue
   bust) may show it. Blue/navy elsewhere is allowed colour (normal
   palette), not a violation; the spine core is Elyra-only.
@@ -77,7 +77,7 @@ prettier stranger, not the sprite enlarged.
 - **Protection rule (31 §6):** no other character combines white
   bob + purple inside lining + red eyes; no NPC/enemy wears Elyra's halo
   shape or spine core as costume; saturated purple outside corruption/
-  Elyra's inside lining is nobody else's. Check at parade (§3.6), not
+  Elyra's scarf + inside lining is nobody else's. Check at parade (§3.6), not
   per-file.
 - **Damage identity floor:** at every DMG stage ≥80% of Elyra's
   face stays intact, eyes never dim/flicker/close from damage,

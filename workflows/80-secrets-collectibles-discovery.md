@@ -86,7 +86,7 @@ Match reward value to discovery effort and narrative importance.
 |---|---|---|
 | Noticed naturally | Small resource, environmental vignette, journal note | Major power spike |
 | Followed a clear clue | Useful cache, keepsake, optional lore | Required progression item |
-| Solved optional puzzle | Distinctive keepsake, recipe, shortcut, curated lore | Mandatory skill/form |
+| Solved optional puzzle | Distinctive keepsake, recipe, shortcut, curated lore | Mandatory skill/Dual-Dawnbrand progression |
 | Difficult optional mastery | Cosmetic/world recognition, rare authored lore, satisfying cache | Exclusive combat power or missable ending |
 
 Reward rules:
@@ -116,7 +116,7 @@ Validation:
 - Set membership references existing IDs; no duplicate member or phantom completion.
 - Discovery and reward flags persist through save/load, death and streaming unload/reload.
 - Re-entering a cell cannot duplicate a one-time reward.
-- A discovery requiring a quest state is reachable in the authored order; no discovery requires a paused form (PB-D2).
+- A discovery requiring a quest state is reachable in the authored order; no discovery requires paused Sword/Scythe (PB-D2).
 - A missable item cannot own mandatory progression, combat power, a required story flag or a reveal prerequisite.
 - Reward references resolve and obey economy, inventory and canon rules.
 - Streaming boundaries do not unload a secret's visible clue while leaving an impossible interaction state.
@@ -145,7 +145,7 @@ Validation:
 ## 10. Chapter 1 scope
 
 Chapter 1 should prove the discovery language with a small number of high-quality examples, not mass content:
-- One visible-but-not-yet-reachable clue that advertises a future optional revisit, if level pacing supports it.
+- One visible clue to an optional secret reachable with guaranteed verbs only (Dual/Dawnbrand, PB-D2) — no "future form"/paused-weapon revisit advertising, if level pacing supports it.
 - One short environmental detour with a useful modest cache.
 - One optional Dual/environment puzzle reward that follows 75's rules — scope is Dual + Dawnbrand only; Sword/Scythe are paused (PB-D2), so no Sword/Scythe-gated secret in any chapter until unpaused.
 - One character- or place-specific keepsake with a short authored reaction.
