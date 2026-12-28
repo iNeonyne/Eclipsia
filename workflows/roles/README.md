@@ -1,6 +1,6 @@
 # Team Roles — Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–121 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 16 role workflow references (researched 2026-12-27; roles 07→06 and

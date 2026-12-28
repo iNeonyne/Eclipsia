@@ -1,6 +1,6 @@
 # 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -43,7 +43,7 @@ In scope: trees, bushes/hedges, grass, flowers, ferns/undergrowth, reeds/wetland
 Out of scope (owned elsewhere): terrain/ground material itself (`21`/ `26` + ground work), rocks/ruins as props (`03`), weather particles and falling leaves as VFX (`15 §10`), sanctuary crystal and corruption VFX (`15 §9`), enemy/actor art (`02`/`31`), lighting rig and day/night (`24`), streaming/save architecture (`20`), scatter determinism and seed scheme (`26 §3`). Where vegetation touches those systems, this file states the interface, not a second design.
 
 ### 1.2 Canon constraints `[Canon]`
-Colour law = BOUNDARIES PB-D4/PB-D5 (navy/blue violation; purple corruption; white sanctuary/Elyra; RED telegraphs) — vegetation implications only:
+Colour law = BOUNDARIES PB-D4/PB-D5 (blue/navy allowed, Elyra's chest core glows blue; purple corruption; white sanctuary/Elyra; RED telegraphs) — vegetation implications only:
 - No decorative purple foliage/flowers/glow-plants in healthy areas; purple only as corruption stages (§12.3). No crystal trees/flowers/undergrowth; sanctuary planting is pale/gold-accented *living* growth around crystal, never crystal (`15 §9.2`).
 - Corruption never in Briarford plaza (tended civic planting); first corrupted plant is a placed story beat outside plaza, never scatter.
 - Dark `#14101C` banners = Briarford heraldry (small red cross): no dark flower drifts massed under banners; banner poles keep vegetation keep-clear.
@@ -442,7 +442,7 @@ Production only for West now (§1.2); other rows are direction so West kit choic
 |---|---|---|
 | **West** (humans/battlefield) — Ch.1 | Oak-like broadleaf, orchard, wheat, hedgerows, meadow drifts; battlefield dead trees/dry grass | Round canopies, tended rows vs scarred wilds; muted greens, gold wheat accent |
 | South (beastfolk) | Dense broadleaf, big-leaf undergrowth, hanging vines (far-side), wetland reeds | Larger leaves, layered canopy, saturated deep greens — still no purple |
-| East (dwarves/dragons) | Pine/conifer tiers, hardy shrubs, sparse alpine tufts, dragon-scorched dead stands | Vertical tier silhouettes, desaturated grey-green needles (no blue, PB-D4), rock-integrated planting |
+| East (dwarves/dragons) | Pine/conifer tiers, hardy shrubs, sparse alpine tufts, dragon-scorched dead stands | Vertical tier silhouettes, desaturated grey-green needles (blue/navy allowed, PB-D4), rock-integrated planting |
 | North (elves) | Tall slender trees, pale bark, fern banks, ordered groves | Vertical trunks, high canopy clearance, cool desaturated greens |
 | Center (ruined Threnos) | Overgrown ruins: ivy, root-split paving, pioneer shrubs in rubble, sanctuary-tended pockets | Vegetation reclaiming architecture; corruption stages strongest here |
 
@@ -666,7 +666,7 @@ Open grass decisions: instance-colour contract A/B (§17.5.2), yaw policy, 6-vs-
 - **Patch before plant:** compose in drifts 2–6 m across with soft, overlapping edges; inside a drift vary height/tint, between drifts vary dominant/height/order `[Proposal]`. Hard circular scatter discs, checkerboard alternation and straight material edges are review flags (extends §17.3/§17.9).
 - **Ecotone gradients:** moisture, shade, trampling and fertility are fields, not borders. Density/height/tint/species blend over 2–6 m at path, wall, water, tree-canopy and field edges `[Proposal]`. The mask field (§17.4) must output all four; a density-only fade leaves a visible species cliff.
 - **Disturbance tells the story:** mown = short, even, few accents; grazed = short patches + taller refused clumps; trampled = bent/short along desire lines, bare centre; neglected = tall, seed heads, invading scrub at edges; battlefield = broken, dry, sparse, bare scars — never lush meadow with props on top `[Proposal]`. Management state is authored per zone (§17.6), scatter only fills it.
-- **No purple/white accents** `[Canon]`: flower drifts use West palette (cream, gold, muted red in small amounts; no blue, PB-D4); purple only as corruption stage, white crystal never as flower/seed-head dressing.
+- **No purple/white accents** `[Canon]`: flower drifts use West palette (cream, gold, muted red in small amounts; blue/navy allowed generally, PB-D4); purple only as corruption stage, white crystal never as flower/seed-head dressing.
 
 ### 17.12 Briarford / Chapter 1 grass recipe `[Proposal]`
 

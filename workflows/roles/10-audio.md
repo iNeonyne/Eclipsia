@@ -1,6 +1,6 @@
 # 10 — Audio Role: Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D

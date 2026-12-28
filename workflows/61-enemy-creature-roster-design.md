@@ -1,6 +1,6 @@
 # 61 — Enemy & Creature Roster Design
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/05; unblock = named evidence in body.
 
@@ -54,7 +54,7 @@ Summarised once, owned elsewhere; if any line here disagrees with canon or the o
 
 - `[Canon]` Elyra: short white bob, red eyes/gems, thin gold halo and gold ear units, tattered black cloak (hood down), purple scarf and lining only, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim, mechanical boots. Her 12 white shards (never purple) visibly assemble into Dual Blades, Sword, or Scythe — never solid standalone weapons. Each form has 3 skills + 1 ultimate;
 - `[Canon]` Combat caps: ≤6 enemies alive, ≤3 simultaneous major telegraphs, telegraph floor 0.45 s, boss phases at 66% / 33% HP. Attack tokens: 1 in Chapter 1, 2 standard, 3 late-game (canon §5.7; enforcement owned by [17](17-enemy-ai.md)).
-- `[Canon]` Colour law: white crystal = Elyra/sanctuary only; purple = corruption plus Elyra's scarf/lining; red = danger, Elyra's eyes/gems, and the small heraldic cross; white/red-cross = banners, route, church. Corruption is purple, is not an element, and never appears in Briarford plaza.
+- `[Canon]` Colour law: white crystal = Elyra/sanctuary only; purple = corruption plus Elyra's scarf/lining; red = danger, Elyra's eyes/gems, and the small heraldic cross; #14101C + red cross = banners, route, church (chosen heraldry); blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4). Corruption is purple, is not an element, and never appears in Briarford plaza.
 - `[Canon]` Corruption: an outside entity that consumes/overwrites the world; full corruption is irreversible and destroys original intelligence; early corruption can be slowed/stabilised, never reversed. Corrupted gods are killed in later chapters. Nia dies at the end of Chapter 3 shielding Elyra from a strong corrupted dragon-like monster;
 - `[Canon]` World: five regions — West (humans/battlefield, opening; Briarford, Aldenmere, Millow, Veywatch Post), South (beastfolk), East (dwarves/dragons), North (elves), Center (mixed, artificial beings, ruined divine capital). Species concentrations are never exclusive except dragons in the East. Ordered main-quest chain with diegetic gating.
 - `[Canon]` No conventional gear; progression is levels + crystal. Death returns Elyra to the last sanctuary; sanctuaries are no-aggro. Enemy levels are displayed; everything scales inside regional bands (numbers owned by [48](48-game-balance.md)).
@@ -286,7 +286,7 @@ Character look and cast family are owned by [31](31-character-design.md); this s
 
 ### 7.3 Value and colour separation
 
-- `[Canon]` Colour law (§1) is a budget, not a suggestion: white crystal only Elyra/sanctuary, purple only corruption + Elyra's scarf, red only danger/eyes/small cross, white/red-cross only banners/route/church.
+- `[Canon]` Colour law (§1) is a budget, not a suggestion: white crystal only Elyra/sanctuary, purple only corruption + Elyra's scarf, red only danger/eyes/small cross, #14101C+red-cross only banners/route/church (chosen heraldry); blue/navy allowed (PB-D4), Elyra's chest core glows blue — no enemy borrows that core glow.
 - `[Proposal]` Enemies separate from ground by **value first** (darker or lighter mass than the local ground family), hue second. West ground is warm cracked stone, white marble, green reclaim `[Canon]`; remnant armour (dark steel, rust, white cloth) must hold against all three, in day and night lighting, and in greyscale capture.
 - `[Proposal]` Elyra must remain the findable figure in any fight: white bob + shards + purple scarf is her reservation ([31](31-character-design.md) §6). No enemy may use white hair mass, halo/ring head shapes, scarf-like purple cloth, or floating white shard shapes. Nia and companions must not share a hostile silhouette;
 - `[Sourced]` Reserved colour only works if the reserve is real (§2.5): danger red on a harmless decoration, purple on a pretty flower, or white crystal on a loot prop each spend the language the roster depends on. Environment dressing is owned by [32](32-environment-storytelling.md); roster QC flags violations it spots (§12).
@@ -557,7 +557,7 @@ Failing ROS1–ROS3 blocks "final" for the type; failing ROS4–ROS7 blocks chap
 | OD-4 | Chapter 3 dragon-like monster: placement, foreshadowing line, lesser wyrm-thing approval (§8.3) | writers + [59](59-lore-worldbuilding-canon-continuity.md); canon gate | Chapter 2 roster lock |
 | OD-5 | Church/human hunter enemies: who, why, from which chapter (§4.3) | writers; canon gate | Chapter 3 roster lock |
 | OD-6 | Grave Mites origin and tone (carrion creature vs corrupted pest) | writers | Mites final art |
-| OD-7 | Banner heraldry: RESOLVED — white/red-cross replacement decided (studio LEDGER D14, BOUNDARIES approvals record; PB-D4/PB-D5 palette) | writers/art 31 apply, no open decision | Warden/Standard final art |
+| OD-7 | Banner heraldry: RESOLVED — #14101C + red cross chosen heraldry (studio LEDGER D14, BOUNDARIES approvals record; PB-D4/PB-D5 palette) | writers/art 31 apply, no open decision | Warden/Standard final art |
 | OD-8 | Sniper/summoner/splitter exact Chapter 2 forms (South family) | roster + writers | Chapter 2 planning |
 | OD-9 | Elite marking language that spends no reserved colour (§6.8) | art [30](30-art-direction-bible.md) / [31](31-character-design.md) | elite production |
 | OD-10 | Measured agent production unit (§9.4) after first finished enemy | studio integrator | any roster growth ticket |

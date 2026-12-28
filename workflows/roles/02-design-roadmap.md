@@ -1,6 +1,6 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 Workflow reference for the agent(s) who design the game and shape its

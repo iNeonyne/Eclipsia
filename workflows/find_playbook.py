@@ -180,7 +180,7 @@ ROUTES = [
   ["24-shader-lighting-3d-iso.md", "08-mobile-performance-godot.md", "28-engine-blazium-godot-deep.md", "29-mobile-only-android.md"],
   ["roles/12-performance-release.md", "roles/06-prop-environment-art.md"]),
  ("Art direction / concept art / style consistency / reference board",
-  "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law navy blue violation removal audit concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
+  "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law navy blue allowed chest core removal audit concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
   ["30-art-direction-bible.md"],
   ["31-character-design.md", "04-pixel-textures-3d.md", "32-environment-storytelling.md"],
   ["roles/05-character-art.md", "roles/06-prop-environment-art.md"]),
@@ -682,7 +682,7 @@ ROUTES = [
   ["09-game-design-studio-process.md", "58-qc-quality-control.md", "44-how-to-research-game-dev.md"],
   ["roles/01-coordinator-producer.md", "roles/13-docs-continuity.md"]),
  ("Sprite validator: validate sprite PNG conformance (tools/studio/sprite_validator.py)",
-  "sprite validator validate validation conformance png cell alpha feet pivot navy check direction completeness shard count",
+  "sprite validator validate validation conformance png cell alpha feet pivot colour check blue core direction completeness shard count",
   ["121-hd2d-sprite-cast-contract.md", "120-ai-2d-sprite-cleanup-consistency.md"],
   ["02-blender-character.md", "41-asset-pipeline-import-validation.md", "tools/spritepacker.md"],
   ["roles/05-character-art.md", "roles/08-rig-animation.md", "roles/11-test-qc.md"]),
@@ -754,28 +754,17 @@ def _fence(query):
                 "  Allowed alternative (Track B fake-pixel cleanup only): "
                 "Unfaker — workflows/tools/unfaker.md + "
                 "workflows/120-ai-2d-sprite-cleanup-consistency.md")
-    # Removal/audit intent routes (with a warning) instead of fencing:
-    # "navy removal", "removing navy", "strip/purge/get rid of blue",
-    # "check for navy" are fix work, not requests to use the colour.
-    fix = bool(re.search(
-        r"\b(remov\w*|strip\w*|purg\w*|eliminat\w*|scrub\w*|banish\w*|"
-        r"eras\w*|fix\w*|replac\w*|reject\w*|delet\w*|audit\w*|check\w*|"
-        r"violation\w*|ban|banned|forbid\w*|never)\b|"
-        r"\b(get rid of|rid of|no navy|no blue|without navy|without blue|"
-        r"navy free|blue free)\b", q))
+    # Removal/audit intent routes instead of fencing (purple-telegraph
+    # fix work). Navy/blue use is NOT fenced: blue allowed (PB-D4,
+    # 2026-12-28); navy-removal queries still route via the boosts
+    # below with an informational warning (see _warnings).
+    fix = _fix_intent(q)
     if (" purple " in qn or " violet " in qn) and " telegraph" in q and not fix:
         return ("violation",
                 "⛔ FENCE — purple telegraphs are a violation (PB-D5): "
                 "telegraphs are RED, shape+colour, never purple fill. "
                 "Route the fix to workflows/07-combat-design.md + "
                 "workflows/15-vfx.md (role 04/06). NOT routed as asked.")
-    if (" navy " in q or " blue " in q) and not fix:
-        return ("violation",
-                "⛔ FENCE — navy/blue anywhere is a violation (PB-D4): "
-                "no navy or blue colour, UI token, outfit or palette. "
-                "Dark UI token = purple-black #14101C family "
-                "(workflows/BOUNDARIES.md PB-D4, workflows/16-ui-ux.md). "
-                "NOT routed as asked; ask for the purple-black fix instead.")
     if " controller " in q and " character controller " not in q \
             and "controller support" not in q and "controller input" not in q:
         return ("excluded",
@@ -805,14 +794,25 @@ def _fence(query):
                 "android.md + workflows/16-ui-ux.md (role 09).")
     return None
 
+def _fix_intent(q):
+    """Removal/audit/fix phrasing in a padded lowercase query."""
+    return bool(re.search(
+        r"\b(remov\w*|strip\w*|purg\w*|eliminat\w*|scrub\w*|banish\w*|"
+        r"eras\w*|fix\w*|replac\w*|reject\w*|delet\w*|audit\w*|check\w*|"
+        r"violation\w*|ban|banned|forbid\w*|never)\b|"
+        r"\b(get rid of|rid of|no navy|no blue|without navy|without blue|"
+        r"navy free|blue free)\b", q))
+
 def _warnings(query):
     """Non-blocking warnings: query is routable but touches a lock."""
     q = " " + query.lower().replace("-", " ") + " "
     out = []
-    if (" navy " in q or " blue " in q):
-        out.append("⚠️ WARNING — navy/blue is a violation (PB-D4); "
-                   "routing only the removal/fix. Dark token = "
-                   "purple-black #14101C family.")
+    if (" navy " in q or " blue " in q) and _fix_intent(q):
+        out.append("⚠️ WARNING — blue/navy is allowed (PB-D4, "
+                   "2026-12-28; Elyra's chest core glows blue), so "
+                   "removal is a palette choice, not lock compliance. "
+                   "Routing to colour law (30); dark UI token stays "
+                   "purple-black #14101C family by choice.")
     if (" purple " in q or " violet " in q) and " telegraph" in q:
         out.append("⚠️ WARNING — purple telegraphs violate PB-D5; "
                    "telegraphs are RED shape+colour. Routing the fix.")
@@ -889,8 +889,8 @@ INTENT_BOOSTS = [
     # bare "teleport" stays dev-tools cheat scope, "teleport to" routes.
     (r"\bfast travel\b|\bquick travel\b|\bwarp\b|\bteleport to\b|\btravel quickly\b|\breturn\b.*\bquickly\b",
      {"Map / minimap": 36}),
-    # Navy/blue removal/audit (fence passes fix intent): 30 owns colour
-    # law; UI context -> 16, sprite context -> validator navy check.
+    # Navy/blue colour queries (use allowed PB-D4; removal/audit still
+    # routes): 30 owns colour law; UI context -> 16, sprite -> 121.
     (r"\b(navy|blue)\b",
      {"Art direction": 28, "Texture / material": 16}),
     (r"\b(navy|blue)\b.*\bui\b|\bui\b.*\b(navy|blue)\b",
@@ -1015,7 +1015,7 @@ def render_router(existing=""):
      "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",
      "routed — not even to Playbook Scout. Accessibility is IN SCOPE",
      "baseline (owner role 09). Pixel Snapper is BANNED (mention only as",
-     "banned; Unfaker allowed). Navy/blue anywhere is a violation (PB-D4); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
+     "banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's chest core glows blue); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",

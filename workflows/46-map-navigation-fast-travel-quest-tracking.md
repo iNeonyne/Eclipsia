@@ -1,6 +1,6 @@
 # 46 — Map / Navigation UX, Fast Travel & Quest Tracking
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -367,7 +367,7 @@ Map/List → tap discovered sanctuary → card (name, region, danger band, servi
 
 ### 8.4 Spacing & count guidance `[Proposal — spacing owned by 21 §9, synced 2026-12-27]`
 
-- Adjacent sanctuaries on the main route: **400–650 m / 80–130 s pure walk /
+- Adjacent sanctuaries on the main route: **400–650 m / 89–144 s pure walk at locked 4.5 m/s /
   3–5 min experienced** (21 §9.1; the earlier "3–6 min" only cohered as
   experienced time). Any main-quest objective ≤90 s pure walk from *some*
   discovered sanctuary once its region is opened; boss runback ≤45 s (21).

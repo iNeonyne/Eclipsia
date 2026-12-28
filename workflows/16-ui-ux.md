@@ -1,6 +1,6 @@
 # 16 — UI/UX Workflow: HUD, Touch, Dialogue, Journal & Menus
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 16 — UI/HUD system, touch controls, UI accessibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -89,7 +89,7 @@ Theme (§11); hard-coded hex values in scenes are review failures.
 | `text/muted` | Secondary text, captions | `#C9C2D4` | Must still meet 4.5:1 on its surface (S) |
 | `crystal/white` | Elyra/shard accents, ultimate ready | `#FFFFFF` + pale white edge | Reserved; do not spend on generic highlights |
 | `danger` | Incoming damage, destructive confirm | reserved red family | Used for nothing else; see combat telegraph language |
-| `success/heal` | Healing, quest complete | reserved muted-green family (no teal/blue, PB-D4) | Paired with icon/shape, never colour alone |
+| `success/heal` | Healing, quest complete | reserved muted-green family (blue/navy allowed, PB-D4; green chosen for heal) | Paired with icon/shape, never colour alone |
 | `disabled` | Unavailable control | desaturated purple-black + muted text | Plus lock/ slash icon where meaning matters |
 
 Rules: gold is a **trim and signal** colour, not a fill for large areas

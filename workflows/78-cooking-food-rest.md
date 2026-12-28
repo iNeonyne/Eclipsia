@@ -1,6 +1,6 @@
 # 78 — Cooking, Food & Rest (Elyra learns to enjoy eating)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Cooking/food/rest: Ch1 cooking at Second Bowl + sanctuary hearths, meal buffs only, 7 recipes, sanctuary-only rest heal. 71 owns items/draught cap, 19 prices, 72 phases, 20 save. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 

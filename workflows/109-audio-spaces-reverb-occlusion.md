@@ -1,6 +1,6 @@
 # 109 — Audio Spaces: Reverb, Occlusion & Ambience Layers
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 109 maker; unblock = named evidence in body.
 
@@ -33,7 +33,7 @@ Few zones, authored, crossfaded — no per-wall simulation.
   (critical audio floor: ≥−3 dB, low-pass ≥2 kHz, always
   audible); emitter cull radius ≤18 m, full detail ≤9 m;
   audio CPU ≤1.0 ms/frame, resident audio ≤32 MB/cell ring
-  (music/ambience streamed, SFX loaded, 44.1 kHz); duck
+  (music/ambience streamed, SFX loaded, 48 kHz per 14 §14 owner rate); duck
   −6 dB under dialogue/transition (105), restore ≤0.5 s.
   Phone speaker first, headphones second; ffmpeg is the
   installed audio conversion tool (no Audacity/LMMS/sox).

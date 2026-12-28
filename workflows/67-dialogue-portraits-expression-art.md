@@ -1,6 +1,6 @@
 # 67 — Dialogue Portraits & Expression Art (2D portraits LOCKED)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -8,14 +8,14 @@
 
 ## 0. Decision — RESOLVED: 2D portraits LOCKED
 
-Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family) for named speakers; nameplate + in-world staging (`55`) remain the fallback for crowd/system text and any missing frame. **No 3D-render portraits, no painted-bust second family, no hero-only set.** Chapter 1 proof set first: Elyra + Nia + Maren, 4 expressions each, at real phone dialogue size, then Neonyne look verdict (no art-QC gate), then section 5 counted sets.
+Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family) for named speakers; nameplate + in-world staging (`55`) remain the fallback for crowd/system text and any missing frame. **No 3D-render portraits, no painted-bust second family, no hero-only set.** Chapter 1 proof set first: Elyra + Nia + Maren + Alba (the four named Ch.1 speakers), 4 expressions each, at real phone dialogue size, then Neonyne look verdict (no art-QC gate), then section 5 counted sets.
 
 ## 1. Where Eclipsia actually is [Verify before building]
 
 - **Portrait overlay UI code exists and was kept** through the 2D deletion reuse [Canon per brief]: `scripts/ui/ portrait_dialogue_overlay.gd` and a portrait slot in `scripts/dialogue.gd`, shown only if a portrait resolves — no placeholder box; staging/dialogue must work portrait-less, and currently does (`55` §1, §11).
 - **Dialogue layout already reserves the question** [Sourced from `16` §6]: bottom dark panel, max ~28% screen height, gold name plate, "portrait frame left (portrait art optional per scene; layout must work with no portrait)", 45–70 chars/line, max 3 lines, typewriter with tap-to-complete.
 - **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, gloved hands (black cloth, gold trim)/mechanical boots.
-- **Chapter 1 speakers must be counted from data, not assumed** `[Verify]`: read `data/dialogue_ch1_main.json` (15 sequences, `55` §1) + Second Bowl JSON, list distinct speakers and lines per speaker. §10's worked example uses 7 speaking named characters as an *illustration*; replace it with the counted number before any production ticket.
+- **Chapter 1 speakers are canon-counted** `[Canon §31.2]`: Elyra, Nia, Maren and Sister Alba, plus two unnamed role figures (Millow Repairer, ford Trader) who fill the newly-speaking ledger 2/2 — quest-scene only, no repeat-bark arc, no separate art batch. Tomas Reed and Captain Vey do not speak in Ch.1. Verify line counts from data before a production ticket, but do not budget seven named Ch.1 portrait sets.
 - **No portrait art is final.** Strictly-final art status, Elyra readiness, and cast sheets are governed by `31`/`30` and Neonyne look verdict; nothing in this file promotes any existing file.
 
 ## 2. What portraits actually buy (and what they don't)
@@ -51,8 +51,8 @@ Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's regis
 
 | Class | Who | Set | Frames | Rationale |
 |---|---|---|---|---|
-| Hero | Elyra | neutral, warm, hurt, determined, afraid, sad, unique, corrupted* | **8** | Most lines, arc carrier; *corrupted only if canon/story approves — identity gate |
-| Companion / major named | Nia, Maren, Selene-class | neutral, warm, hurt, determined, angry, sad, unique | **7** | Recurring across chapters; one slot below hero |
+| Hero | Elyra | neutral, warm, hurt, determined, afraid, sad, unique, unique-2 | **8** | Most lines, arc carrier. No corrupted Elyra expression: absorption in Ch.12 consumes her power, it does not corrupt her — a corrupted variant needs a canon decision (§14) |
+| Companion / major named | Nia, Maren, Alba, Selene-class | neutral, warm, hurt, determined, angry, sad, unique | **7** | Recurring across chapters; one slot below hero. State variants are separate: Maren is a man, and his Ch.9+ corrupted arm/hand is a canon state layer, never a cure-state swap; Nia's set retires at her Ch.3 death and must never be reused for entity mimicry (voice Ch.8, shape Ch.10) |
 | Chapter named | Named, mainly one chapter | neutral, warm, determined/angry, sad/hurt, unique | **5** | Turns covered, no full vocabulary |
 | Boss / god / antagonist | Bosses, lesser gods, entity-adjacent | neutral, determined, angry, hurt, unique (+corrupted if canon) | **5–6** | Menace + defeat; warmth usually wrong |
 | Functional NPC | Shopkeeper/smith/healer roles (`31` §7.2) | neutral, warm | **2** | Role read; or nameplate-only if lines are pure service |
@@ -60,7 +60,7 @@ Adapted from Stardew's fixed-order grammar (§3.3), renamed for Eclipsia's regis
 | Narrator / system / stage direction | Non-character text | — | **0** | Portrait-free always (`55` §7.3) |
 
 1. **Count frames, not characters, in every ticket.** "Add Selene" means 7 frames + parade + QC. §10 totals the cast this way.
-2. **Expression ≠ outfit/state.** Hood up/down, corrupted arm, chapter costume change, injury bandage: each is a *second set* unless drawn as a layer (§6.3). Default: no outfit variants in Chapter 1; story-state variants need canon + identity approval.
+2. **Expression ≠ outfit/state.** Corrupted arm, chapter costume change, injury bandage: each is a *second set* unless drawn as a layer (§6.3). Elyra's hood is off/down and never covers her head/face `[Canon §26]` — there is no hood-up variant. Default: no outfit variants in Chapter 1; story-state variants need canon + identity approval.
 3. **Writers spend from the set; they do not invent faces per line.** If a scene needs a face outside the set, either the line is rewritten to a covered turn (`13`) or the set grows by decision with cost recorded. Silent per-line face requests are how 8 becomes 20.
 4. **Blink/mouth animation: no** [Proposal]. Still faces, swapped on line change (`55` §11: expression changes on line, not mid-typewriter, except authored shock beat). Animated mouths imply voice timing Eclipsia does not have and multiply frames.
 5. **Facing:** all busts three-quarter toward screen centre/text [Proposal]; Elyra and interlocutor mirror by side if layout ever puts portraits on both sides (`16` decides layout). One facing per character, flipped in engine — never redrawn mirrored, or asymmetric identity (ear units, scarf, corrupted arm) flips wrongly.
@@ -81,7 +81,7 @@ The hard rule is one style family [Canon]. Portraits pass or fail as a *set* (`3
 
 - **Variable:** hair shape/colour (inside law), skin tone, age marks, motif prop at crop edge, faction trait (`31` §7.1: guard helmet, white/red-cross, healer soft layers, church structure), expression intensity tuned to personality (CrossCode lesson).
 - **Exceptional (named, recorded):** gods/entity-adjacent may break proportion/eye construction for inhuman register; corrupted variants may break symmetry. Each exception is listed on the character sheet (`31` §9) with reason — unlisted exceptions are drift.
-- **Prohibited:** smooth airbrush gradients (C-language), photographic detail, per-character outline styles, baked directional sunset, saturated purple/red/white outside law, blue outfit on Elyra, placeholder/greybox faces shipped as progress [Canon direction].
+- **Prohibited:** smooth airbrush gradients (C-language), photographic detail, per-character outline styles, baked directional sunset, saturated purple/red/white outside law, placeholder/greybox faces shipped as progress [Canon direction].
 ### 6.3 Production structure that prevents drift
 
 - **Base + face layers:** each character = one locked base (hair, costume, shoulders) + expression layer(s) (brows/eyes/mouth/tilt marks) + optional state layer (bandage, corruption veins, hood). Expressions are drawn *on* the base, never as fresh portraits. This is the single biggest cost/consistency lever in §10: frame 2–8 cost a fraction of frame 1.
@@ -127,7 +127,7 @@ This section states portrait-side requirements only. Box geometry, typography, t
 
 Required in **all** options (fallback + T0/T1 + crowd), and the whole system if A+E is chosen permanently. Layers, cheapest first; no single layer carries identity alone, never colour alone:
 
-1. **Nameplate always:** speaker name (+ epithet on first meetings, "Maren Holt, travelling healer") in gold on dark (`16` §6), visible for every box including consecutive same-speaker lines. Unknown speaker = "???"-style honest label per `13` reveal rules, never a guessed name.
+1. **Nameplate always:** speaker name (+ epithet on first meetings, "Maren Holt, travelling healer") in gold on dark (`16` §6), visible for every box including consecutive same-speaker lines. Unknown speaker = "???"-style honest label per `13` reveal rules, never a guessed name. Reveal guards: no Seraphine nameplate/portrait identifies the secret protector before the Ch.10 recognition; Selene is not shown in person before Ch.9; the Aevon-mimic and real Aevon must not share a nameplate that confirms either before the finale reveal; Nia's nameplate/portrait never labels mimicry.
 2. **Motif chip:** small faction/role glyph beside the nameplate (healer bowl, guard red-cross-on-white, sanctuary diamond, corruption shard-break) drawn under `51` icon rules — shape + colour, reads in greyscale, one chip per faction/role, not per person.
 3. **Staging agreement (`55` §5):** speaker faces Elyra/camera-cheat, stands in middle band, never behind the box; camera biases to speaker midpoint; shard `attend` state points Elyra's attention at the speaker; non-speakers still, dimmed, or cleared.
 4. **Bubble/box anchoring for T0:** bark bubble tails/offset toward the speaker's head, surviving iso depth sort, max 2 simultaneous (`55` §4.2) — position identifies where nameplate cannot.
@@ -151,17 +151,17 @@ Agent-studio hours, maker time only; independent QC + verdict loops add ~30–50
 
 Chapter 1 must not wait for portraits. Minimal scope, in order:
 
-1. **Ship baseline A+E** with §9 layers 1–7. This is complete, shippable dialogue presentation for ~838 words / 15 sequences, not a placeholder. Label it honestly as the chosen Chapter 1 presentation unless/until the verdict adopts portraits.
+1. **Fallback A+E** (§9 layers 1–7) covers crowd/system/missing frames while proof art is made; it is not the chosen presentation — 2D portraits are LOCKED (§0/§4). Dialogue must work portrait-less, but shipping Ch.1 nameplate-only is a scope decision to record, not a silent default.
 2. **Count the actual speakers** from dialogue data `[Verify, §1]` and record lines/speaker. If a named speaker has <3 lines in Chapter 1, they are nameplate-only in Chapter 1 whatever is adopted — faces follow line weight.
-3. **Proof set (the only portrait art authorised by this file's recommendation):** Elyra, Nia, Maren × neutral/warm/hurt-or- determined/unique = 12 frames as B pixel busts + same 12 as D-offline renders (if models are renderable; if not, B-only proof + D deferred with reason recorded).
-4. **Verdict ask (one digest, §14 options):** adopt B / adopt D / stay A+E / defer to Chapter 2 with A+E meanwhile. Show proof in real dialogue context (Second Bowl warmth, naming scene, boss intro) — internal real-renderer captures; sent to Neonyne because this is an explicit look/identity verdict ask, per master-directive screenshot rules.
-5. **If B adopted:** Chapter 1 production set = speaking named cast only, §5 counts, T2+ first, T1 named second, functional/crowd never. Worked example at 7 speakers (1 hero 8 + 2 major 7 + 4 chapter 5 = 42 frames) ≈ **30–55 h** maker [Proposal] — schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10…
+3. **Proof set (the only portrait art authorised by this file's recommendation):** Elyra, Nia, Maren, Alba × neutral/warm/hurt-or-determined/unique = 16 frames as 2D busts. No 3D-render comparison set — that route is banned (§4).
+4. **Verdict ask (one digest, §14 options):** proof scope/timing and expression counts only; portrait existence and the 2D route are resolved. Show proof in real dialogue context (Second Bowl warmth, naming scene, first meal) — internal real-renderer captures; sent to Neonyne because this is an explicit look/identity verdict ask, per master-directive screenshot rules.
+5. **Production set:** Chapter 1 named cast only — Elyra 8 + Nia/Maren/Alba 7 each = 29 frames, T2+ first, T1 named second; the unnamed Repairer/Trader are nameplate/functional class, no separate set `[Canon §31.2]`. Schedule it *after* Chapter 1 gameplay/world critical path, or explicitly trade scope for it in the roadmap (`10…
 6. **Never in Chapter 1:** painted busts, outfit/seasonal variants, animated mouths/blinks (unless proof demands), crowd portraits, hero-only portraits, D-live SubViewport, portrait-dependent story beats (a reveal that only works if a face is shown).
 
 ## 12. Identity gate note [Canon]
 **Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
-Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo + ear units, purple scarf, black cloak/armour — and any bust that drifts her (blue tones, hood up by default, missing halo, generic anime face) fails regardless of craft.
+Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo + ear units, purple scarf, black cloak/light armour, blue glowing chest core where crop shows it — and any bust that drifts her (missing blue core glow where crop shows chest, hood up by default, missing halo, generic anime face) fails regardless of craft.
 
 ## 13. QC gates — all NOT RUN
 **Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
@@ -170,7 +170,7 @@ PASS requires evidence (capture/parade/device result) attached to the ticket; ma
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
-| G1 Proof parade | Elyra/Nia/Maren B vs D, display size, greyscale+black-fill | Parade sheet + timed costs | NOT RUN |
+| G1 Proof parade | Elyra/Nia/Maren/Alba 2D busts, display size, greyscale+black-fill | Parade sheet + timed costs | NOT RUN |
 | G2 Identity | Elyra locked elements read in bust; no protection-rule breach (`31` §6) | Parade + Neonyne verdict | NOT RUN |
 | G3 Phone readability | Bust + 3-line box at narrowest aspect, UI scale extremes, text floor held | Device captures | NOT RUN |
 | G4 Family | Busts beside iso cast/world capture; one family, no register clash (§3.5) | Line-up capture | NOT RUN |
@@ -186,7 +186,7 @@ PASS requires evidence (capture/parade/device result) attached to the ticket; ma
 2. Route: RESOLVED 2D portraits (section 4); no open route decision.
 3. **Tier scope:** named T2+ only, or named T1+T2+? Recommendation: T2+ first, extend to T1 only if G5 shows confusion there.
 4. **Expression counts:** §5 sets (8/7/5/2/0) or smaller (6/5/4/0/0)? Recommendation: §5 for hero/major, smaller is acceptable if proof timings blow §10.
-5. **Elyra corrupted/masked variants:** exist or never? Identity gate; default never until story explicitly needs one.
+5. **Elyra corrupted variant:** canon has no corrupted Elyra (Ch.12 absorption consumes power, then she loses it); default never. Creating one is a canon + identity decision for Neonyne, not an expression-set option.
 6. **Blink/idle motion:** stills only (recommended) or blink overlay if proof feels dead?
 
 ## 15. Anti-patterns and checklist

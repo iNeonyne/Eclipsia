@@ -1,6 +1,6 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/03 + roles/04; unblock = named evidence in body.
 
@@ -36,7 +36,7 @@
 - Excluded, never re-propose: localization, marketing, monetization (accessibility IN SCOPE) `[Canon via BOUNDARIES]`. (Flash-rate safety for lightning is a construction constraint in 15, not a re-opening of the excluded scope.)
 ### 1.3 Existing owner positions this file must not contradict
 
-- `24 §7`: one clock, keyframed Dawn/Day/Dusk/Night + scripted states; sun stays in a readable arc (no 360° sweep, no under-ground light, no blue midnight sky); gameplay areas may lock a state; clock state is saved state; four-state capture gate G4.
+- `24 §7`: one clock, keyframed Dawn/Day/Dusk/Night + scripted states; sun stays in a readable arc (no 360° sweep, no under-ground light; blue/navy allowed PB-D4, night palette by choice in 24); gameplay areas may lock a state; clock state is saved state; four-state capture gate G4.
 - `15 §10`: weather/time are "mood systems with a combat veto"; preset state machine blended over 5–15 s `[Proposal there]`; story may force weather; storm ducks during a boss fight if QC fails; rain ≤400/900/1,800 particles Low/Med/High `[Proposal there, cost proof 52]`.
 - `47 §5.1/§10/§18`: Ch1 routines are phase-based (2–4 entries per T1/T2 NPC, not 24 hourly); resolver stack quest override > stimulus (incl. rain-shelter) > phase routine > default; phase ≥6–10 min real time *if* timer-driven; rest → dawn; clock model and weather scope explicitly open decisions there too.
 - `45 §7`: one wind system, global uniforms, weather/story scale strength (storm ×2–3 `[Proposal there]`); trees/grass/banners/ reeds must agree on direction; wind is never gameplay information, so quality-scaling it is always safe.
@@ -368,7 +368,7 @@ Independent code QC (58): maker never self-QCs code; no independent art-QC gate 
 
 | # | Gate | Pass condition |
 |---|---|---|
-| W-Q1 | Four-phase capture (24 G4) | Dawn/Day/Dusk/Night same plaza camera; Elyra/NPC/telegraph readable all four; no under-ground light, no blue midnight |
+| W-Q1 | Four-phase capture (24 G4) | Dawn/Day/Dusk/Night same plaza camera; Elyra/NPC/telegraph readable all four; no under-ground light, midnight readable (blue allowed, PB-D4) |
 | W-Q2 | Worst-case combat | Ultimate + 3 telegraphs + rain + night (15 §13): fresh viewer finds Elyra, danger, hit result <1 s; desaturated+shrunk read holds |
 | W-Q3 | Fog cap | Arena-distance telegraph edge exact in max fog; edge-stand test wet and dry |
 | W-Q4 | Occlusion compound | Elyra behind roof/wall in night rain: silhouette/indicator read holds (43/24) |

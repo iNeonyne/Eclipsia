@@ -1,6 +1,6 @@
 # 19 — Economy & Progression Workflow (Levels, Crystals, Forms, Sanctuaries)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 19 — economy, XP/crystal curves, progression. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -423,22 +423,16 @@ assists helps nobody (S: Celeste assist-mode analysis).
 Presets (P) + granular axes (S: action-RPG accessibility guide — presets for a
 starting point, independent controls for the specific barrier):
 
-| Axis | Story | Standard (default) | Hard |
-|---|---|---|---|
-| Enemy damage | ×0.6 | ×1.0 | ×1.35 |
-| Enemy HP | ×0.85 | ×1.0 | ×1.15 |
-| Telegraph floor | 0.65 s | 0.45 s (L floor) | 0.45 s (L floor — never below) |
-| Ultimate self-damage | per 48 §5.5 (not priced here) | per 48 | per 48 |
-| Draught carry cap | 3 (96) | 3 | 3 |
-| Enemy aggression / simultaneous attackers | reduced | base (≤6 alive, ≤3 telegraphs, L) | base caps, faster recovery |
-
-Granular assists, any preset (P): incoming-damage slider 50–150%, outgoing-damage
-slider 75–150%, dash i-frame extension, soft auto-aim strength (L feature),
-input-buffer display, game-speed 80–100% (accessibility, not a cheat), boss
-retry from arena entrance vs sanctuary. Changing difficulty mid-game is free
+Preset multipliers are **34 §3's (owner; summary only, never a second table)**:
+Story = enemy damage ×0.5, enemy HP ×0.8, telegraphs +0.15 s, max 2 simultaneous
+telegraphs, ultimate self-cost halved; Standard = ×1.0, canon caps (≤6/≤3);
+Eclipse = damage ×1.35, HP ×1.15, telegraphs at the 0.45 s floor. Draught carry
+cap 3 on every preset (96). Granular assists are 34 §4's table (damage taken,
+telegraph time, dash cooldown, auto-aim, ultimate self-cost, enemy-count cap,
+sanctuary mercy) — no second assist ranges here. Changing difficulty mid-game is free
 and instant except inside a boss attempt (applies next attempt).
 
-Hard mode must add *decisions*, not just HP (P): extra elite variants, tighter
+Eclipse must add *decisions*, not just HP (P): extra elite variants, tighter
 pressure (48 ultimate cadence unchanged), draught cap still 3 — spongier enemies alone is the
 classic failure. New Game+ (P, post-launch scope): keep forms/cosmetics, bands
 shift +8 levels, essence sinks become cosmetic/attunement only.
@@ -479,11 +473,11 @@ TTD           = player_effective_HP ÷ enemy_effective_DPS   (and hits-to-die)
   DPS by 30–50% and ships sponge enemies (S). Use uptime 0.55 (Dual Blades),
   0.45 (Sword), 0.50 (Scythe) as starting values (P), replaced by playtest
   measurement (§11).
-- **TTK targets, on-level, Standard (P, from S ranges):** fodder 1–3 s,
-  standard 4–8 s, elite 15–25 s, boss phase 45–90 s. Derive enemy HP from
+- **TTK targets are 34 §6.1's (owner; summary only):** trash 3–6 s,
+  elite 20–40 s, boss 2.5–4.5 min total, on-level Standard. Derive enemy HP from
   `HP = effective_DPS_at_band × target_TTK`, never guess HP then hope.
-- **TTD targets (P):** standard enemy kills Elyra in 6–8 hits early, 5–7 late;
-  elite 4–5 hits; boss heavy attack 3 hits, light attack 6+. Fair = player TTK
+- **TTD targets (34 §6.1 summary):** trash kills Elyra in 6–10 hits;
+  elite 4–6 hits; boss 3–5 hits per phase mistake pattern. Fair = player TTK
   clearly shorter than enemy TTD, with room for mistakes (S).
 - **Spike check (S):** plot total encounter TTK per area/chapter; any area
   >1.6× neighbours is a wall until proven otherwise.

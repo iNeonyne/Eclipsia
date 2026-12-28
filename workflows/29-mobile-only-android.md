@@ -1,6 +1,6 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -188,7 +188,7 @@ Never design around sustained 120.**
 - `[P]` Sustained design ceilings (worst combat, warm): ≤12.5 ms @60,
   ≤8.5 @90, ≤6.5 @120. Split @60: logic/AI/combat ≤3.5, physics ≤2.0,
   sprite anim ≤1.5, draw submission ≤2.5, GPU+shadows+post ≤8.0,
-  UI ≤1.0, headroom ≥3 ms. Proposal — rebalance after device capture.
+  UI ≤1.0, headroom ≥3 ms. Split figures are per-system ceilings under CPU/GPU overlap, not simultaneous entitlements — the ≤12.5 ms sustained ceiling binds. Proposal — rebalance after device capture.
 - `[P]` Physics tick 60 Hz even at 90/120 render (interpolation if stable
   in Blazium — verify). 120 Hz sim doubles cost, ~no iso-ARPG benefit.
 - `[P]` Spike rule: no normal-combat frame >2× target except loading.
@@ -272,19 +272,20 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
   ETC2; UI/text and 2D cast/UI/VFX lossless + nearest (compression shifts
   flat pixel colours). Caps: cast atlas 1024–2048; enemy/NPC 512–1024 shared;
   district atlases 1024–2048; no solo 1024 small props; mips everything but UI.
-- `[P]` Texture resident: Low ≤200 MB, Mid ≤350, High ≤600 (anchors `[S]`
-  250 low / 500 mid; proposal tighter for framebuffers/shadows/streaming).
+- `[P]` Texture resident outer tier bounds: Low ≤200 MB, Mid ≤350, High ≤600 (anchors `[S]`
+  250 low / 500 mid) — but the BOUNDARIES streamed-texture design cap ≤350 MB binds authoring on every tier until device proof revises it via BOUNDARIES; High's 600 is never an authoring target (20's stricter streaming ceilings also bind).
 - `[S]` Android lmkd kills on total PSS; >~400 MB PSS risks kills on 4 GB
   budget (typical apps; games exceed — warning not cap). Genshin: 4 GB min,
   6 GB rec. Godot guide anchor ~512 MB mid.
-- `[P]` PSS ceilings steady open world: Low (4 GB) ≤900 MB, Mid (6–8 GB)
-  ≤1.4 GB, High (8–12 GB) ≤2.0 GB. Streaming cache hard cap + LRU; never
+- `[P]` PSS outer ceilings steady open world: Low (4 GB) ≤900 MB, Mid (6–8 GB)
+  ≤1.4 GB, High (8–12 GB) ≤2.0 GB — 20's stricter streaming-design PSS ceilings (900 MB / 1.2 GB / 1.6 GB) bind until device proof (BOUNDARIES stricter-wins). Streaming cache hard cap + LRU; never
   whole Ch.1 resident; music streamed Ogg, short SFX RAM; pools for
   shards/projectiles/VFX/enemies, zero per-frame combat allocation;
   low-memory trim drops caches/mip bias. Measure `dumpsys meminfo` PSS.
-- `[P]` Size: initial download ≤350 MB (ideally ≤250), installed Ch.1
-  ≤1.2 GB, full game ≤4–6 GB via chapter packs. Engine+code+UI+fonts
-  ≤80 MB, audio Ch.1 ≤120, textures ETC2 ≤400 disk, meshes/anim ≤200.
+- `[P]` Size budgets are 68 §4.1's (owner; summary only): Ch1 compressed download
+  ≤200 MB target (>350 ship-block), installed ≤900 MB after Ch6 / ≤1.6 GB after
+  Ch12. Component ceilings here must sum inside those: engine+code+UI+fonts
+  ≤80 MB, audio Ch.1 per 14 §14 (music ≤25 + ambience ≤8 + SFX ≤12 MB).
   AAB arm64-only Play; ETC2 textures; install-time Ch.1, on-demand later;
   delta-friendly packing. Report per milestone: raw AAB, bundletool
   per-device download, installed, .pck breakdown. Test APK ≠ Play size.
@@ -298,14 +299,16 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
   30–60 FPS; pause rendering backgrounded; dialogue ≠ full 3D @120.
 - `[P]` Render scale: POCO native 3.31 MPix; 0.75≈1.86, 0.67≈1.49,
   0.5≈0.83 `[S quadratic]`. Balanced ~1080p-equivalent (0.7–0.8 on 1.5K),
-  UI native. Iso hides bilinear upscale.
+  UI native. Iso hides bilinear upscale. Preset scales are 52 §9.1's
+  (Low 0.50 / Medium 0.67 default / High 0.85 / Ultra 1.00) — tier lines
+  below map onto that ladder, they do not restate a second one.
 
 ### Device tiers and acceptance
 
-`[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, scale 0.5–0.67,
+`[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, 52 Low preset (scale 0.50),
 shadows off/blob, 30 stable. **Mid design target: 6–8 GB, Dimensity
-8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES PB-D6; Mobile Vulkan wording superseded), scale
-0.75–0.9, 1 shadow light, 60 sustained.** High: flagship, scale 0.9–1.0,
+8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES PB-D6; Mobile Vulkan wording superseded), 52 Medium preset (scale 0.67 default; High 0.85 only on device proof),
+1 shadow light, 60 sustained.** High: flagship, 52 High/Ultra presets (0.85/1.00),
 90 sustained, 120 performance mode.
 
 `[P]` Publish minimum only after validation: Android 10+, 64-bit ARM, 4 GB,

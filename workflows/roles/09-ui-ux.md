@@ -1,6 +1,6 @@
 # 09 — UI/UX Role: Eclipsia
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
@@ -252,8 +252,8 @@ its states, strings, sounds, and accessibility pass are in.
 Numeric UI standards (touch sizes, text floors, contrast, token
 values) are owned by `../16-ui-ux.md` — this section is the role
 summary only; on any conflict 16 wins and this copy is the defect.
-Dark tokens are the purple-black **#14101C** family (PB-D4): no
-navy/blue-black ink values.
+Dark tokens are the purple-black **#14101C** family (PB-D4, chosen
+token; blue/navy allowed elsewhere).
 
 ### 6.1 Touch & thumbs (S)
 - Minimum touch target **48×48 dp** (Android guidance; Apple floor is
@@ -593,7 +593,7 @@ identical under either; the deltas if/when 3D iso is confirmed:
   not in five different button families.
 - Elyra presentation: portrait/name plate consistent with approved
   C hood-off identity (short white bob, red eyes/gems, gold halo/ear
-  units, black cloak, purple scarf/lining only, no blue outfit, L).
+  units, black cloak, purple scarf/lining only, small glowing blue chest core, L).
   Purple is Elyra's accent; UI purple is reserved for her-related
   elements so it keeps meaning.
 

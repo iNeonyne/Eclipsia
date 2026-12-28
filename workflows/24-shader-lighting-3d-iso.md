@@ -1,6 +1,6 @@
 # 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -231,7 +231,7 @@ defaults (PSSM 4 splits over 100 m).
   Normal bias thins shadows `[Sourced]`. Record final values; bias is
   scale-dependent, recheck if kit scale changes.
 - [ ] **Shadow colour:** `shadow_color`/opacity — never pure black.
-  Purple-black (#14101C family)/violet shadow tint is core dark-fantasy palette; no blue/teal/indigo (PB-D4/PB-D5)
+  Purple-black (#14101C family)/violet shadow tint is core dark-fantasy palette; blue/navy allowed (PB-D4), telegraphs stay RED (PB-D5)
   `[Proposal]`; keep shadowed areas readable (telegraphs
   must read in shadow, workflow 07).
 - [ ] **Casters:** `cast_shadow` off for tiny props, grass tufts,
@@ -259,11 +259,11 @@ plaza night, alley (acne check), stairs (bias check), slow pan
 Two different things both called "pixel look" — don't conflate:
 
 **Route 1 — Native-res 3D + pixel textures `[Eclipsia proposal,
-default]`:** render at device resolution (or 3D scale 0.75–1.0),
+default]`:** render at the 52 §9.1 preset scale (Medium 0.67 default; design range 0.67–0.85),
 pixel-art textures with Nearest filtering + mipmaps, toon banding,
 selective outlines. Crisp, readable telegraphs/UI, scales to 120 FPS
 target. Pixel-ness comes from texture texel density (workflow 04,
-128 px/m candidate) + palette + banding.
+128 px/m locked, PB-D7) + palette + banding.
 
 **Route 2 — Low-res render + nearest upscale:** SubViewport at e.g.
 480×270 / 640×360, integer upscale, UI outside at native res
@@ -421,7 +421,7 @@ cheap sky-shader points or a backdrop; only if frame edge shows sky.
 **[gate G4]** Four-state capture set (same plaza camera): Dawn/Day/
 Dusk/Night + transition video/pan. Telegraphs, Elyra silhouette and
 NPC faces readable in all four; no under-ground lighting; no daytime
-sky at midnight; no blue/teal/indigo anywhere (PB-D4).
+sky at midnight; blue/navy allowed (PB-D4), night palette stays purple-black/violet by choice.
 
 ## 8. Emissive, crystals and glow
 
@@ -743,7 +743,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
   everything equally has flattened the scene — reduce fill, don't
   raise key. Rim/back edge separates Elyra/enemies from ground;
   in iso, rim comes from actor shader (§11), not a placed light.
-- [ ] Hue-shift shadows toward purple-black/violet (never blue/teal/indigo, PB-D4) and highlights warm;
+- [ ] Hue-shift shadows toward purple-black/violet (blue/navy allowed, PB-D4; shadow family by palette choice) and highlights warm;
   never just darken albedo. Corruption purple vs dark #14101C heraldry at
   night separates by value/shape/motion, not hue alone (30 §4.9).
 

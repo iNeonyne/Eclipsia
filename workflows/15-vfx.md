@@ -1,6 +1,6 @@
 # 15 — VFX Workflow (Particles, Shaders, Trails, Telegraphs, Weather)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 15 — VFX construction + telegraph presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -94,7 +94,7 @@ A single hit is roughly a 250 ms budget; layering in time is what makes it read 
 | t = 80–200 ms | Screen response: small decaying shake biased along hit direction; vignette pulse only for heavy hits | Shake amplitude/frequency in §7.3 |
 | t = 150–250 ms | Sound tail + settle: embers fade, ground-quad residue remains, health bar ghost drains | Anything peaking after ~150 ms reads as a separate event `[Sourced pattern]` |
 
-Hit-stop `[Sourced pattern]`: freeze attacker+target briefly — light ~35–50 ms, medium ~60–75 ms, heavy ~90–130 ms, never beyond ~150 ms (reads as a frame drop). Never on damage-over-time ticks or on anything the player must react to *during* the freeze. Implement with a time-scale manager that stacks safely (multiple simultaneous hits must not fight over `Engine.time_scale`) and always restores, even if the attacker dies mid-freeze.
+Hit-stop durations are **25 §5's tiers (owner; summary only)**: light 25–40 ms, medium 45–65, heavy 70–100, kill/stagger 100–140, ultimate/phase 140–180 rare, cumulative ≤120 ms per rolling 500 ms, never >~180 ms. Freeze attacker+target briefly per that table. Never on damage-over-time ticks or on anything the player must react to *during* the freeze. Implement with a time-scale manager that stacks safely (multiple simultaneous hits must not fight over `Engine.time_scale`) and always restores, even if the attacker dies mid-freeze.
 
 ---
 
@@ -335,7 +335,7 @@ Weather state machine: clear / drizzle / rain / storm / fog / ash-fall etc. as d
 
 ## 11. Budgets `[Proposal]` — starting caps, validate on device
 
-These are guardrails to design inside, then prove or revise with profiles (draw-call totals are single-source in BOUNDARIES: design ≤120 / target ≤150 / ship-block >300). Count **screen coverage** as well as particles: a few huge soft quads cost more fill than many small ones `[Sourced pattern]`. Overdraw is the mobile boss fight.
+These are guardrails to design inside, then prove or revise with profiles (draw-call totals are single-source in BOUNDARIES PB-D15 — pointer only, never restated here). Count **screen coverage** as well as particles: a few huge soft quads cost more fill than many small ones `[Sourced pattern]`. Overdraw is the mobile boss fight.
 
 | Budget | Low | Medium (target) | High | Notes |
 |---|---|---|---|---|
@@ -346,7 +346,7 @@ These are guardrails to design inside, then prove or revise with profiles (draw-
 | Rain particles (CPU) | ≤150 | ≤300 | ≤500 | Streaks are thin; alpha low. Far layer only at High |
 | Active pooled VFX instances (all types) | ≤24 | ≤40 | ≤64 | Pool sizes in §12; stealing oldest ambient first |
 | Telegraph markers simultaneous | ≤3 `[Canon]` | ≤3 | ≤3 | Gameplay cap, not a quality setting |
-| Dynamic VFX lights (no shadow) | ≤1 | ≤2 | ≤3 | Pooled light pops; shrine/lamp lights counted in 08 |
+| Dynamic VFX lights (no shadow) | ≤1 | ≤2 | ≤3 | Pooled light pops, unshadowed only; counted in the worst-view light total (52/08), any shadow-casting light counts toward the BOUNDARIES cap |
 | Ground quads alive (scorch/stain/ring; Decals rationed ≤8/surface) | ≤12 | ≤24 | ≤40 | Fade oldest; sanctuary/corruption hero quads exempt but counted |
 | Particle texture size | ≤128 px | ≤256 px | ≤256 px (512 hero flipbook only) | Atlas shared; trim transparent margins |
 | Transparent screen coverage, combat peak | Aim: no full-screen additive stack; overdraw view mostly ≤3 layers over characters `[Proposal]` | — | — | Judge in Overdraw debug draw, not by particle count |

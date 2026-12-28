@@ -1,6 +1,6 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -72,7 +72,7 @@ Locks = BOUNDARIES PB-D1–PB-D15 (header pointer; not restated). Ground-specifi
 - Modelled (not sprite-tiled) ground, readable on a phone at arm's length; all readability rules pass at locked pitch (PB-D7).
 - Combat on ground: telegraph ≥0.45 s, ≤6 enemies / ≤3 simultaneous **RED** telegraphs (PB-D5), boss phases 66/33, input buffer 200 ms (PB-D8) `[Canon]`. Markers legible on every walkable material, slope and terrace edge; arena ground is a gameplay surface (§11.4).
 - Dash/landing/knockback resolve at feet on the ground plane (50 feet-truth) — slopes/lips never eat a dash or launch Elyra off a terrace (§10.4).
-- Colour law (PB-D4/PB-D5) on ground: no white-crystal dressing outside sanctuary, no purple tint/stain in plaza, corruption gradient at east edge only (06 §7.1), no purple-grey palette drift, no navy/blue anywhere.
+- Colour law (PB-D4/PB-D5) on ground: no white-crystal dressing outside sanctuary, no purple tint/stain in plaza, corruption gradient at east edge only (06 §7.1), no purple-grey palette drift; blue/navy allowed (PB-D4).
 - Roads are for walking/reading/fighting (fast travel is sanctuary→sanctuary), interesting at walking speed, no vehicle-grade width/signage.
 - Budgets: BOUNDARIES pointer only (draw tiers PB-D15; ≤250k visible tris, 60 FPS design, 128 px/m town — 64 superseded; GLB only `gltfpack -noq -kn -km`, no Draco/meshopt/quantization/KTX2). Owners 52/29 frame, 41 per-asset, 04 texel; this file spends within, never restates tables.
 - Ch1 first, compact continent, ordered main quest, diegetic gating: terrain (ford/terrace/palisade/corruption edge/broken bridge) gates before invisible walls (§5.5).
@@ -817,7 +817,7 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 - [ ] Captures grey + material day/night + locked pitch + RED telegraph test; independent QC requested.
 ### 15.2 Reviewer checklist
 - [ ] District nameable from ground alone, props hidden? Walkable/blocked/drop/water at a glance?
-- [ ] No floating prop (§8), road-as-decal (§6), straight/grid boundary without built cause, purple/white/navy leak, micro over feet/telegraphs (50)?
+- [ ] No floating prop (§8), road-as-decal (§6), straight/grid boundary without built cause, purple/white reserved-colour leak, micro over feet/telegraphs (50)?
 - [ ] Worst-view (not average) cost reported (G7)?
 
 ### 15.3 Anti-patterns (ban list)

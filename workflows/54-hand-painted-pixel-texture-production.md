@@ -1,6 +1,6 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -262,7 +262,7 @@ does not drift.
 
 ### 6.2 Ramp discipline
 - Paint only ramp steps (3–5 per material `[Proposal via 04/30]`), hue-shifted: shadows toward cool/desaturated
-  purple-black `#14101C` family (never blue, PB-D4), highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
+  purple-black `#14101C` family (blue/navy allowed, PB-D4; shadow family by palette choice), highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
 - Colour picker is locked to the palette file (palette file / Ucupaint colour picking from palette swatch
   layer, §6.3). Eyedropping from a reference photo or another asset imports off-palette colours — banned `[Proposal]`.
 - New colour = palette decision (30/04), recorded with version bump (§16.3), never a per-asset improvisation. If the

@@ -1,21 +1,21 @@
 # 62 — Chapter & Arc Structure: Pacing, Hooks, Load Balance
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Chapter/arc structure, hooks, per-chapter load balance, recap/re-entry shape. 13 owns words, 59 owns reveal truth. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
-**62 resolution:** Ledger/epilogue ownership → [65](65-branching-consequence-endings.md) (payoff ledger + epilogue staging); this file keeps chapter shape/pacing only and points there. Corvin lives (canon §14.2/§25.5) — see 63/65.
+**62 resolution:** Setup/payoff rows → canon §36.5, governance + epilogue staging → [65](65-branching-consequence-endings.md); this file keeps chapter shape/pacing only and points there. Corvin lives (canon §14.2/§25.5/§36.1) — see 63/65.
 
 ## 1. Verdict in one page
 
-Eclipsia's story content is unusually complete for its stage: a 12-chapter / 3-arc outline (Awakening Ch.1–4, Revelation Ch.5–8, Truth Ch.9–12), every chapter with a boss or trial, every named fate settled, reveal caps and an ending order all recorded `[Canon §12, §22.6, §23–§25, §28]`.
+Eclipsia's story content is unusually complete for its stage: a 12-chapter / 3-arc outline (Awakening Ch.1–4, Revelation Ch.5–8, Truth Ch.9–12), every chapter with a boss or trial, every named fate settled, reveal caps and an ending order all recorded `[Canon §12, §22.6, §23–§28, §36 — §36 wins on conflict]`.
 
-1. **Satisfying close, then tantalise** `[Sourced, Telltale postmortem]`: a chapter ends by *completing* its own promise, then adds one small forward pull — a question, a decision's cost arriving, a door now open. Not a mid-action cut, not a closed warm scene with no pull. Ch.1 currently does the second; §16 gives fix options that keep the meal.
+1. **Satisfying close, then tantalise** `[Sourced, Telltale postmortem]`: a chapter ends by *completing* its own promise, then adds one small forward pull — a question, a decision's cost arriving, a door now open. Not a mid-action cut, not a closed warm scene with no pull. Ch.1's pull is now canon (Nia's witnessed want + the sanctuary light that stayed, §16); staging must land both without adding a third.
 2. **Promise → progress → payoff, per arc and per chapter** `[Sourced, Sanderson]`: every chapter makes one dominant promise early, shows countable progress toward it, and pays it off in the currency promised.
 3. **Load is budgeted like art or frame time** `[Proposal]`: each chapter carries a counted load — major beats, reveals, new systems/forms, bosses/trials, new speaking cast, new places — against caps (§7–§8). Overload is moved, split across a chapter boundary, or demoted to a trace; it is never solved by writing faster or cutting rests.
 4. **The interest curve is fractal** `[Sourced, Schell]`: hook, rising sawtooth peaks with real rests, climax, short resolution — at encounter, session, chapter, arc and game scale simultaneously. Quiet chapters and quiet scenes are structure, not filler; two peaks of the same *kind* in a row read as one long peak (the Thalor-after-Ashkar risk).
 5. **Chapters are built for interruption and return** `[Proposal from mobile/re-entry sources]`: a chapter is 4–7 sittings of 15–25 minutes, each sitting ending at a beat boundary, and a player returning after days is re-oriented in under two minutes by recap + journal, not by replaying tutorial. Length is a pacing decision, not a content brag (§12–§13).
-**Chapter 1 scope:** Ch.1 is the promise chapter. It must prove combat, sanctuary, naming, ordinary life and corruption in one sitting-sized arc, and end with a pull into Ch.2 that costs no new canon (§16). Everything else in this file is pattern and budget for chapters whose dialogue is not yet authorised — structure only, no new scenes or lines. ---
+**Chapter 1 scope:** Ch.1 is the promise chapter. It must prove combat, sanctuary, naming, ordinary life and corruption in one sitting-sized arc, and end with the canon §36.2 pull into Ch.2 (§16). Everything else in this file is pattern and budget for chapters whose dialogue is not yet authorised — structure only, no new scenes or lines. ---
 
 ## 2. Canon locks this structure works inside
 
@@ -23,11 +23,11 @@ Summary only — `gdd-canon.md` wins; do not re-table beyond this. Section refs 
 
 - **Shape** `[Canon §12, §22.6, §23–§25]`: 12 chapters, arcs I Awakening (1–4) / II Revelation (5–8) / III Truth (9–12); count is a working outline, not a hard limit.
 - **Reveal spine** `[Canon]`: Aevon created Elyra to protect the world from the outside entity; Elyra learns this **only in the Ch.12 finale, from Aevon** — hints allowed, no earlier confirmation. Purpose caps: "made to kill a god" Ch.5 → partial Ch.8 → free choice Ch.11 → creator Ch.12 (content/caps owned by 59; 62 only schedules the slots).
-- **Fixed beats** `[Canon]`: Dawnbrand/Dual Blades Ch.1 via sanctuary resonance; Cinder Halo/Sword Ch.2 as first protection choice for Nia, and it *succeeds*; Nia dies end of Ch.3 shielding Elyra from Ashwing; entity first notices Elyra then; Umbral Lance/Scythe Ch.4; Eclipse Requiem Ch.8; Maren returns partially corrupted Ch.9;
-- **Ending order** `[Canon §15, §24.11–12]`: refuse the Aevon-mimic → real Aevon reveals creator/motive → player verb kill/free Aevon → absorb/destroy corruption → lose powers/crystals → quiet helping life, keeps the name Elyra, meal/garden epilogue echoing Alba's first meal. No post-credits scene, powers never return.
+- **Fixed beats** `[Canon]`: Dawnbrand/Dual Blades Ch.1 via sanctuary resonance (naming precedes the first meal; Second Bowl opens after it and carries the Seraphine trace); Cinder Halo/Sword Ch.2 as first protection choice for Nia, and it *succeeds*; Severance Ch.3, Nia dies end of Ch.3 shielding Elyra from Ashwing, entity first notices Elyra then; Umbral Lance/Scythe Ch.4, Maren leaves; Aegis Bloom Ch.5; Stoneheart + Stormstep Ch.6; corrupted Morvain killed (mercy) + Frostveil Ch.7; Tidebound + Eclipse Requiem Ch.8, Nia-voice mimicry refused; Maren returns partially corrupted and lives, Corvin defeated and lives, Selene takes power, Vey refuses and resigns — all Ch.9, Seraphine recognised Ch.10; Ashkar (the one normal god) killed defending people Ch.10, Nia-shape refused; Ch.11 order is Vexara refused → corrupted Thalor killed at the storm-rift gate → serve-then-open free choice.
+- **Ending order** `[Canon §15, §24.11–12, §36.1]`: refuse the Aevon-mimic → real Aevon reveals creator/motive → player verb kill/free Aevon → absorb/destroy corruption → lose powers/crystals → quiet helping life from the Garden Rows/Threnos memorial-garden home, keeps the name Elyra, meal epilogue echoing Alba's first meal; Briarford grave visited, not home. No travelling-alone ending, no post-credits scene, powers never return.
 - **Elyra's want** `[Canon §24.9, §28.2]`: Alba's soup and a table people return to, kept from Ch.1, tried per region, earned at Ch.11's free choice and the epilogue. False belief: *if she becomes strong/useful enough, she earns her place and no one dies for her.* Chapter structure is audited against both (§4, §15).
 - **Authorisation** `[Canon]`: Ch.1 dialogue authorised; later chapters are outline only. This Playbook proposes structure for them; it drafts nothing.
-**Known load findings this file must answer** `[Proposal inputs, from review]`: weak Ch.1 ending hook (wake → naming → Dawnbrand → Remnant → first meal, nothing pulls to Ch.2); overloaded Ch.9 (grave choice + Maren confession + Corvin boss + Selene power + Seraphine recognition); thin Ch.2/Ch.5; god-kill escalation back-loaded (first death Ch.7);
+**Load findings, status after canon §36:** Ch.1 hook, Ch.9 relief, Ch.2/Ch.5 strengthening and god-proximity turns were adopted into canon §36.2–36.3 (events unmoved) — §§16–17 below are the record of that ruling, not open options. Remaining structural work: re-score §15 under §36 scheduling and prove felt pacing in playtest; god deaths still sit Ch.7/10/11 by canon.
 
 ## 3. First principles
 
@@ -113,7 +113,7 @@ Load is not length. A short chapter can be overloaded (Ch.9) and a long one ligh
 
 - Chapter load **6–10**; arc-climax chapters (3, 8, 12) may reach **11**; no chapter exceeds 11 without coordinator scope decision. Below 6 is thin — allowed only as a deliberate rest chapter whose lightness is the point and whose close still pulls.
 - **One weight-3 beat per chapter** as default; two only at arc climax, and then nothing else above weight 1 joins them. Ch.9 currently carries three weight-3 beats plus a boss — the definition of overload (§17).
-- **One new system/form per chapter**, taught in the open, demanded in the climax, never introduced in the close. Canon already obeys this except Ch.6 (Stoneheart + Stormstep, spaced by play `[Canon §25.3]`) — treat Ch.6 as the exception that must prove spacing works.
+- **One new system/form per chapter**, taught in the open, demanded in the climax, never introduced in the close. Canon has two spaced exceptions — Ch.6 (Stoneheart + Stormstep `[Canon §25.3]`) and Ch.8 (Tidebound, then Eclipse Requiem alone as climax) — each must prove its spacing works; no third double-unlock chapter.
 - **New speaking cast ≤2 per chapter** (canon Ch.1 ledger cap `[Canon §31.2]`, generalised here as proposal); one-scene figures still count. Cast is load because every speaker is a name the returning player must re-learn.
 - **Rests are load-bearing.** Every chapter contains ≥1 rest beat (table, road, sanctuary, ordinary work) after its highest peak and before its close. Removing rests to fit load is banned (§21); move load instead.
 
@@ -151,13 +151,13 @@ Escalation is not one dial labelled "bigger". Eclipsia has five, and a chapter s
 
 - **Midpoint (Ch.6–7)** `[Proposal mapping]`: the midpoint must change the game's question, not only its difficulty. Canon gives two candidate turns: Ch.6 records hunt (investigation becomes deliberate) and Ch.7 Morvain death (she can kill a god; the world reacts).
 - **Reversal quality test** `[Proposal]`: a reversal is surprising yet inevitable — planted, re-readable, and it changes what earlier scenes *meant* without making them false (59's reveal discipline, applied to structure). "Made to kill a god" (Ch.5) passes: Dawnbrand resonance, outward-facing soldier ring and Maren's silence re-read cleanly.
-- **All-is-lost (Ch.9)** `[Proposal mapping]`: the low point is not a bigger boss; it is every support compromised at once — Maren corrupted and confessing, Selene's silence costing her circle, Corvin's records opened, Seraphine's protection recognised but finite. That is exactly why Ch.9 overloads: all-is-lost *wants* everything at once.
+- **All-is-lost (Ch.9)** `[Proposal mapping]`: the low point is not a bigger boss; it is every support compromised at once — Maren corrupted (confession lands after Corvin, as the landing beat), Selene's silence costing her circle, Corvin's records opened, Seraphine present only as a missing register page (recognition is Ch.10 `[Canon §36.3]`). All-is-lost *wants* everything at once; §36 scheduling is what stops it taking everything at once.
 - **Dark-night rest** `[Proposal]`: between all-is-lost and break-into-Act-3 there must be a genuine rest where the new plan forms from what was learned — canon places this inside Ch.11 (Jun/Sol, ration table, serve-then-open). Protect it: no new quest, no boss, no reveal may colonise the Ch.11 open.
 ---
 
 ## 11. Finale and epilogue structure
 
-- Pointer only: finale/epilogue staging + payoff ledger are owned by [65](65-branching-consequence-endings.md) §§5/8/9. This file supplies only chapter-shape inputs (finale chapter load, hook debt due) to 65; do not restate epilogue beats here.
+- Pointer only: epilogue staging is owned by [65](65-branching-consequence-endings.md) §§8/9; the setup/payoff ledger's single home is canon §36.5, with governance in 65 §5. This file supplies only chapter-shape inputs (finale chapter load, hook debt due) to 65; do not restate epilogue beats here.
 
 ## 12. Mobile session and chapter length
 
@@ -197,11 +197,11 @@ A returning player has lost **context, not skill** `[Sourced, re-entry design su
 
 ## 15. Eclipsia application: 12-chapter load table (proposal)
 
-Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load = counted major load, not quality. Words/scenes budgets per §8; lengths per §12.
+Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load = counted major load, not quality. Words/scenes budgets per §8; lengths per §12. Scores for Ch.1/2/5/9/10 predate canon §36.2–36.3 scheduling and must be re-scored before use as caps — the table's beat placement, not its numbers, is current.
 
 | Ch | Title / place `[Canon]` | Load | Weight-3 | Boss/trial | New system | Pull type (proposed) |
 |---|---|---|---|---|---|---|
-| 1 | Ashes of the West | 8 | — | Remnant (2) | Dual Blades | **missing — fix §16** |
+| 1 | Ashes of the West | 8* | — | Remnant (2) | Dual Blades | decision + reversal echo (canon §36.2) |
 | 2 | The Marble Ruin | 5 | — | Gate-Widow (2) | Sword/Cinder | decision |
 | 3 | What the Dead Leave | 11 | Nia dies | Ashwing (event) | Severance | reversal (entity notices) |
 | 4 | Kingdom of Dust | 7 | — | Thornmother (2) | Scythe | interruption |
@@ -209,51 +209,49 @@ Scored with §7 weights from canon beats `[Canon beats, Proposal scores]`. Load 
 | 6 | Fortresses of Stone | 8 | — | Drowned Counterweight (2) | Stoneheart + Stormstep | countdown (pass/records) |
 | 7 | The Frozen Archive | 9 | Morvain dies | Morvain (2) | Frostveil | reversal (hunt hardens) |
 | 8 | Inland Sea / Eclipse Memory | 9 | — | Echo trial (2), no boss | Tidebound + Eclipse | refusal echo (voice) |
-| 9 | The Hollow Choir | **13** | grave choice, Maren confession, Selene power | Corvin (2) | — | **overloaded — fix §17** |
-| 10 | The Dragon's Terms | 10 | Ashkar dies | Ashkar (2) | — | decision (terms bind) |
+| 9 | The Hollow Choir | **13*** | Maren confession (after Corvin), Selene power | Corvin (2) | — | decision (consequences Ch.10) |
+| 10 | The Dragon's Terms | 10* | Ashkar dies; Seraphine recognised | Ashkar (2) | — | decision (terms bind) |
 | 11 | Capital of Ruin | 9 | free choice | Thalor (2) | — | countdown (heart gate) |
 | 12 | Corpse of God / Eclipsia | 11 | creator reveal, loss | Aevon corpse | — (loss) | none — final image |
 
 **Diagnosis** `[Proposal]`:
 
-- **Ch.1 (8, no pull):** load is healthy; shape is not. Every beat closes (wake answered, name given, weapon woken, boss broken, meal eaten). A chapter of closures with no open loop is a demo, not a first chapter. Fix is one pull, not more content (§16).
-- **Ch.2 (5, thin):** Cinder succeeds, ordinary life shown, Gate-Widow laid down — all *confirmation* beats. Nothing in Ch.2 causes Ch.3 except proximity.
-- **Ch.5 (6, thin-but-capped):** reveal at cap plus Aegis plus hunt-sign is real load; thinness is *felt* — South repeats Ch.4's region and grief register.
-- **Ch.9 (13, overloaded):** three weight-3 beats + boss + Seraphine recognition + Vey's turn. Even after canon §28.7 moved consequences to Ch.10, the chapter asks the player to grieve, forgive, fight, and re-found a church in one sitting-set. Relief options §17.
-- **God ladder:** proximity dial flat Ch.1–4, remnant Ch.5, trial/help Ch.6, deaths Ch.7/10/11. Escalation exists on paper; felt escalation starts at Ch.7. §17 options turn proximity earlier without moving a single death.
-- **Ch.10→11:** both load 9–10, both god-death chapters, both East/Center return-leg. Differentiation must be verb and kind: Ch.10 action/defence in public, Ch.11 refusal/choice at a table then a gate. If Ch.11 opens with travel and talk, it reads as Ch.10 again (§17).
+- **Ch.1:** pull is canon §36.2 (Nia's want + light that stayed, Second Bowl carries the trace). Staging risk is now dilution — a third pull, or explaining the light, breaks the trace cap.
+- **Ch.2 / Ch.5:** strengthened by causality/kind in canon §36.3 (Nia's risk causes Ch.3 exposure; Ch.5 stabilisation choice, Aegis after costly protection). Re-score before calling either thin.
+- **Ch.9:** §36.3 scheduling applies (grave = short playable rest, Maren's cost opens, confession after Corvin, Selene's power as one world-change beat, Seraphine = missing page only, consequences Ch.10). The pre-§36 score of 13 is stale; felt load is a playtest question (ARC4/ARC8), not a settled overload.
+- **God ladder:** proximity turns are canon §36.3 (Ch.2 domain misused, Ch.4 Scythe shape feared, Ch.5 hunt-standard marks her, Ch.6 Thalor help refusable / Morvain's sealed place); deaths remain Ch.7/10/11.
+- **Ch.10→11:** differentiation is verb and kind: Ch.10 public daylight defence, Ch.11 Vexara refused while help is needed → Thalor at the private storm-rift gate → serve-then-open. If Ch.11 opens with travel and talk, it reads as Ch.10 again.
 
-## 16. Chapter 1 hook fix: options (proposals, no canon enacted)
+## 16. Chapter 1 hook: canon ruling and rejected options
 
-Constraint set `[Canon]`: wake → meet Nia/Maren → sanctuary/Dawnbrand/Dual Blades → naming → Remnant boss → Briarford first meal → close. Corruption never in Briarford plaza; church minimal in Ch.1; Tomas/Vey do not speak in Ch.1; Second Bowl opens after first meal; Seraphine clue already exists (sanctuary light stays lit after Elyra leaves `[Canon §25.10]`).
+Constraint set `[Canon]`: wake → meet Nia/Maren → sanctuary/Dawnbrand/Dual Blades → naming → Remnant boss → Briarford first meal → Second Bowl → close. Corruption never in Briarford plaza; church traces + Veywatch only, no hunt/naming of Elyra; Tomas/Vey do not speak in Ch.1; at most one Seraphine trace per chapter until Ch.5, never combining into confirmation `[Canon §36.1.7, §36.2]`.
 
-- **Option A — The light that stayed (recommended).** After the meal, Elyra passes the sanctuary/shrine on an ordinary errand (Second Bowl's first door) and the light is still lit — or lights before she reaches it, one chapter early against canon's Ch.5 placement, so this variant needs writer ruling. No dialogue explains it. Pull type: reversal.
-- **Option B — The register question.** Alba enters "Elyra" in the sanctuary register beside ordinary names `[Canon §25.7]`; the facing page/earlier entry is damaged, removed, or written in a hand Maren recognises and does not discuss. Pull type: revelation (small). Cost: one prop beat; Maren silence planted earlier, paying Ch.3/Ch.9.
-- **Option C — Nia's want, witnessed.** Close on Nia asking — plainly, as a person, not prophecy — to be trusted with the Millow herb run alone / a healer's place `[Canon §28.4]`, and Alba/Maren not answering. Pull type: decision (cost coming). Cost: none; advances the want whose Ch.3 end must hurt.
+- **Adopted A — The light that stayed `[Canon §36.2]`.** On Second Bowl's first errand Elyra passes the sanctuary and its light is still lit after she leaves; nobody explains it, journal records only "unknown". The variant where a sanctuary lights *before* she reaches it is Ch.5's clue — using it in Ch.1 would spend it early and breach the trace cap.
+- **Rejected B — The register question.** A damaged facing page / hand Maren recognises would stack a second origin trace on the light and plant Maren's silence as a Ch.1 mystery; canon keeps the register ordinary (Elyra beside ordinary names) and Maren's suspicion unspoken until Ch.3.
+- **Adopted C — Nia's want, witnessed `[Canon §36.2]`.** Nia asks plainly to be trusted with the next Millow herb run / a healer's place; Alba and Maren do not answer, ordinary work resumes, and Ch.2 must repay it inside its first ten minutes.
 - **Option D — The road not taken.** From Briarford's edge, Aldenmere's gate/banners visible, a scavenger sign or relic-seller's mark fresh on the road — the Marble Ruin (Ch.2) named as a place people now avoid. Pull type: countdown/interruption. Cost: vista + trace; no Tomas dialogue (quarantined Ch.2+ `[Canon]`). Risk: travel hook is the weakest kind;
 - **Option E — Recipe with a missing line.** Alba's soup recipe, kept by Elyra `[Canon]`, has one ingredient/instruction Elyra cannot read or Alba will not explain until she has "stayed a while". Pull type: decision. Cost: none. Risk: cute over dread; only if tone audit wants Ch.1 to end warm-with-a-thread rather than uneasy.
-**Recommendation** `[Proposal]`: **A + C** — one uncanny trace (world pulling) and one human want (person pulling), meal untouched between them. Two pulls normally violate §6; here they are one pull in two registers (something noticed her; someone is counting on her), and Ch.2 must repay C (Nia's risk) while escalating A by trace only. Writers choose/record; 62 does not enact.
+**Ruling `[Canon §36.2]`:** **A + C**, close image Elyra looking back once and Nia calling her to the table — belonging, plus being noticed. Options D/E below were not adopted; do not stage them as additional pulls.
 
-## 17. Relief and strengthening options (proposals)
+## 17. Relief and strengthening: canon §36.3 scheduling
 
 ### Ch.9 relief — move payment, demote, or split
 
-Canon §28.7 already moved Selene-power consequences and Vey's accountability into Ch.10's opening. Remaining load: grave prologue/choice, Maren return + confession, Corvin boss, Selene takes power, Seraphine recognition.
+Canon §28.7 moved Selene-power consequences and Vey's accountability into Ch.10's opening, and §36.3 settled the rest. The numbered items are the adopted scheduling, not options awaiting a writer vote:
 
-1. **Demote Seraphine recognition to trace + journal** (cheapest): the missing register page is *seen* in Ch.9, recognised in a quiet Ch.10 road beat when the light fails / page cannot be removed twice `[Canon §28.8 finite protection]`. Recognition delayed one chapter costs nothing and gives Ch.10's open a beat that is not consequence-admin.
-2. **Split Maren across the boundary**: return + visible cost ends Ch.8's aftermath or opens Ch.9; confession proper lands after Corvin, as the landing beat, not before the boss. Confession-before-boss makes the boss an interruption; confession-after makes it the price.
-3. **Grave prologue as chapter-open rest, capped**: keep choosing the name again `[Canon §24.3]` but budget it as the open rest beat (§5), not a weight-3 scene — short, playable, no new information. If it grows dialogue, it moves to Ch.8's close as echo.
-4. **Selene takes power as world-change, not scene**: shown in one beat (records opened, office stripped, Corvin confined `[Canon §25.5]`), consequences already in Ch.10. Her silence-naming cost stays on-page `[Canon §28.5]`; the institutional mechanics do not need a second scene.
-5. **Split Ch.9 into 9a/9b** (count is not hard canon): grave + Maren + confession / Corvin + Selene + Vey. Most honest, most expensive: new chapter title, recap, length audit, roadmap impact (10). Only if options 1–4 still leave load >11 in playtest.
-Recommended: **1 + 2 + 4**, target load 13 → 10, no event moved, no canon changed — scheduling and demotion only, recorded by writers if adopted.
+1. **Seraphine recognition demoted `[Canon §36.3]`:** the missing register page is *seen* in Ch.9, recognised in a quiet Ch.10 road beat when the light fails / page cannot be removed twice `[Canon §28.8 finite protection]`. Recognition delayed one chapter costs nothing and gives Ch.10's open a beat that is not consequence-admin.
+2. **Maren split across the boss `[Canon §36.3]`:** return + visible cost opens Ch.9; confession proper lands after Corvin, as the landing beat, not before the boss. Confession-before-boss makes the boss an interruption; confession-after makes it the price.
+3. **Grave prologue as chapter-open rest, capped `[Canon §36.3]`:** choosing the name again, budgeted as the open rest beat (§5), not a weight-3 scene — short, playable, no new information.
+4. **Selene takes power as one world-change beat `[Canon §36.3]`:** shown in one beat (records opened, office stripped, Corvin confined `[Canon §25.5]`), consequences already in Ch.10. Her silence-naming cost stays on-page `[Canon §28.5]`; the institutional mechanics do not need a second scene.
+5. **Split Ch.9 into 9a/9b** remains only a fallback if playtest felt load still fails after 1–4 (count is not hard canon); it is not the current plan and needs a coordinator scope decision.
 
 ### Thin Ch.2 / Ch.5 — add causality and kind, not volume
 
-- Ch.2: schedule Nia's risk-for-someone-else as middle turn; Gate-Widow climax verb stays *shield a person*; close pull = decision (she will be trusted / she will go anyway) causing Ch.3's exposure. Load 5 → 6–7 by weight, words unchanged.
-- Ch.5: stabilisation choice as climax verb; Ashkar hunt-sign *hunts back* once (proximity dial); Seraphine second-sanctuary-light trace as close echo. Load stays 6, felt weight rises. Do not add a second boss or a second reveal — thinness here is register, not count.
+- Ch.2 `[Canon §36.3]`: Nia takes a small risk for someone else against Maren's caution; Cinder Halo succeeds because Elyra chooses protection; close on the trust decision so Ch.3 exposure is caused, not scheduled.
+- Ch.5 `[Canon §36.3]`: climax verb is the stabilisation choice (protect water/people vs chase Ashkar's standard, cost either way); Aegis Bloom follows the costly protection; close echo is a second sanctuary lighting before Elyra reaches it. Do not add a second boss or a second reveal.
 ### God escalation — turn proximity before Ch.7
 
-Without moving any death `[Proposal]`: Ch.2 Gate-Widow's gate shrine shows a god's domain misused at mortal scale; Ch.4 Thornmother severing frightens clans because the Scythe shape is recognised; Ch.5 hunt-standard actively marks her (already canon) and the mark has a cost in play;
+Without moving any death `[Canon §36.3]`: Ch.2 a god's domain misused at mortal scale; Ch.4 South clans fear the Scythe shape; Ch.5 Ashkar's hunt-standard marks Elyra with gameplay cost; Ch.6 Thalor's help refusable at a price and Morvain's sealed place open-or-leave-sealed.
 
 ### Thalor Ch.11 — differentiate by verb, kind, and open
 
@@ -352,7 +350,7 @@ Banned outright `[Proposal]`: mid-action freeze endings; hooks implying resurrec
 
 ## 22. Open decisions
 
-Ch.1 pull option (A+C recommended §16) — writers/Neonyne · Ch.9 relief package vs split (§17) · Ch.2/Ch.5 strengthening scheduling · god-proximity beats Ch.2–6 verb design · Thalor inversion brief with 18 · chapter length bands confirmation after Ch.1 timed playtest (§12) · total game length target (18–24 h main proposal) · recap surfacing UX with 16/46 and save-screenshot cost…
+Re-score §15 under canon §36 scheduling (owner roles/02+13) · Thalor inversion brief with 18 · chapter length bands confirmation after Ch.1 timed playtest (§12) · total game length target (18–24 h main proposal) · recap surfacing UX with 16/46 and save-screenshot cost. Closed by canon §36: Ch.1 pull, Ch.9 relief, Ch.2/Ch.5 strengthening, god-proximity turns — do not re-open as options.
 
 ## 23. Sources(researched 2026-12-27, own-wording synthesis)
 

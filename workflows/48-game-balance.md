@@ -1,6 +1,6 @@
 # 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -397,7 +397,7 @@ supplies the expected-value table and the gate):
 Starting targets **[P]**, all subordinate to locked telegraph/cap/buffer
 contracts:
 
-- **Dash:** duration 0.22–0.28 s, i-frames 0.16–0.20 s (~60–75%),
+- **Dash:** duration 0.22–0.28 s, i-frames 0.13–0.17 s (middle ~60%, per 25 §8 owner seed),
   vulnerable recovery 0.06–0.12 s, 2 charges refilling 1.6–2.2 s each
   sequentially; direction = stick, else facing/soft-aim; cancels basic
   recovery, not every heavy recovery, or commitment disappears. One dash
@@ -415,7 +415,7 @@ contracts:
 - **Enemy control on Elyra:** no hard stun in normal combat; slow/
   displacement/brief lockout/telegraphed root with dash escape; never
   root/slow + 3 telegraphs with no escapable gap; post-hit
-  invulnerability ~0.6–1.0 s against multi-enemy instant deletion.
+  invulnerability ~0.6–1.0 s (pick inside 07/25's 0.5–1.5 s sourced mercy range) against multi-enemy instant deletion.
 - **Healing/attrition:** draught 2–3 charges in Chapter 1, 35–45% max HP
   each, 0.8–1.2 s use, movable at reduced speed or dash-cancellable
   (early cancel = partial heal or refund + lockout, never silent full

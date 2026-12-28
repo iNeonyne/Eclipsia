@@ -1,6 +1,6 @@
 # 17 — Enemy AI Workflow (Perception, Brains, Steering, Tokens)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 17 — enemy AI, perception, attack tokens. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -474,12 +474,12 @@ Iso cameras hide height differences that gameplay must respect. Most
 The director is where fairness is *enforced*. Individual enemies ask;
 the director decides who may threaten Elyra, when, and from where.
 
-### 8.1 Attack tokens (≤3 telegraphs, L)
+### 8.1 Attack tokens (canon §5.7 via 61; ≤3 telegraphs is the separate L ceiling)
 
 - An enemy may enter Windup **only while holding a token**. Pool size
-  = 3 (L), but composition usually runs below it: 2 melee + 1 ranged
-  is a readable default (T); a brute/boss heavy attack may cost 2
-  tokens (S pattern) so one big question replaces two small ones.
+  = **1 in Chapter 1, 2 standard, 3 late-game** (canon §5.7); at pool 2–3,
+  2 melee + 1 ranged is a readable default (T); a brute/boss heavy attack may cost 2
+  tokens only when the pool is ≥2 (in Ch1 it holds the single token) so one big question replaces two small ones.
 - **Separate sub-pools by threat kind** (melee / ranged / area) inside
   the total cap, so three ranged wind-ups cannot crowd out all melee
   pressure or vice versa. Sub-pool sizes are encounter data (T).
@@ -499,7 +499,7 @@ the director decides who may threaten Elyra, when, and from where.
   the pool. No enemy may hold a token while searching, returning, or
   staggered.
 - Difficulty (§11) may change *pacing* (grant spacing, sub-pool mix,
-  cooldowns) but never the pool ceiling (L) or telegraph floor (L).
+  cooldowns) but never the staged pool size (canon §5.7), the ≤3 telegraph ceiling (L), or telegraph floor (L).
 
 ### 8.2 Orbit slots: what tokenless enemies do
 

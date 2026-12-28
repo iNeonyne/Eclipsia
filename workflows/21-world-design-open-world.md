@@ -1,6 +1,6 @@
 # 21 — World Design: Open World, Regions, Routes, Gating, Density
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -277,7 +277,7 @@ sites/routes/borders/distances remain open in canon and are proposed here.
 ### 5.2 South — grief is not weakness
 
 - **Identity** `[Canon]`: dry badlands + warm forests, amber earth, muted green-grey
-  water/shade accents (region palette only; no blue/teal/indigo, PB-D4). Tracking, hunts, heat/shade routes.
+  water/shade accents (region palette only; blue/navy allowed, PB-D4). Tracking, hunts, heat/shade routes.
 - **Capital/hub** `[Canon]`: **Kharum Gathering** — post-exodus majority-beastfolk gathering
   capital; no permanent city, clans gather seasonally around communal pots/story
   fires/hunt-law; when clans leave: tents, bones, banners, memory. Macro consequence

@@ -1,6 +1,6 @@
 # 05 — 2D Rig + Animation Craft: HD-2D Sprite Cast (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -387,7 +387,7 @@ production shortcut that must not destroy the pixel silhouette (§16E.3).
 ### 16E.2 Verdict: rig the body, redraw the extremes `[Proposal]`
 
 Pure frame-by-frame Elyra at 8 directions = ~1,120 unique paintings
-(lean, mirrored; §16E.5) and every timing/identity edit repaints ×5
+(lean, mirrored; §16E.5 — full 3-form combat scope; the production contract is 121 §3/§8: 293 body frames + 71 overlays, form difference via shards, so §16E.5 is rig-economics planning, not a second production count) and every timing/identity edit repaints ×5
 authored facings. Pure rig = rubbery armour, smeared overlaps, no true
 facing change (§16D). Hybrid, per clip:
 

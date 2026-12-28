@@ -1,6 +1,6 @@
 # 43 — Interiors, Roof/Wall Occlusion & Transitions
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 43 — Interiors, Roof/Wall Occlusion & Transitions. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -428,7 +428,7 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   no occluders baked from fade groups; test occlusion culling only
   inside scene interiors/dungeons, keep only on measured win.
 - **Budgets** `[Proposal, validate vs 08/29]`: per enterable building
-  interior ≤ ~15 draw calls, ≤2 real lights, interior tris within the
+  interior ≤ ~15 draw calls, ≤2 real lights (shadow-casting subset counts toward the BOUNDARIES 1 directional + ≤2 dynamic cap; Medium preset ≤1 local, 52 §9.1), interior tris within the
   03 house-shell envelope (1,500–4,000 exterior) plus a similar
   interior allowance; town worst-view (plaza + revealed interior +
   combat) is the device-proof shot, not an empty street.

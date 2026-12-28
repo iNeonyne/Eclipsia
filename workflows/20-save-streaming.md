@@ -1,6 +1,6 @@
 # 20 — Save System + World Streaming (in depth)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 20 — save/streaming/transitions implementation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -572,7 +572,7 @@ privilege (shadow lights: 1 directional + ≤2 dynamic, BOUNDARIES).
 every view: draw calls per BOUNDARIES.md (pointer only), visible tris per BOUNDARIES, 2D cast count per 61, 60 FPS
 design target. Streaming residency starting points, replaced by Briarford measurements before the continent scales:
 
-| Budget | Low (2–3 GB RAM) | Mid (4–6 GB) | High (8 GB+) |
+| Budget | Low (4 GB RAM) | Mid (6–8 GB) | High (8–12 GB) |
 |---|---|---|---|
 | Total game memory (PSS) ceiling | ≤ 900 MB | ≤ 1.2 GB | ≤ 1.6 GB |
 | Streaming resident (cells + proxies) | ≤ 300 MB | ≤ 450 MB | ≤ 650 MB |
@@ -582,7 +582,7 @@ design target. Streaming residency starting points, replaced by Briarford measur
 | Activation work per frame | ≤ 1 ms | ≤ 1.5 ms | ≤ 2 ms |
 | Near ring | 3×3 cells | 3×3 cells | 3×3 (+ wider mid) |
 
-Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
+Tier RAM bands + PSS outer ceilings are 29's; the PSS/texture rows above are the stricter streaming-design ceilings and bind until device proof (BOUNDARIES stricter-wins) — in particular streamed texture VRAM never exceeds the BOUNDARIES ≤350 MB design cap on any tier (the High ≤380 MB row is an outer tier bound, not authoring permission). Quality tiers (29 owns tier definitions) change ring sizes, proxy distances, texture mip bias, and clutter ranges —
 never save format or quest logic. A cell exceeding its per-cell budget fails authoring QC (split it, share
 dependencies, shrink textures) rather than silently raising the ceiling. Track resident bytes per cell from manifest
 estimate vs `Performance` monitors on device; estimates drifting >20% from reality get fixed in manifest tooling.

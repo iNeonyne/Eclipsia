@@ -1,6 +1,6 @@
 # Role 14 — Team Making + Leading: Structure, Roles, RACI, Capacity, Scaling (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 How to *build* the Eclipsia studio team: which roles exist, who owns what,

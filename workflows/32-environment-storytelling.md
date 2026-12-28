@@ -1,6 +1,6 @@
 # 32 — Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: environment storytelling props/ruin/lived-in detail. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -696,11 +696,11 @@ verticality (21 §19), 06 map layout, 26 scatter generation, 59 lore truth,
   MultiMesh doesn't feed baking); frustum culling per chunk +
   visibility ranges. Lint camera→Elyra rays at POIs, flag occluders
   covering >30% character height.
-- Per locked ~9 m ortho view: draw calls per BOUNDARIES pointer (no numbers restated).
-  ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
+- Per locked ~9 m ortho view: draw calls per BOUNDARIES pointer (no numbers restated); scene visible-tris total per BOUNDARIES/41.
+  Placement/dressing share ≤80k visible tris, ≤3,000 scatter instances, ≤40 hand props,
   ≤25 collidable; one MultiMesh per asset-type per chunk; shadows only
   large scatter. Device profiling decides (52 owns cost proof).
-- Chunks 32×32 m, 3×3 load + hysteresis; ownership by asset origin
+- Placement sub-chunks 32×32 m (2×2 per locked 64 m streaming cell, PB-D8/20 — not a second streaming cell), 3×3 load + hysteresis; ownership by asset origin
   (no border duplicates); border-crossers hand-placed persistent or
   clipped by design; deterministic seeds, rebake diffable; nav seams
   overlap + connectivity lint.

@@ -1,6 +1,6 @@
 # KTX-Software + rfxgen + CI linters — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: KTX-Software + rfxgen + CI linters. Status (verified 2026-12-28): INSTALLED. KTX-Software 4.4.2, rfxgen 5.0, actionlint 1.7.12, shellcheck 0.12.0, pre-commit 4.7.0. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Verified commands (2026-12-28)

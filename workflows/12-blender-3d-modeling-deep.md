@@ -1,6 +1,6 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 12 — deep Blender technique for town/props. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -65,9 +65,9 @@ screen_px_per_metre ≈ viewport_height_px / visible_world_height_m
 minimum_readable_feature_m ≈ 3–4 px / screen_px_per_metre
 ```
 
-Worked example (proposal numbers, replace with the locked camera from
-file 01): if the gameplay view shows ~14 m of world height on a 1080 px-tall
-phone render, that is ~77 px/m. A 3 px feature is ~4 cm; a 1 cm bevel is
+Worked example (locked camera, file 01/BOUNDARIES PB-D7): ortho ~9 m on a
+1080 px-tall render is ~120 px/m native (~80 px/m at Medium render scale
+0.67, 52 §9.1). A 3 px feature is ~2.5 cm native (~3.7 cm at Medium); a 1 cm bevel is
 sub-pixel as geometry but can still flash as a highlight line. A published
 mobile low-poly method derives the same floor from camera FOV/distance and
 treats detail under ~4 px as flicker/disappearing, and front-facing
@@ -503,7 +503,7 @@ simpler per-island check: island_px_width / island_world_width_m
   pieces sharing a sheet, documented exceptions for face/hands) [S10].
 - Deliberate exceptions are fine (face +25–50%, soles/undersides −50%)
   if written in the brief [S10]; accidental drift is the defect.
-- Pixel-look twist: density is *low* (32/64/128 px/m candidates, file 04)
+- Pixel-look twist: density is *low* (128 px/m town locked, PB-D7/file 04; 32/64 superseded)
   and identical across the whole game. Hero assets get contrast, not
   extra density.
 

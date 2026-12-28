@@ -1,6 +1,6 @@
 # 02 — Sprite-Cast Production: Detailed 2D Cast for the 3D Iso Town (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -33,9 +33,10 @@ executes them repeatably.
   layer/variant showing robotic internals, swapped by damage state, not a
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
-  scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only.
-  Dark UI/world cloth is purple-black (`#14101C` family).
-  Heraldic cloth is #14101C purple-black field + small red cross only (single spec, 30 §4.1).
+  scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only;
+  blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4).
+  Dark UI/world cloth is purple-black (`#14101C` family, chosen token).
+  Heraldic cloth is #14101C purple-black field + small red cross only (chosen heraldry, single spec, 30 §4.1).
 - **Portraits are 2D** (67 owns portrait art; 16 owns dialogue layout).
 - **Renderer:** `gl_compatibility`; sprites are alpha-scissor in the opaque
   pass for exact depth vs town (01 §11–§12 owns presentation/sorting).

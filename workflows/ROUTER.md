@@ -12,7 +12,7 @@ Search inside playbooks: `python3 workflows/find_playbook.py --grep "<term>"`
 monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never
 routed — not even to Playbook Scout. Accessibility is IN SCOPE
 baseline (owner role 09). Pixel Snapper is BANNED (mention only as
-banned; Unfaker allowed). Navy/blue anywhere is a violation (PB-D4); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**
+banned; Unfaker allowed). Blue/navy allowed (PB-D4; Elyra's chest core glows blue); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**
 
 No match? Playbook Scout
 (`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.

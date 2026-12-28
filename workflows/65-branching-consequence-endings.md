@@ -1,10 +1,10 @@
 # 65 — Branching, Consequence & Endings: Choice Architecture for a Fixed Story
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
-**65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file is the **single owner** of payoff ledger + epilogue staging for 62–66; siblings point here, do not restate.
+**65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file owns payoff-ledger **governance** + epilogue staging for 62–66; the ledger rows' single home is canon `story/gdd-canon.md` §36.5 — siblings point there for rows and here for governance, and never keep a second row list.
 
 ## 1. Verdict in one page
 
@@ -12,10 +12,10 @@ Eclipsia's story is already decided where it matters most, and that is a strengt
 
 1. **Consequence is not divergence** `[Sourced]`. Branching is different paths; consequence is the path taken shaping what happens later, and the two are bought separately. A flag read three chapters later costs lines; a divergent chapter costs a second chapter. Eclipsia buys consequence generously and divergence almost never (§3, §12).
 2. **A consequence must be perceptible, attributable, and costly** `[Sourced, practitioner synthesis]`: the player sees it, connects it to their decision, and something was foreclosed. A payoff nobody notices, or notices without knowing why, is budget spent on nothing — the linking line is the work (§5).
-3. **Every promise is ledgered or it is cut** `[Proposal]`. Review found no setup/payoff ledger exists yet, and Chapter 1 ships only two choice nodes, one of them a false single-option menu (§2). From now on a T1+ choice (13's tiers) without a named payoff scene, deadline chapter, and owner does not merge (§5).
+3. **Every promise is ledgered or it is cut** `[Proposal]`. Canon §36.5 is the ledger's single home (Seraphine motive/price, Selene prophecy source, Corvin loyalists, sanctuary anchors, Alba traces, Nia's want, soup recipe, Maren's herbal relearning, Elyra's rest); §5 is the governance that keeps new rows entering it in the same change. A T1+ choice (13's tiers) without a named payoff scene, deadline chapter, and owner does not merge.
 4. **One authored ending, variant epilogue** `[Canon + Proposal]`. The ending order is locked (§2); what varies is the epilogue's *composition* — who is at the table, which letters arrive, which optional accounts were closed — never the fate of Elyra, Aevon, the entity, or the crystals.
 5. **Refusal and failure are authored stances, not error states** `[Canon + Proposal]`. Elyra's arc is a weapon learning to choose; her refusals (of mimicry, of Vexara, of killing Corvin) are the story. Player refusal/failure must rhyme with that: noticed, remembered, fail-forward, never a silent lock or a reload tax (§7).
-**Chapter 1 scope:** fix the choice floor, not the ceiling. Naming acceptance becomes an enacted verb or an honest two-beat choice (§13); Second Bowl carries the chapter's one real consequential choice; every flag set in Ch.1 enters the ledger with a payoff deadline (§14). No Ch.1 choice may gate, reorder, or soften a canon beat.
+**Chapter 1 scope:** fix the choice floor, not the ceiling. Naming acceptance becomes an enacted verb or an honest two-beat choice (§13); Second Bowl is enacted/texture, not a consequential branch — accept/defer/abandon, either-order deliveries and a skippable sit, with the shared table as its world-state payoff; every flag set in Ch.1 enters the ledger with a payoff deadline (§14). No Ch.1 choice may gate, reorder, or soften a canon beat.
 
 ## 2. Canon locks this system works inside
 
@@ -24,23 +24,19 @@ Summary only — `gdd-canon.md` wins; do not re-table beyond this.
 - **Fixed spine, no branching storylines/endings** `[Canon §1.3, §30]`. Ordered main-quest chain in a freely explored open world; exploration order/route/pace are the player's, story order is not. Chapter count is a working outline (12 chapters, 3 arcs), not a hard limit — budgets in §14 are per-chapter shapes that survive chapters merging or splitting.
 - **Nia dies at the end of Chapter 3**, shielding Elyra from a corrupted dragon-like monster (Ashwing [Canon §25.8]), because Elyra has not regained all her power; the entity first notices Elyra then `[Canon]`. **Not branchable, not preventable, not softened by optional play.** Optional scenes deepen grief;
 - **Corvin lives** `[Canon §25.5]`. Elyra defeats Father Corvin in Ch.9 and does not kill him; Selene strips his office and confines him to a road waystation. No player option kills, spares-as-mercy- menu, or redeems him;
-- **Ending order is fixed** `[Canon §15.3–15.5]`: Elyra kills/frees Aevon (already dead, consciousness trapped in the entity-controlled corpse;
+- **Ending order is fixed** `[Canon §15.3–15.5, §36.1]`: refuse the Aevon-mimic → real Aevon reveals creator/motive → Elyra kills/frees Aevon (already dead, consciousness trapped in the entity-controlled corpse) → absorbs/destroys corruption with her remaining power → only then loses powers/crystals → quiet helping life from the Garden Rows home, name Elyra kept.
 - **Maren lives into the epilogue** with a corrupted arm/hand and lost healing magic, learning plant/herbal healing `[Canon]`. Permanent visible cost; no choice cures him.
-- **Boss answers vary by design** `[Canon §25, §28]`: protect a person/place (Ch.2 Gate-Widow, Cinder Halo shielding Nia), sever anchors rather than kill (Ch.4 Thornmother lives), hold ground then move (Ch.6 Drowned Counterweight), endure/refuse with **no boss** (Ch.8 Echo trial), plus authored kills where canon says so (Ashkar Ch.10, Thalor Ch.11).
+- **Boss answers vary by design** `[Canon §25, §28]`: protect a person/place (Ch.2 Gate-Widow, Cinder Halo shielding Nia), sever anchors rather than kill (Ch.4 Thornmother lives), hold ground then move (Ch.6 Drowned Counterweight), mercy-kill corrupted Morvain (Ch.7), endure/refuse with **no boss** (Ch.8 Echo trial), non-kill Corvin (Ch.9, he lives), authored kills where canon says so (Ashkar Ch.10 defending people, corrupted Thalor Ch.11 after Vexara is refused), kill/free Aevon (Ch.12).
 - **Enacted choice is already canon at the arc's hinge** `[Canon §25.9]`: Ch.11 "serve, then open" — no menu, no branch; Elyra cooks, serves, sits, eats, then opens the Threnos heart gate herself. This is the template for Eclipsia's biggest choices: performed, not selected (§4.3).
 - **No post-credits scene** `[Canon §15.5]`. "The game ends as her journey begins." Any replay/NG+ design must respect that the ending is an ending (§10).
-### 2.1 Epilogue geography (canon §25.5 governs)
+### 2.1 Epilogue geography — resolved `[Canon §36.1.5]`
 
-Flagged, **not resolved here** `[Unknown]`:
-
-- Canon §15.5 (Neonyne, 2026-12-26) has Elyra after the ending **travelling beyond the post-exodus kingdoms and capitals**, helping ordinary people, beginning "a new journey with her own purpose" — with Threnos becoming a memorial/garden and repaired road/bridge that pilgrims and mixed families visit.
-- The later story bible material (§24–§25, §28) stages a **settled** quiet life: Garden Rows memorial garden as the chosen home, a shared/communal table (Maren, Alba, Selene, Jun/Sol present; Vey on the road, Corvin at his waystation), "travelling-alone ending deleted everywhere," Briarford grave visited, not duplicated.
-These can be reconciled (a home she leaves from and returns to; a journey that begins after a settled epilogue) or one can supersede the other — but that ruling is a canon decision for Neonyne/ coordinator, recorded in canon, not a Playbook inference.
+Elyra's epilogue home is the **Garden Rows / Threnos memorial garden**. She helps ordinary people from that home and on journeys made with or for people, never as a lone-wandering ending; she does not refound Threnos, reunite the gods into a bloc, or restore an empire. Presence measure: Maren, Alba, Selene, Jun/Sol at the table; Vey on the road; Corvin at his waystation (a bowl left for him by others); regional faces by letter/visit. Briarford grave is visited and tended, not home and not duplicated. The travelling-beyond-the-kingdoms reading is superseded history — do not stage a departure ending or build a geography slot.
 
 ### 2.2 Current-state audit (why this file exists)
 
-- **No setup/payoff ledger exists** `[Review finding]`. 13 §3.5 names the ledger; nothing yet implements it as a governed artefact with owners and deadlines. §5 is that governance.
-- **Chapter 1 has two choice nodes** (main dialogue + Second Bowl), and the main one — `ch1_naming_choice` in `data/dialogue_ch1_main.json` — is a **single-option menu** ("Accept the name") `[Checked in data, 2026-12-27]`. Canon §25.7 intends acceptance as the player verb; a one-item menu is the worst of both forms (§13.2). Fix specified in §14.
+- **Ledger rows exist; governance is the gap.** Canon §36.5 holds the rows; what §5 adds is owners, deadlines, fallbacks and audits so new setups enter that home in the same change instead of spawning rival lists in 13/62/63/66.
+- **Naming choice audit (2026-12-27, re-verify against current data before acting):** `ch1_naming_choice` was a **single-option menu** ("Accept the name"). Canon §25.7 intends acceptance as the player verb; a one-item menu is the worst of both forms (§13.2). Second Bowl is not a second consequential node (see Ch.1 scope above).
 - No ending/epilogue variant matrix, no choice budget per chapter, no cost model, and no telemetry interpretation rules existed. §§8, 12, 14, 16 supply them as proposals.
 ---
 
@@ -127,7 +123,7 @@ Asking, inspecting, and reading are choices with consequence disguised as free c
 
 ## 5. The payoff ledger — governance
 
-13 §3.5 names the ledger fields (choice ID, flag, payoff scene, deadline chapter, owner) and the rule "unpaid promise = QC failure." This section is the governance that makes that true across twelve chapters and rotating agents. 56 owns storage/IDs/ validation mechanics; the ledger's *meaning* lives here.
+13 §3.5 names the ledger fields (choice ID, flag, payoff scene, deadline chapter, owner) and the rule "unpaid promise = QC failure." Canon §36.5 is the rows' single home; this section is the governance that makes that true across twelve chapters and rotating agents. 56 owns storage/IDs/validation mechanics; no sibling file keeps a competing row list.
 
 ### 5.1 What counts as a setup
 
@@ -173,7 +169,7 @@ A setup is any player-visible promise that the game remembers: a consequential c
 - **First meal / recipe** (authored, Ch.1): promise = ordinary life is available to her; echoes Ch.4–8 (recipe note/meal-token `[Canon §28.10]`); final payoff Ch.11 serve-then-open and the epilogue meal. Attribution: she cooks *Alba's* soup.
 - **The name Elyra** (player-enacted acceptance, Ch.1): promise = a person's name, kept by choice; mid payoff Ch.9 grave visit / choosing the name again `[Canon]`; final payoff Aevon calls her Elyra, not Aurelith, and she keeps it after power loss.
 - **Second Bowl** (player choice, Ch.1 side): promise = Briarford remembers how she treats ordinary need; payoff same/next chapter in town texture, final echo in epilogue table composition.
-- **Ashwing left alive** (authored + optional player account, Ch.3→Ch.9): promise = grief has an address; payoff either way on the Ch.9 return, acknowledged both ways, no revenge-is-good framing `[Canon §28.10]`; fallback = grave visit carries it if never fought.
+- **Ashwing left alive** (authored + optional player account, Ch.3→Ch.9): promise = grief has an address; optional window opens only after the Ch.9 church climax, acknowledged both ways, no revenge-is-good framing `[Canon §28.10]`; fallback = grave visit carries it if never fought. It never gates the grave or church beats.
 - **Corvin's waystation bowl** (authored, Ch.9→epilogue): promise = accountability as work, mercy without absolution; payoff is compositional (bowl left, man absent from table). Player choice does not open or close this row.
 ### 5.5 Ledger audits
 
@@ -228,22 +224,22 @@ Three jobs endings do — resolution, reflection, replay — pull in different d
 
 `[Proposal within Canon]`
 
-**May vary (epilogue composition):** who is present at the table and in what form (person, letter, empty seat kept); which optional accounts were closed (Ashwing, optional sanctuaries/bosses) and how they are acknowledged; regional vignettes reflecting side-quest outcomes and god-death aftermaths; Maren/Alba/Selene/Jun/Sol beat variants by relationship stage reached;
+**May vary (epilogue composition):** the form of regional acknowledgements (letter, visit, empty seat kept for Nia) — not the canon presence measure itself (Maren, Alba, Selene, Jun/Sol at the table; Vey on the road; Corvin absent at his waystation); which optional accounts were closed (Ashwing, optional authored sanctuary cleansings/bosses) and how they are acknowledged — cleansing lowers finale mechanical load only, never story outcome `[Canon §28.9]`; regional vignettes reflecting side-quest outcomes and god-death aftermaths; beat variants by relationship stage reached;
 
 ### 8.3 Point of no return
 
-`[Sourced; Proposal]` The Ch.11 heart-gate opening is the natural point of no return and is already an enacted choice `[Canon]`. Treat it as a UX feature: plain warning in Elyra's terms (what will be left undone), autosave before the threshold in a findable slot (20 implements), optional-content readout that informs without shaming, and a declared answer to "can I return after…
+`[Sourced; Proposal]` The Ch.11 heart-gate opening — after Vexara is refused and corrupted Thalor is killed, in serve-then-open order — is the natural point of no return and is already an enacted choice `[Canon]`. Note the earlier soft lock: no new quest starts after Vexara's offer `[Canon §28.10]`, and the two Center side quests are completable before the free-choice beat, so the optional-content readout belongs before Vexara, not only at the gate. Treat it as a UX feature: plain warning in Elyra's terms (what will be left undone), autosave before the threshold in a findable slot (20 implements), optional-content readout that informs without shaming, and a declared answer to "can I return after…
 
 ## 9. Quiet-life epilogue staging
 
-Beat proposal `[Proposal]` inside canon locks; geography slot per §2.1/65-Q1. Staging mechanics are 55's; this is the beat contract.
+Beat proposal `[Proposal]` inside canon locks; geography is settled (§2.1). Staging mechanics are 55's; this is the beat contract.
 
 1. **Powerlessness, played.** After absorption and loss, the player tries the crystal verb and nothing happens `[Canon §15.4: she instinctively tries; nothing happens]` — make it input, not cutscene: same button, no shards, a beat of quiet, then ordinary movement. Relief, not grief, is the authored read; do not score it as loss.
 2. **Ordinary work verbs.** Carry, mend, serve, sit, eat — the Ch.11 verb set returned without urgency. The epilogue is playable at walking pace, no combat, no timer, no objective marker more specific than people. Duration proposal: 8–15 minutes playable + credits; long enough to inhabit, short enough that nobody is trapped in it.
 3. **The table.** Shared meal echoing Alba's first meal `[Canon]`. Composition varies (§8.2); the meal does not. Elyra eats, enjoys it, and is *seen* enjoying it — the arc's proof is social, not narrated. Maren present with corrupted hand, learning plant healing in practice (a scene, not a line about a scene). Corvin absent;
-4. **The grave / memorial.** Nia acknowledged in the form the geography ruling selects (Briarford grave visited; memorial garden). No voice, no shape, no message from her. The refusal of mimicry earlier is what makes this silence clean.
+4. **The grave / memorial.** Nia acknowledged at the memorial garden, with the Briarford grave visited/tended by Alba and Elyra — not duplicated as a second home. No voice, no shape, no message from her. The refusal of mimicry earlier is what makes this silence clean.
 5. **The name, last.** Someone calls her Elyra in an ordinary context — needed for ordinary work — and she answers. Final playable beat or final line; then credits. No post-credits scene `[Canon]`.
-6. **Geography slot (65-Q1).** Travelling reading: final staging is departure on the repaired road, journey beginning. Settled reading: final staging is remaining — garden rows, shared table, work tomorrow. Beat order above is identical; only beat 6's staging and the post-credits save state differ. Do not build both; build the slot, rule, then build one.
+6. **Remaining, not departing `[Canon §36.1.5]`.** Final staging is the Garden Rows home: shared table, garden work tomorrow, journeys only with/for people. No departure-on-the-road ending.
 Anti-staging rules: no cast parade (canon already forbids it — regional faces by letter/visit/bark), no exposition about the entity's return as a sequel hook (canon leaves return open as mystery, §15.3 warning; a hook would cheapen the quiet), no power-restoration tease, no "true ending" unlock prompt.
 
 ## 10. New-game+ and replay stance
@@ -331,7 +327,7 @@ Either fix costs ~1–1.5 units (§12). Leaving the single-option menu costs pla
 
 | Ch. | Expressive/info nodes | Consequential (T1/T2) | Setups opened | Payoffs landing | Notes |
 |---|---|---|---|---|---|
-| 1 | 6–8 | 1 (Second Bowl) | 3 | 1 | Naming fixed per §13.2; meal/name/bowl opened |
+| 1 | 6–8 | 0 consequential (Second Bowl = enacted/texture) | 3 | 1 | Naming fixed per §13.2; meal/name/bowl opened |
 | 2 | 6–8 | 2 | 3 | 2 | Cinder Halo protection is authored beat, not menu |
 | 3 | 5–7 | 2 | 2 | 3 | Nia death: zero choice framing around preventability |
 | 4 | 6–8 | 2 | 3 | 2 | Thornmother sever-answer; mercy texture |
@@ -397,7 +393,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 - [ ] Epilogue slot claimed only if arc-level (§5.3)
 ### 18.3 Ending/epilogue build
 
-- [ ] Ending order exactly as canon §15; geography slot ruled (65-Q1)
+- [ ] Ending order exactly as canon §15/§36.1; Garden Rows home, no departure ending
 - [ ] Variant slots: one flag each, priority + fallback written
 - [ ] No variant labelled/structured as true/better ending
 - [ ] Skipper path epilogue complete and closed
@@ -409,7 +405,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 ## 19. QC gates — PASS / FAIL / NOT RUN / BLOCKED
 **Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
-All gates **NOT RUN** until the ledger exists and Chapter 1 choice work lands in game; no gate passes on documents alone where it says in-game. Maker never self-QCs (58).
+All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows and Chapter 1 choice work lands in game; no gate passes on documents alone where it says in-game. Maker never self-QCs (58).
 
 | Gate | Check |
 |---|---|
@@ -446,7 +442,7 @@ All gates **NOT RUN** until the ledger exists and Chapter 1 choice work lands in
 
 > Namespace: local decisions in this file are **65-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
 
-- **65-Q1 — Epilogue geography** `[Unknown, canon ruling owed]`: §15.5 travelling-beyond-kingdoms vs. bible Garden Rows settled home/shared table (§2.1). Blocks: epilogue staging beat 6, post-ending save state, any asset/line hard-coding either. This Playbook deliberately does not resolve it.
+- **65-Q1 — Epilogue geography: RESOLVED** by canon §36.1.5 (Garden Rows home, travelling-alone deleted; §2.1). Not an open decision; do not re-ask.
 - **65-Q2 — Naming choice form:** enacted verb vs. two-beat menu (§13.2). Either is honest; pick before Ch.1 dialogue locks.
 - **65-Q3 — Epilogue slot list:** confirm six slots / variant counts (§8.2) or amend with cost units attached.
 - **65-Q4 — Post-ending save behaviour:** pre-gate return (proposal) vs. peaceful post-epilogue world (§10). Must be declared before Ch.11 build; 20 implements.

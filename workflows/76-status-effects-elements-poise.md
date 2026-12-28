@@ -1,6 +1,6 @@
 # 76 — Status Effects, Elements & Poise/Stagger
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -61,8 +61,7 @@ recorded for telemetry (23), not for special cases.
 
 ## 4. Elements & reactions
 
-- Weakness/resistance multipliers are 48's numbers (1.35/0.65
-  proposal, stacking cap there). This file owns application logic:
+- Weakness/resistance multipliers are 48 §5.4's numbers (ordinary preference 1.15–1.25× / 0.80–0.90×; 1.35/0.65 major counter only, stacking cap there). This file owns application logic:
   which hits carry an element, buildup rates, reaction table.
 - [Proposal] Reactions are **pairwise and few**: at most one reaction
   per element pair, with a per-enemy reaction cooldown (~1 s

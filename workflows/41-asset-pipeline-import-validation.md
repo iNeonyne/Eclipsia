@@ -1,6 +1,6 @@
 # 41 — Asset Production Pipeline + Import Validation (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 41 — Asset Production Pipeline + Import Validation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -158,8 +158,8 @@ Texel density (px/m) **is** the pixel style: same-size texels + limited palette 
 ### 4.4 Pixel texture and material contract
 
 - [ ] Palette first: ~32-colour Briarford palette, ramps 3–5 hue-shifted steps, reserved accents
-  first (dark `#14101C` banner + small red cross; white crystal = Elyra/sanctuary only; saturated
-  purple = corruption/Elyra scarf only; corruption never in Briarford plaza) `[Canon, local 04/30]`.
+  first (dark `#14101C` banner + small red cross, chosen heraldry; white crystal = Elyra/sanctuary only; saturated
+  purple = corruption/Elyra scarf only; blue/navy allowed, Elyra's chest core glows blue (PB-D4); corruption never in Briarford plaza) `[Canon, local 04/30]`.
 - [ ] POT sizes 64/128/256/512 (rectangular POT fine for trim): hero prop 256² or atlas equivalent;
   clutter cell 64–128 px; kit trim/atlas 256²; tiling wall/ground 256² (2 m at 128 px/m) `[local 04,
   proposal]`.
@@ -198,7 +198,7 @@ the minimum spec `[canon/local 08]`.
 | Background filler / distant roof | 100–500 | 1 | atlas | Visibility range does the rest |
 | Vegetation (card-based) | ≤1,000 | 1 | atlas | Alpha-scissor; chunked MultiMesh |
 | 12 shards | 0 tris (2D sprites) | 1 shared atlas/material | shard layer pack | 12 separate `Sprite3D` nodes = 12 draws worst case (§17.8); shared atlas/material cuts binds, not draws; never merged/baked; no 1-draw claim |
-| NPC / enemy / boss / Elyra | 0 tris (256×384 sprites) | 1 atlas pack per residency class | §17.3–17.5 | Frame economy §17.2; no GLB/rig |
+| NPC / enemy / boss / Elyra | 0 tris (256×384 sprites; small enemy 192×288, boss 384×512 / huge 512×640 per 121 §8) | 1 atlas pack per residency class | §17.3–17.5 | Frame economy §17.2; no GLB/rig |
 
 Sourced calibration: mobile guides put small props at 100–300 tris (mid-range) to 300–2,000
 (general), hero props 500–2,000, visible scene 100k–250k tris, LOD1 ≈40–50%, LOD2 ≈15–25% `[Sourced
@@ -231,8 +231,7 @@ loops, `02`/`12`), **3 layer separation** (real offset surfaces stop flat reads)
 highlights** (1–2 segment bevels, hero edges only), **5 interior detail** (texture first; geometry
 only if it changes silhouette/light at gameplay size).
 
-Screen-size test `[Proposal]`: at ortho ~9 m on ~1080p phone, 1 m ≈ 90 px vertical, Elyra ≈ 160 px,
-head ≈ 25 px. Tri screen area < ~4 px² or feature < ~2 px = texture territory; sub-pixel tris also
+Screen-size test `[Proposal]`: at ortho ~9 m on a 1080 px-high render, 1 m ≈ 120 px vertical (1080÷9; ≈80 px at Medium render scale 0.67), Elyra's 1.7 m capsule ≈ 204 px native (≈137 px at 0.67). Tri screen area < ~4 px² or feature < ~2 px = texture territory; sub-pixel tris also
 waste fragment lanes (2×2 quad shading), so dense AI/external meshes hurt twice `[Sourced §14.15]`.
 Judge at gameplay camera, never beauty zoom. Calibration (candidate): our well 596 tris reads
 correctly; a free 19.7k-tri well is ~33× that for close-up detail the iso camera cannot show —
@@ -780,8 +779,7 @@ distorts bevel/solidify `[Sourced]` — XFM-02 blocks.
 
 ### 16.5 UV, texture, material QC (UV/TEX/MAT)
 
-Screen maths `[Proposal]`: ortho ~9 m, 1080 px-high ≈ 90 screen px/m at 12 m reference [superseded →
-~9 m]; ground receding axis foreshortens ~0.577× (pitch −35.264°), anisotropy ≈1.73:1, mip ≈0.3 on
+Screen maths `[Proposal]`: ortho ~9 m, 1080 px-high ≈ 120 screen px/m native (≈80 at Medium render scale 0.67, 52 §9.1); ground receding axis foreshortens ~0.577× (pitch −35.264°), anisotropy ≈1.73:1, mip ≈0.3 on
 flat ground → ground shimmer/softening in pan even when walls crisp. **Capture includes slow
 diagonal pan over ground**, not only statics. Nearest-with-mipmaps blends nearest 2 mips;
 nearest-mip pops bands `[Sourced]` — project decision (52), tested once.

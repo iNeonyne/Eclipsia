@@ -1,6 +1,6 @@
 # 71 — Inventory, Items, Consumables & Key Items
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Inventory/items/consumables/key items: taxonomy, caps, lifecycles, data contract. Ch1 cooking at Second Bowl + sanctuary hearths, 7 recipes, meals buff-only, rest heal sanctuary-only (78). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/09 + roles/18; unblock = named evidence in body.
 

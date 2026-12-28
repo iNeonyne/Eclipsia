@@ -1,6 +1,6 @@
 # 70 — Elyra Shard Forms Production (12-Shard Presentation System)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/08; unblock = named evidence in body.
 
@@ -136,7 +136,7 @@ Facing rule: orbit is authored relative to Elyra's facing, but slot *world* posi
 | Transition | From → To | Total presentation | Readable silhouette by | Actionable |
 |---|---|---|---|---|
 | Assemble | Orbit → Ready | 300–420 ms | 140–180 ms | Immediately (attack may start; shards finish during startup) |
-| Switch | Ready A → Ready B | 240–320 ms | 110–150 ms | Per 25 cancel matrix; first hit uses new form's startup |
+| Switch | Ready A → Ready B | 180–280 ms (25 §3 owner total; trail settle may follow through to ≤420 ms, §6.3) | 110–150 ms | Per 25 cancel matrix; first hit uses new form's startup |
 | Disperse | Ready → Orbit | 350–500 ms | n/a (identity leaving) | Immediately; never blocks movement/dash |
 | Recall | Flight/Field → Ready/Orbit | 250–400 ms | n/a | Skill data governs (49/07) |
 | Ultimate enhance | Ready → Enhanced Ready | 350–500 ms staged beat (§10.4) | 200 ms | Ultimate data governs; cost beat inside it |
@@ -266,7 +266,7 @@ Form audio identity `[Sourced, 25 §3/§11]`: Dual bright short ticks, Sword mid
 5. **End**: §10.1 fade; if Elyra is at 1 HP, shards droop-dim briefly (danger read) without implying death.
 ### 10.4 Ultimate cost colour: RED (resolved)
 
-15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Owners (15/25/30) + integrator to rule;
+15 §8.1 stages self-damage as dark-red crackle on Elyra, 25 §3 as red pulse. Colour law `[Canon]`: purple = corruption + scarf; blue = Elyra's small glowing chest core (blue/navy allowed, PB-D4) — shards stay white, never purple, and never take the core's blue. `[Proposal]` Interim staging in §10.3 uses dark-red (danger family) so the cost reads as *harm to Elyra*, not corruption touching her — a story distinction writers may not want blurred. Owners (15/25/30) + integrator to rule;
 
 ## 10A. Transformation staging (2026-12-27 research)
 
@@ -276,7 +276,7 @@ Transformation = form switch + ultimate enhancement. Existing timings govern (§
 
 Anticipation → main peak → dissipation (§15 §1.3 in 15-vfx). Peak brightness/size lands on the swap/contact frame; dissipation never competes with the peak. First visible response <100 ms from press so input feels simultaneous `[Sourced]`.
 
-### 10A.2 Routine switch beats `[Proposal, inside §6.1 240–320 ms]`
+### 10A.2 Routine switch beats `[Proposal, inside §6.1 180–280 ms]`
 
 1. **Anticipation 0–90 ms:** shards detach, pull inward, white edge brightens (15 §16.3 tier); Elyra keeps moving — switch never roots her (speed factor is 07/25 data, staging must not imply a stop).
 2. **Main 90–150 ms:** 1–2-frame white silhouette flash of the *weapon only* (never Elyra's body), shards lock into the new silhouette (readable by 110–150 ms per §6.1), small ring + 24–40 sparks (15 §11 budget).
@@ -439,7 +439,7 @@ Cut order if time squeezes `[Proposal]`: S3 presentation complexity first (simpl
 - Spawning/despawning/duplicating shards; echo crystals; crystal shapes inside waves/projectiles that inflate the count.
 - Per-shard nodes with own materials/lights/particles; per-shard hitboxes; shard collision blocking movement `[Sourced, 60 §7.3]`.
 - Assembly gating input, eating the 200 ms buffer, or dispersing to orbit between swings.
-- Colour-coding forms (elemental tints) or purple/red form identity — reserved palette `[Canon]`; form = silhouette + rhythm + audio.
+- Colour-coding forms (elemental tints) or purple/red/blue form identity — reserved palette `[Canon]` (blue is Elyra's chest core, not a form tint); form = silhouette + rhythm + audio.
 - Filled ground shapes for Elyra's areas; lingering white rings that read as sanctuary/telegraph; trails brighter than shard heads.
 - Sustained E3 emissive, bloom-dependent readability, translucent shards over telegraphs.
 - RNG choreography, mid-flight re-assignment, snap-to-start on interrupt, teleporting orbit slots on facing flip.

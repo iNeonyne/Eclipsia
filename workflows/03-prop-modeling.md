@@ -1,6 +1,6 @@
 # 03 — Prop Modelling Craft & Reuse Library System (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 03 — prop modelling craft + reuse/parts library. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -20,7 +20,7 @@
    surface/wear, attachment/dressing. Identical clones in a row and every-instance-unique both fail (32 §3.2).
 4. **One material family, shared sheets** `[Proposal — 54 §10/§12]`. Props map to the shared trim sheet / prop
    atlas; a unique texture or unique material is a justified exception recorded in the brief, because draw calls
-   (≤120 design) bind before triangles do.
+   (BOUNDARIES PB-D15 budget, pointer only) bind before triangles do.
 5. **Collision, LOD, occlusion and ground contact are modelled, not patched** `[Proposal, §8]`. Every prop class
    has a decided route before modelling; "add collision later" means the prop is not done.
 6. **State props are pairs, not singles** `[Proposal, §9]`. Interactable/destructible props ship intact +
@@ -203,8 +203,8 @@ Vertical exaggeration (taller roof, longer post) reads; horizontal fine detail c
 `[Sourced method, 12]` screen px per metre ≈ viewport height px / visible world height m; minimum readable
 feature ≈ 3–4 px / screen-px-per-metre. Worked example from 12 (proposal numbers until camera pitch/zoom lock —
 pitch LOCKED −35.264°/45° true iso, ortho ~9 m, 128 px/m `[Canon — BOUNDARIES]`
-owed): ~14 m visible height on a 1080 px render ≈ 77 px/m, so a 3 px feature ≈ 4 cm. `[Verify]` recompute with
-the locked camera and render scale (52: Medium 0.67 preset) before locking any minimum-thickness number; design
+owed): locked ortho ~9 m on a 1080 px-high render ≈ 120 px/m native, ≈80 px/m at Medium render scale 0.67 (52 §9.1), so a 3 px feature ≈ 2.5 cm native / ≈3.7 cm at Medium. `[Verify]` confirm with
+the locked camera and render scale before locking any minimum-thickness number; design
 scale is the *rendered* phone frame, not the Blender viewport.
 
 Detail allocation by on-screen size `[Proposal]`:
@@ -797,7 +797,7 @@ capture, density lock, library audit or device proof exists yet for this system)
 | G03-2 Find-before-make | 100% delivered props have search record + rung; R4+ justified in writing | Ticket audit sample | `NOT RUN` |
 | G03-3 Library integrity | Manifest 100% complete, used_by current, 0 orphans/forks/duplicates | Audit report (§5.7) | `NOT RUN` |
 | G03-4 Variant duty | Repeat families (>6/screen) ship A/B/C differing in ≥2 levers, read at zoom | Family line-up captures | `NOT RUN` |
-| G03-5 Colour law | Sampled captures: 0 blue/teal/indigo pixels, heraldry = #14101C+red cross only, ≤1 banner/prop, 0 corruption in plaza | Sample report + captures | `NOT RUN` |
+| G03-5 Colour law | Sampled captures: blue/navy allowed (PB-D4), heraldry = #14101C+red cross only (chosen heraldry), ≤1 banner/prop, 0 corruption in plaza | Sample report + captures | `NOT RUN` |
 | G03-6 Density & sheets | All props at locked density (±10%), shared sheets/materials, no unique-by-default | Density/material report (04/41/54) | `NOT RUN` |
 | G03-7 Collision/LOD/occlusion | Walk tests 0 stuck, stair ramp climb pass, 0 visible LOD pops at swap, sight lanes clear | Test record + captures | `NOT RUN` |
 | G03-8 Ground contact | 0 floating props in street/plaza captures (contact gap ≤0.02 m) | Capture review (with 53) | `NOT RUN` |

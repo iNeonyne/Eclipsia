@@ -1,6 +1,6 @@
 # 31 — Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -171,7 +171,7 @@ cast line-up capture:
 | Enemies (humanoid) | 5–7, distorted | Wrongness via proportion: too-long arms, hunched, asymmetric |
 | Bosses | Scale + proportion both | §8.3; size alone is not a design |
 
-These numbers are proposals, not sourced facts about Eclipsia. The lock,
+**Superseded for the HD-2D cast by §7.12** (Elyra/heroic adult 4.3–5.0 heads etc., the bigger-sprite A/B proposal) — §4.1 remains the general/non-HD-2D reference only; do not author cast proportions from this table. These numbers are proposals, not sourced facts about Eclipsia. The lock,
 once Neonyne's verdict lands on the line-up, is the *band per class*;
 individual characters vary inside it. A character outside their band is
 either a named exception or a mistake.
@@ -267,13 +267,13 @@ units, purple scarf/lining, black light-armour fighting outfit (less arm
 armour) + tattered black cloak (hood off/down), **black cloth gloves with
 gold trim — KEPT** (user lock 2026-12-28) intact at full health, white
 crystal shards (never purple) as a separate layer/system (assembling into
-weapon forms), no blue outfit.
+weapon forms), **small glowing blue chest core** (blue/navy allowed, PB-D4).
 
 Design consequences:
 
 - **Iso signature stack** `[Proposal]`: white bob cap (top) →
   gold halo ring above/around head → purple scarf band at neck/shoulders
-  → black cloak/dress mass → black cloth gloves with gold trim /
+  → small glowing blue chest core → black cloak/dress mass → black cloth gloves with gold trim /
   mechanical boots with steel/gold separation → white shards
   orbiting/assembled. Each layer must separate
   by value from its neighbours in greyscale; the purple scarf is the
@@ -373,7 +373,7 @@ floored at 1 HP — it can never kill her.
 1. **Reveal, not replacement.** Damage uncovers what was always under
    the glove/outfit surface — torn black glove cloth (gold trim scraps
    remain as the tell), clean panel seams, pale warm steel, gold joint
-   work, one thin red core seam per exposed area. She becomes *more
+   work, one thin blue core-glow seam per exposed area (the chest core glows blue). She becomes *more
    visibly herself*, never a different character, never a monster.
 2. **No gore, ever.** No blood, flesh, muscle, organs or peeling.
    Gloves tear as cloth and armour/cheek surfaces crack like
@@ -390,7 +390,7 @@ floored at 1 HP — it can never kill her.
    a mechanic, `70`). A stage that breaks an invariant is rejected,
    however dramatic.
 4. **Damage ≠ corruption.** Corruption is saturated purple growth
-   (§8.1); Elyra's damage is pale steel + gold + thin red seam. No
+   (§8.1); Elyra's damage is pale steel + gold + thin blue core-glow seam. No
    purple cracks on her body — purple on Elyra is scarf/lining only
    (§6), or she reads as corrupted. Crystals stay white at every stage,
    never purple. The one transient exception is the
@@ -406,7 +406,7 @@ floored at 1 HP — it can never kill her.
 6. **Monotonic and legible in order.** Each stage adds exposed area and
    posture change; a viewer shown DMG0–DMG3 shuffled at phone size must be
    able to sort them (§6A.8). Within a stage, one continuous sub-cue —
-   red seam brightness — interpolates with HP so small hits/heals
+   blue core-glow seam brightness — interpolates with HP so small hits/heals
    register without part swaps.
 7. **No implied stat change.** Posture/limp is presentation (`05`);
    move speed, dash and attack timings do not change with stage unless
@@ -448,10 +448,10 @@ Portrait = `67` bust, expression layer underneath (§6A.5).
 
 | Part | DMG1 Scuffed (≤70%) | DMG2 Exposed (≤40%) | DMG3 Critical (≤15%) | DMG4 Brink (1 HP) |
 |---|---|---|---|---|
-| Hands/forearms | Character-left glove tears/cracks at knuckles/wrist, one gold finger joint visible through the tear. Glove (black cloth, gold trim) still dominant; right glove intact | Left glove + forearm covering tears open along seam (less arm armour = cloth/light covering, not a heavy shell): pale steel + gold elbow/wrist joints, thin red seam, gold-trim glove scraps remain; right glove tears as DMG1-left, one gold joint showing | Both gloves/forearm coverings torn away, forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed with glove remnants. Curl visibly capped in idle/talk, never in grip-critical combat frames | DMG3 + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
+| Hands/forearms | Character-left glove tears/cracks at knuckles/wrist, one gold finger joint visible through the tear. Glove (black cloth, gold trim) still dominant; right glove intact | Left glove + forearm covering tears open along seam (less arm armour = cloth/light covering, not a heavy shell): pale steel + gold elbow/wrist joints, thin blue core-glow seam, gold-trim glove scraps remain; right glove tears as DMG1-left, one gold joint showing | Both gloves/forearm coverings torn away, forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed with glove remnants. Curl visibly capped in idle/talk, never in grip-critical combat frames | DMG3 + faint blue core-glow seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
 | Face/cheek | Nothing. Face stays clean — first damage must not touch identity | Character-right cheek: one small shell crack + steel plate edge below the eye, eye untouched | Cheek plate larger, one gold seam to ear unit; still ≥80% face intact, both red eyes clear | DMG3; eyes never dim, flicker or close — she is conscious and choosing |
 | Neck/shoulder | Nothing | Right neck/shoulder joint seam opens (visible in portrait + back/diagonal sprite), scarf still covers front | Left shoulder seam joins; posture carries the rest (`05` arm-clutch) | DMG3 |
-| Torso/armour | One crack line across light-armour fighting outfit, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + red core seam at sternum (small, never a glowing weak-point target) | Second panel offset, core seam brighter; silhouette mass unchanged | DMG3 + core seam pulse with hands |
+| Torso/armour | One crack line across light-armour fighting outfit, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + blue glowing chest core seam at sternum (small, never a glowing weak-point target) | Second panel offset, blue core glow brighter; silhouette mass unchanged | DMG3 + core seam pulse with hands |
 | Cloak/scarf | Cloak hem dust/scuff value shift only | One hem notch (silhouette nick, back view cue); scarf untouched | Hem notch + one tear slit; purple lining still reads; scarf untouched | DMG3 |
 | Legs/boots | Nothing | Nothing (boots are already mechanical) | One shin plate offset, gold ankle joint exposed — limp side (`05`) | DMG3 |
 | Halo/ear units | Unchanged | Unchanged | Halo tilts/drops slightly (rig transform, no redraw), character-right ear-unit light dims; halo never breaks, never disappears | DMG3; halo steadies during ultimate enhancement (§6A.6) |

@@ -1,6 +1,6 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -267,7 +267,7 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
    stronger silhouette/value, not denser texels.
 3. **Limited palette, strong values** (30 owns law): 3–5-step hue-shifted
    ramps, muted ground, saturation reserved for Elyra/crystal/corruption/
-   interactable/danger. Shadows shift hue (plum/purple-black), never just to black; no blue/teal/indigo (PB-D4).
+   interactable/danger. Shadows shift hue (plum/purple-black), never just to black; blue/navy allowed (PB-D4), shadow family stays plum/purple-black by palette choice.
    Colour law holds: white crystal/sanctuary only, purple corruption + Elyra
    scarf/lining, red danger/gems, #14101C+red-cross heraldry; no corruption in Briarford plaza.
 4. **Modern but simple lighting** (24 owns placement): one shadowed directional,
@@ -424,7 +424,7 @@ in-engine A/B and Neonyne look verdict.
 
 Cast and environment grids differ deliberately (EF1): town texel =
 1/128 m; a 1.7 m figure at town density would be ≈218 px, while the
-256×384 cast cell draws the body ≈300–368 px (ratio 1.25–1.75:1).
+256×384 cast cell draws the body ≈300–364 px (121 §1 owner band; ratio 1.25–1.75:1).
 Authoring far above
 that (e.g. the 877×1446 concept-led 2D MC, ~6× oversampled) is a look
 target only; downscale-quantize-handfix to the locked grid, never ship
@@ -436,11 +436,11 @@ the oversampled image as the sprite.
 | Named NPC / enemy | 256×384 LOCKED (same canvas family) | drawn height per 31/61 | 8-dir guaranteed / 16 stretch |
 | Background NPC | 256×384 canvas, drawn smaller inside it | per 31 | 8-dir; fewer states, baked atlas |
 | Child | 256×384 canvas, child proportions drawn inside it | per 31 | proper child proportions, never shrunk adult |
-| Boss / large enemy | 256×384 canvas (exception only via 61) | drawn large inside canvas | silhouette-led |
+| Small enemy | 192×288 (121 §8) | drawn height per 61 | 8-dir, fewer states |
+| Boss / large enemy | 384×512, huge 512×640 exception (121 §8) | drawn height per 61/18 | silhouette-led |
 | Dialogue bust | separate 2D portrait | — | 2D portrait system (67), not gameplay grid |
 
-- Head share [Proposal]: Elyra ~4–4.5 heads at gameplay size (head
-  ~28–32 px) — concept proportions compressed for face/hair read;
+- Head share [Proposal]: Elyra 4.3–5.0 heads (31 §7.12 owner band; authored head ≈60–85 px in the 256×384 cell at 300–364 px body) — concept proportions compressed for face/hair read;
   dialogue bust carries true concept proportions. Judge at phone size,
   greyscale + colour, in motion — not zoomed in the editor.
 - Pivot/baseline: feet-centre, same cell + baseline every direction and
@@ -519,7 +519,7 @@ the oversampled image as the sprite.
 - **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
   verdict, sector-pop check. PASS: 8/8 directions, 0 sector pops in 360° turn, asymmetry log signed.
 - **PX10** Palette/cluster audit: colour count per sprite, off-palette
-  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: 0 blue/teal/indigo pixels (PB-D4), 0 off-palette > tolerance, alpha ∈ {0,255} for body.
+  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: blue/navy allowed (PB-D4), 0 off-palette > tolerance, alpha ∈ {0,255} for body.
 - **PX11** Device: POCO capture/FPS/thermal with cast + town at locked
   size, gl_compatibility only; editor/Xvfb is not device proof. PASS: p95 ≤16.7 ms, PSS within 29 tier ceiling.
 
@@ -586,8 +586,8 @@ that blurs/desaturates telegraphs, crystals or Elyra.
 ### Density + detail hierarchy [Proposal gates EF1–EF2]
 
 Sprite density = visible body px ÷ world height H. Detailed cell
-256×384, visible body ≈300–368 px depending pose/halo/cloak. At
-H=1.7–1.8 m that is ≈167–216 px/m authored. Against locked 128 px/m
+256×384, visible body ≈300–364 px (121 §1) depending pose/halo/cloak. At
+H=1.7–1.8 m that is ≈167–214 px/m authored. Against locked 128 px/m
 town that is a **1.3–1.7× ratio** — inside the EF1 band below; one
 town texel is ≈0.94 screen px at 1080p/ortho 9, so town edges must
 stay low-frequency or they compete with her selout. Exact 1:1

@@ -1,6 +1,6 @@
 # 14 — Audio & Music: Design and Implementation
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 14 — audio/music/SFX. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -268,7 +268,7 @@ same bus (double-duck pumping).
 
 ### 5.4 Voice budget & priority (proposal)
 
-- Total simultaneous voices cap ≈ **24–32** on phone (music layers +
+- Total simultaneous voices cap **≤24** on phone (109 numeric budget, stricter; music layers +
   ambience included); combat SFX sub-cap ≈ 12; telegraphs ≤3 (canon);
   footsteps 1 (Elyra) + nearest few NPCs/enemies only.
 - Priority order when stealing: telegraph > Elyra hurt > hit-confirm
@@ -604,7 +604,7 @@ NOT RUN until a human listened; meter items need the measured number.
 |---|---|
 | Integrated loudness (play capture) | −18 LUFS ±2, true peak ≤ −1 dBTP |
 | Music loop length | 32–64 s/segment; stingers ≤2 s, ≤8 in Ch1 |
-| Simultaneous voices | 24–32 total, combat ≤12, telegraphs ≤3 |
+| Simultaneous voices | ≤24 total (109), combat ≤12, telegraphs ≤3 |
 | Variants per repeated SFX | ≥4 (or 3 + jitter); pitch ±1–1.5 st, vol ±1.5–2 dB |
 | Audio size in APK (Ch1) | Music ≤25 MB, ambience ≤8 MB, SFX ≤12 MB |
 | Formats | Music/ambience Ogg 64–128 kbps; short SFX WAV mono QOA-import; no MP3 loops |

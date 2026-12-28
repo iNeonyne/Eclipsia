@@ -1,10 +1,10 @@
 # 66 — Narrative Systems Integration: Flags, Order Protection, Reachability
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = roles/04 + roles/11 + roles/13; unblock = named evidence in body.
 
-**66 resolution:** Payoff ledger/epilogue → [65](65-branching-consequence-endings.md); §6.3 sanctuary cleansing ledger is state data only, not the payoff ledger. Corvin lives (canon §14.2/§25.5) — flags must encode alive/waystation, never dead.
+**66 resolution:** Setup/payoff rows live in canon §36.5, governance in [65](65-branching-consequence-endings.md) §5, epilogue staging in 65 §§8/9; §6.3 sanctuary cleansing ledger is state data only, not the payoff ledger. Corvin lives (canon §14.2/§25.5/§36.1) — flags must encode alive/waystation, never dead. Canon §36.4/§36.6 state law governs where this file's earlier audit wording differs.
 
 ## 1. Verdict in one page
 
@@ -29,7 +29,7 @@ code exists, **unproven** behaviour, **NOT RUN** proof.
 - `data/dialogue_ch1_main.json` — 15 sequences; `data/dialogue_sq_west_second_bowl.json` — 7 sequences, 5 objectives, 8 barks, 9 journal entries, 3 reward strings; `data/quests/sq_west_second_bowl.json` state machine; `data/dialogue/triggers_ch1.json` per-sequence requires/forbids/sets contract; `data/dialogue/voice_knowledge_ch1.json` speaker ledger + forbidden-terms list.
 - `scripts/dialogue.gd` (`DialogueBox`, 998 lines at HEAD), `scripts/ui/dialogue_trigger_registry.gd` (341), `scripts/quest_second_bowl.gd` (705), `scripts/save_game.gd` (1038), `scripts/ui/journal_codex.gd` (123).
 - **Wired, not unreachable:** `scenes/main.tscn` is a real 3D main scene (`scripts/main_3d.gd`, 2510 lines) whose `_wire_systems()` instantiates SaveGame, SecondBowlQuest and DialogueBox and connects dialogue signals. The old "empty Node3D, nothing instantiates anything" audit is superseded.
-- `flag_region_west_open` now has a writer in `quest_second_bowl.gd` (sets it true on the relevant transition) and is pinned in `save_game.gd`; the old "no live writer" finding is superseded. Whether every route sets it in the right order is a reachability-gate question, NOT RUN here.
+- `flag_region_west_open`: canon requires it written **atomically with the first meal** (boss/outro never sets it) `[Canon §36.6]`, and §5.2/§15.1 below encode that writer. Any other writer (e.g. in Second Bowl quest code) is a divergence for the game integrator to remove, not a supersession — this Playbook does not verify game code, and route order remains a reachability-gate question, NOT RUN here.
 
 **Still open / NOT RUN (do not quote as PASS):**
 
@@ -129,8 +129,8 @@ Main chain (ordered `[Canon]`; requires/forbids/sets from `triggers_ch1.json`, w
 | `ch1_naming` | resonance | `flag_elyra_named` | before: Elyra is nameless — journal/objectives must not use "Elyra" as known name (§9) |
 | `ch1_boss_intro` | named | — | arena entry pre-naming: refused by diegetic gate or early variant; never intro text |
 | `ch1_boss_outro` | named, boss defeated event | `flag_remnant_boss_defeated`, `flag_remnant_boss_outro_done` | death mid-boss: respawn at sanctuary, intro seen, outro pending; **west does not open here** |
-| `ch1_briarford` (first meal) | boss outro | `flag_first_meal_done` **+ `flag_region_west_open`** (writer to wire, §15) | early Briarford solo/escort variants; skip-before-viewing = retry, no flags |
-| `ch1_close` | first meal | `flag_ch1_close_done`, chapter→2 | Second Bowl unfinished at close: retires per §7, journal/codex persist |
+| `ch1_briarford` (first meal) | boss outro | `flag_first_meal_done` **+ `flag_region_west_open`** atomically `[Canon §36.6]` | early Briarford variants set early-seen flags only; skip-before-viewing = retry, no flags; Alba public-tier, no shards/origin lines |
+| `ch1_close` | first meal + Nia's want witnessed + Seraphine trace on Second Bowl's first errand `[Canon §36.2]` | `flag_ch1_close_done`, chapter→2 | Second Bowl unfinished at close: Ch.1 text retires (`play_window: ch1`), quest state/table/cart persist, completion waits for a later chapter's authorised aged pass `[Canon §31.3]` — never expired/botched; journal records the light only as "unknown" |
 | Early visits ×6 | wake (solo) / found (escort) | `flag_early_<place>[_escort]_seen` only | never set main flags; retire at first meal / chapter close |
 
 Second Bowl (side; opens after `flag_first_meal_done` + `flag_region_west_open`, play window ch1, ages out at close):
@@ -165,14 +165,14 @@ Canon includes deaths that recontextualise regions and relationships (e.g. Nia, 
 - **No resurrection by system:** respawn, fast travel, reload and chapter replay never restore a retired speaker; `seen_dialogue` history remains readable in backlog/journal as memory, clearly past.
 ### 6.3 Sanctuary cleansing ledger
 
-Sanctuaries are respawn + fast-travel points; some are corrupted and must be cleansed, cleansing restores all functions permanently, at a canon cost `[Canon]`. Narrative state per sanctuary is a ledger entry, not a flag pile `[Proposal]`:
+Sanctuaries are respawn + fast-travel points; some are corrupted and must be cleansed at authored beats, cleansing restores all functions permanently `[Canon §16]`. There is no per-cleansing canon cost: each authored cleansing is a permanent anchor that lowers the finale absorption load, and optional cleansing lowers mechanical load only, never story outcome `[Canon §24.11, §28.9]`. Before its chapter a sanctuary cannot be cleansed in fiction (sealed/anchored) and the ledger counts authored cleansings only `[Canon §36.4]`. Narrative state per sanctuary is a ledger entry, not a flag pile `[Proposal]`:
 
 ```
 sanctuary_id -> { discovered, cleansed, cleansed_chapter, threatened }
 ```
 
 - `discovered` gates fast-travel destination (existing save set); `cleansed` gates functions (rest/heal/save/skill reset/fast travel origin — exact function list is 20/46 territory; 66 owns that the ledger is the single source each function checks).
-- A corrupted sanctuary visited early: discoverable as a *place*, not usable as a function, with early-variant text that does not explain cleansing before Elyra could know it. Threatened-by-story sanctuaries (canon allows story events to threaten them) flip `threatened` by main-beat writer only, and every surface (map icon truthfulness is 46's;
+- A corrupted/sealed sanctuary visited early: discoverable as a *place*, not usable as a function and **not a fast-travel destination until cleansed**, with early-variant text that does not explain cleansing before Elyra could know it; early visits set only `flag_early_*_seen`. Threatened-by-story sanctuaries (canon allows story events to threaten them) flip `threatened` by main-beat writer only, and every surface (map icon truthfulness is 46's;
 - Cleansing is monotonic: never un-cleansed by death, travel or update. If canon ever wants re-corruption, that is a new ledger field and a matrix revision, not a flag flip.
 - Respawn target must always be a discovered, cleansed sanctuary; load-time reconciliation (§14) repairs a save that violates this rather than spawning Elyra inside corruption.
 ### 6.4 Fast-travel bypass — travel is not a story skip
@@ -181,7 +181,7 @@ Fast travel is sanctuary→sanctuary, free, discovered-only, until Neonyne signs
 
 - Travel changes position only. It sets no story flag, witnesses nothing, discovers nothing en route, and cannot satisfy an escort, delivery or "walk the road" objective (pot/cart rules already imply this: carried quest items and staging travel by their own rules or the objective stays truthfully pending).
 - Arrival re-evaluates state exactly like walking in: early variant, bark eligibility, reaction table, objective truthfulness. There is no "arrived by menu" state where NPCs know more or less.
-- A sanctuary discovered early (before its region's beat) is a valid destination but not a story shortcut: the region's early state is what greets Elyra, however she arrives.
+- A sanctuary discovered early (before its region's beat) is a destination only once cleansed/authored-open, and never a story shortcut: the region's early state is what greets Elyra, however she arrives. The closed East high pass stays closed to fast travel until Kaizhar's terms reopen it in Ch.10 `[Canon §36.4]` — discovered-only is necessary, not sufficient.
 - Death-respawn is fast travel with a cost already paid: same re-evaluation, quest stages persist, carried quest items never lost (13 §4.5), escort/defend stages reset to stage start with an acknowledging line.
 ### 6.5 Codex reveal gating
 
@@ -196,13 +196,13 @@ Fast travel is sanctuary→sanctuary, free, discovered-only, until Neonyne signs
 
 13 §4.5 owns quest design patterns; this section owns the machine contract every quest implements so surfaces, validator and walk test can treat all quests alike `[Proposal]`.
 
-**Canonical states** (map existing names onto these; Second Bowl already fits): `undiscovered → rumoured → offered → active(stage) → ready_to_turn_in → complete(outcome)` with side exits `abandoned` (resumable), `refused` (cooldown/re-offer), `botched` (dignified close), `expired` (telegraphed only, never main). Rules:
+**Canonical states** (map existing names onto these; Second Bowl already fits): `undiscovered → rumoured → offered → active(stage) → ready_to_turn_in → complete(outcome)` with side exits `abandoned` (resumable), `refused` (cooldown/re-offer), `suspended-aged` (play-window text retired, finishable only under a later aged pass — Second Bowl `[Canon §31.3]`), `botched` (dignified close), `expired` (only where canon marks a quest expirable, never main). Rules:
 
 - Transitions are a declared table (from, event, guard, to, sets, sequence) — Second Bowl's `transitions` array is the template. Code implements the table; it does not invent transitions. Any transition not in the table is refused with a reason code.
 - Guards evaluate state, not event history (§3): accept/load/zone-entry re-evaluation credits pre-completion and detects botch conditions (giver dead, item destroyed, window closed) at the moment they become true, with journal closure — never discovered by the player as a stuck objective.
 - Objective display derives from sub-state bools (either-order deliveries shown together — existing correct pattern). A stored `objective_index` is derived cache at most; if stored, validator checks it equals the derived value in every reachable state, or it is deleted from save (§14).
 - Rewards grant once, guarded by machine state + `reward_granted`, applied on scene finish *including* skip where the contract says so, never on scene start. Reload mid-reward reconciles to granted-once.
-- Retirement: at play-window close, unfinished side quests transition to `expired`/`botched` with journal closure; no late starts, finishes, unlocks or rewards (existing `is_retired` enforcement, generalised). Main quests never expire.
+- Retirement: at play-window close, a quest's *text* retires with its play window. What happens to the quest follows canon per quest: Second Bowl suspends — state/table/cart persist, no Ch.1 lines/barks/notices on late completion or Ch.9 revisit, finishing waits for that chapter's authorised aged pass `[Canon §31.3]`. Only a quest canon marks expirable transitions to `expired`/`botched` with journal closure; never generalise expiry over a finishable-later quest. Main quests never expire.
 - Every state has authored surfaces (§9 four-surface rule): objective, journal, bark/reaction, marker eligibility. A state with no truthful objective line is a design bug, not a UI bug.
 
 ## 8. Dialogue reachability — every line earnable, every path ends
@@ -255,7 +255,7 @@ Barks are state-triggered, non-blocking, interruptible lines `[Sourced, §20]`. 
 |---|---|---|---|
 | V1 | Schema/closed fields, ID grammar, duplicate IDs | L0/L2 | existing `validate_data()` scope, moved earlier |
 | V2 | Referential integrity: `next`/choice/sequence/trigger/quest/journal/codex IDs resolve | L2 | existing target checks, extended to triggers + surfaces |
-| V3 | Flag registry cross-check: every flag declared; read-never-set, set-never-read, multiple writers, undeclared staging | L2 | `flag_region_west_open` no writer; `flag_sq_second_bowl_offered` dead; `npc_*_at_briarford` undeclared |
+| V3 | Flag registry cross-check: every flag declared; read-never-set, set-never-read, multiple/wrong writers, undeclared staging | L2 | `flag_region_west_open` written anywhere but the first-meal transition; dead `flag_sq_second_bowl_offered` reappearing; `npc_*_at_briarford` undeclared |
 | V4 | Reachability: sequences fireable from new-game state; lines reachable or declared `start_line`+selector; bark guards satisfiable in window | L2 | orphaned line; unwired barks; conditional bundles |
 | V5 | Termination: dead ends, cycle-no-exit, choice with <2 real options or identical outcomes undeclared | L2 | soft-lock conversations |
 | V6 | Guard consistency: requires∩forbids, contradictory selector guards, equality on never-set value | L2 | content that can never appear |
@@ -281,7 +281,7 @@ Static checks prove the graph; the walk proves the runtime honours it `[Sourced:
 2. **Every sequence × every choice branch**, including defer/refuse/ abandon/re-accept; branch-coverage report lists unvisited lines — must be empty or waived (§8).
 3. **Skip matrix:** skip each sequence before first viewing, after viewing, mid-choice; assert §3 skip semantics per contract.
 4. **Order abuse:** early-visit every place solo and escorted; attempt every beat before its requires (must refuse with reason, change nothing); fast-travel/death/reload between every pair of beats.
-5. **Quest abuse:** pre-complete objectives before offer, deliver in both orders, abandon at each stage, die carrying quest items, retire unfinished at chapter close, attempt late finish in Ch.2.
+5. **Quest abuse:** pre-complete objectives before offer, deliver in both orders, abandon at each stage, die carrying quest items, close Ch.1 unfinished (text retires, state persists), attempt late finish in Ch.2 without an aged pass (must refuse truthfully, not expire the quest).
 6. **Save round-trips:** save/load at every beat boundary and mid-quest stage; assert derived surfaces identical after load; load every corpus save (§14) and walk one beat from each.
 7. **Random/coverage-guided walks** `[Sourced strategies, §20]` once content exceeds hand-scripting: seeded, reproducible, shortest reproducing path reported per failure. Ch1 is small enough for exhaustive scripted coverage; adopt random walks when exhaustive stops being honest, and say so in the gate report.
 
@@ -293,7 +293,7 @@ Static checks prove the graph; the walk proves the runtime honours it `[Sourced:
 - **IDs forever:** flag/sequence/quest/journal/codex/sanctuary IDs in a shipped save are pinned (existing `PINNED_IDS`); text edits under the same ID are always safe; rename/reuse is a migration with a corpus test, never an edit.
 - **Additive by default:** new flag = false ("not yet happened"), new quest = undiscovered, new ledger = empty. A player mid-chapter when an update lands must not gain witnessed knowledge, lose progress, or find a retired quest resurrected.
 - **Unknown IDs tolerated:** future/removed IDs in ledgers and quest dicts are preserved sanitised, never crash, never silently drop (existing behaviour, ratified). Newer-schema saves refused whole, never half-loaded (existing).
-- **Reconciliation on load:** after migration, run narrative repair — respawn sanctuary discovered+cleansed, staging matches quest state, mirrors resynced, retired quests closed with journal entry, chapter consistent with close flags. Repair is logged in debug; silent repair that changes story facts is a defect report, not a feature.
+- **Reconciliation on load:** after migration, run narrative repair — respawn sanctuary discovered+cleansed, staging matches quest state, mirrors resynced, suspended-aged quests kept suspended (not closed), chapter consistent with close flags. Repair is logged in debug; silent repair that changes story facts is a defect report, not a feature.
 - **Corpus:** keep one save per beat boundary per chapter as test fixtures (`test_save_corpus.gd` exists — extend it); every schema or content change loads the whole corpus in L2. A save that returns OK is not a save that round-trips `[Sourced, §20]` — walk one beat from each corpus save (§13.6).
 
 ## 15. Integrator wiring checklist — 3D scene
@@ -334,7 +334,7 @@ The integrator is the only role that wires narrative into the scene (40 composit
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
 **Gates status (2026-12-28):** owner = roles/04 + roles/11 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
-All gates **NOT RUN** as of this Playbook (no wired scene, no validator, no walk harness). NOT RUN is first-class, never omitted (56/58).
+All gates **NOT RUN** as of this Playbook (wiring existence is §2's audit claim; no validator or walk harness proof is evidenced here). NOT RUN is first-class, never omitted (56/58).
 
 | Gate | Criterion | Status |
 |---|---|---|
@@ -346,11 +346,11 @@ All gates **NOT RUN** as of this Playbook (no wired scene, no validator, no walk
 | NAR6 Barks | Selector+cooldowns wired; guards satisfiable; suppression log reviewed | NOT RUN |
 | NAR7 Save compat | Corpus loads + one-beat walk each; mirrors resync (DEFERRED leg: additive-update test — no shipped chapter) | NOT RUN |
 | NAR8 Integration | §15.2 checklist verified in 3D scene by independent QC | NOT RUN |
-| NAR9 Chapter close (DEFERRED — first chapter close/retirement) | Retirement closes side content with journal dignity; nothing unlocks late | NOT RUN |
+| NAR9 Chapter close (DEFERRED — first chapter close/retirement) | Play-window text retires; Second Bowl suspends for an aged pass with state/table/cart intact; no Ch.1 text or codex unlocks late | NOT RUN |
 
 ## 18. Anti-patterns (detection test each)
 
-1. **Condition on never-set state.** *Test: V3 read-never-set.* (`flag_region_west_open` today.)
+1. **Condition on never-set / wrong-writer state.** *Test: V3 read-never-set + writer check.* (`flag_region_west_open` must be written atomically with the first meal, canon §36.6 — any other writer fails.)
 2. **Two writable copies of one fact.** *Test: grep the fact; >1 writer or a flag duplicating quest state.* (`flag_sq_second_bowl_offered`.)
 3. **Event-listener quest.** *Test: pre-complete the objective before offer; stage must credit or acknowledge.*
 4. **Prose gate.** *Test: guard is a sentence, not data.* (Bark `gate` strings; conditional-line `when` strings.)
@@ -370,8 +370,7 @@ All gates **NOT RUN** as of this Playbook (no wired scene, no validator, no walk
 Each decided via ticket + recorded in matrix/registry, not filled by drift. Canon/identity items go to Neonyne; the rest are studio calls.
 
 - Flag registry file format/location with 56 (JSON vs generated index); whether `triggers_ch1.json` folds into the matrix or stays separate.
-- `npc_*_at_briarford`: quest-machine fields (proposal §4.3) vs world deltas; and whether complete-gate checks them or data drops them.
-- Delete `flag_sq_second_bowl_offered` vs give it a writer — proposal: delete, quest state already says it (save-compat check first: it was never set, so no shipped save can contain it true).
+- Resolved by canon §36.6, not open: dead `flag_sq_second_bowl_offered` removed (quest state is the one home); `npc_trader/repairer_at_briarford` belong in quest schema, save defaults and validator whitelist with cart-home backfill. Remaining work is integrator implementation + proof, owned outside this file.
 - Bark numbers (cooldowns, pool sizes, display duration) — tune from telemetry on device `[Unknown]`; Ch1 pool of 8 may need variants or lower trigger frequency (13 §3.10).
 - Fast-travel origin rule (46 §8.1 anywhere-safe vs sanctuary-only) — Neonyne decision already open in 20/46; 66 works under either.
 - Sanctuary function list per cleansing state (with 20/46/21) and threatened-sanctuary narrative beats per chapter.

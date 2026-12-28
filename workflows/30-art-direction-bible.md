@@ -1,6 +1,6 @@
 # 30 — Art Direction Bible: Pillars, HD-2D Style Lock, Palette
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -85,7 +85,7 @@ game. Mechanism: the style lock (§3) and consistency system (§9). Test: the fa
 asset placed beside three accepted assets at gameplay zoom; a viewer who has never seen the game
 should not be able to pick out "the one from a different game." **P3 — Colour means something, and
 reserved colours stay reserved.** White, purple, red and dark #14101C are not decoration; they are
-vocabulary (§4.1). Mechanism: reserved-colour law + per-region palettes that never steal a reserved
+vocabulary (§4.1). Blue is allowed (PB-D4, 2026-12-28); Elyra's small glowing blue chest core is identity, not scenery dressing. Mechanism: reserved-colour law + per-region palettes that never steal a reserved
 hue for scenery. Test: sample the capture — any large white mass that is not
 crystal/sanctuary/Elyra's hair, any saturated purple that is not corruption or Elyra's scarf/lining,
 any red mass that is not danger/eyes/heraldic cross, fails. Reserved-colour discipline is how
@@ -205,15 +205,16 @@ Decide once, apply everywhere, and write the decision here when made:
 | **White** (bright, near-pure) | Crystal, sanctuary, Elyra's hair/shards | Only as tiny specular/highlight pixels; never a large scenery mass, never corruption, never ordinary cloth/stone at full brightness |
 | **Purple** (saturated) | Corruption; Elyra's scarf/lining | Desaturated violet-grey may appear in shadow ramps; saturated purple scenery, clothing or magic that is not corruption is prohibited |
 | **Red** (saturated) | Danger, Elyra's eyes/gems, small heraldic cross | Never large cloth/architecture masses; a red roof, red banner field or red enemy body breaks the law (danger telegraphs must own red) |
-| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The locked dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. Single spec everywhere; no variant heraldry |
+| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The chosen heraldry dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. Single spec everywhere; no variant heraldry |
+| **Blue** (incl. navy) | Elyra's small glowing chest core | Allowed (PB-D4, 2026-12-28 — navy is not a violation); blue masses must not read as telegraph (RED, PB-D5) or crystal (white, never purple) |
 
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
 colliding; where a region colour and a signal colour do collide (red boon glow in crimson Asphodel)
 it is the known weak point `[Sourced]` (§14.5). Eclipsia's version: scenery palettes (§4.3) must be
-built *around* the four reserved colours, leaving them free to mean something. Elyra is the
+built *around* the reserved colours, leaving them free to mean something. Elyra is the
 deliberate exception that proves the law: she carries white (hair/shards), purple (scarf/lining),
-red (eyes) and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
+red (eyes), a small glowing blue chest core and black/gold in one silhouette, which is precisely why no NPC, enemy or building may
 borrow that combination (file 31 §6).
 
 ### 4.2 Value structure before hue
@@ -295,7 +296,7 @@ palette transform applied after the texture `[Sourced]` (§14.17). Consequences:
   and texture. Ramp length 4–5 steps (3 minimum, 5 for hero detail); saturation peaks mid-ramp;
   ends are tinted, never pure black/white; chroma tapers at both ends or sRGB gamut clipping
   collapses adjacent steps into one `[Sourced]` (§14.17).
-- **Hue drift is small and directional:** lights toward yellow, darks toward purple-black/violet (no blue/teal/indigo, PB-D4)
+- **Hue drift is small and directional:** lights toward yellow, darks toward purple-black/violet (blue/navy allowed, PB-D4; shadow family stays purple-black/violet by palette choice)
   (desaturated — §4.1 forbids reading as corruption purple); yellows/oranges darken toward red.
   Neutrals keep a slight temperature; pure grey reads as unfinished next to warm stone.
 - **Skin is several ramps, not one darkened:** undertone families (warm / neutral / olive /
@@ -633,7 +634,7 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
   (less arm armour) with black cloth gloves with gold trim intact at full
   health; damaged/low-health state tearing gloves/armour to reveal robotic
   internals (torn glove cloth, cracked armour, gold joints/metal fingers,
-  red core cracks). White crystals, never purple. Shards
+  blue core glow at the chest seam). White crystals, never purple; small glowing blue chest core present in both states. Shards
   drawn as separate layer, never a solid weapon (70).
 - **Enemy/creature:** silhouette vs Elyra scale bar, threat read at
   gameplay distance, telegraph surfaces, corruption stage if any (61/73).
@@ -722,7 +723,7 @@ damage overlays (Elyra) are all pinned.
 
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
-  purple scarf, black cloth gloves with gold trim, light armour (less arm
+  purple scarf, small glowing blue chest core, black cloth gloves with gold trim, light armour (less arm
   armour), 12 white shards (never purple) as separate layer, DMG0–DMG3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
@@ -738,7 +739,8 @@ damage overlays (Elyra) are all pinned.
   no perspective drift between facings; mirrored facings only where
   asymmetry (damage overlays, motif side) is on separate layers.
 - Colour law on every sheet: white=sanctuary, purple=corruption+
-  Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry.
+  Elyra scarf, red=danger+RED telegraphs, dark #14101C heraldry,
+  blue allowed (Elyra's glowing chest core, PB-D4).
 - AI-generated views: expect drift; audit direction-to-direction
   identity (hair mass, scarf, hands, motif) before handoff; a
   drifted facing is redrawn, never shipped as a variant.

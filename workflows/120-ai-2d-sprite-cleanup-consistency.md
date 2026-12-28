@@ -1,6 +1,6 @@
 # 120 — AI 2D Sprite Cleanup & Consistency (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 120 maker; unblock = named evidence in body.
 
@@ -49,16 +49,17 @@ route and conformance metrics below.
 - **Elyra identity (locked base, Neonyne verdict can still reject):**
   short **white bob**, **red eyes/gems**, thin **gold halo + gold ear
   units**, **black cloak + light-armour fighting outfit (less arm
-  armour)**, **purple scarf/lining only** (no blue outfit, no saturated
-  purple elsewhere), white crystals (never purple), hood off/down,
+  armour)**, **purple scarf/lining only** (no saturated
+  purple elsewhere), **small glowing blue chest core**, white crystals (never purple), hood off/down,
   **black cloth gloves with gold trim** intact at full health; glove
   tears reveal more robotic parts when damaged — full-health version first.
 - **Reserved colours (30 §4):** white = crystal/sanctuary/Elyra hair;
   saturated purple = corruption + Elyra scarf/lining only; red =
-  danger/eyes/gems. **NO navy/blue anywhere** (PB-D4) — largest
-  connected navy-or-blue component >5 px at alpha >16 is a FAIL
-  on every tier (single threshold §9 M15 / 121 §9 / validator). Reserved colour in the
-  wrong place is a FAIL, however pretty.
+  danger/eyes/gems; blue = Elyra's glowing chest core. **Blue/navy
+  allowed** (PB-D4, 2026-12-28) on every tier (§9 M15 / 121 §9);
+  the validator's old navy/blue FAIL is superseded (studio-owned
+  update pending — it will false-FAIL the blue core until then).
+  Reserved colour in the wrong place is a FAIL, however pretty.
 - **Flatness warning (04):** detailed 256×384 Elyra is *painterly
   illustration, not chunky pixel art*. Cleanup must preserve that
   medium. Forcing her through a chunky grid-snapper destroys the
@@ -267,11 +268,11 @@ block artefacts on flat colour + hard alpha are a known failure.
 ### 6.1 Elyra checklist (every direction, every clip) `[Canon + 31]`
 
 FAIL if any item is wrong and not hand-fixable within §5 step 7
-budget: white bob shape/length (not blonde/grey/blue-tinted, not
-long hair); red eyes (both, correct spacing/height — Track A detail
+budget: white bob shape/length (not blonde/grey/tinted, not
+long hair); small glowing blue chest core present; red eyes (both, correct spacing/height — Track A detail
 must survive at phone size, not just zoomed); gold halo present,
 thin, correct position; gold ear units; black cloak + black light-armour
-fighting outfit masses (less arm armour); purple **only** scarf/lining; no blue outfit elements;
+fighting outfit masses (less arm armour); purple **only** scarf/lining; blue allowed, chest core glows blue;
 black cloth gloves with gold trim intact at full health (robotic showing
 through glove tears = damaged state only,
 separate variant, never mixed by accident); crystal count handled
@@ -322,8 +323,8 @@ implies gameplay PASS; separate gates.
 
 12 white 2D crystals, countable in every form/pose where 70 requires
 countability; consistent facet/value language across the set (one
-light direction, white reserved — no purple/blue crystal tint drift
-unless 70/30 approve a state variant); clean points (alpha
+light direction, white reserved — crystals white, never purple;
+blue is Elyra's chest core, not crystal tint); clean points (alpha
 contraction must not blunt tips — §5 step 1 warning); separate
 sprites with own pivots so forms assemble, never a baked solid
 weapon. Glow/aura on a separate blended layer; crystal body alpha
@@ -347,7 +348,7 @@ Rules both tracks:
 1. Palette/ramps come from 30 (cast ramps in 04: hair lavender-grey→
    white, skin, void-black cloak lifted blacks + violet shadow,
    deep-violet scarf/lining, bone ceramic, gold, red gem/eyes, white
-   crystal; 3–5-step hue-shifted ramps, shadows toward violet (never navy/blue),
+   crystal, blue chest-core glow; 3–5-step hue-shifted ramps, shadows toward violet (blue/navy allowed, PB-D4),
    highlights toward warm key). Cleanup never invents a ramp.
 2. **Batch palette, not per-frame palette.** Quantizing each frame
    independently makes colours crawl between frames/directions.
@@ -367,7 +368,8 @@ Rules both tracks:
 5. Reserved-colour scan is mechanical: saturated purple outside
    scarf/lining/corruption masks, large near-white masses outside
    hair/crystal, red masses outside eyes/gems/danger, any saturated
-   blue mass on any tier = FAIL (§9 M15 single threshold). Masks come from
+   blue/navy mass is allowed on any tier (PB-D4; Elyra's core glows
+   blue — §9 M15). Masks come from
    the batch (hand-tagged regions), not from hue guessing alone.
 6. Value before hue (30 P1): greyscale contact sheet must read —
    Elyra separates from darkest interior and brightest plaza stone
@@ -403,7 +405,7 @@ Rules both tracks:
 Run `tools/studio/sprite_validator.py` (PIL-only; NumPy is
 present on this machine but is **not** a BOUNDARIES-listed
 dependency and no metric may require it) for the metrics it
-enforces (M1, M6, M8, M15 navy/blue, M18, M19, feet/padding
+enforces (M1, M6, M8, M18, M19, feet/padding
 bands per 121 §9); remaining metrics are batch-audit script /
 contact-sheet checks recorded in the manifest. Attach JSON to
 manifest (41). Validator and this table must not drift: same
@@ -429,7 +431,7 @@ production batch — proposals, not locks.
 | M12 | Track B unique opaque colours | ≤ palette size, 100% on-palette | — | any off-palette px |
 | M13 | Track A unique opaque colours | inside C2-locked band† (start 800–6,000) | within 2× band | outside 2× (noise or posterised) |
 | M14 | Near-duplicate colour clusters (ΔE76 ≤2) share | reported, trending down per batch† | — | speckled flat areas visible at phone size |
-| M15 | Reserved-colour violations (§7.5) | 0 px outside masks | navy/blue speck 1–5 connected px (hand-fix) | navy/blue largest connected component >5 px at alpha >16, **every tier** (PB-D4 single threshold, 121 §9/validator); other reserved mass ≥20 connected px† outside masks |
+| M15 | Reserved-colour violations (§7.5) | 0 px outside masks (blue/navy allowed, PB-D4 — Elyra's chest core glows blue) | — | reserved mass ≥20 connected px† outside masks, **every tier** (121 §9); blue/navy alone never FAILs (validator's old navy/blue FAIL superseded, studio update pending) |
 | M16 | Palette/ramp drift vs batch reference (median ΔE76 of matched material samples) | ≤3† | ≤5† | >5 (identity colour drift) |
 | M17 | Silhouette IoU vs approved direction reference (same pose) | ≥0.92† | 0.88–0.92 | <0.88 (shape drift) |
 | M18 | Duplicate frames (exact hash) | 0 unless held pose by design (recorded) | same-direction duplicate (held pose?) | identical bytes across direction tokens (copy, not mirror) or unrecorded accidental duplicates |
@@ -477,7 +479,7 @@ for handoff purposes (41 §10).
 Reject the **source** (regenerate/repaint; do not clean harder) when:
 identity checklist (§6.1) fails beyond hand-fix budget; anatomy/
 hands/face melted or duplicated; costume design differs from 31
-sheet (extra armour, wrong scarf, blue elements); direction is
+sheet (extra armour, wrong scarf, missing blue chest core); direction is
 actually a different camera angle than labelled; scale/proportions
 outside 31 band (shrunk-adult child, chibi drift); baked background
 that cannot separate without eating hair/scarf/crystal tips;

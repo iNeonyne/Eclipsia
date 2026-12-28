@@ -1,6 +1,6 @@
 # 13 — Game Writing: Story, Dialogue, Lore, Quests
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 13 — writing, dialogue, quests, lore registers. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -57,9 +57,11 @@ writing + QA permutations + save states, not just lines.
   wording. ≤6/chapter.
 - **T2 local outcome** — quest ends differently, town state changes,
   companion option opens/closes. ≤2/chapter, side/companion only.
-- **T3 structural** — main route/alliance/boss variant. ≤1/chapter,
-  coordinator-approved, telegraphed before commitment, paid off same or
-  next chapter.
+- **T3 arc-level enacted** — refusal/non-kill/serve-then-open class
+  beats whose *outcome is canon-fixed* (65 §4.3); the player performs
+  the doing, never selects a different main route, alliance, boss fate
+  or ending. ≤1/chapter, coordinator-approved, paid off same/next
+  chapter or ledgered long-range (canon §36.5 rows, 65 governance).
 Cost ≈ new lines + new scenes + states other quests must check + QA
 permutations. A T2 forcing 5 quests to branch-check is really T3.
 Options differ in *kind* of cost (time/trust/safety/knowledge), never
@@ -71,8 +73,11 @@ downgrade to T0.
 
 ### 2.4 Reveal management
 - Keep a reveal ledger: secret, who knows, when player learns, who must
-  NOT know yet (e.g. Elyra's creator = finale; Maren only suspects until
-  Ch.3; church absent Ch.1 beyond Alba/banners).
+  NOT know yet (e.g. Elyra's creator = finale, told by Aevon; Maren
+  suspects, privately confirms only his suspicion at the Ch.3 accusation
+  and says nothing until his Ch.9 confession; Ch.1 church presence is
+  traces + Veywatch Post only — no hunt, no naming of Elyra, Alba is
+  public-tier and knows only what she witnessed `[Canon §36.1.7]`).
 - Mystery pacing (Alabaster lesson): state situation clearly, let
   questions breathe, no condescending tutorial exposition.
 - Critical path must be comprehensible with zero optional lore read.
@@ -166,7 +171,8 @@ deepens, never gates, grief; (2) witnessed acts (shares food, accepts
 rest, protects at cost, tells truth, refuses then returns);
 (3) disagreement + repair scene (never "approval −10"; disagreement
 changes route, never locks main arc); (4) rituals that change meaning
-(first bowl refused → accepted → second helping/seat saved);
+(first meal served → recipe kept → Second Bowl carried to two doors →
+  seat/table kept);
 (5) knowledge tracked separately from warmth (Maren warms while only
 suspecting). Optional talks finite, specific, consumed once
 (Hades eligibility+priority logic at ~1/20 volume — copy mechanism,
@@ -462,9 +468,10 @@ negotiation/social (every option costs), accompany/escort-lite
 complication, exploration/discovery (no giver), collection/set (each
 item a mini-narrative or it's errands), puzzle/trial (shard-form in
 world), avoidance (detection → combat, never instant fail), dilemma
-(reserve, §2.3 T2/T3), **care/restoration** (cook/repair/tend/sit/
-listen/bury/replant — Eclipsia-distinctive Second Bowl verbs; must
-change town state visibly or reads as filler), timed rescue (rare,
+(reserve, §2.3 T2/T3), **care/restoration** (cook/repair/tend, and
+carry/deliver/listen/push/sit — the Second Bowl verbs `[Canon §31]`;
+bury/replant belong to other care quests; must change town state
+visibly or reads as filler), timed rescue (rare,
 local clock, fail-forward). First side quest met must already contain
 a turn — never teach "side = chores" in hour one (CrossCode opening
 lesson: generic kill/fetch + grind feeling, fixed by escalation).
@@ -474,9 +481,10 @@ mobile player knows what advances the chapter. Per-chapter macro-goal
 stateable in one sentence at all times, else chain is unfocused.
 Pacing budget (proposal, validate): main 5–8 stages/chapter, 5–15 min
 each, alternating verb families (talk→explore→fight→care/rest→climax);
-side 3–6/hub unlocked in **waves** tied to main stages (≤2 new per main
-stage, never dump all on arrival); companion 0–1 active, one gated
-personal quest per arc whose outcome alters a later main scene;
+side quests are canon-capped at **2 per region (10 total), ≤1 newly
+unlocked per chapter** `[Canon §24.10, §31.1]` — waves below that cap,
+never 3–6 per hub; companion 0–1 active, and no optional quest alters
+a later main scene's outcome (texture/callback only, §4.8.1);
 exploration 2–4/region, ungiven, no turn-in. Rest beat after every
 climax: next objective low-intensity. Sawtooth: never two peak-combat
 stages back to back.
@@ -549,7 +557,8 @@ editing surfaces separately is a named bug source. Playthrough harness
 covers refusal/pre-completion/death-mid-stage/out-of-order per quest.
 
 ### 4.6 Journal, objective text, rewards
-- Journal = Elyra's voice, present tense, one clear next action.
+- Journal = Elyra's voice: past-tense witnessed entry + present-tense
+  next action (canon §31.4 worked example); one clear next action.
   Objective: verb + target + place, ≤9 words (proposal; measured Ch.1
   3–9), no lore. Stage change rewrites the line; pair past-tense journal
   sentence (what happened) + present imperative (next) — teaches story
@@ -571,7 +580,7 @@ covers refusal/pre-completion/death-mid-stage/out-of-order per quest.
   expression (art cost flagged), recognition (name NPCs use for Elyra,
   Second Bowl ledger entry). Rotate kinds; same currency always =
   diminishing returns. Side rewards previewed honestly by *kind* before
-  accept ("Maren will owe you the truth" > "+50 XP"); never pay main
+  accept ("Alba's table will stay set" > "+50 XP"); never pay main
   progress in currency; care quests pay world-change + recognition, not
   coins, or theme inverts. Rewards informational, not controlling —
   expected payouts erode intrinsically enjoyable activity.
@@ -662,22 +671,20 @@ writing starts (proposals, validate in playtest):
   400–700 words across links, T2 consequence, payoff ledger entry
   with a named later scene. ≤1 L per hub per chapter.
 
-**Chapter 1 portfolio (proposal, writers own final slate):** Second
-Bowl hub ledger (care/restoration, already authored) + 4 quests =
-5 total, inside the §4.0 wave budget (3–6/hub, ≤2 new per main stage):
-1. **Investigation** (M) — reported corruption sign outside the plaza
-   (plaza ban is canon), human cause, teaches reading a place.
-2. **Town-state** (M) — repair/restore something Briarford uses daily;
-   completion visibly changes the hub (stall, well, shrine light).
-3. **Exploration** (S/M, ungiven) — a place found by rumour + landmark,
-   no turn-in, knowledge/recognition reward.
-4. **Companion-lite** (S) — Nia wants something ordinary; Elyra helps
-   badly, then less badly. Plants the food/rest arc before Ch.3
-   without foreshadowing her death.
-No repeatables, no collection counter, no second hub in Ch.1. Each
-quest names its primary function (§4.3) and no two share archetype +
-verb family + reward kind. If production must cut, cut whole quests
-from the bottom of this list — never shave every quest thinner.
+**Chapter 1 portfolio `[Canon §24.10, §31.1–31.3]`:** exactly **one**
+side quest — `sq_west_second_bowl`, opening after the first meal +
+`flag_region_west_open`; West's second quest
+(`sq_west_names_tomas_sold`) is Ch.2+, and Tomas/Vey do not speak in
+Ch.1. The Ch.1 speaking ledger is full (Elyra, Nia, Maren, Alba +
+unnamed Repairer and Trader, 2/2), so no investigation/town-state/
+exploration/companion-lite quest may be added to Ch.1 without a canon
+change cutting Second Bowl or the ledger. Those four shapes remain a
+menu for *later* regions inside the 2-per-region cap, each naming its
+primary function (§4.3), no two sharing archetype + verb family +
+reward kind. No repeatables, no collection counter, no second hub in
+Ch.1. Unfinished Second Bowl text retires at Ch.1 close
+(`play_window: ch1`); completion later waits for that chapter's
+authorised aged pass — it is not expired/botched (66 §7).
 
 #### 4.8.4 Discovery and signposting (no "!" flood)
 Four legal discovery channels; every quest declares one primary:
@@ -828,7 +835,12 @@ vision only by recording change in canon/docs + digest (Neonyne rule).
 - **People:** region sound palette (preferred consonants, vowel length,
   endings, one avoided sound); West/Briarford blunt, lived-in,
   compound-friendly. Main cast differ in first letter/syllable count/
-  rhythm (Elyra/Nia/Maren pass) — check additions against full roster.
+  rhythm (Elyra/Nia/Maren pass) — check additions against the full
+  roster, including the S-cluster (Selene/Seraphine/Sylune/Sol/Soren)
+  and A-cluster (Alba/Aevon/Ashkar/Aurelith), which must stay distinct
+  in speech; canon titles at introduction (Sister Alba, Father Corvin,
+  Captain Vey) are the exception to "epithets earned", not a licence
+  for new ones.
   2–3 syllables most speakers; longer = age/rank/divinity/foreignness,
   intentional. Say aloud; tester stumbles = simplify. No decorative
   apostrophes. Epithets earned in story, not attached at introduction.
@@ -842,8 +854,10 @@ vision only by recording change in canon/docs + digest (Neonyne rule).
   titles ≠ internal IDs; renaming title never renumbers ID.
 
 ### 5.6 Journal vs codex surfaces
-Keep distinct. **Journal** = Elyra voice, present tense, chronological,
-witnessed events only — never facts she hasn't witnessed. **Codex** =
+Keep distinct. **Journal** = Elyra voice, chronological, past-tense
+witnessed events + present-tense objective — never facts she hasn't
+witnessed, and naming precedes the first meal, so no entry may imply
+Alba fed her before knowing her name `[Canon §31.4]`. **Codex** =
 in-world record, named biased author required field (Alba's register,
 church marginalium, repairer's note), never wiki voice; archive, not
 delivery — nothing load-bearing lives only in optional lore

@@ -1,6 +1,6 @@
 # 121 — HD-2D Sprite Cast Contract
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: sprite cast production contract — anchoring, directions, state sets, damage variants, shard layering, sorting, atlas/overdraw, NPC/enemy spec, validator. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = 121 maker; unblock = named evidence in body.
 
@@ -112,13 +112,13 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
 |---|---|---|---|
 | DMG0 Intact (gloves intact) | >70% HP | **Drawn base set** — black cloth gloves with gold trim intact, light-armour fighting outfit (less arm armour); the only full body set (§3/§8) | 293 body frames |
 | DMG1 Scuffed | ≤70% | **Overlay parts only** over DMG0 frames: character-left glove tear/crack at knuckles/wrist + one gold finger joint showing through (glove still dominant), torso/armour crack line. Face, neck, legs, halo/ear units unchanged | 10 part drawings |
-| DMG2 Exposed | ≤40% | **Overlay parts only**: left glove/forearm covering tears open (pale steel + gold joints + thin red seam, gold-trim scraps remain), right glove tears as DMG1-left, character-right cheek plate, right neck/shoulder seam, armour panel separated, cloak hem notch. Legs unchanged; halo/ear units unchanged | 28 part drawings |
+| DMG2 Exposed | ≤40% | **Overlay parts only**: left glove/forearm covering tears open (pale steel + gold joints + thin blue core-glow seam, gold-trim scraps remain), right glove tears as DMG1-left, character-right cheek plate, right neck/shoulder seam, armour panel separated, cloak hem notch. Legs unchanged; halo/ear units unchanged | 28 part drawings |
 | DMG3 Critical | ≤15% | **Overlay parts only**: both gloves/forearm coverings torn away, forearms exposed (left fingers fully jointed, right hand half-exposed with glove remnants), larger cheek plate, both shoulder seams, second armour panel, cloak tear, one shin plate. Halo tilts/drops slightly and character-right ear-unit light dims — rig transform/palette, **no redraw, no cracked ear unit, no halo flicker**; halo never breaks | 33 part drawings |
-| DMG4 Brink | exactly 1 HP | **Pulse-only**: DMG3 overlays + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe. Not a fifth body | **0 drawings** |
+| DMG4 Brink | exactly 1 HP | **Pulse-only**: DMG3 overlays + faint blue core-glow seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe. Not a fifth body | **0 drawings** |
 
 - Hysteresis exits, part-by-part progression, identity invariants
   (white bob, both red eyes, ≥80% face, complete halo, intact
-  purple scarf, 12 white shards — never purple; gloves intact at DMG0,
+  purple scarf, small glowing blue chest core, 12 white shards — never purple; gloves intact at DMG0,
   torn progressively DMG1–DMG3, restored whole on heal to DMG0) and
   heal/ultimate/death behaviour:
   31 §6A.2–§6A.6. Posture/limp/arm-clutch additives = `05`;
@@ -154,7 +154,7 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
   variant = cracked/corruption-spread
   overlay set at ≤50% and ≤25% HP (boss phases 66/33, 18), same
   cell/pivot/directions as base; purple corruption only where
-  authored (73), never navy/blue. Boss overlay states =
+  authored (73); blue/navy allowed (PB-D4). Boss overlay states =
   idle/move/hurt at both stages ((6+6+2)×8×2 = 224 overlay
   frames, §8); attack/phase/death reuse base + overlay where
   the silhouette allows, else authored and counted separately.
@@ -165,8 +165,8 @@ stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
 ## 5. Shard layering & anchors (LOCKED: 12, separate layer)
 - **12 white crystal shards, separate 2D sprites, never baked**
   into body/cloak/weapon. Each shard: own pivot at shard centre,
-  white family only — white crystals, never purple (no purple/blue tint
-  drift), clean points.
+  white family only — white crystals, never purple (blue belongs to
+  Elyra's glowing chest core, not crystal tint), clean points.
 - Anchor table per direction: 12 anchor offsets (x,y in cell px,
   relative to feet origin) + depth class (behind body / beside /
   front) + scale per shard, authored for `s`/`se`/`e`/`ne`,
@@ -262,7 +262,7 @@ cell (small enemy/boss) scales by cell ratio, pivot rule identical
 (feet origin = centre-x, 16 px × cell-height/384 above bottom).
 Anti-clone: NPCs differ in ≥3 of body mass/head silhouette/costume
 outline/value pattern/posture-prop (31); recolour is not a variant
-(110). No navy/blue mass on any tier (single threshold §9 check 4).
+(110). Blue/navy allowed on any tier (PB-D4; Elyra's chest core glows blue — §9 check 4).
 
 ## 9. Validator spec — `tools/studio/sprite_validator.py`
 PIL-only (NumPy not required and not a BOUNDARIES-listed
@@ -283,17 +283,16 @@ Checks (FAIL blocks handoff, WARN = maker fixes or records waiver):
    height — cloak/weapon overhang above the feet does not skew
    it), WARN beyond ±16 px of cell centre (§1 design target),
    FAIL beyond ±40 px.
-4. Identity colours — **single navy/blue threshold** (same text
-   in 120 §9 M15 and the script header): navy/blue is a
-   violation on **every tier** (PB-D4, no percentage allowance).
-   Scan counts alpha >16 px (semi-transparent fringe counts;
-   alpha 1–16 = stray-alpha noise for the 120 sweep; alpha=0
-   RGB is dilation carrier, not mass). FAIL when the largest
-   4-connected navy-or-blue component is **>5 px**; 1–5 px =
-   WARN speck to hand-fix. Violet/purple (R>G) is excluded from
-   the navy/blue predicates so the scarf cannot false-FAIL.
-   Elyra white/purple/red presence reported on opaque px
-   (WARN if absent — back view legitimately hides eyes).
+4. Identity colours — **blue allowed** (same text in 120 §9 M15):
+   blue/navy is allowed on **every tier** (PB-D4, 2026-12-28;
+   Elyra's small chest core glows blue) and is never a FAIL/WARN
+   by itself. Reserved-colour FAILs are purple/red/white mass
+   outside its masks (120 §7.5/M15). Elyra white/purple/red/blue-core
+   presence reported on opaque px (WARN if absent — back view
+   legitimately hides eyes/core). **Status:** the script's old
+   navy/blue FAIL is superseded by PB-D4; until the studio-owned
+   validator update lands it will false-FAIL blue (incl. the core)
+   — do not cite that FAIL as a colour-law verdict.
 5. Direction completeness: filename direction tokens
    (`_s_`, `_se_`, … 16-dir tokens) grouped per character/state;
    missing direction = FAIL, with the §3 subset exception
@@ -321,7 +320,7 @@ Checks (FAIL blocks handoff, WARN = maker fixes or records waiver):
    batch (independent code QC, §10 SC3). Do not cite the validator
    as DMG-aware until then.
 6. Shard set: `--expect-shards 12` counts shard/crystal files,
-   exactly 12, white-family dominant, no navy.
+   exactly 12, white-family dominant (crystals white, never purple; blue is Elyra's chest core, not shard tint).
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error. JSON mode
 emits per-file metrics for the batch manifest (41/120 §9).
 Validator is code: independent code QC before it gates a batch;

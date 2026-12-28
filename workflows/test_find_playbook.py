@@ -229,17 +229,22 @@ class FenceTests(unittest.TestCase):
         self.assertEqual(kind, "banned")
 
     def test_colour_fences_and_warnings(self):
+        # Blue/navy use is allowed (PB-D4, 2026-12-28): never fenced.
         for query in ("navy UI palette", "blue outfit",
-                      "purple telegraph"):
-            kind, msg = finder._fence(query)
-            self.assertEqual(kind, "violation", query)
+                      "add navy to the palette", "blue chest core"):
+            self.assertIsNone(finder._fence(query), query)
+        # Purple telegraphs stay fenced (PB-D5).
+        kind, msg = finder._fence("purple telegraph")
+        self.assertEqual(kind, "violation")
         self.assertIsNone(finder._fence("remove navy from UI"))
-        self.assertTrue(finder._warnings("remove navy from UI"))
+        self.assertTrue(any("blue/navy is allowed" in w
+                            for w in finder._warnings("remove navy from UI")))
         self.assertTrue(any("3D Elyra" in w
                             for w in finder._warnings("3D Elyra model")))
         code, out = run(["navy", "UI", "palette"])
-        self.assertIn("FENCE", out)
-        self.assertNotIn("READ FIRST", out)
+        self.assertEqual(code, 0)
+        self.assertNotIn("FENCE", out)
+        self.assertIn("READ FIRST", out)
 
     def test_navy_removal_phrasings_route_with_warning(self):
         # Removal/audit intent is fix work: routed, never fenced.
@@ -258,11 +263,10 @@ class FenceTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("READ FIRST", out)
         self.assertIn("WARNING", out)
-        # Asking to use the colour stays fenced.
+        # Asking to use the colour routes too (blue allowed, PB-D4).
         for query in ("navy UI palette", "blue outfit",
                       "add navy to the palette"):
-            kind, _ = finder._fence(query)
-            self.assertEqual(kind, "violation", query)
+            self.assertIsNone(finder._fence(query), query)
 
     def test_snapper_and_wasd_realistic_phrasings_fenced(self):
         for query in ("Pixel Snapper", "pixel-snapper cleanup",

@@ -1,6 +1,6 @@
 # Playbook Boundaries — who owns what (anti-redundancy / anti-conflict)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: coordinator — Locked Decisions (PB-D1–PB-D15) + Tool Status below are the single source (2026-12-28); every other file links here instead of restating them. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: this file.
 
 Created 2026-12-27 audit. **This file is the tie-breaker when two
@@ -19,8 +19,8 @@ PB-D = playbook locks.
 | PB-D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
 | PB-D2 | **12 white crystal shards** on a **separate 2D layer** — LOCKED. |
 | PB-D3 | Elyra wears **black cloth gloves with gold trim** — KEPT (user lock 2026-12-28; supersedes the historical skin-hands lock). Fighting outfit: **light armour, less arm armour**. **Damage-state robotics LOCKED:** gloves tear/crack as HP drops, progressively revealing gold joints/robotic parts; crystals stay white, never purple. |
-| PB-D4 | **NAVY IS A VIOLATION** (user ruling): no navy/blue anywhere. UI dark token = purple-black **#14101C** family. |
-| PB-D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
+| PB-D4 | **BLUE ALLOWED** (user lock change 2026-12-28): blue and navy are allowed colours; Elyra has a **small glowing blue chest core**. This supersedes the earlier navy-violation ruling (superseded, historical only — navy is no longer a violation). UI dark token stays purple-black **#14101C** family (chosen token, not a blue ban); heraldry stays #14101C + red cross (chosen heraldry). |
+| PB-D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; blue = Elyra's glowing chest core (blue/navy allowed elsewhere, PB-D4); clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
 | PB-D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
 | PB-D7 | **Camera:** orthographic, yaw 45°, pitch **−35.264°** (true iso), ~9 m, **128 px/m**. (−30° dimetric and −26.57° screen-slope-as-pitch are superseded.) |
 | PB-D8 | **Streaming cell 64 m. Elyra move speed 4.5 m/s. Input buffer 200 ms.** |
@@ -37,8 +37,8 @@ PB-D = playbook locks.
 Pointer record only — detail lives in `studio/LEDGER.md` (integrator-owned);
 the D<n> below are studio LEDGER entries, not the PB-D locks above.
 **DECIDED / approved by user 2026-12-28, no longer pending-user:**
-D1 flask · D12 S2/S3 · D13 residency · D14 heraldry replacement
-(#14101C + red cross).
+D1 flask · D12 S2/S3 · D13 residency · D14 heraldry
+(#14101C + red cross, chosen heraldry).
 **Explicitly NOT approved:** APK publish, asset deletion, history rewrite
 — each still needs its own explicit user go.
 
@@ -70,7 +70,7 @@ header, not part of it):
 ```md
 # <NN> — <Title>
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: <owner/owns phrase; tool files also carry Status (verified …) here>. Precedence: `<relative>/studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = <owner>; unblock = named evidence in body. (Line 3 only if the file has gates.)
 ```

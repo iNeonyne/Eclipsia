@@ -1,6 +1,6 @@
 # Role 04 — Gameplay / Combat Programming (Eclipsia)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 **Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
@@ -78,7 +78,7 @@ Eclipsia, success is four contracts:
 | Soft auto-aim | Deterministic target selection, steering limits, stickiness, release rules |
 | Enemy AI | State machines (idle/patrol/chase/windup/active/recovery/stagger/dead), perception, navigation use, archetype behaviours |
 | Telegraph system | Marker scenes/shaders, pose/audio cue hooks, exact-shape guarantee, accessibility options |
-| Encounter director | Attack tokens (≤3, L), alive cap (≤6, L), ingress queue, pressure curve execution |
+| Encounter director | Attack tokens (1 Ch1 / 2 standard / 3 late, canon §5.7 via 61/17; ≤3 telegraphs L ceiling), alive cap (≤6, L), ingress queue, pressure curve execution |
 | Boss logic | Phase FSM at 66%/33% (L), weighted attack pools, no-repeat, transition beats, segmented HP data |
 | Hit resolution | Hitbox/hurtbox layers, damage/knockback/stagger, i-frames (dash + mercy), hit-stop, feedback dispatch |
 | Data model | AttackData / EnemyData / FormData / EncounterData / BossData resources, validation |
@@ -218,8 +218,7 @@ Order: movement + dash → one form basic combo → soft auto-aim → form switc
   delay branches in Alabaster Dawn hands-on reports, S). Starting template
   startup 80 ms / active 60 ms / recovery 200 ms (S example, T per form).
 - **Input buffering:** press slightly early is remembered, fires on first legal frame; **200 ms LOCKED** for Eclipsia (all actions; per-action overrides need a canon/topic change, not a local tune). Buffer ages in real time and survives hit-stop/slow-mo/pause, or attacks "randomly" vanish (S).
-- **Hit-stop:** 2–5 frames light, 6–12 kills, hard cap ~20–30; cap cumulative
-  so Dual Blades chains don't feel laggy (S).
+- **Hit-stop:** 25 §5 ms tiers (owner; light 25–40 … ultimate 140–180 rare, cumulative ≤120 ms/500 ms) — sourced frame scale is reference only.
 - **Forgiveness:** hurtbox smaller than visual body (~70–85%, S), generous
   attack hitboxes, mercy i-frames 0.5–1.5 s after a hit, visibly shown (S).
 - **Skills:** each answers a different question (gap-close / AoE clear /
@@ -249,10 +248,10 @@ blindly (T).
 One enemy per archetype before variants; variants change a question, not only
 HP/damage. Stagger/interrupt rules explicit (which wind-ups interruptible,
 poise threshold, what the player sees).
-- **Attack tokens:** max 3 concurrent wind-ups (L); enemies request a token
+- **Attack tokens:** pool 1 in Chapter 1 / 2 standard / 3 late-game (canon §5.7 via 61; ≤3 telegraphs is the separate L ceiling); enemies request a token
   to enter wind-up, never attack autonomously (S pattern). Priority by
   archetype/distance/time-since-last-attack (anti-starvation); tank/boss
-  attacks may cost 2 tokens (S). Token release guaranteed on strike, stagger,
+  attacks may cost 2 tokens only when pool ≥2 (S). Token release guaranteed on strike, stagger,
   death, or leaving range — a leaked token freezes the room (S).
 - **Telegraph stagger:** even within the cap, avoid same-frame double hits;
   sourced example ≥340 ms between token grants (S, T for Eclipsia).

@@ -1,6 +1,6 @@
 # Role 05 — Character Art: 2D Sprite Production (Eclipsia, HD-2D)
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 2D sprite character production (cast, portraits, shard sprites); coverage 61, 63, 67, 70, 73, 86, 110, 120, 121 (accountable for 121 cast contract with role 08) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## 1. Purpose
@@ -144,7 +144,7 @@ trim LOCKED), or a direction count below the
 
 | Gate | Pass condition | Fail example |
 |---|---|---|
-| Identity | Locked traits present in every direction | Hood up, blue outfit creep, uncovered/mechanical-shell hands, missing gold glove trim |
+| Identity | Locked traits present in every direction | Hood up, missing blue chest core, uncovered/mechanical-shell hands, missing gold glove trim |
 | Readability | Role/faction/threat read at gameplay size | Detail mush, value merge with ground |
 | Family | Same proportion/palette system as cast lineup | One-off density/style hero |
 | Canvas/alpha | 256×384, anchor stable, clean alpha | Anchor drift = foot sliding |
@@ -170,7 +170,7 @@ Hood off/down; short white bob; red eyes/gems; thin gold halo; gold
 ear units; tattered black cloak with **purple scarf/lining only**;
 black light-armour fighting outfit (less arm armour); **black cloth
 gloves with gold trim (LOCKED — KEPT)**; boots; white crystals never purple;
-**no blue outfit**. White hair separates from white crystal/pale stone
+**small glowing blue chest core** (blue/navy allowed, PB-D4). White hair separates from white crystal/pale stone
 by shadow ramp toward cool grey/purple, never flat white. Purple is an
 accent (scarf/lining) — a purple-dominant Elyra is an identity FAIL.
 **Damage robotics LOCKED:** staged robotic damage reveal at low
@@ -212,7 +212,7 @@ placeholder shipped as final; blockouts labelled blockouts.
 - Direction sets that are one facing flipped eight ways; identity marks
   mirroring to the wrong side.
 - Uncovered/mechanical-shell hands or missing gold glove trim, hood-up,
-  blue creep, purple takeover (incl. purple crystals), halo-as-crown drift.
+  missing blue chest core, purple takeover (incl. purple crystals), halo-as-crown drift.
 - Solid weapon sprite; shard count that cannot be freeze-frame counted.
 - Palette improvisation per character; white crystal reused on props.
 - Bilinear/JPEG step anywhere; alpha fringe halos against dark ground.

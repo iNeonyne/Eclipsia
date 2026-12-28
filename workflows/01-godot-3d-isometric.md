@@ -1,6 +1,6 @@
 # 01 — 3D Isometric Game in Godot / Blazium
 
-> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, blue allowed, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
 > Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
@@ -170,7 +170,7 @@ cast not locomotion-only); **(C) [superseded]** sprites pre-rendered from
 a 3D rig. The old "reject full sprite cast" workload argument is
 superseded as direction (cost maths below remain planning input):
 Elyra full scope ≈195 frames/dir-set → 975 unique mirrored 8-dir (1,560
-unmirrored), enemies 868–1,736; DQIII cut a battle-animation feature for
+unmirrored), enemies 868–1,736 — historical planning maths for form-baked body sets, superseded as production scope by 121 §3/§8 (293 body frames + 71 DMG overlays; form difference carried by the shard layer, 70, never form-baked bodies — 41 CA5); DQIII cut a battle-animation feature for
 pixel bandwidth, Eiyuden rationed cast animation, Hades II left
 pre-rendered sprites for real-time 3D `[Sourced]`. Perf/memory do **not**
 decide it (sprite Elyra ≈3 draws vs 3D 12 surfaces; lossless atlas, size measured in 41);
@@ -511,7 +511,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 ## Eclipsia-specific notes
 
 - **Briarford (Ch1)** is the proof area for every system here: camera lock, kit grid, occlusion, nav, shard combat readability, phone performance. Do not build later regions' kits until Briarford passes independent QC.
-- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim (damage tears gloves, reveals robotics) + mechanical boots, white crystal shards separate (never purple)) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
+- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, small glowing blue chest core, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim (damage tears gloves, reveals robotics) + mechanical boots, white crystal shards separate (never purple)) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
 - **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards as a separate 2D sprite layer; aim/telegraphs designed in world space, not screen space.
 - **Heraldry/consistency:** banners/flags one consistent design family (#14101C purple-black banner field + small red cross (single heraldry spec, 30 §4.1)); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
 - **Open world later, dense town first:** chunking/streaming decisions (§5) must not paint Chapter 1 into a corner, but streaming is not a reason to delay a playable Briarford.
