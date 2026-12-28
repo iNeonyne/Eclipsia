@@ -1,0 +1,39 @@
+name: Studio workflow validation
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/APPS.md"
+      - "tools/studio/**"
+      - ".github/workflows/studio-workflow-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "AGENTS.md"
+      - "README.md"
+      - "studio/**"
+      - "workflows/**"
+      - "tools/APPS.md"
+      - "tools/studio/**"
+      - ".github/workflows/studio-workflow-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  studio-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tools/studio/tests -v
+      - name: Required files and entry-point links
+        run: python tools/studio/validate_workflow.py --links
