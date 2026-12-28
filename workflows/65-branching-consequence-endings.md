@@ -236,21 +236,21 @@ Three jobs endings do — resolution, reflection, replay — pull in different d
 
 ## 9. Quiet-life epilogue staging
 
-Beat proposal `[Proposal]` inside canon locks; geography slot per §2.1/PB-D1. Staging mechanics are 55's; this is the beat contract.
+Beat proposal `[Proposal]` inside canon locks; geography slot per §2.1/65-Q1. Staging mechanics are 55's; this is the beat contract.
 
 1. **Powerlessness, played.** After absorption and loss, the player tries the crystal verb and nothing happens `[Canon §15.4: she instinctively tries; nothing happens]` — make it input, not cutscene: same button, no shards, a beat of quiet, then ordinary movement. Relief, not grief, is the authored read; do not score it as loss.
 2. **Ordinary work verbs.** Carry, mend, serve, sit, eat — the Ch.11 verb set returned without urgency. The epilogue is playable at walking pace, no combat, no timer, no objective marker more specific than people. Duration proposal: 8–15 minutes playable + credits; long enough to inhabit, short enough that nobody is trapped in it.
 3. **The table.** Shared meal echoing Alba's first meal `[Canon]`. Composition varies (§8.2); the meal does not. Elyra eats, enjoys it, and is *seen* enjoying it — the arc's proof is social, not narrated. Maren present with corrupted hand, learning plant healing in practice (a scene, not a line about a scene). Corvin absent;
 4. **The grave / memorial.** Nia acknowledged in the form the geography ruling selects (Briarford grave visited; memorial garden). No voice, no shape, no message from her. The refusal of mimicry earlier is what makes this silence clean.
 5. **The name, last.** Someone calls her Elyra in an ordinary context — needed for ordinary work — and she answers. Final playable beat or final line; then credits. No post-credits scene `[Canon]`.
-6. **Geography slot (PB-D1).** Travelling reading: final staging is departure on the repaired road, journey beginning. Settled reading: final staging is remaining — garden rows, shared table, work tomorrow. Beat order above is identical; only beat 6's staging and the post-credits save state differ. Do not build both; build the slot, rule, then build one.
+6. **Geography slot (65-Q1).** Travelling reading: final staging is departure on the repaired road, journey beginning. Settled reading: final staging is remaining — garden rows, shared table, work tomorrow. Beat order above is identical; only beat 6's staging and the post-credits save state differ. Do not build both; build the slot, rule, then build one.
 Anti-staging rules: no cast parade (canon already forbids it — regional faces by letter/visit/bark), no exposition about the entity's return as a sequel hook (canon leaves return open as mystery, §15.3 warning; a hook would cheapen the quiet), no power-restoration tease, no "true ending" unlock prompt.
 
 ## 10. New-game+ and replay stance
 
 `[Proposal]` **No NG+ with carried power.** It contradicts the ending's meaning (powers lost, weaponhood ended), canon's no-post-credits finality, and the one-ending reflection design. CrossCode's developers designed for players who play an RPG story once and want the complete game that once `[Sourced]`; Eclipsia adopts that assumption explicitly.
 
-- **Post-ending save state, declared:** either return to the pre-gate autosave (optional content still completable, ending re-earnable) or a peaceful post-epilogue world state with no combat progression. Pick one (open decision PB-D4); the worst option is discovering the behaviour at ship time.
+- **Post-ending save state, declared:** either return to the pre-gate autosave (optional content still completable, ending re-earnable) or a peaceful post-epilogue world state with no combat progression. Pick one (open decision 65-Q4); the worst option is discovering the behaviour at ship time.
 - **Chapter/scene replay for story** (55 owns skip/replay mechanics): re-watching is not re-deciding; replayed scenes do not rewrite flags.
 - **Second-run recognition, minimal:** a fresh save after a completed save may carry a profile-level "finished" mark (20/56 mechanics) read by at most a handful of lines — never by plot. Undertale's save-as-witness is rejected for Eclipsia (§15): Elyra's story does not accuse the player for returning.
 - **Completionist surface is optional content, not endings:** optional bosses, sanctuaries, side quests, bestiary — visible in-world, acknowledged in epilogue composition, never gating the ending's completeness.
@@ -319,7 +319,7 @@ Cut in this order, never by thinning everything: (1) T3 proposals → T2/T1 down
 - **Player-facing claims match structure.** Whatever is said about choice outside the game must describe this system — a fixed story, remembered choices, one ending — not branching storylines canon forbids. (Claim wording itself is out of scope here; accuracy of the underlying claim is not.)
 ### 13.2 The naming choice, as the worked example
 
-Current Ch.1 data: one-option menu, "Accept the name" (§2.2). Canon intent: acceptance is the player verb; Nia explicitly says "Keep it only if you want it" — the scene *promises* a choice the menu then fakes. Two honest fixes `[Proposal]`, pick one (PB-D2):
+Current Ch.1 data: one-option menu, "Accept the name" (§2.2). Canon intent: acceptance is the player verb; Nia explicitly says "Keep it only if you want it" — the scene *promises* a choice the menu then fakes. Two honest fixes `[Proposal]`, pick one (65-Q2):
 
 - **Enacted:** no menu. Prompt is a verb in the world — answer to the name / step forward when called — with a real alternative beat (silence; Nia uses it anyway, gently, and the register entry differs). Spine identical; texture and one T0 flag differ.
 - **Two-beat menu:** "Elyra." / "[Say nothing]" — both noticed, both ledgered T0, payoff at the sanctuary register and Ch.9 name-choosing. Silence here is characterisation, not refusal of canon: she keeps the name either way, and the difference is *how she first holds it*.
@@ -397,7 +397,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 - [ ] Epilogue slot claimed only if arc-level (§5.3)
 ### 18.3 Ending/epilogue build
 
-- [ ] Ending order exactly as canon §15; geography slot ruled (PB-D1)
+- [ ] Ending order exactly as canon §15; geography slot ruled (65-Q1)
 - [ ] Variant slots: one flag each, priority + fallback written
 - [ ] No variant labelled/structured as true/better ending
 - [ ] Skipper path epilogue complete and closed
@@ -444,13 +444,15 @@ All gates **NOT RUN** until the ledger exists and Chapter 1 choice work lands in
 
 ## 21. Open decisions
 
-- **PB-D1 — Epilogue geography** `[Unknown, canon ruling owed]`: §15.5 travelling-beyond-kingdoms vs. bible Garden Rows settled home/shared table (§2.1). Blocks: epilogue staging beat 6, post-ending save state, any asset/line hard-coding either. This Playbook deliberately does not resolve it.
-- **PB-D2 — Naming choice form:** enacted verb vs. two-beat menu (§13.2). Either is honest; pick before Ch.1 dialogue locks.
-- **PB-D3 — Epilogue slot list:** confirm six slots / variant counts (§8.2) or amend with cost units attached.
-- **PB-D4 — Post-ending save behaviour:** pre-gate return (proposal) vs. peaceful post-epilogue world (§10). Must be declared before Ch.11 build; 20 implements.
-- **PB-D5 — Choice budget numbers:** §14 counts and §12 unit costs are starting proposals; confirm after Ch.1 actuals are measured.
-- **PB-D6 — resolved 2026-12-27:** weather renumbered 72 by its batch; 65 kept, BOUNDARIES row + studio sync done.
-- **PB-D7 — Telemetry scope:** whether choice telemetry ships at all, and under what consent/privacy terms (23/38 own; §16 assumes only that *if* collected, it is read honestly).
+> Namespace: local decisions in this file are **65-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
+
+- **65-Q1 — Epilogue geography** `[Unknown, canon ruling owed]`: §15.5 travelling-beyond-kingdoms vs. bible Garden Rows settled home/shared table (§2.1). Blocks: epilogue staging beat 6, post-ending save state, any asset/line hard-coding either. This Playbook deliberately does not resolve it.
+- **65-Q2 — Naming choice form:** enacted verb vs. two-beat menu (§13.2). Either is honest; pick before Ch.1 dialogue locks.
+- **65-Q3 — Epilogue slot list:** confirm six slots / variant counts (§8.2) or amend with cost units attached.
+- **65-Q4 — Post-ending save behaviour:** pre-gate return (proposal) vs. peaceful post-epilogue world (§10). Must be declared before Ch.11 build; 20 implements.
+- **65-Q5 — Choice budget numbers:** §14 counts and §12 unit costs are starting proposals; confirm after Ch.1 actuals are measured.
+- **65-Q6 — resolved 2026-12-27:** weather renumbered 72 by its batch; 65 kept, BOUNDARIES row + studio sync done.
+- **65-Q7 — Telemetry scope:** whether choice telemetry ships at all, and under what consent/privacy terms (23/38 own; §16 assumes only that *if* collected, it is read honestly).
 ---
 
 ## 22. Sources (researched 2026-12-27, own-wording synthesis)

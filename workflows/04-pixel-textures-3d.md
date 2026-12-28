@@ -344,9 +344,11 @@ chase perfect texel alignment per plane.
 ### Per-surface rules
 
 - **Characters:** same 64 px/m [superseded → 128 px/m town]; face/eyes painted for iso read, not portrait
-  detail; Elyra human body + skin hands undamaged, robotic internals revealed
-  damaged — damage read by silhouette/value/emissive cracks, not texture noise.
-  Shards separate layer, white crystal, chunky facets, never solid weapon.
+  detail; Elyra in light-armour fighting outfit (less arm armour) +
+  black cloth gloves with gold trim undamaged, robotic internals revealed
+  through glove tears when damaged — damage read by silhouette/value/emissive
+  cracks, not texture noise. Shards separate layer, white crystal (never
+  purple), chunky facets, never solid weapon.
 - **Buildings/kit:** geometry carries roof/wall planes; texture carries courses/
   planks/shingles at 2–4 texel features; 1-texel edge highlight + shadow line
   fake sub-pixel bevel light. House lesson: tiles/stones as geometry = 63k tris
@@ -904,7 +906,7 @@ Material response table [Proposal starting values, 0–1 mask paint]:
 | Material | Spec R | Emissive G | AO B behaviour | Rim A |
 |---|---:|---:|---|---:|
 | Hair (white bob) | 0.05–0.15 | 0 | Under-mass shadow | 0.6–1.0 edge |
-| Skin / hands | 0.05 | 0 | Chin/neck | 0.2 |
+| Skin (face/neck) / black cloth gloves | 0.05 | 0 | Chin/neck; glove gold trim takes gold row | 0.2 |
 | Cloak (void-black) | 0.0–0.05 | 0 | Fold roots, hem | 0.5–0.8 hem/shoulder |
 | Scarf/lining (purple) | 0.05 | 0 | Wrap shadow | 0.3 |
 | Bone ceramic armour | 0.35–0.55 | 0 | Plate seams | 0.4 |

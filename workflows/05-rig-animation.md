@@ -26,8 +26,9 @@ they differ in detail. This front section is the contract they implement.
   rigged to the body, never merged into body frames, never weighted/baked
   into a solid weapon. This file owns the body gesture + sync marker;
   70 owns shard assembly/choreography; 15 owns trails/glow presentation.
-- **Skin hands; damage reveals robotics, LOCKED.** Hand poses are skin
-  hands; damaged state swaps in the robotics layer (02). No glove shells.
+- **Black cloth gloves with gold trim; damage reveals robotics, LOCKED.**
+  Hand poses are gloved hands; damaged state swaps in torn-glove robotics
+  overlays (02). Light-armour fighting outfit, less arm armour.
 - **Colour law in motion:** white = sanctuary/Elyra, purple = corruption +
   scarf/lining, red = danger/RED telegraphs/eyes/gems. Animation never
   recolours a telegraph purple to match a corrupted enemy.
@@ -201,8 +202,9 @@ cannot separate pixels that overlap in one flat image (arm over chest,
 cloak over leg) without smearing the neighbour `[Sourced S73]`.
 
 Recommended Elyra mode = **hybrid**:
-- **Rigid cutout** for face/head, halo, ear units, pauldrons, arm guards,
-  hands, bone panel, thigh armour, boots — armour bending reads broken.
+- **Rigid cutout** for face/head, halo, ear units, the light armour's
+  reduced arm armour (less arm armour — minimal guards), gloved hands,
+  bone panel, thigh armour, boots — armour bending reads broken.
 - **Mesh-deformed** for cloak panels + lining, scarf wraps/tails, hair
   locks, dress skirt/tassets, detached sleeves — silhouette motion lives
   here, exactly where the 3D candidate read blocky.
@@ -261,9 +263,9 @@ with no shadow floats no matter how good the rig is.
   clip; downscale with nearest/cluster rules (04), never smooth-blur
   pixel clusters.
 - Layers (back→front slots): cloak back panels, lining, scarf tails,
-  back hair, legs/boots, skirt/tassets, torso/armour, bone panel, arms/
-  guards/hands, scarf wraps, head/face, front hair locks, halo, ear
-  units, chest gem. Every cut gets **hidden-cap overlap** painted under
+  back hair, legs/boots, skirt/tassets, torso/light armour, bone panel,
+  arms (less arm armour)/gloved hands, scarf wraps, head/face, front hair
+  locks, halo, ear units, chest gem. Every cut gets **hidden-cap overlap** painted under
   the joint (starting rule 6–10% of limb width at source res) so bends
   never open transparent holes `[Sourced S72][S73]`.
 - Bones 28–38 hero: root/hips/spine/chest/neck/head, shoulder/upper/
@@ -275,7 +277,7 @@ with no shadow floats no matter how good the rig is.
   ≤3 influences/vertex hero, ≤2 NPC, prune near-zero weights — vertex
   transform cost scales with vertices × influences `[Sourced S74]`.
 - Draw order is an animated state, not a fixed tree: arm behind/in-front
-  of cloak, scarf over/under pauldron, leg crossing skirt. Native route
+  of cloak, scarf over/under reduced arm armour, leg crossing skirt. Native route
   = discrete `z_index`/visibility keys at occlusion beats; pop hidden by
   switching during fast motion or behind cloak mass `[Sourced S75]`.
 - IK: `SkeletonModification2DTwoBoneIK` exists for arms/legs but the

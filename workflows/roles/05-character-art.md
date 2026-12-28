@@ -69,7 +69,8 @@ telegraphs).
 | Budgets | Role 12 / topic 41 | Atlas/memory caps, import settings |
 
 Reject inputs that ask for a 3D character, a solid/hilted weapon,
-gloves on Elyra (skin hands LOCKED), or a direction count below the
+uncovered/mechanical-shell hands on Elyra (black cloth gloves with gold
+trim LOCKED), or a direction count below the
 8 guaranteed without a Neonyne decision.
 
 ## 4. Outputs (definition of a delivery)
@@ -95,8 +96,8 @@ gloves on Elyra (skin hands LOCKED), or a direction count below the
    side/diagonals), mirroring decided per element; 16-dir stretch only
    where the ticket funds it, never by silently interpolating.
 3. **Production pass** — clean shapes, palette ramps (hue-shifted,
-   recorded), selout where it separates from town edges, skin hands
-   readable at size (no glove shells), costume construction consistent
+   recorded), selout where it separates from town edges, black cloth
+   gloves with gold trim readable at size, costume construction consistent
    across facings.
 4. **Cleanup/conformance** — Unfaker (Track B) / Pillow / ImageMagick
    for grid, palette, alpha; verify canvas, anchor, alpha fringe,
@@ -117,7 +118,7 @@ gloves on Elyra (skin hands LOCKED), or a direction count below the
 - [ ] Silhouette + faction/threat read at gameplay zoom and 25% shrink
 - [ ] Palette from recorded ramps; white crystal = Elyra/sanctuary only;
       purple = corruption + Elyra scarf/lining only; RED = telegraphs
-- [ ] Skin hands (no gloves); damage robotics stages present if locked
+- [ ] Black cloth gloves with gold trim intact (DMG0); torn-glove damage robotics stages present if locked
 - [ ] Alpha clean (no fringe), no off-palette/JPEG artefacts, nearest
       sampling end to end
 - [ ] Portraits match sprite identity; expressions readable at UI size
@@ -143,7 +144,7 @@ gloves on Elyra (skin hands LOCKED), or a direction count below the
 
 | Gate | Pass condition | Fail example |
 |---|---|---|
-| Identity | Locked traits present in every direction | Hood up, blue outfit creep, gloves |
+| Identity | Locked traits present in every direction | Hood up, blue outfit creep, uncovered/mechanical-shell hands, missing gold glove trim |
 | Readability | Role/faction/threat read at gameplay size | Detail mush, value merge with ground |
 | Family | Same proportion/palette system as cast lineup | One-off density/style hero |
 | Canvas/alpha | 256×384, anchor stable, clean alpha | Anchor drift = foot sliding |
@@ -167,7 +168,8 @@ Never buy detail with a bigger canvas for one character.
 ### Elyra identity lock (do not drift)
 Hood off/down; short white bob; red eyes/gems; thin gold halo; gold
 ear units; tattered black cloak with **purple scarf/lining only**;
-black armour dress; **skin hands (LOCKED — no gloves)**; boots;
+black light-armour fighting outfit (less arm armour); **black cloth
+gloves with gold trim (LOCKED — KEPT)**; boots; white crystals never purple;
 **no blue outfit**. White hair separates from white crystal/pale stone
 by shadow ramp toward cool grey/purple, never flat white. Purple is an
 accent (scarf/lining) — a purple-dominant Elyra is an identity FAIL.
@@ -209,7 +211,8 @@ placeholder shipped as final; blockouts labelled blockouts.
 - Close-up hero, gameplay mush: detail that vanishes at 256×384 in town.
 - Direction sets that are one facing flipped eight ways; identity marks
   mirroring to the wrong side.
-- Gloves, hood-up, blue creep, purple takeover, halo-as-crown drift.
+- Uncovered/mechanical-shell hands or missing gold glove trim, hood-up,
+  blue creep, purple takeover (incl. purple crystals), halo-as-crown drift.
 - Solid weapon sprite; shard count that cannot be freeze-frame counted.
 - Palette improvisation per character; white crystal reused on props.
 - Bilinear/JPEG step anywhere; alpha fringe halos against dark ground.

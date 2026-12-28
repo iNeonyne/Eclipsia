@@ -21,8 +21,10 @@ warmed, or pooled — never discovered by the player.
   **≤80 MiB hard / 64 MiB target** (studio LEDGER evidence
   2026-12-28: frozen-tree worst resident 2,063.85 MiB
   post-import vs 80 hard = FAIL, shipping-set decision LEDGER
-  queue PB-D13 pending — so MS2 is currently FAILing evidence, not
-  a clean NOT RUN, until the shipping set is picked and
+  queue LEDGER D13 residency DECIDED by user 2026-12-28 (BOUNDARIES
+  user-approvals record; D13 is the studio LEDGER namespace, not
+  PB-D13) — so MS2 is currently FAILing evidence, not a clean
+  NOT RUN, until the decided shipping set is applied and
   re-measured). Device proof may tighten, never loosen silently.
 - Allocation/pooling discipline = 118 (pointer only); 113
   measures the hitch it prevents, does not restate pool rules.
@@ -49,7 +51,8 @@ incoming-area shaders/materials, spike log 0 frames >2× median
 (and none >33.4 ms) in drill · MS2 residency ceilings held in
 profiler: streamed texture VRAM ≤350 MB **and** cast residency
 ≤80 MiB hard (64 target), current+neighbour ring only —
-evidence 2026-12-28 is FAIL (2,063.85 MiB, LEDGER D13 pending),
+evidence 2026-12-28 is FAIL (2,063.85 MiB; LEDGER D13 residency
+DECIDED 2026-12-28, re-measure still owed),
 re-measure on frozen tree after shipping-set pick · MS3 low-tier
 shed order sheds backdrop/ambience before telegraph/combat
 (shed list exercised in order, readability capture). Owner:

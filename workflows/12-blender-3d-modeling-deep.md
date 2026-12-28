@@ -279,7 +279,7 @@ and vertices very close to edges. Cleanup rules:
 
 | | Hard surface | Soft/organic surface |
 |---|---|---|
-| Examples | Armour-plate props, gates, lamps, architecture (never skin hands/boots/shards — 2D cast) | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
+| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/shards — 2D cast) | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
 | Forms | Planes, cylinders, crisp intersections, repeated modules | Tapered, asymmetric, flowing masses |
 | Topology | Quads + deliberate tris; n-gons cleaned; loops support edges | Quad flow follows anatomy/form; poles hidden |
 | Edges | Bevelled (1–3 segments) + sharp marking | Smooth; silhouette loops matter more than edge loops |

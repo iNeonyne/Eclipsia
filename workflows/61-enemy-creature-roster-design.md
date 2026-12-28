@@ -4,7 +4,7 @@
 > Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/04 + roles/05; unblock = named evidence in body.
 
-**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; skin hands.
+**61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; black cloth gloves with gold trim (torn by damage).
 
 ## 0. Decision question and core verdict
 
@@ -52,7 +52,7 @@ An enemy type is not done when its sprite set exists. It is done when: silhouett
 
 Summarised once, owned elsewhere; if any line here disagrees with canon or the owner Playbook, canon/owner wins and this file is the defect.
 
-- `[Canon]` Elyra: short white bob, red eyes/gems, thin gold halo and gold ear units, tattered black cloak (hood down), purple scarf and lining only, black armour dress, skin hands, mechanical boots. Her 12 white shards visibly assemble into Dual Blades, Sword, or Scythe — never solid standalone weapons. Each form has 3 skills + 1 ultimate;
+- `[Canon]` Elyra: short white bob, red eyes/gems, thin gold halo and gold ear units, tattered black cloak (hood down), purple scarf and lining only, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim, mechanical boots. Her 12 white shards (never purple) visibly assemble into Dual Blades, Sword, or Scythe — never solid standalone weapons. Each form has 3 skills + 1 ultimate;
 - `[Canon]` Combat caps: ≤6 enemies alive, ≤3 simultaneous major telegraphs, telegraph floor 0.45 s, boss phases at 66% / 33% HP. Attack tokens: 1 in Chapter 1, 2 standard, 3 late-game (canon §5.7; enforcement owned by [17](17-enemy-ai.md)).
 - `[Canon]` Colour law: white crystal = Elyra/sanctuary only; purple = corruption plus Elyra's scarf/lining; red = danger, Elyra's eyes/gems, and the small heraldic cross; white/red-cross = banners, route, church. Corruption is purple, is not an element, and never appears in Briarford plaza.
 - `[Canon]` Corruption: an outside entity that consumes/overwrites the world; full corruption is irreversible and destroys original intelligence; early corruption can be slowed/stabilised, never reversed. Corrupted gods are killed in later chapters. Nia dies at the end of Chapter 3 shielding Elyra from a strong corrupted dragon-like monster;

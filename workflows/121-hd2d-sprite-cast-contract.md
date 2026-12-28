@@ -91,24 +91,66 @@ stays `s/se/sw` even in the 16 stretch); named-NPC work/routine
 the tier set). Enemy/boss death is **not** a subset — full set.
 Conditional states (named hurt/flee if combat-adjacent) are
 declared in the manifest; absence of a declared-absent state is
-not a direction failure. Any other short set = missing content,
-not a fallback to `s` from all angles. Validator grouping
+not a direction failure. Elyra damage stages DMG0–DMG4 are not
+states in this table (§4): DMG0 is this base set, DMG1–DMG3 are
+overlay parts over it, DMG4 is pulse-only. Any other short set
+= missing content, not a fallback to `s` from all angles. Validator grouping
 implements exactly this exception (§9 check 5).
 
 ## 4. Damage-state variants (LOCKED)
-- Full health: human, **skin hands** visible. Damaged: **robotic
-  parts showing** — **DMG1** (scuffed, one robotic hand/forearm,
-  cracked ear unit) and **DMG2** (both arms robotic, chest/leg
-  plating, halo flicker layer separate). Damage stages are
-  `DMG1`/`DMG2`, never `PB-D1`/`PB-D2` (PB-D<n> = BOUNDARIES locks,
-  bare D<n> = studio LEDGER queue; DMG avoids both namespaces).
-  Damage side is logged asymmetry; never mixed by accident,
-  never mirrored away.
-- Elyra damage set = idle/walk/hurt at DMG1 and DMG2 (8-dir); attack
-  states reuse full-health art + D-layer overlays where the
-  silhouette allows, else authored. Shard count stays exactly 12
-  in every damage state (§5).
-- Enemies/bosses: damage variant = cracked/corruption-spread
+Authority split (one model, reconciled 2026-12-28): **31 §6A is
+identity/design authority** for Elyra damage stage definitions,
+names, HP thresholds and read; **121 is production authority** for
+what is drawn and counted. Stage text below summarises 31
+§6A.3–§6A.4 — on any conflict 31 wins on what a stage *is*, 121
+wins on what is *produced*. Namespace: `DMG<n>` = Elyra damage
+stage, never `PB-D<n>` (BOUNDARIES locks) and never bare `D<n>`
+(studio LEDGER queue); DMG avoids both namespaces.
+
+| Stage (31 §6A.3) | Enter | Production form (121) | Drawings |
+|---|---|---|---|
+| DMG0 Intact (gloves intact) | >70% HP | **Drawn base set** — black cloth gloves with gold trim intact, light-armour fighting outfit (less arm armour); the only full body set (§3/§8) | 293 body frames |
+| DMG1 Scuffed | ≤70% | **Overlay parts only** over DMG0 frames: character-left glove tear/crack at knuckles/wrist + one gold finger joint showing through (glove still dominant), torso/armour crack line. Face, neck, legs, halo/ear units unchanged | 10 part drawings |
+| DMG2 Exposed | ≤40% | **Overlay parts only**: left glove/forearm covering tears open (pale steel + gold joints + thin red seam, gold-trim scraps remain), right glove tears as DMG1-left, character-right cheek plate, right neck/shoulder seam, armour panel separated, cloak hem notch. Legs unchanged; halo/ear units unchanged | 28 part drawings |
+| DMG3 Critical | ≤15% | **Overlay parts only**: both gloves/forearm coverings torn away, forearms exposed (left fingers fully jointed, right hand half-exposed with glove remnants), larger cheek plate, both shoulder seams, second armour panel, cloak tear, one shin plate. Halo tilts/drops slightly and character-right ear-unit light dims — rig transform/palette, **no redraw, no cracked ear unit, no halo flicker**; halo never breaks | 33 part drawings |
+| DMG4 Brink | exactly 1 HP | **Pulse-only**: DMG3 overlays + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe. Not a fifth body | **0 drawings** |
+
+- Hysteresis exits, part-by-part progression, identity invariants
+  (white bob, both red eyes, ≥80% face, complete halo, intact
+  purple scarf, 12 white shards — never purple; gloves intact at DMG0,
+  torn progressively DMG1–DMG3, restored whole on heal to DMG0) and
+  heal/ultimate/death behaviour:
+  31 §6A.2–§6A.6. Posture/limp/arm-clutch additives = `05`;
+  shard droop/dim = `70` parameters. None of those are drawings
+  counted here.
+- **No stage redraws a clip.** DMG1–DMG3 are unmirrored overlay
+  part drawings composited over the DMG0 base frames in every
+  state (idle/walk/run/attack/cast/hurt/interact) where the part
+  is visible; there is no idle/walk/hurt set per stage and no
+  baked stage frames (31 §6A.7, anti-pattern §11.17). A pose
+  where an overlay cannot register is a rig/anchor defect to fix
+  (`05`), not a licence for a full stage set. Damage side is
+  logged asymmetry; never mixed by accident, never mirrored away
+  (§2 mirror mechanism composites overlays unmirrored).
+- Overlay arithmetic (31 §6A.7, 5 authored directions S/SE/E/NE/N
+  + mirrors): forearm/hand (left DMG1–DMG3 + right DMG2–DMG3 =
+  5 designs) ×5 = 25; torso/armour DMG1–DMG3 ×5 = 15;
+  neck/shoulder DMG2–DMG3 ×5 = 10; cloak hem DMG2–DMG3 ×5 = 10;
+  face/cheek DMG2–DMG3 ×3 front-ish = 6; shin DMG3 ×5 = 5.
+  Per stage: DMG1 5+5 = **10**, DMG2 10+5+5+5+3 = **28**,
+  DMG3 10+5+5+5+3+5 = **33**; total 10+28+33 = **71 small part
+  drawings** (≤10% of Elyra atlas area, same atlas page as base
+  parts — 31 §6A.7). Portrait damage overlays (4: DMG1–DMG3 +
+  DMG3 hair-muss, over `67` expressions) are counted in 31/67,
+  not in the body-frame total below. Counts are for the 8-dir
+  guaranteed set; the 16-dir stretch recounts authored overlay
+  directions before adoption — do not extrapolate ×2.
+- Elyra total (§8): base (4+6+6+5+6+6+2)×8 + death 4 +
+  interact 3×3 = **293 body frames**, + 71 overlay part drawings
+  = **364 production drawings**, of which only 293 are 256×384
+  frames. Shard count stays exactly 12 in every stage (§5).
+- Enemies/bosses are **not** on Elyra's DMG0–DMG4 stages: damage
+  variant = cracked/corruption-spread
   overlay set at ≤50% and ≤25% HP (boss phases 66/33, 18), same
   cell/pivot/directions as base; purple corruption only where
   authored (73), never navy/blue. Boss overlay states =
@@ -122,7 +164,8 @@ implements exactly this exception (§9 check 5).
 ## 5. Shard layering & anchors (LOCKED: 12, separate layer)
 - **12 white crystal shards, separate 2D sprites, never baked**
   into body/cloak/weapon. Each shard: own pivot at shard centre,
-  white family only (no purple/blue tint drift), clean points.
+  white family only — white crystals, never purple (no purple/blue tint
+  drift), clean points.
 - Anchor table per direction: 12 anchor offsets (x,y in cell px,
   relative to feet origin) + depth class (behind body / beside /
   front) + scale per shard, authored for `s`/`se`/`e`/`ne`,
@@ -175,7 +218,7 @@ implements exactly this exception (§9 check 5).
 
   | Cell | Pitch | Frames/atlas | Example set → atlases |
   |---|---|---|---|
-  | 256×384 (Elyra/NPC/enemy/elite) | 264×392 | 7×5 = **35** | Elyra idle+walk 80 → **3**; Elyra full 485 → **14** |
+  | 256×384 (Elyra/NPC/enemy/elite) | 264×392 | 7×5 = **35** | Elyra idle+walk 80 → **3**; Elyra body frames 293 → **9** (293÷35 = 8.4); DMG1–DMG3 overlay parts (71 small drawings, §4) pack with base parts, not as 71 full cells |
   | 192×288 (small enemy) | 200×296 | 10×6 = **60** | 112 → **2** |
   | 384×512 (boss) | 392×520 | 5×3 = **15** | boss base 368 → **25** |
   | 512×640 (huge boss, exception) | 520×648 | 3×3 = **9** | per authored count |
@@ -203,13 +246,13 @@ Cleanup route/cost = 120 tracks; cost tier = frames × directions
 
 | Tier | Cell | Dirs | Frames total (base set) | Cleanup track / cost |
 |---|---|---|---|---|
-| Elyra | 256×384 | 8 (16 stretch) | **485** body frames: base (4+6+6+5+6+6+2)×8 + death 4 + interact 3×3 = 293, + DMG1/DMG2 (4+6+2)×8×2 = 192; attack overlays counted separately | Track A, XL — identity-critical, validator + Neonyne verdict |
+| Elyra | 256×384 | 8 (16 stretch) | **293** body frames (DMG0 base, reused at every stage): (4+6+6+5+6+6+2)×8 = 280 + death 4 + interact 3×3 = 9 → 293; **+ 71 DMG1–DMG3 overlay part drawings** (10+28+33, §4; small parts, not frames) = **364 production drawings**; DMG4 pulse-only +0; portrait overlays +4 counted in 31/67 | Track A, XL — identity-critical, validator + Neonyne verdict |
 | Named NPC | 256×384 | 8 | **93–137**: (4+6)×8 + talk 3×3 = 89, + work 4×authored dirs (4–32), + hurt/flee 16 if combat-adjacent | Track A, L |
 | Background NPC | 256×384 (body may be shorter in cell) | 8 | **48** = (2+4)×8 | Track A, M; mirror pairs halve authored cost |
 | Standard enemy | 256×384 | 8 | **168** = (4+6+5+2+4)×8 | Track A, L; Track B only if medium chosen pixel (04/30) |
 | Small enemy | 192×288 | 8 | **112** = (2+4+4+1+3)×8 | Track A/B by medium, M |
 | Elite | 256×384 | 8 | **192** = standard 168 + tell 3×8 | M incremental over base enemy |
-| Boss | 384×512 (large) / 512×640 (huge, authored exception) | 8 | **368** base = (6+6+18+6+2+8)×8, + **224** DMG overlay frames (§4) | Track A, XL |
+| Boss | 384×512 (large) / 512×640 (huge, authored exception) | 8 | **368** base = (6+6+18+6+2+8)×8, + **224** damage-overlay frames (§4; boss phases, not Elyra DMG stages) | Track A, XL |
 | Shard set | 64×96 per shard | n/a (anchors §5) | 12 + form poses (70) | Track A, S |
 
 Same scale family: NPC/enemy bodies register to Elyra's landmark
@@ -260,7 +303,16 @@ Checks (FAIL blocks handoff, WARN = maker fixes or records waiver):
    WARN (held pose, record in manifest; 120 M18). Single-file /
    partial-set checks use `--no-directions`, which skips
    direction completeness only (all per-file checks still run);
-   a batch handoff must run without it.
+   a batch handoff must run without it. Elyra DMG stages are not
+   states for this check (§4): DMG0 = the base state sets above;
+   DMG1/DMG2/DMG3 overlay part files group by stage/part in the
+   manifest with expected counts 10/28/33 (total 71) and are
+   exempt from the 256×384 cell check (small parts; manifest
+   records part bounds/anchor) but not from alpha/colour-law checks;
+   no idle/walk/hurt × stage completeness is demanded, and any
+   DMG4 sprite file is a FAIL (DMG4 is pulse-only, zero
+   drawings). Validator implementation must match this before it
+   gates an overlay batch (independent code QC, §10 SC3).
 6. Shard set: `--expect-shards 12` counts shard/crystal files,
    exactly 12, white-family dominant, no navy.
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error. JSON mode
@@ -274,7 +326,9 @@ NOT RUN as of 2026-12-28; unblock = evidence named below.
   sorting capture in Briarford, 12 shards countable) + Neonyne
   look verdict. Owner: 121 maker. NOT RUN.
 - SC2 NPC/enemy line-up at true scale vs Elyra/door/well, anti-clone
-  ≥3 differences, damage variants DMG1/DMG2 + boss phase set present.
+  ≥3 differences, Elyra DMG0 base + DMG1/DMG2/DMG3 overlay sets
+  (10/28/33 parts, §4) + DMG4 pulse-only (zero DMG4 files) +
+  boss phase set present.
   Owner: 121 maker + 31 checker. NOT RUN.
 - SC3 Atlas/overdraw budgets (§7) measured in profiler worst view;
   validator itself independently code-QC'd. Owner: 121 maker,

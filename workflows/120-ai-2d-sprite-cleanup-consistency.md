@@ -48,10 +48,11 @@ route and conformance metrics below.
   §7.12). NPC/enemy cell tiers + state sets = 121 §3/§8 (contract).
 - **Elyra identity (locked base, Neonyne verdict can still reject):**
   short **white bob**, **red eyes/gems**, thin **gold halo + gold ear
-  units**, **black cloak/armour dress**, **purple scarf/lining only**
-  (no blue outfit, no saturated purple elsewhere), white crystals,
-  hood off/down. More human with skin hands at full health; more
-  robotic parts showing when damaged — full-health version first.
+  units**, **black cloak + light-armour fighting outfit (less arm
+  armour)**, **purple scarf/lining only** (no blue outfit, no saturated
+  purple elsewhere), white crystals (never purple), hood off/down,
+  **black cloth gloves with gold trim** intact at full health; glove
+  tears reveal more robotic parts when damaged — full-health version first.
 - **Reserved colours (30 §4):** white = crystal/sanctuary/Elyra hair;
   saturated purple = corruption + Elyra scarf/lining only; red =
   danger/eyes/gems. **NO navy/blue anywhere** (PB-D4) — largest
@@ -269,9 +270,10 @@ FAIL if any item is wrong and not hand-fixable within §5 step 7
 budget: white bob shape/length (not blonde/grey/blue-tinted, not
 long hair); red eyes (both, correct spacing/height — Track A detail
 must survive at phone size, not just zoomed); gold halo present,
-thin, correct position; gold ear units; black cloak + black armour
-dress masses; purple **only** scarf/lining; no blue outfit elements;
-skin hands at full health (robotic showing = damaged state only,
+thin, correct position; gold ear units; black cloak + black light-armour
+fighting outfit masses (less arm armour); purple **only** scarf/lining; no blue outfit elements;
+black cloth gloves with gold trim intact at full health (robotic showing
+through glove tears = damaged state only,
 separate variant, never mixed by accident); crystal count handled
 by separate sprites (12, white — 70), none baked into body/cloak;
 hood off/down; proportions inside 31 head-count band for the tier;

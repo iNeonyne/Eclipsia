@@ -28,7 +28,9 @@
 
 Counts (2026-12-28, reconciled): **119 topics** (01–121 excl. cut
 11/36; 121 added), **16 roles** (07→06, 15→14 merged, stubs deleted),
-**27 tool files** (+ tools/README; 10 deleted, 5 added). Audit record:
+**27 tool files** (+ tools/README; 10 deleted, 5 added),
+**132 finder routes** (find_playbook.py ROUTES = ROUTER.md rows).
+Audit record:
 [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 
 | # | Topic Playbook |

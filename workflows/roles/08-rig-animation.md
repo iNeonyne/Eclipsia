@@ -104,8 +104,8 @@ role-12 ticket. Blender: town only, via role 06.
 - [ ] Startup/active/recovery + cancels honour frame data, buffer 200 ms
 - [ ] Telegraph windup ≥0.45 s readable; RED marker never occluded
 - [ ] Shards 12, separate, countable freeze-frame in every form/beat
-- [ ] Skin hands visible in hand poses (no glove shells); damage
-      robotics stage clips present where locked
+- [ ] Black cloth gloves with gold trim visible in hand poses; torn-glove
+      damage robotics stage clips present where locked
 - [ ] Loops seamless; one-shots return to a defined state
 - [ ] Event markers (hit/footstep/cue) match audio/combat expectations
 - [ ] Atlas packed, manifest/timing sheet updated, captures inspected
@@ -148,7 +148,8 @@ not asserted.
 
 - **Elyra:** tattered black cloak + purple scarf = secondary-motion
   signature; white bob follow-through without scarf covering hands/
-  telegraphs; gold halo/ear units rigid; **skin hands**; boots.
+  telegraphs; gold halo/ear units rigid; **black cloth gloves with gold
+  trim**; light armour, less arm armour; boots.
   **Damage robotics LOCKED** — damaged-stage clips are production
   scope, not a variant to rig later.
 - **Shards:** Dual Blades/Sword/Scythe from 12 flying white shard

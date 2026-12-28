@@ -227,7 +227,12 @@ hard blocker beats a high score.
 - **BLOCKED:** needs a Neonyne gate (spend/signup/identity) or a direction
   decision first — parked with options written up; other gaps proceed.
 
-## 8. Founding gap audit (2026-12-27)
+## 8. Founding gap audit — HISTORICAL snapshot (2026-12-27)
+
+> HISTORICAL: library size, "coverage today" and gap states below are
+> as of 2026-12-27 (39 topics); most gaps have since landed as topics
+> up to 121. Current counts: README.md. Re-audit before acting on
+> any row.
 
 Library at audit: topic playbooks 01–39 + roadmap draft; roles 01–16
 (this role makes 17). Coding/GDScript architecture + code optimization

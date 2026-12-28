@@ -48,24 +48,21 @@ batch. Never save preferences from an agent script
 (`bpy.ops.wm.save_userpref()`) unless the ticket is about prefs:
 it mutates shared config for every parallel agent.
 
-## 3. Rigify (bundled)
+## 3. Rigify (bundled) — HISTORICAL for cast (2026-12-28 HD-2D lock)
 
-**For in Eclipsia:** generating Elyra/cast/enemy control rigs from a
-meta-rig (IK/FK limbs, spine, fingers, face basics) instead of
-hand-building constraint stacks; the generated rig is then animated
-per playbook 05 and exported as skinned GLB. Only deform bones +
-actions need to survive export; control rig complexity stays in
-Blender.
+**Not for the cast:** Elyra/NPCs/enemies are detailed 2D sprites
+(121 contract, 05 2D rig) — there is no 3D Elyra/cast/enemy mesh,
+control rig, skinning, or skinned-GLB export in Eclipsia. Rigify's
+only possible Eclipsia use is an animated town prop whose anatomy
+genuinely needs a generated rig (banner/gate class, 12); default
+for props/kit is no rig or a simple hand-built bone chain, and
+shard forms are separate 2D sprites (70), never bone chains.
 
-**When NOT:** props/kit (no rig), shard forms (simple bone chains /
-in-engine transforms), creatures whose anatomy fights the humanoid
-meta-rig (hand rig may be cleaner — playbook 05 decides), and never
-as a substitute for weight-painting judgement.
-
-**Workflow:** place meta-rig → fit bones to mesh (GUI judgement,
-Xvfb) → generate rig → parent mesh with automatic weights as a
-*starting point* → fix weights (shoulders/hips/cloak) → pose-test
-extremes → animate → export GLB with skins+actions (blender.md §6.3).
+**Workflow (HISTORICAL cast route, retained as reference only —
+do not execute for Elyra/cast/enemies):** place meta-rig → fit
+bones to mesh → generate rig → parent mesh with automatic weights
+→ fix weights → pose-test extremes → animate → export GLB with
+skins+actions (blender.md §6.3).
 
 **Headless route:** generation is scriptable once the meta-rig exists
 in the .blend:
@@ -193,8 +190,8 @@ no flipped/overlapping islands where tiling matters. PASS/FAIL.
 ## 7. PolyQuilt Fork 1.46.8
 
 **For in Eclipsia:** manual retopology drawing (quad strips over a
-sculpt/blockout) — the Elyra/organic route in playbook 02 where
-direct modelling fights the form. It is a **viewport tool**: drawing
+sculpt/blockout) — town/organic-prop retopo where direct
+modelling fights the form. Elyra/cast are 2D sprites (121/02); no cast mesh to retopologise. It is a **viewport tool**: drawing
 quads needs a GUI session (Xvfb) and judgement.
 
 **When NOT:** headless/batch retopo (it cannot), auto-retopo
@@ -232,7 +229,7 @@ yet run = NOT RUN, never implied PASS).
 
 ## 8. Mio3 UV 2.2.0
 
-**For in Eclipsia:** UV editing assists, especially character UVs:
+**For in Eclipsia:** UV editing assists, especially town/prop UVs:
 unwrap preserving position/size/angle where possible, island
 align/straighten, seam marking helpers, checker map. Lives in UV
 Image Editor sidebar (GUI), with some operators callable headless —
@@ -246,13 +243,14 @@ discipline (that's TexTools + report); Blender <5.0 (2.x needs 5.0+;
 **Headless route:** enable + call proven operators with explicit
 selection/context; smoke-test each operator on a copy before batch
 use, same rule as TexTools (§6). GUI use under Xvfb for seam/align
-judgement on Elyra-class meshes.
+judgement on town/prop meshes (cast is 2D sprites, 121 — no
+Elyra mesh exists).
 
 **Gotchas:** align/straighten can shear pixel-texture UVs if islands
 were intentionally rotated for grain direction (wood planks);
 checker map scale must match final texture size or density judgement
 is fiction; symmetry UV mirroring halves texture cost but mirrors
-asymmetric detail (Elyra scar/cloak) — decide per mesh, record it.
+asymmetric detail (heraldry/signage) — decide per mesh, record it.
 
 **QC:** islands aligned/padded, density even, checker capture at
 final texture size, seams hidden from iso camera. PASS/FAIL.
@@ -326,7 +324,7 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
       PASS/FAIL/NOT RUN
 - [ ] Operators smoke-tested before batch; batch report printed.
       PASS/FAIL
-- [ ] Rigify: deform-bone-only export verified in GLB round-trip.
+- [ ] Rigify (only if an animated town-prop rig exists; cast never): deform-bone-only export verified in GLB round-trip.
       PASS/FAIL/NOT RUN
 - [ ] UV addons: density/checker evidence at final texture size.
       PASS/FAIL/NOT RUN
@@ -337,8 +335,8 @@ exceptions listed; no silent auto-clean of source meshes. PASS/FAIL.
 
 ## 12. Verdict
 
-**KEEP all seven, with roles fenced.** Rigify + glTF exporter are
-production-critical; Mio3 + TexTools earn their place on UV/density;
+**KEEP all seven, with roles fenced.** glTF exporter is
+production-critical; Rigify is historical/animated-prop-only (cast is 2D sprites, default no rig); Mio3 + TexTools earn their place on UV/density;
 3D Print Toolbox as validator-only; PolyQuilt GUI-only with its
 recorded headless patch; Node Wrangler GUI convenience, never a
 pipeline dependency. Demote trigger per addon: breakage on the

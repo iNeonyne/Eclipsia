@@ -4,7 +4,7 @@
 > Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
-**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: skin hands, damage robotics LOCKED, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
+**67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: black cloth gloves with gold trim, damage robotics LOCKED, white crystals never purple, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
 
 ## 0. Decision — RESOLVED: 2D portraits LOCKED
 
@@ -14,7 +14,7 @@ Detailed **2D dialogue portraits** matching the 2D cast (256×384 sprite family)
 
 - **Portrait overlay UI code exists and was kept** through the 2D deletion reuse [Canon per brief]: `scripts/ui/ portrait_dialogue_overlay.gd` and a portrait slot in `scripts/dialogue.gd`, shown only if a portrait resolves — no placeholder box; staging/dialogue must work portrait-less, and currently does (`55` §1, §11).
 - **Dialogue layout already reserves the question** [Sourced from `16` §6]: bottom dark panel, max ~28% screen height, gold name plate, "portrait frame left (portrait art optional per scene; layout must work with no portrait)", 45–70 chars/line, max 3 lines, typewriter with tap-to-complete.
-- **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, skin hands/mechanical boots.
+- **Face detail budget is currently near zero by design** (`31` §4.2): at iso gameplay zoom faces are Read 3 only; eyes are colour/value accents; budget goes to hair, shoulders, cloak, gloved hands (black cloth, gold trim)/mechanical boots.
 - **Chapter 1 speakers must be counted from data, not assumed** `[Verify]`: read `data/dialogue_ch1_main.json` (15 sequences, `55` §1) + Second Bowl JSON, list distinct speakers and lines per speaker. §10's worked example uses 7 speaking named characters as an *illustration*; replace it with the counted number before any production ticket.
 - **No portrait art is final.** Strictly-final art status, Elyra readiness, and cast sheets are governed by `31`/`30` and Neonyne look verdict; nothing in this file promotes any existing file.
 
@@ -95,7 +95,7 @@ Installed: Python+Pillow, ImageMagick, Unfaker (allowed), Blazium import, ripgre
 
 ### 7.1 Template + base
 1. One template: canvas 128×128 source (display ~192-240 px, integer nearest-neighbour scale [Verify] on device), eye line/head band/shoulder/safe-crop guides.
-2. Silhouette, colour block, face (`31` order), judged at display size; limited ramp (section 6.1), binary alpha edge, skin hands where hands enter crop, damage robotics LOCKED for Elyra damage states.
+2. Silhouette, colour block, face (`31` order), judged at display size; limited ramp (section 6.1), binary alpha edge, black cloth gloves with gold trim where hands enter crop (torn-glove damage overlays at low HP), damage robotics LOCKED for Elyra damage states.
 3. Base lock, then expression layers (section 6.3); export flattened PNG per frame from layered source (Pillow/ImageMagick scripted export); PNGs generated, never hand-edited after export.
 
 ### 7.2 Parade + gate

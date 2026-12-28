@@ -576,7 +576,7 @@ icon count.
 ## 9. Sanctuary spacing, shrines, death runs
 
 Canon: death returns to last sanctuary; fast travel sanctuary-to-sanctuary, free, discovered
-only; strict sanctuary-to-sanctuary wording stands **until Neonyne changes it** — 46 §14-PB-D1
+only; strict sanctuary-to-sanctuary wording stands **until Neonyne changes it** — 46 §14 (46-Q1)
 flags anywhere-safe→sanctuary as an open Neonyne decision, and this file does not pre-decide
 it. 46 owns fast-travel UX; this file owns where sanctuaries sit in the graph.
 
@@ -837,7 +837,7 @@ Reject in review; each ban names its failure case (§4.3):
 |---|---|---|---|
 | D-W1 | Elyra travel speed | **LOCKED 4.5 m/s**; greybox timing evidence NOT RUN, owner 21 | Closed (lock); evidence owed |
 | D-W2 | Continent size lock | 1.8×1.8 km bounding, 1.2–1.5 km² traversable (§2.2) | Coordinator; Neonyne informed (scope) |
-| D-W3 | Fast-travel origin: strict sanctuary→sanctuary vs anywhere-safe | Strict stands `[Canon]`; 46 PB-D1 already flags it | **Neonyne** (canon wording) |
+| D-W3 | Fast-travel origin: strict sanctuary→sanctuary vs anywhere-safe | Strict stands `[Canon]`; 46-Q1 already flags it | **Neonyne** (canon wording) |
 | D-W4 | North first-entry geography (high pass closed `[Canon]`) | Church-lands/shore road (§5.4) | Writers + coordinator |
 | D-W5 | Sanctuary spacing reconciliation with 46 §8.4 | Pure 89–144 s / experienced 3–5 min (§9.1) | 21 owns spacing metres/minutes; 46 owns fast-travel UX |
 | D-W6 | Global landmark final list/heights | §3 candidates | Art lead (30) + writers (59); identity-level sample to Neonyne if look changes |

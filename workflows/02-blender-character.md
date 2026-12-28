@@ -28,8 +28,8 @@ executes them repeatably.
   shard, own origin at crystal centre, never merged into the body sheet,
   never painted into a solid weapon. Forms (Dual Blades/Sword/Scythe) are
   shard arrangements (70 owns choreography; 05 owns body gesture + sync).
-- **Skin hands, NOT glove shells.** Hands are skin at full health;
-  **damage reveals robotics, LOCKED** — the damaged state is a separate
+- **Black cloth gloves with gold trim, KEPT.** Gloves intact at full health;
+  **damage tears/cracks gloves, revealing robotics, LOCKED** — the damaged state is a separate
   layer/variant showing robotic internals, swapped by damage state, not a
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
@@ -92,13 +92,13 @@ Do not start 16 until the 8-dir set is in-engine and user-approved.
 Author and keep these layers separate in source; flatten only at export,
 and never flatten shards or damage state into the body:
 
-1. **Body/outfit** — armour dress, boots (mechanical boots are fine; hands
-   are skin), cloak base.
+1. **Body/outfit** — light-armour fighting outfit (less arm armour), boots
+   (mechanical boots are fine), cloak base.
 2. **Cloak/scarf** — tattered black cloak, purple lining/scarf (purple's
    only friendly use). Separate layer so 05 can lag/swap it per direction.
 3. **Head/hair** — short white bob, red eyes/gems, gold ear units.
 4. **Halo** — thin gold halo, own layer/sprite, follows head anchor (01).
-5. **Skin hands** — skin, readable fingers at 256×384; no glove shells.
+5. **Black cloth gloves with gold trim** — readable gloved fingers at 256×384.
 6. **Damage robotics** — robotic internals revealed when damaged (LOCKED),
    swapped in by damage state; authored per direction, not a tint.
 7. **Shards** — 12 white crystals, separate layer/sheet, own origins.
@@ -166,7 +166,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 ## Damage and state variants
 
 - Damage robotics layer per direction, revealed by damage state (LOCKED);
-  the transition must read at gameplay zoom (skin → exposed internals),
+  the transition must read at gameplay zoom (intact gloves → torn gloves → exposed internals),
   not as a recolour.
 - Hurt/death/respawn states are 05 animation states using these layers;
   death/respawn colour language stays white/sanctuary (15).
@@ -179,7 +179,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 - [ ] Canvas 256×384, feet origin identical, 8 directions present
       (16 only if stretch approved), naming per contract.
 - [ ] 12 shards separate layer/sheet, countable in capture, own origins.
-- [ ] Skin hands visible; damage robotics layer present and swappable.
+- [ ] Black cloth gloves with gold trim visible; damage robotics layer present and swappable.
 - [ ] Reserved-colour audit clean (script counts attached).
 - [ ] Palette JSON + swatch committed with source layers; atlas padding
       and dilation checked; lossless export.
@@ -197,7 +197,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
 |---|---|---|---|
 | G02-1 Canvas/directions | 256×384, 8 dirs, origin row constant (script) | Manifest + audit output | NOT RUN |
 | G02-2 Shard layer | 12 separate shard sprites, countable, own origins | Atlas + town capture | NOT RUN |
-| G02-3 Hands/damage | Skin hands; robotics layer swaps by damage state | Layer sheet + capture | NOT RUN |
+| G02-3 Hands/damage | Black cloth gloves with gold trim; torn-glove robotics layer swaps by damage state | Layer sheet + capture | NOT RUN |
 | G02-4 Colour law | Reserved-colour audit zero violations | Script report | NOT RUN |
 | G02-5 Town read | Silhouette/value read at ortho ~9 m, day+night, phone width | Real-renderer captures | NOT RUN |
 | G02-6 Look verdict | User approves look | User verdict recorded | NOT RUN |
@@ -209,8 +209,8 @@ topology/weight gates for Elyra) are removed, not carried as NOT RUN noise.
 
 - **Painting shards into the body sheet** — breaks counting, sorting and
   form assembly. Separate layer, always.
-- **Glove-shell hands** — superseded identity. Skin hands; robotics only
-  as damage reveal.
+- **Mechanical hand shells / uncovered hands** — superseded identity. Black
+  cloth gloves with gold trim; robotics only as damage reveal through glove tears.
 - **Mirroring asymmetric Elyra without checking** — scarf/cloak/ear-unit
   asymmetry flips and identity breaks.
 - **Detail at canvas zoom that dies at town zoom** — judge at ortho ~9 m

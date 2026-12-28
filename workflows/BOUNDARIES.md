@@ -18,7 +18,7 @@ PB-D = playbook locks.
 |---|---|
 | PB-D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
 | PB-D2 | **12 white crystal shards** on a **separate 2D layer** — LOCKED. |
-| PB-D3 | Elyra has **skin hands** (NOT mechanical gloves). **Damage-state robotics LOCKED:** more robotic as HP drops; crystals stay white. |
+| PB-D3 | Elyra wears **black cloth gloves with gold trim** — KEPT (user lock 2026-12-28; supersedes the historical skin-hands lock). Fighting outfit: **light armour, less arm armour**. **Damage-state robotics LOCKED:** gloves tear/crack as HP drops, progressively revealing gold joints/robotic parts; crystals stay white, never purple. |
 | PB-D4 | **NAVY IS A VIOLATION** (user ruling): no navy/blue anywhere. UI dark token = purple-black **#14101C** family. |
 | PB-D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
 | PB-D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
@@ -31,6 +31,16 @@ PB-D = playbook locks.
 | PB-D13 | **Pixel Snapper BANNED** — mention only as banned; delete/never surface its command blocks. **Unfaker allowed** (Track B fake-pixel cleanup). |
 | PB-D14 | **QC:** independent code QC (makers never self-QC code); **NO independent art-QC gate** — user's look verdict decides art. |
 | PB-D15 | **Draw calls (single source, this file): design ≤120 / target ≤150 / ship-block >300.** |
+
+## User approvals 2026-12-28 (studio LEDGER namespace D, NOT PB-D)
+
+Pointer record only — detail lives in `studio/LEDGER.md` (integrator-owned);
+the D<n> below are studio LEDGER entries, not the PB-D locks above.
+**DECIDED / approved by user 2026-12-28, no longer pending-user:**
+D1 flask · D12 S2/S3 · D13 residency · D14 heraldry replacement
+(#14101C + red cross).
+**Explicitly NOT approved:** APK publish, asset deletion, history rewrite
+— each still needs its own explicit user go.
 
 ## Tool Status (2026-12-28, verified on disk) — single source
 
@@ -269,8 +279,8 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
 | HD-2D depth/sorting/occlusion engine contract (§12) | **01** | 43, 50, 55, 52 |
 | 2D sprite lighting maps, clamped anti-flat response | **04** | 24, 15, 52, 01 |
 | 256×384 character atlas/memory/streaming packs (§17) | **41** | 52, 113, 20, 04 |
-| Elyra damage-state stages/read (§6A; robotics lock PB-D3) | **121** (spec) + **31** (look) | 67, 05, 30, 70, 96 |
-| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, skin hands, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
+| Elyra damage stages DMG0–DMG4 (robotics lock PB-D3): **31** §6A = stage definitions/thresholds/read (identity/design authority); **121** §4/§8 = production drawn/overlay/pulse counts (DMG0 base set, DMG1–DMG3 overlays, DMG4 pulse-only) | **31** (design) + **121** (production) | 67, 05, 30, 70, 96 |
+| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, black cloth gloves with gold trim, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
 | Accessibility baseline (PB-D11): text scale, telegraph shape+colour, reduce flash/shake, touch-zone size | **roles/09** (owner) + **16** (implementation) | 29 (touch layout), 07 (telegraph rules), 83 (settings) |
 | Texture/material role duties (role 07 merged 2026-12-28) | **roles/06** | 04/54 (topic rules) |
 | Team-leading role duties (role 15 merged 2026-12-28) | **roles/14** | 39 (method), roles/16 |

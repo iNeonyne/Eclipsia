@@ -281,7 +281,7 @@ For each fight pocket (detail in `07-combat-design.md`):
 - Fix the blockout, not the player. Log decisions ("moved second encounter
   because sightline from terrace spoiled it") attached to the level doc (S).
 
-### Step 8 — Art gate, then dress
+### Step 8 — Greybox-exit check, then dress (not an art-QC gate; PB-D14)
 
 Nothing gets textured/lit/dressed until (S):
 
@@ -355,7 +355,7 @@ the greybox's readability.
 | Show-before-ask lead time | 3–8 s before acting | S |
 | Beat sheet length | 8–15 beats | S |
 | Greybox playtesters before art | 3 external (+ self runs) | S |
-| Time-to-complete tolerance at art gate | ±30% of target | S |
+| Time-to-complete tolerance at greybox-exit check | ±30% of target | S |
 | Comfortable vs. stretch vs. impossible gap (jump games) | 75% / 90% / 115%+ of max | S — adapt to dash gaps (T) |
 | Iso camera LOCKED | pitch −35.264°, yaw 45°, ortho ~9 m, 128 px/m |
 | Max enemies alive / simultaneous telegraphs | 6 / 3 | **L** |

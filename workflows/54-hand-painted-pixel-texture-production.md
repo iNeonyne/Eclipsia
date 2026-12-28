@@ -689,7 +689,8 @@ presented as progress is banned `[Canon]`.
 - Cast sprites are unique detailed 2D (256×384 cell, 121; no trim sharing for body/face, no GLB texture); town density tier is 04/30/41's decision — do not mass-produce town textures before the Elyra line-up capture decides cohesion `[Verify via 41]`.
 - Face/hands may carry documented density exceptions; seams hide at hairline, jaw underside, garment joins; mirrored
   face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo/ear units, purple scarf/lining,
-  black armour dress/cloak, white bob/shards `[Canon identity]` — shards are separate geometry/material, never painted
+  black light-armour fighting outfit (less arm armour)/cloak, black cloth
+  gloves with gold trim, white bob/white shards (never purple) `[Canon identity]` — shards are separate geometry/material, never painted
   onto the body texture).
 - Wear on characters is story (damage, corruption creep) with canon colour law at maximum strictness; NPCs never
   borrow Elyra's white+purple+red+black/gold combination (30 §4.1).

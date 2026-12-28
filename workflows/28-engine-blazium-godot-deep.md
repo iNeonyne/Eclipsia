@@ -394,8 +394,9 @@ motion — do not write tickets for them. Blender animation serves
   hidden logic layer. Locomotion is code velocity (locked
   4.5 m/s); dash/lunge displacement is code, collision always applies.
 - 12 shards are separate sprites driven by code/shader, never bones
-  and never merged into the body sprite. Skin hands at full health;
-  damage reveals robotics via overlay/part-swap sprites (31 §6A).
+  and never merged into the body sprite. Black cloth gloves with gold trim
+  intact at full health; damage tears gloves, revealing robotics via
+  overlay/part-swap sprites (31 §6A).
 - 2D portraits are separate assets (67 interface via 31 §6A.5).
 - Distant actors: lower frame-update rate, cull with streaming;
   measure sprite/atlas cost on device `[Verify]`. Owner: 28;
@@ -528,10 +529,12 @@ shadow/light counts.
   cmdline-tools/latest, NDK 29, cmake 3.22.1; Linux: no distro-packaged
   SDK. Editor Settings (per-user) needs Java + Android SDK paths. Godot
   4.8 adds in-editor Android SDK Manager + auto-managed Gradle dir
-  `[Verify in Blazium 0.9.149]`. **Local caveat (2026-12-28): installed locally is
-  only build-tools 34.0.0 + platforms/android-34** (not build-tools 36.1.0 /
-  android-36 above; no NDK/CMake), JDK 17 + SDK/adb present, **SDK licences
-  PENDING — APK export NOT proven** (BOUNDARIES Tool Status). Local package
+  `[Verify in Blazium 0.9.149]`. **Local caveat (2026-12-28): build-tools
+  36.1.0 (+34.0.0) + platforms/android-36 (+android-34) installed**,
+  JDK 17 + SDK/adb present, **headless debug APK export proven**
+  2026-12-28; first-party sdkmanager licence acceptance not proven,
+  device install / release AAB NOT RUN (BOUNDARIES Tool Status
+  caveat). Local package
   `com.eclipsia.game` `[local: game/export_presets.cfg package/unique_name; not in project.godot]`.
 - **Signing:** release keystore via `keytool` (RSA, validity 10000);
   **keystore password = key password** currently required; avoid special

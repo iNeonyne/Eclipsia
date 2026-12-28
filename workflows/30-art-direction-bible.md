@@ -406,7 +406,7 @@ master materials so one parameter change propagates everywhere, instead of fixin
 |---|---|---|---|---|
 | Stone / plaster / timber / thatch | High (matte) | 0 | None | No glossy scenery; gloss is a signal |
 | Ordinary cloth / leather | High | 0 | None | Heraldic cloth same response, dark #14101C field + small red cross only |
-| Iron / steel (mechanical boots, tools; Elyra hands are skin) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
+| Iron / steel (mechanical boots, tools; Elyra's hands are black cloth gloves with gold trim, not metal) | Mid | Yes | None | Dark value; must not merge with black cloak — separate by value or rim |
 | Gold (halo, ear units, trim) | Low-mid | Yes | Tiny or none | Small areas only; gold is Elyra/divine vocabulary, not coin-scenery |
 | White crystal / sanctuary | Low | 0 | Yes, white | The brightest emissive in frame; nothing else may out-glow it |
 | Corruption | Mid, wet-looking | 0 | Yes, purple | Emissive purple + dark mass; never white, never in Briarford plaza `[Canon]` |
@@ -629,9 +629,11 @@ beautiful") are anti-pattern §12.2 and are returned unworked.
   over what, where it bends for rig); material + palette-role callouts;
   3–6 action/personality poses; expression range only if portraits/
   dialogue framing need it (67). **Elyra sheet must show both states**
-  `[Canon, Neonyne 2026-12-27]`: human-looking body with skin hands at
-  full health; damaged/low-health state revealing robotic internals
-  (cracked skin/armour, metal joints/fingers, red core cracks). Shards
+  `[Canon; gloves lock Neonyne 2026-12-28]`: light-armour fighting outfit
+  (less arm armour) with black cloth gloves with gold trim intact at full
+  health; damaged/low-health state tearing gloves/armour to reveal robotic
+  internals (torn glove cloth, cracked armour, gold joints/metal fingers,
+  red core cracks). White crystals, never purple. Shards
   drawn as separate layer, never a solid weapon (70).
 - **Enemy/creature:** silhouette vs Elyra scale bar, threat read at
   gameplay distance, telegraph surfaces, corruption stage if any (61/73).
@@ -691,7 +693,7 @@ decision record (delete-non-needed rule, licence/canon history kept).
 ### 8A.8 Handoff package — what the sprite artist receives
 
 Per cast member: production sheet (§8A.5) with 8-direction poses
-(16 stretch), 256×384 frame spec, palette ramps, skin-hands /
+(16 stretch), 256×384 frame spec, palette ramps, gloved-hands /
 damage-robotics overlays where applicable (31 §6A), shard layer
 separate for Elyra (12, white, never merged), portrait spec (2D),
 do/don't, and unknowns list. Per 3D prop/town piece: model sheet
@@ -714,12 +716,14 @@ sheets apply to town/props only.
 ### 8B.1 Verdict — readable beats beautiful `[Proposal]`
 A sheet passes if a second artist/agent can produce the 8-direction
 256×384 sprite set (16 stretch) without inventing identity:
-silhouette, palette ramps, costume masses, skin hands, motif, and
+silhouette, palette ramps, costume masses, hands (Elyra: black cloth
+gloves with gold trim), motif, and
 damage overlays (Elyra) are all pinned.
 
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
-  purple scarf, skin hands, 12 shards as separate layer, D0–PB-D3
+  purple scarf, black cloth gloves with gold trim, light armour (less arm
+  armour), 12 white shards (never purple) as separate layer, DMG0–DMG3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
   pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.

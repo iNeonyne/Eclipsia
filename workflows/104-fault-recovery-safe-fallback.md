@@ -48,11 +48,13 @@ playing. Silent corruption is the only unforgivable failure.
   adb drills: `am kill`/force-stop, fill-storage, background/
   foreground cycles, bit-flipped save. **Tool caveat
   (BOUNDARIES Tool Status, 2026-12-28):** adb/Android SDK are
-  installed but **SDK licences are PENDING and APK export is
-  NOT proven**; no emulator/system image is listed installed.
+  installed and **headless debug APK export is proven**
+  (2026-12-28, BOUNDARIES Tool Status caveat; first-party
+  sdkmanager licence acceptance still not proven, device install
+  NOT RUN); no emulator/system image is listed installed.
   So emulator-image drills are NOT RUN/blocked until an emulator
-  + image are installed and licences accepted, and device drills
-  need a real device + proven export — headless fault injection
+  + image are installed, and device drills need a real device —
+  headless fault injection
   is the only leg runnable today, and FR2 stays NOT RUN until
   the device/emulator leg actually runs.
 

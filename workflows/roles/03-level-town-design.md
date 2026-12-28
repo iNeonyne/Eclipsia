@@ -93,8 +93,9 @@ yet (S). This role is judged on the experience evidence, not on screenshots.
 
 ### 2.3 Authority and escalation
 
-- May move/resize/cut greybox geometry freely before the art gate; after the
-  art gate, layout changes need integrator sign-off because they invalidate
+- May move/resize/cut greybox geometry freely before the greybox-exit
+  check (Step 7; not an art-QC gate, PB-D14); after it, layout
+  changes need integrator sign-off because they invalidate
   dressed assets and navmesh.
 - Must escalate, not silently decide: canon/identity changes (e.g. what
   Briarford *is*), new mechanics needed to make a space work, deleting
@@ -155,8 +156,8 @@ level design so moving a building does not break schedule rows (S).
 
 ## 5. Workflow
 
-Core loop per area: **Brief → Graph → Greybox → Playtest → Fix → Art gate →
-Dress → Verify → QC.** Iterate greybox↔playtest many times; changing a grey
+Core loop per area: **Brief → Graph → Greybox → Playtest → Fix →
+Greybox-exit check → Dress → Verify → QC.** Iterate greybox↔playtest many times; changing a grey
 box is minutes, changing a finished set-piece is days (S).
 
 ### Step 0 — Brief before editor
@@ -230,7 +231,7 @@ failure shows on the first player (S). Self-runs first (sourced bar: ≥3 self
 + 1 naive before art, S). Fix the blockout, not the player. Log decisions
 attached to the area doc (O7).
 
-### Step 7 — Art gate, then dress
+### Step 7 — Greybox-exit check, then dress (not an art-QC gate; PB-D14)
 Nothing textured/lit until §8 Gate A passes. Dress in layers, re-checking
 readability after each: ground system (macro terraces/roads → medium paving/
 desire lines → micro wear; irregular transitions, object-ground contact —

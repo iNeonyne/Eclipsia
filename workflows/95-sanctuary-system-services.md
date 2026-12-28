@@ -23,7 +23,7 @@ and can recover; outside, the world is dangerous again.
 - Ledger counts authored cleansings only [Canon §36]; early visits
   set `flag_early_*_seen` only, never story credit (66).
 - Sanctuary vs shrine [Proposal — pending studio/LEDGER.md
-  queue item PB-D4, sanctuary IDs unresolved; do not seed corpus
+  queue item LEDGER D4, sanctuary IDs unresolved; do not seed corpus
   either way until it closes]: a shrine (e.g. a demoted Banner
   Road site, if that is the ruling) would be a landmark/trace,
   not a respawn/travel node — never blur the two in map icons

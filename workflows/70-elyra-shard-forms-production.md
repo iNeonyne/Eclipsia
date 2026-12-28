@@ -4,7 +4,7 @@
 > Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/04 + roles/08; unblock = named evidence in body.
 
-**70 resolution:** 12 shards LOCKED separate 2D sprites, skin hands (hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
+**70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
 
 ## 0. Core verdict (read this first)
 
@@ -172,7 +172,7 @@ Facing rule: orbit is authored relative to Elyra's facing, but slot *world* posi
 - Greyscale + desaturate-shrink test `[Sourced, 15 §1.1/31 §5]`: form nameable, Elyra findable (white bob + scarf band + cloak mass), shards separable from hair (hair is a cap mass; shards are discrete points with gaps — never arrange shards as a second hair-like arc directly above the head).
 ### 7.2 Pose coupling (hands guide, never grip)
 
-`[Proposal]` Elyra's arms/hands *conduct* the shards: open skin hands, palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit shards;
+`[Proposal]` Elyra's arms/hands *conduct* the shards: open gloved hands (black cloth gloves with gold trim), palms toward anchor shards, visible air gap at all times. No fist-around-hilt pose in any form, skill or ultimate — a gripping pose implies a hilt the canon forbids. Per form: Dual = both arms active, alternating lead; Sword = lead arm extended, off-arm counterbalances with the 2 orbit shards;
 
 ### 7.3 Ready idle per form
 
@@ -466,17 +466,19 @@ Independent QC decides final status; makers never self-QC `[Canon master ruling]
 
 ## 18. Open decisions
 
+> Namespace: local decisions in this file are **70-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
+
 | # | Decision | Owner / needed by |
 |---|---|---|
-| PB-D1 | Ultimate cost-beat colour: RESOLVED dark-red (RED danger language); purple = corruption/scarf only | 15/25/30 |
-| PB-D2 | Camera pitch: RESOLVED −35.264° locked | 50/01 |
-| PB-D3 | Ch1 form/skill availability vs full kit (§15 stages assume full kit by Ch1 final) | 49/Lead B; before Ch1 scope lock |
-| PB-D4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
-| PB-D5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
-| PB-D6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |
-| PB-D7 | Trail implementation contest: batched ribbon (here) vs GPUParticles trails (15 recipe) | 15 + prototype measure; VS-A |
-| PB-D8 | Skill working beats §9 vs final skill designs/names (07/49/writers) | Lead B; beats re-staged if jobs change |
-| PB-D9 | Local vs global hitstop effect on shard springs | 25 Gate F3; before feel lock |
+| 70-Q1 | Ultimate cost-beat colour: RESOLVED dark-red (RED danger language); purple = corruption/scarf only | 15/25/30 |
+| 70-Q2 | Camera pitch: RESOLVED −35.264° locked | 50/01 |
+| 70-Q3 | Ch1 form/skill availability vs full kit (§15 stages assume full kit by Ch1 final) | 49/Lead B; before Ch1 scope lock |
+| 70-Q4 | Shared slot cooldowns confirmation (presentation assumes no refresh flash on switch) | 48/49/07; before skill data authoring |
+| 70-Q5 | Disperse delay after combat (2.5–4 s seed) + manual disperse input existence | 07/16; VS-A tuning |
+| 70-Q6 | Shard shadow casting on/off; emissive tier values in shipped lighting | 24/15 + capture proof; VS-A |
+| 70-Q7 | Trail implementation contest: batched ribbon (here) vs GPUParticles trails (15 recipe) | 15 + prototype measure; VS-A |
+| 70-Q8 | Skill working beats §9 vs final skill designs/names (07/49/writers) | Lead B; beats re-staged if jobs change |
+| 70-Q9 | Local vs global hitstop effect on shard springs | 25 Gate F3; before feel lock |
 
 ## 19. Checklist (copy into the ticket)
 

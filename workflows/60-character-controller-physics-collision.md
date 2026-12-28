@@ -98,21 +98,23 @@ existence of code is not physics proof, and no PASS is claimed.
 
 ## 2. Decision questions + kill thresholds
 
+> Namespace: local decisions in this file are **60-Q<n>** (renamed from this file's former local PB-D<n> labels, Playbook cycle 3); **PB-D<n>** alone always means the BOUNDARIES locks PB-D1–PB-D15.
+
 Per 44: decision, comparator, outcome and kill threshold written before prototyping. Each maps to a
 gate in §14.
 
 | # | Decision question | Comparator | Kill / flip threshold |
 |---|---|---|---|
-| PB-D1 | Jolt vs GodotPhysics in Blazium 0.9.149? | Same arena scene, both engines, headless + Android | Flip to GodotPhysics if Jolt fails any PHY1 case (slide, snap, Area-static, cast_motion) or costs >10% more physics ms in PHY14 profile. Lock before tuning either way. |
-| PB-D2 | Ramp colliders vs scripted step-up for stairs? | Arena stair flight, both | Step-up dies if it pops/jitters visibly at 60 TPS + interpolation, or fails diagonal/corner entry once in 20 runs. Ramps are default; step-up must *earn* existence. |
-| PB-D3 | Dash through enemies: pass, slide, or stop? | Arena dash lanes vs 1/3/6 enemy capsules | Proposal: pass through enemy *bodies* during i-frames, never through world. Flip if playtest reads it as cheating through crowds or breaks encounter gating (07 decides, 60 implements). |
-| PB-D4 | Enemy-enemy blocking: hard capsules vs separation only? | 6-enemy surround test | Hard blocking dies if stacking/jitter appears or Elyra gets capsule-trapped; separation-only dies if enemies visibly overlap >0.15 m sustained. |
-| PB-D5 | Capsule radius: 0.30 / 0.35 / 0.40 m? | Doorway 1.2 m, alley, stair width tests (01 grid) | Smallest radius that still reads as body-true on phone wins; kill any radius that snags corners or lets Elyra clip visual walls. |
-| PB-D6 | Hit resolution: Area3D pairs vs shape queries at strike tick? | Melee arc + shard projectile cases | Areas die for any attack whose active window <2 ticks or speed >8 m/s (discrete-overlap miss, §7.2); queries die if cost exceeds §11.3 budget. Expect hybrid. |
-| PB-D7 | Moving platforms / elevators in Ch1 at all? | Scope cost vs Briarford design (06/43) | Default NO for Ch1 (§9.2). Any platform must justify itself against a ramp/door alternative. |
-| PB-D8 | Pushable RigidBody props in Ch1? | 3-crate push test on device | Default NO (§9.3). Flip only with a designed puzzle/verb that needs it and PHY14 headroom. |
+| 60-Q1 | Jolt vs GodotPhysics in Blazium 0.9.149? | Same arena scene, both engines, headless + Android | Flip to GodotPhysics if Jolt fails any PHY1 case (slide, snap, Area-static, cast_motion) or costs >10% more physics ms in PHY14 profile. Lock before tuning either way. |
+| 60-Q2 | Ramp colliders vs scripted step-up for stairs? | Arena stair flight, both | Step-up dies if it pops/jitters visibly at 60 TPS + interpolation, or fails diagonal/corner entry once in 20 runs. Ramps are default; step-up must *earn* existence. |
+| 60-Q3 | Dash through enemies: pass, slide, or stop? | Arena dash lanes vs 1/3/6 enemy capsules | Proposal: pass through enemy *bodies* during i-frames, never through world. Flip if playtest reads it as cheating through crowds or breaks encounter gating (07 decides, 60 implements). |
+| 60-Q4 | Enemy-enemy blocking: hard capsules vs separation only? | 6-enemy surround test | Hard blocking dies if stacking/jitter appears or Elyra gets capsule-trapped; separation-only dies if enemies visibly overlap >0.15 m sustained. |
+| 60-Q5 | Capsule radius: 0.30 / 0.35 / 0.40 m? | Doorway 1.2 m, alley, stair width tests (01 grid) | Smallest radius that still reads as body-true on phone wins; kill any radius that snags corners or lets Elyra clip visual walls. |
+| 60-Q6 | Hit resolution: Area3D pairs vs shape queries at strike tick? | Melee arc + shard projectile cases | Areas die for any attack whose active window <2 ticks or speed >8 m/s (discrete-overlap miss, §7.2); queries die if cost exceeds §11.3 budget. Expect hybrid. |
+| 60-Q7 | Moving platforms / elevators in Ch1 at all? | Scope cost vs Briarford design (06/43) | Default NO for Ch1 (§9.2). Any platform must justify itself against a ramp/door alternative. |
+| 60-Q8 | Pushable RigidBody props in Ch1? | 3-crate push test on device | Default NO (§9.3). Flip only with a designed puzzle/verb that needs it and PHY14 headroom. |
 
-Open decisions needing Neonyne/studio are collected in §17; PB-D3 and PB-D7/PB-D8 scope calls are
+Open decisions needing Neonyne/studio are collected in §17; 60-Q3 and 60-Q7/60-Q8 scope calls are
 studio/Neonyne-visible, the rest are engineering spikes.
 
 ---
@@ -123,7 +125,7 @@ studio/Neonyne-visible, the rest are engineering spikes.
 
 | Actor | Body | Shape | Motion mode | Notes |
 |---|---|---|---|---|
-| Elyra | `CharacterBody3D` | Capsule r0.35 h1.7 (PB-D5) | Grounded | Visual child rotates; capsule never does |
+| Elyra | `CharacterBody3D` | Capsule r0.35 h1.7 (60-Q5) | Grounded | Visual child rotates; capsule never does |
 | Enemy (standard) | `CharacterBody3D` | Capsule r0.35–0.50 by archetype | Grounded | Boss r0.55–0.70; height ≥1.6 even if visual crouches |
 | NPC (named/ambient) | `CharacterBody3D` | Capsule r0.32 h1.7 | Grounded | Not in Elyra's mask (§8.2); may be maskless vs each other |
 | Nia (companion) | `CharacterBody3D` | Capsule r0.30 h1.5 | Grounded | Ghost vs Elyra always (47 §9.3); breadcrumb follower |
@@ -145,7 +147,7 @@ a game with no physics puzzles `[Canon: no gear, story ARPG]`.
 ### 3.2 Capsule sizing vs visual `[Proposal]`
 
 - 1 unit = 1 metre (01). Elyra capsule radius **0.35 m**, total height **1.7 m**, origin at feet
-  centre, shape centre at y=0.85. Starting point from 01's reference capsule; PB-D5 spike confirms
+  centre, shape centre at y=0.85. Starting point from 01's reference capsule; 60-Q5 spike confirms
   0.30/0.35/0.40.
 - Capsule, never box, for walkers `[Inference, S6/S7]`: the rounded bottom rolls over seams/lips
   a box catches on, and the curved side slides around corners instead of snagging. Box bodies are
@@ -265,8 +267,8 @@ the other's layer. Read row → column: "row's mask includes column's layer".
 | Rigid prop (if any) | ✓ | ✓ | ✓ | ✗ | ✓ | — |
 
 \* Water is an Area sensed via overlap, not body collision (§5.7). † Elyra↔enemy body collision is
-**suspended during dash i-frames** (PB-D3, §6.2) by mask toggle, restored after — with depenetration
-guard. ‡ Enemy↔enemy hard collision ON, but separation steering does the real work (§8.1); if PB-D4
+**suspended during dash i-frames** (60-Q3, §6.2) by mask toggle, restored after — with depenetration
+guard. ‡ Enemy↔enemy hard collision ON, but separation steering does the real work (§8.1); if 60-Q4
 flips, this cell becomes ✗ and separation radius grows. § NPCs don't collide with each other either:
 town lanes are choreography + avoidance ≤8 walkers `[Canon]`, not capsule traffic.
 
@@ -351,7 +353,7 @@ projection anisotropy (northward screen speed ≈0.50v at 30° pitch) with faste
 - Slope speed modifiers (slow uphill) are **banned** unless 07/25 design one: hidden
   direction-dependent speed is the anisotropy trap again. Ramps are geometry, not a stamina system.
 
-### 5.4 Stairs, steps, ledges `[Proposal — PB-D2]`
+### 5.4 Stairs, steps, ledges `[Proposal — 60-Q2]`
 
 `[Sourced]` Godot 4 `CharacterBody3D` has no built-in step climbing; a vertical step face is a wall
 to `move_and_slide()` (S6, S7). One measured case (Godot 4.7.1, capsule r0.30 h1.7 at 3 m/s): steps
@@ -366,7 +368,7 @@ Law:
 2. **Curbs/lips ≤0.09 m** may rely on capsule roll-over; **0.10–0.25 m** thresholds (door sills,
    porch edges, ford stones) get either a micro-ramp wedge or the guarded step-up assist below.
    Anything taller is a ledge: blocked, or a designed one-way drop (§9.4).
-3. **Step-up assist (only if PB-D2 earns it):** when `move_and_slide()` reports a wall collision and
+3. **Step-up assist (only if 60-Q2 earns it):** when `move_and_slide()` reports a wall collision and
    commanded speed > 0.5 m/s, sweep the capsule with `cast_motion` at +max_step (0.25 m) forward,
    then down; accept only if landing normal is floor-like and headroom sweep is clear; move by the
    tested delta, never raw `position.y +=`. `[Sourced]` `cast_motion` returns safe/unsafe motion
@@ -465,7 +467,7 @@ Rules that follow:
 - Twinfall-style dash-through skills (kept logic: 3.2 u displacement, explicitly no i-frames) must
   also be swept velocity, never a teleport to the far side — same law, no exceptions for skills.
 
-### 6.2 Through enemies? Through walls? `[Proposal — PB-D3, 07 confirms]`
+### 6.2 Through enemies? Through walls? `[Proposal — 60-Q3, 07 confirms]`
 
 - **Walls/doors/props: never.** Dash slides along them; corner correction (§5.5) prevents
   snag-stops. A dash that ends embedded in a wall is a P0 bug, arena-tested (PHY7).
@@ -520,7 +522,7 @@ only during active frames (S9, S4, S16). 60 law:
   Sword narrow-long, Scythe ring-sector — 07 owns dimensions). Shape height spans ground to ~1.8 m
   so band/step differences don't whiff; attacks never require aiming in Y (50 aim-on-plane).
 
-### 7.2 Area3D vs shape queries — when each `[Proposal — PB-D6]`
+### 7.2 Area3D vs shape queries — when each `[Proposal — 60-Q6]`
 
 Areas update overlaps once per physics step `[Sourced, 40 §7.4]`: a hitbox moving > its own depth
 per tick can skip a hurtbox entirely (discrete tunnelling, §6.1 maths). Decision rule:
@@ -585,7 +587,7 @@ interpenetration.**
   60 owns the sensor + cap so separation can never overpower knockback or push an enemy through a
   wall (capsule slide still resolves last).
 - Personal-space target: sustained centre distance ≥ r1+r2+0.10 m; visible overlap >0.15 m sustained
-  = FAIL (PB-D4). Boss gets larger separation radius; small enemies yield to boss (mass class in data).
+  = FAIL (60-Q4). Boss gets larger separation radius; small enemies yield to boss (mass class in data).
 - Elyra trap guard: if Elyra commanded speed >2 m/s but real speed <0.3 m/s for 0.4 s while in enemy
   contact, enemies in contact get a brief separation boost away from her escape direction
   `[Proposal]`. The player must always be able to leave a surround by dashing (§6.2 guarantees it) —
@@ -632,7 +634,7 @@ to authored keep-out volumes (trigger layer) in combat arenas.
   threshold. Scene-held interiors teleport via §12 rules. Roof fade is visual; collision never
   fades.
 
-### 9.2 Moving platforms / elevators `[Proposal — Ch1: none, PB-D7]`
+### 9.2 Moving platforms / elevators `[Proposal — Ch1: none, 60-Q7]`
 
 Default Chapter 1 scope: **no moving platforms, no elevators.** Briarford is a town with
 terraces/ramps/doors; platforms import carry-velocity, crush, sync and streaming-edge cases for no
@@ -643,7 +645,7 @@ DO_NOTHING` seed (default ADD_VELOCITY launches her off a rising lift `[Sourced 
 only if a jump verb ever exists). Platform speed ≤1.5 m/s, path authored, crush check = stop
 platform, never crush actor. Arena cases PHY11 stay NOT RUN until a platform exists.
 
-### 9.3 Pushing RigidBody props `[Proposal — Ch1: none, PB-D8]`
+### 9.3 Pushing RigidBody props `[Proposal — Ch1: none, 60-Q8]`
 
 Default: **no pushable rigid props.** Crates/barrels are static colliders or breakable-by-attack
 (health + debris visual, no body). Rationale `[Inference]`: rigid props import sleeping, stacking,
@@ -734,7 +736,7 @@ whether read or not — prefer manager-owned direct queries; disable unused cast
 sensors are Areas with signal-maintained sets, not queries. Shard/projectile sweeps count against
 the shape-query budget; a skill design needing >4 simultaneous sweeps needs 07+60 review.
 
-### 11.4 Jolt vs GodotPhysics — decision + Blazium verify spike `[Proposal PB-D1]`
+### 11.4 Jolt vs GodotPhysics — decision + Blazium verify spike `[Proposal 60-Q1]`
 
 `[Sourced]` Jolt added in Godot 4.4 as alternative, then experimental without feature parity; later
 secondary sources say new projects default to it from 4.6 (S15, 28 §4.2). Known differences that
@@ -748,7 +750,7 @@ and which engine our unset project actually runs.
 **PHY1 spike (before any tuning):** one arena scene (§13) run headless + on Android under both
 engines: capsule slide/slope/snap cases, stair-ramp ascent/descent, dash-into-wall/fence,
 Area-vs-static trigger, `cast_motion` step cast, projectile segment ray, door sweep, 6-enemy
-separation. Record pass/fail + physics ms per engine. Decision rule PB-D1 (§2). Then set
+separation. Record pass/fail + physics ms per engine. Decision rule 60-Q1 (§2). Then set
 `3d/physics_engine` explicitly in `project.godot` — an unset default that changes across engine
 upgrades is a silent physics change. Lock is recorded in 28 + here; switching later re-runs
 PHY1–PHY13 in full.
@@ -815,7 +817,7 @@ labelled lanes. Stations:
 9. **Volumes:** sanctuary plinth hug test, interact radius hysteresis, trigger enter/exit at dash
    speed, water ford entry/exit.
 10. **Platform/prop (dormant):** lift + crate stations exist only if
-    PB-D7/PB-D8 flip; otherwise station absent, gates NOT RUN.
+    60-Q7/60-Q8 flip; otherwise station absent, gates NOT RUN.
 
 Scripted runs (Autowork) drive Elyra/enemies with recorded input requests per station and assert end
 positions/states within tolerance; human runs judge feel (25/27). Arena is permanent: every physics
@@ -830,18 +832,18 @@ Makers never self-QC code (independent code QC, PB-D14); art/feel look verdict i
 
 | Gate | Proves | Method | Status |
 |---|---|---|---|
-| PHY1 | Blazium physics engine parity + lock (PB-D1) | §11.4 spike, both engines, headless + Android | NOT RUN |
+| PHY1 | Blazium physics engine parity + lock (60-Q1) | §11.4 spike, both engines, headless + Android | NOT RUN |
 | PHY2 | Layer/mask law (§4) in all shipped scenes | Headless validator | NOT RUN |
 | PHY3 | Locomotion: accel/stop/diagonal/screen-relative | Arena st.1 scripted asserts | NOT RUN |
-| PHY4 | Capsule size PB-D5 + doorway/alley clearance | Arena st.4, phone-size capture | NOT RUN |
+| PHY4 | Capsule size 60-Q5 + doorway/alley clearance | Arena st.4, phone-size capture | NOT RUN |
 | PHY5 | Slopes: climb/stand/descent, no crest launch | Arena st.2 | NOT RUN |
-| PHY6 | Stairs ramps + curbs + Nia follow (PB-D2) | Arena st.3, 20-run diagonal entry | NOT RUN |
+| PHY6 | Stairs ramps + curbs + Nia follow (60-Q2) | Arena st.3, 20-run diagonal entry | NOT RUN |
 | PHY7 | Dash: no wall tunnel/embed, enemy pass, cancel/i-frame sync | Arena st.5 scripted | NOT RUN |
 | PHY8 | Hitbox/hurtbox: one-hit-per-activation, friendly-fire impossible, Nia unhittable | Arena st.7 + unit tests | NOT RUN |
 | PHY9 | Projectiles/shards swept, cover works, telegraph shape=strike | Arena st.7 | NOT RUN |
 | PHY10 | Never-blocked: crowd/doorway/dash-through-Nia (47) | Arena st.8 | NOT RUN |
-| PHY11 | Doors/platforms/props (only if PB-D7/PB-D8 flip) | Arena st.4/10 | NOT RUN |
-| PHY12 | Separation/stacking/trap-guard, 6-enemy surround (PB-D4) | Arena st.7 scripted + capture | NOT RUN |
+| PHY11 | Doors/platforms/props (only if 60-Q7/60-Q8 flip) | Arena st.4/10 | NOT RUN |
+| PHY12 | Separation/stacking/trap-guard, 6-enemy surround (60-Q4) | Arena st.7 scripted + capture | NOT RUN |
 | PHY13 | Streaming seams, respawn/fast-travel clearance, save-load fallback | Two-cell crossing + respawn tests | NOT RUN |
 | PHY14 | Physics cost ≤ budget on target device tier (§11.2) | Device profile, worst combat view | NOT RUN |
 | PHY15 | Touch feel: stick→motion latency, dash response, 90/120 interpolation smoothness | Device playtest (27 protocol) | NOT RUN |
@@ -897,12 +899,12 @@ method is NOT RUN regardless of who saw it work once (44).
 
 ## 17. Open decisions
 
-For Neonyne/studio (not assumed): **OD1** dash-through-enemies feel (PB-D3 — studio recommends
+For Neonyne/studio (not assumed): **OD1** dash-through-enemies feel (60-Q3 — studio recommends
 pass-through, Neonyne sees it in arena capture before lock); **OD2** any moving
-platform/elevator/pushable prop in Chapter 1 (PB-D7/PB-D8 — recommend none); **OD3** fall damage ever
+platform/elevator/pushable prop in Chapter 1 (60-Q7/60-Q8 — recommend none); **OD3** fall damage ever
 (recommend none Ch1); **OD4** named-NPC gentle collision exception (47 — 60 recommends reject,
-§8.2). Engineering spikes (studio-owned): PB-D1 engine, PB-D2 step-up assist existence, PB-D4 enemy blocking,
-PB-D5 capsule radius, PB-D6 hybrid hit resolution confirmation, snap/safe-margin final values. Camera
+§8.2). Engineering spikes (studio-owned): 60-Q1 engine, 60-Q2 step-up assist existence, 60-Q4 enemy blocking,
+60-Q5 capsule radius, 60-Q6 hybrid hit resolution confirmation, snap/safe-margin final values. Camera
 pitch is recorded (50 §2); does not block this file (§5.2).
 
 ---

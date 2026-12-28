@@ -81,7 +81,7 @@ Slice discipline:
 
 ## 5. Dependencies & the critical path
 
-- A **dependency** names: deliverable, owner, and the moment it's needed. "Art depends on design" is useless; "rigged Elyra v2 (owner: character track) needed before combat animation integration can start" is a plan.
+- A **dependency** names: deliverable, owner, and the moment it's needed. "Art depends on design" is useless; "Elyra 8-direction sprite set v2 (owner: character track) needed before combat animation integration can start" is a plan.
 - Most dependencies are **finish-to-start** (B can't start until A finishes); start-to-start and finish-to-finish exist for overlap (e.g. testing sign-off can't finish before development finishes). Record only *real* dependencies (work, materials, approvals, shared people/tools) — imaginary/habitual sequencing serialises work that could run parallel.
 - **Critical path** = longest chain of dependent tasks; it sets the shortest possible duration. Tasks on it have **zero float** (slack): slip a day, finish a day late. Off-path tasks have float they can absorb. Float belongs to the *chain*, not the individual task — if the first task spends it, the next becomes critical.
 - How to find it: list activities → estimate durations (ask the people doing the work) → write dependencies (the step most schedules skip) → forward pass (earliest start/finish) → backward pass (latest start/finish) → float = latest − earliest start; zero-float chain is critical.

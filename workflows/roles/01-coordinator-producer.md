@@ -446,13 +446,14 @@ false readiness and is prohibited.
   optional markers; settlements with spatial identity/circulation/
   districts — never prefabricated assets on a flat grid, decoration never
   counts as fixing ground/layout.
-- **3D pivot critical path** (if/when reconciled as canon): reuse audit →
-  Elyra rig + Blender→Blazium import pipeline repeatable by a second
-  agent → camera/occlusion + telegraph readability in greybox → vertical
-  slice unit costs → Ch1 scope lock → alpha → beta → device proof.
-  Biggest unknowns today: rig/animation repeatability, camera readability
-  on phone, Android perf/thermal at final density, reuse fraction of
-  2D-era code/dialogue/audio/UI.
+- **HD-2D critical path** (2026-12-28 lock; the former 3D-cast pivot
+  path is HISTORICAL): reuse audit → Elyra 2D sprite cast (121
+  contract) + Blender town→Blazium import pipeline repeatable by a
+  second agent → camera/occlusion + telegraph readability in greybox
+  → vertical slice unit costs → Ch1 scope lock → alpha → beta →
+  device proof. Biggest unknowns: sprite-cast repeatability, camera
+  readability on phone, Android perf/thermal at final density, reuse
+  fraction of 2D-era code/dialogue/audio/UI.
 - **Platforms**: Android mobile-only (no desktop) from one build. POCO X6 Pro is the
   current test device, not the minimum spec. 60 FPS design target / 120 gated opt-in
   simulation from the 2D era must be re-validated for 3D, not inherited.

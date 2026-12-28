@@ -141,7 +141,7 @@ Two independent levers — do not confuse them:
 
 - [ ] Elyra/NPC/enemy cast = detailed 2D sprites, 256×384, 8 directions guaranteed / 16 stretch, in the 3D iso town (§11–§12). No 3D cast.
 - [ ] 12 white shards = separate 2D sprite layer, one node per shard, never merged into the body sheet; forms are shard arrangements, not solid weapons.
-- [ ] Skin hands at full health; damage reveals robotics (LOCKED). No glove shells.
+- [ ] Black cloth gloves with gold trim at full health; damage tears gloves, revealing robotics (LOCKED).
 - [ ] Hit feedback: hit-stop, shard flash, RED ground telegraph quad, damage numbers as UI-space labels.
 
 ### 10. Area build order (Briarford template)
@@ -511,7 +511,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 ## Eclipsia-specific notes
 
 - **Briarford (Ch1)** is the proof area for every system here: camera lock, kit grid, occlusion, nav, shard combat readability, phone performance. Do not build later regions' kits until Briarford passes independent QC.
-- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black armour dress, skin hands (damage reveals robotics) + mechanical boots, white shards separate) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
+- **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black light-armour fighting outfit (less arm armour), black cloth gloves with gold trim (damage tears gloves, reveals robotics) + mechanical boots, white crystal shards separate (never purple)) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
 - **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards as a separate 2D sprite layer; aim/telegraphs designed in world space, not screen space.
 - **Heraldry/consistency:** banners/flags one consistent design family (#14101C purple-black banner field + small red cross (single heraldry spec, 30 §4.1)); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
 - **Open world later, dense town first:** chunking/streaming decisions (§5) must not paint Chapter 1 into a corner, but streaming is not a reason to delay a playable Briarford.

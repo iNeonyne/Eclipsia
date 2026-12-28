@@ -15,7 +15,8 @@ stretch)** in the iso 3D town (ortho yaw 45°, pitch −35.264°,
 marks/facings (direction tokens), portrait expression swaps,
 shard-sprite acting (12 separate sprites), camera within 50/01
 contract. No 3D cast models, rigs, facial rigs or mocap exist
-or are planned. Elyra skin hands / robotic damage state are
+or are planned. Elyra's black cloth gloves with gold trim / torn-glove
+robotic damage state are
 sprite+portrait variants. Accessibility in scope: subtitles,
 text size/contrast, skip/recap (§7–§8) are requirements, not extras.
 

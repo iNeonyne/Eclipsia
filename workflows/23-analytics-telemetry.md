@@ -23,7 +23,7 @@ Telemetry is **not** a substitute for watching a human play. Numbers say *what*
 happened and *where*; observation and interviews say *why* `[Sourced]`.
 A premium story game also must not optimise like a free-to-play retention
 machine: a player who finishes Chapter 1 in two long, satisfied sessions and
-never returns until Chapter 2 is a success, not a PB-D7-retention failure.
+never returns until Chapter 2 is a success, not a day-7-retention failure.
 
 ## When to use
 
@@ -327,8 +327,9 @@ area visits. Low uptake with high chapter completion may mean poor signposting
 
 **F5 — Return funnel (premium-adjusted).** Base: first-session players.
 `session 2 within 7 d → session 3 / chapter resumed → chapter completed within
-30/60 d`. Do **not** import free-to-play PB-D1/PB-D7/D30 targets (commonly quoted
-mobile ranges like PB-D1 35–50% `[Sourced]`) as goals for a paid story game;
+30/60 d`. Do **not** import free-to-play day-1/day-7/day-30 retention targets (commonly
+quoted mobile ranges like day-1 35–50% `[Sourced]`; retention D<n> here
+is neither a PB-D lock nor a studio LEDGER entry) as goals for a paid story game;
 report return behaviour descriptively and judge it against completion and
 satisfaction, not daily habit.
 
