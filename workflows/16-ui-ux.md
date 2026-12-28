@@ -1,7 +1,7 @@
 # 16 — UI/UX Workflow: HUD, Touch, Dialogue, Journal & Menus
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 16 — UI/HUD system, touch controls, UI accessibility. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 16 — UI/HUD system, touch controls, UI accessibility. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose and one-sentence charter
@@ -89,7 +89,7 @@ Theme (§11); hard-coded hex values in scenes are review failures.
 | `text/muted` | Secondary text, captions | `#C9C2D4` | Must still meet 4.5:1 on its surface (S) |
 | `crystal/white` | Elyra/shard accents, ultimate ready | `#FFFFFF` + pale white edge | Reserved; do not spend on generic highlights |
 | `danger` | Incoming damage, destructive confirm | reserved red family | Used for nothing else; see combat telegraph language |
-| `success/heal` | Healing, quest complete | reserved green-teal family | Paired with icon/shape, never colour alone |
+| `success/heal` | Healing, quest complete | reserved muted-green family (no teal/blue, PB-D4) | Paired with icon/shape, never colour alone |
 | `disabled` | Unavailable control | desaturated purple-black + muted text | Plus lock/ slash icon where meaning matters |
 
 Rules: gold is a **trim and signal** colour, not a fill for large areas
@@ -488,7 +488,7 @@ player reaches the first sanctuary without external help (§12).
 | 16:9 phone landscape | 2400×1080 class | Baseline |
 | Tall phones 19.5:9–21:9 | 2400×1080 class | HUD drift to edges, joystick too far from skill cluster |
 | 4:3 / tablet | 2048×1536 class | Panels too wide, line length too long — cap panel width |
-| Ultrawide phone 21:9 | 2520×1080 class | Objective/minimap stranded; cap HUD spread, centre panels |
+| Tall phone 21:9 | 2520×1080 class | Objective/minimap stranded; cap HUD spread, centre panels |
 | Small window | 1280×800 | Text floor (§9), target floor (§5) |
 | Notched / cutout | punch-hole landscape | Controls under camera — safe area (§11.3) |
 
@@ -561,6 +561,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
 
 
 ## 12. Workflow steps and QC checklist
+> Gate status 2026-12-28: NOT RUN until run; owner: 16 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -585,6 +586,7 @@ CanvasLayer (HUD)            CanvasLayer (Menus)      CanvasLayer (Dialogue)
    with measured values and the date/device they came from.
 
 ### 12.2 QC checklist (all must pass or be explicitly waived with reason)
+> Gate status 2026-12-28: NOT RUN until run; owner: 16 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 16 (UI/HUD system, touch controls, UI accessibility). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -699,7 +701,7 @@ a sourced floor was adopted.
   Guidelines, WCAG 2.2, Apple/Android floors):
   https://satyajiit.dev/writing/accessible-mobile-games/
 - Google Playables design best practices (contrast, 48 dp targets,
-  button states, keyboard support):
+  button states, touch support):
   https://developers.google.com/youtube/gaming/playables/certification/best_practices_design
 - Godot themes, StyleBox, fonts, responsive scaling (theme cascade,
   type variations, MSDF, RichTextLabel BBCode):

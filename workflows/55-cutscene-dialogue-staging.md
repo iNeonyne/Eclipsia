@@ -1,7 +1,7 @@
 # 55 — Cutscene & Dialogue Staging (in-engine cinematics)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 55 — Cutscene & Dialogue Staging (in-engine cinematics). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 55 — Cutscene & Dialogue Staging (in-engine cinematics). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 55 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -45,45 +45,17 @@ rejected: Dawnbrand/boss beats need composition talk-in-place
 cannot guarantee. The interesting work is not cinematics; it is
 *repeatable, interruptible staging*.
 
-## 1. Where Eclipsia actually is [Verify before building]
+## 1. Where Eclipsia actually is (HEAD 6dff073, verified read-only 2026-12-28)
 
-Facts below were read from the project on 2026-12-27; re-check, do
-not trust this file over the tree.
+Facts below were read from HEAD files (dirty worktree ignored);
+nothing was run, so no staging PASS is claimed — gates stay NOT RUN.
 
-- `scripts/dialogue.gd` (614 lines): `DialogueBox extends
-  CanvasLayer`, text-only, data in `data/dialogue_ch1_main.json`
-  (15 sequences: `ch1_wake`, `ch1_first_fight`, `ch1_found`,
-  `ch1_sanctuary`, `ch1_naming`, `ch1_boss_intro`, `ch1_boss_outro`,
-  `ch1_briarford`, `ch1_close`, + early solo/escort variants) and
-  `data/dialogue_sq_west_second_bowl.json` (7 sequences:
-  offer/progress/Millow/ford/cart/complete/abandon-reaccept, plus
-  objectives/barks/journal/reward). Signals: `dialogue_started`,
-  `line_shown`, `choice_made`, `dialogue_finished(id, skipped)`.
-  Flags/quest state stay with the integrator — good separation,
-  keep it. Typewriter 55 chars/s, first tap completes reveal,
-  second advances; Skip button ends sequence at once; choices are
-  large buttons, flavour only. `pause_game := true` freezes the
-  tree and restores prior pause state. Portrait slot exists,
-  shown only if a portrait resolves (no placeholder box); Elyra
-  neutral/smile/determined/hurt files are claimed in the header
-  comment `[Verify on disk + independent QC]`.
-- `scripts/quest_second_bowl.gd`, `scripts/ui/
-  portrait_dialogue_overlay.gd`, `npc_dialogue_trigger.gd`,
-  `dialogue_trigger_registry.gd`, `journal_codex.gd` exist —
-  reusable dialogue + story JSON + Second Bowl quest logic are
-  real inputs, not greenfield. Audit before replacing anything.
-- Dialogue Manager 4.3.0 addon: smoke PASS in Blazium, **not
-  integrated**, autoload is manual `[per brief; Verify]`. It is
-  not in `project.godot` as read here. §13 decides its role;
-  do not silently adopt or discard it.
-- `inklecate` NOT INSTALLED locally (historical `[per brief]` claim). Ink is a writer format,
-  not a staging system (§13.3).
-- **Gaps this playbook must close:** no scene director/marks, no
-  camera staging states, no skip-to-state transaction, no
-  interruption matrix, `pause_game` freeze conflicts with staged
-  movement/animation (§9.2), skip currently ends the sequence —
-  who applies end-state flags on skip is integrator convention,
-  not yet a contract.
+- `scripts/dialogue.gd` (998 lines at HEAD): `DialogueBox extends CanvasLayer`, data in `data/dialogue_ch1_main.json` (15 sequences) and `data/dialogue_sq_west_second_bowl.json` (7 sequences, objectives/barks/journal/reward). Signals include `dialogue_started`, `line_shown`, `choice_made`, `dialogue_finished`. `pause_game := true` freezes the tree and restores prior pause state. Portrait slot exists, shown only if a portrait resolves (no placeholder box).
+- `scripts/quest_second_bowl.gd` (705), `scripts/ui/portrait_dialogue_overlay.gd` (231), `scripts/ui/npc_dialogue_trigger.gd` (239), `scripts/ui/dialogue_trigger_registry.gd` (341), `scripts/ui/journal_codex.gd` (123) exist at HEAD.
+- **Wired:** `scenes/main.tscn` + `scripts/main_3d.gd` instantiate DialogueBox/SecondBowlQuest/SaveGame and connect dialogue signals — dialogue is not unwired greenfield. Wiring existence is not staging proof.
+- Dialogue Manager addon: no autoload/integration evidenced in HEAD `project.godot` grep for this update; any earlier "smoke PASS" claim is **unverified here — treat as NOT RUN** until re-proven. Do not silently adopt or discard it (§13).
+- `inklecate` NOT INSTALLED (BOUNDARIES Tool Status). Ink is a writer format, not a staging system (§13.3).
+- **Gaps this playbook must close:** scene director/marks, camera staging states, skip-to-state transaction, interruption matrix, `pause_game` freeze vs staged movement/animation (§9.2) — all NOT RUN until §17 gates run.
 
 ## 2. Scene taxonomy — five tiers, pick the cheapest that lands
 
@@ -531,7 +503,7 @@ the `41` §17.2 / `47` §12 sets (idle/talk/gesture/flinch/wave…)
 × direction tokens; a scene-specific pose is a new sprite frame
 charged to frame economy, never a rig clip. Shard acting: the 12
 separate shard sprites re-arrange (halo/forms) — count draws
-batched by shared atlas/material, worst case 12. Portrait
+12 separate `Sprite3D` draws worst case, shared atlas/material, no 1-draw claim (70). Portrait
 expressions: trimmed 2D pack per speaker (`41` §17.6, 67 craft).
 
 ## 12. Audio interface (to `14`, not audio design)
@@ -580,8 +552,9 @@ proves replacement cheaper.
 - `[Sourced]` Stateless branching runtime/editor, `.dialogue`
   script format, conditions/mutations, balloon UI, `DialogueLabel`
   typewriter signals, mutation behaviours Wait/DoNoWait/Skip
-  (§20). Smoke PASS in Blazium, not integrated, manual autoload
-  `[per brief; Verify]`.
+  (§20). Earlier smoke-PASS claim is unverified at HEAD 6dff073
+  (2026-12-28) — treat as NOT RUN; not integrated, no autoload
+  evidenced. Re-prove before quoting.
 - [Proposal] **Do not integrate mid-Ch.1.** Current JSON runner
   already passes the shapes Ch.1 needs (sequences, choices,
   conditional bundles, skip signal). Revisit at chapter boundary
@@ -608,7 +581,7 @@ proves replacement cheaper.
    skip end-state. Continuity checks reveal ledger/chapter gating
    (no Tomas, church minimal, Nia alive and un-foreshadowed).
 2. **Block greybox:** marks + framing in area scene, placeholder
-   emotes, capture at both pitches [Verify] — internal real-
+   emotes, capture at locked pitch −35.264° only — internal real-
    renderer capture mandatory for visual work [Canon process];
    sent to Neonyne only on ask.
 3. **Wire data:** lines (`13`), scene def (§13), validator green.
@@ -668,12 +641,14 @@ or a demotion candidate. Track actual agent-hours per tier in
 tickets; replace this table with measured costs after Ch.1.
 
 ## 17. QC gates and soft-lock matrix (all NOT RUN until recorded)
+**Gates status (2026-12-28):** owner = 55 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 ### 17.1 Gates
+**Gates status (2026-12-28):** owner = 55 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 | Gate | Pass condition | Status |
 |---|---|---|
 | G1 Tier discipline | Every Ch.1 sequence tiered; T3/T4 count within §3 budget | NOT RUN |
-| G2 Blocking capture | Real-renderer captures both pitches, phone size, speakers middle-band, halo readable | NOT RUN |
+| G2 Blocking capture | Real-renderer captures at locked pitch −35.264° only, phone size, speakers middle-band, halo readable | NOT RUN |
 | G3 Skip equivalence | Watched vs skipped vs fast-forwarded: flags/quest/rewards/journal identical | NOT RUN |
 | G4 Fall-through | Exit/skip/choice-reveal taps never attack/dash/move; fingers-lift rule held | NOT RUN |
 | G5 Interruption | §9.4 matrix executed per T2+ scene incl. app-kill/load | NOT RUN |
@@ -708,7 +683,7 @@ requires; internal PASS never becomes "Chapter 1 ready" [Canon].
 
 ### Per-scene checklist (ticket items)
 - [ ] Tier named + reason if T2+; box count within `13` budget
-- [ ] Marks/framing named, namespaced, captured both pitches
+- [ ] Marks/framing named, namespaced, captured at locked pitch −35.264° only
 - [ ] Speakers middle-band, cheat facing, halo/backdrop checked
 - [ ] Nia placed/reacting or authored-absent; bystanders cleared
 - [ ] Commit point, end-state, recap, journal entry authored

@@ -1,7 +1,7 @@
 # 64 — Scene-Writing Craft: Beats, Subtext, Silence, Phone Dialogue
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Scene-level writing craft: subtext, beats, silence, phone dialogue economy. 13 owns the writing system, 55 staging. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
 **64 resolution:** Ledger/epilogue → [65](65-branching-consequence-endings.md) pointer only; this file owns scene craft. Accessibility IN SCOPE (readable text, pause/skip, remappable/assist options owned with 16/29 — never excluded).
@@ -278,6 +278,7 @@ Cold-read cohorts planned:         Comprehension questions (§14):
 **Maker checklist per scene** `[Proposal]`: five questions answered · beats named as tactics · turn located · first/last beat cut-tested · subtext test both directions (§5) · show order honoured · silence 4-part · comedy/grief placement legal · exposition tests (§9) · economy table (§10.1) · choice noticed + ledgered · voice tests (§11) · editing passes (§12) in order · cold-re…
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 All gates **NOT RUN** until applied to a real Chapter 1 scene batch in-engine/on device where stated; no gate passes on this document. Maker never self-QCs (58); verdicts honest PASS/FAIL/BLOCKED/NOT RUN.
 

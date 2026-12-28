@@ -1,7 +1,7 @@
 # 76 — Status Effects, Elements & Poise/Stagger
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: status-effect taxonomy/stacking, elemental application & reactions, poise/stagger/interrupt system. 07 owns combat rules, 48 owns numbers/dominance math, 49 owns skill nodes, 61 owns which…. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **76 resolution:** Status/danger language: RED = danger/telegraph, purple = corruption only, white = Elyra/sanctuary; every status readable without colour alone (accessibility).
@@ -127,6 +127,7 @@ colour-only element coding · DoT that out-damages active play ·
 cleanse with no source · poise bar on every fodder enemy (clutter).
 
 ## 9. Gates (all NOT RUN)
+**Gates status (2026-12-28):** owner = 76 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 - ST1 taxonomy closed; Ch1 ≤4 player statuses + corruption + stagger.
 - ST2 buildup visible/decay shown; trigger predictable in playtest.

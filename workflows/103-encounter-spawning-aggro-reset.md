@@ -1,7 +1,8 @@
 # 103 — Encounter Spawning, Aggro & Reset
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: encounter lifecycle (spawn/aggro/leash/reset). Neighbours: 17 behaviour, 07 combat, 87 dynamic events, 48 balance (pointer only). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: encounter lifecycle (spawn/aggro/leash/reset). Neighbours: 17 behaviour, 07 combat, 87 dynamic events, 48 balance (pointer only). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 103 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Encounters are authored scenes with a lifecycle,
@@ -35,4 +36,5 @@ break test · leash/reset test · wave budget data · save-flag
 persistence test.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 EN1 caps hold incl. waves (≤6 enemies, ≤3 telegraphs) + no spawn behind player in encounter audit · EN2 sanctuary aggro-break + leash/reset clean in headless test · EN3 resolved state persists save/reload, retreat always possible. Owner: 103 maker, independent code QC; evidence: test log. NOT RUN.

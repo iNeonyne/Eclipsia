@@ -1,7 +1,7 @@
 # Inkscape — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Inkscape. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick raster routes + 2D portrait/icon production (roles 05/09). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Inkscape. Status (verified 2026-12-28): NOT INSTALLED. Replacement: Pillow/ImageMagick raster routes + 2D portrait/icon production (roles 05/09). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 - Historical record only: **1.4.3** was once recorded at a former AppImage path (removed) — **NOT INSTALLED / not present now** (BOUNDARIES Tool Status); do not cite that path as current. **GPL-3.0** upstream.
@@ -35,7 +35,8 @@
 > **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 AppImage recipe (workspace TMPDIR/HOME; `/tmp` 512 MB):
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 cd tools/apps
 mkdir -p .tmp .home
 run_ink() { TMPDIR=$PWD/.tmp HOME=$PWD/.home QT_QPA_PLATFORM=offscreen \

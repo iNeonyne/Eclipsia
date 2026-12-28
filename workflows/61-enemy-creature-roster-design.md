@@ -1,7 +1,7 @@
 # 61 — Enemy & Creature Roster Design
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Roster owner: which enemies/creatures exist, combat jobs, composition, corruption stages, per-enemy cost. Ch1 proposal: 7 regular types + elite/rare/boss family reuse. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/04 + roles/05; unblock = named evidence in body.
 
 **61 resolution:** Enemies are **2D sprites** (HD-2D cast family, 256×384 frame contract 8/16 dirs) — production spec pointer: **[121](121-hd2d-sprite-cast-contract.md) (new enemy-sprite spec)**; no 3D enemy models/rigs/skinning. Telegraphs are **RED** (fill+edge+pose/audio); purple = corruption/scarf only, never danger. White/red-cross heraldry replaces all former banner colour. Damage robotics LOCKED for Elyra; skin hands.
@@ -472,6 +472,7 @@ A roster entry fails validation when: job or tier missing; telegraph shape outsi
 Playtest method and proof ladder are owned by [27](27-qa-playtest.md); QC verdicts by [58](58-qc-quality-control.md). Metrics without a recorded build, device, and method are `[Unknown]`, not `[Observed]`.
 
 ## 12. QC gates — all NOT RUN
+**Gates status (2026-12-28):** owner = roles/04 + roles/05; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 `[Proposal]` Independent code QC; makers never self-QC code. Art has no independent art-QC gate — maker conformance + Neonyne look verdict decide art. Every gate below is **NOT RUN** as of 2026-12-27 (Chapter 1 not ready, Gate 1A 0/2, device NOT RUN).
 

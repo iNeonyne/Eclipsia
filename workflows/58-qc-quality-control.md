@@ -1,7 +1,7 @@
 # 58 — QC: Quality Control (Independent Inspection + Acceptance Gates)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 58 — QC: Quality Control (Independent Inspection + Acceptance Gates). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 58 — QC: Quality Control (Independent Inspection + Acceptance Gates). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 58 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -12,7 +12,7 @@ pixel-textured, dark-fantasy action RPG, mobile-only Android** (Neonyne
 locks 2026-12-27), Blazium 0.9.149 (Godot 4.8 line), agent studio — AI
 agents make code/art/models, **makers never self-QC substantial work**,
 verdicts are **PASS / FAIL / NOT RUN / BLOCKED**, Neonyne gates
-publish/identity/device/listening. Canon/master directive win on conflict.
+publish/identity/device/listening. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order).
 Accessibility IN SCOPE (2026-12-28 lock); see header.
 monetization.
 
@@ -365,9 +365,10 @@ human/agent checklist.
 
 ## 6. Automated QC: validators, lint, and their limits
 
-**Two-stage asset gate** `[Sourced]`: Stage 1 spec conformance — Khronos
-glTF-Validator on every GLB (JSON report archived as QC evidence;
-`numErrors > 0` fails; specific warnings may be escalated). Stage 2
+**Two-stage asset gate** `[Sourced]`: Stage 1 spec conformance —
+`~/workspace/tools/bin/gltf-transform validate` on every GLB
+(Khronos glTF-Validator is NOT INSTALLED — never invoke it; report
+archived as QC evidence; errors fail, warnings may be escalated). Stage 2
 studio budgets — tris, draw calls/materials, texture size/VRAM, UV
 integrity, bones/influences, naming/manifest — because a spec-valid file
 can still carry 150k polygons. Budgets are per asset class from 41 +
@@ -595,6 +596,7 @@ Sample must be random or stratified across maker/type/scene/production
 order; **maker-selected "best examples" are not a sample.**
 
 ## 11. Game-specific QC gates
+**Gates status (2026-12-28):** owner = 58 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 ### 11.1 Asset + audio acceptance is spec-first and two-part
 
@@ -1249,6 +1251,7 @@ only. No control-chart limits or capability claims from tiny samples;
 creative variation is not manufacturing noise.
 
 ## 16. QC gates QC1–QC8 (checklist)
+**Gates status (2026-12-28):** owner = 58 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 `[Proposal]` Every substantial deliverable passes, in order; any gate
 FAIL/BLOCKED stops downstream claims:

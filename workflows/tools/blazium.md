@@ -1,7 +1,7 @@
 # Tool Playbook — Blazium Engine 0.9.149 (tool-operation reference)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blazium Engine 0.9.149 (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blazium 0.9.149 + export templates 0.9.149.release. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blazium Engine 0.9.149 (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blazium 0.9.149 + export templates 0.9.149.release. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## 1. Version / path / licence
 
@@ -14,7 +14,7 @@
 | Project `[local]` | `game/` (contains `project.godot`, `export_presets.cfg`, `scenes/ scripts/ assets/ tests/`) |
 | Android preset `[local]` | name `Android`, platform Android, package `com.eclipsia.game`, arm64-v8a only, `gradle_build/use_gradle_build=false`, version code 1 / name `0.1.0` |
 | Renderer `[local]` | `gl_compatibility` (desktop + mobile keys in `project.godot`) — changing it is a coordinator decision per playbook 28 §3, not an agent whim |
-| JDK / SDK | Temurin JDK **17** at `~/workspace/tools/jdk-17`; Android SDK/adb/build-tools 34 at `~/workspace/tools/android-sdk`; export templates 0.9.149.release installed. **SDK licences PENDING (Java TCP block) — APK export NOT proven.** |
+| JDK / SDK | Temurin JDK **17** at `~/workspace/tools/jdk-17`; Android SDK/adb/build-tools 36.1.0 (+34.0.0), platforms android-36/34 at `~/workspace/tools/android-sdk`; export templates 0.9.149.release installed. Licence-hash files present (offline equivalent; sdkmanager acceptance not proven). **Debug APK export PROVEN 2026-12-28; device/release NOT RUN** (BOUNDARIES Tool Status). |
 | Licence | MIT (Blazium and Godot upstream). No account, no seat fee, no royalty, no licence gate — that is precisely why headless agent operation is viable |
 | Local record | `~/workspace/tools/ENV.md` § "Engine: Blazium 0.9.149" + § "Blazium pipeline 2026-12-27" |
 

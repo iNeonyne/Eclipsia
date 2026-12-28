@@ -1,7 +1,7 @@
 # 22 — Tools Needed: HD-2D Cast + 3D Isometric Town (free stack)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: installed tool truth, gaps, install policy. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: installed tool truth, gaps, install policy. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Installed truth (use these; do not re-litigate)
@@ -12,7 +12,7 @@
 | 3D town/props | Blender (+addons/config) | Environment/props only — cast is 2D sprites, never 3D models |
 | Version control | Git LFS 3.8.1 | Large binaries via LFS per 37 |
 | Android | JDK 17, Android SDK/adb | Matching Blazium 0.9.149 templates only; never mix Godot templates |
-| Images/atlas | ImageMagick, Python+Pillow, Tiled, Unfaker (allowed), tools/bin: spritepacker, oxipng, pngquant | Fake-pixel cleanup = Unfaker only |
+| Images/atlas | ImageMagick, Python+Pillow, Tiled, Unfaker (allowed), tools/bin: godot_universal_spritepacker, oxipng, pngquant | Fake-pixel cleanup = Unfaker only |
 | 3D optimisation | tools/bin: gltfpack, glTF-Transform, KTX | Engine GLBs: gltfpack only `-noq -kn -km` (41); Draco/meshopt/quantize banned for import |
 | Code/QA | tools/bin: gdtoolkit (gdlint/gdformat/gdparse), shellcheck, actionlint, pre-commit, gitleaks; Node | Independent code QC runs these; makers never self-QC |
 | Audio | ffmpeg, tools/bin: rfxgen | OGG music, WAV SFX |
@@ -59,6 +59,7 @@ Skip: paid/signup tools, MCP/network editor services without security
 review + explicit go, second texture encoder, any banned tool above.
 
 ## Gate
+> Gate status 2026-12-28: NOT RUN until run; owner: 22 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Owner: 22. PASS = every command in a ticket names an installed tool
 above and its smoke output is recorded; FAIL = command names a

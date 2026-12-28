@@ -1,34 +1,36 @@
 # Playbook Boundaries — who owns what (anti-redundancy / anti-conflict)
 
-> **Lock pointer:** Locked Decisions + Tool Status below are the single
-> source (2026-12-28, owner: coordinator). Every other file links here
-> instead of restating them.
-> **Owner:** coordinator (this file) · precedence: user's latest direction
-> > canon > `studio/OPERATING-CONTRACT.md` (process) > this file
-> (playbook ownership/tie-breaker) > owner Playbook > older research.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: coordinator — Locked Decisions (PB-D1–PB-D15) + Tool Status below are the single source (2026-12-28); every other file links here instead of restating them. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: this file.
 
 Created 2026-12-27 audit. **This file is the tie-breaker when two
 Playbooks say different things.**
 
-## Locked Decisions (2026-12-28, owner: coordinator) — single source
+## Locked Decisions PB-D1–PB-D15 (2026-12-28, owner: coordinator) — single source
+
+**Namespace:** **PB-D<n>** = playbook locks in this file. **D<n>** alone =
+studio decision-queue entries in `studio/LEDGER.md` (integrator-owned) —
+a different namespace. A bare `D<n>` citing a playbook lock anywhere in
+`workflows/` is a defect; write PB-D<n>. Ledger D = studio queue,
+PB-D = playbook locks.
 
 | # | Decision (locked; contradicting text anywhere is a defect) |
 |---|---|
-| D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
-| D2 | **12 white crystal shards** on a **separate 2D layer** — LOCKED. |
-| D3 | Elyra has **skin hands** (NOT mechanical gloves). **Damage-state robotics LOCKED:** more robotic as HP drops; crystals stay white. |
-| D4 | **NAVY IS A VIOLATION** (user ruling): no navy/blue anywhere. UI dark token = purple-black **#14101C** family. |
-| D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
-| D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
-| D7 | **Camera:** orthographic, yaw 45°, pitch **−35.264°** (true iso), ~9 m, **128 px/m**. (−30° dimetric and −26.57° screen-slope-as-pitch are superseded.) |
-| D8 | **Streaming cell 64 m. Elyra move speed 4.5 m/s. Input buffer 200 ms.** |
-| D9 | **Cooking/rest EXISTS in Ch1** (sanctuary/camp only, "Second Bowl"); materials exist. **Healing = sanctuary + limited non-farmable draughts;** cooking buffs are separate from healing. |
-| D10 | **Portraits = detailed 2D** (never 3D-render). |
-| D11 | **Accessibility IN SCOPE (baseline):** text scale, telegraph shape+colour, reduce flash/shake, touch-zone size. Owner: **role 09** (UI/UX); topic 16 implements. |
-| D12 | **Mobile-only Android:** no desktop, WASD/keyboard, gamepad or ultrawide. **Blazium 0.9.149 + GDScript.** |
-| D13 | **Pixel Snapper BANNED** — mention only as banned; delete/never surface its command blocks. **Unfaker allowed** (Track B fake-pixel cleanup). |
-| D14 | **QC:** independent code QC (makers never self-QC code); **NO independent art-QC gate** — user's look verdict decides art. |
-| D15 | **Draw calls (single source, this file): design ≤120 / target ≤150 / ship-block >300.** |
+| PB-D1 | **HD-2D:** detailed 2D cast in a 3D isometric town. Elyra/NPC sprites **256×384**, **8 directions guaranteed / 16 stretch**. Sprite-cast + NPC/enemy sprite spec owner: **121-hd2d-sprite-cast-contract.md**. |
+| PB-D2 | **12 white crystal shards** on a **separate 2D layer** — LOCKED. |
+| PB-D3 | Elyra has **skin hands** (NOT mechanical gloves). **Damage-state robotics LOCKED:** more robotic as HP drops; crystals stay white. |
+| PB-D4 | **NAVY IS A VIOLATION** (user ruling): no navy/blue anywhere. UI dark token = purple-black **#14101C** family. |
+| PB-D5 | **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra scarf/lining; red = danger/hostile telegraphs/eyes/gems; clothing black+gold. **Telegraphs are RED** (shape+colour, never purple fill). |
+| PB-D6 | **Renderer `gl_compatibility`** (matches `game/project.godot`). Forward+/Mobile-Vulkan-primary wording is superseded. |
+| PB-D7 | **Camera:** orthographic, yaw 45°, pitch **−35.264°** (true iso), ~9 m, **128 px/m**. (−30° dimetric and −26.57° screen-slope-as-pitch are superseded.) |
+| PB-D8 | **Streaming cell 64 m. Elyra move speed 4.5 m/s. Input buffer 200 ms.** |
+| PB-D9 | **Cooking/rest EXISTS in Ch1** (Second Bowl + sanctuary hearths only, "Second Bowl"); materials exist. **Healing = sanctuary + limited non-farmable draughts;** cooking buffs are separate from healing. |
+| PB-D10 | **Portraits = detailed 2D** (never 3D-render). |
+| PB-D11 | **Accessibility IN SCOPE (baseline):** text scale, telegraph shape+colour, reduce flash/shake, touch-zone size. Owner: **role 09** (UI/UX); topic 16 implements. |
+| PB-D12 | **Mobile-only Android:** no desktop, WASD/keyboard, gamepad or ultrawide. **Blazium 0.9.149 + GDScript.** |
+| PB-D13 | **Pixel Snapper BANNED** — mention only as banned; delete/never surface its command blocks. **Unfaker allowed** (Track B fake-pixel cleanup). |
+| PB-D14 | **QC:** independent code QC (makers never self-QC code); **NO independent art-QC gate** — user's look verdict decides art. |
+| PB-D15 | **Draw calls (single source, this file): design ≤120 / target ≤150 / ship-block >300.** |
 
 ## Tool Status (2026-12-28, verified on disk) — single source
 
@@ -40,9 +42,9 @@ need `export PATH="$HOME/workspace/tools/bin:$PATH"`.
 | Status | Tools |
 |---|---|
 | **INSTALLED** | Blazium 0.9.149 · Blender (+addons/config) · Git LFS 3.8.1 · JDK 17 · Android SDK + adb · ImageMagick 7.1.2 · gitleaks 8.30.1 · Unfaker (unfake-cli 1.4.0) · Tiled 1.12.2 · Python + Pillow (+fontTools) · ffmpeg · ripgrep · Node · `~/workspace/tools/bin`: gdtoolkit, godot-universal-spritepacker, oxipng, pngquant, gltfpack, glTF-Transform, KTX/toktx, rfxgen, actionlint, shellcheck, pre-commit |
-| **NOT INSTALLED** | Krita · Inkscape · Audacity · LMMS · Material Maker · LibreSprite/Aseprite · laigter · sox · astcenc (also: Sculta, pixfix, spright, jsfxr, scrcpy, inklecate, uv — historical records only; do not run their commands) |
-| **BANNED** | Pixel Snapper (D13) — never install/build/run; mention only as banned |
-| **CAVEAT** | Android SDK installed (adb, build-tools 34) but **SDK licenses PENDING** (Java TCP block, per `~/workspace/tools/ENV.md`) — **APK export is NOT proven**; do not claim it until licenses accept + an export actually runs. Blazium export templates present; Aseprite NOT installed (paid). |
+| **NOT INSTALLED** | Krita · Inkscape · Audacity · LMMS · Material Maker · LibreSprite · **Aseprite** (paid; trial cannot save — separate entry, not LibreSprite) · laigter · sox · astcenc (also: Sculta, pixfix, spright, jsfxr, scrcpy, inklecate, uv — historical records only; do not run their commands) |
+| **BANNED** | Pixel Snapper (PB-D13) — never install/build/run; mention only as banned |
+| **CAVEAT** | Android: build-tools **36.1.0** (+34.0.0) and platform **android-36** (+android-34) installed 2026-12-28 (official archives, SHA1-verified vs Google manifest, per `~/workspace/tools/ENV.md` update + disk check); `android-sdk/licenses/` holds the 6 standard published licence-hash files (offline equivalent of `sdkmanager --licenses`; Java TCP still blocked, so first-party sdkmanager acceptance is **not** proven — rerun it once Java networking works). **Proven:** headless Blazium debug APK export PASS 2026-12-28 (attempt 5, EXIT=0; aapt2 badging + apksigner verify v2/v3 + zipalign read-back PASS; evidence `studio/evidence/apk-cycle3/`). **Not proven / NOT RUN:** device install + on-device run, release AAB + release signing, Play upload. Publish/send still needs explicit Neonyne go. Export gotcha: keep >~400M free in /tmp and set `JAVA_TOOL_OPTIONS=-Djava.io.tmpdir=$HOME/workspace/tools/tmp-export`. |
 
 Superseded tool claims: "Blazium + Blender + Git LFS only", Tiled/
 pngquant/gltfpack/oxipng/Unfaker as deleted-or-not-installed, and any
@@ -58,13 +60,16 @@ header, not part of it):
 ```md
 # <NN> — <Title>
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: <owner/owns phrase from the file; tool files also carry their Status (verified …) banner here>. Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = <owner>; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: <owner/owns phrase; tool files also carry Status (verified …) here>. Precedence: `<relative>/studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
+> Gates: NOT RUN until run; owner = <owner>; unblock = named evidence in body. (Line 3 only if the file has gates.)
 ```
 
-Line 3 only if the file has gates. Owner info must not be lost in
-the shrink (roles keep coverage ownership in line 2).
+This is the **single** header spec — other files point here, never
+restate a variant. Owner info must not be lost in the shrink (roles
+keep coverage ownership in line 2). A summary/intro after the header
+is plain text, not a second blockquote (summary card only if >800
+lines). Validator enforces this for `roles/` + `tools/` + READMEs.
 
 ## Merges/cuts end state (2026-12-28; counts reconciled)
 
@@ -78,30 +83,20 @@ new **121** owns the sprite-cast contract and 5 new tool files
 spritepacker) were added. **Counts: 119 topics, 16 roles, 27 tool
 files** (+ tools/README).
 
-## Precedence rules (in order)
+## Playbook tie-break rules (subordinate to contract §1)
 
-1. **User's latest direction (2026-12-28)** — **HD-2D carve-out:
-   detailed 2D sprite cast (Elyra/NPC 256×384, 8 guaranteed / 16 stretch,
-   12 white crystal shards as separate 2D sprites) in an isometric 3D
-   town** (ortho ~9 m, 128 px/m), **mobile-only Android, no desktop**,
-   Blazium 0.9.149 + GDScript. Any "Android + desktop", 3D-Elyra,
-   pure-2D-world, WASD/keyboard/gamepad/ultrawide, or Forward+
-   instruction anywhere is **dead scope**, even if a checklist still
-   lists it. The HD-2D sprite cast is explicitly **not** dead scope.
-   Full set: Locked Decisions D1–D15 above (incl. navy violation D4,
-   red telegraphs D5, `gl_compatibility` D6, true-iso camera D7).
-2. **Canon locks** — shards assemble Dual Blades/Sword/Scythe (never
-   solid/hilt); ultimate damages Elyra, floor 1 HP; telegraph ≥0.45 s;
-   ≤6 enemies / ≤3 telegraphs; boss phases 66/33; **input buffer
-   200 ms**; no conventional gear; white crystal = Elyra/sanctuary
-   only; purple = corruption + Elyra scarf; corruption never in
-   Briarford plaza; fast travel sanctuary→sanctuary until Neonyne
-   signs a change.
-3. **The owner Playbook in the table below** owns the rule/number.
+Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.
+The rules below only break ties *between Playbooks* at step 6 of that
+order; they never override canon, the contract, PB-D1–PB-D15 above, or
+Neonyne's latest explicit direction. Dead scope (desktop/WASD/keyboard/
+gamepad/ultrawide, 3D Elyra, pure-2D world, Forward+) stays dead even
+if an old checklist lists it; the HD-2D sprite cast is not dead scope.
+
+1. **The owner Playbook in the table below** owns the rule/number.
    Every other file may keep a ≤5-line summary + link, never a second
    table. If you find a second table, the owner's wins and the copy
    is a defect to report to Playbook Scout (role 17).
-4. **Newer dedicated Playbook beats older general one** (e.g. 43 beats
+2. **Newer dedicated Playbook beats older general one** (e.g. 43 beats
    01/20 on interiors; 46 beats 16/29 on minimap; 52 beats 08/24 on
    renderer cost; 48 beats 19 on ultimate cost; 49 beats 19 on tree;
    53 beats 06/26 on ground production; 54 beats 04 on making craft;
@@ -110,7 +105,7 @@ files** (+ tools/README).
    controller/physics/collision; 61 beats 17/31 on roster composition;
    21 (expanded) beats 46 on sanctuary spacing metres/minutes, 46 keeps
    fast-travel UX).
-   **Enumeration complete to 120:** 61 roster, 62 chapter/arc, 63 arcs,
+   **Enumeration complete to 121:** 61 roster, 62 chapter/arc, 63 arcs,
    64 scene craft, 65 branching, 66 narrative state, 67 portraits,
    68 post-launch, 69 building kit, 70 shard forms, 71 inventory,
    72 weather/clock, 73 corruption, 74 token economy, 75 puzzle,
@@ -129,18 +124,18 @@ files** (+ tools/README).
    older general files on its subject; the ownership table below is the
    complete list for the end state (11/36 cut; 119 topics, 16 roles,
    27 tool files).
-5. **Stricter budget wins interim** until device proof replaces the
+3. **Stricter budget wins interim** until device proof replaces the
    provisional table below. Numbers are proposals, not facts.
-6. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
+4. **Roles own RACI/handoffs, topics own rules/numbers.** A number in
    `roles/` that differs from its topic is wrong by definition.
-7. **Tool-status truth:** the Tool Status table above is the only
+5. **Tool-status truth:** the Tool Status table above is the only
    source. NOT INSTALLED tools are historical/research mentions until
    re-verified and re-installed under 22's install policy. Pixel
-   Snapper BANNED (D13); Unfaker allowed and installed.
-8. Excluded, never re-propose: localization, marketing, monetization.
-   **Accessibility is IN SCOPE baseline (D11, owner role 09)** — older
+   Snapper BANNED (PB-D13); Unfaker allowed and installed.
+6. Excluded, never re-propose: localization, marketing, monetization.
+   **Accessibility is IN SCOPE baseline (PB-D11, owner role 09)** — older
    "accessibility excluded" text is superseded.
-9. **NOT-RUN aging (audit order 1):** every NOT RUN is date-stamped with owner +
+7. **NOT-RUN aging (audit order 1):** every NOT RUN is date-stamped with owner +
    unblock condition and ages in each digest (`studio/04-GATES-AND-QC.md` §4).
    Gate/critical-path NOT RUN older than 1 cycle, or any NOT RUN older than
    3 cycles, escalates to coordinator cut/re-scope/Neonyne decision packet —
@@ -187,7 +182,7 @@ files** (+ tools/README).
 | Hand-painted pixel-texture making craft (paint/bake/trim/atlas/clusters) | **54** | 04 (density numbers), 30, 41 |
 | Art direction, style lock, colour law + palette construction/governance/testing (§4.6–4.10) + **concept art production process §8A** (stages/variants/selection/handoff/AI governance) + **concept art for 3D models §8B** (model-ready sheet spec: ortho turnaround/alignment, construction/parts, material + geometry-vs-texture callouts, AI view audit) | **30** (expanded 2026-12-27) | 04 (texel execution), 24 (lighting), 31 (cast look), 54 (paint craft), 72 (phases), 06/03/61/69/70 (subject sheets), 58 (verdict system), 74 (cost) |
 | **Pipeline ownership:** asset pipeline, import validation, per-asset budgets, **tris allocation/counting, external-model wireframe triage, six-sign wireframe review, polygon distribution (§5.3–5.7)**, **model QC defect catalogue/detection/evidence (§16)** | **41** | 01, 02, 03, 12, 22, 54, 58 (verdict system), 60 |
-| **VFX ownership:** VFX construction + glow construction §16 (24 owns glow on/off look decision); telegraphs RED shape+colour (D5) | **15** | 24, 25, 70 (emissive tiers), 07 (telegraph rules) |
+| **VFX ownership:** VFX construction + glow construction §16 (24 owns glow on/off look decision); telegraphs RED shape+colour (PB-D5) | **15** | 24, 25, 70 (emissive tiers), 07 (telegraph rules) |
 | Audio/music/SFX | **14** (batch audio = tools/ffmpeg; Audacity/LMMS/sox NOT INSTALLED, no per-tool files) | 15 |
 | UI/HUD system, touch controls | **16** | 29, 42, 46, 51 |
 | Icon craft/production | **51** | 16 |
@@ -223,12 +218,12 @@ files** (+ tools/README).
 | Inventory, items, consumables, key/quest/lore items (no gear) | **71** | 19 (curves/prices), 48 (healing numbers), 42, 16, 51, 56 |
 | Weather + day/night as system (clock/phases/couplings) | **72** | 24 (look), 15 (construction), 47 (routines), 52 (cost) |
 | Corruption system: stage ladder, spread/cleanse/sever/absorb rules | **73** | 59 (truth/reveal), 45/61 (local execution), 30 (colour law), 07 |
-| Dialogue portraits & expression art — **detailed 2D, never 3D-render (D10)** | **67** | 31 (look), 13 (words), 55 (staging), 16 (UI), 51 |
+| Dialogue portraits & expression art — **detailed 2D, never 3D-render (PB-D10)** | **67** | 31 (look), 13 (words), 55 (staging), 16 (UI), 51 |
 | Post-launch chapter/content-update pipeline, save-compat across chapters | **68** | 35 (Play steps), 20, 57, 10 |
 | Puzzle grammar, teach/test/twist, hint ladder, puzzle state/reset | **75** | 06, 33, 70, 42, 80 |
 | Status effects, elemental application/reactions, poise/stagger/interrupt | **76** | 07, 48 (numbers), 49, 61, 15, 51 |
 | Target selection/priority, soft lock, magnetism, manual aim, haptics | **77** | 07, 42, 29, 60, 25 |
-| Cooking/food/rest mechanics (**exists Ch1, sanctuary/camp only, Second Bowl; materials exist; buffs ≠ healing, D9**), meal buffs, recipes, rest loop | **78** | 71, 19, 13/63, 72, 20 |
+| Cooking/food/rest mechanics (**exists Ch1, Second Bowl + sanctuary hearths only, Second Bowl; materials exist; buffs ≠ healing, PB-D9**), meal buffs, recipes, rest loop | **78** | 71, 19, 13/63, 72, 20 |
 | Town restoration projects, town-state tiers, before/after deltas | **79** | 47, 32, 69, 13, 19, 66 |
 | Secrets, collectible sets, discovery signalling/rewards | **80** | 06, 21, 46, 71, 13, 75 |
 | Faction standing/reputation memory, splits, hostility rules | **81** | 59 (truth), 13, 31, 65, 82 |
@@ -246,7 +241,7 @@ files** (+ tools/README).
 | Crafting, alchemy, repair | **93** | 78, 71, 19, 82, 79 |
 | Replay, New Game+, chapter select, completion marks | **94** | 65, 62, 20, 83, 88 |
 | Sanctuary system: activation, closed service list, safety radius, cleanse ledger, shrine≠sanctuary | **95** | 21 (spacing), 06 (layout), 92 (respawn), 46 (travel UX), 78 (rest), 73 (cleanse) |
-| Healing sources/cadence (**sanctuary + limited non-farmable draughts, D9**), recovery loop, anti-softlock | **96** | 48 (numbers), 71 (items), 78 (rest), 82 (healer), 92, 95 |
+| Healing sources/cadence (**sanctuary + limited non-farmable draughts, PB-D9**), recovery loop, anti-softlock | **96** | 48 (numbers), 71 (items), 78 (rest), 82 (healer), 92, 95 |
 | Door/gate states, keys, sealed gates, shortcut unlocks (no lockpicking) | **97** | 21 (macro gating), 71 (key items), 42, 80, 75, 43, 66 |
 | Quest objective-type contracts, protect/defend/survive, objective failure/retry | **98** | 13 (quest writing), 66 (flags), 87, 92, 46 (markers), 17 |
 | Ground surface-tag contract: footstep/splash/dust/bend/friction responses | **99** | 53 (ground/water), 14, 15, 45, 60, 85, 56 |
@@ -274,9 +269,9 @@ files** (+ tools/README).
 | HD-2D depth/sorting/occlusion engine contract (§12) | **01** | 43, 50, 55, 52 |
 | 2D sprite lighting maps, clamped anti-flat response | **04** | 24, 15, 52, 01 |
 | 256×384 character atlas/memory/streaming packs (§17) | **41** | 52, 113, 20, 04 |
-| Elyra damage-state stages/read (§6A; robotics lock D3) | **121** (spec) + **31** (look) | 67, 05, 30, 70, 96 |
-| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, skin hands, damage-state robotics (D1–D3)** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
-| Accessibility baseline (D11): text scale, telegraph shape+colour, reduce flash/shake, touch-zone size | **roles/09** (owner) + **16** (implementation) | 29 (touch layout), 07 (telegraph rules), 83 (settings) |
+| Elyra damage-state stages/read (§6A; robotics lock PB-D3) | **121** (spec) + **31** (look) | 67, 05, 30, 70, 96 |
+| **HD-2D sprite cast contract: Elyra/NPC/enemy sprite spec, 256×384, 8-dir guaranteed/16 stretch, 12-shard separate 2D layer, skin hands, damage-state robotics (PB-D1–PB-D3); validator `tools/studio/sprite_validator.py`** | **121** | 120 (cleanup), 31 (identity/look), 04 (pixel craft), 05 (rig/animation), 67 (portraits) |
+| Accessibility baseline (PB-D11): text scale, telegraph shape+colour, reduce flash/shake, touch-zone size | **roles/09** (owner) + **16** (implementation) | 29 (touch layout), 07 (telegraph rules), 83 (settings) |
 | Texture/material role duties (role 07 merged 2026-12-28) | **roles/06** | 04/54 (topic rules) |
 | Team-leading role duties (role 15 merged 2026-12-28) | **roles/14** | 39 (method), roles/16 |
 | Balance designer job/RACI | **roles/18** | 48 (numbers) |
@@ -293,7 +288,7 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 | Knob | Canonical provisional | Source owner |
 |---|---|---|
 | Design FPS | **60** (90 optional, 120 gated opt-in, never design around 120) | 29/52 |
-| Renderer | **`gl_compatibility` LOCKED (D6, matches `game/project.godot`)**; Forward+/Mobile-Vulkan-primary superseded; do not build/test two flavours | 52/29 via D6 |
+| Renderer | **`gl_compatibility` LOCKED (PB-D6, matches `game/project.godot`)**; Forward+/Mobile-Vulkan-primary superseded; do not build/test two flavours | 52/29 via PB-D6 |
 | Draw calls incl. shadow/UI/VFX, worst view | **design ≤120 / target ≤150 / ship-block >300** (single source — other files point here, never restate; 180/200/350/500 mentions superseded, see above) | 52/41/29 via this file |
 | Frame time, worst view @60 | **p95 ≤16.7 ms** sustained (soak last-5-min; device NOT RUN) | 52 |
 | Rendered primitives/frame, worst view | **≤750k design** (=250k visible × ≤3 shadow/prepass redraw), **>750k review, >1.2M ship-block unproven** (41's old ≤1.2M design superseded) | 41/52 via this file |
@@ -306,13 +301,13 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 | Texel density | **128 px/m town** (64 px/m superseded), Elyra/NPC sprite 256×384 (128×160 superseded), ortho ~9 m (12 m superseded); hero atlas 256² (512 only on proof); painted 1024 px/m / 2048² superseded | 04 |
 | Texture compression | Per-class: lossless small pixel atlases/UI/hero; ASTC large tiling/environment; never blanket VRAM on pixel atlases | 41/52/04 |
 | GLB optimisation | **Only `gltfpack -noq -kn -km`** may touch engine GLBs. No Draco, no meshopt, no quantization (`KHR_mesh_quantization` refused), no KTX2/WebP until Blazium smoke proof. Never join rigged characters | 41 |
-| Camera | **Ortho yaw 45°, pitch −35.264° true iso, ~9 m, 128 px/m (D7)**; −30° dimetric superseded; **−26.57° is screen slope, never a camera pitch** | 50/01 via D7 |
+| Camera | **Ortho yaw 45°, pitch −35.264° true iso, ~9 m, 128 px/m (PB-D7)**; −30° dimetric superseded; **−26.57° is screen slope, never a camera pitch** | 50/01 via PB-D7 |
 | Input buffer | **200 ms canon** (07's 150/100 superseded) | canon/25 |
 | Ultimate cost | 48 governs: 10–15% max HP test range, HP-actually-paid scaling or healing debt, cadence 45–75 s; 19's ~26% + kill-refund superseded (reopens 1 HP exploit) | 48 |
 | Minimap | No live minimap in Ch1 (proposal, 46): objective chip + compass ticks + full map | 46 |
 | Interiors Ch1 | 3 hero in-place interiors, shrine open, other houses honest facades, one-storey enterable | 43 |
 | Audacity/sox | NOT INSTALLED (Tool Status), per-tool files deleted 2026-12-28; batch audio = ffmpeg (installed) | 14 / tools/ffmpeg |
-| Streaming / speed / buffer | **Cell 64 m; Elyra 4.5 m/s; input buffer 200 ms (D8)** | 20/60/25 via D8 |
+| Streaming / speed / buffer | **Cell 64 m; Elyra 4.5 m/s; input buffer 200 ms (PB-D8)** | 20/60/25 via PB-D8 |
 
 ## How we keep it clean (the answer to "how make sure")
 
@@ -322,9 +317,8 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
    in the same change.
 2. **One table per number.** Copies are defects; grep the number
    before publishing (`find_playbook.py --grep`).
-3. **Boundary header** in every Playbook: owns / does-not-own /
-   supersedes. Retrofitted to early files via this file until each
-   is next edited.
+3. **Boundary header** in every Playbook: the single header spec
+   above (title + ≤3 blockquote lines).
 4. **Audit cadence:** Scout re-runs this audit (overlap Jaccard,
    duplicate-line scan, conflict grep list in
    `AUDIT-2026-12-27.md`, index/router/count check) at each
@@ -341,4 +335,4 @@ Other Playbooks keep ≤5-line summary + link here, never a second table.
 
 ## Studio operating contract (2026-12-28)
 
-Lifecycle, authority and approval rules live in `../studio/OPERATING-CONTRACT.md`. This file remains authoritative for specialist subject ownership and playbook overlap, but cannot override canon, the contract or Neonyne's latest explicit direction.
+Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. This file is authoritative only for specialist subject ownership, PB-D locks and tool status. Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra` (see 121).

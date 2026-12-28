@@ -1,25 +1,25 @@
 # Role 04 — Gameplay / Combat Programming (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gameplay/combat code (VFX construction ownership: role 06); coverage 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
-> Blazium/Godot (GDScript), Blender-authored assets, mobile-first, built by an
-> agent team.
-> **Topic workflows:** `../07-combat-design.md` (combat craft detail),
-> `../06-level-town-design.md` (arenas), `../01-godot-3d-isometric.md`,
-> `../08-mobile-performance-godot.md`, `03-level-town-design.md` (sister role).
-> **Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
-> point to tune, **(T)** to-tune placeholder. Locked: telegraph floor
-> **0.45 s**, **≤6 enemies alive / ≤3 simultaneous telegraphs**, boss phases
-> **66% / 33% HP**, shard forms **Dual Blades / Sword / Scythe**, each
-> **3 skills + 1 ultimate**, dash + soft auto-aim (L, studio contract /
-> workflow 07). Canon §32 shard law wins over generalities: weapons are
-> Elyra's flying white shards visibly assembling — never solid/conventional,
-> no hilt, freeze-frame countable-shards test (L).
-> **Maker ≠ QC.** The agent who implements combat never passes its own gate.
-> Independent QC, integrator, and Neonyne gates (publish / canon-identity /
-> listening & device verdicts) sit outside this role.
+**Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
+Blazium/Godot (GDScript), Blender-authored assets, mobile-only Android, built by an
+agent team.
+**Topic workflows:** `../07-combat-design.md` (combat craft detail),
+`../06-level-town-design.md` (arenas), `../01-godot-3d-isometric.md`,
+`../08-mobile-performance-godot.md`, `03-level-town-design.md` (sister role).
+**Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
+point to tune, **(T)** to-tune placeholder. Locked: telegraph floor
+**0.45 s**, **≤6 enemies alive / ≤3 simultaneous telegraphs**, boss phases
+**66% / 33% HP**, shard forms **Dual Blades / Sword / Scythe**, each
+**3 skills + 1 ultimate**, dash + soft auto-aim (L, studio contract /
+workflow 07). Canon §32 shard law wins over generalities: weapons are
+Elyra's flying white shards visibly assembling — never solid/conventional,
+no hilt, freeze-frame countable-shards test (L).
+**Maker ≠ QC.** The agent who implements combat never passes its own gate.
+Independent QC, integrator, and Neonyne gates (publish / canon-identity /
+listening & device verdicts) sit outside this role.
 
 ---
 

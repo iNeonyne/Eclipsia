@@ -1,7 +1,7 @@
 # 56 — Content Authoring Tools & Data Design
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 56 — Content Authoring Tools & Data Design. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 56 — Content Authoring Tools & Data Design. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 56 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -332,7 +332,7 @@ consequences in the diff.
   the same ownership as the data. A schema change without a data migration (or proof none is
   needed) fails review.
 - Migration scripts: idempotent, deterministic, run headless,
-  `tools/migrate_<kind>_v<N>_to_v<N+1>.py` (uv/ruff per studio tools [Canon context]), with
+  `tools/migrate_<kind>_v<N>_to_v<N+1>.py` (system Python 3.12 + Pillow; **uv and ruff are NOT INSTALLED** — BOUNDARIES Tool Status, never run `uv`/`uvx`/`ruff` commands), with
   before/after fixtures in tests. Running a migration twice = no diff. Migrations never run
   at game runtime for content (runtime migrates *saves*, 20 owns that).
 - Validator accepts exactly the current version per kind (plus explicitly listed legacy
@@ -714,6 +714,7 @@ always says over how much.
 ---
 
 ## 13. QC gates
+**Gates status (2026-12-28):** owner = 56 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 | Gate | Proof | Status |
 |---|---|---|

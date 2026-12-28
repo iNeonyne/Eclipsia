@@ -1,8 +1,8 @@
 # 97 — Locks, Keys, Doors & Shortcuts
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns door/gate states+shortcuts (21 macro gating, 71 key items, 80 secrets). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 97 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Canon] Gating is diegetic and soft: the world shows why Elyra
@@ -35,4 +35,5 @@ Door-state schema · key reachability validator · tell silhouettes ·
 shortcut pairing audit · enemy pathing test · save-state test.
 
 ## 4. Gates (NOT RUN)
+Owner: 97 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 LK1 validator: 0 key-behind-own-door · LK2 states save/reload · LK3 sealed/locked/barred tells distinct in phone-zoom capture (shape+sound) · LK4 shortcut stays open after reload · LK5 0 kite-through-door in combat test · LK6 0 invisible-wall gates in map audit.

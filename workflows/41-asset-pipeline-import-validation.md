@@ -1,7 +1,7 @@
 # 41 — Asset Production Pipeline + Import Validation (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 41 — Asset Production Pipeline + Import Validation (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 41 — Asset Production Pipeline + Import Validation (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 41 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -27,10 +27,7 @@
 3. **12 shards = 12 separate LOCKED 2D sprites.** Each shard is its
    own node/quad with independent transform/visibility (forms are
    arrangements of the 12, never a solid/hilt mesh, never baked into
-   body frames). Draw cost is solved by **batching**: all 12 share
-   one atlas + one material/shader so the renderer can batch them;
-   worst case counted honestly as ≤12 draws in §17.8 math against
-   the BOUNDARIES budget — separateness is never traded for draws.
+   body frames). **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Separateness is never traded for draws.
 4. **Compression extensions banned for engine-bound GLBs**
    (`KHR_draco_mesh_compression`, `EXT_meshopt_compression`,
    required `KHR_mesh_quantization` refused `[Sourced §14]`):
@@ -303,7 +300,7 @@ target, **not** the minimum spec `[canon/local 08]`.
 | House shell (kit-assembled total) | 1,500–4,000 | 1–2 | trim + atlas | Exterior only unless interior is gameplay |
 | Background filler / distant roof | 100–500 | 1 | atlas | Visibility range does the rest |
 | Vegetation (card-based) | ≤1,000 | 1 | atlas | Alpha-scissor; chunked MultiMesh |
-| 12 shards | 0 tris (2D sprites) | 1 shared atlas/material | shard layer pack | 12 separate sprite nodes, batched (§17.8); never merged/baked |
+| 12 shards | 0 tris (2D sprites) | 1 shared atlas/material | shard layer pack | 12 separate `Sprite3D` nodes = 12 draws worst case (§17.8); shared atlas/material cuts binds, not draws; never merged/baked; no 1-draw claim |
 | NPC / enemy / boss / Elyra | 0 tris (256×384 sprites) | 1 atlas pack per residency class | §17.3–17.5 | Frame economy §17.2; no GLB/rig |
 
 Sourced calibration: mobile guides put small props at 100–300 tris
@@ -317,7 +314,7 @@ silent drift.
 
 | Metric | Design target `[Proposal]` | Hard review | Source of tension |
 |---|---:|---:|---|
-| Draw calls incl. shadow/UI/VFX | **BOUNDARIES budget** | **BOUNDARIES.md (single source)** | BOUNDARIES authoritative table (52/41/29); 150/180/350/500 superseded |
+| Draw calls incl. shadow/UI/VFX | **BOUNDARIES PB-D15 (pointer only)** | **BOUNDARIES.md (single source)** | Numbers live in BOUNDARIES PB-D15 only; never restate them here |
 | Visible tris pre-shadow | ≤250k | >500k | `28` ≤500k/300k by mode; sourced scene 100–250k |
 | Rendered primitives/frame | **≤750k** (60) | **>750k review; >1.2M ship-block unproven** | 250k visible × ≤3 shadow/prepass redraw; BOUNDARIES table |
 | Sprite actors on screen | counted in §17.8 cast allocation | — | BOUNDARIES budget |
@@ -549,7 +546,7 @@ preset travels with the source `[Sourced]`.
 
 ### 7.2 Optimisation tools: allowed / banned (the gltfpack limits)
 
-NOT INSTALLED locally (historical claim `[local 22]`): gltfpack 1.3, glTF Transform CLI 4.5.1. Both are
+INSTALLED locally (BOUNDARIES Tool Status): gltfpack 1.3 and glTF Transform CLI 4.5.1 in `~/workspace/tools/bin/` (export PATH first or use the full path). Both are
 web-first tools whose defaults produce files Godot refuses. The
 rules below override any generic "optimize" advice.
 
@@ -570,20 +567,20 @@ asset import test):
 
 ```bash
 # Inspect first — always. Meshes, materials, textures, extensions.
-tools/gltf/node_modules/.bin/gltf-transform inspect asset.glb
-tools/gltf/node_modules/.bin/gltf-transform validate asset.glb
+~/workspace/tools/bin/gltf-transform inspect asset.glb
+~/workspace/tools/bin/gltf-transform validate asset.glb
 
 # Safe cleanup passes (no compression extensions):
-gltf-transform dedup  in.glb out.glb
-gltf-transform prune  in.glb out.glb
-gltf-transform weld   in.glb out.glb
-gltf-transform join   in.glb out.glb   # static only; see warnings
-gltf-transform resize in.glb out.glb --width 256 --height 256
+~/workspace/tools/bin/gltf-transform dedup  in.glb out.glb
+~/workspace/tools/bin/gltf-transform prune  in.glb out.glb
+~/workspace/tools/bin/gltf-transform weld   in.glb out.glb
+~/workspace/tools/bin/gltf-transform join   in.glb out.glb   # static only; see warnings
+~/workspace/tools/bin/gltf-transform resize in.glb out.glb --width 256 --height 256
 
 # gltfpack ONLY in no-quantization, no-compression mode:
-tools/bin/gltfpack -i in.glb -o out.glb -noq -kn -km -r report.json
+~/workspace/tools/bin/gltfpack -i in.glb -o out.glb -noq -kn -km -r report.json
 # LOD copy simplification (never the only LOD0):
-tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
+~/workspace/tools/bin/gltfpack -i in.glb -o lod1.glb -noq -kn -km -si 0.5 -slb
 ```
 
 Warnings that bite:
@@ -638,17 +635,19 @@ Texture import (extracted PNGs) `[Sourced + local 04/08]`:
   enabling** — the setting alone ships uncompressed textures; this
   is the most common false "we enabled compression" claim
   `[local 08]`.
-- Per texture: mipmaps ON for 3D (distance shimmer control; +~33%
-  memory `[Sourced]`), POT size, repeat only for tiling, clamp for
-  atlas/unique.
-- Compression per class `[local 04, proposal]`: test **Lossless**
-  first for small palette/atlas textures (256² RGBA8 = 256 KB,
-  ~341 KB with mips — tiny; block artifacts can shift palette
-  colours), VRAM Compressed (ETC2/ASTC) for large tiling
-  ground/wall and character atlases. Compare side-by-side for
-  colour shift; lock per class, not per whim. Detect-3D auto-
-  switching to VRAM Compressed must not silently override the
-  pixel-atlas decision `[Sourced]`.
+- Per texture: mipmaps ON for **3D town** textures only (distance
+  shimmer control; +~33% memory `[Sourced]`), POT size, repeat only
+  for tiling, clamp for atlas/unique. **No blanket mips:** cast/hero
+  sprite atlases, UI/icons and portraits are mipmaps OFF (§17.5),
+  matching `game/tools/asset_validator.py` (cast PNG lossless,
+  `mipmaps/generate=false`).
+- Compression per class (BOUNDARIES texture row + 57 validator):
+  **Lossless for hero/cast sprite atlases, small pixel atlases,
+  UI/icons, portraits** (block artifacts shift palette colours);
+  VRAM Compressed ASTC only for large tiling environment/ground/wall
+  town textures. Never blanket VRAM/ASTC on pixel/hero atlases.
+  Detect-3D auto-switching to VRAM Compressed must not silently
+  override the lossless cast decision `[Sourced]`.
 - Material filter: **Nearest-with-mipmaps** starting proposal vs
   plain Nearest, decided once by moving-camera phone capture, then
   one standard for all pixel materials `[local 04, verify]`.
@@ -698,7 +697,7 @@ same report). Headless script pattern lives in `12` (headless rules:
 
 ### 8.2 Layer B — GLB file audit (no engine)
 
-Tools: `gltf-transform inspect/validate` (validate runs the
+Tools: `~/workspace/tools/bin/gltf-transform inspect/validate` (validate runs the
 official Khronos validator; exits nonzero on errors `[Sourced]`),
 plus a small own script parsing the GLB JSON chunk for Eclipsia
 rules the spec validator cannot know. Khronos glTF-Validator CLI
@@ -730,7 +729,7 @@ grep + count floors). Headless import PASS is not rendered proof
 
 ```bash
 # Import everything; unexpected ERROR/WARNING lines fail (allowlist reviewed)
-timeout 300 blazium --headless --path . --import 2>&1 | tee build/logs/import.log
+timeout 300 ~/workspace/tools/blazium/blazium --headless --path . --import 2>&1 | tee build/logs/import.log
 # Then a SceneTree script loads each manifest asset and asserts:
 #  - scene loads, root name/type as contracted, scale 1,1,1
 #  - MeshInstance3D count, surface count, material names = shared mat_*
@@ -753,6 +752,7 @@ timeout 300 blazium --headless --path . --import 2>&1 | tee build/logs/import.lo
 | C07 | Worst-view scene budget counters (draw calls/primitives/VRAM) within §5.2 in test scene | WARN until device proof |
 
 ### 8.4 What automation cannot decide (judged gates)
+**Gates status (2026-12-28):** owner = 41 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Silhouette readability, palette/value separation (greyscale +
 25%-shrink tests, `30`), texel-size match beside reference pieces,
@@ -814,7 +814,7 @@ pieces share footprint/pivot/UV layout with base piece.
 Craft/identity in `02/05/31` (2D sections); pipeline contract is
 §17: 256×384 atlas packs, 8-dir guaranteed / 16 stretch, layered
 quad, wrapper `CharacterBody3D` + capsule (60), **12 separate shard
-sprites** sharing atlas/material (batched, §17.8), skin hands at
+sprites** sharing atlas/material (12 `Sprite3D` draws worst case, §17.8; no 1-draw claim), skin hands at
 full health + robotic-internals damage variants, 2D portraits.
 No GLB/T-pose/rig/skin/LOD-mesh step exists. Identity changes are
 an owner gate; pipeline never "fixes" identity.
@@ -865,6 +865,7 @@ records are kept labelled historical and never deleted in cleanups
   Neonyne look verdict can demote any asset back to candidate.
 
 ## 11. QA gates PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = 41 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Definitions (honest reporting, roles 11/12):
 
@@ -1002,11 +1003,12 @@ Existing playbooks consulted: `README, 01, 02, 03, 04, 12, 22, 28,
 ### 14.4 gltfpack / glTF Transform behaviour and limits
 - https://meshoptimizer.org/gltf/
 - https://raw.githubusercontent.com/zeux/meshoptimizer/b2330430776a95a1545f03fc7bf16927f8cadc59/gltf/README.md
-- Local: `tools/bin/gltfpack -h` (v1.3, `-noq` wording),
-  `gltf-transform --help` (v4.5.1 command list), workflow `22`
+- Local: `~/workspace/tools/bin/gltfpack -h` (v1.3, `-noq` wording),
+  `~/workspace/tools/bin/gltf-transform --help` (v4.5.1 command list), workflow `22`
   well-v2 measurements.
 
 ### 14.5 Validation / CI gates (Khronos validator, budgets, fixtures)
+**Gates status (2026-12-28):** owner = 41 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 - https://raw.githubusercontent.com/emackey/glTF-Validator/main/README.md
 - https://docs.mint.gg/guides/automated-3d-asset-qa-pipelines-gltf-transform-cli-budgets-and-ci-guide
 - https://www.3d-geospatial.com/digital-twin-troubleshooting-and-reliability/data-validation-and-qa-gates/validating-gltf-assets-with-the-khronos-validator/
@@ -1330,15 +1332,17 @@ decision (52), tested once, not per asset.
   **pair**, not just the mode `[Sourced]`. Measured pixel-art
   damage: ETC2 changed 44.2% pixels by ≥16 levels, ASTC 4×4
   3.9% but still shifted palette + alpha fringe risk
-  `[Sourced]`. Proposal: palette albedo ≤512 px → Lossless
-  (512²+mips 1.33 MiB, palette-exact); ASTC HQ only large
-  atlases >1024/terrain/non-palette maps; ETC2 never.
+  `[Sourced]`. Rule (BOUNDARIES + validator): hero/cast/palette
+  atlases → **Lossless, no mips**, whatever their atlas size;
+  ASTC HQ only large tiling terrain/environment/non-palette town
+  maps; ETC2 never on cast/palette art.
   Palette-exact assets: 0 changed pixels vs source. ASTC
   assets: report % pixels Δ>8/>16, max Δ, palette count
   before/after, alpha-threshold flips (FAIL >0.1% cutout
   edge pixels `[Proposal]`).
-- **Mipmaps required** for all 3D textures (import flag
-  assert); material filter = Nearest-with-mipmaps asserted
+- **Mipmaps required for 3D town textures only** (import flag
+  assert); cast/hero atlases assert mipmaps OFF (§17.5, validator);
+  no blanket-mips rule. Material filter = Nearest-with-mipmaps asserted
   on the material (project default Linear silently blurs
   pixel look). Shimmer test = pan capture frame-difference.
 - **Alpha:** histogram opaque/transparent/intermediate;
@@ -1420,11 +1424,11 @@ skeleton, weights, influences or bone budgets exist for cast.
 Checks are §17.9 CA1–CA8: frame economy, cell margin ≥8 px,
 mirror map, trim-margin restoration (feet never swim), direction
 tokens, skin-hands full-health set + robotic damage set present,
-12 shards separate + batched, portrait pack separate. Town
+12 shards separate `Sprite3D` nodes (12 draws worst case, shared atlas/material, no 1-draw claim), portrait pack separate. Town
 animated props (doors/gates) keep clip name/duration/loop checks.
 Shadow/memory: cast alpha-scissor casters pay fragment cost in
-shadow pass (counted §17.8); ASTC bytes = blocks×16 B ×4/3 mips;
-lossless RGBA8 W×H×4×4/3. In-engine Performance deltas vs empty
+shadow pass (counted §17.8); town ASTC bytes = blocks×16 B ×4/3 mips;
+cast lossless RGBA8 = W×H×4, no mip factor (§17.5). In-engine Performance deltas vs empty
 scene = true cost; device proof arbitrates (52/08).
 
 ### 16.7 Import pitfalls + validator interpretation
@@ -1714,196 +1718,123 @@ https://testmuai-qa.com/blog/llm-evaluation-framework/
 
 ## 17. 256×384 character atlas, memory + streaming production (2026-12-28)
 
-> Scout approved topic 4. Context `[canon/local 04]`: detailed 2D
-> cast in the 3D iso world, Elyra gameplay cell **256×384**,
-> detailed v3 portrait, crystals 2D; NPC/enemy same cell is the
-> working context for this section. **8 directions guaranteed, 16 = stretch.** Draw budget: BOUNDARIES.md pointer only (§5.2). Every number below is `[Proposal]` or
-> labelled arithmetic until the §17.9 gates run — **all NOT RUN**.
+> **121 wins:** `121-hd2d-sprite-cast-contract.md` owns the sprite-cast
+> contract (cell/pivot/directions/state sets/damage variants/shard
+> anchors/sorting/atlas packing/validator). This section is a pointer
+> plus the import/residency application of 121 — it never re-decides
+> 121 numbers. On any conflict below, 121 governs and this text is the
+> defect. Draw budget: BOUNDARIES PB-D15 pointer only (§5.2). Every
+> number below is `[Proposal]` or labelled arithmetic until the
+> §17.9 gates run — **all NOT RUN**.
 
 ### 17.1 Ownership — what this section does not re-decide
 
-- `41` (here): frame/atlas production contract — frame economy,
-  pack sizes, packing, naming/manifest, per-pack import preset,
-  character residency sub-budgets, validation. Generic texture
-  traps stay §7.3/§16.5; this section applies them to characters.
-- `52`: renderer, filtering doctrine, ASTC-vs-lossless look,
-  draw-call/thermal proof. `113`: residency/hitch contract,
-  warm-up, spike log. `20`: streaming rings, threaded loading,
-  PSS/texture ceilings. `04`: cast↔environment cohesion, density
-  ratio, grounding/shared light, mirror-asymmetry verdict (PX9).
-  `67`: portrait craft. Conflict → stricter number wins, record it.
+- `121`: cast contract — 256×384 cell (boss 384×512 / 512×640
+  exception), feet origin (128,368), 8 directions guaranteed / 16
+  stretch **uniform per character** (partial-16 forbidden), state
+  sets and frame counts (§3), damage variants, 12-shard anchors,
+  sorting, ≤2048×2048 pack, 4 px padding + 2 px alpha dilation,
+  validator spec. Pointer only here.
+- `41` (here): applying 121 to import presets, residency packs,
+  naming/manifest and validation wiring. Generic town texture traps
+  stay §7.3/§16.5.
+- `52`: renderer/frame cost. `113`: residency/hitch. `20`: streaming
+  rings/ceilings. `04`: cohesion/density. `67`: portrait craft.
 
-**Verdict:** at 256×384 the atlas *is* the character budget.
-Uncompressed full-set residency is arithmetically impossible
-(§17.3); production = lean frame sets + ASTC + packs split by
-residency + mirror/trim for non-hero cast. A single monolith
-atlas per character, or lossless gameplay atlases, FAIL review.
+**Verdict:** at 256×384 the atlas *is* the character budget, and the
+locked format is **lossless hero/cast atlases with no blanket mips**
+(BOUNDARIES texture row; `asset_validator.py` cast rule via 57).
+Production = 121 frame sets + residency pack-splitting so only the
+needed state groups are resident + mirror/trim where 121 allows.
+ASTC is for large tiling town/environment textures only — never a
+blanket cast/hero atlas format. A single monolith atlas per
+character FAILs review; so does quoting ASTC cast memory math.
 
-### 17.2 Frame economy — lean core sets `[Proposal]`
+### 17.2 Frame economy — 121 owns the numbers (pointer)
 
-Authored frames, 8-dir, before mirroring. Counts are starting
-budgets to A/B in-engine (feel owners: `25/47/61`), not canon;
-exceeding a row needs a written reason + memory re-sum (§17.3).
+Frame/state counts are **121 §3/§8 only** — do not re-table a second
+economy here. Aligned summary (121 governs): Elyra idle 4, walk 6,
+run 6, attack-light 5, attack-heavy 6, cast/form-swap 6, hurt 2,
+death/down 4 (s only + fade), interact 3 (s/se/sw), plus PB-D1/PB-D2
+damage idle/walk/hurt — 485 frames total at 8-dir; named NPC ~120;
+background NPC ~48; standard enemy ~168; small enemy (192×288)
+~112; elite = standard +24; boss (384×512, huge 512×640) ~300;
+shard set 12 at 64×96. Directions: 8 guaranteed, 16 stretch
+**uniform per character** (121 §2) — locomotion-only-16 with 8-dir
+combat is forbidden. Mirroring only per 121 §2 asymmetry log.
+Exceeding a 121 row needs a written reason + residency re-sum
+(§17.3) in the same ticket.
 
-| Set | Breakdown | Frames |
-|---|---|---:|
-| Elyra locomotion (always resident) | idle 8×2, walk 8×6, run 8×6, dash 8×3, hurt/death 8×2 | **152** |
-| Elyra combat body (shared across shard forms) | light combo 3 hits ×8×5, skill cast 8×6, ultimate 8×8, interact/heal 8×4 | **264** |
-| Elyra total lean | locomotion + combat body | **416** |
-| NPC core | idle 8×2, walk 8×6, gesture 8×2, hurt/death shared 8 | **88** |
-| Enemy core | idle 8×2, move 8×6 (walk/run = playback-rate scale), attack 8×5, hurt/death 8×2 | **120** |
-| Boss core | idle 8×4, move 8×6, attacks 3×8×6, hurt/death 16 | **240** |
+### 17.3 Worked memory math — lossless cast, no mips `[arithmetic]`
 
-Rules that keep the table true:
+One 256×384 frame = **98,304 px**; lossless RGBA8, mipmaps OFF =
+**0.375 MiB/frame** before pack padding waste. MiB = 1,048,576 B.
+Estimates exclude driver alignment and CPU-side copies — measure,
+don't quote (§17.9 CA2). ASTC cast rows are deleted: ASTC cast
+math contradicted BOUNDARIES + the validator and must not be quoted.
 
-- **Never bake form × direction × combo.** Elyra's body combat
-  set is shared; Dual Blades/Sword/Scythe differ by the shard/
-  weapon layer pack (§17.6), only the equipped form resident.
-  Baking 3 forms of body combat triples 264 → 792 frames.
-- **Mirror before authoring more:** author 5 directions
-  (S, SE, E, NE, N), mirror 3 (SW, W, NW) = ×0.625 frames.
-  Default for NPC/enemy; Elyra/boss author 8 only if the PX9
-  asymmetry verdict (scarf, halo, shard side) demands it.
-  Mirrored normal layer needs normal.x inverted in shader
-  (§17.6) or light comes from the wrong side.
-- **16-dir is locomotion-only stretch:** idle/walk/run at
-  16 dirs adds (2+6+6)×8 = **+112 frames** over 8-dir for Elyra
-  (+14.0 MiB ASTC 4×4+mips, §17.3); combat/dash/hurt stay 8-dir
-  with sector snap. Prefer rig/interpolated in-betweens (§17.6)
-  over 112 hand-authored frames. 16-dir combat = reject.
-- Held poses over unique frames: anticipation/impact/recovery
-  timing via per-frame duration (§17.6), smear/afterimage via
-  shader/VFX layer — not extra 256×384 cells.
-- Direction tokens: `n ne e se s sw w nw` (16-dir adds
-  `nne ene ese sse ssw wsw wnw nnw`). Sector boundaries and
-  hysteresis are gameplay (`60`), the atlas just names them.
-
-### 17.3 Worked memory math — raw vs compressed `[arithmetic]`
-
-One frame = 256×384 = **98,304 px**. Mip chain ≈ ×4/3 (+33%)
-`[Sourced §17.10]`. MiB = 1,048,576 B. Estimates exclude
-driver alignment, SpriteFrames/AtlasTexture resources, and
-CPU-side copies — measure, don't quote (§17.9 CA2).
-
-| Format | bpp | Per frame base | Per frame +mips | 152 f (Elyra loco) | 416 f (Elyra lean) | 88 f (NPC) |
-|---|---:|---:|---:|---:|---:|---:|
-| RGBA8 lossless/uncompressed | 32 | 0.375 MiB | **0.500 MiB** | 76.0 MiB | **208.0 MiB** | 44.0 MiB |
-| ASTC 4×4 / ETC2 RGBA | 8 | 0.094 MiB | **0.125 MiB** | 19.0 MiB | **52.0 MiB** | 11.0 MiB |
-| ASTC 6×6 | 3.56 | 0.042 MiB | 0.056 MiB | 8.4 MiB | 23.1 MiB | 4.9 MiB |
-| ASTC 8×8 | 2 | 0.023 MiB | 0.031 MiB | 4.8 MiB | 13.0 MiB | 2.8 MiB |
-| ETC2 RGB (no alpha — unusable for cast) | 4 | 0.047 MiB | 0.063 MiB | — | — | — |
-
-Read the table as the design constraint:
-
-- Elyra lean albedo alone: **208 MiB lossless vs 52 MiB
-  ASTC 4×4+mips** — lossless gameplay atlases are dead on
-  arrival against `20` texture ceilings (≤180/260/380 MiB
-  low/mid/high for *everything*). Lossless survives only for
-  portraits/UI (§17.5) and small palette textures (§16.5).
-- Even ASTC 4×4 Elyra-total (52 MiB) + normal/mask layers
-  (§17.6: +9.0 MiB at half-res) = **≈61 MiB if all resident** —
-  hence pack-splitting (§17.8): locomotion pack ≈22.3 MiB
-  all-layers always-resident; combat pack ≈38.7 MiB loaded by
-  context, not by default.
-- Distinct-type residency is the town/encounter killer:
-  3 NPC types + 4 enemy types unmirrored/untrimmed ASTC 4×4
-  albedo = 3×11 + 4×15 = **93 MiB**. Lever stack `[Proposal,
-  multiplicative estimate]`: mirror ×0.625 × trim-to-bbox
-  ×~0.6 (avg bbox ≈160×340 = 55% of cell; measure per set)
-  × ASTC 6×6 ×0.444 ≈ **×0.17** → ≈16 MiB for the same roster.
-  Each lever needs its quality gate (§17.9); none is free.
-- PNG source size and `.godot/imported` size are **not**
-  residency. Budget from format bpp × atlas px × 4/3, verify
+- Elyra 485 body frames (121) ≈182 MiB raw of frame pixels if *all*
+  resident — therefore never all resident: residency packs split by
+  state group (§17.8), only current groups loaded. Idle+walk alone
+  is 80 frames ≈30 MiB of pixels, packed as 3× 2048² atlases
+  (§17.4) = 48 MiB resident atlas space lossless/no-mips — the
+  honest cost that pack-splitting, trim-with-pivot-offset (121 §7)
+  and state-group residency must manage. No format trick hides it.
+- Named NPC ~120 f ≈45 MiB pixels; standard enemy ~168 f ≈63 MiB;
+  background NPC ~48 f ≈18 MiB — per *type*, before padding. Roster
+  residency is therefore a distinct-types budget (§17.8), not a
+  per-instance one; mirror pairs (121 §2) halve authored cost where
+  the asymmetry log allows.
+- PNG source size and `.godot/imported` size are **not** residency.
+  Budget from atlas px × 4 B (lossless, no mip factor), verify
   against `Performance` VRAM monitors on device (`52/113`).
 
-**Cast sub-budgets `[Proposal, inside 20 ceilings]`:**
-Elyra always-resident ≤24 MiB all layers; NPC+enemy resident
-pool ≤32 MiB mid / ≤16 MiB low (distinct types, after levers);
-portraits ≤8 MiB; **total cast ≤64 MiB mid / ≤32 MiB low**.
-POCO X6 Pro (8/12 GB, Mali-G615 `[Sourced §17.10]`) is the
-proof device, **not** the floor — budgets are set POCO-class
-and below, per `20` tier table.
+**Cast sub-budgets:** the old ASTC-derived MiB caps are void.
+Re-derive pinned/context/roster caps from the lossless arithmetic
+above inside `20` ceilings at CA2/CA6 and record them here with
+date+owner; until then cast residency is **NOT RUN / unproven**,
+not a number to quote. POCO X6 Pro is the proof device, not the
+floor.
 
-### 17.4 Atlas sizes + packing `[Proposal]`
+### 17.4 Atlas sizes + packing — 121 §7 governs (pointer)
 
-Pack unit = residency unit. Prefer 2048-wide packs: fine
-streaming granularity, fast threaded load, no all-or-nothing
-4096² (21.3 MiB ASTC 4×4+mips / 85.3 MiB RGBA+mips resident
-to show one frame).
+Pack per character × state group into **≤2048×2048 atlases**
+(spritepacker installed), **4 px padding + 2 px alpha dilation**
+between frames, no rotation for cast frames, trim only with
+recorded pivot offset (121 §7). Honest packing at 264×392 pitch:
+a 2048² atlas holds 7×5 = **35 frames**; an 80-frame idle+walk set
+needs **3 atlases** at 2048² (4096×2048 holds 75, still not 80) —
+larger atlases only if device proof allows, recorded in manifest.
+Cell padding: ≥4 px transparent left/right/top, feet origin
+(128,368) (121 §1); validator FAILs edge contact. Sort packs by
+residency class first, character second (§17.8); one pack = one
+import preset (§17.5); never mix portrait/UI packs into gameplay
+cast packs.
 
-| Atlas | Grid frames (untrimmed) | RGBA8+mips | ASTC 4×4+mips | ASTC 6×6+mips | Use |
-|---|---:|---:|---:|---:|---|
-| 2048×1536 | 32 (8×4) | 16.0 MiB | 4.0 MiB | 1.8 MiB | One animation × 8-dir block (4 f/dir) |
-| **2048×3072** | **64 (8×8)** | 32.0 MiB | **8.0 MiB** | 3.6 MiB | **Default pack**: walk+run, or combat chunk |
-| 4096×3072 | 128 (16×8) | 64.0 MiB | 16.0 MiB | 7.1 MiB | Elyra locomotion class only, if load proof passes |
-| 2048×4096 | 80 grid (8×10, 93.8% util) | 42.7 MiB | 10.7 MiB | 4.7 MiB | Trimmed MaxRects roster pack |
-| 4096×4096 | 160 grid | 85.3 MiB | 21.3 MiB | 9.5 MiB | Cap; boss/hero only with written reason |
+### 17.5 Compression, mipmaps, import presets — lossless cast
 
-Packing rules:
+Locked rule (BOUNDARIES texture row, 52 §8.1, 57 validator):
+**hero/cast sprite atlases lossless, mipmaps OFF; no blanket mips;
+ASTC only for large tiling town/environment textures.**
 
-- **Cap 4096 per side** until floor-device max-texture proof;
-  never 8192 character atlases `[Proposal]`.
-- Untrimmed grid for Elyra locomotion/combat (pivot stability,
-  trivial frame-index UV maths §17.6). Trimmed MaxRects +
-  recorded margin/offset for NPC/enemy/portrait/rig parts,
-  where the ×~0.6 saving pays for the manifest complexity.
-  Trimmed frame without margin restoration = FAIL (feet swim).
-- **Safe margin inside the cell:** art bbox ≤240×368, ≥8 px
-  transparent border, alpha-border dilation/extrude on pack.
-  At iso zoom the cast minifies ~1.8× (384 authored → ~210
-  screen px at ortho 9 m/1080p `[local 04]`), so mip 1–2 is
-  sampled in normal play; 8 px gutter survives mip 2 bleed
-  and ASTC 4×4 blocks straddling cells. Art touching a cell
-  edge = packer FAIL, not an artist note.
-- Sort packs by residency class first, character second
-  (§17.8): a pack must never mix always-resident locomotion
-  with boss-only ultimate frames.
-- Utilization gate: ≥85% grid packs (2048×3072 = 100% by
-  construction), ≥70% trimmed packs, else repack smaller —
-  empty atlas px still cost full bpp.
-- One pack = one import preset (§17.5). Mixing portrait
-  (lossless, no mips) into a gameplay pack forces the worst
-  preset on both.
-
-### 17.5 Compression, mipmaps, import presets `[Sourced + proposal]`
-
-Engine facts `[Sourced §17.10]`: Godot VRAM Compressed +
-`compress/high_quality=true` → ASTC on mobile; `false` → ETC2.
-Project `rendering/textures/vram_compression/import_etc2_astc
-=true` + **reimport** (§7.3 trap). ASTC is the preferred
-primary on modern Android, ETC2 the fallback; ASTC support
->80% of Play devices, ETC2 >95% `[Sourced]`. Newer Godot
-lines expose `compress/high_quality_mode` (ASTC 4×4 max
-quality / 6×6 compressed / 8×8 max compression, automatic by
-channel count) — **verify it exists in Blazium 0.9.149**
-before any preset below relies on 6×6/8×8 (§17.9 CA1); if
-absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
-
-| Pack class | Preset `[Proposal]` | Mips | Why |
+| Pack class | Preset | Mips | Why |
 |---|---|---|---|
-| Elyra/boss albedo | VRAM Compressed, HQ, ASTC 4×4 | ON | Detailed painterly cell, alpha edge quality; ETC2 alpha damage §16.5 |
-| NPC/enemy albedo | VRAM Compressed, HQ, ASTC 6×6 test (4×4 if look fails) | ON | Roster residency lever; smaller on screen, crowd distance |
-| Normal layer (half-res 128×192/f) | ASTC 6×6 test | ON | Soft lighting response, not identity detail (`04`) |
-| Mask layer (half-res, channel-packed) | ASTC 8×8 test | ON | Rim/emissive/shard masks are low-frequency |
-| Portrait/expression | Lossless, no VRAM compression | OFF if fixed UI size | UI-scale, palette/face exactness; mip chain is +33% for nothing at fixed size |
-| Rig parts / shard layer | As albedo class of owner | ON | In-world, minified like body |
+| Elyra/boss/NPC/enemy albedo (hero/cast) | **Lossless** (`compress/mode=0`) | **OFF** (`mipmaps/generate=false`) | Palette/alpha exactness; validator cast rule; BOUNDARIES lossless hero atlases |
+| Shard layer / rig parts | Lossless, as owner cast class | OFF | In-world cast art, same rule |
+| Portrait/expression, UI/icons | Lossless | OFF | Fixed UI size; mip chain is +33% for nothing |
+| Large tiling town ground/wall/roof | VRAM Compressed ASTC (HQ) | ON | Bandwidth win where palette exactness is not the point (52) |
+| Small palette town atlas/trim | Lossless | Per §7.3 town rule | Block artifacts shift palette colours |
 
-- **ETC2 is a floor-device decision, not a preset:** ETC2 RGBA
-  costs the same 8 bpp as ASTC 4×4 with worse alpha/palette
-  behaviour (§16.5 measured damage). Open decision: ASTC-
-  required minimum spec vs ETC2 build variant vs dual-format
-  shipping — Godot export/Play texture-targeting support for
-  dual variants is `[Verify]`, do not assume it (`52` §8.1).
-- Mipmaps ON for every in-world pack (bandwidth/cache/shimmer
-  `[Sourced]`); alpha-coverage preservation on import
-  (`mipmaps/preserve_alpha_test_coverage` where available)
-  `[Verify in Blazium]` — alpha-scissor cast thinning at
-  zoom-out is the failure it prevents.
-- Filter per class is asserted from the `52/04` decision
-  (detailed ≠ chunky pixel: nearest is not assumed); the
-  validator checks the locked value, makers don't pick per pack.
+- `asset_validator.py` already enforces cast lossless/no-mips
+  (57 §3); a cast `.import` with VRAM compression or mips ON is a
+  validator FAIL, not a tuning choice. Makers don't pick per pack.
+- Alpha coverage at 50%/25% screen size is checked per 121 §7/120
+  §8 without a mip chain to hide behind; shimmer is judged in
+  moving capture at locked pitch, not assumed away.
 - Detect-3D auto-switching must not override these presets
   (§7.3); `.import` sidecars are committed and diff-reviewed.
+- ETC2 never on cast/palette art. ASTC block-size questions apply
+  to town textures only (52), never as a cast residency lever.
 
 ### 17.6 SpriteFrames, layered quad, rig layers, portraits
 
@@ -1928,19 +1859,20 @@ absent, ASTC = 4×4 only and §17.3 6×6/8×8 rows are void.
   rig is the 16-dir/idle-breathing route, frame atlas is the
   combat route — a character uses one per action class,
   recorded in the manifest, never both for the same action.
-- **Crystals/shards:** **12 separate sprite nodes/quads** (LOCKED),
-  each independently transformable, sharing one layer pack +
-  material/shader so gl_compatibility can batch them; never
-  MultiMesh-merged into one inseparable draw, never baked into
-  body frames (form swap would re-bake the body set, §17.2).
-  Counted worst-case as 12 draws until batching is device-proven.
+- **Crystals/shards:** **12 separate `Sprite3D` nodes** (LOCKED),
+  each independently transformable, sharing one atlas + one
+  material. **Chosen route (consistent 41/52/69/70; contract 121):
+  worst case 12 draws; shared atlas/material cuts texture
+  binds/state changes, not draws. No 1-draw claim** — that would
+  require an evidenced MultiMesh/quad-mesh route, which is not the
+  chosen separate-sprite route. Never baked into body frames.
 - **Portraits:** separate pack per speaking character,
   expressions trimmed, loaded on dialogue entry (§17.8),
   unloaded after; example arithmetic `[Proposal]`: 8
-  expressions at 512×768 lossless no-mips = 8×1.5 = 12 MiB —
-  over the 8 MiB portrait sub-budget, so trim expressions to
-  face/bust bbox or ASTC 4×4 test (8×0.375 = 3.0 MiB) with a
-  face-quality gate. Portrait size itself is `67`'s call.
+  expressions at 512×768 lossless no-mips = 8×1.5 = 12 MiB, so
+  trim expressions to face/bust bbox and load per dialogue (§17.8);
+  portraits stay lossless/no-mips, never ASTC. Portrait size itself
+  is `67`'s call.
 
 ### 17.7 Naming + manifest `[Proposal, extends §3]`
 
@@ -1961,7 +1893,8 @@ residency class (§17.8), atlas px, format/bpp, mip on/off,
 frame list (name, rect, margin, pivot, duration), authored
 dirs + mirror map, layer companions (a/n/m paths), estimated
 resident MiB (formula §17.3), source hash. Validator
-recomputes MiB from px×bpp×4/3 and FAILs drift >5% from the
+recomputes cast MiB from atlas px×4 B (lossless, no mip factor)
+and FAILs drift >5% from the
 manifest claim; estimates drifting >20% from device monitors
 get fixed in tooling (`20` rule).
 
@@ -1997,26 +1930,29 @@ warm-up/hitch stay `113`:
   during the transition; origin packs unload after arrival
   proof, not before (failed travel must not strand Elyra
   textureless).
-- **Draw allocation `[Proposal, inside BOUNDARIES budget]`:** cast
-  ≤30 draws worst view — body quad 1/actor + shadow pass
-  1/actor (alpha-scissor casters only, `04`), 12 shards ≤12 draws worst case, batched by shared atlas/material (prove on device), blob shadows instanced/merged, portrait/UI
-  counted in UI. 12 actors ≈ 25 cast draws; a 13th actor or a
-  per-actor weapon-layer draw needs the view re-summed against BOUNDARIES budget, not waved through. Atlas sharing cuts texture
-  binds/state, **not** actor draws in 3D (`52` §4) — do not
-  claim otherwise in tickets. Tight quad geometry to frame
-  bbox (UV sub-rect) to cut transparent overdraw (`52` §7).
+- **Draw allocation `[Proposal, inside BOUNDARIES PB-D15]`:** cast
+  ≤30 draws worst view — body quad 1/actor + shadow pass 1/actor
+  (alpha-scissor casters only, `04`), **12 shards = 12 `Sprite3D`
+  draws worst case** (shared atlas/material; no 1-draw claim),
+  blob shadows instanced/merged, portrait/UI counted in UI.
+  12 actors ≈ 25 cast draws + 12 shard draws must be re-summed
+  against BOUNDARIES PB-D15 (pointer only) in the worst view, not
+  waved through. Atlas sharing cuts texture binds/state, **not**
+  actor draws in 3D (`52` §4). Tight quad geometry to frame bbox
+  (UV sub-rect) to cut transparent overdraw (`52` §7).
 
 ### 17.9 Validation gates — all NOT RUN
+**Gates status (2026-12-28):** owner = 41 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 | Gate | Check | PASS shape |
 |---|---|---|
-| CA1 Import truth | Blazium 0.9.149: `high_quality_mode` 6×6/8×8 exists? alpha-coverage mip setting? ETC2/ASTC dual-variant export? | Recorded yes/no per item; presets §17.5 revised to match |
-| CA2 Memory truth | One 2048×3072 pack per format on POCO: VRAM monitor delta vs §17.3 estimate | Within 20%; manifest formula corrected if not |
-| CA3 Look A/B | ASTC 4×4 vs 6×6 vs lossless Elyra + NPC at gameplay zoom, pale/dark/busy backgrounds (`04` EF method) | Neonyne look verdict; per-class format locked |
-| CA4 Pack audit | Scripted: cell margin ≥8 px, utilization, trim margins, mirror map, naming regex, `.import` preset pair (mode+HQ) | 0 FAIL on Briarford roster + Elyra packs |
-| CA5 Frame economy | Manifest frame counts vs §17.2 rows; 16-dir only locomotion; no form-baked body sets | Counts ≤ rows or written exception + re-sum |
+| CA1 Import truth | Blazium 0.9.149: cast lossless/no-mips `.import` pair asserted by validator on a real pack; town ASTC settings recorded separately | Validator PASS on cast pack; §17.5 presets match sidecars |
+| CA2 Memory truth | One 2048² lossless/no-mips cast pack on POCO: VRAM monitor delta vs §17.3 estimate (16 MiB atlas space) | Within 20%; manifest formula corrected if not; cast sub-budgets re-derived and dated |
+| CA3 Look proof | Lossless/no-mips Elyra + NPC at gameplay zoom, pale/dark/busy backgrounds, moving capture (`04` EF method) | User look verdict; no ASTC cast variant to A/B |
+| CA4 Pack audit | Scripted per 121: 4 px padding + 2 px dilation, ≤2048² packs, 35 frames/2048² honest count, trim pivot offsets, mirror map, naming regex, cast `.import` lossless/no-mips | 0 FAIL on Briarford roster + Elyra packs |
+| CA5 Frame economy | Manifest frame counts vs **121 §3/§8**; 16-dir uniform per character or 8-dir; no form-baked body sets | Counts ≤ 121 rows or written exception + re-sum |
 | CA6 Streaming drill | Ring crossing, fast travel, dialogue in/out, form swap: load hitch log (`113`), VRAM return after unload, border-oscillation thrash count | No first-use hitch; VRAM returns ±5%; 0 thrash |
-| CA7 Worst-view draws | Briarford plaza combat, design-max cast: total draws incl. shadow/UI/VFX | within BOUNDARIES budget (§5.2 pointer) |
+| CA7 Worst-view draws | Briarford plaza combat, design-max cast incl. 12 shard Sprite3D draws: total draws incl. shadow/UI/VFX | within BOUNDARIES PB-D15 (§5.2 pointer only) |
 | CA8 Device soak | POCO + one weaker/Adreno device: FPS, thermal minute-20, PSS vs `20` ceilings, low-tier shed order | `52` gates; POCO pass alone ≠ floor proof |
 
 ### 17.10 Sources for §17

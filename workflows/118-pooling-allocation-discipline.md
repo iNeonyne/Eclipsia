@@ -1,7 +1,8 @@
 # 118 — Pooling & Allocation Discipline
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: object-pool + allocation discipline ONLY. Residency/shader warm-up/hitch = 113 (pointer). Neighbours: 15 VFX, 100 projectiles, 106 feedback, 40 coding. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: object-pool + allocation discipline ONLY. Residency/shader warm-up/hitch = 113 (pointer). Neighbours: 15 VFX, 100 projectiles, 106 feedback, 40 coding. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 118 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Anything spawned in combat is pooled: acquired,
@@ -39,4 +40,5 @@ warm-up manifest · exhaustion policy per kind · alloc
 audit of hot paths · stale-reference guard.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 PO1 no instantiate/free in combat (alloc audit of hot paths) · PO2 reset verified by dirty-state test per kind; stale-ref guard logs to 104 · PO3 exhaustion recycles per rule, never grows/crashes; caps from 08 worst view. Owner: 118 maker, independent code QC. NOT RUN.

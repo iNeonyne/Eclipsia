@@ -1,8 +1,8 @@
 # 90 — Traps, Hazards & Environmental Dangers
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns traps/hazards placement+tells (07 telegraph law, 06 placement, 60 collision). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns traps/hazards placement+tells (07 telegraph law, 06 placement, 60 collision). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 90 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Hazards are readable place-danger, never invisible tax.
@@ -33,4 +33,5 @@ Hazard table per map · tell/telegraph proof · bypass · enemy/NPC
 behaviour · reset rule · phone-size readability capture.
 
 ## 4. Gates (NOT RUN)
+Owner: 90 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 HZ1 0 damage events before tell completes (07 floor, log) · HZ2 bypass completable for all 3 Ch1 hazards · HZ3 stacking caps per 07 in log · HZ4 enemies take hazard damage/path around in test · HZ5 reset/save correct · HZ6 tell identifiable by shape+sound with colour removed (capture).

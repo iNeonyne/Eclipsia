@@ -1,7 +1,7 @@
 # 19 — Economy & Progression Workflow (Levels, Crystals, Forms, Sanctuaries)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 19 — economy, XP/crystal curves, progression. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 19 — economy, XP/crystal curves, progression. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose and non-goals
@@ -15,7 +15,7 @@ Design, implement and tune an economy that makes Elyra feel stronger because she
 3. **Crystal-shard forms (L):** Dual Blades / Sword / Scythe first; shards visibly
    assemble into the form (never a solid standalone weapon sprite); each form has
    **3 skills + 1 ultimate**; the ultimate enhances the form, damages enemies, and
-   **also damages Elyra herself, never below 1 HP** (canon §32 / master ruling 4).
+   **also damages Elyra herself, never below 1 HP** (canon `story/gdd-canon.md` / master ruling 4).
 4. **Sanctuaries (L):** death returns Elyra to the last sanctuary; free
    sanctuary-to-sanctuary fast travel once discovered.
 5. **Premium, no ads / no IAP (A).** This file assumes a paid game with no rewarded
@@ -174,8 +174,7 @@ Design rules (S: skill-tree guides):
   tree in one playthrough — enough to specialise, not to complete. A tree you
   eventually own entirely is a shopping list, not a build.
 - **Capstones are mutually exclusive in effect** (P): e.g. Dual Blades capstone
-  "shards orbit and strike on dash" vs Scythe capstone "harvested enemies refund
-  ultimate charge" — you can unlock both late, but only *attune* one capstone
+  "shards orbit and strike on dash" vs Scythe capstone "harvested enemies extend Scythe reach" — you can unlock both late, but only *attune* one capstone
   per form loadout at a sanctuary. Exclusivity at the top, freedom at the bottom.
 - **Node mix ≈ 50% stat / 30% verb / 15% rule / 5% capstone by count,** but verb
   and rule nodes hold most of the power budget (S). Convert flat stats to
@@ -205,30 +204,24 @@ Design rules (S: skill-tree guides):
 - Early game: points arrive faster than meaningful choices (levels 1–5 in
   ~40 min) — front-load shared-trunk verb nodes so first spends feel great.
 
-### 4.3 Ultimates and self-damage (L mechanic, P numbers)
+### 4.3 Ultimates and self-damage — SUPERSEDED, pointer to 48
 
-Ultimate = form enhancement window + burst, paid partly in Elyra's own HP.
-This is the signature risk/reward verb; tune it as an economy, not just a cooldown:
+Ultimate economy is owned by **48-game-balance.md §5.5** (BOUNDARIES:
+48 beats 19 on ultimate cost). Locked mechanic only: ultimate enhances
+the form, damages Elyra, never below 1 HP; the 12 shards stay 12
+separate 2D sprites and visibly assemble — they never multiply, merge
+into a solid weapon, or gain a hilt. **Superseded here (do not price
+from this file):** the old 0–100 charge table, ~26% max-HP cost, and
+kill-refund rule — removed because refund pricing reopens the 1 HP
+exploit. 48 governs instead: HP-actually-paid scaling / healing debt,
+10–15% max-HP test range, 45–75 s cadence, no kill-refund. This file
+prices only form tiers/tree/essence/coin around that pointer; any
+ultimate number found elsewhere in 19 is a defect to delete, not tune.
 
-```text
-Ultimate charge: 0–100, gained by dealing damage (1 per 1.5% of enemy max HP dealt, P),
-                 small gain on perfect dash/parry, none from taking damage (P —
-                 do not reward getting hit).
-Activation:      requires 100 charge; enhances form for 12 s (P): +40% damage,
-                 skills gain their enhanced behaviour, shards visibly multiply.
-Self-damage:     8% of max HP on activation + 1.5% max HP/s while enhanced (P),
-                 total ≈ 26% max HP if the window runs full. NEVER below 1 HP (L).
-                 Self-damage cannot be mitigated by defence/difficulty (P), but
-                 Story difficulty halves it (§9).
-Refund rule:     kills during the window refund 1% max HP each, cap 10% (P) —
-                 aggression is the sustain, hiding is not.
-```
-
-QC traps: ultimate at 1 HP must still activate (L floor); self-damage must not
-trigger death, death-cam, or "killed by" telemetry; charge must not persist
-through death at full (proposal: keep 50%, so death is a setback, not a reset);
-boss phase transitions must not eat the enhanced window unfairly (pause drain
-during boss cutscene/phase invulnerability, P).
+QC traps (mechanic, numbers in 48): ultimate at 1 HP must still
+activate (floor); self-damage must not trigger death/death-cam or
+"killed by" telemetry; boss phase transitions must not eat the
+enhanced window unfairly.
 
 ### 4.4 After cap 50 (P)
 
@@ -267,8 +260,8 @@ playthrough, for story-only / typical / completionist players.
 |---|---|
 | Form tier upgrades (10 tiers/form) | Geometric: `round(20 × 1.55^(tier−1))` = 20, 31, 48, 74, 115, 179, 277, 430, 666, 1,033; one form maxed ≈ 2,873 |
 | Skill-tree top tiers / capstone attunement | Flat per node, chapter-gated |
-| Ultimate upgrades (charge rate, window, refund) | Geometric, 5 ranks |
-| Sanctuary attunements (extra heal charges, map reveal, rested bonus) | One-time per sanctuary tier |
+| Ultimate upgrades | **48 owns ultimate economy — no pricing here** (pointer §4.3) |
+| Sanctuary attunements (map reveal, rested bonus — never extra draught capacity beyond cap 3, 96) | One-time per sanctuary tier |
 | Cosmetic shard trails / cloak trims | Late-game surplus sink, no power |
 
 Worked lifetime check (P): maxing all three forms costs ≈ 3 × 2,873 = 8,619
@@ -282,11 +275,12 @@ the ratios are the design, the totals are arithmetic.
 
 **Coin — sources:** quest rewards, chests, selling gathered herbs/materials
 (gathering is flavour, never required), NPC gratitude. **Coin — sinks:**
-consumables (limited heal draughts (healing = sanctuary + limited draughts only), antidotes, shard-oil buffs), sanctuary cooking in Chapter 1 (sanctuary-only; story + rested bonus), map/lore purchases, sanctuary restoration (visual +
+consumables (heal draughts: **carry cap 3, non-farmable** — 96 owns caps, 82 stock cap 3/restock, 93 crafting feeds same pool, no second pool; healing = sanctuary + capped draughts only, PB-D9), antidotes, shard-oil buffs, sanctuary cooking in Chapter 1 (sanctuary-only; story + rested bonus), map/lore purchases, sanctuary restoration (visual +
 attunement unlock), cosmetics, respec if ever priced. Coin income scales with
 region band so prices can scale too; keep a basic heal draught at ~2% of a
-typical hour's coin income at every band (P) so consumables never become
-either free or unaffordable.
+typical hour's coin income at every band (P) — price never lifts the
+cap: cap 3 carried, vendor stock capped, crafting same pool (82/93/96);
+draughts are non-farmable by stock/craft limits, not by price alone.
 
 ### 5.3 Chapter budget rule (P)
 
@@ -351,7 +345,7 @@ rite board (repeatable essence catch-up, P). Resting respawns normal enemies
 (S: bonfire pattern) — but **not** elites/bosses/quest targets, and respawned
 fodder gives diminished XP/coin after the first clear of that sub-area (§7),
 so rest-farming is never the optimal route. Death: respawn at last sanctuary,
-keep XP/essence/coin/quest progress (P), lose position and 50% ultimate charge.
+keep XP/essence/coin/quest progress (P), lose position (ultimate state per 48).
 No corpse-run currency recovery — that tension belongs to a different game;
 Eclipsia's tension is the ultimate self-damage decision, not wallet anxiety.
 
@@ -434,8 +428,8 @@ starting point, independent controls for the specific barrier):
 | Enemy damage | ×0.6 | ×1.0 | ×1.35 |
 | Enemy HP | ×0.85 | ×1.0 | ×1.15 |
 | Telegraph floor | 0.65 s | 0.45 s (L floor) | 0.45 s (L floor — never below) |
-| Ultimate self-damage | ×0.5 | ×1.0 | ×1.0 |
-| Heal charges at sanctuary | +2 | base | base |
+| Ultimate self-damage | per 48 §5.5 (not priced here) | per 48 | per 48 |
+| Draught carry cap | 3 (96) | 3 | 3 |
 | Enemy aggression / simultaneous attackers | reduced | base (≤6 alive, ≤3 telegraphs, L) | base caps, faster recovery |
 
 Granular assists, any preset (P): incoming-damage slider 50–150%, outgoing-damage
@@ -445,7 +439,7 @@ retry from arena entrance vs sanctuary. Changing difficulty mid-game is free
 and instant except inside a boss attempt (applies next attempt).
 
 Hard mode must add *decisions*, not just HP (P): extra elite variants, tighter
-ultimate-charge economy, fewer heal charges — spongier enemies alone is the
+pressure (48 ultimate cadence unchanged), draught cap still 3 — spongier enemies alone is the
 classic failure. New Game+ (P, post-launch scope): keep forms/cosmetics, bands
 shift +8 levels, essence sinks become cosmetic/attunement only.
 
@@ -521,7 +515,7 @@ Events (name, key payload, question it answers — pattern S: telemetry guides):
 |---|---|---|
 | `level_up` | level, chapter, playtime, xp_source_mix | TTL real vs target; wall levels |
 | `quest_complete` | quest_id, level, minutes, deaths | Reward/hour; under/over-level entry |
-| `player_died` | area, killer_id, level, band, ult_charge | Under-scaled vs out-played |
+| `player_died` | area, killer_id, level, band, ult_state (48) | Under-scaled vs out-played |
 | `boss_attempt` | boss_id, attempt_n, duration, hp_left, ult_uses | Gate pass rate; self-damage deaths (≈0 required) |
 | `essence_spent` | node/tier, balance_before/after | Sink health; hoarding vs starvation |
 | `skill_picked` | node_id, offered_context, respec_count | Pick rate; dead nodes; trap choices |
@@ -546,13 +540,14 @@ form usage share no form >60% of combat time across the cohort.
    completionist (economy ceiling must hold).
 3. **Death-rate rule (S/P):** >40% of Standard players dying >5 times on one
    non-boss encounter → reduce pressure (composition first, stats second) or
-   add a sanctuary/heal charge before it.
+   add a sanctuary (draught cap stays 3, 96) before it.
 4. **Grind audit:** ask every tester "did you ever repeat content to get
    stronger?" Any yes is a bug against §7, filed with their level/band data.
 5. Makers never self-QC balance claims (master directive): the person who tuned
    a chapter does not sign its balance gate.
 
 ## 12. QC checklist (PASS / FAIL / NOT RUN, per chapter)
+> Gate status 2026-12-28: NOT RUN until run; owner: 19 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 19 (economy, XP/crystal curves, progression). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -569,14 +564,14 @@ form usage share no form >60% of combat time across the cohort.
 - [ ] Balances cannot go negative; spend is atomic (no partial tier purchase); save/load preserves balances exactly.
 
 **Forms / ultimates / tree**
-- [ ] Each form: 3 skills + ultimate present; shards visibly assemble (freeze-frame countable-shards test, canon §32).
+- [ ] Each form: 3 skills + ultimate present; shards visibly assemble (freeze-frame countable-shards test, canon `story/gdd-canon.md`).
 - [ ] Ultimate at 1 HP activates, self-damage never kills, never triggers death telemetry.
 - [ ] Respec free at sanctuary, refunds points + essence exactly, capstone attunement exclusive.
 - [ ] No node is a strict upgrade of its neighbour; pick-rate dead nodes reviewed after playtest.
 
 **Scaling / sanctuaries / difficulty**
 - [ ] Enemy level always inside band; boss level fixed; freeze-after-attunement works.
-- [ ] Death → last sanctuary, progress kept, 50% ult charge; fast travel free both ways.
+- [ ] Death → last sanctuary, progress kept, ultimate state per 48; fast travel free both ways.
 - [ ] All difficulty presets + assists change pressure only; rewards identical; telegraph floor never <0.45 s.
 - [ ] ≤6 enemies alive, ≤3 simultaneous telegraphs in every encounter (L caps).
 
@@ -595,7 +590,7 @@ Labelled (P)/(A) — none of these are canon until decided:
    must not read as harvesting Elyra).
 3. **(P) Runtime target:** ~26 h to cap at target pace, finale viable at 44–46.
    If chapters run longer, stretch TTL, not k.
-4. **(P) Death penalty:** position + 50% ult charge only. Harder option
+4. **(P) Death penalty:** position only (ultimate state per 48). Harder option
    (coin loss %) available as a Hard-mode toggle, never default.
 5. **(P) Rested bonus:** session-based +25%/20 min from sanctuary rest/food.
 6. **(P) Post-cap:** cosmetic radiance ranks only, no power paragon.

@@ -1,7 +1,7 @@
 # 43 — Interiors, Roof/Wall Occlusion & Transitions
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 43 — Interiors, Roof/Wall Occlusion & Transitions. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 43 — Interiors, Roof/Wall Occlusion & Transitions. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 43 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -441,6 +441,7 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   10-second capture.
 
 ## 13. QA gates
+**Gates status (2026-12-28):** owner = 43 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Makers never self-QC `[Canon]`; PASS/FAIL/BLOCKED/NOT RUN honest.
 Extends 24 gate G5.

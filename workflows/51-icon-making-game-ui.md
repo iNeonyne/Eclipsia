@@ -1,7 +1,7 @@
 # 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 51 — Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 51 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -340,8 +340,10 @@ icon master script (Pillow) → PNG → validate manifest/names → oxipng → a
 ```
 
 ```bash
-python3 tools/make_icons.py  # Pillow master script (proposal name; record real script in ticket)
-oxipng -o 4 --strip safe icon.png
+# [Proposal — does NOT exist yet] tools/make_icons.py is a proposed
+# Pillow master script name only; do not run it until a ticket creates
+# it and records the real path. Installed optimiser today:
+~/workspace/tools/bin/oxipng -o 4 --strip safe icon.png
 ```
 
 Oxipng is lossless PNG optimisation **[S]**; test `--alpha` separately
@@ -470,6 +472,7 @@ real status bar/shade, one silhouette unless categories truly differ,
 never shrink full dark `#14101C`/gold artwork and hope.
 
 ## 11. Testing and QC gates
+**Gates status (2026-12-28):** owner = 51 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 NN/g separates findability, recognition, information scent,
 attractiveness; recognition tested out of context, findability in full
@@ -526,6 +529,7 @@ skills/ult/swap ≥80% after normal introduction · ready vs not-ready
 = different combat action ⇒ redesign or label, regardless of beauty.
 
 ### 11.3 Gates (PASS / FAIL / NOT RUN / BLOCKED, honest)
+**Gates status (2026-12-28):** owner = 51 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 | Gate | Criterion |
 |---|---|
@@ -537,8 +541,7 @@ skills/ult/swap ≥80% after normal introduction · ready vs not-ready
 | IC6 Technical | Manifest/licence complete, atlas padding/no bleed smallest size, Lossless, filter/mipmap intentional, nine-patch margins, POCO profile (draw calls/frame time in combat) |
 | IC7 Identity | Launcher/Play/notification per §10 + Neonyne verdict (identity assets only) |
 
-Makers never self-QC substantial sets; independent reviewer runs
-IC1–IC6 on captures, not source files alone. No placeholder icon ships
+No independent art-QC gate (PB-D14): maker conformance checks IC1–IC6 on captures (not source files alone), independent QC covers code/technical proof only (manifest/atlas/validator scripts), and the **user look verdict** decides art/identity. Makers never self-QC code. No placeholder icon ships
 in a playable build presented as progress.
 
 ## 12. Reference lessons (take / adapt / reject)

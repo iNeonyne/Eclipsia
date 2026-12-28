@@ -1,7 +1,7 @@
 # 39 — Agents Working in Parallel: Decomposition, Coordination, Integration
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: parallel agent work decomposition/coordination/integration. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: parallel agent work decomposition/coordination/integration. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. The verdict in one page
@@ -852,64 +852,27 @@ Parallelise breadth; serialise judgement.
 
 ---
 
-## 17. Sources
+## 17. Sources (link list; URLs preserved)
 
-Evidence quality varies; vendor posts and preprints are labelled in text.
-Numbers must not be quoted without their caveats.
+Evidence quality varies; vendor posts/preprints labelled in text; never quote numbers without caveats.
+- [S1] Anthropic multi-agent research: https://www.anthropic.com/engineering/multi-agent-research-system
+- [S2] Cognition multi-agents: https://cognition.com/blog/multi-agents-working
+- [S3] Scaling agent systems: https://arxiv.org/abs/2512.08296
+- [S4] Matched-compute single vs multi (preprints/secondary, directional only; no URL retained)
+- [S5] Amdahl/USL/Brooks: https://cloudparts.dev/concepts/amdahls-law/
+- [S6] MAST failure taxonomy (NeurIPS 2025; no URL retained)
+- [S7] METR RCT (dated): https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+- [S8] Worktree practitioner guides: https://wanodev.com/guides/parallel-agents-git-worktrees · https://dev.to/nimblegate/git-worktrees-for-parallel-ai-coding-agents-what-they-fix-and-what-they-dont-4921 · https://flaviocopes.com/parallel-agent-conflicts/
+- [S9] Worktree isolation: https://umbrel.sbs/en/posts/run-multiple-ai-coding-agents-safely-git-worktrees/
+- [S10] Faros/Workday telemetry summaries (secondary, directional; no URL retained)
+- [S11] CodeCRDT arXiv:2510.18893 (no URL retained)
+- [S12] DORA trunk-based: https://dora.dev/capabilities/trunk-based-development/
+- [S13] Magentic-One ledgers: https://microsoft.github.io/autogen/0.4.4/user-guide/agentchat-user-guide/magentic-one.html
+- [S14] OpenAI/Anthropic agent guides (no URL retained)
+- [S15] Kanban/WIP/Little's Law/ToC/CPM (no URL retained)
+- [S16] Godot scene-merge notes (no URL retained)
 
-- [S1] Anthropic, *How we built our multi-agent research system* (2025) —
-  orchestrator-workers, +90.2% internal eval, ~15× tokens, effort scaling,
-  parallel-call time cuts. https://www.anthropic.com/engineering/multi-agent-research-system
-- [S2] Cognition, *Don't Build Multi-Agents* (2025) and *Multi-Agents:
-  What's Actually Working* — implicit decisions, single-threaded writes,
-  read-only subagents, coder+reviewer. https://cognition.com/blog/multi-agents-working
-- [S3] Kim et al., *Towards a Science of Scaling Agent Systems*,
-  arXiv:2512.08296 — controlled architectures × task structure; +80.8%
-  decomposable, −39–70% sequential, ~45% saturation, error amplification
-  17.2× vs 4.4×. https://arxiv.org/abs/2512.08296
-- [S4] Matched-compute single vs multi-agent coding comparisons
-  (preprints/secondary summaries, 2026) — single agent matches/beats
-  multi at lower cost on SWE-bench-style tasks; workflow > context
-  separation. Treat as directional, not settled.
-- [S5] Amdahl's law / Universal Scalability Law / Brooks's law applied to
-  agent teams — serial fraction caps speedup; coherence/communication
-  costs grow with N. https://cloudparts.dev/concepts/amdahls-law/
-- [S6] Cemri et al., *Why Do Multi-Agent LLM Systems Fail?* (MAST,
-  NeurIPS 2025) — 1,642 traces; design 44.2% / misalignment 32.3% /
-  verification 23.5%. 
-- [S7] METR, early-2025 AI-experienced-OS-dev RCT — 19% slower, believed
-  20% faster; marked dated by METR.
-  https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
-- [S8] Practitioner guides to parallel coding agents with git worktrees —
-  ownership briefs, review as bottleneck, worktree traps.
-  https://wanodev.com/guides/parallel-agents-git-worktrees ·
-  https://dev.to/nimblegate/git-worktrees-for-parallel-ai-coding-agents-what-they-fix-and-what-they-dont-4921 ·
-  https://flaviocopes.com/parallel-agent-conflicts/
-- [S9] Worktree isolation + frozen contracts + fail-closed gates
-  (practitioner). https://umbrel.sbs/en/posts/run-multiple-ai-coding-agents-safely-git-worktrees/
-- [S10] Faros/Workday AI-adoption telemetry summaries — PR volume ~2×,
-  review time +91% (secondary summary; directional).
-- [S11] CodeCRDT / concurrent-agent coding study, arXiv:2510.18893 —
-  outcomes 21% faster to 39% slower, volume up, quality mixed.
-- [S12] DORA, trunk-based development capability — small batches, frequent
-  merge, no integration phase. https://dora.dev/capabilities/trunk-based-development/
-- [S13] Microsoft Magentic-One — Task Ledger + Progress Ledger, stall
-  detection and replanning.
-  https://microsoft.github.io/autogen/0.4.4/user-guide/agentchat-user-guide/magentic-one.html
-- [S14] OpenAI, *A Practical Guide to Building Agents*; Anthropic,
-  *Building Effective Agents* — single agent first; sectioning/voting
-  parallelization; orchestrator-workers; evaluator-optimizer with clear
-  criteria.
-- [S15] Kanban WIP/pull, Little's Law, Theory of Constraints; critical
-  path method (CPM/PERT) — scheduling and bottleneck mechanics (§4, §9).
-- [S16] Godot scene-merge / version-control practitioner notes — `.tscn`
-  fragility, sub-scene splitting, UID/`.import` discipline, binary
-  locking (§8.2).
-
-*Open calibration questions for the studio (not decided here): standing
-writer cap per lead, QC/integration WIP caps, token budget per ticket
-class, and whether local worktrees are adopted for coupled code — all to
-be set from §13 metrics after the first measured cycles.*
+Open calibration: writer cap, QC/integration WIP caps, token budget/ticket, worktree adoption — set from §13 metrics.
 
 ---
 
@@ -1000,7 +963,7 @@ in-memory-only state; cherry-picked pass@k; exact 0% pixel-diff across
 renderers; headless-blank screenshots as visual proof; all agents with
 all tools/paths.
 
-**Gates AU1–AU5 NOT RUN:** ticket-contract audit (scope/evidence/budget
+**Gates AU1–AU5 NOT RUN:** ticket-contract audit (scope/evidence/budget (2026-12-28; owner: 39)
 present), checkpoint-resume drill (kill mid-cycle, resume clean),
 budget-gate drill (reserve stops new tickets), golden-suite regression
 (capability + regression pass rates recorded), simulated-play defect
@@ -1029,6 +992,7 @@ Pure vibe coding (accept AI output unreviewed) is for disposable spikes
 only; reviewed + tested + explained AI work is studio production.
 
 ### 19.1 Two lanes + promotion gate
+> Gate status 2026-12-28: NOT RUN until run; owner: 39 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 1. **Lane label on every ticket:** `Vibe Spike` (fast prototype/tool/
    variant, disposable, timeboxed, may not merge into production) or
    `Studio Production` (spec → ticket → small chunk → test/capture →
@@ -1106,7 +1070,7 @@ ladder, 10M-token reserve, Neonyne gates, no art-QC gate (maker checks
 + Neonyne look verdict), MCP/network services off, no GitHub/APK/
 publish, no swarming the same file/scene/model (parts-only parallelism).
 
-**Gates VB1–VB5 NOT RUN:** VB1 lane labels + promotion gate audited on
+**Gates VB1–VB5 NOT RUN:** VB1 lane labels + promotion gate audited on (2026-12-28; owner: 39)
 one cycle's tickets; VB2 senses packet produced for one gameplay ticket
 (replay + capture + state + perf + log scan); VB3 WIP caps + frozen-tree
 proof held for one integration window (digest names tree/build);

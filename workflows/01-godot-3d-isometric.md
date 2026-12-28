@@ -1,7 +1,7 @@
 # 01 — 3D Isometric Game in Godot / Blazium
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
@@ -173,7 +173,7 @@ Elyra full scope ≈195 frames/dir-set → 975 unique mirrored 8-dir (1,560
 unmirrored), enemies 868–1,736; DQIII cut a battle-animation feature for
 pixel bandwidth, Eiyuden rationed cast animation, Hades II left
 pre-rendered sprites for real-time 3D `[Sourced]`. Perf/memory do **not**
-decide it (sprite Elyra ≈3 draws vs 3D 12 surfaces; atlas ASTC ~4 MiB);
+decide it (sprite Elyra ≈3 draws vs 3D 12 surfaces; lossless atlas, size measured in 41);
 animation workload × identity does.
 
 **Node/settings starting point `[Sourced docs + Eclipsia start]`:**
@@ -194,7 +194,7 @@ animation workload × identity does.
   near-neutral or baked+dynamic double-darkens. Normal maps: hero/boss
   only, generated; mirrored dirs must flip normal X. Existing derived
   normal/emissive sprite sheets (285 MiB resident as-is) are dropped —
-  pack emissive mask small, ASTC atlas, 192×224–288 cells, 4–8 px atlas
+  pack emissive mask small, lossless atlas (ASTC inert under gl_compatibility/ETC2), 256×384 cells, 4–8 px atlas
   padding/extrude, mipmaps on.
 - Grounding = real cast shadow **+** contact blob (r 0.32–0.42 m) always:
   shadow sells direction, blob sells exact feet for telegraphs/dodging.
@@ -206,7 +206,7 @@ animation workload × identity does.
   Mirroring 8→5 flips scarf/halo/clasp/damage asymmetry — identity
   verdict. Sector hysteresis 5–8°, preserve frame progress on row switch,
   constant feet pivot, walk rate matched to stride or feet slide.
-- Elyra construction: body sprite; halo separate 3D/sprite (never baked
+- Elyra construction: body sprite; halo separate 2D sprite layer (never baked
   per frame); scarf/cloak layered; **12 shards stay separate nodes**
   (orbit/assemble/light; §12 supersedes "real 3D" — current working form
   is 12 separate white 2D crystal sprites); damage state = overlay/palette/emissive cracks, never
@@ -219,14 +219,14 @@ animation workload × identity does.
   stagger. Depth buffer handles roof/wall occlusion per-pixel; roof
   cutaway volumes preferred over material fade (blend pipeline cost).
 
-**Existing assets (audited 2026-12-28):** `ch1-assets/elyra/` 464 frames
+**Existing assets (audited 2026-12-28):** historical candidate set (not a repo path) 464 frames
 16-dir (band transforms, no limb articulation, 5-shard layer — not canon
-12); `cast_enemies_vfx_ui/` 8 NPC + 9 enemy single-pose sets; new
+12); historical candidate set (not a repo path) 8 NPC + 9 enemy single-pose sets; new
 the Elyra style-candidate sprite (see 02/31; not a repo path) 877×1446 single pose = style candidate,
 ~6× oversampled for gameplay. None is an animation-ready set.
 
 **Prototype before any pivot:** one Briarford street/plaza scene, Elyra
-8-dir idle/walk placeholder + 20 NPC sprites + 12 3D shards + door/stairs/
+8-dir idle/walk placeholder + 20 NPC sprites + 12 separate 2D shard sprites + door/stairs/
 bridge/roof-behind test; A/B billboard mode, scale.y, shaded, alpha mode,
 shadow/blob, night lamp; capture gameplay camera + POCO device.
 Gates: **HD1** feet planted/no slicing all facings; **HD2** proportion/
@@ -384,8 +384,8 @@ blocked by the roof; only x-ray/prompt layers may show through.
 | Roof / wall / front stub | 3D mesh, split groups (43) | opaque; fade = Bayer discard / alpha-hash in opaque pass | building origin; fade per-instance uniform | **Alpha-blend building banned** (43): sorted, no shadow, washes palette. Discarded fragments reveal Elyra; remaining fragments still depth-write |
 | Stairs | 3D steps opaque + ramp collider (§3) | opaque | — | Actor origin Y = floor height on ramp; quad must not intersect step nosings/side wall — capsule clearance decides, test DS-6 |
 | Bridge | deck + underside + rails as separate opaque/scissor groups | opaque deck, scissor rails | — | Over/under decided by real depth (deck thickness modelled); actor under bridge hidden by deck except x-ray; actor on bridge never depth-fights deck (feet origin on deck top) |
-| Telegraph / blob / ring | ground quad (no `Decal` — unsupported on locked `gl_compatibility`) | blend −10/−5 | centre origin | quad: raise 0.02–0.03 m, conform/clip at height edges (50) |
-| Particles / trails | `CPUParticles3D` billboard (gl_compatibility: no GPU particles) | blend/additive +5…+20 | emitter origin; `sorting_use_aabb_center = false` for controlled order `[Sourced]` | Depth test on so roofs/walls occlude; cap screen area (overdraw, 50/08) |
+| Telegraph / blob / ring | ground quad preferred for exact edge/cost (`Decal` runs in Compatibility ≤8/surface, 24/28; rationed, never telegraph-identity-only) | blend −10/−5 | centre origin | quad: raise 0.02–0.03 m, conform/clip at height edges (50) |
+| Particles / trails | `CPUParticles3D` default billboard; `GPUParticles3D` runs in Compatibility minus trails/sub-emitters/SDF/`emit_particle()` (24/28), mesh ribbons for trails | blend/additive +5…+20 | emitter origin; `sorting_use_aabb_center = false` for controlled order `[Sourced]` | Depth test on so roofs/walls occlude; cap screen area (overdraw, 50/08) |
 | Prompt / nameplate | `Label3D` or UI projection | blend +40, `no_depth_test` | head anchor + offset (55: survives depth sorting, clear of thumbs) | Only layer allowed to ignore depth besides x-ray |
 
 ### 12.6 Failure modes to recognise on sight
@@ -429,6 +429,7 @@ through, both directions, with 12 crystals orbiting + assembled.
 | DS-9 | 20 NPC sprites + Elyra + enemy group in plaza, camera pan | No pops, no AABB culling vanish (set `extra_cull_margin` on glow/particles if culled), 60 fps target on device (08) |
 
 ### 12.8 Gates — all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 01 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 01 (camera rig + HD-2D presentation/sorting (§11–§12)). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -451,7 +452,7 @@ BaseMaterial3D transparency/depth-draw modes: https://docs.godotengine.org/en/4.
 StandardMaterial3D transparency guide (blend no shadow, scissor foliage,
 depth pre-pass): https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html ·
 Spatial shader depth render modes: https://docs.godotengine.org/en/4.4/tutorials/shaders/shader_reference/spatial_shader.html ·
-Decals (unsupported on locked gl_compatibility — ground quads instead): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html ·
+Decals (run in Compatibility ≤8/surface per 24/28; ground quads preferred for telegraphs): https://docs.godotengine.org/en/4.2/tutorials/3d/using_decals.html ·
 GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classes/class_geometryinstance3d.html
 
 ## Checklists
@@ -512,7 +513,7 @@ GeometryInstance3D cast_shadow modes: https://docs.godotengine.org/en/4.1/classe
 - **Briarford (Ch1)** is the proof area for every system here: camera lock, kit grid, occlusion, nav, shard combat readability, phone performance. Do not build later regions' kits until Briarford passes independent QC.
 - **Elyra identity** (C Battlefield Wanderer, hood off: short white bob, red eyes/gems, gold halo/ear units, tattered black cloak, purple scarf/lining, black armour dress, skin hands (damage reveals robotics) + mechanical boots, white shards separate) must read at town zoom on a phone — silhouette + value contrast first, detail second. Identity changes are an owner gate.
 - **Shard forms** (Dual Blades, Sword, Scythe first; 3 skills + self-damaging ultimate each) are assembled shards as a separate 2D sprite layer; aim/telegraphs designed in world space, not screen space.
-- **Heraldry/consistency:** banners/flags one consistent design family (charcoal-black banner, gold trim per asset list); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
+- **Heraldry/consistency:** banners/flags one consistent design family (#14101C purple-black banner field + small red cross (single heraldry spec, 30 §4.1)); white crystal = Elyra/sanctuary only; corruption never in Briarford plaza (canon/asset-list rules).
 - **Open world later, dense town first:** chunking/streaming decisions (§5) must not paint Chapter 1 into a corner, but streaming is not a reason to delay a playable Briarford.
 - **No placeholders in shipped scenes;** greybox is a build stage, deleted/replaced before QC. Code/proof QC is independent; art-final look = user's verdict (no independent art-QC gate).
 - **Captures:** internal real-renderer capture mandatory for visual work; send to Neonyne only when asked.

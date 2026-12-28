@@ -1,7 +1,7 @@
 # 30 — Art Direction Bible: Pillars, HD-2D Style Lock, Palette
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: art direction: pillars, palette, HD-2D sprite style lock. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose — what this bible is for, and what it is not
@@ -10,7 +10,7 @@
 
 Eclipsia is made by many agents in parallel, none of whom can see each other's work while making it.
 Without a written, checkable look, every agent produces a locally-good asset in a slightly different
-game: one cottage is painterly, one is flat low-poly, one banner is dark #14101C, the next is royal blue
+game: one cottage is painterly, one is flat low-poly, one banner is dark #14101C+red cross, the next is a different field/cross
 with a different cross, texel density jumps 4× between a crate and the wall behind it. The result
 reads as a collage even when every single asset is fine on its own. That failure mode —
 inconsistency, not ugliness — is the one art-direction guides name first: mismatched rendering
@@ -205,7 +205,7 @@ Decide once, apply everywhere, and write the decision here when made:
 | **White** (bright, near-pure) | Crystal, sanctuary, Elyra's hair/shards | Only as tiny specular/highlight pixels; never a large scenery mass, never corruption, never ordinary cloth/stone at full brightness |
 | **Purple** (saturated) | Corruption; Elyra's scarf/lining | Desaturated violet-grey may appear in shadow ramps; saturated purple scenery, clothing or magic that is not corruption is prohibited |
 | **Red** (saturated) | Danger, Elyra's eyes/gems, small heraldic cross | Never large cloth/architecture masses; a red roof, red banner field or red enemy body breaks the law (danger telegraphs must own red) |
-| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The locked dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. No blue heraldry anywhere |
+| **Dark #14101C** | Banners / heraldry field (West/Briarford) | The locked dark; heraldry cloth/banner colour only — random dark clothing dilutes it, use with intent and record it. Single spec everywhere; no variant heraldry |
 
 Why reservation works: players learn a colour vocabulary only if the vocabulary is closed. *Hades*
 assigns region palettes to environments and god palettes to icons/glows/VFX and keeps them from
@@ -273,7 +273,7 @@ capture disagrees with its key.
 - Scenery saturation stays below actor/accent saturation in the same frame `[Proposal]`. If
   a bush is more saturated than Elyra's scarf, the bush is wrong.
 - Warm/cool: lit faces warm, shadow faces cool, consistently across the whole game `[Eclipsia
-  proposal]`. Hue-shifted ramps (lights toward yellow, darks toward purple-blue, tinted darks
+  proposal]`. Hue-shifted ramps (lights toward yellow, darks toward purple-black, tinted darks
   instead of pure black) are the pixel-art form of this rule `[Sourced]` (§14.11) — with the
   Eclipsia caveat that shadow violet must stay desaturated so it never reads as corruption purple
   (§4.1).
@@ -295,14 +295,14 @@ palette transform applied after the texture `[Sourced]` (§14.17). Consequences:
   and texture. Ramp length 4–5 steps (3 minimum, 5 for hero detail); saturation peaks mid-ramp;
   ends are tinted, never pure black/white; chroma tapers at both ends or sRGB gamut clipping
   collapses adjacent steps into one `[Sourced]` (§14.17).
-- **Hue drift is small and directional:** lights toward yellow, darks toward blue-violet
+- **Hue drift is small and directional:** lights toward yellow, darks toward purple-black/violet (no blue/teal/indigo, PB-D4)
   (desaturated — §4.1 forbids reading as corruption purple); yellows/oranges darken toward red.
   Neutrals keep a slight temperature; pure grey reads as unfinished next to warm stone.
 - **Skin is several ramps, not one darkened:** undertone families (warm / neutral / olive /
   cool-deep), each 4–5 steps. Light skin travels toward yellow-peach; deep skin travels little in
   hue and needs a long value range; the first shadow (terminator) is redder and more saturated
-  before deeper shadow cools — blue skin shadow reads dead `[Sourced]` (§14.19). Hair is a 3–4
-  step mass with a curved highlight band; even black hair needs blue-black form shading.
+  before deeper shadow cools — cold desaturated-violet skin shadow reads dead `[Sourced]` (§14.19). Hair is a 3–4
+  step mass with a curved highlight band; even black hair needs purple-black form shading.
 - **Clothing variation is not recolouring:** culture/wealth/occupation vary value pattern,
   saturation ceiling and finish (patch, fade, repair) while preserving the value ladder and the
   reserved-colour law. A dye variant that changes the ladder is a new design, not a variant.
@@ -337,7 +337,7 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
 - Choose **curves** for sun colour/intensity, ambient, fog colour/density and exposure across
   phases (file 72 owns the clock/phases; file 24 owns implementation); grade is final trim only.
   A dark overlay alone greys pixel art and dims lamps — per-colour time-of-day rows (shadows go
-  blue, lamps stay warm, blue-hour intermediate) are the 2D form of the same rule, and emissives
+  purple-black, lamps stay warm, violet-hour intermediate) are the 2D form of the same rule, and emissives
   are exempt `[Sourced]` (§14.20).
 - Night **compresses world value range and cools neutrals**; crystal/emissive white and danger
   telegraphs keep their value separation. If night makes the sanctuary crystal merely "a bright
@@ -347,7 +347,7 @@ full LUT + coloured lights + fog + grade at full strength until everything is mu
   hue alone. Same for red telegraphs over warm lamplight.
 - **Fog has a gameplay ceiling:** fog desaturates and lifts darks, erasing silhouette contrast
   first at screen edges. Cap density/distance inside gameplay space; fog colour follows phase
-  (cold blue-grey night, amber dusk) but never lifts the ground into the actor value band (§4.2).
+  (purple-black night, amber dusk) but never lifts the ground into the actor value band (§4.2).
 
 ### 4.9 UI palette is a separate system `[Proposal]`
 
@@ -719,7 +719,7 @@ damage overlays (Elyra) are all pinned.
 
 ### 8B.2 Sheet contents by class
 - **Elyra:** 8-dir neutral + action poses, signature stack (31 §6),
-  purple scarf, skin hands, 12 shards as separate layer, D0–D3
+  purple scarf, skin hands, 12 shards as separate layer, D0–PB-D3
   damage overlays, 2D portrait + expression layer interface.
 - **Named NPC/enemy:** 8-dir neutral, signature action/telegraph
   pose (RED telegraph vocabulary, 31 §8.2), palette slot, motif.
@@ -807,6 +807,7 @@ step costs more than the last `[Sourced]` (§14.2):
 ## 10. Review process
 
 ### 10.1 Roles (no art-QC gate)
+> Gate status 2026-12-28: NOT RUN until run; owner: 30 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **Maker** (the agent who made the asset/scene): runs every check in §10.2–§10.3, fixes failures,
   records results honestly including `NOT RUN` and `BLOCKED`.
@@ -854,6 +855,7 @@ because they change what "Eclipsia look" means (identity gate) `[Canon]`.
 ---
 
 ## 11. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+> Gate status 2026-12-28: NOT RUN until run; owner: 30 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Status words are used exactly: **PASS** = checked and holds, with evidence; **FAIL** = checked and
 does not hold; **NOT RUN** = not yet checked (never report as pass); **BLOCKED** = cannot check,

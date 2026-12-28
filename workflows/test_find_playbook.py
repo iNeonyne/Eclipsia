@@ -37,13 +37,42 @@ class GoldenRoutingTests(unittest.TestCase):
         self.assertTrue(tops[0][0].startswith("104-"), tops)
         self.assertTrue(tops[1][0].startswith("20-"), tops)
 
-    def test_elyra_sprite_121_120_31_not_02(self):
+    def test_elyra_sprite_121_contract_plus_02_production(self):
+        # 02 owns sprite-cast production route (BOUNDARIES): READ FIRST
+        # alongside the 121 contract, never 02-as-3D-cast.
         tops = top("Elyra sprite", 3)
         flat = [p for primaries in tops for p in primaries]
         self.assertTrue(tops[0][0].startswith("121-"), tops)
         self.assertTrue(any(p.startswith("120-") for p in tops[1]), tops)
+        self.assertTrue(any(p.startswith("02-") for p in tops[1]), tops)
+        self.assertTrue(any(p.startswith("121-") for p in tops[2]), tops)
+        self.assertTrue(any(p.startswith("02-") for p in tops[2]), tops)
         self.assertTrue(any(p.startswith("31-") for p in tops[2]), tops)
-        self.assertFalse(any(p.startswith("02-") for p in flat), tops)
+
+    def test_telegraph_and_animation_intent(self):
+        self.assertTrue(top("telegraph timing", 1)[0][0].startswith("07-"))
+        self.assertTrue(top("animation walk cycle", 1)[0][0]
+                        .startswith("05-"))
+
+    def test_tool_specific_routes(self):
+        for query, target in (
+                ("oxipng compress png", "tools/oxipng-pngquant.md"),
+                ("gdlint gdformat", "tools/gdtoolkit.md"),
+                ("tiled map", "tools/tiled.md"),
+                ("android templates", "tools/android-toolchain.md"),
+                ("inklecate compile", "tools/inklecate.md"),
+                ("jsfxr sound", "tools/jsfxr.md"),
+                ("uv python", "tools/uv.md"),
+                ("studio ops", "39-"),
+                ("sprite validator", "121-")):
+            self.assertTrue(any(x.startswith(target)
+                                for x in top(query, 1)[0]), query)
+
+    def test_no_duplicate_route_entries(self):
+        for label, _kw, primary, also, roles in finder.ROUTES:
+            for group in (primary, also, roles):
+                self.assertEqual(len(group), len(set(group)), label)
+            self.assertFalse(set(primary) & set(also), label)
 
     def test_unfaker_not_track_a_read_first(self):
         for _, route in finder.ranked_routes("make HD-2D character sprite"):
@@ -66,7 +95,8 @@ class GoldenRoutingTests(unittest.TestCase):
 
     def test_not_installed_truth(self):
         for tool in ("krita", "inkscape", "audacity", "lmms",
-                     "libresprite", "laigter", "sox", "astcenc"):
+                     "libresprite", "aseprite", "laigter", "sox",
+                     "astcenc", "inklecate", "jsfxr", "uv"):
             self.assertTrue(any("NOT INSTALLED" in n for n in
                                 finder._not_installed_notes(tool)), tool)
         for tool in ("unfaker", "tiled", "gltfpack", "oxipng", "pngquant",
@@ -102,6 +132,35 @@ class FenceTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("BANNED", out)
         self.assertNotIn("READ FIRST", out)
+
+    def test_synonym_fences(self):
+        for query in ("translate dialogue", "add IAP", "ads",
+                      "Steam release", "Windows port", "PC version",
+                      "controller support", "gamepad"):
+            kind, msg = finder._fence(query)
+            self.assertEqual(kind, "excluded", query)
+            self.assertIn("NOT routed", msg, query)
+        self.assertIsNone(finder._fence("character controller physics"))
+        kind, _ = finder._fence("snapper cleanup")
+        self.assertEqual(kind, "banned")
+
+    def test_colour_fences_and_warnings(self):
+        for query in ("navy UI palette", "blue outfit",
+                      "purple telegraph"):
+            kind, msg = finder._fence(query)
+            self.assertEqual(kind, "violation", query)
+        self.assertIsNone(finder._fence("remove navy from UI"))
+        self.assertTrue(finder._warnings("remove navy from UI"))
+        self.assertTrue(any("3D Elyra" in w
+                            for w in finder._warnings("3D Elyra model")))
+        code, out = run(["navy", "UI", "palette"])
+        self.assertIn("FENCE", out)
+        self.assertNotIn("READ FIRST", out)
+
+    def test_grep_line_truncation_announced(self):
+        code, out = run(["--grep", "the"])
+        self.assertIn("truncated: showing 40 of", out)
+        self.assertIn("[line truncated]", out)
 
     def test_empty_query(self):
         code, out = run([""])

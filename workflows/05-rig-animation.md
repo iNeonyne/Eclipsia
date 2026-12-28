@@ -1,7 +1,7 @@
 # 05 — 2D Rig + Animation Craft: HD-2D Sprite Cast (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 05 — 2D rig/animation craft (§16D/§16E). Combat feel/frame data 25; combat rules 07; shard choreography 70; sprite production 02. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
@@ -110,8 +110,8 @@ Every combat clip carries markers: `windup_start`, `active_start`,
   cancel logic. Direction is a sector parameter, not 8 duplicated trees.
 - Shards: 12 separate sprite nodes, pooled, scripted transforms (70);
   sync via clip markers, never parented to a hand bone.
-- Particles in animation (dust, sparks): `CPUParticles3D` only —
-  gl_compatibility has no GPU particles (15 §4).
+- Particles in animation (dust, sparks): `CPUParticles3D` default;
+  GPUParticles3D runs in Compatibility minus trails/sub-emitters/SDF/`emit_particle()` (15 §4, 24/28) — never depend on those four.
 - Atlas/import: lossless, Nearest-with-mipmaps per 04, padding/dilation
   checked; animation data is frame/marker tables in text form, diffable.
 
@@ -119,7 +119,7 @@ Every combat clip carries markers: `windup_start`, `active_start`,
 
 Installed: Blazium 0.9.149, Blender (town/props only here), Git LFS,
 JDK 17, Android SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled,
-Python+Pillow, ffmpeg, ripgrep, Node, `tools/bin` (gdtoolkit, spritepacker,
+Python+Pillow, ffmpeg, ripgrep, Node, `tools/bin` (gdtoolkit, godot_universal_spritepacker,
 oxipng, pngquant, gltfpack, glTF-Transform, KTX, rfxgen, actionlint,
 shellcheck, pre-commit). Cleanup = Unfaker only; **Pixel Snapper BANNED**
 (mention only as banned). NOT installed: Krita, Inkscape, Audacity, LMMS,
@@ -141,6 +141,7 @@ via Pillow scripts + Blazium capture, never claimed otherwise.
    counts vs manifest, origin constancy, shard count = 12 separate nodes.
 
 ## Gates — PASS / FAIL / NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 05 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 05 (2D rig/animation). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 
@@ -312,10 +313,10 @@ drawing. Smooth facing = more authored/baked facings + transition tricks:
 | Tool | Verdict |
 |---|---|
 | **Blazium/Godot native Skeleton2D** | **Default.** Free, no runtime licence/plugin, AnimationTree reuse `[S68]` |
-| Krita (already kept) | Layered part authoring + hidden caps; export layers to atlas | (not in installed set — see tool truth above)
-| COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28) (2.2.1, Blender 5.2.4 enable PASS) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
+| Krita | **NOT INSTALLED** — historical/research only; layered parts via Pillow/ImageMagick + Blender paint |
+| COA Tools 2 (Blender addon, GPL-3.0) | **NOT INSTALLED locally** (historical/research mention only; no local enable proof claimed) as authoring aid only `[S76]`; repo Godot importer unverified for Blazium — own converter/bake to native Skeleton2D, prove round-trip on one NPC before adopting |
 | Pixelorama 1.2.5 (MIT) + LibreSprite 1.3 (GPL-2.0) | **NOT INSTALLED locally** (historical/research mention): bigger-sprite frame/tag/palette authoring + headless sheet export; Krita likewise NOT INSTALLED locally (not primary painting locally) |
-| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical claim: installed 2026-12-28), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
+| Importality 0.4.0 (MIT, editor-only) + rectpack 0.2.2 (Apache-2.0) | **NOT INSTALLED locally** (historical/research mention only), not integrated: Pixelorama/LibreSprite/Krita → SpriteFrames/AnimatedSprite3D; deterministic atlas packing, we own .tres generation |
 | DragonBones / LoongBones | Legacy editor, runtimes open but Godot path unproven; successor is paid cloud — **not** the free pipeline `[S77]` | (not in installed set — see tool truth above)
 | Spine | Paid + runtime licence terms — reference craft only, rejected under free-only rule | (not in installed set — see tool truth above)
 | Rigby2D / OpenBone (new open-source claims) | Watch/spike only: beta, no Android arm64 build — gated on device proof before any production dependence `[S78]` |
@@ -599,4 +600,4 @@ A2D6 POCO device FPS/thermal live Elyra + 6 baked enemies + town.
 - [S97] Skeletal vs sprite-sheet size/cost comparisons: https://esotericsoftware.com/spine-demos · https://boneloom.com/guides/skeletal-vs-sprites
 - [S98] Godot AnimationPlayer discrete frame tracks vs AnimatedSprite: https://spriteworkbench.com/guides/godot-animatedsprite-vs-animationplayer/ · https://spriteworkbench.com/guides/godot-animation-from-images/
 - [S99] Pixel cutout rig grid-warp risk: https://github.com/haingt-dev/godot-pixel-cutout-rig/blob/HEAD/docs/WHY-CUTOUT-RIG.md
-- Internal: [02](02-blender-character.md), [12](12-blender-3d-modeling-deep.md), [15](15-vfx.md), [25](25-animation-combat-feel.md), [31](31-character-design.md), [41](41-asset-pipeline-import-validation.md), [44](44-how-to-research-game-dev.md), [47](47-ambient-npc-town-life-companion.md), [61](61-enemy-creature-roster-design.md), [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) (new), [BOUNDARIES](BOUNDARIES.md), tools/blender.md, tools/blender-addons.md. Canon/master directive win on conflict.
+- Internal: [02](02-blender-character.md), [12](12-blender-3d-modeling-deep.md), [15](15-vfx.md), [25](25-animation-combat-feel.md), [31](31-character-design.md), [41](41-asset-pipeline-import-validation.md), [44](44-how-to-research-game-dev.md), [47](47-ambient-npc-town-life-companion.md), [61](61-enemy-creature-roster-design.md), [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) (new), [BOUNDARIES](BOUNDARIES.md), tools/blender.md, tools/blender-addons.md. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order).

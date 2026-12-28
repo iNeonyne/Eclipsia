@@ -1,7 +1,7 @@
 # 31 — Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
@@ -413,7 +413,7 @@ floored at 1 HP — it can never kill her.
    and players cannot learn it. Asymmetry lives on separate unmirrored
    overlay layers; the base body may still mirror.
 6. **Monotonic and legible in order.** Each stage adds exposed area and
-   posture change; a viewer shown D0–D3 shuffled at phone size must be
+   posture change; a viewer shown DMG0–DMG3 shuffled at phone size must be
    able to sort them (§6A.8). Within a stage, one continuous sub-cue —
    red seam brightness — interpolates with HP so small hits/heals
    register without part swaps.
@@ -431,20 +431,20 @@ numbers, but stages must stay synchronised across files.
 
 | Stage | Name | Enter (HP falls to) | Exit on heal (hysteresis) |
 |---|---|---|---|
-| D0 | Intact / human | >70% | — |
-| D1 | Scuffed | ≤70% | >75% |
-| D2 | Exposed | ≤40% | >45% |
-| D3 | Critical | ≤15% | >20% |
-| D4 | Brink | exactly 1 HP | >5% or any heal above 1 HP, whichever `48` proves |
+| DMG0 | Intact / human | >70% | — |
+| DMG1 | Scuffed | ≤70% | >75% |
+| DMG2 | Exposed | ≤40% | >45% |
+| DMG3 | Critical | ≤15% | >20% |
+| DMG4 | Brink | exactly 1 HP | >5% or any heal above 1 HP, whichever `48` proves |
 
 - **Hysteresis (+5 points)** stops stage flicker when HP hovers on a
   boundary under chip damage/small heals `[Sourced]` (§13.19): enter
   and exit use different limits, the gap holds the state.
-- **D4 is D3 plus urgency cues, not a fifth body** (§6A.4): it exists
+- **DMG4 is DMG3 plus urgency cues, not a fifth body** (§6A.4): it exists
   because ultimate self-damage floors at 1 HP `[Canon]`, and "one hit
   from death because I chose the ultimate" must read differently from
   ordinary critical. Enemy damage leaving her at 1 HP shows the same
-  D4 — the body does not know who hurt her.
+  DMG4 — the body does not know who hurt her.
 - Stage is derived from current HP only. No permanent scarring, no
   damage memory across sanctuary rest (story-authored injury, if ever,
   is a separate flag with Neonyne approval, §6 variants rule).
@@ -454,30 +454,30 @@ numbers, but stages must stay synchronised across files.
 Gameplay sprite = §7.12 detailed 2D, 8 directions (5 authored).
 Portrait = `67` bust, expression layer underneath (§6A.5).
 
-| Part | D1 Scuffed (≤70%) | D2 Exposed (≤40%) | D3 Critical (≤15%) | D4 Brink (1 HP) |
+| Part | DMG1 Scuffed (≤70%) | DMG2 Exposed (≤40%) | DMG3 Critical (≤15%) | DMG4 Brink (1 HP) |
 |---|---|---|---|---|
-| Hands/forearms | Character-left hand: hairline shell cracks at knuckles/wrist, one gold finger joint visible. Skin still dominant | Left forearm shell opens along seam: pale steel + gold elbow/wrist joints, thin red seam; right hand cracks as D1-left | Both forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed. Curl visibly capped in idle/talk, never in grip-critical combat frames | D3 + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
-| Face/cheek | Nothing. Face stays clean — first damage must not touch identity | Character-right cheek: one small shell crack + steel plate edge below the eye, eye untouched | Cheek plate larger, one gold seam to ear unit; still ≥80% face intact, both red eyes clear | D3; eyes never dim, flicker or close — she is conscious and choosing |
-| Neck/shoulder | Nothing | Right neck/shoulder joint seam opens (visible in portrait + back/diagonal sprite), scarf still covers front | Left shoulder seam joins; posture carries the rest (`05` arm-clutch) | D3 |
-| Torso/armour | One crack line across armour dress, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + red core seam at sternum (small, never a glowing weak-point target) | Second panel offset, core seam brighter; silhouette mass unchanged | D3 + core seam pulse with hands |
-| Cloak/scarf | Cloak hem dust/scuff value shift only | One hem notch (silhouette nick, back view cue); scarf untouched | Hem notch + one tear slit; purple lining still reads; scarf untouched | D3 |
-| Legs/boots | Nothing | Nothing (boots are already mechanical) | One shin plate offset, gold ankle joint exposed — limp side (`05`) | D3 |
-| Halo/ear units | Unchanged | Unchanged | Halo tilts/drops slightly (rig transform, no redraw), character-right ear-unit light dims; halo never breaks, never disappears | D3; halo steadies during ultimate enhancement (§6A.6) |
-| Crystals (12, white) | Unchanged | Orbit droop begins (`70`: height −15% low-HP row) | Droop + slow wobble, slight dim; still white, still 12, no cracks, no missing shards | Dim-droop held; ultimate enhancement brightens shards while body stays D4 — cost and power in one frame |
-| Posture (`05`) | Upright; idle breath slightly heavier | Shoulder drop, head tilt begins | Limp + arm-clutch + head tilt additives over locomotion; cancel in dash/attack | D3 posture; no collapse — collapse is death (`92`) |
+| Hands/forearms | Character-left hand: hairline shell cracks at knuckles/wrist, one gold finger joint visible. Skin still dominant | Left forearm shell opens along seam: pale steel + gold elbow/wrist joints, thin red seam; right hand cracks as DMG1-left | Both forearms exposed; left fingers fully jointed steel/gold (damaged-hand pose, `05` §16E.2), right hand half-exposed. Curl visibly capped in idle/talk, never in grip-critical combat frames | DMG3 + faint red seam pulse synced to HUD low-HP pulse (`16`), slow, no strobe |
+| Face/cheek | Nothing. Face stays clean — first damage must not touch identity | Character-right cheek: one small shell crack + steel plate edge below the eye, eye untouched | Cheek plate larger, one gold seam to ear unit; still ≥80% face intact, both red eyes clear | DMG3; eyes never dim, flicker or close — she is conscious and choosing |
+| Neck/shoulder | Nothing | Right neck/shoulder joint seam opens (visible in portrait + back/diagonal sprite), scarf still covers front | Left shoulder seam joins; posture carries the rest (`05` arm-clutch) | DMG3 |
+| Torso/armour | One crack line across armour dress, gold trim scuffed | Armour panel separated at waist/chest edge, steel underlayer + red core seam at sternum (small, never a glowing weak-point target) | Second panel offset, core seam brighter; silhouette mass unchanged | DMG3 + core seam pulse with hands |
+| Cloak/scarf | Cloak hem dust/scuff value shift only | One hem notch (silhouette nick, back view cue); scarf untouched | Hem notch + one tear slit; purple lining still reads; scarf untouched | DMG3 |
+| Legs/boots | Nothing | Nothing (boots are already mechanical) | One shin plate offset, gold ankle joint exposed — limp side (`05`) | DMG3 |
+| Halo/ear units | Unchanged | Unchanged | Halo tilts/drops slightly (rig transform, no redraw), character-right ear-unit light dims; halo never breaks, never disappears | DMG3; halo steadies during ultimate enhancement (§6A.6) |
+| Crystals (12, white) | Unchanged | Orbit droop begins (`70`: height −15% low-HP row) | Droop + slow wobble, slight dim; still white, still 12, no cracks, no missing shards | Dim-droop held; ultimate enhancement brightens shards while body stays DMG4 — cost and power in one frame |
+| Posture (`05`) | Upright; idle breath slightly heavier | Shoulder drop, head tilt begins | Limp + arm-clutch + head tilt additives over locomotion; cancel in dash/attack | DMG3 posture; no collapse — collapse is death (`92`) |
 
-Read check per stage: D1 = one hand cue (Read 3/portrait-close; at
-gameplay zoom D1 may be near-invisible and that is acceptable — HUD
-carries it). D2 = forearm + cheek + armour panel (Read 2 value change:
-pale steel against black armour/cloak). D3 = both arms + posture +
-drooping shards (Read 1: silhouette/posture change in a crowd). D4 =
-pulse sync only. If D2 cannot be told from D0 at phone size in the
+Read check per stage: DMG1 = one hand cue (Read 3/portrait-close; at
+gameplay zoom DMG1 may be near-invisible and that is acceptable — HUD
+carries it). DMG2 = forearm + cheek + armour panel (Read 2 value change:
+pale steel against black armour/cloak). DMG3 = both arms + posture +
+drooping shards (Read 1: silhouette/posture change in a crowd). DMG4 =
+pulse sync only. If DMG2 cannot be told from DMG0 at phone size in the
 §6A.8 test, enlarge exposed value area before adding detail.
 
 ### 6A.5 Portrait sync (`67` interface) `[Proposal]`
 
 - Damage is **one overlay layer above the expression layer**: cheek
-  plate, neck/shoulder seam, hair-muss at D3, scarf/armour edge as in
+  plate, neck/shoulder seam, hair-muss at DMG3, scarf/armour edge as in
   §6A.4. It is never baked into expressions — baking multiplies
   8 expressions × 3 stages = 24 extra frames; overlay = 3 drawings
   (§6A.7). `67` §5 rule 2 already requires state as layer, not set.
@@ -488,9 +488,9 @@ pulse sync only. If D2 cannot be told from D0 at phone size in the
   stage is read from HP at dialogue entry and updates if a scripted
   heal/harm changes it mid-scene.
 - Portrait crop may exclude hands: cheek + neck/shoulder carry the
-  portrait read, which is why face damage starts at D2, not D3.
+  portrait read, which is why face damage starts at DMG2, not DMG3.
   If `67` proof adopts a wider crop, the left hand enters frame at
-  D2+ as a bonus cue — do not redraw stages for it.
+  DMG2+ as a bonus cue — do not redraw stages for it.
 - Coordinator crosslinks this subsection from `67`; until portraits
   are adopted (`67` gates NOT RUN), the overlay spec is ready-to-draw,
   not authorised art.
@@ -506,61 +506,62 @@ pulse sync only. If D2 cannot be told from D0 at phone size in the
   last-opened closes first; seam light runs gold-white (sanctuary/
   crystal white family, never purple, never green cliché unless `30`
   colour law adopts it) as panels reseat; skin surface restored whole
-  at D0 — no scars. Small heals inside a stage brighten/dim the seam
+  at DMG0 — no scars. Small heals inside a stage brighten/dim the seam
   sub-cue immediately, so healing registers before the threshold
   crossing; the part swap itself waits for the hysteresis exit
   (§6A.3) so she does not flicker whole/broken at a boundary.
-  Sanctuary rest / respawn (`92`/`95`) always returns D0.
+  Sanctuary rest / respawn (`92`/`95`) always returns DMG0.
 - **Ultimate self-damage** `[Canon floor 1 HP]`: stage update lands on
   the cost-paid frame synchronised with `70` §10.3 (HP drain frame =
   cost pulse frame = stage-swap frame). If the ultimate crosses a
   threshold, the new stage is part of the cost read; if it lands her
-  at 1 HP, D4 pulse begins as enhancement ends (`70` droop-dim beat).
+  at 1 HP, DMG4 pulse begins as enhancement ends (`70` droop-dim beat).
   During enhancement, shards brighten and halo steadies while the body
-  keeps its stage — power up, body paying. Ultimate at D3/D4 never
+  keeps its stage — power up, body paying. Ultimate at DMG3/DMG4 never
   shows death cues; she chose this and remains in control.
-- **Death** is not D5: D3/D4 is the most damaged living read; death
-  presentation and sanctuary return are `92`'s, and she respawns D0.
+- **Death** is not DMG5: DMG3/DMG4 is the most damaged living read; death
+  presentation and sanctuary return are `92`'s, and she respawns DMG0.
 
 ### 6A.7 Asset-count budget `[Proposal]`
 
 Rule: overlays/part-swaps on the §7.12 rig only. No stage redraws a
-clip, a direction set, or an expression set. D4 adds zero drawings.
+clip, a direction set, or an expression set. DMG4 adds zero drawings.
 
 | Item | Drawings | Maths |
 |---|---|---|
-| Forearm/hand overlays | 25 small parts | (left D1–D3 + right D2–D3 = 5 designs) × 5 authored directions; hand pose silhouettes reused from `05` swap library, damage is surface/seam layer + D3 damaged-hand pose already budgeted there |
-| Torso/armour panel overlays | 15 | D1–D3 × 5 directions |
-| Neck/shoulder seam overlays | 10 | D2–D3 × 5 directions |
-| Cloak hem notch/tear | 10 | D2–D3 × 5 directions (mesh-deform caution: notch is an overlay alpha shape, cloak clip unchanged) |
-| Face/cheek plate | 6 | D2–D3 × 3 front-ish directions (S/SE/E + mirrors); back facings omit, as faces do (`05`) |
-| Shin/ankle plate | 5 | D3 × 5 directions |
+| Forearm/hand overlays | 25 small parts | (left DMG1–DMG3 + right DMG2–DMG3 = 5 designs) × 5 authored directions; hand pose silhouettes reused from `05` swap library, damage is surface/seam layer + DMG3 damaged-hand pose already budgeted there |
+| Torso/armour panel overlays | 15 | DMG1–DMG3 × 5 directions |
+| Neck/shoulder seam overlays | 10 | DMG2–DMG3 × 5 directions |
+| Cloak hem notch/tear | 10 | DMG2–DMG3 × 5 directions (mesh-deform caution: notch is an overlay alpha shape, cloak clip unchanged) |
+| Face/cheek plate | 6 | DMG2–DMG3 × 3 front-ish directions (S/SE/E + mirrors); back facings omit, as faces do (`05`) |
+| Shin/ankle plate | 5 | DMG3 × 5 directions |
 | Halo tilt / ear dim / crystal droop-dim | 0 | Rig transform + palette/parameter (`05`/`70`) |
 | **Gameplay total** | **71 small part drawings** | One-time; every clip/direction reuses them |
-| Portrait overlays | 4 | D1–D3 composite + D3 hair-muss; over all `67` expressions |
+| Portrait overlays | 4 | DMG1–DMG3 composite + DMG3 hair-muss; over all `67` expressions |
 | **Grand total** | **75 drawings** | vs 24 baked portrait frames + full-sprite stage sets (refused) |
 
 Caps: damage parts ≤10% of Elyra's atlas area (measure with `04`/`41`;
 parts are small, mostly forearm/torso), same atlas page as base parts
 (no extra texture bind in combat), stage swap = visibility toggles on
 already-loaded parts (no streaming hitch mid-fight, `20`). Proof set
-before production: S + SE directions only, D1–D3, ≈18 parts + 3
+before production: S + SE directions only, DMG1–DMG3, ≈18 parts + 3
 portrait overlays, judged in the §6A.8 sort test; production completes
 the remaining directions only after Neonyne's look verdict (§6
 variants gate). Cut order if budget squeezes: shin plate → cloak tear
-→ D1 hand cracks (keep D2/D3 forearm, cheek, armour — the Read 2/1
+→ DMG1 hand cracks (keep DMG2/DMG3 forearm, cheek, armour — the Read 2/1
 cues). Never cut by baking stages into frames.
 
 ### 6A.8 Gates (all `NOT RUN`)
+> Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Maker checks + Neonyne look verdict; no art-QC gate re-imposed.
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
-| G31-14 Stage sort | Naive viewer sorts shuffled D0–D3 captures at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | `NOT RUN` |
-| G31-15 Identity hold | §6A.2 invariants verified at D3/D4 incl. black-fill + greyscale; still unmistakably Elyra in crowd (§5.6) | Captures + verdict | `NOT RUN` |
-| G31-16 Portrait matrix | Every `67` expression × D0–D3 overlay, no baked frames, expression still readable | Matrix sheet | `NOT RUN` |
-| G31-17 Sync beats | Stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross and 1 HP D4, death/respawn D0 | Clips + HP log | `NOT RUN` |
+| G31-14 Stage sort | Naive viewer sorts shuffled DMG0–DMG3 captures at phone gameplay size, 3 backgrounds (§5.5) | Captures + sort result | `NOT RUN` |
+| G31-15 Identity hold | §6A.2 invariants verified at DMG3/DMG4 incl. black-fill + greyscale; still unmistakably Elyra in crowd (§5.6) | Captures + verdict | `NOT RUN` |
+| G31-16 Portrait matrix | Every `67` expression × DMG0–DMG3 overlay, no baked frames, expression still readable | Matrix sheet | `NOT RUN` |
+| G31-17 Sync beats | Stage-up on hit flash, heal reversal + hysteresis, ultimate threshold-cross and 1 HP DMG4, death/respawn DMG0 | Clips + HP log | `NOT RUN` |
 | G31-18 Budget/atlas | ≤75 drawings, ≤10% atlas, same-page, swap hitch measured on device | Count + profile | `NOT RUN` |
 
 ---
@@ -679,6 +680,7 @@ aggregate, on a contact sheet sorted by body/skin/age:
   family rule (§7.1) stated as a production method.
 
 ### 7.7 Role readability gate at phone iso zoom `[Proposal]`
+> Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 At Briarford zoom the character is small and seen from above: enlarge head/shoulders/prop, cut
 detail, let silhouette and colour carry identity, test solid-black and greyscale at game
@@ -725,7 +727,7 @@ builds attachment through repeated brief encounters and callbacks, not one big s
 
 ### 7.10 Quest-giver signalling without "!" flood `[Proposal]`
 
-Yakuza: Like a Dragon uses grey bubbles for new substories, blue for continuation —
+Yakuza: Like a Dragon uses grey bubbles for new substories, a distinct hue for continuation —
 discoverable without exclamation spam; CrossCode signals talkable NPCs by proximity icon and
 overheard conversation, some interruptible into real dialogue `[Sourced]` (§13.17). Three
 layers, **max 2 active signals in Briarford at once** (aligns with file 13 discovery budget):
@@ -845,8 +847,9 @@ body only if asymmetric identity (scarf, hair, damage state) stays
 separate unmirrored layers — 2D crystals are separate sprites, so shard
 side/form survives mirroring; otherwise draw all 8. Named: mirror if
 costume near-symmetric; NPC/enemy: mirror always; boss: mirror unless
-identity-critical. Background NPCs may drop to 4 directions; reserve
-5-unique rigs for scene/combat NPCs. More directions later (16) reuse
+identity-critical. Background NPCs are **8 directions like all cast** (5 unique drawings +
+mirrors); no 4-direction background tier. Reserve extra clips, not facings,
+for scene/combat NPCs. More directions later (16) reuse
 the same sheet/pivot/landmarks — design diagonals honestly now so 16
 is interpolation, not redesign.
 
@@ -982,6 +985,7 @@ risk of rework.
 ---
 
 ## 10. Checklists and QC gates
+> Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### 10.1 Maker checklist (per character)
 
@@ -997,6 +1001,7 @@ risk of rework.
 - [ ] Enemy/boss: role, threat rank, telegraph vocabulary (§8) where applicable.
 
 ### 10.2 Gates — PASS / FAIL / NOT RUN / BLOCKED
+> Gate status 2026-12-28: NOT RUN until run; owner: 31 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Gate | Check | PASS evidence | Status |
 |---|---|---|---|
@@ -1013,9 +1018,9 @@ risk of rework.
 | G31-11 8-dir sheet | §7.12 turnaround height/pivot/asymmetry/back-read | Sheet + turn capture | `NOT RUN` |
 | G31-12 Anti-clone matrix | §7.12 ≥3 primary identifiers differ | Matrix audit | `NOT RUN` |
 | G31-13 Bigger-cast crowd | §7.12 crowd/motion/occlusion phone size | Scene capture/clip | `NOT RUN` |
-| G31-14 Damage stage sort | §6A.8 D0–D3 shuffled sort at phone size | Captures + sort result | `NOT RUN` |
-| G31-15 Damage identity hold | §6A.8 invariants at D3/D4, crowd + greyscale | Captures + verdict | `NOT RUN` |
-| G31-16 Portrait damage matrix | §6A.8 expressions × D0–D3 overlays | Matrix sheet | `NOT RUN` |
+| G31-14 Damage stage sort | §6A.8 DMG0–DMG3 shuffled sort at phone size | Captures + sort result | `NOT RUN` |
+| G31-15 Damage identity hold | §6A.8 invariants at DMG3/DMG4, crowd + greyscale | Captures + verdict | `NOT RUN` |
+| G31-16 Portrait damage matrix | §6A.8 expressions × DMG0–DMG3 overlays | Matrix sheet | `NOT RUN` |
 | G31-17 Damage sync beats | §6A.8 hit/heal/ultimate-1HP/respawn sync | Clips + HP log | `NOT RUN` |
 | G31-18 Damage budget | §6A.8 ≤75 drawings, ≤10% atlas, no swap hitch | Count + profile | `NOT RUN` |
 
@@ -1060,7 +1065,7 @@ internal PASSes are never reported as chapter readiness.
     invariants; damage shows what she is, never destroys who she is.
 17. **Baked damage states.** Stage redrawn per frame/expression/
     direction until budget explodes. Fix: §6A.7 overlay/part-swap
-    skins only; D4 is cues, not a fifth body.
+    skins only; DMG4 is cues, not a fifth body.
 18. **Purple damage.** Corruption colour used for Elyra's wounds until
     she reads as corrupted. Fix: §6A.2 steel/gold/red-seam palette;
     purple stays scarf/lining (ultimate pulse transient only, `70`).

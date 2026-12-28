@@ -1,7 +1,7 @@
 # 49 — Skills & Skill Trees (Active Verbs, Builds, Respec)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 49 — Skills & Skill Trees (Active Verbs, Builds, Respec). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 49 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -93,7 +93,7 @@ for a **single-character, story, mobile** action RPG — not a loot grinder.
 | **Alabaster Dawn / CrossCode** (Radical Fish) | Per-weapon trees whose payoff is new **Combat Arts** (verbs), not only stats; break-gauge synergy; timed-input branches | Per-**form** trunks; arts = skill mutations; break = one skill job among several | 8 weapons' worth of separate progression; gem/crafting layers on top (no gear [L]) |
 | **Hades** (Supergiant) | Few fixed **verb sockets** (Attack/Special/Cast/Dash/Call) that all modifiers attach to; additive % pool so stacking has diminishing returns; Mirror-style pick-one-of-a-pair for identity | Sockets = Skill Slot 1/2/3 + Dash + Ultimate per form; forks = pick-one pairs | Run-random drafts as the main build system (Eclipsia is authored story, not roguelike runs) |
 | **Last Epoch** | **Each active skill has its own small tree**; form/conversion/trigger nodes change what a skill *is*; trees deliberately not completable (20 points), powerful nodes mutually exclusive; limited equipped/specialised slots force choice | Per-skill mutation forks inside each form trunk (§7); slot scarcity already exists via 3 skills/form | 100+ trees' content volume; loot/gear supplying the numbers |
-| **Diablo II → III → IV arc** | D2: too few points to max everything = each point shuts a door. D4: cheap tree respec, permanence pushed to slower systems | Cheap/free sanctuary respec; permanence = story unlocks + crystal investment | D2 no-respec bricked characters; D3 removing the tree entirely (no identity); guide-copying as the intended path |
+| **Diablo II → III → IV arc** | PB-D2: too few points to max everything = each point shuts a door. PB-D4: cheap tree respec, permanence pushed to slower systems | Cheap/free sanctuary respec; permanence = story unlocks + crystal investment | PB-D2 no-respec bricked characters; PB-D3 removing the tree entirely (no identity); guide-copying as the intended path |
 | **Path of Exile** | Keystones with real tradeoffs; scarcity law (own ~10% of the web); pathing cost as a decision | 1–2 keystone-style rule nodes per form with a downside | 1,300-node web on a phone; needing a third-party planner = UX failure [S]; respec priced in regret orbs |
 | **World of Warcraft (old → MoP talents)** | Lesson: huge combination spaces guarantee unbeatable + unusable builds and guide-copying; fewer, bigger picks fixed it | Small tree, big nodes, solver-checked (§14) | Talent rows copied wholesale; PvP-driven homogenisation |
 
@@ -502,6 +502,7 @@ one fork per skill, shared trunk tier 1–2, no capstones — prove the loop
 positions. Full tree is Chapter 2+ production, sized after slice verdict.
 
 ## 15. Testing and QC gates
+**Gates status (2026-12-28):** owner = 49 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Record PASS / FAIL / NOT RUN / BLOCKED honestly; makers never self-QC
 substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):

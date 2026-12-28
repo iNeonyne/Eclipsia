@@ -1,10 +1,10 @@
 # glTF Transform CLI — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: glTF Transform CLI. Status (verified 2026-12-28): INSTALLED. glTF-Transform CLI 4.5.1. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: glTF Transform CLI. Status (verified 2026-12-28): INSTALLED. glTF-Transform CLI 4.5.1. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
-- **@gltf-transform/cli 4.5.1**, `tools/gltf/node_modules/.bin/gltf-transform`
+- **@gltf-transform/cli 4.5.1**, `~/workspace/tools/bin/gltf-transform` (symlink to `~/workspace/tools/gltf-transform/bin/gltf-transform`, verified on disk)
   (npm local install, `--ignore-scripts`, ~66 MB with deps incl. its
   own gltfpack copy — native `~/workspace/tools/bin/gltfpack` preferred for packing).
   **MIT.** Verified locally: `--version` → `4.5.1`, command list via
@@ -75,7 +75,7 @@
 ## Exact agent commands
 ```bash
 export PATH="$HOME/workspace/tools/bin:$PATH"
-GT=tools/gltf/node_modules/.bin/gltf-transform
+GT=$HOME/workspace/tools/bin/gltf-transform
 $GT --version
 $GT inspect  asset.glb
 $GT validate asset.glb        # nonzero exit = FAIL gate

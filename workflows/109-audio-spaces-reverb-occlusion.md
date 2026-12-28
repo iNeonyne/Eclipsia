@@ -1,7 +1,8 @@
 # 109 — Audio Spaces: Reverb, Occlusion & Ambience Layers
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: how places sound (reverb zones/occlusion/ambience layers). Neighbours: 14 music/SFX/buses, 43 interiors, 99 surface/footstep material response (pointer only), 72 atmosphere state. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 109 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Every space has an acoustic signature Elyra can
@@ -46,4 +47,5 @@ Zone map + presets · budget profiler run · boundary crossfade
 + critical-audio test · state-layer table · listening pass.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 AS1 budgets in §1 held in profiler (voices/layers/CPU/memory) worst view · AS2 critical audio (telegraph/aggro) never occluded below audibility floor in zone-boundary test; no hard cuts (crossfade times logged) · AS3 Neonyne listening verdict, plaza corruption-free. Owner: 109 maker; AS1/AS2 independent code QC. NOT RUN.

@@ -1,7 +1,7 @@
 # 52 — Rendering: Godot/Blazium on Mobile (Android)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 52 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -10,7 +10,7 @@ mobile GPU optimisation · bake-off/profiling/presets), synthesised by one
 writer. Direction: Eclipsia is a **3D isometric, pixel-textured, dark-fantasy
 action RPG, mobile-only Android** (Neonyne locks 2026-12-27), Blazium
 0.9.149 (Godot 4.8 line), 60 FPS design target, POCO X6 Pro current test
-device. Canon/master directive win on conflict.
+device. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order).
 
 **Labels:** `[Sourced]` official/vendor source cited · `[Proposal]`
 Eclipsia recommendation or starting budget, **not measured** ·
@@ -43,9 +43,8 @@ reconcile in one ticket; do not quote two budgets.
   absent there is designed around (baked/ambient light, fog,
   alpha-scissor), never waited for.
 - **HD-2D cost shape:** 3D town meshes + 256×384 sprite actors
-  (one layered quad/actor, `41` §17.6) + 12 separate shard sprites
-  sharing atlas/material for batching (worst case 12 draws until
-  device-proven). Transparent sprite overdraw and shadow casters
+  (one layered quad/actor, `41` §17.6) + 12 separate shard sprites.
+  **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Transparent sprite overdraw and shadow casters
   are first-class costs, not afterthoughts.
 - **Levers in order:** (1) 3D resolution scale, (2) transparent
   overdraw (tight sprite quads to frame bbox), (3) shadow-casting
@@ -167,8 +166,8 @@ Consequences `[Proposal]`:
 
 `[Proposal]` Eclipsia rules:
 
-- Repeated props/trees/rocks/fences/shards → **MultiMesh partitioned by
-  streaming cell** (chunk size = culling granularity; one MultiMesh for
+- Repeated props/trees/rocks/fences → **MultiMesh partitioned by
+  streaming cell**; shards = 12 separate Sprite3D, never MultiMesh (chunk size = culling granularity; one MultiMesh for
   the whole map defeats culling and LOD).
 - Static unique architecture → merge by material atlas per chunk, balanced
   against culling (one giant merged town mesh is always drawn).
@@ -356,11 +355,14 @@ renderers (§9.5).
   https://docs.godotengine.org/en/4.2/classes/class_resourceimportertexture.html
 - `[Proposal — pixel-art warning]` Block compression smears hard pixel
   edges and bleeds across boundaries, especially with alpha. Don't
-  blanket-compress: **lossless** for small hero sprites/UI/icons whose
-  pixels are individually authored; **ASTC** for large environment/ground/
-  roof textures where bandwidth savings are real. Test ETC2 alpha cutouts
+  blanket-compress: **lossless hero/cast sprite atlases** (all cast
+  packs, §17.5 in 41), small pixel atlases/UI/icons whose pixels are
+  individually authored, **mipmaps OFF for cast/hero atlases — no
+  blanket mips** (matches `asset_validator.py` cast rule via 57);
+  **ASTC** only for large tiling environment/ground/roof town
+  textures where bandwidth savings are real. Test ETC2 alpha cutouts
   specifically (punchthrough + block artifacts on foliage edges).
-- `[Sourced]` Mipmaps +33% memory but cut bandwidth/cache misses/flicker.
+- `[Sourced]` Mipmaps +33% memory but cut bandwidth/cache misses/flicker — town/3D textures; cast/hero atlases stay no-mips (above), never a blanket rule.
   Bilinear is the balance point; trilinear costs significantly more;
   bilinear + 2× aniso often beats trilinear + 1×; aniso >2× is critical-
   assets-only. Filtering can be up to half of GPU energy.
@@ -503,6 +505,7 @@ Golden shifts require explicit accept-and-rebaseline in the digest.
 `get_viewport().get_texture().get_image()`) in Blazium export.
 
 ## 10. gl_compatibility acceptance gates
+**Gates status (2026-12-28):** owner = 52 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 ### 10.1 Protocol `[Proposal]`
 
@@ -567,6 +570,7 @@ the gate doesn't merge until optimised or the budget is consciously
 renegotiated.
 
 ### 10.3 Gates `[Proposal — ratify thresholds before acceptance]`
+**Gates status (2026-12-28):** owner = 52 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Every gate reports PASS / FAIL / NOT RUN / BLOCKED with evidence (CSV,
 trace, screenshots). NOT RUN is honest, never silently upgraded. All

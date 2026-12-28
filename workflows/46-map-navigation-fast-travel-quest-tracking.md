@@ -1,7 +1,7 @@
 # 46 — Map / Navigation UX, Fast Travel & Quest Tracking
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 46 — Map / Navigation UX, Fast Travel & Quest Tracking. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 46 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -18,7 +18,7 @@
 | Tutorial/onboarding beats | `33-tutorial-onboarding.md` | Which navigation verbs Ch.1 must teach, and in what order (§9.4). |
 | QA/playtest method | `27-qa-playtest.md` | Navigation-specific gates and metrics (§13). |
 
-**Authority:** canon/master directive win on conflict. Where this file proposes resolving an ambiguity in canon wording (notably §8.1 origin
+**Authority:** Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order). Where this file proposes resolving an ambiguity in canon wording (notably §8.1 origin
 rule), it says so and lists it as an open decision (§14) instead of deciding silently.
 
 ## 1. Charter
@@ -53,7 +53,7 @@ unintuitive when buried in a combat wheel.
 
 - **Take:** free travel to *discovered* points only; guidance amount is a player setting, not a difficulty judgement; player reminders/pins on map.
 - **Adapt:** their landmark = our sanctuary, but sanctuaries are fewer and story-loaded (respawn, rest, humanity beats per `13`), so discovery must feel like arrival, not touching a pole (§8.3). Map entry must be one obvious tap from HUD/pause (16 IA), never buried in a combat radial.
-- **Reject:** CrossCode's screen-by-screen area maps as the primary model — Eclipsia is one connected continent (`21`); a single continent map with region zoom (§5) fits streaming cells (`20`) better than per-screen pages. Also reject "teleport from anywhere with no fiction" *until* §14-D1 is decided; CrossCode can do it because its fiction is an MMO.
+- **Reject:** CrossCode's screen-by-screen area maps as the primary model — Eclipsia is one connected continent (`21`); a single continent map with region zoom (§5) fits streaming cells (`20`) better than per-screen pages. Also reject "teleport from anywhere with no fiction" *until* §14-PB-D1 is decided; CrossCode can do it because its fiction is an MMO.
 
 ### 2.2 Hollow Knight — earned cartography
 
@@ -73,7 +73,7 @@ only when visited.
 
 - **Take:** blank-with-silhouette start (matches 16 §7.3 "fogged but silhouetted"); two pin classes — persistent *stamps/notes* vs temporary *go-here pin* that clears on arrival; region reveal tied to a place you physically reach, making reveal a journey beat.
 - **Adapt:** no towers. Reveal is by *walking* (fog radius, §6) plus a larger reveal "pulse" on first sanctuary attunement in a region — the sanctuary does the tower's job inside Eclipsia fiction (white crystal light). Stamp/pin counts shrink for touch (§5.5).
-- **Reject:** scope/binocular pinning (no first-person scope in iso), and Hero's-Path-style full route recording as a shipped feature — storage and clutter cost on phone for a feature that mostly serves completionists; keep only a short "recent trail" option if playtests demand it (§14-D7).
+- **Reject:** scope/binocular pinning (no first-person scope in iso), and Hero's-Path-style full route recording as a shipped feature — storage and clutter cost on phone for a feature that mostly serves completionists; keep only a short "recent trail" option if playtests demand it (§14-PB-D7).
 
 ### 2.4 Genshin Impact — mobile map at scale, and its failure modes
 
@@ -113,7 +113,7 @@ world/text, do not force the marker back on.
 
 ## 3. Minimap vs no-minimap — decision for iso phone
 
-### 3.1 Decision `[Proposal, needs coordinator sign-off §14-D2]`
+### 3.1 Decision `[Proposal, needs coordinator sign-off §14-PB-D2]`
 
 **No live minimap in Chapter 1.** Orientation = objective tracker chip (16 Tier 2) + compass edge ticks (§4) + full map on tap. Revisit only
 if Gate N2 (§13) fails with data, not on preference.
@@ -222,7 +222,7 @@ dp across zoom (counter-scaled), so zooming reveals *more*, not *bigger*.
 Two classes (BotW-adapted §2.3):
 
 - **Go-pin (1):** "take me there" — compass tick (§4), clears on arrival, placed by long-press or card action. Dark `#14101C` route diamond (§10).
-- **Stamps (≤30):** persistent notes, map-only, 6 types with shape+colour: danger, loot/return-later, locked/blocked, NPC, resource, question. Optional short label from preset list (no free text in Ch.1 — keyboard over map is friction; revisit §14-D6). Delete via tap → card → Remove; "clear all stamps" in legend sheet with confirm.
+- **Stamps (≤30):** persistent notes, map-only, 6 types with shape+colour: danger, loot/return-later, locked/blocked, NPC, resource, question. Optional short label from preset list (no free text in Ch.1 — keyboard over map is friction; revisit §14-PB-D6). Delete via tap → card → Remove; "clear all stamps" in legend sheet with confirm.
 
 Pins are save data (§11), stored as map-space coordinates + type, never as scene references, so world edits cannot orphan them.
 
@@ -335,7 +335,7 @@ Canon: "free sanctuary-to-sanctuary fast travel." Two readings: **(A) Strict:** 
 **Proposal: (B) with fiction cover** — Elyra's shards resonate with a discovered sanctuary's crystal; she travels *to* sanctuary light,
 never *from* arbitrary ground to arbitrary ground. Rationale: mobile session length, death already returns her to sanctuary (so (A) mostly
 adds a walk to the nearest sanctuary before a menu), and (B) still cannot be used to explore forward — destinations are discovered-only.
-**This needs explicit sign-off (§14-D1)** because it stretches canon wording; implementation must support both via one flag
+**This needs explicit sign-off (§14-PB-D1)** because it stretches canon wording; implementation must support both via one flag
 `require_origin_sanctuary` (§11) so the decision can flip without rework. Until decided, build (B), label BLOCKED in QC (§13), do not
 present as canon.
 
@@ -395,7 +395,7 @@ icon fails review.
 
 White crystal light column/beam visible over roofs/trees at district scale, gentle pulse; soft chime within ~30 m `[Proposal]`, directional
 enough to follow around a corner (Hollow Knight Cornifer-hum lesson §2.2). No other white light columns in the world — reserve the signal
-(colour law §10.2). Corruption purple glow is the anti-landmark: visible danger, never a destination the marker would choose.
+(colour law §10.2). Corruption purple glow is the anti-landmark: visible corruption, never a destination the marker would choose; danger itself is RED (PB-D5), never purple.
 
 ### 9.3 Roads, signposts, NPC directions
 
@@ -442,7 +442,8 @@ Production rules:
 |---|---|---|
 | **White / crystal-white** | Sanctuary, Elyra arrow, attunement light `[Canon: white crystal = Elyra/sanctuary only]` | Generic POI, loot, vendor |
 | **Dark `#14101C`** | Route/go-pin, player authorship, fog wash, UI surfaces (16 identity) | Danger, corruption |
-| **Purple** | Corruption, corrupted places/enemies, danger-by-corruption `[Canon]` | Quest objective, player pin, "magic" decoration |
+| **Purple** | Corruption, corrupted places/enemies `[Canon]` | Danger (danger is **RED**, PB-D5), quest objective, player pin, "magic" decoration |
+| **Red** | Danger/hostile telegraphs `[Canon PB-D5]` | Corruption, objective, decoration |
 | **Gold** | Tracked objective accent + UI trim only (16) | Currency on map, rarity, sanctuary |
 | Region palettes | Terrain/district identity (21 region sheets) | Marker semantics — a green icon must not mean "safe" by accident |
 
@@ -544,6 +545,7 @@ map/minimap in Ch.1 — if §3.4 ever triggers, its budget comes from VFX, revie
 full-res `UPDATE_ALWAYS` `[Sourced engine guidance §17]`.
 
 ## 13. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = 46 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Maker ≠ QC (master directive). Visual proof = real Blazium renderer capture on device, inspected internally, sent to Neonyne only on ask.
 Until a gate is run, its status is **NOT RUN** — never implied PASS.
@@ -561,23 +563,23 @@ Until a gate is run, its status is **NOT RUN** — never implied PASS.
 | **N9 Legibility** | Greyscale + sunlight + smallest phone captures: icons, labels, fog contrast, tick visibility | All §10.2 shapes distinguishable; labels readable at region tier |
 | **N10 Perf** | Map open/pan, compass in worst combat view, fog update, travel load on test phone (29 method) | Within §12 budgets; thermal soak no regression |
 
-**BLOCKED** examples: N6 origin-rule portion until §14-D1 decided; any gate needing a second region before West is built; device gates
+**BLOCKED** examples: N6 origin-rule portion until §14-PB-D1 decided; any gate needing a second region before West is built; device gates
 without device access — report BLOCKED/NOT RUN honestly in the digest (approved update format), never estimate a PASS.
 
 ## 14. Open decisions (need coordinator / Neonyne where marked)
 
 | # | Decision | Proposal in this file | Owner |
 |---|---|---|---|
-| D1 | Fast-travel origin: strict sanctuary→sanctuary (A) vs anywhere-safe→sanctuary (B) (§8.1) | (B), flag-supported | **Neonyne** (canon wording) |
-| D2 | No live minimap Ch.1 (§3) | Adopt; revisit only on N2 data | Coordinator + Level/UI; Neonyne informed (29 sketch changes) |
-| D3 | Marker default Full vs Direction (§7.2) | Full for Ch.1 teach, choice offered immediately | Coordinator, playtest N1 |
-| D4 | Compass tick in Off mode: arc vs none (§4.3) | Sub-setting, default Direction arc | Coordinator |
-| D5 | Rest vs attune as separate sanctuary verbs (§8.3) | Separate copy, maybe same interaction | Game design + writing |
-| D6 | Stamp free-text labels (§5.5) | Preset labels Ch.1 | Coordinator |
-| D7 | Recent-trail on map (§2.3) | Not in Ch.1 | Coordinator, only on tester demand |
-| D8 | Sanctuary count/spacing West (§8.4) | 3–4, time-banded | Level design, Gate N5 |
-| D9 | Map art paint-over style sign-off (§10.1) | Hybrid pipeline, style sample first | Art lead; identity-level sample to Neonyne if it changes look |
-| D10 | Danger band shown on travel card (§8.2) | Show band word, not level number | Coordinator |
+| PB-D1 | Fast-travel origin: strict sanctuary→sanctuary (A) vs anywhere-safe→sanctuary (B) (§8.1) | (B), flag-supported | **Neonyne** (canon wording) |
+| PB-D2 | No live minimap Ch.1 (§3) | Adopt; revisit only on N2 data | Coordinator + Level/UI; Neonyne informed (29 sketch changes) |
+| PB-D3 | Marker default Full vs Direction (§7.2) | Full for Ch.1 teach, choice offered immediately | Coordinator, playtest N1 |
+| PB-D4 | Compass tick in Off mode: arc vs none (§4.3) | Sub-setting, default Direction arc | Coordinator |
+| PB-D5 | Rest vs attune as separate sanctuary verbs (§8.3) | Separate copy, maybe same interaction | Game design + writing |
+| PB-D6 | Stamp free-text labels (§5.5) | Preset labels Ch.1 | Coordinator |
+| PB-D7 | Recent-trail on map (§2.3) | Not in Ch.1 | Coordinator, only on tester demand |
+| PB-D8 | Sanctuary count/spacing West (§8.4) | 3–4, time-banded | Level design, Gate N5 |
+| PB-D9 | Map art paint-over style sign-off (§10.1) | Hybrid pipeline, style sample first | Art lead; identity-level sample to Neonyne if it changes look |
+| PB-D10 | Danger band shown on travel card (§8.2) | Show band word, not level number | Coordinator |
 
 ## 15. Anti-patterns (reject in review)
 
@@ -590,7 +592,7 @@ without device access — report BLOCKED/NOT RUN honestly in the digest (approve
 7. **Two truths:** signpost name ≠ map name; journal direction anchor undiscovered; map art geography ≠ walkable geography.
 8. **Silent blocks:** greyed Travel with no reason; marker pointing into unloaded cell; objective with no journal direction.
 9. **Pin soup:** unlimited pins, free-text everywhere, pins that tick on compass (only go-pin ticks, §4.2).
-10. **Colour-law breaks:** purple objective, white vendor, gold sanctuary, dark `#14101C` danger — or any meaning carried by colour alone.
+10. **Colour-law breaks:** purple objective or purple danger (danger = RED), white vendor, gold sanctuary, dark `#14101C` danger — or any meaning carried by colour alone.
 11. **Map as loading pad:** artificial delay to show art; fake progress bar. 12. **Withholding basics:** buying map/position/compass
 function; re-fogging on death; discovery lost on patch.
 
@@ -620,5 +622,5 @@ Reference-game and engine facts `[Sourced]` above; design synthesis is Eclipsia'
 - Elden Ring Guidance of Grace / beacons / map fragments: https://www.bandainamcoent.com/news/elden-ring-introduction-part-3-gameplay-overview · marker-precision framing: https://www.cloudspress.com/do-quest-markers-ruin-exploration-in-rpgs-frequently-asked-questions/
 - Godot SubViewport minimap cost/update modes: https://uhiyama-lab.com/en/notes/godot/subviewport-techniques/
 
-*End of workflow 46. Update `[Proposal]` values with device/playtest data as Gates N1–N10 run; record D1–D10 decisions here and in
+*End of workflow 46. Update `[Proposal]` values with device/playtest data as Gates N1–N10 run; record PB-D1–PB-D10 decisions here and in
 canon/docs in the same cycle they are made.*

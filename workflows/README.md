@@ -1,9 +1,7 @@
 # Eclipsia Studio Playbooks
 
-> Lock: [BOUNDARIES.md](BOUNDARIES.md) Locked Decisions + Tool Status
-> (2026-12-28, owner: coordinator) — single source; not restated here.
-> Owner: coordinator · Ownership/tie-breaker: BOUNDARIES.md ·
-> Process: `../studio/OPERATING-CONTRACT.md`
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: coordinator — index only; locks/tool status/ownership: [BOUNDARIES.md](BOUNDARIES.md). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 
 ## How to use
 
@@ -14,10 +12,11 @@
    the ticket/brief; turn its checklist into ticket items.
 3. Record PASS / FAIL / NOT RUN / BLOCKED honestly (NOT RUN needs owner
    + unblock condition). Independent code QC; no independent art-QC
-   gate — the user's look verdict decides art (BOUNDARIES D14).
-4. Header spec for new/edited files: BOUNDARIES.md "Playbook header
-   spec" (title + ≤3 short blockquote lines; summary card only if
-   >800 lines, as a separate blockquote after the header).
+   gate — the user's look verdict decides art (BOUNDARIES PB-D14).
+   Sprite conformance: `python3 tools/studio/sprite_validator.py
+   <png-or-dir> --tier elyra` (contract: 121).
+4. Header spec (single source): BOUNDARIES.md "Playbook header spec"
+   — point there, do not restate a variant here.
 5. Standing rule: adding/merging/retiring a Playbook syncs, in the same
    change, this index, ROUTER/finder, BOUNDARIES ownership, and studio
    counts/headers. Not synced = not done. Playbook Scout

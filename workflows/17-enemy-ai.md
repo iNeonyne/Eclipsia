@@ -1,7 +1,7 @@
 # 17 — Enemy AI Workflow (Perception, Brains, Steering, Tokens)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 17 — enemy AI, perception, attack tokens. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 17 — enemy AI, perception, attack tokens. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 > Summary: 1. Purpose and hard bounds; 2. Architecture: five layers, one direction of authority; 3. Choosing the brain technology; 4. Brain states: the shared skeleton; 5. Perception: senses with numbers you can say out loud; 6. Navigation and steering; 7. Isometric height: terraces, stairs, and the Y axis; 8. Encounter director: tokens, slots, cooldowns; 9. Roles and archetypes; 10. Data model: everything tunable, nothing buried; 11. Difficulty and regional scaling; 12. Performance on mobile; 13. Testing and simulation; 14. Step-by-step workflow.
@@ -96,7 +96,7 @@ Rules that keep the layers honest:
 ```text
 Enemy (CharacterBody3D)            enemy.gd — body, health, stagger
 ├── CollisionShape3D               capsule; hurtbox = this body
-├── Visual (Node3D)                model/sprite rig, facing rotation
+├── Visual (Node3D)                2D sprite (256×384, 8-dir), facing sector
 ├── NavigationAgent3D              route + optional RVO avoidance (§6)
 ├── Perception (Node)              senses, awareness, blackboard writes
 ├── Brain (Node)                   FSM/state chart/BT player (§4)
@@ -244,7 +244,7 @@ it last confirmed, and how sure am I?* Everything else is brain.
   glimpses, orchard rows, doorway crossings), not to make a stealth
   game. Damage taken sets awareness to 100 instantly: being hit by an
   unseen attacker must aggro, or ranged Elyra play becomes free.
-- **Facing is information.** The cone follows the visual model's
+- **Facing is information.** The cone follows the sprite's facing sector
   facing, and turn rate is capped (T: 180–360°/s by archetype) so the
   player can read where an enemy is looking and slip past a patrol.
   Instant snap-turning to Elyra is omniscience with extra steps.
@@ -443,7 +443,7 @@ Iso cameras hide height differences that gameplay must respect. Most
    explicit `NavigationLink3D` connections with their own traversal
    animation/state — never emergent from a generous climb value.
 3. **Ground markers on slopes and steps.** The telegraph shape is
-   projected onto the walkable surface (decal/shader conforming to
+   projected onto the walkable surface (ground-quad/shader conforming to
    terrain), clipped at band edges, and must match the damage volume's
    XZ footprint at Elyra's height. A marker that renders on the
    terrace while the hitbox covers the ground below (or vice versa)

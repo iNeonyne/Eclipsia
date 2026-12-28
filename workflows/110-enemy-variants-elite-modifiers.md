@@ -1,7 +1,8 @@
 # 110 — Enemy Variants & Elite Modifiers
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: variant/elite rules over the roster. Neighbours: 61 roster/silhouette, 17 AI, 48 numbers, 103 spawning, 101 rewards, 121 sprite spec. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: variant/elite rules over the roster. Neighbours: 61 roster/silhouette, 17 AI, 48 numbers, 103 spawning, 101 rewards, 121 sprite spec. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 110 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] A variant must change a decision, not a colour.
@@ -32,4 +33,5 @@ Variant matrix (≥2-change proof) · elite list + caps ·
 48 pricing · silhouette lineup capture · reward audit (101).
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 XV1 every variant ≥2-change rule + elite ≤1/encounter Ch1 in matrix audit · XV2 telegraph floor ≥0.45 s + TTK/HTK inside 48 bands in sim · XV3 no farm/gear reward; silhouette distinct at iso zoom in capture (121 sizes). Owner: 110 maker, independent code QC. NOT RUN.

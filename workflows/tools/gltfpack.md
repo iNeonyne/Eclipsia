@@ -1,7 +1,7 @@
 # gltfpack — Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: gltfpack. Status (verified 2026-12-28): INSTALLED. gltfpack 1.3. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: gltfpack. Status (verified 2026-12-28): INSTALLED. gltfpack 1.3. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 - **gltfpack 1.3** (meshoptimizer, zeux), `~/workspace/tools/bin/gltfpack`
@@ -9,7 +9,7 @@
   ubuntu zip SHA-256 matched GitHub release digest per install record).
   **MIT.** Verified locally: `~/workspace/tools/bin/gltfpack -h` prints `gltfpack 1.3`.
 - A second copy rides inside glTF Transform's npm deps
-  (`tools/gltf/…`); the native `~/workspace/tools/bin/gltfpack` is preferred —
+  (dead path, removed); the native `~/workspace/tools/bin/gltfpack` is preferred —
   one pinned binary, no Node in the loop.
 
 ## Eclipsia use
@@ -72,7 +72,7 @@ Also NOT for:
 ## Exact agent commands
 ```bash
 export PATH="$HOME/workspace/tools/bin:$PATH"
-GT=tools/gltf/node_modules/.bin/gltf-transform
+GT=$HOME/workspace/tools/bin/gltf-transform
 $GT inspect  asset.glb
 $GT validate asset.glb
 

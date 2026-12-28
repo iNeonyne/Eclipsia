@@ -1,7 +1,7 @@
 # Tool Playbooks — index
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: coordinator (status); per-tool files own commands/gotchas; install policy/index: 22. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: coordinator (status); per-tool files own commands/gotchas; install policy/index: 22. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 NOT INSTALLED banner (2026-12-28): a per-tool file for a tool BOUNDARIES
 marks NOT INSTALLED is a historical reference — do not run its commands
@@ -51,3 +51,6 @@ find any Playbook: `../ROUTER.md` or `python3 ../find_playbook.py "<task>"`.
 Repository automation (`tools/studio/validate_studio.py`,
 `new_ticket.py`) lives outside this index; see
 `studio/OPERATING-CONTRACT.md`.
+
+Sprite conformance validator (repo automation, not a per-tool
+Playbook): `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra` — contract `../121-hd2d-sprite-cast-contract.md`, production `../02-blender-character.md`.

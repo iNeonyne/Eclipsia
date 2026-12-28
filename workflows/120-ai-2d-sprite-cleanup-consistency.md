@@ -1,7 +1,8 @@
 # 120 — AI 2D Sprite Cleanup & Consistency (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 120 maker; unblock = named evidence in body.
 
 ## 1. Purpose — the one gap this file owns
 
@@ -20,25 +21,15 @@ Cleanup never invents identity: if cleanup would have to redraw the
 face, costume, or silhouette to pass, the source is **rejected**, not
 rescued (§11). A clean wrong character is still wrong.
 
-### 1.1 Ownership map — cite, do not duplicate
+### 1.1 Ownership — BOUNDARIES pointer
 
-| Subject | Owner | This file only… |
-|---|---|---|
-| Pixel/HD-2D design execution: canvas/grid, clusters, selout, cast ramps, env↔cast cohesion EF1–EF9, PX7–PX11 | **04** | applies 04 numbers as cleanup targets; reports violations back |
-| Art direction, colour law, reserved colours, palette construction/governance, concept process §8A/§8B + AI governance | **30** | enforces 30's palette/reserved law mechanically; never invents a palette |
-| Character identity, silhouette, cast family, anti-clone, 8-dir model sheet §7.12, NPC identity/kit | **31** | checks a cleaned batch against 31's sheet; never redesigns a character |
-| Asset pipeline, naming contract §3, manifest/provenance §10, import validation, budgets | **41** | feeds 41 a manifest-ready batch + audit numbers; 41 accepts/rejects for production |
-| Tool stack index / install policy | **22** (+ `tools/APPS.md`, `workflows/tools/<name>.md`) | records tool verdicts for 22 to index; installs nothing |
-| HD-2D presentation in 3D scene (billboard, pivot in world, grounding) | **01 §11** | delivers cell/pivot/baseline data 01 consumes |
-| 2D rig / cutout parts technique | **05 §16D** | delivers clean parts/overlaps; rigging stays 05 |
-| Dialogue portraits & expressions | **67** (decision-blocked) | portrait cleanup track §6.3 only; portrait system stays 67 |
-| Elyra 12-shard forms presentation/choreography | **70** | cleans individual crystal sprites; count/forms stay 70 |
-| Icons/UI glyphs | **51** | true-pixel cleanup track may be reused; icon design stays 51 |
-| Hand-painted texture craft | **54** | — |
-| QC verdict system, maker conformance, evidence pack §11A | **58** | supplies PASS/FAIL/NOT RUN evidence in 58's format |
-| Renderer cost, alpha-scissor/blend cost | **52** (41 budgets, 08/29 device) | flags blend vs scissor cost; never budgets alone |
-| Lighting/shadow integration, flatness fix | **24** (+04 EF gates) | cleanup must not bake light that fights 24 |
-
+Ownership is single-sourced in `BOUNDARIES.md` (ownership table:
+120 = AI 2D sprite cleanup/consistency/rejection codes; 121 =
+cast contract cell/pivot/directions/states/atlas/validator spec,
+which wins on any spec conflict; 04 pixel craft, 30 colour law,
+31 identity, 41 pipeline/budgets, 67 portraits, 70 shard forms).
+This file does not restate that map; it only owns the cleanup
+route and conformance metrics below.
 
 ## 2. Eclipsia context the pipeline must serve `[Canon/Proposal]`
 
@@ -46,9 +37,10 @@ rescued (§11). A clean wrong character is still wrong.
   isometric HD-2D (2D cast in 3D world), POCO X6 Pro 5G test target.
   60 FPS design target. Device proof is NOT RUN until run on device.
 - **Elyra gameplay:** detailed **256×384 cell** (04, supersedes the
-  128×160 hero proposal for Elyra [superseded — current cell 256×384]), visible body ≈300–368 px, 8 directions guaranteed / 16 stretch, crystals are **12 separate white 2D
+  128×160 hero proposal for Elyra [superseded — current cell 256×384]), visible body 300–364 px (121 §1), 8 directions guaranteed / 16 stretch, crystals are **12 separate white 2D
   sprites**, never baked into the body (04/31/70).
-- **Portrait:** detailed v3 portrait is a separate, larger asset
+- **Portrait:** detailed 2D, **locked** (PB-D10, never
+  3D-render); detailed v3 portrait is a separate, larger asset
   (67 owns the system); never upscale the field head, never downscale
   the portrait into the gameplay cell and call it done (31).
 - **NPCs:** same scale family as Elyra — one landmark grid, one
@@ -62,8 +54,9 @@ rescued (§11). A clean wrong character is still wrong.
   robotic parts showing when damaged — full-health version first.
 - **Reserved colours (30 §4):** white = crystal/sanctuary/Elyra hair;
   saturated purple = corruption + Elyra scarf/lining only; red =
-  danger/eyes/gems/heraldry. **NO navy anywhere** (lock) — navy/blue
-  outfit mass is a FAIL (validator, 121). Reserved colour in the
+  danger/eyes/gems. **NO navy/blue anywhere** (PB-D4) — largest
+  connected navy-or-blue component >5 px at alpha >16 is a FAIL
+  on every tier (single threshold §9 M15 / 121 §9 / validator). Reserved colour in the
   wrong place is a FAIL, however pretty.
 - **Flatness warning (04):** detailed 256×384 Elyra is *painterly
   illustration, not chunky pixel art*. Cleanup must preserve that
@@ -109,7 +102,9 @@ reversible error; Track B quantization is destructive.
 
 Installed truth (lock header): **Unfaker `unfake-cli 1.4.0`**
 (`~/workspace/tools/unfaker/unfake`), **Python+Pillow**,
-**ImageMagick**, spritepacker/oxipng in `~/workspace/tools/bin`.
+**ImageMagick**, `godot_universal_spritepacker`/oxipng in
+`~/workspace/tools/bin` (exact binary name; tool file
+`workflows/tools/spritepacker.md`).
 Pixel Snapper is BANNED — no command, cross-check, or gate may
 use it; its former command blocks are deleted, not archived here.
 Krita/LibreSprite/laigter etc. are NOT installed — never command
@@ -204,11 +199,14 @@ grid beside Elyra (line-up, 04 PX8 / 31 G31-10).
 
 ### Step 3 — Track B only: grid snap + native downscale
 
-Detect scale (Unfaker runs+edge only — Pixel Snapper BANNED), sanity-check
+Detect scale with Unfaker's real methods only — `detect
+--method runs|acpeak|tiled|auto` (default `tiled`; cross-check
+`auto`/`runs` when `tiled` disagrees with canvas maths, per
+`workflows/tools/unfaker.md`; Pixel Snapper BANNED) — sanity-check
 against the §3 cell test, override manually when detection disagrees
-with the visible grid. Downscale dominant/median (mode for clean
-sources; mean/content-adaptive only with before/after proof — they
-can invent colours). Slice sheets into frames **before** snapping;
+with the visible grid. Downscale with a real method —
+`downscale --method nearest|median|mode|dominant|qvote`
+(default `dominant`; there is no mean/content-adaptive method). Slice sheets into frames **before** snapping;
 snap per frame; verify every frame returns the same cell width.
 Record detected cell size, method, and output size per frame —
 mixed output sizes in one clip = FAIL (§11).
@@ -259,7 +257,8 @@ body (52 cost), `Fix Alpha Border` state recorded, premultiplied
 alpha **off** unless a material/blend mode pair is deliberately
 chosen and recorded — mismatched premultiplication is a fringe bug,
 not a style. VRAM/block compression on cast sprites
-only if a ticket proves no quality loss (APPS.md standing rule);
+only if a ticket proves no quality loss (`../tools/APPS.md`
+historical note; tool-status truth = BOUNDARIES, budgets = 41);
 block artefacts on flat colour + hard alpha are a known failure.
 
 ## 6. Identity & direction consistency
@@ -281,7 +280,10 @@ scarf, cloak triangle — 04).
 
 ### 6.2 Direction set rules (contract = 121 §2; identity 31 §7.12)
 
-- Fixed order **S/SE/E/NE/N/NW/W/SW**; cardinals approved before
+- Fixed order **S/SE/E/NE/N/NW/W/SW**; subset states are the
+  121 §3 exception only (death/down `s`, interact/talk
+  `s/se/sw`, work authored dirs) — every other state full set;
+  cardinals approved before
   diagonals; diagonals get hero attention (iso screen time); back
   view must still name the character (hair/cloak/scarf/posture).
 - Identical body height, head size, baseline, pivot, centre of mass
@@ -303,9 +305,9 @@ scarf, cloak triangle — 04).
   order/timing recorded; duplicate-frame and edge-contact checks
   (bbox touching cell edge = clipping risk in atlas/engine).
 
-### 6.3 Portrait track (67 owns system)
+### 6.3 Portrait track (67 owns system; detailed 2D locked PB-D10)
 
-Detailed v3 portrait: Track A, larger canvas, true concept
+Detailed v3 portrait (never 3D-render): Track A, larger canvas, true concept
 proportions (31), expression swaps as layered parts where 67
 decides. Cleanup adds: face identity must match gameplay Elyra
 (same bob/eyes/halo/scarf — portrait is the identity reference, so
@@ -363,7 +365,7 @@ Rules both tracks:
 5. Reserved-colour scan is mechanical: saturated purple outside
    scarf/lining/corruption masks, large near-white masses outside
    hair/crystal, red masses outside eyes/gems/danger, any saturated
-   blue outfit mass on Elyra = FAIL (§9 thresholds). Masks come from
+   blue mass on any tier = FAIL (§9 M15 single threshold). Masks come from
    the batch (hand-tagged regions), not from hue guessing alone.
 6. Value before hue (30 P1): greyscale contact sheet must read —
    Elyra separates from darkest interior and brightest plaza stone
@@ -396,8 +398,14 @@ Rules both tracks:
   FAIL back to 04/01 sampling, not a per-sprite hack.
 
 ## 9. Metrics & thresholds — scripted batch audit `[Proposal until C-gates]`
-
-Run with Pillow/NumPy over the batch; attach JSON to manifest (41).
+Run `tools/studio/sprite_validator.py` (PIL-only; NumPy is
+present on this machine but is **not** a BOUNDARIES-listed
+dependency and no metric may require it) for the metrics it
+enforces (M1, M6, M8, M15 navy/blue, M18, M19, feet/padding
+bands per 121 §9); remaining metrics are batch-audit script /
+contact-sheet checks recorded in the manifest. Attach JSON to
+manifest (41). Validator and this table must not drift: same
+thresholds, same PASS/WARN/FAIL.
 `FAIL` = batch blocked. `WARN` = maker fixes or records waiver with
 reason (58 evidence). Thresholds marked † must be calibrated against
 the approved Elyra detail reference at gate C2 before first
@@ -410,19 +418,19 @@ production batch — proposals, not locks.
 | M3 | Body height spread (same pose class) | ≤2 px / ≤1% | ≤4 px | >4 px |
 | M4 | Head height spread | ≤2 px | ≤3 px | >3 px |
 | M5 | Pivot offset from feet-centre spec | 0 px | — | ≥1 px unrecorded |
-| M6 | Edge contact (alpha bbox touches cell edge) | none, ≥4 px padding† | 2–3 px padding | touching / clipped |
+| M6 | Edge contact / padding left/right/top | ≥4 px padding | 2–3 px padding | <2 px / touching / clipped |
 | M7 | Track B alpha values | only {0,255} | — | any 1–254 |
-| M8 | Track A semi-transparent pixels (1–254) share of opaque+edge | ≤3%†, all within 2 px of silhouette | ≤5%† | >5% or interior soft alpha |
+| M8 | Track A semi-transparent pixels (alpha 1–254 ÷ alpha >0) | ≤3%†, all within 2 px of silhouette | ≤5%† | >5% or interior soft alpha |
 | M9 | Stray alpha islands / interior holes | 0 | — | ≥1 undesigned |
 | M10 | Fringe: edge-band pixels whose hue matches matte / reserved-wrong colour | 0 | ≤0.1% of edge px, hand-fixed | visible rim on black or white audit |
 | M11 | Transparent-ring RGB = dilated edge colour (sampled) | ≥95% of ring px | 85–95% | transparent-black/matte ring |
 | M12 | Track B unique opaque colours | ≤ palette size, 100% on-palette | — | any off-palette px |
 | M13 | Track A unique opaque colours | inside C2-locked band† (start 800–6,000) | within 2× band | outside 2× (noise or posterised) |
 | M14 | Near-duplicate colour clusters (ΔE76 ≤2) share | reported, trending down per batch† | — | speckled flat areas visible at phone size |
-| M15 | Reserved-colour violations (§7.5) | 0 px outside masks | — | any mass ≥20 connected px† |
+| M15 | Reserved-colour violations (§7.5) | 0 px outside masks | navy/blue speck 1–5 connected px (hand-fix) | navy/blue largest connected component >5 px at alpha >16, **every tier** (PB-D4 single threshold, 121 §9/validator); other reserved mass ≥20 connected px† outside masks |
 | M16 | Palette/ramp drift vs batch reference (median ΔE76 of matched material samples) | ≤3† | ≤5† | >5 (identity colour drift) |
 | M17 | Silhouette IoU vs approved direction reference (same pose) | ≥0.92† | 0.88–0.92 | <0.88 (shape drift) |
-| M18 | Duplicate frames in a clip (exact hash) | 0 unless held pose by design | — | accidental duplicates |
+| M18 | Duplicate frames (exact hash) | 0 unless held pose by design (recorded) | same-direction duplicate (held pose?) | identical bytes across direction tokens (copy, not mirror) or unrecorded accidental duplicates |
 | M19 | Crystal count (where 70 requires countable) | exactly 12, all white-family | — | ≠12 or baked into body |
 | M20 | File hygiene | PNG lossless, straight alpha, naming §10, manifest complete | — | JPEG, missing provenance/manifest |
 
@@ -490,7 +498,7 @@ in-engine capture shows fringe/flatness/clipping the editor hid.
 
 | Failure | Tell | Root cause | Fix / owner |
 |---|---|---|---|
-| Mixels | mixed cell sizes, shimmer in motion | Track B source snapped at wrong scale, or Track A forced through snapper | reclassify §3; manual Unfaker `--scale` override; 04 |
+| Mixels | mixed cell sizes, shimmer in motion | Track B source snapped at wrong scale, or Track A forced through snapper | reclassify §3; manual Unfaker `--scale` override + `detect --method auto` cross-check; 04 |
 | Posterised heroine | banded skin/hair, lost detail | hard palette lock on Track A | soft lock §7; reject batch |
 | Colour crawl | costume hue shifts frame to frame | per-frame quantization/palette | batch palette §7.2 |
 | Dark/white/green fringe | rim on opposite background | matte baked in edge RGB; transparent-black ring; premultiply mismatch | despill + dilation + import audit §5/§8; 41 |
@@ -505,6 +513,7 @@ in-engine capture shows fringe/flatness/clipping the editor hid.
 | Tool-rescued wrong art | clean grid, wrong character | snapper/quantizer treated as art director | §4 honesty rule; reject §11 |
 
 ## 13. Gates — NOT RUN
+NOT RUN as of 2026-12-28; owner = 120 maker (bullets below); unblock = evidence named below.
 
 Maker conformance + Neonyne look verdict; no art-QC gate.
 Evidence: contact sheets + metrics JSON (121 validator) +

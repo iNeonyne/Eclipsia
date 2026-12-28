@@ -1,7 +1,7 @@
 # 50 — Isometric Game Design
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 50 — Isometric Game Design. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 50 — Isometric Game Design. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 50 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -951,6 +951,7 @@ occlusion/enemy density before adding content.
 ---
 
 ## 13. QC gates and playtest metrics
+**Gates status (2026-12-28):** owner = 50 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Method `[Sourced]`: staged density prototype (flat grid + character → walls/
 corners/stairs/passages → overlapping silhouettes/heights → lighting/
@@ -978,6 +979,7 @@ readability — pair with captures + tasks.
 | Performance | Worst-case scene, target Android: frame time, overdraw, draw calls, texture memory | `[Sourced]` avg overdraw ~<2–3, hot spots <8; stable target FPS dense combat, no thermal cliff 15 min (`08`/`29`) |
 
 ### Gates — record PASS / FAIL / NOT RUN / BLOCKED honestly
+**Gates status (2026-12-28):** owner = 50 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 - **ISO-1 Camera contract:** pitch −35.264°/yaw 45°/ortho ~9 m verified in scene; same scene/size/
   encounter on phone, verdict recorded; contract fields (§5) written in
   ticket; reference captures at 16:9 / 19.5:9 / 20:9 / 21:9, cutout both
@@ -1017,9 +1019,10 @@ readability — pair with captures + tasks.
   (frame time, overdraw, transparent layers, shadow casters, dynamic
   lights, texture memory) — editor/empty-room numbers are NOT RUN.
 
-Makers never self-QC substantial work; visual proof is real Blazium renderer
-captures (sent to Neonyne only when asked), device proof is a phone, and a
-still image never proves readability.
+Makers never self-QC code (independent code/technical QC only, PB-D14);
+art/readability look verdict is the user's — no independent art-QC gate.
+Visual proof is real Blazium renderer captures (sent to Neonyne only when
+asked), device proof is a phone, and a still image never proves readability.
 
 ---
 

@@ -9,8 +9,9 @@ Usage:
   python3 workflows/find_playbook.py --write-router            # regenerate ROUTER.md
 
 Output: primary playbook(s) to read first, supporting ones, owning role(s).
-Canon/master directive win on conflict. Locked decisions + tool status:
-workflows/BOUNDARIES.md (single source, 2026-12-28). Excluded topics
+Precedence: studio/OPERATING-CONTRACT.md §1 (7-step order) — exact
+pointer, variants are defects. Locked decisions PB-D1–PB-D15 + tool
+status: workflows/BOUNDARIES.md (single source, 2026-12-28). Excluded topics
 (localization, marketing, monetization) and dead scope (desktop/WASD/
 keyboard/gamepad — mobile-only Android) are fenced, never routed.
 Accessibility is IN SCOPE (baseline, owner role 09). Pixel Snapper BANNED.
@@ -28,9 +29,9 @@ ROUTES = [
   ["03-prop-modeling.md", "12-blender-3d-modeling-deep.md"],
   ["41-asset-pipeline-import-validation.md", "04-pixel-textures-3d.md", "30-art-direction-bible.md", "43-interiors-roof-occlusion-transitions.md"],
   ["roles/06-prop-environment-art.md"]),
- ("Make / fix Elyra sprite / HD-2D cast character (121 contract; 02 = 3D town/props only)",
+ ("Make / fix Elyra sprite / HD-2D cast character (121 contract + 02 sprite-cast production route; 31 look)",
   "elyra character sprite sprites hd-2d hd2d hero cast npc townsfolk villager design identity card want verb motif voice modular kit clone diversity registry naming model body face hair cloak outfit silhouette proportions human anatomy proportions head units base mesh body variants morph shape keys outfit layering clipping skin hands feet image-to-3d image to 3d prompt making turnaround character sheet concept prompt blender workflow reference study benchmark rough model value masses velvet cloth dress flare hem panels cloak panels hair locks hairstyle fringe bangs side locks bob ponytail braid beard scalp cap solid locks hair cards flyaway ahoge parting hair colour highlight band vroid hair spring hair normal editing semi-realistic anime heroine vroid vrm avatar sample base female male hair sample mtoon springbone godot-vrm licence cc0 template cast archetype volumetric clothing clothes clothing volume flat clothing folds fold geometry ease thickness rim hem cuff collar drape garment sculpt cloth brush layer separation 2d-character-design hd2d-cast bigger-characters eight-direction-sheet turnaround anti-clone cast-matrix proportion-bands mirror-asymmetry design-for-rig damage-state robotic-damage injured-elyra hp-stage portrait-damage",
-  ["121-hd2d-sprite-cast-contract.md", "31-character-design.md"],
+  ["121-hd2d-sprite-cast-contract.md", "02-blender-character.md", "31-character-design.md"],
   ["120-ai-2d-sprite-cleanup-consistency.md", "04-pixel-textures-3d.md", "05-rig-animation.md", "30-art-direction-bible.md", "41-asset-pipeline-import-validation.md"],
   ["roles/05-character-art.md", "roles/08-rig-animation.md"]),
  ("Rig / animate a character, walk run dash attack animation, 2D rig cutout mesh deform HD2D frame-by-frame combat animation",
@@ -47,7 +48,7 @@ ROUTES = [
   "environment fit env cohesion flat pasted belongs detailed cast sprite town elyra density ratio texel value saturation selout edge scale grounding contact shadow shared light preset briarford hd2d octopath diorama mismatch painterly deform",
   ["04-pixel-textures-3d.md"],
   ["01-godot-3d-isometric.md", "06-level-town-design.md", "24-shader-lighting-3d-iso.md", "30-art-direction-bible.md", "31-character-design.md", "54-hand-painted-pixel-texture-production.md"],
-  ["roles/06-prop-environment-art.md", "roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
+  ["roles/06-prop-environment-art.md", "roles/03-level-town-design.md"]),
  ("Import an asset into Godot/Blazium, GLB export, validate asset, model QC",
   "import export glb gltf validate validation pipeline lod collision pivot scale naming manifest optimise optimize gltfpack model qc mesh topology non-manifold degenerate normals uv stretch texel bleed defect catalogue capture matrix seeded tris triangle budget wireframe topology decimate retopology polycount primitives overdraw polygon distribution density allocation shares gradient 256x384 character-atlas sprite-atlas astc etc2 texture-memory atlas-packing streaming-packs frame-economy",
   ["41-asset-pipeline-import-validation.md"],
@@ -242,7 +243,7 @@ ROUTES = [
   "team agents parallel subagents leading coordinator leads spawn tickets workflow studio org token tokens cost context brief lean budget expensive autonomous autonomy loop cycles checkpoint resume reserve simulated playtest bots self-play vibe vibecoding vibe-coding spike production promotion gate wip frozen senses harness decision packet precedence touch-map touchmap behavioural behavioral giantwaffle changelog playable turnaround not-run aging",
   ["39-agents-parallel-work.md"],
   ["09-game-design-studio-process.md", "10-roadmap-studio-process.md"],
-  ["roles/14-team-making.md", "roles/14-team-making.md", "roles/16-agents-game-making.md", "roles/01-coordinator-producer.md"]),
+  ["roles/14-team-making.md", "roles/16-agents-game-making.md", "roles/01-coordinator-producer.md"]),
  ("Puzzle / environmental puzzle / shard puzzle / hint",
   "puzzle puzzles environmental shard sever pressure plate brazier hint aha teach test twist mechanism switch",
   ["75-puzzle-design-shard-environment.md"],
@@ -474,10 +475,10 @@ ROUTES = [
   "elyra sprite sprites npc enemy cast contract spec specification 256x384 8-dir eight direction 16-dir hd-2d hd2d detailed cast sheet atlas shard layer damage state robotic skin hands portrait",
   ["121-hd2d-sprite-cast-contract.md"],
   ["120-ai-2d-sprite-cleanup-consistency.md","31-character-design.md","04-pixel-textures-3d.md","05-rig-animation.md"],
-  ["roles/05-character-art.md"]),
- ("Make HD-2D character sprite / AI 2D sprite cleanup / consistency / Unfaker (Track B only)",
+  ["roles/05-character-art.md", "roles/08-rig-animation.md"]),
+ ("Make HD-2D character sprite / sprite-cast production (02) / AI 2D sprite cleanup / consistency / Unfaker (Track B only)",
   "make hd-2d hd2d character sprite sprites 256x384 eight-direction 8-dir ai cleanup clean generated consistency unfaker unfake palette-lock alpha-cleanup identity-drift direction-consistency batch naming rejection fake-pixel grid-snap despill matte",
-  ["120-ai-2d-sprite-cleanup-consistency.md"],
+  ["120-ai-2d-sprite-cleanup-consistency.md", "02-blender-character.md"],
   ["121-hd2d-sprite-cast-contract.md","tools/unfaker.md","04-pixel-textures-3d.md","31-character-design.md","41-asset-pipeline-import-validation.md","30-art-direction-bible.md"],
   ["roles/05-character-art.md","roles/06-prop-environment-art.md"]),
  ("Token cost / lean briefs / context budget / cheaper agents",
@@ -508,7 +509,7 @@ ROUTES = [
  ("Playtester feedback triage / patch notes (topic 36 cut 2026-12-28)",
   "community feedback playtesters discord patch notes testers triage",
   ["27-qa-playtest.md"],
-  ["27-qa-playtest.md", "35-release-google-play.md"],
+  ["35-release-google-play.md"],
   ["roles/11-test-qc.md", "roles/13-docs-continuity.md"]),
  ("Git LFS / large files / LFS pointers / asset storage in git",
   "git-lfs lfs large file files pointer pointers smudge clean filter asset storage",
@@ -640,15 +641,65 @@ ROUTES = [
   ["66-narrative-systems-integration.md"],
   ["13-game-writing-story-dialogue-lore-quests.md", "56-content-authoring-tools-data-design.md", "42-interaction-system-interactables.md", "46-map-navigation-fast-travel-quest-tracking.md"],
   ["roles/13-docs-continuity.md", "roles/11-test-qc.md"]),
+ ("Tool: oxipng / pngquant PNG optimisation",
+  "oxipng pngquant png optimisation optimization compress lossless lossy palette quantize image size shrink",
+  ["tools/oxipng-pngquant.md"],
+  ["41-asset-pipeline-import-validation.md", "tools/imagemagick.md"],
+  ["roles/12-performance-release.md"]),
+ ("Tool: gdtoolkit gdlint gdformat GDScript lint format",
+  "gdtoolkit gdlint gdformat gdparse gdradon lint format gdscript style",
+  ["tools/gdtoolkit.md"],
+  ["40-coding-gdscript-architecture-testing-optimization.md", "57-ci-headless-build-test-automation.md"],
+  ["roles/11-test-qc.md", "roles/04-gameplay-combat.md"]),
+ ("Tool: Tiled map editor greybox reference",
+  "tiled tile map editor tmx greybox reference isometric map export",
+  ["tools/tiled.md"],
+  ["06-level-town-design.md", "01-godot-3d-isometric.md"],
+  ["roles/03-level-town-design.md"]),
+ ("Tool: Android export templates / build-tools / APK export proof",
+  "android export template templates build-tools sdk licences licenses apk export gradle aab signing apksigner aapt2 zipalign",
+  ["tools/android-toolchain.md", "tools/blazium.md"],
+  ["35-release-google-play.md", "29-mobile-only-android.md", "57-ci-headless-build-test-automation.md"],
+  ["roles/12-performance-release.md"]),
+ ("Tool: inklecate Ink dialogue compiler (NOT INSTALLED)",
+  "inklecate ink dialogue compiler compile story script",
+  ["tools/inklecate.md"],
+  ["13-game-writing-story-dialogue-lore-quests.md", "56-content-authoring-tools-data-design.md"],
+  ["roles/13-docs-continuity.md", "roles/12-performance-release.md"]),
+ ("Tool: jsfxr retro SFX synth (NOT INSTALLED; rfxgen installed)",
+  "jsfxr sfxr retro sfx synth generate sound effect preset rfxgen",
+  ["tools/jsfxr.md", "tools/ktx-rfxgen-ci-linters.md"],
+  ["14-audio-music.md", "tools/ffmpeg.md"],
+  ["roles/10-audio.md"]),
+ ("Tool: uv / uvx Python runner (NOT INSTALLED)",
+  "uv uvx python runner venv virtualenv packages pip",
+  ["tools/uv.md"],
+  ["tools/ripgrep-node-python.md", "57-ci-headless-build-test-automation.md"],
+  ["roles/12-performance-release.md"]),
+ ("Studio operations: operating contract / tickets / ledger / digest / gates / counts sync (studio/OPERATING-CONTRACT.md)",
+  "studio operations ops operating contract ticket tickets ledger digest gate gates status current roadmap sync counts validator validate studio workflow cycle coordinator producer",
+  ["39-agents-parallel-work.md", "10-roadmap-studio-process.md"],
+  ["09-game-design-studio-process.md", "58-qc-quality-control.md", "44-how-to-research-game-dev.md"],
+  ["roles/01-coordinator-producer.md", "roles/13-docs-continuity.md"]),
+ ("Sprite validator: validate sprite PNG conformance (tools/studio/sprite_validator.py)",
+  "sprite validator validate validation conformance png cell alpha feet pivot navy check direction completeness shard count",
+  ["121-hd2d-sprite-cast-contract.md", "120-ai-2d-sprite-cleanup-consistency.md"],
+  ["02-blender-character.md", "41-asset-pipeline-import-validation.md", "tools/spritepacker.md"],
+  ["roles/05-character-art.md", "roles/08-rig-animation.md", "roles/11-test-qc.md"]),
 ]
 
 # --- negative routing fences (2026-12-28 lock) ---------------------------
 EXCLUDED = {  # accessibility is IN SCOPE baseline (2026-12-28, role 09)
-    "localization", "localisation", "l10n", "i18n",
-    "marketing", "monetization", "monetisation",
+    "localization", "localisation", "l10n", "i18n", "translate",
+    "translation", "translator", "marketing", "monetization",
+    "monetisation", "iap", "in app purchase", "in app purchases",
+    "ads", "advertising", "adverts",
 }
 DEAD_SCOPE = {"desktop", "wasd", "keyboard", "gamepad", "ultrawide",
-              "mouse controls", "pc port", "steam deck"}
+              "mouse controls", "pc port", "steam deck", "steam",
+              "windows", "pc", "xbox controller", "ps5 controller",
+              "playstation controller", "dualshock", "joycon",
+              "controller support", "controller input"}
 # Tools whose playbooks are historical records: NOT INSTALLED locally.
 # Installed truth = BOUNDARIES.md Tool Status table (2026-12-28 verified):
 # Blazium, Blender+addons/config, Git LFS, JDK17, Android SDK+adb,
@@ -672,9 +723,10 @@ NOT_INSTALLED = {
     "inklecate": "tools/inklecate.md", "uv": "tools/uv.md",
 "scrcpy": "tools/scrcpy-adb.md",
     "pixelorama": "tools/libresprite.md",
+    "aseprite": "BOUNDARIES.md",
 }
 BANNED = ("pixel snapper", "pixel-snapper", "pixelsnapper",
-          "spritefusion-pixel-snapper")
+          "spritefusion-pixel-snapper", "snapper")
 
 def _singular(w):
     if len(w) > 4 and w.endswith("ies"):
@@ -702,11 +754,37 @@ def _fence(query):
                 "  Allowed alternative (Track B fake-pixel cleanup only): "
                 "Unfaker — workflows/tools/unfaker.md + "
                 "workflows/120-ai-2d-sprite-cleanup-consistency.md")
+    fix = any(w in q for w in (" remove ", " fix ", " replace ", " reject ",
+                               " delete ", " ban ", " violation ", " audit "))
+    if (" purple " in qn or " violet " in qn) and " telegraph" in q and not fix:
+        return ("violation",
+                "⛔ FENCE — purple telegraphs are a violation (PB-D5): "
+                "telegraphs are RED, shape+colour, never purple fill. "
+                "Route the fix to workflows/07-combat-design.md + "
+                "workflows/15-vfx.md (role 04/06). NOT routed as asked.")
+    if (" navy " in q or " blue " in q) and not fix:
+        return ("violation",
+                "⛔ FENCE — navy/blue anywhere is a violation (PB-D4): "
+                "no navy or blue colour, UI token, outfit or palette. "
+                "Dark UI token = purple-black #14101C family "
+                "(workflows/BOUNDARIES.md PB-D4, workflows/16-ui-ux.md). "
+                "NOT routed as asked; ask for the purple-black fix instead.")
+    if " controller " in q and " character controller " not in q \
+            and "controller support" not in q and "controller input" not in q:
+        return ("excluded",
+                "⛔ FENCE — dead scope: controller. Eclipsia is "
+                "mobile-only Android (PB-D12): no gamepad/controller, "
+                "desktop, WASD/keyboard or ultrawide work, and NOT routed "
+                "to Playbook Scout. (Character-controller mechanics: "
+                "workflows/60-character-controller-physics-collision.md.) "
+                "Touch controls: workflows/29-mobile-only-android.md + "
+                "workflows/16-ui-ux.md (role 09).")
     hit = sorted(t for t in EXCLUDED if f" {_singular(t)} " in qn)
     if hit:
         return ("excluded",
-                f"⛔ FENCE — excluded topic(s): {', '.join(hit)}. Localization, "
-                "marketing and monetization are excluded by the user: no "
+                f"⛔ FENCE — excluded topic(s): {', '.join(hit)}. Localization/"
+                "translation, marketing and monetization (incl. IAP/ads) "
+                "are excluded by the user: no "
                 "dedicated research, no playbook, and NOT routed to Playbook "
                 "Scout. Drop the topic or get explicit user go. "
                 "(Accessibility is IN SCOPE baseline — owner role 09.)")
@@ -720,11 +798,34 @@ def _fence(query):
                 "android.md + workflows/16-ui-ux.md (role 09).")
     return None
 
+def _warnings(query):
+    """Non-blocking warnings: query is routable but touches a lock."""
+    q = " " + query.lower().replace("-", " ") + " "
+    out = []
+    if (" navy " in q or " blue " in q):
+        out.append("⚠️ WARNING — navy/blue is a violation (PB-D4); "
+                   "routing only the removal/fix. Dark token = "
+                   "purple-black #14101C family.")
+    if (" purple " in q or " violet " in q) and " telegraph" in q:
+        out.append("⚠️ WARNING — purple telegraphs violate PB-D5; "
+                   "telegraphs are RED shape+colour. Routing the fix.")
+    if "elyra" in q and (" 3d " in q or "3 d" in q or "model" in q
+                         and "sprite" not in q):
+        out.append("⚠️ WARNING — 3D Elyra is dead scope (PB-D1): Elyra "
+                   "is a detailed 2D sprite (256×384) in a 3D town; "
+                   "never model/rig her in 3D. Routing to the sprite "
+                   "contract/production instead.")
+    return out
+
 def _not_installed_notes(query):
     q = " " + query.lower().replace("-", " ") + " "
     notes = []
+    seen_paths = set()
     for name, path in sorted(NOT_INSTALLED.items()):
+        if path in seen_paths:
+            continue  # duplicate note for same file: print once
         if f" {name.replace('-', ' ')} " in q or f" {name} " in q:
+            seen_paths.add(path)
             notes.append(
                 f"⚠️ NOT INSTALLED (2026-12-28, BOUNDARIES Tool Status): "
                 f"{name} is not on this machine and has no runnable "
@@ -750,6 +851,21 @@ INTENT_BOOSTS = [
      {"Corruption system": 24}),
     (r"^sanctuary$|\bsanctuary (system|service|shrine)\b",
      {"Sanctuary / shrine": 24}),
+    (r"\btelegraph", {"Combat:": 40, "Accessibility baseline": 10}),
+    (r"\banimat|\bwalk cycle\b|\bframe by frame\b",
+     {"Rig / animate": 40}),
+    (r"\boxipng\b|\bpngquant\b", {"Tool: oxipng": 60}),
+    (r"\bgdtoolkit\b|\bgdlint\b|\bgdformat\b", {"Tool: gdtoolkit": 60}),
+    (r"\btiled\b", {"Tool: Tiled": 60}),
+    (r"\bandroid (export )?templates?\b|\bbuild tools\b|\bapk export\b",
+     {"Tool: Android export": 60}),
+    (r"\binklecate\b", {"Tool: inklecate": 60}),
+    (r"\bjsfxr\b", {"Tool: jsfxr": 60}),
+    (r"^uv\b|\buvx\b|\buv python\b", {"Tool: uv": 60}),
+    (r"\bstudio (ops|operations|operating contract)\b|\boperating contract\b|\bticket\b.*\bledger\b",
+     {"Studio operations": 60}),
+    (r"\bsprite validator\b|\bvalidate sprite\b",
+     {"Sprite validator": 60}),
 ]
 
 def score(route, query):
@@ -781,6 +897,9 @@ def ranked_routes(query):
 
 def show(route):
     label, _, primary, also, roles = route
+    primary = list(dict.fromkeys(primary))
+    also = [f for f in dict.fromkeys(also) if f not in primary]
+    roles = list(dict.fromkeys(roles))
     print(f"\n▶ {label}")
     print("  READ FIRST:")
     for f in primary: print(f"    workflows/{f}")
@@ -794,9 +913,13 @@ def show(route):
 
 def grep(term):
     fence = _fence(term)
-    if fence:  # banned/excluded/dead-scope terms return the fence only,
+    if fence and fence[0] != "violation":
+        # banned/excluded/dead-scope terms return the fence only,
         print(fence[1])  # never command lines from historical mentions
         return 0
+    if fence:  # colour violation: warn, then search so audits can find it
+        print(fence[1])
+        print("  (--grep audit mode: hits below are defects to fix)")
     term_l = term.lower(); hits = []; total = 0
     for p in sorted(ROOT.rglob("*.md")):
         if p.name in ("ROUTER.md",): continue
@@ -810,7 +933,10 @@ def grep(term):
             if term_l in low:
                 total += 1
                 if len(hits) < 40:
-                    hits.append((p, i, line.strip()[:160]))
+                    s = line.strip()
+                    if len(s) > 160:
+                        s = s[:160] + " …[line truncated]"
+                    hits.append((p, i, s))
     if not hits:
         print(f"No hits for {term!r}"); return 1
     for p, i, line in hits:
@@ -836,13 +962,13 @@ def render_router(existing=""):
      "skim **ALSO**, name them + role(s) in the ticket/brief, turn checklists",
      "into ticket items. Faster: `python3 workflows/find_playbook.py \"<task>\"`",
      "Search inside playbooks: `python3 workflows/find_playbook.py --grep \"<term>\"`\n",
-     "**Precedence (audit order 1, 2026-12-28): latest Neonyne direction > canon §36/§32 > master process directive > owner Playbook (BOUNDARIES) > B-pilot (studio 02 §11 / Playbook 39 §19) beats older research-first / blocked-agent-prep sections.**\n",
+     "**Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.**\n",
      "**Locked decisions + tool status: `BOUNDARIES.md` (single source,",
      "2026-12-28). Fences: excluded topics (localization, marketing,",
      "monetization) and dead scope (desktop/WASD/keyboard/gamepad) are never",
      "routed — not even to Playbook Scout. Accessibility is IN SCOPE",
      "baseline (owner role 09). Pixel Snapper is BANNED (mention only as",
-     "banned; Unfaker allowed). Navy/blue anywhere is a violation.**\n",
+     "banned; Unfaker allowed). Navy/blue anywhere is a violation (PB-D4); telegraphs are RED, never purple (PB-D5). Sprite conformance: `python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra`.**\n",
      "No match? Playbook Scout",
      "(`roles/17-playbook-scout.md`) + `44-how-to-research-game-dev.md`.\n",
      "| If your task is… | Read first | Also | Role |",
@@ -895,7 +1021,7 @@ def main(argv):
     fence = _fence(query)
     if fence:
         print(fence[1]); return 0
-    for note in _not_installed_notes(query):
+    for note in _warnings(query) + _not_installed_notes(query):
         print(note)
     ranked = ranked_routes(query)
     if not ranked:

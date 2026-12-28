@@ -1,7 +1,7 @@
 # 04 — Pixel-Art Style for 3D + Pixel Textures (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 04 — pixel style/textures, texel density, environment↔cast cohesion. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 > Summary: Purpose; Tools; Core principles; Numbers: density, size, palette; Step-by-step; Sampling decision: Nearest vs Nearest-with-mipmaps; Palette & painting rules (quick reference); Checklists; Pitfalls; Eclipsia notes; Pixel-art style for 3D — deep dive (2026-12-27); Pixel design for bigger HD-2D characters (2026-12-28); Making the 3D environment fit the detailed 2D cast (2026-12-28); 2D sprite lighting maps — anti-flat production (2026-12-28).
@@ -12,7 +12,7 @@ A repeatable workflow for making **pixel-style textures for 3D props/environment
 
 Companion file: `03-prop-modeling.md` (prop/environment modeling, modular kit, budgets). Texture resolution is meaningless without the model's UVs and texel density — the two files share one locked standard.
 
-**Starting point already in hand:** existing Sculta/Blender well + stairs with procedural **256 px** pixel textures, Closest interpolation; Installed route: Blender + Python/Pillow + ImageMagick + Unfaker (Material Maker/Krita NOT INSTALLED); free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
+**Starting point:** existing well + stairs candidate assets with procedural **256 px** pixel textures, Closest interpolation (Sculta NOT INSTALLED — historical origin only, never a route); Installed route: Blender + Python/Pillow + ImageMagick + Unfaker (Material Maker/Krita NOT INSTALLED); free CC0 textures allowed if licence-checked and recoloured. This workflow standardises around that starting point instead of replacing it.
 
 > **Working locks (updated 2026-12-28):** **128 px/m town + Nearest-with-mipmaps** (64 px/m superseded); lossless atlases/hero/character/UI/alpha, ASTC only large tiling via engine import (astcenc NOT installed); camera **ortho ~9 m** (ortho 12 m superseded), pitch −35.264°/yaw 45°. Elyra/NPC sprite **256×384** (128×160 superseded), 8 directions guaranteed / 16 stretch. Track B fake-pixel cleanup = **Unfaker only; Pixel Snapper banned — do not use.**
 >
@@ -215,7 +215,7 @@ Related import decisions:
 
 ## Eclipsia notes
 
-- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, charcoal-black/gold banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
+- **Briarford palette identity (proposal):** cool stone + warm plaster/timber + dark roofs, muted greens, #14101C+red-cross banner accents, warm window/lamp emissive at night. Corruption/crystal colours stay saturated and rare — story signal, not decoration. Later regions get new ramp families under the same method/density.
 - **Well + stairs are the texture reference** (256 px procedural, Closest). Every new material is approved next to them; if the locked density/palette changes, update them too — no legacy exceptions.
 - **Day/night is a texture test, not just lighting:** check albedo value separation under both; emissive windows/lamps carry night readability; avoid albedo so dark that night turns Briarford into silhouettes, or so bright that day washes out.
 - **Mobile:** tiny textures are a performance gift — keep them tiny, share atlases/materials, instance repeats (file 03). Spend budget on variants and dressing, not resolution.
@@ -263,9 +263,9 @@ different style (smooth VFX, glossy PBR, soft shadows, DOF) breaks the whole.
    stronger silhouette/value, not denser texels.
 3. **Limited palette, strong values** (30 owns law): 3–5-step hue-shifted
    ramps, muted ground, saturation reserved for Elyra/crystal/corruption/
-   interactable/danger. Shadows shift hue (plum/plum/teal), never just to black.
+   interactable/danger. Shadows shift hue (plum/purple-black), never just to black; no blue/teal/indigo (PB-D4).
    Colour law holds: white crystal/sanctuary only, purple corruption + Elyra
-   scarf/lining, red danger/gems, charcoal-black heraldry; no corruption in Briarford plaza.
+   scarf/lining, red danger/gems, #14101C+red-cross heraldry; no corruption in Briarford plaza.
 4. **Modern but simple lighting** (24 owns placement): one shadowed directional,
    coloured ambient/hemisphere, baked/vertex AO + contact shadow under actors,
    few dynamic points. No glossy PBR, fine normal maps, or soft shadow blur
@@ -366,19 +366,19 @@ bloom/DOF hiding attacks; outlines on everything; VFX smoother than world;
 retro wobble/blur mistaken for pixel art; double pixelation; posterize crawl.
 
 ### Gates PX1–PX6 — all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **PX1** Density/screen A/B: native+snapping vs 768p SubViewport, phone-size
-  moving capture, day/night — lock one presentation.
+  moving capture, day/night — lock one presentation. PASS: one route locked in writing; texel size variance ≤1 px across capture; 0 unreadable telegraphs.
 - **PX2** Shimmer walk: diagonal pan + street traversal, ground/roof/fence
-  texel stability, mip-bias/anisotropy verdict recorded.
+  texel stability, mip-bias/anisotropy verdict recorded. PASS: 0 crawling edges in 10 s pan at phone size; settings recorded.
 - **PX3** Line-up: Elyra/NPC/enemy/house/tree/well at true scale, greyscale +
-  colour + phone thumbnail — one texel size, value separation.
+  colour + phone thumbnail — one texel size, value separation. PASS: town 128 px/m ±10%; actor-vs-ground value Δ ≥0.15 (0–1) greyscale.
 - **PX4** Lighting bands: toon vs custom quantised light(), shadow-band +
-  night plaza capture, telegraph readability floor.
+  night plaza capture, telegraph readability floor. PASS: RED telegraph edge contrast ≥3:1 vs ground in all captures; ≥0.45 s floor intact.
 - **PX5** Alpha/foliage distance: scissor erosion at gameplay + far zoom,
-  dilation/coverage fix proven.
-- **PX6** Device: Mobile + Compatibility captures on POCO-class phone,
-  FPS/thermal with chosen scaling/MSAA — desktop/Xvfb is not device proof.
+  dilation/coverage fix proven. PASS: alpha coverage loss ≤10% gameplay→far zoom; 0 halo/fringe pixels at phone size.
+- **PX6** Device: **gl_compatibility only** (single locked renderer, PB-D6 — no Mobile/Forward+ capture pair) on POCO-class phone, FPS/thermal with chosen scaling/MSAA — editor/Xvfb is not device proof. PASS: p95 frame ≤16.7 ms sustained (BOUNDARIES), 0 renderer flips in log.
 
 
 ## Pixel design for bigger HD-2D characters (2026-12-28)
@@ -452,7 +452,7 @@ the oversampled image as the sprite.
   earn a palette slot [Sourced].
 - **Palette:** shared cast palette under 30's colour law (white crystal/
   sanctuary, purple scarf/lining + corruption, red eyes/gems/danger,
-  charcoal-black heraldry); per-character 24–40 colours incl. outline [Proposal,
+  #14101C+red-cross heraldry); per-character 24–40 colours incl. outline [Proposal,
   scaled from sourced 16@64² guidance]; 3–5-step hue-shifted ramps per
   material, saturation peaking mid-ramp, shadows toward violet/plum,
   highlights toward warm key light; step lightness perceptually, not
@@ -496,22 +496,23 @@ the oversampled image as the sprite.
   hair); frame accents for attacks/ultimates where poses must snap.
   Frame economy [Sourced ranges]: idle 4–6, walk 8, run 8, dash 4–6,
   attack 4–8 at 8–15 fps feel; fewer well-timed keys beat many weak
-  in-betweens. Onion-skin/tags via Pillow preview scripts (LibreSprite NOT INSTALLED locally), palette-indexed files, atlas via `tools/bin` spritepacker
+  in-betweens. Onion-skin/tags via Pillow preview scripts (LibreSprite NOT INSTALLED locally), palette-indexed files, atlas via `~/workspace/tools/bin/godot_universal_spritepacker`
   pipeline (22) — lossless, Nearest, alpha-scissor in engine.
 - Turn read: sector hysteresis + lean/cloak lag hide direction pops
   (05 §16D); held crossfades ghost — rejected.
 
 ### Gates PX7–PX11 — all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-- **PX7** Size proof at LOCKED ortho ~9 m in Briarford plaza + combat pocket, phone-size capture, RED telegraph/town read — screen-height % recorded, user verdict.
+- **PX7** Size proof at LOCKED ortho ~9 m in Briarford plaza + combat pocket, phone-size capture, RED telegraph/town read — screen-height % recorded, user verdict. PASS: Elyra 256×384 cell at ortho ~9 m; screen-height % recorded; Neonyne verdict recorded.
 - **PX8** Line-up: Elyra/Nia/Maren/Alba/enemy/boss cells at true scale
-  vs house/well/tree — one grid, value separation, greyscale pass.
+  vs house/well/tree — one grid, value separation, greyscale pass. PASS: all cast 8-dir (bg NPCs included); feet pivot variance ≤2 px; value Δ ≥0.15.
 - **PX9** Direction turn: 8-dir walk loop in-engine, mirror-asymmetry
-  verdict, sector-pop check.
+  verdict, sector-pop check. PASS: 8/8 directions, 0 sector pops in 360° turn, asymmetry log signed.
 - **PX10** Palette/cluster audit: colour count per sprite, off-palette
-  scan, 1-px noise count, alpha binary check — scripted, repeatable.
+  scan, 1-px noise count, alpha binary check — scripted, repeatable. PASS: 0 blue/teal/indigo pixels (PB-D4), 0 off-palette > tolerance, alpha ∈ {0,255} for body.
 - **PX11** Device: POCO capture/FPS/thermal with cast + town at locked
-  size; desktop/Xvfb is not device proof.
+  size, gl_compatibility only; editor/Xvfb is not device proof. PASS: p95 ≤16.7 ms, PSS within 29 tier ceiling.
 
 
 ## Making the 3D environment fit the detailed 2D cast (2026-12-28)
@@ -660,6 +661,7 @@ not simply "darker background".
   don't duplicate her shard/halo silhouette on every roof/fence.
 
 ### Grounding + shared light [Proposal gates EF7–EF8; mechanics 01/24]
+> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - **EF7 grounding:** contact ellipse always (even with real shadow):
   width 1.1–1.4× foot span (≈0.55–0.75× body width if cloak hides
@@ -706,6 +708,7 @@ not simply "darker background".
    the language.
 
 ### A/B proof — gates EF1–EF9, all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Same real-renderer camera/pose/frame at pale plaza, dark wall/roof,
 busy market, shaded street/interior (+dusk if lighting changes):
@@ -848,11 +851,11 @@ Order matters: **height first, normal derived, masks painted from
 material ID.** Auto-generating normals from albedo brightness is the
 known failure: white highlights become spikes, dark cloak folds
 become pits, selout becomes a cliff [Sourced: brightness-guess
-generators vs hand-authored shape]. Laigter (GPL-3.0 source;
-ready-made builds may be paid — build from source or verify licence
-before use [Sourced]) and Godot's own docs recommend it for
-normal/specular/occlusion generation [Sourced], but for Elyra it is
-a *starting guess to hand-correct*, never the shipped map.
+generators vs hand-authored shape]. Laigter is **NOT INSTALLED** (BOUNDARIES) — historical/research
+mention only, never a route or control input. Godot docs mention it
+for normal/specular/occlusion generation [Sourced]; Eclipsia route is
+the studio Sobel/height script + hand correction, never an
+uninstalled generator's output as shipped map.
 SpriteIlluminator is paid — excluded by the free-tools rule.
 
 Pipeline [Proposal]:
@@ -870,10 +873,9 @@ Pipeline [Proposal]:
    broad (≥4 px features at 256 cell), never 1-px detail;
    (c) *edge falloff*: height → 0 at silhouette so normals return
    to neutral at the selout instead of a hard rim cliff.
-3. **Height → normal**: Krita Filter > Edge Detection > Height to (NOT INSTALLED locally — historical/research mention only)
-   Normal Map, or GIMP Filters > Generic > Normal Map (Scale,
-   Flip X/Y controls [Sourced]), or the studio's own Sobel script
-   (deterministic, batchable, versioned — preferred for agents).
+3. **Height → normal**: studio's own Sobel script only
+   (deterministic, batchable, versioned). Krita/GIMP/Laigter are
+   NOT INSTALLED — historical/research mentions, no commands.
    OpenGL Y+ out; if a tool emits DirectX Y−, flip green once at
    import (`process/normal_map_invert_y` [Sourced]) — never twice.
 4. **Facet-quantise the normal** [Proposal]: snap normal directions
@@ -884,8 +886,7 @@ Pipeline [Proposal]:
 5. **Masks from ID**: spec/AO/rim/emissive painted per material
    table below, then hand-cleaned (emissive only where intended,
    rim only on silhouette-adjacent masses, AO only in true
-   occlusions). Laigter specular/occlusion output may seed, ID
-   table decides.
+   occlusions). ID table decides; no uninstalled-generator seed.
 6. **Temporal coherence check**: flip through direction/frame set;
    normals must not swim or flicker between frames. Per-frame
    auto-generation fails this — height is authored per rig part /
@@ -893,7 +894,7 @@ Pipeline [Proposal]:
 7. **Mirror rule**: mirrored directions flip normal R
    (R′ = 255 − R) and mirror masks with albedo; scarf-tail/star-clip
    asymmetry verdict (PX9) applies to maps exactly as to albedo.
-8. Export PNG, no scaling; sources kept (`.kra` height/ID layers +
+8. Export PNG, no scaling; sources kept (layered height/ID sources via Pillow/Blender — Krita NOT INSTALLED, no `.kra` route +
    generator settings/script version) beside shipped maps. Naming:
    `elyra_s_albedo.png`, `elyra_s_normal.png`, `elyra_s_mask.png`
    per direction/part, atlas manifest records cell layout.
@@ -1045,30 +1046,31 @@ dimming albedo (identity loss — clamp depth/floor instead).
       maps must not eat the outline or the value design
 
 ### Gates SL1–SL8 — all NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 04 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Same real-Blazium-renderer frame/pose/camera (ortho ≈9, Briarford
 plaza + shaded street + interior + dusk), variants: unshaded /
 shaded-flat / normal-only depth 0.25·0.4·0.7 / full stack /
-full stack on de-lit albedo / auto-generated (Laigter raw) control.
+full stack on de-lit albedo / brightness-guess auto-normal control (scripted, labelled failure control).
 
 - **SL1** Anti-flat verdict: blind "pasted on vs belongs" 1–5 +
   Neonyne look verdict; full stack must beat shaded-flat without
-  losing identity/detail at phone size.
+  losing identity/detail at phone size. PASS: blind mean ≥4/5 and ≥+1 vs shaded-flat.
 - **SL2** Depth clamp: chosen normal_depth recorded; 1.0 control
-  shown to prove clamp necessity (or depth raised with evidence).
+  shown to prove clamp necessity (or depth raised with evidence). PASS: chosen depth ≤0.7 unless capture proves higher; value recorded.
 - **SL3** Shadow/floor: building-shadow + interior-lamp captures;
-  readable, tinted, never daylight-in-shade or silhouette-black.
+  readable, tinted, never daylight-in-shade or silhouette-black. PASS: shadowed Elyra value Δ ≥0.12 vs floor; 0 silhouette-black frames.
 - **SL4** Material read: gold/gem/crystal glint, cloak/hair matte,
-  emissive sparse; greyscale + colour, day + night.
+  emissive sparse; greyscale + colour, day + night. PASS: emissive area ≤5% of sprite; material named correctly in blind sort ≥4/5.
 - **SL5** Rim: edge separation vs dark wall + pale plaza (EF3/EF5
-  metrics), no uniform glow, rim colour follows key/preset.
+  metrics), no uniform glow, rim colour follows key/preset. PASS: rim Δ ≥0.15 vs both backgrounds; rim width ≤3 px, non-uniform.
 - **SL6** Coherence: 8-dir turn + walk cycle flip test, mirror
-  R-flip, no normal swim/flicker, doorway preset lerp.
+  R-flip, no normal swim/flicker, doorway preset lerp. PASS: 8/8 dirs, 0 swim/flicker frames in turn+walk loop.
 - **SL7** Cast tiers: named NPC half-mask + townsfolk no-normal
-  beside Elyra — one light language, no tier looks pasted.
+  beside Elyra — one light language, no tier looks pasted. PASS: all tiers blind "belongs" ≥4/5 (SL1 method).
 - **SL8** Device: POCO X6 Pro 5G FPS/thermal/memory with map set +
-  town at ortho 9, gl_compatibility; desktop/Xvfb is not
-  device proof (52 thresholds).
+  town at ortho 9, gl_compatibility only; editor/Xvfb is not
+  device proof. PASS: p95 ≤16.7 ms sustained, no thermal step-down in 30-min soak (08/52).
 
 
 ## Sources

@@ -1,7 +1,7 @@
 # 02 — Sprite-Cast Production: Detailed 2D Cast for the 3D Iso Town (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 02 — sprite-cast production. Blender town/props stay 03/12; look/identity 31; pixel craft 04; rig/animation 05. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
@@ -13,7 +13,7 @@ people. Blender is used only for town/props (03/12/69) and, optionally, as a
 proportion/blockout reference that is then redrawn as sprites — never shipped
 as a character.
 
-This file owns the production route: canvas/direction contract, layer stack,
+This file owns the production route (how); contract/spec (canvas/directions/layers/palette) is owned by `121-hd2d-sprite-cast-contract.md` and wins on conflict. Layer stack,
 palette law, per-direction drawing order, variant economy, cleanup/atlas
 pipeline with installed tools, and the conformance checks a maker runs before
 the user's look verdict. Identity/look decisions belong to 31/30; this file
@@ -34,8 +34,8 @@ executes them repeatably.
   permanent mechanical look.
 - **Colour law:** white = sanctuary/Elyra; purple = corruption + Elyra's
   scarf/lining only; red = danger, RED telegraphs, Elyra's eyes/gems only.
-  Dark UI/world cloth is purple-black (`#14101C` family)
-  or charcoal-black. Heraldic cloth is charcoal-black with gold trim.
+  Dark UI/world cloth is purple-black (`#14101C` family).
+  Heraldic cloth is #14101C purple-black field + small red cross only (single spec, 30 §4.1).
 - **Portraits are 2D** (67 owns portrait art; 16 owns dialogue layout).
 - **Renderer:** `gl_compatibility`; sprites are alpha-scissor in the opaque
   pass for exact depth vs town (01 §11–§12 owns presentation/sorting).
@@ -47,7 +47,7 @@ executes them repeatably.
 
 Installed locally: Blazium 0.9.149, Blender, Git LFS, JDK 17, Android
 SDK/adb, ImageMagick, gitleaks, Unfaker, Tiled, Python+Pillow, ffmpeg,
-ripgrep, Node, and `tools/bin` (gdtoolkit, spritepacker, oxipng, pngquant,
+ripgrep, Node, and `tools/bin` (gdtoolkit, godot_universal_spritepacker, oxipng, pngquant,
 gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit).
 
 - **Drawing/cleanup:** generated or hand-authored source art cleaned with
@@ -55,7 +55,7 @@ gltfpack, glTF-Transform, KTX, rfxgen, actionlint, shellcheck, pre-commit).
   as banned, never run it**) + Python/Pillow scripts (palette quantize,
   selout, layer compositing, contact sheets) + ImageMagick (trim, montage,
   compare).
-- **Atlas/pack:** `tools/bin` spritepacker; lossless PNG, oxipng/pngquant
+- **Atlas/pack:** `~/workspace/tools/bin/godot_universal_spritepacker`; lossless PNG, oxipng/pngquant
   only where palette/alpha checks still pass.
 - **Preview/proof:** Blazium real-renderer capture at gameplay zoom in the
   town scene (01 §11), phone aspects. No mock/PIL composite as visual proof.
@@ -147,7 +147,7 @@ enlarge it into a shape.
    against asymmetry, interleaved 16 only as stretch.
 7. **Cleanup:** Unfaker for fake-pixel sources; Pillow quantize/selout;
    ImageMagick trim/compare. Pixel Snapper banned at every step.
-8. **Atlas + manifest:** spritepacker atlas, manifest row per frame
+8. **Atlas + manifest:** godot_universal_spritepacker atlas, manifest row per frame
    (name, direction, state, origin, layer set, source, licence if any).
 9. **In-engine proof:** Blazium capture in town at gameplay zoom, day +
    night, behind-roof occlusion case (01/43), combat telegraph overlap.
@@ -189,6 +189,7 @@ bill lives with 31/61; this file prices a unit: one 8-dir character =
       (Unfaker/Pillow/ImageMagick) with script + seed where applicable.
 
 ## Gates — PASS / FAIL / NOT RUN
+> Gate status 2026-12-28: NOT RUN until run; owner: 02 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 02 (sprite-cast production). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 

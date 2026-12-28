@@ -1,28 +1,28 @@
 # 12 — PERFORMANCE / RELEASE Role — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: performance/release + pipeline/tools ownership (see §Pipeline/Tools ownership); coverage 68, 69, 72, 83, 84, 86, 87, 91, 100, 102, 103, 109, 111–115, 117, 118. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
-> Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
-> Process authority: `../../studio/OPERATING-CONTRACT.md`
-> (canon §35). Roadmap/acceptance: `studio/03-ROADMAP-P0-P1.md`. This file defines a
-> **role**; it authorises no publish, push, spend, or signup.
->
-> **Release rule that overrides all generic release advice:**
-> local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
-> milestone mirror only; **explicit Neonyne approval is required for every
-> push, PR, merge, release, APK upload, or distribution** — no standing
-> pre-approval, never force-push. This role *prepares* releasable builds
-> and evidence; Neonyne *decides* release. Preparing ≠ publishing.
->
-> **Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
-> may measure art cost (texture residency, overdraw, draw calls) and report
-> it, but must not block usable art behind an invented art-QC/perf-final
-> verdict; optimisation that changes look needs the owning maker +
-> Neonyne identity/look verdict where identity is affected.
-> **Code rule:** makers never self-QC code/proof — perf claims and build
-> claims from this role are verified by TEST/QC (role 11), and vice versa.
+**Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+Blazium Engine **0.9.149** (Godot 4.8 line) + GDScript, Android mobile-only (no desktop).
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.
+(canon §35). Roadmap/acceptance: `studio/03-ROADMAP-P0-P1.md`. This file defines a
+**role**; it authorises no publish, push, spend, or signup.
+
+**Release rule that overrides all generic release advice:**
+local workspace is source of truth; GitHub `iNeonyne/Eclipsia` is a
+milestone mirror only; **explicit Neonyne approval is required for every
+push, PR, merge, release, APK upload, or distribution** — no standing
+pre-approval, never force-push. This role *prepares* releasable builds
+and evidence; Neonyne *decides* release. Preparing ≠ publishing.
+
+**Art rule:** no QC gate for art (Neonyne, 2026-12-27). Performance work
+may measure art cost (texture residency, overdraw, draw calls) and report
+it, but must not block usable art behind an invented art-QC/perf-final
+verdict; optimisation that changes look needs the owning maker +
+Neonyne identity/look verdict where identity is affected.
+**Code rule:** makers never self-QC code/proof — perf claims and build
+claims from this role are verified by TEST/QC (role 11), and vice versa.
 
 ---
 
@@ -288,8 +288,8 @@ authorises an account, upload, or submission.
   caps/hysteresis/coordinator logic exist in candidate form; threaded
   load/free of the resident world + seam/device proof are the owed rung.
 - **Toolchain:** Blazium editor + matching templates installed locally
-  (`~/workspace/tools/blazium/ (machine-local only)` per docs); Android export BUILT and
-  device proof NOT RUN until a ticket records them. Free tools only.
+  (`~/workspace/tools/blazium/ (machine-local only)` per docs); debug APK export PROVEN 2026-12-28 (BOUNDARIES Tool Status);
+  device proof + release NOT RUN until a ticket records them. Free tools only.
 - **GitHub:** milestone mirror only, explicit approval every push/PR/
   merge/release/APK, never force-push, gitleaks/redaction check before
   any approved mirror push.

@@ -1,7 +1,7 @@
 # 77 — Targeting, Soft Lock & Aim Assist (touch iso)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: target selection/priority, soft-lock cone, magnetism, manual-aim drag, target switching, aim feedback/haptics. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: target selection/priority, soft-lock cone, magnetism, manual-aim drag, target switching, aim feedback/haptics. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **77 resolution:** Move 4.5, buffer 200 ms, RED telegraphs; targeting assist/accessibility options IN SCOPE.
@@ -119,6 +119,7 @@ preview shape ≠ hit shape · homing that negates telegraphs ·
 aim assist secretly changing damage · reticles on everything.
 
 ## 9. Gates (all NOT RUN)
+**Gates status (2026-12-28):** owner = 77 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 - TG1 priority fixtures: caster vs fodder, boss vs adds, tiebreaks —
   unit tests pass, choices explainable from score log.

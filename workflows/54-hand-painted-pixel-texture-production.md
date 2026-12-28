@@ -1,7 +1,7 @@
 # 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 54 — Hand-Painted Pixel-Texture Production Craft (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 54 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -51,7 +51,7 @@ close-ups are work-in-progress evidence only.
 **Decision question (per 44):** *Given a texture-less quality-first house model and a town kit to follow, what
 repeatable hand-painting workflow — UVs, layers, bakes, palette discipline, sharing, proof — produces pixel-style
 textures that (a) read at phone isometric zoom, (b) stay consistent across dozens of assets made by parallel agents,
-(c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (Blazium + Blender + Git LFS)?*
+(c) survive day/night runtime lighting, and (d) respect canon colour law — using only locally present tools (tool status: BOUNDARIES)?*
 
 Method `[Sourced method: 44]`: primary tool documentation first (Ucupaint wiki, PAWS Bakery extension page/repo,
 TexTools/Mio3 UV docs, Godot material docs), then ≥3 reference games with explicit take/adapt/reject
@@ -76,8 +76,8 @@ built on CrossCode's foundation, now with WebGL 3D `[Sourced §20.1]`.
 - **Take:** pixel read + real 3D depth can coexist without either apologising; readability in busy combat is a stated
   achievement of strong silhouettes `[Sourced §20.1]`. Eclipsia's version: silhouette and value grouping pass before
   texture detail is allowed (§3.4, §7).
-- **Adapt:** their characters are sprites; Eclipsia's are 3D models with pixel textures. The transferable lesson is
-  *texel-size agreement* between actor and environment, not sprite technique.
+- **Adapt:** their characters are sprites and so are Eclipsia's cast (HD-2D lock, 121) in a 3D pixel-textured town. The transferable lesson is
+  *texel-size agreement* between sprite actor and environment, plus sprite cleanup/consistency craft (120) — embrace both, do not texture cast as 3D models.
 - **Reject:** any assumption that a pixel *filter* over 3D is the route. Eclipsia textures are authored at final texel
   size (04); a post filter would fight Nearest sampling and canon palette control `[Proposal]`.
 
@@ -98,8 +98,7 @@ in 3D backgrounds and used point lights so characters cast shadows into the envi
 - **Take:** contact grounding is what stops pixel art floating over 3D. Eclipsia: contact shadow/AO at ground contact
   + real cast shadows (24/52 own cost), never a painted ground blob under a movable prop (§8.3).
 - **Adapt:** their depth-of-field/tilt-shift diorama grade is a *look* option for 24/30 to judge, not a texture rule.
-- **Reject:** billboard-sprite actors and photographic-feeling 3D backgrounds. Eclipsia is one medium: 3D forms, pixel
-  textures, both sides of the actor/environment line `[Canon lock]`.
+- **Reject:** photographic-feeling 3D backgrounds and any anti-sprite framing. Eclipsia embraces HD-2D: detailed 2D sprite cast (256×384, 121) in a 3D pixel-textured town; this file paints the town so the cast sits in it (04 environment-fit).
 
 ### 2.4 Hyper Light Drifter / Unsighted — value and reserved colour
 Hyper Light Drifter builds flat colour blocks on a dim base where small saturated accents do the eye-guiding work and
@@ -119,8 +118,7 @@ per frame for toon lighting; backgrounds are hand-painted with hand-redrawn norm
   can be hand-authored where automatic data reads wrong (§11.2).
 - **Adapt:** their greyscale-then-gradient-map environment colouring is a *variant* technique: a trim/atlas cell
   painted in value steps can be re-ramped per region without repainting pattern `[Proposal]` (§12.4).
-- **Reject:** 3D-to-sprite as Eclipsia's pipeline. Models stay 3D `[Canon]`; importing Dead Cells' sprite logic would
-  re-open the retired 2D route.
+- **Reject:** 3D-to-sprite pre-rendering as the cast pipeline (cast is authored/cleaned 2D, 120/121; town models stay 3D). Dead Cells' normal-map sprite lighting is a contrast, not the route.
 
 ### 2.6 Valheim (Iron Gate) — low-res texture, modern light, small team
 Iron Gate: "stylised graphical look that blends low-resolution textures and sparse polygonal detail with modern
@@ -264,7 +262,7 @@ does not drift.
 
 ### 6.2 Ramp discipline
 - Paint only ramp steps (3–5 per material `[Proposal via 04/30]`), hue-shifted: shadows toward cool/desaturated
-  violet-blue, highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
+  purple-black `#14101C` family (never blue, PB-D4), highlights toward warm yellow; never shade by sliding toward pure black/white `[Sourced §20.6]`.
 - Colour picker is locked to the palette file (palette file / Ucupaint colour picking from palette swatch
   layer, §6.3). Eyedropping from a reference photo or another asset imports off-palette colours — banned `[Proposal]`.
 - New colour = palette decision (30/04), recorded with version bump (§16.3), never a per-asset improvisation. If the
@@ -665,6 +663,7 @@ tiling, gltfpack only `-noq -kn -km`, no Draco/meshopt/quant/KTX2 `[Proposal via
 contribute by sharing sheets/materials (§12) and not inventing per-asset textures; budget tables live in 41/52.
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = 54 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 Independent QC for proof claims; makers never self-QC `[Canon process]`. Neonyne look/identity verdict remains
 Neonyne's gate.
 
@@ -685,11 +684,9 @@ Neonyne's gate.
 A texture is **candidate** until G1–G10 pass; **production** only with maker conformance checks + proof captures + Neonyne look verdict (no independent art-QC gate, Neonyne 2026-12-27; 58 §11A). Deterministic validator/proof re-runs may be independent. Placeholder/greybox
 presented as progress is banned `[Canon]`.
 
-## 18. Character vs prop differences (summary only)
-02 owns character modelling, 31 character design, 30 cast family. Texture deltas `[Proposal]`:
-- Characters are unique textures (no trim sharing for body/face); density tier question (shared world tier vs hero
-  tier) is 04/30/41's open decision — do not mass-produce cast textures before the Elyra line-up capture decides it
-  `[Verify via 41]`.
+## 18. Sprite cast vs town prop differences (summary only)
+121 owns the sprite-cast contract, 120 cleanup, 31 character design, 30 cast family; this file paints town textures only and never textures cast as 3D models. Deltas `[Proposal]`:
+- Cast sprites are unique detailed 2D (256×384 cell, 121; no trim sharing for body/face, no GLB texture); town density tier is 04/30/41's decision — do not mass-produce town textures before the Elyra line-up capture decides cohesion `[Verify via 41]`.
 - Face/hands may carry documented density exceptions; seams hide at hairline, jaw underside, garment joins; mirrored
   face painting banned where asymmetry/identity lives (Elyra red eyes/gems, gold halo/ear units, purple scarf/lining,
   black armour dress/cloak, white bob/shards `[Canon identity]` — shards are separate geometry/material, never painted
@@ -798,7 +795,7 @@ are limited accordingly.
 
 ### 20.15 Local playbooks (owners linked, not duplicated)
 - `BOUNDARIES.md`, `04-pixel-textures-3d.md`, `30-art-direction-bible.md`, `41-asset-pipeline-import-validation.md`,
-  `44-how-to-research-game-dev.md`, (no krita tool file — Krita NOT installed), `tools/blender-addons.md` (same folder).
+  `44-how-to-research-game-dev.md`, (`tools/krita.md` exists as a NOT-INSTALLED record — Krita itself is NOT installed, never route to it), `tools/blender-addons.md` (same folder).
 
 ## 21. Checklists (copy into tickets)
 ### 21.1 Maker — per texture

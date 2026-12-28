@@ -1,7 +1,7 @@
 # 72 — Weather + Day/Night as a Gameplay System (conditional)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Weather + day/night as a system (clock/phases/couplings) — conditional on Neonyne adopting gameplay weather/time. 24 owns look. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/03 + roles/04; unblock = named evidence in body.
 
 **72 resolution:** Telegraphs **RED** in all weather/light; weather/time never recolours danger purple, never hides telegraph edge, pitch/cell/move/buffer locks unchanged. Accessibility IN SCOPE (flash/contrast/motion options with owners).
@@ -29,7 +29,7 @@
 ### 1.2 Canon / locked inputs `[Canon]`
 
 - Blazium 0.9.149 / GDScript, 3D isometric, **mobile-only Android, no desktop**, pixel textures, Chapter 1 (Briarford) first.
-- Budgets via BOUNDARIES win over any number here: draw calls ≤120 design / target ≤150 (BOUNDARIES tiers) / >300 block; ≤250k visible tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in, never design around 120).
+- Budgets via BOUNDARIES win over any number here: draw calls = BOUNDARIES PB-D15 (pointer only, never restated); ≤250k visible tris pre-shadow; shadow lights 1 directional + ≤2 dynamic; 60 FPS design target (90 optional, 120 gated opt-in, never design around 120).
 - Combat locks weather/time may never violate: telegraph ≥0.45 s, ≤6 enemies, ≤3 simultaneous telegraphs, input buffer 200 ms, ultimate damages Elyra (floor 1 HP), shards assemble (never solid weapons), white crystal = Elyra/sanctuary only, purple = corruption + Elyra scarf, RED = telegraphs/danger, corruption never in Briarford plaza.
 - Sanctuary: death returns Elyra to last sanctuary; fast travel is sanctuary→sanctuary until Neonyne signs a change. Rest at sanctuary is the established recovery motif; Elyra learning to enjoy food/rest is a story beat — time-advance-by-rest must serve that motif, not turn rest into a spreadsheet button.
 - Base art is neutral midday upper-left light with runtime tint/lights; normal + emissive per asset planned. Consequence: day/night is a *runtime* transformation of one art set — there is no budget for per-phase texture variants, and any state that needs repainted assets is out of scope by construction.
@@ -282,7 +282,7 @@ Weather/time are mood systems with a combat veto (15 §10). In iso, the veto is 
 Hard rules `[Proposal, enforcing Canon combat locks]`:
 
 1. **Telegraphs never obscured.** Edge + fill + progress read at gameplay zoom in every state the fight can occur in, including worst case together: ultimate + 3 telegraphs + rain + night (15 §13 capture). If a state fails, the state ducks in combat (particle `amount_ratio` ↓, fog density ↓, flash suppressed) — the telegraph never "tries harder" to compete.
-2. **Value before colour** (15 §1.1): night/fog compress value range, so Elyra, enemies, and danger must separate by value + silhouette + motion, verified desaturated + shrunk. Purple = corruption/danger, white/gold = Elyra/sanctuary `[Canon]` in every state; fog/ash colour families stay clear of both.
+2. **Value before colour** (15 §1.1): night/fog compress value range, so Elyra, enemies, and danger must separate by value + silhouette + motion, verified desaturated + shrunk. Purple = corruption (+ Elyra scarf), RED = danger/telegraphs, white/gold = Elyra/sanctuary `[Canon]` in every state; fog/ash colour families stay clear of both.
 3. **Ground truth wet or dry:** wetness darkening (53/15) must not move the apparent telegraph edge; puddle reflections/ripples never mimic telegraph rings; rain splash rings are smaller, dimmer, and shorter-lived than any gameplay ring.
 4. **Shadow direction stays readable** at every phase (24 §7.1): dusk/night shadows ground objects and reveal streets; a phase whose shadows hide lane/telegraph reads is re-keyframed (24), not excused as atmosphere.
 5. **Occlusion compounds:** rain + roof fade (43/24 §10) + night is a named capture case; Elyra behind a building in night rain is the readability boss fight.
@@ -329,7 +329,7 @@ BOUNDARIES budgets win; 52 owns frame-cost proof, 15 owns effect construction co
 
 | Spend | W0 | W1 (Ch1 target) | W2 | Proof |
 |---|---|---|---|---|
-| Draw calls (weather/time share) | ~0 (uniforms) | rain 1–2 systems + fog cards few `[Verify]` | + flash quad | worst-view count ≤120 target `[Canon]` |
+| Draw calls (weather/time share) | ~0 (uniforms) | rain 1–2 systems + fog cards few `[Verify]` | + flash quad | worst-view count inside BOUNDARIES PB-D15 (pointer only) |
 | Tris | 0 | particle quads negligible vs 250k `[Canon]` | same | 52 capture |
 | Dynamic lights | lamps pooled ≤2 total `[Canon]` | same — rain adds **no** lights | lightning = directional/ambient flash, no new shadow light | light count audit |
 | Particles | ambient ≤80/180/350 L/M/H `[15]` | rain ≤400/900/1,800 `[15]` | storm = rain cap, not rain+extra | overdraw view (15 §13) |
@@ -362,6 +362,7 @@ Build in this order; stop at the tier Neonyne's §3 decision funds. Tiers 0–1 
 9. Only the couplings Neonyne picks from §8, each with forecast/ legibility, balance note, worst-state capture, plain-words in-game explanation. Rest choices (§9.3) only if a coupling needs night access.
 
 ## 15. QC gates — all NOT RUN
+**Gates status (2026-12-28):** owner = roles/03 + roles/04; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Independent code QC (58): maker never self-QCs code; no independent art-QC gate (Neonyne look verdict decides art); visual evidence uses real Blazium-renderer captures at gameplay zoom, phone aspect (15 §13, 24 G4). Verdicts: PASS / FAIL / BLOCKED / **NOT RUN** (current).
 

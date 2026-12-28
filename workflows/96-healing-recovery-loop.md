@@ -1,8 +1,8 @@
 # 96 — Healing & Recovery Loop
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns healing sources/cadence (95 sanctuary, 82 draught stock, 93 draught crafting, 48 numbers). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns healing sources/cadence (95 sanctuary, 82 draught stock, 93 draught crafting, 48 numbers). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 96 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 Healing LOCKED: sanctuary rest (full) + limited draughts (field,
@@ -39,4 +39,5 @@ Source matrix (2 sources) · ultimate-refund audit (48) · interrupt rule ·
 1-HP route test · cleanse-vs-heal split · draught cap audit (82/93).
 
 ## 4. Gates (NOT RUN)
+Owner: 96 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 HL1 exactly 2 sources in data audit · HL2 draught cannot erase committed telegraph (07 log) · HL3 ultimate cost not refunded by next heal (48) · HL4 1-HP no-draught route to sanctuary survivable · HL5 carry/stock/craft caps agree across 82/93/96 · HL6 draught interrupt/cost logged in combat test.

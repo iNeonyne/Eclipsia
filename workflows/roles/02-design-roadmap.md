@@ -1,22 +1,22 @@
 # Role 02 — Game Design / Roadmap (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: game design + roadmap + writer/narrative (see §Writer/Narrative ownership); coverage 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> Workflow reference for the agent(s) who design the game and shape its
-> roadmap. Research synthesis of big-studio design practice, scaled to
-> Eclipsia: story-driven dark-fantasy action RPG, 3D isometric per the
-> current workflow-library brief, Blazium/Godot 0.9.149 + GDScript, Blender
-> modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
-> AI agents.
->
-> **Authority:** canon + studio contract win on conflict; 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
->
-> Related files: `01-coordinator-producer.md` (delivery partner),
-> `../09-game-design-studio-process.md` (GDD/preproduction depth),
-> `../10-roadmap-studio-process.md` (milestone/estimation depth),
-> `../eclipsia-roadmap-draft.md` (P0–P6 draft), `../06-level-town-design.md`,
-> `../07-combat-design.md` (discipline depth).
+Workflow reference for the agent(s) who design the game and shape its
+roadmap. Research synthesis of big-studio design practice, scaled to
+Eclipsia: story-driven dark-fantasy action RPG, 3D isometric per the
+current workflow-library brief, Blazium/Godot 0.9.149 + GDScript, Blender
+modelling, Android mobile-only (no desktop), Neonyne as director, execution by parallel
+AI agents.
+
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. 2026-12-28 HD-2D lock (header) supersedes older pure-2D/fully-3D-cast text. Writers/continuity may revise canon/story within the dark-fantasy vision, recording changes in canon/docs and reporting in the digest; identity/publish/spend gates unchanged.
+
+Related files: `01-coordinator-producer.md` (delivery partner),
+`../09-game-design-studio-process.md` (GDD/preproduction depth),
+`../10-roadmap-studio-process.md` (milestone/estimation depth),
+`../eclipsia-roadmap-draft.md (HISTORICAL, superseded)` (P0–P6 draft), `../06-level-town-design.md`,
+`../07-combat-design.md` (discipline depth).
 
 ---
 
@@ -501,7 +501,7 @@ replace with measured Eclipsia data.
   https://datafield.dev/video-game-design/part-09/chapter-37/key-takeaways.html
 - Internal canon/process (govern on conflict): studio contract, canon,
   sibling workflow files 06/07/09/10
-  and `eclipsia-roadmap-draft.md` in `../`.
+  and `eclipsia-roadmap-draft.md (HISTORICAL, superseded)` in `../`.
 
 ## Writer / Narrative ownership (role 02 — no separate writer role)
 

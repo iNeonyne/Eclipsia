@@ -1,7 +1,7 @@
 # Playbook: uv / uvx — agent Python runner for Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: uv / uvx — agent Python runner for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: system Python 3.12.3 + Pillow + `~/workspace/tools/python-tools` venv…. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: uv / uvx — agent Python runner for Eclipsia. Status (verified 2026-12-28): NOT INSTALLED. Replacement: system Python 3.12.3 + Pillow + `~/workspace/tools/python-tools` venv. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 
@@ -14,7 +14,8 @@
 
 > **HISTORICAL / NOT RUNNABLE:** uv/uvx NOT INSTALLED — do not run:
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 # HISTORICAL ONLY — uv/uvx not present
 export PATH=$HOME/workspace/tools/bin:$PATH
 uv --version; uvx --version; python3 --version
@@ -77,7 +78,8 @@ uv --version; uvx --version; python3 --version
 
 > **HISTORICAL / NOT RUNNABLE:** this tool is NOT INSTALLED (BOUNDARIES Tool Status); commands below are a historical record only — do not run them. Use the replacement route in the header.
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 export PATH=$HOME/workspace/tools/bin:$PATH
 
 # --- one-off tools, pinned (uvx = uv tool run, ephemeral env) ---

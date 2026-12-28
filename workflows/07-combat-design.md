@@ -1,7 +1,7 @@
 # 07 — Action Combat Design + Implementation Workflow (Telegraphs, Dash, Combos)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 07 — combat rules + telegraph timing floor. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 07 — combat rules + telegraph timing floor. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
@@ -44,7 +44,7 @@ Windup → Idle (interrupted / staggered, if the attack is interruptible)
 
 ### 2.2 Telegraph through at least two channels, never colour alone
 
-Five channels (S): **animation pose, ground marker/decal, audio cue,
+Five channels (S): **animation pose, ground marker (flat quad; Decal only per 15/24 limits), audio cue,
 environmental change, UI/haptic.** Best telegraphs stack ≥2. Xbox Accessibility
 Guideline 103: important cues in more than one channel, not colour or sound
 alone; colour-conveyed content also needs shape/pattern/icon/label (S).
@@ -53,12 +53,12 @@ Eclipsia telegraph language (fix up front, never break it, S):
 
 | Meaning | Colour | Shape | Sound | Pose |
 |---|---|---|---|---|
-| Incoming damage area | Danger colour reserved for this only | Filled ground shape = exact hit area, filling as impact nears | Charge/rise cue per enemy class | Enemy rears/coils toward target |
-| Active now | Brighter/flash variant + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
-| Safe / recovery | Desaturated, no danger colour | Marker gone | Falling cue / silence | Off-balance slump |
-| Elyra's own skills | Crystal/white-gold family, never danger colour | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
+| Incoming damage area | **RED, locked (PB-D5)** — reserved for this only; never purple/blue/white fill | Filled ground shape = exact hit area, filling as impact nears | Charge/rise cue per enemy class | Enemy rears/coils toward target |
+| Active now | Brighter RED/flash variant + edge snap | Fill completes, edge hardens | Impact whoosh/thud | Strike pose |
+| Safe / recovery | Desaturated, no red | Marker gone | Falling cue / silence | Off-balance slump |
+| Elyra's own skills | Crystal/white-gold family, never red | Shard geometry, arcs/rings | Crystal chime family | Shard assembly motion |
 
-Rules: one colour per meaning, one shape per threat type, one sound family per
+Rules: **telegraph colour is locked RED (PB-D5)** — accessibility varies shape/pattern/edge/motion/contrast, never hue away from red. One colour per meaning, one shape per threat type, one sound family per
 enemy class, and a defined look for "active" so warning→real is unmistakable
 (S). If harmless things flash the danger colour, the flash stops meaning
 anything (S). Ground marker must match damage **exactly** (S). Test in worst
@@ -287,7 +287,7 @@ in wind-up, what poise threshold, what the player sees when it happens.
 - Distinct signatures: hit/crit/block/parry/kill/whiff/take-damage (S).
 - Refusal feedback: impossible action (cooldown/no resource) answers quietly
   within 100 ms — click/icon shake, rate-limited against mashing (S).
-- Accessibility options: telegraph colour choices, high-contrast markers,
+- Accessibility options: RED telegraph high-contrast edge/pattern choices (hue stays locked red, PB-D5),
   shake reduction, buffer/dash leniency sliders where feasible (S principle:
   no cue by colour alone; player-configurable colours, S).
 

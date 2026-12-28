@@ -13,6 +13,17 @@ python3 -m unittest discover -s tools/studio/tests -v
 
 The validator checks that the operating contract is present and linked from the agent entrypoints, parses the finder route table, verifies every playbook/role target exists, and reports the current topic/role/tool inventory. It does not claim engine, game, art, audio or Android readiness.
 
+## Validate a sprite (121 contract)
+
+```bash
+python3 tools/studio/sprite_validator.py <png-or-dir> --tier elyra
+python3 -m unittest tools/studio/tests/test_sprite_validator.py
+```
+
+Checks 256×384 cell, alpha, feet origin, navy/blue (PB-D4), direction
+completeness and shard count. Contract: `workflows/121-hd2d-sprite-cast-contract.md`;
+production route: `workflows/02-blender-character.md`.
+
 ## Create a ticket
 
 ```bash

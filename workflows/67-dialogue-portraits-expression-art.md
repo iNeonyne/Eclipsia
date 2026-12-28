@@ -1,7 +1,7 @@
 # 67 — Dialogue Portraits & Expression Art (2D portraits LOCKED)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Dialogue portraits & expression art: 2D portraits LOCKED, expression counts, consistency, pipeline/atlas/import, cost. 31 look, 30 palette, 13 words, 55 staging, 16 layout. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **67 resolution:** **2D portraits LOCKED** — detailed 2D dialogue portraits matching the 2D cast; **no 3D-render portraits**, no decision-blocked options. Elyra: skin hands, damage robotics LOCKED, white/purple/red only. Production with installed tools only (Python+Pillow/ImageMagick/Unfaker/Blazium import); Krita/Inkscape NOT installed, never prescribed.
@@ -99,6 +99,7 @@ Installed: Python+Pillow, ImageMagick, Unfaker (allowed), Blazium import, ripgre
 3. Base lock, then expression layers (section 6.3); export flattened PNG per frame from layered source (Pillow/ImageMagick scripted export); PNGs generated, never hand-edited after export.
 
 ### 7.2 Parade + gate
+**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 - Cast parade sheet (neutral + expression grid, greyscale + black-fill) updated in same change as any character.
 - Maker conformance check, then Neonyne look verdict; no independent art-QC gate. Capture in dialogue UI at phone size (section 13) before mass production.
 
@@ -158,10 +159,12 @@ Chapter 1 must not wait for portraits. Minimal scope, in order:
 6. **Never in Chapter 1:** painted busts, outfit/seasonal variants, animated mouths/blinks (unless proof demands), crowd portraits, hero-only portraits, D-live SubViewport, portrait-dependent story beats (a reveal that only works if a face is shown).
 
 ## 12. Identity gate note [Canon]
+**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Portrait look is identity. Elyra's locked elements [Canon, header] must survive the bust crop recognisably — white bob mass, red eyes/ gems, gold halo + ear units, purple scarf, black cloak/armour — and any bust that drifts her (blue tones, hood up by default, missing halo, generic anime face) fails regardless of craft.
 
 ## 13. QC gates — all NOT RUN
+**Gates status (2026-12-28):** owner = 67 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 PASS requires evidence (capture/parade/device result) attached to the ticket; maker confidence is not evidence (`58` owns verdict system; this table is the portrait slice).
 

@@ -1,7 +1,7 @@
 # 40 — Coding: GDScript, Godot Architecture, Testing, Code Optimization
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Current state (checked 2026-12-27, read-only) — HISTORICAL snapshot, re-verify before use
@@ -601,7 +601,7 @@
   |---|---|---|
   | Telegraph ≥0.45 s | `AttackDefinition.validate()` + FSM clamp | Data validation, all attacks |
   | ≤6 enemies / ≤3 telegraphs | `EncounterDirector` + telegraph token pool (3) | Simulated encounter asserts caps |
-  | 200 ms input buffer | `core/input_buffer.gd` timestamped intents | Unit: valid ≤200 ms, expired after |
+  | 200 ms input buffer | `game/scripts/combat3d/input_buffer.gd` timestamped intents | Unit: valid ≤200 ms, expired after |
   | Shard forms, 3 skills + ultimate | `ShardFormController` + `FormDefinition.validate()` | Data validation + switch smoke |
   | Sanctuary save/fast travel/death | `SceneFlow` + `SaveService` + `Session` | Checkpoint/restore integration |
   | No gear | No equipment types/folders/UI | Audit grep |
@@ -803,6 +803,7 @@ Android gates: preset audit (package `com.eclipsia.game` from
 APK size budget + delta; export success ≠ device proof.
 
 ### 6.2 Verification gate — real entry points only
+> Gate status 2026-12-28: NOT RUN until run; owner: 40 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 There is no `tools/verify.sh`, `validate_content.py`, or
 `scripts/autotest.gd` — do not write commands for them. The gate is:

@@ -1,7 +1,7 @@
 # 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 42 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -674,6 +674,7 @@ soft-lock:     key reissued by Maren if lost; interior exit door always OK
 ```
 
 ## 15. QA gates and checklists
+**Gates status (2026-12-28):** owner = 42 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Proof ladder per `27`/`40` §6.3: headless logic → harness scene → device
 thumbs → cold playtest. Report the highest rung reached; a headless pass
@@ -702,6 +703,7 @@ through-wall candidate, height-difference candidate.
   field non-empty for main quest.
 
 ### 15.2 Gates
+**Gates status (2026-12-28):** owner = 42 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 | Gate | Pass condition |
 |---|---|

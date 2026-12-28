@@ -1,7 +1,8 @@
 # 104 — Fault Recovery & Safe Fallback
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: runtime fault containment + safe fallback incl. Android lifecycle; save-corruption recovery policy (20 owns save format/streaming). Neighbours: 27 QA, 83 front-end, 84 dev tools, 38 privacy. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: runtime fault containment + safe fallback incl. Android lifecycle; save-corruption recovery policy (20 owns save format/streaming). Neighbours: 27 QA, 83 front-end, 84 dev tools, 38 privacy. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 104 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] A fault must cost the player seconds, never progress:
@@ -44,8 +45,16 @@ playing. Silent corruption is the only unforgivable failure.
   *Update/permission:* APK update or revoked storage permission
   must not orphan saves (app-private storage only, 38).
 - Every fallback is tested by fault injection (27/84 gyms) +
-  adb drills: `am kill`/force-stop, fill-storage emulator image,
-  background/foreground cycles, bit-flipped save.
+  adb drills: `am kill`/force-stop, fill-storage, background/
+  foreground cycles, bit-flipped save. **Tool caveat
+  (BOUNDARIES Tool Status, 2026-12-28):** adb/Android SDK are
+  installed but **SDK licences are PENDING and APK export is
+  NOT proven**; no emulator/system image is listed installed.
+  So emulator-image drills are NOT RUN/blocked until an emulator
+  + image are installed and licences accepted, and device drills
+  need a real device + proven export — headless fault injection
+  is the only leg runnable today, and FR2 stays NOT RUN until
+  the device/emulator leg actually runs.
 
 ## 2. Chapter 1 slice
 Checksum+backup saves, chunk fallback, stuck return, fault-
@@ -53,7 +62,8 @@ injection gym + Android lifecycle drills; messages (83).
 
 ## 3. Ticket checklist
 Save checksum/backup/atomic write · chunk fallback · watchdog ·
-bad-data routing · local log · fault + lifecycle drills (adb).
+bad-data routing · local log · fault drills (headless) + lifecycle drills (adb; licence/emulator caveat §1).
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 FR1 fault-injection suite passes: corrupt save quarantined/last-good kept, missing chunk no crash/hole, bad flag no soft-lock · FR2 Android lifecycle drills pass (§1: process kill, storage-full, suspend/resume, kill-mid-save) with zero progress loss beyond last commit · FR3 logs local-only, no personal data (38 audit). Owner: 104 maker, independent code QC; device drills on Android. NOT RUN.

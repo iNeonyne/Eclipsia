@@ -1,7 +1,7 @@
 # Playbook: scrcpy + adb — POCO device proof for Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: scrcpy + adb — POCO device proof. Status (verified 2026-12-28): PARTIAL. adb INSTALLED (SDK platform-tools 37.0.4); scrcpy NOT installed (role-12 ticket). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: scrcpy + adb — POCO device proof. Status (verified 2026-12-28): PARTIAL. adb INSTALLED (SDK platform-tools 37.0.4); scrcpy NOT installed (role-12 ticket). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 

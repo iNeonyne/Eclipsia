@@ -1,7 +1,8 @@
 # 113 — Memory & Shader-Compile Stutter
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 113 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] A hitch is a bug with a budget: first-use compile,
@@ -14,12 +15,22 @@ warmed, or pooled — never discovered by the player.
   first-telegraph, or first-sanctuary hitch in gameplay.
 - Residency budget per chunk ring (20): textures/meshes for
   current + neighbour chunks only; eviction on ring exit;
-  ASTC/preset law stays 41/52. Memory ceiling set from device
-  proof, stricter wins (BOUNDARIES numbers).
+  ASTC/preset law stays 41/52. **Ceilings (two distinct numbers,
+  never conflated):** streamed texture VRAM **≤350 MB**
+  (BOUNDARIES provisional table, 41/28) and cast/Elyra residency
+  **≤80 MiB hard / 64 MiB target** (studio LEDGER evidence
+  2026-12-28: frozen-tree worst resident 2,063.85 MiB
+  post-import vs 80 hard = FAIL, shipping-set decision LEDGER
+  queue PB-D13 pending — so MS2 is currently FAILing evidence, not
+  a clean NOT RUN, until the shipping set is picked and
+  re-measured). Device proof may tighten, never loosen silently.
 - Allocation/pooling discipline = 118 (pointer only); 113
   measures the hitch it prevents, does not restate pool rules.
-- Hitch metric: frame-time spike log in dev builds (84),
-  threshold + worst-offender capture; thermal soak stays 52.
+- Hitch metric: frame-time spike log in dev builds (84);
+  [Proposal] spike = frame >2× rolling median or >33.4 ms at
+  60 FPS design, worst offender captured with cause tag
+  (compile/load/alloc); 0 first-use spikes in the warm-up drill
+  (MS1). Thermal soak stays 52.
 - Low tier sheds residency first (backdrop, ambience layers),
   never telegraph/combat readability.
 
@@ -32,4 +43,15 @@ Warm-up manifest · residency budget table · spike-log drill ·
 low-tier shed order test. (Alloc audit = 118.)
 
 ## 4. Gates (NOT RUN)
-MS1 no first-use hitch: warm-up manifest covers incoming area, spike log shows no frame >2× median in drill · MS2 residency ceiling per chunk ring held in profiler (current+neighbours only) · MS3 low-tier shed order sheds backdrop/ambience before telegraph/combat. Owner: 113 maker, independent code QC; device numbers where stated. NOT RUN.
+NOT RUN as of 2026-12-28; unblock = evidence named below.
+MS1 no first-use hitch: warm-up manifest covers 100% of
+incoming-area shaders/materials, spike log 0 frames >2× median
+(and none >33.4 ms) in drill · MS2 residency ceilings held in
+profiler: streamed texture VRAM ≤350 MB **and** cast residency
+≤80 MiB hard (64 target), current+neighbour ring only —
+evidence 2026-12-28 is FAIL (2,063.85 MiB, LEDGER D13 pending),
+re-measure on frozen tree after shipping-set pick · MS3 low-tier
+shed order sheds backdrop/ambience before telegraph/combat
+(shed list exercised in order, readability capture). Owner:
+113 maker, independent code QC; device numbers where stated.
+NOT RUN (MS2 current evidence FAIL as above).

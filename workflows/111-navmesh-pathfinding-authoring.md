@@ -1,7 +1,8 @@
 # 111 — Navmesh & Pathfinding Authoring
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: navmesh bake contract (clearance/links/stuck/validation). Neighbours: 17 steering, 60 collision, 53 ground truth, 06 layout, 47 NPC routines. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: navmesh bake contract (clearance/links/stuck/validation). Neighbours: 17 steering, 60 collision, 53 ground truth, 06 layout, 47 NPC routines. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 111 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Navmesh is a third artefact beside visual and
@@ -34,4 +35,5 @@ Bake settings record · clearance/width audit · link registry ·
 stuck-injection test · chunk-border path test · capture overlay.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 NV1 clearance/width audit passes (≥0.35 m NPC / ≥0.5 m enemy + margin) incl. door/bridge/ford links named+stateful · NV2 stuck-injection recovers (repath→reset) with no sanctuary aggro path · NV3 chunk-border paths valid, worst-view path cost inside 08 budget. Owner: 111 maker, independent code QC. NOT RUN.

@@ -1,8 +1,8 @@
 # 93 — Crafting, Alchemy & Repair
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns crafting/alchemy/repair rules (82 vendor presentation, 78 cooking, 96 healing caps). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns crafting/alchemy/repair rules (82 vendor presentation, 78 cooking, 96 healing caps). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 93 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Crafting is care, not a second job: few authored recipes,
@@ -34,4 +34,5 @@ Recipe/teacher table · source audit · no-grind check · alchemy
 effects vs 76 · repair state deltas · UI flow.
 
 ## 4. Gates (NOT RUN)
+Owner: 93 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 CR1 0 gear outputs, 0 random quality rolls · CR2 every ingredient source named in data · CR3 every recipe names teacher · CR4 costs within 19/48 sheet (signed) · CR5 UI one screen, make-max+undo · CR6 Ch1 soup + 1 repair job completable, draught output respects 96 cap.

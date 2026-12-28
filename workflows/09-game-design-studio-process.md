@@ -1,7 +1,7 @@
 # 09 — Game Design Studio Process: GDD + Preproduction
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 09 — game design process, pillars, GDD, slice content. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 09 — game design process, pillars, GDD, slice content. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Purpose
@@ -535,7 +535,7 @@ not punishment); scope (reuse regions transformed, not 12 continents).
 Mobile session layers [Proposal]: 3–5 min fight/quest, 15–25 min
 story beat, longer boss/chapter, instant resume. Gates GEN1–GEN3
 (genre-expectation read, chapter visible-change audit, session-layer
-playtest) **NOT RUN**. Storytelling craft itself: 13; foreshadowing
+playtest) **NOT RUN** (2026-12-28; owner: 09). Storytelling craft itself: 13; foreshadowing
 13 §10A; chapter load 62.
 
 
@@ -553,7 +553,7 @@ fun/story/readability or final balance. Missing canon/spec escalates —
 agents never invent to fill gaps. Bounded repair rounds, checkpoint/
 resume, hard token/time budgets with reserve gate, golden regression
 suite. Reject autonomous creative director, taste-debate swarms,
-self-play balancing. Gates AU1–AU5 (39 §18) **NOT RUN**.
+self-play balancing. Gates AU1–AU5 (39 §18) **NOT RUN** (2026-12-28; owner: 09/39).
 
 ## 13C. Vibe-coding B pilot — design side (Neonyne approved 2026-12-28)
 
@@ -566,7 +566,7 @@ scope without an offsetting cut; Neonyne-directed research/model work
 and Neonyne override anytime (B pilot, not the C hard freeze).
 Neonyne verdicts arrive as decision packets (39 §19.4 item 14): pic/
 build, what changed, 2–3 options, recommendation, exact decision.
-Gates VB1–VB5 (39 §19) **NOT RUN**; pilot reports after one cycle.
+Gates VB1–VB5 (39 §19) **NOT RUN** (2026-12-28; owner: 09/39); pilot reports after one cycle.
 
 ## 14. Sources
 

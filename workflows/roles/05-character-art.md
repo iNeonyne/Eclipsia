@@ -1,7 +1,7 @@
 # Role 05 — Character Art: 2D Sprite Production (Eclipsia, HD-2D)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 2D sprite character production (cast, portraits, shard sprites); coverage 61, 63, 67, 70, 73, 86, 110, 120 — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 2D sprite character production (cast, portraits, shard sprites); coverage 61, 63, 67, 70, 73, 86, 110, 120, 121 (accountable for 121 cast contract with role 08) — accountable for RACI/handoffs there; the topic file owns its numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## 1. Purpose
 

@@ -1,14 +1,14 @@
 # 69 — Modular Architecture & Building Kit (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Modular building-kit system: grid/sockets/recipes, culture kit parameters for the isometric 3D town at 128 px/m. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/03 + roles/06; unblock = named evidence in body.
 
 **69 resolution:** White/red-cross heraldry only (no former banner colour); pitch −35.264°, cell 64 m; town is 3D, cast/enemies/portraits are 2D — kit never budgets character models.
 
 ## 0. Verdict in one page
 
-**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside ≤120 draw calls / ≤250k tris [Canon] on Android, and (d) the 3 hero interiors and behi…
+**Decision question (44, decision-first):** *How do we produce the many buildings Briarford needs — and later five cultures' worth — from a modular kit, so that (a) no two neighbouring houses read as the same house, (b) no house reads as a different game, (c) the worst plaza view stays inside the BOUNDARIES PB-D15 draw budget (pointer only) / ≤250k tris on Android, and (d) the 3 hero interiors and behi…
 
 **Verdict [Proposal]: author modular, ship merged.** Pieces are modelled once on a strict grid with socket contracts (§3–§6), assembled into a building *recipe* (piece + transform list), then baked/merged per building into a small number of fade-group meshes sharing one trim/atlas material family (§11). The recipe is the source of truth for layout;
 
@@ -312,7 +312,7 @@ Painting craft is 54, density numbers 04, budgets 41. Kit-side law [Proposal]:
 - Tiling fields never inside atlas cells (repeat wraps the atlas, 03/41); roof/wall fields are tiling textures or trim-mapped geometry, decided per surface in the sheet plan, not per piece.
 - Heraldry cell is the only cross source; banner mounts (§6.6) + atlas cell + ≤1 cross banner per building [Canon] are checked together in K7 — geometry, texture, and count.
 - Normal/emissive maps: emissive panes/lamps only by default; normal maps by recorded exception (54 §11). A kit piece that needs a normal map to read has a silhouette problem first.
-Draw-call accounting [Proposal, gate K9 measures worst view]: buildings 2–3 draws facade / 6–8 hero (§7.2); ground chunks, props/MultiMesh, characters, VFX, UI share the remainder of the ≤120 target [Canon].
+Draw-call accounting [Proposal, gate K9 measures worst view]: buildings 2–3 draws facade / 6–8 hero (§7.2); ground chunks, props/MultiMesh, characters, VFX, UI share the remainder of the BOUNDARIES PB-D15 budget (pointer only). **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only).
 
 ## 12. Authoring workflow — Blender → recipe → GLB → Blazium
 
@@ -330,7 +330,7 @@ Pipeline contract is 41; this is the kit-specific route [Proposal].
 
 1. Recipe from 06 footprint/class + §8 variant choices + dressing mounts (32). Greybox recipe first with proxy pieces sharing final footprints (layout proof before art, §2.4).
 2. Merge bake (§7.2) → building GLB + collision/occluder proxies.
-3. Import to Blazium (41 presets), place at recipe transform, capture gameplay zoom day/night, both camera pitches until pitch locks (§5.4).
+3. Import to Blazium (41 presets), place at recipe transform, capture gameplay zoom day/night at locked pitch −35.264° only (§5.4).
 4. Street test with neighbours (K5); device/worst-view count (K9) at street completion, not per house.
 ### 12.3 Naming & manifest
 
@@ -421,20 +421,21 @@ Costs are relative agent-effort units until timed; the house test must return ac
 - Schedule honesty: no date/percent claims from this model. Report pieces production / recipes baked / gates passed with PASS/FAIL/NOT RUN; Chapter 1 readiness is Neonyne's call on playtest + device proof, never internal counts [Canon].
 
 ## 17. QC gates — all NOT RUN
+**Gates status (2026-12-28):** owner = roles/03 + roles/06; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Independent QC reruns proof claims; makers never self-QC [Canon]. Each gate: PASS / FAIL / NOT RUN / BLOCKED with evidence link.
 
 | Gate | Check | Status |
 |---|---|---|
 | K1 Piece intake | Dimensions/sockets ±1 mm, pivot/facing, naming regex, tri/material budget, sheet revision, manifest complete | NOT RUN |
-| K2 Snap yard | Every socket pairing assembled; no gaps/overlaps/z-fight; trim alignment; both camera pitches captured | NOT RUN |
+| K2 Snap yard | Every socket pairing assembled; no gaps/overlaps/z-fight; trim alignment; locked pitch −35.264° captured | NOT RUN |
 | K3 House proof | One facade + one hero from recipes: merge groups, fade split, door capsule test, day/night phone-zoom capture beside proof sheet | NOT RUN |
 | K4 Variant swap | Plain↔window↔door↔wear swap on placed building: neighbours/collision/nav unchanged | NOT RUN |
 | K5 Street test | §8.3 squint/family/grid/canon tests on a full street, day + night | NOT RUN |
 | K6 Fade/occlusion | Behind-house fade, hero enter/exit reveal, stub collision, no baked occluder on fade groups, telegraph visibility behind buildings | NOT RUN |
 | K7 Canon seal | No sanctuary/corruption pieces in ordinary recipes; colour-law scan; ≤1 cross banner/building; facade honesty (no ajar/glow tease) | NOT RUN |
 | K8 Pipeline round-trip | Blender→GLB→Blazium 0.9.149: groups/names/collision suffixes survive; gltfpack `-noq -kn -km` only; EXT_mesh_gpu_instancing behaviour recorded either way | NOT RUN |
-| K9 Worst-view budget | Plaza combat view on device: draw calls vs ≤120/target ≤150 / ship-block >300 (BOUNDARIES tiers), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
+| K9 Worst-view budget | Plaza combat view on device: draw calls vs BOUNDARIES PB-D15 (pointer only), visible tris vs ≤250k, LOD pop, thermal soak (08 owns proof method) | NOT RUN |
 | K10 Culture delta proof | First non-West kit: parameter table honoured, anti-hat rules, shared sockets, proof street reads distinct-not-reskin | NOT RUN |
 
 Gate order [Proposal]: K1→K2→K3 before mass production; K4–K7 per street; K8 with first bake; K9 at first full street on device; K10 before second region production. A FAIL stops the batch it covers, not the studio: fix the shared artefact (piece/sheet/recipe rule) before fixing instances (54 §13.3 mechanism).

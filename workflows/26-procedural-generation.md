@@ -1,7 +1,7 @@
 # 26 — Procedural Generation (PCG): Authored World, Generated Dressing
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: procedural generation: authored world, generated dressing. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: procedural generation: authored world, generated dressing. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. Verdict in one page
@@ -40,7 +40,7 @@ strong recommendation).**
 | Terrain surface | Height bands, cliffs, terraces, arena/town pads | Splat/material masks from slope/height/moisture/curvature, detail noise | Noise terrain that moves a pad/arena/quest site |
 | Vegetation, rocks, ground clutter | Ecotope rules, density painting, keep-clear zones, hero trees | Deterministic scatter (Poisson/jittered grid), variant/rotation/scale/tint | Scatter in plazas, arenas, door swings, quest staging |
 | Ruins, camps, shrines, POIs (unnamed/optional) | Template atoms (hand-built), tier, reward class | Which template, where (solver), rotation, dressing, guard composition | Fully random POI geometry; POI on main-quest critical path without author review |
-| Encounters (field) | Anchor points, danger band, allowed roster, budget cap | Composition within budget, spawn offsets, respawn variation | Unbounded director spawns; >6 enemies / >3 telegraphs (L, canon §32 via master) |
+| Encounters (field) | Anchor points, danger band, allowed roster, budget cap | Composition within budget, spawn offsets, respawn variation | Unbounded director spawns; >6 enemies / >3 telegraphs (L, canon `story/gdd-canon.md` §32 via master) |
 | Boss/elite/story fights | 100% authored | Adds only if authored table says so | Scaled/randomised boss moveset or level (19) |
 | Loot | Reward classes, caps, one-time vs repeatable (19) | Weighted rolls inside class, consumable/coin amounts in band | Gear drops (L: no conventional gear), farmable essence faucet |
 | Side/repeatable activities | Template, writing, reward, cooldown | Target selection from authored pool, location from authored anchors | Procedural dialogue/quest text for named NPCs |
@@ -527,7 +527,7 @@ ruin, same camp, same composition. Defences stack — no single trick:
 
 ## 12. Streaming integration (with 20)
 
-- Cells 64 m proposal, load 3×3 / keep 5×5 rings, hysteresis, predictive
+- **Cells 64 m LOCKED (PB-D8)**, load 3×3 / keep 5×5 rings, hysteresis, predictive
   queue, threaded `ResourceLoader`, frame-budgeted activation (20) —
   PCG adds: baked scatter/POI data ships **inside cell manifest**;
   runtime regen (if used) runs on `WorkerThreadPool` building data only,
@@ -540,8 +540,9 @@ ruin, same camp, same composition. Defences stack — no single trick:
   perf win (S).
 - Fast travel/death/interior transitions reuse 20 claim→load→verify→move
   pipeline; verify spawn not inside generated blocker (V3/V5 data).
-- Chunk size is a streaming parameter, not a world-design parameter:
-  features are functions of global coords/stable IDs, so resizing cells
+- Cell size is **64 m LOCKED (PB-D8)**, not a tunable streaming parameter:
+  features are functions of global coords/stable IDs, so any future
+  user-approved resize
   must not change the world (S seam principle) — test V2 after any resize.
 
 ---
@@ -587,8 +588,10 @@ runtime/
 ---
 
 ## 14. Workflow & gates
+> Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 ### Phases (P — planner tickets, makers never self-QC code/proof)
+> Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Phase | Deliverable | Gate |
 |---|---|---|
@@ -605,6 +608,7 @@ Chapter 1 first (L): P1–P5 on West/Briarford before other regions'
 production. PCG must not become a reason to build later chapters early.
 
 ### QC checklist (per bake / per region)
+> Gate status 2026-12-28: NOT RUN until run; owner: 26 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 - [ ] Boundary respected: nothing generated that table §1.1 forbids
 - [ ] Seeds/streams/salts/version/param_hash recorded; golden hash updated intentionally or unchanged
@@ -647,10 +651,10 @@ For studio leads (decide, record, update this doc + roadmap doc 06):
    size/streaming cost at P1/P5, not preference.
 3. Director-lite keep/cut after P7 playtest; default is authored anchors.
 4. WFC scope: dressing-only (recommended) vs none; named ticket either way.
-5. Variant-count targets per asset class/region vs art budget (11 §8) —
-   trade density/area if variants can't be funded.
+5. Variant-count targets per asset class/region vs art budget (41) —
+   trade density/area if variants can't be funded (asset budgets: 41).
 6. Respawn composition variation + diminished rewards tuning with 19.
-7. Cell size final (64 m proposal in 20) after camera/speed metrics lock.
+7. Cell size **64 m LOCKED (PB-D8)** — closed; ring/predictive-load tuning only.
 
 No publish/send/spend, canon/identity, device/listening verdict or
 resume-after-stop is authorised by this research doc (master gates).
@@ -660,7 +664,7 @@ resume-after-stop is authorised by this research doc (master gates).
 ## Sources
 
 Internal: workflows 06, 07, 08, 17, 19, 20, 21; master directive
-`game/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon §32/§35
+`game/docs/MASTER_AGENT_INSTRUCTIONS.md` (canon `story/gdd-canon.md` §32/§35
 rulings as summarised there); MEMORY/AGENTS direction 2026-12-27.
 
 External (accessed 2026-12-27):

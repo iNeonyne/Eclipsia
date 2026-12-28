@@ -1,7 +1,8 @@
 # 102 — Sky, Horizon & Atmosphere
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: sky/horizon/fog backdrop rendering only. Neighbours: 108 decides celestial state, 24 lighting look, 72 weather/day-night, 52 renderer cost, 30 palette. Visual only, no gameplay. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: sky/horizon/fog backdrop rendering only. Neighbours: 108 decides celestial state, 24 lighting look, 72 weather/day-night, 52 renderer cost, 30 palette. Visual only, no gameplay. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 102 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] RESOLVED visibility: at ortho yaw 45° pitch −35.264°
@@ -44,4 +45,5 @@ Iso-capture visibility proof per backdrop · fog/RED-telegraph
 read test · draw-call count · interior swap test.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 SK1 iso-capture proof: no skybox/horizon spend where ground fills frame; backdrop visible only at authored edges (§1) · SK2 fog never hides RED telegraph/landmark in capture at max density · SK3 backdrop ≤3 draw calls/view in profiler. Owner: 102 maker + 52 checker; evidence: captures + profiler. NOT RUN.

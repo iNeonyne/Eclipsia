@@ -1,20 +1,20 @@
 # 16 — AI Agents Making Games: Orchestration, Coding, Assets, QC
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: agent orchestration method (RACI/capacity truth: role 14); coverage 66, 68, 70, 74, 84, 104, 112, 114–120 (agent pipeline incl. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: agent orchestration method (RACI/capacity truth: role 14); coverage 66, 68, 70, 74, 84, 104, 112, 114–121 (agent pipeline incl. sprite cleanup/contract routing). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> How to run a multi-agent studio that actually ships a game — and how it
-> fails when it doesn't. Written for the Eclipsia agent studio: solo
-> director Neonyne (does not code, directs from mobile) + coordinator +
-> leads + maker/QC subagents, Blazium/GDScript, Android mobile-only (no desktop),
-> Chapter 1 first.
->
-> **Authority:** workflow reference, not canon. Studio contract governs process; canon governs story/design facts; the 2026-12-28 HD-2D lock (header) is the current direction every brief states explicitly.
->
-> **Evidence labels:** `[S#]` = external source in §18. Numbers from
-> vendor posts and preprints are labelled as such. Budgets/thresholds
-> marked *(Eclipsia proposal)* are starting values to calibrate from real
-> cycle data, not researched facts.
+How to run a multi-agent studio that actually ships a game — and how it
+fails when it doesn't. Written for the Eclipsia agent studio: solo
+director Neonyne (does not code, directs from mobile) + coordinator +
+leads + maker/QC subagents, Blazium/GDScript, Android mobile-only (no desktop),
+Chapter 1 first.
+
+**Authority:** workflow reference, not canon. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. the 2026-12-28 HD-2D lock (header) is the current direction every brief states explicitly.
+
+**Evidence labels:** `[S#]` = external source in §18. Numbers from
+vendor posts and preprints are labelled as such. Budgets/thresholds
+marked *(Eclipsia proposal)* are starting values to calibrate from real
+cycle data, not researched facts.
 
 ---
 

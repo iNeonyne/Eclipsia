@@ -1,8 +1,8 @@
 # 98 — Quest Objective Types & Objective Failure
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns objective types+objective failure (92 death, 87 event-ignore, 13 quest writing, 66 flags). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns objective types+objective failure (92 death, 87 event-ignore, 13 quest writing, 66 flags). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 98 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Every objective is a contract the player can read:
@@ -20,8 +20,9 @@ re-teaches, it never soft-locks the story.
 - Objective failure owned HERE (death → 92, event-ignore → 87):
   retry in place from objective start, story flags unchanged (66);
   protected-NPC death in a protect objective is
-  a retry, never a canon death — Nia's canon death is authored
-  Ch3 story, not a failed objective [Canon].
+  a retry, never a canon death — any authored story death in a
+  later chapter is a scripted beat, not a failed objective
+  [Canon; specifics stay in story docs, not restated here].
 - Timers only when authored and visible; no hidden fail states,
   no fail-by-walking-away without warning (13 walk-away rules).
 - Marker/compass behaviour per type stays 46; witness rule for
@@ -31,12 +32,14 @@ re-teaches, it never soft-locks the story.
 
 ## 2. Chapter 1 slice
 Ch1 types exactly: reach, talk, deliver (Second Bowl). 0 protect/
-defend/survive/cleanse in Ch1; protect taught Ch2 Millow/ruin before
-Cinder Halo choice [Canon].
+defend/survive/cleanse in Ch1; protect is taught in a later
+chapter before any authored choice that depends on it [Canon;
+place/choice specifics stay in story docs].
 
 ## 3. Ticket checklist
 Type schema + validator · protect readability test · retry-state
 matrix · timer visibility audit · marker-per-type table (46).
 
 ## 4. Gates (NOT RUN)
+Owner: 98 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 OB1 type list closed/validated in data · OB2 protect HP+threat direction visible in phone capture (shape+colour) · OB3 failure retry restores objective-start state, flags unchanged · OB4 0 story soft-locks in reachability audit · OB5 0 hidden timers/fail states · OB6 Ch2 protect: every threat wave answerable with dash/forms in test log (07).

@@ -1,8 +1,8 @@
 # 81 — Factions, Reputation & Standing (memory, not meters)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 81 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -81,7 +81,9 @@ journal records the road not taken without punishment (65).
   (checkpoint, camp, authored ambush) and telegraphed (banner,
   warning bark, drawn weapons) before combat (07 fairness).
 - Faction NPCs who turn hostile use enemy roster entries (61) with
-  humanoid rigs; named characters never become generic combat fodder
+  humanoid 2D sprite sets (121 cast contract; cast medium is
+  detailed 2D sprites, not 3D rigs); named characters never
+  become generic combat fodder
   without a story beat (63). Killing faction members is a deed with
   witnesses and consequences, never a farming loop — respawn rules
   (20/61) exclude named/faction-placed actors.
@@ -112,6 +114,7 @@ attack-on-sight towns · standing-gated endings/power · decay timers ·
 secret deeds instantly known · named NPCs as respawning fodder.
 
 ## 9. Gates (all NOT RUN)
+Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.
 - FA2 split-faction choice: ≥4/5 testers state who gains/loses standing; witness deed logged (66).

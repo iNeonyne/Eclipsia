@@ -1,7 +1,8 @@
 # 112 — Visual Regression & Golden Captures
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: golden screenshot contract (captures/diff/re-baseline). Neighbours: 27 QA, 52 renderer, 58 QC, 39 gates. Real renderer only; never mock/PIL captures. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: golden screenshot contract (captures/diff/re-baseline). Neighbours: 27 QA, 52 renderer, 58 QC, 39 gates. Real renderer only; never mock/PIL captures. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 112 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Goldens catch silent visual breakage between
@@ -13,8 +14,12 @@ stays Neonyne's, art has no independent QC gate [Canon].
   street, shrine, ford, combat pocket, HUD, dialogue) from the
   real Blazium renderer at locked iso camera; deterministic
   seed/time/state, recorded with renderer + settings (52).
-- Diff: pixel-diff with threshold + region masks for animated
-  elements (water, shards, particles); failure = reviewable
+- Diff [Proposal thresholds, calibrate on first seeded-change
+  drill and record]: a pixel counts changed if any channel
+  differs by >8/255; capture FAILs review if changed pixels
+  >0.1% of frame outside region masks for animated elements
+  (water, shards, particles); deterministic recapture of an
+  unchanged build must diff exactly 0. Failure = reviewable
   side-by-side, not auto-fail of taste.
 - Re-baseline only by non-maker checker with reason logged
   (39: never edit goldens to pass); intentional art change
@@ -33,4 +38,11 @@ Capture harness + state fixtures · threshold/mask tuning ·
 re-baseline log · renderer tagging · failure-report format.
 
 ## 4. Gates (NOT RUN)
-VR1 deterministic recapture diff = 0 on unchanged build; seeded change detected · VR2 re-baseline only by non-maker checker with logged reason; renderer sets separate (`gl_compatibility` current) · VR3 suite 20–50 goldens, runtime inside CI budget (57). Owner: 112 maker, checker ≠ maker. NOT RUN.
+NOT RUN as of 2026-12-28; unblock = evidence named below.
+VR1 deterministic recapture diff = 0 changed px on unchanged
+build; seeded 1-sprite change detected (>0.1% threshold §1) ·
+VR2 re-baseline only by non-maker checker with logged reason;
+renderer sets separate (`gl_compatibility` current) · VR3 suite
+20–50 goldens, full run ≤600 s (57 visual-stage budget) with
+per-capture time logged. Owner: 112 maker, checker ≠ maker.
+NOT RUN.

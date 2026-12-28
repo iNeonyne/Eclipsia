@@ -1,7 +1,7 @@
 # 53 — Terrain, Ground, Roads & Water Production (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 53 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -342,7 +342,7 @@ same review as a new enemy telegraph.
   where town meets landform, so they carry civic identity (dark `#14101C` banner poles mount here, not on raw cliff).
 - Cliff height is a readability budget: hidden ground behind a rise grows with height and shallower pitch (50, derived h·cot(pitch)). Tall south-side
   rises hide feet/telegraphs; prefer tall landform on the north/far side, low edges on the south/near side (50). Occlusion is judged
-  at the locked pitch −35.264° only (BOUNDARIES D7); −30° is superseded, never a test pitch.
+  at the locked pitch −35.264° only (BOUNDARIES PB-D7); −30° is superseded, never a test pitch.
 - One-way drops: landing visible before committing, riser clearly unclimbable, reconnection known (50) — otherwise it reads as a trap/bug. Drop
   damage, if any, is 34/48's call; ground only guarantees the read.
 
@@ -509,7 +509,7 @@ built fiction, and any transition that only reads at a non-recorded pitch.
 Ground textures follow 41/04: per-class compression, ASTC for large tiling/environment textures, lossless for small pixel atlases, never blanket VRAM
 compression on pixel atlases [Canon via BOUNDARIES]. Ground-specific additions [Proposal]: tiling ground textures must tile at the candidate texel
 density without visible repeat at gameplay camera (repeat period longer than the visible footprint, or breakup via vertex colour/macro variation); mip
-behaviour checked at the locked pitch −35.264° (BOUNDARIES D7; no second pitch) — pixel ground that shimmers or melts there fails QC (§14) even if it is beautiful in Blender.
+behaviour checked at the locked pitch −35.264° (BOUNDARIES PB-D7; no second pitch) — pixel ground that shimmers or melts there fails QC (§14) even if it is beautiful in Blender.
 Texture size caps are 41's table; this file only insists ground is measured in the worst view, not in isolation.
 
 ---
@@ -880,6 +880,7 @@ interior dressing fourth. Never cut: macro relief, road integration, contact tre
 ---
 
 ## 14. QC gates — PASS / FAIL / NOT RUN
+**Gates status (2026-12-28):** owner = 53 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 All gates **NOT RUN** at time of writing. A gate passes only on evidence named in its row; internal captures are real Blazium- renderer captures
 [Canon process], never mock/PIL substitutes.
@@ -964,16 +965,16 @@ Device/FPS/touch verdicts remain Neonyne-gated [Canon process]; G7 evidence info
 
 | # | Decision | Owner / gate | Default until decided |
 |---|---|---|---|
-| D1 | Camera pitch RECORDED −35.264° (50 §2) | 50 | Captures state pitch; closed |
-| D2 | Texel density lock (64 px/m [superseded → 128 px/m town] candidate, 32/128 test) [Canon] | 04 well/stairs/house test | Author at candidate, keep UVs rescalable |
-| D3 | Ground shader layer count + normal maps yes/no | This file + 52 cost, G7 | 4 layers, no ground normals [Proposal] |
-| D4 | Chunk size in metres vs camera footprint | 01/50 + G7 [Verify] | District-scale chunks, worst-view rule (§11.1) |
-| D5 | Nav cell size / agent params lock | 17 | Dimensions as clean multiples once locked (§10.3) |
-| D6 | Smooth trimesh collision setting need | G5 spike [Verify] | Seamless authored collision regardless |
-| D7 | Renderer locked `gl_compatibility` — no flip; re-capture on change only | 52/29 (BOUNDARIES) | No depth-texture water (§9.2) | [locked: gl_compatibility in game/project.godot]
-| D8 | Ford form: stepping stones vs low causeway | 06/50 + G8 capture | Stones preferred [Proposal, 50] |
-| D9 | Drop damage / deep-water consequence | 34/48 + canon | Prevent by geometry; no kill plane |
-| D10 | Terrain3D wilderness revisit trigger | §3.2 + G9 spike | Rejected; hand-modelled everywhere |
+| PB-D1 | Camera pitch RECORDED −35.264° (50 §2) | 50 | Captures state pitch; closed |
+| PB-D2 | Texel density lock (64 px/m [superseded → 128 px/m town] candidate, 32/128 test) [Canon] | 04 well/stairs/house test | Author at candidate, keep UVs rescalable |
+| PB-D3 | Ground shader layer count + normal maps yes/no | This file + 52 cost, G7 | 4 layers, no ground normals [Proposal] |
+| PB-D4 | Chunk size in metres vs camera footprint | 01/50 + G7 [Verify] | District-scale chunks, worst-view rule (§11.1) |
+| PB-D5 | Nav cell size / agent params lock | 17 | Dimensions as clean multiples once locked (§10.3) |
+| PB-D6 | Smooth trimesh collision setting need | G5 spike [Verify] | Seamless authored collision regardless |
+| PB-D7 | Renderer locked `gl_compatibility` — no flip; re-capture on change only | 52/29 (BOUNDARIES) | No depth-texture water (§9.2) | [locked: gl_compatibility in game/project.godot]
+| PB-D8 | Ford form: stepping stones vs low causeway | 06/50 + G8 capture | Stones preferred [Proposal, 50] |
+| PB-D9 | Drop damage / deep-water consequence | 34/48 + canon | Prevent by geometry; no kill plane |
+| PB-D10 | Terrain3D wilderness revisit trigger | §3.2 + G9 spike | Rejected; hand-modelled everywhere |
 
 ---
 

@@ -1,7 +1,7 @@
 # 62 — Chapter & Arc Structure: Pacing, Hooks, Load Balance
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Chapter/arc structure, hooks, per-chapter load balance, recap/re-entry shape. 13 owns words, 59 owns reveal truth. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Chapter/arc structure, hooks, per-chapter load balance, recap/re-entry shape. 13 owns words, 59 owns reveal truth. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/02 + roles/13; unblock = named evidence in body.
 
 **62 resolution:** Ledger/epilogue ownership → [65](65-branching-consequence-endings.md) (payoff ledger + epilogue staging); this file keeps chapter shape/pacing only and points there. Corvin lives (canon §14.2/§25.5) — see 63/65.
@@ -314,6 +314,7 @@ Workflow `[Proposal]`: brief → load/hook audit against neighbours (never audit
 - [ ] Ch.9 relief adopted or split decided; Thalor inversion briefed
 
 ## 20. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = roles/02 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 All gates **NOT RUN** until the relevant chapter exists in game and is playtested; no gate passes on documents alone where it says in-game. Makers never self-QC.
 

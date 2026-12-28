@@ -1,8 +1,8 @@
 # 82 — Vendors, Shops & Services
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence/tool status: BOUNDARIES.
-> Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: this file owns vendors/shops/service presentation+stock (95 sanctuary services, 93 repair rules, 19 prices, 71 items). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 82 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 
@@ -51,7 +51,7 @@ argue with a slider.
 
 ## 3. Buy/sell flow (touch, 16 owns UI system)
 
-One screen: keeper portrait/nameplate (67 decision), stock list
+One screen: keeper portrait/nameplate (67; detailed 2D locked PB-D10), stock list
 with icon+name+price+owned count, tap = detail, hold/quantity for
 stackables, confirm only for expensive/unique, undo window for
 misclick [Proposal 5 s toast]. Coin balance always visible; price
@@ -96,6 +96,7 @@ soft-locks · secret rewards for sale · silent price scaling ·
 shop in every house · real-money anything · keeper frozen 24 h.
 
 ## 8. Gates (all NOT RUN)
+Owner: 82 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - VD1 Ch1 vendor list = the 4 named in §9, keepers carded, routines placed.
 - VD2 stock/state/price validator + economy sheet signed (19/48).

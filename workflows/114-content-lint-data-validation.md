@@ -1,7 +1,8 @@
 # 114 — Content Lint & Data Validation
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: content-lint contract (schemas/reference checks). Neighbours: 56 authoring/data, 66 flags, 40 testing, 57 CI. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: content-lint contract (schemas/reference checks). Neighbours: 56 authoring/data, 66 flags, 40 testing, 57 CI. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 114 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Content errors are build errors. A broken flag,
@@ -34,4 +35,5 @@ Schemas + ID registry · reference checker · canon-lock rules ·
 CI wiring · seeded-error drill · migration check.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 CL1 schemas + reference integrity enforced; seeded broken ref/dead flag fails lint · CL2 canon locks fail violations (colour/plaza/reveal-timing/locked beats; navy rejected) · CL3 same lint command headless in CI (57) + golden saves clean/migration present. Owner: 114 maker, independent code QC. NOT RUN.

@@ -1,7 +1,7 @@
 # 44 — How to Research Game Dev (in depth)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 44 — How to Research Game Dev (in depth). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 44 — How to Research Game Dev (in depth). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 44 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -1189,6 +1189,7 @@ A Playbook nobody has executed is candidate, however fluent.
 
 *(Lean trim 2026-12-28: core only — depth in §22 sources.)*
 ### 21A.7 Gates PM1–PM5 (all NOT RUN)
+**Gates status (2026-12-28):** owner = 44 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 - **PM1 Routing:** 10 sample task phrases route to the right
   Playbook read-first; zero-result terms logged as aliases/gaps.
@@ -1242,5 +1243,5 @@ https://arxiv.org/html/2604.03173
 
 Exact percentages/thresholds from secondary sources are hypotheses,
 not Eclipsia facts, until validated on device/in build. Canon/master
-directive win on conflict. Nothing here authorises signup, spend,
+Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order). Nothing here authorises signup, spend,
 publish, send, or MCP/network services — those remain Neonyne gates.

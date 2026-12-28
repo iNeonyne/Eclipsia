@@ -1,24 +1,24 @@
 # 10 — Audio Role: Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: audio/music/SFX (listening verdict = Neonyne); coverage 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
-> town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
-> lock; the former "2D isometric pixel art, Android + desktop" text is
-> superseded/historical — see §11.1). Audio design below is
-> renderer-agnostic; positional-audio deltas are flagged where they
-> differ.
-> **Identity anchors:** white/gold UI (UI sounds must feel like that
-> world — §11.3), **text dialogue, no voice acting** (L).
-> **Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
-> starting point, **(T)** to-tune placeholder. Never present (S)/(T)
-> as locked canon.
-> **Process authority:** studio contract (canon §35); core loop
-> Inspect → Research → Design → Prototype → Implement → Test →
-> Capture → Review → Improve. **Listening/device verdicts need
-> Neonyne's explicit go (L)** — the role prepares evidence, it does
-> not declare its own mix final.
+**Project:** Eclipsia — HD-2D detailed 2D cast in an isometric 3D
+town, mobile-only Android, Blazium 0.9.149 / GDScript (2026-12-28
+lock; the former "2D isometric pixel art, Android + desktop" text is
+superseded/historical — see §11.1). Audio design below is
+renderer-agnostic; positional-audio deltas are flagged where they
+differ.
+**Identity anchors:** white/gold UI (UI sounds must feel like that
+world — §11.3), **text dialogue, no voice acting** (L).
+**Status of numbers:** **(L)** locked Eclipsia rule, **(S)** sourced
+starting point, **(T)** to-tune placeholder. Never present (S)/(T)
+as locked canon.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Core loop:
+Inspect → Research → Design → Prototype → Implement → Test →
+Capture → Review → Improve. **Listening/device verdicts need
+Neonyne's explicit go (L)** — the role prepares evidence, it does
+not declare its own mix final.
 
 ---
 

@@ -1,7 +1,7 @@
 # jsfxr Playbook — Deterministic SFX Synth (Node)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: jsfxr Playbook — Deterministic SFX Synth (Node). Status (verified 2026-12-28): NOT INSTALLED. Replacement: rfxgen 5.0 (installed, `~/workspace/tools/bin/rfxgen`) for retro SFX presets; ffmpeg for processing. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: jsfxr Playbook — Deterministic SFX Synth (Node). Status (verified 2026-12-28): NOT INSTALLED. Replacement: rfxgen 5.0 (installed, `~/workspace/tools/bin/rfxgen`) for retro SFX presets; ffmpeg for processing. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## Version / path / licence
 
@@ -68,7 +68,8 @@
 
 Seeded, frozen-recipe render (the deterministic route):
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 cd tools/jsfxr
 cat > /tmp/render_sfx.js <<'JS'
 // Seed Math.random (mulberry32) BEFORE requiring/generating
@@ -99,7 +100,8 @@ sha256sum ui_confirm_raw.wav ui_confirm_raw2.wav   # must match for non-noise
 
 CLI route (b58 definition from sfxr.me, or JSON on stdin):
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 cd tools/jsfxr
 node node_modules/jsfxr/sfxr-to-wav <B58_DEFINITION> out.wav
 cat recipe.json | node node_modules/jsfxr/sfxr-to-wav out.wav
@@ -109,7 +111,8 @@ cat recipe.json | node node_modules/jsfxr/sfxr-to-wav out.wav
 
 Clean route (SoX) + verify:
 
-```bash
+```text
+# HISTORICAL / NOT RUNNABLE — tool NOT INSTALLED (BOUNDARIES Tool Status); do not run.
 SOX=tools/bin/sox
 $SOX ui_confirm_raw.wav ui_confirm.wav highpass 120 \
   silence 1 0.01 0.1% reverse silence 1 0.01 0.1% reverse \

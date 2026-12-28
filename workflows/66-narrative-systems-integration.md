@@ -1,7 +1,7 @@
 # 66 — Narrative Systems Integration: Flags, Order Protection, Reachability
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Narrative state correctness: flags, order protection, reachability proof, witness rule. 56 owns schemas, 40 code craft. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = roles/04 + roles/11 + roles/13; unblock = named evidence in body.
 
 **66 resolution:** Payoff ledger/epilogue → [65](65-branching-consequence-endings.md); §6.3 sanctuary cleansing ledger is state data only, not the payoff ledger. Corvin lives (canon §14.2/§25.5) — flags must encode alive/waystation, never dead.
@@ -17,28 +17,25 @@ Eclipsia's Chapter 1 narrative *data* is unusually disciplined for its stage —
 5. **State survives everything the player does** `[Canon loop, Proposal rules]`: death-to-sanctuary, fast travel, save/reload, app kill, chapter retirement, and a game update. If a transition can strand a quest, duplicate a reward, resurrect a speaker, or unlock a codex entry late, the matrix row for that transition is unfinished.
 **Chapter 1 scope:** wire what exists before writing more. The 15 main sequences, 7 side sequences, 8 barks and Second Bowl machine need an integrator (§15), a validator (§12) and a walk test (§13) — in that order. New regions/chapters reuse the same matrix; nothing in this file is Ch1-only except the worked example.
 
-## 2. Current state — audited, not assumed (2026-12-27, read-only)
+## 2. Current state — HEAD reality (2026-12-28, HEAD 6dff073, read-only)
 
-Ground truth from the repo `game/` tree [historical audit 2026-12-27 — re-verify before quoting]; QC findings from the review are confirmed and extended. Status words matter: **candidate** data, **unwired** runtime, **NOT RUN** proof.
+Verified against HEAD files only (dirty worktree ignored); nothing
+was run for this update, so no PASS is claimed here — proof stays
+NOT RUN until a named gate runs. Status words matter: **wired**
+code exists, **unproven** behaviour, **NOT RUN** proof.
 
-**What exists and is good:**
+**What exists at HEAD:**
 
-- `data/dialogue_ch1_main.json` — 15 sequences / 122 lines, incl. six early-visit variants (solo/escort × Briarford/Millow/Veywatch).
-- `data/dialogue_sq_west_second_bowl.json` — 7 sequences / 44 spoken lines + 1 choice node, 5 objectives, 8 barks, 8 journal lines, 3 reward strings; `data/quests/sq_west_second_bowl.json` — explicit state machine (`not_offered→offered→active→abandoned/complete`), either-order deliveries, abandon/re-accept, retirement rule.
-- `data/dialogue/triggers_ch1.json` — per-sequence contract: event, location, actors, `requires_flags`, `forbids_flags`, `sets_on_finish`, repeat, play window, retire point, skip policy. This is exactly the storylet shape (prerequisites + effects) `[Sourced, §20]` and is the seed of the state matrix (§5).
-- `data/dialogue/voice_knowledge_ch1.json` — per-speaker knows / must-not-know + `forbidden_in_ch1_player_text` list (10 terms). The lint list exists; nothing runs it (below).
-- `scripts/dialogue.gd` (`DialogueBox`, 614 lines) — playback, choices, skip, `start_line` for conditional bundles, `validate_data()` covering duplicate/empty line IDs, missing `next`/choice targets, speaker ledger, empty text, reward-kind guard.
-- `scripts/ui/dialogue_trigger_registry.gd` (253) — pure gating: requires/forbids/seen for main, quest-state gate for side, conditional bundles refused as sequences, fail-closed on missing quest state.
-- `scripts/quest_second_bowl.gd` (353) — pure state transitions over a save-state dictionary; `displayed_objectives()` derives from `delivered_*` bools, never from `objective_index` (correct pattern).
-- `scripts/save_game.gd` (713) — versioned JSON, atomic write + `.bak`, migration ladder, sanitisation with caps, pinned-ID table (`PINNED_IDS`), completion-flag-as-mirror with backfill, chapter advance one-way/idempotent, discovered-sanctuary set, world deltas.
-- `scripts/ui/journal_codex.gd` (123) — read-only builder; locked entries expose no text; unknown unlocked IDs preserved, never dropped.
-1. **Unreachable by construction.** `scenes/main.tscn` is two lines: an empty `Node3D` named Main. No autoloads in `project.godot`. Nothing instantiates `DialogueBox`, the registry, `SecondBowlQuest`, `SaveGame`, or any NPC/zone trigger.
-2. **`flag_region_west_open` has no live writer.** It is required by the Second Bowl offer (data + `can_offer()`), pinned in `SaveGame`, and asserted in `autotest.gd`/`playthrough_check.gd` [historical/proposal harnesses — not present as current entry points;
-3. **One orphaned line** (QC finding) and, structurally, no orphan detection: `validate_data()` checks targets exist, never that every line is reachable from a sequence start or a declared `start_line` selector. Conditional bundles (progress/abandon lines) are reachable only via `select_*_line()` in code — invisible to any data-only check.
-4. **Barks unwired.** 8 barks carry a free-text `gate` string ("Alba, after-meal, before offer, ch1") — prose, not machine-readable eligibility. No selector, no cooldown, no priority, no display surface. `DialogueBox` only validates their speaker/text.
-5. **Validator gaps.** No forbidden-terms lint (list exists, unused), no reachability, no flag cross-check (read-never-set / set-never-read), no cycle/dead-end check, no budget lint. There is no `validate_content.py` in `tools/` at all [proposal name, NOT PRESENT] — only `game/tools/asset_validator.py` exists;
-6. **Dead and drifting state** (found in this audit): `flag_sq_second_bowl_offered` is forbidden-by the offer trigger but set by nothing (offered-ness already lives in the quest machine — a second copy of one fact, rule 1).
-7. **Journal truthfulness slips** (audit, §9): `JournalCodex.main_quest()` names "Alba's kitchen, Briarford" immediately after the boss flag — before Elyra has met Alba or been told her name — and tells the player the shrine "knows your shards" on the strength of `flag_ch1_found_done`, before the sanctuary beat witnesses it.
+- `data/dialogue_ch1_main.json` — 15 sequences; `data/dialogue_sq_west_second_bowl.json` — 7 sequences, 5 objectives, 8 barks, 9 journal entries, 3 reward strings; `data/quests/sq_west_second_bowl.json` state machine; `data/dialogue/triggers_ch1.json` per-sequence requires/forbids/sets contract; `data/dialogue/voice_knowledge_ch1.json` speaker ledger + forbidden-terms list.
+- `scripts/dialogue.gd` (`DialogueBox`, 998 lines at HEAD), `scripts/ui/dialogue_trigger_registry.gd` (341), `scripts/quest_second_bowl.gd` (705), `scripts/save_game.gd` (1038), `scripts/ui/journal_codex.gd` (123).
+- **Wired, not unreachable:** `scenes/main.tscn` is a real 3D main scene (`scripts/main_3d.gd`, 2510 lines) whose `_wire_systems()` instantiates SaveGame, SecondBowlQuest and DialogueBox and connects dialogue signals. The old "empty Node3D, nothing instantiates anything" audit is superseded.
+- `flag_region_west_open` now has a writer in `quest_second_bowl.gd` (sets it true on the relevant transition) and is pinned in `save_game.gd`; the old "no live writer" finding is superseded. Whether every route sets it in the right order is a reachability-gate question, NOT RUN here.
+
+**Still open / NOT RUN (do not quote as PASS):**
+
+1. Reachability/orphan proof: no verified forbidden-terms lint run, flag cross-check (read-never-set / set-never-read), cycle/dead-end check or budget lint is evidenced at HEAD; `validate_content.py` remains a proposal name, not a present entry point.
+2. Bark eligibility, journal truthfulness and skip-transaction behaviour need the §12/§13 validator + walk test; existence of wiring code is not proof any sequence is reachable, ordered or witnessed correctly.
+3. Any earlier line-count/sequence-count claim not re-verified above is historical (2026-12-27 audit) and must be re-counted before quoting.
 
 ## 3. The state model — four kinds of memory, never blurred
 
@@ -335,6 +332,7 @@ The integrator is the only role that wires narrative into the scene (40 composit
 - [ ] Play the abuse paths, not the golden path first: early, skip, abandon, die, travel, reload, retire. [ ] Read surfaces against witness rule with fresh eyes (V15). [ ] Verify gate report claims against artefacts, not summaries.
 
 ## 17. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = roles/04 + roles/11 + roles/13; checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 All gates **NOT RUN** as of this Playbook (no wired scene, no validator, no walk harness). NOT RUN is first-class, never omitted (56/58).
 

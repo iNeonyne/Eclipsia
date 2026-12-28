@@ -1,21 +1,21 @@
 # Role 01 — Coordinator / Producer (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: delivery, gates, digest, integration (RACI/capacity truth lives in 14 — point there); coverage 62, 66, 68, 74, 83, 84, 94, 104, 112, 114 (delivery, pipeline, gates). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> Workflow reference for the agent who runs delivery. Research synthesis of
-> big-studio production practice, scaled to Eclipsia: story-driven
-> dark-fantasy action RPG, 3D isometric per the current workflow-library
-> brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
-> isometric 3D town, mobile-only Android, Neonyne as director,
-> execution by parallel AI agents.
->
-> **Authority:** canon (`../../story/gdd-canon.md`) + studio contract (`../../studio/OPERATING-CONTRACT.md`) win on conflict. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
->
-> Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
-> `../10-roadmap-studio-process.md` (milestones/gates/estimation),
-> `../eclipsia-roadmap-draft.md` (P0–P6 draft), `02-design-roadmap.md`
-> (the design/roadmap role this role partners with).
+Workflow reference for the agent who runs delivery. Research synthesis of
+big-studio production practice, scaled to Eclipsia: story-driven
+dark-fantasy action RPG, 3D isometric per the current workflow-library
+brief, Blazium/Godot 0.9.149 + GDScript, HD-2D detailed 2D cast in an
+isometric 3D town, mobile-only Android, Neonyne as director,
+execution by parallel AI agents.
+
+**Authority:** Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Direction is the 2026-12-28 HD-2D lock in the header; older pure-2D/fully-3D-cast text is superseded.
+
+Related files: `../09-game-design-studio-process.md` (GDD/preproduction),
+`../10-roadmap-studio-process.md` (milestones/gates/estimation),
+`../eclipsia-roadmap-draft.md (HISTORICAL, superseded)` (P0–P6 draft), `02-design-roadmap.md`
+(the design/roadmap role this role partners with).
 
 ---
 
@@ -511,4 +511,4 @@ and used for checklists, not facts.
   https://skilldb.dev/skills/game-production-skills/game-production-management
 - Internal canon/process (govern on conflict): studio contract and
   sibling workflow files 09/10 and
-  `eclipsia-roadmap-draft.md` in `../`.
+  `eclipsia-roadmap-draft.md (HISTORICAL, superseded)` in `../`.

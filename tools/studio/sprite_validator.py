@@ -1,20 +1,32 @@
 #!/usr/bin/env python3
 """Eclipsia HD-2D sprite validator (workflows/121 §9, 120 §9).
 
-PIL-only. Checks cell size, alpha, feet origin, identity colours
-(navy FAIL everywhere; saturated blue mass FAIL for Elyra),
-direction completeness from filename tokens (skip with
---no-directions for single-file/partial-set checks), and shard count.
-Feet centre = alpha-weighted centroid x of the bottom band
-(bottom 32px of bbox, scaled by cell height); WARN >24px from
-cell centre, FAIL >40px (121 §1 design target ±16px).
+PIL-only (NumPy not required; not a BOUNDARIES-listed dependency).
+Checks cell size, alpha, feet origin, identity colours, direction
+completeness from filename tokens (skip with --no-directions for
+single-file/partial-set checks), and shard count. Subset states
+(121 §3 exception): death/down = {s}, interact/talk = {s,se,sw},
+work/routine = authored subset; every other state needs the full
+direction set. Feet centre = alpha-weighted centroid x of the
+bottom band (bottom 32px of bbox, scaled by cell height);
+WARN >16px from cell centre (121 §1 design target), FAIL >40px.
+Padding (left/right/top): WARN 2-3px, FAIL <2px (design >=4px).
 
-Colour thresholds (opaque pixels, alpha > 128):
-  navy:  B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120
-  blue:  B > 100 and B > R + 40 and B > G + 25
+Colour law (BOUNDARIES PB-D4, single threshold in 120 §9 M15,
+121 §9 and here): navy/blue is a violation on EVERY tier.
+Violation scan counts pixels with alpha > 16 (semi-transparent
+fringe counts; alpha 1-16 is stray-alpha noise for the 120 sweep;
+alpha=0 RGB is dilation carrier and is not counted as mass).
+  navy:  B >= 50 and B > R + 25 and B > G + 15 and R < 100
+         and G < 120 and R <= G + 10
+  blue:  B > 100 and B > R + 40 and B > G + 25 and R <= G + 10
+  (R <= G + 10 keeps violet/purple, where R > G, out of navy/blue.)
+FAIL when the largest 4-connected navy-or-blue component is
+> 5 px; 1-5 connected px = WARN (hand-fix the speck). No tier
+is exempt and there is no percentage allowance.
+Identity-presence colours (opaque pixels, alpha > 128):
   white: R,G,B all > 200 ; purple: R > 50, B > R + 10, B > G + 30, R > G
   red:   R > 120 and R > G + 50 and R > B + 50
-Navy/blue FAIL when count > max(50, 0.1% of opaque) (blue: Elyra only).
 
 Exit 0 = no FAIL, 1 = FAIL present, 2 = usage/IO error.
 """
@@ -68,6 +80,12 @@ def check_file(path, tier, size):
     r["metrics"]["bbox"] = bbox
     if bbox[0] < 2 or bbox[1] < 2 or bbox[2] > w - 2 or bbox[3] > h - 2:
         r["fails"].append(f"edge contact / padding <2px bbox={bbox}")
+    elif min(bbox[0], bbox[1], w - bbox[2]) < 4:
+        r["warns"].append(f"padding 2-3px (design >=4px, 121 §1) bbox={bbox}")
+    r["metrics"]["body_h"] = bbox[3] - bbox[1]
+    if tier == "elyra" and not re.search(r"(death|down)", os.path.basename(path), re.I):
+        if not 300 <= bbox[3] - bbox[1] <= 364:
+            r["warns"].append(f"Elyra body height {bbox[3]-bbox[1]}px outside 300-364 (121 §1)")
     for cx, cy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
         if im.getpixel((cx, cy))[3] > 0:
             r["fails"].append("non-transparent corner"); break
@@ -93,23 +111,44 @@ def check_file(path, tier, size):
         r["metrics"]["feet_cx"] = round(feet_cx, 1)
         if abs(feet_cx - w / 2) > 40:
             r["fails"].append(f"feet centre x {feet_cx:.0f} vs {w/2:.0f} (>40px)")
-        elif abs(feet_cx - w / 2) > 24:
-            r["warns"].append(f"feet centre x {feet_cx:.0f} vs {w/2:.0f} (>24px)")
-    # identity colours
+        elif abs(feet_cx - w / 2) > 16:
+            r["warns"].append(f"feet centre x {feet_cx:.0f} vs {w/2:.0f} (>16px design target)")
+    # identity colours. Violation scan: alpha > 16 (fringe counts,
+    # alpha=0 dilation RGB does not). Presence scan: opaque > 128.
+    def is_navy(R, G, B):
+        return B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120 and R <= G + 10
+    def is_blue(R, G, B):
+        return B > 100 and B > R + 40 and B > G + 25 and R <= G + 10
     def cnt(pred):
         return sum(1 for R, G, B, A in opaque if pred(R, G, B))
-    navy = cnt(lambda R, G, B: B >= 50 and B > R + 25 and B > G + 15 and R < 100 and G < 120)
-    blue = cnt(lambda R, G, B: B > 100 and B > R + 40 and B > G + 25)
+    navy = blue = 0
+    bad = set()
+    for i, (R, G, B, A) in enumerate(px):
+        if A <= 16:
+            continue
+        if is_navy(R, G, B):
+            navy += 1; bad.add((i % w, i // w))
+        if is_blue(R, G, B):
+            blue += 1; bad.add((i % w, i // w))
+    max_comp = 0
+    while bad:
+        stack = [bad.pop()]; comp = 0
+        while stack:
+            x, y = stack.pop(); comp += 1
+            for q in ((x+1, y), (x-1, y), (x, y+1), (x, y-1)):
+                if q in bad:
+                    bad.remove(q); stack.append(q)
+        max_comp = max(max_comp, comp)
     white = cnt(lambda R, G, B: R > 200 and G > 200 and B > 200)
     purple = cnt(lambda R, G, B: R > 50 and B > R + 10 and B > G + 30 and R > G)
     red = cnt(lambda R, G, B: R > 120 and R > G + 50 and R > B + 50)
-    r["metrics"].update(navy=navy, blue=blue, white=white, purple=purple, red=red)
-    thresh = max(50, int(0.001 * n_op))
-    if navy > thresh:
-        r["fails"].append(f"NAVY pixels {navy} > {thresh} (NO navy lock)")
-    if blue > thresh:
-        (r["fails"] if tier == "elyra" else r["warns"]).append(
-            f"saturated blue mass {blue} > {thresh}")
+    r["metrics"].update(navy=navy, blue=blue, navy_blue_max_component=max_comp,
+                        white=white, purple=purple, red=red)
+    if max_comp > 5:
+        r["fails"].append(f"NAVY/BLUE mass: largest connected component {max_comp}px > 5px "
+                           f"(navy={navy} blue={blue}, alpha>16; BOUNDARIES PB-D4, all tiers)")
+    elif max_comp >= 1:
+        r["warns"].append(f"navy/blue speck {max_comp}px connected (<=5px; hand-fix, PB-D4)")
     if tier == "elyra":
         for name, c in (("white", white), ("purple", purple), ("red", red)):
             if c < 20:
@@ -159,16 +198,40 @@ def main():
         if m:
             groups[DIR_RE.sub("_DIR_", base, count=1)].add(m.group(1))
     want = set(DIRS8 if a.directions == 8 else DIRS16)
+    if not a.no_directions and a.tier != "shard" and not groups:
+        batch_fails.append("no direction tokens found (use --no-directions only "
+                           "for single-file/partial-set checks)")
     for g, have in sorted(groups.items()) if not a.no_directions else []:
-        if have and have != want:
-            batch_fails.append(f"direction set {g}: missing {sorted(want-have)} extra {sorted(have-want)}")
-    # duplicate hashes
+        # 121 §3 subset-state exception; all other states full set
+        if re.search(r"(death|down)", g):
+            expect = {"s"}
+        elif re.search(r"(interact|talk)", g):
+            expect = {"s", "se", "sw"}
+        elif re.search(r"(work|routine)", g):
+            expect = None  # authored subset: any non-empty subset of want
+        else:
+            expect = want
+        if expect is None:
+            if not have or have - want:
+                batch_fails.append(f"direction set {g}: authored subset has extra {sorted(have-want)}")
+        elif have != expect:
+            batch_fails.append(f"direction set {g}: missing {sorted(expect-have)} extra {sorted(have-expect)}")
+    # duplicate hashes: same bytes serving two directions = a copy
+    # pretending to be authored/mirrored (FAIL); same-direction
+    # duplicate may be a held pose (WARN, record in manifest)
     seen = {}
     for f in files:
         digest = hashlib.sha256(open(f, "rb").read()).hexdigest()
+        m = DIR_RE.search(os.path.basename(f).lower())
+        d = m.group(1) if m else None
         if digest in seen:
-            batch_warns.append(f"duplicate frame: {f} == {seen[digest]}")
-        seen[digest] = f
+            prev_f, prev_d = seen[digest]
+            if d and prev_d and d != prev_d:
+                batch_fails.append(f"duplicate frame across directions ({prev_d}/{d}): {f} == {prev_f}")
+            else:
+                batch_warns.append(f"duplicate frame: {f} == {prev_f}")
+        else:
+            seen[digest] = (f, d)
     if a.expect_shards:
         shards = [f for f in files if re.search(r"(shard|crystal)", os.path.basename(f), re.I)]
         if len(shards) != a.expect_shards:

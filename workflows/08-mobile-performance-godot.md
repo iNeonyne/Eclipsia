@@ -1,7 +1,7 @@
 # 08 — Mobile Performance for Godot / Blazium 3D
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 08 — mobile performance proof/profiling gate. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 08 — mobile performance proof/profiling gate. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Purpose
@@ -34,7 +34,7 @@ Keep Eclipsia smooth, cool and stable on Android without gutting the look: use t
 
 Godot 4 has three renderers: `forward_plus`, `mobile`, `gl_compatibility` (`rendering/renderer/rendering_method`) `[Sourced]`.
 
-- [ ] **Android: `gl_compatibility` LOCKED** (BOUNDARIES). OpenGL ES, widest hardware. Consequences are design inputs, not fallbacks: **no compute shaders — GPUParticles3D do not appear; use CPUParticles3D**; no Decals (use ground quads); no Forward+/Mobile-only features (SDFGI, SSAO/SSR, volumetric fog, TAA, FSR, particle trails/attractors). Author every effect to work here first.
+- [ ] **Android: `gl_compatibility` LOCKED** (BOUNDARIES). OpenGL ES, widest hardware. Consequences are design inputs, not fallbacks: **no compute shaders; GPUParticles3D runs (transform feedback) minus trails/sub-emitters/SDF colliders/`emit_particle()` (24/28) — CPUParticles3D is the small-count default**; Decals run (≤8/surface) but rationed, ground quads preferred for telegraphs; no Forward+/Mobile-only features (SDFGI, SSAO/SSR, volumetric fog, TAA, FSR). Author every effect to work here first.
 - [ ] **Forward+ and Mobile renderers never for Android exports** and never as an editor-only look target (mobile-only Android, no desktop enhance path).
 - [ ] Per-platform override exists: `rendering/renderer/rendering_method.mobile` `[Sourced]` — if used, document exactly what each platform runs; "works in editor" then proves nothing about Android.
 - [ ] Changing renderer requires restart and usually material/lighting rework `[Sourced]` — treat as architecture decision, record it.
@@ -90,7 +90,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 ### 5. Draw calls, instancing, LOD, culling
 
-- [ ] **MultiMeshInstance3D** for repeated identical geometry: trees, rocks, fence posts, grass tufts, debris, crowd shards — thousands of instances, one draw call `[Sourced]`. Partition spatially (per street/block) so one MultiMesh bound does not defeat culling `[Sourced]`.
+- [ ] **MultiMeshInstance3D** for repeated identical geometry: trees, rocks, fence posts, grass tufts, debris, crowd dressing — thousands of instances, one draw call `[Sourced]`. Partition spatially (per street/block) so one MultiMesh bound does not defeat culling `[Sourced]`.
 - [ ] Automatic instancing of identical MeshInstance3D is **Forward+-only**, not gl_compatibility, and needs opaque/alpha-tested materials `[Sourced]` — on Android, do not assume identical nodes batch; use MultiMesh/shared materials deliberately.
 - [ ] Shared mesh + shared material resources everywhere; hundreds of near-identical unique materials = state changes + broken batching `[Sourced]`.
 - [ ] Mesh LOD on import for distance-visible assets; visibility ranges (HLOD) to swap/hide small props at range, with margins so levels do not flicker; fade transitions can force transparent rendering (cost) `[Sourced]`. Iso camera distance is fixed-ish, so LOD value is mostly at view edges / zoom-out / streaming distance — measure before adding LOD complexity to every prop.
@@ -112,7 +112,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 - [ ] Transparent objects render back-to-front, cannot sort/batch like opaque, cost overdraw: **as few as possible** `[Sourced]`. Split meshes so only the truly transparent part uses a transparent material `[Sourced]`.
 - [ ] Cutouts (foliage, fences, banners): alpha-scissor/hash instead of alpha blend where edges allow `[Sourced]` — **but** discard can defeat early-Z/hidden-surface removal on some mobile GPUs `[Sourced, conflicting]`. Settlement test: A/B the Briarford tree/fence set on device (blend vs scissor vs opaque low-poly) and keep the measured winner per asset type. Pixel-art hard edges usually favour scissor; large screen-covering cutouts are the risk case.
-- [ ] Particles: GPUParticles3D silently absent on locked gl_compatibility — CPUParticles3D only `[Sourced]`. Cap count **and screen size** — a few huge soft particles cost more fill than many small ones `[Sourced, general mobile]`. Shard trails, hit sparks, corruption wisps: pooled, capped, no fullscreen additive layers stacking.
+- [ ] Particles: GPUParticles3D runs in Compatibility minus trails/sub-emitters/SDF/`emit_particle()` (24/28); CPUParticles3D default for small deterministic counts. Per-effect device proof owed (NOT RUN). Cap count **and screen size** — a few huge soft particles cost more fill than many small ones `[Sourced, general mobile]`. Shard trails, hit sparks, corruption wisps: pooled, capped, no fullscreen additive layers stacking.
 - [ ] Shaders: minimal custom shader beats StandardMaterial3D ubershader for simple props `[Sourced guide]`; precompute in vertex, pass varyings; avoid dependent texture reads, dynamic branching, screen/depth texture reads (refraction etc. are mobile killers) `[Sourced]`. Few texture samples per fragment; no `discard` without the A/B above.
 - [ ] Pixel-style shader (nearest, palette, dither fade) must be profiled in the plaza at native phone res — "simple looking" ≠ cheap if it samples screen texture every pixel.
 
@@ -120,7 +120,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 - [ ] Cache node refs in `_ready()` (`@onready`), never `$Node` lookups / group scans per frame; throttle AI/pathfinding (e.g. every N frames, staggered per enemy); reuse arrays, avoid per-frame allocations `[Sourced guide]`.
 - [ ] No `print()` in hot paths in device builds `[Sourced checklist]`.
-- [ ] Physics: simple collision shapes, layer/mask discipline (workflow 01 §6), sleeping/static bodies for town, shard hits via areas/shape queries with masks — not rigid bodies per shard. Profile `Time > Physics Process` before changing tick rate.
+- [ ] Physics: simple collision shapes, layer/mask discipline (workflow 01 §6), sleeping/static bodies for town, shard hits via areas/shape queries with masks — not rigid bodies per shard (shards are 2D sprites). Profile `Time > Physics Process` before changing tick rate.
 - [ ] Navigation: repath on interval/target-move threshold, not every physics frame per enemy; avoidance only for agents that need it; cap active combat AI count per arena `[Proposal — budget]` and prove worst case (plaza fight + NPCs fleeing).
 - [ ] Animation: limit simultaneously skinned characters in view; distant NPC animation rate reduction; no per-frame skeleton work for off-screen actors.
 - [ ] Loading/streaming: threaded loads, prewarm shaders/materials for combat effects before the fight (first-use hitch), pool enemies/projectiles/particles/damage numbers.
@@ -163,6 +163,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 - [ ] Nav/AI/animation throttling in place; off-screen work paused
 
 ### Pre-milestone gate (Briarford / Chapter 1)
+> Gate status 2026-12-28: NOT RUN until run; owner: 08 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 - [ ] Release build, two devices, worst-view scenario, 25+ min thermal soak
 - [ ] 60 FPS sustained on minimum-spec device at Medium preset (or recorded, owner-visible exception)
 - [ ] No VRAM growth across area transitions; no first-use shader hitches in combat
@@ -189,7 +190,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 
 - **Profiling in editor / Forward+ or Mobile and shipping gl_compatibility** — different GPU, different renderer, meaningless numbers `[Sourced]`.
 - **ETC2/ASTC enabled but not reimported** — uncompressed textures ship anyway `[Sourced]`.
-- **GPUParticles on Compatibility** — silently invisible, no error `[Sourced]`.
+- **Designing VFX on trails/sub-emitters/SDF/`emit_particle()`** — those four do not run in Compatibility (GPUParticles3D itself does, 24/28); mesh ribbons/pooled emitters/scripted convergence instead.
 - **Assuming identical MeshInstance3D batch on Android** — automatic instancing is Forward+-only `[Sourced]`; use MultiMesh.
 - **FSR/TAA/SDFGI/SSAO in the Android plan** — unavailable on gl_compatibility; bilinear scaling is the route `[Sourced]`.
 - **Uncapped FPS** — heat → throttling → "random" stutter `[Sourced]`.
@@ -203,7 +204,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 ## Eclipsia-specific notes
 
 - **Briarford plaza combat is the benchmark scene:** Elyra + shard form + ultimate + max Chapter 1 enemies + NPCs + banners/foliage cutouts + lamps. If that holds 60 on minimum-spec at Medium, streets/interiors will follow.
-- **Crystal shards:** shared mesh/material, pooled, emissive + halo fake glow, capped trails; no per-shard lights, no per-attack instantiation. Ultimate is the particle/overdraw worst case — profile it specifically.
+- **Crystal shards:** 12 separate 2D sprites (never meshes/MultiMesh), pooled nodes, emissive-look + halo fake glow, capped ribbon trails; no per-shard lights, no per-attack instantiation. Ultimate is the particle/overdraw worst case — profile it specifically.
 - **Pixel-style textures help performance** (small textures, few samples) only if nearest/mipmap/compression settings are right; pixel look via fullscreen post can cost more than it saves — measure (workflow 01 §8).
 - **Iso camera is a performance gift:** fixed angle/distance = tight shadow distance, predictable view size, aggressive culling/chunking, baked lighting that matches the one view. Spend the savings on characters/combat readability, not on unseen geometry.
 - **120 FPS** is a stretch goal for strong phones, never the baseline that minimum-spec must meet; battery/heat honesty in settings.
@@ -213,7 +214,7 @@ Draw-call counting note: monitor counts rendered calls, culled objects excluded 
 ## Sources
 
 - Optimizing Godot for Mobile field guide (renderer hierarchy, settings, texture caps, lighting/shader/CPU rules, pre-ship checklist): https://slicker.me/godot/mobile-optimization.html
-- Godot 4 mobile optimization Android/iOS (Mobile vs Compatibility, GPUParticles silent failure, ETC2/ASTC reimport trap, per-platform override, real-hardware profiling): https://gtstu.com/godot-4-optimize-android-ios/
+- Godot 4 mobile optimization Android/iOS (Mobile vs Compatibility, renderer feature limits, ETC2/ASTC reimport trap, per-platform override, real-hardware profiling): https://gtstu.com/godot-4-optimize-android-ios/
 - Resolution scaling docs (bilinear all renderers, FSR Forward+ only, per-axis scale maths, CPU-vs-GPU troubleshooting): https://docs.godotengine.org/en/stable/tutorials/3d/resolution_scaling.html
 - Optimizing 3D performance (culling, occlusion, transparency, LOD, MultiMesh, baked lighting, Forward+-only auto-instancing): https://github.com/godotengine/godot-docs/blob/4.1/tutorials/performance/optimizing_3d_performance.rst
 - Occlusion culling docs source (Mobile renderer benefit, occluder setup, fully-occluded AABB rule): https://docs.godotengine.org/pt-br/4.5/_sources/tutorials/3d/occlusion_culling.rst.txt

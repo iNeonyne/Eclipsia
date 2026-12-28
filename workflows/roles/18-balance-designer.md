@@ -1,24 +1,22 @@
 # 18 — BALANCE DESIGNER Role — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: balance coherence (numbers owner topic 48); coverage 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-> **HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
-> Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
-> Authorities: Neonyne's latest explicit direction and canon/story truth win
-> on any conflict with this file. This role authorises no publish, send,
-> spend, signup, or MCP/network service — those remain Neonyne gates.
->
-> **Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
-> add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,
-> with a dotted line to **Lead E — Performance / Release / QA / Docs** for
-> independent QC, golden tests, and telemetry integrity. Coordinator
-> arbitrates cross-lead conflicts. See `../../studio/01-ORG-AND-LEADS.md`.
-> **Topic playbook:** `../48-game-balance.md` (whole-game coherence).
-> Topic workflows: `07` combat, `17` enemy AI, `18` boss, `19` economy/
-> progression, `23` analytics, `25` combat feel, `27` QA/playtest,
-> `34` difficulty.
+**Project lock:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
+**HD-2D** (2D cast 256×384, isometric 3D town), **mobile-only Android, no desktop**,
+Blazium/Godot + GDScript, Blender modelling, Chapter 1 (Briarford) first.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Publish/spend/signup, or MCP/network service — those remain Neonyne gates.
+
+**Added:** 2026-12-27 at Neonyne's direction: *"Research game balance and
+add role."* Accountable lead: **Lead B — Combat / Gameplay + AI / Boss**,
+with a dotted line to **Lead E — Performance / Release / QA / Docs** for
+independent QC, golden tests, and telemetry integrity. Coordinator
+arbitrates cross-lead conflicts. See `../../studio/01-ORG-AND-LEADS.md`.
+**Topic playbook:** `../48-game-balance.md` (whole-game coherence).
+Topic workflows: `07` combat, `17` enemy AI, `18` boss, `19` economy/
+progression, `23` analytics, `25` combat feel, `27` QA/playtest,
+`34` difficulty.
 
 ---
 

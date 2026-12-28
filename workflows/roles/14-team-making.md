@@ -1,23 +1,23 @@
 # Role 14 — Team Making + Leading: Structure, Roles, RACI, Capacity, Scaling (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: team making + leading (ex-15) + single RACI/capacity truth; coverage 62, 66, 68, 74, 84, 88, 98, 104, 112, 114. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> How to *build* the Eclipsia studio team: which roles exist, who owns what,
-> how a new role/agent is "hired" (defined, briefed, trialled, evaluated),
-> and how the team scales without collapsing into coordination overhead.
-> Team leading (ex-role 15) is merged into this file (§Leading).
->
-> Eclipsia context: Neonyne is the director (creative/identity/publish
-> authority, directs from mobile, does not code). The coordinator (main
-> agent) is producer + integrator: it decides agent count, roles, tickets
-> and parallelism, and gives Neonyne one status digest, not per-agent spam.
-> Team leads spawn their own specialist subagents on disjoint scopes.
-> Chapter 1 first, fully made before later chapters (Chapter 2 only in
-> parallel if waiting). Capacity default ~16 agents, escalating toward 64
-> only when Neonyne asks for more. Canon (`gdd-canon.md`) and the master
-> directive (`../../studio/OPERATING-CONTRACT.md`)
-> win on any conflict with this file. This is a workflow reference, not canon.
+How to *build* the Eclipsia studio team: which roles exist, who owns what,
+how a new role/agent is "hired" (defined, briefed, trialled, evaluated),
+and how the team scales without collapsing into coordination overhead.
+Team leading (ex-role 15) is merged into this file (§Leading).
+
+Eclipsia context: Neonyne is the director (creative/identity/publish
+authority, directs from mobile, does not code). The coordinator (main
+agent) is producer + integrator: it decides agent count, roles, tickets
+and parallelism, and gives Neonyne one status digest, not per-agent spam.
+Team leads spawn their own specialist subagents on disjoint scopes.
+Chapter 1 first, fully made before later chapters (Chapter 2 only in
+parallel if waiting). Capacity default ~16 agents, escalating toward 64
+only when Neonyne asks for more. Canon (`gdd-canon.md`) and the master
+directive (`../../studio/OPERATING-CONTRACT.md`)
+win on any conflict with this file. This is a workflow reference, not canon.
 
 ---
 

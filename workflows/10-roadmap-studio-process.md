@@ -1,7 +1,7 @@
 # 10 — How Big Studios Build Game Roadmaps & Milestones
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 10 — roadmap/milestones/gates/cut order. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 10 — roadmap/milestones/gates/cut order. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. The core idea in plain words
@@ -114,6 +114,7 @@ Process:
 - Update the plan when evidence changes and **preserve why** the decision changed (decision log). A plan that never changes is not being inspected.
 
 ## 7. Gates & kill criteria
+> Gate status 2026-12-28: NOT RUN until run; owner: 10 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 A **gate** is a short list of questions written **when the phase is planned**, not when it ends — otherwise the bar moves to fit whatever got built.
 
@@ -187,6 +188,7 @@ Big studios run **parallel discipline tracks** (design, gameplay/code, art/anima
 - [ ] Estimate-vs-actual capture planned
 
 ### 10.3 Gate review
+> Gate status 2026-12-28: NOT RUN until run; owner: 10 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 - [ ] §7 checklist completed; PASS/FAIL/NOT RUN per criterion
 - [ ] Decision + rationale logged; roadmap/forecast updated
 - [ ] Next gate criteria written; cut list updated

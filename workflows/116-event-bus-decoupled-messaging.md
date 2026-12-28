@@ -1,7 +1,8 @@
 # 116 — Event Bus & Decoupled Messaging
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: cross-system event catalogue/ordering/lifecycle. Neighbours: 40 architecture, 66 flags, 07 combat, 16 UI, 14 audio. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: cross-system event catalogue/ordering/lifecycle. Neighbours: 40 architecture, 66 flags, 07 combat, 16 UI, 14 audio. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 116 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Systems talk through one typed event catalogue,
@@ -40,4 +41,5 @@ Event catalogue + schemas · ordering classes · lifecycle
 guard · cascade test · trace tool · lint rule (114).
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 EB1 catalogue complete: unlisted/stringly event fails lint (114) · EB2 flush order stable, no cascade/re-entrancy, no freed-node/double delivery in drill · EB3 replay-identical event stream (119); trace zero-alloc when off (118). Owner: 116 maker, independent code QC. NOT RUN.

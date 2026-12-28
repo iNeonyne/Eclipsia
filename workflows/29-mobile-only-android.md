@@ -1,7 +1,7 @@
 # 29 — Mobile-Only Android: Touch, Performance, Play Store
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: mobile touch/performance only; release/Play = 35, privacy = 38. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 1. What mobile-only changes
@@ -187,7 +187,7 @@ Never design around sustained 120.**
   auto-step-down resolution/effects before FPS target.
 - `[P]` Sustained design ceilings (worst combat, warm): ≤12.5 ms @60,
   ≤8.5 @90, ≤6.5 @120. Split @60: logic/AI/combat ≤3.5, physics ≤2.0,
-  anim/skinning ≤1.5, draw submission ≤2.5, GPU+shadows+post ≤8.0,
+  sprite anim ≤1.5, draw submission ≤2.5, GPU+shadows+post ≤8.0,
   UI ≤1.0, headroom ≥3 ms. Proposal — rebalance after device capture.
 - `[P]` Physics tick 60 Hz even at 90/120 render (interpolation if stable
   in Blazium — verify). 120 Hz sim doubles cost, ~no iso-ARPG benefit.
@@ -233,21 +233,14 @@ Never design around sustained 120.**
 `[S]` Sources disagree; conservative end wins. Low (Mali-G52/Adreno 610):
 120–250k tris, 50–80 draws. Mid: 350–700k tris, 80–150 draws; other guide
 60–90 draws / 80–150k tris @60. Godot guide: <~100 draws mid; <200 safe,
-200–500 borderline, >500 throttles budget chips. Per-asset: background prop
-200–900 tris, interactive 1.5–4k, hero prop 5–12k, player 12–22k. Tris
+200–500 borderline, >500 throttles budget chips. Per-asset (town/props only; cast is 2D sprites, no player tris):
+background prop 200–900 tris, interactive 1.5–4k, hero prop 5–12k. Tris
 <~8–16 px on screen waste quad shading.
 
-`[P]` Eclipsia visible worst-combat budgets (incl. shadow pass):
-
-| Metric | Low 30/60 | Mid 60 default | High 90 | High 120 |
-|---|---:|---:|---:|---:|
-| Draw calls | BOUNDARIES pointer only — do not restate numbers here | | | |
-| Visible tris | ≤150k | **≤250k pre-shadow** | ≤250k | ≤250k |
-| Shadow tris | ≤60k | ≤120k | ≤180k | ≤100k |
-| Dynamic lights | 1 dir + ≤2 pt | 1 + ≤4 | 1 + ≤6 | 1 + ≤3 |
-| Transparent layers avg | ≤2 | ≤3 | ≤4 | ≤2–3 |
-| 2D cast sprites on screen | ≤12 | ≤20 | ≤30 | ≤20 |
-| Particles alive | ≤800 | ≤2,000 | ≤3,500 | ≤1,500 |
+`[P]` **Perf budgets: BOUNDARIES pointer only** — draw calls, tris,
+frame time and renderer numbers live in BOUNDARIES (single source);
+29 owns device tiers/touch, 08 owns device-proof method, 52 frame
+cost. No second perf table in this file.
 
 `[P]` Cast = 256×384 sprites (no triangle caps); 3D LOD0 caps: building
 module 1–4k shared; tree 800–2,500 (alpha foliage = overdraw); small
@@ -313,7 +306,7 @@ LOD1 ~40–50%, LOD2 ~15–25% `[S convention]`.
 
 `[P]` Low: 4 GB, Mali-G52/Adreno 610 class, Compatibility, scale 0.5–0.67,
 shadows off/blob, 30 stable. **Mid design target: 6–8 GB, Dimensity
-8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES D6; Mobile Vulkan wording superseded), scale
+8000/Snapdragon 7 class, POCO X6 Pro upper-mid, `gl_compatibility` (BOUNDARIES PB-D6; Mobile Vulkan wording superseded), scale
 0.75–0.9, 1 shadow light, 60 sustained.** High: flagship, scale 0.9–1.0,
 90 sustained, 120 performance mode.
 
@@ -328,7 +321,7 @@ Android GPU Inspector frame profiler; Perfetto/Performance Analyzer;
 overlay: FPS, frame ms avg/p95/p99, CPU/GPU ms, draws, tris, texture MB,
 PSS, thermal, render scale, chunks; CSV per soak.
 
-`[P]` Gates worst route (plaza + 15+ enemies + ultimate + weather):
+`[P]` Gates worst route (plaza + 6 enemies (canon cap) + ultimate + weather):
 Balanced 60 median ≤14 ms min 25–30, p95 ≤16.7, <5% missed, spike <50 ms,
 battery ≤18%/h, PSS ≤1.4 GB, 0–1 thermal step-downs no FPS drop.
 90: median ≤9.5, p95 ≤11.1. 120: median ≤7.2, p95 ≤8.3, <10% missed.

@@ -1,24 +1,23 @@
 # 13 — DOCS / CONTINUITY Role — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: docs/canon continuity; coverage 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
-> Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
-> Authorities: process = `../../studio/OPERATING-CONTRACT.md`
-> (canon §35); story/design truth = `../../story/gdd-canon.md`;
-> roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
-> mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
-> This role keeps those authorities *findable, current, and non-contradictory*.
-> It does not outrank them, and it authorises no publish/spend/signup.
->
-> **Continuity ≠ art QC.** No QC gate for art (Neonyne, 2026-12-27):
-> DOCS/CONTINUITY records art status as makers/Neonyne state it
-> (candidate/usable/rejected-by-Neonyne) and must not re-impose an
-> independent art-QC/"strictly-final" gate in documentation wording.
-> **Code/proof:** makers never self-QC — docs must never upgrade a maker
-> claim into a PASS; verdicts are quoted from TEST/QC (role 11) with
-> PASS / FAIL / NOT RUN / BLOCKED intact.
+**Project lock:** Eclipsia — 3D isometric pixel-texture action RPG, Android mobile-only,
+Blazium Engine **0.9.149** + GDScript, Android mobile-only (no desktop), Chapter 1 first.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Story/design truth = `../../story/gdd-canon.md`;
+roadmap/acceptance = `../../studio/03-ROADMAP-P0-P1.md` (canonical,
+mirror roadmap (repo-relative `../../studio/03-ROADMAP-P0-P1.md`) edited second).
+This role keeps those authorities *findable, current, and non-contradictory*.
+It does not outrank them, and it authorises no publish/spend/signup.
+
+**Continuity ≠ art QC.** No QC gate for art (Neonyne, 2026-12-27):
+DOCS/CONTINUITY records art status as makers/Neonyne state it
+(candidate/usable/rejected-by-Neonyne) and must not re-impose an
+independent art-QC/"strictly-final" gate in documentation wording.
+**Code/proof:** makers never self-QC — docs must never upgrade a maker
+claim into a PASS; verdicts are quoted from TEST/QC (role 11) with
+PASS / FAIL / NOT RUN / BLOCKED intact.
 
 ---
 
@@ -72,7 +71,7 @@ stated hard rules), not a pile of prose notes that drifts quietly.
   date on load-bearing pages.
 - **Alignment audits:** periodic sweep for contradictions (engine,
   world structure, art rules, gates, names/IDs), each defect filed,
-  fixed at source, re-checked — the D1/D7/D8/D14 class of defect.
+  fixed at source, re-checked — the PB-D1/PB-D7/PB-D8/PB-D14 class of defect.
 - **Handoff quality:** session/cycle digests and role files (like this
   set) that let a fresh agent act without the chat history.
 
@@ -270,7 +269,7 @@ gate claims; coordinator/TEST/QC cross-check counts).
   NOT RUN until proof says otherwise; art status words follow the
   no-QC ruling (usable on maker checks; Neonyne look verdict can
   reopen); strictly-final art wording is historical.
-- **Known continuity debts (examples):** D1/D7/D8/D14 alignment defects;
+- **Known continuity debts (examples):** PB-D1/PB-D7/PB-D8/PB-D14 alignment defects;
   KI-06 shard-count circular citation awaiting Neonyne gate; KI-10
   Spaces packs prepared-not-applied; doc 05 Unity technical design =
   historical; Q-14 corpus pin drift. DOCS owns tracking these to closure

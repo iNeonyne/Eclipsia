@@ -1,7 +1,8 @@
 # 119 — Deterministic Fixed-Tick Simulation & Input Replay
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: simulation determinism (fixed tick/seeds/input recording/golden replays). Neighbours: 40 architecture, 27 QA, 57 CI, 115 staggering, 116 event order. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: simulation determinism (fixed tick/seeds/input recording/golden replays). Neighbours: 40 architecture, 27 QA, 57 CI, 115 staggering, 116 event order. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 119 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Combat and quest logic simulate on a fixed tick
@@ -41,4 +42,5 @@ format · golden replay set + hash assert · non-determinism
 lint (114) · bug-report replay rule (27).
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 DT1 same inputs+seed = same end hash headless and on device; render FPS does not change outcome · DT2 golden replays green in CI (57), hash change reviewed not auto-blessed · DT3 no unseeded randomness/wall-clock in logic (114 lint). Owner: 119 maker, independent code QC. NOT RUN.

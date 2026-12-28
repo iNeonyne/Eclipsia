@@ -1,7 +1,7 @@
 # Tool Playbook — Blender 5.2.4 LTS (tool-operation reference)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blender 5.2.4 LTS (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blender 5.2.4 LTS (tool-operation reference). Status (verified 2026-12-28): INSTALLED. Blender 5.2.4 LTS. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 ## 1. Version / path / licence
 
@@ -166,10 +166,10 @@ on "it was enabled in my GUI session".
 # from empty scene, args after --
 $BLENDER -b --factory-startup --python-exit-code 1 \
   -P tools/scripts/ build_cottage.py -- \
-  --out assets_src/ cottage.blend
+  --out <asset>.blend
 
 # operate on an existing file (file BEFORE -P: argument order matters)
-$BLENDER -b assets_src/ cottage.blend \
+$BLENDER -b <asset>.blend \
   --python-exit-code 1 -P tools/scripts/ cleanup.py -- \
   --report /tmp/cottage_report.json
 ```
@@ -190,7 +190,7 @@ fresh. Any one missing = FAIL.
 ### 6.3 GLB export (the deliverable)
 
 ```bash
-$BLENDER -b assets_src/ cottage.blend \
+$BLENDER -b <asset>.blend \
   --python-exit-code 1 --python-expr "
 import bpy
 bpy.ops.export_scene.gltf(
@@ -276,7 +276,8 @@ for this game — flag it instead of burning VM hours.
 ### 6.6 GUI under Xvfb (only when an operator truly needs a viewport)
 
 ```bash
-timeout 600 xvfb-run -a $BLENDER assets_src/ elyra.blend
+# Elyra is a 2D sprite (PB-D1) — there is no Elyra .blend; never open/model one.
+timeout 600 xvfb-run -a $BLENDER <town-or-prop>.blend
 ```
 
 GUI sessions are for judgement work (sculpt, retopo drawing, weight

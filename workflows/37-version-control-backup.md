@@ -1,15 +1,16 @@
 # 37 — Version Control & Backup Playbook (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: version control/backup. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: version control/backup. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Hard gates — read first
+> Gate status 2026-12-28: NOT RUN until run; owner: 37 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 1. **Local checkout is authoritative.** GitHub is not the daily remote.
 2. **Every push / PR / merge / release / APK / distribution needs
    explicit Neonyne approval.** No standing pre-approval.
 3. **Never force-push.** No history rewrite on shared/mirrored history
-   without explicit Neonyne decision + incident process (§38).
+   without explicit Neonyne decision + incident process (38-security-privacy).
 4. **No routine fetch/push.** Do not fetch/push to "stay in sync",
    check for updates, or back up daily to GitHub.
 5. **Free tools only** unless Neonyne approves exception. LFS/storage
@@ -287,7 +288,8 @@ Sources: Godot VCS docs; GitHub About Git LFS (§15).
 
 ### 6.4 Decision framework
 
-Adopt LFS only if all true:
+Git LFS 3.8.1 is **INSTALLED** locally (BOUNDARIES Tool Status) —
+installed ≠ adopted for this repo. Adopt LFS only if all true:
 
 - [ ] Measured size/clone pain, not anticipated fear.
 - [ ] Mirror plan includes LFS quota, cost (free), and approval.
@@ -363,7 +365,7 @@ disjoint scope, integrated deliberately.
 - [ ] Visual change: real Blazium-renderer capture inspected internally.
 - [ ] Asset manifest/hashes/licences updated.
 - [ ] Canon/docs updated if decision changed; conflicts resolved by
-      authority (canon §32 etc.), not by merge order.
+      authority (canon `story/gdd-canon.md` etc.), not by merge order.
 - [ ] Commit messages follow §8; no force-push, no history rewrite.
 
 ---
@@ -406,8 +408,8 @@ Examples:
 ### 8.3 Pre-commit checks (local, free)
 
 - `git status` + `git diff --stat` reviewed by maker.
-- Secret scan local (e.g. gitleaks if already approved/installed;
-  free tool, licence-check) — especially before mirror.
+- Secret scan local with **gitleaks 8.30.1 (INSTALLED, BOUNDARIES)**
+  redacted — especially before mirror.
 - Large-file check: any new file >10 MB explained; >50 MB blocked
   pending LFS/store decision.
 - `.gitignore` respected: no `.godot/`, builds, keystores staged.
@@ -457,7 +459,7 @@ eclipsia-0.3.0-ch1-20261227-a1b2c3d.apk  (+ .sha256 sidecar)
 
 Version scheme open decision (§14): semver-like `0.x` pre-release
 recommended. Every tester/milestone build maps to commit + tag +
-patch notes (§36) + hash. Unknown-build feedback is weak evidence.
+patch notes (35 release) + hash. Unknown-build feedback is weak evidence.
 
 ---
 
@@ -492,7 +494,7 @@ export credentials only inside encrypted secrets vault, never plain.
 - **Copy 1 (live):** local VM/project checkout (authoritative).
 - **Copy 2 (different medium, local/offline):** encrypted snapshot
   archive on separate storage, rotated, at least one offline/
-  disconnected copy. Free tools only; encryption key in vault (§38).
+  disconnected copy. Free tools only; encryption key in vault (38-security-privacy).
 - **Copy 3 (off-site):** milestone GitHub mirror (approved, §11)
   **plus/or** encrypted off-site snapshot approved by Neonyne.
   GitHub mirror alone is not full backup: it excludes source store,
@@ -562,7 +564,7 @@ Each mirror is a publish/send action.
 
 - [ ] Milestone definition met; independent QC evidence recorded.
 - [ ] Main buildable; tests PASS or FAIL/NOT RUN honestly listed.
-- [ ] Secret scan (redacted gitleaks or equivalent approved free tool)
+- [ ] Secret scan (redacted gitleaks 8.30.1, installed)
       clean; keystore/credentials absent from history to be pushed.
 - [ ] Large-file audit: no file >100 MiB normal Git; LFS plan/quota
       confirmed if LFS used; repo size recorded.
@@ -592,7 +594,7 @@ Each mirror is a publish/send action.
 [Sourced] GitHub push protection blocks supported secrets in public
 repos; real exposed secrets must be revoked/rotated and removed from
 history [§15] — but history removal on mirrored repo conflicts with
-never-force-push and needs Neonyne incident decision (§38).
+never-force-push and needs Neonyne incident decision (38-security-privacy).
 
 ### 12.4 What mirror is not
 
@@ -603,6 +605,7 @@ No PR workflow assumed; external PRs, if ever, need policy decision.
 ---
 
 ## 13. QC gates (PASS / FAIL / NOT RUN / BLOCKED)
+> Gate status 2026-12-28: NOT RUN until run; owner: 37 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 | Gate | PASS evidence | FAIL | NOT RUN | BLOCKED |
 |---|---|---|---|---|
@@ -657,10 +660,10 @@ verify remote content.
 6. Mirror contents: source art/canon included or excluded? Public risk.
 7. Branch naming/ticket ID system; integrator authority.
 8. Large-file threshold for blocking commits (10/25/50 MB).
-9. Secret-scan tool approval (gitleaks or other) and cadence.
+9. Secret-scan cadence (gitleaks 8.30.1 installed; cadence/owner only).
 10. Drill cadence owner; isolated restore environment.
 11. Whether GitHub issues/PRs ever used, or mirror-only forever.
-12. Keystore/secrets vault location (with §38).
+12. Keystore/secrets vault location (with 38-security-privacy).
 
 Defaults above are proposals; gated actions wait for decisions.
 

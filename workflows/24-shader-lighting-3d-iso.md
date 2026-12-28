@@ -1,7 +1,7 @@
 # 24 — Shader & Lighting: HD-2D Cast in 3D Isometric Town
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## Renderer lock (fact-checked)
@@ -24,7 +24,7 @@ NOT to design around; there is no renderer flip ticket.
 - Cast is HD-2D 2D sprites (256×384, 8/16-dir) in the 3D town:
   sprite lighting = shared-light tint/rim in the sprite shader or
   baked value + contact shadow; never a skinned-mesh toon shader.
-  12 shards are separate sprites. Dark ground/heraldry = #14101C;
+  12 shards are separate 2D sprites. Heraldry = #14101C field + small red cross (single spec);
   white=sanctuary, purple=corruption+Elyra scarf, red=danger+RED
   telegraphs.
 
@@ -57,7 +57,7 @@ captures for visual verdicts (sent only when asked).
 | Lighting model | Forward single-pass | Forward single-pass, shadowed lights multi-pass | Clustered forward | Compatibility: shadowed lights are multi-pass — cap shadowed lights |
 | Omni/Spot per mesh | 8 + 8, 256/view | 8 + 8 (adjustable) | 512/cluster | Plaza lamp overlap is the budget, not total lamp count |
 | DirectionalLights | 8 | 8 | 8 | Sun+moon possible; shadowed ones are the cost |
-| LightmapGI | Supported | Render only, bake needs RenderingDevice | Supported | Bake on desktop editor either way |
+| LightmapGI | Supported | Render only, bake needs RenderingDevice | Supported | Bake in editor either way (not a desktop target) |
 | VoxelGI / SDFGI / SSIL / SSR | ❌ | ❌ | ✔ | No realtime GI on Android. Bake or fake bounce |
 | SSAO | ❌ | ✔ (newer) | ✔ | Do **not** design around SSAO; vertex/texture AO instead |
 | Volumetric fog / FogVolume | ❌ | ❌ | ✔ | Atmosphere = depth/height fog + sprites (§9) |
@@ -139,7 +139,7 @@ LightmapGI (optional, static interiors / fixed-time areas only — §3.4)
   reveals, window frames); pack into albedo multiply at authoring time
   rather than a second texture sample `[Proposal]`.
 - [ ] **Blob/contact shadows** under Elyra, NPCs, enemies: Decal
-  (Mobile: 8/surface cap `[Sourced]`) or a simple dark quad with
+  (Compatibility: 8/surface cap, 64/view newer docs) or a simple dark quad with
   radial-gradient alpha, slightly above ground, `render_priority`
   sorted. Keeps actors grounded at night / in baked areas where the
   directional shadow is weak or absent; Godot docs explicitly cite
@@ -152,7 +152,7 @@ LightmapGI (optional, static interiors / fixed-time areas only — §3.4)
 
 ### 3.3 Light count discipline
 
-Mobile cap is **8 omni + 8 spot per mesh, 256 per view** `[Sourced]`;
+Compatibility cap is **8 omni + 8 spot per mesh** (table above);
 the practical cap is far lower. `[Proposal]` budgets
 (validate in plaza worst-case, workflow 08):
 
@@ -231,7 +231,7 @@ defaults (PSSM 4 splits over 100 m).
   Normal bias thins shadows `[Sourced]`. Record final values; bias is
   scale-dependent, recheck if kit scale changes.
 - [ ] **Shadow colour:** `shadow_color`/opacity — never pure black.
-  Cool indigo/violet shadow tint is core dark-fantasy palette
+  Purple-black (#14101C family)/violet shadow tint is core dark-fantasy palette; no blue/teal/indigo (PB-D4/PB-D5)
   `[Proposal]`; keep shadowed areas readable (telegraphs
   must read in shadow, workflow 07).
 - [ ] **Casters:** `cast_shadow` off for tiny props, grass tufts,
@@ -366,7 +366,7 @@ against plaza ground/roofs. Makers don't self-QC.
 - **Sun azimuth stays in a readable arc.** Full 360° rotation sweeps
   shadows across streets and eventually lights the camera-facing
   walls from behind/below. Rotating the light alone also lights the
-  scene from under the ground at night and leaves the sky blue —
+  scene from under the ground at night and leaves a daytime sky —
   energy must go to 0 below horizon and sky/ambient must be driven
   from the same clock `[Sourced failure mode]`.
 - **Iso readability beats realism:** shadow direction should ground
@@ -382,14 +382,14 @@ scattered in scenes.
 | Channel | Dawn | Day | Dusk | Night |
 |---|---|---|---|---|
 | Sun/moon elevation | low | high | low | moon mid |
-| Directional colour | warm rose | neutral-warm white | amber/violet | cool blue |
+| Directional colour | warm rose | neutral-warm white | amber/violet | pale white-violet (moon) |
 | Directional energy | 0.5–0.8 | 1.0–1.2 | 0.4–0.7 | 0.25–0.45 |
-| Ambient colour/energy | cool-warm low | sky neutral | violet low | deep blue, low but readable |
-| Sky top/horizon | rose/violet | blue/pale | violet/amber | near-black blue |
-| Fog colour/density | pale rose | pale blue, thin | violet, thicker | dark blue, thicker |
+| Ambient colour/energy | warm-violet low | pale neutral | violet low | purple-black #14101C family, low but readable |
+| Sky top/horizon | rose/violet | pale white/violet | violet/amber | purple-black #14101C/pale violet |
+| Fog colour/density | pale rose | pale violet-white, thin | violet, thicker | purple-black, thicker |
 | Emissive/lamp factor | 0.6 | 0.15 (off-ish) | 1.0 | 1.0 |
 | Real lamp lights | some | off | on (pooled) | on (pooled) |
-| Shadow tint/opacity | soft violet | cool indigo | deep violet | faint blue |
+| Shadow tint/opacity | soft violet | desaturated violet | deep violet | faint purple-black |
 
 Values are `[Proposal]` starting points for capture tuning,
 not sourced constants. Sky: `ProceduralSkyMaterial` keyframed
@@ -420,8 +420,8 @@ cheap sky-shader points or a backdrop; only if frame edge shows sky.
 
 **[gate G4]** Four-state capture set (same plaza camera): Dawn/Day/
 Dusk/Night + transition video/pan. Telegraphs, Elyra silhouette and
-NPC faces readable in all four; no under-ground lighting; no blue
-sky at midnight.
+NPC faces readable in all four; no under-ground lighting; no daytime
+sky at midnight; no blue/teal/indigo anywhere (PB-D4).
 
 ## 8. Emissive, crystals and glow
 
@@ -479,9 +479,9 @@ verify in capture]`.
 - [ ] **Mist sprites:** few large, very low-alpha, slow-drifting
   quads in alleys/hollows at dawn/night; overdraw-capped (workflow
   08), depth-fade to avoid hard intersections with walls. Additive
-  mist at night = grey soup; use normal blending, dark blue.
+  mist at night = grey soup; use normal blending, purple-black.
 - [ ] Fog colour is keyframed by DayNight clock (§7.2) — fog that
-  stays noon-blue at midnight is the classic tell.
+  stays noon-pale at midnight is the classic tell.
 - [ ] Interiors/dungeons: fog off or local height fog; never inherit
   plaza fog through a doorway transition without a fade.
 
@@ -683,8 +683,9 @@ Do not build Briarford-wide lighting before P0 prototype passes;
 relighting a town is the expensive version of this lesson.
 
 ## 14. QC checklist (per lighting/shader change)
+> Gate status 2026-12-28: NOT RUN until run; owner: 24 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
-- [ ] Real Blazium renderer captures, phone aspect + desktop aspect
+- [ ] Real Blazium renderer captures, phone aspects only (16:9 + tall 20:9; mobile-only, no desktop schema)
 - [ ] Day + dusk + night (not just noon)
 - [ ] Gameplay zoom (not editor close-up) + slow camera pan (shimmer)
 - [ ] Elyra/enemy/telegraph readability in shadow and behind roof
@@ -698,7 +699,7 @@ relighting a town is the expensive version of this lesson.
 
 - Tuning on any other renderer, shipping gl_compatibility — look changes,
   features vanish silently.
-- Rotating sun only for day/night → blue sky at midnight, light from
+- Rotating sun only for day/night → daytime sky at midnight, light from
   under ground `[Sourced]`.
 - Every lamp a shadowed omni → atlas thrash, thermal throttle.
 - Outline everything → doubled draw calls, colouring-book town.
@@ -742,7 +743,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
   everything equally has flattened the scene — reduce fill, don't
   raise key. Rim/back edge separates Elyra/enemies from ground;
   in iso, rim comes from actor shader (§11), not a placed light.
-- [ ] Hue-shift shadows cool (indigo/violet) and highlights warm;
+- [ ] Hue-shift shadows toward purple-black/violet (never blue/teal/indigo, PB-D4) and highlights warm;
   never just darken albedo. Corruption purple vs dark #14101C heraldry at
   night separates by value/shape/motion, not hue alone (30 §4.9).
 
@@ -787,7 +788,7 @@ weather/clock gameplay, 15 VFX, 06 map layout. All numbers
 - [ ] Each region gets a lighting card (key angle/colour, ambient,
   fog, practical temperature, shadow tint) within the one rig —
   West battlefield grey-amber, South warm-green shade, East forge
-  orange/cool stone, North pale blue-white, Center ruined divine
+  orange/pale stone, North pale white-violet, Center ruined divine
   white/grey (proposals; canon culture wins). Same rig, different
   keyframes — never per-region shader forks.
 - [ ] Interior/exterior transition: swap Environment + ambient +

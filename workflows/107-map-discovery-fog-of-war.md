@@ -1,7 +1,8 @@
 # 107 — Map Discovery & Fog of War
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: what the map knows (reveal/discovery/knowledge state) ONLY. Map UX, markers, fast-travel UI = 46 (pointer, not duplicated here). Neighbours: 21 gating, 80 secrets, 95 sanctuary. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: what the map knows (reveal/discovery/knowledge state) ONLY. Map UX, markers, fast-travel UI = 46 (pointer, not duplicated here). Neighbours: 21 gating, 80 secrets, 95 sanctuary. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 107 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] The map remembers where Elyra has been, not where
@@ -34,4 +35,5 @@ rehydrate of revealed set (20) · early-visit audit · marker-
 mode interaction test.
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 MF1 reveal = presence/sight-line only; objective markers never reveal fog (46 interaction test) · MF2 early-visit sets no story/host/fast-travel unlock; unrevealed names hidden · MF3 revealed set + sanctuary knowledge round-trip save/load. Owner: 107 maker, independent code QC. NOT RUN.

@@ -1,7 +1,7 @@
 # 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 48 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -181,7 +181,7 @@ all system facts **[S]** (sources §16), all Eclipsia translations **[P]**.
   guard-break, reach, fast combos, safe ranged, AoE) with **break
   pressure and animation commitment** as first-class axes.
 - **[S]** CrossCode: elemental modes change stats/arts/passives/status,
-  not just damage colour; Combat Arts cost 1/3/6 SP — blue SP recharges,
+  not just damage colour; Combat Arts cost 1/3/6 SP — SP recharges (CrossCode),
   further SP is earned by attacking (baseline rotation always available,
   expensive arts require engagement); Elemental Load forces Neutral at
   100% to prevent camping one element; many enemies/bosses have specific
@@ -1072,6 +1072,7 @@ invalidates every TTK until re-checked) or `07`/`25` timing change
 - [ ] Changelog rationale + keep/revert metric and date
 
 ## 14. QC gates
+**Gates status (2026-12-28):** owner = 48 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Verdicts only **PASS / FAIL / NOT RUN / BLOCKED**, with build, device,
 preset/assist state, band, and n as evidence. Maker never self-QCs;

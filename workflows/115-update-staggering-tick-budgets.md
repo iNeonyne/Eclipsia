@@ -1,7 +1,8 @@
 # 115 — Update Staggering & Tick Budgets
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: per-system update scheduling (tick rates/time-slicing/ms budgets). Neighbours: 08/52 perf, 17 AI, 47 NPC, 86 wildlife, 119 fixed tick. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
+> Gates: NOT RUN (2026-12-28) until run; owner = 115 maker; unblock = named evidence in body.
 
 ## 0. Verdict
 [Proposal] Nothing ambient updates every frame by default.
@@ -43,4 +44,5 @@ distance-ring freeze/resume · over-budget shed order ·
 frame-spike comparison before/after (113 log).
 
 ## 4. Gates (NOT RUN)
+NOT RUN as of 2026-12-28; unblock = evidence named below.
 TB1 rate/ms table (§1) held worst view in profiler; combat/telegraphs never staggered · TB2 slots spread (no frame-0 pile-up), stable across save/load · TB3 freeze/resume beyond neighbour ring with no pop; missed slot = one clamped run. Owner: 115 maker, independent code QC. NOT RUN.

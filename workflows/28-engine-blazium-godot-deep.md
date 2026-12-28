@@ -1,7 +1,7 @@
 # 28 — Engine Deep Dive: Blazium / Godot for HD-2D Mobile
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: Blazium engine truth for HD-2D cast + 3D town. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 ## 0. Verdict in one page
@@ -18,7 +18,8 @@
    are rejected — no flip ticket. Design inside the Compatibility
    subset from day one (§3): GPUParticles3D runs (transform
    feedback) minus trails/sub-emitters/SDF/`emit_particle()`;
-   no compute, volumetric fog, SDFGI/VoxelGI/SSR, FXAA/SMAA/TAA.
+   Decals run (≤8/surface) but rationed (24); no compute,
+   volumetric fog, SDFGI/VoxelGI/SSR, FXAA/SMAA/TAA.
 
 3. **Godot gives strong primitives, not a turnkey open world.** Scene
    composition, CharacterBody3D, navmesh, sprite animation (AnimatedSprite3D/SpriteFrames), MultiMesh,
@@ -230,6 +231,7 @@ not options. Any proposal to change renderer is a user decision
 with a full re-light + re-proof, not an agent ticket.
 
 ### 3.4 Proof gate (not a renderer decision)
+> Gate status 2026-12-28: NOT RUN until run; owner: 28 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 Owner: 28. Build one Briarford-density scene (town + foliage +
 accent lights + shard sprites/particles + fog) in gl_compatibility;
@@ -433,8 +435,7 @@ motion — do not write tickets for them. Blender animation serves
   rendered primitives are typically **2–3× scene vertex count**.
   Transparent objects sort/batch poorly — minimise, prefer alpha-scissor.
 
-`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/crystals/debris/shard
-swarms, **chunked by streamed cell and LOD level**, tight AABBs, visibility
+`[Eclipsia]` MultiMesh for grass/rocks/trees/fences/debris (never Elyra's 12 shards — separate 2D sprites, PB-D2), **chunked by streamed cell and LOD level**, tight AABBs, visibility
 ranges. Instances have no scripts/collision: add simplified StaticBody3D
 only where gameplay needs it. GridMap only where grid is diegetic
 (dungeon/ruin interiors, modular walls/floors, paving kits) — organic
@@ -443,8 +444,7 @@ rejects; towns/fields = hand-placed scenes + MultiMesh scatter. Iso
 camera = bounded frustum wedge looking down: frustum culling + streaming +
 visibility ranges do most work; occlusion culling pays mainly in dense
 towns/interiors — per-area toggle proven by profiling, never global
-assumption. LOD stack: auto mesh LOD (props/architecture; validate
-skinned separately) → visibility-range HLOD clusters (near detailed → far
+assumption. LOD stack: auto mesh LOD (props/architecture; cast is 2D sprites, no skinned LOD) → visibility-range HLOD clusters (near detailed → far
 merged proxy → culled) → distance fade/cull small props/decals/lights/
 particles, shadow casting off far/small. Iso distance varies less than
 first-person: tune ranges against actual camera height/zoom, prefer hard

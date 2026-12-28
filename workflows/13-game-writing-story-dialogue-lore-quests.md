@@ -1,7 +1,7 @@
 # 13 — Game Writing: Story, Dialogue, Lore, Quests
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 13 — writing, dialogue, quests, lore registers. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 13 — writing, dialogue, quests, lore registers. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 > Summary: 1. Writing vs narrative design; 2. Story architecture; 3. Characters and voice; 4. Quest writing; 5. Lore and worldbuilding; 6. Tools and data format (revised 2026-12-27; supersedes Yarn-best-fit); 7. ID law, save compatibility, automated validation; 8. Production workflow (agent team); 9. QC checklist (maker never self-QCs substantial writing); 10. Common failures; 10A. Foreshadowing & setup/payoff (added 2026-12-27); Sources (researched 2026-12-27, own-wording synthesis).
@@ -818,7 +818,7 @@ Lore always optional; never gate comprehension or progress on tier 3.
 ### 5.4 Consistency law
 World bible: rules (corruption = outside entity overwriting, never an
 element; white crystal = Elyra/sanctuary only; purple = corruption +
-Elyra scarf/lining; charcoal-black banner + gold trim = guidance),
+Elyra scarf/lining; #14101C banner + small red cross = guidance),
 names/spelling, timeline, who-knows-what, region culture/architecture,
 food/language details. Continuity editor checks every batch against
 canon + reveal ledger; writers may revise canon within dark-fantasy
@@ -997,6 +997,7 @@ journal opens >3/stage = objective line failing; p90 dwell >3× median =
 guidance failure. Quantitative says what, think-aloud says why.
 
 ## 9. QC checklist (maker never self-QCs substantial writing)
+> Gate status 2026-12-28: NOT RUN until run; owner: 13 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
 
 > Gate owner: 13 (writing, dialogue, quests, lore registers). NOT RUN = not a pass; unblock = run the named proof, record evidence. Code QC is independent (maker never self-QCs); no art-QC gate — user look verdict decides art.
 - [ ] Beat sheet approved before dialogue; turn written first
@@ -1043,7 +1044,7 @@ mechanism.
 **Target: invisible on first play, obvious on replay.** A twist feels
 surprising yet inevitable; setup without payoff is a broken promise,
 payoff without setup is cheating. Long-range ledger home stays 65 /
-canon §36.5; this section owns the plant craft. Reveal rationing: 59.
+canon `story/gdd-canon.md` §36.5; this section owns the plant craft. Reveal rationing: 59.
 
 1. **Ledger both ways:** every major reveal records plant, echo,
    payoff, channel, chapter, innocent reading, true meaning. Audit

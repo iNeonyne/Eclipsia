@@ -1,7 +1,7 @@
 # 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia)
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 45 — Vegetation / Nature Art + Foliage Performance (Eclipsia). Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 45 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -487,7 +487,7 @@ Production only for West now (§1.2); other rows are direction so West kit choic
 |---|---|---|
 | **West** (humans/battlefield) — Ch.1 | Oak-like broadleaf, orchard, wheat, hedgerows, meadow drifts; battlefield dead trees/dry grass | Round canopies, tended rows vs scarred wilds; muted greens, gold wheat accent |
 | South (beastfolk) | Dense broadleaf, big-leaf undergrowth, hanging vines (far-side), wetland reeds | Larger leaves, layered canopy, saturated deep greens — still no purple |
-| East (dwarves/dragons) | Pine/conifer tiers, hardy shrubs, sparse alpine tufts, dragon-scorched dead stands | Vertical tier silhouettes, blue-green needles, rock-integrated planting |
+| East (dwarves/dragons) | Pine/conifer tiers, hardy shrubs, sparse alpine tufts, dragon-scorched dead stands | Vertical tier silhouettes, desaturated grey-green needles (no blue, PB-D4), rock-integrated planting |
 | North (elves) | Tall slender trees, pale bark, fern banks, ordered groves | Vertical trunks, high canopy clearance, cool desaturated greens |
 | Center (ruined Threnos) | Overgrown ruins: ivy, root-split paving, pioneer shrubs in rubble, sanctuary-tended pockets | Vegetation reclaiming architecture; corruption stages strongest here |
 
@@ -540,15 +540,16 @@ Assert per vegetation asset/chunk: tris ≤ class budget; materials = shared `ma
 - Editor/desktop FPS quoted as vegetation proof; maker self-QC; candidate called final without independent QC + device capture.
 
 ## 15. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = 45 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
-Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/profile/log attached); **FAIL** = checked, does not meet rule, ticket stays open; **NOT RUN** = not yet checked (honest default, never implied pass); **BLOCKED** = cannot check, blocker named (device, build, decision). Makers never self-QC `[Canon]`; independent checker re-runs captures/profiles.
+Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/profile/log attached); **FAIL** = checked, does not meet rule, ticket stays open; **NOT RUN** = not yet checked (honest default, never implied pass); **BLOCKED** = cannot check, blocker named (device, build, decision). No independent art-QC gate (PB-D14): maker conformance + proof captures, **user look verdict** decides art; independent checker re-runs code/technical proof only (validator/profile/counts). Makers never self-QC code `[Canon]`.
 
 | Gate | Check | Evidence required |
 |---|---|---|
 | **V1 Construction** | §4 canopy A/B test run and recorded; species match §3.2 assignment | Captures day/night + device profile, decision written in §4/`30` |
 | **V2 Asset** | Per species: budget, pivot, atlas, alpha mode, vertex-colour contract, normals/backface, silhouette irregular | Validator log (§13.3) + in-engine strip-scene capture beside Elyra/well reference `[local 04]` |
 | **V3 Placement** | Keep-clear, clumping/swaths, spacing, tended-vs-wild language, corruption mask zero in plaza | Bake report per chunk (§9.3) + top-down debug + gameplay captures |
-| **V4 Readability** | Elyra/enemies/telegraphs/paths/interactables read through planting; south-edge walk; behind-tree/hedge/orchard occlusion + X-ray; max-wind combat | Capture set: plaza combat, street, field arena, orchard, night — independent reviewer sign-off |
+| **V4 Readability** | Elyra/enemies/telegraphs/paths/interactables read through planting; south-edge walk; behind-tree/hedge/orchard occlusion + X-ray; max-wind combat | Capture set: plaza combat, street, field arena, orchard, night — maker conformance + user look verdict (no art-QC gate) |
 | **V5 Performance** | Worst-screen instances/tris/draw calls/card coverage vs §9; chunk culling actually culls; shadow casters counted | Device profile (`08` method): POCO X6 Pro + weaker mid-range phone, release build, sustained/thermal, frame ms + draws recorded. Editor numbers = NOT RUN |
 | **V6 Wind** | Gusts travel, no sync, roots planted, amplitudes within caps, rotated instances sway in world direction, screen-edge tips not clipped | Video/capture sequence + AABB margin check |
 | **V7 States** | Season/story tint swap, corruption stages, sanctuary restoration, night read | Before/after captures per state; colour-law check (no purple/white-crystal violations) |
@@ -557,7 +558,7 @@ Status language `[local 41 §11]`: **PASS** = checked with evidence (capture/pro
 Current status at writing (2026-12-27): **V1–V8 all NOT RUN** — no vegetation assets, scatter bake or device profile exist yet under this playbook. Chapter 1 vegetation is not final, not candidate, not started; this file is the plan it will be built and judged against. Any status claim beyond NOT RUN needs the evidence column filled.
 
 ### Checklists (copy into tickets)
-**Maker — per species/batch:** brief with budgets ☐ construction per §3.2 ☐ tight cards/binary alpha/dilation ☐ vertex-colour contract ☐ one shared material/atlas ☐ collision/shadow/fade decisions ☐ GLB validator green ☐ strip-scene + gameplay captures day/night/wind ☐ counts vs §9 recorded ☐ **Independent checker:** re-run validator ☐ captures at gameplay zoom on phone resolution ☐ readability questions (§10.3) all yes ☐ keep-clear/colour-law spot checks ☐ device profile re-run for batch gate ☐ PASS/FAIL/NOT RUN/BLOCKED per gate with evidence links ☐ **Per area:** ecotope/species list ☐ authored beats placed ☐ scatter bake within chunk budgets ☐ transition corridors ☐ arena/path/plaza keep-clear verified in playtest ☐ backdrop/gating read ☐ worst-screen profile ☐
+**Maker — per species/batch:** brief with budgets ☐ construction per §3.2 ☐ tight cards/binary alpha/dilation ☐ vertex-colour contract ☐ one shared material/atlas ☐ collision/shadow/fade decisions ☐ GLB validator green ☐ strip-scene + gameplay captures day/night/wind ☐ counts vs §9 recorded ☐ **Independent code/technical QC only:** re-run validator ☐ counts/profile re-run for batch gate ☐ PASS/FAIL/NOT RUN/BLOCKED per technical gate with evidence links ☐ **User look verdict (art):** captures at gameplay zoom on phone resolution ☐ readability questions (§10.3) ☐ keep-clear/colour-law look ☐ **Per area:** ecotope/species list ☐ authored beats placed ☐ scatter bake within chunk budgets ☐ transition corridors ☐ arena/path/plaza keep-clear verified in playtest ☐ backdrop/gating read ☐ worst-screen profile ☐
 
 ## 16. Open decisions (for Neonyne / studio — not assumed)
 1. **Canopy construction** — solid vs card, decided by §4 A/B test evidence, not preference. Until then: NOT RUN.
@@ -744,7 +745,7 @@ Grounding failure, not triangle failure `[Sourced: grass realism research]`:
   world cell + kind salt, assigned to chunk by position (no border dup/gap).
 - **Structure:** clump centres ~1.2–2.0 m (swaths 3–6 m), nearest-centre
   inheritance of height/tint/facing/density falloff, ~20–30% loose fraction.
-  Poisson/blue-noise is **not** for grass (min-distance = park evenness);
+  Poisson-disc min-distance sampling is **not** for grass (min-distance = park evenness);
   reserve for trees/rocks/flower centres (`26`) `[Sourced: Blender scatter
   guidance — random suits grass, Poisson suits rocks]`.
 - **Wheat/crops:** separate row generator — field polygon + authored row
@@ -865,19 +866,20 @@ cards · pop (ring/tier/colour — §17.5/17.7 fixes) · Low tier bald (no groun
 compensation).
 
 ### 17.10 Grass QC gates GR1–GR8 (under V1–V8, all NOT RUN)
+**Gates status (2026-12-28):** owner = 45 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 | Gate | Pass condition |
 |---|---|
 | GR1 Mask legality | keep-clear/plaza/arena/corruption violations =0; mask debug reviewed |
 | GR2 Grounding | no float/sink beyond tolerance; root pixel sample vs ground within agreed delta; contact AO under trees/hedges; day+night |
-| GR3 Language | each zone reads as its §17.6 row unlabelled; gradient no unexplained seam; blind read by independent checker |
+| GR3 Language | each zone reads as its §17.6 row unlabelled; gradient no unexplained seam; blind read recorded for user look verdict (no art-QC gate) |
 | GR4 Readability | feet + telegraph edges visible at max wind; path traceable; motion clip per combat area |
-| GR5 Stability | no shimmer/crawl/pop in pan+walk motion, both pitches (−30°/−35.264°), Low vs High same viewpoint field colour matches |
+| GR5 Stability | no shimmer/crawl/pop in pan+walk motion, locked pitch −35.264° only (PB-D7), Low vs High same viewpoint field colour matches |
 | GR6 Performance | drawn tufts/tris/draws in budget; **grass GPU ≤1.0 ms weaker phone, ≤0.5 ms POCO** `[Proposal]`; AGI per-draw evidence; thermal soak minute-25 verdict; editor = NOT RUN |
 | GR7 States | every state passes GR2–GR4 own capture; plaza clean all states |
 | GR8 Determinism | re-bake hash identical; boundary crossing no pop/gap/dup; return identical |
 
-Capture matrix minimum: every zone day/High/both pitches still; combat zones
+Capture matrix minimum: every zone day/High at locked pitch −35.264° only; combat zones
 +telegraph+max wind+motion; every zone once night; meadow/wheat/battlefield
 Low-vs-High pairs; boundary clip; per-state east edge/sanctuary. Real Blazium
 renderer, internal unless Neonyne asks. Prototype order before locking:
@@ -927,7 +929,7 @@ patches, shaped by moisture, soil, light, grazing/mowing and disturbance
   props on top `[Proposal]`. Management state is authored per zone
   (§17.6), scatter only fills it.
 - **No purple/white accents** `[Canon]`: flower drifts use West palette
-  (cream, gold, muted red/blue in small amounts); purple only as corruption
+  (cream, gold, muted red in small amounts; no blue, PB-D4); purple only as corruption
   stage, white crystal never as flower/seed-head dressing.
 
 ### 17.12 Briarford / Chapter 1 grass recipe `[Proposal]`
@@ -1003,6 +1005,7 @@ an unlabelled capture, its recipe is wrong (GR3).
   tuft meshes under different names (reuse rule); variants are data.
 
 ### 17.16 Prototype order + gates GR9–GR12 (all NOT RUN)
+**Gates status (2026-12-28):** owner = 45 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Prototype in this order, one variable at a time: drift recipe (dominance
 ratios) → ecotone width → seed-head density → gust lightening on/off →
@@ -1011,7 +1014,7 @@ bend radius/recovery → night value drop → Low-tier drift preservation
 
 | Gate | Pass condition |
 |---|---|
-| GR9 Community | unlabelled captures: checker names zone + management state; dominance/accent ratios in recipe; no confetti/checkerboard |
+| GR9 Community | unlabelled captures: zone + management state named in maker conformance, user look verdict decides; dominance/accent ratios in recipe; no confetti/checkerboard |
 | GR10 Ecotone | path/water/wall/canopy edges blend over authored width; no species/density cliff or straight edge |
 | GR11 Interaction | bend parts and recovers, feet/telegraphs/loot readable at max wind+bend; no state leak after leaving |
 | GR12 Tier parity | Low vs High same viewpoint: same drifts/zones/read, only density/detail reduced; device profile per GR6 |

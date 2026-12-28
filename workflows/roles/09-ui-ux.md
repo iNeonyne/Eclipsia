@@ -1,19 +1,18 @@
 # 09 — UI/UX Role: Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: UI/UX + accessibility owner (in scope); coverage 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
-> **Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
-> **Identity anchors given in the brief:** ink / gold UI, text dialogue
-> (no voice acting).
-> **Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
-> **(S)** sourced starting point from a cited guide, **(T)** to-tune
-> placeholder to be replaced by playtest/device data. Never present
-> (S)/(T) as locked canon.
-> **Process authority:** `../../studio/OPERATING-CONTRACT.md`
-> (canon §35) governs process; `gdd-canon.md` governs story/design facts.
-> Core loop: Inspect → Research → Design → Prototype → Implement → Test →
-> Capture → Review → Improve. Makers never self-QC proof claims.
+**Project:** Eclipsia — HD-2D mobile-only Android action RPG (2D cast 256×384, isometric 3D town, `gl_compatibility`).
+**Identity anchors given in the brief:** ink / gold UI, text dialogue
+(no voice acting).
+**Status of numbers:** **(L)** locked Eclipsia rule from canon/brief,
+**(S)** sourced starting point from a cited guide, **(T)** to-tune
+placeholder to be replaced by playtest/device data. Never present
+(S)/(T) as locked canon.
+Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects.
+Core loop: Inspect → Research → Design → Prototype → Implement → Test →
+Capture → Review → Improve. Makers never self-QC proof claims.
 
 ---
 
@@ -66,7 +65,6 @@ how numbers are shown).
 | Dialogue presentation | Text box, name plate, portrait frame, typewriter rules, choices, log/history, skip/auto policy, text-speed + text-size settings |
 | Design system | White/gold tokens, typography scale, spacing scale, panel/button/slot states (normal/pressed/disabled/focused/selected/locked), nine-patch/StyleBox specs, icon grid + naming, motion/feedback timings |
 | Accessibility (UI side) | Contrast, text scaling, touch targets, colour-independent meaning, reduced motion/flash, remappable/scalable controls, subtitle-equivalent for audio cues (with Audio) |
-| Localisation readiness | String keys (no baked text in images), expansion room, RTL/numeral notes, longest-string testing |
 | UI implementation in engine | Blazium/Godot `Control` scenes, one project `Theme`, anchors/containers, safe-area handling, touch focus order (mobile-only) |
 | UX research & playtest of UI | Task-based tests ("equip/switch form", "find objective", "change text size"), mis-tap logging, first-session funnel notes |
 
@@ -220,7 +218,7 @@ back → resume must never unpause the world by accident or lose state.
   easy thumb zones, no cross-screen reaches during combat, mis-tap
   rate observed in a 5-minute fight.
 - **Extreme-content test:** max values, longest names, +30% string
-  expansion (localisation proxy), large-text setting at maximum (S).
+  expansion (long-string stress), large-text setting at maximum (S).
 - **State test:** empty inventory, full inventory, locked form,
   ultimate on cooldown, HP at 1 (post-ultimate floor), boss + dialogue
   interruption, death during panel-open.
@@ -249,7 +247,13 @@ its states, strings, sounds, and accessibility pass are in.
 
 ---
 
-## 6. Design standards (the numbers)
+## 6. Design standards (numbers owner: topic 16)
+
+Numeric UI standards (touch sizes, text floors, contrast, token
+values) are owned by `../16-ui-ux.md` — this section is the role
+summary only; on any conflict 16 wins and this copy is the defect.
+Dark tokens are the purple-black **#14101C** family (PB-D4): no
+navy/blue-black ink values.
 
 ### 6.1 Touch & thumbs (S)
 - Minimum touch target **48×48 dp** (Android guidance; Apple floor is
@@ -281,16 +285,16 @@ its states, strings, sounds, and accessibility pass are in.
   non-stylised alternative if the display face hurts legibility.
   Fonts must be licence-clean for commercial shipping (check before
   use; record provenance).
-- Never bake text into panel/icon art (localisation, scaling).
+- Never bake text into panel/icon art (text scaling breaks it).
 
 ### 6.3 White/gold system (brief L; values T — verify contrast)
 Proposed starting tokens, to be confirmed against real captures:
 
 | Token | Starting value (T) | Use |
 |---|---|---|
-| `ink-900` | `#14161C` | Panel base, dialogue box |
-| `ink-700` | `#1E2129` | Raised panel, button normal |
-| `ink-500` | `#2A2E3A` | Button pressed/selected fill |
+| `ink-900` | `#14101C` | Panel base, dialogue box (purple-black family, PB-D4) |
+| `ink-700` | `#211A2E` | Raised panel, button normal (purple-black family) |
+| `ink-500` | `#322747` | Button pressed/selected fill (purple-black family) |
 | `gold-500` | `#C9A227` | Borders, ornaments, icons, name plates |
 | `gold-300` | `#E8C96A` | Highlights, focus ring, important numerals |
 | `parchment` | `#F2EAD8` | Body text on ink |
@@ -459,7 +463,7 @@ Rules:
 | Direction | Partner | What crosses the boundary | Form |
 |---|---|---|---|
 | In | Game Design / Combat | Feature spec, data fields + ranges, cooldown/ultimate rules, telegraph language | Ticket + data contract; UI returns feasibility + screen cost |
-| In | Writers | Dialogue nodes (speaker, line, choices, conditions), journal/objective text, tutorial copy | Structured data with stable IDs + localisation keys, never raw strings pasted into scenes (S) |
+| In | Writers | Dialogue nodes (speaker, line, choices, conditions), journal/objective text, tutorial copy | Structured data with stable IDs, never raw strings pasted into scenes (S) |
 | In | Art | Icons, portraits, panel ornaments, motif (Icon B) | Transparent PNG + slice margins + style-family reference; UI returns grid/size/state requirements *before* production |
 | In | Level/World | Region names, sanctuary list, marker taxonomy, map art | Marker spec table; UI returns map-screen requirements |
 | In | Engineering | Save/settings schema, input actions, performance budget | Schema doc; UI returns event list UI needs to observe |
@@ -517,7 +521,7 @@ checks are never presented as Chapter readiness (L).
    the same tap; confirm that also closes the panel beneath.
 9. **Disabled without reason** — grey button, no explanation, no path
    to enable.
-10. **Baked text in art** — unlocalisable, unscalable, blurry at
+10. **Baked text in art** — unscalable, blurry at
     large-text settings.
 11. **Per-screen one-off styling** — five button families, three golds;
     the "every banner looks different" mistake in UI form (L).
@@ -671,7 +675,7 @@ locking.
 - Blazium Control node reference:
   https://docs.blazium.app/classes/class_control.html
 - Dialogue system design: data/runner/view split, typewriter, choices,
-  localisation keys, expansion room:
+  string keys, expansion room:
   https://gameportalscript.com/blog/html5-2d-dialogue-system
   and https://devforgeunity.com/unity-dialogue-system-tutorial/
 - Dialogue box readability: narrow box, short lines, 30–60 cps,

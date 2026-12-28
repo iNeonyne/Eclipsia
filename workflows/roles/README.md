@@ -1,7 +1,7 @@
 # Team Roles — Eclipsia
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–121 an accountable role; topic files own their numbers. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: role index + coverage matrix (ownership, not companion claims); coverage matrix below assigns every topic 61–121 an accountable role; topic files own their numbers. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: `../BOUNDARIES.md`.
 
 16 role workflow references (researched 2026-12-27; roles 07→06 and
 15→14 merged and stubs deleted 2026-12-28). Each: purpose, responsibilities, inputs/outputs, workflow, checklist, handoffs, QC gates PASS/FAIL/NOT RUN, anti-patterns, Eclipsia specifics, sources.
@@ -23,7 +23,7 @@
 17. [Playbook Scout](17-playbook-scout.md) — researches missing/useful Playbooks, gap backlog, library hygiene (added 2026-12-27)
 18. [Balance Designer](18-balance-designer.md) — whole-game balance coherence: curves/bands, form/skill viability, encounter budgets, degenerate-loop audit, canonical tables/simulation/telemetry, tuning gates B1–B7; Lead B accountable, Lead E QC dotted line (added 2026-12-27)
 
-Rules: Neonyne director gates identity/canon/publish/spend/listening/device. Makers never self-QC code (independent code QC). No independent art-QC gate (maker conformance + Neonyne look verdict decides art). One digest. Latest Neonyne direction > canon > BOUNDARIES owner Playbook > role file. The 2026-12-28 HD-2D lock (header above) supersedes former pure-2D / Android+desktop / fully-3D-cast text. Role files: 16 active roles (07 merged into 06, 15 merged into 14;
+Rules: Neonyne director gates identity/canon/publish/spend/listening/device. Makers never self-QC code (independent code QC). No independent art-QC gate (maker conformance + Neonyne look verdict decides art). One digest. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. The 2026-12-28 HD-2D lock (header above) supersedes former pure-2D / Android+desktop / fully-3D-cast text. Role files: 16 active roles (07 merged into 06, 15 merged into 14;
 stubs deleted 2026-12-28) — narrative, HD-2D cast, VFX, pipeline and accessibility coverage is mapped onto existing roles below; no new role files. Counts reconciled 2026-12-28: 119 topics, 16 roles, 27 tool files.
 
 ## Ownership matrix — roles × coverage topics 61–121
@@ -31,7 +31,7 @@ stubs deleted 2026-12-28) — narrative, HD-2D cast, VFX, pipeline and accessibi
 Roles own RACI/handoffs; topics own rules/numbers (BOUNDARIES).
 Coverage ownership (accountable role per subject; topic files own
 numbers): writer/narrative → role 02 (13 continuity, 09 surfaces);
-HD-2D cast → roles 05/08; texture/material → role 06 (ex-07 merged);
+HD-2D cast incl. 121 contract → roles 05/08 (accountable); texture/material → role 06 (ex-07 merged);
 VFX/tech-art → role 06 (04 timing, 08 markers); pipeline/tools →
 role 12 (01 delivery, 11 QC, 16 topology); accessibility → role 09
 (in scope); RACI/capacity single truth → role 14 (ex-15 merged;
@@ -43,9 +43,9 @@ role 12 (01 delivery, 11 QC, 16 topology); accessibility → role 09
 | [02](02-design-roadmap.md) | design/roadmap + writer/narrative | 62–66, 68, 73, 75, 79, 81, 88, 89, 94, 98 (narrative structure + systems design) |
 | [03](03-level-town-design.md) | level/town layout | 69, 72, 73, 75, 79, 80, 85, 87, 89–91, 95, 97, 99, 102, 107, 111 |
 | [04](04-gameplay-combat.md) | gameplay/combat code (VFX construction: 06) | 61, 70, 73, 75–78, 85, 87, 90, 92, 93, 95–101, 103, 106, 110, 115–119 (incl. VFX-facing 70/100/106) |
-| [05](05-character-art.md) | HD-2D character art/portraits | 61, 63, 67, 70, 73, 86, 110, 120 (HD-2D cast, portraits, sprite cleanup) |
+| [05](05-character-art.md) | HD-2D character art/portraits | 61, 63, 67, 70, 73, 86, 110, 120, **121** (HD-2D cast, portraits, sprite cleanup; accountable for 121 with 08) |
 | [06](06-prop-environment-art.md) | prop/environment + texture/material (ex-07) + VFX/tech-art | 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town) |
-| [08](08-rig-animation.md) | sprite animation/directions + rig where required | 61, 67, 70, 86, 100, 106, 110, 120 (HD-2D sprite directions/animation; 3D rig only where a topic owner requires it) |
+| [08](08-rig-animation.md) | sprite animation/directions + rig where required | 61, 67, 70, 86, 100, 106, 110, 120, **121** (HD-2D sprite directions/animation; accountable for 121 with 05; 3D rig only where a topic owner requires it) |
 | [09](09-ui-ux.md) | UI/UX + accessibility owner | 64, 67, 71, 77, 78, 80–83, 88, 92, 94, 96, 98, 105–107 |
 | [10](10-audio.md) | audio | 64, 67, 72, 73, 78, 79, 87, 89, 92, 95, 99, 102, 105, 106, 108, 109 |
 | [11](11-test-qc.md) | test / independent code QC | 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate) |
@@ -53,5 +53,5 @@ role 12 (01 delivery, 11 QC, 16 topology); accessibility → role 09
 | [13](13-docs-continuity.md) | docs/canon continuity | 62–66, 68, 73, 74, 81, 94, 98, 107, 108, 114 (narrative canon/continuity) |
 | [14](14-team-making.md) | team making+leading, single RACI/capacity truth | 62, 66, 68, 74, 84, 88, 98, 104, 112, 114 |
 | [16](16-agents-game-making.md) | agent orchestration/pipeline | 66, 68, 70, 74, 84, 104, 112, 114–120 (agent pipeline incl. sprite cleanup) |
-| [17](17-playbook-scout.md) | playbook gaps/index hygiene | 61–121 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120) |
+| [17](17-playbook-scout.md) | playbook gaps/index hygiene | 61–121 (whole range for gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120, 121) |
 | [18](18-balance-designer.md) | balance coherence | 61, 70, 71, 73, 75, 76, 78, 80–82, 87, 88, 90, 92, 93, 95, 96, 98, 100, 101, 103, 106, 110 |

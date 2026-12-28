@@ -1,7 +1,7 @@
 # 47 — Ambient NPC / Town Life + Companion Follower
 
-> Locks: BOUNDARIES D1–D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
-> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence/tool status: BOUNDARIES.
+> Locks: BOUNDARIES PB-D1–PB-D15 — HD-2D 256×384 8/16, 12 shards separate, navy violation, RED telegraphs, gl_compatibility, pitch −35.264°, mobile-only Android.
+> Owner: 47 — Ambient NPC / Town Life + Companion Follower. Precedence: `studio/OPERATING-CONTRACT.md` §1 (7-step order); tool status: BOUNDARIES.
 > Gates: NOT RUN until run; owner = this file; unblock = named evidence in body.
 
 **Gate ownership:** owner = 47 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
@@ -660,12 +660,14 @@ a gate.
 5. Map activities/sprite actions (§12), reuse first. Barks/chats (§7).
 6. Companion pass (§9) in tightest lane/door/stair first, then plaza.
 7. Quest reactivity (§11) before/during/after. Perf (§13) on device.
-8. Independent QC (§16) — maker never self-QCs substantial work.
+8. Independent code/technical QC (§16) — maker never self-QCs code; art/look = user verdict, no art-QC gate (PB-D14).
 
 ## 16. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+**Gates status (2026-12-28):** owner = 47 playbook maker (this file); checker = independent code/technical QC only (makers never self-QC code), art/look verdict = user (no art-QC gate, PB-D14); every gate NOT RUN until run with named evidence in this section.
 
 Report each gate with exactly one verdict; NOT RUN is honest, never
-implied PASS. Independent reviewer, not the maker.
+implied PASS. Independent QC for code/technical proof only;
+look/legibility art verdicts are the user's (no art-QC gate, PB-D14).
 
 | # | Gate | PASS evidence |
 |---|---|---|
