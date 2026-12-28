@@ -61,8 +61,7 @@ conflict; this master is the complete working summary. Detail lives in
 **Title:** Eclipsia **[Confirmed, 2026-12-26]** (formerly Ruinlight; §22.1
 proposal to keep Ruinlight is superseded). Repository `iNeonyne/Eclipsia`.
 **Genre:** dark-fantasy action RPG. **Story:** fixed authored main story, no branching player-choice storyline **[Confirmed]**. **Chapter count is not a hard limit (Neonyne, 2026-12-26): Muse is free to change the chapter count/structure as the story needs; the 12-chapter/3-arc plan (Arcs I 1–4 / II 5–8 / III 9–12, delegated fix-all 2026-12-26) is the working outline, not locked canon.**
-**Presentation:** isometric dimetric pixel art for now; side camera parked as
-a later authored option outside demo scope **[Confirmed, 2026-12-26]**.
+**Presentation:** approved HD-2D target — isometric dimetric 3D environments with detailed pixel-art presentation and traditional 2D pixel-art character sprites (2026-12-28). Side camera remains parked as a later authored option outside demo scope. Renderer, animation and Android performance proof remain pending.
 **Engine:** Blazium Engine 0.9.149 + GDScript, project `~/workspace/Eclipsia-Godot`
 **[Confirmed, canon §34, Neonyne 2026-12-27]** — MIT Godot fork
 (Godot 4.8 line, latest stable 2026-12-26), superseding the same-day
