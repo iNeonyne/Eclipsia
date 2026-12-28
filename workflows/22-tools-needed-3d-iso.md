@@ -25,8 +25,10 @@ points: `game/tools/run_blazium.sh`, `game/tools/proof_ladder.sh`.
 
 ## NOT installed — do not write commands for these
 
-Krita, Inkscape, Audacity, LMMS, Material Maker, LibreSprite, laigter,
-sox, astcenc. Naming one as installed/primary is a defect; route the
+Krita, Inkscape, Audacity, LMMS, Material Maker, LibreSprite,
+Aseprite (paid), laigter, sox, astcenc, Sculta, pixfix, spright,
+jsfxr, scrcpy, inklecate, uv (full truth: BOUNDARIES Tool Status).
+Naming one as installed/primary is a defect; route the
 job to an installed tool above or raise an install ticket (below).
 Pixel Snapper is BANNED outright — no commands, no spikes.
 
@@ -40,7 +42,8 @@ Pixel Snapper is BANNED outright — no commands, no spikes.
    merge static props by material; never quantize engine GLBs (41).
 4. Draw-call budget: BOUNDARIES pointer only — never restate numbers.
 5. Free + licence-checked + official source + hash where published +
-   headless smoke test + record in `tools/APPS.md`. Downloaded code
+   headless smoke test + record in repo-root `../../tools/APPS.md`
+   (not `workflows/tools/`). Downloaded code
    that fails execution-risk check needs explicit user approval.
    No signup, spend, publish, or external upload without go.
 6. Muse handles tool search/install/configure automatically for free
@@ -58,8 +61,8 @@ Pixel Snapper is BANNED outright — no commands, no spikes.
 Skip: paid/signup tools, MCP/network editor services without security
 review + explicit go, second texture encoder, any banned tool above.
 
-## Gate
-> Gate status 2026-12-28: NOT RUN until run; owner: 22 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
+## Gate (NOT RUN 2026-12-28; owner: 22; unblock: evidence below;
+independent code QC; art = Neonyne look verdict)
 
 Owner: 22. PASS = every command in a ticket names an installed tool
 above and its smoke output is recorded; FAIL = command names a

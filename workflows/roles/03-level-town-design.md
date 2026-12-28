@@ -4,17 +4,21 @@
 > Owner: level/town layout and playable space; coverage 69, 72, 73, 75, 79, 80, 85, 87, 89–91, 95, 97, 99, 102, 107, 111. Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
-**Project frame (brief):** Eclipsia — 3D isometric dark-fantasy action RPG,
-Blazium/Godot, Blender-authored assets, mobile-only Android, built by an agent team.
+**Project frame (brief):** Eclipsia — HD-2D dark-fantasy action RPG:
+detailed 2D cast (256×384, PB-D1) in a 3D isometric town
+(Blender-authored town/props, never a 3D cast), Blazium/Godot,
+mobile-only Android, built by an agent team.
 **Topic workflows:** `../06-level-town-design.md` (craft detail),
 `../01-godot-3d-isometric.md` (camera/engine), `../07-combat-design.md`
 (encounters), `04-gameplay-combat.md` (this folder, the sister role).
 **Number discipline:** **(L)** locked Eclipsia rule, **(S)** sourced starting
 point to tune, **(T)** to-tune placeholder invented for a first test. Never
-present (S)/(T) as canon. Locked here: telegraph floor **0.45 s**, **≤6
-enemies alive / ≤3 simultaneous telegraphs**, boss phases **66% / 33% HP**,
-shard forms **Dual Blades / Sword / Scythe**, each **3 skills + 1 ultimate**
-(L, studio contract / workflow 07).
+present (S)/(T) as canon. Locked inputs (topics own the numbers):
+telegraph floor **0.45 s**, **≤6 enemies alive**, attack-token pool
+**1 Ch1 / 2 standard / 3 late** (07/17; ≤3 telegraphs is the
+separate ceiling), boss phases **66% / 33% HP**, shard forms
+**Dual Blades / Sword / Scythe** at full kit (3 skills + 1 ultimate
+each) — **Ch1 kit = Dual + Dawnbrand only** (49/70).
 **Maker ≠ QC.** The agent who builds a level never passes its own gate.
 Independent QC, integrator, and Neonyne gates (publish / canon-identity /
 device verdict) sit outside this role.
@@ -229,11 +233,13 @@ stopped (failed communication), where they went unexpectedly, time per beat
 (a beat 10× its neighbour = difficulty cliff), what they say the area is
 about vs. the one new idea. Three external testers at grey stage; structural
 failure shows on the first player (S). Self-runs first (sourced bar: ≥3 self
-+ 1 naive before art, S). Fix the blockout, not the player. Log decisions
++ 1 naive before art, S) — that bar, not Gate A3's external count,
+  is the Ch1 greybox-exit leg; external-tester legs are NOT RUN
+  until testers are actually recruited/run (27). Fix the blockout, not the player. Log decisions
 attached to the area doc (O7).
 
 ### Step 7 — Greybox-exit check, then dress (not an art-QC gate; PB-D14)
-Nothing textured/lit until §8 Gate A passes. Dress in layers, re-checking
+Nothing textured/lit until §8 Gate role03 A passes. Dress in layers, re-checking
 readability after each: ground system (macro terraces/roads → medium paving/
 desire lines → micro wear; irregular transitions, object-ground contact —
 decorations do not fix flat ground) → architecture (culture-reflecting,
@@ -276,7 +282,7 @@ never present internal checks as chapter readiness.
 - [ ] Routines are data slots on named anchors; crossings create natural meetings (S)
 - [ ] Activity layers overlap; town differs by time/story state
 - [ ] Storytelling props per node, subtle, uncaptioned (S)
-- [ ] Services findable by landmark + signage, not only minimap
+- [ ] Services findable by landmark + signage (no live minimap in Ch1, 46)
 
 **Isometric / technical**
 - [ ] Designed and tested from locked camera rig (pitch/yaw/size in metrics block)
@@ -285,7 +291,7 @@ never present internal checks as chapter readiness.
 - [ ] Collision chamfered at street corners; no knee-height snags, no invisible walls where geometry implies passage (S)
 - [ ] Doorways comfortably wider than capsule; only fixed doorway widths used (S)
 - [ ] Navmesh baked + paths tested in every story state
-- [ ] Greybox gate (§8A) passed before any art (S)
+- [ ] Greybox gate (§8 role03 A) passed before any art (S)
 
 **Combat space**
 - [ ] Arena from dash/telegraph metrics; exit lanes clear; safe pocket present (S)
@@ -323,35 +329,35 @@ claims; mock/concept substitutes never count.
 ### Gate A — Greybox → Art (all must PASS)
 | # | Criterion | PASS | FAIL |
 |---|---|---|---|
-| A1 | Metrics traceability | Every distance in metrics block (version named) | Any distance sized by eye |
-| A2 | Playability | Start→finish in-engine, gameplay camera, no teleport/noclip | Any softlock, snag, invisible wall |
-| A3 | Naive testers | ≥3 external testers completed (S); hesitations logged + addressed | <3, or testers briefed/hinted |
-| A4 | Duration | Time-to-complete within ±30% of target (S) | Outside band without accepted reason |
-| A5 | One new idea | Stated in one sentence in O1; testers can echo it | Cannot state it / testers describe a different area |
-| A6 | Grid | All geometry on-grid; no loud off-grid markers remain | Off-grid geometry unmarked |
-| A7 | Readability | 1–2 s + squint tests pass at every node | Any node fails |
-| A8 | Combat space | Pockets meet §6 combat checklist; caps (L) fit | Exit lane blocked; no safe pocket in long fight |
-| A9 | Known cuts | Cuts/open questions written down | Silent scope loss |
+| role03 A1 | Metrics traceability | Every distance in metrics block (version named) | Any distance sized by eye |
+| role03 A2 | Playability | Start→finish in-engine, gameplay camera, no teleport/noclip | Any softlock, snag, invisible wall |
+| role03 A3 | Naive testers | ≥3 self-runs + 1 naive tester completed (S); hesitations logged + addressed (external-tester expansion NOT RUN until run, 27) | Fewer, or testers briefed/hinted |
+| role03 A4 | Duration | Time-to-complete within ±30% of target (S) | Outside band without accepted reason |
+| role03 A5 | One new idea | Stated in one sentence in O1; testers can echo it | Cannot state it / testers describe a different area |
+| role03 A6 | Grid | All geometry on-grid; no loud off-grid markers remain | Off-grid geometry unmarked |
+| role03 A7 | Readability | 1–2 s + squint tests pass at every node | Any node fails |
+| role03 A8 | Combat space | Pockets meet §6 combat checklist; caps (L) fit | Exit lane blocked; no safe pocket in long fight |
+| role03 A9 | Known cuts | Cuts/open questions written down | Silent scope loss |
 
 ### Gate B — Dressed scene → Integration
 | # | Criterion | PASS | FAIL |
 |---|---|---|---|
-| B1 | Readability survived art | Squint + 1–2 s tests still pass dressed | Art merged path/threat/objective |
-| B2 | Occlusion | South-edge walk: player/NPC/telegraph never hidden (or fade works) | Any hidden telegraph/interactable |
-| B3 | Visual language | Danger/interactable/safe cues unborrowed; heraldry consistent | Decorative use of danger colour/shape |
-| B4 | Navigation | Navmesh baked from final collision; routine/patrol paths pass per story state | NPC/enemy stuck, corner-cutting through geometry |
-| B5 | Town life | Routines run unassisted one full cycle; crossings occur; services reachable | Statues, blocked anchors, dead districts |
-| B6 | States | Each story-state variant toggles without breaking nav/collision/routines | Variant breaks paths or gating |
-| B7 | Performance | Frame budget met on target device class (perf role verdict) | Editor-only performance |
-| B8 | Affordance honesty | Everything that looks enterable/crossable is; secrets have tells | False affordance found by QC |
+| role03 B1 | Readability survived art | Squint + 1–2 s tests still pass dressed | Art merged path/threat/objective |
+| role03 B2 | Occlusion | South-edge walk: player/NPC/telegraph never hidden (or fade works) | Any hidden telegraph/interactable |
+| role03 B3 | Visual language | Danger/interactable/safe cues unborrowed; heraldry consistent | Decorative use of danger colour/shape |
+| role03 B4 | Navigation | Navmesh baked from final collision; routine/patrol paths pass per story state | NPC/enemy stuck, corner-cutting through geometry |
+| role03 B5 | Town life | Routines run unassisted one full cycle; crossings occur; services reachable | Statues, blocked anchors, dead districts |
+| role03 B6 | States | Each story-state variant toggles without breaking nav/collision/routines | Variant breaks paths or gating |
+| role03 B7 | Performance | Frame budget met on target device class (perf role verdict) | Editor-only performance |
+| role03 B8 | Affordance honesty | Everything that looks enterable/crossable is; secrets have tells | False affordance found by QC |
 
 ### Gate C — Area done (chapter integration)
-- C1: Gates A+B PASS by **independent** QC (maker's own run = NOT RUN).
-- C2: Decision log + playtest log archived with the area; metrics version
+- role03 C1: Gates A+B PASS by **independent** QC (maker's own run = NOT RUN).
+- role03 C2: Decision log + playtest log archived with the area; metrics version
   recorded so future movement changes trigger re-walk.
-- C3: No placeholder geometry/assets remain labelled as final; candidate vs.
+- role03 C3: No placeholder geometry/assets remain labelled as final; candidate vs.
   final status stated plainly.
-- C4: Open issues are tickets with owners, not chat memory.
+- role03 C4: Open issues are tickets with owners, not chat memory.
 
 ---
 
@@ -398,7 +404,7 @@ east edge — safety and threat readable from one screen.
 ### District / node plan
 | Node | Role | Landmark / identity | Functions |
 |---|---|---|---|
-| Plaza | Central node, meeting place, quest crossings | Well + banner poles; white banners, small red cross (heraldry) | Market stalls, notice board, NPC crossings, festival state |
+| Plaza | Central node, meeting place, quest crossings | Well + banner poles; #14101C banners, red cross (heraldry, PB-D4) | Market stalls, notice board, NPC crossings, festival state |
 | Shrine terrace | Primary landmark, sanctuary, vista over town | Shrine silhouette above roofs, warm light, steps as leading line | Rest/sanctuary, lore, key dialogue, Dawnbrand-resonance staging |
 | Orchard | Livelihood district, calm trough, secret space | Ordered tree rows vs. organic streets; press/barrels | Pickers' routines, side quest, hidden-path tell between rows |
 | Ford | Edge/transition, reason the town exists, exit to wilds | Water motion/sound, ford-warden post, cart ruts | Travel gate, deliveries, first-combat staging on far bank |
@@ -445,16 +451,17 @@ Elyra/sanctuary only, never generic decoration.
 ### Briarford-specific checks
 - [ ] From ford arrival the shrine is visible; from shrine, plaza + orchard +
       east edge all identifiable.
-- [ ] White/red-cross heraldry consistent on banners, gate, warden post;
+- [ ] #14101C + red-cross heraldry consistent on banners, gate, warden post;
       corruption palette absent from plaza/orchard.
 - [ ] Orchard canopy never occludes player/telegraphs (height/fade test).
 - [ ] Ford reads crossable (shallows, stones, ruts); gating state visible
       before the player commits.
 - [ ] East-edge gradient teaches danger language before any fight there.
 - [ ] Festival/threatened/after variants toggle without breaking nav/routines.
-- [ ] Shard-form reach (Dual Blades close / Sword arcs / Scythe wide, L
-      structure) fits plaza-adjacent pockets without clipping stalls/props —
-      verified with role 04's reach metrics, not by eye.
+- [ ] Ch1 shard-form reach (Dual Blades close + Dawnbrand arc only;
+      Sword/Scythe reach legs DEFERRED to Ch2/Ch4) fits plaza-adjacent
+      pockets without clipping stalls/props — verified with role 04's
+      reach metrics, not by eye.
 
 ---
 

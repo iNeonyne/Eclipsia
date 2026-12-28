@@ -11,7 +11,8 @@ never a hiding place for a stall or a story beat.
 
 ## 1. Rules
 - Closed set: fade-to-black (scene/chapter), sanctuary-light
-  dissolve (fast travel/respawn [Canon] white = sanctuary only),
+  dissolve (respawn, and fast travel only once a sanctuary network
+  exists — none in Ch1, §2 [Canon] white = sanctuary only),
   chapter card (chapter open only), loading screen (only when a
   real load exceeds ~1 s; never fake-wait a fast load).
 - Input locks exactly for the visual lock, no longer; buffered

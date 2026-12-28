@@ -1,7 +1,7 @@
 # 12 — Blender 3D Modeling Deep Reference (Eclipsia)
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 12 — deep Blender technique for town/props. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: deep Blender technique + 3D-model layers (town/props only; no 3D cast). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
 > Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender); Materials for glTF/Godot; Modular kits deep dive; Geometry Nodes scatter; Optimization deep dive; Export checklist (GLB → Godot/Blazium); Agent workflow: headless Blender Python (this machine); Layers in 3D models — deep dive (2026-12-27); Common mistakes (field guide); Practice exercises (learning path); QC checklist with measurable gates; Professional workflow + tricks (2026-12-28); Sources.
@@ -19,7 +19,7 @@ This file deliberately does **not** repeat the asset-specific workflows:
 | Pixel palette, texel-density decision test, Closest/Nearest sampling | `04-pixel-textures-3d.md` |
 | 2D rig/animation (Skeleton2D/cutout) | `05-rig-animation.md` |
 | Iso camera, GLB pipeline, GridMap, occlusion in engine | `01-godot-3d-isometric.md` |
-| gl_compatibility renderer, frame budgets, device profiling | `08-mobile-performance-godot.md` |
+| Renderer/frame cost (52), device-proof gate (08), per-asset budgets (41) | `52-rendering-godot-mobile.md`, `08-mobile-performance-godot.md`, `41-asset-pipeline-import-validation.md` |
 
 File 12 is the layer under 02–05: form, silhouette, topology, bevels/normals, modifiers, sculpting, retopology, UVs, baking, texture paint, modular/scatter, optimization, export, headless Python — what "clean topology"/"bevel hero edges" mean and how to measure them.
 
@@ -68,8 +68,10 @@ minimum_readable_feature_m ≈ 3–4 px / screen_px_per_metre
 ```
 
 Worked example (locked camera, file 01/BOUNDARIES PB-D7): ortho ~9 m on a
-1080 px-tall render is ~120 px/m native (~80 px/m at Medium render scale
-0.67, 52 §9.1). A 3 px feature is ~2.5 cm native (~3.7 cm at Medium); a 1 cm bevel is
+1080 px-tall render is ~120 *screen* px/m native (~80 at Medium render
+scale 0.67, 52 §9.1) — screen density, not the 128 px/m town *texel*
+density (04); never conflate the two. A 3 px feature is ~2.5 cm native
+(~3.7 cm at Medium); a 1 cm bevel is
 sub-pixel as geometry but can still flash as a highlight line. A published
 mobile low-poly method derives the same floor from camera FOV/distance and
 treats detail under ~4 px as flicker/disappearing, and front-facing
@@ -213,7 +215,7 @@ texels. Starting proposal (validate at gameplay size; file 03 agrees):
 | Diameter / role | Sides |
 |---|---|
 | Small clutter, rope, crank, background posts | 6–8 |
-| Standard barrel, well ring, tree trunk, limbs | 8–12 (limbs 8–12, file 02) |
+| Standard barrel, well ring, tree trunk | 8–12 (no 3D limbs — cast is 2D sprites, 02/121) |
 | Large hero curve seen close (shrine arch, big bell) | 16, rarely 24 |
 | Tiny accents (nail, knob) | 6 or a box; often texture instead |
 
@@ -259,7 +261,7 @@ and vertices very close to edges. Cleanup rules:
 
 | | Hard surface | Soft/organic surface |
 |---|---|---|
-| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/shards — 2D cast) | Body, face, hair masses, cloak/scarf, rocks, trees, terrain |
+| Examples | Armour-plate props, gates, lamps, architecture (never Elyra's gloved hands/boots/shards — 2D cast) | Rocks, trees, terrain, statue/organic props (never body/face/hair/cloak — 2D cast) |
 | Forms | Planes, cylinders, crisp intersections, repeated modules | Tapered, asymmetric, flowing masses |
 | Topology | Quads + deliberate tris; n-gons cleaned; loops support edges | Quad flow follows anatomy/form; poles hidden |
 | Edges | Bevelled (1–3 segments) + sharp marking | Smooth; silhouette loops matter more than edge loops |
@@ -383,7 +385,7 @@ sculpt is reduced/baked (rocks, statues).
 |---|---|---|---|
 | Voxel Remesh | Rebuilds mesh as even-density manifold volume at a voxel size; fuses overlapping blockout pieces [S9] | Early blockout fusion, rocks, creatures, statues | Needs enclosed volume (holes break it); softens sharp edges; destroys UVs/flow [S9] |
 | Dyntopo | Adds/removes topology under the brush as you sculpt [S9] | Freeform exploration, gnarled organic detail | Uneven density, triangles; mutually exclusive with voxel remesh workflow [S9] |
-| Multiresolution | Subdivision levels on a clean quad base; sculpt high, adjust proportions low [S9] | Character/creature detail after retopo; bake source | Base must be clean quads, no non-manifold; topology frozen once subdivided; >5 levels gets slow [S9] |
+| Multiresolution | Subdivision levels on a clean quad base; sculpt high, adjust proportions low [S9] | Organic-prop/statue detail after retopo; bake source (never cast) | Base must be clean quads, no non-manifold; topology frozen once subdivided; >5 levels gets slow [S9] |
 
 Eclipsia default: **voxel-remesh blockout → retopo → multires detail →
 bake** for organic hero work; **direct modeling** for everything crisp.
@@ -414,8 +416,8 @@ matter more than brush count.
 
 ### Sculpt → game decisions
 
-- **Deforms (character/creature)?** Manual retopo mandatory; auto-retopo
-  is a draft at best (file 02).
+- **Deforms (animated prop/banner)?** Manual retopo mandatory;
+  auto-retopo is a draft at best. (Cast never deforms here — 2D, 05.)
 - **Static organic (rock, statue, stump)?** Decimate/remesh to budget +
   bake normal/AO from sculpt; flow only needs to shade and unwrap cleanly.
 - **Hard-surface detail (panel lines, rivets)?** Model or texture it;
@@ -433,7 +435,7 @@ are in file 02 (Production route); this is the deeper craft.
 
 | Method | Result quality | Use when |
 |---|---|---|
-| Manual (Poly Build / PolyQuilt, Shrinkwrap + face-project snap) | Full control of flow/poles/density | Anything that deforms; hero props; faces/hands |
+| Manual (Poly Build / PolyQuilt, Shrinkwrap + face-project snap) | Full control of flow/poles/density | Anything that deforms; hero props (never faces/hands — 2D cast) |
 | Quadriflow Remesh (built-in) | Decent quad flow on organic blobs; weak at joints/sharp edges | Draft cage for static organic; starting point to hand-fix |
 | Voxel Remesh + Decimate | Even triangles, no flow | Rocks/terrain/statues that only need silhouette + bake |
 | Decimate alone | Preserves silhouette, messy tris | LODs; background filler |
@@ -468,8 +470,8 @@ palette; this section is the geometry side.
 
 ### Seam strategy
 
-- Seams where nobody looks: undersides, backs, inner limbs, under
-  cloak/armour/roof overhang, inside the well [S10].
+- Seams where nobody looks: undersides, backs, under roof
+  overhang, inside the well [S10]. (No limb/cloak seams — 2D cast.)
 - **Every hard/sharp edge is also a UV seam** (or normal-map shading
   artefacts appear at the edge) — sharp edge = split normals = split UVs
   is one consistent rule [S10] (file 02).
@@ -504,8 +506,9 @@ simpler per-island check: island_px_width / island_world_width_m
   grid: squares square, same size everywhere [S11].
 - Density spread within an asset ≤ ~10–30% (sourced guidance ranges from
   ~10% "or it shows" to 1.3× spread; Eclipsia proposal: **±10%** for kit
-  pieces sharing a sheet, documented exceptions for face/hands) [S10].
-- Deliberate exceptions are fine (face +25–50%, soles/undersides −50%)
+  pieces sharing a sheet, documented exceptions only) [S10].
+- Deliberate exceptions are fine (hero focal face of a prop +25–50%,
+  soles/undersides −50%; never cast face/hands — 2D)
   if written in the brief [S10]; accidental drift is the defect.
 - Pixel-look twist: town/prop density is *low* (128 px/m town
   locked, PB-D7/file 04; 32/64 superseded) and identical across
@@ -719,7 +722,9 @@ the exported GLB, not the .blend [S4].
 
 ### LOD design
 
-- Ratios (sourced, files 02/03): LOD1 ≈ 40–50%, LOD2 ≈ 15–25% of LOD0.
+- Ratios (sourced, files 02/03): LOD1 ≈ 40–50%, LOD2 ≈ 15–25% of
+  LOD0 — the single statement; QC/practice "≈100/50/25" below is
+  shorthand for the top of these ranges, not a second spec.
 - Godot can auto-generate LODs on import and switch by screen size
   (lod_bias, Threshold Pixels); visibility ranges swap whole nodes at
   exact distances with fade margins [S16][S17].
@@ -770,10 +775,10 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
   factory-startup for pure-bpy build/audit/export scripts; **without** it
   (env vars above) when a script needs PolyQuilt/Mio3 UV/Print3D/TexTools,
   and enable add-ons explicitly in the script with an assertion.
-- Blender add-ons INSTALLED (tools/blender.md, verified
-  2026-12-28): TexTools 1.6.2, PolyQuilt Fork 1.46.8, Mio3 UV
-  2.2.0, 3D Print Toolbox 1.5.0 (`textools`, `PolyQuilt_Fork`,
-  `mio3_uv`, `print3d_toolbox`); Rigify is bundled with Blender.
+- Blender add-ons: installed-status/version truth = BOUNDARIES
+  Tool Status + `tools/blender.md` (do not restate versions here);
+  module names `textools`, `PolyQuilt_Fork`, `mio3_uv`,
+  `print3d_toolbox`; Rigify is bundled with Blender.
   Enable-check verified headless 2026-12-27 via
   `addon_utils.enable(...)`. A script that needs
   an add-on must fail loudly if enabling fails — never silently continue
@@ -787,7 +792,7 @@ export BLENDER_USER_SCRIPTS=$HOME/workspace/tools/blender-config/scripts
 |---|---|---|
 | PolyQuilt (fork) | Fast manual retopo quad drawing | GUI-oriented; agents use it via saved topology, not simulated clicks |
 | Mio3 UV | UV align/straighten, island tools | Operators need context override headless (below) |
-| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | Installed 1.6.2 (tools/blender.md); enable + assert headless before scripting |
+| TexTools | Texel density get/apply, padding, rectify, bake helpers (file 02) | Version: tools/blender.md; enable + assert headless before scripting |
 | Print3D Toolbox | Manifold/volume checks | Useful audit inspiration; agents usually audit via bmesh directly |
 | Rigify (bundled) | NOT a cast route (cast is 2D, 05 Skeleton2D); animated-prop rigs only if briefed | Do not enable for cast work |
 
@@ -1069,14 +1074,15 @@ the learning order; later exercises assume earlier gates.
 4. **UV + checker well:** unwrap a well-like ring+posts+roof; checker texture. Pass: squares square, density ±10% of chosen lock, seams hidden/hard-edge, padding ≥4 px at 256.
 5. **Trim-sheet wall set:** plain/window/door/corner walls on 1 m grid, one trim texture. Pass: test assembly snaps with zero offsets in engine; 1 material for the set.
 6. **Sculpt rock → game rock:** voxel blockout, sculpt planes/detail, decimate/retopo, bake normal+AO. Pass: ≤800 tris, bake seams invisible at gameplay size, silhouette preserved vs sculpt.
-7. **Organic retopo:** sculpt a simple creature head; manual retopo. Pass: quad-dominant, poles placed deliberately, bend/pose test without collapse, unwrap stretch acceptable on checker.
+7. **Organic retopo:** sculpt a simple organic prop/statue head; manual retopo. Pass: quad-dominant, poles placed deliberately, bend test (animated props only) without collapse, unwrap stretch acceptable on checker. (Never a cast creature — 2D cast.)
 8. **Scatter a clearing:** Geometry Nodes grass/rocks/trees with slope mask; export via MultiMesh-data route or chunked realize. Pass: recorded seed, density per m² stated, paths clear, draw calls counted in engine.
 9. **LOD house:** house shell LOD0/1/2 (auto + hand-fixed). Pass: ratios ≈100/50/25%, silhouette holds at swap distance, no popping at gameplay zoom.
 10. **Headless kit piece:** parameterised fence/stairs script → GLB + JSON audit + iso render, no GUI. Pass: re-running the script reproduces the asset; all computed gates PASS; re-import dims within 1 mm.
 
 
-## QC checklist with measurable gates
-> Gate status 2026-12-28: NOT RUN until run; owner: 12 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
+## QC checklist with measurable gates (NOT RUN 2026-12-28;
+owner: 12; unblock: evidence below; independent code QC;
+art = Neonyne look verdict, PB-D14)
 
 
 Per asset. **Computed** gates run in the audit script; **judged** gates

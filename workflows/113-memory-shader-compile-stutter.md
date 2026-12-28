@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: residency + shader-compile hitch contract ONLY. Pooling/allocation discipline = 118 (pointer). Neighbours: 08/52 perf, 20 streaming, 41 import budgets. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 113 maker; unblock = body evidence.
+> Gates: MS1/MS3 NOT RUN, MS2 FAIL on 2026-12-28 evidence; owner = 113 maker; unblock = body evidence (§4).
 
 ## 0. Verdict
 [Proposal] A hitch is a bug with a budget: first-use compile,
@@ -20,8 +20,8 @@ warmed, or pooled — never discovered by the player.
   (BOUNDARIES provisional table, 41/28) and cast/Elyra residency
   **≤80 MiB hard / 64 MiB target** (studio LEDGER evidence
   2026-12-28: frozen-tree worst resident 2,063.85 MiB
-  post-import vs 80 hard = FAIL, shipping-set decision LEDGER
-  queue LEDGER D13 residency DECIDED by user 2026-12-28 (BOUNDARIES
+  post-import vs 80 hard = FAIL, shipping-set decision
+  LEDGER D13 residency DECIDED by user 2026-12-28 (BOUNDARIES
   user-approvals record; D13 is the studio LEDGER namespace, not
   PB-D13) — so MS2 is currently FAILing evidence, not a clean
   NOT RUN, until the decided shipping set is applied and
@@ -37,7 +37,8 @@ warmed, or pooled — never discovered by the player.
   never telegraph/combat readability.
 
 ## 2. Chapter 1 slice
-Briarford warm-up list (shard forms, telegraphs, sanctuary),
+Briarford warm-up list (Ch1 kit Dual + Dawnbrand only — 49/70;
+RED telegraphs, sanctuary),
 chunk residency table, spike log on dev build.
 
 ## 3. Ticket checklist
@@ -45,7 +46,6 @@ Warm-up manifest · residency budget table · spike-log drill ·
 low-tier shed order test. (Alloc audit = 118.)
 
 ## 4. Gates (MS2 FAIL on current evidence; MS1/MS3 NOT RUN)
-NOT RUN as of 2026-12-28 except MS2 FAIL below; unblock = evidence named below.
 MS1 no first-use hitch: warm-up manifest covers 100% of
 incoming-area shaders/materials, spike log 0 frames >2× median
 (and none >33.4 ms) in drill · MS2 residency ceilings held in
@@ -55,6 +55,4 @@ evidence 2026-12-28 is FAIL (2,063.85 MiB; LEDGER D13 residency
 DECIDED 2026-12-28, re-measure still owed),
 re-measure on frozen tree after shipping-set pick · MS3 low-tier
 shed order sheds backdrop/ambience before telegraph/combat
-(shed list exercised in order, readability capture). Owner:
-113 maker, independent code QC; device numbers where stated.
-NOT RUN (MS2 current evidence FAIL as above).
+(shed list exercised in order, readability capture). Owner: 113 maker, independent code QC; device numbers where stated.

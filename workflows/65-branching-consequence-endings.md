@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: Branching strategy, long-range payoff ledger, endings/epilogue design. 13 owns choice classes, 20 save format. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = roles/02 + roles/13; unblock = body evidence.
+> Gates: Ch1 legs NOT RUN, later-chapter/epilogue legs DEFERRED, telemetry BLOCKED on 65-Q7 (2026-12-28); owner = roles/02 + roles/13; unblock = §19 evidence.
 
 **65 resolution — Corvin decision (canon-consistent):** **Corvin LIVES** (defeated Ch.9, not killed, office stripped, waystation confinement; canon §14.2/§25.5). This file owns payoff-ledger **governance** + epilogue staging for 62–66; the ledger rows' single home is canon `story/gdd-canon.md` §36.5 — siblings point there for rows and here for governance, and never keep a second row list.
 
@@ -164,7 +164,8 @@ A setup is any player-visible promise that the game remembers: a consequential c
 - **Payoff rhythm per chapter:** at least one payoff lands for every two new setups opened, and every chapter pays at least one setup from a previous chapter (the callback that teaches players the game remembers across distance).
 - **Distance pricing:** payoff 1 chapter out = normal; 2–3 chapters = needs a mid-point echo (a bark, an object seen again) so attribution survives; 4+ chapters / epilogue = reserved for arc-level setups (meal, name, bowl, grave) with echoes each arc.
 - **Epilogue is not a debt dump.** At most one-third of epilogue vignettes may be first-time payoffs; the rest must be *final* echoes of things already paid once. An ending that pays ten forgotten setups in five minutes reads as a summary screen, not a life (§8).
-### 5.4 Worked rows (illustrative, from canon setups)
+### 5.4 Worked shapes (illustrative only — not a second row list;
+canon §36.5 rows remain the single home)
 
 `[Canon setups; Proposal rows]` — shapes to copy, not new canon:
 
@@ -411,20 +412,26 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 ---
 
 ## 19. QC gates — PASS / FAIL / NOT RUN / BLOCKED
-**Gates (2026-12-28): NOT RUN;** owner = roles/02 + roles/13; checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
-
-All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows and Chapter 1 choice work lands in game; no gate passes on documents alone where it says in-game. Maker never self-QCs (58).
+**Gates (2026-12-28):** owner = roles/02 + roles/13; checker =
+independent code QC (PB-D14, art = user); unblock = named evidence
+here. **Ch1 legs NOT RUN** until ledger governance is applied to
+canon §36.5 rows and Chapter 1 choice work lands in game; legs
+needing later chapters/epilogue are **DEFERRED** and BRN8 is
+**BLOCKED** on 65-Q7 (BOUNDARIES gate-inflation rule 8) — neither
+ages as a Ch1 NOT RUN. No gate passes on documents alone where it
+says in-game. Maker never self-QCs (58). Cite gates qualified
+(`65 BRN1`).
 
 | Gate | Check |
 |---|---|
 | BRN1 Canon safety | No choice/branch touches a §2 lock; Nia/Corvin/ending/reveal unreachable by player input; in-game walk of refusal paths at each lock |
 | BRN2 Ledger completeness | Every T1+ flag in data has a ledger row; every row has payoff, deadline, owner, fallback; machine diff via 56 |
-| BRN3 Payoff landing | No open row past deadline at chapter close; echoes present for long-range rows; debt caps (§5.3) respected |
+| BRN3 Payoff landing | No open row past deadline at chapter close; echoes present for long-range rows; debt caps (§5.3) respected (Ch1 leg NOT RUN; later-chapter legs DEFERRED) |
 | BRN4 Promise calibration | Cold-reader audit: signalling vs. payoff per choice; no single-option menus; no overridden options; no flagless memory claims |
 | BRN5 Permutation walk | Headless dialogue walk covers all options incl. refusal/botched/out-of-order; interacting-flag scenes walked or harness-proven |
 | BRN6 Epilogue determinism (DEFERRED — epilogue) | Same save → same epilogue across loads/updates; every slot has fallback; skipper-save epilogue complete; variant IDs recorded |
 | BRN7 Cost honesty | Chapter units spent vs. §14 budget reported; unseen-content fraction estimated; overruns cut per §12.3, not thinned |
-| BRN8 Telemetry readiness | Commit events defined with denominators (§16) before instrumentation; no split targets; counts-with-denominators reporting |
+| BRN8 Telemetry readiness (BLOCKED on 65-Q7) | Commit events defined with denominators (§16) before instrumentation; no split targets; counts-with-denominators reporting |
 
 ## 20. Anti-patterns (detection test each)
 
@@ -452,7 +459,7 @@ All gates **NOT RUN** until ledger governance is applied to canon §36.5 rows an
 
 - **65-Q1 — Epilogue geography: RESOLVED** by canon §36.1.5 (Garden Rows home, travelling-alone deleted; §2.1). Not an open decision; do not re-ask.
 - **65-Q2 — Naming choice form:** enacted verb vs. two-beat menu (§13.2). Either is honest; pick before Ch.1 dialogue locks.
-- **65-Q3 — Epilogue slot list:** confirm six slots / variant counts (§8.2) or amend with cost units attached.
+- **65-Q3 — Epilogue slot list:** §8.2/§9 name variant *kinds*/beats, not an enumerated slot list — enumerate the slots + variant counts, or amend with cost units attached. (No "six slots" list exists in this file; do not cite one.)
 - **65-Q4 — Post-ending save behaviour:** pre-gate return (proposal) vs. peaceful post-epilogue world (§10). Must be declared before Ch.11 build; 20 implements.
 - **65-Q5 — Choice budget numbers:** §14 counts and §12 unit costs are starting proposals; confirm after Ch.1 actuals are measured.
 - **65-Q6 — resolved 2026-12-27:** weather renumbered 72 by its batch; 65 kept, BOUNDARIES row + studio sync done.

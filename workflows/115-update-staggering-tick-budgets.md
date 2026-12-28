@@ -13,7 +13,9 @@ spread across frames so no single frame pays for everything.
 - **Rates + ms budgets [Proposal, 60 FPS = 16.7 ms frame;
   prove worst-view on device]:** Elyra/combat/RED telegraphs
   every physics tick 60 Hz, never staggered (0.45 s tell floor,
-  07), budget ≤3.0 ms; engaged enemies (≤6) 60 Hz ≤1.5 ms;
+  07), budget ≤3.0 ms; engaged enemies (≤6 alive) 60 Hz ≤1.5 ms — tick rate is not
+  attack permission: attack-token pool 1 Ch1 / 2 standard / 3 late
+  (07/17; ≤3 telegraphs is the separate ceiling);
   alerted enemies 20 Hz, dormant 5 Hz, combined ≤0.4 ms;
   ambient NPCs 10 Hz near / 4 Hz neighbour ring ≤0.3 ms;
   wildlife 8 Hz / 2 Hz ≤0.2 ms; VFX logic ≤1.0 ms; streaming/

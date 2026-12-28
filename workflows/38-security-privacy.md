@@ -2,12 +2,14 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: security/privacy programme owner; analytics = 23, Play declaration = 35. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Gates: Ch1 legs NOT RUN; keystore/Play/release legs BLOCKED on §14 decisions or DEFERRED to release (2026-12-28); owner = this file; unblock = §12 evidence.
 
 ## 0. Hard gates — read first
 
-1. **Every push/PR/merge/release/APK/distribution needs explicit
-   Neonyne approval.** Never force-push. No routine fetch/push.
+1. **Release/APK/distribution and any push outside the
+   coordinator's standing workflow need explicit Neonyne
+   approval** (coordinator commits/pushes per studio contract;
+   publish/send an APK never rides along). Never force-push.
 2. **No signup/spend/publish without go.** Accounts, SDKs, analytics,
    crash services, cloud saves, MCP servers: gated.
 3. **Free tools only** unless Neonyne approves exception.
@@ -130,8 +132,9 @@ key creation is a gated, witnessed, backed-up ceremony (§2.4).
   `.godot/export_credentials.cfg`; verify Blazium 0.9.149 (37).
   Ignored ≠ backed up ≠ safe on shared VM.
 
-### 2.4 Keystore creation / rotation workflow [Gate]
-> Gate status 2026-12-28: NOT RUN until run; owner: 38 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
+### 2.4 Keystore creation / rotation workflow [Gate — BLOCKED on
+§14.1–14.2 Play/keystore decisions; owner: 38; unblock: those
+decisions + evidence below]
 
 1. Neonyne approves: purpose (upload vs self-managed), alias name,
    validity, vault location, backup locations, who present.
@@ -502,21 +505,24 @@ release checklist here.
 
 ---
 
-## 12. QC gates (PASS / FAIL / NOT RUN / BLOCKED)
-> Gate status 2026-12-28: NOT RUN until run; owner: 38 (this file); unblock: named evidence in this section (independent code QC; art = Neonyne look verdict).
+## 12. QC gates (PASS / FAIL / NOT RUN / BLOCKED / DEFERRED)
+Ch1 legs NOT RUN 2026-12-28; owner: 38; checker: independent code
+QC (PB-D14). Rows needing Play submission/release are DEFERRED to
+that stage or BLOCKED on the named §14 decision — they do not age
+as Ch1 NOT RUNs (BOUNDARIES rule 8). Cite qualified (`38 Secrets`).
 
 | Gate | PASS evidence | FAIL | NOT RUN | BLOCKED |
 |---|---|---|---|---|
 | Secrets | Vault index, scan clean, backup verified | Secret in repo/chat/log | Scan not run | Vault location undecided |
-| Keystore | Ceremony log, fingerprints, restore test | Lost/unbacked-up key | No prod key yet | Play status unknown |
+| Keystore (BLOCKED §14.1–2) | Ceremony log, fingerprints, restore test | Lost/unbacked-up key | — | Play status unknown |
 | Permissions | Manifest = budget, denial tested | Sensitive/unexplained permission | Manifest not audited | Feature decision pending |
-| Privacy/Data safety | Inventory=form=policy=build | Mismatch/undisclosed SDK data | No Play submission | Policy host/contact missing |
+| Privacy/Data safety (DEFERRED to Play submission; BLOCKED §14.4) | Inventory=form=policy=build | Mismatch/undisclosed SDK data | — | Policy host/contact missing |
 | SDK/addons | SBOM pinned, reviewed, removal path | Unknown/native/unpinned/data surprise | No SDKs (state it) | Licence/provenance unclear |
 | Save integrity | Atomic/migration/corruption tests PASS | Save loss/wipe on update | Tests not run | Schema undecided |
 | MCP/network | Off verified, or review+go+scope logged | Network service on without go | Inventory not checked | Review pending |
 | Accounts | 2FA/recovery/access review logged | Shared/no-2FA/stale access | Review not done | Owner unavailable |
 | Incident readiness | Contacts, revoke steps, templates ready | No owner/process | Tabletop not run | Legal/platform advice needed |
-| Release security | §10 checklist + independent QC | Any S0/S1 open | No release candidate | Awaiting Neonyne go |
+| Release security (DEFERRED to release candidate) | §10 checklist + independent QC | Any S0/S1 open | — | Awaiting Neonyne go |
 
 Tabletop exercise [Proposal]: once per milestone, simulate
 leaked key / lost keystore / doxxing in Discord. Record NOT RUN

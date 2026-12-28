@@ -1,10 +1,9 @@
 # 43 — Interiors, Roof/Wall Occlusion & Transitions
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: 43 — Interiors, Roof/Wall Occlusion & Transitions. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: interiors, roof/wall occlusion & transitions (systems A/B/C). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
-**Gate ownership:** owner = 43 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 0. The one-paragraph answer
 
 Three different problems are routinely conflated; solve them separately
@@ -70,7 +69,7 @@ decided at greybox, not after art `[Proposal]`:
 | Class | Meaning | Player reading | Ch1 use `[Proposal]` |
 |---|---|---|---|
 | `facade` | Not enterable; exterior shell only (03 house recipe) | Door shut/no handle glow, windows dark or warm-lit, no prompt | Most Briarford houses |
-| `enterable_inplace` | Real interior inside the footprint; roof/front-wall cutaway (system B) | Door prompt or walk-in threshold, lit interior visible on entry | 2–4 hero buildings (§14) |
+| `enterable_inplace` | Real interior inside the footprint; roof/front-wall cutaway (system B) | Door prompt or walk-in threshold, lit interior visible on entry | **3 hero buildings** (BOUNDARIES Ch1 interiors; §14) |
 | `enterable_scene` | Door warp to separate interior scene (system C) | Door prompt, fade transition | 0–1 in Ch1, only if story needs it |
 | `open_structure` | No roof to hide: shrine terrace, market stall, porch, ruin, ford post | Walk under/through freely | Shrine, stalls — occlusion system A only |
 
@@ -326,19 +325,16 @@ blended on entry; plaza sun settings never leak indoors `[Proposal, 24]`.
   indoors via the lighting state and let warm omnis carry the room.
   Pick by capture; the checkerboard/dithered-shadow failure is banned.
 - **Interior lights:** warm `OmniLight3D`, shadows off, small range,
-  pooled (≤2–3 active near camera, 24/08); emissive + halo + decal
+  pooled (≤2 active near camera, §12; Medium ≤1 local, 52 §9.1); emissive + halo + decal
   light pools for the rest. A fireplace/forge is the hero light;
   candles are emissive sprites, not lights `[Proposal]`.
 - **Windows:** emissive pane material variant (03) — warm at night,
   pale by day; window light shafts are fake (decal/quad), not volumetrics.
-- **LightmapGI** only for fixed-time interiors, and only on the Mobile
-  renderer: baked lightmaps are near-free at runtime and suit mobile
-  `[Sourced]`, but LightmapGI baking needs Forward+/Mobile — unavailable under locked gl_compatibility, so no lightmap route;
-  UV2 on every baked mesh, and re-bakes on layout change `[Sourced]`.
-  Note 24's warning: project renderer state must be settled (gate G0)
-  before any of this is tuned. Default Ch1 `[Proposal]`: no lightmaps;
-  vertex-colour AO + ambient state + omnis. Add LightmapGI only if a
-  hero interior capture proves it needs it.
+- **LightmapGI: no route.** Baking needs Forward+/Mobile
+  `[Sourced]` — unavailable under locked gl_compatibility (PB-D6),
+  so do not author UV2/lightmaps for interiors and do not re-propose
+  it on a capture. Ch1 `[Proposal]`: vertex-colour AO + ambient
+  state + omnis.
 - **Day/night:** an in-place interior follows world time (window
   colour, ambient blend); a scene interior may lock time for story.
   Record per building in the data contract.
@@ -421,8 +417,9 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
   `[Sourced]`.
 - **Occlusion culling** (`OccluderInstance3D`, CPU-rasterised buffer,
   occludee AABB must be fully hidden `[Sourced]`): most effective in
-  indoor scenes: gl_compatibility only (locked); occlusion culling proof NOT RUN.
-  over most walls, so outdoor benefit is limited (20), it costs CPU
+  indoor scenes; outdoors the camera sees over most walls, so
+  benefit is limited (20) — proof under locked gl_compatibility
+  NOT RUN — and it costs CPU
   every frame, and **a baked occluder for a roof that fades will cull
   things that should now be visible** `[Proposal warning]`. Rule:
   no occluders baked from fade groups; test occlusion culling only
@@ -446,26 +443,28 @@ a merged house shell into fade groups is a remodel `[Proposal]`:
 Makers never self-QC `[Canon]`; PASS/FAIL/BLOCKED/NOT RUN honest.
 Extends 24 gate G5.
 
-- **[gate I0] Decision recorded:** every Briarford building classed
+- **[gate 43 I0] Decision recorded:** every Briarford building classed
   (§2) in data; no unclassed building reaches art.
-- **[gate I1] One-house proof:** single hero house, full loop —
+- **[gate 43 I1] One-house proof:** single hero house, full loop —
   approach, behind-house fade, enter, roof+stub reveal, interior
   lighting blend, NPC inside, exit, restore — captured in real
   Blazium renderer at phone aspect before kit batch production.
-- **[gate I2] Occlusion matrix:** behind house / inside house /
+- **[gate 43 I2] Occlusion matrix:** behind house / inside house /
   behind tree / behind stall / two buildings in a row / enemy behind
   house (telegraph rule) / slow roof-edge pan (no strobe/swim) /
   dash through doorway / stand in doorway 10 s (no flicker).
-- **[gate I3] State abuse:** death inside, save+load inside, fast
-  travel from inside, dialogue mid-fade, app background mid-transition,
+- **[gate 43 I3] State abuse:** death inside, save+load inside,
+  dialogue mid-fade, app background mid-transition (fast-travel-
+  from-inside leg DEFERRED — no Ch1 sanctuary network, 95/105),
   door spam enter/exit ×20 — exactly one consistent state each time.
-- **[gate I4] Nav/collision:** NPC routine home→work crosses door;
-  Elyra capsule through every door/stair; no stub/roof collision
+- **[gate 43 I4] Nav/collision:** NPC routine home→work crosses door;
+  Elyra capsule through every door (stair leg DEFERRED — Ch1
+  enterable is one-storey, §2); no stub/roof collision
   leaks; nav debug view clean.
-- **[gate I5] Lighting:** day + night entry/exit captures; no plaza
+- **[gate 43 I5] Lighting:** day + night entry/exit captures; no plaza
   fog/sun leak; shadow solid, interior floor not roof-shadowed;
   Elyra readable against every interior floor/wall.
-- **[gate I6] Device:** worst-view FPS/thermal on target phone (08/29
+- **[gate 43 I6] Device:** worst-view FPS/thermal on target phone (08/29
   method), enter/exit loop sustained; numbers recorded, not vibes.
 
 ## 14. Recommendation for Chapter 1 `[Proposal]`
@@ -510,7 +509,7 @@ Extends 24 gate G5.
 - [ ] Enter/exit/doorway-stand/dash-through tested, hysteresis tuned
 - [ ] Interior lighting state day+night, shadow hand-off checked
 - [ ] Nav baked, NPC anchors + routine crossing tested
-- [ ] Save/load/death/fast-travel from inside tested
+- [ ] Save/load/death from inside tested (fast-travel leg DEFERRED, I3)
 - [ ] Budgets recorded; worst-view device capture attached
 - [ ] Independent QC sign-off (maker ≠ checker)
 
