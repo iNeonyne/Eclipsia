@@ -4,6 +4,8 @@
 > Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 > Summary: 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template); 10. Checklists and QC gates; 11. Anti-patterns; 12. Open decisions; 13. Sources.
 
 ## 1. Purpose

@@ -4,6 +4,8 @@
 > Owner: tool index + install policy (installed-status truth = BOUNDARIES Tool Status, not this file). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 ## Installed truth (use these; do not re-litigate)
 
 | Job | Installed | Notes |
@@ -12,7 +14,7 @@
 | 3D town/props | Blender (+addons/config) | Environment/props only — cast is 2D sprites, never 3D models |
 | Version control | Git LFS 3.8.1 | Large binaries via LFS per 37 |
 | Android | JDK 17, Android SDK/adb | Matching Blazium 0.9.149 templates only; never mix Godot templates |
-| Images/atlas | ImageMagick, Python+Pillow, Tiled, Unfaker (allowed), tools/bin: godot_universal_spritepacker, oxipng, pngquant | Fake-pixel cleanup = Unfaker only |
+| Images/atlas | ImageMagick, Python+Pillow, Tiled, Pixelorama, Unfaker (allowed), tools/bin: godot_universal_spritepacker, oxipng, pngquant | Fake-pixel cleanup = Unfaker only |
 | 3D optimisation | tools/bin: gltfpack, glTF-Transform, KTX | Engine GLBs: gltfpack only `-noq -kn -km` (41); Draco/meshopt/quantize banned for import |
 | Code/QA | tools/bin: gdtoolkit (gdlint/gdformat/gdparse), shellcheck, actionlint, pre-commit, gitleaks; Node | Independent code QC runs these; makers never self-QC |
 | Audio | ffmpeg, tools/bin: rfxgen | OGG music, WAV SFX |
@@ -42,7 +44,7 @@ Pixel Snapper is BANNED outright — no commands, no spikes.
    merge static props by material; never quantize engine GLBs (41).
 4. Draw-call budget: BOUNDARIES pointer only — never restate numbers.
 5. Free + licence-checked + official source + hash where published +
-   headless smoke test + record in repo-root `../../tools/APPS.md`
+   headless smoke test + record in repo-root `../tools/APPS.md`
    (not `workflows/tools/`). Downloaded code
    that fails execution-risk check needs explicit user approval.
    No signup, spend, publish, or external upload without go.

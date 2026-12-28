@@ -4,6 +4,8 @@
 > Owner: prop/environment art + texture/material (ex-07) + VFX/tech-art; coverage 69, 72, 73, 79, 80, 86, 89–91, 95, 97, 99, 102, 108 (isometric 3D town). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: `../BOUNDARIES.md`.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 **Scope:** isometric 3D town (Blender) + texture/material + VFX/tech-art. Elyra/NPCs are detailed 2D sprites (PB-D1, roles 05/08) — never modelled as 3D cast. Precedence: `../../studio/OPERATING-CONTRACT.md` §1.
 Topic workflows: `../03-prop-modeling.md` (modelling/modular kit detail),
 `../04-pixel-textures-3d.md` (palette/texel density),
@@ -102,7 +104,7 @@ mask convention, lighting method.**
 | Greybox layout | Workflow 06 | Footprints, streets/alleys/plaza, elevation, door/stair/bridge metrics, encounter space — layout approved before final art (late layout change after final art costs ~10× [S2]) |
 | Player metrics | Gameplay / character art | Elyra drawn height/capsule, door height/width, stair step, dash clearance (no jump verb in Ch1, 60/85), camera pitch/zoom |
 | Texel density & palette | Workflow 04 | Locked 128 px/m town (PB-D7/BOUNDARIES; 64 px/m superseded), material ramps, trim/atlas layout, Closest/Nearest chain |
-| Budgets | Workflow 08 | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
+| Budgets | Workflow 08 + BOUNDARIES (draw calls PB-D15, pointer only) | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
 | Lighting/occlusion spec | Tech art | Day/night rig, emissive rules, roof/wall fade behaviour, shadow approach |
 | Canon place rules | `gdd-canon.md` / writers | Heraldry, crystal/corruption placement, sanctuary read, regional architecture notes |
 | Licence check | Any CC0/external base | Source + licence recorded; free-only, recoloured/reworked to palette; never assume "free" = CC0 |

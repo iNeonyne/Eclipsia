@@ -1,7 +1,7 @@
 # 17 — PLAYBOOK SCOUT Role — Eclipsia
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
-> Owner: playbook gaps, overlap audit, index hygiene; coverage whole library 01–121 + roles/tools (gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120, 121). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
+> Owner: playbook gaps, overlap audit, index hygiene; coverage whole library 01–128 + roles/tools (gap/overlap audit; esp. 67, 69–74, 84, 112, 114, 120–128). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
 **Project shape:** Eclipsia — story dark-fantasy action RPG, **HD-2D**
@@ -234,7 +234,7 @@ hard blocker beats a high score.
 
 > HISTORICAL: library size, "coverage today" and gap states below are
 > as of 2026-12-27 (39 topics); most gaps have since landed as topics
-> up to 121. Current counts: `../README.md` + BOUNDARIES (119 topics, 16 roles, 27 tool files). Re-audit before acting on
+> up to 128. Current counts: `../README.md` + BOUNDARIES (126 topics, 16 roles, 28 tool files). Re-audit before acting on
 > any row.
 
 Library at audit: topic playbooks 01–39 + roadmap draft; roles 01–16
@@ -265,7 +265,7 @@ tracks it as in-progress and must not duplicate it.
 | Dialogue portraits / facial expression art | ~~Only if portraits are adopted~~ superseded: detailed 2D portraits locked PB-D10 | **Done: 67** |
 | CI / headless build + test automation | Autowork + Android smoke on every integration, agent-proof | **Done: 57** (2026-12-27) |
 | Achievements / Play Games services decision | Release-adjacent; account/no-account stance interacts | Partial: 35, 38 |
-| Post-launch chapter / content update pipeline | Chapter-by-chapter shipping after Ch1 | Partial: 35, 36 |
+| Post-launch chapter / content update pipeline | Chapter-by-chapter shipping after Ch1 | Partial: 35, 36 (36 since cut; owner now 68) |
 
 ### Rejected / excluded — do not re-propose without Neonyne reopening
 

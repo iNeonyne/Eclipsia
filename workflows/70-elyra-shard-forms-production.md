@@ -4,6 +4,8 @@
 > Owner: Elyra shard-forms presentation: 12 white crystal shards as separate 2D sprites assembling into Dual Blades/Sword/Scythe. 07 rules, 48 numbers, 15 VFX construction. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = roles/04 + roles/08; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 **70 resolution:** 12 white shards (never purple) LOCKED separate 2D sprites, black cloth gloves with gold trim (gloved hands guide, never grip), damage robotics LOCKED. **Chosen shard route (consistent 41/52/69/70; contract 121): 12 separate `Sprite3D`/`AnimatedSprite3D` shard nodes, worst case 12 draws, sharing one atlas + one material (shared atlas/material cuts texture binds/state changes, not draws). No 1-draw claim for this route** — a 1-draw claim would require an evidenced MultiMesh/quad-mesh route, which is not the chosen separate-sprite route (PB-D2/121). 12 draws is budgeted inside BOUNDARIES PB-D15 (pointer only). Plus 1 trail draw (§13.5). Telegraphs **RED**; purple never danger/self-damage.
 
 ## 0. Core verdict (read this first)

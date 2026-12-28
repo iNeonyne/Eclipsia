@@ -4,6 +4,8 @@
 > Owner: AI 2D sprite cleanup + batch consistency conformance (Track A detailed default; Track B fake-pixel via Unfaker only). Cast contract/sizes/states = 121. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 120 maker; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 ## 1. Purpose — the one gap this file owns
 
 AI/concept-derived 2D cast art arrives **not game-ready**: fake or

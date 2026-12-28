@@ -20,6 +20,11 @@ author's cycle — not in a player's save.
 - Canon locks as lint [Canon]: colour-law tags, plaza
   corruption ban, reveal timing (no creator/entity leak
   before finale), Nia/Maren locked beats — violations fail.
+  Identity-conflict items (LEDGER D24/D25 vs PB-D2/PB-D4,
+  reconciliation 123-Q1) are flagged/routed, never hard-coded
+  as lint locks for either side until reconciliation rules;
+  lint must not settle identity (white crystals / RED
+  telegraphs stand on both sides and still fail violations).
 - Errors are agent-fixable: file, ID, field, expected, found,
   suggested fix (56); lint runs headless in CI (57) and
   pre-integrator, same command both places.

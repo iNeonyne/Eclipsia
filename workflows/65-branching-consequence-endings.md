@@ -351,7 +351,7 @@ Arc rules: no new T1+ setups after Ch.11's Vexara offer (canon already bars new 
 
 - **Short, quality/salience-based narrative — ADAPT** (§4): state-selected barks/rumours/epilogue vignettes, not a storylet engine. Citation §22.
 - **Disco Elysium fail-forward checks — ADAPT** (§7): failure as authored content, without dice/skill-check dialogue. Citation §22.
-- **Telltale "will remember that" — REJECT the toast, TAKE the texture** (§12): never promise memory the state does not keep. Citation §22.
+- **Telltale "will remember that" — REJECT the toast, TAKE the texture** (§13.1): never promise memory the state does not keep. Citation §22.
 - **CrossCode play-once design — TAKE** (§10): complete story in one playthrough; no NG+ stance input to 94. Citation §22.
 - All other pre-trim references: **unverifiable** (URLs not retained); verdicts depending on them are proposals until re-verified (44).
 

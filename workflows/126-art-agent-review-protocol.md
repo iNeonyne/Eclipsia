@@ -4,6 +4,8 @@
 > Owner: art agent review protocol — maker conformance, agent visual review, defect list, Neonyne verdict packet. Look/identity = 31, cleanup = 120, cast contract = 121, portraits = 67, verdict system = 58. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = role 05; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 ## 1. Purpose — the one gap this file owns
 
 Eclipsia art is made by agents, reviewed by agents, and judged by

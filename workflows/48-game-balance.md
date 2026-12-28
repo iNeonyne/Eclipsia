@@ -2,7 +2,9 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
+> Gates: NOT RUN 2026-12-28 (ultimate leg DEFERRED to Ch8 unlock, 49); owner = this file; unblock = §14 evidence.
+
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
 
 > Summary: 0. Pointers (duplication trim); 1. What "balanced" means for Eclipsia; 2. The coherence map — ten balance types; 3. Reference games — take / adapt / reject; 4. Principles (the short list every ticket is judged against); 5. Combat/build balance across options; 6. Progression, pacing, and reward balance; 7. Math methods; 8. Data governance — one source of truth for agents; 9. Simulation and sensitivity analysis; 10. Telemetry, playtest metrics, and interpretation traps; 11. Tuning workflow (per change); 12. Balance patches, versioning, and trust; 13. Checklists; 14. QC gates; 15. Anti-patterns and open decisions; 16. Sources (accessed 2026-12-27).
 
@@ -244,7 +246,7 @@ Monetisation/gacha excluded by direction; combat systems only.
 
 ## 5. Combat/build balance across options
 
-Locked frame **[L]** (owners `07`/`25`/`34` §6.1): Dual Blades/Sword/Scythe, shards assemble (never solid standalone), 3 skills+ultimate/form, ultimate damages Elyra (floor 1 HP), dash, soft auto-aim, telegraph ≥0.45 s, ≤6 enemies/≤3 telegraphs, boss 66%/33%, buffer 200 ms, no gear. This section balances options against each other inside that frame.
+Locked frame **[L]** (owners `07`/`25`/`34` §6.1; unlock staging 49/70: Ch1 Dual + Dawnbrand only, Sword Ch2, Scythe Ch4, ultimate Ch8 — three-form/ultimate balance below is whole-game, not Ch1 availability): Dual Blades/Sword/Scythe, shards assemble (never solid standalone), 3 skills+ultimate/form, ultimate damages Elyra (floor 1 HP), dash, soft auto-aim, telegraph ≥0.45 s, ≤6 enemies/≤3 telegraphs, boss 66%/33%, buffer 200 ms, no gear. This section balances options against each other inside that frame.
 
 ### 5.1 Form identity — a Pareto profile, not a ranking [P]
 
@@ -1013,7 +1015,7 @@ Balance Designer proposes, Lead E verifies (§8, role 18 §7).
 | B1 Option viability | Every form/skill/ultimate has job/best/worst/counter; none wins DPS + safety + cost + reward/min across archetypes; greedy/cheese bot + expert playtest cannot clear anchors with one line without material HP/time penalty | Dominant form; chaff skill; cost-curve outlier with no written reason |
 | B2 Encounter coherence | Anchor TTK/HTK, HP cost, death%, clear time median/p90 in band for novice/median/expert at band entry/mid/exit; locked contracts verified in build; top death causes are readable single decisions | Overlap/auto-aim/input deaths; phase skipped by one combo at on-band level |
 | B3 Progression/economy coherence | Rusher/explorer/farmer/main-only sims arrive at each gate in band; no route dominates all currencies/min; over-level detour and under-level rush both playable/readable; loops braked, no deadlock | Mandatory grind; sanctuary farm best in region; converter arbitrage |
-| B4 Ultimate risk/reward | Value per HP paid reported at 100/50/25/1 HP; low-HP line tested by greedy bot + expert; staying at low HP is intended+priced+readable or not optimal | Free full-power ultimate at 1 HP; nobody presses ultimate / every fight requires it |
+| B4 Ultimate risk/reward (DEFERRED — ultimate unlocks Ch8, 49; no Ch1 leg) | Value per HP paid reported at 100/50/25/1 HP; low-HP line tested by greedy bot + expert; staying at low HP is intended+priced+readable or not optimal | Free full-power ultimate at 1 HP; nobody presses ultimate / every fight requires it |
 | B5 Data governance | Canonical tables only; validation passes; no magic numbers; IDs stable; golden diffs explained + independently approved | Scene/script-only numbers; sheet and `.tres` both hand-edited; self-approved golden |
 | B6 Tuning change | Hypothesis, predicted flips + side-effects, sim A/B same seeds, device playtest, regression anchors, changelog, keep/revert metric | Three knobs at once; stealth change; tuning claimed from editor/mouse |
 | B7 Chapter acceptance | Table, sim, and telemetry/playtest agree within stated model error (disagreement = model fix, not ignored); Chapter 1 anchors still in band after later additions; no chaff, dominant/degenerate line, lame-duck, or farm route making intended play the challenge run | Power-creep regression; model/telemetry disagreement unexplained |

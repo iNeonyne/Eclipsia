@@ -81,4 +81,4 @@ stuck-injection test · chunk-border path test · capture overlay.
 
 ## 5. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-NV1 clearance/width audit passes (agent_radius 0.35 m NPC / 0.5 m enemy, margin inside radius) incl. door/bridge/ford links named+stateful · NV2 stuck-injection recovers (repath→reset) with no sanctuary aggro path · NV3 chunk-border paths valid, worst-view path cost inside 08 budget. Owner: 111 maker, independent code QC. NOT RUN.
+NV1 clearance/width audit passes (agent_radius 0.35 m NPC / 0.5 m enemy, margin inside radius) incl. door/bridge/ford links named+stateful · NV2 stuck-injection recovers (repath→reset) with no sanctuary aggro path · NV3 chunk-border paths valid, worst-view path cost inside 08 budget — the numeric threshold must be named from 08 in the ticket before NV3 can PASS (no ms budget is stated in §1/§2 here). Owner: 111 maker, independent code QC. NOT RUN.

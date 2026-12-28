@@ -4,6 +4,8 @@
 > Owner: 15 — VFX construction + telegraph presentation. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 ## Purpose
 
 Give any agent one repeatable route from "this attack/place needs an effect" to a pooled, budgeted, readable effect proven at gameplay zoom on a phone: design the read first (shape, colour, timing) → pick the cheapest technique that carries it (mesh, shader, particles, decal, light, or nothing) → build it from the shared library → pool it → capture and judge it in a real fight, not alone in an empty scene.

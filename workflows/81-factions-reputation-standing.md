@@ -2,7 +2,7 @@
 
 > Locks: BOUNDARIES PB-D1–PB-D15 (HD-2D 256×384, RED telegraphs, gl_compatibility, Android-only).
 > Owner: this file owns faction standing/deed model (59 truth/culture, 13 dialogue, 82 services). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
-> Gates: NOT RUN 2026-12-28; owner = 81 maker; unblock = body evidence.
+> Gates: FA1/FA5/FA6 NOT RUN, FA2–FA4 DEFERRED (2026-12-28); owner = 81 maker; unblock = §9 evidence.
 
 ## 0. Verdict
 
@@ -96,7 +96,7 @@ journal records the road not taken without punishment (65).
 No reputation screen. Feedback channels: NPC barks/greetings change
 (47), journal "people" entries update in words (13), service NPCs
 say why stock/prices changed (82), map icons gain/lose welcome marks
-(46). If a player cannot tell standing changed, the deed scene was
+(46; shape + label, never colour alone — PB-D11, role 09). If a player cannot tell standing changed, the deed scene was
 under-written — fix the scene, don't add a meter.
 
 ## 7. Data & validation
@@ -125,7 +125,7 @@ Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look
 
 ## 10. Worked Chapter 1 slice [Proposal]
 
-Church = traces only, exactly: 1 plain undyed banner (not town heraldry — that stays #14101C + small red cross, 30 §4.1; white/purple/red reserved by colour law), 1 Veywatch scout rumour,
+Church = traces only, exactly: 1 plain undyed banner (undyed cloth, no white/purple/red field; not town heraldry — that stays #14101C + small red cross, 30 §4.1; white/purple/red reserved by colour law), 1 Veywatch scout rumour,
 1 hardliner bark, 1 Selene letter seed. No standing UI, no faction
 quests. Deeds seeded: helped Briarford (town), witnessed at
 sanctuary (keepers), trader helped (merchants). Ch3 identity reveal

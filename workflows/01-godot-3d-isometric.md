@@ -4,6 +4,8 @@
 > Owner: 01 — camera rig + HD-2D presentation/sorting (§11–§12). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this file; unblock = body evidence.
 
+> **⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); do not draw final identity from this file alone until integrator/Neonyne rules which side wins.
+
 ## Purpose
 
 Give any agent one repeatable route from an empty scene to a playable isometric area: camera rig → scale/grid contract → Blender→glTF asset pipeline → modular town building (GridMap vs free placement) → movement/input mapping → collision/navigation → seeing Elyra behind roofs/walls → pixel-style look without destroying readability → capture/QC gate. If a step here conflicts with the master directive / canon, canon and the master directive win; flag the conflict instead of silently following this file.
