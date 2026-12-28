@@ -105,7 +105,7 @@ editor / in a 30-second run" becoming a device, thermal, or store claim.
 | Frozen tree + QC verdicts | Coordinator / TEST/QC | Exact tree to build; no build from a moving/dirty tree for gate proof |
 | Representative scenes | Level/combat leads | Worst-credible scenes, not empty-room benchmarks |
 | Art/asset manifest | Art makers | Texture set actually shipped vs all-assets on disk (residency honesty) |
-| Toolchain state | `game/docs/android-export.md`, `game/docs/BLAZIUM-FEATURES.md` | Editor/templates installed, SDK/JDK paths, keystore location (never values in docs/repo) |
+| Toolchain state | `../../game/docs/android-export.md`, `../../game/docs/BLAZIUM-FEATURES.md` | Editor/templates installed, SDK/JDK paths, keystore location (never values in docs/repo) |
 | Prior perf records | Improvement log / perf notes | Baseline to diff against; stale numbers labelled stale |
 
 ## 4. Outputs
@@ -334,8 +334,8 @@ topic 41 owns asset import validation. This section owns RACI/handoffs.
 ## 11. Sources
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§12–13, 15 + rulings
-2, 5; doc 06 (Q-10–Q-14, Gate 1A); `game/docs/android-export.md`;
-`game/docs/KNOWN_ISSUES.md` KI-02, KI-13.
+2, 5; doc 06 (Q-10–Q-14, Gate 1A); `../../game/docs/android-export.md`;
+`../../game/docs/KNOWN_ISSUES.md` KI-02, KI-13.
 
 Web (accessed 2026-12-27; reference only — dated store/API facts must be
 re-checked before any real submission):

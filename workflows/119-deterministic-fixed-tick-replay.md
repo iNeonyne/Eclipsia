@@ -46,7 +46,7 @@ lint (114) · bug-report replay rule (27).
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-DT1 same inputs+seed = same end hash headless and on device; render FPS does not change outcome · DT2 golden replays green in CI (57), hash change reviewed not auto-blessed · DT3 no unseeded randomness/wall-clock in logic (114 lint). Owner: 119 maker, independent code QC. NOT RUN.
+DT2's Ch1 leg is the §2 set (wake, first meal, combat pocket); the §1 curated set beyond Ch1 (boss phase, death→sanctuary) is DEFERRED until those scenes exist as recordings. DT1 same inputs+seed = same end hash headless and on device; render FPS does not change outcome · DT2 golden replays green in CI (57), hash change reviewed not auto-blessed · DT3 no unseeded randomness/wall-clock in logic (114 lint). Owner: 119 maker, independent code QC. NOT RUN.
 
 ## 5. Worked examples (illustrative; §1/§4 win on conflict)
 

@@ -606,7 +606,7 @@ skinning. Frame economy/atlas residency: `41` §17.2/§17.8
   draws (BOUNDARIES budget), never bone/clip cost.
 - Nia shares the set + companion-only sprite actions where story
   needs them (point/look, witness idle, rest/eat). Readability
-  from positioning (§9.2), not animation excess. Portraits 2D.
+  from positioning (§9.2), not animation excess. Portraits detailed 2D (PB-D10; 67/122).
 
 ## 13. Performance budgets `[Proposal — measure, then freeze]`
 
@@ -668,6 +668,7 @@ a gate.
 8. Independent code/technical QC (§16) — maker never self-QCs code; art/look = user verdict, no art-QC gate (PB-D14).
 
 ## 16. QC gates — PASS / FAIL / NOT RUN / BLOCKED
+Cite qualified outside this file (`47 G1`–`47 G12`; bare G-numbers collide across topics, BOUNDARIES tie-break rule 8).
 **Gates (2026-12-28): NOT RUN;** owner = 47 playbook maker (this file); checker = independent code QC (PB-D14, art = user); unblock = named evidence here.
 
 Report each gate with exactly one verdict; NOT RUN is honest, never
@@ -730,8 +731,8 @@ the rule broken; fix and re-run, do not relabel.
    §8.3) vs soft push-out. Needs a feel test in plaza crowd.
 4. **Weather scope:** rain stimulus (BotW pattern) in Chapter 1 or
    deferred? Needs weather system existence first.
-5. **Interiors:** count is locked at 3 hero interiors (43); *which* three, and night/absent presentation, decides
-   night/absent presentation and door-line count.
+5. **Interiors:** count is locked at 3 hero interiors (43); *which* three
+   decides night/absent presentation and door-line count.
 6. **Density caps** (§8.1) and perf slice (§13): freeze only after
    device measurement in Briarford plaza at cap.
 7. **Alba's town function/routine** and Maren's exact phase beats:
@@ -784,4 +785,4 @@ tick tiers/perf 17 §12 — enemy-focused, not duplicated here) · `42`
 interaction (one-target invariant, talk contract, soft-lock matrix
 42 §11) · `40` coding (architecture, Resources, testing) · `08`/`29`
 mobile perf/touch · `20` save/streaming · `43` interiors/occlusion ·
-`05`/`25` rig/animation · `24` lighting/day-night look.
+`05` 2D sprite animation (§16D/§16E) / `25` feel timing · `24` lighting/day-night look.

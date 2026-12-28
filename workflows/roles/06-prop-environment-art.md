@@ -106,7 +106,7 @@ mask convention, lighting method.**
 | Texel density & palette | Workflow 04 | Locked 128 px/m town (PB-D7/BOUNDARIES; 64 px/m superseded), material ramps, trim/atlas layout, Closest/Nearest chain |
 | Budgets | Workflow 08 + BOUNDARIES (draw calls PB-D15, pointer only) | Per-class tris, materials, texture memory, draw-call/scene totals, LOD/visibility policy |
 | Lighting/occlusion spec | Tech art | Day/night rig, emissive rules, roof/wall fade behaviour, shadow approach |
-| Canon place rules | `gdd-canon.md` / writers | Heraldry, crystal/corruption placement, sanctuary read, regional architecture notes |
+| Canon place rules | `../../story/gdd-canon.md` / writers | Heraldry, crystal/corruption placement, sanctuary read, regional architecture notes |
 | Licence check | Any CC0/external base | Source + licence recorded; free-only, recoloured/reworked to palette; never assume "free" = CC0 |
 
 ## 4. Outputs (definition of a delivery)
@@ -271,27 +271,13 @@ Cite qualified outside this file (`role 06 G0`–`role 06 G5`; bare G-numbers co
 
 ## 9. Budgets (starting proposals — validate, then lock)
 
-Sourced calibration: mobile guides put small props ~100–500 tris, hero/
-interactable props ~500–2,000, environment pieces ~500–2,000, buildings
-~3,000–10,000 (modular), visible scene ~100,000–250,000 tris, with draw
-calls/material sharing usually hurting before raw triangles do
-[S13][S14][S15]. Pixel texturing moves texture budgets down: density and
-palette, not texture size, define the look [S5][S6]. Per-asset
-budget truth is `../41-asset-pipeline-import-validation.md` §5.1 (the
-only per-asset table, BOUNDARIES); the rows below are this role's
-working summary of it — where they differ, 41 wins and the row here is
-a defect. Aligned with `../03-prop-modeling.md` proposals:
-
-| Asset class | Tris LOD0 (proposal) | Materials | Texture | Notes |
-|---|---:|---:|---|---|
-| Small clutter (mug, bucket, sack, small crate) | 50–300 | 1 shared atlas | Atlas cell | Silhouette + palette; instance/merge repeats. |
-| Standard prop (barrel, lamp, fence segment, stall part) | 300–1,000 | 1 shared | Atlas/trim | Fence = one segment, instanced. |
-| Hero / interactable (well, shrine, gate) | 800–2,000 | 1–2 max | 256² unique or atlas | Well/stairs are existing reference pieces — match their scale/texel/edge treatment or record a deliberate change applied to them too. |
-| Stair module (one flight + landing) | 200–600 | 1 shared | Trim/atlas | Repeatable segment + railing variants. |
-| Modular wall/floor/roof piece | 100–500 each | 1 shared kit | Trim sheet | Kit economics: shared material is the point [S1][S3]. |
-| House shell (assembled kit) | 1,500–4,000 total | 1–2 | Trim + atlas | Exterior + fade-ready roof/front split; interior only if gameplay space. |
-| Tree / large vegetation | ≤1,000 (cards + trunk; 41 §5.1 vegetation row) | 1 shared | Atlas, alpha-tested | Alpha fringe/sorting tested on mobile; LOD to impostor/range-hide. |
-| Background filler (distant roof, ruin chunk) | 100–500 | 1 shared | Atlas | Visibility range does the rest. |
+Per-asset budget truth is `../41-asset-pipeline-import-validation.md` §5.1
+(the only per-asset table, BOUNDARIES) — this role keeps no second table
+(BOUNDARIES tie-break rule 1: ≤5-line summary + link). Summary: small
+clutter/standard/hero/stair/kit/house/vegetation/filler rows live in
+41 §5.1 with tris, materials and texture class; where any number here
+would differ, 41 wins. Sourced calibration behind 41's rows is cited
+there (§5.1/§14.6), not re-tabled here.
 
 - **Texel density:** one locked value everywhere (locked town texel density, PB-D7; owner 04/BOUNDARIES;
   256² then covers 2 m). 64 px/m is superseded (BOUNDARIES texel row); verify on well/stairs at
@@ -527,6 +513,6 @@ No separate VFX role file.
   Blender export hygiene: https://triverse.ai/blog/how-to-create-low-poly-models-for-mobile-games
 
 *Internal sources (canon/process, not web): studio contract and
-reconciliation rulings, `gdd-canon.md` place/heraldry rules, workflows
+reconciliation rulings, `../../story/gdd-canon.md` place/heraldry rules, workflows
 01/03/04/06/08, README direction note. Web sources calibrate general
 practice; they never override Eclipsia canon.*

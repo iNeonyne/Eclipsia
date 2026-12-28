@@ -119,10 +119,28 @@ class GoldenRoutingTests(unittest.TestCase):
                       # Python-tool phrasing; stretching/packer stems.
                       "use uv map", "using uv layers in blender",
                       "how to use uv unwrapping", "uv stretching",
-                      "uv packer"):
+                      "uv packer", "uv unwrap", "uv packing"):
             self.assertEqual(finder._not_installed_notes(query), [],
                              query)
             self.assertNotIn("tools/uv.md", top(query, 1)[0], query)
+            # UV-graphics work top-routes to the 03/04/12 family
+            # (prop 03+12 or texture 04), never the engine-CLI
+            # route (Blazium/Android) it used to tie/lose to on
+            # the bare "uv" keyword.
+            self.assertTrue(
+                any(p.startswith(("03-", "04-", "12-"))
+                    for p in top(query, 1)[0]), (query, top(query, 2)))
+            self.assertNotIn("tools/blazium.md", top(query, 1)[0],
+                             query)
+            self.assertNotIn("tools/android-toolchain.md",
+                             top(query, 1)[0], query)
+        # Residual phrasings: prop route (03+12) exactly on top.
+        for query in ("how to use uv unwrapping", "uv stretching",
+                      "uv packer"):
+            self.assertEqual(
+                top(query, 1)[0],
+                ["03-prop-modeling.md",
+                 "12-blender-3d-modeling-deep.md"], query)
         for query in ("uv python runner venv", "install uv",
                       "uv pip install package", "uvx ruff",
                       # Bare use/using uv (no graphics noun), plain
@@ -131,7 +149,9 @@ class GoldenRoutingTests(unittest.TestCase):
             self.assertTrue(any("NOT INSTALLED" in n for n in
                                 finder._not_installed_notes(query)),
                             query)
-            self.assertIn("tools/uv.md", top(query, 1)[0], query)
+            # Python-tool phrasing keeps tools/uv.md exactly on
+            # top (the UV-graphics family boost must not fire).
+            self.assertEqual(top(query, 1)[0], ["tools/uv.md"], query)
         # Bare "uv" alone is the tool name, not UV coordinates: the
         # uv route must be top (not the engine-CLI route it tied
         # 5-5), with the NOT INSTALLED note still present.

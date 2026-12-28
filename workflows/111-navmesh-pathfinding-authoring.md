@@ -39,7 +39,7 @@ starting points until bake/device proof.
 | Parameter | Meaning | Eclipsia starting point (T) |
 |---|---|---|
 | `agent_radius` | Clearance eroded from walls/ledges at bake | Enemy: bake profile picks inside **17 §6.2's 0.45–0.55 m** range (current profile 0.5 m, §1); NPC 0.35 m (§1). Capsule + margin already inside the radius — no second margin is added |
-| `agent_height` | Minimum vertical clearance | ~1.8 m; must be a multiple of `cell_height` or it rounds up |
+| `agent_height` | Minimum vertical clearance | 2.0 m starting point (= 8 × 0.25 m `cell_height` below; a non-multiple such as 1.8 m rounds up at bake, so state the rounded value, never the pre-rounding wish) |
 | `agent_max_climb` | Step height joined across surfaces | Match authored step/terrace risers (measure, 17 §7) |
 | `agent_max_slope` | Steepest walkable incline | Just above steepest authored ramp; not the 45° default if ramps are gentler |
 | `cell_size` / `cell_height` | Bake voxel resolution; must match the navigation map | 0.25 m default; finer only where doorways demand it (bake cost + mesh size) |

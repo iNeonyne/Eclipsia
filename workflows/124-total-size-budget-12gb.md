@@ -4,6 +4,8 @@
 > Owner: total-size ceiling allocation + growth/cut gates. 68 owns chapter-update pipeline + §4 targets, 41 per-asset budgets, 35 Play steps. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = 124 maker; unblock = body evidence.
 
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); shard-layer size lines below budget the PB-D2 side and do not settle which side wins.
+
 **Status of the 12 GB figure: `[Proposal]`, not locked.** Neonyne named a
 12 GB budget (2026-12-28); what it binds — installed size, cumulative
 download, or both — and whether it supersedes the much stricter targets
@@ -90,7 +92,7 @@ exact metrics; a bare "the game is X GB" is a defect.
 |---|---|---|
 | Per-device compressed download | Play Console / bundletool estimate for one device config (ABI + texture targeting applied) | Yes — cumulative axis |
 | Installed size | Bytes on device after install: base + splits + install-time packs + downloaded on-demand packs, as Android Settings reports app size excluding cache/user data | Yes — installed axis |
-| Update delta | Bytes a returning player downloads for one chapter/hotfix (Play delta patch, 68 §4.4) | Reported; feeds cumulative axis only via new content |
+| Update delta | Bytes a returning player downloads for one chapter/hotfix (Play delta patch, 68 §4.4) | Yes — every byte actually downloaded feeds the cumulative axis (incl. re-downloads, §5.4); only the new-content portion charges a chapter envelope |
 | Pack size | Compressed download size of one asset pack | Yes, inside its chapter envelope |
 | Cache | Regenerable runtime cache (shader cache, thumbnails); hard cap + LRU per 29/20 | No — capped separately, ≤200 MB `[Proposal]` |
 | Saves/settings | `user://` data; per-slot ≤2 MB target, 8 MB cap (68 §4.1, 20 §3) | No — capped separately |
@@ -314,9 +316,10 @@ ratio books zero MB until a shipped-format asset is measured in the AAB.
   economy, and direction count (8 guaranteed / 16 stretch, PB-D1) —
   in that order.
 - Town textures: shared atlases/materials across the building kit (69),
-  tiling over unique, caps per 41/29 (props 512–1024, tiling
-  environment 1024, 2048 hero only), ORM packed into one texture,
-  extracted (not embedded-duplicated) glTF textures (28/41).
+  tiling over unique, caps per 04/41 at locked 128 px/m (hero/trim/atlas
+  256², 512 only on proof — BOUNDARIES texel row; no 512–2048 town caps),
+  ORM only if briefed under 41's no-normal/ORM default (then packed into
+  one texture), extracted (not embedded-duplicated) glTF textures (28/41).
 - Lossless PNG optimisation (oxipng; pngquant only where palette
   exactness is proven unaffected, 41 gate) is download-size work:
   it shrinks the AAB, not VRAM. Report which axis a saving lands on.

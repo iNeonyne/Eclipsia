@@ -20,7 +20,7 @@ game is fully completable; if they cook often, Elyra visibly changes.
 
 Gather/buy ingredients (71 items, 82 vendors) → cook at the Second
 Bowl hearth or the sanctuary hearth (the only two Ch1 hearths) → eat alone or share
-(companion/NPC scene, 13/55) → meal buff + rest benefits → recipe
+(companion/NPC scene, 13/55) → meal buff (buffs only, never heal) → recipe
 journal fills (13 codex rules: witnessed only).
 
 - Cooking is a **place verb**, not a menu anywhere: hearths are
@@ -124,13 +124,12 @@ unskippable after first time · food as monetization-adjacent energy.
 - FD2 one-buff rule, expiry rules, boss-phase extension tested.
 - FD3 recipe learn sources reachable in order (66 validator).
 - FD4 shared-meal scene + memory bit + journal entry end-to-end.
-- FD5 rest matrix: sanctuary rest heals/clears/phase/respawn/save; Second Bowl/inn points prove **no heal** (DEFERRED leg: home/campfire rest points — no such Ch1 points, §10); meals prove buff-only, zero HP change.
+- FD5 rest matrix: sanctuary rest heals/clears, phase/respawn/save per §4 conditions (72/61/20); Second Bowl/inn points prove **no heal** (DEFERRED leg: home/campfire rest points — no such Ch1 points, §10); meals prove buff-only, zero HP change.
 - FD6 Elyra reaction lines reviewed against arc stage (63/64).
 
 ## 9. Open decisions for Neonyne (batched, not blocking greybox)
 
-Healing resolved: sanctuary + limited draughts (71).
-meal buff duration basis · inn meal/scene price (19/82; inn rest never heals in Ch1) · campfire scene points post-Ch1 only. Defaults above are [Proposal]; scope/count/heal rules above are locked single truth.
+Healing resolved: sanctuary + limited draughts (71). Meal buff duration basis · inn meal/scene price (19/82; inn rest never heals in Ch1) · campfire scene points post-Ch1 only. Defaults above are [Proposal]; scope/count/heal rules above are locked single truth.
 
 ## 10. Worked Chapter 1 slice [Proposal]
 

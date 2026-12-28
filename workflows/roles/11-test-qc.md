@@ -4,6 +4,8 @@
 > Owner: test + independent code QC (no art-QC gate); coverage 66, 68, 70, 84, 92, 98, 103, 104, 110, 112, 114, 119, 120 (independent code QC; no art-QC gate). Precedence: `../../studio/OPERATING-CONTRACT.md` §1 (7-step order). Tool status: BOUNDARIES.
 > Gates: NOT RUN 2026-12-28; owner = this role; unblock = body evidence.
 
+**⚠️ Identity conflict flag (2026-12-28):** studio LEDGER D24/D25 DECIDED idle 0 crystals, NO ear units, NO chest core (segmented spine core) — conflicts PB-D2/PB-D4/31/121 (12 shards, ear units, chest core). Reconciliation owed (123-Q1); shard oracles below flag only and do not settle which side wins.
+
 **Project shape:** Eclipsia — HD-2D action RPG (detailed 2D cast,
 PB-D1, in a 3D isometric pixel-texture town), mobile-only Android
 (no desktop/WASD/gamepad/ultrawide, PB-D12), Blazium **0.9.149** +
@@ -96,11 +98,11 @@ TEST/QC does not own fun, canon, art look, schedule, or shipping. It owns
 | Input | Source of truth | What TEST/QC extracts |
 |---|---|---|
 | Ticket + acceptance criteria | Coordinator / planner | Expected behaviour, out-of-scope, evidence required |
-| Canon / design facts | `gdd-canon.md` (incl. §32 shard law), canon | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
+| Canon / design facts | `../../story/gdd-canon.md` (incl. §32 shard law), canon | Oracles: shard assembly/countable freeze-frame, telegraph floor 0.45 s, ≤6 enemies / ≤3 telegraphs, unlock order, gating flags |
 | Roadmap gates | Doc 06 (Gate 1A-Greybox → 1A-Production → C1…) | Gate checklist items, Q-10–Q-14 proof items, what counts as exit evidence |
 | Maker handoff | Maker agent | Diff/file list, maker's own test results (treated as *claims*, not proof), known limitations |
 | Frozen tree identity | Local workspace | Commit/hash or file-hash manifest; proof on a moving tree is point-in-time only |
-| Known issues / backlog | `game/docs/KNOWN_ISSUES.md`, `game/docs/IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
+| Known issues / backlog | `../../game/docs/KNOWN_ISSUES.md`, `../../game/docs/IMPROVEMENT_BACKLOG.md` | Open KI items to re-verify, regression targets |
 | Build/device state | PERFORMANCE/RELEASE | Which APK/build, which device (POCO X6 Pro is current test target, not min spec), renderer actually used |
 | Prior QC verdicts | QC records / improvement log | What was FAIL/NOT RUN last cycle; nothing is upgraded by optimism |
 
@@ -193,7 +195,7 @@ NOT RUN on a required item downgrades the gate — it is never rounded up.
 ### 5.4 Bug lifecycle
 Report → triage (severity × priority, owner) → maker fix + regression
 test → TEST/QC verifies fix *and* neighbours → close with evidence in
-`IMPROVEMENT_LOG.md` / known-issues update via DOCS/CONTINUITY.
+`../../game/docs/IMPROVEMENT_LOG.md` / known-issues update via DOCS/CONTINUITY.
 Reopened bugs keep their history; regressions get a test before the fix.
 
 ## 6. Checklists & templates
@@ -333,7 +335,7 @@ tree and met the stated criterion. **FAIL** = ran and did not. **NOT RUN**
 
 Local (authority): `../../studio/OPERATING-CONTRACT.md` §§9, 12, 18–19 + ruling 5
 (no art QC); studio roadmap/gates docs (PASS/FAIL/NOT RUN counting);
-`game/docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
+`../../game/docs/KNOWN_ISSUES.md` KI-01–KI-14 (proof-ladder examples).
 
 Web (accessed 2026-12-27; reference only, Eclipsia rules win on conflict):
 - Independent verification / maker≠checker for agent teams:

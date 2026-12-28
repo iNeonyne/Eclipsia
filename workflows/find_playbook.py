@@ -878,8 +878,9 @@ def _warnings(query):
     return out
 
 # Graphics nouns that make "uv" the texture coordinate, not the
-# Python runner (shared by _uv_is_graphics and the uv intent boost;
-# normalised queries singularise plurals, raw queries take the s?).
+# Python runner (shared by _uv_is_graphics, the uv-runner intent
+# boost, and the UV-graphics routing boost in score(); normalised
+# queries singularise plurals, raw queries take the s?).
 _UV_GRAPHICS_NOUN = (
     r"(?:map|mapping|layer|unwrap|unwrapping|bake|baking|"
     r"texture|texel|island|seam|stretch|stretching|coordinate|space|"
@@ -1116,6 +1117,19 @@ def score(route, query):
             for prefix, boost in boosts.items():
                 if route[0].startswith(prefix):
                     s += boost
+    # UV-graphics intent ("how to use uv unwrapping", "uv stretching",
+    # "uv packer"): the bare "uv" keyword alone scored the engine-CLI
+    # route (label + keyword) and the uv-runner route above the
+    # prop/texture routes, so texture-coordinate work top-routed to
+    # Blazium/Android. Boost the 03/04/12 family (prop 03+12,
+    # texture 04) equally so existing keyword scores still pick
+    # between them. Keyed to _uv_is_graphics so routing and the
+    # NOT INSTALLED note can never disagree: explicit Python-tool
+    # phrasing (uv python/install uv/bare uv/uvx) is not graphics
+    # and keeps tools/uv.md on top via its own boost above.
+    if _uv_is_graphics(query) and route[0].startswith(
+            ("Make a house", "Texture / material")):
+        s += 24
     return s
 
 def ranked_routes(query):
