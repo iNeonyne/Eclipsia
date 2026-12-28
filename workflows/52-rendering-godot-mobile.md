@@ -4,6 +4,8 @@
 > Owner: 52 — Rendering: Godot/Blazium on Mobile (Android). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. Verdict in one page; 2. Renderer feature matrix (what exists where); 3. How a frame is rendered (and where the money goes); 4. Draw calls, instancing, culling, LOD; 5. Lights, shadows, GI; 6. Resolution, AA, dynamic resolution — the first lever; 7. Transparency, particles, overdraw; 8. Textures, shaders, sprite actors, UI cost; 9. Presets, single-renderer settings, capture regression; 10. gl_compatibility acceptance gates; 11. Profiling stack and diagnostic logic; 12. Thermal and battery — design for minute 20; 13. Failure modes (seen in sources / project history); 14. Implementation order (tickets); 15. Open decisions and VERIFY list (all NOT RUN); 16. QC checklist (per rendering change); 17. Trick stack — adoption rules (2026-12-28); Sources.
+
 **Gate ownership:** owner = 52 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 Researched 2026-12-27, three parallel tracks (Godot renderer/pipeline ·
 mobile GPU optimisation · profiling/presets), synthesised by one

@@ -4,6 +4,8 @@
 > Owner: character design: 2D sprite cast, Elyra identity/damage. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. Purpose; 2. Principles; 3. Step workflow (per character); 4. Proportions and construction; 5. Readability at iso mobile zoom — the test battery; 6. Elyra — locked identity and protection rules; 6A. Elyra damage-state visual system — detailed 2D gameplay + portrait; 7. Cast family consistency; 8. Enemies and bosses; 9. Production sheet (template); 10. Checklists and QC gates; 11. Anti-patterns; 12. Open decisions; 13. Sources.
+
 ## 1. Purpose
 
 Four jobs at iso distance, on a phone, in motion/crowd/fight: **be recognised** (<1 s, shape alone) · **promise a role** before nameplate/dialogue · **belong to the family** (proportions/material language, file 30 P2) · **never steal Elyra's identity** (§6). Order: silhouette → colour blocking → detail last; detail before silhouette/colour pass will be deleted `[Sourced]` (§13.3). Out of scope: rig/animation technique, combat numbers, dialogue, monetization/localization/marketing; accessibility in scope (colour+shape+motion, never colour alone); animation readability in, production in rig/animation playbooks.

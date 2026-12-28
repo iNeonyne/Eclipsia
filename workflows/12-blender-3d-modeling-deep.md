@@ -4,6 +4,8 @@
 > Owner: 12 — deep Blender technique for town/props. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: Purpose and scope; The mental model (read this first); Pipeline stages and gates; Scale, proportions, pivots; Blockout craft; Topology deep dive; Hard surface vs soft surface; Bevels and normals (shading craft); Modifier catalogue (what to reach for); Sculpting; Retopology deep dive; UV unwrapping deep dive; Baking deep dive; Texture painting (in Blender); Materials for glTF/Godot; Modular kits deep dive; Geometry Nodes scatter; Optimization deep dive; Export checklist (GLB → Godot/Blazium); Agent workflow: headless Blender Python (this machine); Layers in 3D models — deep dive (2026-12-27); Common mistakes (field guide); Practice exercises (learning path); QC checklist with measurable gates; Professional workflow + tricks (2026-12-28); Sources.
+
 ## Purpose and scope
 
 Deep Blender modeling reference for Eclipsia town/props (3D iso, Godot/Blazium, stylized low/mid-poly, pixel-style textures; locks: header).

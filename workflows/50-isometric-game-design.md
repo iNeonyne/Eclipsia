@@ -4,6 +4,8 @@
 > Owner: 50 — Isometric Game Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. The one-sentence contract; 2. Terminology correction — read before touching any camera; 3. History in one page — why iso keeps returning; 4. Reference teardown — adopt / adapt / reject; 5. Camera contract — lock before asset production; 6. Movement, aim, and the depth ambiguity; 7. Level grammar for a locked iso camera; 8. Arenas and encounter space; 9. Telegraphs, AoE, projectiles, feedback; 10. Mobile iso: scale, thumbs, value, texels; 11. Pitfalls catalogue; 12. Briarford reference application; 13. QC gates and playtest metrics; 14. Decisions (recorded / open); Sources.
+
 ---
 
 ## 1. The one-sentence contract

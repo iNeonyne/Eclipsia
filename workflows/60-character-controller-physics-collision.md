@@ -4,6 +4,8 @@
 > Owner: 60 — Character Controller, Physics & Collision (3D Movement System). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. Core verdict (read this first); 1. Snapshot (2026-12-28, HEAD 6dff073; re-verify before quoting —…; 2. Decision questions + kill thresholds; 3. Controller architecture; 4. Collision layers/masks LAW; 5. Movement; 6. Dash collision; 7. Hitbox / hurtbox separation; 8. Enemy / NPC bodies: separation, stacking, never-block; 9. Doors, platforms, props, drops, volumes; 10. Reference games — adopt / adapt / reject; 11. Physics tick, interpolation, cost, engine choice; 12. Determinism, save positions, streaming handoff, respawn; 13. Debug visualisation + greybox test arena; 14. QC gates PHY1–PHY16 — all NOT RUN; 15. Anti-pattern ban list (instant review flags); 16. Checklist (ticket-ready); 17. Open decisions; 18. Sources.
+
 **Gate ownership:** owner = 60 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 **Status:** candidate · **Date:** 2026-12-27 · **Chapter 1 first, not ready, Gate 1A 0/2, device NOT
 RUN.** Nothing in this file is device proof. **Boundary:** 60 **owns** the character controller,

@@ -4,6 +4,8 @@
 > Owner: GDScript architecture/testing/optimization; independent code QC. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. Current state (2026-12-27 snapshot — HISTORICAL, re-verify before…; 1. Executive coding rules; 2. GDScript craft; 3. Language boundaries; 4. Godot architecture; 5. Testing strategy; 6. Headless checks and local-first CI; 7. Code optimization (CPU/script only; art/asset budgets in 04/08/22); 8. Checklists; 9. Open verifications before freeze; 10. Sources.
+
 ## 0. Current state (2026-12-27 snapshot — HISTORICAL, re-verify before use)
 87 `.gd` files (`scenes/{world,combat,ui,vfx}`, `scripts/{world,combat,ui,audio,demo}`, `data/{dialogue,quests}`, `tests/gdscript/test_*.gd`, playthrough harness); prior proof Autowork 215 tests/6,110 asserts PASS, playthrough 52 checks (historical until re-run at freeze). No `gdscript/warnings/*` in `project.godot`, no `gdlintrc`/`.gdlintrc` — strict typing/lint unenforced by config. Gameplay code then 2D slice; 3D-iso direction supersedes it (2D = migration input, not pattern); renderer `gl_compatibility` (flip ticket flagged in 24/28/29 at snapshot — superseded by PB-D6 lock, no flip), physics 60 TPS. GitHub `iNeonyne/Eclipsia` = milestone mirror, push needs explicit Neonyne approval — local verify is real CI (§6).
 

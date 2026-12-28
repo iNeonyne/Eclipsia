@@ -4,6 +4,8 @@
 > Owner: shader/lighting for HD-2D cast in 3D town under gl_compatibility. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: Renderer lock (fact-checked); 1. The look decision in one page; 2. Renderer feature matrix (Compatibility LOCKED; other columns =…; 3. Lighting architecture (the rig); 4. Shadows under an orthographic iso camera; 5. Pixel-style rendering: textures, resolution, AA; 6. Outlines; 7. Day/night system; 8. Emissive, crystals and glow; 9. Fog and atmosphere; 10. Occlusion fade (seeing Elyra behind roofs/walls); 11. Shader family catalogue (what to actually write); 12. Performance rules for shaders/lighting; 13. Implementation order (tickets); 14. QC checklist (per lighting/shader change); 15. Failure modes (seen in sources / project history); 16. Lighting deep dive — light as design (added 2026-12-27); Sources.
+
 ## Renderer lock (fact-checked)
 
 `game/project.godot` sets `renderer/rendering_method="gl_compatibility"`

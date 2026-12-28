@@ -9,7 +9,9 @@
    `python3 workflows/find_playbook.py "<task>"`; search inside with
    `--grep "<term>"` (banned/excluded/dead-scope terms return a fence).
 2. Read the owner Playbook (BOUNDARIES says who owns what); name it in
-   the ticket/brief; turn its checklist into ticket items.
+   the ticket/brief; turn its checklist into ticket items. Files over
+   800 lines open with a `> Summary:` card (section map) after the
+   header — skim that first, then read the sections your ticket needs.
 3. Record PASS / FAIL / NOT RUN / BLOCKED honestly (NOT RUN needs owner
    + unblock condition). Independent code QC; no independent art-QC
    gate — the user's look verdict decides art (BOUNDARIES PB-D14).
@@ -33,130 +35,132 @@ Counts (2026-12-28, reconciled): **119 topics** (01–121 excl. cut
 Audit record:
 [AUDIT-2026-12-27.md](AUDIT-2026-12-27.md) (historical).
 
-| # | Topic Playbook |
-|---|---|
-| 01 | [01-godot-3d-isometric.md](01-godot-3d-isometric.md) |
-| 02 | [02-blender-character.md](02-blender-character.md) |
-| 03 | [03-prop-modeling.md](03-prop-modeling.md) |
-| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) |
-| 05 | [05-rig-animation.md](05-rig-animation.md) |
-| 06 | [06-level-town-design.md](06-level-town-design.md) |
-| 07 | [07-combat-design.md](07-combat-design.md) |
-| 08 | [08-mobile-performance-godot.md](08-mobile-performance-godot.md) |
-| 09 | [09-game-design-studio-process.md](09-game-design-studio-process.md) |
-| 10 | [10-roadmap-studio-process.md](10-roadmap-studio-process.md) |
-| 12 | [12-blender-3d-modeling-deep.md](12-blender-3d-modeling-deep.md) |
-| 13 | [13-game-writing-story-dialogue-lore-quests.md](13-game-writing-story-dialogue-lore-quests.md) |
-| 14 | [14-audio-music.md](14-audio-music.md) |
-| 15 | [15-vfx.md](15-vfx.md) |
-| 16 | [16-ui-ux.md](16-ui-ux.md) |
-| 17 | [17-enemy-ai.md](17-enemy-ai.md) |
-| 18 | [18-boss-design.md](18-boss-design.md) |
-| 19 | [19-economy-progression.md](19-economy-progression.md) |
-| 20 | [20-save-streaming.md](20-save-streaming.md) |
-| 21 | [21-world-design-open-world.md](21-world-design-open-world.md) |
-| 22 | [22-tools-needed-3d-iso.md](22-tools-needed-3d-iso.md) |
-| 23 | [23-analytics-telemetry.md](23-analytics-telemetry.md) |
-| 24 | [24-shader-lighting-3d-iso.md](24-shader-lighting-3d-iso.md) |
-| 25 | [25-animation-combat-feel.md](25-animation-combat-feel.md) |
-| 26 | [26-procedural-generation.md](26-procedural-generation.md) |
-| 27 | [27-qa-playtest.md](27-qa-playtest.md) |
-| 28 | [28-engine-blazium-godot-deep.md](28-engine-blazium-godot-deep.md) |
-| 29 | [29-mobile-only-android.md](29-mobile-only-android.md) |
-| 30 | [30-art-direction-bible.md](30-art-direction-bible.md) |
-| 31 | [31-character-design.md](31-character-design.md) |
-| 32 | [32-environment-storytelling.md](32-environment-storytelling.md) |
-| 33 | [33-tutorial-onboarding.md](33-tutorial-onboarding.md) |
-| 34 | [34-difficulty-balancing.md](34-difficulty-balancing.md) |
-| 35 | [35-release-google-play.md](35-release-google-play.md) |
-| 37 | [37-version-control-backup.md](37-version-control-backup.md) |
-| 38 | [38-security-privacy.md](38-security-privacy.md) |
-| 39 | [39-agents-parallel-work.md](39-agents-parallel-work.md) |
-| 40 | [40-coding-gdscript-architecture-testing-optimization.md](40-coding-gdscript-architecture-testing-optimization.md) |
-| 41 | [41-asset-pipeline-import-validation.md](41-asset-pipeline-import-validation.md) |
-| 42 | [42-interaction-system-interactables.md](42-interaction-system-interactables.md) |
-| 43 | [43-interiors-roof-occlusion-transitions.md](43-interiors-roof-occlusion-transitions.md) |
-| 44 | [44-how-to-research-game-dev.md](44-how-to-research-game-dev.md) |
-| 45 | [45-vegetation-nature-foliage-performance.md](45-vegetation-nature-foliage-performance.md) |
-| 46 | [46-map-navigation-fast-travel-quest-tracking.md](46-map-navigation-fast-travel-quest-tracking.md) |
-| 47 | [47-ambient-npc-town-life-companion.md](47-ambient-npc-town-life-companion.md) |
-| 48 | [48-game-balance.md](48-game-balance.md) |
-| 49 | [49-skills-and-skill-trees.md](49-skills-and-skill-trees.md) |
-| 50 | [50-isometric-game-design.md](50-isometric-game-design.md) |
-| 51 | [51-icon-making-game-ui.md](51-icon-making-game-ui.md) |
-| 52 | [52-rendering-godot-mobile.md](52-rendering-godot-mobile.md) |
-| 53 | [53-terrain-ground-roads-water.md](53-terrain-ground-roads-water.md) |
-| 54 | [54-hand-painted-pixel-texture-production.md](54-hand-painted-pixel-texture-production.md) |
-| 55 | [55-cutscene-dialogue-staging.md](55-cutscene-dialogue-staging.md) |
-| 56 | [56-content-authoring-tools-data-design.md](56-content-authoring-tools-data-design.md) |
-| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) |
-| 58 | [58-qc-quality-control.md](58-qc-quality-control.md) |
-| 59 | [59-lore-worldbuilding-canon-continuity.md](59-lore-worldbuilding-canon-continuity.md) |
-| 60 | [60-character-controller-physics-collision.md](60-character-controller-physics-collision.md) |
-| 61 | [61-enemy-creature-roster-design.md](61-enemy-creature-roster-design.md) |
-| 62 | [62-chapter-arc-structure-pacing.md](62-chapter-arc-structure-pacing.md) |
-| 63 | [63-character-arcs-antagonist-design.md](63-character-arcs-antagonist-design.md) |
-| 64 | [64-scene-writing-craft-dialogue.md](64-scene-writing-craft-dialogue.md) |
-| 65 | [65-branching-consequence-endings.md](65-branching-consequence-endings.md) |
-| 66 | [66-narrative-systems-integration.md](66-narrative-systems-integration.md) |
-| 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) |
-| 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) |
-| 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) |
-| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) |
-| 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) |
-| 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) |
-| 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) |
-| 74 | [74-token-economy-lean-briefs.md](74-token-economy-lean-briefs.md) |
-| 75 | [75-puzzle-design-shard-environment.md](75-puzzle-design-shard-environment.md) |
-| 76 | [76-status-effects-elements-poise.md](76-status-effects-elements-poise.md) |
-| 77 | [77-targeting-soft-lock-aim.md](77-targeting-soft-lock-aim.md) |
-| 78 | [78-cooking-food-rest.md](78-cooking-food-rest.md) |
-| 79 | [79-town-restoration-rebuilding.md](79-town-restoration-rebuilding.md) |
-| 80 | [80-secrets-collectibles-discovery.md](80-secrets-collectibles-discovery.md) |
-| 81 | [81-factions-reputation-standing.md](81-factions-reputation-standing.md) |
-| 82 | [82-vendors-shops-services.md](82-vendors-shops-services.md) |
-| 83 | [83-front-end-game-flow-screens.md](83-front-end-game-flow-screens.md) |
-| 84 | [84-dev-tools-debug-gyms.md](84-dev-tools-debug-gyms.md) |
-| 85 | [85-traversal-movement-verbs.md](85-traversal-movement-verbs.md) |
-| 86 | [86-wildlife-ambient-animals.md](86-wildlife-ambient-animals.md) |
-| 87 | [87-dynamic-world-events.md](87-dynamic-world-events.md) |
-| 88 | [88-minigames-challenge-trials.md](88-minigames-challenge-trials.md) |
-| 89 | [89-festivals-calendar-events.md](89-festivals-calendar-events.md) |
-| 90 | [90-traps-hazards-environmental-dangers.md](90-traps-hazards-environmental-dangers.md) |
-| 91 | [91-breakables-destruction-physics-props.md](91-breakables-destruction-physics-props.md) |
-| 92 | [92-death-respawn-failure-recovery.md](92-death-respawn-failure-recovery.md) |
-| 93 | [93-crafting-alchemy-repair.md](93-crafting-alchemy-repair.md) |
-| 94 | [94-replay-new-game-plus-chapter-select.md](94-replay-new-game-plus-chapter-select.md) |
-| 95 | [95-sanctuary-system-services.md](95-sanctuary-system-services.md) |
-| 96 | [96-healing-recovery-loop.md](96-healing-recovery-loop.md) |
-| 97 | [97-locks-keys-doors-shortcuts.md](97-locks-keys-doors-shortcuts.md) |
-| 98 | [98-quest-objective-types-failure.md](98-quest-objective-types-failure.md) |
-| 99 | [99-surface-material-response.md](99-surface-material-response.md) |
-| 100 | [100-projectiles-area-attacks.md](100-projectiles-area-attacks.md) |
-| 101 | [101-drops-pickups-reward-delivery.md](101-drops-pickups-reward-delivery.md) |
-| 102 | [102-sky-horizon-atmosphere.md](102-sky-horizon-atmosphere.md) |
-| 103 | [103-encounter-spawning-aggro-reset.md](103-encounter-spawning-aggro-reset.md) |
-| 104 | [104-fault-recovery-safe-fallback.md](104-fault-recovery-safe-fallback.md) |
-| 105 | [105-screen-transitions-loading-presentation.md](105-screen-transitions-loading-presentation.md) |
-| 106 | [106-floating-combat-feedback.md](106-floating-combat-feedback.md) |
-| 107 | [107-map-discovery-fog-of-war.md](107-map-discovery-fog-of-war.md) |
-| 108 | [108-celestial-cycle-eclipse-moon-stars.md](108-celestial-cycle-eclipse-moon-stars.md) |
-| 109 | [109-audio-spaces-reverb-occlusion.md](109-audio-spaces-reverb-occlusion.md) |
-| 110 | [110-enemy-variants-elite-modifiers.md](110-enemy-variants-elite-modifiers.md) |
-| 111 | [111-navmesh-pathfinding-authoring.md](111-navmesh-pathfinding-authoring.md) |
-| 112 | [112-visual-regression-golden-captures.md](112-visual-regression-golden-captures.md) |
-| 113 | [113-memory-shader-compile-stutter.md](113-memory-shader-compile-stutter.md) |
-| 114 | [114-content-lint-data-validation.md](114-content-lint-data-validation.md) |
-| 115 | [115-update-staggering-tick-budgets.md](115-update-staggering-tick-budgets.md) |
-| 116 | [116-event-bus-decoupled-messaging.md](116-event-bus-decoupled-messaging.md) |
-| 117 | [117-spatial-partitioning-query-layer.md](117-spatial-partitioning-query-layer.md) |
-| 118 | [118-pooling-allocation-discipline.md](118-pooling-allocation-discipline.md) |
-| 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) |
-| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) |
-| 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) |
-| tools/ | [tools/README.md](tools/README.md) — per-tool files; installed truth in BOUNDARIES Tool Status |
-| roles/ | [roles/README.md](roles/README.md) — RACI/handoffs; topics own rules/numbers |
-| — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) — HISTORICAL; working roadmap `studio/03-ROADMAP-P0-P1.md` |
+| # | Topic Playbook | Title (from file H1) |
+|---|---|---|
+| 01 | [01-godot-3d-isometric.md](01-godot-3d-isometric.md) | 3D Isometric Game in Godot / Blazium |
+| 02 | [02-blender-character.md](02-blender-character.md) | Sprite-Cast Production: Detailed 2D Cast for the 3D Iso Town |
+| 03 | [03-prop-modeling.md](03-prop-modeling.md) | Prop Modelling Craft & Reuse Library System |
+| 04 | [04-pixel-textures-3d.md](04-pixel-textures-3d.md) | Pixel-Art Style for 3D + Pixel Textures |
+| 05 | [05-rig-animation.md](05-rig-animation.md) | 2D Rig + Animation Craft: HD-2D Sprite Cast |
+| 06 | [06-level-town-design.md](06-level-town-design.md) | Game Maps & Map Making: Level + Town Design & Production |
+| 07 | [07-combat-design.md](07-combat-design.md) | Action Combat Design + Implementation Workflow (Telegraphs, Dash, Combos) |
+| 08 | [08-mobile-performance-godot.md](08-mobile-performance-godot.md) | Mobile Performance for Godot / Blazium 3D |
+| 09 | [09-game-design-studio-process.md](09-game-design-studio-process.md) | Game Design Studio Process: GDD + Preproduction |
+| 10 | [10-roadmap-studio-process.md](10-roadmap-studio-process.md) | How Big Studios Build Game Roadmaps & Milestones |
+| 12 | [12-blender-3d-modeling-deep.md](12-blender-3d-modeling-deep.md) | Blender 3D Modeling Deep Reference |
+| 13 | [13-game-writing-story-dialogue-lore-quests.md](13-game-writing-story-dialogue-lore-quests.md) | Game Writing: Story, Dialogue, Lore, Quests |
+| 14 | [14-audio-music.md](14-audio-music.md) | Audio & Music: Design and Implementation |
+| 15 | [15-vfx.md](15-vfx.md) | VFX Workflow (Particles, Shaders, Trails, Telegraphs, Weather) |
+| 16 | [16-ui-ux.md](16-ui-ux.md) | UI/UX Workflow: HUD, Touch, Dialogue, Journal & Menus |
+| 17 | [17-enemy-ai.md](17-enemy-ai.md) | Enemy AI Workflow (Perception, Brains, Steering, Tokens) |
+| 18 | [18-boss-design.md](18-boss-design.md) | Boss Design Workflow (Phases, Telegraphs, Arena, Tuning) |
+| 19 | [19-economy-progression.md](19-economy-progression.md) | Economy & Progression Workflow (Levels, Crystals, Forms, Sanctuaries) |
+| 20 | [20-save-streaming.md](20-save-streaming.md) | Save System + World Streaming (in depth) |
+| 21 | [21-world-design-open-world.md](21-world-design-open-world.md) | World Design: Open World, Regions, Routes, Gating, Density |
+| 22 | [22-tools-needed-3d-iso.md](22-tools-needed-3d-iso.md) | Tools Needed: HD-2D Cast + 3D Isometric Town (free stack) |
+| 23 | [23-analytics-telemetry.md](23-analytics-telemetry.md) | Analytics, Telemetry, Privacy & Playtest Metrics |
+| 24 | [24-shader-lighting-3d-iso.md](24-shader-lighting-3d-iso.md) | Shader & Lighting: HD-2D Cast in 3D Isometric Town |
+| 25 | [25-animation-combat-feel.md](25-animation-combat-feel.md) | Animation + Combat Feel / Game-Feel Juice |
+| 26 | [26-procedural-generation.md](26-procedural-generation.md) | Procedural Generation (PCG): Authored World, Generated Dressing |
+| 27 | [27-qa-playtest.md](27-qa-playtest.md) | QA + Playtest |
+| 28 | [28-engine-blazium-godot-deep.md](28-engine-blazium-godot-deep.md) | Engine Deep Dive: Blazium / Godot for HD-2D Mobile |
+| 29 | [29-mobile-only-android.md](29-mobile-only-android.md) | Mobile-Only Android: Touch, Performance, Play Store |
+| 30 | [30-art-direction-bible.md](30-art-direction-bible.md) | Art Direction Bible: Pillars, HD-2D Style Lock, Palette |
+| 31 | [31-character-design.md](31-character-design.md) | Character Design: HD-2D Sprite Cast, Silhouette, Mobile Iso Read |
+| 32 | [32-environment-storytelling.md](32-environment-storytelling.md) | Environment Storytelling: Props, Ruin, Lived-In Detail, Lore Tiers |
+| 33 | [33-tutorial-onboarding.md](33-tutorial-onboarding.md) | Tutorial & Onboarding Playbook (First 5 / 15 / 60 Minutes) |
+| 34 | [34-difficulty-balancing.md](34-difficulty-balancing.md) | Difficulty & Balancing Playbook (Assists, Tuning, Death Loop) |
+| 35 | [35-release-google-play.md](35-release-google-play.md) | Release & Google Play Playbook (AAB, Tracks, Signing, Rollout) |
+| 37 | [37-version-control-backup.md](37-version-control-backup.md) | Version Control & Backup Playbook |
+| 38 | [38-security-privacy.md](38-security-privacy.md) | Security & Privacy Playbook |
+| 39 | [39-agents-parallel-work.md](39-agents-parallel-work.md) | Agents Working in Parallel: Decomposition, Coordination, Integration |
+| 40 | [40-coding-gdscript-architecture-testing-optimization.md](40-coding-gdscript-architecture-testing-optimization.md) | Coding: GDScript, Godot Architecture, Testing, Code Optimization |
+| 41 | [41-asset-pipeline-import-validation.md](41-asset-pipeline-import-validation.md) | Asset Production Pipeline + Import Validation |
+| 42 | [42-interaction-system-interactables.md](42-interaction-system-interactables.md) | Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects |
+| 43 | [43-interiors-roof-occlusion-transitions.md](43-interiors-roof-occlusion-transitions.md) | Interiors, Roof/Wall Occlusion & Transitions |
+| 44 | [44-how-to-research-game-dev.md](44-how-to-research-game-dev.md) | How to Research Game Dev (in depth) |
+| 45 | [45-vegetation-nature-foliage-performance.md](45-vegetation-nature-foliage-performance.md) | Vegetation / Nature Art + Foliage Performance |
+| 46 | [46-map-navigation-fast-travel-quest-tracking.md](46-map-navigation-fast-travel-quest-tracking.md) | Map / Navigation UX, Fast Travel & Quest Tracking |
+| 47 | [47-ambient-npc-town-life-companion.md](47-ambient-npc-town-life-companion.md) | Ambient NPC / Town Life + Companion Follower |
+| 48 | [48-game-balance.md](48-game-balance.md) | Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards) |
+| 49 | [49-skills-and-skill-trees.md](49-skills-and-skill-trees.md) | Skills & Skill Trees (Active Verbs, Builds, Respec) |
+| 50 | [50-isometric-game-design.md](50-isometric-game-design.md) | Isometric Game Design |
+| 51 | [51-icon-making-game-ui.md](51-icon-making-game-ui.md) | Icon Making: Game UI Glyphs, Skill/Status/Item Icons, Launcher Identity |
+| 52 | [52-rendering-godot-mobile.md](52-rendering-godot-mobile.md) | Rendering: Godot/Blazium on Mobile (Android) |
+| 53 | [53-terrain-ground-roads-water.md](53-terrain-ground-roads-water.md) | Terrain, Ground, Roads & Water Production |
+| 54 | [54-hand-painted-pixel-texture-production.md](54-hand-painted-pixel-texture-production.md) | Hand-Painted Pixel-Texture Production Craft |
+| 55 | [55-cutscene-dialogue-staging.md](55-cutscene-dialogue-staging.md) | Cutscene & Dialogue Staging (in-engine cinematics) |
+| 56 | [56-content-authoring-tools-data-design.md](56-content-authoring-tools-data-design.md) | Content Authoring Tools & Data Design |
+| 57 | [57-ci-headless-build-test-automation.md](57-ci-headless-build-test-automation.md) | CI / Headless Build & Test Automation (local-first) |
+| 58 | [58-qc-quality-control.md](58-qc-quality-control.md) | QC: Quality Control (Independent Inspection + Acceptance Gates) |
+| 59 | [59-lore-worldbuilding-canon-continuity.md](59-lore-worldbuilding-canon-continuity.md) | Lore & Worldbuilding: Canon System, Cultures, Naming, Continuity |
+| 60 | [60-character-controller-physics-collision.md](60-character-controller-physics-collision.md) | Character Controller, Physics & Collision (3D Movement System) |
+| 61 | [61-enemy-creature-roster-design.md](61-enemy-creature-roster-design.md) | Enemy & Creature Roster Design |
+| 62 | [62-chapter-arc-structure-pacing.md](62-chapter-arc-structure-pacing.md) | Chapter & Arc Structure: Pacing, Hooks, Load Balance |
+| 63 | [63-character-arcs-antagonist-design.md](63-character-arcs-antagonist-design.md) | Character Arcs & Antagonist Design: Earning Change in Playable Scenes |
+| 64 | [64-scene-writing-craft-dialogue.md](64-scene-writing-craft-dialogue.md) | Scene-Writing Craft: Beats, Subtext, Silence, Phone Dialogue |
+| 65 | [65-branching-consequence-endings.md](65-branching-consequence-endings.md) | Branching, Consequence & Endings: Choice Architecture for a Fixed Story |
+| 66 | [66-narrative-systems-integration.md](66-narrative-systems-integration.md) | Narrative Systems Integration: Flags, Order Protection, Reachability |
+| 67 | [67-dialogue-portraits-expression-art.md](67-dialogue-portraits-expression-art.md) | Dialogue Portraits & Expression Art (2D portraits LOCKED) |
+| 68 | [68-post-launch-chapter-content-update-pipeline.md](68-post-launch-chapter-content-update-pipeline.md) | Post-Launch Chapter Content Update Pipeline |
+| 69 | [69-modular-architecture-building-kit.md](69-modular-architecture-building-kit.md) | Modular Architecture & Building Kit |
+| 70 | [70-elyra-shard-forms-production.md](70-elyra-shard-forms-production.md) | Elyra Shard Forms Production (12-Shard Presentation System) |
+| 71 | [71-inventory-items-consumables-key-items.md](71-inventory-items-consumables-key-items.md) | Inventory, Items, Consumables & Key Items |
+| 72 | [72-weather-day-night-gameplay.md](72-weather-day-night-gameplay.md) | Weather + Day/Night as a Gameplay System (conditional) |
+| 73 | [73-corruption-system-design-production.md](73-corruption-system-design-production.md) | Corruption System: Design, Production, and Chapter 1 Scope |
+| 74 | [74-token-economy-lean-briefs.md](74-token-economy-lean-briefs.md) | Token Economy & Lean Briefs (agent cost without quality loss) |
+| 75 | [75-puzzle-design-shard-environment.md](75-puzzle-design-shard-environment.md) | Puzzle Design (shard-form & environmental puzzles) |
+| 76 | [76-status-effects-elements-poise.md](76-status-effects-elements-poise.md) | Status Effects, Elements & Poise/Stagger |
+| 77 | [77-targeting-soft-lock-aim.md](77-targeting-soft-lock-aim.md) | Targeting, Soft Lock & Aim Assist (touch iso) |
+| 78 | [78-cooking-food-rest.md](78-cooking-food-rest.md) | Cooking, Food & Rest (Elyra learns to enjoy eating) |
+| 79 | [79-town-restoration-rebuilding.md](79-town-restoration-rebuilding.md) | Town Restoration & Rebuilding Progression |
+| 80 | [80-secrets-collectibles-discovery.md](80-secrets-collectibles-discovery.md) | Secrets, Collectibles & Discovery Rewards |
+| 81 | [81-factions-reputation-standing.md](81-factions-reputation-standing.md) | Factions, Reputation & Standing (memory, not meters) |
+| 82 | [82-vendors-shops-services.md](82-vendors-shops-services.md) | Vendors, Shops & Services |
+| 83 | [83-front-end-game-flow-screens.md](83-front-end-game-flow-screens.md) | Front-End & Game-Flow Screens (title/pause/settings) |
+| 84 | [84-dev-tools-debug-gyms.md](84-dev-tools-debug-gyms.md) | Dev Tools, Debug Menus & Test Gyms |
+| 85 | [85-traversal-movement-verbs.md](85-traversal-movement-verbs.md) | Traversal & Movement Verbs |
+| 86 | [86-wildlife-ambient-animals.md](86-wildlife-ambient-animals.md) | Wildlife & Ambient Animals |
+| 87 | [87-dynamic-world-events.md](87-dynamic-world-events.md) | Dynamic World Events & Ambushes |
+| 88 | [88-minigames-challenge-trials.md](88-minigames-challenge-trials.md) | Minigames & Challenge Trials |
+| 89 | [89-festivals-calendar-events.md](89-festivals-calendar-events.md) | Festivals & Calendar Events |
+| 90 | [90-traps-hazards-environmental-dangers.md](90-traps-hazards-environmental-dangers.md) | Traps, Hazards & Environmental Dangers |
+| 91 | [91-breakables-destruction-physics-props.md](91-breakables-destruction-physics-props.md) | Breakables, Destruction & Physics Props |
+| 92 | [92-death-respawn-failure-recovery.md](92-death-respawn-failure-recovery.md) | Death, Respawn & Failure Recovery |
+| 93 | [93-crafting-alchemy-repair.md](93-crafting-alchemy-repair.md) | Crafting, Alchemy & Repair |
+| 94 | [94-replay-new-game-plus-chapter-select.md](94-replay-new-game-plus-chapter-select.md) | Replay, New Game+ & Chapter Select |
+| 95 | [95-sanctuary-system-services.md](95-sanctuary-system-services.md) | Sanctuary System & Services |
+| 96 | [96-healing-recovery-loop.md](96-healing-recovery-loop.md) | Healing & Recovery Loop |
+| 97 | [97-locks-keys-doors-shortcuts.md](97-locks-keys-doors-shortcuts.md) | Locks, Keys, Doors & Shortcuts |
+| 98 | [98-quest-objective-types-failure.md](98-quest-objective-types-failure.md) | Quest Objective Types & Objective Failure |
+| 99 | [99-surface-material-response.md](99-surface-material-response.md) | Surface & Material Response |
+| 100 | [100-projectiles-area-attacks.md](100-projectiles-area-attacks.md) | Projectiles & Area Attacks |
+| 101 | [101-drops-pickups-reward-delivery.md](101-drops-pickups-reward-delivery.md) | Drops, Pickups & Reward Delivery |
+| 102 | [102-sky-horizon-atmosphere.md](102-sky-horizon-atmosphere.md) | Sky, Horizon & Atmosphere |
+| 103 | [103-encounter-spawning-aggro-reset.md](103-encounter-spawning-aggro-reset.md) | Encounter Spawning, Aggro & Reset |
+| 104 | [104-fault-recovery-safe-fallback.md](104-fault-recovery-safe-fallback.md) | Fault Recovery & Safe Fallback |
+| 105 | [105-screen-transitions-loading-presentation.md](105-screen-transitions-loading-presentation.md) | Screen Transitions & Loading Presentation |
+| 106 | [106-floating-combat-feedback.md](106-floating-combat-feedback.md) | Floating Combat Feedback |
+| 107 | [107-map-discovery-fog-of-war.md](107-map-discovery-fog-of-war.md) | Map Discovery & Fog of War |
+| 108 | [108-celestial-cycle-eclipse-moon-stars.md](108-celestial-cycle-eclipse-moon-stars.md) | Celestial Cycle: Eclipse, Moon & Stars |
+| 109 | [109-audio-spaces-reverb-occlusion.md](109-audio-spaces-reverb-occlusion.md) | Audio Spaces: Reverb, Occlusion & Ambience Layers |
+| 110 | [110-enemy-variants-elite-modifiers.md](110-enemy-variants-elite-modifiers.md) | Enemy Variants & Elite Modifiers |
+| 111 | [111-navmesh-pathfinding-authoring.md](111-navmesh-pathfinding-authoring.md) | Navmesh & Pathfinding Authoring |
+| 112 | [112-visual-regression-golden-captures.md](112-visual-regression-golden-captures.md) | Visual Regression & Golden Captures |
+| 113 | [113-memory-shader-compile-stutter.md](113-memory-shader-compile-stutter.md) | Memory & Shader-Compile Stutter |
+| 114 | [114-content-lint-data-validation.md](114-content-lint-data-validation.md) | Content Lint & Data Validation |
+| 115 | [115-update-staggering-tick-budgets.md](115-update-staggering-tick-budgets.md) | Update Staggering & Tick Budgets |
+| 116 | [116-event-bus-decoupled-messaging.md](116-event-bus-decoupled-messaging.md) | Event Bus & Decoupled Messaging |
+| 117 | [117-spatial-partitioning-query-layer.md](117-spatial-partitioning-query-layer.md) | Spatial Partitioning & Query Layer |
+| 118 | [118-pooling-allocation-discipline.md](118-pooling-allocation-discipline.md) | Pooling & Allocation Discipline |
+| 119 | [119-deterministic-fixed-tick-replay.md](119-deterministic-fixed-tick-replay.md) | Deterministic Fixed-Tick Simulation & Input Replay |
+| 120 | [120-ai-2d-sprite-cleanup-consistency.md](120-ai-2d-sprite-cleanup-consistency.md) | AI 2D Sprite Cleanup & Consistency |
+| 121 | [121-hd2d-sprite-cast-contract.md](121-hd2d-sprite-cast-contract.md) | HD-2D Sprite Cast Contract |
+| — | [BOUNDARIES.md](BOUNDARIES.md) | Locks PB-D1–PB-D15, tool status, ownership, header spec (single source) |
+| — | [ROUTER.md](ROUTER.md) | Task → playbooks (generated from find_playbook.py ROUTES; edit there) |
+| tools/ | [tools/README.md](tools/README.md) | Per-tool files; installed truth in BOUNDARIES Tool Status |
+| roles/ | [roles/README.md](roles/README.md) | RACI/handoffs + coverage matrix 61–121; topics own rules/numbers |
+| — | [eclipsia-roadmap-draft.md](eclipsia-roadmap-draft.md) | HISTORICAL; working roadmap `studio/03-ROADMAP-P0-P1.md` |
 
 ## Suggested order for Chapter 1
 

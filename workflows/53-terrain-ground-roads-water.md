@@ -4,6 +4,8 @@
 > Owner: 53 — Terrain, Ground, Roads & Water Production (Eclipsia). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. Verdict in one page; 1. Scope, inputs, canon constraints; 2. Reference games — take / adapt / reject; 3. Terrain technology options — decision with alternatives rejected; 4. Ground design system — macro / medium / micro; 5. Elevation, cliffs, terraces, stairs-as-terrain; 6. Roads and paths — organic, terrain-integrated; 7. Ground materials and transitions (pixel-texture compatible); 8. Object–ground contact; 9. Water — rivers, ford, ponds (Ch1 scope); 10. Collision and navigation on ground; 11. Chunking, streaming interface, mobile cost of ground; 12. Production workflow — Blender → Blazium; 13. Briarford ground plan — application; 14. QC gates — PASS / FAIL / NOT RUN; 15. Checklists and anti-patterns; 16. Open decisions; 17. Sources; 18. Landform grammar, erosion, slope/aspect (2026-12-28).
+
 **Number labelling (per 44):** every number below is tagged `[Sourced]` (external primary/credible source, §17), `[Canon]`
 (Neonyne/canon/master-directive lock), `[Proposal]` (Eclipsia starting value to test), or `[Verify]` (must be measured in Blazium 0.9.149 / on device
 before it is believed). Untagged numbers in prose are counts of list items, not design values.

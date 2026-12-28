@@ -4,6 +4,8 @@
 > Owner: 56 — Content Authoring Tools & Data Design. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. Decision question and verdict in one page; 1. Principles; 2. Reference approaches — take / adapt / reject; 3. Data format decision matrix; 4. Stable IDs, rename & migration policy; 5. Schema versioning; 6. Validation layers & error messages; 7. Referential integrity & canon-lock validators; 8. Generated vs authored; merge strategy; diff-ability; 9. Editor tooling scope discipline; 10. Addon integration framework + verdicts; 11. Content pipeline workflow; 12. Chapter 1 content inventory — application; 13. QC gates; 14. Checklists; 15. Anti-patterns; 16. Open decisions; 17. Sources (accessed 2026-12-27; verbatim URLs).
+
 **Gate ownership:** owner = 56 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ---
 

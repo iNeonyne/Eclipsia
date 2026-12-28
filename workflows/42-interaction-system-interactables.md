@@ -4,6 +4,8 @@
 > Owner: 42 — Interaction System & Interactables: Talk, Doors, Pickups, Sanctuary, Quest Objects. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. Charter and the one invariant; 2. Taxonomy — every interactable is one of these; 3. Architecture (Blazium/GDScript, per 40); 4. Proximity detection; 5. Priority and overlap — choosing the one target; 6. Prompt UI; 7. Input: press, hold, buffer, fall-through; 8. State machines; 9. Per-class playbooks; 10. Interaction during combat; 11. Soft-lock checks — the matrix; 12. Prompt accessibility — IN SCOPE; 13. Performance budget; 14. Authoring workflow (per interactable); 15. QA gates and checklists; 16. Anti-patterns (instant review flags); 17. Open decisions (studio/Neonyne, not assumed); 18. Sources (accessed 2026-12-27, own-wording synthesis).
+
 **Gate ownership:** owner = 42 playbook maker; checker = independent agent for code/technical proof (maker ≠ checker), user look verdict for art (no art-QC gate); every gate measurable (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition. Budgets = BOUNDARIES.md pointer.
 ## 1. Charter and the one invariant
 

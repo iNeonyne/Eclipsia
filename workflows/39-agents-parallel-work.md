@@ -4,6 +4,8 @@
 > Owner: parallel agent work decomposition/coordination/integration. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. The verdict in one page; 1. When parallel helps vs hurts (evidence); 2. Topology: hub-and-spoke, never all-to-all; 3. Decomposition: a DAG, not a ticket pile; 4. Critical path and scheduling; 5. Contracts, stubs, and mocks: decouple before fan-out; 6. Shared state: a ledger, not a conversation; 7. Briefs and handoffs; 8. File ownership, isolation, and conflicts; 9. WIP limits and bottleneck management; 10. Integration: serial, small, frequent; 11. Failure, recovery, idempotency; 12. Verification in parallel; 13. Metrics: prove parallelism pays; 14. Game-dev parallelism map (Eclipsia); 15. Anti-patterns (ban list); 16. Checklists; 17. Sources (link list; URLs preserved); 18. Autonomous game-design workflow (added 2026-12-28); 19. Vibe-coding B pilot (Neonyne approved 2026-12-28, one cycle).
+
 ## 0. The verdict in one page
 
 1. **Parallelise reads freely; parallelise writes only across disjoint

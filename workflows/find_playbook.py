@@ -491,10 +491,10 @@ ROUTES = [
   ["44-how-to-research-game-dev.md"],
   ["roles/17-playbook-scout.md"],
   ["roles/17-playbook-scout.md"]),
- ("Missing playbook? / what should we research next",
-  "missing playbook gap scout useful research next knowledge",
+ ("Missing playbook? / playbook hygiene: summary cards, README index, finder routes, role coverage",
+  "missing playbook gap scout useful research next knowledge hygiene summary card cards index readme router finder route routes coverage matrix usability header headers counts reconcile overlap duplicate",
   ["roles/17-playbook-scout.md", "44-how-to-research-game-dev.md"],
-  [],
+  ["BOUNDARIES.md", "README.md", "roles/README.md"],
   ["roles/17-playbook-scout.md"]),
  ("Tools: what to install / free tools / addons",
   "tools install addon plugin software free blender krita material maker pipeline tool sculta tiled pixfix spright spritefusion spriteterrain laigter libresprite unfaker",
@@ -910,6 +910,12 @@ INTENT_BOOSTS = [
     # "resident" needs a memory/texture/asset context (town residents!).
     (r"\bresidency\b|\bevict\w*\b|\bresident\b.*\b(memory|texture|asset|vram|stream\w*)\b|\b(memory|texture|asset|vram)\b.*\bresident\b",
      {"Memory / shader": 40}),
+    # Playbook-meta work (cards/index/routes/coverage) is Scout hygiene,
+    # not the in-game subjects those words also name (105 card, 66 matrix).
+    (r"\bsummary cards?\b|\breadme index\b|\bindex (hygiene|counts?)\b|"
+     r"\brole coverage\b|\bcoverage matrix\b|\bfinder routes?\b|"
+     r"\brouter routes?\b|\bplaybook (hygiene|usability|index)\b",
+     {"Missing playbook?": 48}),
     # Cooking verbs own 78; bare "recipe" stays shared with crafting 93.
     (r"\b(cooking|cook|hearth)\b",
      {"Cooking / food": 20}),

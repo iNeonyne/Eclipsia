@@ -4,6 +4,8 @@
 > Owner: 58 — QC: Quality Control. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. Verdict in one page; 2. QA vs QC vs testing — why this file exists beside 27; 3. Independence: maker–checker and the LLM-judge problem; 4. QC entry: frozen subject, criteria, acceptance vs done; 5. Inspection method: Fagan, size caps, perspectives, checklists; 6. Automated QC: validators, lint, and their limits; 7. Visual QC: goldens, capture matrix, contact sheets; 8. Build QC: BVT + last known good; 9. Defects: severity, priority, triage, lifecycle; 10. Coverage: 100% inspection vs sampling; 11. Game-specific QC gates (owner/checker: header; NOT RUN until run…; 11A. Art QC: maker conformance, proof-claim QC, Neonyne look verdict; 12. Flaky tests, invariants, fuzzing; 13. Verdict taxonomy, waivers, debt register; 14. Independent QC agent brief (copy-paste); 15. Metrics, escapes, process improvement without tampering; 16. QC gates QC1–QC8 (checklist; owner/checker: header; NOT RUN…; 17. Anti-patterns / banned claims; 18. Open decisions; 19. Sources.
+
 **Gate ownership:** owner = 58 playbook maker; checker = independent agent for code/technical proof
 (maker ≠ checker), user look verdict for art (no art-QC gate, PB-D14); every gate measurable
 (count/threshold/capture/device rung) with evidence path, else **NOT RUN** with unblock condition.

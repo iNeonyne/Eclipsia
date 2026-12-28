@@ -285,6 +285,17 @@ class FenceTests(unittest.TestCase):
         self.assertIn("truncated: showing 40 of", out)
         self.assertIn("[line truncated]", out)
 
+    def test_playbook_meta_routes_to_scout(self):
+        # Cycle 10 usability: meta words must not land on in-game
+        # subjects (105 chapter card, 66 state matrix, 115 update).
+        for query in ("summary card for long playbook",
+                      "update README index counts",
+                      "role coverage matrix audit",
+                      "playbook index hygiene"):
+            self.assertTrue(
+                top(query, 1)[0][0].startswith("roles/17-"),
+                (query, top(query, 2)))
+
     def test_empty_query(self):
         code, out = run([""])
         self.assertEqual(code, 2)

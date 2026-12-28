@@ -4,6 +4,8 @@
 > Owner: 48 — Game Balance (Whole-Game Coherence: Forms, Encounters, Progression, Rewards). Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 0. Pointers (duplication trim); 1. What "balanced" means for Eclipsia; 2. The coherence map — ten balance types; 3. Reference games — take / adapt / reject; 4. Principles (the short list every ticket is judged against); 5. Combat/build balance across options; 6. Progression, pacing, and reward balance; 7. Math methods; 8. Data governance — one source of truth for agents; 9. Simulation and sensitivity analysis; 10. Telemetry, playtest metrics, and interpretation traps; 11. Tuning workflow (per change); 12. Balance patches, versioning, and trust; 13. Checklists; 14. QC gates; 15. Anti-patterns and open decisions; 16. Sources (accessed 2026-12-27).
+
 ## 0. Pointers (duplication trim)
 
 Numbers owned elsewhere are pointers here, never second tables:

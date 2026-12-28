@@ -4,6 +4,8 @@
 > Owner: world size, regions, routes, gating, density, sanctuary spacing. Precedence: `../studio/OPERATING-CONTRACT.md` §1 (7-step order) — exact pointer, variants are defects. Tool status: BOUNDARIES.
 > Gates: NOT RUN (2026-12-28) until run; owner = this file; unblock = named evidence in body.
 
+> Summary: 1. Decision questions (44: decision-first); 2. Core verdict: continent size; 3. World structure principles (kept from thin version, tightened); 4. Reference evidence: adopt / adapt / reject; 5. Region sheets ×5; 6. Route graph; 7. Gating catalogue; 8. POI density, spacing, discovery, rewards; 9. Sanctuary spacing, shrines, death runs; 10. Density/performance budgets and streaming implications; 11. Worked example: Briarford and the West; 12. World-state change across chapters; 13. Metrics and playtest (world level); 14. QC gates WLD1–WLD10 (all NOT RUN); 15. Anti-pattern ban list; 16. Open decisions; 17. Sources (link list; URLs preserved, fetched 2026-12-27); 18. Checklist (macro world review); 19. Variety + natural-looking worlds + verticality (2026-12-27); 20. Map size — minutes, not km² (2026-12-28).
+
 ## 1. Decision questions (44: decision-first)
 
 This Playbook exists to answer, in order:
