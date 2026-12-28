@@ -177,3 +177,7 @@ big story/identity calls, always with a "you decide" route.
   `ROUTER.md` / `find_playbook.py "<task>"` (120 routes), read it before
   starting a task, name it in the ticket, and check `BOUNDARIES.md` on any
   overlap/conflict (one owner per subject/number).
+
+## Workflow authority pointer (2026-12-28)
+
+See [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) for the current authority order and operating lifecycle. This charter remains a historical record of the studio's founding structure; where process or creative-direction wording conflicts, follow the contract and latest explicit Neonyne direction. Preserve its history rather than silently rewriting past decisions.

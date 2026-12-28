@@ -85,3 +85,11 @@
 Publish/send/spend, canon/identity look, listening/device verdicts,
 resume-after-stop, every GitHub push/PR/merge/release/APK. Decision
 queue with defaults/blockers: `LEDGER.md` §2.
+
+## Studio workflow overhaul
+
+- **Workflow contract:** [OPERATING-CONTRACT.md](OPERATING-CONTRACT.md) is now the operational authority for precedence, studio cycles, tickets, research, independent QA, evidence and approvals.
+- **New agent skill:** `.agents/skills/eclipsia-studio/SKILL.md`.
+- **New tooling:** `tools/studio/validate_studio.py` (contract + finder-target integrity) and `tools/studio/new_ticket.py` (safe ticket scaffolding).
+- **Validation state:** NOT RUN in a repository checkout yet; do not treat tool creation as a passing validation gate.
+- **Legacy cleanup:** no playbooks or historical reports deleted. Older conflicting instructions are explicitly superseded by the contract; candidates for future physical consolidation require reference and ownership audits.
