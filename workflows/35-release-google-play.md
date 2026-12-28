@@ -321,12 +321,12 @@ A release with any FAIL, or NOT RUN on G1–G6, does not ship.
 | G1 Artifact | AAB (not APK), release-signed with upload key, debug off, targetSdk ≥36 **[S3]**, package/version correct in manifest | Debug keystore; targetSdk 35; wrong package id |
 | G2 16 KB | Native libs 16 KB-aligned, Console bundle explorer clean **[S8]** | Alignment warning ignored |
 | G3 Keystore | Upload key backed up ×2, passwords in vault, fingerprints recorded, Play App Signing confirmed **[S7]** | Keystore only on VM; password in git/chat |
-| G4 Install/upgrade | Fresh install + upgrade-over-previous + save migration pass on device | Save wipe on upgrade; crash on first launch |
+| G4 Install/upgrade | Fresh install pass on device (DEFERRED leg: upgrade-over-previous + save migration — no previous release yet) | Save wipe on upgrade; crash on first launch |
 | G5 Tracks evidence | Internal passed; closed 12/14 met if applicable **[S4]** with opt-in sheet; feedback triaged | 11 testers; tester restarted day 13 unnoticed |
 | G6 Listing/content | Assets meet specs **[S11]**, real captures, rating/Data safety/privacy submitted and consistent with build | Mock screenshots; Data safety says no collection but analytics SDK present |
 | G7 Permissions | Manifest diff reviewed; every permission justified | New sensitive permission, no declaration |
-| G8 Rollback readiness | Previous AAB archived, halt procedure known, hotfix branch/version plan ready | "We'll rebuild old version if needed" |
-| G9 Monitoring | Vitals/reviews checked daily post-release; halt criteria agreed before rollout | Rollout raised while crash cluster open |
+| G8 Rollback readiness (DEFERRED until first release exists to roll back to) | Previous AAB archived, halt procedure known, hotfix branch/version plan ready | "We'll rebuild old version if needed" |
+| G9 Monitoring (DEFERRED until post-release; halt criteria leg stays with G8/G10) | Vitals/reviews checked daily post-release; halt criteria agreed before rollout | Rollout raised while crash cluster open |
 | G10 Gates | Neonyne explicit go recorded for this exact upload/promotion/rollout step | "Approved last time" reused for new build |
 
 BLOCKED examples: no Play account yet, account type/date unknown,

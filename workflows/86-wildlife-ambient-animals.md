@@ -40,4 +40,4 @@ phase/weather table (72) · audio cap · chunk pooling · plaza-ban check.
 
 ## 4. Gates (NOT RUN)
 Owner: 86 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-WL1 each of 5 Ch1 sets identifiable in phone-size capture · WL2 ≤24 visible, perf cap on device · WL3 0 path/telegraph blocks in sweep · WL4 ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27, undefined here = gate cannot run yet) read bird-silence as danger cue · WL5 phase table matches day/night log · WL6 0 corrupted/purple animals in plaza capture.
+WL1 each of 5 Ch1 sets identifiable in phone-size capture · WL2 ≤24 visible, perf cap on device · WL3 0 path/telegraph blocks in sweep · WL4 (BLOCKED on 27 cohort pool/method definition) ≥4/5 testers in the 27 playtest cohort read bird-silence as danger cue · WL5 (BLOCKED on 72 clock/phase decision; Ch1 sky is fixed daytime, 108 §2) phase table matches day/night log · WL6 0 corrupted/purple animals in plaza capture.

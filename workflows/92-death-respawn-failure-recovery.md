@@ -34,4 +34,4 @@ dialogue cap · wake staging/skip · save integrity (20).
 
 ## 4. Gates (NOT RUN)
 Owner: 92 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-DR1 0 story/quest progress lost · DR2 pocket reset correct, cleared beats stay cleared · DR3 respawn-to-control ≤5 s [Proposal], boss return path timed · DR4 hint fires after [Proposal ≥3] same-cause deaths in one pocket/session, never before (log; threshold recorded with 34) · DR5 save integrity (20) · DR6 first-death line once, later deaths silent (capture).
+DR1 0 story/quest progress lost · DR2 pocket reset correct, cleared beats stay cleared · DR3 respawn-to-control ≤5 s [Proposal], boss return path timed · DR4 hint fires after [Proposal ≥3] same-cause deaths in one pocket/session, never before (log; threshold recorded with 34) · DR5 save integrity = 20 SAV2/SAV3 (owner gate, pointer only — no duplicate criterion) · DR6 first-death line once, later deaths silent (capture).

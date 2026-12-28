@@ -380,7 +380,7 @@ Independent code QC (58): maker never self-QCs code; no independent art-QC gate 
 | W-Q10 | Frame/thermal | Worst view (rain+night+combat) holds 60 FPS design target at Medium on test device; 20-min soak no thermal collapse (52/08) `[Verify]` |
 | W-Q11 | Low tier fairness | Low = same reads, plainer: telegraphs, shelter read, wet-ground read unchanged (15) |
 | W-Q12 | Audio state | Phase/weather crossfades sync with visuals; combat tells never masked; interior muffle; Neonyne listening gate separate |
-| W-Q13 | Option-C only | Each adopted coupling: forecast/legibility, rest-skip reachability, fail-soft on state change, balance note (48) |
+| W-Q13 | Option-C only (BLOCKED on Neonyne Option A/B/C decision, §0/§3) | Each adopted coupling: forecast/legibility, rest-skip reachability, fail-soft on state change, balance note (48) |
 
 No gate may be marked PASS from editor view, mock, or concept capture `[Canon process]`. Until W-Q1/W-Q2/W-Q10 pass on device, weather/time scope may not grow beyond Tier 1.
 

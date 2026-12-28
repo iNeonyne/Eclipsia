@@ -132,7 +132,7 @@ cleanse with no source · poise bar on every fodder enemy (clutter).
 - ST1 taxonomy closed; Ch1 ≤4 player statuses + corruption + stagger.
 - ST2 buildup visible/decay shown; trigger predictable in playtest.
 - ST3 stacking caps enforced by validator; UI pips match data.
-- ST4 reaction table pairwise, cooldown enforced, tooltip-accurate.
+- ST4 reaction table pairwise, cooldown enforced, tooltip-accurate (DEFERRED leg: reactions involving later-form statuses — burn/exposed/slow, §11; Ch1 leg = sever-bleed/corruption/stagger pairs only).
 - ST5 poise: break cadence measured per class; no stun-lock in
   simulation or playtest; hyper-armour tells readable greyscale.
 - ST6 phone capture: ≤3 icons/enemy readable at gameplay zoom.

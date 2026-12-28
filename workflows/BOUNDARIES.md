@@ -150,6 +150,16 @@ if an old checklist lists it; the HD-2D sprite cast is not dead scope.
    Gate/critical-path NOT RUN older than 1 cycle, or any NOT RUN older than
    3 cycles, escalates to coordinator cut/re-scope/Neonyne decision packet —
    it is never silently carried, and dependent Done/gate claims stay blocked.
+8. **Gate inflation (cycle 6):** a gate whose evidence needs scope outside
+   the Chapter 1 slice (later chapter/form/system, post-launch, release
+   aftermath) is tagged **DEFERRED** in its row; a gate waiting on a named
+   decision/dependency is **BLOCKED** on it. Neither ages as a Ch1 NOT RUN
+   (rule 7); a mixed gate keeps its Ch1 leg NOT RUN and tags only the
+   future leg. Duplicate criteria merge to the owner file's gate — the
+   duplicate row becomes a pointer, its ID is never deleted while cited
+   (grep first). Bare colliding IDs (G1–G12, SC, CA, C, I, V, S families
+   are reused across topics) must be cited qualified by topic number
+   (e.g. `68 G1`, `121 SC1`); new gates get a topic-unique prefix.
 
 ## Ownership table (one owner per subject)
 

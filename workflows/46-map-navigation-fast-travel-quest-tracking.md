@@ -554,10 +554,10 @@ Until a gate is run, its status is **NOT RUN** — never implied PASS.
 |---|---|---|
 | **N1 First navigation** | 5 fresh testers, Ch.1 opening → Briarford sanctuary → first objective, markers Full; then repeat segment markers Off | ≥4/5 complete both without help; zero "how do I open map/travel" questions |
 | **N2 No-minimap validation** | Same route, orientation questions at 3 stops ("point toward sanctuary/objective") | ≥4/5 point within 45° using world+compass; else §3 decision reopens with data |
-| **N3 Map usability** | Timed tasks on phone: find sanctuary, place go-pin, track side quest, fast travel, filter pins | Each ≤15 s, ≤1 mis-tap, one-handed completion possible via list view |
+| **N3 Map usability** | Timed tasks on phone: find sanctuary, place go-pin, track side quest, filter pins (DEFERRED leg: fast-travel task — no Ch1 fast-travel network, 95) | Each ≤15 s, ≤1 mis-tap, one-handed completion possible via list view |
 | **N4 Guidance consistency** | Scripted audit: every main stage has precision, anchor, direction line; HUD/journal/map/compass strings+icon match | 100% stages pass audit; mismatch = FAIL, not warning |
-| **N5 Travel spacing** | Timed walks: adjacent sanctuaries; objective→nearest sanctuary | Within §8.4 bands on main route |
-| **N6 Fast-travel integrity** | Every sanctuary pair, spam taps, background/resume mid-load, travel while quest actor pinned (with `20` §14) | Exactly one consistent arrival; no soft-lock, dupe, or lost state |
+| **N5 Travel spacing (DEFERRED — 1 Ch1 sanctuary, no adjacent pair to time, 95)** | Timed walks: adjacent sanctuaries; objective→nearest sanctuary | Within §8.4 bands on main route |
+| **N6 Fast-travel integrity (DEFERRED with N5; origin-rule leg BLOCKED on 46-Q1)** | Every sanctuary pair, spam taps, background/resume mid-load, travel while quest actor pinned (with `20` §14) | Exactly one consistent arrival; no soft-lock, dupe, or lost state |
 | **N7 Fog/discovery** | Reveal persistence across death/save/patch-mask-resample; undiscovered = no icons/names; pulse grants no services | All hold; any spoiler icon in fog = FAIL |
 | **N8 Marker-off completion** | Full main quest (Ch.1) markers Off, journal+world only | Completable without external guide; stuck points logged as level/writing defects |
 | **N9 Legibility** | Greyscale + sunlight + smallest phone captures: icons, labels, fog contrast, tick visibility | All §10.2 shapes distinguishable; labels readable at region tier |

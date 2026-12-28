@@ -101,7 +101,7 @@ Owner: 82 maker; checker ≠ maker (independent code QC for code/proof; art look
 - VD1 Ch1 vendor list = the 4 named in §9, keepers carded, routines placed.
 - VD2 stock/state/price validator + economy sheet signed (19/48).
 - VD3 buy/sell/undo phone capture; ≤2 menu depth, ≤3 taps to refill flask, undo toast 5 s.
-- VD4 restoration/standing stock changes visible + explained.
+- VD4 restoration stock changes visible + explained (DEFERRED leg: standing-driven stock/discount — later-chapter example, §9).
 - VD5 exploit simulation: no infinite coin/consumable loop.
 - VD6 closed-shop and keeper-absent states honest in capture.
 

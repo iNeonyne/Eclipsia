@@ -548,8 +548,8 @@ store vitals, achievements, support reports) before tuning design on one chart.
 |---|---|---|
 | **G0 Local telemetry in dev builds** | Facade + local sink + debug overlay + registry (§5) + QA §12 (local parts) | Coordinator |
 | **G1 External playtest round** | Playtest consent text, tester codes, scorecard template, log-export/delete path, build distribution approved | Neonyne (sending builds) |
-| **G2 Remote collection (closed beta/demo)** | Vendor scorecard (§9.2) all PASS *or* own-endpoint ops owner named; privacy notice + consent UX (§8) implemented and packet-tested; retention/deletion proven with synthetic data; Play Data safety drafted; spend/signup explicitly approved | **Neonyne** |
-| **G3 Launch** | G2 + crash/ANR below internal goals (§6.4) on beta data, store declarations final and matching build, rights/deletion contact staffed, incident plan (kill switch tested: remote config or build flag that stops collection within one release) | **Neonyne** |
+| **G2 Remote collection (closed beta/demo) — BLOCKED on Neonyne spend/signup approval** | Vendor scorecard (§9.2) all PASS *or* own-endpoint ops owner named; privacy notice + consent UX (§8) implemented and packet-tested; retention/deletion proven with synthetic data; Play Data safety drafted; spend/signup explicitly approved | **Neonyne** |
+| **G3 Launch — DEFERRED until launch** | G2 + crash/ANR below internal goals (§6.4) on beta data, store declarations final and matching build, rights/deletion contact staffed, incident plan (kill switch tested: remote config or build flag that stops collection within one release) | **Neonyne** |
 | **Any change** to monetisation, accounts, ads, or data categories | This file revised + fresh consent design + declaration updates **before** code | **Neonyne** |
 
 Kill switch `[Proposal]`: a remotely fetched (or store-update-delivered)

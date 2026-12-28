@@ -36,4 +36,4 @@ shortcut pairing audit · enemy pathing test · save-state test.
 
 ## 4. Gates (NOT RUN)
 Owner: 97 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-LK1 validator: 0 key-behind-own-door · LK2 states save/reload · LK3 sealed/locked/barred tells distinct in phone-zoom capture (shape+sound) · LK4 shortcut stays open after reload · LK5 0 kite-through-door in combat test · LK6 0 invisible-wall gates in map audit.
+LK1 (DEFERRED — 0 key hunts/keys in Ch1, §2; validator leg runs with first key) validator: 0 key-behind-own-door · LK2 states save/reload (test log) · LK3 sealed/barred tells distinct (DEFERRED leg: locked tell — no locked door in Ch1) in phone-zoom capture (shape+sound) · LK4 shortcut stays open after reload · LK5 0 kite-through-door in combat test · LK6 0 invisible-wall gates in map audit.

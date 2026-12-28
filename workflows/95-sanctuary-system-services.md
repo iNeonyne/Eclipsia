@@ -46,4 +46,4 @@ flag audit · shrine/sanctuary icon split · activation staging/skip.
 
 ## 4. Gates (NOT RUN)
 Owner: 95 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 (BLOCKED on LEDGER D4 ruling, §1 — not a plain NOT RUN) shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity (20).
+SN1 0 aggro/telegraph/hazard inside radius (log) · SN2 ledger authored-only (data audit: 0 runtime-added entries) · SN3 respawn anchor = battlefield sanctuary in Ch1 · SN4 (BLOCKED on LEDGER D4 ruling, §1 — not a plain NOT RUN) shrine grants 0 sanctuary services · SN5 exit not camped (leash test) · SN6 save integrity = 20 SAV2/SAV3 (owner gate, pointer only — no duplicate criterion).

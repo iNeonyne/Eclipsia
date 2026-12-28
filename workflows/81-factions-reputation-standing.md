@@ -117,11 +117,11 @@ secret deeds instantly known · named NPCs as respawning fodder.
 Owner: 81 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
 
 - FA1 faction cards + deed sets authored; no numeric rep in save.
-- FA2 split-faction choice: ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27) state who gains/loses standing; witness deed logged (66).
-- FA3 hostile state leaves main path; telegraph before combat.
+- FA2 (DEFERRED — no faction quests/standing UI in Ch1, §10; runs with first split-faction choice) split-faction choice: ≥4/5 testers in the 27 playtest cohort (pool/method owned by 27) state who gains/loses standing; witness deed logged (66).
+- FA3 (DEFERRED with FA2 — no hostile faction state in Ch1) hostile state leaves main path; telegraph before combat.
 - FA4 capture shows all 3 feedback channels changed: bark + journal entry + service line.
 - FA5 Ch1 canon cap: church traces only, no faction management UI.
-- FA6 save/migration + identity-reveal state flip rehearsal (66).
+- FA6 save/migration rehearsal (66); identity-reveal state flip DEFERRED to Ch3 reveal (§10).
 
 ## 10. Worked Chapter 1 slice [Proposal]
 

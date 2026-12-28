@@ -130,7 +130,7 @@ ROUTES = [
   ["42-interaction-system-interactables.md", "17-enemy-ai.md", "13-game-writing-story-dialogue-lore-quests.md"],
   ["roles/03-level-town-design.md", "roles/04-gameplay-combat.md"]),
  ("Map / minimap / navigation UX / fast travel / quest tracking",
-  "map minimap navigation fast travel quest tracking marker objective compass journal",
+  "map minimap navigation fast travel quest tracking marker objective compass journal warp teleport quick travel return sanctuary",
   ["46-map-navigation-fast-travel-quest-tracking.md"],
   ["16-ui-ux.md", "21-world-design-open-world.md", "20-save-streaming.md"],
   ["roles/09-ui-ux.md", "roles/03-level-town-design.md"]),
@@ -180,7 +180,7 @@ ROUTES = [
   ["24-shader-lighting-3d-iso.md", "08-mobile-performance-godot.md", "28-engine-blazium-godot-deep.md", "29-mobile-only-android.md"],
   ["roles/12-performance-release.md", "roles/06-prop-environment-art.md"]),
  ("Art direction / concept art / style consistency / reference board",
-  "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
+  "art direction concept art concepting thumbnail silhouette variants turnaround model sheet callout selection handoff ai generation prompt reference board style consistency look visual identity colour law navy blue violation removal audit concept for 3d model easy to model orthographic front side back construction parts breakdown exploded material callouts blockout",
   ["30-art-direction-bible.md"],
   ["31-character-design.md", "04-pixel-textures-3d.md", "32-environment-storytelling.md"],
   ["roles/05-character-art.md", "roles/06-prop-environment-art.md"]),
@@ -352,7 +352,7 @@ ROUTES = [
   ["92-death-respawn-failure-recovery.md","46-map-navigation-fast-travel-quest-tracking.md","78-cooking-food-rest.md","21-world-design-open-world.md"],
   ["roles/03-level-town-design.md","roles/02-design-roadmap.md"]),
  ("Healing / recovery / heal sources / consumable model / low HP",
-  "healing heal recovery consumable potion low hp restore health sources cadence",
+  "healing heal recovery consumable potion low hp restore health sources cadence flask draught charge charges refill alba",
   ["96-healing-recovery-loop.md"],
   ["48-game-balance.md","71-inventory-items-consumables-key-items.md","78-cooking-food-rest.md","92-death-respawn-failure-recovery.md"],
   ["roles/04-gameplay-combat.md","roles/18-balance-designer.md"]),
@@ -437,7 +437,7 @@ ROUTES = [
   ["27-qa-playtest.md", "52-rendering-godot-mobile.md", "58-qc-quality-control.md"],
   ["roles/11-test-qc.md"]),
  ("Memory / shader compile stutter / hitch / residency",
-  "memory shader compile stutter hitch residency pipeline cache warm up allocation pooling",
+  "memory shader compile stutter hitch residency resident vram evict eviction pipeline cache warm up allocation pooling",
   ["113-memory-shader-compile-stutter.md"],
   ["08-mobile-performance-godot.md", "52-rendering-godot-mobile.md", "20-save-streaming.md"],
   ["roles/12-performance-release.md"]),
@@ -472,7 +472,7 @@ ROUTES = [
   ["27-qa-playtest.md", "57-ci-headless-build-test-automation.md", "40-coding-gdscript-architecture-testing-optimization.md"],
   ["roles/11-test-qc.md", "roles/12-performance-release.md"]),
  ("HD-2D sprite cast contract / Elyra NPC enemy sprite spec / 256x384 8-dir cast",
-  "elyra sprite sprites npc enemy cast contract spec specification 256x384 8-dir eight direction 16-dir hd-2d hd2d detailed cast sheet atlas shard layer damage state robotic black cloth gloves gold trim hands portrait",
+  "elyra sprite sprites npc enemy cast contract spec specification 256x384 8-dir eight direction 16-dir hd-2d hd2d detailed cast sheet atlas shard layer damage state stage overlay dmg identity robotic black cloth gloves gold trim hands portrait",
   ["121-hd2d-sprite-cast-contract.md"],
   ["120-ai-2d-sprite-cleanup-consistency.md","31-character-design.md","04-pixel-textures-3d.md","05-rig-animation.md"],
   ["roles/05-character-art.md", "roles/08-rig-animation.md"]),
@@ -592,7 +592,7 @@ ROUTES = [
   ["07-combat-design.md", "25-animation-combat-feel.md", "15-vfx.md", "48-game-balance.md"],
   ["roles/04-gameplay-combat.md", "roles/08-rig-animation.md"]),
  ("Inventory / items / consumables / key items / healing item / satchel",
-  "inventory item items consumable consumables key quest lore keepsake satchel pickup loot healing potion ration food carry",
+  "inventory item items consumable consumables key quest lore keepsake satchel pickup loot healing potion ration food carry flask draught charge charges refill",
   ["71-inventory-items-consumables-key-items.md"],
   ["19-economy-progression.md", "42-interaction-system-interactables.md", "16-ui-ux.md", "48-game-balance.md"],
   ["roles/04-gameplay-combat.md", "roles/09-ui-ux.md"]),
@@ -754,8 +754,15 @@ def _fence(query):
                 "  Allowed alternative (Track B fake-pixel cleanup only): "
                 "Unfaker — workflows/tools/unfaker.md + "
                 "workflows/120-ai-2d-sprite-cleanup-consistency.md")
-    fix = any(w in q for w in (" remove ", " fix ", " replace ", " reject ",
-                               " delete ", " ban ", " violation ", " audit "))
+    # Removal/audit intent routes (with a warning) instead of fencing:
+    # "navy removal", "removing navy", "strip/purge/get rid of blue",
+    # "check for navy" are fix work, not requests to use the colour.
+    fix = bool(re.search(
+        r"\b(remov\w*|strip\w*|purg\w*|eliminat\w*|scrub\w*|banish\w*|"
+        r"eras\w*|fix\w*|replac\w*|reject\w*|delet\w*|audit\w*|check\w*|"
+        r"violation\w*|ban|banned|forbid\w*|never)\b|"
+        r"\b(get rid of|rid of|no navy|no blue|without navy|without blue|"
+        r"navy free|blue free)\b", q))
     if (" purple " in qn or " violet " in qn) and " telegraph" in q and not fix:
         return ("violation",
                 "⛔ FENCE — purple telegraphs are a violation (PB-D5): "
@@ -840,9 +847,15 @@ def _not_installed_notes(query):
 INTENT_BOOSTS = [
     (r"\bsave\b.*\bcorrupt|\bcorrupt\w*\b.*\bsave\b",
      {"Fault recovery": 48, "Save / load": 40}),
-    (r"\belyra\b.*\bsprite\b|\bsprite\b.*\belyra\b|\b(hd 2d|hd2d)\b.*\bcharacter\b.*\bsprite\b|\bcharacter sprite\b",
+    (r"\belyra\b.*\bsprite\b|\bsprite\b.*\belyra\b|\b(hd 2d|hd2d)\b.*\bsprite\b|\bsprite\b.*\b(hd 2d|hd2d)\b|\bcharacter sprite\b",
      {"HD-2D sprite cast contract": 52, "Make HD-2D character sprite": 44,
       "Make / fix Elyra": 38, "Rig / animate": 30, "Texture / material": 26}),
+    # Cleanup/consistency intent beats the contract for the same sprite.
+    (r"\bsprite\b.*\b(cleanup|clean|consistency|unfaker)\b|\b(cleanup|clean)\b.*\bsprite\b",
+     {"Make HD-2D character sprite": 48}),
+    # Gloves are Elyra identity (PB-D3): contract + 31 look, not NPC/art.
+    (r"\bglove",
+     {"HD-2D sprite cast contract": 36, "Make / fix Elyra": 30}),
     (r"\bgit lfs\b|\blfs\b", {"Git LFS": 40}),
     (r"\baccessibility\b|\ba11y\b", {"Accessibility baseline": 40}),
     (r"^weather\b|\bweather\b(?!.*\b(vfx|effect|particle))",
@@ -866,6 +879,40 @@ INTENT_BOOSTS = [
      {"Studio operations": 60}),
     (r"\bsprite validator\b|\bvalidate sprite\b",
      {"Sprite validator": 60}),
+    # Flask/draught: 96 owns healing sources/cadence, 71 the item,
+    # 48 the cap/amount numbers (96 owner line).
+    (r"\b(flask|draught)\b",
+     {"Healing / recovery": 36, "Inventory / items": 24}),
+    (r"\b(flask|draught|heal\w*)\b.*\b(tuning|amount|cap)\b|\btuning\b.*\b(flask|draught|heal\w*)\b",
+     {"Game balance": 30}),
+    # Fast-travel synonyms (46 owns sanctuary-to-sanctuary travel);
+    # bare "teleport" stays dev-tools cheat scope, "teleport to" routes.
+    (r"\bfast travel\b|\bquick travel\b|\bwarp\b|\bteleport to\b|\btravel quickly\b|\breturn\b.*\bquickly\b",
+     {"Map / minimap": 36}),
+    # Navy/blue removal/audit (fence passes fix intent): 30 owns colour
+    # law; UI context -> 16, sprite context -> validator navy check.
+    (r"\b(navy|blue)\b",
+     {"Art direction": 28, "Texture / material": 16}),
+    (r"\b(navy|blue)\b.*\bui\b|\bui\b.*\b(navy|blue)\b",
+     {"UI / HUD": 36}),
+    (r"\b(navy|blue)\b.*\bsprite\b|\bsprite\b.*\b(navy|blue)\b",
+     {"Sprite validator": 36, "HD-2D sprite cast contract": 28}),
+    # DMG<n> is Elyra's damage-stage namespace (121/31), not damage
+    # numbers; numeric DMG (hit/formula/dps) is balance, displayed
+    # damage numbers are floating combat text (106).
+    (r"\bdmg[0-9]\b|\bdmg (stage|state|overlay|tier|glove\w*)\b|\bdamage (stage|state|overlay|tier)\b|\bdmg damage\b(?!.*\b(number|hit|formula|dps)\b)|^dmg$",
+     {"HD-2D sprite cast contract": 44, "Make / fix Elyra": 36}),
+    (r"\b(damage|dmg) numbers?\b",
+     {"Floating combat text": 36, "Game balance": 16}),
+    (r"\bhow much dmg\b|\bdmg\b.*\b(hit|formula|dps)\b|\b(hit|formula|dps)\b.*\bdmg\b|\bdps\b",
+     {"Game balance": 44, "Combat:": 24, "Floating combat text": 16}),
+    # Residency is 113's contract even when phrased via streaming/assets;
+    # "resident" needs a memory/texture/asset context (town residents!).
+    (r"\bresidency\b|\bevict\w*\b|\bresident\b.*\b(memory|texture|asset|vram|stream\w*)\b|\b(memory|texture|asset|vram)\b.*\bresident\b",
+     {"Memory / shader": 40}),
+    # Cooking verbs own 78; bare "recipe" stays shared with crafting 93.
+    (r"\b(cooking|cook|hearth)\b",
+     {"Cooking / food": 20}),
 ]
 
 def score(route, query):

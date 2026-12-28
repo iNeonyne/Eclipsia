@@ -124,7 +124,7 @@ unskippable after first time · food as monetization-adjacent energy.
 - FD2 one-buff rule, expiry rules, boss-phase extension tested.
 - FD3 recipe learn sources reachable in order (66 validator).
 - FD4 shared-meal scene + memory bit + journal entry end-to-end.
-- FD5 rest matrix: sanctuary rest heals/clears/phase/respawn/save; Second Bowl/inn/home/campfire points prove **no heal**; meals prove buff-only, zero HP change.
+- FD5 rest matrix: sanctuary rest heals/clears/phase/respawn/save; Second Bowl/inn points prove **no heal** (DEFERRED leg: home/campfire rest points — no such Ch1 points, §10); meals prove buff-only, zero HP change.
 - FD6 Elyra reaction lines reviewed against arc stage (63/64).
 
 ## 9. Open decisions for Neonyne (batched, not blocking greybox)

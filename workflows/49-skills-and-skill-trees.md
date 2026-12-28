@@ -521,8 +521,8 @@ substantial work. Gates (owner: Gameplay/Combat role + Balance Designer):
 | **S4 Fork honesty** | Each fork side picked 20–80% in playtests; each side wins somewhere measurable |
 | **S5 Feel/read** | Skill + fork reads at iso gameplay zoom on phone, greyscale, muted; refusal feedback <100 ms |
 | **S6 UI** | First-time player spends first point unaided ≤60 s; path cost + exclusion understood (observed, `27` protocol) |
-| **S7 Respec/save** | Free sanctuary respec, presets, orphan cascade, patch-migration golden saves pass |
-| **S8 Device** | 9-skill rotation + form swap at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
+| **S7 Respec/save** | Free sanctuary respec, presets, orphan cascade (DEFERRED leg: patch-migration golden saves — no shipped save to migrate) |
+| **S8 Device** | Ch1 rotation + form swap (DEFERRED leg: full 9-skill rotation — later forms, 70 §15) at 60 FPS target on POCO-class device, thermal soak (`08`/`29`) — NOT RUN until device proof |
 
 **Telemetry (local-first, `23`):** node pick rate, fork split, live
 fraction (% nodes in ≥1% of builds), build entropy, respec count, skill

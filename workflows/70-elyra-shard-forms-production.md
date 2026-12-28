@@ -454,15 +454,15 @@ Independent QC decides final status; makers never self-QC `[Canon master ruling]
 | Gate | Criterion | Status |
 |---|---|---|
 | SH1 Count | Freeze-frames (orbit, each Ready, mid-switch, each skill strike, each ultimate): reviewer counts 12 separate crystals; accounting assert =12 in debug run | NOT RUN |
-| SH2 Form identity | Greyscale phone-size captures, 8 facings × 3 forms at locked pitch: form named ≤1 s, Elyra findable, face/torso unoccluded | NOT RUN |
+| SH2 Form identity | Greyscale phone-size captures, 8 facings × Ch1 forms (DEFERRED leg: third form — Ch1 = Dual + Dawnbrand, §15/70-Q3) at locked pitch: form named ≤1 s, Elyra findable, face/torso unoccluded | NOT RUN |
 | SH3 Instant response | Frame-step: press→first shard motion ≤1 frame; contact on data timeline ±1 frame at 60 fps; switch first-hit uses new form startup | NOT RUN |
-| SH4 Telegraph coexistence | Worst frame (ultimate + 6 enemies + 3 telegraphs, night + rain): §12 occlusion/value rules hold; telegraph edge = damage edge (07/15 tests) | NOT RUN |
+| SH4 Telegraph coexistence | Worst frame (ultimate + 6 enemies + 3 telegraphs; DEFERRED leg: night + rain — 72 decision/fixed Ch1 day): §12 occlusion/value rules hold; telegraph edge = damage edge (07/15 tests) | NOT RUN |
 | SH5 Arc/hitbox agreement | Arc edge vs hitbox edge stand-tests per form/skill; whiff/hit presentation differ; no shard-touch damage outside active window | NOT RUN |
 | SH6 Ultimate cost read | Naive tester states cost + enhancement unprompted; cost beat distinct from hurt; 1 HP cast staging matches 48 paid/debt rule | NOT RUN |
 | SH7 Audio identity | Eyes-closed form naming from combo + switch chimes; muted-phone visual twins complete (25 F6) | NOT RUN |
 | SH8 Performance | Device (POCO X6 Pro current target, not min spec): shard system measured at budgeted 12 Sprite3D draws + 1 trail in capture, frame time holds in worst fight, no first-use hitch, 10-min thermal check (08 owns method) | NOT RUN |
 | SH9 Interrupt robustness | Scripted dash/hurt/switch/ultimate interrupts at every beat phase: no snap, no lost shard, no stale trail, buffer behaviour per 25 F4 | NOT RUN |
-| SH10 Context states | Village/dialogue/sanctuary/death/respawn/fast-travel orbit states: Elyra reads without shards where required; trail history cleared | NOT RUN |
+| SH10 Context states | Village/dialogue/sanctuary/death/respawn orbit states (DEFERRED leg: fast-travel — no Ch1 network, 95): Elyra reads without shards where required; trail history cleared | NOT RUN |
 
 ## 18. Open decisions
 

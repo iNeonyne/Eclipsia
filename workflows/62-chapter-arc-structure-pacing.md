@@ -324,12 +324,12 @@ All gates **NOT RUN** until the relevant chapter exists in game and is playteste
 | ARC2 Promise | Cold reader states each chapter's promise, progress currency and payoff from briefs alone; thin/overloaded chapters flagged |
 | ARC3 Hook | Hook ledger complete; one pull per close, caused by its chapter; open questions ≤4; repayments on schedule |
 | ARC4 Ch.1 pull | Playtesters finishing Ch.1 state what they expect/want in Ch.2 unprompted (≥4/5); meal still lands as thesis |
-| ARC5 Arc turns | Midpoint reversal and all-is-lost identified by cold readers; arc questions change at Ch.4/Ch.8 boundaries |
-| ARC6 Escalation | Dial audit (§9): god proximity felt before Ch.7; no chapter turns >2 dials outside arc climax |
-| ARC7 Differentiation | Adjacent boss/trial chapters differ in verb, kind and register; Thalor-after-Ashkar inversion verified in play |
-| ARC8 Length/session | Timed main-path chapter lengths within §12 bands; sittings end at recognised boundaries; interruption loses no beat |
+| ARC5 Arc turns (DEFERRED — Ch.4/Ch.8 boundaries) | Midpoint reversal and all-is-lost identified by cold readers; arc questions change at Ch.4/Ch.8 boundaries |
+| ARC6 Escalation (DEFERRED — multi-chapter dial audit) | Dial audit (§9): god proximity felt before Ch.7; no chapter turns >2 dials outside arc climax |
+| ARC7 Differentiation (DEFERRED — adjacent later chapters) | Adjacent boss/trial chapters differ in verb, kind and register; Thalor-after-Ashkar inversion verified in play |
+| ARC8 Length/session | Timed Ch.1 main-path length (DEFERRED leg: later chapter lengths) within §12 bands; sittings end at recognised boundaries; interruption loses no beat |
 | ARC9 Re-entry | 7-days-away test: goal/place/next action/open question stated <2 min from load + journal; recap ≤150 words, ends on question |
-| ARC10 Finale | Ending order paced per §11 in game; reveal one scene; epilogue ends on meal; no post-credits/power return |
+| ARC10 Finale (DEFERRED — finale chapter) | Ending order paced per §11 in game; reveal one scene; epilogue ends on meal; no post-credits/power return |
 
 ## 21. Anti-patterns / ban list (detection test each)
 

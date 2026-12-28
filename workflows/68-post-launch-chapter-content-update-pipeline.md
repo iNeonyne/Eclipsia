@@ -351,16 +351,16 @@ Cadence rules `[Proposal]`:
 
 | Gate | PASS requires | FAIL example | Default today |
 |---|---|---|---|
-| U1 Save compatibility | Full golden corpus (§5.3) load/migrate/invariants green; skipped-version upgrade tested | Any shipped golden fails; silent progress loss | NOT RUN (no shipped chapter) |
+| U1 Save compatibility | = §11 G1 (owner gate, pointer only — merged cycle 6, no duplicate criterion) | — | DEFERRED (no shipped chapter) |
 | U2 ID stability | Registry diff reviewed; no reuse; tombstones honoured | Renamed shipped ID without alias | NOT RUN |
-| U3 Packaging/size | AAB within §4 budgets; delta explained; install-time PAD behaviour verified in Blazium | >ship-block size; unexplained delta | NOT RUN |
+| U3 Packaging/size | = §11 G2 (owner gate, pointer only) | — | DEFERRED until chapter AAB |
 | U4 Chapter gating | §7.5 cases pass for new/returning/mid-chapter saves | Gate opens on version/date; fast-travel bypass | NOT RUN |
-| U5 Regression | §8 scope green in 57 milestone mode; balance B7 PASS | Quarantined compatibility test; anchor out of band | NOT RUN |
-| U6 Device/external | Closed-track + device evidence; Neonyne device verdict | Editor-only proof claimed as device proof | NOT RUN / BLOCKED on Neonyne go |
-| U7 Rollout readiness | Halt criteria, hotfix branch, patch notes, archived AAB+checksums | No halt owner; notes promise unshipped content | NOT RUN |
-| U8 Publish | G0–G5 pack + explicit Neonyne go for this upload/rollout | Standing approval assumed | BLOCKED until Neonyne go |
+| U5 Regression | = §11 G3 (owner gate, pointer only) | — | DEFERRED until previous chapter exists |
+| U6 Device/external | = §11 G4 (owner gate, pointer only) | — | BLOCKED on Neonyne go |
+| U7 Rollout readiness | = §11 G5 (owner gate, pointer only) | — | DEFERRED until rollout |
+| U8 Publish | = §11 G6 (owner gate, pointer only) | — | BLOCKED until Neonyne go |
 
-NOT RUN blocks any "chapter ready" claim (48 §14 principle). BLOCKED names blocker + owner. A chapter may be content-complete (G0) while U1–U8 are NOT RUN — report both truths separately; never average them into a percentage. ---
+U1/U3/U5–U8 are pointer rows to §11 G1–G6 (merged cycle 6; IDs kept, criteria live only in §11). NOT RUN blocks any "chapter ready" claim (48 §14 principle). BLOCKED names blocker + owner. A chapter may be content-complete (G0) while U1–U8 are NOT RUN — report both truths separately; never average them into a percentage. ---
 
 ## 14. Anti-patterns
 

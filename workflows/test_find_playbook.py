@@ -104,6 +104,90 @@ class GoldenRoutingTests(unittest.TestCase):
             self.assertEqual(finder._not_installed_notes(tool), [], tool)
 
 
+class Cycle6RealisticQueryTests(unittest.TestCase):
+    """Realistic phrasings probed 2026-12-28 cycle 6 (finder robustness)."""
+
+    def assert_top(self, query, prefix):
+        tops = top(query, 1)
+        self.assertTrue(tops and tops[0][0].startswith(prefix),
+                        (query, tops))
+
+    def test_save_corruption_phrasings(self):
+        for query in ("my save file is corrupted after crash",
+                      "corrupted save recovery",
+                      "save data corrupted won't load"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("104-"), (query, tops))
+            self.assertTrue(tops[1][0].startswith("20-"), (query, tops))
+
+    def test_hd2d_sprite_bare_and_cleanup(self):
+        # Bare query: 121 contract, then 120+02 production, then 121+02+31.
+        tops = top("HD-2D sprite", 3)
+        self.assertTrue(tops[0][0].startswith("121-"), tops)
+        self.assertTrue(any(p.startswith("120-") for p in tops[1]), tops)
+        self.assertTrue(any(p.startswith("02-") for p in tops[1]), tops)
+        self.assertTrue(any(p.startswith("31-") for p in tops[2]), tops)
+        # Cleanup intent flips production (120) ahead of the contract.
+        self.assert_top("HD-2D sprite cleanup", "120-")
+
+    def test_gloves_identity_is_elyra_contract_and_look(self):
+        for query in ("gloves identity", "gloves",
+                      "Elyra black cloth gloves gold trim identity"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("121-"), (query, tops))
+            # Second route carries 31 (identity/look) alongside 121+02.
+            self.assertTrue(any(p.startswith("31-") for p in tops[1]),
+                            (query, tops))
+
+    def test_flask_healing_96_then_item_or_numbers(self):
+        for query in ("flask healing", "flask",
+                      "healing flask charges refill",
+                      "how many flask charges before sanctuary"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("96-"), (query, tops))
+            self.assertTrue(tops[1][0].startswith("71-"), (query, tops))
+        tops = top("flask heal amount tuning", 2)
+        self.assertTrue(tops[0][0].startswith("96-"), tops)
+        self.assertTrue(tops[1][0].startswith("48-"), tops)
+
+    def test_fast_travel_synonyms(self):
+        for query in ("fast travel", "fast travel between sanctuaries",
+                      "warp to sanctuary", "teleport to town",
+                      "travel quickly back to town"):
+            self.assert_top(query, "46-")
+        # Bare teleport cheat stays dev-tools scope, not fast travel.
+        self.assert_top("teleport cheat", "84-")
+
+    def test_dmg_stage_namespace_vs_numeric_damage(self):
+        # DMG<n> = Elyra damage stage (121/31), never damage numbers.
+        for query in ("DMG damage", "DMG", "DMG3 gloves torn",
+                      "damage state", "damage overlay frames"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("121-"), (query, tops))
+            self.assertTrue(any(p.startswith("31-") for p in tops[1]),
+                            (query, tops))
+        self.assert_top("dmg numbers", "106-")
+        self.assert_top("damage numbers", "106-")
+        self.assert_top("DMG formula tuning", "48-")
+        self.assert_top("how much DMG does sword do", "48-")
+
+    def test_residency_phrasings(self):
+        for query in ("residency", "asset residency streaming budget",
+                      "keep textures resident in memory",
+                      "texture residency memory"):
+            self.assert_top(query, "113-")
+        # Town residents are people (47), not memory residency.
+        self.assert_top("town residents schedule", "47-")
+
+    def test_cooking_phrasings(self):
+        for query in ("cooking", "cooking system",
+                      "cook a meal at hearth", "cooking recipes buffs",
+                      "recipe for soup"):
+            self.assert_top(query, "78-")
+        # Bare recipes stay with crafting when crafting is the intent.
+        self.assert_top("crafting recipes", "93-")
+
+
 class FenceTests(unittest.TestCase):
     def test_desktop_wasd_fenced(self):
         for query in ("desktop WASD controls", "gamepad support",
@@ -156,6 +240,41 @@ class FenceTests(unittest.TestCase):
         code, out = run(["navy", "UI", "palette"])
         self.assertIn("FENCE", out)
         self.assertNotIn("READ FIRST", out)
+
+    def test_navy_removal_phrasings_route_with_warning(self):
+        # Removal/audit intent is fix work: routed, never fenced.
+        for query in ("navy removal", "removing navy from palette",
+                      "get rid of the navy blue palette",
+                      "strip navy colour", "purge blue from UI",
+                      "eliminate navy", "check for navy in sprite",
+                      "remove blue tint"):
+            self.assertIsNone(finder._fence(query), query)
+            self.assertTrue(finder._warnings(query), query)
+        # Colour-law owner 30 first; UI context routes to 16 first.
+        self.assertTrue(top("navy removal", 1)[0][0].startswith("30-"))
+        self.assertTrue(top("remove navy from UI", 1)[0][0]
+                        .startswith("16-"))
+        code, out = run(["navy", "removal"])
+        self.assertEqual(code, 0)
+        self.assertIn("READ FIRST", out)
+        self.assertIn("WARNING", out)
+        # Asking to use the colour stays fenced.
+        for query in ("navy UI palette", "blue outfit",
+                      "add navy to the palette"):
+            kind, _ = finder._fence(query)
+            self.assertEqual(kind, "violation", query)
+
+    def test_snapper_and_wasd_realistic_phrasings_fenced(self):
+        for query in ("Pixel Snapper", "pixel-snapper cleanup",
+                      "use Pixel Snapper to clean sprite"):
+            kind, msg = finder._fence(query)
+            self.assertEqual(kind, "banned", query)
+            self.assertIn("Unfaker", msg, query)
+        for query in ("desktop WASD", "add WASD movement",
+                      "keyboard and mouse controls"):
+            kind, msg = finder._fence(query)
+            self.assertEqual(kind, "excluded", query)
+            self.assertIn("mobile-only Android", msg, query)
 
     def test_grep_line_truncation_announced(self):
         code, out = run(["--grep", "the"])

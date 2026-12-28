@@ -34,4 +34,4 @@ behaviour · reset rule · phone-size readability capture.
 
 ## 4. Gates (NOT RUN)
 Owner: 90 maker; checker ≠ maker (independent code QC for code/proof; art look = Neonyne, no art-QC gate). NOT RUN as of 2026-12-28; unblock = evidence named below.
-HZ1 0 damage events before tell completes (07 floor, log) · HZ2 bypass completable for all 3 Ch1 hazards · HZ3 stacking caps per 07 in log · HZ4 each hazard's authored enemy behaviour (damage or path-around, named per hazard in table) holds in test — not either/or at gate time · HZ5 reset/save correct · HZ6 tell identifiable by shape+sound with colour removed (capture).
+HZ1 0 damage events before tell completes (07 floor, log) · HZ2 bypass completable for all 3 Ch1 hazards · HZ3 stacking caps per 07 in log · HZ4 each hazard's authored enemy behaviour (damage or path-around, named per hazard in table) holds in test — not either/or at gate time · HZ5 reset/save correct (save/reload + reset test log) · HZ6 tell identifiable by shape+sound with colour removed (capture).

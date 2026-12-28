@@ -418,7 +418,7 @@ All gates **NOT RUN** until the ledger exists and Chapter 1 choice work lands in
 | BRN3 Payoff landing | No open row past deadline at chapter close; echoes present for long-range rows; debt caps (§5.3) respected |
 | BRN4 Promise calibration | Cold-reader audit: signalling vs. payoff per choice; no single-option menus; no overridden options; no flagless memory claims |
 | BRN5 Permutation walk | Headless dialogue walk covers all options incl. refusal/botched/out-of-order; interacting-flag scenes walked or harness-proven |
-| BRN6 Epilogue determinism | Same save → same epilogue across loads/updates; every slot has fallback; skipper-save epilogue complete; variant IDs recorded |
+| BRN6 Epilogue determinism (DEFERRED — epilogue) | Same save → same epilogue across loads/updates; every slot has fallback; skipper-save epilogue complete; variant IDs recorded |
 | BRN7 Cost honesty | Chapter units spent vs. §14 budget reported; unseen-content fraction estimated; overruns cut per §12.3, not thinned |
 | BRN8 Telemetry readiness | Commit events defined with denominators (§16) before instrumentation; no split targets; counts-with-denominators reporting |
 

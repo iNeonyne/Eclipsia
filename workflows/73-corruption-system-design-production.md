@@ -399,7 +399,7 @@ Independent QC decides final status; makers never self-QC (58). Real Blazium-ren
 | C7 State-swap integrity | Sever/cleanse/R swaps deterministic, scar present, ground+planting change in step, re-entry identical, save/load preserves | NOT RUN |
 | C8 Performance | Worst corruption screen within draw/tris budgets (BOUNDARIES), hazard areas idle-cheap, device profile on named floor device | NOT RUN |
 | C9 Story-gate review | 59/13 confirm no entity attention, no cure/absorb implication, Maren + finale tests (§8.3) pass | NOT RUN |
-| C10 Regional expression (later) | First non-West zone passes C2 sort with its own material family before kit multiplies | NOT RUN |
+| C10 Regional expression | First non-West zone passes C2 sort with its own material family before kit multiplies | DEFERRED (later region) |
 
 ## 15. Open decisions and unknowns
 

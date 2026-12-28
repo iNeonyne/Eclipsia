@@ -601,8 +601,8 @@ runtime/
 | P3 POI + encounters | Template atoms (≥6 types), solver placement West, anchors+budget composition, V6/V9 | G3: cadence + readability PASS; composition sim vs caps |
 | P4 Loot/economy | Tables, bag/pity, chest/node deltas, V8/V12 | G4: 10k-roll sim + chapter budget sheet PASS (19) |
 | P5 Streaming proof | Bake→stream→unload→reload identical, fast travel pair, device worst view, V11/V14 | G5: device PASS/NOT RUN honest (08/20) |
-| P6 Region rollout | One ecotope+kit per remaining region, transition corridors, repetition audit V9 | G6 per region: identity nameable in playtest (21), no recolour region |
-| P7 Director-lite (optional) | Respawn pacing only, A/B in playtest | G7: keep only if pacing measurably better; else cut |
+| P6 Region rollout (DEFERRED — post-Ch1 regions) | One ecotope+kit per remaining region, transition corridors, repetition audit V9 | G6 per region: identity nameable in playtest (21), no recolour region |
+| P7 Director-lite (optional, DEFERRED — only if a ticket adopts it) | Respawn pacing only, A/B in playtest | G7: keep only if pacing measurably better; else cut |
 
 Chapter 1 first (L): P1–P5 on West/Briarford before other regions'
 production. PCG must not become a reason to build later chapters early.

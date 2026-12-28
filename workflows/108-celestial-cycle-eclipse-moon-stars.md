@@ -38,4 +38,4 @@ readability at darkest state · lore name audit · 102 handoff.
 
 ## 4. Gates (NOT RUN)
 NOT RUN as of 2026-12-28; unblock = evidence named below.
-CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: 108 maker; checker 102/24 for CE2. NOT RUN.
+CE1 celestial states authored-only (no random timer/phase stat unpriced by 48) in state-table audit · CE2 (DEFERRED with CE3 — fixed daytime sky in Ch1, no darkest/eclipse state, §2) darkest state keeps RED telegraphs/paths readable in 102-rendered capture · CE3 (DEFERRED — no eclipse beat in Ch1, §2; not an aging Ch1 NOT RUN) Neonyne look verdict on eclipse beat (no art-QC gate). Owner: 108 maker; checker 102/24 for CE2. NOT RUN.

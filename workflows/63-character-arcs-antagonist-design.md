@@ -363,14 +363,14 @@ All gates **NOT RUN** at writing (no chapter content has been through this syste
 |---|---|---|
 | CHR1 Sheet completeness | Every Tier A/B character has §8.2 sheet; lie/want one sentence, playable; knowledge boundary vs 59 | NOT RUN |
 | CHR2 Earned turns | Each core beat passes setup/cost/witness (§3.3) in staged scenes | NOT RUN |
-| CHR3 Ordinary supply | Quotas §14.2 met Ch.1–2 before Nia death content locks | NOT RUN |
+| CHR3 Ordinary supply | Quotas §14.2 met Ch.1 (DEFERRED leg: Ch.2 + pre-Nia-death lock) | NOT RUN |
 | CHR4 Antagonist rationing | Ladder ≤ caps; never-list §6.4; no early creator/entity/Seraphine confirmation | NOT RUN |
 | CHR5 Boss-as-character | §7.1 brief complete per named boss; aftermath delta staged same chapter | NOT RUN |
 | CHR6 Ledger integrity | Orphan payoffs = 0; unfired setups = 0 or recorded exceptions; entity learning sourced | NOT RUN |
-| CHR7 Grief handling | §12 rules; skipper still grieves; no replacement, no cure, no respawn reference | NOT RUN |
+| CHR7 Grief handling (DEFERRED — post-Nia-death content) | §12 rules; skipper still grieves; no replacement, no cure, no respawn reference | NOT RUN |
 | CHR8 Food/rest parity | §11 threads both ledgered per chapter; rest not system-only | NOT RUN |
-| CHR9 Asserted-arc fixes | Selene/Seraphine/Maren middles staged (§9.3–9.5) incl. post-recognition payoff + herbal relearning | NOT RUN |
-| CHR10 Epilogue closure | §13 ordinary images staged; debts closed/open-by-design; no summary speech | NOT RUN |
+| CHR9 Asserted-arc fixes (DEFERRED — character middles, later chapters) | Selene/Seraphine/Maren middles staged (§9.3–9.5) incl. post-recognition payoff + herbal relearning | NOT RUN |
+| CHR10 Epilogue closure (DEFERRED — epilogue) | §13 ordinary images staged; debts closed/open-by-design; no summary speech | NOT RUN |
 
 ## 18. Anti-patterns (detection test each)
 

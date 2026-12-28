@@ -344,9 +344,9 @@ All gates **NOT RUN** as of this Playbook (no wired scene, no validator, no walk
 | NAR4 Order protection | Walk §13.4–13.5 green: early/skip/abandon/die/travel/reload/retire | NOT RUN |
 | NAR5 Truthfulness | V15 human read: no surface ahead of witness; recap derives | NOT RUN |
 | NAR6 Barks | Selector+cooldowns wired; guards satisfiable; suppression log reviewed | NOT RUN |
-| NAR7 Save compat | Corpus loads + one-beat walk each; mirrors resync; additive-update test | NOT RUN |
+| NAR7 Save compat | Corpus loads + one-beat walk each; mirrors resync (DEFERRED leg: additive-update test — no shipped chapter) | NOT RUN |
 | NAR8 Integration | §15.2 checklist verified in 3D scene by independent QC | NOT RUN |
-| NAR9 Chapter close | Retirement closes side content with journal dignity; nothing unlocks late | NOT RUN |
+| NAR9 Chapter close (DEFERRED — first chapter close/retirement) | Retirement closes side content with journal dignity; nothing unlocks late | NOT RUN |
 
 ## 18. Anti-patterns (detection test each)
 

@@ -672,13 +672,13 @@ look/legibility art verdicts are the user's (no art-QC gate, PB-D14).
 | # | Gate | PASS evidence |
 |---|---|---|
 | G1 | Plaza legibility (§1.1) | Fresh-observer test or recorded capture: 3 activities named correctly |
-| G2 | Phase change | Dawn→day→dusk→night walkthrough capture; no in-view despawn/pop; night posts manned |
+| G2 | Phase change (BLOCKED on 72 clock/phase decision) | Dawn→day→dusk→night walkthrough capture; no in-view despawn/pop; night posts manned |
 | G3 | Never-block | Dash/door/stair/sanctuary/ford routes at density cap: Elyra never slowed/stopped by a body |
 | G4 | Bark arbitration | 5 min plaza linger: no overlapping lines, no repeats inside cooldown, none over dialogue/combat |
 | G5 | Paired vignettes | Market/well/shrine chats fire, end cleanly on talk-away/alarm, retire after quest beat |
 | G6 | Alarm/shelter | Combat near plaza: townsfolk clear arena, return after; no NPC in telegraphs |
 | G7 | Nia follow | Tight-lane/door/stair/ford loop: no doorway standoff, no dash block, warps only off-screen/masked (log attached) |
-| G8 | Nia absence | Story-absent + post-Ch3 configuration: no dangling barks/UI/markers |
+| G8 | Nia absence | Story-absent configuration: no dangling barks/UI/markers (DEFERRED leg: post-Ch3 configuration) |
 | G9 | Quest reactivity | Before/during/after per main quest: overrides enter/exit, lines retire, town state correct after reload |
 | G10 | Soft-lock matrix | §14 rows exercised in harness/manual script, incl. death/fast-travel/app-kill |
 | G11 | Perf | Device capture plaza-peak: §13 slice met, p95/worst frame reported, density-0 A/B delta |
