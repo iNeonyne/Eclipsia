@@ -29,13 +29,16 @@ canon/identity gate (see §4).
 - **Game:** Eclipsia — story-driven dark-fantasy action RPG. Elyra, crystal
   shards that visibly assemble into weapon forms (Dual Blades, Sword, Scythe
   first), dash, soft auto-aim, sanctuaries, authored story in chapters.
-- **View and art:** **3D isometric** — real 3D models with **pixel-style
-  textures**, strong contrast, readable silhouettes, volume and depth. Not
-  flat, not grid-like, not blending into the ground.
+- **View and art:** approved **HD-2D** — isometric 3D environments with
+  richly detailed pixel-art presentation, paired with traditional, highly
+  detailed 2D pixel-art character sprites. Keep strong contrast, readable
+  silhouettes, volume and depth. Do not substitute 3D character models for
+  the approved 2D character presentation.
 - **Engine:** **Blazium / Godot + GDScript**. Headless CLI is the proven
   route; MCP/network editor services stay off without a security review and
   an explicit go.
-- **Modelling:** **Blender** for characters, props, and environment kits.
+- **Modelling:** **Blender** for 3D environment geometry and selected
+  3D props; character identity and presentation remain detailed 2D sprites.
 - **Platform:** **mobile-only Android**. No desktop target. Touch controls,
   phone performance, thermals, and screen sizes are designed for first, not
   ported later (playbook 29). The POCO X6 Pro 5G is the current test device,
@@ -49,12 +52,12 @@ canon/identity gate (see §4).
 - **Money:** free assets, packages, and tools only, unless Neonyne explicitly
   approves a specific exception. No paid APIs.
 
-> Reconciliation note: older canon/master-directive text still describes the
-> earlier pure-2D direction. The 3D isometric + mobile-only direction above
-> is Neonyne's 2026-12-27 lock; recording it into canon/master is a
-> canon/identity gate item for Neonyne, flagged in the digest until done.
-> Until then, agents build to this charter and do not delete prior work on
-> the strength of the pivot alone.
+> Creative-direction record: Neonyne approved the HD-2D target on
+> 2026-12-28. Older pure-2D-world and 3D-character-model wording is
+> superseded as the target direction, while historical implementation
+> evidence and useful existing work remain preserved. The exact rendering,
+> animation and performance recipe still requires in-engine prototypes,
+> independent QA and Android proof; this approval does not pass those gates.
 
 ## 3. Pillars
 
@@ -72,10 +75,10 @@ or sent back at design review. Each pillar names what it rules out.
    landmarks you navigate by, organic streets and clustered buildings.
    *Rules out:* flat grids, repetitive empty space, decoration with no
    purpose, every place looking the same.
-4. **Pixel-textured 3D with one consistent style.** Volume, contrast, and a
-   single style family across cast and world; assets present well in scene
-   and on light backgrounds. *Rules out:* flat-looking models, mismatched
-   banners/flags/props, style drift between batches.
+4. **HD-2D with one consistent style.** Rich 3D environments and detailed
+   2D pixel-art characters must share coherent scale, lighting, palette,
+   material response and visual density. *Rules out:* flat or unreadable
+   sprites, mismatched banners/props, and style drift between batches.
 5. **Mobile performance is a feature.** Smooth frame rate, sane thermals and
    battery, fast loads on ordinary Android phones. *Rules out:* effects or
    scene density that only run on a flagship, desktop-first assumptions.

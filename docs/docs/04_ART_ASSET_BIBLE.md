@@ -101,16 +101,16 @@ Never blur these, in docs, filenames, screenshots, or chat:
   sheet / in-game screenshot, placeholder or candidate/production,
   local or published (builds).
 
-## 2. Art direction — detailed, richly illustrated isometric pixel art
+## 2. Art direction — detailed HD-2D environments and pixel-art characters
 
-**Visual target (Neonyne, 2026-12-27):** Eclipsia uses highly detailed, hand-crafted 2D isometric pixel art, matching the visual qualities of the two newly supplied reference images: the richly planted stone manor/courtyard and the intricate multi-storey timber-framed town building. These references establish the desired level of craft, density, architectural complexity, material rendering, lighting, and environmental composition. They are visual references, not assets to copy.
+**Approved visual target (Neonyne, 2026-12-28):** Eclipsia uses an isometric HD-2D presentation: richly detailed 3D environments with pixel-art-aware materials, lighting and surface treatment, combined with traditional, highly detailed 2D pixel-art character sprites. Elyra and the character cast are not to be silently converted into 3D character models. The supplied manor/courtyard and timber-framed building references continue to define the desired craft, density, architectural complexity, material rendering, lighting and environmental composition; they are visual references, not assets to copy.
 
-The previous simplified/chunky interpretation is not the target. New work must not look like basic low-detail game sprites enlarged to fit a high-resolution canvas. Eclipsia should feel like a cohesive, richly illustrated pixel-art RPG world: detailed at native scale, readable at gameplay scale, and consistent across characters, architecture, terrain, vegetation, props, effects, and UI.
+The previous simplified/chunky interpretation is not the target. New work must not look like basic low-detail sprites enlarged to fit a high-resolution canvas, nor like generic smooth 3D assets with a pixel filter applied. Eclipsia should feel like a cohesive, richly illustrated HD-2D world: detailed at native asset scale, readable at gameplay scale, and consistent across 3D architecture/terrain, 2D characters, vegetation, props, effects and UI. The approved target is a direction, not evidence that the final renderer, animation pipeline or Android budget has passed.
 
 ### 2.1 Core visual principles
 
 - **High-detail pixel craft:** deliberate pixel clusters, controlled ramps, clean edges, purposeful highlights, material-specific texture, and carefully shaped silhouettes. Detail must be authored, not produced by noise, random speckles, blur, or automatic upscaling.
-- **Dimensional 2D construction:** communicate volume with authored top/front/side planes, thickness, bevels, stepped shading, cast shadows, occlusion, overlap, and carefully placed highlights. This remains pure 2D artwork; no 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production.
+- **Dimensional pixel-art construction:** use authored top/front/side planes, thickness, stepped shading, deliberate pixel clusters, occlusion and carefully placed highlights for 2D sprites and pixel-art assets. For 3D environment geometry, preserve crisp pixel-art material treatment, deliberate texel density, stable lighting and controlled shading; do not rely on a post-process filter to manufacture the style.
 - **Architectural richness:** buildings have believable structure, varied silhouettes, layered roof forms, visible support systems, deep-set openings, foundations, balconies, stairs, chimneys, drainage, and purposeful ornament. Complexity must remain structurally plausible.
 - **Material readability:** stone, timber, plaster, roof tile, metal, glass, soil, foliage, cloth, and water each need distinct value structure, edge treatment, texture scale, and highlight behavior.
 - **Layered composition:** foreground, playable midground, architecture, and background create depth. Every layer must support navigation and focal hierarchy rather than compete for attention.
@@ -146,8 +146,8 @@ Environment art must reach the same craft standard as architecture. The first su
 
 ### 2.4 Lighting, depth, and presentation
 
-- Establish one consistent world-light direction for each scene and apply it across roofs, walls, foliage, props, characters, and ground.
-- Use strong but controlled contact shadows beneath buildings, objects, foliage clusters, balconies, roof overhangs, and characters.
+- Establish one coherent world-light direction and lighting model for each scene. Apply it consistently to 3D roofs, walls, foliage, props and ground, and ensure 2D character sprites receive compatible pixel-art-aware highlights and shadows.
+- Use strong but controlled contact shadows beneath buildings, objects, foliage clusters, balconies, roof overhangs and characters; avoid sprite grounding that makes the 2D cast appear flat or detached.
 - Warm window and doorway light should imply occupied interiors and create focal points without washing out nearby materials.
 - Separate materials through value grouping, hue shifts, texture, edge highlights, and shadow color—not outlines alone.
 - Use ambient shading, 2D lights, particles, fog, weather, and shaders only where they reinforce the scene. Test performance and pixel stability on Android.
@@ -156,7 +156,7 @@ Environment art must reach the same craft standard as architecture. The first su
 
 ### 2.5 Pixel-density and detail discipline
 
-The existing 256 PPU world-space standard in §6 remains binding. It defines scale; it does not automatically create high-quality art.
+The existing 256 PPU world-space standard in §6 remains binding for newly authored 2D world-space pixel art, including character sprites and applicable 2D assets. It does not define 3D mesh scale or texture resolution, and it does not automatically create high-quality art.
 
 - Author directly at the intended 256 PPU pixel grid and declared world dimensions. Do not upscale low-resolution artwork and call it high detail.
 - Use deliberate pixel clusters and controlled palette ramps. Avoid pseudo-pixel artwork with blended edges, off-grid texture, noisy dithering, or inconsistent cluster scale.
@@ -209,11 +209,15 @@ Study their transferable techniques: architectural construction, material render
 
 Concept images, generated images, mockups, and contact sheets are not production assets. All existing candidate/final status, provenance, independent-QC, playtest, and device-proof rules in this bible remain in force.
 
-### 2.10 Pure 2D construction rule
+### 2.10 HD-2D asset construction rule
 
-All final visual assets are authored directly as 2D pixel artwork. No 3D runtime assets, 3D renders, 3D bakes, or 3D-to-sprite production workflow. Blender is optional spatial-reference/planning only; any render is reference-only and must never become a production sprite. Sculta is not part of the art pipeline.
+The production split is intentional:
+- **Environments:** use real 3D geometry for the isometric world, including buildings, terrain, major structures and depth/occlusion where appropriate. Apply authored pixel-art-aware materials, controlled texture density, coherent 3D lighting and crisp presentation. Blender is a production authoring tool for these environment kits; runtime assets must be validated in Blazium.
+- **Characters:** Elyra and the character cast use traditional, detailed 2D pixel-art sprites. Do not replace the approved character presentation with 3D character models. The sprite pipeline may use rig-assisted animation, authored frame redraws or a hybrid of both, provided the final result reads as crafted pixel animation rather than filtered 3D.
+- **Props and effects:** choose 2D pixel art or 3D geometry according to gameplay readability, depth, interaction and performance. Maintain one coherent style family; do not impose a blanket 2D-only or 3D-only rule.
+- **Pixel density:** the 256 PPU standard applies to newly authored world-space 2D pixel art, not to 3D mesh dimensions. Define 3D texture/texel density separately and validate it at the gameplay camera scale.
 
-Follow `docs/PIXEL_ART_PRODUCTION_BIBLE.md` for detailed pixel craft, materials, VFX, and visual acceptance; follow the Blazium pipeline documentation for import/rendering. Unity/Godot-specific material and proof is reference/history only; Blazium proof must be earned in the current engine.
+Follow `docs/PIXEL_ART_PRODUCTION_BIBLE.md` for pixel craft and 2D asset acceptance; follow the Blazium/Blender environment pipeline for 3D geometry, materials, sorting and rendering. Unity/Godot-specific proof is reference/history only; Blazium proof must be earned in the current engine. Sculta is not part of the art pipeline.
 
 Follow **docs/docs/ASSET_FILE_FORMATS_AND_EXPORT.md** for source/export formats, PNG and audio rules, sprite-sheet metadata, manifest fields, and pre-integration validation. It supplements this bible; it does not override the art, palette, 256 PPU, or final-asset gates.
 
@@ -256,7 +260,7 @@ point here and to §26, they do not restate variants.**
 **Status:** the C hood-off production sheet is a **production
 candidate pending independent QC, in-engine playtest and device
 proof — not final** (§1 promotion rule; not Final Assets-eligible
-until it passes). New production art is **pure 2D at 256 PPU** (§6).
+until it passes). New 2D sprite artwork is authored at **256 PPU** (§6); 3D environment geometry follows its separately validated scale and texel-density budgets.
 The legacy v3 base (48 frames, 8 directions × idle 2 + walk 4,
 96×128 cell, 48 PPU, in
 `~/workspace/Eclipsia/Assets/Presentation/Production/Elyra/`) is a
@@ -483,7 +487,7 @@ Space is a coordinator action, not yet done in that ticket.**
 
 | Set | Status |
 |---|---|
-| Elyra C Battlefield Wanderer hood-off production sheet (§3) | Production candidate, **not final**: pending independent QC + in-engine playtest + device proof; pure 2D, 256 PPU. Legacy v3 48-frame sheet is a replaced set (rejected identity), not current/final |
+| Elyra C Battlefield Wanderer hood-off production sheet (§3) | Production candidate, **not final**: pending independent QC + in-engine playtest + device proof; 2D pixel-art sprite, 256 PPU. Legacy v3 48-frame sheet is a replaced set (rejected identity), not current/final |
 | HD props (10, incl. sanctuary shrine HD 354×512 @128 idle/resonance/secured) | **FINAL (10 kinds)**: 10/10 measured re-QC PASS (§6 HD amendment, §3.1 palette), consistency contact/in-game side-by-side, playtest sorting walk-test + Unity screenshots (historical; Blazium re-proof owed, canon §34); device not per-asset applicable (static props), POCO scene gate still owed for Gate 1A |
 | HD environment/tiles/cast/enemies/boss/forms (no-placeholders + art-sweep passes) | Candidates, **FAIL final**: independent re-QC still owed, placement/wiring + variant tails open; cast/enemies/boss single south-facing pose sets (idle breath + attack lean), no 8-direction sheets or cast walk cycles; missing candidate = loud magenta + LogError, no placeholder fallback |
 | PPU-48 environment set | Rejected-but-retained replaced set where unreachable; never present as final |
@@ -583,9 +587,8 @@ future batches stay concept-first with Consistency/QC approval (Neonyne for new 
 
 ## 12. What is not open
 
-Engine (Blazium Engine 0.9.149 + GDScript, canon §34; Godot 4.8 §33 and Unity superseded), pure 2D isometric dimetric pixel-art production,
-no 3D-rendered or hybrid assets, camera for now, Elyra C Battlefield Wanderer hood-off identity (§3),
-pure 2D at 256 PPU for new world-space art (§6),
+Engine (Blazium Engine 0.9.149 + GDScript, canon §34; Godot 4.8 §33 and Unity superseded), approved HD-2D presentation (3D isometric environments + detailed 2D pixel-art character sprites), camera for now, Elyra C Battlefield Wanderer hood-off identity (§3),
+256 PPU for new world-space 2D pixel art (§6),
 point filtering with no compression, palette semantics (§4),
 per-character + cast-wide consistency gates (§5), no new placeholders
 and candidate-vs-final honesty (§1), and the Exodus-ring /

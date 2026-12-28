@@ -5,9 +5,10 @@
 Built 2026-12-27 at Neonyne's direction: *"use what you learn to make a full
 game studio that doesn't need me"* / *"Build the studio"*.
 
-**Game:** Eclipsia — story dark-fantasy action RPG, **3D isometric**,
-**pixel-texture 3D** art (for now), **mobile-only Android, no desktop**,
-Blazium/Godot + Blender. Elyra's crystal shards assemble into Dual Blades /
+**Game:** Eclipsia — story-driven dark-fantasy action RPG with an approved
+**HD-2D** target: isometric 3D environments with rich pixel-art presentation
+and traditional detailed 2D pixel-art characters. **Mobile-only Android**,
+Blazium/GDScript + Blender. Elyra's crystal shards assemble into Dual Blades /
 Sword / Scythe. Chapter 1: Briarford.
 
 **Knowledge base:** Eclipsia Studio Playbooks — `~/workspace/workflows/`
@@ -78,6 +79,7 @@ added 2026-12-28. Counts verified 2026-12-28 (cycle2 docs sync: 120 topics 01–
 | [06-VERTICAL-SLICE-PREP.md](06-VERTICAL-SLICE-PREP.md) | Briarford street slice prep: bounds, Elyra, enemy, camera, assets |
 | [tickets/P0-P1-TICKETS.md](tickets/P0-P1-TICKETS.md) | Concrete P0/P1 tickets by lead, parallel batches |
 | [07-BEHAVIOUR-TOUCH-MAP.md](07-BEHAVIOUR-TOUCH-MAP.md) | GiantWaffle discipline: design-doc pointer, CHANGELOG, touch/don't-touch map, playable turnaround |
+| [CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md](CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md) | Approved HD-2D visual target, audio/music direction, text-only dialogue policy, narrative research mandate and canon safeguards |
 | [CURRENT.md](CURRENT.md) | **Current state (1 page, overwritten each cycle) — read this first** |
 | [CHANGELOG.md](CHANGELOG.md) | Append-only history (newest on top; never current truth) |
 | [GATE-MAP.md](GATE-MAP.md) | Gate 1A ↔ P0–P6 phase mapping |

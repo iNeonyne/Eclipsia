@@ -17,7 +17,7 @@ Apply this order, highest first:
 
 A newer user decision supersedes older contradictory project text. Record conflicts and update affected indexes/pointers in the same change; preserve historical evidence. If confirmed user decisions genuinely conflict without a clear recency/scope resolution, pause only that decision and continue unrelated work.
 
-**Current creative direction:** detailed HD-2D/isometric presentation: richly detailed 3D environments with traditional detailed 2D pixel-art characters. The current 3D town/engine foundation remains useful and is not discarded. Prototype character presentation, lighting, animation, rendering and Android performance before broad conversion. Older "3D characters" and "pure 2D world" wording is superseded as creative direction, not as evidence of what is currently implemented. Audio remains atmospheric/adaptive and text-only dialogue; do not introduce voice acting.
+**Current creative direction:** detailed HD-2D/isometric presentation: richly detailed 3D environments with traditional detailed 2D pixel-art characters. The full approved direction, audio policy and narrative mandate are recorded in `studio/CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`. The current 3D town/engine foundation remains useful and is not discarded. Prototype character presentation, lighting, animation, rendering and Android performance before broad conversion. Older "3D characters" and "pure 2D world" wording is superseded as creative direction, not as evidence of what is currently implemented. Audio remains atmospheric/adaptive and text-only dialogue; do not introduce voice acting.
 
 ## 2. Mission and autonomy
 

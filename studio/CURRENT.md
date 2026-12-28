@@ -7,9 +7,12 @@
 
 ## Headline
 - **Chapter 1: NOT READY. Gate 1A: 0/2 (0/11 G1A-G, 0/7 G1A-P PASS).**
-- Direction (Neonyne): **3D isometric, pixel-style textures, mobile-only
-  Android (no desktop)**, Blazium 0.9.149/GDScript, open world, Briarford
-  Chapter 1 first. Canon/story: `gdd-canon.md`; roadmap: doc06 + mirror.
+- Direction (Neonyne): **HD-2D** — isometric 3D environments with rich
+  pixel-art presentation and traditional detailed 2D pixel-art characters;
+  mobile-only Android (no desktop), Blazium 0.9.149/GDScript, open world,
+  Briarford Chapter 1 first. Full decision record:
+  `CREATIVE-DIRECTION-VISUAL-AUDIO-NARRATIVE.md`. Canon/story:
+  `story/gdd-canon.md`; roadmap: doc06 + mirror.
 - **Strictly-final art: 0.** All art candidate. **No art-QC gate**
   (Neonyne 2026-12-27): maker conformance checks + Neonyne look/identity
   verdict. Code makers never self-QC.
@@ -39,9 +42,12 @@
 - Cycle7 maker log (not yet independent QC): route walk no-teleport
   PASS, residency 37.15 MiB, Autowork 291/11,054, worst culled 82 draws.
 - HD-2D research 2026-12-28 (Playbook 01 §11, gates HD1–HD5 NOT RUN):
-  hybrid only — 3D town/shards stay; sprite Elyra body + 3D shards is
-  option B, full sprite cast rejected on frame maths. No pivot locked;
-  Neonyne verdict after in-engine A/B. 3D MC model work stopped by Neonyne.
+  the **HD-2D creative target is approved**; in-engine implementation,
+  character/environment fit, animation method, lighting and Android budgets
+  remain to be proven. 2D pixel-art character sprites in 3D environments are
+  the target; sprite/rig-assisted animation and shard rendering are technical
+  candidates, not alternate art-direction decisions. 3D MC character-model
+  work remains stopped by Neonyne. No visual, device or readiness gate passed.
 - HD-2D tools installed 2026-12-28: COA Tools 2 (Blender authoring),
   Pixelorama, LibreSprite + Laigter revived (Laigter hero-exception
   normals only), Importality (not integrated), rectpack,
@@ -67,10 +73,11 @@
   matrix (≥3 primary differences), mirroring/tiers, design-for-rig.
   Proposal only; no size/style lock until A/B + Neonyne verdict.
 - 2D animation research 2026-12-28 (Playbook 05 §16E, gates A2D1–A2D6
-  NOT RUN): HD-2D references redraw, never bone-rig; Eclipsia hybrid =
-  rig body + redrawn extremes (ultimate/death/contact smears), ms
-  uneven holds, Elyra lean 1,120 paintings pure frame-by-frame 8-dir
-  mirrored vs ~200 redrawn partials on rig. No clip set built yet.
+  NOT RUN): the character presentation remains traditional 2D pixel art;
+  animation construction may combine authored redraws, rig-assisted motion
+  and redrawn extremes if the result preserves frame-by-frame pixel craft.
+  Existing frame-count comparisons are implementation research, not a
+  rejection of the approved 2D character direction. No clip set built yet.
 - Elyra: 2D detailed candidate direction (256×384 cell, above); 3D MC
   model work stopped by Neonyne, no candidate integrated as in-game
   body, look verdict pending. Town captures exist, candidate only;

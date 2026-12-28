@@ -1,5 +1,11 @@
 # Eclipsia Studio — CHANGELOG (append-only history) 
 
+## 2026-12-28 — Approved creative direction restored and reconciled
+- Restored the approved creative-direction record covering detailed HD-2D visuals, traditional 2D pixel-art character sprites in 3D environments, audio/music direction, text-only dialogue, narrative research and canon safeguards.
+- Reconciled the studio charter, current-state summary, operating contract, master GDD presentation summary and Art & Asset Bible. The Art Bible now distinguishes 3D environment production from 2D character-sprite production; 256 PPU remains scoped to world-space 2D pixel art.
+- Existing research, assets and implementation evidence are retained. The HD-2D target is approved, but renderer, animation, visual-quality and Android performance gates remain NOT RUN until independently evidenced. No production-readiness claim is upgraded.
+
+
 ## 2026-12-28 — Studio workflow contract
 
 - Added `OPERATING-CONTRACT.md` as the single operational authority for precedence, continuous cycles, ticket requirements, research, independent QA, evidence, approval gates and completion.
