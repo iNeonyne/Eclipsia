@@ -1,5 +1,7 @@
 # Eclipsia Studio — CURRENT (1 page, overwritten each cycle)
 
+> Workflow entry point: [WORKFLOW-INDEX.md](WORKFLOW-INDEX.md); operating architecture: [WORKFLOW-ARCHITECTURE.md](WORKFLOW-ARCHITECTURE.md); skills/playbooks/tools policy: [SKILLS-AND-PLAYBOOKS.md](SKILLS-AND-PLAYBOOKS.md).
+
 > Updated 2026-12-28 (env-docs sync lane; supersedes lane-5 counts/cell). This page is the only current-state
 > summary; history lives in `CHANGELOG.md`, gate mapping in
 > `GATE-MAP.md`, metrics/decisions in `LEDGER.md`. PASS/FAIL/NOT RUN/
