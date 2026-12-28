@@ -1005,27 +1005,42 @@ INTENT_BOOSTS = [
     # secret check" also landed on 80; cycle 30 seed 30: "leaked API
     # key"/"private key committed" landed on 97 locks/keys, "exposed
     # secret in repo"/"secret scanning" on 80, "token leak" on 74
-    # token economy, "hardcoded password"/"betterleaks" unrouted).
+    # token economy, "hardcoded password"/"betterleaks" unrouted;
+    # cycle 31 seed 31: "secret in env file"/"env file committed"
+    # landed on git-lfs, "service account json committed" on 82
+    # vendors, "password in code"/"detect secrets in code" on 40,
+    # "signing/ssh key leaked" + "check repo for leaked keys" on 97,
+    # "check for secrets"/"secret detection" on 80, and
+    # "gitleaksignore fingerprint" was unrouted).
     # Require a credential noun plus a scan/history/commit/leak
     # context (api/private/access key are credential nouns alone;
     # bare "key"/"secret key door" stays in-game 97) so in-game
     # secret/collectible queries ("hidden secret area") still
     # route to 80 and "token economy" still routes to 74.
-    (r"\bgitleaks?\b|\bbetterleaks?\b|\bsecret scann?\w*\b|"
+    (r"\bgitleaks?\b|\bgitleaksignore\b|\bbetterleaks?\b|"
+     r"\bsecret (scann?\w*|detection)\b|"
      r"\b(secret|credential|token|password) leak\w*\b|"
      r"\b(leaked|exposed|hardcoded|hard coded)\b.*"
-     r"\b(secret|credential|token|password|api key|private key|access key)\b|"
-     r"\b(secret|credential|token|password|api key|private key|access key)\b.*"
+     r"\b(secret|credential|token|password|api key|private key|access key|signing key|ssh key|key)\b|"
+     r"\b(secret|credential|token|password|api key|private key|access key|signing key|ssh key)\b.*"
      r"\b(leaked|exposed)\b|"
-     r"\b(api|private|access) key\b|"
-     r"\bscan\w*\b.*\b(secret|credential)\b|"
-     r"\b(secret|credential)\b.*\bscan\w*\b|"
+     r"\b(api|private|access|signing|ssh) key\b|"
+     r"\bservice account\b.*\b(json|key|credential|committed|secret|leak\w*)\b|"
+     r"\b(scan\w*|detect\w*|audit\w*)\b.*\b(secret|credential)\b|"
+     r"\bcheck\w* for (leaked |exposed )?secret\b|"
+     r"\b(secret|credential)\b.*\b(scan\w*|detection)\b|"
      r"\b(secret|credential|token|password|keystore|api key|private key)\b.*"
-     r"\b(committed|commit|git history|history|pre commit|staged|rotate|revoke|repo|repository|git)\b|"
+     r"\b(committed|commit|git history|history|pre commit|staged|rotate|revoke|repo|repository|git|code|env)\b|"
      r"\b(pre commit|staged|committed|git history)\b.*"
      r"\b(secret|credential|token|password)\b|"
+     r"\benv file\b.*\b(committed|commit|git|repo|secret|credential)\b|"
      r"\b(rotate|revoke)\b.*\b(secret|credential|token|password)\b",
      {"Tool: gitleaks": 60, "Security / privacy": 24}),
+    # Role 02's own title phrasing ("design roadmap role/owner",
+    # sampled cycle 31 seed 31) is roadmap/design ownership, not
+    # pixel/texture "design" (04) — bare "design" inflates 04.
+    (r"\bdesign roadmap\b|\broadmap (role|owner)\b|\brole 02\b",
+     {"Roadmap / milestones": 48, "Game design": 24}),
     # Role 16's own title phrasing ("AI agents making games",
     # "agents game making orchestration") is 39/role-16 orchestration,
     # not research (44, "benchmark games") or map-making (06, "making").

@@ -50,3 +50,58 @@ code QC (maker ≠ checker, PB-D14); unblock = evidence named below.
   (repeat-kill income ≤ first-clear).
 - DP3 pickup persists save/reload + reads at phone size in capture.
 Evidence: sim output + capture. NOT RUN.
+
+## 5. Worked example — Chapter 1 reward paths [Proposal]
+
+Walk each §2 source through §1; the delivery channel, not the
+player's luck, decides whether a reward can be missed:
+
+| Source | Delivery | Player experience / system truth |
+|---|---|---|
+| Remnant defeated (authored encounter) | crystal fragments as visible ground pickups | silhouette/glint reads by class without text; magnet + walk-over collect, no button press in combat; fragments are the progression drop class, never Elyra's white shards (PB-D2/121 §5) |
+| Same encounter repeated after first clear | reduced/zero drop rate per anti-farm rule | repeat-kill income never beats first-clear income (§1, DP2); farming is never the best route |
+| Orchard ingredient source / breakable (91) | consumable ingredient pickup from the shared table | one economy across enemies and breakables; full stack converts to fragments at the stated rate instead of deleting the reward |
+| Second Bowl story reward | direct to inventory with toast | quest-critical rewards never touch the ground, never roll random, never become missable (DP1) |
+| Pickup left behind as encounter ends | persists through the encounter | despawn only on chunk unload; story-relevant pickups saved (20/66), so leaving and returning cannot eat a reward |
+
+Pass reading: every reward is either visibly collectable where
+it fell or already in the inventory with a toast — nothing
+depends on noticing a random roll.
+
+## 6. Failure modes & recovery
+
+- **Missable story reward:** a quest-critical item drops to the
+  ground, rolls random, or despawns → DP1 defect; move it to
+  direct-to-inventory delivery, never add a recovery grind.
+- **Shard confusion:** a drop reads as one of Elyra's white
+  crystal shards, or white is used for a non-crystal/sanctuary
+  pickup → readability/canon defect (§1); fix silhouette/glint
+  class, not just colour.
+- **Farm beats authored play:** respawn or breakable tables pay
+  better than first clears → anti-farm defect (DP2); retune the
+  shared table with 19/48, never add a separate breakable economy.
+- **Silent overflow loss:** full stack deletes, overwrites, or
+  blocks a reward with no conversion → overflow defect (§1);
+  convert to fragments at the stated rate and say so in the toast.
+- **Pickup eaten by streaming/save:** uncollected or
+  story-relevant pickup vanishes on chunk unload or reload →
+  persistence defect (DP3, 20/66); save the state, never ask the
+  player to re-earn it.
+- **Combat pickup friction:** collecting needs a button press,
+  magnet pulls through collision, or pickups clutter telegraph
+  reading → delivery defect; walk-over collect and class
+  readability are the contract (§1).
+
+## 7. Evidence bundle (what unblocks DP1–DP3)
+
+Filed together per claim: drop-table export showing closed
+classes and pity/guarantee entries with quest-critical rows
+marked direct-to-inventory; anti-farm + overflow simulation
+output traced to the 19 curves (repeat-kill vs first-clear,
+full-stack conversion); magnet/collect test record with no
+combat button press; persistence record across encounter end,
+chunk unload, and save/reload; and phone-size capture showing
+pickup classes readable without text. Name the build/commit the
+capture and sim came from. Until that bundle exists for a gate,
+its verdict stays **NOT RUN** (§4) — a drop table alone passes
+nothing.

@@ -455,7 +455,22 @@ class AuditLaneETests(unittest.TestCase):
                       "secret scanning",
                       "token leak",
                       "hardcoded password",
-                      "betterleaks"):
+                      "betterleaks",
+                      # Cycle 31 (seed 31): env/service-account/
+                      # signing-key/detection phrasings landed on
+                      # git-lfs/82/40/97/80 or unrouted.
+                      "secret in env file",
+                      "env file committed",
+                      "service account json committed",
+                      "password in code",
+                      "detect secrets in code",
+                      "secret detection",
+                      "check for secrets",
+                      "signing key leaked",
+                      "ssh key committed",
+                      "check repo for leaked keys",
+                      "gitleaksignore fingerprint",
+                      "export preset credentials committed"):
             tops = top(query, 2)
             self.assertEqual(tops[0][0], "tools/gitleaks.md", (query, tops))
             self.assertTrue(tops[1][0].startswith("38-"), (query, tops))
@@ -467,6 +482,19 @@ class AuditLaneETests(unittest.TestCase):
         self.assert_top("locked door key", "97-")
         self.assert_top("secret key door", "97-")
         self.assert_top("token economy lean briefs", "74-")
+        # Cycle 31 negative controls: in-game secret hunting and
+        # vendor/service phrasing stay out of the credential intent.
+        self.assert_top("check for hidden secrets", "80-")
+        self.assert_top("hidden secret area", "80-")
+
+    def test_design_roadmap_role_routes_10_not_texture(self):
+        # Cycle 31 (seed 31, role 02 sampled): role 02's title
+        # phrasing landed on 04 texture ("design" keyword).
+        for query in ("design roadmap role", "design roadmap owner",
+                      "roadmap role"):
+            tops = top(query, 2)
+            self.assertTrue(tops[0][0].startswith("10-"), (query, tops))
+            self.assertTrue(tops[1][0].startswith("09-"), (query, tops))
 
     def test_agents_game_making_orchestration_routes_39(self):
         # Cycle 27 (seed 27, role 16 sampled): role 16's title phrasing

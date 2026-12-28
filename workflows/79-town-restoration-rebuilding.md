@@ -154,3 +154,54 @@ table festival scene. Each project capture pair before/after.
 - [ ] Before/after phone captures; gates RS1–RS6 stated
 - [ ] Scaffolding/workers appear in building state, gone when done
 - [ ] Decline path: project stays known, no decay, no guilt loop
+
+## 12. Worked example — well repair, end to end [Proposal]
+
+Walk the §10 well project through §2 states; each row must be
+observable in-world, not only in a journal or popup:
+
+| State | Player sees / does | System truth |
+|---|---|---|
+| `broken` | rubble, dry well, owner NPC want stated in dialogue | project id absent from `town_state`; broken variant + its nav active |
+| `known` | ledger/journal summarises the ask; declining leaves it known | no cost taken, no decay, no reputation loss (§5) |
+| `funded/materials` | help verb completed or authored materials handed to the named owner | cost recorded against the §4 chapter budget; materials leave as key items, never as a field-crafting stock |
+| `building` | scaffolding + workers on routine, hammering audio; route still passable or honestly diverted | building variant + nav valid; advance tied to rest/phase, never a real waiting timer |
+| `done` | repaired variant, rubble and scaffolding gone, queue vignette at the well, barks change | project id in `town_state`; tier re-derived, never hand-set; done never un-dones on save/load |
+
+Pass reading: a reviewer who never opened the journal can still
+tell the town changed (Look + Life), and the water interactable
+grants no healing (§1 Service row; 96 closed list).
+
+## 13. Failure modes & recovery
+
+- **Look-only completion:** variant swaps but routines, barks and
+  service stay broken-state → not restoration (§1); ticket reopens,
+  deltas completed before the project counts toward tier.
+- **Nav trap in one state:** broken/building/done collision or nav
+  blocks the main route with no alternative → defect against RS3;
+  fix the variant pair, never teleport the player around it.
+- **Tier drift:** tier edited directly, or a done project lost on
+  migration/streaming swap → restore derivation from the project
+  set (§3); old-save default stays broken, done stays done.
+- **Eternal construction:** scaffolding/workers persist after
+  `done`, or vanish during `building` → state-variant mismatch;
+  capture both states and repair the swap, not the dressing.
+- **Guilt/decay pressure:** declining or ignoring a project
+  punishes the player → remove the penalty; project stays `known`
+  and the owner asks again later (§5).
+- **Corruption shortcut:** a corrupted project repaired without
+  cleansing, or corruption placed in the Briarford plaza → blocked
+  by §3; cleanse-first order and plaza ban are not tuning knobs.
+
+## 14. Evidence bundle (what unblocks RS1–RS6)
+
+Per project, filed together so an independent checker can re-walk
+it without trusting the maker: ProjectDef export (§7 fields),
+before/building/after capture set at phone zoom from a matched
+camera, nav/collision validation output for every state,
+save → load → migrate round-trip record showing the project set
+and derived tier, cost line traced to the signed chapter budget
+(19/48), and a populated capture or routine log showing the Life
+or Service delta. Name the build/commit the captures came from.
+Until that bundle exists for a gate, its verdict stays **NOT RUN**
+(§9) — a written project list alone passes nothing.

@@ -125,3 +125,57 @@ the stall owner (deed, 81). No gear, no recipes, no secret prizes.
 - [ ] Closed/keeper-absent states honest; stand-in or sign
 - [ ] Economy/exploit simulation signed with 19/48
 - [ ] Sell-back loss + unsellable classes; gates VD1–VD6 stated
+
+## 11. Worked example — market stall, before and after restoration [Proposal]
+
+Walk the §9 market stall through the §3 flow in both story
+states; the keeper stays a person throughout (§5):
+
+| Beat | Player sees / does | System truth |
+|---|---|---|
+| Approach, stall broken | keeper present with want/verb stated; limited or no stock, honest sign/ledger | VendorDef state flag = pre-restoration; no invisible menu (§5) |
+| Restoration completes (79) | stall rebuilt, keeper bark acknowledges the help | stock deepens by authored state (§2); any price change shows its reason in words (§3) |
+| Buy staples | icon + name + price + owned count; tap detail, quantity for stackables | coin balance always visible; staples never stock-out into a soft-lock (§2) |
+| Refill flask | service verb at the stall, charges restored up to cap only | no draught stockpile bypassing the cap (§2 healing lock; numbers stay 48/96) |
+| Misclick | undo toast offered, then expires | purchase reversed inside the §3 window; no silent coin loss |
+| Sell back | consumable sold at a loss; quest/key/recipe item refused | unsellable classes enforced by validator, not by greyed-out hope (§2/§6) |
+| Keeper absent | stall closed, keeper visibly elsewhere or stand-in present | closure explained in-world; quest absence never soft-locks a service (§5) |
+
+Pass reading: the same stall reads as one named person's
+livelihood improving with the town — not a menu that gained rows.
+
+## 12. Failure modes & recovery
+
+- **Banned stock appears:** gear, recipe, secret reward, key
+  item or skill unlock listed for sale → validator failure (§6);
+  remove the entry, never price it out of reach as a fix.
+- **Healing bypass:** vendor sells stockpilable healing beyond
+  the flask cap, or an inn meal restores HP → breaks the §2/§4
+  healing lock (96); refill-to-cap and buff-only meals are the
+  whole allowance.
+- **Silent price drift:** price changes with level, difficulty,
+  or story state without the keeper announcing the reason →
+  defect per §3/§4; show the reason in words or revert the change.
+- **Stock-out soft-lock:** a staple or required service becomes
+  unavailable with no alternative → restock/state-flag defect
+  (§2); scarce limits belong only on genuinely scarce goods.
+- **Money loop:** buy/sell spread, gather respawn, or trader
+  rotation yields unbounded coin or consumables → economy defect
+  for the 48 degenerate audit (VD5); close the loop in data.
+- **Frozen keeper:** keeper never leaves, closes, or reacts;
+  closed shop is an invisible wall → routine/memory defect (§5,
+  VD6); place the routine and honest closure states.
+
+## 13. Evidence bundle (what unblocks VD1–VD6)
+
+Filed together per claim: VendorDef/ServiceDef export with
+keeper cards and routines; stock/state/price validator output
+including banned-category checks; the signed chapter economy
+sheet tracing vendor prices against income and restoration costs
+(19/48/79); phone capture of buy/sell/quantity/undo and flask
+refill at readable size; before/after-restoration stock capture
+with the price-reason wording visible; exploit-simulation output;
+and closed-shop / keeper-absent captures. Name the build/commit
+the captures came from. Until that bundle exists for a gate, its
+verdict stays **NOT RUN** (§8) — a priced stock list alone
+passes nothing.

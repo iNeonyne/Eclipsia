@@ -26,8 +26,9 @@ silent swap.
   or pipe `git diff --cached` to `stdin`).
 - Audit build/artifact folders before anything is shared (APK/AAB folders,
   zips, Docs exports) with `dir`.
-- Redacted reports (`--redact`, default 100%) attached to the milestone
-  record — proof the audit ran, without re-leaking anything.
+- Redacted reports (`--redact` = 100% when passed; redaction is
+  opt-in, not the default) attached to the milestone record — proof
+  the audit ran, without re-leaking anything.
 
 ## When NOT to use
 
@@ -115,8 +116,13 @@ if a ticket adds one; never set env config silently in scripts.
   `--exit-code 2` in gates and read the log, not just the code.
 - Reports contain secret values unless `--redact` is set. Redact always;
   treat unredacted reports as secrets themselves (never commit/share).
-- `dir` scans what's on disk incl. `.git`-adjacent junk and build outputs;
-  large binary trees are slow — scope to repo/artifact, use
+- `dir` scans what's on disk incl. build outputs, but skips `.git/`
+  internals (verified 2026-12-28, cycle 31 temp-tree probe) — a clean
+  `dir` scan says nothing about history; the `git` scan is still
+  mandatory. It also does not follow symlinks unless
+  `--follow-symlinks` is passed (same probe: symlinked file unscanned),
+  so artifact folders built from symlinks need that flag or a copy.
+  Large binary trees are slow — scope to repo/artifact, use
   `--max-target-megabytes` deliberately (skipped files are unscanned).
 - Archive scanning is off by default (`--max-archive-depth 0`): a secret
   inside a zip in the tree won't be found. Unzip-then-scan artifacts.
@@ -150,6 +156,10 @@ approval ≠ skip scan.
 ## Sources
 
 - Local: `~/workspace/tools/ENV.md`; `gitleaks version`/`git --help` verified 2026-12-27.
+  Cycle 31 (2026-12-28): version 8.30.1, unknown-flag exit 126, leak
+  exit 2 under `--exit-code 2`, redacted JSON report, target
+  `.gitleaksignore` fingerprint, and `dir` `.git/`+symlink skips
+  re-verified on a synthetic temp tree (no real secret; fixture deleted).
 - gitleaks: https://github.com/gitleaks/gitleaks
 - Cross-link: `workflows/37-version-control-backup.md` (mirror/backup rules),
   `workflows/tools/git-lfs.md` (public LFS exposure).

@@ -186,7 +186,7 @@ emits one summary event per scene/session — never a stream of frame times.
 | `ts_client` | int (unix s) | Client clock can lie; server adds receipt time; analyse durations from monotonic session clock, not wall clock |
 | `session_id`, `install_id` | UUID / null | `install_id` null pre-consent (local playtest logs use `tester_code` instead) |
 | `app_version`, `build_number` | string | Every analysis segments by this first |
-| `platform`, `os_version_major` | enum / int | `android` / `windows` / `linux` / `macos`; no exact device model in gameplay events (device tier bucket instead, §6.4) |
+| `platform`, `os_version_major` | enum / int | `android` only (mobile-only Android, PB-D12 — no desktop/iOS schema); no exact device model in gameplay events (device tier bucket instead, §6.4) |
 | `environment` | enum | `dev` / `playtest` / `beta` / `production` |
 | `input_type` | enum | `touch` only (mobile-only Android, PB-D12; layout variant in a separate field if needed) |
 | `difficulty` | enum | Current difficulty setting |
@@ -480,8 +480,8 @@ regardless of dashboards.
 - [ ] SDK works in **Blazium 0.9.149** Android mobile-only (no desktop) exports (not just
       upstream Godot), adds acceptable size/startup cost, no required
       permissions beyond INTERNET, no wake locks.
-- [ ] Store-declaration guidance published (Play Data safety / Apple privacy)
-      and consistent with observed behaviour.
+- [ ] Store-declaration guidance published (Play Data safety; Android-only,
+      PB-D12) and consistent with observed behaviour.
 - [ ] Pricing cliff modelled at 10× expected beta volume; no card required to
       start; hard spend cap or drop-on-limit behaviour (never surprise bills).
 - [ ] Company/product longevity signals; open-source or export path if it dies.
